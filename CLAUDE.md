@@ -25,7 +25,7 @@ Konzept weitgehend fertig, großer Technik- und Doku-Review steht an ([`docs/kon
 - Controller: ESP32-S3-DevKitC-1-N8R2 mit MCP23017 als I/O-Erweiterung (E4, E41). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
 - Externer Watchdog: ATtiny85, eigenes kleines Programm, **nicht** vom ESP32 aus programmierbar (E44, V31).
 - Hauptschalter IRF4905 high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43).
-- Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck (E38, E59–E66).
+- Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck, Elma E33 auf der Oberseite (E38, E59–E68, Details in docs/konzept/17_encoder.md).
 - Plattform: Backend-as-a-Service, Web-App (PWA) zuerst. **Welcher Backend-Dienst, ist noch offen** (06, 08).
 - Frameworks und Build-Werkzeuge für Firmware, Backend und Web-App sind noch nicht festgelegt. Nicht stillschweigend festlegen, sondern vorschlagen und als Entscheidung in 07 eintragen lassen.
 

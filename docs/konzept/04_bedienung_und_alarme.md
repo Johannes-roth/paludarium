@@ -1,6 +1,6 @@
 # 04 · Bedienung und Alarme
 
-*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66): Seiten statt Popups, Vorauswahl nur nach eigener Eingabe, kein langer Druck. E56 und E57 entsprechend geändert. Verweis auf die Vorbild-Analyse (16) und Encoder oben (E67) ergänzt.*
+*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66): Seiten statt Popups, Vorauswahl nur nach eigener Eingabe, kein langer Druck. E56 und E57 entsprechend geändert. Verweis auf die Vorbild-Analyse (16) und Encoder oben (E67) ergänzt. Encoder-Modell gewählt (E68).*
 
 ## Calm Tech als übergeordnetes Designprinzip
 
@@ -82,7 +82,7 @@ Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (
 
 - **Kein langer Druck.** Zurück geht über den Eintrag „Zurück“ am linken Anschlag oder durch Weggehen (E64). So kann ein Druck schon beim Herunterdrücken reagieren. Der lange Druck bleibt als Reserve unbelegt (V42).
 - Pins für 1–2 Tasten bleiben am MCP23017 reserviert, falls der Prototyp zeigt, dass sie fehlen (V43).
-- Der Encoder braucht eine passende Schutzklasse (Feuchte über dem Becken). Modell noch offen.
+- Gewählt ist ein Elma E33 mit 16 Rasten und IP68 (E68, Details in [17](17_encoder.md)).
 
 ### Seiten: eine Sache pro Seite (E60)
 
