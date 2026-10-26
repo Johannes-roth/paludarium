@@ -122,7 +122,7 @@ Der Encoder wird auf ein kleines Stück Lochraster (ca. 2 × 2 cm) gelötet, wie
 - **C und einen der beiden S-Pins verbinden**, beide gehen auf GND.
 - Abgewinkelte **4-polige Stiftleiste**: GND, A, B, SW. Von dort ein Kabel zur Hauptplatine.
 
-Im Gehäuse sitzt der Encoder mit der Mutter in der Oberseite, das Platinchen hängt innen darunter. Tropft trotzdem etwas durch, läuft es am Encoder entlang aufs Platinchen: Platinchen und Kabel so legen, dass Wasser abtropft und nicht zur Hauptplatine läuft.
+Im Gehäuse sitzt der Encoder mit der Mutter in der Oberseite, das Platinchen hängt innen darunter.
 
 ### Beschaltung auf der Hauptplatine
 
