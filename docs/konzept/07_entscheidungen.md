@@ -1,6 +1,6 @@
 # 07 · Entscheidungen
 
-*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben.*
+*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben. E68: Encoder Elma E33 gewählt (V47, V48).*
 
 Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor eine Frage neu diskutiert wird: hier nachsehen. Eine Entscheidung darf natürlich wieder geöffnet werden, aber dann mit neuen Argumenten.
 
@@ -75,6 +75,7 @@ Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor
 | E65 | **Bauteiltest als Seiten:** erreichbar über „Test“ auf der Wartungsseite. Eine Seite pro Bauteil, mit dem Sensor, an dem man die Wirkung sieht (Heizpatrone und Peltier: Wassertemperatur, Nebler: Luftfeuchte, ATO-Pumpe: Füllstandssensor). **Wer die Seite verlässt, schaltet das Bauteil aus**, es läuft also höchstens das Bauteil der sichtbaren Seite. Der Test endet spätestens mit dem Wartungsmodus (entschieden 24.10.2026) | Ein Bauteil roh einzuschalten ergibt nur Sinn, wenn man sieht, was passiert (E50). Nichts soll roh weiterlaufen, das man nicht mehr sieht. Die Wirkung auf derselben Seite ist eine Handversion des Diagnosemusters (E10) und passt zu „eine Sache pro Seite“ |
 | E66 | **Töne als Navigationshilfe:** ein Ton pro Raste beim Blättern, ein anderer am Anschlag, ein Klick beim Auslösen. Sie zählen zu den Bedienungstönen, folgen also der Nachtruhe und sind abschaltbar (entschieden 24.10.2026) | Der Encoder hat keinen fühlbaren Anschlag, der Ton ersetzt ihn. Der Piezo klingt mit kurzen Tonfolgen am besten. Vorbild: der Klick des iPod-Rads |
 | E67 | **Encoder auf der Oberseite des Gehäuses.** Die Drehachse steht damit senkrecht (entschieden 26.10.2026) | Folgen: Der Finger bewegt sich beim Drehen waagerecht, das passt zum waagerechten Karussell (Vorbild Apple Watch: Bewegung auf dem Screen folgt der Fingerbewegung, [16](16_vorbilder_drehbedienung.md)). Tropfwasser von oben beim Durchbruch beachten ([02](02_hardware.md)). Welche Drehrichtung „weiter“ bedeutet, wird am Prototyp getestet ([08](08_offene_fragen_und_ideen.md)) |
+| E68 | **Encoder: Elma E33-VT652-M45T.** Mechanisch, 16 Rasten bei 16 PPR, Rastmoment 1,5 Ncm, Taster 6 N, Achs- und Frontplattendichtung IP68, kurze Edelstahlachse (Typ 45, 5 mm). Auf ein Trägerplatinchen aus Lochraster gelötet, 4-polige Stiftleiste (GND, A, B, SW). Für den Breadboard-Aufbau ein günstiges Encoder-Modul (entschieden 26.10.2026) | Erfüllt alle Anforderungen aus E59/E60: eine Raste = ein voller Signalzyklus, 22,5° pro Raste lassen sich blind zählen, Taster prellt unter 2 ms. IP68 gegen den Nebel des Mistflow und gegen Tropfwasser von oben, denn der Encoder sitzt auf der Oberseite (E67). Vergoldete Kontakte. Passiv, direkt an 3,3 V. 1,5 statt 2,5 Ncm, weil der Knopf klein wird (1–2 cm) und sich stramme Rasten dann grob anfühlen. Kurze Achse passt unter einen Knopf von höchstens 10 mm Höhe. Teuer (ca. 40 €), aber in der Klasse „abgedichtet, mit Taster, klein, einzeln lieferbar“ die günstigste gefundene Lösung. Siehe V47, V48 und [17](17_encoder.md) |
 
 ## Verworfen und warum
 
@@ -325,6 +326,25 @@ Bisher in [04](04_bedienung_und_alarme.md): „Sperre aufheben“, „ATO-Fehler
 
 ### V46 · Bei einem Alarm zur Alarmseite springen oder sie darüberlegen (verworfen am 24.10.2026)
 Erwogen, damit man bei einem Alarm während der Bedienung sofort sieht, was los ist. Verworfen: Ein Sprung ohne Zustimmung verwirrt, und ein Overlay ist auf der kleinen Matrix nicht als solches erkennbar. Die Unterbrechung bringt nichts, weil am Gerät nie Sekunden zählen. Ersetzt durch E63.
+
+### V47 · Optische Encoder, z. B. Grayhill 62SG (verworfen am 26.10.2026)
+Angesehen: Grayhill 62SG15-M9S-040C und 62SG11-L9S-040C (24 bzw. 32 Rasten, Taster 1050 g).
+- **Aktiv:** braucht 5 V und bis zu 30 mA dauerhaft für eine Leuchtdiode im Inneren. Ein Bauteil mehr, das elektronisch ausfallen kann, die Lichtausbeute lässt über die Lebensdauer nach.
+- **Schutzklasse unklar:** Mouser listet IP67, das Datenblatt nennt nur einen Feuchtetest (96 h bei 90–95 % und 40 °C).
+- **Unpraktischer Anschluss:** Flachkabel im 1,27-mm-Raster statt 2,54 mm, Zollachse (6,32 mm = ¼″).
+- **Teurer.** Andere Grayhill-Serien mit Taster kosten bei Mouser ca. 50–130 $.
+- Der Hauptvorteil optischer Encoder (kein Kontaktverschleiß, kein Prellen) zählt hier nicht: Bei ein paar Dutzend Rasten am Tag hält ein mechanischer Encoder jahrzehntelang, Prellen löst die Firmware.
+
+Ersetzt durch E68.
+
+### V48 · Günstige Encoder ohne Abdichtung (verworfen am 26.10.2026)
+Erwogen: Encoder der Bauart EC11 mit Taster (z. B. Bourns PEC11, Alps EC11/EC12) für 2–3 €, geschützt durch das Gehäuse (Knopf überlappt einen Kragen, Labyrinth gegen Nebel).
+- **Keine Garantie:** Meist nur IP40. Nebel kriecht überall hin, die Kontakte sind meist nicht vergoldet und können über Monate oxidieren. Dann zählt der Encoder unzuverlässig, Rasten gehen verloren oder doppeln sich. Genau das stört bei der Bedienung über Rastenzählen (E60).
+- **Rasten passen schlechter:** meist 20, 24 oder 30 Rasten, 16 Rasten bei 16 PPR sind selten.
+
+Ebenfalls angesehen: **Bourns 3315** (abgedichtet, ab ca. 3 €), hat aber keinen Taster und nur eine 3,18-mm-Achse. **Elma E37**: Doppelencoder mit zwei Knöpfen ineinander, nicht gebraucht.
+
+Ersetzt durch E68. Für den Breadboard-Aufbau bleibt ein günstiges Modul sinnvoll.
 
 ### Nicht weiter verfolgt
 Google Workspace und Squarespace-Domain spielen für das Projekt keine Rolle.

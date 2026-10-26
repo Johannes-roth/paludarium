@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt.*
+*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -44,7 +44,11 @@
 - [x] ~~**Umwälzpumpe schaltbar?**~~ Entschieden 23.10.2026: **ja**, eigenes D4184 am 5-V-Kreis vor dem Hauptschalter, Pull-up am Gate (Grundzustand an), Gate am MCP23017 (E58).
 - [ ] **D4184-Modul der Umwälzpumpe:** Hat das Modul einen Pull-down am Gate auf der Platine? Dann entfernen oder so überstimmen, dass der Pull-up sicher gewinnt (E58). Wert des Pull-ups im Schaltplan festlegen.
 - [ ] **Heizpatrone auswählen** (Modell, Hülse, Thermosicherung). *Eigenes Gespräch, später.*
-- [ ] **Encoder:** Modell mit passender Schutzklasse. Vorschläge kommen vom Nutzer. Gesucht ist ein Typ mit Rasten (eine Raste = ein Schritt, E60) und einem Taster, der schon beim Herunterdrücken sauber schaltet (E59). Er sitzt auf der Oberseite (E67), also auf Tropfwasser von oben achten (Abdichtung am Schaft).
+- [x] ~~**Encoder:** Modell mit passender Schutzklasse.~~ Entschieden 26.10.2026: **Elma E33-VT652-M45T** (E68, Details in [17](17_encoder.md)). Achs- und Frontplattendichtung IP68, auch gegen Tropfwasser auf der Oberseite (E67).
+- [ ] **Encoder kaufen:** E33-VT652-M45T bei Farnell (3935230), am besten zusammen mit anderen Teilen wegen der Versandkosten. Die Variante läuft womöglich aus, vor dem Gehäusebau Lieferbarkeit prüfen. Bis dahin für den Breadboard-Aufbau ein günstiges Modul (KY-040).
+- [ ] **Encoder am Teil prüfen:** Ist der Mitnehmer der Achse Typ 45 wirklich ein Vierkant 4,5 mm? Passen die Halteklammern ins Lochraster oder müssen die Löcher aufgebohrt werden? Liegen A und B in der Rastposition offen oder geschlossen (wichtig für die Zählweise in der Firmware)?
+- [ ] **Encoder im Prototyp prüfen:** Kommt „kräftig nach links“ sauber an, obwohl das Datenblatt nur 60 U/min nennt? Fühlt sich das Rastmoment mit O-Ring und dem gewählten Knopf gut an? Reicht der Glitch-Filter des PCNT, oder bleibt das RC-Glied nötig?
+- [ ] **Knopf gestalten** (mit dem Gehäuse): Durchmesser 1,5–2 cm, höchstens 10 mm hoch, Mitnehmer für die Achse Typ 45, Sicherung per M2-Schraube oder Passung, Platz für die Mutter. Wandstärke am Durchbruch in der Oberseite 3–4 mm ([17](17_encoder.md)).
 - [x] ~~**Interaktionskonzept:** Reicht der Encoder allein, oder braucht es 1–2 Tasten?~~ Entschieden 24.10.2026: **Encoder allein**, zwei Gesten, kein langer Druck (E59–E66). Die Pins für 1–2 Tasten bleiben am MCP23017 reserviert. Offene Details siehe „Bedienung am Gerät“ unten.
 - [x] ~~**RTC**~~ DS3231, Modul ohne Ladeschaltung (22.10.2026).
 - [x] ~~**Status-LED**~~ Entfällt (22.10.2026), Lebenszeichen über atmende Pixel der Matrix ([04](04_bedienung_und_alarme.md)).
@@ -184,7 +188,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] LED-Matrix nach Ankunft: HUB75-Signalzuordnung (A–E → Zeilentreiber), Stromaufnahme, Pixel-Zuordnung, Flackern bei laufendem WLAN. Vollständige Prüfliste in [13](13_led_matrix.md).
 - [ ] Encoder-Bedienung im Halbschlaf: Klappt Quittieren mit Drehen und Drücken (E62), ohne Licht und ohne Brille?
 - [ ] Encoder-Bedienung blind: Findet man über Anschläge und Rasten zuverlässig Menü und „Zurück“ (E60)? Fehlt ein Notausgang per langem Druck (V42)?
-- [ ] Drehrichtung beim Encoder oben (E67): Von oben gesehen läuft beim Drehen im Uhrzeigersinn die Vorderkante nach links. Bedeutet „im Uhrzeigersinn“ trotzdem intuitiv „weiter, nach rechts“ (wie beim Lautstärkeknopf), auch wenn man mit einem Finger an der Vorderkante dreht? Beide Varianten am Klick-Prototyp oder am Breadboard ausprobieren ([16](16_vorbilder_drehbedienung.md)).
+- [ ] Drehrichtung beim Encoder oben (E67): Von oben gesehen läuft beim Drehen im Uhrzeigersinn die Vorderkante nach links. Bedeutet „im Uhrzeigersinn“ trotzdem intuitiv „weiter, nach rechts“ (wie beim Lautstärkeknopf), auch wenn man mit einem Finger an der Vorderkante dreht? Beide Varianten am Klick-Prototyp oder am Breadboard ausprobieren ([16](16_vorbilder_drehbedienung.md)). Beim E33 kommt im Uhrzeigersinn A vor B ([17](17_encoder.md)), die Zuordnung in der Firmware also umschaltbar halten.
 - [ ] Lesbarkeit der Button-Labels und der Fokusmarkierung auf der Matrix aus 1–2 m Abstand.
 - [ ] Verhalten der ESP32-Pins beim Booten mit den gewählten Pins (Oszilloskop oder LED).
 - [ ] CO2-Menge einstellen: einmal einen Tagesverlauf mit dem pH-Handmessgerät aufnehmen (vor CO2-Start, in der ersten Stunde alle 15 min, mittags, abends). Zeigt auch, wie schnell das CO2 nach dem Start ansteigt.
