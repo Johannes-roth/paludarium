@@ -1,0 +1,51 @@
+# CLAUDE.md
+
+Projektkontext für Claude. Wird zu Beginn jeder Sitzung gelesen.
+
+## Das Projekt
+
+Steuergerät für ein Nano-Paludarium (DOOA System Terra 30) im Schlafzimmer. Es regelt Temperatur, Nachfüllen (ATO), CO2, Dünger und Nebel, hat eine eigene Plattform (Backend + Web-App) und eine Anbindung an Apple Home über Matter. Im Becken leben Garnelen: Fehler in der Regelung können Tiere töten.
+
+Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („Vibe-Coding“). Erklärungen kurz und verständlich halten, Fachbegriffe beim ersten Auftreten erklären. Sprache in Doku, Commits und Gesprächen: **Deutsch**.
+
+## Stand
+
+Konzept weitgehend fertig, großer Technik- und Doku-Review steht an ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Danach Breadboard-Aufbau. Noch kein Code im Repo.
+
+## Wo was steht
+
+- **Einstieg ins Konzept:** [`docs/konzept/00_README.md`](docs/konzept/00_README.md): Leitprinzipien, Systemüberblick, Dateiliste, Doku-Regeln.
+- **Entscheidungen:** [`docs/konzept/07_entscheidungen.md`](docs/konzept/07_entscheidungen.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
+- **Offene Fragen:** nur in [`docs/konzept/08_offene_fragen_und_ideen.md`](docs/konzept/08_offene_fragen_und_ideen.md).
+- **Review-Funde:** [`docs/konzept/15_review.md`](docs/konzept/15_review.md).
+- **Quellen:** [`docs/quellen/`](docs/quellen/).
+
+## Technischer Rahmen (Kurzfassung, Details im Konzept)
+
+- Controller: ESP32-S3-DevKitC-1-N8R2 mit MCP23017 als I/O-Erweiterung (E4, E41). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
+- Externer Watchdog: ATtiny85, eigenes kleines Programm, **nicht** vom ESP32 aus programmierbar (E44, V31).
+- Hauptschalter IRF4905 high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43).
+- Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck (E38, E59–E66).
+- Plattform: Backend-as-a-Service, Web-App (PWA) zuerst. **Welcher Backend-Dienst, ist noch offen** (06, 08).
+- Frameworks und Build-Werkzeuge für Firmware, Backend und Web-App sind noch nicht festgelegt. Nicht stillschweigend festlegen, sondern vorschlagen und als Entscheidung in 07 eintragen lassen.
+
+## Regeln, die nie gebrochen werden
+
+Aus den Leitprinzipien in `00_README.md`:
+
+1. **Lebenswichtiges läuft lokal.** Nichts, was die Tiere schützt, darf von WLAN, Apple Home oder dem Backend abhängen.
+2. **Das Gerät hat das letzte Wort.** Befehle von außen sind Wünsche und werden gegen die eigenen Grenzen geprüft.
+3. **Sichere Zustände in Hardware.** Ohne aktives Signal sind alle Lasten aus. Einzige Ausnahme: die Umwälzpumpe, ihr sicherer Zustand ist „an“ (E5, E58).
+4. **Nach einem Fehler wird nichts nachgeholt** (E9).
+5. **Calm Tech:** dunkel und still ist der Normalzustand.
+
+Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`03_firmware_und_betrieb.md`](docs/konzept/03_firmware_und_betrieb.md) (Verriegelungen, Ausfallszenarien). Im Zweifel nachfragen statt annehmen.
+
+## Arbeitsweise
+
+- **Vor größeren Änderungen einen kurzen Plan zeigen** und auf Zustimmung warten.
+- **Kleine Schritte.** Eine Funktion nach der anderen, jeweils testen, dann committen.
+- **Konzeptänderungen über einen eigenen Branch und Pull Request**, damit Kürzungen im Diff sichtbar sind. Nichts aus dem Konzept löschen, ohne es im PR zu nennen.
+- **Doku-Regeln aus `00_README.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in 07, offene Fragen nur in 08, Stand-Datum bei größeren Änderungen aktualisieren.
+- Wenn Code eine Entscheidung trifft, die im Konzept fehlt: im Konzept nachtragen oder als offene Frage in 08 eintragen.
+- **Keine Geheimnisse im Repo:** WLAN-Daten, Backend-Schlüssel, Matter-Pairing-Code gehören in eine `.env`-Datei oder eine andere Datei, die in `.gitignore` steht.

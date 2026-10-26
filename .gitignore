@@ -1,0 +1,29 @@
+# Geheimnisse: WLAN-Daten, Backend-Schlüssel, Matter-Pairing-Code
+.env
+.env.*
+!.env.example
+secrets/
+*.secret
+
+# Build-Ausgaben Firmware (PlatformIO, ESP-IDF)
+.pio/
+build/
+sdkconfig.old
+
+# Web und Backend
+node_modules/
+dist/
+.vercel/
+.firebase/
+.supabase/
+
+# KiCad-Sicherungen
+*-backups/
+*.kicad_prl
+fp-info-cache
+
+# Betriebssystem und Editoren
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
