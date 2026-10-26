@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66).*
+*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -44,7 +44,7 @@
 - [x] ~~**Umwälzpumpe schaltbar?**~~ Entschieden 23.10.2026: **ja**, eigenes D4184 am 5-V-Kreis vor dem Hauptschalter, Pull-up am Gate (Grundzustand an), Gate am MCP23017 (E58).
 - [ ] **D4184-Modul der Umwälzpumpe:** Hat das Modul einen Pull-down am Gate auf der Platine? Dann entfernen oder so überstimmen, dass der Pull-up sicher gewinnt (E58). Wert des Pull-ups im Schaltplan festlegen.
 - [ ] **Heizpatrone auswählen** (Modell, Hülse, Thermosicherung). *Eigenes Gespräch, später.*
-- [ ] **Encoder:** Modell mit passender Schutzklasse. Vorschläge kommen vom Nutzer. Gesucht ist ein Typ mit Rasten (eine Raste = ein Schritt, E60) und einem Taster, der schon beim Herunterdrücken sauber schaltet (E59).
+- [ ] **Encoder:** Modell mit passender Schutzklasse. Vorschläge kommen vom Nutzer. Gesucht ist ein Typ mit Rasten (eine Raste = ein Schritt, E60) und einem Taster, der schon beim Herunterdrücken sauber schaltet (E59). Er sitzt auf der Oberseite (E67), also auf Tropfwasser von oben achten (Abdichtung am Schaft).
 - [x] ~~**Interaktionskonzept:** Reicht der Encoder allein, oder braucht es 1–2 Tasten?~~ Entschieden 24.10.2026: **Encoder allein**, zwei Gesten, kein langer Druck (E59–E66). Die Pins für 1–2 Tasten bleiben am MCP23017 reserviert. Offene Details siehe „Bedienung am Gerät“ unten.
 - [x] ~~**RTC**~~ DS3231, Modul ohne Ladeschaltung (22.10.2026).
 - [x] ~~**Status-LED**~~ Entfällt (22.10.2026), Lebenszeichen über atmende Pixel der Matrix ([04](04_bedienung_und_alarme.md)).
@@ -56,13 +56,17 @@
 
 ### Bedienung am Gerät (seit E59–E66, siehe [04](04_bedienung_und_alarme.md))
 - [ ] **Übersicht der Navigationsarchitektur überarbeiten.** Ein erster Entwurf als Artifact vom 24.10.2026 ([Navigationsarchitektur am Gerät](https://claude.ai/artifact/AwXAhr4GkkEYbJKjYL8HeZ)) zeigt Ebenen und Seiten als Matrix-Kacheln. Kritik des Nutzers steht aus, soll in einem eigenen Gespräch besprochen werden.
-- [ ] **Nest-Analyse:** Menüführung des Nest Learning Thermostat (und Nest Hub) genauer ansehen, am besten an Videos vom echten Gerät. Fragen: Ist beim Öffnen eines Menüs etwas vorausgewählt? Wie erscheinen Meldungen und Fehler, während man im Menü ist (Überlagerung oder Sprung)? Wohin kommt man nach dem Bestätigen einer Meldung? Gibt es Popups, und wie sehen Bestätigungen aus? Aus der Google-Hilfe schon bekannt: Auf dem Startbildschirm ändert Drehen direkt die Zieltemperatur, Drücken öffnet das Menü, „Zurück“ ist ein Eintrag („Done“), folgenreiche Änderungen (z. B. Sprache) werden mit einem zweiten Druck oder „Abbrechen“ bestätigt.
+- [x] ~~**Nest-Analyse:** Menüführung des Nest Learning Thermostat (und Nest Hub) genauer ansehen, am besten an Videos vom echten Gerät. Fragen: Ist beim Öffnen eines Menüs etwas vorausgewählt? Wie erscheinen Meldungen und Fehler, während man im Menü ist (Überlagerung oder Sprung)? Wohin kommt man nach dem Bestätigen einer Meldung? Gibt es Popups, und wie sehen Bestätigungen aus? Aus der Google-Hilfe schon bekannt: Auf dem Startbildschirm ändert Drehen direkt die Zieltemperatur, Drücken öffnet das Menü, „Zurück“ ist ein Eintrag („Done“), folgenreiche Änderungen (z. B. Sprache) werden mit einem zweiten Druck oder „Abbrechen“ bestätigt.~~ Erledigt 26.10.2026: Analyse in [16](16_vorbilder_drehbedienung.md), erweitert um iPod, Apple Watch und Surface Dial. Ergebnis: Die Vorbilder bestätigen E59–E66. Nicht belegbar blieb, was beim Öffnen des Nest-Menüs markiert ist; E62 regelt das ohnehin. Die Anregungen stehen als eigene Punkte unten.
+- [ ] **Vorschau beim Markieren** (Anregung aus [16](16_vorbilder_drehbedienung.md), Nest und iPod): Zeigt ein Menüeintrag schon einen Wert, z. B. „Nachfüllen“ mit Tankstand? Platz bei 10–12 Zeichen pro Zeile prüfen.
+- [ ] **„Zurück“ zeigt sein Ziel** (Anregung aus [16](16_vorbilder_drehbedienung.md), Nest-Settings): Symbol oder Wert der Seite, zu der man zurückkehrt, statt nur „Zurück“?
+- [ ] **Ebenenwechsel mit eigener Bewegung** (Anregung aus [16](16_vorbilder_drehbedienung.md), iPod): Heute sind Karussell, Menü und Bauteiltest alle waagerecht, „eine Ebene tiefer“ sieht aus wie „eine Seite weiter“. Sollen sich Menü und Bauteiltest z. B. von unten hereinschieben, während Seiten derselben Ebene seitlich wechseln?
+- [ ] **Zeichen für „öffnet etwas“** (Anregung aus [16](16_vorbilder_drehbedienung.md), iPod): „›“ hinter Einträgen, die eine Unterseite öffnen, im Unterschied zu Buttons, die sofort auslösen (passt zu E61 und zur Frage „Menüeinträge mit ‚Starten‘“ unten).
 - [ ] **Wartung überall sichtbar machen** (E64): Rahmen in der Wartungsfarbe, Statusleiste oder atmende Pixel in der Wartungsfarbe? Favorit: Rahmen plus atmende Pixel. Eine Statusleiste kostet Höhe, ein Rahmen kann nur einen Zustand eindeutig zeigen.
 - [ ] **Alarmseite:** Was ist die zweite Option neben „Gesehen“? Kandidaten: „Wartung“ („ich kümmere mich drum“, passt zu V34) oder „Details“ (Verlauf des Werts, seit wann, wie schnell). Endgültiges Label für „Gesehen“ (Alternative „Ton aus“).
 - [ ] **Hinweis auf einen Alarm während der Bedienung** (E63): Die Paginierung ist nur beim Drehen sichtbar. Reicht dann der rote Punkt plus Ton, oder braucht es ein dauerhaftes Zeichen, solange man auf einer anderen Seite ist?
 - [ ] **Bleibt die Alarmseite fest, solange der Ton läuft?** Früher vorgeschlagen (Drehen wechselt die Seite nicht, damit „Gesehen“ immer sichtbar ist), vor E63. Passt das zu „nie wegreißen“, oder entfällt es?
 - [ ] **Menüeinträge mit „Starten“:** Ist jeder Eintrag (Nebel, Nachfüllen, Düngen, Wartung) eine Seite mit dem Button „Starten“? Hat „Starten“ beim Durchdrehen des Menüs den Fokus, startet ein versehentlicher Doppeldruck sofort eine Aktion. Alternative: Eintrag öffnet erst eine Unterseite.
-- [ ] **Watchdog-Sperre:** Reicht ein einzelner Button „Freigeben“ (ohne Vorauswahl, man muss bewusst hindrehen), oder braucht die heikelste Funktion des Geräts eine Stufe mehr?
+- [ ] **Watchdog-Sperre:** Reicht ein einzelner Button „Freigeben“ (ohne Vorauswahl, man muss bewusst hindrehen), oder braucht die heikelste Funktion des Geräts eine Stufe mehr? Kandidat aus [16](16_vorbilder_drehbedienung.md) (Nest-Werksreset): bis zum Anschlag drehen, drücken, danach einige Sekunden zum Abbrechen. Verträgt sich mit „kein langer Druck“ (E59).
 - [ ] **Bauteiltest** (E65): Zeitablauf aussetzen, solange ein Bauteil an ist? Die Heizpatrone braucht Minuten, bis sich die Temperatur bewegt. Gibt es einen Test, bei dem zwei Bauteile gleichzeitig laufen müssen? Welche Bauteile genau (siehe auch „Firmware und Betrieb“ unten)?
 - [ ] **Bauteiltest und Alarme:** Wird man im Bauteiltest von einem Alarm erreicht, der trotz Wartung durchkommt (z. B. Leck)? Hängt am Widerspruch zwischen 03 und 04, ob die Wartung alle oder nur die passenden Alarme unterdrückt ([15](15_review.md)).
 - [ ] **Info:** als dritte Ebene unter dem Menü, oder anders lösen (z. B. als Statusseiten im Karussell)?
@@ -180,6 +184,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] LED-Matrix nach Ankunft: HUB75-Signalzuordnung (A–E → Zeilentreiber), Stromaufnahme, Pixel-Zuordnung, Flackern bei laufendem WLAN. Vollständige Prüfliste in [13](13_led_matrix.md).
 - [ ] Encoder-Bedienung im Halbschlaf: Klappt Quittieren mit Drehen und Drücken (E62), ohne Licht und ohne Brille?
 - [ ] Encoder-Bedienung blind: Findet man über Anschläge und Rasten zuverlässig Menü und „Zurück“ (E60)? Fehlt ein Notausgang per langem Druck (V42)?
+- [ ] Drehrichtung beim Encoder oben (E67): Von oben gesehen läuft beim Drehen im Uhrzeigersinn die Vorderkante nach links. Bedeutet „im Uhrzeigersinn“ trotzdem intuitiv „weiter, nach rechts“ (wie beim Lautstärkeknopf), auch wenn man mit einem Finger an der Vorderkante dreht? Beide Varianten am Klick-Prototyp oder am Breadboard ausprobieren ([16](16_vorbilder_drehbedienung.md)).
 - [ ] Lesbarkeit der Button-Labels und der Fokusmarkierung auf der Matrix aus 1–2 m Abstand.
 - [ ] Verhalten der ESP32-Pins beim Booten mit den gewählten Pins (Oszilloskop oder LED).
 - [ ] CO2-Menge einstellen: einmal einen Tagesverlauf mit dem pH-Handmessgerät aufnehmen (vor CO2-Start, in der ersten Stunde alle 15 min, mittags, abends). Zeigt auch, wie schnell das CO2 nach dem Start ansteigt.

@@ -1,6 +1,6 @@
 # Smartes Nano-Paludarium – Projektübersicht
 
-*Stand: 26. Oktober 2026. Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt.*
+*Stand: 26. Oktober 2026. Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen.*
 
 ## Worum es geht
 
@@ -75,6 +75,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | [13_led_matrix.md](13_led_matrix.md) | RGB-Matrix Houkem P1.25 64×32: Daten, Schnittstelle, Ansteuerung, Pegel, Stromverbrauch, Prüfliste nach Ankunft |
 | [14_watchdog_hauptschalter.md](14_watchdog_hauptschalter.md) | Sicherheitsabschaltung: Hauptschalter (high-side) und Watchdog (ATtiny85), wer wann abschaltet, Verhalten nach Neustart |
 | [15_review.md](15_review.md) | Review-Prozess: Technik-Review (Verbindungstabelle, Ausfallanalyse, Checkliste) und Doku-Review, gesammelte Funde |
+| [16_vorbilder_drehbedienung.md](16_vorbilder_drehbedienung.md) | Vorbilder für die Drehbedienung: Nest-Thermostat (Menüarchitektur, Screens, Entwicklung), iPod, Apple Watch, Surface Dial, Abgleich mit E59–E67 |
 | `quellen/` | Unterlagen von außen: Herstelleranleitungen (DOOA), Datenblatt des Matrix-Treiberchips, Fotos |
 
 **Wenn du dir eine Frage zum zweiten Mal stellst:** Zuerst in `07_entscheidungen.md` nachsehen.

@@ -1,6 +1,6 @@
 # 04 · Bedienung und Alarme
 
-*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66): Seiten statt Popups, Vorauswahl nur nach eigener Eingabe, kein langer Druck. E56 und E57 entsprechend geändert.*
+*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66): Seiten statt Popups, Vorauswahl nur nach eigener Eingabe, kein langer Druck. E56 und E57 entsprechend geändert. Verweis auf die Vorbild-Analyse (16) und Encoder oben (E67) ergänzt.*
 
 ## Calm Tech als übergeordnetes Designprinzip
 
@@ -69,7 +69,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 
 ## Interaktionskonzept (E59–E66)
 
-Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (drehbarer Ring, das ganze Gerät drückbar, keine Taste, immer nur eine Sache auf dem Bildschirm), außerdem der iPod Classic, Spielkonsolen und das erste BMW iDrive. Eine genauere Analyse der Nest-Menüführung steht noch aus ([08](08_offene_fragen_und_ideen.md)).
+Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (drehbarer Ring, das ganze Gerät drückbar, keine Taste, immer nur eine Sache auf dem Bildschirm), außerdem der iPod Classic, Spielkonsolen und das erste BMW iDrive. Die Analyse dieser Vorbilder (Nest, iPod, Apple Watch, Surface Dial) steht in [16](16_vorbilder_drehbedienung.md), die daraus abgeleiteten Anregungen als offene Fragen in [08](08_offene_fragen_und_ideen.md). Der Encoder sitzt auf der Oberseite des Gehäuses (E67).
 
 ### Bedienelement (E59)
 
