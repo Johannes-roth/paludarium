@@ -1,11 +1,11 @@
 # 02 · Hardware
 
-*Stand: 26. Oktober 2026. Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68).*
+*Stand: 26. Oktober 2026. Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
 
 ## Grundsätze
 
 - **Keine beweglichen Teile, keine mechanischen Relais.** Alle Lasten werden über MOSFETs geschaltet: kein Klackern, kein Kontaktverschleiß. Einzige bewegte Komponente ist der drehzahlgeregelte Lüfter.
-- **Redundanz dort, wo sie sinnvoll ist.** Die Temperatur wird dreifach gemessen (2× DS18B20 + PT1000 der EC-Sonde, zwei Messprinzipien). Widersprechen sich die Sensoren, geht das System in einen sicheren Zustand. Der Leitwert wird nur **einmal** gemessen, er ist nicht sicherheitskritisch (E35). Beim Wasserstand gibt es stattdessen zwei Pegelpunkte plus Laufzeitwächter (siehe unten). **pH wird nicht im Gerät gemessen**, sondern wöchentlich manuell (siehe [09_sensorik.md](09_sensorik.md)).
+- **Redundanz dort, wo sie sinnvoll ist.** Die Temperatur wird doppelt gemessen (2× DS18B20, E70). Widersprechen sich die Sensoren, geht das System in einen sicheren Zustand. Der Leitwert wird nur **einmal** gemessen, er ist nicht sicherheitskritisch (E35). Beim Wasserstand gibt es stattdessen zwei Pegelpunkte plus Laufzeitwächter (siehe unten). **pH wird nicht im Gerät gemessen**, sondern wöchentlich manuell (siehe [09_sensorik.md](09_sensorik.md)).
 - **Sensoren digital anbinden, bevorzugt I²C.** Kein Modbus/RS485, analoge Ausgänge nur mit externem ADC (siehe [09](09_sensorik.md)).
 - **Eine Spannungsquelle für alles.** Ein externes 12-V-Tischnetzteil, Nebenspannungen per DC-DC-Wandler im Gerät. Am Becken kommt nur ein 12-V-Kabel an, keine Netzspannung im Gerät.
 - **Peltier mit H-Brücke** kühlt im Sommer und heizt im Winter. Bei kleiner Temperaturdifferenz (Raum ca. 18 °C, Becken 22 °C) arbeitet es beim Heizen als Wärmepumpe mit Wirkungsgrad über 1.
@@ -32,10 +32,9 @@
 | Nebler | **DOOA Mistflow** (vorhanden), 24 V DC, max. 1 A | Ultraschall, sitzt in Filterkammer 1. Wird vom Boost versorgt, sein eigenes Netzteil entfällt. Eigener Trockenlaufschutz, erwärmt das Wasser leicht, Schwingplatte ist Verschleißteil. Details in [12](12_bestand_dooa.md) |
 | Kühlung/Heizung | **DYT AQ-75C** (Peltier-Chiller, 12 V / 75 W), **umgebaut** (E40): Original-Steuerung raus, Peltier direkt an der H-Brücke, Mechanik ins eigene Gehäuse. Kommt erst vor dem Sommer, Phase 1 startet ohne | Kälte über 4 Edelstahlrohre direkt im Beckenwasser (Filterkammer 2), kein Schlauch, keine Pumpe. Details in [10](10_aktorik.md) |
 | Lüfter | Noctua, ersetzt den Originallüfter des AQ-75C. Bei 120 mm: **NF-A12x25 PWM** (Größe beim Öffnen prüfen) | Bei 600–800 U/min praktisch unhörbar, PWM über Hardware-PWM des ESP32. Drehzahlsignal (Tacho) wird überwacht |
-| Temperatur | 2× DS18B20, wasserdicht, **DFRobot KIT0021** (gewählt 22.10.2026) (Edelstahl 6 × 35 mm, 90 cm, ca. 7,50 $) | **Jeder an einem eigenen GPIO**, damit ein Busfehler nicht beide Werte kostet. Einmaliger Offset-Abgleich bei Inbetriebnahme. Dritter Wert aus dem PT1000 der EC-Sonde. Details in [09](09_sensorik.md) |
-| Leitwert | **1×** (E35), **Kandidat DFRobot SEN0451** (Industriesonde K=1, IP68, PT1000 integriert, 199 $) | Für Dauerbetrieb ausgelegt, driftet kaum. Ausgang analog → über externen ADC. Details in [09](09_sensorik.md) |
+| Temperatur | 2× DS18B20, wasserdicht, **DFRobot KIT0021** (gewählt 22.10.2026) (Edelstahl 6 × 35 mm, 90 cm, ca. 7,50 $) | **Jeder an einem eigenen GPIO**, damit ein Busfehler nicht beide Werte kostet. Einmaliger Offset-Abgleich bei Inbetriebnahme. Nr. 1 liefert auch die Temperaturkompensation für den Leitwert. An verschiedenen Stellen montiert (E70). Details in [09](09_sensorik.md) |
+| Leitwert | **1×** (E35), **Atlas Mini Conductivity K 1.0 Kit** (E69): EZO-EC auf isoliertem Carrier Board, Mini-Sonde K 1.0, ca. 200 € | Dauerbetrieb laut Datenblatt, fertige Werte über I²C, galvanisch getrennt. Versorgung **3,3 V** (I²C-Pegel des ESP32). Details in [09](09_sensorik.md) |
 | Kühlkörperfühler | DS18B20 am Kühlkörper des AQ-75C | Regelgröße für den Lüfter, Abschaltung bei Übertemperatur, im Heizbetrieb Schutz vor Kondensat am Kühlkörper ([10](10_aktorik.md)). Ein eventuell vorhandener Thermoschalter des Originals bleibt in Serie |
-| Externer ADC | z. B. ADS1115 (16 bit, I²C, 4 Kanäle) | Liest EC und PT1000. Der ESP32-ADC ist zu ungenau, so bleibt alles am I²C-Bus (E34) |
 | I/O-Erweiterung | **MCP23017** (I²C, 16 Ein-/Ausgänge) | Die ESP32-Pins reichen sonst nicht (siehe Pin-Bilanz). Nimmt langsame Signale auf: Gates von CO2, Nebler, Dünger und Umwälzpumpe, die Steuerleitungen der H-Brücke, Füllstand und Leck. **Fail-safe:** Nach Reset sind alle Pins Eingänge (hochohmig), die Pull-downs halten die Gates aus. Ausnahme Umwälzpumpe: Ihr Pull-up hält sie an (E58). Reset-Pin hängt am Reset des ESP32. Heizpatrone, ATO- und Dünger-Pumpe bleiben direkt am ESP32 |
 | pH | **Nicht im Gerät** | Elektrode ist ein Verschleißteil, auf das man sich nicht verlassen kann → wöchentlich mit externem Messgerät (E33, [09](09_sensorik.md)) |
 | Füllstand (ATO) | **2× DFRobot SEN0205** (Gravity, Sensorkopf FS-IR02, ±0,5 mm, Polycarbonat), entschieden 22.10.2026 | Kein beweglicher Teil, nichts zu kalibrieren, digitales Signal. **Nur 5 V Versorgung**, Ausgang High über 4,6 V → je ein Spannungsteiler auf 3,3 V. Beschattet montieren, Fremdlicht stört. Rolle der zwei Sensoren offen ([08](08_offene_fragen_und_ideen.md)). Details und verworfener Ultraschall in [09](09_sensorik.md) |
@@ -269,7 +268,7 @@ Alle Schaltglieder werden vom ESP32 über je einen GPIO angesteuert. **Alle Mass
 | Piezo (PWM) | 1 |
 | 1-Wire Bus 1: DS18B20 Nr. 1 | 1 |
 | 1-Wire Bus 2: DS18B20 Nr. 2 + Kühlkörperfühler | 1 |
-| I²C (ADS1115, MCP23017, RTC, Lichtsensor) | 2 |
+| I²C (EZO-EC, MCP23017, RTC, Lichtsensor) | 2 |
 | MCP23017 Interrupt (optional) | 1 |
 | **Summe** | **32 von 34** |
 
@@ -280,7 +279,7 @@ Alle Schaltglieder werden vom ESP32 über je einen GPIO angesteuert. **Alle Mass
 - **Was direkt bleibt:** alles mit PWM oder Timing (Matrix, Lüfter, Tongeber, Servo, Encoder) und die Lasten, die bei einem hängenden I²C-Bus am gefährlichsten wären (Heizpatrone, ATO, Dünger).
 - **Was über den Expander läuft:** Langsames. Das Peltier wird nur ein- und ausgeschaltet (V20), die H-Brücke braucht also kein PWM. Die Umwälzpumpe ebenfalls: Bei ihr ist ein hängender Bus sogar harmlos, weil der Ausgang im letzten Zustand bleibt, im Normalbetrieb also „an“ (E58).
 - **Risiko:** Hängt der I²C-Bus, bleiben die Expander-Ausgänge im letzten Zustand. Die Firmware erkennt I²C-Fehler und öffnet den Hauptschalter. Hängt der ESP32 selbst, greift der Watchdog.
-- **Fühler:** DS18B20 Nr. 2 und der Kühlkörperfühler teilen sich einen Bus. Fällt er aus, bleiben DS18B20 Nr. 1 und das PT1000.
+- **Fühler:** DS18B20 Nr. 2 und der Kühlkörperfühler teilen sich einen Bus. Fällt er aus, bleibt nur DS18B20 Nr. 1, und das Heizen wird gesperrt ([03](03_firmware_und_betrieb.md)).
 - **Reserve:** Es ist knapp, aber gerechnet mit dem ungünstigsten Fall. Der Zeilentreiber RT5960 braucht vermutlich nur DIN, LCK und BK statt fünf Adressleitungen ([13](13_led_matrix.md)). Dann werden zwei Pins frei.
 
 ## Gehäuse und Kabelführung (Hinweise)
@@ -295,7 +294,7 @@ Das Gehäuse wird iterativ gestaltet. Hier stehen nur die Randbedingungen, die b
 - **Öffnungen:** Keine sichtbaren Fenster. Matrix und Lichtsensor sitzen innen hinter der dünnen weißen Wand (Spritzwasserschutz, Diffusor). Lichtsensor dort optisch von der Matrix abschotten. Schallöffnung für den Piezo (klein, nicht nach oben, damit kein Wasser hineinläuft), Durchbruch für den Encoder auf der **Oberseite** des Gehäuses (E67). Gegen Tropfwasser von oben hat der Encoder eine Achs- und Frontplattendichtung (IP68, E68). Maße des Durchbruchs, Wandstärke und Dichtung in [17](17_encoder.md).
 - **Halt am Becken:** Klemmung über die Kante wie beim Original-AQ-75C. Nicht bohren, nicht kleben ([12](12_bestand_dooa.md)). Gewicht und Hebel auf das 5-mm-Glas beachten.
 - **Schläuche:** CO2, ATO und Dünger durch die Rohröffnung in der Seitenscheibe. Ob alle drei hindurchpassen, ist offen.
-- **Sensorkabel:** 2× DS18B20, EC-Sonde (5-m-Kabel), 2× Füllstand. Von oben in die Filterkammern führen, mit Tropfschlaufen, Durchführungen im Gehäuse per Kabelverschraubung.
+- **Sensorkabel:** 2× DS18B20, EC-Sonde mit 3-m-SMA-Verlängerung, 2× Füllstand. SMA-Steckverbindungen trocken führen (im Gehäuse oder sicher oberhalb von Wasser und Nebel). Von oben in die Filterkammern führen, mit Tropfschlaufen, Durchführungen im Gehäuse per Kabelverschraubung.
 - **Aufbau auf Steckplatinen (EPLZON, Lochraster 2,54 mm):** Alle Bauteile leben auf diesen Platinen. Module werden nach Möglichkeit **gesteckt statt gelötet**, damit man sie einfach tauschen kann.
   - **Signale und kleine Ströme** (unter ca. 3 A): über Stiftleisten und Buchsenleisten im 2,54-mm-Raster.
   - **Leistungspfade** (über ca. 3 A): **nicht** über Stift- oder Buchsenleisten, die sind meist nur für 3 A ausgelegt. Stattdessen **Schraubklemmen im Raster 5,08 mm** (genau zwei Löcher der Platine). Betrifft die 12-V-Eingangsseite (20 A), Hauptschalter, Verteilung zu den Sicherungen, H-Brücke/Peltier, Heizpatrone und die Eingänge der Wandler. Ein Modul bleibt trotzdem tauschbar: Schrauben lösen, Stiftleiste für die Signale abziehen.

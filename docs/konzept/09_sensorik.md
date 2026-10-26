@@ -4,13 +4,12 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 
 ## Übersicht: Was das Gerät misst
 
-*Stand: 18. Oktober 2026*
+*Stand: 26. Oktober 2026. Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
 
 | Messgröße | Im Gerät? | Wie | Details |
 |---|---|---|---|
-| Wassertemperatur | Ja, 2× | DS18B20 wasserdicht, je eigener GPIO, Kandidat DFRobot KIT0021 | [unten](#temperatur) |
-| Temperatur (dritter Wert) | Ja | PT1000 in der EC-Sonde, über ADS1115 | [unten](#temperatur) |
-| Leitwert (EC) | Ja, **1×** (E35) | Kandidat DFRobot SEN0451, analog über externen I²C-ADC | [unten](#leitwert-ec) |
+| Wassertemperatur | Ja, 2× (E70) | DS18B20 wasserdicht, je eigener GPIO, DFRobot KIT0021 | [unten](#temperatur) |
+| Leitwert (EC) | Ja, **1×** (E35) | Atlas Mini Conductivity K 1.0 Kit (E69), I²C, galvanisch getrennt | [unten](#leitwert-ec) |
 | Füllstand | Ja, 2 Pegelpunkte | 2× optischer Sensor, Kandidat DFRobot SEN0205 | [unten](#füllstand) |
 | Leckage | Ja | Sensor unter dem Becken | [02](02_hardware.md) |
 | Umgebungslicht | Ja | Kleiner digitaler Sensor | [02](02_hardware.md) |
@@ -147,41 +146,57 @@ Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgä
 - **Laborsonden sind nicht für den Dauerbetrieb gedacht:** Laut DFRobot-Guide wird die Platinschwarz-Schicht beschädigt, wenn sie lange untergetaucht bleiben. Für 24/7 im Becken braucht es eine **Industriesonde**.
 - **Temperaturkompensation ist Pflicht:** Der Leitwert hängt stark von der Temperatur ab. Entweder hat die Sonde einen eigenen Fühler, oder die Firmware rechnet mit den DS18B20-Werten.
 - Der Leitwert ist **nicht sicherheitskritisch:** Kein Aktor hängt davon ab, er dient nur der Wasserwechsel-Erinnerung und Trends.
+- **Galvanische Trennung** (Sensor und Controller ohne leitende Verbindung, das Signal läuft z. B. über einen Optokoppler): Der ursprüngliche Hauptgrund, die gegenseitige Störung von Leitwert und pH (siehe [Archiv](#archiv-ursprüngliches-ph-konzept)), ist seit E33 und E35 entfallen. Es bleibt ein schwächerer Grund: Pumpe, Heizpatrone, Nebler und später die Rohre des AQ-75C hängen im selben Wasser an der gemeinsamen Masse (E43). Kleine Leckströme oder Störungen über die Masse könnten die Werte verfälschen. Das isolierte Carrier Board von Atlas löst das ohne Zusatzaufwand.
+- **Großer Messbereich ist kein Nachteil:** Das EZO-EC misst digital mit automatischer Bereichswahl, die Genauigkeit bezieht sich auf den Messwert. Bei 500 µS/cm sind ±2 % etwa ±10 µS/cm. Das eigene Beckenwasser liegt bei ca. 200–1000 µS/cm, nicht darunter.
 
-### Kandidat: DFRobot Industrial Analog EC Meter Kit (SEN0451)
+### Gewählt: Atlas Scientific Mini Conductivity K 1.0 Kit (E69)
 
-[Gravity: Industrial Analog EC Meter Kit (K=1, IP68)](https://www.dfrobot.com/product-2565.html), Stand 18. Oktober 2026:
+[Mini Conductivity K 1.0 Kit](https://atlas-scientific.com/kits/mini-conductivity-k-1-0-kit/), Stand 26. Oktober 2026. Werte der Sonde aus dem Datenblatt (Mini Conductivity Probe K 1.0, Gen 3):
 
 | Eigenschaft | Wert | Bedeutung für uns |
 |---|---|---|
-| Sonde | Industriesonde K=1, IP68, für Dauerbetrieb 24/7, 5 m Kabel | Passt. Kabel aufwickeln oder kürzen (prüfen, ob erlaubt) |
-| Messbereich | 1–2200 µS/cm, praxistauglich 100–2000 µS/cm | Passt für normales Süßwasser. **Bei sehr weichem Wasser (< 100 µS/cm) am Rand** |
-| Ausgang | **Analog 0–3 V**, hardwaregefiltert | Laut E34 nur mit **externem ADC**, z. B. ADS1115 (16 bit, I²C, 4 Kanäle) |
-| Temperatur | Integriertes **PT1000** mit eigenem Wandlerboard (ebenfalls analog) | **Dritter Temperaturwert** für die Plausibilität. Zweiter Kanal am selben ADC |
-| Anregung | Wechselspannung | Weniger Polarisation, längere Lebensdauer der Sonde |
-| Versorgung | 3,3–5 V | Passt an den 5-V-Kreis |
-| Betriebstemperatur | 0–50 °C | Unkritisch |
-| Galvanische Trennung | Auf der Seite nicht erwähnt | **Offen:** Isolator nötig, vor allem bei zwei EC-Sonden im selben Wasser |
-| Lieferumfang | Sonde, zwei Wandlerboards, Kabel, Wasserdicht-Verschraubung, 4× Kalibrierlösung 1413 µS/cm | |
-| Preis | 199 $ | Bei 2× fast 400 $ |
+| Lieferumfang | EZO-EC-Schaltung, Mini-Leitwertsonde K 1.0, 3-m-SMA-Verlängerungskabel, elektrisch isoliertes EZO-Carrier-Board | Alles dabei, kein Zusatzbaustein. SMA ist ein verschraubbarer Koaxialstecker |
+| Messbereich | 5–200.000 µS/cm | Deckt das eigene Wasser (ca. 200–1000 µS/cm) sicher ab |
+| Genauigkeit | ±2 % vom Messwert | Bei 500 µS/cm etwa ±10 µS/cm, für Trends mehr als genug |
+| Sonde | Graphit-Elektroden, Lebensdauer ca. 10 Jahre | |
+| Dauerbetrieb | Laut Datenblatt dauerhaft vollständig in Süß- oder Salzwasser tauchbar, bis zum SMA-Stecker. Der Stecker selbst muss trocken bleiben (auf der Kit-Seite fehlt dieser Hinweis) | Passt für 24/7 im Becken. Steckverbindungen trocken führen ([02](02_hardware.md)) |
+| Temperatur | Kein eingebauter Fühler | Kompensation über DS18B20 Nr. 1, ersatzweise Nr. 2 (E70). Die Firmware schickt den Wert per Befehl ([03](03_firmware_und_betrieb.md)) |
+| Schnittstelle | I²C, Standardadresse 0x64 (beim Aufbau prüfen), alternativ UART | Fertiger Wert, keine Umrechnung in der Firmware (E34). Kein Adresskonflikt mit MCP23017 (0x20–0x27) und DS3231 (0x68) |
+| Versorgung | **3,3 V** | Die I²C-Pegel des EZO-Boards folgen seiner Versorgung, und der ESP32 verträgt kein 5 V an den Pins |
+| Galvanische Trennung | Durch das isolierte Carrier Board | Schützt vor Störungen über die gemeinsame Masse (siehe Erkenntnisse) |
+| Kalibrierung | Speichert das EZO-Board selbst. Zwei Punkte nahe am eigenen Bereich, z. B. 1413 µS/cm und optional 447 µS/cm | Geführt in der Web-App (E54). Welche Lösungen beiliegen: [08](08_offene_fragen_und_ideen.md) |
+| Preis | ca. 200 € bei sensorsandprobes.com (Niederlande) | Ob die MwSt. enthalten ist, im Checkout prüfen |
 
-**Folge für die Schaltung:** Ein externer I²C-ADC (z. B. ADS1115) liest EC und PT1000. Damit bleibt der ESP32-ADC ungenutzt, und am Bus hängt nur I²C (E34 bleibt eingehalten).
+### Verworfen: DFRobot SEN0451 (V49)
+
+War bis 26.10.2026 Favorit: [Gravity: Industrial Analog EC Meter Kit (K=1, IP68)](https://www.dfrobot.com/product-2565.html), ausdrücklich für Dauerbetrieb, PT1000 integriert, 199 $.
+- Analoger Ausgang 0–3 V: braucht einen externen ADC (z. B. ADS1115) und für die galvanische Trennung einen Analog-Isolator, der exakt 5,0 V braucht.
+- Messbereich 1–2200 µS/cm, praxistauglich 100–2000 µS/cm.
+- Mit ADC und Isolator ca. 241 € statt ca. 200 €.
+
+**Ersatzlösung,** falls das Atlas-Kit nicht mehr lieferbar ist: SEN0451 + ADS1115-Modul DFR0553 + Analog-Isolator DFR0504 (Preise und Hinweis zur 5,0-V-Versorgung des Isolators in V49). Das PT1000 der Sonde muss dabei nicht genutzt werden.
+
+Begründung in V49 ([07](07_entscheidungen.md)).
 
 ### Angesehene EC-Sensoren
 
 | Modell | Schnittstelle | Sonde | Temperatur | Preis | Notiz |
 |---|---|---|---|---|---|
-| [DFRobot SEN0451](https://www.dfrobot.com/product-2565.html) | Analog 0–3 V | Industrie, K=1, IP68 | PT1000 integriert | 199 $ | **Favorit.** Braucht externen ADC |
+| [DFRobot SEN0451](https://www.dfrobot.com/product-2565.html) | Analog 0–3 V | Industrie, K=1, IP68 | PT1000 integriert | 199 $ | Verworfen (V49). Braucht externen ADC |
 | [Seeed Industrial EC & TDS Sensor](https://www.seeedstudio.com/EC-RS485-p-4848.html) | RS485/Modbus und 0–2 V analog | Industrie, IP68 | Kompensation eingebaut | 139 $ | Modbus unnötig (E34). Messbereich auf der Seite nicht angegeben |
-| [Atlas Scientific Mini Conductivity K 1.0 Kit](https://atlas-scientific.com/kits/mini-conductivity-k-1-0-kit/) | EZO-Board, I²C oder UART | Mini-Sonde K=1,0, 5–200.000 µS/cm | Extern | 199,99 $ | Natives I²C und **isoliertes Carrier Board dabei**. Dauerbetrieb auf der Seite nicht angegeben |
+| [Atlas Scientific Mini Conductivity K 1.0 Kit](https://atlas-scientific.com/kits/mini-conductivity-k-1-0-kit/) | EZO-Board, I²C oder UART | Mini-Sonde K=1,0, 5–200.000 µS/cm | Extern | 199,99 $ | **Gewählt (E69).** Natives I²C, **isoliertes Carrier Board dabei**. Dauerbetrieb laut Datenblatt bestätigt |
 | [Atlas Scientific Conductivity K 1.0 Kit](https://atlas-scientific.com/kits/conductivity-k-1-0-kit/) | EZO-Board, I²C oder UART | Sonde K=1,0, 5–200.000 µS/cm | Extern | 229,99 $ | Wie oben, größere Sonde |
 
 Weitere DFRobot-Modelle laut [DFRobot-Auswahlguide](https://www.dfrobot.com/blog-19290.html): DFR0300 (Labor, K=1, nicht für Dauerbetrieb), DFR0300-H (Labor, K=10), SEN0706 und SEN0707 (Industrie, RS485/Modbus).
 
-### Abwägung: DFRobot oder Atlas?
+### Ergebnis: Atlas statt DFRobot
 
-- **DFRobot SEN0451:** ausdrücklich für Dauerbetrieb, PT1000 dabei. Dafür analog → externer ADC, und die Trennung muss man selbst lösen.
-- **Atlas EZO:** natives I²C, isoliertes Board dabei, viel breiterer Messbereich. Ob die Sonden für Dauerbetrieb ausgelegt sind, steht nicht auf den Kit-Seiten → vor dem Kauf im Datenblatt prüfen.
+- **Preis inkl. MwSt.:** Atlas ca. 200 €, DFRobot mit ADC und Isolator ca. 241 €.
+- **Schnittstelle:** Atlas liefert fertige Werte über I²C (E34), DFRobot nur analog.
+- **Trennung:** bei Atlas eingebaut, bei DFRobot ein Zusatzboard, das exakte 5,0 V braucht. Der 5-V-Kreis schwankt aber durch Matrix und Pumpe.
+- **Dauerbetrieb:** im Atlas-Datenblatt bestätigt, damit ist die offene Frage aus dem Vergleich geklärt.
+
+Entschieden in E69, verworfen in V49 ([07](07_entscheidungen.md)).
 
 ### Entscheidung: nur eine EC-Sonde (E35)
 
@@ -201,7 +216,7 @@ Plausibilität stattdessen: Ein unmöglich schneller Sprung wird erkannt (Plausi
 - **Der eigentliche Haken:** Die Sicherheitsregel sperrt das Heizen, wenn sich die Fühler um mehr als ca. 1 °C widersprechen. Zwei DS18B20, die je ±0,5 °C danebenliegen, dürfen sich laut Datenblatt aber um bis zu 1,0 °C unterscheiden. Das gäbe Fehlauslösungen. **Lösung:** einmaliger **Offset-Abgleich bei der Inbetriebnahme** (alle Fühler zusammen in dasselbe Wasser, Abweichungen als Korrektur speichern). Danach liegen sie typischerweise wenige Hundertstel auseinander.
 - **PT1000 ist bei 22 °C kaum genauer.** Klasse B nach IEC 60751 heißt ±(0,3 + 0,005 · T) °C, bei 22 °C also etwa ±0,41 °C. Die ±0,3 °C von Atlas gelten bei 0 °C. Dazu braucht ein PT1000 eine analoge Auswertung und einen ADC-Kanal.
 - **Gemeinsamer 1-Wire-Bus ist ein gemeinsamer Fehlerpunkt:** Hängen beide DS18B20 am selben GPIO, legt ein Kurzschluss oder ein defekter Fühler den Bus lahm und damit beide Werte. Abhilfe: jeder DS18B20 an einem **eigenen GPIO**.
-- **Zwei Messprinzipien:** Das PT1000 der EC-Sonde (über den ADS1115) ist ein vom 1-Wire-Bus unabhängiger dritter Wert. Damit gibt es drei Fühler mit zwei verschiedenen Prinzipien. Ein Fehler, der beide DS18B20 trifft, fällt auf.
+- **Nur ein Messprinzip, gemeinsame Fehler abfangen (E70):** Beide Fühler sind DS18B20 an derselben Versorgung. Nach einem Spannungseinbruch meldet ein DS18B20 genau 85,0 °C (Startwert seines Registers), bei Lesefehlern −127 °C, im ungünstigen Fall beide gleichzeitig. Dann wären sie sich einig, und die Regelung hielte ein normales Becken für zu heiß und würde eventuell kühlen. Deshalb verwirft die Firmware genau diese Werte und jede Messung mit falscher Prüfsumme (CRC) ([03](03_firmware_und_betrieb.md)). Gegen gemeinsames Herausrutschen hilft die getrennte Montage (siehe Ergebnis).
 - **Gefälschte DS18B20** sind bei Billigsonden verbreitet und teils ungenauer. Bei bekannten Händlern kaufen.
 
 ### Kandidat: 2× DFRobot DS18B20
@@ -214,17 +229,18 @@ Bleibt beim DS18B20. Kandidaten (Stand 18. Oktober 2026):
 | [DFRobot Waterproof SMD DS18B20 (SEN0511)](https://www.dfrobot.com/product-2481.html) | Bauform auf der Seite nicht angegeben | ±0,5 °C (laut Datenblatt) | 1 m Silikonkabel | 6,90 $ | Silikonkabel ist flexibler. Maße prüfen |
 | [Seeed One Wire Temperature Sensor DS18B20](https://www.seeedstudio.com/One-Wire-Temperature-Sensor-p-1235.html) | Wasserdicht, Maße nicht angegeben | Nicht angegeben | 2 m | 8,99 $ | Kein Vorteil, Kabel unnötig lang |
 | [Seeed PT1000 Temperature Sensor](https://www.seeedstudio.com/PT1000-Temperature-Sensor-p-5827.html) | Edelstahl, −50 bis 300 °C | Nicht angegeben | Nicht angegeben | 9,90 $ | Nackte Sonde, braucht eigene Auswertung |
-| [Atlas Scientific Surveyor Analog Temperature Kit (KIT-304)](https://atlas-scientific.com/kits/surveyor-rtd-analog-kit/) | Klasse-B-Platin-RTD (PT1000) | ±0,3 °C (bei 0 °C) | – | 29,99 $ | Analog. Bei 22 °C kaum genauer als DS18B20; das PT1000 der EC-Sonde deckt den Fall ab |
+| [Atlas Scientific Surveyor Analog Temperature Kit (KIT-304)](https://atlas-scientific.com/kits/surveyor-rtd-analog-kit/) | Klasse-B-Platin-RTD (PT1000) | ±0,3 °C (bei 0 °C) | – | 29,99 $ | Analog. Bei 22 °C kaum genauer als DS18B20, ein dritter Wert wird nicht gebraucht (E70) |
 
 ### Ergebnis
 
 | Fühler | Prinzip | Anschluss | Rolle |
 |---|---|---|---|
-| DS18B20 Nr. 1 | Digital, 1-Wire | Eigener GPIO | Regelung |
+| DS18B20 Nr. 1 | Digital, 1-Wire | Eigener GPIO | Regelung, Temperaturkompensation EC |
 | DS18B20 Nr. 2 | Digital, 1-Wire | Eigener GPIO | Redundanz |
-| PT1000 in der EC-Sonde | Analog, Widerstand | ADS1115 (I²C) | Dritter Wert, unabhängiges Prinzip, Temperaturkompensation EC |
 
-**Offen:** Soll die Heizlogik mit drei Werten **2-aus-3** entscheiden (ein Ausreißer wird überstimmt, Heizen läuft weiter) oder wie bisher bei jedem Widerspruch sperren? Siehe [08](08_offene_fragen_und_ideen.md).
+Kein dritter Wert, keine 2-aus-3-Logik: Bei Widerspruch oder Ausfall wird das Heizen gesperrt (E70, V50).
+
+**Montage:** Beide Fühler an **verschiedenen Stellen**, beide sicher unter dem niedrigsten Wasserstand (unter dem ATO-Startpunkt). Sonst messen sie gemeinsam Luft, wenn sie zusammen herausrutschen. Nicht direkt neben die Rohre oder die Heizpatrone ([10](10_aktorik.md)). Konkrete Orte und der Vergleich mit einem Referenzthermometer vor dem Einbau: [08](08_offene_fragen_und_ideen.md).
 
 ## Archiv: ursprüngliches pH-Konzept
 
