@@ -174,6 +174,8 @@ War bis 26.10.2026 Favorit: [Gravity: Industrial Analog EC Meter Kit (K=1, IP68)
 - Messbereich 1–2200 µS/cm, praxistauglich 100–2000 µS/cm.
 - Mit ADC und Isolator ca. 241 € statt ca. 200 €.
 
+**Ersatzlösung,** falls das Atlas-Kit nicht mehr lieferbar ist: SEN0451 + ADS1115-Modul DFR0553 + Analog-Isolator DFR0504 (Preise und Hinweis zur 5,0-V-Versorgung des Isolators in V49). Das PT1000 der Sonde muss dabei nicht genutzt werden.
+
 Begründung in V49 ([07](07_entscheidungen.md)).
 
 ### Angesehene EC-Sensoren
