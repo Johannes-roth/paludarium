@@ -1,6 +1,6 @@
 # 07 · Entscheidungen
 
-*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst.*
+*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben.*
 
 Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor eine Frage neu diskutiert wird: hier nachsehen. Eine Entscheidung darf natürlich wieder geöffnet werden, aber dann mit neuen Argumenten.
 
@@ -74,6 +74,7 @@ Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor
 | E64 | **Zuhause und Zeitablauf:** Nach einer Weile ohne Eingabe kehrt das Gerät nach Hause zurück. Zuhause ist normalerweise der dunkle Ruhezustand, **während der Wartung die Wartungsseite**: Die Anzeige geht dann nicht in den Ruhezustand. Die laufende Wartung ist **auf jeder Seite und im Ruhezustand sichtbar** (Darstellung offen, [08](08_offene_fragen_und_ideen.md)). Wer die Wartungsseite verlässt, beendet die Wartung nicht (entschieden 24.10.2026) | Am Gerät heißt Bedienen meist: aufwecken, draufschauen, weggehen. Die meisten Wege zurück erledigt der Zeitablauf. Die Wartung unterdrückt Alarme. Wer vergisst, dass sie läuft, verlässt sich auf eine Überwachung, die gerade aus ist |
 | E65 | **Bauteiltest als Seiten:** erreichbar über „Test“ auf der Wartungsseite. Eine Seite pro Bauteil, mit dem Sensor, an dem man die Wirkung sieht (Heizpatrone und Peltier: Wassertemperatur, Nebler: Luftfeuchte, ATO-Pumpe: Füllstandssensor). **Wer die Seite verlässt, schaltet das Bauteil aus**, es läuft also höchstens das Bauteil der sichtbaren Seite. Der Test endet spätestens mit dem Wartungsmodus (entschieden 24.10.2026) | Ein Bauteil roh einzuschalten ergibt nur Sinn, wenn man sieht, was passiert (E50). Nichts soll roh weiterlaufen, das man nicht mehr sieht. Die Wirkung auf derselben Seite ist eine Handversion des Diagnosemusters (E10) und passt zu „eine Sache pro Seite“ |
 | E66 | **Töne als Navigationshilfe:** ein Ton pro Raste beim Blättern, ein anderer am Anschlag, ein Klick beim Auslösen. Sie zählen zu den Bedienungstönen, folgen also der Nachtruhe und sind abschaltbar (entschieden 24.10.2026) | Der Encoder hat keinen fühlbaren Anschlag, der Ton ersetzt ihn. Der Piezo klingt mit kurzen Tonfolgen am besten. Vorbild: der Klick des iPod-Rads |
+| E67 | **Encoder auf der Oberseite des Gehäuses.** Die Drehachse steht damit senkrecht (entschieden 26.10.2026) | Folgen: Der Finger bewegt sich beim Drehen waagerecht, das passt zum waagerechten Karussell (Vorbild Apple Watch: Bewegung auf dem Screen folgt der Fingerbewegung, [16](16_vorbilder_drehbedienung.md)). Tropfwasser von oben beim Durchbruch beachten ([02](02_hardware.md)). Welche Drehrichtung „weiter“ bedeutet, wird am Prototyp getestet ([08](08_offene_fragen_und_ideen.md)) |
 
 ## Verworfen und warum
 

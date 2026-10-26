@@ -1,6 +1,6 @@
 # 02 · Hardware
 
-*Stand: 23. Oktober 2026. Umwälzpumpe schaltbar mit Grundzustand „an“ (E58).*
+*Stand: 26. Oktober 2026. Encoder auf der Oberseite des Gehäuses (E67).*
 
 ## Grundsätze
 
@@ -292,7 +292,7 @@ Das Gehäuse wird iterativ gestaltet. Hier stehen nur die Randbedingungen, die b
 - **Kondensat:** Die Kaltseite des Peltier-Moduls beschlägt im Kühlbetrieb. Kaltseite isolieren und von der Elektronik trennen. Kondensat muss ins Becken zurücklaufen, nie Richtung Platine.
 - **Luftführung:** Im Kühlbetrieb gibt der Kühlkörper weit über 75 W Wärme ab. Abluft weg vom Becken und weg von der Elektronik. Die Zuluft kann vorher an den Wandlern vorbeistreichen und sie mitkühlen.
 - **Warme Teile:** CO2-Spule, Wandler, H-Brücke, Hauptschalter (IRF4905 mit Kühlkörper). Nicht ohne Luft einschließen.
-- **Öffnungen:** Keine sichtbaren Fenster. Matrix und Lichtsensor sitzen innen hinter der dünnen weißen Wand (Spritzwasserschutz, Diffusor). Lichtsensor dort optisch von der Matrix abschotten. Schallöffnung für den Piezo (klein, nicht nach oben, damit kein Wasser hineinläuft), Durchbruch für den Encoder (Schutzklasse beachten).
+- **Öffnungen:** Keine sichtbaren Fenster. Matrix und Lichtsensor sitzen innen hinter der dünnen weißen Wand (Spritzwasserschutz, Diffusor). Lichtsensor dort optisch von der Matrix abschotten. Schallöffnung für den Piezo (klein, nicht nach oben, damit kein Wasser hineinläuft), Durchbruch für den Encoder auf der **Oberseite** des Gehäuses (E67). Weil dort Tropfwasser von oben hinkommen kann, die Schutzklasse des Encoders und die Abdichtung des Durchbruchs besonders beachten.
 - **Halt am Becken:** Klemmung über die Kante wie beim Original-AQ-75C. Nicht bohren, nicht kleben ([12](12_bestand_dooa.md)). Gewicht und Hebel auf das 5-mm-Glas beachten.
 - **Schläuche:** CO2, ATO und Dünger durch die Rohröffnung in der Seitenscheibe. Ob alle drei hindurchpassen, ist offen.
 - **Sensorkabel:** 2× DS18B20, EC-Sonde (5-m-Kabel), 2× Füllstand. Von oben in die Filterkammern führen, mit Tropfschlaufen, Durchführungen im Gehäuse per Kabelverschraubung.
