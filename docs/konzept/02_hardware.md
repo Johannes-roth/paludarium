@@ -1,0 +1,317 @@
+# 02 · Hardware
+
+*Stand: 23. Oktober 2026. Umwälzpumpe schaltbar mit Grundzustand „an“ (E58).*
+
+## Grundsätze
+
+- **Keine beweglichen Teile, keine mechanischen Relais.** Alle Lasten werden über MOSFETs geschaltet: kein Klackern, kein Kontaktverschleiß. Einzige bewegte Komponente ist der drehzahlgeregelte Lüfter.
+- **Redundanz dort, wo sie sinnvoll ist.** Die Temperatur wird dreifach gemessen (2× DS18B20 + PT1000 der EC-Sonde, zwei Messprinzipien). Widersprechen sich die Sensoren, geht das System in einen sicheren Zustand. Der Leitwert wird nur **einmal** gemessen, er ist nicht sicherheitskritisch (E35). Beim Wasserstand gibt es stattdessen zwei Pegelpunkte plus Laufzeitwächter (siehe unten). **pH wird nicht im Gerät gemessen**, sondern wöchentlich manuell (siehe [09_sensorik.md](09_sensorik.md)).
+- **Sensoren digital anbinden, bevorzugt I²C.** Kein Modbus/RS485, analoge Ausgänge nur mit externem ADC (siehe [09](09_sensorik.md)).
+- **Eine Spannungsquelle für alles.** Ein externes 12-V-Tischnetzteil, Nebenspannungen per DC-DC-Wandler im Gerät. Am Becken kommt nur ein 12-V-Kabel an, keine Netzspannung im Gerät.
+- **Peltier mit H-Brücke** kühlt im Sommer und heizt im Winter. Bei kleiner Temperaturdifferenz (Raum ca. 18 °C, Becken 22 °C) arbeitet es beim Heizen als Wärmepumpe mit Wirkungsgrad über 1.
+- **Sichere Grundzustände in Hardware.** Jedes MOSFET-Gate hat einen Pull-down-Widerstand. Solange der Controller nichts aktiv sagt (Boot, Absturz, Reset), sind alle Lasten aus. Lasten nur an Pins, die beim Booten nicht flackern (keine Strapping- oder UART-Pins). **Einzige Ausnahme: die Umwälzpumpe.** Ihr Gate hat einen Pull-up, ohne aktives Signal läuft sie (E58).
+- **Sicherer Zustand pro Aktor:** Heizung aus · CO2-Ventil zu · ATO- und Dünger-Pumpe aus · Nebler aus · **Umwälzpumpe an** (am immer laufenden 5-V-Kreis vor dem Hauptschalter, läuft auch ohne Controller; nur die Wartung schaltet sie aktiv ab, E58).
+- **Externer Watchdog + Hauptschalter** vor allen kritischen Lasten und dem Nebler (E43–E46). Details in [14_watchdog_hauptschalter.md](14_watchdog_hauptschalter.md).
+- **Jeder Zweig einzeln abgesichert**, die Zweigsicherungen sitzen hinter dem Hauptschalter (E48, siehe Abschnitt „Absicherung“).
+- **Elektronik oberhalb und abseits der Wasserlinie**, Kabel mit Tropfschlaufen.
+
+## Komponenten
+
+| Komponente | Auswahl | Begründung |
+|---|---|---|
+| Netzteil | **Meanwell GST220A12** (12 V / 15 A), externes Tischnetzteil (entschieden 22.10.2026, E29) | Geschlossener Block mit Kaltgerätekabel und DC-Stecker: kein Gehäusebau, keine offene Netzspannung, liegt unsichtbar hinter dem Schrank. Volle Reserve ohne Lastmanagement, auch für die noch unbekannte Last der Matrix. Schützt sich bei Überlast und Kurzschluss selbst (Hiccup-Modus). Details siehe unten |
+| Controller | **ESP32-S3-DevKitC-1-N8R2** (Modul ESP32-S3-WROOM-1-N8R2: 8 MB Flash, 2 MB PSRAM, beides Quad-SPI), E4, E41 | Firmware muss selbst Matter-Gerät sein. 8 MB Flash reichen für Matter mit zwei OTA-Partitionen, 2 MB PSRAM als Reserve. **Quad statt Octal:** GPIO35–37 bleiben frei, Pins sind der eigentliche Engpass (siehe Pin-Bilanz). Keine SD-Karte, Hardware-Watchdog, Neustart in unter einer Sekunde, zwei Kerne, parallele DMA-Ausgabe für die LED-Matrix |
+| Externer Watchdog | **ATtiny85** (DIP-8, im IC-Sockel), mit eigener ISP-Steckleiste (gewählt 22.10.2026, E44) | Totmannschaltung: Bleibt das Lebenszeichen des ESP32 aus, nimmt er die Freigabe für den Hauptschalter weg und startet den ESP32 neu. Frei wählbare Schonfrist nach dem Start, zählt nur Pulse, zählt Neustarts selbst. Vom ESP32 aus nicht programmierbar. Details in [14](14_watchdog_hauptschalter.md) |
+| Hauptschalter | **IRF4905** (P-Kanal-MOSFET, TO-220) auf der **Plus-Seite** (high-side), mit Kühlkörper, Pull-up am Gate, eingeschaltet über **2× 2N7000 in Reihe** (gewählt 22.10.2026, E43) | Standardmäßig aus (fail-safe), nur ein, wenn ESP32 **und** Watchdog zustimmen. Zwei Schalter in Reihe (Hauptschalter + D4184 der Last) → schützt auch gegen einen durchlegierten MOSFET. High-side, damit die gemeinsame Masse erhalten bleibt. Schaltet **sanft** ein (Einschaltflanke, siehe „Absicherung“). Details in [14](14_watchdog_hauptschalter.md) |
+| RTC | **DS3231** (gewählt 22.10.2026) (I²C, temperaturkompensierter Quarz, ca. ±2 ppm), kompaktes Modul mit Knopfzelle | Zeitstempel und Zeitpläne auch ohne Netz. **Achtung:** Das verbreitete Modul ZS-042 lädt die Knopfzelle über eine Diode. Mit einer normalen CR2032 ist das gefährlich → Modul ohne Ladeschaltung wählen oder Diode entfernen |
+| Sicherungen | **6 Feinsicherungen 5 × 20 mm, träge („T“)**, in Platinenhaltern mit Schutzkappe (E48, E49): F1 5-V-Kreis 3 A vor dem Hauptschalter, F2–F6 je Zweig dahinter. **Keine Hauptsicherung** (das Netzteil begrenzt selbst). Halter: ein Typ für alle, **5 × 20 Printmontage RM 15 mm, 10 A, mit Haube** (Alternative BLX-A) | Hauptzweck ist Brandschutz: Ein Kurzschluss soll kein Kabel überhitzen. Nebeneffekt: Ein Fehler in einem Zweig (defektes Bauteil, nasses oder gequetschtes Kabel außerhalb des Gehäuses) legt nicht das ganze Gerät lahm. Werte und Reihenfolge im Abschnitt „Absicherung“ |
+| H-Brücke | BTS7960-Modul (43 A) | Polaritätsumkehr für das Peltier des AQ-75C; stark überdimensioniert = kalt und langlebig |
+| MOSFET-Module | D4184 (15 A, Logic-Level) | Schaltet bei 3,3-V-GPIO voll durch, lautlos, verschleißfrei, ein Ersatzteiltyp. Für CO2, Nebler, ATO, Dünger, Heizpatrone und **Umwälzpumpe** (dort mit Pull-up statt Pull-down, E58). **Nicht** für den Hauptschalter: D4184 schalten nur auf der Masse-Seite ([14](14_watchdog_hauptschalter.md)) |
+| Buck-Wandler | 12 V → 5 V, **5,5 A**, **Pololu D36V50F5** (gewählt 22.10.2026) (ca. 25 × 25 mm, 7 g) | ESP32, Sensorik, Umwälzpumpe, LED-Matrix. Reserve für die Matrix, deren Verbrauch noch unbekannt ist. Kleiner als viele 3-A-Module. Stabile 5 V für saubere Messwerte |
+| Boost-Wandler | 12 V → 24 V, 2 A | Nur für den Nebler; eingangsseitig per D4184 geschaltet. Passt zum Mistflow, dessen Original-Netzteil 24 V / 1 A liefert ([12](12_bestand_dooa.md)) |
+| Nebler | **DOOA Mistflow** (vorhanden), 24 V DC, max. 1 A | Ultraschall, sitzt in Filterkammer 1. Wird vom Boost versorgt, sein eigenes Netzteil entfällt. Eigener Trockenlaufschutz, erwärmt das Wasser leicht, Schwingplatte ist Verschleißteil. Details in [12](12_bestand_dooa.md) |
+| Kühlung/Heizung | **DYT AQ-75C** (Peltier-Chiller, 12 V / 75 W), **umgebaut** (E40): Original-Steuerung raus, Peltier direkt an der H-Brücke, Mechanik ins eigene Gehäuse. Kommt erst vor dem Sommer, Phase 1 startet ohne | Kälte über 4 Edelstahlrohre direkt im Beckenwasser (Filterkammer 2), kein Schlauch, keine Pumpe. Details in [10](10_aktorik.md) |
+| Lüfter | Noctua, ersetzt den Originallüfter des AQ-75C. Bei 120 mm: **NF-A12x25 PWM** (Größe beim Öffnen prüfen) | Bei 600–800 U/min praktisch unhörbar, PWM über Hardware-PWM des ESP32. Drehzahlsignal (Tacho) wird überwacht |
+| Temperatur | 2× DS18B20, wasserdicht, **DFRobot KIT0021** (gewählt 22.10.2026) (Edelstahl 6 × 35 mm, 90 cm, ca. 7,50 $) | **Jeder an einem eigenen GPIO**, damit ein Busfehler nicht beide Werte kostet. Einmaliger Offset-Abgleich bei Inbetriebnahme. Dritter Wert aus dem PT1000 der EC-Sonde. Details in [09](09_sensorik.md) |
+| Leitwert | **1×** (E35), **Kandidat DFRobot SEN0451** (Industriesonde K=1, IP68, PT1000 integriert, 199 $) | Für Dauerbetrieb ausgelegt, driftet kaum. Ausgang analog → über externen ADC. Details in [09](09_sensorik.md) |
+| Kühlkörperfühler | DS18B20 am Kühlkörper des AQ-75C | Regelgröße für den Lüfter, Abschaltung bei Übertemperatur, im Heizbetrieb Schutz vor Kondensat am Kühlkörper ([10](10_aktorik.md)). Ein eventuell vorhandener Thermoschalter des Originals bleibt in Serie |
+| Externer ADC | z. B. ADS1115 (16 bit, I²C, 4 Kanäle) | Liest EC und PT1000. Der ESP32-ADC ist zu ungenau, so bleibt alles am I²C-Bus (E34) |
+| I/O-Erweiterung | **MCP23017** (I²C, 16 Ein-/Ausgänge) | Die ESP32-Pins reichen sonst nicht (siehe Pin-Bilanz). Nimmt langsame Signale auf: Gates von CO2, Nebler, Dünger und Umwälzpumpe, die Steuerleitungen der H-Brücke, Füllstand und Leck. **Fail-safe:** Nach Reset sind alle Pins Eingänge (hochohmig), die Pull-downs halten die Gates aus. Ausnahme Umwälzpumpe: Ihr Pull-up hält sie an (E58). Reset-Pin hängt am Reset des ESP32. Heizpatrone, ATO- und Dünger-Pumpe bleiben direkt am ESP32 |
+| pH | **Nicht im Gerät** | Elektrode ist ein Verschleißteil, auf das man sich nicht verlassen kann → wöchentlich mit externem Messgerät (E33, [09](09_sensorik.md)) |
+| Füllstand (ATO) | **2× DFRobot SEN0205** (Gravity, Sensorkopf FS-IR02, ±0,5 mm, Polycarbonat), entschieden 22.10.2026 | Kein beweglicher Teil, nichts zu kalibrieren, digitales Signal. **Nur 5 V Versorgung**, Ausgang High über 4,6 V → je ein Spannungsteiler auf 3,3 V. Beschattet montieren, Fremdlicht stört. Rolle der zwei Sensoren offen ([08](08_offene_fragen_und_ideen.md)). Details und verworfener Ultraschall in [09](09_sensorik.md) |
+| Leckagesensor | Unter dem Becken | Erkennt auslaufendes Wasser. Ob auch der Tankplatz einen braucht, ist offen ([11](11_vorratstanks.md)) |
+| Pumpen | Umwälzung: **Jiayaocheng JYC-D1022** (vorhanden, ersetzt die DOOA-Pumpe, 5 V, 1–3 W, max. 150 L/h, [12](12_bestand_dooa.md)), am 5-V-Kreis **über ein eigenes D4184 mit Pull-up am Gate** (E58). **ATO und Dünger: je eine DFRobot Gravity Digital Peristaltic Pump DFR0523** (E36, E42). Beide an einem gemeinsamen Pumpen-Buck 12 → 5–6 V (**Pololu D36V50F6**, 6 V / 5,5 A, ca. 25 × 25 mm, gewählt 22.10.2026: Die DFR0523 nimmt 5–6 V, ihr Motor ist auf 6 V ausgelegt), **jede Pumpe mit eigenem D4184** im Versorgungszweig | **Umwälzpumpe:** Lebenserhaltung, deshalb Grundzustand „an“ und vor dem Hauptschalter. Abgeschaltet wird sie nur aktiv im Wartungsmodus, damit sie beim Wasserwechsel nicht trocken läuft. Low-side ist unkritisch, weil sie keine Signalleitung hat. **DFR0523:** Integrierter Treiber, Servo-Signal an je einem GPIO, BPT-Schlauch. Menge zeitbasiert, beim Dünger auf die verwendete Drehzahl kalibrieren. Ein Pumpentyp, ein Ersatzschlauch. Der Buck schafft beide gleichzeitig (2 × 1,8 A). Entkoppelt montieren. Details in [10](10_aktorik.md) |
+| CO2-Anlage | **Mini-Einweg-Set mit 12-V-Magnetventil** (bestellt 10/2026): 16-g-Kartuschen (3/8"-24 UNF), Druckminderer mit Nadelventil, Manometer (Flaschendruck, psi), Blasenzähler, separates Rückschlagventil | Klein und unauffällig neben dem 30-cm-Becken, Kartuschen als Massenartikel günstig. Ventilkabel endet in einer Hohlstecker-Buchse (vermutlich 5,5 × 2,1 mm), am Gerät eine passende, verwechslungssichere Ausgangsbuchse. Das beiliegende Netzteil wird nicht verwendet. Details in [10](10_aktorik.md) |
+| Vorratstanks | 2× Drop-in-Tank aus Acrylglas (Osmosewasser, Dünger) mit Bodenventil aus Nespresso-Ersatzteilen (E37), hinter dem Becken | Blind herausheben und einsetzen, schließt tropffrei ohne Verriegelung. Details in [11](11_vorratstanks.md) |
+| Freilaufdioden | Am CO2-Ventil (an der Ausgangsbuchse im Gerät, Kathode an +12 V) | Induktive Lasten erzeugen beim Abschalten Spannungsspitzen. Die beiden DFR0523 brauchen keine (Treiber integriert) |
+| LED-Matrix | **RGB, Houkem P1.25 64 × 32** (E38, bestellt), Revision V1.1 mit **HUB75**. Platine 80 × 60 mm, sichtbare Fläche 80 × 40 mm, Spaltentreiber DP5125F, Zeilentreiber RT5960 (Schieberegister), 1/64 Scan, 5 V über steckbare Buchse | Lokale Anzeige, nur aktiv bei Meldungen oder Bedienung. Zeilen werden per Schieberegister statt Adressdecoder gewählt, deshalb läuft eine Standard-Library voraussichtlich nicht ohne Anpassung. Details in [13](13_led_matrix.md) |
+| Pegelwandler | **2× 74HCT245** zwischen ESP32 und Matrix (16 Kanäle: 14 für die Matrix, 2 frei) | Die Treiber auf der Matrix brauchen bei 5 V mindestens 3,5 V als High, der ESP32 liefert 3,3 V. Ob der Eingangspuffer der Matrix (DP2450) 3,3 V sicher erkennt, ist nicht dokumentiert ([13](13_led_matrix.md)). |
+| Umgebungslichtsensor | **VEML7700** (I²C, keine zusätzlichen Pins), **unsichtbar hinter der weißen Gehäusewand** wie die Matrix | Automatisches Dimmen der Matrix; prüft nebenbei, ob das Beckenlicht wirklich an ist. Sehr empfindlich, misst deshalb auch hinter dem Diffusor noch. Die Wand schluckt einen festen Anteil des Lichts, das wird einmal kalibriert. **Optisch von der Matrix trennen** (schwarzer Steg oder Schaumstoff), sonst misst er die eigene Anzeige. Zusätzlich misst die Firmware nur, wenn die Matrix dunkel ist |
+| Bedienelemente | **Ein Drehencoder mit Druckfunktion, nach Möglichkeit keine Tasten** (Designentscheidung, E12). Ob doch ein oder zwei Tasten nötig sind, entscheidet das Interaktionskonzept. Platz dafür ist am MCP23017 (6 Pins frei, Interrupt-Leitung vorhanden). Modell offen, muss eine passende Schutzklasse haben (Vorschläge folgen) | Drehen: scrollen und einstellen. Kurz drücken: auswählen, Alarm quittieren. Lang drücken: zurück. Wartung über das Menü. Entprellung per RC-Glied, Auswertung über den Hardware-Zähler (PCNT) |
+| Tongeber | **Piezo Murata PKM22EPPH4001-B0** (gewählt 22.10.2026, kein Lautsprecher): passiver Piezo ohne eingebaute Elektronik, Ø 22 × 8,2 mm, Resonanz 4 kHz, 87 dB typisch bei nur ±1,5 V in 10 cm, bis ±15 V belastbar | Passiv, also beliebige Töne, Melodien und Klangfolgen per PWM. Markenbauteil mit Gehäuse und definierter Kennlinie. Betrieb über kleinen MOSFET (mit Entladewiderstand, weil der Piezo eine Kapazität ist). **Zwei Spannungsstufen:** niedrig (3,3 oder 5 V) für leise Bedienungstöne, 12 V für Alarme. Weniger Spannung macht ihn leiser, ohne den Klang zu verändern. Umschaltung über einen Pin am MCP23017. Feinjustierung über das Tastverhältnis. Am lautesten um 4 kHz, unter ca. 1 kHz leise |
+
+Die **Beckenbeleuchtung** ist nicht Teil des Geräts: Die vorhandene DOOA Sol Stand G hängt mit ihrem Steckernetzteil an einer Matter-Steckdose (siehe [05](05_apple_home.md)). Das Netzteil ist ein LED-Treiber (18–24 V, 0,8 A, vermutlich Konstantstrom), an der Leuchte kommt Gleichspannung an (siehe [12](12_bestand_dooa.md)).
+
+**Becken:** DOOA System Terra 30, ca. 10 L, Filter mit drei Kammern hinter der Rückwand. Laut Hersteller darf es nicht verändert werden (kein Bohren). Sensoren, Heizhülse und Schläuche werden deshalb in die Filterkammern gelegt oder geklemmt, Schläuche laufen durch die vorhandene Rohröffnung in der Seitenscheibe. Details und Folgen in [12](12_bestand_dooa.md).
+
+## Netzteil
+
+### Warum extern
+
+Ein offenes Industrienetzteil (z. B. Meanwell LRS-200-12) wäre das größte Bauteil im Gerät. Es hat blanke 230-V-Schraubklemmen und müsste berührungssicher eingebaut werden, was effektiv noch mehr Platz kostet. Ein geschlossenes Tischnetzteil („Laptop-Brick“) der Meanwell-GST-Serie bietet dieselbe Qualität:
+
+- kein Gehäusebau, keine offene Netzspannung im Gerät
+- liegt unsichtbar hinter dem Schrank, am Becken kommt nur ein dünnes 12-V-Kabel an
+- im Defektfall ohne Werkzeug tauschbar
+
+| Modell | Leistung | Maße (ca.) | Wann |
+|---|---|---|---|
+| GST160A12 | 12 V / 11,5 A | 168 × 62 × 36 mm (etwa halbes Volumen des LRS-200) | Nur mit Lastmanagement (Nebler ⟷ Peltier verriegelt) |
+| **GST220A12 (gewählt)** | 12 V / 15 A | 200 × 98 × 39 mm | Ohne Lastmanagement, volle Reserve für alle Fälle |
+
+**Nicht kleiner** als 160 W (etwa die ganz kompakten 100-W-Adapter): Das Peltier allein zieht 6,5 A, und ein dauerhaft an der Belastungsgrenze laufendes Netzteil wird heiß und altert schnell.
+
+### Lastmanagement
+
+> **Seit der Wahl des GST220A12 (22.10.2026) nicht mehr nötig.** Die Verriegelung kann als Reserve in der Firmware bleiben, das Netzteil hängt aber nicht mehr davon ab.
+
+Die rechnerische Sommerspitze von 10,6 A tritt nur auf, wenn alles gleichzeitig läuft. Mit einer Verriegelung **Nebler ⟷ Peltier** pausiert das Peltier während einer Nebelsession (die ohnehin nur Minuten dauert). Das Wasser ist so träge, dass sich die Temperatur in fünf Minuten nur um Zehntelgrade bewegt, also innerhalb der Hysterese. Die reale Spitze sinkt damit auf etwa 8,5 A, und das GST160A12 hat rund 25 % Reserve. Es ist dasselbe Prinzip wie die Verriegelung Heizpatrone ⟷ Peltier-Heizen.
+
+### Zu beachten
+
+- **DC-Stecker und Kabel** müssen für den Dauerstrom (8–11 A) ausgelegt sein. Kleine Rundstecker sind bei diesen Strömen schnell an der Grenze; Meanwell bietet die GST-Netzteile mit verschiedenen Steckervarianten an (u. a. mehrpolige DIN-Stecker). Variante und Buchse am Gerät vor dem Kauf passend wählen.
+- **Eingangsbuchse und CO2-Ventilausgang dürfen nicht verwechselbar sein.** Das Ventil hat einen 5,5er-Hohlstecker. Ist die Eingangsbuchse ebenfalls ein Hohlstecker, für den Ventilausgang eine andere Größe oder Steckerform wählen (siehe [10](10_aktorik.md)).
+- **Kabellänge kurz halten bzw. Querschnitt ausreichend wählen**, damit bei 10 A kein nennenswerter Spannungsabfall entsteht.
+- **Keine Hauptsicherung (E49):** Eingangsbuchse, Kabel bis zur Verteilung, Hauptschalter und Leiterbahnen bis zu den Zweigsicherungen werden deshalb für die Strombegrenzung des Netzteils ausgelegt, also für **20 A** (z. B. 2,5 mm², verlötet oder Schraubklemme, keine Stiftleiste). Die Sicherungen sitzen wie im Abschnitt „Absicherung“ beschrieben.
+- **Überlastverhalten:** Das GST220A12 schaltet bei 105–135 % Last und bei Kurzschluss in den **Hiccup-Modus**: Es schaltet kurz ab und versucht es dann erneut. Es liefert also höchstens ca. 16–20 A. Folgen siehe „Absicherung“.
+
+### Strombedarf (12-V-Schiene)
+
+| Zweig | Leistung | Strom | Sicherung |
+|---|---|---|---|
+| AQ-75C (75 W laut Typenschild) + Noctua-Lüfter | ca. 77 W | 6,5 A | F2 · 10 A |
+| CO2-Magnetventil (geschätzt, nach Ankunft messen) | ca. 5 W | 0,45 A | F6 · 2 A |
+| Nebler (über Boost, inkl. Wandlerverlust) | ca. 27 W | 2,2 A | F4 · 4 A |
+| Pumpen-Buck: ATO und Dünger, je DFR0523 (inkl. Wandlerverlust, selten gleichzeitig) | ca. 6 W, beide ca. 12 W | 0,5 A, beide 1 A | F5 · 3 A |
+| Buck → 5-V-Kreis (ESP32, Sensorik, Umwälzpumpe, Matrix, LEDs) | ca. 8 W | 0,7 A | F1 · 3 A |
+| Heizpatrone 30 W | 30 W | 2,5 A | F3 · 5 A |
+
+| Szenario | Strom |
+|---|---|
+| Sommer, alles gleichzeitig | ca. 10,6 A |
+| **Sommer mit Verriegelung Nebler ⟷ Peltier** | **ca. 8,5 A** |
+| Winter (Heizpatrone + Nebler + Rest) | ca. 6,6 A |
+
+**Die Kühlung kommt erst später, wird aber von Anfang an eingeplant:** Netzteil, Eingangsbuchse, Sicherungen (10-A-Platz) und Leitungen werden auf den vollen Ausbau ausgelegt. Die 75 W des AQ-75C stehen auf dem Typenschild, die Zeile oben ist damit bestätigt.
+
+Peltier-Heizen und Heizpatrone laufen nie gleichzeitig. Die Szenarien stammen noch aus der Zeit mit 2× 12-V-Peristaltik (8 W). Mit DFR0523 sind es ca. 0,15 A mehr, innerhalb der Reserve. Beim Festlegen des Netzteils neu rechnen.
+
+**Bestätigt durch die Typenschilder** ([12](12_bestand_dooa.md)): Der Mistflow braucht 24 V und höchstens 1 A, die Nebler-Zeile ist damit eher großzügig gerechnet. Die Umwälzpumpe (JYC-D1022) braucht 5 V und höchstens 3 W. Den echten Verbrauch des Mistflow einmal messen.
+
+**Zu prüfen:** Der 5-V-Kreis wächst durch LED-Matrix, Lichtsensor, RTC und Watchdog. Die RGB-Matrix zieht bei vollem Weiß geschätzt **1–2 A (5–10 W)**, je nach LED-Strom des Moduls ([13](13_led_matrix.md)). Deshalb ist der 5-V-Buck auf 5,5 A ausgelegt (Pololu D36V50F5). Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist es ein Bruchteil davon. Absicherung: Helligkeitssumme in der Firmware deckeln (z. B. auf 1 A) und den echten Verbrauch nach Ankunft messen. Die 8 W für den 5-V-Zweig dann neu rechnen.
+
+## Absicherung
+
+*Stand: 22. Oktober 2026 (E48, E49).*
+
+### Wozu
+
+Der Hauptzweck ist **Brandschutz:** Bei einem Kurzschluss fließt so viel Strom, dass ein Kabel heiß wird und die Isolierung schmilzt. Die Sicherung trennt vorher. Sie schützt die Leitung **hinter** sich, deshalb ist es normal, dass alle Sicherungen an einem Ort sitzen.
+
+Dass der Rest weiterläuft, ist ein Nebeneffekt. Er hilft bei Fehlern, die auf einen Zweig beschränkt sind: ein defektes Bauteil (MOSFET, Peltier, blockierter Pumpenmotor) oder ein nasses bzw. gequetschtes Kabel **außerhalb** des Gehäuses (CO2-Ventil, Pumpen, Heizpatrone). Läuft Wasser ins Gehäuse selbst, ist ohnehin alles betroffen.
+
+### Reihenfolge
+
+```
+Eingangsbuchse (Leitungen bis hier und bis zu den Zweigsicherungen für 20 A)
+   ├─ F1  3 A ──► 5-V-Buck (immer an: ESP32, Watchdog, Sensorik, Matrix,
+   │               Umwälzpumpe über D4184 mit Pull-up = Grundzustand an, E58)
+   └─ Hauptschalter IRF4905
+         ├─ F2 10 A ──► BTS7960 → Peltier + Lüfter
+         ├─ F3  5 A ──► D4184 → Heizpatrone
+         ├─ F4  4 A ──► D4184 → Boost 24 V → Nebler
+         ├─ F5  3 A ──► Pumpen-Buck → ATO / Dünger
+         └─ F6  2 A ──► D4184 → CO2-Ventil
+```
+
+Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner Schalter kann nicht mehrere getrennt abgesicherte Zweige schalten, ohne dass sie danach wieder zusammenlaufen. Der 5-V-Kreis bleibt immer an und bekommt seine Sicherung deshalb vor dem Hauptschalter. Es sind zwei Gruppen: F1 vor dem Hauptschalter, F2–F6 mit gemeinsamer Einspeisung dahinter.
+
+**Keine Hauptsicherung (E49):** Ursprünglich war eine Hauptsicherung F0 (15 A) an der Eingangsbuchse geplant. Sie hätte praktisch nie vor dem Netzteil ausgelöst und nur gegen ein Versagen seiner Schutzschaltung geholfen. Feinsicherungen 5 × 20 mm gibt es nur bis etwa 10 A, und für eine einzige Sicherung ein zweites System einzuführen lohnt sich nicht. Stattdessen wird alles vor den Zweigsicherungen für 20 A ausgelegt. **Folge:** Wird später ein stärkeres Netzteil angeschlossen, muss eine Hauptsicherung nachgerüstet werden.
+
+### Werte
+
+| Sicherung | Zweig | Last | Wert | Auslastung |
+|---|---|---|---|---|
+| F1 | 5-V-Buck | real ca. 1,2 A, theoretisch bis 2,5 A | 3 A | |
+| F2 | Peltier + Lüfter | 6,5 A | 10 A | 65 % |
+| F3 | Heizpatrone | 2,5 A | 5 A | 50 % |
+| F4 | Nebler | ca. 2,2 A | 4 A | 55 % |
+| F5 | Pumpen-Buck | bis ca. 2 A | 3 A | |
+| F6 | CO2-Ventil | ca. 0,45 A | 2 A (nach Messung ggf. 1 A) | |
+
+- **F1 von 2 auf 3 A** angehoben: Der Buck ist auf 5,5 A ausgelegt, bei voller Matrix plus Rest wäre 2 A zu knapp.
+- **F4 von 3 auf 4 A** angehoben: Einschaltstrom des Boost und warmes Gehäuse. Nach der Messung am Mistflow neu prüfen.
+- **Leitungen passend zur Sicherung davor:** 10 A mit 1,5 mm², 2–5 A mit 0,5–0,75 mm². Alles vor den Zweigsicherungen für 20 A (siehe oben).
+
+### Bauform (E49)
+
+- **Feinsicherungen 5 × 20 mm**, die kleinen Glasröhrchen, für alle sechs Sicherungen. Ein einziges System, überall erhältlich (Reichelt, Conrad, Amazon, Baumarkt), Ersatz als Sortimentskasten. Bewusst kein Kfz-Flachsicherungssystem.
+- **Träge** Varianten (Aufdruck „T“), weil Wandler, Boost und Motoren beim Einschalten kurz mehr Strom ziehen. Eine flinke Sicherung würde dabei grundlos auslösen.
+- **Platinenhalter zum Einlöten, mit Schutzkappe**, damit nichts blank liegt. Die Sicherung selbst lässt sich ohne Werkzeug tauschen.
+- **Raster:** Kein 5 × 20-Platinenhalter liegt exakt im 2,54-mm-Raster. Sie passen trotzdem, weil die Löcher etwas Spiel haben. Fotos von BLX-A-Haltern auf Lochraster ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) bestätigen das. Je kleiner die Abweichung, desto leichter sitzt der Halter.
+- **Halter (gewählt 22.10.2026, E49): ein Typ für alle sechs Plätze, 5 × 20 Printmontage, Rastermaß 15 mm, 10 A, mit Haube** (z. B. [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v), 10 Stück wenige Euro). 15 mm liegt nur ca. 0,24 mm neben 6 Löchern (15,24 mm), die geringste Abweichung aller gefundenen Halter.
+  - **Alternative:** **BLX-A** (Rastermaß 22,3 mm, ca. 0,56 mm neben 9 Löchern), mit einrastender Kappe, auf Lochraster erprobt. Angaben zur Belastbarkeit widersprechen sich: Hersteller XFCN (über LCSC) 10 A, BC Robotics 6 A.
+  - **Zu 10 A:** Nach europäischer Norm gehen 5 × 20-Sicherungen nur bis 6,3 A, deshalb nennen Halter oft „10 A, VDE 6,3 A“. Die 10 A gelten nach UL. Für F2 (Peltier, ca. 6,5 A Dauerstrom) eine **10-A-Sicherung träge nach UL** (meist Keramik) nehmen und den Strom nach Ankunft des AQ-75C messen. Ist der Halter dort spürbar warm, auf einen Markenhalter mit 10 A wechseln (Kandidat Schurter OGN, Beinchen leicht biegen).
+  - F2 wird erst gebraucht, wenn das Peltier kommt (vor dem Sommer).
+- Ein Satz Ersatzsicherungen in allen Werten liegt im oder am Gerät.
+
+### Zusammenspiel mit dem Netzteil (Hiccup-Modus)
+
+Das GST220A12 liefert höchstens ca. 16–20 A und schaltet dann kurz ab (siehe „Netzteil“). Daraus folgt:
+
+- **Kleine Zweige (F3–F6, F1):** Bei einem Kurzschluss fließt ein Vielfaches des Nennwerts, die Sicherung brennt sofort durch. Der Rest läuft weiter.
+- **Peltier-Zweig (F2, 10 A):** Hier fließt nur das 1,5- bis 2-fache. Das Netzteil geht vermutlich in den Hiccup-Modus, bevor die Sicherung auslöst. Dann startet **das ganze Gerät** kurz neu, auch der 5-V-Kreis. Das ist harmlos, weil der Hauptschalter beim Neustart aus ist und sich das Netzteil erholt. Ein anderes Netzteil würde daran kaum etwas ändern.
+- **Firmware:** Gibt der ESP32 nach dem Neustart wieder frei, kommt ein dauerhafter Kurzschluss zurück, und es entsteht eine Schleife, die der Watchdog nicht zählt. Der ESP32 muss sie selbst erkennen und nach einigen Versuchen sperren (offener Punkt in [08](08_offene_fragen_und_ideen.md)).
+
+### Sanftes Einschalten des Hauptschalters
+
+Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der IRF4905 schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf, den das Netzteil für einen Kurzschluss halten könnte. Deshalb schaltet der Hauptschalter **langsam** ein (Widerstand und Kondensator am Gate, einige Millisekunden). Ein größerer Puffer-Elko auf der 12-V-Schiene sitzt **vor** dem Hauptschalter. Details im Schaltplan ([14](14_watchdog_hauptschalter.md)).
+
+## Füllstand und ATO
+
+### Prinzip der optischen Sensoren
+
+Kleine Kunststoff- oder Edelstahlkörper (etwa daumennagelgroß, mit M8/M12-Gewinde oder Klebehalter) mit transparenter Prismenspitze. Innen sitzen eine IR-LED und ein Fototransistor. Ist die Spitze in Luft, wird das Licht intern reflektiert; taucht sie ins Wasser, bricht es hinaus und das Signal kippt digital um.
+
+**Beim Kauf prüfen:**
+- **Versorgungsspannung:** Viele brauchen 5 V. Der Ausgang muss dann per Spannungsteiler auf 3,3 V gebracht werden, oder man wählt direkt 3,3-V-fähige Typen.
+- **Ausgangsart:** Bei Open-Collector-Ausgang ist ein Pull-up-Widerstand nötig (beim ESP32 intern zuschaltbar).
+
+### Anordnung: zwei Pegelpunkte statt zwei gleicher Sensoren
+
+| Sensor | Höhe | Funktion |
+|---|---|---|
+| **Sensor 1** | Arbeitsniveau | Meldet „Wasser gesunken“ → Peristaltikpumpe läuft, bis der Sensor wieder nass ist |
+| **Sensor 2** | Etwas höher | **Überfüllschutz.** Wird er jemals nass, ist etwas schiefgelaufen → Pumpe hart aus, Alarm |
+
+Dazu kommen in Software eine **maximale Pumplaufzeit pro Nachfüllvorgang und pro Tag** und physikalisch der **begrenzte Vorratsbehälter**. Für die sicherheitskritische Richtung (Überfüllen) gibt es damit vier unabhängige Schichten: Arbeitssensor, Überfüllsensor, Laufzeitwächter, Vorratsvolumen.
+
+> ⚠️ **Offen seit 18.10.2026:** Die Pumpen-Recherche ([10](10_aktorik.md)) nutzt die zwei Sensoren als Start (unten) und Stopp (oben, 3 mm höher, ca. 180 ml dazwischen). Das passt nicht zur Anordnung oben, in der Sensor 2 ein eigener Überfüllschutz ist. Optionen siehe [08](08_offene_fragen_und_ideen.md).
+
+**Aus der Pumpen-Recherche:** Die Sensoren sitzen in einem **Beruhigungsrohr** (gegen Wellen), Signale werden 10–30 s entprellt.
+
+**Einbauort:** Naheliegend sind die Filterkammern des Terra 30 (K2 oder K3). Unter dem Filterdeckel ist es dunkel (kein Fremdlicht) und ruhiger als im vorderen Becken. K1 meiden, dort spritzt der Mistflow. Der Pegel muss außerdem zum Mistflow passen: Dessen Sensor soll ca. 1 cm unter der Oberfläche liegen, und die Pumpe muss immer unter Wasser bleiben ([12](12_bestand_dooa.md)).
+
+### Wartung: Biofilm auf der Prismenspitze
+
+Algen oder Biofilm können irgendwann „dauerhaft nass“ vortäuschen. Dann füllt das System nie nach und der Pegel sinkt unbemerkt. Gegenmittel:
+- Die Spitze einmal im Monat bei der wöchentlichen pH-Messung kurz mitwischen.
+- Plausibilitätsregel in Software: **„Seit X Tagen kein einziger Nachfüllvorgang → Warnung“**. Bei einem offenen Becken mit Nebler ist „keine Verdunstung“ physikalisch unmöglich.
+
+## Heizpatrone (zusätzliche Heizung)
+
+Eine 12-V/30-W-Heizpatrone (6 mm, gängiges 3D-Drucker-Ersatzteil) in einem einseitig verschlossenen Edelstahlröhrchen (8 mm Innendurchmesser) als Tauchhülse, mit Wärmeleitpaste und oben einer Kabelverschraubung (M8/M10) oder Epoxid als wasserdichtem Abschluss. Elektrisch: eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Fertige DC-Heizstäbe gibt es in der Aquaristik nicht.
+
+**Rollen:** Die Heizpatrone ist der primäre Winterheizer (lautlos, der Lüfter muss nicht laufen). Peltier-Heizen bleibt als redundanter Backup-Pfad. Zwei physikalisch unabhängige Heizwege.
+
+**Pflicht-Sicherheitsauflagen:**
+1. **Thermosicherung** (z. B. 84 °C oder 98 °C) in Serie, direkt an der Hülse. Trennt dauerhaft, falls ein MOSFET durchlegiert. Schützt vor Trockenlauf, nicht vor zu warmem Wasser.
+2. **Betrieb nur vollständig unter Wasser.** Eine 30-W-Patrone an Luft wird in Sekunden mehrere hundert Grad heiß. In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet.
+3. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird und die Temperatursensoren nicht verfälscht werden. ADA sieht für Heizer den freien Platz unten in Filterkammer 1 oder 2 vor.
+4. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([12](12_bestand_dooa.md)).
+
+## Systemschema
+
+```
+230 V ──► Meanwell GST (extern, hinter dem Schrank)
+                │  12-V-Kabel
+                ▼
+          Eingangsbuchse ──────────────┬──► F1 3 A ──► Buck 12→5 V (dauerhaft an) ──► ESP32, Sensorik,
+                                       │                Matrix, LEDs, RTC, Watchdog (ATtiny85),
+                                       │                D4184 (Pull-up = an, E58) ► Umwälzpumpe
+                                       │
+   ┌──── Hauptschalter IRF4905 (high-side, nur ein wenn ESP32 UND Watchdog zustimmen) ────┐
+   │                                                                                         │
+   ├─► F2 10 A ─► BTS7960 H-Brücke ──────► Peltier (AQ-75C) + Noctua                        │
+   ├─► F6 2 A ──► D4184 ─────────────────► CO2-Magnetventil (+ Freilaufdiode)               │  kritische
+   ├─► F5 3 A ──► Buck 12→5–6 V ─┬─ D4184 ► ATO-Pumpe DFR0523 (Servo-Signal)                │  Lasten
+   │                             └─ D4184 ► Dünger-Pumpe DFR0523 (Servo-Signal)             │  + Nebler
+   ├─► F3 5 A ──► D4184 ─────────────────► Heizpatrone 30 W (+ Thermosicherung)             │
+   └─► F4 4 A ──► D4184 + Boost 24 V ────► Nebler                                           │
+   ─────────────────────────────────────────────────────────────────────────────────────────┘
+```
+
+Alle Schaltglieder werden vom ESP32 über je einen GPIO angesteuert. **Alle Massen (GND) von Netzteil, Wandlern, Controller und Lasten sind verbunden.** Der Buck-Wandler läuft dauerhaft, damit der Controller nie stromlos ist. Aufbau von Hauptschalter und Watchdog im Detail: [14](14_watchdog_hauptschalter.md).
+
+## Pin-Bilanz (ESP32-S3-WROOM-1-N8R2)
+
+*Stand: 23. Oktober 2026, vorläufig. Die genaue Zuordnung folgt beim Breadboard-Aufbau.*
+
+**Verfügbar:** GPIO0–21 und GPIO35–48, zusammen 36 Pins. GPIO19/20 bleiben für USB (Programmieren, Debuggen). Es bleiben **34**.
+
+**Nicht jeder Pin taugt für alles:**
+- **Strapping-Pins** (0, 3, 45, 46) bestimmen beim Start den Bootmodus und die Flash-Spannung. Sie dürfen beim Einschalten nicht von außen gezogen werden.
+- **UART0** (43, 44) gibt beim Booten Text aus, die Pins zucken.
+- Diese Pins bekommen deshalb nur Signale, bei denen ein Zucken beim Booten egal ist und die nichts nach außen ziehen: **Matrix-Datenleitungen** (gehen in hochohmige 74HCT245-Eingänge). Lasten nur an sicheren Pins (E5).
+
+**Direkt am ESP32:**
+
+| Funktion | Pins |
+|---|---|
+| Matrix HUB75 (6 Farbe, 5 Adresse, CLK, LAT, OE) | 14 |
+| Encoder (A, B, Druck) | 3 |
+| Hauptschalter-Freigabe (2N7000 Nr. 1) | 1 |
+| Watchdog-Lebenszeichen | 1 |
+| Heizpatrone-Gate | 1 |
+| ATO-Pumpe: Gate + Servo-Signal | 2 |
+| Dünger-Pumpe: Gate + Servo-Signal | 2 |
+| Lüfter (PWM, Tacho) | 2 |
+| Piezo (PWM) | 1 |
+| 1-Wire Bus 1: DS18B20 Nr. 1 | 1 |
+| 1-Wire Bus 2: DS18B20 Nr. 2 + Kühlkörperfühler | 1 |
+| I²C (ADS1115, MCP23017, RTC, Lichtsensor) | 2 |
+| MCP23017 Interrupt (optional) | 1 |
+| **Summe** | **32 von 34** |
+
+**Am MCP23017:** Gates von CO2, Nebler und Umwälzpumpe (E58), H-Brücke (RPWM, LPWM, Enable), 2× Füllstand, Leck, Lautstärkestufe des Piezos. Zusammen **10 von 16**, 6 frei. **Reserve:** 1–2 Tasten, falls das Interaktionskonzept sie braucht. Tasten sind langsam genug für den Expander, die Interrupt-Leitung meldet einen Druck sofort.
+
+**Begründung der Aufteilung:**
+- **Ohne I/O-Erweiterung reicht es nicht:** Rund 40 Signale stehen 34 Pins gegenüber, und alle ESP32-S3-Module haben dieselbe Pinzahl. Ein größerer Speicher hilft hier nicht.
+- **Was direkt bleibt:** alles mit PWM oder Timing (Matrix, Lüfter, Tongeber, Servo, Encoder) und die Lasten, die bei einem hängenden I²C-Bus am gefährlichsten wären (Heizpatrone, ATO, Dünger).
+- **Was über den Expander läuft:** Langsames. Das Peltier wird nur ein- und ausgeschaltet (V20), die H-Brücke braucht also kein PWM. Die Umwälzpumpe ebenfalls: Bei ihr ist ein hängender Bus sogar harmlos, weil der Ausgang im letzten Zustand bleibt, im Normalbetrieb also „an“ (E58).
+- **Risiko:** Hängt der I²C-Bus, bleiben die Expander-Ausgänge im letzten Zustand. Die Firmware erkennt I²C-Fehler und öffnet den Hauptschalter. Hängt der ESP32 selbst, greift der Watchdog.
+- **Fühler:** DS18B20 Nr. 2 und der Kühlkörperfühler teilen sich einen Bus. Fällt er aus, bleiben DS18B20 Nr. 1 und das PT1000.
+- **Reserve:** Es ist knapp, aber gerechnet mit dem ungünstigsten Fall. Der Zeilentreiber RT5960 braucht vermutlich nur DIN, LCK und BK statt fünf Adressleitungen ([13](13_led_matrix.md)). Dann werden zwei Pins frei.
+
+## Gehäuse und Kabelführung (Hinweise)
+
+Das Gehäuse wird iterativ gestaltet. Hier stehen nur die Randbedingungen, die beim Entwurf zu beachten sind.
+
+- **Einbauort:** Weil der AQ-75C mit seinen Rohren in Filterkammer 2 hängt ([10](10_aktorik.md)), sitzt das Gehäuse direkt über dem Filter.
+- **Feuchte:** Der Mistflow in K1 nebelt direkt daneben. Elektronik gegen Nebel schützen, Lüfter nicht aus dem Nebelbereich ansaugen lassen.
+- **Kondensat:** Die Kaltseite des Peltier-Moduls beschlägt im Kühlbetrieb. Kaltseite isolieren und von der Elektronik trennen. Kondensat muss ins Becken zurücklaufen, nie Richtung Platine.
+- **Luftführung:** Im Kühlbetrieb gibt der Kühlkörper weit über 75 W Wärme ab. Abluft weg vom Becken und weg von der Elektronik. Die Zuluft kann vorher an den Wandlern vorbeistreichen und sie mitkühlen.
+- **Warme Teile:** CO2-Spule, Wandler, H-Brücke, Hauptschalter (IRF4905 mit Kühlkörper). Nicht ohne Luft einschließen.
+- **Öffnungen:** Keine sichtbaren Fenster. Matrix und Lichtsensor sitzen innen hinter der dünnen weißen Wand (Spritzwasserschutz, Diffusor). Lichtsensor dort optisch von der Matrix abschotten. Schallöffnung für den Piezo (klein, nicht nach oben, damit kein Wasser hineinläuft), Durchbruch für den Encoder (Schutzklasse beachten).
+- **Halt am Becken:** Klemmung über die Kante wie beim Original-AQ-75C. Nicht bohren, nicht kleben ([12](12_bestand_dooa.md)). Gewicht und Hebel auf das 5-mm-Glas beachten.
+- **Schläuche:** CO2, ATO und Dünger durch die Rohröffnung in der Seitenscheibe. Ob alle drei hindurchpassen, ist offen.
+- **Sensorkabel:** 2× DS18B20, EC-Sonde (5-m-Kabel), 2× Füllstand. Von oben in die Filterkammern führen, mit Tropfschlaufen, Durchführungen im Gehäuse per Kabelverschraubung.
+- **Aufbau auf Steckplatinen (EPLZON, Lochraster 2,54 mm):** Alle Bauteile leben auf diesen Platinen. Module werden nach Möglichkeit **gesteckt statt gelötet**, damit man sie einfach tauschen kann.
+  - **Signale und kleine Ströme** (unter ca. 3 A): über Stiftleisten und Buchsenleisten im 2,54-mm-Raster.
+  - **Leistungspfade** (über ca. 3 A): **nicht** über Stift- oder Buchsenleisten, die sind meist nur für 3 A ausgelegt. Stattdessen **Schraubklemmen im Raster 5,08 mm** (genau zwei Löcher der Platine). Betrifft die 12-V-Eingangsseite (20 A), Hauptschalter, Verteilung zu den Sicherungen, H-Brücke/Peltier, Heizpatrone und die Eingänge der Wandler. Ein Modul bleibt trotzdem tauschbar: Schrauben lösen, Stiftleiste für die Signale abziehen.
+  - Welche Verbindung wie ausgeführt wird, legt die Verbindungstabelle im Technik-Review fest ([15](15_review.md)).
+- **Steckverbinder** kommen aus dem eigenen Werkstattbestand.
+- **Steckbare Bauteile:** DIP-Chips (ATtiny85) im IC-Sockel, damit sie sich tauschen und separat programmieren lassen. Sicherungen in Haltern, damit sie sich ohne Löten tauschen lassen.
+
+## Passive Schutzmaßnahmen
+
+| Maßnahme | Schützt vor |
+|---|---|
+| Thermosicherung an der Heizpatrone | Trockenlauf, durchlegierter MOSFET |
+| ATO-Vorratsbehälter kleiner als der freie Platz im Becken | Überschwemmung, selbst bei dauerhaft laufender Pumpe. **Achtung:** Bei ca. 595 cm² Wasserfläche (gemessen) fasst 1 cm freie Höhe knapp 600 ml, und das Becken ist bis 2 mm unter die Kante befüllbar. Der Puffer entsteht nur durch einen tiefer gelegten Arbeitspegel und begrenzt den Vorrat auf wenige Tage (siehe [10](10_aktorik.md), [12](12_bestand_dooa.md)). Der maßgefertigte Drop-in-Tank lässt sich genau auf dieses Volumen abstimmen ([11](11_vorratstanks.md)) |
+| Tankventil schließt beim Abheben selbst | Tropfen und Auslaufen beim Auffüllen der Vorräte ([11](11_vorratstanks.md)) |
+| CO2-Nadelventil konservativ eingestellt | Tödliche CO2-Dosis, selbst bei dauerhaft offenem Magnetventil (am Becken ausprobieren). Ohne pH-Messung im Gerät die wichtigste CO2-Barriere |
+| Rückschlagventil in der CO2-Leitung, nah am Becken | Rücklauf von Beckenwasser in Blasenzähler, Magnetventil und Druckminderer bei leerer Kartusche oder geschlossenem Ventil |
+| Sicherungen pro Zweig (E48) | Überhitzte Kabel und Brand bei Kurzschluss. Nebeneffekt: Ein Fehler in einem kleinen Zweig legt nicht das ganze System lahm. Beim Peltier-Zweig startet das Gerät stattdessen kurz neu (siehe „Absicherung“) |
+| Netzteil außerhalb des Geräts | Keine Netzspannung in der Nähe des Wassers |
+| Elektronik über der Wasserlinie, Tropfschlaufen | Wasser in der Elektronik |

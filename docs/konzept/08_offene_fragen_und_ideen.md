@@ -1,0 +1,227 @@
+# 08 · Offene Fragen und Ideen
+
+*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66).*
+
+## Offene Entscheidungen
+
+### Gerät und Hardware
+- [x] ~~**ESP32-Variante:** C6 oder S3?~~ Entschieden 22.10.2026: **ESP32-S3** (E4, V27).
+- [x] ~~**Konkretes S3-Modul**~~ Entschieden 22.10.2026: ESP32-S3-DevKitC-1-N8R2 plus MCP23017 (E41, Pin-Bilanz in [02](02_hardware.md)).
+- [x] ~~**LED-Matrix einfarbig oder RGB?**~~ Entschieden: RGB, Houkem P1.25 64 × 32 (E38). Bestellt, Prüfliste nach Ankunft in [13](13_led_matrix.md).
+- [x] ~~**Netzteil:** GST160A12 oder GST220A12?~~ Entschieden 22.10.2026: **GST220A12** (E29).
+- [ ] **Steckervariante des GST220A12**, Eingangsbuchse und Kabelquerschnitt für **20 A** (keine Hauptsicherung, E49).
+- [x] ~~**Sicherungsblock: Reihenfolge und Werte**~~ Entschieden 22.10.2026 (E48): F1 3 A für den 5-V-Kreis vor dem Hauptschalter, F2–F6 hinter dem Hauptschalter (Peltier 10 A, Heizpatrone 5 A, Nebler 4 A, Pumpen 3 A, CO2 2 A). Details im Abschnitt „Absicherung“ in [02](02_hardware.md).
+- [x] ~~**Sicherungssystem**~~ Entschieden 22.10.2026 (E49): Feinsicherungen 5 × 20 mm, träge, Platinenhalter mit Schutzkappe, keine Hauptsicherung.
+- [x] ~~**Konkreter Sicherungshalter 5 × 20 mm**~~ Entschieden 22.10.2026 (E49): **ein Typ für alle, 5 × 20 Printmontage RM 15 mm, 10 A, mit Haube**, Alternative BLX-A (RM 22,3 mm). Details in [02](02_hardware.md). Verlauf der Suche:
+  - **Erster Kandidat, jetzt nur noch Ersatz für F2: Schurter OGN** (Markenteil, zum Einlöten, 10 A). Zwei Varianten: **0031.8201** (Beinchenabstand 22,5 mm) und **0031.8211** (25 mm). Dazu die transparente Schutzkappe **0853.0551**, die separat bestellt wird. Achtung, nicht die SMD-Variante 0031.8221 nehmen.
+  - **Raster:** Weder 22,5 noch 25 mm passen exakt auf 2,54 mm (9 bzw. 10 Löcher sind 22,86 bzw. 25,4 mm). Die Abweichung von ca. 0,4 mm ist wahrscheinlich mit leichtem Biegen machbar. Vor dem Kauf an der Zeichnung im Datenblatt prüfen oder ein Stück zur Probe bestellen.
+  - Bezugsquellen prüfen: RS, Reichelt, Conrad, Mouser.
+  - **Geprüfte Alternative mit exaktem Raster: TR5/TE5-Kleinstsicherungen** (runde bzw. eckige Kunststoffsicherungen mit zwei Drahtbeinchen im Abstand **5,08 mm** = genau 2 Löcher, steckbar in passende Sockel, Gehäuse schon berührungssicher). **Haken:** Träge gibt es sie nur bis **6,3 A** (z. B. Littelfuse 392: 0,8–6,3 A). Für F1, F3–F6 passend, für F2 (Peltier, 10 A) nicht. Damit wären es wieder zwei Systeme.
+  - **Einzelne Sicherungsclips** für 5 × 20 mm (zwei Clips pro Sicherung, einzeln eingelötet): Abstand der Clips frei wählbar. Beinchenmaße und Strombelastbarkeit noch nicht bestätigt, ohne Kappe.
+  - ~~TR5~~ Gefällt dem Nutzer nicht (22.10.2026).
+  - **Wieder im Rennen: Mini-Flachsicherungen (ATM) in Platinenhaltern** (Keystone 3568, bis 20–30 A; Littelfuse 0153, bis 15 A). Seit F0 entfallen ist, reicht **ein** Haltertyp für alle sechs Plätze (höchstens 10 A), und alle Werte (2, 3, 4, 5, 10 A) gibt es als Mini-Flachsicherung. Gefällt dem Nutzer optisch am besten. **Offen:** Ob die Beinchen ins 2,54-mm-Raster passen, war online nicht zu bestätigen (Zeichnung im Datenblatt prüfen oder ein Stück zur Probe bestellen). Kennlinie: Flachsicherungen sind etwas träger als flinke Glassicherungen, für Einschaltströme von Wandlern und Motoren üblich.
+  - ~~Mini-Flachsicherung~~ Verworfen: kein einziges Beispiel auf Lochraster gefunden (V32).
+- [ ] **Sicherungen kaufen:** Halter RM 15 mm mit Haube (10er-Pack), Sortiment träger 5 × 20-Sicherungen (2, 3,15, 4, 5 A), für F2 später eine 10-A-Sicherung träge nach UL (meist Keramik).
+- [ ] **Halter nach Ankunft prüfen:** Sitzt er im Lochraster ohne Gewalt? Wirken Kontakte und Haube solide?
+- [ ] **F2 im Betrieb prüfen** (wenn das Peltier kommt): Strom messen, Halter nach einer Stunde anfassen. Wird er spürbar warm, auf einen Markenhalter mit 10 A wechseln (Kandidat Schurter OGN).
+- [ ] **Aufbau auf Steckplatinen (EPLZON):** Grundregel steht (E49, „Gehäuse und Kabelführung“ in [02](02_hardware.md)): Signale über Stiftleisten, Leistungspfade über Schraubklemmen 5,08 mm. Offen: konkrete Zuordnung pro Modul, Platinengröße, wie viele Platinen. Wird in der Verbindungstabelle im Technik-Review festgelegt ([15](15_review.md)).
+- [x] ~~**Füllstandssensoren:** Modell und Anzahl~~ Entschieden 22.10.2026: **2× DFRobot SEN0205**, nur 5 V, Ausgang über Spannungsteiler. Rolle der zwei Sensoren siehe ATO unten.
+- [ ] **Beschattete Halterung** der Füllstandssensoren (Filterkammer?).
+- [ ] **ATO-Grenzen:** maximale Laufzeit pro Nachfüllvorgang und pro Tag; nach wie vielen Tagen ohne Nachfüllen gewarnt wird.
+- [ ] **Leitwertsensor:** Favorit DFRobot SEN0451, Alternative Atlas EZO (siehe [09](09_sensorik.md)). Noch offen:
+  - ~~1× oder 2×?~~ Entschieden: 1× (E35).
+  - Galvanische Trennung nötig (Analog-Isolator zwischen Wandlerboard und ADC)?
+  - Liegt der Leitwert des eigenen Beckenwassers im praxistauglichen Bereich (100–2000 µS/cm)? Mit einem Handmessgerät vorab prüfen.
+  - Darf das 5-m-Kabel gekürzt werden?
+  - Konkreter ADC-Baustein (z. B. ADS1115).
+- [ ] **Temperatur:** **2× DFRobot KIT0021 gewählt** (22.10.2026), siehe [09](09_sensorik.md). Noch offen:
+  - Heizlogik mit drei Werten: **2-aus-3** (ein Ausreißer wird überstimmt) oder bei jedem Widerspruch sperren?
+  - Ablauf des Offset-Abgleichs bei der Inbetriebnahme (Referenzthermometer?). Wie bei der Kalibrierung naheliegend geführt über die Web-App (E54), noch nicht entschieden.
+- [x] ~~**Kühlkörpertemperatur:** Die Lüfterregelung folgt ihr, ein Sensor dafür fehlt aber noch in der Bauteilliste.~~ Entschieden 22.10.2026: ein weiterer DS18B20 am Kühlkörper des AQ-75C ([02](02_hardware.md), [10](10_aktorik.md)).
+- [ ] **5-V-Budget:** Entschärft durch den 5,5-A-Buck (Pololu D36V50F5, 22.10.2026). Bleibt zu messen: Die RGB-Matrix zieht bei vollem Weiß geschätzt 1–2 A. Geplant: Strombegrenzung in der Firmware, echten Verbrauch nach Ankunft messen ([13](13_led_matrix.md)).
+- [x] ~~**Nebler hinter den Hauptschalter?**~~ Entschieden 22.10.2026: **ja** (E46).
+- [x] ~~**Konkreter Watchdog-Baustein** und Schaltung des Hauptschalters.~~ Entschieden 22.10.2026: **ATtiny85** als Watchdog, **IRF4905** high-side als Hauptschalter (E43, E44). Details in [14](14_watchdog_hauptschalter.md), offene Punkte unten.
+- [x] ~~**Umwälzpumpe schaltbar?**~~ Entschieden 23.10.2026: **ja**, eigenes D4184 am 5-V-Kreis vor dem Hauptschalter, Pull-up am Gate (Grundzustand an), Gate am MCP23017 (E58).
+- [ ] **D4184-Modul der Umwälzpumpe:** Hat das Modul einen Pull-down am Gate auf der Platine? Dann entfernen oder so überstimmen, dass der Pull-up sicher gewinnt (E58). Wert des Pull-ups im Schaltplan festlegen.
+- [ ] **Heizpatrone auswählen** (Modell, Hülse, Thermosicherung). *Eigenes Gespräch, später.*
+- [ ] **Encoder:** Modell mit passender Schutzklasse. Vorschläge kommen vom Nutzer. Gesucht ist ein Typ mit Rasten (eine Raste = ein Schritt, E60) und einem Taster, der schon beim Herunterdrücken sauber schaltet (E59).
+- [x] ~~**Interaktionskonzept:** Reicht der Encoder allein, oder braucht es 1–2 Tasten?~~ Entschieden 24.10.2026: **Encoder allein**, zwei Gesten, kein langer Druck (E59–E66). Die Pins für 1–2 Tasten bleiben am MCP23017 reserviert. Offene Details siehe „Bedienung am Gerät“ unten.
+- [x] ~~**RTC**~~ DS3231, Modul ohne Ladeschaltung (22.10.2026).
+- [x] ~~**Status-LED**~~ Entfällt (22.10.2026), Lebenszeichen über atmende Pixel der Matrix ([04](04_bedienung_und_alarme.md)).
+- [x] ~~**Lichtsensor**~~ VEML7700 bleibt, unsichtbar hinter der Gehäusewand (22.10.2026).
+- [ ] **Lichtsensor hinter dem Diffusor testen:** Wie viel Licht kommt durch die weiße Wand? Reicht die optische Trennung zur Matrix?
+- [x] ~~**Tongeber**~~ Piezo Murata PKM22EPPH4001-B0 (22.10.2026).
+- [ ] **Piezo-Treiber:** Lautstärke an 12 V im Gehäuse prüfen, Schallöffnung.
+- [ ] **Puffer auf dem Gerät:** Wie viele Tage Messwerte, in welchem Speicher (Flash-Verschleiß beachten)?
+
+### Bedienung am Gerät (seit E59–E66, siehe [04](04_bedienung_und_alarme.md))
+- [ ] **Übersicht der Navigationsarchitektur überarbeiten.** Ein erster Entwurf als Artifact vom 24.10.2026 ([Navigationsarchitektur am Gerät](https://claude.ai/artifact/AwXAhr4GkkEYbJKjYL8HeZ)) zeigt Ebenen und Seiten als Matrix-Kacheln. Kritik des Nutzers steht aus, soll in einem eigenen Gespräch besprochen werden.
+- [ ] **Nest-Analyse:** Menüführung des Nest Learning Thermostat (und Nest Hub) genauer ansehen, am besten an Videos vom echten Gerät. Fragen: Ist beim Öffnen eines Menüs etwas vorausgewählt? Wie erscheinen Meldungen und Fehler, während man im Menü ist (Überlagerung oder Sprung)? Wohin kommt man nach dem Bestätigen einer Meldung? Gibt es Popups, und wie sehen Bestätigungen aus? Aus der Google-Hilfe schon bekannt: Auf dem Startbildschirm ändert Drehen direkt die Zieltemperatur, Drücken öffnet das Menü, „Zurück“ ist ein Eintrag („Done“), folgenreiche Änderungen (z. B. Sprache) werden mit einem zweiten Druck oder „Abbrechen“ bestätigt.
+- [ ] **Wartung überall sichtbar machen** (E64): Rahmen in der Wartungsfarbe, Statusleiste oder atmende Pixel in der Wartungsfarbe? Favorit: Rahmen plus atmende Pixel. Eine Statusleiste kostet Höhe, ein Rahmen kann nur einen Zustand eindeutig zeigen.
+- [ ] **Alarmseite:** Was ist die zweite Option neben „Gesehen“? Kandidaten: „Wartung“ („ich kümmere mich drum“, passt zu V34) oder „Details“ (Verlauf des Werts, seit wann, wie schnell). Endgültiges Label für „Gesehen“ (Alternative „Ton aus“).
+- [ ] **Hinweis auf einen Alarm während der Bedienung** (E63): Die Paginierung ist nur beim Drehen sichtbar. Reicht dann der rote Punkt plus Ton, oder braucht es ein dauerhaftes Zeichen, solange man auf einer anderen Seite ist?
+- [ ] **Bleibt die Alarmseite fest, solange der Ton läuft?** Früher vorgeschlagen (Drehen wechselt die Seite nicht, damit „Gesehen“ immer sichtbar ist), vor E63. Passt das zu „nie wegreißen“, oder entfällt es?
+- [ ] **Menüeinträge mit „Starten“:** Ist jeder Eintrag (Nebel, Nachfüllen, Düngen, Wartung) eine Seite mit dem Button „Starten“? Hat „Starten“ beim Durchdrehen des Menüs den Fokus, startet ein versehentlicher Doppeldruck sofort eine Aktion. Alternative: Eintrag öffnet erst eine Unterseite.
+- [ ] **Watchdog-Sperre:** Reicht ein einzelner Button „Freigeben“ (ohne Vorauswahl, man muss bewusst hindrehen), oder braucht die heikelste Funktion des Geräts eine Stufe mehr?
+- [ ] **Bauteiltest** (E65): Zeitablauf aussetzen, solange ein Bauteil an ist? Die Heizpatrone braucht Minuten, bis sich die Temperatur bewegt. Gibt es einen Test, bei dem zwei Bauteile gleichzeitig laufen müssen? Welche Bauteile genau (siehe auch „Firmware und Betrieb“ unten)?
+- [ ] **Bauteiltest und Alarme:** Wird man im Bauteiltest von einem Alarm erreicht, der trotz Wartung durchkommt (z. B. Leck)? Hängt am Widerspruch zwischen 03 und 04, ob die Wartung alle oder nur die passenden Alarme unterdrückt ([15](15_review.md)).
+- [ ] **Info:** als dritte Ebene unter dem Menü, oder anders lösen (z. B. als Statusseiten im Karussell)?
+- [ ] **Druck auf einer reinen Statusseite:** nichts, oder Details (z. B. Verlauf der letzten Stunden, Minimum und Maximum von heute)?
+- [ ] **Laufende Aktion bei dunkler Matrix:** Bleibt die Matrix dunkel, oder zeigt sie gedimmt die Restzeit? Im zweiten Fall entfällt beim Stoppen der zusätzliche Weck-Dreh.
+- [ ] **Reihenfolge der Sonderseiten** untereinander (Vorschlag: Alarm, Sperre, ATO-Fehler, Wartung, Aktion).
+- [ ] **Paginierung:** Form (Punkte, Strich fürs Menü), Farben der Sonderseiten, Dauer des Ein- und Ausblendens.
+- [ ] **Pixelschrift und Labels:** Schrift festlegen, die etwa 10–12 Zeichen pro Zeile schafft. Alle Button-Labels darauf prüfen.
+- [ ] **Zeitablauf:** Wie viele Sekunden bis zur Rückkehr nach Hause?
+- [ ] **Klick-Prototyp im Browser:** Mausrad als Encoder (Rasten, Mittelklick als Druck), 64 × 32-Ansicht. So lässt sich die Struktur testen, bevor die Matrix da ist.
+
+### Watchdog und Hauptschalter (seit E43–E46, siehe [14](14_watchdog_hauptschalter.md))
+- [ ] **Schaltplan** mit allen Widerstandswerten (Pull-up am Gate des IRF4905, Gate-Widerstände der 2N7000, Pull-downs). Dazu die **sanfte Einschaltflanke** (Widerstand und Kondensator am Gate, einige Millisekunden) und der **Puffer-Elko** vor dem Hauptschalter (E48).
+- [ ] **Versorgung des ATtiny85:** Aus welchem 3,3-V-Regler? Ziel: Fällt seine Versorgung aus, ist der Hauptschalter aus.
+- [ ] **Rückmeldung an den ESP32:** Soll der ESP32 erfahren, dass der Watchdog gesperrt hat (z. B. über einen freien Eingang am MCP23017)? Wird für die Anzeige der Sperre am Gerät und in der Web-App gebraucht (E53).
+- [ ] **MOSFET-Typ:** Reicht der IRF4905 mit Kühlkörper, oder gibt es einen bedrahteten P-Kanal-Typ mit kleinerem Widerstand, der ohne Kühlkörper auskommt?
+- [ ] **Programmer für den ATtiny:** USBasp kaufen oder einen vorhandenen Arduino nutzen?
+- [ ] **Strom-Szenarien neu rechnen:** Der Nebler (ca. 2,2 A) läuft jetzt über den Hauptschalter.
+
+### Kühlung: DYT AQ-75C (seit E40, siehe [10](10_aktorik.md))
+- [ ] **Platz in Filterkammer 2:** Passen die vier Rohre neben die drei Schwämme? Was muss gekürzt oder umsortiert werden? K2 war auch für Heizpatrone und Füllstandssensoren vorgesehen.
+- [ ] **Gehäuse über dem Filter:** Schutz der Elektronik vor Nebel aus K1 und vor Kondensat der Kaltseite. Wo saugt der Lüfter an, wohin geht die warme Abluft?
+- [ ] **Heizen per Umpolen:** Wird der Kühlkörper im Winter so kalt, dass er beschlägt? Mindesttemperatur für den Kühlkörperfühler festlegen. Hinweis seit 26.10.2026: DYT hat das Heizen aus Kosten- und Zertifizierungsgründen gestrichen, nicht aus technischen. Eine Herstellerfreigabe gibt es nicht ([10](10_aktorik.md)).
+- [ ] **Laufzeit am Stück in der Firmware:** Laut Zensui soll ein Kühler innerhalb von 2 Stunden abschalten, ideal im Sommer innerhalb 1 Stunde. Sonst wird die Belastung für das Gerät groß. Das Original hat keine Schutzabschaltung ([10](10_aktorik.md)). Optionen:
+  - **Nur protokollieren:** Laufzeit pro Kühlzyklus mitschreiben, auf der Plattform auswerten.
+  - **Warnen:** ab 2 Stunden am Stück eine Warnung („Kühler kommt nicht nach, Raum zu warm?“).
+  - **Pausieren:** nach 2 Stunden eine Zwangspause. Schont das Peltier, lässt das Wasser aber wärmer werden. Zielkonflikt mit den Garnelen, die Wärme schlecht vertragen.
+- [x] ~~**Netzteil**~~ GST220A12, siehe oben.
+
+### Vorhandene Hardware (seit 19.10.2026, siehe [12](12_bestand_dooa.md))
+- [x] ~~Typenschilder ablesen~~ Erledigt 19.10.2026: Mistflow 24 V / 1 A, Sol Stand G LED-Treiber 18–24 V / 0,8 A, Umwälzpumpe JYC-D1022 5 V / 1–3 W ([12](12_bestand_dooa.md)).
+- [ ] **Hohlstecker des Mistflow:** Maß (5,5 × 2,1 oder 5,5 × 2,5 mm?), damit die Buchse am Gerät passt.
+- [ ] **Licht doch am Gerät (V8)?** Die Sol Stand G hängt an einem eigenen LED-Treiber (vermutlich Konstantstrom). Möglich wäre ein D4184 zwischen Treiber und Leuchte. Das würde Matter-Steckdose und Apple-Home-Automation einsparen und offline funktionieren. Prüfen: Stromstoß beim Wiedereinschalten? Treiber bliebe ein zweites Netzteil an der Steckdose.
+- [x] ~~Wasserfläche bestimmen~~ Vorderes Becken innen 29 × 20,5 × 12,5 cm ≈ 595 cm², befüllbar bis 2 mm unter die Kante (19.10.2026). Die Annahme von 600 cm² passt.
+- [ ] **Fläche der Filterkammern** messen. Sie zählt zur Wasserfläche dazu (mehr Volumen pro Millimeter Pegel).
+- [ ] **Arbeitspegel der ATO festlegen:** Wie weit unter der Füllgrenze (2 mm unter der Kante)? Der Abstand bestimmt den Puffer bis zum Überlaufen und damit die zulässige Größe des RO-Tanks (1 cm ≈ 0,6 L ≈ 2 Tage). Gleichzeitig muss der Pegel zum Mistflow passen (ca. 1 cm Wasser über seinem Sensor).
+- [ ] **Wohin läuft Wasser, wenn es über die Kante geht?** Über die Frontscheibe nach außen oder ins Becken dahinter? Davon hängt ab, wie gefährlich Überfüllen ist.
+- [ ] **Einbauort in den Filterkammern:** Füllstandssensoren (K2 oder K3?), Heizpatrone und Temperaturfühler (unten in K1 oder K2?). Passt alles neben Schwämme, Pumpe und Mistflow?
+- [ ] **Schläuche und Kabel ins Becken:** Reicht die Rohröffnung in der Seitenscheibe für CO2, ATO und Dünger? Bohren ist laut Hersteller nicht erlaubt.
+- [ ] **ATO-Pegel und Mistflow:** Der Mistflow will ca. 1 cm Wasser über seinem Sensor. Pegel der ATO darauf abstimmen.
+
+### ATO (seit der Pumpen-Recherche, siehe [10](10_aktorik.md))
+- [ ] **Rolle der Füllstandssensoren klären** (Software, eigenes Gespräch). Hardware-Folge: Die Halterung im Beruhigungsrohr so bauen, dass sich die Höhe beider Sensoren verstellen lässt. Dann passt sie zu beiden Varianten. Die Recherche nutzt sie als Start/Stopp (180 ml dazwischen), E31 als Arbeitsniveau + Überfüllschutz. Optionen:
+  - ~~**A · Drei Sensoren:** Start, Stopp (+3 mm), Überfüllschutz darüber.~~ Verworfen 22.10.2026: Es bleibt bei zwei Sensoren. Die Wahl liegt zwischen B und C.
+  - **B · Zwei Sensoren als Start/Stopp:** Überfüllen fangen nur noch Timeout, Hauptschalter und Vorratsvolumen ab. Ein verschmutzter Stopp-Sensor meldet eher „nass“ und stoppt früh, fällt also meist sicher aus.
+  - **C · Wie bisher (E31):** Ein Sensor für Start und Stopp. Dann gibt es viele kleine Füllvorgänge statt 1–3 großer, mit mehr Pumpengeräusch.
+- [ ] **Vorratsbehälter vs. passiver Schutz:** Bei ca. 595 cm² Wasserfläche (gemessen) fasst 1 cm freie Höhe knapp 600 ml. Rand gibt es kaum (befüllbar bis 2 mm unter die Kante), der Puffer entsteht also nur durch einen tiefer gelegten Arbeitspegel. Bei 1 cm Abstand ca. 0,6 l, also etwa 2 Tage. Kleinen Vorrat akzeptieren oder diese Schutzschicht aufgeben? Der Drop-in-Tank (E37) lässt sich auf das Volumen genau zuschneiden, siehe [11](11_vorratstanks.md).
+- [ ] **Verdunstung messen:** Die 2 l pro Woche sind eine Annahme (knapp 5 mm pro Tag, eher hoch).
+- [x] ~~**Dünger-Pumpe**~~ Ebenfalls DFR0523 (E42, 22.10.2026).
+- [ ] **Dünger-Dosierung kalibrieren:** Bei welcher Drehzahl sind wenige ml genau genug wiederholbar?
+- [ ] **Wägezelle (HX711) unter dem Vorrat:** genauerer Restmengen-Zähler und Warnung bei leerem Kanister. Lohnt sich das? Mit dem Drop-in-Tank passt sie gut unter die Bodenplatte. Einen Tankwechsel muss sie nicht erkennen, der wird in der Web-App eingetragen (E55, V38).
+- [x] ~~**Pumpen-Buck**~~ Pololu D36V50F6, 6 V (22.10.2026). Laut DFRobot nimmt die DFR0523 5–6 V, der Motor ist auf 6 V ausgelegt.
+- [x] ~~Füllstand in den Vorratstanks~~ Erstmal weggelassen (22.10.2026). Die Firmware schätzt die Restmenge aus der Pumpenlaufzeit. Wägezelle oder kapazitiver Sensor bleiben als spätere Option.
+
+### Vorratstanks (seit E37, siehe [11](11_vorratstanks.md))
+- [ ] **Maße:** Wie breit und hoch ist der Spalt hinter dem Becken? Daraus Querschnitt und Höhe beider Tanks.
+- [ ] **Material des Krups-Tankbodens** (SAN oder ABS?), damit der 2K-Kleber passt.
+- [ ] **Schlauchübergang:** Der Stutzen der Basis ist für 4/6-mm-Schlauch. Wie geht es an die Anschlüsse der DFR0523 und der Dünger-Pumpe (Reduzierstück)?
+- [ ] **Heberwirkung:** Liegt der Tankboden über oder unter dem Wasserspiegel? Schlauchauslass im Becken oberhalb der Wasserlinie enden lassen, damit nichts zurücklaufen kann?
+- [ ] **Leckschutz am Tankplatz:** Auffangwanne, zweiter Leckagesensor oder beides?
+- [ ] **Ein oder zwei Dünger-Tanks** (z. B. Eisen und NPK getrennt)? Bisher ist nur eine Dünger-Pumpe vorgesehen.
+- [ ] **Dünger-Verträglichkeit:** Halten Lippendichtung und Edelstahlsieb der Basis Flüssigdünger dauerhaft aus?
+
+### pH und CO2 (seit E33)
+- [ ] **Welches pH-Handmessgerät?** Kriterien: Doppelkammer-Referenz, tauschbare Elektrode, zeigt Steilheit und Offset nach dem Kalibrieren an.
+- [ ] **CO2-Überwachung ohne pH-Sonde:** Wie merkt man eine leere Flasche früher als bei der wöchentlichen Messung? Ideen: Drucksensor oder Manometer an der Flasche, Blasenzähler, Dauertest (Drop Checker) im Becken. Für das bestellte Set siehe [10](10_aktorik.md) (Wägezelle, optische Blasenzählung).
+- [ ] **Reicht das Nadelventil allein als Schutz gegen CO2-Überdosis?** Bisher war der pH-Abfall eine zweite Absicherung.
+- [ ] **CO2-Berechnung aus pH und KH** auf der Plattform: KH-Tropfentest wie oft?
+
+### Firmware und Betrieb
+- [x] ~~**CO2 vor dem Licht starten?**~~ Entschieden 22.10.2026: **CO2 startet mit dem Tagesbeginn, kein Vorlauf**, aus ca. 1 h vor Licht aus. Einfacher, und im kleinen Becken mit emersem Anteil bringt der Vorlauf wenig. Die Garnelen haben Vorrang vor dem Pflanzenwachstum (siehe [10](10_aktorik.md)).
+- [ ] **Konkrete Werte:** Fallback-Uhrzeit für den Tagesbeginn, Lichtdauer, Nebelfenster. (Ein Zeitfenster für den Start gibt es nicht mehr, E18.)
+- [ ] **Grenzwerte und Stufen:** Welche Situation ist Info, Warnung, Alarm? Ab wann eskaliert was wie schnell? Werden in der Web-App eingestellt (E52), hier geht es um sinnvolle Startwerte.
+- [ ] **Was als „schlimmer“ zählt** (E16): fester Betrag pro Messwert, z. B. 1 °C bei der Temperatur.
+- [ ] **Eskalationszeiten:** Wartezeiten zwischen den Stufen und die Erinnerung nach dem Quittieren je Stufe (z. B. Warnung höchstens am nächsten Morgen, Alarm nach einigen Stunden).
+- [ ] **Dauer des Wartungsmodus** und der Aktionen am Gerät (z. B. wie lange Nebel). Vorwarnung (2 Minuten) und Verlängerung (+30 min) stehen fest (E56).
+- [ ] **Übersteht die Wartung einen Neustart?** Hängt die Firmware mitten im Wasserwechsel, startet der Watchdog neu. Ohne gespeicherten Wartungszustand laufen danach Umwälzpumpe (E58), ATO und Alarme wieder an. Wartung samt Restzeit im Flash oder im RTC-Speicher sichern? Flash-Verschleiß beachten.
+- [ ] **Welche Aktionen** kommen ins Gerätemenü (Kandidaten: Nebel, nachfüllen, düngen), und welche Bauteile in den Bauteiltest (E51, E65)?
+- [ ] **Zeitfenster der Diagnosen** (z. B. wie lange Heizen ohne Temperaturanstieg bis „Heizung wirkt nicht“).
+- [x] ~~**Kalibrierung der Peristaltikpumpen:** wie oft, wie geführt?~~ Entschieden 23.10.2026: geführt in der Web-App, das Gerät führt nur aus, Wartungsmodus automatisch (E54). Wie oft: bei der Einrichtung und nach einem Schlauchwechsel. Offen bleibt der genaue Ablauf der Schritte in der Web-App.
+- [ ] **Wann öffnet der ESP32 den Hauptschalter selbst?** Kandidaten: Temperaturfühler widersprechen sich, I²C-Bus hängt, Wasserstand unplausibel. Genaue Liste festlegen ([14](14_watchdog_hauptschalter.md)).
+- [ ] **Lebenszeichen an den Watchdog** aus der echten Regelschleife senden (Sensoren gelesen, Plausibilität geprüft), nicht aus einem Timer, der weiterläuft, während die Regelung hängt.
+- [ ] **Werte für den Watchdog** (Programm im ATtiny): Schonfrist nach dem Start, Wartezeit im Betrieb, N Eingriffe pro Zeitraum bis zur Sperre (E45).
+- [ ] **Vorsichtig hochfahren** nach jedem Neustart: erst Sensoren lesen und prüfen, dann den Hauptschalter freigeben.
+- [ ] **Neustarts protokollieren und eskalieren:** Jeder Watchdog-Neustart ein digitaler Hinweis, wiederholt ohne Reaktion ein Alarm, Sperre mit Alarm (E45). Wie erfährt der ESP32 nach dem Booten, dass der Neustart vom Watchdog kam? Der Grund erscheint auch auf der Info-Seite (E51).
+- [ ] **Neustart-Schleife durch Kurzschluss erkennen** (E48): Vor dem Freigeben im Flash vermerken „Freigabe läuft“, nach einigen Sekunden stabilen Betriebs löschen. Steht der Vermerk beim Booten noch da und war der Grund ein Spannungseinbruch, mitzählen und nach N Versuchen sperren. Wie viele Sekunden, wie viele Versuche? Lasten nach der Freigabe nacheinander einschalten, um den Zweig zu benennen? Flash-Verschleiß beachten ([14](14_watchdog_hauptschalter.md)).
+- [x] ~~**Sperre aufheben:** am Encoder, in der App oder beides?~~ Entschieden 23.10.2026: **nur am Gerät**, die Web-App zeigt die Sperre nur an (E53). ATO-Fehler dagegen am Gerät und in der Web-App.
+
+### Plattform
+- [ ] **Backend:** Supabase (passt fachlich besser zu Messreihen) oder Firebase (Hosting und Push enthalten, weniger Dienste)? Preise und Limits vorher erneut prüfen.
+- [ ] **Kommunikationsweg Gerät ↔ Backend** ohne MQTT-Broker (HTTPS, WebSocket, Realtime-Funktion). Für die Leitwert-Kalibrierung muss die Web-App den aktuellen Messwert live sehen (E54).
+- [ ] **Wächter:** intern belassen oder extern ausbauen? Wie lange Stille bis zum Alarm?
+- [ ] **Datenverdichtung:** Ab welchem Alter welche Auflösung?
+- [ ] **Datenmodell** für das gemeinsame Ereignisprotokoll (automatisch + manuell), inkl. pH-Messungen, Kalibrierwerten des Handmessgeräts und der Einträge nach dem Wartungsmodus (E55).
+
+### Apple Home
+- [ ] **Welche Matter-Gerätetypen** für „Tag beginnt“, „Licht soll an sein“ und die optionalen Modi? Für „Tag beginnt“ wäre ein Schalter elegant, bei dem **Ausschalten den Tagesstart zurücksetzt** (E18).
+- [ ] **Apple-TV-Modell:** aktuelle Modelle kurz vor dem Kauf prüfen (Ethernet/Thread-Variante empfohlen).
+
+### Review (seit E47, siehe [15](15_review.md))
+- [ ] **Großer Technik-Review**, sobald alle Hardware-Komponenten feststehen: Verbindungstabelle, Ausfallanalyse, Checkliste.
+- [ ] **Doku-Review** beim nächsten Meilenstein, inklusive der ersten Funde in [15](15_review.md).
+
+## Früh am Prototyp testen
+
+Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau prüfen:
+
+- [ ] Sensor in Apple Home als zuverlässiger Auslöser für die Steckdosen-Automation.
+- [ ] Feuert „Beim Aufwachen“ auch bei manuell beendetem Schlafmodus?
+- [ ] Wie schnell und zuverlässig reagiert die Kette Aufwachen → „Tag beginnt“ → Licht in der Praxis?
+- [ ] Web-Push auf iPhone und iPad über die Home-Bildschirm-Web-App: Zuverlässigkeit im Alltag.
+- [ ] Rückweg „Gesehen“ aus der Web-App bis zum Gerät (für die Eskalation).
+- [ ] Einrichtung einmal durchspielen: Speicher per USB löschen, mit der Home-App neu koppeln (WLAN kommt dabei mit). So sieht später auch ein WLAN-Wechsel aus ([05](05_apple_home.md)).
+- [ ] Helligkeit der Matrix auf kleinster Stufe im dunklen Schlafzimmer.
+- [ ] LED-Matrix nach Ankunft: HUB75-Signalzuordnung (A–E → Zeilentreiber), Stromaufnahme, Pixel-Zuordnung, Flackern bei laufendem WLAN. Vollständige Prüfliste in [13](13_led_matrix.md).
+- [ ] Encoder-Bedienung im Halbschlaf: Klappt Quittieren mit Drehen und Drücken (E62), ohne Licht und ohne Brille?
+- [ ] Encoder-Bedienung blind: Findet man über Anschläge und Rasten zuverlässig Menü und „Zurück“ (E60)? Fehlt ein Notausgang per langem Druck (V42)?
+- [ ] Lesbarkeit der Button-Labels und der Fokusmarkierung auf der Matrix aus 1–2 m Abstand.
+- [ ] Verhalten der ESP32-Pins beim Booten mit den gewählten Pins (Oszilloskop oder LED).
+- [ ] CO2-Menge einstellen: einmal einen Tagesverlauf mit dem pH-Handmessgerät aufnehmen (vor CO2-Start, in der ersten Stunde alle 15 min, mittags, abends). Zeigt auch, wie schnell das CO2 nach dem Start ansteigt.
+- [ ] CO2-Nadelventil: Welche Einstellung ist auch im Dauerbetrieb unbedenklich?
+- [ ] CO2-Set nach Ankunft: Prüfliste in [10](10_aktorik.md) (Hohlstecker, Polarität, Spulenstrom, Dichtigkeit).
+- [ ] Optische Füllstandssensoren: Schalten sie zuverlässig bei Beckenlicht an und aus, bei laufendem Nebler (Kondensat) und bei Wellen der Umwälzpumpe?
+- [ ] Volumen zwischen den Füllstandssensoren einmal von Hand mit Messbecher bestimmen (gerechnet 180 ml, mit Einbauten eher 120–150 ml).
+- [ ] DFR0523: Was tut der Treiber, wenn das Servo-Signal ausfällt oder der ESP32 bootet? Stoppt er sicher?
+- [ ] DFR0523: Lautstärke im Schlafzimmer bei langsamster Einstellung, mit und ohne Entkopplung.
+- [ ] DFR0523: Löst der Anlaufstrom einen Spannungseinbruch am ESP32 aus (Elko ausreichend)?
+- [ ] Umwälzpumpe (E58): Läuft sie beim Booten, bei gehaltenem Reset des MCP23017 und bei abgezogenem Steuersignal sicher an (Pull-up wirkt)? Springt sie nach der Wartung zuverlässig wieder an, auch wenn nach einem Wasserwechsel Luft im Pumpenkopf ist?
+- [ ] Drop-in-Tank: Erst den unveränderten Krups-Tank auf der Basis testen. Dann den Eigenbau oft blind abheben und einsetzen: Trifft er den Dorn ohne Verkanten, bleibt alles trocken?
+- [ ] Drop-in-Tank: Klebestelle Flansch ⟷ Acryl über Wochen dicht? (Gefüllt stehen lassen, Küchenpapier darunter.)
+- [ ] Saugen DFR0523 und Dünger-Pumpe zuverlässig durch Bodenventil und Sieb an?
+- [ ] Hält die Pumpe im Stillstand dicht, auch wenn Heberwirkung anliegt?
+- [x] ~~Sol Stand G: Geht die Leuchte nach einer Stromunterbrechung von selbst wieder an?~~ Ja, getestet mit der Smart-Steckdose (19.10.2026).
+- [ ] Mistflow: Wie stark erwärmt eine Nebelsession das Wasser? Wie viel Strom zieht er wirklich (Netzteil-Grenze 1 A)? Danach Sicherung F4 (4 A) prüfen.
+- [ ] JYC-D1022: Reicht die Förderung für eine halb gefüllte Kaskadenrinne (Voraussetzung für den Mistflow)?
+- [ ] Mistflow: Wie stark ändert sich die Nebelmenge über den Hub zwischen den Füllstandssensoren (ca. 3 mm)?
+- [ ] AQ-75C nach Ankunft: erst original betreiben (Kühlleistung, Lautstärke, Strom, **Laufzeit pro Kühlzyklus an einem warmen Tag** als Referenz), dann öffnen. Prüfliste in [10](10_aktorik.md).
+- [ ] CO2-Ventil: Spulenstrom messen, danach F6 ggf. von 2 auf 1 A senken.
+- [ ] Watchdog: ESP32 absichtlich einfrieren. Öffnet der Hauptschalter? Startet der ESP32 neu? Gibt er erst nach dem ersten Lebenszeichen wieder frei?
+- [ ] Watchdog: ATtiny stromlos oder herausgezogen. Ist der Hauptschalter aus?
+- [ ] Watchdog: Neustart-Sperre nach N Eingriffen auslösen und am Encoder wieder aufheben.
+- [ ] Bootzeit des ESP32 messen, normal und nach einem Firmware-Update, und mit der Schonfrist des Watchdogs vergleichen.
+- [ ] IRF4905 bei 8–10 A: Wie warm wird er? Reicht der Kühlkörper?
+- [ ] Hauptschalter einschalten mit allen Lasten dran: Bleibt das Netzteil an, oder geht es wegen des Einschaltstroms kurz aus? Einschaltflanke danach einstellen.
+- [ ] Kurzschluss hinter dem Hauptschalter simulieren (z. B. mit einer kleinen Sicherung als Testlast): Startet das Gerät neu, erkennt die Firmware die Schleife und sperrt sie nach N Versuchen?
+
+## Ideen für später
+
+- **Eskalation an eine Vertretung:** Wird ein Alarm im Urlaub nicht innerhalb von z. B. 30 Minuten quittiert, geht er an jemanden mit Schlüssel. Für ein Produkt ein echtes Alleinstellungsmerkmal.
+- **Native iOS-App:** Mitteilungen mit Knöpfen (Gesehen, Erledigt, Wartung starten), Widgets, Live-Aktivität mit Wartungs-Countdown auf dem Sperrbildschirm, Kurzbefehle-Integration.
+- **Zweiter Mikrocontroller (Sicherheitsstufe B)** mit eigenen Sensoren und Grenzwerten, falls der eigenen Firmware nicht genug vertraut wird.
+- **Externer Wächter** (z. B. Healthchecks.io) für Unabhängigkeit vom eigenen Backend.
+- **Apple-Home-Leckagesensor** als zusätzlicher, backend-unabhängiger Benachrichtigungsweg.
+- **Wasserwechsel-Erinnerung nach Bedarf** statt nach Kalender (Leitwerttrend).
+- **Gelernte Verdunstung** pro Jahreszeit als Basis für Leck- und Verstopfungserkennung.
+- **Sounddesign** für den Tongeber: Navigationstöne (Raste, Anschlag, Klick beim Auslösen, E66), Bestätigung, Startton, Vorwarnton vor dem Ende der Wartung, klar abgegrenzter Alarmton. Idee: Vorwärts und Zurück mit steigendem bzw. fallendem Zweiklang unterscheiden.
+- **Icon-Sprache** für die Matrix.
+- **Produktgedanke:** Matter-Zertifizierung, Onboarding ohne Router-Konfiguration, Mehrbecken-Unterstützung. Dann bräuchte es auch Pairing und Kontoverknüpfung für andere Nutzer (heute bewusst weggelassen, V36).
+- **Vom Apple-Schlafplan die Weckzeit vorab lesen**, um CO2 rechtzeitig vor dem Licht zu starten. Niedrige Priorität: Für den Start reicht CO2 mit dem Tagesbeginn (siehe oben).
+- ~~**pH-Eintrag direkt am Gerät** per Encoder~~ Verworfen 23.10.2026: Einträge gehören aufs Handy, am Gerät wird es zu kompliziert (E55).
+- ~~**Kontakt „Tank sitzt“** an der Tankbasis~~ Verworfen 23.10.2026: Ein Tankwechsel wird nicht erkannt, sondern eingetragen (E55, V38).
+- **Laststrom-Diagnose** über einen Stromsensor hinter dem Hauptschalter („Heizung an, aber kein Strom“). Wäre mit einem „intelligenten“ High-side-Schalter eingebaut gewesen (V30).
