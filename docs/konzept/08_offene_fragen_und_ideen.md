@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt.*
+*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -28,14 +28,13 @@
 - [x] ~~**Füllstandssensoren:** Modell und Anzahl~~ Entschieden 22.10.2026: **2× DFRobot SEN0205**, nur 5 V, Ausgang über Spannungsteiler. Rolle der zwei Sensoren siehe ATO unten.
 - [ ] **Beschattete Halterung** der Füllstandssensoren (Filterkammer?).
 - [ ] **ATO-Grenzen:** maximale Laufzeit pro Nachfüllvorgang und pro Tag; nach wie vielen Tagen ohne Nachfüllen gewarnt wird.
-- [ ] **Leitwertsensor:** Favorit DFRobot SEN0451, Alternative Atlas EZO (siehe [09](09_sensorik.md)). Noch offen:
+- [x] ~~**Leitwertsensor**~~ Entschieden 26.10.2026: **Atlas Mini Conductivity K 1.0 Kit** (E69, V49). Die Fragen zur galvanischen Trennung, zum 5-m-Kabel und zum ADC-Baustein entfallen damit.
   - ~~1× oder 2×?~~ Entschieden: 1× (E35).
-  - Galvanische Trennung nötig (Analog-Isolator zwischen Wandlerboard und ADC)?
-  - Liegt der Leitwert des eigenen Beckenwassers im praxistauglichen Bereich (100–2000 µS/cm)? Mit einem Handmessgerät vorab prüfen.
-  - Darf das 5-m-Kabel gekürzt werden?
-  - Konkreter ADC-Baustein (z. B. ADS1115).
+  - ~~Liegt der Leitwert des Beckenwassers im Messbereich?~~ Beckenwasser 200–1000 µS/cm, passt.
+- [ ] **Leitwert-Kalibrierlösungen:** Welche liegen dem Kit bei? Ggf. 1413 µS/cm (und optional 447 µS/cm) dazubestellen ([09](09_sensorik.md)).
+- [ ] **SMA-Steckverbindungen der EC-Sonde:** Wo sitzen sie (Sonde ↔ Verlängerung ↔ Carrier Board), damit sie trocken bleiben? Kabellänge der Mini-Sonde beim Auspacken prüfen (Quellen nennen 45 cm bzw. 1 m).
 - [ ] **Temperatur:** **2× DFRobot KIT0021 gewählt** (22.10.2026), siehe [09](09_sensorik.md). Noch offen:
-  - Heizlogik mit drei Werten: **2-aus-3** (ein Ausreißer wird überstimmt) oder bei jedem Widerspruch sperren?
+  - ~~Heizlogik mit drei Werten: 2-aus-3 oder bei jedem Widerspruch sperren?~~ Entschieden 26.10.2026: zwei Fühler, bei Widerspruch sperren (E70, V50).
   - Ablauf des Offset-Abgleichs bei der Inbetriebnahme (Referenzthermometer?). Wie bei der Kalibrierung naheliegend geführt über die Web-App (E54), noch nicht entschieden.
 - [x] ~~**Kühlkörpertemperatur:** Die Lüfterregelung folgt ihr, ein Sensor dafür fehlt aber noch in der Bauteilliste.~~ Entschieden 22.10.2026: ein weiterer DS18B20 am Kühlkörper des AQ-75C ([02](02_hardware.md), [10](10_aktorik.md)).
 - [ ] **5-V-Budget:** Entschärft durch den 5,5-A-Buck (Pololu D36V50F5, 22.10.2026). Bleibt zu messen: Die RGB-Matrix zieht bei vollem Weiß geschätzt 1–2 A. Geplant: Strombegrenzung in der Firmware, echten Verbrauch nach Ankunft messen ([13](13_led_matrix.md)).
@@ -190,6 +189,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] Encoder-Bedienung blind: Findet man über Anschläge und Rasten zuverlässig Menü und „Zurück“ (E60)? Fehlt ein Notausgang per langem Druck (V42)?
 - [ ] Drehrichtung beim Encoder oben (E67): Von oben gesehen läuft beim Drehen im Uhrzeigersinn die Vorderkante nach links. Bedeutet „im Uhrzeigersinn“ trotzdem intuitiv „weiter, nach rechts“ (wie beim Lautstärkeknopf), auch wenn man mit einem Finger an der Vorderkante dreht? Beide Varianten am Klick-Prototyp oder am Breadboard ausprobieren ([16](16_vorbilder_drehbedienung.md)). Beim E33 kommt im Uhrzeigersinn A vor B ([17](17_encoder.md)), die Zuordnung in der Firmware also umschaltbar halten.
 - [ ] Lesbarkeit der Button-Labels und der Fokusmarkierung auf der Matrix aus 1–2 m Abstand.
+- [ ] Beide DS18B20 vor dem Einbau mit einem Referenzthermometer vergleichen (Fälschungen, [09](09_sensorik.md)). Montageorte festlegen: zwei verschiedene Stellen, beide unter dem ATO-Startpunkt (E70).
 - [ ] Verhalten der ESP32-Pins beim Booten mit den gewählten Pins (Oszilloskop oder LED).
 - [ ] CO2-Menge einstellen: einmal einen Tagesverlauf mit dem pH-Handmessgerät aufnehmen (vor CO2-Start, in der ersten Stunde alle 15 min, mittags, abends). Zeigt auch, wie schnell das CO2 nach dem Start ansteigt.
 - [ ] CO2-Nadelventil: Welche Einstellung ist auch im Dauerbetrieb unbedenklich?

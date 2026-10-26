@@ -1,6 +1,6 @@
 # 07 · Entscheidungen
 
-*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben. E68: Encoder Elma E33 gewählt (V47, V48).*
+*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben. E68: Encoder Elma E33 gewählt (V47, V48). E69: Leitwertsensor Atlas, E70: Temperatur nur zweifach (V49, V50).*
 
 Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor eine Frage neu diskutiert wird: hier nachsehen. Eine Entscheidung darf natürlich wieder geöffnet werden, aber dann mit neuen Argumenten.
 
@@ -76,6 +76,8 @@ Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor
 | E66 | **Töne als Navigationshilfe:** ein Ton pro Raste beim Blättern, ein anderer am Anschlag, ein Klick beim Auslösen. Sie zählen zu den Bedienungstönen, folgen also der Nachtruhe und sind abschaltbar (entschieden 24.10.2026) | Der Encoder hat keinen fühlbaren Anschlag, der Ton ersetzt ihn. Der Piezo klingt mit kurzen Tonfolgen am besten. Vorbild: der Klick des iPod-Rads |
 | E67 | **Encoder auf der Oberseite des Gehäuses.** Die Drehachse steht damit senkrecht (entschieden 26.10.2026) | Folgen: Der Finger bewegt sich beim Drehen waagerecht, das passt zum waagerechten Karussell (Vorbild Apple Watch: Bewegung auf dem Screen folgt der Fingerbewegung, [16](16_vorbilder_drehbedienung.md)). Tropfwasser von oben beim Durchbruch beachten ([02](02_hardware.md)). Welche Drehrichtung „weiter“ bedeutet, wird am Prototyp getestet ([08](08_offene_fragen_und_ideen.md)) |
 | E68 | **Encoder: Elma E33-VT652-M45T.** Mechanisch, 16 Rasten bei 16 PPR, Rastmoment 1,5 Ncm, Taster 6 N, Achs- und Frontplattendichtung IP68, kurze Edelstahlachse (Typ 45, 5 mm). Auf ein Trägerplatinchen aus Lochraster gelötet, 4-polige Stiftleiste (GND, A, B, SW). Für den Breadboard-Aufbau ein günstiges Encoder-Modul (entschieden 26.10.2026) | Erfüllt alle Anforderungen aus E59/E60: eine Raste = ein voller Signalzyklus, 22,5° pro Raste lassen sich blind zählen, Taster prellt unter 2 ms. IP68 gegen den Nebel des Mistflow und gegen Tropfwasser von oben, denn der Encoder sitzt auf der Oberseite (E67). Vergoldete Kontakte. Passiv, direkt an 3,3 V. 1,5 statt 2,5 Ncm, weil der Knopf klein wird (1–2 cm) und sich stramme Rasten dann grob anfühlen. Kurze Achse passt unter einen Knopf von höchstens 10 mm Höhe. Teuer (ca. 40 €), aber in der Klasse „abgedichtet, mit Taster, klein, einzeln lieferbar“ die günstigste gefundene Lösung. Siehe V47, V48 und [17](17_encoder.md) |
+| E69 | **Leitwert: Atlas Scientific Mini Conductivity K 1.0 Kit** (EZO-EC auf isoliertem Carrier Board, Mini-Sonde K 1.0, dauerhaft tauchbar). Versorgung 3,3 V, Anschluss über I²C (entschieden 26.10.2026) | Günstiger als die DFRobot-Lösung (ca. 200 € statt ca. 241 €), fertige Werte über I²C (E34), galvanische Trennung eingebaut, keine Anforderung an exakt 5 V, Messbereich deckt 200–1000 µS/cm sicher ab. Siehe V49, [09](09_sensorik.md) |
+| E70 | **Temperatur nur zweifach:** 2× DS18B20, je an einem eigenen GPIO. Kein dritter Wert, keine 2-aus-3-Logik. Bei Widerspruch oder Ausfall wird das Heizen gesperrt (wie bisher, [03](03_firmware_und_betrieb.md)). Die Temperaturkompensation des Leitwerts nutzt Nr. 1, ersatzweise Nr. 2 (entschieden 26.10.2026) | Ein dritter Wert ist Overkill („Reasonable bleiben“), der Leitwert braucht keinen eigenen Fühler mehr. Gemeinsame Fehler zweier gleicher Fühler fangen die Firmware (85,0 °C, −127 °C, CRC) und die getrennte Montage ab ([09](09_sensorik.md)). Siehe V50 |
 
 ## Verworfen und warum
 
@@ -108,7 +110,7 @@ Kein Home-Assistant-Server vorhanden, und Apple Home spricht Matter, nicht ESPHo
 Gerät wäre aus dem ganzen Internet erreichbar; bei DS-Lite-Anschlüssen unmöglich; für ein Produkt unzumutbar.
 
 ### V6 · Bimetall-Thermoschalter
-Nicht nötig: Es gibt zwei dedizierte Temperaturfühler (plus das PT1000 in der EC-Sonde, falls der Kandidat SEN0451 genommen wird).
+Nicht nötig: Es gibt zwei dedizierte Temperaturfühler.
 **Bewusst akzeptiertes Restrisiko:** Alle Fühler werden von derselben Firmware gelesen. Gegen einen Logikfehler, der trotz korrekter Messwerte weiterheizt, gibt es keine Barriere außerhalb der Firmware. Die Thermosicherung schützt nur vor Trockenlauf.
 
 ### V7 · Zweiter Mikrocontroller als unabhängiger Aufpasser
@@ -345,6 +347,23 @@ Erwogen: Encoder der Bauart EC11 mit Taster (z. B. Bourns PEC11, Alps EC11/EC12)
 Ebenfalls angesehen: **Bourns 3315** (abgedichtet, ab ca. 3 €), hat aber keinen Taster und nur eine 3,18-mm-Achse. **Elma E37**: Doppelencoder mit zwei Knöpfen ineinander, nicht gebraucht.
 
 Ersetzt durch E68. Für den Breadboard-Aufbau bleibt ein günstiges Modul sinnvoll.
+
+### V49 · DFRobot SEN0451 als Leitwertsensor (verworfen am 26.10.2026)
+War bis dahin Favorit: Industriesonde K=1 für Dauerbetrieb, PT1000 integriert.
+- **Teurer:** inkl. MwSt. SEN0451 203,13 € (DigiKey DE) + ADS1115-Modul DFR0553 ca. 16 € + Analog-Isolator DFR0504 ca. 22 € = **ca. 241 €**, mit Isolator auch fürs PT1000 ca. 263 €. Das Atlas-Kit kostet ca. 200 €.
+- **Analoger Ausgang** (0–3 V), braucht einen externen ADC. Atlas liefert fertige Werte über I²C und erfüllt E34 direkt.
+- **Galvanische Trennung selbst lösen:** Der Isolator DFR0504 braucht 5,0 ± 0,1 V, sonst wird das Ergebnis ungenau. Der Pololu D36V50F5 liefert 5 V ±4 % (4,8–5,2 V) mit ca. 100–150 mV Schwankung, am selben Kreis hängen Matrix, Umwälzpumpe und ESP32. Lösbar (Kalibrieren unter realer Spannung, Mitteln, eigener Linearregler), aber zusätzlicher Aufwand.
+- **Mehr Stationen im Signalweg** (Wandlerboard → Isolator → ADC). Umrechnung und Kalibrierwerte müsste die Firmware selbst übernehmen.
+- Das einzige echte Plus, das PT1000 als dritter Temperaturwert, wird nicht mehr gebraucht (E70). Es bleibt das einheitliche Gravity-Steckersystem, und das rechtfertigt den Rest nicht.
+
+Ersetzt durch E69.
+
+### V50 · Dritter Temperaturwert und 2-aus-3-Logik (verworfen am 26.10.2026)
+Mit dem SEN0451 wäre dessen PT1000 ein dritter Wert mit eigenem Messprinzip gewesen. Offen war, ob die Heizlogik dann 2-aus-3 entscheidet (ein Ausreißer wird überstimmt). Das PT1000 entfällt mit V49. Als Ersatz erwogen:
+- **Dritter DS18B20:** gleiches Messprinzip, gleiche Schwächen, dazu ein weiterer GPIO (Pin-Bilanz knapp) oder ein geteilter Bus.
+- **Atlas-PT1000-Kit** (EZO-RTD + Fühler, 61,95 €): löst das Prinzip-Problem, kostet aber und bringt nichts ohne 2-aus-3-Logik.
+
+Ein dritter Wert ist für ein Gerät dieser Größe nicht nötig. Ersetzt durch E70.
 
 ### Nicht weiter verfolgt
 Google Workspace und Squarespace-Domain spielen für das Projekt keine Rolle.

@@ -21,7 +21,7 @@ Die Web-App ist im Alltag die **Zentrale** (E50). Alles, was man in Apple Home a
 - **Tagesstart** auslösen und zurücksetzen (E18).
 - **Aktionen** wie am Gerät (z. B. Nebel, nachfüllen, düngen) und eine **laufende Aktion stoppen**, auch eine automatische Nebelsession (E57).
 - **Wartungsmodus** starten, **verlängern** und beenden (E56).
-- **Geführte Kalibrierung** von Pumpen und Leitwertsonde. Schaltet automatisch den Wartungsmodus ein, das Gerät führt nur aus (E54). Für den Leitwert zeigt die Web-App den aktuellen Messwert live.
+- **Geführte Kalibrierung** von Pumpen und Leitwertsonde. Schaltet automatisch den Wartungsmodus ein, das Gerät führt nur aus (E54). Für den Leitwert zeigt die Web-App den aktuellen Messwert live. Die Kalibrierung speichert das EZO-Board selbst, das Gerät schickt nur die Kalibrierbefehle (E69).
 - **ATO-Fehler freigeben** (E53).
 - **Watchdog-Sperre anzeigen:** dass gesperrt ist, warum, und dass man am Encoder freigeben muss (E53).
 - **Probealarm** per Button: Testalarm über alle Kanäle, danach die Anzeige, welcher Kanal funktioniert hat (E27).
