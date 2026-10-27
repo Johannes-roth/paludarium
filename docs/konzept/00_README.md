@@ -1,6 +1,6 @@
 # Smartes Nano-Paludarium – Projektübersicht
 
-*Stand: 27. Oktober 2026. Neues Dokument 18 (Projektplan, E72), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
+*Stand: 27. Oktober 2026. Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
 
 ## Worum es geht
 
@@ -62,7 +62,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | Datei | Inhalt |
 |---|---|
 | [01_architektur.md](01_architektur.md) | Schichtenmodell, Kommunikation, wo Daten liegen |
-| [02_hardware.md](02_hardware.md) | Komponenten, Netzteil, Füllstand, Heizer, Schema |
+| [02_hardware.md](02_hardware.md) | Komponenten, Netzteil, Füllstand, Schema |
 | [03_firmware_und_betrieb.md](03_firmware_und_betrieb.md) | Regelung, Tagesrhythmus, Modi, Diagnosen, Sicherheit, Ausfallszenarien |
 | [04_bedienung_und_alarme.md](04_bedienung_und_alarme.md) | Lokale Bedienung, Calm Tech, Alarmstufen, Eskalation |
 | [05_apple_home.md](05_apple_home.md) | Matter-Anbindung, Licht, Aufwach-Automation |
@@ -70,7 +70,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | [07_entscheidungen.md](07_entscheidungen.md) | **Was wir entschieden und was wir verworfen haben, mit Begründung** |
 | [08_offene_fragen_und_ideen.md](08_offene_fragen_und_ideen.md) | Offene Fragen, Prüfpunkte für den Prototyp, Ideen für später |
 | [09_sensorik.md](09_sensorik.md) | Recherche-Erkenntnisse und angesehene Modelle pro Sensor, Archiv des veralteten pH-Konzepts |
-| [10_aktorik.md](10_aktorik.md) | Recherche-Erkenntnisse und angesehene Modelle pro Aktor (Pumpen, später Ventil, Nebler, Peltier) |
+| [10_aktorik.md](10_aktorik.md) | Recherche-Erkenntnisse und angesehene Modelle pro Aktor (Pumpen, später Ventil, Nebler, Peltier). Der Heizer steht in 19 |
 | [11_vorratstanks.md](11_vorratstanks.md) | Drop-in-Tanks für Osmosewasser und Dünger: Nespresso-Ventil, Eigenbau aus Acrylglas, Stückliste |
 | [12_bestand_dooa.md](12_bestand_dooa.md) | Vorhandene Hardware (DOOA System Terra 30, Mistflow, Sol Stand G): technische Daten und was sie fürs Konzept bedeuten |
 | [13_led_matrix.md](13_led_matrix.md) | RGB-Matrix Houkem P1.25 64×32: Daten, Schnittstelle, Ansteuerung, Pegel, Stromverbrauch, Prüfliste nach Ankunft |
@@ -79,6 +79,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | [16_vorbilder_drehbedienung.md](16_vorbilder_drehbedienung.md) | Vorbilder für die Drehbedienung: Nest-Thermostat (Menüarchitektur, Screens, Entwicklung), iPod, Apple Watch, Surface Dial, Abgleich mit E59–E67 |
 | [17_encoder.md](17_encoder.md) | Encoder: gewähltes Modell Elma E33, Datenblattwerte, Einbau, Anschluss |
 | [18_projektplan.md](18_projektplan.md) | Projektplan: agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur |
+| [19_heizung.md](19_heizung.md) | Heizung: gewählter Heizer (Nissō Super Mini 20 W), Einbau, Sicherheit, mitgeliefertes Netzteil, Wärmebedarf, Marktübersicht und Selbstbau-Recherche |
 | `quellen/` | Unterlagen von außen: Herstelleranleitungen (DOOA), Datenblatt des Matrix-Treiberchips, Fotos |
 
 **Wenn du dir eine Frage zum zweiten Mal stellst:** Zuerst in `07_entscheidungen.md` nachsehen.

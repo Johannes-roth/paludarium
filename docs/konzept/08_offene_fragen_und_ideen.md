@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Heizer gewählt (E71), offene Punkte zur Heizung und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -99,12 +99,13 @@
   - **Pausieren:** nach 2 Stunden eine Zwangspause. Schont das Peltier, lässt das Wasser aber wärmer werden. Zielkonflikt mit den Garnelen, die Wärme schlecht vertragen.
 - [x] ~~**Netzteil**~~ GST220A12, siehe oben.
 
-### Heizung (seit E71, siehe [02](02_hardware.md#heizer), [10](10_aktorik.md#heizer))
+### Heizung (seit E71, siehe [19](19_heizung.md))
 - [ ] **Einer oder zwei Heizer?** Die Abschätzung sagt: Einer reicht im Dauerbetrieb vermutlich, zwei bringen Reserve für Wasserwechsel und kalte Nächte. Klärt Stufe 1 des Stufenplans ([18](18_projektplan.md)), später die mitgeschriebene Einschaltdauer ([03](03_firmware_und_betrieb.md)).
 - [ ] **Ein gemeinsames D4184 oder je eines?** Gemeinsam: ein Pin, einfacher. Getrennt: ein Pin mehr (Pin-Bilanz knapp, [02](02_hardware.md)), dafür einzeln testbar, und ein durchlegierter MOSFET betrifft nur einen Heizer.
 - [ ] **Schacht ausmessen:** Öffnung und Verlauf bis zum Durchgang. Passt der 130 mm lange, starre Heizer hindurch, auch zwei übereinander? Wie läuft das Kabel nach oben, mit Tropfschlaufe?
 - [ ] **Bezug:** Nissō aus Japan (Händler mit Auslandsversand oder Kaufdienst) oder MINEHO aus den USA. Am besten zwei auf einmal bestellen, der zweite ist sonst der Ersatz. Versand und Einfuhrumsatzsteuer einrechnen.
-- [ ] **Am Teil prüfen:** Trockenlaufschutz vorhanden? Kabellänge, Stecker, Material der Kabeleinführung. Sind Nissō und MINEHO wirklich baugleich?
+- [ ] **Am Teil prüfen:** Trockenlaufschutz vorhanden? Kabellänge, Maß des Hohlsteckers (Mitte Plus ist bekannt, [19](19_heizung.md)), Material der Kabeleinführung. Sind Nissō und MINEHO wirklich baugleich?
+- [ ] **Ausgangsbuchse für den Heizer** verwechslungssicher gegenüber dem CO2-Ventil wählen. Beide sind 12-V-Hohlstecker ([02](02_hardware.md)). Andere Buchsenform, andere Größe oder Stecker abschneiden und fest anklemmen?
 - [ ] **Wo greift der eigene Thermostat wirklich?** Laut Hersteller 26 °C ± 2,5 °C. Einmal mit einem genauen Thermometer messen. Danach die Obergrenze für die Solltemperatur in der Firmware festlegen (deutlich darunter, [03](03_firmware_und_betrieb.md)).
 - [ ] **Wärmeabschätzung prüfen:** Sie hängt an der Verdunstung (siehe „Verdunstung messen“ unter ATO) und an der echten Raumtemperatur im Schlafzimmer im Winter.
 

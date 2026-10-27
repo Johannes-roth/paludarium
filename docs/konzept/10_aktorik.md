@@ -1,6 +1,6 @@
 # 10 · Aktorik
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier, Heizer): was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md).
+Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [19_heizung.md](19_heizung.md).
 
 ## ATO-Pumpe (Nachfüllen)
 
@@ -286,7 +286,7 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 - **Zensui:** Das KAKErU ist ein reines Kühlgerät. Eine Version mit Kühlen und Heizen ist nicht beschlossen.
 - **Bedeutung für uns:** Die Gründe sind Zertifizierung und Kosten, nicht die Technik. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([03](03_firmware_und_betrieb.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([18](18_projektplan.md)).
 
-**Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([02](02_hardware.md)).
+**Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([19](19_heizung.md)).
 
 ### Mechanik und Einbauort
 
@@ -298,77 +298,3 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
   - **Der Mistflow in K1 nebelt direkt daneben.** Die Ansaugluft des Lüfters darf nicht aus dem Nebelbereich kommen, und die Elektronik braucht Schutz vor Feuchte.
   - **Abluft:** Im Kühlbetrieb gibt der Kühlkörper die Wärme des Wassers plus die 75 W elektrisch ab. Diese warme Luft nicht über das Becken oder durch die Elektronik blasen. Umgekehrt kann derselbe Luftstrom die Wandler mitkühlen, wenn er vorher an ihnen vorbeigeht.
 - **Halt am Becken:** Das Original klemmt sich über die Kante („Snap on“). Das passt zur Regel, das Becken nicht zu bohren oder zu bekleben. Die Klemmung im eigenen Gehäuse übernehmen. Gewicht und Hebel auf das 5-mm-Glas beachten.
-
-## Heizer
-
-*Stand: 27. Oktober 2026. Recherche zu fertigen Heizern mit Kleinspannung und zu Heizelementen für den Selbstbau. Ergebnis: E71, V51, V52. Gewähltes Modell und Einbau in [02](02_hardware.md#heizer).*
-
-### Anforderung
-
-- **12 V** (unser Netzteil), zusammen ca. 20–40 W.
-- **Passt in den Durchgang** zwischen Filterkammer 1 und 2 (gemessen 200 × 75 × 60 mm) und lässt sich von oben durch den Schacht einführen.
-- **Für Dauerbetrieb unter Wasser gemacht.** Keine selbst gebaute Hülse oder Abdichtung (V51).
-- **Nur garnelenverträgliche Materialien im Wasser:** Edelstahl (316 besser als 304), Glas, Silikon, PTFE, Kunststoffe für Aquarien. **Kein Kupfer, Messing oder Nickel.**
-
-### Wärmebedarf (Abschätzung)
-
-Bisher gab es keine Rechnung, die 30 W der früheren Heizpatrone waren gesetzt. Grobe Abschätzung für Wasser 22 °C bei ca. 18 °C Raumtemperatur (4 °C Unterschied):
-
-| Posten | Rechnung | Ergebnis |
-|---|---|---|
-| Verlust über Glas und nasse Außenflächen | ca. 0,15 m² × ca. 8 W pro m² und Grad × 4 °C | ca. 5 W |
-| **Verdunstung** | Annahme 285 ml pro Tag ([oben](#ato-pumpe-nachfüllen), noch nicht gemessen). Jedes verdunstete Gramm nimmt ca. 2,45 kJ mit | ca. 8 W |
-| Abwärme der Umwälzpumpe | 1–3 W landen im Wasser | ca. −2 W |
-| **Bedarf im Dauerbetrieb** | | **ca. 10–13 W**, realistische Spanne 8–25 W |
-
-- **Verdunstung ist der größte Posten.** Die Kaskade über die nassen Matten und der Nebler treiben sie hoch. Ein geschlossenes Würfelbecken mit 8 L verliert deutlich weniger.
-- **Das gleicht sich aus:** Der Nissō ist für 26 °C gebaut, seine Angabe „bis ca. 8 L“ gilt vermutlich für 8–10 °C über Raumtemperatur. Wir brauchen nur ca. 4 °C, und der Wärmeverlust wächst ungefähr mit diesem Unterschied. Ein Heizer mit 20 W hat damit grob die doppelte Reserve.
-- **Knapp wird es nach dem Wasserwechsel:** 2,5 L Leitungswasser mit 15 °C bringen ein Defizit von ca. 73 kJ. Mit einem Heizer bleiben nach Abzug der Verluste ca. 8 W übrig, das Aufholen dauert etwa 2,5 Stunden. Mit zwei Heizern etwa 45 Minuten.
-- **Und in kalten Nächten:** Bei 15 °C im Raum (z. B. Fenster offen) steigt der Bedarf auf ca. 18–20 W. Ein Heizer läuft dann an der Grenze.
-- **Messen statt rechnen:** Stufe 1 des Stufenplans ([18](18_projektplan.md)) prüft die Leistung mit einem günstigen 20-W-Heizer. Später schreibt die Firmware die Einschaltdauer mit ([03](03_firmware_und_betrieb.md)): Läuft ein 20-W-Heizer die Hälfte der Zeit, verliert das Becken 10 W.
-
-### Fertige Heizer mit Kleinspannung
-
-Echte Kleinspannungs-Heizer aus der Aquaristik sind selten. Fast alle kleinen Heizer laufen mit Netzspannung.
-
-| Modell | Spannung | Leistung | Thermostat | Bewertung |
-|---|---|---|---|---|
-| **Nissō NEW Protect Auto Super Mini** (NHA-110, Marukan Nissō) | 12 V DC | 20 W | fest 26 °C ± 2,5 °C | **Gewählt (E71).** Keramik, ABS, für bis ca. 8 L. Nur in Japan erhältlich, ca. 4.000 ¥ |
-| **MINEHO** 12-V-Heizer | 12 V DC | 20 W | ? | Gleiche Werbeaussagen wie der Nissō („Papier entzündet sich nicht“), vermutlich baugleich. Nur in den USA (eBay, ca. 25 $) |
-| Nissō Micro Disc Heater (2017) | „DC“, Spannung unbekannt | 10 / 20 W | fest 26 °C | Keramikscheibe statt Stab. Ob es ihn noch gibt, ist unklar |
-| Aqua Medic Micro Heater | 5 V USB | 10 W | einstellbar 18–34 °C | In Deutschland erhältlich. Laut Anleitung misst der eingebaute Fühler ungenau. Ob er den Sollwert ohne Strom behält, ist unbekannt |
-| Buce Plant Micro Aquarium Heater | 5 V USB | 10 / 20 W | einstellbar | Sieht dem Aqua Medic sehr ähnlich, USA. Kunden berichten: schwach, Anzeige ungenau, bleibt manchmal hängen |
-| Castle Dawn USB Heater | 5 V USB | 15 W | fest 26 °C | Braucht 3 A am USB-Anschluss, Großbritannien |
-| YukiHalu und Noname-Modelle | 5 V USB | 10 W | einstellbar | Behält laut Händler den Sollwert ohne Strom. Qualität unklar |
-
-- **Nicht nutzbar:** die japanischen Mini-Heizer von GEX, Evaris (Everlis), Tetra Japan und Kotobuki. Sie laufen mit 100 V Wechselspannung. Die europäischen Nano-Heizer (z. B. Eheim Jäger 25 W, Dennerle, Fluval) laufen mit 230 V.
-- **Feste Thermostate sind ungenau:** Bei einem Evaris-Heizer berichtet ein Kunde, dass er nur gut 24 °C statt der angegebenen 25,5–27 °C erreicht. Für uns unkritisch, solange die eigene Grenze über unserer Solltemperatur liegt.
-- **USB-Heizer als Rückfalloption:** zwei à 10 W an einem eigenen 5-V-Wandler **hinter** dem Hauptschalter. Nicht am vorhandenen 5-V-Kreis: Der liegt vor dem Hauptschalter und ist durch die Matrix schon belastet.
-- **Eigener Versuch vor dem Projekt:** Ein Aqua Medic Micro an einem Anker-Netzteil mit 2,4 A pro Anschluss, in einem Eimer mit kaltem Wasser, war nach 10 Minuten von Hand gefühlt nicht warm. Das beweist keinen Defekt: Bei 10 W ist die Oberfläche in kaltem Wasser nur ca. 10–15 °C wärmer als das Wasser und fühlt sich kühler an als die Hand. Das Gerät ist zurückgegeben.
-
-### Selbstbau: angesehene Heizelemente
-
-| Bereich | Beispiele | Ergebnis |
-|---|---|---|
-| Aquaristik-Bodenheizkabel | **Dennerle Eco-Line ThermoTronic** (12 V, 10 / 20 W, Silikon), **JBL ProTemp b III** (10–60 W, Silikon, 3,6–9 m Heizleiter; Händler nennen 12 V oder 24 V) | Für Dauerbetrieb unter Wasser gemacht, wenige Watt pro Meter, trocken nur warm statt glühend. **Passt aber nicht in den Durchgang** (V52) |
-| 3D-Druck-Heizpatronen | 12 V / 30–40 W, Ø 6 mm (bisheriger Plan) | Ohne Abdichtung, bräuchte eine selbst gebaute Hülse (V51) |
-| Industrie-Heizpatronen | hotset hotrod, Türk+Hillinger | Feuchtigkeitsschutz bis IP67 als Option, Anschlüsse vergossen. 12 V nur als Sonderanfertigung, und IP67 heißt nur kurzzeitiges Untertauchen. Wieder eine Hülse nötig (V51) |
-| Lehrmittel | Findel Immersion Heater 12 V / 50 W, Edelstahlrohr 150 × 11 mm, unten 70 mm beheizt, für Kalorimeter | Fast eine fertige Hülse, aber ob er dauerhaft im Wasser bleiben darf, ist nicht angegeben. Oberes Ende müsste trocken bleiben |
-| Camping, Wohnmobil | Kanister-Heizstäbe 12 V / 75–100 W, Reise-Tauchsieder 150 W | Viel zu stark, nicht für Dauerbetrieb |
-| Solar- und Industrie-Tauchheizer | Dernord und ähnliche, 12/24 V | Ab ca. 50–100 W, meist 300–900 W, Noname, Schutzart unklar |
-| Terrarium, Landwirtschaft | Terrarien-Heizkabel, Frostschutzkabel 24 V für Tränken | Terrarienkabel meist 230 V, Frostschutzkabel für Rohre statt für Wasser |
-
-**Rechnung zum Heizkabel im Durchgang** (V52): Angenommen ein 20-W-Kabel mit 4,9 m Heizleiter und ca. 5 mm Durchmesser (nicht belegt).
-- **Auf ein Rohr gewickelt:** Ein Rohr mit 40 mm Durchmesser passt mit Kabel in 60 mm. Eine Windung ist ca. 14 cm lang, also ca. 35 Windungen. Windung an Windung sind das ca. 175 mm, ohne Platz für Wasser zwischen den Windungen. Mit 5 mm Abstand ca. 350 mm, das passt nicht.
-- **Flach in Bahnen gelegt:** In 70 mm Breite passen bei 10 mm Abstand etwa 7 Bahnen à 18 cm, rund 1,3 m pro Lage. Für 4,9 m braucht es vier Lagen.
-- Dazu kommen zwei Anschlusskabel à ca. 2 m. Für 30–40 W doppelt so viel Kabel.
-
-### Quellen
-
-- Nissō Super Mini 20 W: [Marukan](https://page.mkgr.jp/product/13294/), [Monotaro](https://www.monotaro.com/g/07048475/), [Aqua Tailors](https://aquatailors.jp/SHOP/443000122000.html)
-- [MINEHO 12 V / 20 W (Amazon USA)](https://www.amazon.com/MINEHO-Aquarium-Heater%EF%BC%9ALow-Covering-Ultrathin/dp/B08LKN39RS)
-- [Nissō Micro Disc Heater (Reef Builders)](https://reefbuilders.com/2017/03/06/nisso-micro-disc-heater-for-the-smallest-of-tanks)
-- [Aqua Medic Micro Heater (Reef Builders)](https://reefbuilders.com/2023/02/06/aqua-medics-micro-heater-is-the-best-small-heater-weve-seen), [Buce Plant Micro Aquarium Heater](https://buceplant.com/products/micro-aquarium-heater), [Castle Dawn 15 W](https://www.castledawnaquatics.com/products/nano-desktop-aquarium-15w-heater-with-thermostat-up-to-30-litre)
-- [Evaris Preset Auto Heater 20 (Rakuten)](https://item.rakuten.co.jp/chanet/44453/), [Übersicht kleiner Heizer (my-best)](https://my-best.com/21516)
-- [Dennerle Eco-Line ThermoTronic (Aquasabi)](https://www.aquasabi.de/Dennerle-Eco-Line-ThermoTronic_1), [JBL ProTemp b III (Aquasabi)](https://aquasabi.com/JBL-ProTemp-b-III)
-- [hotset hotrod (Datenblatt)](https://www.hotset.com/wp-content/uploads/2021/01/hotrod_202009_DE.pdf), [Findel Immersion Heater 12 V / 50 W](https://www.findel-international.com/product/fe00000974)

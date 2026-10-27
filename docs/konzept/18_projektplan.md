@@ -49,7 +49,7 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 - Ein normaler 230-V-Aquarienheizer mit ca. 20 W, möglichst einstellbar. Er hängt **nicht** am Gerät, sondern regelt sich selbst.
 - Er sitzt dort, wo später die Nissō sitzen (Durchgang zwischen K1 und K2), sofern er hineinpasst.
 - **Messen:** Wassertemperatur mit einem Thermometer, ab Hardware-Prio 4 auch mit den DS18B20 des Geräts. Hilfreich ist ein Zwischenstecker mit Verbrauchsmessung: Verbrauch pro Tag geteilt durch 24 Stunden ergibt den mittleren Wärmebedarf in Watt.
-- **Ergebnis:** Hält er das Becken auch an kalten Tagen und nach einem Wasserwechsel in vernünftiger Zeit, reicht **ein** Nissō. Sonst werden es zwei. Die Abschätzung in [10](10_aktorik.md#heizer) erwartet ca. 10–13 W Bedarf im Dauerbetrieb.
+- **Ergebnis:** Hält er das Becken auch an kalten Tagen und nach einem Wasserwechsel in vernünftiger Zeit, reicht **ein** Nissō. Sonst werden es zwei. Die Abschätzung in [19](19_heizung.md) erwartet ca. 10–13 W Bedarf im Dauerbetrieb.
 
 ### Stufe 2: Nissō einbauen
 

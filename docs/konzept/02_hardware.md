@@ -1,6 +1,6 @@
 # 02 · Hardware
 
-*Stand: 27. Oktober 2026. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52). Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
+*Stand: 27. Oktober 2026. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52), Details jetzt in [19](19_heizung.md). Heizerausgang verwechslungssicher. Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
 
 ## Grundsätze
 
@@ -31,6 +31,7 @@
 | Boost-Wandler | 12 V → 24 V, 2 A | Nur für den Nebler; eingangsseitig per D4184 geschaltet. Passt zum Mistflow, dessen Original-Netzteil 24 V / 1 A liefert ([12](12_bestand_dooa.md)) |
 | Nebler | **DOOA Mistflow** (vorhanden), 24 V DC, max. 1 A | Ultraschall, sitzt in Filterkammer 1. Wird vom Boost versorgt, sein eigenes Netzteil entfällt. Eigener Trockenlaufschutz, erwärmt das Wasser leicht, Schwingplatte ist Verschleißteil. Details in [12](12_bestand_dooa.md) |
 | Kühlung/Heizung | **DYT AQ-75C** (Peltier-Chiller, 12 V / 75 W), **umgebaut** (E40): Original-Steuerung raus, Peltier direkt an der H-Brücke, Mechanik ins eigene Gehäuse. Kommt erst vor dem Sommer, Phase 1 startet ohne | Kälte über 4 Edelstahlrohre direkt im Beckenwasser (Filterkammer 2), kein Schlauch, keine Pumpe. Details in [10](10_aktorik.md) |
+| Heizer | **1–2× Nissō NEW Protect Auto Super Mini 20 W** oder baugleich MINEHO (E71): 12 V DC, 20 W (ca. 1,7 A), fester Thermostat 26 °C ± 2,5 °C, im Durchgang zwischen Filterkammer 1 und 2 | Fertiger Aquarienheizer, läuft direkt an 12 V, keine selbst gebaute Abdichtung. Eigener Thermostat als grobe zweite Grenze. Details, Einbau und Sicherheitsauflagen in [19](19_heizung.md) |
 | Lüfter | Noctua, ersetzt den Originallüfter des AQ-75C. Bei 120 mm: **NF-A12x25 PWM** (Größe beim Öffnen prüfen) | Bei 600–800 U/min praktisch unhörbar, PWM über Hardware-PWM des ESP32. Drehzahlsignal (Tacho) wird überwacht |
 | Temperatur | 2× DS18B20, wasserdicht, **DFRobot KIT0021** (gewählt 22.10.2026) (Edelstahl 6 × 35 mm, 90 cm, ca. 7,50 $) | **Jeder an einem eigenen GPIO**, damit ein Busfehler nicht beide Werte kostet. Einmaliger Offset-Abgleich bei Inbetriebnahme. Nr. 1 liefert auch die Temperaturkompensation für den Leitwert. An verschiedenen Stellen montiert (E70). Details in [09](09_sensorik.md) |
 | Leitwert | **1×** (E35), **Atlas Mini Conductivity K 1.0 Kit** (E69): EZO-EC auf isoliertem Carrier Board, Mini-Sonde K 1.0, ca. 200 € | Dauerbetrieb laut Datenblatt, fertige Werte über I²C, galvanisch getrennt. Versorgung **3,3 V** (I²C-Pegel des ESP32). Details in [09](09_sensorik.md) |
@@ -80,6 +81,7 @@ Die rechnerische Sommerspitze von 10,6 A tritt nur auf, wenn alles gleichzeitig 
 
 - **DC-Stecker und Kabel** müssen für den Dauerstrom (8–11 A) ausgelegt sein. Kleine Rundstecker sind bei diesen Strömen schnell an der Grenze; Meanwell bietet die GST-Netzteile mit verschiedenen Steckervarianten an (u. a. mehrpolige DIN-Stecker). Variante und Buchse am Gerät vor dem Kauf passend wählen.
 - **Eingangsbuchse und CO2-Ventilausgang dürfen nicht verwechselbar sein.** Das Ventil hat einen 5,5er-Hohlstecker. Ist die Eingangsbuchse ebenfalls ein Hohlstecker, für den Ventilausgang eine andere Größe oder Steckerform wählen (siehe [10](10_aktorik.md)).
+- **Heizerausgang und CO2-Ventilausgang dürfen ebenfalls nicht verwechselbar sein.** Beide Lasten enden in einem 12-V-Hohlstecker Mitte Plus ([19](19_heizung.md)). Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts.
 - **Kabellänge kurz halten bzw. Querschnitt ausreichend wählen**, damit bei 10 A kein nennenswerter Spannungsabfall entsteht.
 - **Keine Hauptsicherung (E49):** Eingangsbuchse, Kabel bis zur Verteilung, Hauptschalter und Leiterbahnen bis zu den Zweigsicherungen werden deshalb für die Strombegrenzung des Netzteils ausgelegt, also für **20 A** (z. B. 2,5 mm², verlötet oder Schraubklemme, keine Stiftleiste). Die Sicherungen sitzen wie im Abschnitt „Absicherung“ beschrieben.
 - **Überlastverhalten:** Das GST220A12 schaltet bei 105–135 % Last und bei Kurzschluss in den **Hiccup-Modus**: Es schaltet kurz ab und versucht es dann erneut. Es liefert also höchstens ca. 16–20 A. Folgen siehe „Absicherung“.
@@ -206,44 +208,6 @@ Dazu kommen in Software eine **maximale Pumplaufzeit pro Nachfüllvorgang und pr
 Algen oder Biofilm können irgendwann „dauerhaft nass“ vortäuschen. Dann füllt das System nie nach und der Pegel sinkt unbemerkt. Gegenmittel:
 - Die Spitze einmal im Monat bei der wöchentlichen pH-Messung kurz mitwischen.
 - Plausibilitätsregel in Software: **„Seit X Tagen kein einziger Nachfüllvorgang → Warnung“**. Bei einem offenen Becken mit Nebler ist „keine Verdunstung“ physikalisch unmöglich.
-
-## Heizer
-
-*Stand: 27. Oktober 2026 (E71). Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stufen ([18](18_projektplan.md)). Recherche, Marktübersicht und Wärmeabschätzung in [10](10_aktorik.md#heizer).*
-
-**Ziel:** 1–2× **Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, Modell NHA-110) oder das offenbar baugleiche Modell von **MINEHO** (ebenfalls 12 V / 20 W, gleiche Werbeaussagen; dass es dasselbe Gerät ist, ist eine Vermutung). Ein fertiger Aquarienheizer, der direkt mit 12 V läuft.
-
-| Eigenschaft | Wert |
-|---|---|
-| Spannung | **12 V DC** |
-| Leistung | 20 W, also ca. 1,7 A |
-| Thermostat | **fest 26 °C ± 2,5 °C**, nicht einstellbar, keine Anzeige |
-| Ausgelegt für | bis ca. 8 L (Hersteller) |
-| Maße | 130 × 40 × 16 mm (laut Angebot; die Herstellerseite nennt 25 × 16 × 130 mm) |
-| Material | Keramik-Heizelement, Gehäuse aus ABS |
-| Bezug | Nissō nur in Japan (z. B. Monotaro, Rakuten, ca. 4.000 ¥), MINEHO nur in den USA (eBay, ca. 25 $). Dazu Versand und 19 % Einfuhrumsatzsteuer |
-| Nicht belegt | Trockenlaufschutz, Kabellänge, Stecker |
-
-**Einbauort:** im Durchgang unten zwischen Filterkammer 1 und 2, gemessen **200 × 75 × 60 mm**. Zwei Heizer passen übereinander (2 × 16 mm). Durch diesen Durchgang fließt das Wasser von K1 nach K2, er darf also nicht zugestellt werden. Der Heizer muss von oben durch den Schacht eingeführt werden, dessen Maße noch offen sind ([08](08_offene_fragen_und_ideen.md)).
-
-**Elektrisch:** eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Zwei Heizer ziehen zusammen 3,3 A. Ob sie an einem gemeinsamen D4184 hängen oder an je einem eigenen, ist offen ([08](08_offene_fragen_und_ideen.md)).
-
-**Warum ein Fertigheizer** (E71):
-- **Keine selbst gebaute Abdichtung.** Eine Tauchhülse mit Epoxid oder Kabelverschraubung ist ein Leckagerisiko (V51).
-- **Eigener Thermostat als grobe zweite Grenze** gegen zu warmes Wasser, unabhängig von unserer Firmware. Die Solltemperatur von ca. 22 °C liegt darunter, er stört die Regelung also nicht.
-- **Fester Wert:** Wir schalten den Heizer ständig ein und aus. Ein einstellbarer Heizer müsste sich den Sollwert ohne Strom merken, beim festen Wert gibt es nichts zu vergessen.
-- **Keine Anzeige** (Calm Tech), flach, passt in den Durchgang.
-
-**Rollen:** Der Heizer ist der primäre Winterheizer (lautlos, der Lüfter muss nicht laufen). Peltier-Heizen bleibt Backup-Pfad. In welcher Reihenfolge das eingebaut wird und ob Peltier-Heizen den Heizer später ersetzt, regelt der Stufenplan ([18](18_projektplan.md)).
-
-**Sicherheitsauflagen:**
-1. **Betrieb nur unter Wasser.** In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist nicht belegt. Der Hersteller wirbt damit, dass sich Papier daran nicht entzündet. Das spricht für eine niedrige Oberflächentemperatur, ist aber kein Nachweis.
-2. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird. Die Temperaturfühler nicht direkt daneben ([09](09_sensorik.md)).
-3. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([12](12_bestand_dooa.md)).
-4. **Solltemperatur deutlich unter 23,5 °C**, sonst schaltet der eigene Thermostat ab (Toleranz ± 2,5 °C), siehe [03](03_firmware_und_betrieb.md).
-5. **Grenze des eigenen Thermostats:** Im ungünstigsten Fall greift er erst bei 28,5 °C. Für die Caridina ist das schon gefährlich warm. Er ist eine Notbremse, kein Ersatz für die eigene Regelung.
-
-**Wie viel Leistung?** Grob geschätzt braucht das Becken dauerhaft ca. 10–13 W, die Spanne reicht von 8 bis 25 W (Rechnung in [10](10_aktorik.md#heizer)). Ein Heizer reicht vermutlich, zwei bringen Reserve für Wasserwechsel und kalte Nächte. Das klärt Stufe 1 des Stufenplans.
 
 ## Systemschema
 
