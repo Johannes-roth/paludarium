@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Hohlstecker Mistflow/CO2: gleicher Typ 5,5 × 2,1 mm, Einbaubuchsen am Gerät, Verwechslungsschutz durch Beschriftung (E80). Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Hohlstecker Mistflow/CO2: gleicher Typ 5,5 × 2,1 mm, Einbaubuchsen am Gerät, Verwechslungsschutz durch Beschriftung (E80). Netzteil-Anschluss entschieden (E81). Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -9,7 +9,7 @@
 - [x] ~~**Konkretes S3-Modul**~~ Entschieden 22.10.2026: ESP32-S3-DevKitC-1-N8R2 plus MCP23017 (E41, Pin-Bilanz in [02](02_hardware.md)).
 - [x] ~~**LED-Matrix einfarbig oder RGB?**~~ Entschieden: RGB, Houkem P1.25 64 × 32 (E38). Bestellt, Prüfliste nach Ankunft in [13](13_led_matrix.md).
 - [x] ~~**Netzteil:** GST160A12 oder GST220A12?~~ Entschieden 22.10.2026: **GST220A12** (E29).
-- [ ] **Steckervariante des GST220A12**, Eingangsbuchse und Kabelquerschnitt für **20 A** (keine Hauptsicherung, E49).
+- [x] ~~**Steckervariante des GST220A12**, Eingangsbuchse und Kabelquerschnitt für **20 A** (keine Hauptsicherung, E49).~~ Entschieden 27.10.2026: Standardvariante R7B, Einbaubuchse Kycon KPJX-PM-4S, intern 2,5 mm² (E81).
 - [x] ~~**Sicherungsblock: Reihenfolge und Werte**~~ Entschieden 22.10.2026 (E48): F1 3 A für den 5-V-Kreis vor dem Hauptschalter, F2–F6 hinter dem Hauptschalter (Peltier 10 A, Heizpatrone 5 A, Nebler 4 A, Pumpen 3 A, CO2 2 A). Details im Abschnitt „Absicherung“ in [02](02_hardware.md).
 - [x] ~~**Sicherungssystem**~~ Entschieden 22.10.2026 (E49): Feinsicherungen 5 × 20 mm, träge, Platinenhalter mit Schutzkappe, keine Hauptsicherung.
 - [x] ~~**Konkreter Sicherungshalter 5 × 20 mm**~~ Entschieden 22.10.2026 (E49): **ein Typ für alle, 5 × 20 Printmontage RM 15 mm, 10 A, mit Haube**, Alternative BLX-A (RM 22,3 mm). Details in [02](02_hardware.md). Verlauf der Suche:
