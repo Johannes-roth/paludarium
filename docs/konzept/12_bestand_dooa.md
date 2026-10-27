@@ -1,6 +1,6 @@
 # 12 · Vorhandene Hardware (DOOA)
 
-*Stand: 27. Oktober 2026. Boost-Wandler eingetragen (E73), Strommessung am Mistflow entfällt.*
+*Stand: 27. Oktober 2026. Spritzwasser-Hinweis an die Bauform „Rucksack“ angepasst (E78). Boost-Wandler eingetragen (E73), Strommessung am Mistflow entfällt.*
 
 Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da ist, welche technischen Daten die Herstelleranleitungen nennen und was daraus fürs Konzept folgt. Bepflanzung und Tierhaltung gehören nicht hierher.
 
@@ -46,7 +46,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 - **Nicht verändern** `[Hersteller]`: Kein Bohren, kein Kleben am Glas. Sensoren, Schläuche und Heizer müssen geklemmt, gehängt oder in die Filterkammern gelegt werden. Für Schläuche gibt es die **Rohröffnung in der Seitenscheibe** (gedacht für CO2). Ob dort auch ATO- und Dünger-Schlauch mit durchpassen, ist offen.
 - **Kein Wasser über 40 °C, Heizer nicht direkt ans Glas** (Spannungsrisse) `[Hersteller]`. Gilt auch für den Heizer (E71): Er darf das Glas nicht berühren.
-- **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Bestätigt unsere Regel „Elektronik oberhalb und abseits der Wasserlinie“.
+- **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Seit E78 sitzt die Elektronik im Rucksack neben dem Becken, Spritzwasser ist deshalb eine Aufgabe für die Konstruktion („Gehäuse und Kabelführung“ in [02](02_hardware.md)).
 - **Standfläche:** eben, verwindungssteif, mit Gummi- oder PU-Matte darunter. ADA rät von Möbeln wie Sideboards ab `[Hersteller]`. Betrifft auch die Bodenplatte der Vorratstanks.
 
 ### Wasserstand und Pumpe

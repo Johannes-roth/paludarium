@@ -130,7 +130,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 
 - Die Reihenfolge von Nadel- und Magnetventil gibt das Set vor. Funktional ist sie egal.
 - **Rückschlagventil:** außerhalb des Wassers, möglichst nah am Becken, Pfeil in Richtung Becken. Verhindert, dass bei leerer Kartusche oder geschlossenem Magnetventil Wasser in Blasenzähler, Ventil und Regler zurückläuft.
-- Schlauch durch die vorhandene Rohröffnung in der Seitenscheibe, das Becken wird nicht verändert ([12](12_bestand_dooa.md)). Diffusor in die Strömung der Umwälzpumpe.
+- Schlauch durch die Brücke des Rucksacks (E78), das Becken wird nicht verändert ([12](12_bestand_dooa.md)). Diffusor in die Strömung der Umwälzpumpe.
 - **Kartusche nicht vorzeitig wechseln:** Beim Einschrauben wird sie angestochen. Eine halb volle Kartusche lässt sich nicht herausnehmen, ohne den Rest abzulassen.
 
 ### Elektrik
@@ -292,9 +292,6 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 
 - **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([12](12_bestand_dooa.md)). Offen: Passen die vier Rohre daneben, oder müssen Schwämme gekürzt oder umsortiert werden? K2 war auch für die Füllstandssensoren im Gespräch. Das wird eng. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
 - **Temperaturfühler nicht direkt neben die Rohre** und nicht neben den Heizer, sonst messen sie die lokale Kälte oder Wärme statt der Beckentemperatur.
-- **Kondensat im Kühlbetrieb:** Der Rohrblock und die Rohre oberhalb der Wasserlinie sind kalt und beschlagen. Das Kondensat muss ins Becken zurücklaufen, nie in Richtung Elektronik. Kaltseite isolieren (das Original hat dort eine schwarze Schaumstoffplatte).
-- **Das eigene Gehäuse sitzt damit direkt über dem Filter.** Daraus folgt:
-  - Elektronik oberhalb der Kaltseite und getrennt von ihr, Kabel mit Tropfschlaufen.
-  - **Der Mistflow in K1 nebelt direkt daneben.** Die Ansaugluft des Lüfters darf nicht aus dem Nebelbereich kommen, und die Elektronik braucht Schutz vor Feuchte.
-  - **Abluft:** Im Kühlbetrieb gibt der Kühlkörper die Wärme des Wassers plus die 75 W elektrisch ab. Diese warme Luft nicht über das Becken oder durch die Elektronik blasen. Umgekehrt kann derselbe Luftstrom die Wandler mitkühlen, wenn er vorher an ihnen vorbeigeht.
+- **Kondensat im Kühlbetrieb:** Der Rohrblock und die Rohre oberhalb der Wasserlinie sind kalt und beschlagen. Was an den Rohren herunterläuft, tropft ins Becken. Für den Rohrblock in der Brücke und die Elektronik darunter gibt es eine Rinne ([02](02_hardware.md)). Kaltseite isolieren (das Original hat dort eine schwarze Schaumstoffplatte).
+- **Das eigene Gehäuse ist ein Rucksack hinter dem Becken** (E78), die übrige Elektronik sitzt unter dem Kühlkörper. Folgen für Kondensat, Nebel aus K1 und Abluft stehen in „Gehäuse und Kabelführung“ in [02](02_hardware.md).
 - **Halt am Becken:** Das Original klemmt sich über die Kante („Snap on“). Das passt zur Regel, das Becken nicht zu bohren oder zu bekleben. Die Klemmung im eigenen Gehäuse übernehmen. Gewicht und Hebel auf das 5-mm-Glas beachten.

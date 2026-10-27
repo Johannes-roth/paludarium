@@ -1,6 +1,6 @@
 # 05 · Apple Home und Matter
 
-*Stand: 23. Oktober 2026. Rolle von Apple Home (E50) und Einrichtung ergänzt.*
+*Stand: 27. Oktober 2026. Optionaler Leckagesensor unter dem Becken (V58). Vorher 23.10.2026: Rolle von Apple Home (E50) und Einrichtung ergänzt.*
 
 ## Rolle von Apple Home
 
@@ -34,6 +34,8 @@ Nach außen werden **Absichten** freigegeben, keine Aktoren:
 | Leckage-/Alarmsensor | Optional, zusätzlicher Benachrichtigungsweg unabhängig vom eigenen Backend |
 
 **CO2-Ventil, ATO-Pumpe und Heizung tauchen in Apple Home nicht auf.** Passt zum Prinzip „das Gerät hat das letzte Wort“.
+
+**Optional, nicht Teil des Geräts: Leckagesensor unter dem Becken.** Ein eigener Apple-Home-Sensor als zusätzliche Sicherheit, unabhängig vom ESP32 und vom Backend (V58). Kandidat: **IKEA KLIPPBOK** (Matter über Thread, kein IKEA-Hub nötig, eigener Signalton auch ohne Verbindung, ca. 7 €, zwei AAA-Batterien). Braucht einen Home-Hub mit Thread, z. B. Apple TV 4K mit 128 GB. Ein Test nennt gelegentliche Verbindungsabbrüche nach dem Koppeln.
 
 Welche Matter-Gerätetypen sich jeweils am besten eignen, muss am Prototyp getestet werden.
 

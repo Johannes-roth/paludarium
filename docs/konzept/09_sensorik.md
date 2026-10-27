@@ -11,7 +11,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 | Wassertemperatur | Ja, 2× (E70) | DS18B20 wasserdicht, je eigener GPIO, DFRobot KIT0021 | [unten](#temperatur) |
 | Leitwert (EC) | Ja, **1×** (E35) | Atlas Mini Conductivity K 1.0 Kit (E69), I²C, galvanisch getrennt | [unten](#leitwert-ec) |
 | Füllstand | Ja, 2 Pegelpunkte | 2× optischer Sensor, Kandidat DFRobot SEN0205 | [unten](#füllstand) |
-| Leckage | Ja | Sensor unter dem Becken | [02](02_hardware.md) |
+| Leckage | Ja, 1× (E79) | Sensor im Boden des Rucksacks, Modell offen | [02](02_hardware.md) |
 | Umgebungslicht | Ja | Kleiner digitaler Sensor | [02](02_hardware.md) |
 | Lüfterdrehzahl | Ja | Tacho-Signal des Noctua | [02](02_hardware.md) |
 | Kühlkörpertemperatur | **Offen** | Die Lüfterregelung braucht sie, ein Sensor ist aber noch nicht vorgesehen | [08](08_offene_fragen_und_ideen.md) |
