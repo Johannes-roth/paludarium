@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -27,6 +27,9 @@
 - [ ] **Aufbau auf Steckplatinen (EPLZON):** Grundregel steht (E49, „Gehäuse und Kabelführung“ in [02](02_hardware.md)): Signale über Stiftleisten, Leistungspfade über Schraubklemmen 5,08 mm. Offen: konkrete Zuordnung pro Modul, Platinengröße, wie viele Platinen. Wird in der Verbindungstabelle im Technik-Review festgelegt ([15](15_review.md)).
 - [x] ~~**Füllstandssensoren:** Modell und Anzahl~~ Entschieden 22.10.2026: **2× DFRobot SEN0205**, nur 5 V, Ausgang über Spannungsteiler. Rolle der zwei Sensoren siehe ATO unten.
 - [ ] **Beschattete Halterung** der Füllstandssensoren (Filterkammer?).
+- [x] ~~**Leckagesensor auswählen**~~ Entschieden 27.10.2026: **Adafruit 4965**, aktiv High am MCP23017 mit internem Pull-up (E79).
+- [ ] **Leckagesensor im Bauteiltest:** Mit nassem Finger antippen. Erkennt so auch eine abgerissene Versorgung, die sonst stumm bliebe. Wie oft, und gehört das in die Wartung?
+- [ ] **Leckagesensor auf Dauer:** Keine Vergoldung angegeben. Die Bahnen sind fast immer trocken und müssen trotzdem nach Jahren noch auslösen. Nach einem echten Leck tauschen?
 - [ ] **ATO-Grenzen:** maximale Laufzeit pro Nachfüllvorgang und pro Tag; nach wie vielen Tagen ohne Nachfüllen gewarnt wird.
 - [x] ~~**Leitwertsensor**~~ Entschieden 26.10.2026: **Atlas Mini Conductivity K 1.0 Kit** (E69, V49). Die Fragen zur galvanischen Trennung, zum 5-m-Kabel und zum ADC-Baustein entfallen damit.
   - ~~1× oder 2×?~~ Entschieden: 1× (E35).
@@ -93,7 +96,7 @@
 
 ### Kühlung: DYT AQ-75C (seit E40, siehe [10](10_aktorik.md))
 - [ ] **Platz in Filterkammer 2:** Passen die vier Rohre neben die drei Schwämme? Was muss gekürzt oder umsortiert werden? K2 war auch für die Füllstandssensoren vorgesehen. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
-- [ ] **Gehäuse über dem Filter:** Schutz der Elektronik vor Nebel aus K1 und vor Kondensat der Kaltseite. Wo saugt der Lüfter an, wohin geht die warme Abluft?
+- [ ] **Luftführung im Rucksack** (E78): Wo saugt der Lüfter an (nicht aus dem Nebel), wohin geht die warme Abluft, ohne die Brücke mit Matrix und Encoder aufzuheizen? Schutz gegen Nebel und Kondensat siehe „Gehäuse und Kabelführung“ in [02](02_hardware.md).
 - [ ] **Heizen per Umpolen:** Wird der Kühlkörper im Winter so kalt, dass er beschlägt? Mindesttemperatur für den Kühlkörperfühler festlegen. Hinweis seit 26.10.2026: DYT hat das Heizen aus Kosten- und Zertifizierungsgründen gestrichen, nicht aus technischen. Eine Herstellerfreigabe gibt es nicht ([10](10_aktorik.md)).
 - [ ] **Laufzeit am Stück in der Firmware:** Laut Zensui soll ein Kühler innerhalb von 2 Stunden abschalten, ideal im Sommer innerhalb 1 Stunde. Sonst wird die Belastung für das Gerät groß. Das Original hat keine Schutzabschaltung ([10](10_aktorik.md)). Optionen:
   - **Nur protokollieren:** Laufzeit pro Kühlzyklus mitschreiben, auf der Plattform auswerten.
@@ -124,7 +127,7 @@
 - [ ] **Arbeitspegel der ATO festlegen:** Wie weit unter der Füllgrenze (2 mm unter der Kante)? Der Abstand bestimmt den Puffer bis zum Überlaufen und damit die zulässige Größe des RO-Tanks (1 cm ≈ 0,6 L ≈ 2 Tage). Gleichzeitig muss der Pegel zum Mistflow passen (ca. 1 cm Wasser über seinem Sensor).
 - [ ] **Wohin läuft Wasser, wenn es über die Kante geht?** Über die Frontscheibe nach außen oder ins Becken dahinter? Davon hängt ab, wie gefährlich Überfüllen ist.
 - [ ] **Einbauort in den Filterkammern:** Füllstandssensoren (K2 oder K3?) und Temperaturfühler (unten in K1 oder K2?). Der Heizer kommt in den Durchgang zwischen K1 und K2 (E71). Passt alles neben Schwämme, Pumpe und Mistflow?
-- [ ] **Schläuche und Kabel ins Becken:** Reicht die Rohröffnung in der Seitenscheibe für CO2, ATO und Dünger? Bohren ist laut Hersteller nicht erlaubt.
+- [x] ~~**Schläuche und Kabel ins Becken:** Reicht die Rohröffnung in der Seitenscheibe für CO2, ATO und Dünger?~~ Seit E78 gebündelt durch die Brücke des Rucksacks ([02](02_hardware.md)). Bohren bleibt verboten.
 - [ ] **ATO-Pegel und Mistflow:** Der Mistflow will ca. 1 cm Wasser über seinem Sensor. Pegel der ATO darauf abstimmen.
 
 ### ATO (seit der Pumpen-Recherche, siehe [10](10_aktorik.md))
@@ -145,7 +148,8 @@
 - [ ] **Material des Krups-Tankbodens** (SAN oder ABS?), damit der 2K-Kleber passt.
 - [ ] **Schlauchübergang:** Der Stutzen der Basis ist für 4/6-mm-Schlauch. Wie geht es an die Anschlüsse der DFR0523 und der Dünger-Pumpe (Reduzierstück)?
 - [ ] **Heberwirkung:** Liegt der Tankboden über oder unter dem Wasserspiegel? Schlauchauslass im Becken oberhalb der Wasserlinie enden lassen, damit nichts zurücklaufen kann?
-- [ ] **Leckschutz am Tankplatz:** Auffangwanne, zweiter Leckagesensor oder beides?
+- [x] ~~**Leckschutz am Tankplatz**~~ Entschieden 27.10.2026: kein Leckagesensor an den Tanks (E79, V58).
+- [ ] **Standort der Tanks:** hinter dem Becken (bisher) oder unter dem Becken? Im Rucksack ist kein Platz (E78). Unter dem Becken gibt es keine Heberwirkung vom Tank ins Becken mehr, dafür muss die Pumpe die Höhe hochfördern, und der Drop-in von oben passt vielleicht nicht mehr. Davon hängen Maße und Heberwirkung oben ab.
 - [ ] **Ein oder zwei Dünger-Tanks** (z. B. Eisen und NPK getrennt)? Bisher ist nur eine Dünger-Pumpe vorgesehen.
 - [ ] **Dünger-Verträglichkeit:** Halten Lippendichtung und Edelstahlsieb der Basis Flüssigdünger dauerhaft aus?
 
@@ -193,6 +197,7 @@
 
 Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau prüfen:
 
+- [ ] **Leckagesensor mit Osmosewasser und Kondensat:** Löst der Adafruit 4965 bei einem Tropfen aus dem RO-Tank sicher aus? Das Datenblatt nennt keine Schwelle (E79).
 - [ ] Sensor in Apple Home als zuverlässiger Auslöser für die Steckdosen-Automation.
 - [ ] Feuert „Beim Aufwachen“ auch bei manuell beendetem Schlafmodus?
 - [ ] Wie schnell und zuverlässig reagiert die Kette Aufwachen → „Tag beginnt“ → Licht in der Praxis?
@@ -244,7 +249,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - **Native iOS-App:** Mitteilungen mit Knöpfen (Gesehen, Erledigt, Wartung starten), Widgets, Live-Aktivität mit Wartungs-Countdown auf dem Sperrbildschirm, Kurzbefehle-Integration.
 - **Zweiter Mikrocontroller (Sicherheitsstufe B)** mit eigenen Sensoren und Grenzwerten, falls der eigenen Firmware nicht genug vertraut wird.
 - **Externer Wächter** (z. B. Healthchecks.io) für Unabhängigkeit vom eigenen Backend.
-- **Apple-Home-Leckagesensor** als zusätzlicher, backend-unabhängiger Benachrichtigungsweg.
+- **Apple-Home-Leckagesensor unter dem Becken** als zusätzlicher, backend-unabhängiger Benachrichtigungsweg, siehe [05](05_apple_home.md).
 - **Wasserwechsel-Erinnerung nach Bedarf** statt nach Kalender (Leitwerttrend).
 - **Gelernte Verdunstung** pro Jahreszeit als Basis für Leck- und Verstopfungserkennung.
 - **Sounddesign** für den Tongeber: Navigationstöne (Raste, Anschlag, Klick beim Auslösen, E66), Bestätigung, Startton, Vorwarnton vor dem Ende der Wartung, klar abgegrenzter Alarmton. Idee: Vorwärts und Zurück mit steigendem bzw. fallendem Zweiklang unterscheiden.
