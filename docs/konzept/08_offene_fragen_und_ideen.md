@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -83,8 +83,10 @@
 
 ### Watchdog und Hauptschalter (seit E43–E46, siehe [14](14_watchdog_hauptschalter.md))
 - [ ] **Schaltplan** mit allen Widerstandswerten (Pull-up am Gate des IRF4905, Gate-Widerstände der 2N7000, Pull-downs). Dazu die **sanfte Einschaltflanke** (Widerstand und Kondensator am Gate, einige Millisekunden) und der **Puffer-Elko** vor dem Hauptschalter (E48).
-- [ ] **Versorgung des ATtiny85:** Aus welchem 3,3-V-Regler? Ziel: Fällt seine Versorgung aus, ist der Hauptschalter aus.
-- [ ] **Rückmeldung an den ESP32:** Soll der ESP32 erfahren, dass der Watchdog gesperrt hat (z. B. über einen freien Eingang am MCP23017)? Wird für die Anzeige der Sperre am Gerät und in der Web-App gebraucht (E53).
+- [x] ~~**Versorgung des ATtiny85:** Aus welchem 3,3-V-Regler? Ziel: Fällt seine Versorgung aus, ist der Hauptschalter aus.~~ Entschieden 27.10.2026: eigener Regler MCP1702-3302E/TO am 5-V-Kreis, dazu Pull-down, Widerstände gegen Rückwärts-Speisung, EN über Transistor, Brown-out-Erkennung (E74, [14](14_watchdog_hauptschalter.md)).
+- [x] ~~**Rückmeldung an den ESP32:** Soll der ESP32 erfahren, dass der Watchdog gesperrt hat (z. B. über einen freien Eingang am MCP23017)? Wird für die Anzeige der Sperre am Gerät und in der Web-App gebraucht (E53).~~ Entschieden 27.10.2026: ja, über einen Eingang am MCP23017. Dazu eine Leitung in die Gegenrichtung zum Aufheben der Sperre, und die Sperre übersteht einen Stromausfall (E75, [14](14_watchdog_hauptschalter.md)).
+- [ ] **Transistoren an 3,3 V:** Der 2N7000 schaltet laut Datenblatt erst zwischen 0,8 und 3 V Gate-Spannung sicher ein. An 3,3 V vom ESP32 und ATtiny ist das knapp. Das sichere Ausschalten betrifft es nicht, aber im ungünstigsten Fall ließe sich der Hauptschalter nicht einschalten, und die Heizung bliebe aus. Beim Schaltplan prüfen, ob ein anderer kleiner Transistor besser passt (gilt auch für den Transistor an EN, E74).
+- [ ] **Pinbelegung des ATtiny:** 4 von 5 Pins sind belegt (E75), drei davon teilt er sich mit der ISP-Steckleiste. So belegen, dass Programmieren und Betrieb sich nicht stören.
 - [ ] **MOSFET-Typ:** Reicht der IRF4905 mit Kühlkörper, oder gibt es einen bedrahteten P-Kanal-Typ mit kleinerem Widerstand, der ohne Kühlkörper auskommt?
 - [ ] **Programmer für den ATtiny:** USBasp kaufen oder einen vorhandenen Arduino nutzen?
 - [ ] **Strom-Szenarien neu rechnen:** Der Nebler (ca. 2,2 A) läuft jetzt über den Hauptschalter.
@@ -166,7 +168,7 @@
 - [x] ~~**Kalibrierung der Peristaltikpumpen:** wie oft, wie geführt?~~ Entschieden 23.10.2026: geführt in der Web-App, das Gerät führt nur aus, Wartungsmodus automatisch (E54). Wie oft: bei der Einrichtung und nach einem Schlauchwechsel. Offen bleibt der genaue Ablauf der Schritte in der Web-App.
 - [ ] **Wann öffnet der ESP32 den Hauptschalter selbst?** Kandidaten: Temperaturfühler widersprechen sich, I²C-Bus hängt, Wasserstand unplausibel. Genaue Liste festlegen ([14](14_watchdog_hauptschalter.md)).
 - [ ] **Lebenszeichen an den Watchdog** aus der echten Regelschleife senden (Sensoren gelesen, Plausibilität geprüft), nicht aus einem Timer, der weiterläuft, während die Regelung hängt.
-- [ ] **Werte für den Watchdog** (Programm im ATtiny): Schonfrist nach dem Start, Wartezeit im Betrieb, N Eingriffe pro Zeitraum bis zur Sperre (E45).
+- [ ] **Werte für den Watchdog** (Programm im ATtiny): Schonfrist nach dem Start, Wartezeit im Betrieb, N Eingriffe pro Zeitraum bis zur Sperre (E45), Muster zum Aufheben der Sperre (Größenordnung 3 s, E75). Wie lange muss der ESP32 Lebenszeichen schicken, bevor er „Watchdog gibt nicht frei“ als Sperre anzeigt?
 - [ ] **Vorsichtig hochfahren** nach jedem Neustart: erst Sensoren lesen und prüfen, dann den Hauptschalter freigeben.
 - [ ] **Neustarts protokollieren und eskalieren:** Jeder Watchdog-Neustart ein digitaler Hinweis, wiederholt ohne Reaktion ein Alarm, Sperre mit Alarm (E45). Wie erfährt der ESP32 nach dem Booten, dass der Neustart vom Watchdog kam? Der Grund erscheint auch auf der Info-Seite (E51).
 - [ ] **Neustart-Schleife durch Kurzschluss erkennen** (E48): Vor dem Freigeben im Flash vermerken „Freigabe läuft“, nach einigen Sekunden stabilen Betriebs löschen. Steht der Vermerk beim Booten noch da und war der Grund ein Spannungseinbruch, mitzählen und nach N Versuchen sperren. Wie viele Sekunden, wie viele Versuche? Lasten nach der Freigabe nacheinander einschalten, um den Zweig zu benennen? Flash-Verschleiß beachten ([14](14_watchdog_hauptschalter.md)).
@@ -225,8 +227,12 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] AQ-75C nach Ankunft: erst original betreiben (Kühlleistung, Lautstärke, Strom, **Laufzeit pro Kühlzyklus an einem warmen Tag** als Referenz), dann öffnen. Prüfliste in [10](10_aktorik.md).
 - [ ] CO2-Ventil: Spulenstrom messen, danach F6 ggf. von 2 auf 1 A senken.
 - [ ] Watchdog: ESP32 absichtlich einfrieren. Öffnet der Hauptschalter? Startet der ESP32 neu? Gibt er erst nach dem ersten Lebenszeichen wieder frei?
-- [ ] Watchdog: ATtiny stromlos oder herausgezogen. Ist der Hauptschalter aus?
+- [ ] Watchdog: ATtiny stromlos oder herausgezogen. Ist der Hauptschalter aus? Läuft der ESP32 weiter (hängt nicht im Reset), und zeigt er die Sperre an (E74, E75)?
+- [ ] Watchdog: Nur den Regler des ATtiny abziehen, der ESP32 läuft und schickt Lebenszeichen. Bleibt der ATtiny aus (keine Rückwärts-Speisung)?
+- [ ] Watchdog: Versorgung des ATtiny am Labornetzteil langsam absenken. Geht er unter 2,7 V in Reset, und ist der Hauptschalter dabei durchgehend aus?
 - [ ] Watchdog: Neustart-Sperre nach N Eingriffen auslösen und am Encoder wieder aufheben.
+- [ ] Watchdog: Sperre auslösen, Stecker ziehen, wieder einstecken. Ist die Sperre noch da, und zeigt das Gerät sie an (E75)?
+- [ ] Watchdog: ESP32 neu starten oder MCP23017 im Reset halten. Bleibt die Sperre bestehen (kein versehentliches Freigabe-Muster)?
 - [ ] Bootzeit des ESP32 messen, normal und nach einem Firmware-Update, und mit der Schonfrist des Watchdogs vergleichen.
 - [ ] IRF4905 bei 8–10 A: Wie warm wird er? Reicht der Kühlkörper?
 - [ ] Hauptschalter einschalten mit allen Lasten dran: Bleibt das Netzteil an, oder geht es wegen des Einschaltstroms kurz aus? Einschaltflanke danach einstellen.

@@ -1,6 +1,6 @@
 # 14 · Watchdog und Hauptschalter
 
-*Stand: 22. Oktober 2026. Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
+*Stand: 27. Oktober 2026. Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
 
 ## Wozu
 
@@ -12,13 +12,14 @@ Die Firmware kann hängen, abstürzen oder fehlerhaft sein, und ein MOSFET kann 
 ## Aufbau
 
 ```
-                    ┌──────────── Lebenszeichen (Puls) ────────────┐
-                    │                                               ▼
-                 ESP32 ◄──────── Reset (EN) ─────────────────── Watchdog ATtiny85
-                    │                                               │
-           Freigabe │                                     Freigabe  │
-                    ▼                                               ▼
-              [2N7000 Nr. 1] ──── in Reihe ──── [2N7000 Nr. 2]
+     ESP32 ──── Lebenszeichen (Puls) ──────────────────────►┐
+     ESP32 ◄─── Reset (EN), über Transistor ────────────────┤
+  MCP23017 ──── Sperre aufheben (festes Muster) ───────────►├── Watchdog ATtiny85
+  MCP23017 ◄─── Rückmeldung: gibt der Watchdog frei? ───────┤   (eigener 3,3-V-Regler)
+     │                                                      │
+     │ Freigabe (GPIO des ESP32)                   Freigabe │
+     ▼                                                      ▼
+[2N7000 Nr. 1] ─────────── in Reihe ──────────── [2N7000 Nr. 2]
                                        │ zieht das Gate nach unten = EIN
                                        ▼
 12-V-Schiene (20 A) ──► Hauptschalter IRF4905 (P-Kanal, high-side, Pull-up am Gate = AUS)
@@ -71,8 +72,38 @@ Ein kleiner Mikrocontroller (DIP-8, im **IC-Sockel**), der nur eine Aufgabe hat:
 | Lebenszeichen prüfen | Nur **Wechsel** am Eingang zählen. Ein festhängender Pin gilt nicht als „lebt“ |
 | Schonfrist nach dem Start | Frei wählbar (Größenordnung 30 s), danach kurze Wartezeit (Größenordnung 1 s). Die Bootzeit des ESP32 schwankt, z. B. nach einem Firmware-Update |
 | Bei Ausbleiben | Freigabe für den Hauptschalter wegnehmen und ESP32 über **EN** neu starten |
-| Neustart-Schleife verhindern | Eingriffe selbst zählen. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt (siehe unten) |
-| Pegel | Läuft an 3,3 V und versteht den ESP32 direkt |
+| Neustart-Schleife verhindern | Eingriffe selbst zählen. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt (siehe unten). Die Sperre übersteht einen Stromausfall (E75) |
+| Pegel | Läuft an 3,3 V aus einem eigenen Regler (E74) und versteht den ESP32 direkt |
+
+### Versorgung (E74)
+
+Der ATtiny bekommt einen **eigenen kleinen 3,3-V-Regler**: **MCP1702-3302E/TO** (TO-92, bedrahtet, 250 mA, Eingang 2,7–13,2 V), mit je einem Kondensator am Ein- und Ausgang. Gespeist wird er aus dem immer laufenden 5-V-Kreis. Der ATtiny selbst braucht nur wenige Milliampere.
+
+**Warum nicht der 3,3-V-Regler auf dem DevKitC**, an dem der ESP32 hängt: Bricht der ESP32 seine eigene Versorgung ein (z. B. eine Brownout-Schleife beim Start des WLAN), würde der ATtiny jedes Mal mit neu starten und seinen Eingriffszähler vergessen. Genau die Schleife, die E45 verhindern soll, würde nie gezählt. Mit eigenem Regler läuft er weiter, sieht das ausbleibende Lebenszeichen und sperrt nach N Eingriffen. Die Eingangsgrenze von 13,2 V ist ein Puffer, falls ein defekter 5-V-Buck die 12 V durchreicht (V54).
+
+### Fällt seine Versorgung aus, ist der Hauptschalter aus
+
+Das hängt nicht am Regler, sondern an vier Details der Schaltung (E74):
+
+| Detail | Wozu |
+|---|---|
+| **Pull-down am Gate von 2N7000 Nr. 2** | Ein stromloser ATtiny gibt nichts aus, sein Pin ist offen. Der Pull-down (Widerstand nach Masse) zieht das Gate auf 0 V, der 2N7000 sperrt, der Pull-up am IRF4905 schaltet aus |
+| **Widerstand in jeder Leitung zum ATtiny** (Größenordnung 10 kΩ) | Jeder Eingang hat innen Schutzdioden zur Versorgung. Ohne Widerstand könnte ein High-Pegel vom ESP32 oder MCP23017 den stromlosen ATtiny darüber halb versorgen („Rückwärts-Speisung“), und er liefe unkontrolliert an |
+| **Reset des ESP32 (EN) über einen kleinen Transistor** | Der ATtiny kann EN damit nur aktiv nach unten ziehen. Direkt verbunden würde ein stromloser ATtiny EN über seine Schutzdiode auf ca. 0,6 V ziehen, und der ESP32 hinge dauerhaft im Reset: Lasten aus, aber auch kein Alarm und keine Anzeige |
+| **Brown-out-Erkennung (BOD) auf 2,7 V** | Eine Einstellung im ATtiny (Fuse), die einmal beim Programmieren gesetzt wird, kein Code. Fällt die Spannung unter 2,7 V, hält er sich selbst im Reset. Im Reset sind alle Pins offen, und der Pull-down greift. Deckt auch „Versorgung wackelt“ ab, nicht nur „ganz weg“ |
+
+### Verbindungen zum ESP32 (E74, E75)
+
+| Richtung | Leitung | Was passiert |
+|---|---|---|
+| ESP32 → Watchdog | **Lebenszeichen** (GPIO des ESP32) | Pulse aus der Regelschleife, siehe oben |
+| Watchdog → ESP32 | **Reset (EN)** über Transistor | Neustart des ESP32 nach einem Eingriff |
+| Watchdog → ESP32 | **Rückmeldung:** Die Freigabe-Leitung des ATtiny (Gate von 2N7000 Nr. 2) wird über einen Eingang am MCP23017 mitgelesen | Läuft der ESP32, schickt seit einigen Sekunden Lebenszeichen, und der Watchdog gibt trotzdem nicht frei, ist er **gesperrt** oder **stromlos bzw. fehlt**. Das Gerät zeigt beides als Sperre an (Sperrseite, Web-App, E53). In beiden Fällen muss jemand hinsehen |
+| ESP32 → Watchdog | **Sperre aufheben:** Ausgang am MCP23017 zu einem Eingang am ATtiny, mit Pull-down | Der ATtiny hebt die Sperre nur bei einem **festen Muster** auf (Größenordnung: 3 s durchgehend an). Ein abstürzender ESP32 oder ein MCP23017 im Reset (alle Pins offen) erzeugt es nicht. Ausgelöst vom Button „Freigeben“ am Encoder (E53). Gibt der Watchdog danach immer noch nicht frei, ist er stromlos oder defekt, und das Gerät sagt das |
+
+Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, sonst ließe er sich nicht mehr über die ISP-Steckleiste programmieren.
+
+**Sperre dauerhaft gespeichert (E75):** Der ATtiny legt die Sperre im **EEPROM** ab, einem kleinen Speicher, der ohne Strom erhalten bleibt. Ein Stromausfall hebt sie nicht auf, nur „Freigeben“ am Gerät. Geschrieben wird nur beim Sperren und Freigeben, das schont den Speicher. Der Zähler der Eingriffe darf bei einem Stromausfall verloren gehen.
 
 **Programmierung:** Einmalig beim Aufbau über eine eigene **6-polige ISP-Steckleiste** mit einem USB-Programmer (z. B. USBasp) oder einem Arduino. Im Betrieb ist kein Programmer angeschlossen.
 
@@ -97,7 +128,7 @@ Einer von beiden genügt zum Abschalten. Zum Einschalten müssen ESP32 und Watch
 3. Watchdog startet den ESP32 neu.
 4. ESP32 bootet, liest die Sensoren, prüft sie und gibt erst dann den Hauptschalter frei.
 
-**Regel:** Nach einem Eingriff wird automatisch wieder freigegeben, aber nur begrenzt oft. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt, bis ein Mensch freigibt.
+**Regel:** Nach einem Eingriff wird automatisch wieder freigegeben, aber nur begrenzt oft. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt, bis ein Mensch freigibt, auch über einen Stromausfall hinweg (E75).
 
 **Eskalation:**
 - Jeder Neustart durch den Watchdog ist ein **digitaler Hinweis** (App, Protokoll).

@@ -1,6 +1,6 @@
 # 07 · Entscheidungen
 
-*Stand: 27. Oktober 2026. E73: Boost-Wandler Pololu U3V50F24 (V53). E71: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (V51, V52), V6 und V20 angepasst. E72: Umsetzung in Stufen, Projektplan in [18](18_projektplan.md). Vorher 26.10.: Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben. E68: Encoder Elma E33 gewählt (V47, V48). E69: Leitwertsensor Atlas, E70: Temperatur nur zweifach (V49, V50).*
+*Stand: 27. Oktober 2026. E74: eigene Versorgung des Watchdogs und Schutzbeschaltung (V54). E75: Rückmeldung und Freigabe zwischen Watchdog und ESP32, Sperre übersteht Stromausfall (V55). E73: Boost-Wandler Pololu U3V50F24 (V53). E71: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (V51, V52), V6 und V20 angepasst. E72: Umsetzung in Stufen, Projektplan in [18](18_projektplan.md). Vorher 26.10.: Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben. E68: Encoder Elma E33 gewählt (V47, V48). E69: Leitwertsensor Atlas, E70: Temperatur nur zweifach (V49, V50).*
 
 Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor eine Frage neu diskutiert wird: hier nachsehen. Eine Entscheidung darf natürlich wieder geöffnet werden, aber dann mit neuen Argumenten.
 
@@ -81,6 +81,8 @@ Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor
 | E71 | **Heizer: Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, NHA-110) oder das offenbar baugleiche Modell von **MINEHO**. 12 V DC, 20 W, fester Thermostat 26 °C ± 2,5 °C. **1–2 Stück** im Durchgang zwischen Filterkammer 1 und 2, an F3. Wie viele, klärt Stufe 1 des Stufenplans (entschieden 27.10.2026 als Ziel, noch nicht bestellt) | Läuft direkt an unseren 12 V, kein Wandler. Fertig für Aquarien gebaut, also keine selbst gebaute Abdichtung (V51). Der eigene Thermostat ist eine grobe zweite Grenze außerhalb der Firmware (V6). Fester Wert, also nichts, was er nach dem Abschalten vergessen könnte. Keine Anzeige. Mit 130 × 40 × 16 mm passen zwei in den Durchgang (200 × 75 × 60 mm). Rückfalloption: USB-Heizer mit 5 V. Siehe [19](19_heizung.md) |
 | E72 | **Umsetzung in Stufen statt im Endzustand:** erst ein lauffähiges Grundgerät, dann Schritt für Schritt erweitern. Reihenfolge und Prioritäten in [18](18_projektplan.md). Heizen und Kühlen kommen zuletzt, nach eigenem Stufenplan (entschieden 27.10.2026) | Import von Peltier-Kühler und Heizern ist teuer, andere Themen sind wichtiger. Früh etwas Lauffähiges in der Hand. Das Konzept (00–17) bleibt das Zielbild |
 | E73 | **Boost-Wandler für den Nebler: Pololu U3V50F24** (12 V → 24 V fest, ±4 %). Eingangsseitig per D4184 geschaltet, ENABLE unbeschaltet. Keine Strommessung am Mistflow (entschieden 27.10.2026) | Gleicher Hersteller wie die Buck-Wandler (D36V50F5, D36V50F6). Feste Spannung, kein Trimmpoti, das sich verstellen kann. Rund 2 A am Ausgang bei 12 V Eingang, der Mistflow braucht höchstens 1 A: Weil Wandler, F4 und Strombudget auf diese 1 A ausgelegt sind, bringt eine Messung nichts mehr. Verpolungs-, Überstrom- und Übertemperaturschutz. 48 × 15 mm, ca. 32 $. Über ENABLE lässt er sich nicht stromlos machen (gibt die Eingangsspannung durch), deshalb das Schalten am Eingang. Die geschaltete Masse betrifft alle D4184-Lasten gleich, der Boost macht das nicht komplizierter ([02](02_hardware.md)). Siehe V53 |
+| E74 | **Versorgung des Watchdogs:** Der ATtiny85 bekommt einen **eigenen 3,3-V-Regler MCP1702-3302E/TO** (TO-92, 250 mA, Eingang 2,7–13,2 V) am immer laufenden 5-V-Kreis. Dazu vier Details, damit der Hauptschalter bei fehlender oder wackelnder Versorgung sicher aus ist: **Pull-down am Gate von 2N7000 Nr. 2**, **Widerstand in jeder Leitung zum ATtiny** (gegen Rückwärts-Speisung über die Schutzdioden), **Reset des ESP32 (EN) über einen kleinen Transistor**, **Brown-out-Erkennung auf 2,7 V** (Fuse) (entschieden 27.10.2026) | Mit dem Regler des DevKitC würde der ATtiny bei jedem Spannungseinbruch des ESP32 mit neu starten und seinen Eingriffszähler vergessen, die Schleife aus E45 würde nie gezählt. Der eigene Regler kostet wenige Cent. Die Eingangsgrenze von 13,2 V hält auch einen defekten 5-V-Buck aus. Ohne Transistor an EN würde ein stromloser ATtiny den ESP32 dauerhaft im Reset halten: Lasten aus, aber kein Alarm und keine Anzeige. Siehe V54 und [14](14_watchdog_hauptschalter.md) |
+| E75 | **Verbindung Watchdog ↔ ESP32:** **Rückmeldung:** Der ESP32 liest die Freigabe des ATtiny über einen Eingang am MCP23017 mit. **Sperre aufheben:** eigene Leitung von einem Ausgang am MCP23017 zum ATtiny, der nur ein **festes Muster** akzeptiert (Größenordnung 3 s durchgehend an), ausgelöst vom Button „Freigeben“ am Encoder (E53). **Die Sperre wird im EEPROM des ATtiny gespeichert** und übersteht einen Stromausfall (entschieden 27.10.2026) | Ohne Rückmeldung kann das Gerät die Sperre nicht anzeigen (E53). Nebenbei erkennt der ESP32 so auch einen stromlosen oder fehlenden Watchdog. Der Encoder hängt am ESP32, die Sperre sitzt im ATtiny, also braucht der Knopfdruck einen Weg dorthin. Das Muster verhindert, dass ein abstürzender ESP32 die Sperre versehentlich aufhebt. Die Sperre heißt „ein Mensch soll draufschauen“, ein Stromausfall ist kein Mensch. Siehe V55 und [14](14_watchdog_hauptschalter.md) |
 
 ## Verworfen und warum
 
@@ -390,6 +392,18 @@ Geprüft als Alternativen zum Pololu U3V50F24:
 - **Billige Boost-Module** (z. B. XL6009, MT3608): günstiger, aber mit Trimmpoti, das sich verstellen kann, und schwankender Qualität. Für ein Gerät, das jahrelang am Becken läuft, keine Ersparnis wert.
 
 Ersetzt durch E73.
+
+### V54 · ATtiny am Regler des DevKitC oder an 5 V (verworfen am 27.10.2026)
+- **Am 3,3-V-Regler des DevKitC** (zusammen mit dem ESP32): kein zusätzliches Bauteil, und fallen beide gemeinsam aus, ist der Hauptschalter trotzdem aus. Aber: Bricht der ESP32 seine eigene Versorgung ein (z. B. Brownout-Schleife beim Start des WLAN), startet der ATtiny jedes Mal mit neu und vergisst seinen Eingriffszähler. Genau diese Schleife soll er zählen (E45).
+- **Direkt an 5 V:** Dann braucht der ATtiny mindestens 3,0 V als High-Signal, die 3,3 V des ESP32 wären knapp. Außerdem lägen an seinen Ausgängen 5 V, die der ESP32 nicht verträgt.
+
+Ersetzt durch E74.
+
+### V55 · Watchdog-Sperre nur im Arbeitsspeicher (verworfen am 27.10.2026)
+- Bequem, weil Stecker ziehen die Sperre aufhebt. Aber dann hebt sie auch ein kurzer Stromausfall in der Nacht auf, ohne dass jemand hingesehen hat. Bei einem echten Defekt (z. B. nasses Heizerkabel) würde das Teil dann erneut eingeschaltet, und der Alarm in der App könnte verschwinden, weil das Gerät nach dem Neustart erst „alles gut“ meldet.
+- Der Nachteil der dauerhaften Sperre ist klein: Wer selbst den Stecker zieht, steht ohnehin davor und drückt „Freigeben“.
+
+Ersetzt durch E75.
 
 ### Nicht weiter verfolgt
 Google Workspace und Squarespace-Domain spielen für das Projekt keine Rolle.
