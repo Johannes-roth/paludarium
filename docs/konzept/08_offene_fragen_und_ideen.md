@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Sensormodell und Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -27,7 +27,9 @@
 - [ ] **Aufbau auf Steckplatinen (EPLZON):** Grundregel steht (E49, „Gehäuse und Kabelführung“ in [02](02_hardware.md)): Signale über Stiftleisten, Leistungspfade über Schraubklemmen 5,08 mm. Offen: konkrete Zuordnung pro Modul, Platinengröße, wie viele Platinen. Wird in der Verbindungstabelle im Technik-Review festgelegt ([15](15_review.md)).
 - [x] ~~**Füllstandssensoren:** Modell und Anzahl~~ Entschieden 22.10.2026: **2× DFRobot SEN0205**, nur 5 V, Ausgang über Spannungsteiler. Rolle der zwei Sensoren siehe ATO unten.
 - [ ] **Beschattete Halterung** der Füllstandssensoren (Filterkammer?).
-- [ ] **Leckagesensor auswählen** (E79): Modell, Anschluss am MCP23017 (Pegel, Pull-up), Bauhöhe im Rucksackboden. Die Kontakte sind fast immer trocken und müssen trotzdem nach Jahren noch zuverlässig auslösen (Korrosion).
+- [x] ~~**Leckagesensor auswählen**~~ Entschieden 27.10.2026: **Adafruit 4965**, aktiv High am MCP23017 mit internem Pull-up (E79).
+- [ ] **Leckagesensor im Bauteiltest:** Mit nassem Finger antippen. Erkennt so auch eine abgerissene Versorgung, die sonst stumm bliebe. Wie oft, und gehört das in die Wartung?
+- [ ] **Leckagesensor auf Dauer:** Keine Vergoldung angegeben. Die Bahnen sind fast immer trocken und müssen trotzdem nach Jahren noch auslösen. Nach einem echten Leck tauschen?
 - [ ] **ATO-Grenzen:** maximale Laufzeit pro Nachfüllvorgang und pro Tag; nach wie vielen Tagen ohne Nachfüllen gewarnt wird.
 - [x] ~~**Leitwertsensor**~~ Entschieden 26.10.2026: **Atlas Mini Conductivity K 1.0 Kit** (E69, V49). Die Fragen zur galvanischen Trennung, zum 5-m-Kabel und zum ADC-Baustein entfallen damit.
   - ~~1× oder 2×?~~ Entschieden: 1× (E35).
@@ -195,6 +197,7 @@
 
 Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau prüfen:
 
+- [ ] **Leckagesensor mit Osmosewasser und Kondensat:** Löst der Adafruit 4965 bei einem Tropfen aus dem RO-Tank sicher aus? Das Datenblatt nennt keine Schwelle (E79).
 - [ ] Sensor in Apple Home als zuverlässiger Auslöser für die Steckdosen-Automation.
 - [ ] Feuert „Beim Aufwachen“ auch bei manuell beendetem Schlafmodus?
 - [ ] Wie schnell und zuverlässig reagiert die Kette Aufwachen → „Tag beginnt“ → Licht in der Praxis?
