@@ -137,7 +137,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 
 - Zweig wie in [02](02_hardware.md): 12-V-Schiene → Hauptschalter → **D4184** → Magnetventil, eigene **2-A-Flachsicherung**. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5).
 - **Ventilkabel nicht abschneiden.** Am Gehäuse eine passende Einbaubuchse vorsehen, dann bleibt das Ventil tauschbar und lässt sich mit dem beiliegenden Netzteil auch einzeln testen.
-- **Verwechslungsschutz:** Ist die 12-V-Eingangsbuchse des Geräts ebenfalls ein 5,5er-Hohlstecker, kann man das Netzteil versehentlich auf den Ventilausgang stecken. Deshalb für den Ventilausgang eine andere Größe oder Steckerform wählen, mindestens aber beide Buchsen eindeutig beschriften.
+- **Verwechslungsschutz:** durch Beschriftung von Kabeln und Anschlüssen (E80). Der Mistflow hat denselben Hohlstecker wie das Ventil.
 - **Polarität:** Die Spule ist unpolarisiert, die Freilaufdiode nicht. Belegung des beiliegenden Netzteils messen, üblich ist Mitte = Plus, und die Einbaubuchse genauso belegen.
 - **Freilaufdiode** (z. B. 1N4007 oder Schottky 1N5819) parallel zur Ausgangsbuchse im Gerät, **Kathode an +12 V**.
 - **Strom:** Im Strombudget mit ca. 5 W / 0,45 A geschätzt. Echten Wert messen, bei solchen Ventilen meist 0,2–0,5 A. Für den D4184 unkritisch.

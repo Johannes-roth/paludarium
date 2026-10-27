@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Hohlstecker Mistflow/CO2: gleicher Typ, Verwechslungsschutz durch Beschriftung (E80), Frage Stecker oder Buchse am Gerät neu. Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -110,7 +110,7 @@
 - [ ] **Schacht ausmessen:** Öffnung und Verlauf bis zum Durchgang. Passt der 130 mm lange, starre Heizer hindurch, auch zwei übereinander? Wie läuft das Kabel nach oben, mit Tropfschlaufe?
 - [ ] **Bezug:** Nissō aus Japan (Händler mit Auslandsversand oder Kaufdienst) oder MINEHO aus den USA. Am besten zwei auf einmal bestellen, der zweite ist sonst der Ersatz. Versand und Einfuhrumsatzsteuer einrechnen.
 - [ ] **Am Teil prüfen:** Trockenlaufschutz vorhanden? Kabellänge, Maß des Hohlsteckers (Mitte Plus ist bekannt, [19](19_heizung.md)), Material der Kabeleinführung. Sind Nissō und MINEHO wirklich baugleich?
-- [ ] **Ausgangsbuchse für den Heizer** verwechslungssicher gegenüber dem CO2-Ventil wählen. Beide sind 12-V-Hohlstecker ([02](02_hardware.md)). Andere Buchsenform, andere Größe oder Stecker abschneiden und fest anklemmen?
+- [x] ~~**Ausgangsbuchse für den Heizer** verwechslungssicher gegenüber dem CO2-Ventil wählen.~~ Entschieden 27.10.2026: Beschriftung von Kabeln und Anschlüssen statt verschiedener Steckerformen (E80).
 - [ ] **Wo greift der eigene Thermostat wirklich?** Laut Hersteller 26 °C ± 2,5 °C. Einmal mit einem genauen Thermometer messen. Danach die Obergrenze für die Solltemperatur in der Firmware festlegen (deutlich darunter, [03](03_firmware_und_betrieb.md)).
 - [ ] **Wärmeabschätzung prüfen:** Sie hängt an der Verdunstung (siehe „Verdunstung messen“ unter ATO) und an der echten Raumtemperatur im Schlafzimmer im Winter.
 
@@ -120,7 +120,8 @@
 
 ### Vorhandene Hardware (seit 19.10.2026, siehe [12](12_bestand_dooa.md))
 - [x] ~~Typenschilder ablesen~~ Erledigt 19.10.2026: Mistflow 24 V / 1 A, Sol Stand G LED-Treiber 18–24 V / 0,8 A, Umwälzpumpe JYC-D1022 5 V / 1–3 W ([12](12_bestand_dooa.md)).
-- [ ] **Hohlstecker des Mistflow:** Maß (5,5 × 2,1 oder 5,5 × 2,5 mm?), damit die Buchse am Gerät passt.
+- [ ] **Hohlstecker des Mistflow:** Maß (5,5 × 2,1 oder 5,5 × 2,5 mm?), damit der Anschluss am Gerät passt. Stand 27.10.2026: Außen nach Foto 5,5 mm. **Mistflow und CO2-Ventil haben denselben Stecker** (Netzteile getauscht, sitzen ohne Wackeln), es reicht also eine Messung für beide. Innendurchmesser noch messen, z. B. mit einem 2,5-mm-Bohrer im Stecker des Netzteils: Passt er hinein, ist es 2,5 mm, sonst 2,1 mm.
+- [ ] **Stecker oder Buchse am Gerät?** Nach den Fotos endet das Kabel von Mistflow und CO2-Ventil in einer **Buchse**, der Stecker sitzt am Netzteil. Dann braucht das Gerät als Ausgang einen **Stecker** (z. B. kurzes Kabel mit Hohlstecker durch eine Kabelverschraubung), keine Einbaubuchse wie bisher in [10](10_aktorik.md) angenommen. Am Teil bestätigen.
 - [ ] **Licht doch am Gerät (V8)?** Die Sol Stand G hängt an einem eigenen LED-Treiber (vermutlich Konstantstrom). Möglich wäre ein D4184 zwischen Treiber und Leuchte. Das würde Matter-Steckdose und Apple-Home-Automation einsparen und offline funktionieren. Prüfen: Stromstoß beim Wiedereinschalten? Treiber bliebe ein zweites Netzteil an der Steckdose.
 - [x] ~~Wasserfläche bestimmen~~ Vorderes Becken innen 29 × 20,5 × 12,5 cm ≈ 595 cm², befüllbar bis 2 mm unter die Kante (19.10.2026). Die Annahme von 600 cm² passt.
 - [ ] **Fläche der Filterkammern** messen. Sie zählt zur Wasserfläche dazu (mehr Volumen pro Millimeter Pegel).

@@ -1,6 +1,6 @@
 # 19 · Heizung
 
-*Stand: 27. Oktober 2026. Neu angelegt: Der Heizer bekommt eine eigene Datei. Inhalt aus 02 (Bauteil, Einbau, Sicherheit) und 10 (Recherche, Wärmeabschätzung) hierher verschoben, mitgeliefertes Netzteil ergänzt.*
+*Stand: 27. Oktober 2026. Neu angelegt: Der Heizer bekommt eine eigene Datei. Inhalt aus 02 (Bauteil, Einbau, Sicherheit) und 10 (Recherche, Wärmeabschätzung) hierher verschoben, mitgeliefertes Netzteil ergänzt. Verwechslungsschutz durch Beschriftung (E80).*
 
 Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit, Wärmebedarf und die Recherche dahinter. **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [18](18_projektplan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 
@@ -57,7 +57,7 @@ Laut Foto des Typenschilds ([`quellen/nisso_netzteil_typenschild.png`](../quelle
 **Was das bedeutet:**
 - **Bestätigt 12 V Gleichspannung.** Das Gerät versorgt den Heizer direkt, das Netzteil wird nicht verwendet (wie beim Mistflow und beim AQ-75C).
 - **2 A ist die Belastbarkeit des Netzteils, nicht der Verbrauch des Heizers.** 20 W bei 12 V sind ca. 1,7 A, das Netzteil hat also rund 20 % Reserve. Vermutlich auch für einen kurzen Einschaltstrom, falls das Keramikelement kalt etwas mehr zieht. An F3 (5 A, träge) ändert das nichts, auch nicht mit zwei Heizern.
-- **Hohlstecker Mitte Plus:** Das Maß (5,5 × 2,1 oder 5,5 × 2,5 mm) ist noch offen ([08](08_offene_fragen_und_ideen.md)). Wie beim CO2-Ventil endet der Heizer also in einem 12-V-Hohlstecker. **Die Ausgänge dürfen nicht verwechselbar sein:** Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts, und der Heizer liefe nach dem CO2-Zeitplan ([02](02_hardware.md)).
+- **Hohlstecker Mitte Plus:** Das Maß (5,5 × 2,1 oder 5,5 × 2,5 mm) ist noch offen ([08](08_offene_fragen_und_ideen.md)). Wie beim CO2-Ventil endet der Heizer also in einem 12-V-Hohlstecker. **Verwechslungsschutz durch Beschriftung (E80):** Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts, und der Heizer liefe nach dem CO2-Zeitplan ([02](02_hardware.md)).
 - **100–240 V:** Mit einem Reiseadapter für Typ A läuft das Netzteil auch in Deutschland. Damit lässt sich ein Heizer nach der Ankunft vorab allein testen, z. B. in einem Eimer mit Thermometer, wo sein Thermostat wirklich abschaltet. Das Netzteil (IP20) dabei vom Wasser fernhalten. Am Becken mit Garnelen ist das kein Dauerbetrieb: Allein heizt der Heizer auf seine 26 °C.
 
 ## Anforderung
