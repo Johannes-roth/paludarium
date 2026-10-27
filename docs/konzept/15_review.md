@@ -28,7 +28,7 @@ Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse be
 
 | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Bemerkung |
 |---|---|---|---|---|---|---|
-| *Beispiel:* ESP32 GPIOx | 2N7000 Nr. 1, Gate | Freigabe Hauptschalter | 3,3 V | GND | Stiftleiste | Pull-down am Gate |
+| *Beispiel:* ESP32 GPIOx | BC547 Nr. 1, Basis (über 10 kΩ) | Freigabe Hauptschalter | 3,3 V | GND | Stiftleiste | Pull-down an der Basis |
 | *Beispiel:* Hauptschalter | F2 (10 A) | 12 V, bis 10 A | 12 V | GND | Schraubklemme 5,08 mm | Leitung 1,5 mm² |
 
 Die Spalte **Ausführung** legt pro Verbindung fest, wie sie auf den EPLZON-Platinen umgesetzt wird: Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistungspfade) oder verlötet (E49, [02](02_hardware.md)).

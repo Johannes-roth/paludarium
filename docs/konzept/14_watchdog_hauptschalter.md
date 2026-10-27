@@ -1,6 +1,6 @@
 # 14 · Watchdog und Hauptschalter
 
-*Stand: 27. Oktober 2026. Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
+*Stand: 27. Oktober 2026. BC547 statt 2N7000 (E82). Programmer Arduino Uno (E85). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
 
 ## Wozu
 
@@ -13,14 +13,14 @@ Die Firmware kann hängen, abstürzen oder fehlerhaft sein, und ein MOSFET kann 
 
 ```
      ESP32 ──── Lebenszeichen (Puls) ──────────────────────►┐
-     ESP32 ◄─── Reset (EN), über Transistor ────────────────┤
+     ESP32 ◄─── Reset (EN), über BC547 ─────────────────────┤
   MCP23017 ──── Sperre aufheben (festes Muster) ───────────►├── Watchdog ATtiny85
   MCP23017 ◄─── Rückmeldung: gibt der Watchdog frei? ───────┤   (eigener 3,3-V-Regler)
      │                                                      │
      │ Freigabe (GPIO des ESP32)                   Freigabe │
      ▼                                                      ▼
-[2N7000 Nr. 1] ─────────── in Reihe ──────────── [2N7000 Nr. 2]
-                                       │ zieht das Gate nach unten = EIN
+[BC547 Nr. 1] ──────────── in Reihe ──────────── [BC547 Nr. 2]
+                                       │ ziehen das Gate nach unten = EIN
                                        ▼
 12-V-Schiene (20 A) ──► Hauptschalter IPP120P04P4L-03 (P-Kanal, high-side, Pull-up am Gate = AUS)
                                        │
@@ -52,7 +52,7 @@ Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, P
 | Schalter | **Infineon IPP120P04P4L-03** (P-Kanal-MOSFET, TO-220, bedrahtet, 40 V, max. 3,4 mΩ bei −10 V am Gate, Gate bis −16 V / +5 V) (E77) | Aktiv, bei den großen Elektronikhändlern lieferbar. Beinchen im 2,54-mm-Raster. Am Gate liegen im eingeschalteten Zustand −12 V, erlaubt sind −16 V |
 | Kühlung | **Kein Kühlkörper** (E77) | Bei ca. 10 A ca. 0,35–0,5 W Verlust, ca. 20–30 K über der Luft im Gehäuse. Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
 | Fail-safe | Pull-up-Widerstand vom Gate nach +12 V | Ohne aktives Signal ist der Schalter **aus** |
-| UND-Verknüpfung | **2× 2N7000** (TO-92) in Reihe zwischen Gate und Masse | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein** |
+| UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, je mit Basiswiderstand (ca. 10 kΩ) und Pull-down an der Basis (ca. 100 kΩ) (E82) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen (auf ca. 0,2 V) und der Schalter ist **ein**. Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Der 2N7000 war dafür zu knapp (V61) |
 | Sanftes Einschalten | Widerstand und Kondensator am Gate (einige Millisekunden) | Siehe unten |
 
 **Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Das hält der IPP120P04P4L-03 problemlos aus, im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](02_hardware.md)).
@@ -87,9 +87,9 @@ Das hängt nicht am Regler, sondern an vier Details der Schaltung (E74):
 
 | Detail | Wozu |
 |---|---|
-| **Pull-down am Gate von 2N7000 Nr. 2** | Ein stromloser ATtiny gibt nichts aus, sein Pin ist offen. Der Pull-down (Widerstand nach Masse) zieht das Gate auf 0 V, der 2N7000 sperrt, der Pull-up am Hauptschalter schaltet aus |
+| **Pull-down an der Basis von BC547 Nr. 2** | Ein stromloser ATtiny gibt nichts aus, sein Pin ist offen. Der Pull-down (Widerstand nach Masse) zieht die Basis auf 0 V, der BC547 sperrt, der Pull-up am Hauptschalter schaltet aus |
 | **Widerstand in jeder Leitung zum ATtiny** (Größenordnung 10 kΩ) | Jeder Eingang hat innen Schutzdioden zur Versorgung. Ohne Widerstand könnte ein High-Pegel vom ESP32 oder MCP23017 den stromlosen ATtiny darüber halb versorgen („Rückwärts-Speisung“), und er liefe unkontrolliert an |
-| **Reset des ESP32 (EN) über einen kleinen Transistor** | Der ATtiny kann EN damit nur aktiv nach unten ziehen. Direkt verbunden würde ein stromloser ATtiny EN über seine Schutzdiode auf ca. 0,6 V ziehen, und der ESP32 hinge dauerhaft im Reset: Lasten aus, aber auch kein Alarm und keine Anzeige |
+| **Reset des ESP32 (EN) über einen BC547** (E82) | Der ATtiny kann EN damit nur aktiv nach unten ziehen. Direkt verbunden würde ein stromloser ATtiny EN über seine Schutzdiode auf ca. 0,6 V ziehen, und der ESP32 hinge dauerhaft im Reset: Lasten aus, aber auch kein Alarm und keine Anzeige |
 | **Brown-out-Erkennung (BOD) auf 2,7 V** | Eine Einstellung im ATtiny (Fuse), die einmal beim Programmieren gesetzt wird, kein Code. Fällt die Spannung unter 2,7 V, hält er sich selbst im Reset. Im Reset sind alle Pins offen, und der Pull-down greift. Deckt auch „Versorgung wackelt“ ab, nicht nur „ganz weg“ |
 
 ### Verbindungen zum ESP32 (E74, E75)
@@ -97,15 +97,15 @@ Das hängt nicht am Regler, sondern an vier Details der Schaltung (E74):
 | Richtung | Leitung | Was passiert |
 |---|---|---|
 | ESP32 → Watchdog | **Lebenszeichen** (GPIO des ESP32) | Pulse aus der Regelschleife, siehe oben |
-| Watchdog → ESP32 | **Reset (EN)** über Transistor | Neustart des ESP32 nach einem Eingriff |
-| Watchdog → ESP32 | **Rückmeldung:** Die Freigabe-Leitung des ATtiny (Gate von 2N7000 Nr. 2) wird über einen Eingang am MCP23017 mitgelesen | Läuft der ESP32, schickt seit einigen Sekunden Lebenszeichen, und der Watchdog gibt trotzdem nicht frei, ist er **gesperrt** oder **stromlos bzw. fehlt**. Das Gerät zeigt beides als Sperre an (Sperrseite, Web-App, E53). In beiden Fällen muss jemand hinsehen |
+| Watchdog → ESP32 | **Reset (EN)** über BC547 | Neustart des ESP32 nach einem Eingriff |
+| Watchdog → ESP32 | **Rückmeldung:** Die Freigabe-Leitung des ATtiny wird über einen Eingang am MCP23017 mitgelesen, abgegriffen **vor** dem Basiswiderstand von BC547 Nr. 2 (an der Basis selbst liegen beim Einschalten nur ca. 0,7 V, E82) | Läuft der ESP32, schickt seit einigen Sekunden Lebenszeichen, und der Watchdog gibt trotzdem nicht frei, ist er **gesperrt** oder **stromlos bzw. fehlt**. Das Gerät zeigt beides als Sperre an (Sperrseite, Web-App, E53). In beiden Fällen muss jemand hinsehen |
 | ESP32 → Watchdog | **Sperre aufheben:** Ausgang am MCP23017 zu einem Eingang am ATtiny, mit Pull-down | Der ATtiny hebt die Sperre nur bei einem **festen Muster** auf (Größenordnung: 3 s durchgehend an). Ein abstürzender ESP32 oder ein MCP23017 im Reset (alle Pins offen) erzeugt es nicht. Ausgelöst vom Button „Freigeben“ am Encoder (E53). Gibt der Watchdog danach immer noch nicht frei, ist er stromlos oder defekt, und das Gerät sagt das |
 
 Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, sonst ließe er sich nicht mehr über die ISP-Steckleiste programmieren.
 
 **Sperre dauerhaft gespeichert (E75):** Der ATtiny legt die Sperre im **EEPROM** ab, einem kleinen Speicher, der ohne Strom erhalten bleibt. Ein Stromausfall hebt sie nicht auf, nur „Freigeben“ am Gerät. Geschrieben wird nur beim Sperren und Freigeben, das schont den Speicher. Der Zähler der Eingriffe darf bei einem Stromausfall verloren gehen.
 
-**Programmierung:** Einmalig beim Aufbau über eine eigene **6-polige ISP-Steckleiste** mit einem USB-Programmer (z. B. USBasp) oder einem Arduino. Im Betrieb ist kein Programmer angeschlossen.
+**Programmierung:** Mit dem vorhandenen **Arduino Uno** als Programmer („Arduino as ISP“, E85). Der Uno arbeitet mit 5 V, deshalb wird der ATtiny dafür **aus dem Sockel genommen** und auf einem Breadboard programmiert, nicht in der Schaltung. Die **6-polige ISP-Steckleiste** bleibt als Option für später. Im Betrieb ist kein Programmer angeschlossen.
 
 **Grundsatz: Der Watchdog ist vom ESP32 aus nicht programmierbar.** Sonst könnte ein Fehler im ESP32 auch den Watchdog verändern. Außerdem könnte der ESP32 beim Booten den Reset-Pin des ATtiny festhalten und den Watchdog genau dann stilllegen, wenn er gebraucht wird.
 

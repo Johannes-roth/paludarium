@@ -117,7 +117,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 | Druckminderer | Mit Nadelventil (Rändelknopf seitlich) |
 | Manometer | Analog, psi. Zeigt den **Flaschendruck**, nicht den Arbeitsdruck |
 | Blasenzähler | Aufgesteckt, Schnellsteckanschlüsse für den Schlauch |
-| Magnetventil | **12 V DC**, Anschlusskabel mit **Hohlstecker-Buchse** (vermutlich 5,5 × 2,1 mm, prüfen) |
+| Magnetventil | **12 V DC**, Anschlusskabel mit **Hohlstecker 5,5 × 2,1 mm** (gemessen 27.10.2026), die Buchse sitzt am Netzteil |
 | Rückschlagventil | Separat vorhanden |
 | Netzteil | 12-V-Steckernetzteil (EU). **Wird im Gerät nicht verwendet**, nur für Tests am Tisch |
 
@@ -137,9 +137,9 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 
 - Zweig wie in [02](02_hardware.md): 12-V-Schiene → Hauptschalter → **D4184** → Magnetventil, eigene **2-A-Flachsicherung**. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5).
 - **Ventilkabel nicht abschneiden.** Am Gehäuse eine passende Einbaubuchse vorsehen, dann bleibt das Ventil tauschbar und lässt sich mit dem beiliegenden Netzteil auch einzeln testen.
-- **Verwechslungsschutz:** Ist die 12-V-Eingangsbuchse des Geräts ebenfalls ein 5,5er-Hohlstecker, kann man das Netzteil versehentlich auf den Ventilausgang stecken. Deshalb für den Ventilausgang eine andere Größe oder Steckerform wählen, mindestens aber beide Buchsen eindeutig beschriften.
+- **Verwechslungsschutz:** durch Beschriftung von Kabeln und Anschlüssen (E80). Der Mistflow hat denselben Hohlstecker wie das Ventil.
 - **Polarität:** Die Spule ist unpolarisiert, die Freilaufdiode nicht. Belegung des beiliegenden Netzteils messen, üblich ist Mitte = Plus, und die Einbaubuchse genauso belegen.
-- **Freilaufdiode** (z. B. 1N4007 oder Schottky 1N5819) parallel zur Ausgangsbuchse im Gerät, **Kathode an +12 V**.
+- **Freilaufdiode 1N4007** (E84) parallel zur Ausgangsbuchse im Gerät, **Kathode an +12 V**.
 - **Strom:** Im Strombudget mit ca. 5 W / 0,45 A geschätzt. Echten Wert messen, bei solchen Ventilen meist 0,2–0,5 A. Für den D4184 unkritisch.
 - **Wärme:** Die Spule wird im Dauerbetrieb über die Fotoperiode spürbar warm. Das ist normal. Nicht ohne Luft einhausen.
 
@@ -175,7 +175,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 ### Bei Ankunft prüfen
 
-- [ ] Hohlstecker: 5,5 × 2,1 oder 5,5 × 2,5 mm? (Mit bekanntem 2,1-mm-Stecker testen: wackelt er, ist es 2,5.)
+- [x] ~~Hohlstecker: 5,5 × 2,1 oder 5,5 × 2,5 mm?~~ 5,5 × 2,1 mm (27.10.2026, gleich wie beim Mistflow)
 - [ ] Polarität des beiliegenden Netzteils messen.
 - [ ] Spulenstrom messen, Erwärmung nach mehreren Stunden Dauerbetrieb.
 - [ ] Schlauchmaß der Schnellsteckanschlüsse (vermutlich 4/6 mm) und Anschluss des Rückschlagventils.
