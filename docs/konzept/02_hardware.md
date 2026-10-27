@@ -1,6 +1,6 @@
 # 02 · Hardware
 
-*Stand: 27. Oktober 2026. Watchdog mit eigenem 3,3-V-Regler (E74), zwei Pins am MCP23017 für Rückmeldung und Freigabe des Watchdogs (E75). Boost-Wandler gewählt: Pololu U3V50F24 (E73, V53), Hinweis zur geschalteten Masse der D4184-Lasten. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52), Details jetzt in [19](19_heizung.md). Heizerausgang verwechslungssicher. Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
+*Stand: 27. Oktober 2026. Hauptschalter: IPP120P04P4L-03 ohne Kühlkörper statt IRF4905 (E77). Watchdog mit eigenem 3,3-V-Regler (E74), zwei Pins am MCP23017 für Rückmeldung und Freigabe des Watchdogs (E75). Boost-Wandler gewählt: Pololu U3V50F24 (E73, V53), Hinweis zur geschalteten Masse der D4184-Lasten. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52), Details jetzt in [19](19_heizung.md). Heizerausgang verwechslungssicher. Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
 
 ## Grundsätze
 
@@ -22,7 +22,7 @@
 | Netzteil | **Meanwell GST220A12** (12 V / 15 A), externes Tischnetzteil (entschieden 22.10.2026, E29) | Geschlossener Block mit Kaltgerätekabel und DC-Stecker: kein Gehäusebau, keine offene Netzspannung, liegt unsichtbar hinter dem Schrank. Volle Reserve ohne Lastmanagement, auch für die noch unbekannte Last der Matrix. Schützt sich bei Überlast und Kurzschluss selbst (Hiccup-Modus). Details siehe unten |
 | Controller | **ESP32-S3-DevKitC-1-N8R2** (Modul ESP32-S3-WROOM-1-N8R2: 8 MB Flash, 2 MB PSRAM, beides Quad-SPI), E4, E41 | Firmware muss selbst Matter-Gerät sein. 8 MB Flash reichen für Matter mit zwei OTA-Partitionen, 2 MB PSRAM als Reserve. **Quad statt Octal:** GPIO35–37 bleiben frei, Pins sind der eigentliche Engpass (siehe Pin-Bilanz). Keine SD-Karte, Hardware-Watchdog, Neustart in unter einer Sekunde, zwei Kerne, parallele DMA-Ausgabe für die LED-Matrix |
 | Externer Watchdog | **ATtiny85** (DIP-8, im IC-Sockel), mit eigener ISP-Steckleiste (gewählt 22.10.2026, E44) und **eigenem 3,3-V-Regler MCP1702-3302E/TO** am 5-V-Kreis (E74) | Totmannschaltung: Bleibt das Lebenszeichen des ESP32 aus, nimmt er die Freigabe für den Hauptschalter weg und startet den ESP32 neu. Frei wählbare Schonfrist nach dem Start, zählt nur Pulse, zählt Neustarts selbst. Vom ESP32 aus nicht programmierbar. Details in [14](14_watchdog_hauptschalter.md) |
-| Hauptschalter | **IRF4905** (P-Kanal-MOSFET, TO-220) auf der **Plus-Seite** (high-side), mit Kühlkörper, Pull-up am Gate, eingeschaltet über **2× 2N7000 in Reihe** (gewählt 22.10.2026, E43) | Standardmäßig aus (fail-safe), nur ein, wenn ESP32 **und** Watchdog zustimmen. Zwei Schalter in Reihe (Hauptschalter + D4184 der Last) → schützt auch gegen einen durchlegierten MOSFET. High-side, damit die gemeinsame Masse erhalten bleibt. Schaltet **sanft** ein (Einschaltflanke, siehe „Absicherung“). Details in [14](14_watchdog_hauptschalter.md) |
+| Hauptschalter | **Infineon IPP120P04P4L-03** (P-Kanal-MOSFET, TO-220) auf der **Plus-Seite** (high-side), ohne Kühlkörper, Pull-up am Gate, eingeschaltet über **2× 2N7000 in Reihe** (gewählt 22.10.2026, E43, Typ seit 27.10.2026, E77) | Standardmäßig aus (fail-safe), nur ein, wenn ESP32 **und** Watchdog zustimmen. Zwei Schalter in Reihe (Hauptschalter + D4184 der Last) → schützt auch gegen einen durchlegierten MOSFET. High-side, damit die gemeinsame Masse erhalten bleibt. Schaltet **sanft** ein (Einschaltflanke, siehe „Absicherung“). Details in [14](14_watchdog_hauptschalter.md) |
 | RTC | **DS3231** (gewählt 22.10.2026) (I²C, temperaturkompensierter Quarz, ca. ±2 ppm), kompaktes Modul mit Knopfzelle | Zeitstempel und Zeitpläne auch ohne Netz. **Achtung:** Das verbreitete Modul ZS-042 lädt die Knopfzelle über eine Diode. Mit einer normalen CR2032 ist das gefährlich → Modul ohne Ladeschaltung wählen oder Diode entfernen |
 | Sicherungen | **6 Feinsicherungen 5 × 20 mm, träge („T“)**, in Platinenhaltern mit Schutzkappe (E48, E49): F1 5-V-Kreis 3 A vor dem Hauptschalter, F2–F6 je Zweig dahinter. **Keine Hauptsicherung** (das Netzteil begrenzt selbst). Halter: ein Typ für alle, **5 × 20 Printmontage RM 15 mm, 10 A, mit Haube** (Alternative BLX-A) | Hauptzweck ist Brandschutz: Ein Kurzschluss soll kein Kabel überhitzen. Nebeneffekt: Ein Fehler in einem Zweig (defektes Bauteil, nasses oder gequetschtes Kabel außerhalb des Gehäuses) legt nicht das ganze Gerät lahm. Werte und Reihenfolge im Abschnitt „Absicherung“ |
 | H-Brücke | BTS7960-Modul (43 A) | Polaritätsumkehr für das Peltier des AQ-75C; stark überdimensioniert = kalt und langlebig |
@@ -127,7 +127,7 @@ Dass der Rest weiterläuft, ist ein Nebeneffekt. Er hilft bei Fehlern, die auf e
 Eingangsbuchse (Leitungen bis hier und bis zu den Zweigsicherungen für 20 A)
    ├─ F1  3 A ──► 5-V-Buck (immer an: ESP32, Watchdog, Sensorik, Matrix,
    │               Umwälzpumpe über D4184 mit Pull-up = Grundzustand an, E58)
-   └─ Hauptschalter IRF4905
+   └─ Hauptschalter IPP120P04P4L-03
          ├─ F2 10 A ──► BTS7960 → Peltier + Lüfter
          ├─ F3  5 A ──► D4184 → Heizer (1–2×)
          ├─ F4  4 A ──► D4184 → Boost 24 V → Nebler
@@ -176,7 +176,7 @@ Das GST220A12 liefert höchstens ca. 16–20 A und schaltet dann kurz ab (siehe 
 
 ### Sanftes Einschalten des Hauptschalters
 
-Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der IRF4905 schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf, den das Netzteil für einen Kurzschluss halten könnte. Deshalb schaltet der Hauptschalter **langsam** ein (Widerstand und Kondensator am Gate, einige Millisekunden). Ein größerer Puffer-Elko auf der 12-V-Schiene sitzt **vor** dem Hauptschalter. Details im Schaltplan ([14](14_watchdog_hauptschalter.md)).
+Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der Hauptschalter schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf, den das Netzteil für einen Kurzschluss halten könnte. Deshalb schaltet der Hauptschalter **langsam** ein (Widerstand und Kondensator am Gate, einige Millisekunden). Ein größerer Puffer-Elko auf der 12-V-Schiene sitzt **vor** dem Hauptschalter. Details im Schaltplan ([14](14_watchdog_hauptschalter.md)).
 
 ## Füllstand und ATO
 
@@ -219,7 +219,7 @@ Algen oder Biofilm können irgendwann „dauerhaft nass“ vortäuschen. Dann f�
                                        │                Matrix, LEDs, RTC, Watchdog (ATtiny85),
                                        │                D4184 (Pull-up = an, E58) ► Umwälzpumpe
                                        │
-   ┌──── Hauptschalter IRF4905 (high-side, nur ein wenn ESP32 UND Watchdog zustimmen) ────┐
+   ┌──── Hauptschalter IPP120P04P4L-03 (high-side, nur ein wenn ESP32 UND Watchdog zustimmen) ┐
    │                                                                                         │
    ├─► F2 10 A ─► BTS7960 H-Brücke ──────► Peltier (AQ-75C) + Noctua                        │
    ├─► F6 2 A ──► D4184 ─────────────────► CO2-Magnetventil (+ Freilaufdiode)               │  kritische
@@ -280,7 +280,7 @@ Das Gehäuse wird iterativ gestaltet. Hier stehen nur die Randbedingungen, die b
 - **Feuchte:** Der Mistflow in K1 nebelt direkt daneben. Elektronik gegen Nebel schützen, Lüfter nicht aus dem Nebelbereich ansaugen lassen.
 - **Kondensat:** Die Kaltseite des Peltier-Moduls beschlägt im Kühlbetrieb. Kaltseite isolieren und von der Elektronik trennen. Kondensat muss ins Becken zurücklaufen, nie Richtung Platine.
 - **Luftführung:** Im Kühlbetrieb gibt der Kühlkörper weit über 75 W Wärme ab. Abluft weg vom Becken und weg von der Elektronik. Die Zuluft kann vorher an den Wandlern vorbeistreichen und sie mitkühlen.
-- **Warme Teile:** CO2-Spule, Wandler, H-Brücke, Hauptschalter (IRF4905 mit Kühlkörper). Nicht ohne Luft einschließen.
+- **Warme Teile:** CO2-Spule, Wandler, H-Brücke, Hauptschalter (ohne Kühlkörper, wird nur lauwarm, E77). Nicht ohne Luft einschließen.
 - **Öffnungen:** Keine sichtbaren Fenster. Matrix und Lichtsensor sitzen innen hinter der dünnen weißen Wand (Spritzwasserschutz, Diffusor). Lichtsensor dort optisch von der Matrix abschotten. Schallöffnung für den Piezo (klein, nicht nach oben, damit kein Wasser hineinläuft), Durchbruch für den Encoder auf der **Oberseite** des Gehäuses (E67). Gegen Tropfwasser von oben hat der Encoder eine Achs- und Frontplattendichtung (IP68, E68). Maße des Durchbruchs, Wandstärke und Dichtung in [17](17_encoder.md).
 - **Halt am Becken:** Klemmung über die Kante wie beim Original-AQ-75C. Nicht bohren, nicht kleben ([12](12_bestand_dooa.md)). Gewicht und Hebel auf das 5-mm-Glas beachten.
 - **Schläuche:** CO2, ATO und Dünger durch die Rohröffnung in der Seitenscheibe. Ob alle drei hindurchpassen, ist offen.
