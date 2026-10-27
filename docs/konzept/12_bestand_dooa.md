@@ -44,8 +44,8 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 ### Becken
 
-- **Nicht verändern** `[Hersteller]`: Kein Bohren, kein Kleben am Glas. Sensoren, Schläuche und Heizhülse müssen geklemmt, gehängt oder in die Filterkammern gelegt werden. Für Schläuche gibt es die **Rohröffnung in der Seitenscheibe** (gedacht für CO2). Ob dort auch ATO- und Dünger-Schlauch mit durchpassen, ist offen.
-- **Kein Wasser über 40 °C, Heizer nicht direkt ans Glas** (Spannungsrisse) `[Hersteller]`. Gilt für die Heizpatrone: Die Hülse darf das Glas nicht berühren.
+- **Nicht verändern** `[Hersteller]`: Kein Bohren, kein Kleben am Glas. Sensoren, Schläuche und Heizer müssen geklemmt, gehängt oder in die Filterkammern gelegt werden. Für Schläuche gibt es die **Rohröffnung in der Seitenscheibe** (gedacht für CO2). Ob dort auch ATO- und Dünger-Schlauch mit durchpassen, ist offen.
+- **Kein Wasser über 40 °C, Heizer nicht direkt ans Glas** (Spannungsrisse) `[Hersteller]`. Gilt auch für den Heizer (E71): Er darf das Glas nicht berühren.
 - **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Bestätigt unsere Regel „Elektronik oberhalb und abseits der Wasserlinie“.
 - **Standfläche:** eben, verwindungssteif, mit Gummi- oder PU-Matte darunter. ADA rät von Möbeln wie Sideboards ab `[Hersteller]`. Betrifft auch die Bodenplatte der Vorratstanks.
 

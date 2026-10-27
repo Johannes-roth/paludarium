@@ -96,7 +96,7 @@ Ebene 1  Karussell
             └──────────────── erscheinen nur bei Bedarf ───────────────┘                                              immer ganz rechts
 
 Ebene 2  Menü          |◀ Zurück · Nebel · Nachfüllen · Düngen · Wartung starten · Info ▶|
-         Bauteiltest   |◀ Zurück · Heizpatrone · Peltier · Nebler · ATO-Pumpe · Dünger · CO2 · Umwälzpumpe ▶|   (über „Test“ auf der Wartungsseite)
+         Bauteiltest   |◀ Zurück · Heizer · Peltier · Nebler · ATO-Pumpe · Dünger · CO2 · Umwälzpumpe ▶|   (über „Test“ auf der Wartungsseite)
 
 Ebene 3  Info          |◀ Zurück · Verbindungen · Firmware und Uptime · Letzter Neustart ▶|
 ```
@@ -160,7 +160,7 @@ Erscheint ein Alarm oder die Vorwarnung der Wartung, während man gerade bedient
 
 Wer gerade nicht bedient, wird ohnehin nicht weggerissen: Nach dem Zeitablauf ist das Gerät zu Hause, beim nächsten Aufwecken ist die Alarmseite als Erstes da.
 
-Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen muss, erledigt das Gerät selbst (Hauptschalter, Watchdog, Laufzeitgrenzen, Thermosicherung, E6, E7). Alarme an den Menschen betreffen Lagen, die sich über Minuten oder Stunden entwickeln, und die Reaktion ist meist körperlich (Stecker ziehen, Wasser aufwischen).
+Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen muss, erledigt das Gerät selbst (Hauptschalter, Watchdog, Laufzeitgrenzen, Thermostat im Heizer, E6, E7). Alarme an den Menschen betreffen Lagen, die sich über Minuten oder Stunden entwickeln, und die Reaktion ist meist körperlich (Stecker ziehen, Wasser aufwischen).
 
 **Quittieren:** Auf der Alarmseite steht ein Button „Gesehen“ (Arbeitstitel, gleiches Wort wie in der Web-App). „Alarm beenden“ wäre falsch, weil Quittieren das Problem nicht beendet (E16). **Quittieren ändert nur den Ton, nie die Information:** Ton und Eskalation hören auf, die Seite bleibt mit demselben Text stehen, bis der Wert wieder normal ist. Nur der Button ändert sich.
 
@@ -188,7 +188,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 
 | Bauteil | Wert auf derselben Seite |
 |---|---|
-| Heizpatrone | Wassertemperatur |
+| Heizer | Wassertemperatur |
 | Peltier | Wassertemperatur |
 | Nebler | Luftfeuchte |
 | ATO-Pumpe | Füllstandssensor nass oder trocken |
@@ -196,7 +196,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 
 - **Wer die Seite verlässt, schaltet das Bauteil aus.** So läuft höchstens das Bauteil der sichtbaren Seite, und nichts läuft roh weiter, das man nicht mehr sieht.
 - Der Bauteiltest endet spätestens mit dem Wartungsmodus.
-- Offen: Zeitablauf, solange ein Bauteil an ist (die Heizpatrone braucht Minuten, bis sich die Temperatur bewegt), und ob ein Test zwei Bauteile gleichzeitig braucht ([08](08_offene_fragen_und_ideen.md)).
+- Offen: Zeitablauf, solange ein Bauteil an ist (der Heizer braucht Minuten, bis sich die Temperatur bewegt), und ob ein Test zwei Bauteile gleichzeitig braucht ([08](08_offene_fragen_und_ideen.md)).
 
 ### Aktion stoppen (E57)
 

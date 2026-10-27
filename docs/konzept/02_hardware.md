@@ -1,6 +1,6 @@
 # 02 · Hardware
 
-*Stand: 26. Oktober 2026. Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
+*Stand: 27. Oktober 2026. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52). Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
 
 ## Grundsätze
 
@@ -26,7 +26,7 @@
 | RTC | **DS3231** (gewählt 22.10.2026) (I²C, temperaturkompensierter Quarz, ca. ±2 ppm), kompaktes Modul mit Knopfzelle | Zeitstempel und Zeitpläne auch ohne Netz. **Achtung:** Das verbreitete Modul ZS-042 lädt die Knopfzelle über eine Diode. Mit einer normalen CR2032 ist das gefährlich → Modul ohne Ladeschaltung wählen oder Diode entfernen |
 | Sicherungen | **6 Feinsicherungen 5 × 20 mm, träge („T“)**, in Platinenhaltern mit Schutzkappe (E48, E49): F1 5-V-Kreis 3 A vor dem Hauptschalter, F2–F6 je Zweig dahinter. **Keine Hauptsicherung** (das Netzteil begrenzt selbst). Halter: ein Typ für alle, **5 × 20 Printmontage RM 15 mm, 10 A, mit Haube** (Alternative BLX-A) | Hauptzweck ist Brandschutz: Ein Kurzschluss soll kein Kabel überhitzen. Nebeneffekt: Ein Fehler in einem Zweig (defektes Bauteil, nasses oder gequetschtes Kabel außerhalb des Gehäuses) legt nicht das ganze Gerät lahm. Werte und Reihenfolge im Abschnitt „Absicherung“ |
 | H-Brücke | BTS7960-Modul (43 A) | Polaritätsumkehr für das Peltier des AQ-75C; stark überdimensioniert = kalt und langlebig |
-| MOSFET-Module | D4184 (15 A, Logic-Level) | Schaltet bei 3,3-V-GPIO voll durch, lautlos, verschleißfrei, ein Ersatzteiltyp. Für CO2, Nebler, ATO, Dünger, Heizpatrone und **Umwälzpumpe** (dort mit Pull-up statt Pull-down, E58). **Nicht** für den Hauptschalter: D4184 schalten nur auf der Masse-Seite ([14](14_watchdog_hauptschalter.md)) |
+| MOSFET-Module | D4184 (15 A, Logic-Level) | Schaltet bei 3,3-V-GPIO voll durch, lautlos, verschleißfrei, ein Ersatzteiltyp. Für CO2, Nebler, ATO, Dünger, Heizer und **Umwälzpumpe** (dort mit Pull-up statt Pull-down, E58). **Nicht** für den Hauptschalter: D4184 schalten nur auf der Masse-Seite ([14](14_watchdog_hauptschalter.md)) |
 | Buck-Wandler | 12 V → 5 V, **5,5 A**, **Pololu D36V50F5** (gewählt 22.10.2026) (ca. 25 × 25 mm, 7 g) | ESP32, Sensorik, Umwälzpumpe, LED-Matrix. Reserve für die Matrix, deren Verbrauch noch unbekannt ist. Kleiner als viele 3-A-Module. Stabile 5 V für saubere Messwerte |
 | Boost-Wandler | 12 V → 24 V, 2 A | Nur für den Nebler; eingangsseitig per D4184 geschaltet. Passt zum Mistflow, dessen Original-Netzteil 24 V / 1 A liefert ([12](12_bestand_dooa.md)) |
 | Nebler | **DOOA Mistflow** (vorhanden), 24 V DC, max. 1 A | Ultraschall, sitzt in Filterkammer 1. Wird vom Boost versorgt, sein eigenes Netzteil entfällt. Eigener Trockenlaufschutz, erwärmt das Wasser leicht, Schwingplatte ist Verschleißteil. Details in [12](12_bestand_dooa.md) |
@@ -35,7 +35,7 @@
 | Temperatur | 2× DS18B20, wasserdicht, **DFRobot KIT0021** (gewählt 22.10.2026) (Edelstahl 6 × 35 mm, 90 cm, ca. 7,50 $) | **Jeder an einem eigenen GPIO**, damit ein Busfehler nicht beide Werte kostet. Einmaliger Offset-Abgleich bei Inbetriebnahme. Nr. 1 liefert auch die Temperaturkompensation für den Leitwert. An verschiedenen Stellen montiert (E70). Details in [09](09_sensorik.md) |
 | Leitwert | **1×** (E35), **Atlas Mini Conductivity K 1.0 Kit** (E69): EZO-EC auf isoliertem Carrier Board, Mini-Sonde K 1.0, ca. 200 € | Dauerbetrieb laut Datenblatt, fertige Werte über I²C, galvanisch getrennt. Versorgung **3,3 V** (I²C-Pegel des ESP32). Details in [09](09_sensorik.md) |
 | Kühlkörperfühler | DS18B20 am Kühlkörper des AQ-75C | Regelgröße für den Lüfter, Abschaltung bei Übertemperatur, im Heizbetrieb Schutz vor Kondensat am Kühlkörper ([10](10_aktorik.md)). Ein eventuell vorhandener Thermoschalter des Originals bleibt in Serie |
-| I/O-Erweiterung | **MCP23017** (I²C, 16 Ein-/Ausgänge) | Die ESP32-Pins reichen sonst nicht (siehe Pin-Bilanz). Nimmt langsame Signale auf: Gates von CO2, Nebler, Dünger und Umwälzpumpe, die Steuerleitungen der H-Brücke, Füllstand und Leck. **Fail-safe:** Nach Reset sind alle Pins Eingänge (hochohmig), die Pull-downs halten die Gates aus. Ausnahme Umwälzpumpe: Ihr Pull-up hält sie an (E58). Reset-Pin hängt am Reset des ESP32. Heizpatrone, ATO- und Dünger-Pumpe bleiben direkt am ESP32 |
+| I/O-Erweiterung | **MCP23017** (I²C, 16 Ein-/Ausgänge) | Die ESP32-Pins reichen sonst nicht (siehe Pin-Bilanz). Nimmt langsame Signale auf: Gates von CO2, Nebler, Dünger und Umwälzpumpe, die Steuerleitungen der H-Brücke, Füllstand und Leck. **Fail-safe:** Nach Reset sind alle Pins Eingänge (hochohmig), die Pull-downs halten die Gates aus. Ausnahme Umwälzpumpe: Ihr Pull-up hält sie an (E58). Reset-Pin hängt am Reset des ESP32. Heizer, ATO- und Dünger-Pumpe bleiben direkt am ESP32 |
 | pH | **Nicht im Gerät** | Elektrode ist ein Verschleißteil, auf das man sich nicht verlassen kann → wöchentlich mit externem Messgerät (E33, [09](09_sensorik.md)) |
 | Füllstand (ATO) | **2× DFRobot SEN0205** (Gravity, Sensorkopf FS-IR02, ±0,5 mm, Polycarbonat), entschieden 22.10.2026 | Kein beweglicher Teil, nichts zu kalibrieren, digitales Signal. **Nur 5 V Versorgung**, Ausgang High über 4,6 V → je ein Spannungsteiler auf 3,3 V. Beschattet montieren, Fremdlicht stört. Rolle der zwei Sensoren offen ([08](08_offene_fragen_und_ideen.md)). Details und verworfener Ultraschall in [09](09_sensorik.md) |
 | Leckagesensor | Unter dem Becken | Erkennt auslaufendes Wasser. Ob auch der Tankplatz einen braucht, ist offen ([11](11_vorratstanks.md)) |
@@ -51,7 +51,7 @@
 
 Die **Beckenbeleuchtung** ist nicht Teil des Geräts: Die vorhandene DOOA Sol Stand G hängt mit ihrem Steckernetzteil an einer Matter-Steckdose (siehe [05](05_apple_home.md)). Das Netzteil ist ein LED-Treiber (18–24 V, 0,8 A, vermutlich Konstantstrom), an der Leuchte kommt Gleichspannung an (siehe [12](12_bestand_dooa.md)).
 
-**Becken:** DOOA System Terra 30, ca. 10 L, Filter mit drei Kammern hinter der Rückwand. Laut Hersteller darf es nicht verändert werden (kein Bohren). Sensoren, Heizhülse und Schläuche werden deshalb in die Filterkammern gelegt oder geklemmt, Schläuche laufen durch die vorhandene Rohröffnung in der Seitenscheibe. Details und Folgen in [12](12_bestand_dooa.md).
+**Becken:** DOOA System Terra 30, ca. 10 L, Filter mit drei Kammern hinter der Rückwand. Laut Hersteller darf es nicht verändert werden (kein Bohren). Sensoren, Heizer und Schläuche werden deshalb in die Filterkammern gelegt oder geklemmt, Schläuche laufen durch die vorhandene Rohröffnung in der Seitenscheibe. Details und Folgen in [12](12_bestand_dooa.md).
 
 ## Netzteil
 
@@ -74,7 +74,7 @@ Ein offenes Industrienetzteil (z. B. Meanwell LRS-200-12) wäre das größte Bau
 
 > **Seit der Wahl des GST220A12 (22.10.2026) nicht mehr nötig.** Die Verriegelung kann als Reserve in der Firmware bleiben, das Netzteil hängt aber nicht mehr davon ab.
 
-Die rechnerische Sommerspitze von 10,6 A tritt nur auf, wenn alles gleichzeitig läuft. Mit einer Verriegelung **Nebler ⟷ Peltier** pausiert das Peltier während einer Nebelsession (die ohnehin nur Minuten dauert). Das Wasser ist so träge, dass sich die Temperatur in fünf Minuten nur um Zehntelgrade bewegt, also innerhalb der Hysterese. Die reale Spitze sinkt damit auf etwa 8,5 A, und das GST160A12 hat rund 25 % Reserve. Es ist dasselbe Prinzip wie die Verriegelung Heizpatrone ⟷ Peltier-Heizen.
+Die rechnerische Sommerspitze von 10,6 A tritt nur auf, wenn alles gleichzeitig läuft. Mit einer Verriegelung **Nebler ⟷ Peltier** pausiert das Peltier während einer Nebelsession (die ohnehin nur Minuten dauert). Das Wasser ist so träge, dass sich die Temperatur in fünf Minuten nur um Zehntelgrade bewegt, also innerhalb der Hysterese. Die reale Spitze sinkt damit auf etwa 8,5 A, und das GST160A12 hat rund 25 % Reserve. Es ist dasselbe Prinzip wie die Verriegelung Heizer ⟷ Peltier-Heizen.
 
 ### Zu beachten
 
@@ -93,17 +93,17 @@ Die rechnerische Sommerspitze von 10,6 A tritt nur auf, wenn alles gleichzeitig 
 | Nebler (über Boost, inkl. Wandlerverlust) | ca. 27 W | 2,2 A | F4 · 4 A |
 | Pumpen-Buck: ATO und Dünger, je DFR0523 (inkl. Wandlerverlust, selten gleichzeitig) | ca. 6 W, beide ca. 12 W | 0,5 A, beide 1 A | F5 · 3 A |
 | Buck → 5-V-Kreis (ESP32, Sensorik, Umwälzpumpe, Matrix, LEDs) | ca. 8 W | 0,7 A | F1 · 3 A |
-| Heizpatrone 30 W | 30 W | 2,5 A | F3 · 5 A |
+| Heizer: 1–2× Nissō Super Mini 20 W (E71) | 20–40 W | 1,7–3,3 A | F3 · 5 A |
 
 | Szenario | Strom |
 |---|---|
 | Sommer, alles gleichzeitig | ca. 10,6 A |
 | **Sommer mit Verriegelung Nebler ⟷ Peltier** | **ca. 8,5 A** |
-| Winter (Heizpatrone + Nebler + Rest) | ca. 6,6 A |
+| Winter (zwei Heizer + Nebler + Rest) | ca. 7,4 A |
 
 **Die Kühlung kommt erst später, wird aber von Anfang an eingeplant:** Netzteil, Eingangsbuchse, Sicherungen (10-A-Platz) und Leitungen werden auf den vollen Ausbau ausgelegt. Die 75 W des AQ-75C stehen auf dem Typenschild, die Zeile oben ist damit bestätigt.
 
-Peltier-Heizen und Heizpatrone laufen nie gleichzeitig. Die Szenarien stammen noch aus der Zeit mit 2× 12-V-Peristaltik (8 W). Mit DFR0523 sind es ca. 0,15 A mehr, innerhalb der Reserve. Beim Festlegen des Netzteils neu rechnen.
+Peltier-Heizen und Heizer laufen nie gleichzeitig. Die Winterzeile ist mit zwei Heizern gerechnet (vorher eine 30-W-Patrone, 6,6 A). Die Szenarien stammen noch aus der Zeit mit 2× 12-V-Peristaltik (8 W). Mit DFR0523 sind es ca. 0,15 A mehr, innerhalb der Reserve. Beim Festlegen des Netzteils neu rechnen.
 
 **Bestätigt durch die Typenschilder** ([12](12_bestand_dooa.md)): Der Mistflow braucht 24 V und höchstens 1 A, die Nebler-Zeile ist damit eher großzügig gerechnet. Die Umwälzpumpe (JYC-D1022) braucht 5 V und höchstens 3 W. Den echten Verbrauch des Mistflow einmal messen.
 
@@ -117,7 +117,7 @@ Peltier-Heizen und Heizpatrone laufen nie gleichzeitig. Die Szenarien stammen no
 
 Der Hauptzweck ist **Brandschutz:** Bei einem Kurzschluss fließt so viel Strom, dass ein Kabel heiß wird und die Isolierung schmilzt. Die Sicherung trennt vorher. Sie schützt die Leitung **hinter** sich, deshalb ist es normal, dass alle Sicherungen an einem Ort sitzen.
 
-Dass der Rest weiterläuft, ist ein Nebeneffekt. Er hilft bei Fehlern, die auf einen Zweig beschränkt sind: ein defektes Bauteil (MOSFET, Peltier, blockierter Pumpenmotor) oder ein nasses bzw. gequetschtes Kabel **außerhalb** des Gehäuses (CO2-Ventil, Pumpen, Heizpatrone). Läuft Wasser ins Gehäuse selbst, ist ohnehin alles betroffen.
+Dass der Rest weiterläuft, ist ein Nebeneffekt. Er hilft bei Fehlern, die auf einen Zweig beschränkt sind: ein defektes Bauteil (MOSFET, Peltier, blockierter Pumpenmotor) oder ein nasses bzw. gequetschtes Kabel **außerhalb** des Gehäuses (CO2-Ventil, Pumpen, Heizer). Läuft Wasser ins Gehäuse selbst, ist ohnehin alles betroffen.
 
 ### Reihenfolge
 
@@ -127,7 +127,7 @@ Eingangsbuchse (Leitungen bis hier und bis zu den Zweigsicherungen für 20 A)
    │               Umwälzpumpe über D4184 mit Pull-up = Grundzustand an, E58)
    └─ Hauptschalter IRF4905
          ├─ F2 10 A ──► BTS7960 → Peltier + Lüfter
-         ├─ F3  5 A ──► D4184 → Heizpatrone
+         ├─ F3  5 A ──► D4184 → Heizer (1–2×)
          ├─ F4  4 A ──► D4184 → Boost 24 V → Nebler
          ├─ F5  3 A ──► Pumpen-Buck → ATO / Dünger
          └─ F6  2 A ──► D4184 → CO2-Ventil
@@ -143,7 +143,7 @@ Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner 
 |---|---|---|---|---|
 | F1 | 5-V-Buck | real ca. 1,2 A, theoretisch bis 2,5 A | 3 A | |
 | F2 | Peltier + Lüfter | 6,5 A | 10 A | 65 % |
-| F3 | Heizpatrone | 2,5 A | 5 A | 50 % |
+| F3 | Heizer | 1,7 A (einer), 3,3 A (zwei) | 5 A | 33–67 % |
 | F4 | Nebler | ca. 2,2 A | 4 A | 55 % |
 | F5 | Pumpen-Buck | bis ca. 2 A | 3 A | |
 | F6 | CO2-Ventil | ca. 0,45 A | 2 A (nach Messung ggf. 1 A) | |
@@ -207,17 +207,43 @@ Algen oder Biofilm können irgendwann „dauerhaft nass“ vortäuschen. Dann f�
 - Die Spitze einmal im Monat bei der wöchentlichen pH-Messung kurz mitwischen.
 - Plausibilitätsregel in Software: **„Seit X Tagen kein einziger Nachfüllvorgang → Warnung“**. Bei einem offenen Becken mit Nebler ist „keine Verdunstung“ physikalisch unmöglich.
 
-## Heizpatrone (zusätzliche Heizung)
+## Heizer
 
-Eine 12-V/30-W-Heizpatrone (6 mm, gängiges 3D-Drucker-Ersatzteil) in einem einseitig verschlossenen Edelstahlröhrchen (8 mm Innendurchmesser) als Tauchhülse, mit Wärmeleitpaste und oben einer Kabelverschraubung (M8/M10) oder Epoxid als wasserdichtem Abschluss. Elektrisch: eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Fertige DC-Heizstäbe gibt es in der Aquaristik nicht.
+*Stand: 27. Oktober 2026 (E71). Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stufen ([18](18_projektplan.md)). Recherche, Marktübersicht und Wärmeabschätzung in [10](10_aktorik.md#heizer).*
 
-**Rollen:** Die Heizpatrone ist der primäre Winterheizer (lautlos, der Lüfter muss nicht laufen). Peltier-Heizen bleibt als redundanter Backup-Pfad. Zwei physikalisch unabhängige Heizwege.
+**Ziel:** 1–2× **Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, Modell NHA-110) oder das offenbar baugleiche Modell von **MINEHO** (ebenfalls 12 V / 20 W, gleiche Werbeaussagen; dass es dasselbe Gerät ist, ist eine Vermutung). Ein fertiger Aquarienheizer, der direkt mit 12 V läuft.
 
-**Pflicht-Sicherheitsauflagen:**
-1. **Thermosicherung** (z. B. 84 °C oder 98 °C) in Serie, direkt an der Hülse. Trennt dauerhaft, falls ein MOSFET durchlegiert. Schützt vor Trockenlauf, nicht vor zu warmem Wasser.
-2. **Betrieb nur vollständig unter Wasser.** Eine 30-W-Patrone an Luft wird in Sekunden mehrere hundert Grad heiß. In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet.
-3. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird und die Temperatursensoren nicht verfälscht werden. ADA sieht für Heizer den freien Platz unten in Filterkammer 1 oder 2 vor.
-4. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([12](12_bestand_dooa.md)).
+| Eigenschaft | Wert |
+|---|---|
+| Spannung | **12 V DC** |
+| Leistung | 20 W, also ca. 1,7 A |
+| Thermostat | **fest 26 °C ± 2,5 °C**, nicht einstellbar, keine Anzeige |
+| Ausgelegt für | bis ca. 8 L (Hersteller) |
+| Maße | 130 × 40 × 16 mm (laut Angebot; die Herstellerseite nennt 25 × 16 × 130 mm) |
+| Material | Keramik-Heizelement, Gehäuse aus ABS |
+| Bezug | Nissō nur in Japan (z. B. Monotaro, Rakuten, ca. 4.000 ¥), MINEHO nur in den USA (eBay, ca. 25 $). Dazu Versand und 19 % Einfuhrumsatzsteuer |
+| Nicht belegt | Trockenlaufschutz, Kabellänge, Stecker |
+
+**Einbauort:** im Durchgang unten zwischen Filterkammer 1 und 2, gemessen **200 × 75 × 60 mm**. Zwei Heizer passen übereinander (2 × 16 mm). Durch diesen Durchgang fließt das Wasser von K1 nach K2, er darf also nicht zugestellt werden. Der Heizer muss von oben durch den Schacht eingeführt werden, dessen Maße noch offen sind ([08](08_offene_fragen_und_ideen.md)).
+
+**Elektrisch:** eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Zwei Heizer ziehen zusammen 3,3 A. Ob sie an einem gemeinsamen D4184 hängen oder an je einem eigenen, ist offen ([08](08_offene_fragen_und_ideen.md)).
+
+**Warum ein Fertigheizer** (E71):
+- **Keine selbst gebaute Abdichtung.** Eine Tauchhülse mit Epoxid oder Kabelverschraubung ist ein Leckagerisiko (V51).
+- **Eigener Thermostat als grobe zweite Grenze** gegen zu warmes Wasser, unabhängig von unserer Firmware. Die Solltemperatur von ca. 22 °C liegt darunter, er stört die Regelung also nicht.
+- **Fester Wert:** Wir schalten den Heizer ständig ein und aus. Ein einstellbarer Heizer müsste sich den Sollwert ohne Strom merken, beim festen Wert gibt es nichts zu vergessen.
+- **Keine Anzeige** (Calm Tech), flach, passt in den Durchgang.
+
+**Rollen:** Der Heizer ist der primäre Winterheizer (lautlos, der Lüfter muss nicht laufen). Peltier-Heizen bleibt Backup-Pfad. In welcher Reihenfolge das eingebaut wird und ob Peltier-Heizen den Heizer später ersetzt, regelt der Stufenplan ([18](18_projektplan.md)).
+
+**Sicherheitsauflagen:**
+1. **Betrieb nur unter Wasser.** In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist nicht belegt. Der Hersteller wirbt damit, dass sich Papier daran nicht entzündet. Das spricht für eine niedrige Oberflächentemperatur, ist aber kein Nachweis.
+2. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird. Die Temperaturfühler nicht direkt daneben ([09](09_sensorik.md)).
+3. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([12](12_bestand_dooa.md)).
+4. **Solltemperatur deutlich unter 23,5 °C**, sonst schaltet der eigene Thermostat ab (Toleranz ± 2,5 °C), siehe [03](03_firmware_und_betrieb.md).
+5. **Grenze des eigenen Thermostats:** Im ungünstigsten Fall greift er erst bei 28,5 °C. Für die Caridina ist das schon gefährlich warm. Er ist eine Notbremse, kein Ersatz für die eigene Regelung.
+
+**Wie viel Leistung?** Grob geschätzt braucht das Becken dauerhaft ca. 10–13 W, die Spanne reicht von 8 bis 25 W (Rechnung in [10](10_aktorik.md#heizer)). Ein Heizer reicht vermutlich, zwei bringen Reserve für Wasserwechsel und kalte Nächte. Das klärt Stufe 1 des Stufenplans.
 
 ## Systemschema
 
@@ -235,7 +261,7 @@ Eine 12-V/30-W-Heizpatrone (6 mm, gängiges 3D-Drucker-Ersatzteil) in einem eins
    ├─► F6 2 A ──► D4184 ─────────────────► CO2-Magnetventil (+ Freilaufdiode)               │  kritische
    ├─► F5 3 A ──► Buck 12→5–6 V ─┬─ D4184 ► ATO-Pumpe DFR0523 (Servo-Signal)                │  Lasten
    │                             └─ D4184 ► Dünger-Pumpe DFR0523 (Servo-Signal)             │  + Nebler
-   ├─► F3 5 A ──► D4184 ─────────────────► Heizpatrone 30 W (+ Thermosicherung)             │
+   ├─► F3 5 A ──► D4184 ─────────────────► Heizer 1–2× 20 W (eigener Thermostat 26 °C)       │
    └─► F4 4 A ──► D4184 + Boost 24 V ────► Nebler                                           │
    ─────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -261,7 +287,7 @@ Alle Schaltglieder werden vom ESP32 über je einen GPIO angesteuert. **Alle Mass
 | Encoder (A, B, Druck) | 3 |
 | Hauptschalter-Freigabe (2N7000 Nr. 1) | 1 |
 | Watchdog-Lebenszeichen | 1 |
-| Heizpatrone-Gate | 1 |
+| Heizer-Gate (zweites Gate offen, [08](08_offene_fragen_und_ideen.md)) | 1 |
 | ATO-Pumpe: Gate + Servo-Signal | 2 |
 | Dünger-Pumpe: Gate + Servo-Signal | 2 |
 | Lüfter (PWM, Tacho) | 2 |
@@ -276,7 +302,7 @@ Alle Schaltglieder werden vom ESP32 über je einen GPIO angesteuert. **Alle Mass
 
 **Begründung der Aufteilung:**
 - **Ohne I/O-Erweiterung reicht es nicht:** Rund 40 Signale stehen 34 Pins gegenüber, und alle ESP32-S3-Module haben dieselbe Pinzahl. Ein größerer Speicher hilft hier nicht.
-- **Was direkt bleibt:** alles mit PWM oder Timing (Matrix, Lüfter, Tongeber, Servo, Encoder) und die Lasten, die bei einem hängenden I²C-Bus am gefährlichsten wären (Heizpatrone, ATO, Dünger).
+- **Was direkt bleibt:** alles mit PWM oder Timing (Matrix, Lüfter, Tongeber, Servo, Encoder) und die Lasten, die bei einem hängenden I²C-Bus am gefährlichsten wären (Heizer, ATO, Dünger).
 - **Was über den Expander läuft:** Langsames. Das Peltier wird nur ein- und ausgeschaltet (V20), die H-Brücke braucht also kein PWM. Die Umwälzpumpe ebenfalls: Bei ihr ist ein hängender Bus sogar harmlos, weil der Ausgang im letzten Zustand bleibt, im Normalbetrieb also „an“ (E58).
 - **Risiko:** Hängt der I²C-Bus, bleiben die Expander-Ausgänge im letzten Zustand. Die Firmware erkennt I²C-Fehler und öffnet den Hauptschalter. Hängt der ESP32 selbst, greift der Watchdog.
 - **Fühler:** DS18B20 Nr. 2 und der Kühlkörperfühler teilen sich einen Bus. Fällt er aus, bleibt nur DS18B20 Nr. 1, und das Heizen wird gesperrt ([03](03_firmware_und_betrieb.md)).
@@ -297,7 +323,7 @@ Das Gehäuse wird iterativ gestaltet. Hier stehen nur die Randbedingungen, die b
 - **Sensorkabel:** 2× DS18B20, EC-Sonde mit 3-m-SMA-Verlängerung, 2× Füllstand. SMA-Steckverbindungen trocken führen (im Gehäuse oder sicher oberhalb von Wasser und Nebel). Von oben in die Filterkammern führen, mit Tropfschlaufen, Durchführungen im Gehäuse per Kabelverschraubung.
 - **Aufbau auf Steckplatinen (EPLZON, Lochraster 2,54 mm):** Alle Bauteile leben auf diesen Platinen. Module werden nach Möglichkeit **gesteckt statt gelötet**, damit man sie einfach tauschen kann.
   - **Signale und kleine Ströme** (unter ca. 3 A): über Stiftleisten und Buchsenleisten im 2,54-mm-Raster.
-  - **Leistungspfade** (über ca. 3 A): **nicht** über Stift- oder Buchsenleisten, die sind meist nur für 3 A ausgelegt. Stattdessen **Schraubklemmen im Raster 5,08 mm** (genau zwei Löcher der Platine). Betrifft die 12-V-Eingangsseite (20 A), Hauptschalter, Verteilung zu den Sicherungen, H-Brücke/Peltier, Heizpatrone und die Eingänge der Wandler. Ein Modul bleibt trotzdem tauschbar: Schrauben lösen, Stiftleiste für die Signale abziehen.
+  - **Leistungspfade** (über ca. 3 A): **nicht** über Stift- oder Buchsenleisten, die sind meist nur für 3 A ausgelegt. Stattdessen **Schraubklemmen im Raster 5,08 mm** (genau zwei Löcher der Platine). Betrifft die 12-V-Eingangsseite (20 A), Hauptschalter, Verteilung zu den Sicherungen, H-Brücke/Peltier, Heizer und die Eingänge der Wandler. Ein Modul bleibt trotzdem tauschbar: Schrauben lösen, Stiftleiste für die Signale abziehen.
   - Welche Verbindung wie ausgeführt wird, legt die Verbindungstabelle im Technik-Review fest ([15](15_review.md)).
 - **Steckverbinder** kommen aus dem eigenen Werkstattbestand.
 - **Steckbare Bauteile:** DIP-Chips (ATtiny85) im IC-Sockel, damit sie sich tauschen und separat programmieren lassen. Sicherungen in Haltern, damit sie sich ohne Löten tauschen lassen.
@@ -306,7 +332,7 @@ Das Gehäuse wird iterativ gestaltet. Hier stehen nur die Randbedingungen, die b
 
 | Maßnahme | Schützt vor |
 |---|---|
-| Thermosicherung an der Heizpatrone | Trockenlauf, durchlegierter MOSFET |
+| Fester Thermostat im Heizer (26 °C ± 2,5 °C, E71) | Zu warmes Wasser durch einen Firmwarefehler oder einen durchlegierten MOSFET. Grob: im ungünstigsten Fall erst bei 28,5 °C. Gilt nicht für das Peltier-Heizen |
 | ATO-Vorratsbehälter kleiner als der freie Platz im Becken | Überschwemmung, selbst bei dauerhaft laufender Pumpe. **Achtung:** Bei ca. 595 cm² Wasserfläche (gemessen) fasst 1 cm freie Höhe knapp 600 ml, und das Becken ist bis 2 mm unter die Kante befüllbar. Der Puffer entsteht nur durch einen tiefer gelegten Arbeitspegel und begrenzt den Vorrat auf wenige Tage (siehe [10](10_aktorik.md), [12](12_bestand_dooa.md)). Der maßgefertigte Drop-in-Tank lässt sich genau auf dieses Volumen abstimmen ([11](11_vorratstanks.md)) |
 | Tankventil schließt beim Abheben selbst | Tropfen und Auslaufen beim Auffüllen der Vorräte ([11](11_vorratstanks.md)) |
 | CO2-Nadelventil konservativ eingestellt | Tödliche CO2-Dosis, selbst bei dauerhaft offenem Magnetventil (am Becken ausprobieren). Ohne pH-Messung im Gerät die wichtigste CO2-Barriere |
