@@ -135,10 +135,6 @@ Herstelleranleitungen (Originale, im Ordner `konzept/quellen/`):
 - `DOOA_Mistflow_Anleitung.pdf`
 - `DOOA_Sol_Stand_G_Anleitung.pdf`
 
-Eigene Fotos (im Ordner `docs/quellen/`):
-- `umwaelzpumpe_verpackung_etikett.jpg` (Etikett der Verpackung, flintronic D1)
-- `umwaelzpumpe_typenschild.jpg` (Gravur auf der Pumpe, JYC-D1022)
-
 Händlerseiten:
 - [Aquasabi – DOOA System TERRA](https://www.aquasabi.com/DOOA-System-TERRA) (Maße, Glas)
 - [Horizon Aquatics – DOOA System Terra 30](https://horizonaquatics.co.uk/products/dooa-system-terra-30) und [Nature Aquariums – System Terra 30](https://www.natureaquariums.com.au/products/dooa-system-terra-30-wout-usb-power-adaptor) (ca. 10 L, Pumpe 3 L/min)
