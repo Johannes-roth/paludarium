@@ -1,6 +1,6 @@
 # 14 · Watchdog und Hauptschalter
 
-*Stand: 27. Oktober 2026. Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
+*Stand: 27. Oktober 2026. Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
 
 ## Wozu
 
@@ -22,7 +22,7 @@ Die Firmware kann hängen, abstürzen oder fehlerhaft sein, und ein MOSFET kann 
 [2N7000 Nr. 1] ─────────── in Reihe ──────────── [2N7000 Nr. 2]
                                        │ zieht das Gate nach unten = EIN
                                        ▼
-12-V-Schiene (20 A) ──► Hauptschalter IRF4905 (P-Kanal, high-side, Pull-up am Gate = AUS)
+12-V-Schiene (20 A) ──► Hauptschalter IPP120P04P4L-03 (P-Kanal, high-side, Pull-up am Gate = AUS)
                                        │
                                        ├─► F2 10 A → H-Brücke BTS7960 → Peltier
                                        ├─► F6 2 A  → D4184 → CO2-Ventil
@@ -49,19 +49,19 @@ Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, P
 
 | Teil | Auswahl | Hinweise |
 |---|---|---|
-| Schalter | **IRF4905** (P-Kanal-MOSFET, TO-220, 55 V, max. 20 mΩ, Gate bis ±20 V) | Standardtyp, aktiv, gut lieferbar. Beinchen im 2,54-mm-Raster |
-| Kühlung | Kleiner Aufsteck-Kühlkörper | Bei 8–10 A ca. 1–2 W Verlust. Ob ein Typ mit kleinerem Widerstand den Kühlkörper überflüssig macht, wird beim Schaltplan geprüft |
+| Schalter | **Infineon IPP120P04P4L-03** (P-Kanal-MOSFET, TO-220, bedrahtet, 40 V, max. 3,4 mΩ bei −10 V am Gate, Gate bis −16 V / +5 V) (E77) | Aktiv, bei den großen Elektronikhändlern lieferbar. Beinchen im 2,54-mm-Raster. Am Gate liegen im eingeschalteten Zustand −12 V, erlaubt sind −16 V |
+| Kühlung | **Kein Kühlkörper** (E77) | Bei ca. 10 A ca. 0,35–0,5 W Verlust, ca. 20–30 K über der Luft im Gehäuse. Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
 | Fail-safe | Pull-up-Widerstand vom Gate nach +12 V | Ohne aktives Signal ist der Schalter **aus** |
 | UND-Verknüpfung | **2× 2N7000** (TO-92) in Reihe zwischen Gate und Masse | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein** |
 | Sanftes Einschalten | Widerstand und Kondensator am Gate (einige Millisekunden) | Siehe unten |
 
-**Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Das hält der IRF4905 problemlos aus. Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](02_hardware.md)).
+**Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Das hält der IPP120P04P4L-03 problemlos aus, im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](02_hardware.md)).
 
 **Strom:** Im Sommer real ca. 7–8 A (Peltier und Heizer laufen nie gleichzeitig), mit Nebler im ungünstigsten Fall ca. 10 A. **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
 
 ### Sanftes Einschalten
 
-Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der IRF4905 schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf. Das Netzteil könnte das für einen Kurzschluss halten und kurz abschalten, dann startet das ganze Gerät neu. Deshalb wird die Einschaltflanke mit einem Widerstand und einem Kondensator am Gate auf einige Millisekunden verlangsamt. Ausschalten darf schnell bleiben. Ein größerer Puffer-Elko auf der 12-V-Schiene sitzt **vor** dem Hauptschalter. Werte folgen im Schaltplan.
+Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der Hauptschalter schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf. Das Netzteil könnte das für einen Kurzschluss halten und kurz abschalten, dann startet das ganze Gerät neu. Deshalb wird die Einschaltflanke mit einem Widerstand und einem Kondensator am Gate auf einige Millisekunden verlangsamt. Ausschalten darf schnell bleiben. Ein größerer Puffer-Elko auf der 12-V-Schiene sitzt **vor** dem Hauptschalter. Werte folgen im Schaltplan.
 
 ## Watchdog: ATtiny85
 
@@ -87,7 +87,7 @@ Das hängt nicht am Regler, sondern an vier Details der Schaltung (E74):
 
 | Detail | Wozu |
 |---|---|
-| **Pull-down am Gate von 2N7000 Nr. 2** | Ein stromloser ATtiny gibt nichts aus, sein Pin ist offen. Der Pull-down (Widerstand nach Masse) zieht das Gate auf 0 V, der 2N7000 sperrt, der Pull-up am IRF4905 schaltet aus |
+| **Pull-down am Gate von 2N7000 Nr. 2** | Ein stromloser ATtiny gibt nichts aus, sein Pin ist offen. Der Pull-down (Widerstand nach Masse) zieht das Gate auf 0 V, der 2N7000 sperrt, der Pull-up am Hauptschalter schaltet aus |
 | **Widerstand in jeder Leitung zum ATtiny** (Größenordnung 10 kΩ) | Jeder Eingang hat innen Schutzdioden zur Versorgung. Ohne Widerstand könnte ein High-Pegel vom ESP32 oder MCP23017 den stromlosen ATtiny darüber halb versorgen („Rückwärts-Speisung“), und er liefe unkontrolliert an |
 | **Reset des ESP32 (EN) über einen kleinen Transistor** | Der ATtiny kann EN damit nur aktiv nach unten ziehen. Direkt verbunden würde ein stromloser ATtiny EN über seine Schutzdiode auf ca. 0,6 V ziehen, und der ESP32 hinge dauerhaft im Reset: Lasten aus, aber auch kein Alarm und keine Anzeige |
 | **Brown-out-Erkennung (BOD) auf 2,7 V** | Eine Einstellung im ATtiny (Fuse), die einmal beim Programmieren gesetzt wird, kein Code. Fällt die Spannung unter 2,7 V, hält er sich selbst im Reset. Im Reset sind alle Pins offen, und der Pull-down greift. Deckt auch „Versorgung wackelt“ ab, nicht nur „ganz weg“ |
@@ -157,4 +157,5 @@ Stehen gesammelt in [08](08_offene_fragen_und_ideen.md) (Abschnitte „Watchdog 
 - **MAX6303** (Watchdog-IC, DIP): Lange Startphase nur über einen Umweg, bei dem sich der Watchdog bei offenem Eingang abschaltet. Für den Einstieg zu fehleranfällig (V29).
 - **D4184 als Hauptschalter:** Nur low-side (V30).
 - **Infineon BTS50085** („intelligenter“ High-side-Schalter, TO-220-7): Auslaufmodell, Beinchen im 1,27-mm-Raster. Moderne Nachfolger gibt es nur als SMD oder auf teuren Evaluation-Boards (ca. 100 €) (V30).
+- **IRF4905 mit Kühlkörper:** Ursprüngliche Wahl. Bei ca. 10 A 2–3 W Wärme, braucht einen isoliert montierten Kühlkörper (V56).
 - **ATtiny vom ESP32 aus programmieren:** Watchdog wäre nicht mehr unabhängig (V31).

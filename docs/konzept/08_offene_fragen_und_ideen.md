@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -39,7 +39,7 @@
 - [x] ~~**Kühlkörpertemperatur:** Die Lüfterregelung folgt ihr, ein Sensor dafür fehlt aber noch in der Bauteilliste.~~ Entschieden 22.10.2026: ein weiterer DS18B20 am Kühlkörper des AQ-75C ([02](02_hardware.md), [10](10_aktorik.md)).
 - [ ] **5-V-Budget:** Entschärft durch den 5,5-A-Buck (Pololu D36V50F5, 22.10.2026). Bleibt zu messen: Die RGB-Matrix zieht bei vollem Weiß geschätzt 1–2 A. Geplant: Strombegrenzung in der Firmware, echten Verbrauch nach Ankunft messen ([13](13_led_matrix.md)).
 - [x] ~~**Nebler hinter den Hauptschalter?**~~ Entschieden 22.10.2026: **ja** (E46).
-- [x] ~~**Konkreter Watchdog-Baustein** und Schaltung des Hauptschalters.~~ Entschieden 22.10.2026: **ATtiny85** als Watchdog, **IRF4905** high-side als Hauptschalter (E43, E44). Details in [14](14_watchdog_hauptschalter.md), offene Punkte unten.
+- [x] ~~**Konkreter Watchdog-Baustein** und Schaltung des Hauptschalters.~~ Entschieden 22.10.2026: **ATtiny85** als Watchdog, **IRF4905** high-side als Hauptschalter (E43, E44), Typ seit 27.10.2026 IPP120P04P4L-03 (E77). Details in [14](14_watchdog_hauptschalter.md), offene Punkte unten.
 - [x] ~~**Umwälzpumpe schaltbar?**~~ Entschieden 23.10.2026: **ja**, eigenes D4184 am 5-V-Kreis vor dem Hauptschalter, Pull-up am Gate (Grundzustand an), Gate am MCP23017 (E58).
 - [ ] **D4184-Modul der Umwälzpumpe:** Hat das Modul einen Pull-down am Gate auf der Platine? Dann entfernen oder so überstimmen, dass der Pull-up sicher gewinnt (E58). Wert des Pull-ups im Schaltplan festlegen.
 - [x] ~~**Heizpatrone auswählen** (Modell, Hülse, Thermosicherung).~~ Entschieden 27.10.2026: fertiger 12-V-Heizer Nissō Super Mini 20 W oder baugleich MINEHO (E71). Selbstbau verworfen (V51, V52). Folgepunkte unter „Heizung“.
@@ -82,12 +82,12 @@
 - [ ] **Klick-Prototyp im Browser:** Mausrad als Encoder (Rasten, Mittelklick als Druck), 64 × 32-Ansicht. So lässt sich die Struktur testen, bevor die Matrix da ist.
 
 ### Watchdog und Hauptschalter (seit E43–E46, siehe [14](14_watchdog_hauptschalter.md))
-- [ ] **Schaltplan** mit allen Widerstandswerten (Pull-up am Gate des IRF4905, Gate-Widerstände der 2N7000, Pull-downs). Dazu die **sanfte Einschaltflanke** (Widerstand und Kondensator am Gate, einige Millisekunden) und der **Puffer-Elko** vor dem Hauptschalter (E48).
+- [ ] **Schaltplan** mit allen Widerstandswerten (Pull-up am Gate des Hauptschalters IPP120P04P4L-03, Gate-Widerstände der 2N7000, Pull-downs). Dazu die **sanfte Einschaltflanke** (Widerstand und Kondensator am Gate, einige Millisekunden) und der **Puffer-Elko** vor dem Hauptschalter (E48).
 - [x] ~~**Versorgung des ATtiny85:** Aus welchem 3,3-V-Regler? Ziel: Fällt seine Versorgung aus, ist der Hauptschalter aus.~~ Entschieden 27.10.2026: eigener Regler MCP1702-3302E/TO am 5-V-Kreis, dazu Pull-down, Widerstände gegen Rückwärts-Speisung, EN über Transistor, Brown-out-Erkennung (E74, [14](14_watchdog_hauptschalter.md)).
 - [x] ~~**Rückmeldung an den ESP32:** Soll der ESP32 erfahren, dass der Watchdog gesperrt hat (z. B. über einen freien Eingang am MCP23017)? Wird für die Anzeige der Sperre am Gerät und in der Web-App gebraucht (E53).~~ Entschieden 27.10.2026: ja, über einen Eingang am MCP23017. Dazu eine Leitung in die Gegenrichtung zum Aufheben der Sperre, und die Sperre übersteht einen Stromausfall (E75, [14](14_watchdog_hauptschalter.md)).
 - [ ] **Transistoren an 3,3 V:** Der 2N7000 schaltet laut Datenblatt erst zwischen 0,8 und 3 V Gate-Spannung sicher ein. An 3,3 V vom ESP32 und ATtiny ist das knapp. Das sichere Ausschalten betrifft es nicht, aber im ungünstigsten Fall ließe sich der Hauptschalter nicht einschalten, und die Heizung bliebe aus. Beim Schaltplan prüfen, ob ein anderer kleiner Transistor besser passt (gilt auch für den Transistor an EN, E74).
 - [ ] **Pinbelegung des ATtiny:** 4 von 5 Pins sind belegt (E75), drei davon teilt er sich mit der ISP-Steckleiste. So belegen, dass Programmieren und Betrieb sich nicht stören.
-- [ ] **MOSFET-Typ:** Reicht der IRF4905 mit Kühlkörper, oder gibt es einen bedrahteten P-Kanal-Typ mit kleinerem Widerstand, der ohne Kühlkörper auskommt?
+- [x] ~~**MOSFET-Typ:** Reicht der IRF4905 mit Kühlkörper, oder gibt es einen bedrahteten P-Kanal-Typ mit kleinerem Widerstand, der ohne Kühlkörper auskommt?~~ Entschieden 27.10.2026: Infineon IPP120P04P4L-03 ohne Kühlkörper (E77, V56).
 - [ ] **Programmer für den ATtiny:** USBasp kaufen oder einen vorhandenen Arduino nutzen?
 - [ ] **Strom-Szenarien neu rechnen:** Der Nebler (ca. 2,2 A) läuft jetzt über den Hauptschalter.
 
@@ -234,7 +234,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] Watchdog: Sperre auslösen, Stecker ziehen, wieder einstecken. Ist die Sperre noch da, und zeigt das Gerät sie an (E75)?
 - [ ] Watchdog: ESP32 neu starten oder MCP23017 im Reset halten. Bleibt die Sperre bestehen (kein versehentliches Freigabe-Muster)?
 - [ ] Bootzeit des ESP32 messen, normal und nach einem Firmware-Update, und mit der Schonfrist des Watchdogs vergleichen.
-- [ ] IRF4905 bei 8–10 A: Wie warm wird er? Reicht der Kühlkörper?
+- [ ] Hauptschalter (IPP120P04P4L-03, ohne Kühlkörper) bei 8–10 A im geschlossenen Gehäuse: Wie warm wird er? Erwartet ca. 20–30 K über der Gehäuseluft (E77).
 - [ ] Hauptschalter einschalten mit allen Lasten dran: Bleibt das Netzteil an, oder geht es wegen des Einschaltstroms kurz aus? Einschaltflanke danach einstellen.
 - [ ] Kurzschluss hinter dem Hauptschalter simulieren (z. B. mit einer kleinen Sicherung als Testlast): Startet das Gerät neu, erkennt die Firmware die Schleife und sperrt sie nach N Versuchen?
 
