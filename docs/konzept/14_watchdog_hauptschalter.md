@@ -26,7 +26,7 @@ Die Firmware kann hängen, abstürzen oder fehlerhaft sein, und ein MOSFET kann 
                                        ├─► F2 10 A → H-Brücke BTS7960 → Peltier
                                        ├─► F6 2 A  → D4184 → CO2-Ventil
                                        ├─► F5 3 A  → Pumpen-Buck → D4184 → ATO / Dünger
-                                       ├─► F3 5 A  → D4184 → Heizpatrone
+                                       ├─► F3 5 A  → D4184 → Heizer
                                        └─► F4 4 A  → D4184 → Boost 24 V → Nebler
 
 Dauerhaft an, NICHT hinter dem Hauptschalter: F1 3 A → 5-V-Buck → ESP32, Watchdog, Sensorik, Umwälzpumpe, Matrix
@@ -56,7 +56,7 @@ Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, P
 
 **Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Das hält der IRF4905 problemlos aus. Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](02_hardware.md)).
 
-**Strom:** Im Sommer real ca. 7–8 A (Peltier und Heizpatrone laufen nie gleichzeitig), mit Nebler im ungünstigsten Fall ca. 10 A. **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
+**Strom:** Im Sommer real ca. 7–8 A (Peltier und Heizer laufen nie gleichzeitig), mit Nebler im ungünstigsten Fall ca. 10 A. **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
 
 ### Sanftes Einschalten
 

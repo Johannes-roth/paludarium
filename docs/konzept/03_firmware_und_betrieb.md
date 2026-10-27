@@ -1,6 +1,6 @@
 # 03 · Firmware und Betrieb
 
-*Stand: 26. Oktober 2026. Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
+*Stand: 27. Oktober 2026. Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
 
 ## Regelung
 
@@ -8,7 +8,7 @@
 H-Brücke in Richtung „Kühlen“, Zweipunktregelung mit Hysterese (z. B. ein bei 22,5 °C, aus bei 21,5 °C). Die Lüfterdrehzahl folgt per PWM der Kühlkörpertemperatur. Das Peltier wird **nur ein- und ausgeschaltet, nicht per PWM gedimmt**: Schnelle Thermozyklen sind der Hauptverschleißmechanismus von Peltier-Elementen, wenige lange Zyklen schonen es.
 
 ### Winter: Heizen
-Primär über die Heizpatrone, gleiche Hysterese-Logik. Peltier-Heizen als Backup: H-Brücke in Richtung „Heizen“, Noctua auf Minimaldrehzahl. Beim Wechsel der Stromrichtung gilt eine **Totzeit von ca. 5 Minuten stromlos**, damit sich das Temperaturgefälle im Element abbaut. Das vermeidet mechanischen Stress auf die internen Lötstellen.
+Primär über den Heizer (1–2× Nissō Super Mini, E71, [19](19_heizung.md)), gleiche Hysterese-Logik. Der Heizer hat einen eigenen festen Thermostat (26 °C ± 2,5 °C). Die Solltemperatur bleibt deshalb **deutlich unter 23,5 °C**, sonst schaltet er sich selbst ab, und die Diagnose „Heizung wirkt nicht“ meldet einen Fehler, den es nicht gibt. **Die Einschaltdauer wird mitgeschrieben:** Sie misst nebenbei den echten Wärmebedarf (Einschaltdauer × Heizleistung = Wärmeverlust des Beckens) und zeigt, ob ein zweiter Heizer nötig ist ([18](18_projektplan.md), Stufenplan Temperatur). Peltier-Heizen als Backup: H-Brücke in Richtung „Heizen“, Noctua auf Minimaldrehzahl. Beim Wechsel der Stromrichtung gilt eine **Totzeit von ca. 5 Minuten stromlos**, damit sich das Temperaturgefälle im Element abbaut. Das vermeidet mechanischen Stress auf die internen Lötstellen.
 
 ### ATO (Nachfüllen)
 - Sensor 1 (Arbeitsniveau) trocken → Peristaltikpumpe läuft, bis Sensor 1 wieder nass ist.
@@ -38,9 +38,9 @@ Nur Messung, keine Regelung hängt daran (E35). Die Firmware schickt dem EZO-EC 
 ### Verriegelungen und Sicherheitsregeln
 - Heizen wird gesperrt, wenn sich die Temperatursensoren um mehr als ca. 1 °C widersprechen oder einer ausfällt. Voraussetzung: einmaliger **Offset-Abgleich** aller Fühler bei der Inbetriebnahme, sonst lösen die ±0,5 °C Toleranz des DS18B20 die Regel schon im Normalbetrieb aus (siehe [09](09_sensorik.md)). Es gibt nur zwei Fühler, keine 2-aus-3-Logik (E70).
 - Ein DS18B20-Wert von genau 85,0 °C (Startwert nach Spannungseinbruch) oder −127 °C (Lesefehler) sowie jede Messung mit falscher Prüfsumme (CRC) gilt als ungültig und wird wie ein ausgefallener Fühler behandelt (E70).
-- Peltier-Heizen und Heizpatrone sind gegeneinander verriegelt.
+- Peltier-Heizen und Heizer sind gegeneinander verriegelt.
 - **Nebler und Peltier sind gegeneinander verriegelt:** Während einer Nebelsession pausiert das Peltier. Das hält die Spitzenlast bei ca. 8,5 A (Netzteil-Dimensionierung, siehe [02](02_hardware.md)). Dank der Trägheit des Wassers bewegt sich die Temperatur in den wenigen Minuten nur um Zehntelgrade.
-- Heizpatrone nur frei, wenn der Wasserstand „OK“ meldet.
+- Heizer nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist offen ([08](08_offene_fragen_und_ideen.md)).
 
 Diese Schutzregeln gelten immer. Sie sind keine Alarmgrenzen und lassen sich in der Web-App nicht verstellen. Die Alarmgrenzen dagegen sind dort frei einstellbar (E52).
 
@@ -86,7 +86,7 @@ Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist d
 | ATO läuft, Arbeitssensor wird nicht wieder nass | A) Vorrat leer · B) Sensor, Pumpe oder Schlauch defekt | Nach Laufzeitgrenze stoppen. Mit geschätzter Restmenge kombinieren: Sagt der Zähler „noch 400 ml“, eher Sensor, Pumpe oder Schlauch |
 | Überfüllsensor wird nass | Arbeitssensor defekt oder Pumpe läuft trotz Abschaltung | Pumpe hart aus, Alarm |
 | Seit X Tagen kein einziger Nachfüllvorgang | Biofilm auf der Prismenspitze täuscht „nass“ vor | Bei offenem Becken mit Nebler ist keine Verdunstung unmöglich → Warnung, Sensor reinigen |
-| Heizung läuft, Temperatur steigt nicht | Patrone defekt oder nicht mehr im Wasser | |
+| Heizung läuft, Temperatur steigt nicht | Heizer defekt oder nicht mehr im Wasser · eigener Thermostat des Heizers hat abgeschaltet (Solltemperatur zu nah an 23,5 °C) · Heizleistung reicht nicht (Raum sehr kalt) | |
 | Peltier kühlt lange ohne Ziel zu erreichen | Raum zu heiß für die Kühlleistung, Kühlkörper verstaubt | |
 | Lüfterdrehzahl passt nicht zum PWM | Lager alt, etwas blockiert | Bei Ausfall: Peltier abschalten |
 | Temperatur steigt während jeder Nebelsession | Normal: Der Mistflow gibt Wärme ans Wasser ab | Kein Fehler, aber bei der Kühlleistung im Sommer einplanen ([12](12_bestand_dooa.md)) |
@@ -111,7 +111,7 @@ Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist d
 |---|---|---|
 | **1 · Software** | Verriegelungen, Plausibilität, Laufzeitgrenzen, Redundanz | Defekte Sensoren, falsche Werte |
 | **2 · Unabhängiger Aufpasser** | Externer Watchdog + Hauptschalter in Reihe vor den kritischen Lasten | Firmware hängt, Boot-Schleife, durchlegierter MOSFET |
-| **3 · Passive Physik** | Thermosicherung, begrenzter ATO-Vorrat, gedrosseltes CO2 | Fehler, die Software und Elektronik gemeinsam nicht abfangen |
+| **3 · Passive Physik** | Fester Thermostat im Heizer (E71), begrenzter ATO-Vorrat, gedrosseltes CO2 | Fehler, die Software und Elektronik gemeinsam nicht abfangen |
 
 ### Der externe Watchdog
 
@@ -124,7 +124,7 @@ Prinzip Totmannschaltung (wie das Pedal beim Lokführer): Der ESP32 gibt einem k
 
 ### Bewusst akzeptiertes Restrisiko
 
-Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fängt Ebene 2 nicht ab. Für ATO und CO2 greift die Physik (Ebene 3). **Für Überhitzung durch Wasser gibt es keine Barriere außerhalb der Firmware** (ein Bimetall-Thermoschalter wurde bewusst verworfen, siehe [07](07_entscheidungen.md)). Beide Temperaturfühler werden von derselben Firmware gelesen. Folge: Die Heizlogik muss sauber und gut getestet sein. Ein zweiter Mikrocontroller (Stufe B) kann später nachgerüstet werden.
+Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fängt Ebene 2 nicht ab. Für ATO und CO2 greift die Physik (Ebene 3). **Für Überhitzung durch Wasser gibt es nur eine grobe Barriere außerhalb der Firmware:** den festen Thermostat im Heizer (26 °C ± 2,5 °C, greift im ungünstigsten Fall erst bei 28,5 °C, E71). Beim Peltier-Heizen gibt es keine. Ein Bimetall-Thermoschalter wurde bewusst verworfen (V6 in [07](07_entscheidungen.md)). Beide Temperaturfühler werden von derselben Firmware gelesen. Folge: Die Heizlogik muss sauber und gut getestet sein. Ein zweiter Mikrocontroller (Stufe B) kann später nachgerüstet werden.
 
 **Seit E33:** Eine CO2-Überdosierung erkennt das Gerät nicht mehr selbst. Dagegen schützen nur noch das konservativ eingestellte Nadelventil (Ebene 3) und der Hauptschalter bei hängender Firmware (Ebene 2).
 
@@ -138,10 +138,10 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 | Flackernder Strom | Ständige Neustarts, Stress für das Peltier | Boot-Schleifen erkennen → Notbetrieb |
 | Firmware hängt | Regelung steht still | Externer Watchdog startet neu, Lasten aus; die atmenden Pixel der Matrix bleiben stehen. Die Umwälzpumpe läuft weiter (E58) |
 | Fehlerhaftes Update | Gerät startet nicht mehr | Zwei Firmware-Partitionen mit automatischem Zurückrollen |
-| Heizung bleibt an | Überhitzung | Hauptschalter, Thermosicherung (Trockenlauf) |
+| Heizung bleibt an | Überhitzung | Hauptschalter, fester Thermostat im Heizer (spätestens ca. 28,5 °C, E71). Beim Peltier-Heizen nur der Hauptschalter |
 | **ATO-Pumpe bleibt an** | **Überschwemmung** | Überfüllsensor, Laufzeitgrenze, Hauptschalter, Vorratsbehälter kleiner als freier Platz im Becken |
 | ATO-Sensor verschmutzt | Pumpe füllt nie nach, Pegel sinkt unbemerkt | Plausibilität „X Tage kein Nachfüllen“, monatliches Reinigen |
-| Pegel sinkt trotzdem weit ab | Mistflow schaltet ab (eigener Trockenlaufschutz), danach läuft die Umwälzpumpe trocken und wird beschädigt | ATO-Diagnosen; Heizpatrone ist über „Wasserstand OK“ gesperrt |
+| Pegel sinkt trotzdem weit ab | Mistflow schaltet ab (eigener Trockenlaufschutz), danach läuft die Umwälzpumpe trocken und wird beschädigt | ATO-Diagnosen; Heizer ist über „Wasserstand OK“ gesperrt |
 | Wasserwechsel, Pegel absichtlich niedrig | Umwälzpumpe könnte trocken laufen | Wartungsmodus stoppt sie (E58), Vorwarnung vor dem Ende (E56) |
 | Netzteil fällt aus | Wie Stromausfall | Netzteil extern und ohne Werkzeug tauschbar; Cloud-Wächter alarmiert |
 | **CO2-Ventil bleibt offen** | **Lebensgefahr für Tiere** | Gedrosselter Durchfluss, Hauptschalter. (Die frühere Erkennung über den pH-Abfall entfällt, siehe [09](09_sensorik.md)) |

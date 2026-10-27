@@ -146,7 +146,7 @@ Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgä
 - **Laborsonden sind nicht für den Dauerbetrieb gedacht:** Laut DFRobot-Guide wird die Platinschwarz-Schicht beschädigt, wenn sie lange untergetaucht bleiben. Für 24/7 im Becken braucht es eine **Industriesonde**.
 - **Temperaturkompensation ist Pflicht:** Der Leitwert hängt stark von der Temperatur ab. Entweder hat die Sonde einen eigenen Fühler, oder die Firmware rechnet mit den DS18B20-Werten.
 - Der Leitwert ist **nicht sicherheitskritisch:** Kein Aktor hängt davon ab, er dient nur der Wasserwechsel-Erinnerung und Trends.
-- **Galvanische Trennung** (Sensor und Controller ohne leitende Verbindung, das Signal läuft z. B. über einen Optokoppler): Der ursprüngliche Hauptgrund, die gegenseitige Störung von Leitwert und pH (siehe [Archiv](#archiv-ursprüngliches-ph-konzept)), ist seit E33 und E35 entfallen. Es bleibt ein schwächerer Grund: Pumpe, Heizpatrone, Nebler und später die Rohre des AQ-75C hängen im selben Wasser an der gemeinsamen Masse (E43). Kleine Leckströme oder Störungen über die Masse könnten die Werte verfälschen. Das isolierte Carrier Board von Atlas löst das ohne Zusatzaufwand.
+- **Galvanische Trennung** (Sensor und Controller ohne leitende Verbindung, das Signal läuft z. B. über einen Optokoppler): Der ursprüngliche Hauptgrund, die gegenseitige Störung von Leitwert und pH (siehe [Archiv](#archiv-ursprüngliches-ph-konzept)), ist seit E33 und E35 entfallen. Es bleibt ein schwächerer Grund: Pumpe, Heizer, Nebler und später die Rohre des AQ-75C hängen im selben Wasser an der gemeinsamen Masse (E43). Kleine Leckströme oder Störungen über die Masse könnten die Werte verfälschen. Das isolierte Carrier Board von Atlas löst das ohne Zusatzaufwand.
 - **Großer Messbereich ist kein Nachteil:** Das EZO-EC misst digital mit automatischer Bereichswahl, die Genauigkeit bezieht sich auf den Messwert. Bei 500 µS/cm sind ±2 % etwa ±10 µS/cm. Das eigene Beckenwasser liegt bei ca. 200–1000 µS/cm, nicht darunter.
 
 ### Gewählt: Atlas Scientific Mini Conductivity K 1.0 Kit (E69)
@@ -240,7 +240,7 @@ Bleibt beim DS18B20. Kandidaten (Stand 18. Oktober 2026):
 
 Kein dritter Wert, keine 2-aus-3-Logik: Bei Widerspruch oder Ausfall wird das Heizen gesperrt (E70, V50).
 
-**Montage:** Beide Fühler an **verschiedenen Stellen**, beide sicher unter dem niedrigsten Wasserstand (unter dem ATO-Startpunkt). Sonst messen sie gemeinsam Luft, wenn sie zusammen herausrutschen. Nicht direkt neben die Rohre oder die Heizpatrone ([10](10_aktorik.md)). Konkrete Orte und der Vergleich mit einem Referenzthermometer vor dem Einbau: [08](08_offene_fragen_und_ideen.md).
+**Montage:** Beide Fühler an **verschiedenen Stellen**, beide sicher unter dem niedrigsten Wasserstand (unter dem ATO-Startpunkt). Sonst messen sie gemeinsam Luft, wenn sie zusammen herausrutschen. Nicht direkt neben die Rohre oder den Heizer ([10](10_aktorik.md)). Konkrete Orte und der Vergleich mit einem Referenzthermometer vor dem Einbau: [08](08_offene_fragen_und_ideen.md).
 
 ## Archiv: ursprüngliches pH-Konzept
 

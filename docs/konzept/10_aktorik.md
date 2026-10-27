@@ -1,6 +1,6 @@
 # 10 · Aktorik
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md).
+Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [19_heizung.md](19_heizung.md).
 
 ## ATO-Pumpe (Nachfüllen)
 
@@ -250,7 +250,7 @@ Bezugsbedingungen (Raumtemperatur, Abdeckung, Umwälzung) sind im Datenblatt nic
 
 1. **Vor dem Zerlegen einmal original betreiben:** Am Becken laufen lassen und als Referenz festhalten, wie weit es unter Raumtemperatur kühlt, wie laut es ist und wie viel Strom es zieht.
 2. **Original-Steuerung ausbauen** (Platine mit Anzeige, Tasten und Fühlereingang). Die Anzeige und der Fühler entfallen, das übernehmen Matrix und DS18B20.
-3. **Peltier-Element direkt an die BTS7960-H-Brücke**: Kühlen und Heizen durch Umpolen.
+3. **Peltier-Element direkt an die BTS7960-H-Brücke**: Kühlen und Heizen durch Umpolen. Laut Stufenplan kommt die H-Brücke erst in Stufe 4. In Stufe 3 läuft das umgebaute Gerät zunächst nur als Kühler ([18](18_projektplan.md)).
 4. **Lüfter gegen einen Noctua tauschen** (bei 120 mm: NF-A12x25 PWM), per PWM vom ESP32 geregelt, Drehzahl (Tacho) überwacht.
 5. **Kälteblock mit Rohren, Peltier und Kühlkörper in ein eigenes Gehäuse** einbauen, zusammen mit der restlichen Elektronik.
 
@@ -262,7 +262,7 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 - [ ] **Wie die Original-Steuerung schaltet:** Relais oder MOSFET, nur Ein/Aus oder PWM. Am besten vor dem Zerlegen im Betrieb messen (Spannung am Peltier, Strom).
 - [x] ~~**Begrenzt die Original-Steuerung die Laufzeit?**~~ Nein. Laut Zensui gibt es keine Schutzvorrichtung, das Gerät läuft durch (Mail 26.10.2026).
 - [ ] **Lüfter:** Größe und Tiefe, Anschluss (2-, 3- oder 4-polig), Spannung. Passt ein NF-A12x25 (120 × 25 mm) in den Rahmen?
-- [ ] **Weitere Sensoren oder Schutzbauteile:** Thermoschalter am Kühlkörper, NTC am Kälteblock? **Einen vorhandenen Thermoschalter behalten** und in Serie schalten (wie die Thermosicherung an der Heizpatrone).
+- [ ] **Weitere Sensoren oder Schutzbauteile:** Thermoschalter am Kühlkörper, NTC am Kälteblock? **Einen vorhandenen Thermoschalter behalten** und in Serie schalten.
 - [ ] **Aufbau der Kaltseite:** Wie ist das Peltier zwischen Kühlkörper und Rohrblock geklemmt? Wärmeleitpaste, Isolierung, Abdichtung gegen Kondensat.
 - [ ] **Wie tief tauchen die Rohre ein,** und wie viel davon muss unter Wasser sein?
 
@@ -284,14 +284,14 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 
 - **DYT:** In der frühen Entwicklung war der Chiller als **kombiniertes Kühl- und Heizgerät** geplant. Daher stammt die technische Zeichnung auf dem DYT-Instagram mit zwei Anzeige-LEDs „COOLING“ und „HEATING“, laut DYT eine der allerersten Entwurfsskizzen. Verkauft wird nur die Kühlversion mit einer LED. **Gründe für das Streichen:** Die Sicherheitszertifizierung ist von Land zu Land unterschiedlich, und die Heizfunktion hätte Mehrkosten verursacht, obwohl es günstige Heizstäbe gibt.
 - **Zensui:** Das KAKErU ist ein reines Kühlgerät. Eine Version mit Kühlen und Heizen ist nicht beschlossen.
-- **Bedeutung für uns:** Die Gründe sind Zertifizierung und Kosten, nicht die Technik. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die Rolle bleibt unverändert: Die Heizpatrone ist der primäre Winterheizer, Peltier-Heizen nur der Backup-Pfad ([03](03_firmware_und_betrieb.md)).
+- **Bedeutung für uns:** Die Gründe sind Zertifizierung und Kosten, nicht die Technik. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([03](03_firmware_und_betrieb.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([18](18_projektplan.md)).
 
-**Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt die Heizpatrone, die ohnehin der primäre Winterheizer ist ([02](02_hardware.md)).
+**Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([19](19_heizung.md)).
 
 ### Mechanik und Einbauort
 
-- **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([12](12_bestand_dooa.md)). Offen: Passen die vier Rohre daneben, oder müssen Schwämme gekürzt oder umsortiert werden? K2 war auch für Heizpatrone und Füllstandssensoren im Gespräch. Das wird eng.
-- **Temperaturfühler nicht direkt neben die Rohre** und nicht neben die Heizpatrone, sonst messen sie die lokale Kälte oder Wärme statt der Beckentemperatur.
+- **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([12](12_bestand_dooa.md)). Offen: Passen die vier Rohre daneben, oder müssen Schwämme gekürzt oder umsortiert werden? K2 war auch für die Füllstandssensoren im Gespräch. Das wird eng. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
+- **Temperaturfühler nicht direkt neben die Rohre** und nicht neben den Heizer, sonst messen sie die lokale Kälte oder Wärme statt der Beckentemperatur.
 - **Kondensat im Kühlbetrieb:** Der Rohrblock und die Rohre oberhalb der Wasserlinie sind kalt und beschlagen. Das Kondensat muss ins Becken zurücklaufen, nie in Richtung Elektronik. Kaltseite isolieren (das Original hat dort eine schwarze Schaumstoffplatte).
 - **Das eigene Gehäuse sitzt damit direkt über dem Filter.** Daraus folgt:
   - Elektronik oberhalb der Kaltseite und getrennt von ihr, Kabel mit Tropfschlaufen.

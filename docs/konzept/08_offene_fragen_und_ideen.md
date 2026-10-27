@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 26. Oktober 2026. Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -42,7 +42,7 @@
 - [x] ~~**Konkreter Watchdog-Baustein** und Schaltung des Hauptschalters.~~ Entschieden 22.10.2026: **ATtiny85** als Watchdog, **IRF4905** high-side als Hauptschalter (E43, E44). Details in [14](14_watchdog_hauptschalter.md), offene Punkte unten.
 - [x] ~~**Umwälzpumpe schaltbar?**~~ Entschieden 23.10.2026: **ja**, eigenes D4184 am 5-V-Kreis vor dem Hauptschalter, Pull-up am Gate (Grundzustand an), Gate am MCP23017 (E58).
 - [ ] **D4184-Modul der Umwälzpumpe:** Hat das Modul einen Pull-down am Gate auf der Platine? Dann entfernen oder so überstimmen, dass der Pull-up sicher gewinnt (E58). Wert des Pull-ups im Schaltplan festlegen.
-- [ ] **Heizpatrone auswählen** (Modell, Hülse, Thermosicherung). *Eigenes Gespräch, später.*
+- [x] ~~**Heizpatrone auswählen** (Modell, Hülse, Thermosicherung).~~ Entschieden 27.10.2026: fertiger 12-V-Heizer Nissō Super Mini 20 W oder baugleich MINEHO (E71). Selbstbau verworfen (V51, V52). Folgepunkte unter „Heizung“.
 - [x] ~~**Encoder:** Modell mit passender Schutzklasse.~~ Entschieden 26.10.2026: **Elma E33-VT652-M45T** (E68, Details in [17](17_encoder.md)). Achs- und Frontplattendichtung IP68, auch gegen Tropfwasser auf der Oberseite (E67).
 - [ ] **Encoder kaufen:** E33-VT652-M45T bei Farnell (3935230), am besten zusammen mit anderen Teilen wegen der Versandkosten. Die Variante läuft womöglich aus, vor dem Gehäusebau Lieferbarkeit prüfen. Bis dahin für den Breadboard-Aufbau ein günstiges Modul (KY-040).
 - [ ] **Encoder am Teil prüfen:** Ist der Mitnehmer der Achse Typ 45 wirklich ein Vierkant 4,5 mm? Passen die Halteklammern ins Lochraster oder müssen die Löcher aufgebohrt werden? Liegen A und B in der Rastposition offen oder geschlossen (wichtig für die Zählweise in der Firmware)?
@@ -70,7 +70,7 @@
 - [ ] **Bleibt die Alarmseite fest, solange der Ton läuft?** Früher vorgeschlagen (Drehen wechselt die Seite nicht, damit „Gesehen“ immer sichtbar ist), vor E63. Passt das zu „nie wegreißen“, oder entfällt es?
 - [ ] **Menüeinträge mit „Starten“:** Ist jeder Eintrag (Nebel, Nachfüllen, Düngen, Wartung) eine Seite mit dem Button „Starten“? Hat „Starten“ beim Durchdrehen des Menüs den Fokus, startet ein versehentlicher Doppeldruck sofort eine Aktion. Alternative: Eintrag öffnet erst eine Unterseite.
 - [ ] **Watchdog-Sperre:** Reicht ein einzelner Button „Freigeben“ (ohne Vorauswahl, man muss bewusst hindrehen), oder braucht die heikelste Funktion des Geräts eine Stufe mehr? Kandidat aus [16](16_vorbilder_drehbedienung.md) (Nest-Werksreset): bis zum Anschlag drehen, drücken, danach einige Sekunden zum Abbrechen. Verträgt sich mit „kein langer Druck“ (E59).
-- [ ] **Bauteiltest** (E65): Zeitablauf aussetzen, solange ein Bauteil an ist? Die Heizpatrone braucht Minuten, bis sich die Temperatur bewegt. Gibt es einen Test, bei dem zwei Bauteile gleichzeitig laufen müssen? Welche Bauteile genau (siehe auch „Firmware und Betrieb“ unten)?
+- [ ] **Bauteiltest** (E65): Zeitablauf aussetzen, solange ein Bauteil an ist? Der Heizer braucht Minuten, bis sich die Temperatur bewegt. Gibt es einen Test, bei dem zwei Bauteile gleichzeitig laufen müssen? Welche Bauteile genau (siehe auch „Firmware und Betrieb“ unten)?
 - [ ] **Bauteiltest und Alarme:** Wird man im Bauteiltest von einem Alarm erreicht, der trotz Wartung durchkommt (z. B. Leck)? Hängt am Widerspruch zwischen 03 und 04, ob die Wartung alle oder nur die passenden Alarme unterdrückt ([15](15_review.md)).
 - [ ] **Info:** als dritte Ebene unter dem Menü, oder anders lösen (z. B. als Statusseiten im Karussell)?
 - [ ] **Druck auf einer reinen Statusseite:** nichts, oder Details (z. B. Verlauf der letzten Stunden, Minimum und Maximum von heute)?
@@ -90,7 +90,7 @@
 - [ ] **Strom-Szenarien neu rechnen:** Der Nebler (ca. 2,2 A) läuft jetzt über den Hauptschalter.
 
 ### Kühlung: DYT AQ-75C (seit E40, siehe [10](10_aktorik.md))
-- [ ] **Platz in Filterkammer 2:** Passen die vier Rohre neben die drei Schwämme? Was muss gekürzt oder umsortiert werden? K2 war auch für Heizpatrone und Füllstandssensoren vorgesehen.
+- [ ] **Platz in Filterkammer 2:** Passen die vier Rohre neben die drei Schwämme? Was muss gekürzt oder umsortiert werden? K2 war auch für die Füllstandssensoren vorgesehen. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
 - [ ] **Gehäuse über dem Filter:** Schutz der Elektronik vor Nebel aus K1 und vor Kondensat der Kaltseite. Wo saugt der Lüfter an, wohin geht die warme Abluft?
 - [ ] **Heizen per Umpolen:** Wird der Kühlkörper im Winter so kalt, dass er beschlägt? Mindesttemperatur für den Kühlkörperfühler festlegen. Hinweis seit 26.10.2026: DYT hat das Heizen aus Kosten- und Zertifizierungsgründen gestrichen, nicht aus technischen. Eine Herstellerfreigabe gibt es nicht ([10](10_aktorik.md)).
 - [ ] **Laufzeit am Stück in der Firmware:** Laut Zensui soll ein Kühler innerhalb von 2 Stunden abschalten, ideal im Sommer innerhalb 1 Stunde. Sonst wird die Belastung für das Gerät groß. Das Original hat keine Schutzabschaltung ([10](10_aktorik.md)). Optionen:
@@ -98,6 +98,20 @@
   - **Warnen:** ab 2 Stunden am Stück eine Warnung („Kühler kommt nicht nach, Raum zu warm?“).
   - **Pausieren:** nach 2 Stunden eine Zwangspause. Schont das Peltier, lässt das Wasser aber wärmer werden. Zielkonflikt mit den Garnelen, die Wärme schlecht vertragen.
 - [x] ~~**Netzteil**~~ GST220A12, siehe oben.
+
+### Heizung (seit E71, siehe [19](19_heizung.md))
+- [ ] **Einer oder zwei Heizer?** Die Abschätzung sagt: Einer reicht im Dauerbetrieb vermutlich, zwei bringen Reserve für Wasserwechsel und kalte Nächte. Klärt Stufe 1 des Stufenplans ([18](18_projektplan.md)), später die mitgeschriebene Einschaltdauer ([03](03_firmware_und_betrieb.md)).
+- [ ] **Ein gemeinsames D4184 oder je eines?** Gemeinsam: ein Pin, einfacher. Getrennt: ein Pin mehr (Pin-Bilanz knapp, [02](02_hardware.md)), dafür einzeln testbar, und ein durchlegierter MOSFET betrifft nur einen Heizer.
+- [ ] **Schacht ausmessen:** Öffnung und Verlauf bis zum Durchgang. Passt der 130 mm lange, starre Heizer hindurch, auch zwei übereinander? Wie läuft das Kabel nach oben, mit Tropfschlaufe?
+- [ ] **Bezug:** Nissō aus Japan (Händler mit Auslandsversand oder Kaufdienst) oder MINEHO aus den USA. Am besten zwei auf einmal bestellen, der zweite ist sonst der Ersatz. Versand und Einfuhrumsatzsteuer einrechnen.
+- [ ] **Am Teil prüfen:** Trockenlaufschutz vorhanden? Kabellänge, Maß des Hohlsteckers (Mitte Plus ist bekannt, [19](19_heizung.md)), Material der Kabeleinführung. Sind Nissō und MINEHO wirklich baugleich?
+- [ ] **Ausgangsbuchse für den Heizer** verwechslungssicher gegenüber dem CO2-Ventil wählen. Beide sind 12-V-Hohlstecker ([02](02_hardware.md)). Andere Buchsenform, andere Größe oder Stecker abschneiden und fest anklemmen?
+- [ ] **Wo greift der eigene Thermostat wirklich?** Laut Hersteller 26 °C ± 2,5 °C. Einmal mit einem genauen Thermometer messen. Danach die Obergrenze für die Solltemperatur in der Firmware festlegen (deutlich darunter, [03](03_firmware_und_betrieb.md)).
+- [ ] **Wärmeabschätzung prüfen:** Sie hängt an der Verdunstung (siehe „Verdunstung messen“ unter ATO) und an der echten Raumtemperatur im Schlafzimmer im Winter.
+
+### Projektplan (seit E72, siehe [18](18_projektplan.md))
+- [ ] **Stufe 1, Testheizer:** Welches Modell (ca. 20 W, 230 V, möglichst einstellbar)? Wie messen: Thermometer im Becken, dazu ein Zwischenstecker mit Verbrauchsmessung (Kilowattstunden pro Tag geteilt durch 24 Stunden ergibt den mittleren Wärmebedarf in Watt).
+- [ ] **Stufe 3, Peltier ohne H-Brücke:** Der Kühler wird umgebaut, aber erst in Stufe 4 kommt die H-Brücke. Womit wird das Peltier bis dahin geschaltet? Naheliegend ist ein D4184 (15 A, für 6,5 A ausreichend) an F2. Die H-Brücke ersetzt ihn dann in Stufe 4. Und wie wechseln sich Kühler und Heizer ab, ohne gegeneinander zu arbeiten (Abstand zwischen den Schaltpunkten)?
 
 ### Vorhandene Hardware (seit 19.10.2026, siehe [12](12_bestand_dooa.md))
 - [x] ~~Typenschilder ablesen~~ Erledigt 19.10.2026: Mistflow 24 V / 1 A, Sol Stand G LED-Treiber 18–24 V / 0,8 A, Umwälzpumpe JYC-D1022 5 V / 1–3 W ([12](12_bestand_dooa.md)).
@@ -107,7 +121,7 @@
 - [ ] **Fläche der Filterkammern** messen. Sie zählt zur Wasserfläche dazu (mehr Volumen pro Millimeter Pegel).
 - [ ] **Arbeitspegel der ATO festlegen:** Wie weit unter der Füllgrenze (2 mm unter der Kante)? Der Abstand bestimmt den Puffer bis zum Überlaufen und damit die zulässige Größe des RO-Tanks (1 cm ≈ 0,6 L ≈ 2 Tage). Gleichzeitig muss der Pegel zum Mistflow passen (ca. 1 cm Wasser über seinem Sensor).
 - [ ] **Wohin läuft Wasser, wenn es über die Kante geht?** Über die Frontscheibe nach außen oder ins Becken dahinter? Davon hängt ab, wie gefährlich Überfüllen ist.
-- [ ] **Einbauort in den Filterkammern:** Füllstandssensoren (K2 oder K3?), Heizpatrone und Temperaturfühler (unten in K1 oder K2?). Passt alles neben Schwämme, Pumpe und Mistflow?
+- [ ] **Einbauort in den Filterkammern:** Füllstandssensoren (K2 oder K3?) und Temperaturfühler (unten in K1 oder K2?). Der Heizer kommt in den Durchgang zwischen K1 und K2 (E71). Passt alles neben Schwämme, Pumpe und Mistflow?
 - [ ] **Schläuche und Kabel ins Becken:** Reicht die Rohröffnung in der Seitenscheibe für CO2, ATO und Dünger? Bohren ist laut Hersteller nicht erlaubt.
 - [ ] **ATO-Pegel und Mistflow:** Der Mistflow will ca. 1 cm Wasser über seinem Sensor. Pegel der ATO darauf abstimmen.
 
