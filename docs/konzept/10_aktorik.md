@@ -139,7 +139,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 - **Ventilkabel nicht abschneiden.** Am Gehäuse eine passende Einbaubuchse vorsehen, dann bleibt das Ventil tauschbar und lässt sich mit dem beiliegenden Netzteil auch einzeln testen.
 - **Verwechslungsschutz:** durch Beschriftung von Kabeln und Anschlüssen (E80). Der Mistflow hat denselben Hohlstecker wie das Ventil.
 - **Polarität:** Die Spule ist unpolarisiert, die Freilaufdiode nicht. Belegung des beiliegenden Netzteils messen, üblich ist Mitte = Plus, und die Einbaubuchse genauso belegen.
-- **Freilaufdiode** (z. B. 1N4007 oder Schottky 1N5819) parallel zur Ausgangsbuchse im Gerät, **Kathode an +12 V**.
+- **Freilaufdiode 1N4007** (E84) parallel zur Ausgangsbuchse im Gerät, **Kathode an +12 V**.
 - **Strom:** Im Strombudget mit ca. 5 W / 0,45 A geschätzt. Echten Wert messen, bei solchen Ventilen meist 0,2–0,5 A. Für den D4184 unkritisch.
 - **Wärme:** Die Spule wird im Dauerbetrieb über die Fotoperiode spürbar warm. Das ist normal. Nicht ohne Luft einhausen.
 
