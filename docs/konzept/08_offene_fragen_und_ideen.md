@@ -110,7 +110,7 @@
 
 ### Projektplan (seit E72, siehe [18](18_projektplan.md))
 - [ ] **Stufe 1, Testheizer:** Welches Modell (ca. 20 W, 230 V, möglichst einstellbar)? Wie messen: Thermometer im Becken, dazu ein Zwischenstecker mit Verbrauchsmessung (Kilowattstunden pro Tag geteilt durch 24 Stunden ergibt den mittleren Wärmebedarf in Watt).
-- [ ] **Stufe 3, Peltier ohne H-Brücke:** Wie läuft der Kühler, bevor die H-Brücke kommt? Mit seiner Original-Steuerung (dann noch kein Umbau nach E40) oder schon über einen eigenen Schalter? Und wie wechseln sich Kühler und Heizer ab, ohne gegeneinander zu arbeiten?
+- [ ] **Stufe 3, Peltier ohne H-Brücke:** Der Kühler wird umgebaut, aber erst in Stufe 4 kommt die H-Brücke. Womit wird das Peltier bis dahin geschaltet? Naheliegend ist ein D4184 (15 A, für 6,5 A ausreichend) an F2. Die H-Brücke ersetzt ihn dann in Stufe 4. Und wie wechseln sich Kühler und Heizer ab, ohne gegeneinander zu arbeiten (Abstand zwischen den Schaltpunkten)?
 
 ### Vorhandene Hardware (seit 19.10.2026, siehe [12](12_bestand_dooa.md))
 - [x] ~~Typenschilder ablesen~~ Erledigt 19.10.2026: Mistflow 24 V / 1 A, Sol Stand G LED-Treiber 18–24 V / 0,8 A, Umwälzpumpe JYC-D1022 5 V / 1–3 W ([12](12_bestand_dooa.md)).

@@ -250,7 +250,7 @@ Bezugsbedingungen (Raumtemperatur, Abdeckung, Umwälzung) sind im Datenblatt nic
 
 1. **Vor dem Zerlegen einmal original betreiben:** Am Becken laufen lassen und als Referenz festhalten, wie weit es unter Raumtemperatur kühlt, wie laut es ist und wie viel Strom es zieht.
 2. **Original-Steuerung ausbauen** (Platine mit Anzeige, Tasten und Fühlereingang). Die Anzeige und der Fühler entfallen, das übernehmen Matrix und DS18B20.
-3. **Peltier-Element direkt an die BTS7960-H-Brücke**: Kühlen und Heizen durch Umpolen.
+3. **Peltier-Element direkt an die BTS7960-H-Brücke**: Kühlen und Heizen durch Umpolen. Laut Stufenplan kommt die H-Brücke erst in Stufe 4. In Stufe 3 läuft das umgebaute Gerät zunächst nur als Kühler ([18](18_projektplan.md)).
 4. **Lüfter gegen einen Noctua tauschen** (bei 120 mm: NF-A12x25 PWM), per PWM vom ESP32 geregelt, Drehzahl (Tacho) überwacht.
 5. **Kälteblock mit Rohren, Peltier und Kühlkörper in ein eigenes Gehäuse** einbauen, zusammen mit der restlichen Elektronik.
 

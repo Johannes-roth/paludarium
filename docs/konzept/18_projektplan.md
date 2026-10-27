@@ -1,6 +1,6 @@
 # 18 · Projektplan
 
-*Stand: 27. Oktober 2026. Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur.*
+*Stand: 27. Oktober 2026. Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
 
 ## Vorgehen
 
@@ -19,13 +19,11 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 | Prio | Aufgabe | Hinweis |
 |---|---|---|
 | 1 | Display testen | Lieferung aus China ist angekommen. Prüfliste in [13](13_led_matrix.md) |
-| 2 | Drehencoder → einfache Bedienung am Gerät (MVP) | Für das Breadboard ein günstiges Modul (KY-040), der Elma E33 später ([17](17_encoder.md)) |
-| 2 | CO2-Steuerung | Magnetventil über D4184 ([10](10_aktorik.md#co2-anlage)) |
-| 2 | Vorhandene Hardware integrieren: Umwälzpumpe und Nebler | [12](12_bestand_dooa.md) |
-| 3 | Füllstand und Dosieranlage (ATO, Dünger) | [02](02_hardware.md), [10](10_aktorik.md), [11](11_vorratstanks.md) |
-| 3 | Temperatur messen | 2× DS18B20 ([09](09_sensorik.md)). Nur messen und anzeigen, noch nicht regeln |
-| 4 | Leitwert messen | Atlas EZO-EC ([09](09_sensorik.md)) |
-| 5 | Temperatur regeln | Nach dem Stufenplan unten |
+| 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: für das Breadboard ein günstiges Modul (KY-040), der Elma E33 später ([17](17_encoder.md))<br>CO2: Magnetventil über D4184 ([10](10_aktorik.md#co2-anlage)) |
+| 3 | Vorhandene Hardware integrieren: Umwälzpumpe und Nebler | [12](12_bestand_dooa.md) |
+| 4 | Füllstand und Dosieranlage (ATO, Dünger)<br>Temperatur messen | Füllstand und Dosierung: [02](02_hardware.md), [10](10_aktorik.md), [11](11_vorratstanks.md)<br>Temperatur: 2× DS18B20 ([09](09_sensorik.md)), nur messen und anzeigen, noch nicht regeln |
+| 5 | Leitwert messen | Atlas EZO-EC ([09](09_sensorik.md)) |
+| 6 | Temperatur regeln | Nach dem Stufenplan unten |
 
 ### Software
 
@@ -33,9 +31,9 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 |---|---|---|
 | 1 | Hardware zum Laufen bringen, Einstellungen direkt im Code | z. B. die CO2-Dauer vorerst als feste Werte im Code |
 | 2 | Bedienung am Gerät (HMI) | Interaktionskonzept in [04](04_bedienung_und_alarme.md) |
-| 2 | Frontend funktional, dazu das Backend | Backend-Dienst noch offen ([06](06_plattform.md)) |
-| 3 | Anbindung an Apple Home | [05](05_apple_home.md) |
-| 4 | Design des Frontends | |
+| 3 | Frontend funktional, dazu das Backend | Backend-Dienst noch offen ([06](06_plattform.md)) |
+| 4 | Anbindung an Apple Home | [05](05_apple_home.md) |
+| 5 | Design des Frontends | |
 
 ## Stufenplan Temperatur
 
@@ -43,26 +41,28 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 |---|---|---|---|
 | **1** | keins | ein normaler, günstiger 20-W-Heizer (230 V, ca. 10 €), unabhängig vom Gerät | Reichen 20 W? |
 | **2** | keins | 1 oder 2 Nissō Super Mini 20 W, vom Gerät geschaltet (E71) | Heizen im Zielbild |
-| **3** | Peltier-Kühler (AQ-75C) | Nissō, im Wechsel mit dem Kühler | Kühlen im Sommer |
+| **3** | Peltier-Kühler (AQ-75C) umgebaut, nur Kühlen | Nissō, im Wechsel mit dem Kühler | Kühlen im Sommer |
 | **4** | Peltier mit H-Brücke | Peltier-Heizen durch Umpolen, testen | Ersetzt Peltier-Heizen die Nissō? |
 
 ### Stufe 1: Test mit einem günstigen Heizer
 
 - Ein normaler 230-V-Aquarienheizer mit ca. 20 W, möglichst einstellbar. Er hängt **nicht** am Gerät, sondern regelt sich selbst.
 - Er sitzt dort, wo später die Nissō sitzen (Durchgang zwischen K1 und K2), sofern er hineinpasst.
-- **Messen:** Wassertemperatur mit einem Thermometer, nach Prio 3 auch mit den DS18B20 des Geräts. Hilfreich ist ein Zwischenstecker mit Verbrauchsmessung: Verbrauch pro Tag geteilt durch 24 Stunden ergibt den mittleren Wärmebedarf in Watt.
+- **Messen:** Wassertemperatur mit einem Thermometer, ab Hardware-Prio 4 auch mit den DS18B20 des Geräts. Hilfreich ist ein Zwischenstecker mit Verbrauchsmessung: Verbrauch pro Tag geteilt durch 24 Stunden ergibt den mittleren Wärmebedarf in Watt.
 - **Ergebnis:** Hält er das Becken auch an kalten Tagen und nach einem Wasserwechsel in vernünftiger Zeit, reicht **ein** Nissō. Sonst werden es zwei. Die Abschätzung in [10](10_aktorik.md#heizer) erwartet ca. 10–13 W Bedarf im Dauerbetrieb.
 
 ### Stufe 2: Nissō einbauen
 
 - 1 oder 2 Nissō Super Mini 20 W (oder baugleich MINEHO), je nach Ergebnis von Stufe 1. Am besten zwei bestellen, der zweite ist sonst der Ersatz.
-- **Setzt „Temperatur regeln“ voraus (Hardware Prio 5):** Ohne Gerät würde der Nissō auf seine festen 26 °C heizen, das ist für die Caridina zu warm. Das Gerät schaltet ihn deshalb über D4184 und regelt auf ca. 22 °C.
+- **Setzt „Temperatur regeln“ voraus (Hardware-Prio 6):** Ohne Gerät würde der Nissō auf seine festen 26 °C heizen, das ist für die Caridina zu warm. Das Gerät schaltet ihn deshalb über D4184 und regelt auf ca. 22 °C.
 - Ab hier gelten die Verriegelungen aus [03](03_firmware_und_betrieb.md): Heizen nur bei Wasserstand „OK“, Sperre bei widersprüchlichen Fühlern, Einschaltdauer mitschreiben.
 
-### Stufe 3: Peltier-Kühler dazu
+### Stufe 3: Kühler umbauen und einsetzen
 
-- Der AQ-75C kühlt im Sommer, die Nissō heizen im Winter. Beide arbeiten im Wechsel und nie gleichzeitig.
-- Noch ohne H-Brücke, also nur Kühlen. Wie genau der Kühler in dieser Stufe geschaltet wird, ist offen ([08](08_offene_fragen_und_ideen.md)).
+- Den AQ-75C nach dem Umbauplan in [10](10_aktorik.md#plan) umbauen: vorher einmal original als Referenz betreiben, Original-Steuerung raus, Noctua-Lüfter rein, Kälteblock und Kühlkörper ins eigene Gehäuse.
+- **Noch ohne H-Brücke, also nur Kühlen.** Das Peltier wird in einer Richtung ein- und ausgeschaltet. Mit welchem Schalter, ist offen ([08](08_offene_fragen_und_ideen.md)).
+- Der Kühler kühlt im Sommer, die Nissō heizen im Winter. Beide arbeiten im Wechsel und nie gleichzeitig.
+- Lüfterregelung, Kühlkörperfühler und Tacho-Überwachung gehören schon zu dieser Stufe ([10](10_aktorik.md), Abschnitt Kühlung, „Elektrik“).
 
 ### Stufe 4: Heizen per Umpolen (optional)
 
