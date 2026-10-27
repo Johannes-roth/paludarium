@@ -1,6 +1,6 @@
 # 03 · Firmware und Betrieb
 
-*Stand: 27. Oktober 2026. Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
+*Stand: 27. Oktober 2026. Watchdog-Sperre übersteht Stromausfall, Rückmeldung an den ESP32 (E75). Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
 
 ## Regelung
 
@@ -120,7 +120,7 @@ Prinzip Totmannschaltung (wie das Pedal beim Lokführer): Der ESP32 gibt einem k
 - **Warum extern?** Der interne Watchdog sitzt im selben Chip und kann bei einem seltsamen Zustand (Spannungseinbruch, Hängen im Boot) mit betroffen sein. Außerdem startet er nur neu und schaltet keine Lasten ab. Der externe hält die Lasten auch während Neustart und Boot-Schleife aus.
 - **Wichtig:** Den Impuls **nicht blind per Timer** senden, sondern erst nach einem sauberen Durchlauf der Hauptschleife (Sensoren gelesen, Plausibilität geprüft, Aktoren gesetzt). Sonst „lebt“ die Firmware für den Watchdog, obwohl die Regelung hängt.
 - **Fail-safe:** Fällt der Aufpasser selbst aus, sind die Lasten aus.
-- **Sperre:** Nach zu vielen Eingriffen bleibt der Hauptschalter gesperrt, bis man ihn **am Gerät** freigibt (E45, E53).
+- **Sperre:** Nach zu vielen Eingriffen bleibt der Hauptschalter gesperrt, bis man ihn **am Gerät** freigibt (E45, E53), auch über einen Stromausfall hinweg. Der ESP32 liest mit, ob der Watchdog freigibt, und zeigt die Sperre an (E75).
 
 ### Bewusst akzeptiertes Restrisiko
 
