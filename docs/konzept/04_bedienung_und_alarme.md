@@ -241,7 +241,7 @@ Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Best�
 | **Tastverhältnis** (Software) | Leiser, aber der Ton wird dünner und schnarrender, weil die Obertöne relativ stärker werden. Grob gestuft, bei sehr kleinen Werten klickt es eher |
 | **Treiberspannung** (Hardware) | Leiser bei **gleichem Klang**. Deshalb zwei Spannungsstufen: niedrig für Bedienungstöne am Gerät, 12 V für Alarme |
 
-Plan: Bedienungstöne mit niedriger Spannung, Alarme mit 12 V. Innerhalb jeder Stufe feinjustiert über das Tastverhältnis. Die Umschaltung ist ein statisches Signal und läuft über den MCP23017 ([02](02_hardware.md)). Erst am Breadboard testen, ob die Stufen gut klingen.
+Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [02](02_hardware.md)). Die Teile dafür werden gleich mitbestellt.
 
 - **Bedienungstöne** (Navigationstöne nach E66, Bestätigungen) folgen der Nachtruhe und sind abschaltbar.
 - **Ausnahme: der Vorwarnton vor dem Ende der Wartung** (E56). Er ist sanft wie ein Bedienungston, kommt aber immer.

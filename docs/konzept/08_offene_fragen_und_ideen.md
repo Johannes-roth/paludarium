@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Hohlstecker Mistflow/CO2: gleicher Typ 5,5 × 2,1 mm, Einbaubuchsen am Gerät, Verwechslungsschutz durch Beschriftung (E80). Netzteil-Anschluss entschieden (E81). BC547 statt 2N7000 (E82). MCP23017 an 3,3 V (E83), Folgepunkt H-Brücke. RTC DFR0821, 1N4007 (E84). Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 27. Oktober 2026. Hohlstecker Mistflow/CO2: gleicher Typ 5,5 × 2,1 mm, Einbaubuchsen am Gerät, Verwechslungsschutz durch Beschriftung (E80). Netzteil-Anschluss entschieden (E81). BC547 statt 2N7000 (E82). MCP23017 an 3,3 V (E83), Folgepunkt H-Brücke. RTC DFR0821, 1N4007 (E84). Piezo an 5 V, Programmer Arduino Uno (E85). Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -58,7 +58,7 @@
 - [x] ~~**Lichtsensor**~~ VEML7700 bleibt, unsichtbar hinter der Gehäusewand (22.10.2026).
 - [ ] **Lichtsensor hinter dem Diffusor testen:** Wie viel Licht kommt durch die weiße Wand? Reicht die optische Trennung zur Matrix?
 - [x] ~~**Tongeber**~~ Piezo Murata PKM22EPPH4001-B0 (22.10.2026).
-- [ ] **Piezo-Treiber:** Lautstärke an 12 V im Gehäuse prüfen, Schallöffnung.
+- [ ] **Piezo-Treiber:** Lautstärke und Klang an **5 V** im Gehäuse prüfen (E85): Weckt der Alarm nachts? Klingen die leisen Bedienungstöne über das Tastverhältnis noch gut? Sonst die 12-V-Stufe einbauen. Schallöffnung.
 - [ ] **Puffer auf dem Gerät:** Wie viele Tage Messwerte, in welchem Speicher (Flash-Verschleiß beachten)?
 
 ### Bedienung am Gerät (seit E59–E66, siehe [04](04_bedienung_und_alarme.md))
@@ -92,7 +92,7 @@
 - [x] ~~**Transistoren an 3,3 V:**~~ Entschieden 27.10.2026: **BC547** an allen drei Stellen (E82, V61). Bisher: Der 2N7000 schaltet laut Datenblatt erst zwischen 0,8 und 3 V Gate-Spannung sicher ein. An 3,3 V vom ESP32 und ATtiny ist das knapp. Das sichere Ausschalten betrifft es nicht, aber im ungünstigsten Fall ließe sich der Hauptschalter nicht einschalten, und die Heizung bliebe aus. Beim Schaltplan prüfen, ob ein anderer kleiner Transistor besser passt (gilt auch für den Transistor an EN, E74).
 - [ ] **Pinbelegung des ATtiny:** 4 von 5 Pins sind belegt (E75), drei davon teilt er sich mit der ISP-Steckleiste. So belegen, dass Programmieren und Betrieb sich nicht stören.
 - [x] ~~**MOSFET-Typ:** Reicht der IRF4905 mit Kühlkörper, oder gibt es einen bedrahteten P-Kanal-Typ mit kleinerem Widerstand, der ohne Kühlkörper auskommt?~~ Entschieden 27.10.2026: Infineon IPP120P04P4L-03 ohne Kühlkörper (E77, V56).
-- [ ] **Programmer für den ATtiny:** USBasp kaufen oder einen vorhandenen Arduino nutzen?
+- [x] ~~**Programmer für den ATtiny:** USBasp kaufen oder einen vorhandenen Arduino nutzen?~~ Entschieden 27.10.2026: vorhandener **Arduino Uno**, ATtiny außerhalb der Schaltung programmieren (E85).
 - [ ] **Strom-Szenarien neu rechnen:** Der Nebler (ca. 2,2 A) läuft jetzt über den Hauptschalter.
 
 ### Kühlung: DYT AQ-75C (seit E40, siehe [10](10_aktorik.md))

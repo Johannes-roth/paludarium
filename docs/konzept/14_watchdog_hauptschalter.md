@@ -1,6 +1,6 @@
 # 14 · Watchdog und Hauptschalter
 
-*Stand: 27. Oktober 2026. BC547 statt 2N7000 (E82). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
+*Stand: 27. Oktober 2026. BC547 statt 2N7000 (E82). Programmer Arduino Uno (E85). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
 
 ## Wozu
 
@@ -105,7 +105,7 @@ Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, 
 
 **Sperre dauerhaft gespeichert (E75):** Der ATtiny legt die Sperre im **EEPROM** ab, einem kleinen Speicher, der ohne Strom erhalten bleibt. Ein Stromausfall hebt sie nicht auf, nur „Freigeben“ am Gerät. Geschrieben wird nur beim Sperren und Freigeben, das schont den Speicher. Der Zähler der Eingriffe darf bei einem Stromausfall verloren gehen.
 
-**Programmierung:** Einmalig beim Aufbau über eine eigene **6-polige ISP-Steckleiste** mit einem USB-Programmer (z. B. USBasp) oder einem Arduino. Im Betrieb ist kein Programmer angeschlossen.
+**Programmierung:** Mit dem vorhandenen **Arduino Uno** als Programmer („Arduino as ISP“, E85). Der Uno arbeitet mit 5 V, deshalb wird der ATtiny dafür **aus dem Sockel genommen** und auf einem Breadboard programmiert, nicht in der Schaltung. Die **6-polige ISP-Steckleiste** bleibt als Option für später. Im Betrieb ist kein Programmer angeschlossen.
 
 **Grundsatz: Der Watchdog ist vom ESP32 aus nicht programmierbar.** Sonst könnte ein Fehler im ESP32 auch den Watchdog verändern. Außerdem könnte der ESP32 beim Booten den Reset-Pin des ATtiny festhalten und den Watchdog genau dann stilllegen, wenn er gebraucht wird.
 
