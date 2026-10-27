@@ -1,6 +1,6 @@
 # 02 · Hardware
 
-*Stand: 27. Oktober 2026. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52), Details jetzt in [19](19_heizung.md). Heizerausgang verwechslungssicher. Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
+*Stand: 27. Oktober 2026. Boost-Wandler gewählt: Pololu U3V50F24 (E73, V53), Hinweis zur geschalteten Masse der D4184-Lasten. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52), Details jetzt in [19](19_heizung.md). Heizerausgang verwechslungssicher. Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
 
 ## Grundsätze
 
@@ -28,7 +28,7 @@
 | H-Brücke | BTS7960-Modul (43 A) | Polaritätsumkehr für das Peltier des AQ-75C; stark überdimensioniert = kalt und langlebig |
 | MOSFET-Module | D4184 (15 A, Logic-Level) | Schaltet bei 3,3-V-GPIO voll durch, lautlos, verschleißfrei, ein Ersatzteiltyp. Für CO2, Nebler, ATO, Dünger, Heizer und **Umwälzpumpe** (dort mit Pull-up statt Pull-down, E58). **Nicht** für den Hauptschalter: D4184 schalten nur auf der Masse-Seite ([14](14_watchdog_hauptschalter.md)) |
 | Buck-Wandler | 12 V → 5 V, **5,5 A**, **Pololu D36V50F5** (gewählt 22.10.2026) (ca. 25 × 25 mm, 7 g) | ESP32, Sensorik, Umwälzpumpe, LED-Matrix. Reserve für die Matrix, deren Verbrauch noch unbekannt ist. Kleiner als viele 3-A-Module. Stabile 5 V für saubere Messwerte |
-| Boost-Wandler | 12 V → 24 V, 2 A | Nur für den Nebler; eingangsseitig per D4184 geschaltet. Passt zum Mistflow, dessen Original-Netzteil 24 V / 1 A liefert ([12](12_bestand_dooa.md)) |
+| Boost-Wandler | 12 V → 24 V fest, **Pololu U3V50F24** (gewählt 27.10.2026, E73) (48 × 15 × 10,5 mm, 7,5 g) | Nur für den Nebler; eingangsseitig per D4184 geschaltet. Schafft bei 12 V Eingang rund 2 A, der Mistflow braucht höchstens 1 A (Original-Netzteil 24 V / 1 A, [12](12_bestand_dooa.md)): doppelte Reserve, bleibt kühl. **ENABLE bleibt unbeschaltet:** Darüber abgeschaltet, gibt der Wandler die Eingangsspannung an den Ausgang durch, der Nebler bekäme dann ca. 11 V. Deshalb wird eingangsseitig geschaltet |
 | Nebler | **DOOA Mistflow** (vorhanden), 24 V DC, max. 1 A | Ultraschall, sitzt in Filterkammer 1. Wird vom Boost versorgt, sein eigenes Netzteil entfällt. Eigener Trockenlaufschutz, erwärmt das Wasser leicht, Schwingplatte ist Verschleißteil. Details in [12](12_bestand_dooa.md) |
 | Kühlung/Heizung | **DYT AQ-75C** (Peltier-Chiller, 12 V / 75 W), **umgebaut** (E40): Original-Steuerung raus, Peltier direkt an der H-Brücke, Mechanik ins eigene Gehäuse. Kommt erst vor dem Sommer, Phase 1 startet ohne | Kälte über 4 Edelstahlrohre direkt im Beckenwasser (Filterkammer 2), kein Schlauch, keine Pumpe. Details in [10](10_aktorik.md) |
 | Heizer | **1–2× Nissō NEW Protect Auto Super Mini 20 W** oder baugleich MINEHO (E71): 12 V DC, 20 W (ca. 1,7 A), fester Thermostat 26 °C ± 2,5 °C, im Durchgang zwischen Filterkammer 1 und 2 | Fertiger Aquarienheizer, läuft direkt an 12 V, keine selbst gebaute Abdichtung. Eigener Thermostat als grobe zweite Grenze. Details, Einbau und Sicherheitsauflagen in [19](19_heizung.md) |
@@ -107,7 +107,7 @@ Die rechnerische Sommerspitze von 10,6 A tritt nur auf, wenn alles gleichzeitig 
 
 Peltier-Heizen und Heizer laufen nie gleichzeitig. Die Winterzeile ist mit zwei Heizern gerechnet (vorher eine 30-W-Patrone, 6,6 A). Die Szenarien stammen noch aus der Zeit mit 2× 12-V-Peristaltik (8 W). Mit DFR0523 sind es ca. 0,15 A mehr, innerhalb der Reserve. Beim Festlegen des Netzteils neu rechnen.
 
-**Bestätigt durch die Typenschilder** ([12](12_bestand_dooa.md)): Der Mistflow braucht 24 V und höchstens 1 A, die Nebler-Zeile ist damit eher großzügig gerechnet. Die Umwälzpumpe (JYC-D1022) braucht 5 V und höchstens 3 W. Den echten Verbrauch des Mistflow einmal messen.
+**Bestätigt durch die Typenschilder** ([12](12_bestand_dooa.md)): Der Mistflow braucht 24 V und höchstens 1 A, die Nebler-Zeile ist damit eher großzügig gerechnet. Die Umwälzpumpe (JYC-D1022) braucht 5 V und höchstens 3 W. Den Mistflow muss man nicht nachmessen: Wandler (ca. 2 A), Sicherung F4 und diese Zeile sind auf die vollen 1 A ausgelegt (E73).
 
 **Zu prüfen:** Der 5-V-Kreis wächst durch LED-Matrix, Lichtsensor, RTC und Watchdog. Die RGB-Matrix zieht bei vollem Weiß geschätzt **1–2 A (5–10 W)**, je nach LED-Strom des Moduls ([13](13_led_matrix.md)). Deshalb ist der 5-V-Buck auf 5,5 A ausgelegt (Pololu D36V50F5). Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist es ein Bruchteil davon. Absicherung: Helligkeitssumme in der Firmware deckeln (z. B. auf 1 A) und den echten Verbrauch nach Ankunft messen. Die 8 W für den 5-V-Zweig dann neu rechnen.
 
@@ -151,7 +151,7 @@ Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner 
 | F6 | CO2-Ventil | ca. 0,45 A | 2 A (nach Messung ggf. 1 A) | |
 
 - **F1 von 2 auf 3 A** angehoben: Der Buck ist auf 5,5 A ausgelegt, bei voller Matrix plus Rest wäre 2 A zu knapp.
-- **F4 von 3 auf 4 A** angehoben: Einschaltstrom des Boost und warmes Gehäuse. Nach der Messung am Mistflow neu prüfen.
+- **F4 von 3 auf 4 A** angehoben: Einschaltstrom des Boost und warmes Gehäuse. Gerechnet mit den vollen 1 A des Mistflow, eine Messung ist nicht nötig (E73).
 - **Leitungen passend zur Sicherung davor:** 10 A mit 1,5 mm², 2–5 A mit 0,5–0,75 mm². Alles vor den Zweigsicherungen für 20 A (siehe oben).
 
 ### Bauform (E49)
@@ -230,7 +230,7 @@ Algen oder Biofilm können irgendwann „dauerhaft nass“ vortäuschen. Dann f�
    ─────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-Alle Schaltglieder werden vom ESP32 über je einen GPIO angesteuert. **Alle Massen (GND) von Netzteil, Wandlern, Controller und Lasten sind verbunden.** Der Buck-Wandler läuft dauerhaft, damit der Controller nie stromlos ist. Aufbau von Hauptschalter und Watchdog im Detail: [14](14_watchdog_hauptschalter.md).
+Alle Schaltglieder werden vom ESP32 über je einen GPIO angesteuert. **Alle Massen (GND) von Netzteil, Wandlern, Controller und Lasten sind verbunden.** Ausnahme sind die Lasten hinter einem D4184: Er schaltet auf der Masse-Seite (low-side), ihr Minuspol ist also **geschaltet**. Er darf keine zweite Verbindung zu GND haben, sonst wird der Schalter überbrückt und die Last läuft immer. Deshalb sitzen die Ausgangsbuchsen (z. B. Nebler, CO2-Ventil) isoliert in Kunststoff, nicht in einem Metallteil, das an GND hängt. Beim Nebler gilt das für den ganzen Boost samt Mistflow, denn Ein- und Ausgangsmasse des Boost sind dieselbe. Im ausgeschalteten Zustand liegen beide Pole einer solchen Last bei ca. +12 V gegenüber GND. Das ist normal und harmlos. Der Buck-Wandler läuft dauerhaft, damit der Controller nie stromlos ist. Aufbau von Hauptschalter und Watchdog im Detail: [14](14_watchdog_hauptschalter.md).
 
 ## Pin-Bilanz (ESP32-S3-WROOM-1-N8R2)
 

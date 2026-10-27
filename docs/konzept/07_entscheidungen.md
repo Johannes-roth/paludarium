@@ -1,6 +1,6 @@
 # 07 · Entscheidungen
 
-*Stand: 27. Oktober 2026. E71: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (V51, V52), V6 und V20 angepasst. E72: Umsetzung in Stufen, Projektplan in [18](18_projektplan.md). Vorher 26.10.: Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben. E68: Encoder Elma E33 gewählt (V47, V48). E69: Leitwertsensor Atlas, E70: Temperatur nur zweifach (V49, V50).*
+*Stand: 27. Oktober 2026. E73: Boost-Wandler Pololu U3V50F24 (V53). E71: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (V51, V52), V6 und V20 angepasst. E72: Umsetzung in Stufen, Projektplan in [18](18_projektplan.md). Vorher 26.10.: Interaktionskonzept am Gerät ergänzt (E59–E66, V41–V46), E12, E56 und E57 angepasst. E67: Encoder oben. E68: Encoder Elma E33 gewählt (V47, V48). E69: Leitwertsensor Atlas, E70: Temperatur nur zweifach (V49, V50).*
 
 Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor eine Frage neu diskutiert wird: hier nachsehen. Eine Entscheidung darf natürlich wieder geöffnet werden, aber dann mit neuen Argumenten.
 
@@ -80,6 +80,7 @@ Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor
 | E70 | **Temperatur nur zweifach:** 2× DS18B20, je an einem eigenen GPIO. Kein dritter Wert, keine 2-aus-3-Logik. Bei Widerspruch oder Ausfall wird das Heizen gesperrt (wie bisher, [03](03_firmware_und_betrieb.md)). Die Temperaturkompensation des Leitwerts nutzt Nr. 1, ersatzweise Nr. 2 (entschieden 26.10.2026) | Ein dritter Wert ist Overkill („Reasonable bleiben“), der Leitwert braucht keinen eigenen Fühler mehr. Gemeinsame Fehler zweier gleicher Fühler fangen die Firmware (85,0 °C, −127 °C, CRC) und die getrennte Montage ab ([09](09_sensorik.md)). Siehe V50 |
 | E71 | **Heizer: Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, NHA-110) oder das offenbar baugleiche Modell von **MINEHO**. 12 V DC, 20 W, fester Thermostat 26 °C ± 2,5 °C. **1–2 Stück** im Durchgang zwischen Filterkammer 1 und 2, an F3. Wie viele, klärt Stufe 1 des Stufenplans (entschieden 27.10.2026 als Ziel, noch nicht bestellt) | Läuft direkt an unseren 12 V, kein Wandler. Fertig für Aquarien gebaut, also keine selbst gebaute Abdichtung (V51). Der eigene Thermostat ist eine grobe zweite Grenze außerhalb der Firmware (V6). Fester Wert, also nichts, was er nach dem Abschalten vergessen könnte. Keine Anzeige. Mit 130 × 40 × 16 mm passen zwei in den Durchgang (200 × 75 × 60 mm). Rückfalloption: USB-Heizer mit 5 V. Siehe [19](19_heizung.md) |
 | E72 | **Umsetzung in Stufen statt im Endzustand:** erst ein lauffähiges Grundgerät, dann Schritt für Schritt erweitern. Reihenfolge und Prioritäten in [18](18_projektplan.md). Heizen und Kühlen kommen zuletzt, nach eigenem Stufenplan (entschieden 27.10.2026) | Import von Peltier-Kühler und Heizern ist teuer, andere Themen sind wichtiger. Früh etwas Lauffähiges in der Hand. Das Konzept (00–17) bleibt das Zielbild |
+| E73 | **Boost-Wandler für den Nebler: Pololu U3V50F24** (12 V → 24 V fest, ±4 %). Eingangsseitig per D4184 geschaltet, ENABLE unbeschaltet. Keine Strommessung am Mistflow (entschieden 27.10.2026) | Gleicher Hersteller wie die Buck-Wandler (D36V50F5, D36V50F6). Feste Spannung, kein Trimmpoti, das sich verstellen kann. Rund 2 A am Ausgang bei 12 V Eingang, der Mistflow braucht höchstens 1 A: Weil Wandler, F4 und Strombudget auf diese 1 A ausgelegt sind, bringt eine Messung nichts mehr. Verpolungs-, Überstrom- und Übertemperaturschutz. 48 × 15 mm, ca. 32 $. Über ENABLE lässt er sich nicht stromlos machen (gibt die Eingangsspannung durch), deshalb das Schalten am Eingang. Die geschaltete Masse betrifft alle D4184-Lasten gleich, der Boost macht das nicht komplizierter ([02](02_hardware.md)). Siehe V53 |
 
 ## Verworfen und warum
 
@@ -381,6 +382,14 @@ Aquaristik-Bodenheizkabel (z. B. Dennerle Eco-Line ThermoTronic, 12 V; JBL ProTe
 - **Passt nicht:** Für 20 W sind es ca. 4,9 m Heizleiter. Aufgewickelt oder in Lagen gelegt passt das rechnerisch gerade so in den Durchgang (200 × 75 × 60 mm), aber nur dicht gepackt ([19](19_heizung.md)).
 - Dicht gepackt **verstopft es den Durchgang**, durch den das Wasser von K1 nach K2 fließt, und lässt sich **nicht durch den Schacht** einführen.
 - Für 30–40 W wäre es doppelt so viel Kabel. Beim JBL ist außerdem unklar, ob die aktuelle Version 12 V oder 24 V hat. Mit 24 V käme an unseren 12 V nur ein Viertel der Leistung an.
+
+### V53 · Andere 24-V-Wandler für den Nebler (verworfen am 27.10.2026)
+Geprüft als Alternativen zum Pololu U3V50F24:
+- **Mean Well SD-50A-24** (9,2–18 V → 24 V / 2,1 A, galvanisch getrennt, geschlossenes Gehäuse): Die Trennung hätte die geschaltete Masse erspart, das Gehäuse ist aber viel zu groß fürs Gerät.
+- **Isolierte Module im 2 × 1-Zoll-Format** (z. B. TRACO TEN 40-1215, 24 V / 1,67 A): ebenfalls galvanisch getrennt, aber etwa doppelt so viel Fläche und doppelt so teuer (ca. 67 $). Die Masse-Frage bleibt trotzdem, weil sie alle D4184-Lasten betrifft (CO2-Ventil, Heizer), nicht nur den Nebler.
+- **Billige Boost-Module** (z. B. XL6009, MT3608): günstiger, aber mit Trimmpoti, das sich verstellen kann, und schwankender Qualität. Für ein Gerät, das jahrelang am Becken läuft, keine Ersparnis wert.
+
+Ersetzt durch E73.
 
 ### Nicht weiter verfolgt
 Google Workspace und Squarespace-Domain spielen für das Projekt keine Rolle.
