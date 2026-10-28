@@ -1,12 +1,12 @@
 # Ausfallanalyse
 
-*Stand: 28. Oktober 2026. Neu angelegt: Schritt 2 des Technik-Reviews ([15](../docs/konzept/15_review.md)). Grundlage ist die [Verbindungstabelle](verbindungstabelle.md), Kennzeichen wie Q1 oder R20 beziehen sich auf sie. Maßnahmen daraus: E99–E104 ([07](../docs/konzept/07_entscheidungen.md)). Am selben Tag nach dem Review vereinfacht (E103): kein Notbetrieb, Selbsttest nur beim Start, feste Obergrenze statt Diagnose, flinke Sicherungen.*
+*Stand: 28. Oktober 2026. Neu angelegt: Schritt 2 des Technik-Reviews ([15](../docs/konzept/15_review.md)). Grundlage ist die [Verbindungstabelle](verbindungstabelle.md), Kennzeichen wie Q1 oder R20 beziehen sich auf sie. Maßnahmen daraus: E100–E105 ([07](../docs/konzept/07_entscheidungen.md)). Am selben Tag nach dem Review vereinfacht (E104): kein Notbetrieb, Selbsttest nur beim Start, feste Obergrenze statt Diagnose, flinke Sicherungen.*
 
 Hier wird jedes Bauteil durchgegangen: Wie kann es ausfallen, was passiert dann im Becken, wer merkt es, und was schützt? Das ist eine vereinfachte **FMEA** (Fehlermöglichkeits- und Einflussanalyse, ein Standardverfahren der Technik). Ausfallarten, die für jedes Teil geprüft werden: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss. Aufgeführt sind die Ausfälle, die eine Folge haben.
 
 **Die Regel aus [15](../docs/konzept/15_review.md):** Steht bei einer gefährlichen Folge unter „Wer merkt es?“ **niemand**, ist eine Lücke gefunden.
 
-**Regel für Maßnahmen (E103):** Neue Hardware nur, wenn ohne sie ein Fehler die Tiere gefährden kann, den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Jedes zusätzliche Teil und jede zusätzliche Firmware-Logik ist selbst eine Fehlerquelle.
+**Regel für Maßnahmen (E104):** Neue Hardware nur, wenn ohne sie ein Fehler die Tiere gefährden kann, den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Jedes zusätzliche Teil und jede zusätzliche Firmware-Logik ist selbst eine Fehlerquelle.
 
 **Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([03](../docs/konzept/03_firmware_und_betrieb.md), „Bewusst akzeptiertes Restrisiko“) · **Lücke → MA…** = Maßnahme unten. Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
 
@@ -20,11 +20,11 @@ Gefundene Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler b
 
 | Lücke | Warum gefährlich | Maßnahme |
 |---|---|---|
-| **I²C-Bus hängt** (Hinweis des Nutzers vom 28.10.2026) | Die Ausgänge des MCP23017 frieren ein: ein offenes CO2-Ventil bleibt offen. Füllstand und Leck sind unlesbar. Abgefangen wird das nur, wenn die Firmware es richtig macht | MA1 Ablauf für die Firmware, MA2 zweiter I²C-Bus (E99) |
-| **Hauptschalter durchlegiert** (Q1, Q2, Q3 oder R1) | Der Fehler ist still. Danach hat jede Last nur noch einen Schalter, ohne dass es jemand weiß. Der zweite Fehler wäre dann nicht mehr abgesichert | MA3 Rückmeldung und Selbsttest (E100) |
-| **CO2-Schalter durchlegiert** (M1) | Das Ventil ist dauernd offen, auch nachts. Ohne pH-Sonde merkt es das Gerät nicht, es bleibt nur das Nadelventil | MA4 Rückmeldung des CO2-Schalters (E101) |
+| **I²C-Bus hängt** (Hinweis des Nutzers vom 28.10.2026) | Die Ausgänge des MCP23017 frieren ein: ein offenes CO2-Ventil bleibt offen. Füllstand und Leck sind unlesbar. Abgefangen wird das nur, wenn die Firmware es richtig macht | MA1 Ablauf für die Firmware, MA2 zweiter I²C-Bus (E100) |
+| **Hauptschalter durchlegiert** (Q1, Q2, Q3 oder R1) | Der Fehler ist still. Danach hat jede Last nur noch einen Schalter, ohne dass es jemand weiß. Der zweite Fehler wäre dann nicht mehr abgesichert | MA3 Rückmeldung und Selbsttest (E101) |
+| **CO2-Schalter durchlegiert** (M1) | Das Ventil ist dauernd offen, auch nachts. Ohne pH-Sonde merkt es das Gerät nicht, es bleibt nur das Nadelventil | MA4 Rückmeldung des CO2-Schalters (E102) |
 | **Ausgang des MCP23017 klemmt** | Wie ein durchlegierter Schalter, aber für jede Last am Expander | MA6 Ausgänge zurücklesen (Firmware) |
-| **Nasses Kabel an einem 5-V-Abgang** (Umwälzpumpe, Matrix, Sensoren) | Ein Kurzschluss im Kabel bringt den ganzen 5-V-Kreis zum Erliegen, also auch ESP32 und Alarm. Die 12-V-Zweige haben eigene Sicherungen, die 5-V-Abgänge nicht | MA5 eigene Sicherungen und Widerstände (E102) |
+| **Nasses Kabel an einem 5-V-Abgang** (Umwälzpumpe, Matrix, Sensoren) | Ein Kurzschluss im Kabel bringt den ganzen 5-V-Kreis zum Erliegen, also auch ESP32 und Alarm. Die 12-V-Zweige haben eigene Sicherungen, die 5-V-Abgänge nicht | MA5 eigene Sicherungen und Widerstände (E103) |
 | **Uhrzeit falsch** (Knopfzelle leer, Quarz steht) | Der Tag startet über die Fallback-Uhrzeit zur falschen Zeit, CO2 kann nachts laufen | MA7 kein Tagesbeginn über ungültige Uhrzeit (Firmware) |
 | **Watchdog hängt mit Freigabe an** (ATtiny) | Wie Hauptschalter durchlegiert: still, bis der ESP32 einmal hängt | MA3 (Selbsttest bei jedem Start), dazwischen akzeptiert (MA9) |
 
@@ -54,10 +54,10 @@ Fehler, die mehrere Schutzschichten auf einmal treffen ([15](../docs/konzept/15_
 1. **Bei einem I²C-Fehler am MCP23017** (Zeitüberschreitung, keine Antwort, ungültige Daten), der sich bei einer sofortigen Wiederholung bestätigt: Hauptschalter aus (GPIO15 hängt direkt am ESP32). Damit sind CO2, Nebler und Peltier stromlos, egal was der Expander ausgibt, und mit ihnen Heizer und Dosierpumpen. ATO und Dünger sperren. Alarm.
 2. **Bus freimachen:** neun Takte auf SCL, dann neu initialisieren. Antwortet der MCP23017 wieder: Ausgänge neu setzen, zurücklesen (MA6), Hauptschalter nach den üblichen Prüfungen wieder freigeben. Fällt der Bus öfter als dreimal in einer Stunde aus, weiter mit Schritt 3.
 3. **Gelingt das nicht, den MCP23017 über den Watchdog zurücksetzen:** Die Firmware vermerkt den Grund im Flash und schickt absichtlich keine Lebenszeichen mehr. Der Watchdog zieht EN, ESP32 und MCP23017 starten neu. Das zählt als Eingriff, wiederholt es sich, sperrt der Watchdog (E45).
-4. **Ist der Bus nach dem Neustart immer noch tot:** Der Hauptschalter bleibt aus, der Alarm bleibt, bis jemand nachsieht. Nach dem Reset sind alle Pins des MCP23017 hochohmig: CO2, Nebler und Peltier sind über ihre Pull-downs aus, die Umwälzpumpe läuft (E95). Auch der Heizer bleibt aus, das Wasser kühlt langsam auf Raumtemperatur ab (im Winter ca. 18 °C, das übersteht der Besatz einige Tage). **Kein Notbetrieb** (E103): Ohne lesbaren Füllstand dürfte der Heizer nicht laufen (Heizen nur bei Wasserstand „OK“), und ein defekter MCP23017 könnte einen Ausgang festhalten, der mit dem Hauptschalter wieder Strom bekäme.
+4. **Ist der Bus nach dem Neustart immer noch tot:** Der Hauptschalter bleibt aus, der Alarm bleibt, bis jemand nachsieht. Nach dem Reset sind alle Pins des MCP23017 hochohmig: CO2, Nebler und Peltier sind über ihre Pull-downs aus, die Umwälzpumpe läuft (E95). Auch der Heizer bleibt aus, das Wasser kühlt langsam auf Raumtemperatur ab (im Winter ca. 18 °C, das übersteht der Besatz einige Tage). **Kein Notbetrieb** (E104): Ohne lesbaren Füllstand dürfte der Heizer nicht laufen (Heizen nur bei Wasserstand „OK“), und ein defekter MCP23017 könnte einen Ausgang festhalten, der mit dem Hauptschalter wieder Strom bekäme.
 5. **Lebenszeichen** nur aus einem Durchlauf, der seine Pflichtlesungen geschafft hat. Im Zustand aus Schritt 4 gehört der MCP23017 nicht mehr dazu, sonst würde der Watchdog immer wieder neu starten. Damit führt auch eine Firmware, die den Fehler übersieht, über den Watchdog zum Reset des Expanders.
 
-**MA2, zweiter I²C-Bus (E99):** Werden nach dem Matrix-Test zwei Pins frei, bekommt der MCP23017 einen Bus für sich allein. RTC, EZO-EC und Lichtsensor (mit dem langen Kabel) kommen an einen zweiten Bus. Der ESP32-S3 hat zwei I²C-Steuerungen. Ein Kurzschluss im Kabel zum Lichtsensor betrifft dann die Sicherheitssignale nicht mehr.
+**MA2, zweiter I²C-Bus (E100):** Werden nach dem Matrix-Test zwei Pins frei, bekommt der MCP23017 einen Bus für sich allein. RTC, EZO-EC und Lichtsensor (mit dem langen Kabel) kommen an einen zweiten Bus. Der ESP32-S3 hat zwei I²C-Steuerungen. Ein Kurzschluss im Kabel zum Lichtsensor betrifft dann die Sicherheitssignale nicht mehr.
 
 ### Versorgung
 
@@ -65,7 +65,7 @@ Fehler, die mehrere Schutzschichten auf einmal treffen ([15](../docs/konzept/15_
 |---|---|---|---|
 | Netzteil aus | alles | Keine Regelung, Umwälzpumpe steht. Das Wasser puffert die Temperatur über Stunden. Der Wächter in der Cloud bemerkt das verstummte Gerät | akzeptiert ([03](../docs/konzept/03_firmware_und_betrieb.md)) |
 | 5-V-Buck U1 aus oder F1 durch | ESP32, Watchdog, Matrix, Sensoren, Umwälzpumpe | Hauptschalter aus (kein Signal von ESP32 und Watchdog), alle Lasten aus. Umwälzpumpe steht. Wächter | akzeptiert |
-| 5-V-Buck U1 reicht 12 V durch | alles am 5-V-Kreis bekommt 12 V | ESP32-Board, Pegelwandler, Matrix, Füllstandssensoren und Umwälzpumpe werden vermutlich zerstört. Der Watchdog überlebt (Regler bis 13,2 V, V54), ohne Lebenszeichen bleibt der Hauptschalter aus. Selten | akzeptiert (E103, eine Schutzdiode würde kaum helfen) |
+| 5-V-Buck U1 reicht 12 V durch | alles am 5-V-Kreis bekommt 12 V | ESP32-Board, Pegelwandler, Matrix, Füllstandssensoren und Umwälzpumpe werden vermutlich zerstört. Der Watchdog überlebt (Regler bis 13,2 V, V54), ohne Lebenszeichen bleibt der Hauptschalter aus. Selten | akzeptiert (E104, eine Schutzdiode würde kaum helfen) |
 | 3,3-V-Regler des DevKitC aus | ESP32, MCP23017, alle 3,3-V-Sensoren | Hauptschalter aus, MCP-Ausgänge hochohmig. **Die Umwälzpumpe läuft weiter** (Pull-up auf 5 V, E95). Watchdog zählt Eingriffe und sperrt. Wächter | ok |
 | Signalmasse A07 lose | ESP32 und Sensoren verlieren ihren Bezug | Ströme suchen sich Wege über Signalleitungen, Verhalten unbestimmt. Beim Aufbau Lötstellen der Masse prüfen | akzeptiert (Bauhinweis) |
 
@@ -73,7 +73,7 @@ Fehler, die mehrere Schutzschichten auf einmal treffen ([15](../docs/konzept/15_
 
 Jede Last hinter dem Hauptschalter hat zwei Schalter in Reihe (E6). Fällt einer davon still aus, ist das zunächst harmlos. Gefährlich wird es erst mit dem zweiten Fehler, und bis dahin weiß niemand, dass die Reserve fehlt. Beim Hauptschalter betrifft das alle Lasten auf einmal: Q1 durchlegiert, Q2 oder Q3 durchlegiert, R1 offen (dann bleibt das Gate nach dem Abschalten geladen). **Lücke → MA3.**
 
-**MA3, Rückmeldung und Selbsttest (E100):** Ein Spannungsteiler von `+12V_SW` auf einen freien Eingang des MCP23017 (GPB6) zeigt, ob hinter dem Hauptschalter Spannung ist. Beim Start testet die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet:
+**MA3, Rückmeldung und Selbsttest (E101):** Ein Spannungsteiler von `+12V_SW` auf einen freien Eingang des MCP23017 (GPB6) zeigt, ob hinter dem Hauptschalter Spannung ist. Beim Start testet die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet:
 
 | Schritt | ESP32-Freigabe | Watchdog-Freigabe | erwartet an `+12V_SW` | Wenn nicht: defekt ist |
 |---|---|---|---|---|
@@ -85,7 +85,7 @@ Jede Last hinter dem Hauptschalter hat zwei Schalter in Reihe (E6). Fällt einer
 
 Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt (Programm des ATtiny, [08](../docs/konzept/08_offene_fragen_und_ideen.md)). Schritt 5 dauert, weil sich die Kondensatoren hinter Q1 erst über den Spannungsteiler entladen. Schlägt ein Schritt fehl: Alarm, die betroffenen Lasten bleiben gesperrt.
 
-**Nur beim Start (E100, E103).** Im laufenden Betrieb gibt der Watchdog frei, und abschalten lässt er sich nur, indem der ESP32 keine Lebenszeichen mehr schickt. Dann startet er ihn aber neu. Ein Test in jeder Wartung bräuchte also jedes Mal einen Neustart. Stattdessen lässt sich der Test von Hand im Bauteiltest auslösen (Neustart, dann die fünf Schritte). Ein Schalter, der zwischen zwei Starts ausfällt, bleibt bis zum nächsten Start unbemerkt. Das ist akzeptiert: Gefährlich wird erst ein zweiter Fehler.
+**Nur beim Start (E101, E104).** Im laufenden Betrieb gibt der Watchdog frei, und abschalten lässt er sich nur, indem der ESP32 keine Lebenszeichen mehr schickt. Dann startet er ihn aber neu. Ein Test in jeder Wartung bräuchte also jedes Mal einen Neustart. Stattdessen lässt sich der Test von Hand im Bauteiltest auslösen (Neustart, dann die fünf Schritte). Ein Schalter, der zwischen zwei Starts ausfällt, bleibt bis zum nächsten Start unbemerkt. Das ist akzeptiert: Gefährlich wird erst ein zweiter Fehler.
 
 ### Firmware
 
@@ -95,7 +95,7 @@ Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nu
 
 Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: Umwälzpumpe (im Wasser), Füllstandssensoren und Temperaturfühler (im Wasser), Leckagesensor (Rucksackboden), Matrix, Lichtsensor, Encoder (Brücke). Die 12-V-Lasten haben je eine Sicherung (E48). Die 5-V- und 3,3-V-Abgänge hatten keine: Ein nasses Kabel hätte den ganzen 5-V-Kreis zusammenbrechen lassen, also auch ESP32, Watchdog und Alarm. **Lücke → MA5.**
 
-**MA5, Abgänge absichern (E102):** Umwälzpumpe und Matrix bekommen je eine eigene Feinsicherung im selben Halter wie F1–F6, **flink** (F7 1 A F, F8 2,5 A F). Flink, weil der 5-V-Wandler einen Kurzschluss selbst auf wenige Ampere begrenzt: Bei so wenig Überstrom bräuchte eine träge Sicherung Sekunden bis Minuten. Möglich ist, dass das Gerät dabei einmal neu startet, danach läuft es ohne das betroffene Teil weiter (Test in [08](../docs/konzept/08_offene_fragen_und_ideen.md)). Die Sensoren bekommen je 47 Ω in ihrer Versorgung, das begrenzt einen Kurzschluss auf ca. 0,1 A. Die Widerstände sind so stark gewählt (0,6 W, an den 5-V-Füllstandssensoren 1 W), dass sie einen Kurzschluss auch über Tage aushalten. Der Encoder braucht nichts: Sein Kabel führt keine Versorgung, die Pull-ups sitzen auf der Hauptplatine.
+**MA5, Abgänge absichern (E103):** Umwälzpumpe und Matrix bekommen je eine eigene Feinsicherung im selben Halter wie F1–F6, **flink** (F7 1 A F, F8 2,5 A F). Flink, weil der 5-V-Wandler einen Kurzschluss selbst auf wenige Ampere begrenzt: Bei so wenig Überstrom bräuchte eine träge Sicherung Sekunden bis Minuten. Möglich ist, dass das Gerät dabei einmal neu startet, danach läuft es ohne das betroffene Teil weiter (Test in [08](../docs/konzept/08_offene_fragen_und_ideen.md)). Die Sensoren bekommen je 47 Ω in ihrer Versorgung, das begrenzt einen Kurzschluss auf ca. 0,1 A. Die Widerstände sind so stark gewählt (0,6 W, an den 5-V-Füllstandssensoren 1 W), dass sie einen Kurzschluss auch über Tage aushalten. Der Encoder braucht nichts: Sein Kabel führt keine Versorgung, die Pull-ups sitzen auf der Hauptplatine.
 
 ---
 
@@ -203,7 +203,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | FG08 | M3 (Umwälzpumpe) | durchlegiert | Pumpe lässt sich in der Wartung nicht abschalten, läuft beim Wasserwechsel womöglich trocken | Mensch (steht davor) | – | akzeptiert |
 | FG09 | Umwälzpumpe, M3, Kabel | Pumpe steht (Motor defekt, Kabel ab, M3 offen, F7 durch) | keine Umwälzung: weniger Sauerstoff, Filterbakterien leiden, Kaskade und Nebel stehen, Wärme vom Heizer verteilt sich schlecht | niemand | – | Lücke, mittel → MA10 (Idee) |
 | FG10 | Umwälzpumpe, Kabel | Kurzschluss im Kabel (im Wasser) | bisher 5-V-Kreis zusammengebrochen, mit MA5 nur die Pumpe aus | bisher Wächter, mit MA5 niemand (FG09) | F7 (MA5) | ok mit MA5, Pumpenstillstand siehe FG09 |
-| FG11 | Dosierpumpe, Treiber | läuft von selbst (defekt) | läuft nur, solange ihr eigener Schalter an ist, also in ihrem Dosierfenster | ATO: Füllstand. Dünger: niemand, aber begrenzt | eigener Schalter pro Pumpe (E96, V66) | ok |
+| FG11 | Dosierpumpe, Treiber | läuft von selbst (defekt) | läuft nur, solange ihr eigener Schalter an ist, also in ihrem Dosierfenster | ATO: Füllstand. Dünger: niemand, aber begrenzt | eigener Schalter pro Pumpe (E96, V67) | ok |
 | FG12 | Q9 / Q11 (Pumpenschalter) | durchlegiert | Pumpe hat dauernd Strom, läuft aber nur mit Servo-Signal | niemand | Servo-Signal, Hauptschalter | akzeptiert (zweiter Fehler nötig) |
 | FG13 | Dosierpumpe | Servo-Signal fällt aus oder bleibt High | Pumpe stoppt (vermutlich, am Teil prüfen) | – | Schalter aus nach Ablauf | ok, Prüfpunkt [08](../docs/konzept/08_offene_fragen_und_ideen.md) |
 | FG14 | ATO-Pumpe | läuft länger als gedacht (Firmware-Fehler, Sensor) | Überfüllen | Überfüllsensor, Laufzeitgrenze | Vorratsvolumen (E7) | ok |
@@ -224,14 +224,14 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | | Maßnahme | Art | Wo |
 |---|---|---|---|
 | **MA1** | Ablauf bei I²C-Fehlern: Hauptschalter aus, ATO und Dünger sperren, Bus freimachen, notfalls Reset über den Watchdog. Bleibt der Bus tot: Hauptschalter aus und Alarm, kein Notbetrieb | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
-| **MA2** | Zweiter I²C-Bus für RTC, EZO-EC und Lichtsensor, sobald nach dem Matrix-Test zwei Pins frei sind | Hardware, später | E99 |
-| **MA3** | Rückmeldung des Hauptschalters (Teiler auf GPB6) und Selbsttest in fünf Schritten bei jedem Start, von Hand im Bauteiltest | Hardware + Firmware | E100, Verbindungstabelle B20 |
-| **MA4** | Rückmeldung des CO2-Schalters (Teiler von `CO2−` auf GPA6): Bei eingeschaltetem Hauptschalter muss `CO2−` High sein, solange das Ventil zu sein soll. Sonst Hauptschalter aus und Alarm. Nur solange CO2 eingeschaltet ist; ist es ausgeschaltet (z. B. Flaschenwechsel, Stecker ab), nur ein Hinweis | Hardware + Firmware | E101, Verbindungstabelle G48 |
-| **MA5** | Eigene flinke Sicherungen für Umwälzpumpe (F7) und Matrix (F8), 47 Ω in der Versorgung jedes Sensors mit Kabel nach außen | Hardware | E102 |
+| **MA2** | Zweiter I²C-Bus für RTC, EZO-EC und Lichtsensor, sobald nach dem Matrix-Test zwei Pins frei sind | Hardware, später | E100 |
+| **MA3** | Rückmeldung des Hauptschalters (Teiler auf GPB6) und Selbsttest in fünf Schritten bei jedem Start, von Hand im Bauteiltest | Hardware + Firmware | E101, Verbindungstabelle B20 |
+| **MA4** | Rückmeldung des CO2-Schalters (Teiler von `CO2−` auf GPA6): Bei eingeschaltetem Hauptschalter muss `CO2−` High sein, solange das Ventil zu sein soll. Sonst Hauptschalter aus und Alarm. Nur solange CO2 eingeschaltet ist; ist es ausgeschaltet (z. B. Flaschenwechsel, Stecker ab), nur ein Hinweis | Hardware + Firmware | E102, Verbindungstabelle G48 |
+| **MA5** | Eigene flinke Sicherungen für Umwälzpumpe (F7) und Matrix (F8), 47 Ω in der Versorgung jedes Sensors mit Kabel nach außen | Hardware | E103 |
 | **MA6** | Ausgänge des MCP23017 zurücklesen (Pinzustand gegen Sollwert) und seine Konfiguration prüfen, bei jedem Durchlauf. Abweichung: Hauptschalter aus, Alarm | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
 | **MA7** | Uhrzeit gilt nur mit gültigem Merker im DS3232 (Oszillator lief durch) oder mit Zeit aus dem Netz. Ohne gültige Uhrzeit startet der Tag nur auf ein echtes Signal, nie über die Fallback-Uhrzeit | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
-| **MA8** | Feste Obergrenze: Wasser über 27 °C → Hauptschalter aus, bis es unter 26 °C fällt, Alarm. Egal warum es so warm ist. Deckt einen durchlegierten Heizer- oder Nebler-Schalter ab, ohne Fehlalarm, wenn das Wasser im Sommer mit dem Zimmer wärmer wird (E104) | Firmware | [03](../docs/konzept/03_firmware_und_betrieb.md), Verriegelungen |
-| **MA9** | Watchdog nur beim Start prüfen (MA3), von Hand im Bauteiltest. Ein Ausfall zwischen zwei Starts ist akzeptiert | entschieden | E100 |
+| **MA8** | Feste Obergrenze: Wasser über 27 °C → Hauptschalter aus, bis es unter 26 °C fällt, Alarm. Egal warum es so warm ist. Deckt einen durchlegierten Heizer- oder Nebler-Schalter ab, ohne Fehlalarm, wenn das Wasser im Sommer mit dem Zimmer wärmer wird (E105) | Firmware | [03](../docs/konzept/03_firmware_und_betrieb.md), Verriegelungen |
+| **MA9** | Watchdog nur beim Start prüfen (MA3), von Hand im Bauteiltest. Ein Ausfall zwischen zwei Starts ist akzeptiert | entschieden | E101 |
 | **MA10** | Stillstand der Umwälzpumpe erkennen, z. B. Stromsensor am I²C-Bus (keine Pins nötig) | Idee | [08](../docs/konzept/08_offene_fragen_und_ideen.md), „Ideen für später“ |
 | **MA11** | Bauhinweise: Litze in Schraubklemmen mit Aderendhülsen, Klemmen im 20-A-Pfad nach einigen Tagen nachziehen, Sicherungswert neben jeden Halter schreiben, Polung der Elkos und der Freilaufdiode prüfen | Aufbau | Verbindungstabelle, Baugruppe A |
 
