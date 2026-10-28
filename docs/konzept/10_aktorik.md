@@ -186,7 +186,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 ## Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
 
-*Stand: 26. Oktober 2026 (Antworten von DYT und Zensui eingearbeitet), „Elektrik“ am 28. Oktober 2026 ergänzt (Stufe 3, Lüfter, E97, E98). Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
+*Stand: 26. Oktober 2026 (Antworten von DYT und Zensui eingearbeitet), „Elektrik“ am 28. Oktober 2026 ergänzt (Stufe 3, Lüfter, klemmendes Peltier, E97, E98, E106). Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
 
 ### Das Gerät
 
@@ -274,8 +274,8 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 - **Peltier nur Ein/Aus mit Hysterese, nicht per PWM dimmen** (V20). Schnelle Thermozyklen verschleißen das Element.
 - **Vor jedem Richtungswechsel eine Pause** von einigen Minuten. Abruptes Umpolen kehrt das Temperaturgefälle schlagartig um und belastet die Lötstellen im Element.
 - **Laufzeit am Stück:** Die Original-Steuerung begrenzt sie nicht, die 2 Stunden sind eine Auslegungsregel (siehe Kühlleistung). Ob die eigene Firmware die Laufzeit überwacht, warnt oder pausiert, ist offen ([08](08_offene_fragen_und_ideen.md)).
-- **Lüfter läuft, solange das Peltier an ist**, in beiden Richtungen, und läuft danach kurz nach. Regelgröße ist die Kühlkörpertemperatur.
-- **Kühlkörperfühler:** ein DS18B20 am Kühlkörper. Liefert die Regelgröße für den Lüfter und schaltet bei Übertemperatur ab (z. B. Lüfter ausgefallen). Erkennt im Heizbetrieb außerdem einen zu kalten Kühlkörper (Kondensat, siehe unten).
+- **Lüfter läuft, solange das Peltier an ist**, in beiden Richtungen, und läuft danach kurz nach. Regelgröße ist die Kühlkörpertemperatur. **Nach dem Nachlauf bleibt er aus**, auch wenn der Kühlkörper warm ist: Nur so verrät ein heißer Kühlkörper ein Peltier, das ungewollt läuft (E106).
+- **Kühlkörperfühler:** ein DS18B20 am Kühlkörper. Liefert die Regelgröße für den Lüfter und schaltet bei Übertemperatur ab (z. B. Lüfter ausgefallen). Soll das Peltier aus sein und wird der Kühlkörper trotzdem heiß, klemmt sein Schalter: Dann schaltet die Firmware den Hauptschalter ab (E106). Erkennt im Heizbetrieb außerdem einen zu kalten Kühlkörper (Kondensat, siehe unten).
 - **Diagnose:** Peltier an, Tacho meldet Stillstand → sofort aus. Peltier an, Wassertemperatur bewegt sich nicht in der erwarteten Richtung → Warnung (Muster E10).
 
 ### Heizen durch Umpolen

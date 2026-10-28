@@ -1,6 +1,6 @@
 # Ausfallanalyse
 
-*Stand: 28. Oktober 2026. Neu angelegt: Schritt 2 des Technik-Reviews ([15](../docs/konzept/15_review.md)). Grundlage ist die [Verbindungstabelle](verbindungstabelle.md), Kennzeichen wie Q1 oder R20 beziehen sich auf sie. Maßnahmen daraus: E100–E105 ([07](../docs/konzept/07_entscheidungen.md)). Am selben Tag nach dem Review vereinfacht (E104): kein Notbetrieb, Selbsttest nur beim Start, feste Obergrenze statt Diagnose, flinke Sicherungen.*
+*Stand: 28. Oktober 2026. Neu angelegt: Schritt 2 des Technik-Reviews ([15](../docs/konzept/15_review.md)). Grundlage ist die [Verbindungstabelle](verbindungstabelle.md), Kennzeichen wie Q1 oder R20 beziehen sich auf sie. Maßnahmen daraus: E100–E105 ([07](../docs/konzept/07_entscheidungen.md)). Am selben Tag nach dem Review vereinfacht (E104): kein Notbetrieb, Selbsttest nur beim Start, feste Obergrenze statt Diagnose, flinke Sicherungen. Danach präzisiert: Obergrenze schaltet nicht ab, solange gekühlt wird, und sperrt den Nebler nie (E105), klemmendes Peltier über den Kühlkörperfühler (E106).*
 
 Hier wird jedes Bauteil durchgegangen: Wie kann es ausfallen, was passiert dann im Becken, wer merkt es, und was schützt? Das ist eine vereinfachte **FMEA** (Fehlermöglichkeits- und Einflussanalyse, ein Standardverfahren der Technik). Ausfallarten, die für jedes Teil geprüft werden: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss. Aufgeführt sind die Ausfälle, die eine Folge haben.
 
@@ -27,6 +27,8 @@ Gefundene Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler b
 | **Nasses Kabel an einem 5-V-Abgang** (Umwälzpumpe, Matrix, Sensoren) | Ein Kurzschluss im Kabel bringt den ganzen 5-V-Kreis zum Erliegen, also auch ESP32 und Alarm. Die 12-V-Zweige haben eigene Sicherungen, die 5-V-Abgänge nicht | MA5 eigene Sicherungen und Widerstände (E103) |
 | **Uhrzeit falsch** (Knopfzelle leer, Quarz steht) | Der Tag startet über die Fallback-Uhrzeit zur falschen Zeit, CO2 kann nachts laufen | MA7 kein Tagesbeginn über ungültige Uhrzeit (Firmware) |
 | **Watchdog hängt mit Freigabe an** (ATtiny) | Wie Hauptschalter durchlegiert: still, bis der ESP32 einmal hängt | MA3 (Selbsttest bei jedem Start), dazwischen akzeptiert (MA9) |
+| **Heizer- oder Nebler-Schalter durchlegiert** | Das Wasser wird wärmer, bis der Thermostat im Heizer greift (im ungünstigsten Fall 28,5 °C) bzw. dauernd | MA8 Obergrenze (E105) |
+| **Peltier-Schalter durchlegiert** (ab Stufe 3) | Das Wasser kühlt dauernd ab, im Winter womöglich unter die Raumtemperatur | MA12 Kühlkörperfühler (E106) |
 
 Weniger gefährliche Lücken, die offen bleiben: Die Umwälzpumpe kann stehen, ohne dass es jemand merkt (MA10, Idee für später). Ein Leckagesensor ohne Versorgung bleibt stumm (Bauteiltest, E79).
 
@@ -145,7 +147,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | FC01 | ESP32 | Firmware hängt | Ausgänge bleiben stehen, die PWM-Hardware läuft weiter (eine Dosierpumpe mit Servo-Signal liefe weiter) | Watchdog nach ca. 1 s | Hauptschalter aus, dann Neustart (E43, E45) | ok |
 | FC02 | ESP32 | stürzt beim Einschalten einer Last immer wieder ab | Schleife | Watchdog zählt | Sperre nach N Eingriffen (E45) | ok |
 | FC03 | ESP32 | startet sich selbst schnell neu (Software-Neustart, kürzer als die Wartezeit des Watchdogs) | Lasten gehen bei jedem Start kurz aus | Firmware (Neustarts zählen) | Pins nach dem Neustart hochohmig | ok ([03](../docs/konzept/03_firmware_und_betrieb.md), „Boot-Schleifen erkennen“) |
-| FC04 | ESP32 | Pin klemmt auf High (z. B. Heizer GPIO21) | Heizer heizt dauernd | Firmware (Temperatur steigt, obwohl aus) | Hauptschalter, Thermostat im Heizer | ok mit MA8 |
+| FC04 | ESP32 | Pin klemmt auf High (z. B. Heizer GPIO21) | Heizer heizt dauernd | Firmware (Obergrenze, MA8) | Hauptschalter, Thermostat im Heizer | ok mit MA8 |
 | FC05 | ESP32 | WLAN-Last bricht die Versorgung ein (Brownout) | Neustart | Watchdog zählt (eigener Regler, E74) | | ok |
 | FC06 | MCP23017 | I²C-Bus hängt | siehe „Gemeinsame Ursachen“ | Firmware | MA1, MA2 | Lücke → MA1, MA2 |
 | FC07 | MCP23017 | Ausgang klemmt (Treiber defekt) | Last am Expander lässt sich nicht abschalten (z. B. CO2) | bisher niemand, mit MA6 die Firmware | Hauptschalter | Lücke → MA6 |
@@ -198,7 +200,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | FG03 | CO2-Ventil, Kabel | Kabel ab, Spule offen | kein CO2 | mit MA4 die Firmware (CO2− liegt dann auf Low) | – | ok mit MA4 |
 | FG04 | CO2-Ventil | Spule kurz | F6 löst aus | – | F6 | ok |
 | FG05 | D4 Freilaufdiode | verpolt eingebaut | beim Öffnen Kurzschluss über D4, F6 löst aus | Mensch (CO2 geht nie) | F6 | ok (Bauhinweis) |
-| FG06 | M2 (Nebler-Schalter) | durchlegiert | Nebler läuft dauernd: Wärme ins Wasser (er nimmt bis zu 24 W auf und kühlt sich über das Beckenwasser, [12](../docs/konzept/12_bestand_dooa.md)), Nebel an der Elektronik, mehr Verdunstung | Firmware (Obergrenze, MA8) | Hauptschalter (MA8), Trockenlaufschutz des Mistflow | ok mit MA8 |
+| FG06 | M2 (Nebler-Schalter) | durchlegiert | Nebler läuft dauernd: Wärme ins Wasser (er nimmt bis zu 24 W auf und kühlt sich über das Beckenwasser, [12](../docs/konzept/12_bestand_dooa.md)), Nebel an der Elektronik, mehr Verdunstung | Firmware (Obergrenze, MA8: wiederkehrender Alarm), Mensch (Nebel läuft dauernd) | Hauptschalter, solange nicht gekühlt wird (MA8), Trockenlaufschutz des Mistflow. Läuft der Kühler, arbeitet er dagegen | ok mit MA8 |
 | FG07 | Boost U11 | aus oder defekt | kein Nebel | niemand | – | akzeptiert (harmlos) |
 | FG08 | M3 (Umwälzpumpe) | durchlegiert | Pumpe lässt sich in der Wartung nicht abschalten, läuft beim Wasserwechsel womöglich trocken | Mensch (steht davor) | – | akzeptiert |
 | FG09 | Umwälzpumpe, M3, Kabel | Pumpe steht (Motor defekt, Kabel ab, M3 offen, F7 durch) | keine Umwälzung: weniger Sauerstoff, Filterbakterien leiden, Kaskade und Nebel stehen, Wärme vom Heizer verteilt sich schlecht | niemand | – | Lücke, mittel → MA10 (Idee) |
@@ -209,11 +211,11 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | FG14 | ATO-Pumpe | läuft länger als gedacht (Firmware-Fehler, Sensor) | Überfüllen | Überfüllsensor, Laufzeitgrenze | Vorratsvolumen (E7) | ok |
 | FG15 | Schlauch | springt ab | Flüssigkeit im Rucksack | Leckagesensor (E79) | Pumpen stoppen, Schlitze im Boden | ok |
 | FG16 | U12 (Pumpen-Buck) | reicht 12 V durch | Pumpentreiber vermutlich defekt, Pumpe evtl. zu schnell | ATO: Füllstand. Dünger: niemand | Schalter pro Pumpe, Servo-Signal | akzeptiert (selten) |
-| FG17 | M4 (Heizer-Schalter) | durchlegiert | Heizer heizt dauernd | Firmware (Obergrenze, MA8) | Hauptschalter (MA8), Thermostat im Heizer (bis 28,5 °C) | ok mit MA8 |
+| FG17 | M4 (Heizer-Schalter) | durchlegiert | Heizer heizt dauernd | Firmware (Obergrenze, MA8: wiederkehrender Alarm) | Hauptschalter, solange nicht gekühlt wird (MA8), Thermostat im Heizer (bis 28,5 °C) | ok mit MA8 |
 | FG18 | Heizer | ohne Wasser | überhitzt | Firmware (Wasserstand) | Heizen nur bei Wasserstand „OK“ ([19](../docs/konzept/19_heizung.md)) | ok |
 | FG19 | Heizer, Kabel | Kurzschluss, nass | F3 löst aus | Firmware („Heizung wirkt nicht“) | F3 | ok |
-| FG20 | M5 / H-Brücke (Peltier) | durchlegiert, Kühlen | Wasser kühlt dauernd ab | Firmware (Temperatur fällt, obwohl das Peltier aus sein soll) | Hauptschalter | offen bis Stufe 3: Regel dann festlegen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
-| FG21 | H-Brücke (Stufe 4) | klemmt auf Heizen | heizt ohne eigenen Thermostat | Firmware | nur Hauptschalter | akzeptiert ([18](../docs/konzept/18_projektplan.md), Stufe 4) |
+| FG20 | M5 / H-Brücke (Peltier) | durchlegiert, Kühlen | Wasser kühlt dauernd ab, im Winter womöglich unter die Raumtemperatur | Firmware (Kühlkörper heiß, obwohl Peltier und Lüfter aus, MA12) | Hauptschalter | ok mit MA12 |
+| FG21 | H-Brücke (Stufe 4) | klemmt auf Heizen | heizt ohne eigenen Thermostat | Firmware (Obergrenze MA8, es wird ja nicht gekühlt; Kühlkörper kalt, obwohl Peltier aus, MA12) | nur Hauptschalter | akzeptiert ([18](../docs/konzept/18_projektplan.md), Stufe 4) |
 | FG22 | Lüfter | steht | Warmseite des Peltier überhitzt | Firmware (Tacho, Kühlkörperfühler) | Peltier aus | ok |
 | FG23 | Q13 (Lüfter-PWM) | durchlegiert | PWM dauernd Low, Lüfter steht | Firmware (Tacho) | Peltier aus | ok |
 
@@ -226,14 +228,15 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | **MA1** | Ablauf bei I²C-Fehlern: Hauptschalter aus, ATO und Dünger sperren, Bus freimachen, notfalls Reset über den Watchdog. Bleibt der Bus tot: Hauptschalter aus und Alarm, kein Notbetrieb | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
 | **MA2** | Zweiter I²C-Bus für RTC, EZO-EC und Lichtsensor, sobald nach dem Matrix-Test zwei Pins frei sind | Hardware, später | E100 |
 | **MA3** | Rückmeldung des Hauptschalters (Teiler auf GPB6) und Selbsttest in fünf Schritten bei jedem Start, von Hand im Bauteiltest | Hardware + Firmware | E101, Verbindungstabelle B20 |
-| **MA4** | Rückmeldung des CO2-Schalters (Teiler von `CO2−` auf GPA6): Bei eingeschaltetem Hauptschalter muss `CO2−` High sein, solange das Ventil zu sein soll. Sonst Hauptschalter aus und Alarm. Nur solange CO2 eingeschaltet ist; ist es ausgeschaltet (z. B. Flaschenwechsel, Stecker ab), nur ein Hinweis | Hardware + Firmware | E102, Verbindungstabelle G48 |
+| **MA4** | Rückmeldung des CO2-Schalters (Teiler von `CO2−` auf GPA6): Bei eingeschaltetem Hauptschalter muss `CO2−` High sein, solange das Ventil zu sein soll. Sonst Hauptschalter aus und Alarm. Gilt, solange die CO2-Funktion eingeschaltet ist, also auch nachts bei geschlossenem Ventil. Ist die CO2-Funktion ausgeschaltet (z. B. Flaschenwechsel, Stecker ab), nur ein Hinweis | Hardware + Firmware | E102, Verbindungstabelle G48 |
 | **MA5** | Eigene flinke Sicherungen für Umwälzpumpe (F7) und Matrix (F8), 47 Ω in der Versorgung jedes Sensors mit Kabel nach außen | Hardware | E103 |
 | **MA6** | Ausgänge des MCP23017 zurücklesen (Pinzustand gegen Sollwert) und seine Konfiguration prüfen, bei jedem Durchlauf. Abweichung: Hauptschalter aus, Alarm | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
 | **MA7** | Uhrzeit gilt nur mit gültigem Merker im DS3232 (Oszillator lief durch) oder mit Zeit aus dem Netz. Ohne gültige Uhrzeit startet der Tag nur auf ein echtes Signal, nie über die Fallback-Uhrzeit | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
-| **MA8** | Feste Obergrenze: Wasser über 27 °C → Hauptschalter aus, bis es unter 26 °C fällt, Alarm. Egal warum es so warm ist. Deckt einen durchlegierten Heizer- oder Nebler-Schalter ab, ohne Fehlalarm, wenn das Wasser im Sommer mit dem Zimmer wärmer wird (E105) | Firmware | [03](../docs/konzept/03_firmware_und_betrieb.md), Verriegelungen |
+| **MA8** | Obergrenze: Wasser über 27 °C → Heizer und CO2 gesperrt, Alarm. Hauptschalter aus, **außer es wird gerade gekühlt**. Kühlt das Wasser mit ausgeschaltetem Hauptschalter in einer Stunde nicht ab, liegt es am Zimmer: Hauptschalter wieder an, bis das Wasser unter 26 °C war, damit Nachfüllen und Nebler weiterlaufen. **Der Nebler wird nie gesperrt.** Deckt einen durchlegierten Heizer- oder Nebler-Schalter ab (wiederkehrender Alarm), ohne Fehlalarm, wenn das Wasser im Sommer mit dem Zimmer wärmer wird (E105) | Firmware | [03](../docs/konzept/03_firmware_und_betrieb.md), Verriegelungen |
 | **MA9** | Watchdog nur beim Start prüfen (MA3), von Hand im Bauteiltest. Ein Ausfall zwischen zwei Starts ist akzeptiert | entschieden | E101 |
 | **MA10** | Stillstand der Umwälzpumpe erkennen, z. B. Stromsensor am I²C-Bus (keine Pins nötig) | Idee | [08](../docs/konzept/08_offene_fragen_und_ideen.md), „Ideen für später“ |
 | **MA11** | Bauhinweise: Litze in Schraubklemmen mit Aderendhülsen, Klemmen im 20-A-Pfad nach einigen Tagen nachziehen, Sicherungswert neben jeden Halter schreiben, Polung der Elkos und der Freilaufdiode prüfen | Aufbau | Verbindungstabelle, Baugruppe A |
+| **MA12** | Klemmendes Peltier: Ist es aus, steht nach dem Nachlauf auch der Lüfter. Wird der Kühlkörper trotzdem heiß (über ca. 50 °C), läuft es ungewollt: Hauptschalter aus, Alarm. Im Heizbetrieb (Stufe 4) entsprechend, wenn er deutlich kälter als der Raum wird (E106) | Firmware, ab Stufe 3 | [03](../docs/konzept/03_firmware_und_betrieb.md), Verriegelungen |
 
 Nach den Maßnahmen bleibt bei keiner gefährlichen Folge „niemand“ stehen, außer bei den bewusst akzeptierten Fällen: beide Temperaturfühler gleichzeitig aus dem Wasser (FF02), CO2-Ventil mechanisch offen (FG02), Umwälzpumpe steht (FG09, bis MA10), Watchdog fällt zwischen zwei Starts aus (FB12), 5-V-Wandler reicht 12 V durch (FA10).
 
