@@ -1,6 +1,6 @@
 # 13 · LED-Matrix (Houkem P1.25 64×32)
 
-*Stand: 28. Oktober 2026 · Stromanschluss über JST-XH (E99). Davor am selben Tag: Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
+*Stand: 28. Oktober 2026 · HUB75-Pin 8 gemessen: GND, JP1 bleibt offen (E90). Zuvor am selben Tag: Stromanschluss über JST-XH (E99). Davor: Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das bestellte Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
 
@@ -64,14 +64,14 @@ HUB75 IN ──► 2× DP2450 (Puffer)
 
 ## HUB75-Belegung
 
-Standardbelegung des 16-poligen Steckers. **Auf diesem Panel noch zu bestätigen**, vor allem die Bedeutung von A–E `[prüfen]`:
+Standardbelegung des 16-poligen Steckers. **Auf diesem Panel noch zu bestätigen**, vor allem die Bedeutung von A–D `[prüfen]`. Pin 8 ist bereits gemessen (siehe Tabelle):
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
 | 1 | R1 | 2 | G1 |
 | 3 | B1 | 4 | GND |
 | 5 | R2 | 6 | G2 |
-| 7 | B2 | 8 | E (oder GND) |
+| 7 | B2 | 8 | **GND** (gemessen 28.10.2026) |
 | 9 | A | 10 | B |
 | 11 | C | 12 | D |
 | 13 | CLK | 14 | LAT |
@@ -150,8 +150,8 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 
 - [ ] Ist es wirklich V1.1 mit HUB75? Aufdrucke von Treiber- und Zeilenchips bestätigen.
 - [ ] HUB75-Signalzuordnung mit dem Durchgangsprüfer kartieren (vor allem A–E → DIN/LCK/BK der RT5960).
-- [ ] **Vor dem ersten Anschluss:** HUB75-Pin 8 gegen GND messen. Ist er GND, bleibt der Jumper JP1 für E offen (E90).
-- [ ] Welche Adressleitungen werden gebraucht? Freie Leitungen so legen, dass GPIO47 und GPIO48 Reserve werden (E89).
+- [x] ~~**Vor dem ersten Anschluss:** HUB75-Pin 8 gegen GND messen. Ist er GND, bleibt der Jumper JP1 für E offen (E90).~~ Erledigt 28.10.2026: Pin 8 ist GND, JP1 bleibt offen. Gemessen mit einem Arduino Leonardo (Eingang mit Pull-up, Panel stromlos, Pin 4 an GND). Gegenprobe: Pin 7 (ein Signal) zeigt HIGH, Pin 8 wieder LOW.
+- [ ] Welche Adressleitungen werden gebraucht? Freie Leitungen so legen, dass GPIO47 und GPIO48 Reserve werden (E89). Seit 28.10.2026 sicher: E entfällt (Pin 8 ist GND), damit ist GPIO47 frei. Offen bleibt, ob auch A–D alle gebraucht werden (GPIO48).
 - [ ] DP2450: Ein- und Ausgänge zuordnen, Aufdruck nach weiteren Hinweisen absuchen.
 - [ ] Erst mit ESP32-HUB75-MatrixPanel-DMA probieren, bevor ein eigenes Protokoll geschrieben wird.
 - [ ] R-EXT ablesen, Stromaufnahme messen (volles Weiß, typische Anzeige).
