@@ -1,6 +1,6 @@
 # 13 · LED-Matrix (Houkem P1.25 64×32)
 
-*Stand: 28. Oktober 2026 · Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
+*Stand: 28. Oktober 2026 · Stromanschluss über JST-XH (E99). Davor am selben Tag: Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das bestellte Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
 
@@ -144,7 +144,7 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 
 - Platine 80 × 60 × 9 mm mit Schraublöchern, sichtbare Fläche 80 × 40 mm.
 - Auf der Rückseite stehen die beiden Wannenstecker und die Strombuchse hervor. Platz für Flachbandkabel bzw. Stecker einplanen.
-- Strom über die POWER1-Buchse, also steckbar. Passenden Gegenstecker beschaffen (Typ am Objekt bestimmen) `[prüfen]`.
+- Strom über die POWER1-Buchse, also steckbar. Das mitgelieferte Kabel hat am Panel den passenden Stecker und am anderen Ende offene Adern (Nutzer, 28.10.2026). An die Adern kommt ein JST-XH-Stecker (E99), auf die Platine die Buchse X5 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), D19).
 
 ## Nach Ankunft prüfen
 
@@ -159,7 +159,7 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 - [ ] Pegelwandler (74HCT245) einbauen und Bild auf sporadische Fehler prüfen.
 - [ ] Kleinste Helligkeit im dunklen Schlafzimmer: angenehm oder noch zu hell?
 - [ ] Flackert die Anzeige, wenn WLAN und Matter gleichzeitig laufen?
-- [ ] Typ der POWER1-Buchse bestimmen, Gegenstecker besorgen.
+- [x] ~~Typ der POWER1-Buchse bestimmen, Gegenstecker besorgen.~~ Erledigt 28.10.2026: Gegenstecker hängt am mitgelieferten Kabel, das andere Ende bekommt JST-XH (E99).
 
 ## Beim Hersteller anfragen
 
