@@ -241,7 +241,7 @@ Der ESP32 wird **nur über die USB-Buchse „USB“** (GPIO19/20, natives USB) p
 | J3-20 | GPIO19 | USB D− | – | – |
 | J3-21, J3-22 | G | GND | – | 1 |
 
-**Bilanz:** 32 von 32 nutzbaren Pins belegt, davon 14 für die Matrix. **Reserve:** Braucht der Zeilentreiber RT5960 nach dem Matrix-Test nur drei der fünf Adressleitungen ([13](../docs/konzept/13_led_matrix.md)), werden zwei Pins frei. Die Adressleitungen liegen alle auf gleichwertigen Pins (GPIO35–37, 47, 48), sie lassen sich nach dem Test so ordnen, dass **GPIO47 und GPIO48** frei werden: beide ohne Puls beim Start. **Erste Verwendung: ein zweiter I²C-Bus** für RTC, EZO-EC und Lichtsensor, damit der MCP23017 einen Bus für sich allein hat (E100, [Ausfallanalyse](ausfallanalyse.md)). Das zweite Heizer-Gate (E97) kommt erst danach. Weitere Reserve: Die Leitung MCP23017 INTA (GPIO2) ist eine Bequemlichkeit, der ESP32 kann den Expander auch abfragen. Reicht das nicht, kommt ein zweiter MCP23017 an denselben Bus (Adresse 0x21).
+**Bilanz:** 32 von 32 nutzbaren Pins belegt, davon 14 für die Matrix. **Reserve:** Gemessen am 28.10.2026: HUB75-Pin 8 ist GND, die Leitung E (GPIO47) wird nicht gebraucht und ist damit sicher frei (E90). Braucht der Zeilentreiber RT5960 nach dem Matrix-Test nur drei der fünf Adressleitungen ([13](../docs/konzept/13_led_matrix.md)), werden zwei Pins frei. Die Adressleitungen liegen alle auf gleichwertigen Pins (GPIO35–37, 47, 48), sie lassen sich nach dem Test so ordnen, dass **GPIO47 und GPIO48** frei werden: beide ohne Puls beim Start. **Erste Verwendung: ein zweiter I²C-Bus** für RTC, EZO-EC und Lichtsensor, damit der MCP23017 einen Bus für sich allein hat (E100, [Ausfallanalyse](ausfallanalyse.md)). Das zweite Heizer-Gate (E97) kommt erst danach. Weitere Reserve: Die Leitung MCP23017 INTA (GPIO2) ist eine Bequemlichkeit, der ESP32 kann den Expander auch abfragen. Reicht das nicht, kommt ein zweiter MCP23017 an denselben Bus (Adresse 0x21).
 
 ### MCP23017, Pinbelegung
 
@@ -299,7 +299,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 
 **Sicherer Zustand (E90):** R20 zieht OE vor dem Pegelwandler auf High. Solange der ESP32 nicht aktiv treibt (Start, Absturz, Reset), bleibt die Matrix dunkel, und keine Zeile kann mit voller Last stehen bleiben ([13](../docs/konzept/13_led_matrix.md)). Deshalb liegt OE auf einem normalen Pin (GPIO40) und nicht auf einem Strapping-Pin: GPIO45/46 brauchen beim Start Low und vertragen keinen Pull-up.
 
-**HUB75-Pin 8 prüfen (E90):** Auf manchen Panels ist Pin 8 nicht E, sondern GND. Dann würde der Pegelwandler gegen Masse treiben. Deshalb geht E über den Jumper JP1, der erst gesteckt wird, wenn Pin 8 am Panel mit dem Durchgangsprüfer gegen GND gemessen ist ([13](../docs/konzept/13_led_matrix.md)).
+**HUB75-Pin 8 prüfen (E90):** Auf manchen Panels ist Pin 8 nicht E, sondern GND. Dann würde der Pegelwandler gegen Masse treiben. Deshalb geht E über den Jumper JP1, der erst gesteckt wird, wenn Pin 8 am Panel mit dem Durchgangsprüfer gegen GND gemessen ist ([13](../docs/konzept/13_led_matrix.md)). **Ergebnis (28.10.2026):** Pin 8 ist GND, JP1 bleibt offen.
 
 **Ausführung (E90):** Auf dem Breadboard der **Adafruit IDC Breakout Helper 2x8** (Produkt 2104): Die Buchse sitzt über der Mittelrille, das Flachbandkabel wird oben aufgesteckt. Auf der Platine ein **Wannenstecker 2 × 8** (gerade, 2,54 mm, z. B. WSL 16G). Die Nase des Wannensteckers sorgt dafür, dass das Kabel nur richtig herum passt. Flachbandkabel 16-polig mit zwei Pfostenbuchsen, Pin 1 am Panel ist mit „MARK“ markiert. Kabel möglichst kurz halten (unter ca. 50 cm).
 
@@ -315,11 +315,11 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 | D08 | ESP32 GPIO36 | U7 A2 (3) → B2 (17) → HUB75 Pin 10 | B | 3,3 V → 5 V | GND | wie D01 | 1 | |
 | D09 | ESP32 GPIO35 | U7 A3 (4) → B3 (16) → HUB75 Pin 11 | C | 3,3 V → 5 V | GND | wie D01 | 1 | Frei, weil das Modul N8R2 Quad-PSRAM hat (E41) |
 | D10 | ESP32 GPIO48 | U7 A4 (5) → B4 (15) → HUB75 Pin 12 | D | 3,3 V → 5 V | GND | wie D01 | 1 | Wird nach dem Test vielleicht Reserve |
-| D11 | ESP32 GPIO47 | U7 A5 (6) → B5 (14) → JP1 → HUB75 Pin 8 | E | 3,3 V → 5 V | GND | wie D01, JP1: Stiftleiste 1 × 2 mit Jumper | 1 | JP1 erst nach Messung stecken. Wird nach dem Test vielleicht Reserve |
+| D11 | ESP32 GPIO47 | U7 A5 (6) → B5 (14) → JP1 → HUB75 Pin 8 | E | 3,3 V → 5 V | GND | wie D01, JP1: Stiftleiste 1 × 2 mit Jumper | 1 | JP1 bleibt offen: Pin 8 ist GND (gemessen 28.10.2026). GPIO47 ist damit Reserve |
 | D12 | ESP32 GPIO42 | U6 A7 (8) → B7 (12) → HUB75 Pin 13 | CLK (Takt) | 3,3 V → 5 V | GND | wie D01 | 1 | Schnellste Leitung. Bei Bildfehlern 33 Ω in Reihe am Ausgang ergänzen |
 | D13 | ESP32 GPIO41 | U6 A8 (9) → B8 (11) → HUB75 Pin 14 | LAT (Übernahme) | 3,3 V → 5 V | GND | wie D01 | 1 | |
 | D14 | ESP32 GPIO40 | U7 A6 (7) → B6 (13) → HUB75 Pin 15 | OE (Low = Matrix leuchtet) | 3,3 V → 5 V | GND | wie D01 | 1 | R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel |
-| D15 | HUB75 Pin 4, 16 | GND | Masse der Signale | – | – | Flachbandkabel, Wannenstecker | 1 | Pin 8 nur dann GND, wenn die Messung es zeigt (dann JP1 offen lassen) |
+| D15 | HUB75 Pin 4, 16 | GND | Masse der Signale | – | – | Flachbandkabel, Wannenstecker | 1 | Pin 8 ist ebenfalls GND (gemessen 28.10.2026), JP1 bleibt offen |
 | D16 | U7 A7, A8 (Pins 8, 9) | GND | unbenutzte Eingänge | – | – | verlötet | 1 | CMOS-Eingänge nie offen lassen. Die zugehörigen Ausgänge bleiben frei |
 | D17 | `+5V` | U6, U7 VCC (Pin 20) | Versorgung Pegelwandler | 5 V | GND | verlötet | 1 | GND an Pin 10. C9, C10 (100 nF) je direkt an Pin 20/10 |
 | D18 | `+5V` / GND | U6, U7 DIR (Pin 1) an `+5V`, OE̅ (Pin 19) an GND | Richtung A → B, immer an | 5 V | GND | verlötet | 1 | |
@@ -582,7 +582,7 @@ Was die Schaltung von der Firmware verlangt. Die Regeln aus [03](../docs/konzept
 
 ## Prüfen beim Aufbau
 
-Die Prüfpunkte zu dieser Tabelle stehen in [08](../docs/konzept/08_offene_fragen_und_ideen.md), Abschnitt „Früh am Prototyp testen“, die der Matrix in [13](../docs/konzept/13_led_matrix.md). Die wichtigsten vor dem ersten Einschalten: Revision des DevKitC (GPIO38/48), HUB75-Pin 8 gegen GND, Widerstand TRIG–GND an jedem D4184-Modul, Pinbelegung jedes BC547 (C-B-E).
+Die Prüfpunkte zu dieser Tabelle stehen in [08](../docs/konzept/08_offene_fragen_und_ideen.md), Abschnitt „Früh am Prototyp testen“, die der Matrix in [13](../docs/konzept/13_led_matrix.md). Die wichtigsten vor dem ersten Einschalten: Revision des DevKitC (GPIO38/48), ~~HUB75-Pin 8 gegen GND~~ (erledigt 28.10.2026: GND), Widerstand TRIG–GND an jedem D4184-Modul, Pinbelegung jedes BC547 (C-B-E).
 
 ## Quellen
 
