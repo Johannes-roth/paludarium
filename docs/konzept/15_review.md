@@ -1,6 +1,6 @@
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
 
 Zwei Arten von Review:
 
@@ -156,7 +156,7 @@ Die Ausfallanalyse hat einen stehenden Nebler als harmlos bewertet. Seit E104 z�
 | Datei | Fund | Klasse | Stand |
 |---|---|---|---|
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md), FA08 | Sicherung des Nebler-Zweigs löst aus: „Nebler: niemand“ merkt es, bewertet als harmlos | Sicherer Zustand pro Last | Offen, Schritt 3 |
-| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1 | I²C-Bus bleibt tot: Hauptschalter bleibt aus, damit auch der Nebler, bis jemand nachsieht (z. B. Urlaub) | Sicherer Zustand pro Last | Offen, Schritt 3 |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1 | I²C-Bus bleibt tot: Hauptschalter bleibt aus, damit auch der Nebler, bis jemand nachsieht (z. B. Urlaub). **Früher schon einmal überlegt:** Ein Notbetrieb wurde mit V68 verworfen, die Begründung („übersteht der Besatz einige Tage“) bedachte nur die Tiere. Zweiter Bus: E100. Beides mit neuem Maßstab neu abwägen | Sicherer Zustand pro Last | Offen, Schritt 3 |
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md), FF09 | Leckagesensor meldet nass ohne Leck: Nebler steht, akzeptiert (E79) | Sicherer Zustand pro Last | Offen, Schritt 3 |
 | alle | Weitere Fälle, in denen der Nebler steht, ohne dass jemand es merkt (Wandler, Nebler selbst, Kabel) | Sicherer Zustand pro Last | Offen, Schritt 3 |
 
