@@ -1,6 +1,6 @@
 # 17 · Encoder
 
-*Stand: 26. Oktober 2026. Modell gewählt (E68), Einbau auf der Oberseite (E67). Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
+*Stand: 28. Oktober 2026. Beschaltung bestätigt, Pins zugeordnet (E91, E89, [Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 26.10.: Modell gewählt (E68), Einbau auf der Oberseite (E67). Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
 
 Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder und Drehrichtung siehe [16](16_vorbilder_drehbedienung.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
 
@@ -129,9 +129,9 @@ Im Gehäuse sitzt der Encoder mit der Mutter in der Oberseite, das Platinchen h�
 | Leitung | Encoder-Pin | an | Beschaltung |
 |---|---|---|---|
 | GND | C + ein S | GND | |
-| A | A | ESP32 (Pin-Bilanz in [02](02_hardware.md)) | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
-| B | B | ESP32 | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
-| SW | anderes S | ESP32 | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
+| A | A | ESP32 GPIO10 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), E02) | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
+| B | B | ESP32 GPIO11 | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
+| SW | anderes S | ESP32 GPIO12 | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
 
 Das entspricht der von Elma empfohlenen Schnittstelle, ohne den dort vorgesehenen Schmitt-Trigger (74HC14): Die Eingänge des ESP32-S3 haben eine eigene Hysterese. Das RC-Glied (Zeitkonstante 0,1 ms) glättet Prellen, ohne den Taster spürbar zu verzögern. Pull-ups und Filter sitzen nahe am ESP32, so braucht das Platinchen keine 3,3-V-Leitung.
 

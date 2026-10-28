@@ -4,7 +4,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile,
 
 ## ATO-Pumpe (Nachfüllen)
 
-*Stand: 18. Oktober 2026, Beckenmaße ergänzt am 19. Oktober 2026*
+*Stand: 18. Oktober 2026, Beckenmaße ergänzt am 19. Oktober 2026, Elektrik am 28. Oktober 2026 an die Verbindungstabelle angepasst (Pumpen high-side, E96)*
 
 ### Anforderung
 
@@ -69,11 +69,12 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 **Elektrik**
 - Versorgung 5–6 V, mindestens 2 A (Pumpe ca. 5 W). Treiber: 1,8 A Dauer, 2,5 A Spitze, < 1 mA Ruhestrom.
-- **Eigener Buck-Wandler 12 → 5–6 V für die Pumpe, hinter dem Hauptschalter und eingangsseitig per D4184 geschaltet** (wie der Boost beim Nebler). Gründe:
-  - Am vorhandenen 3-A-Buck hängen schon ESP32, Sensorik, Umwälzpumpe und Matrix. 1,8 A dauernd und 2,5 A Spitze passen da nicht mehr dazu.
+- **Eigener Buck-Wandler 12 → 6 V für beide Pumpen (Pololu D36V50F6), hinter dem Hauptschalter.** Jede Pumpe hat zusätzlich einen eigenen Schalter in der **Plus-Leitung** (P-Kanal-MOSFET, E96). Gründe:
+  - Am 5-V-Buck hängen schon ESP32, Sensorik, Umwälzpumpe und Matrix. 1,8 A dauernd und 2,5 A Spitze passen da nicht mehr dazu.
   - Die ATO-Pumpe ist eine **kritische Last** (Überschwemmung). Sie muss stromlos werden können, wenn Watchdog oder Firmware es verlangen, statt sich nur auf ein Stopp-Signal zu verlassen (Prinzip „sichere Zustände in Hardware“, E5).
-- Elko 470–1000 µF nahe der Pumpe gegen Spannungseinbruch beim Anlauf.
-- Massen von Pumpe und ESP32 verbinden. Anschluss Gravity PH2.0-3P, Adapterkabel liegt bei.
+  - **Plus statt Masse schalten:** Signal und Masse liegen am selben Stecker. Würde die Masse abgetrennt, flösse Strom über die Servo-Leitung in den ESP32 (V64).
+- Elko 1000 µF am Ausgang des Pumpen-Buck gegen Spannungseinbruch beim Anlauf.
+- Masse von Pumpe und ESP32 bleibt immer verbunden. Anschluss Gravity PH2.0-3P, Adapterkabel liegt bei. Leitungen und Werte in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe G.
 - Keine Freilaufdiode nötig, der Treiber ist integriert.
 - **Firmware sendet nie Pulse im Rückwärtsbereich** (> 1600 µs) und begrenzt den Wert hart. Rückwärts würde Beckenwasser in den Vorratsbehälter pumpen.
 
@@ -106,7 +107,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 ## CO2-Anlage
 
-*Stand: 22. Oktober 2026, bestellt, noch nicht angekommen*
+*Stand: 22. Oktober 2026, bestellt, noch nicht angekommen. Sicherung in „Elektrik“ am 28. Oktober 2026 auf 02 verwiesen*
 
 ### Bestellte Teile
 
@@ -135,7 +136,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 
 ### Elektrik
 
-- Zweig wie in [02](02_hardware.md): 12-V-Schiene → Hauptschalter → **D4184** → Magnetventil, eigene **2-A-Flachsicherung**. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5).
+- Zweig wie in [02](02_hardware.md): 12-V-Schiene → Hauptschalter → eigene Sicherung (Wert unter „Absicherung“ in [02](02_hardware.md)) → **D4184** → Magnetventil. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5, E94).
 - **Ventilkabel nicht abschneiden.** Am Gehäuse eine passende Einbaubuchse vorsehen, dann bleibt das Ventil tauschbar und lässt sich mit dem beiliegenden Netzteil auch einzeln testen.
 - **Verwechslungsschutz:** durch Beschriftung von Kabeln und Anschlüssen (E80). Der Mistflow hat denselben Hohlstecker wie das Ventil.
 - **Polarität:** Die Spule ist unpolarisiert, die Freilaufdiode nicht. Belegung des beiliegenden Netzteils messen, üblich ist Mitte = Plus, und die Einbaubuchse genauso belegen.
@@ -185,7 +186,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 ## Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
 
-*Stand: 26. Oktober 2026 (Antworten von DYT und Zensui eingearbeitet). Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
+*Stand: 26. Oktober 2026 (Antworten von DYT und Zensui eingearbeitet), „Elektrik“ am 28. Oktober 2026 ergänzt (Stufe 3, Lüfter, E97, E98). Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
 
 ### Das Gerät
 
@@ -268,7 +269,8 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 
 ### Elektrik
 
-- **BTS7960** an der 12-V-Schiene hinter dem Hauptschalter, **10-A-Flachsicherung**, Leitungen für mindestens 7 A dauernd. 75 W laut Typenschild bestätigen die bisher angesetzten 6,5 A für Peltier und Lüfter ([02](02_hardware.md)).
+- **BTS7960** an der 12-V-Schiene hinter dem Hauptschalter, eigene Sicherung (Wert unter „Absicherung“ in [02](02_hardware.md)), Leitungen für mindestens 7 A dauernd. 75 W laut Typenschild bestätigen die bisher angesetzten 6,5 A für Peltier und Lüfter ([02](02_hardware.md)). **In Stufe 3** schaltet statt der H-Brücke ein D4184 das Peltier, sein Gate sitzt am selben Pin des MCP23017, der später RPWM der H-Brücke wird (E97).
+- **Lüfter:** 12 V aus demselben Zweig, Masse fest an GND, nie am Schalter des Peltier. PWM über einen Transistor, weil der Lüfter seinen PWM-Eingang intern auf bis zu 5 V hochzieht (E98).
 - **Peltier nur Ein/Aus mit Hysterese, nicht per PWM dimmen** (V20). Schnelle Thermozyklen verschleißen das Element.
 - **Vor jedem Richtungswechsel eine Pause** von einigen Minuten. Abruptes Umpolen kehrt das Temperaturgefälle schlagartig um und belastet die Lötstellen im Element.
 - **Laufzeit am Stück:** Die Original-Steuerung begrenzt sie nicht, die 2 Stunden sind eine Auslegungsregel (siehe Kühlleistung). Ob die eigene Firmware die Laufzeit überwacht, warnt oder pausiert, ist offen ([08](08_offene_fragen_und_ideen.md)).

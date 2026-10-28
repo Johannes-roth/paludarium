@@ -73,6 +73,8 @@ Vom Netzteil bis zu den Sicherungen. Alles vor den Zweigsicherungen F2–F6 ist 
 | A18 | X2 Minus | Leistungsmasse (Strang an den Lastanschlüssen entlang) | `GND`, bis 11,2 A | – | – | Draht 2,5 mm² | 2 | Rückleiter aller Lastzweige. Getrennt von der Signalmasse A07 bis zum Sternpunkt |
 | A19 | `+5V`-Verteilung | C2 | Puffer 5-V-Kreis | 5 V | GND | Beinchen | 1 | gegen Einbrüche durch Matrix, WLAN und Umwälzpumpe |
 
+**X2 ist der Verteilpunkt:** Das Kabel von X1 ist oben eingeschraubt, die Drähte zu C1, F1 und Q1 (A04, A05, A11) sind unten an die Lötstifte von X2 gelötet. Ebenso am Minus: Signalmasse (A07) und Leistungsmasse (A18) gehen getrennt vom Lötstift ab.
+
 Die Ausgänge der Sicherungen F2–F6 und die Lasten dahinter stehen in Baugruppe G.
 
 **Für den ersten Display-Test (Prio 1)** reicht statt Netzteil und Buck auch ein Labornetzteil oder ein 5-V-Netzteil mit mindestens 3 A direkt an `+5V`. Das DevKitC hängt dann zusätzlich am USB-Anschluss, das ist wegen seiner Dioden erlaubt (A09).

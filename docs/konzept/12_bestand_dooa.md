@@ -1,6 +1,6 @@
 # 12 · Vorhandene Hardware (DOOA)
 
-*Stand: 27. Oktober 2026. Spritzwasser-Hinweis an die Bauform „Rucksack“ angepasst (E78). Boost-Wandler eingetragen (E73), Strommessung am Mistflow entfällt.*
+*Stand: 28. Oktober 2026. Anschluss der Umwälzpumpe entschieden (E95). Vorher 27.10.: Spritzwasser-Hinweis an die Bauform „Rucksack“ angepasst (E78). Boost-Wandler eingetragen (E73), Strommessung am Mistflow entfällt.*
 
 Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da ist, welche technischen Daten die Herstelleranleitungen nennen und was daraus fürs Konzept folgt. Bepflanzung und Tierhaltung gehören nicht hierher.
 
@@ -111,7 +111,7 @@ Die Original-Pumpe des Terra 30 wurde gegen eine Pumpe von Amazon getauscht. Ver
 **Hersteller laut Verpackung:** Shenzhen Xing Jia Yi Ke Ji You Xian Gong Si (China, Shenzhen). EU-Vertreter: Buren Sp. z o.o., Warschau (info@buren.pl). UK-Vertreter: Legaltank Ltd, London. Die Pumpe trägt den Markennamen Jiayaocheng, verkauft wird sie als flintronic: Das ist dieselbe Pumpe, die Verpackung nennt den Händlernamen, das Gerät den Herstellernamen.
 
 **Zu den verwirrenden Angaben:**
-- „**3W USB**“ auf der Verpackung heißt: 5-V-Pumpe mit USB-Stecker (USB liefert 5 V). Die Pumpe selbst braucht kein USB-Protokoll, nur 5 V Gleichspannung. Wie sie bei uns angeschlossen wird (Stecker abschneiden oder Buchse), ist offen `[prüfen]`.
+- „**3W USB**“ auf der Verpackung heißt: 5-V-Pumpe mit USB-Stecker (USB liefert 5 V). Die Pumpe selbst braucht kein USB-Protokoll, nur 5 V Gleichspannung. **Anschluss (E95):** Stecker abschneiden, Kabel in eine Schraubklemme am Gerät. Der Stecker passt nicht durch die Kabelverschraubung, und sein Metallgehäuse dürfte die geschaltete Masse nicht berühren.
 - „**1–3 W**“ ist der Bereich, in dem sie je nach Gegendruck arbeitet. Für die Stromplanung zählt der Höchstwert 3 W (ca. 0,6 A, [02](02_hardware.md)).
 - „**Hmax 120 cm**“ und „**Qmax 150 L/h**“ sind Höchstwerte, die nicht gleichzeitig erreicht werden. Im Terra 30 sind Förderhöhe und Durchflussregler bremsend, der echte Durchfluss liegt darunter `[Einschätzung]`.
 

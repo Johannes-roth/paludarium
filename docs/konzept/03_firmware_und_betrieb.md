@@ -1,6 +1,6 @@
 # 03 · Firmware und Betrieb
 
-*Stand: 27. Oktober 2026. Leckage: Sensor im Rucksack, Reaktion ohne Hauptschalter (E78, E79, V57, V58). Watchdog-Sperre übersteht Stromausfall, Rückmeldung an den ESP32 (E75). Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
+*Stand: 28. Oktober 2026. Verriegelung Nebler ⟷ Peltier nur noch Reserve (E30), Hinweis auf die Folgen der Schaltung für die Firmware ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 27.10.: Leckage: Sensor im Rucksack, Reaktion ohne Hauptschalter (E78, E79, V57, V58). Watchdog-Sperre übersteht Stromausfall, Rückmeldung an den ESP32 (E75). Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
 
 ## Regelung
 
@@ -39,10 +39,12 @@ Nur Messung, keine Regelung hängt daran (E35). Die Firmware schickt dem EZO-EC 
 - Heizen wird gesperrt, wenn sich die Temperatursensoren um mehr als ca. 1 °C widersprechen oder einer ausfällt. Voraussetzung: einmaliger **Offset-Abgleich** aller Fühler bei der Inbetriebnahme, sonst lösen die ±0,5 °C Toleranz des DS18B20 die Regel schon im Normalbetrieb aus (siehe [09](09_sensorik.md)). Es gibt nur zwei Fühler, keine 2-aus-3-Logik (E70).
 - Ein DS18B20-Wert von genau 85,0 °C (Startwert nach Spannungseinbruch) oder −127 °C (Lesefehler) sowie jede Messung mit falscher Prüfsumme (CRC) gilt als ungültig und wird wie ein ausgefallener Fühler behandelt (E70).
 - Peltier-Heizen und Heizer sind gegeneinander verriegelt.
-- **Nebler und Peltier sind gegeneinander verriegelt:** Während einer Nebelsession pausiert das Peltier. Das hält die Spitzenlast bei ca. 8,5 A (Netzteil-Dimensionierung, siehe [02](02_hardware.md)). Dank der Trägheit des Wassers bewegt sich die Temperatur in den wenigen Minuten nur um Zehntelgrade.
+- **Verriegelung Nebler ⟷ Peltier: nur Reserve** (E30). Für das Netzteil ist sie seit dem GST220A12 nicht mehr nötig ([02](02_hardware.md), „Strombedarf“). Bleibt in der Firmware als Option: Während einer Nebelsession pausiert das Peltier. Dank der Trägheit des Wassers bewegt sich die Temperatur in den wenigen Minuten nur um Zehntelgrade.
 - Heizer nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist offen ([08](08_offene_fragen_und_ideen.md)).
 
 Diese Schutzregeln gelten immer. Sie sind keine Alarmgrenzen und lassen sich in der Web-App nicht verstellen. Die Alarmgrenzen dagegen sind dort frei einstellbar (E52).
+
+**Was die Schaltung von der Firmware verlangt** (umgekehrte Logik bei Umwälzpumpe und Lüfter, Neuaufsetzen des MCP23017 nach jedem Start, Servo-Signal nur bei eingeschaltetem Pumpenschalter): Abschnitt „Folgen für die Firmware“ in der [Verbindungstabelle](../../hardware/verbindungstabelle.md).
 
 ## Tagesrhythmus
 

@@ -10,7 +10,7 @@ Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („V
 
 ## Stand
 
-Konzept weitgehend fertig, großer Technik- und Doku-Review steht an ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Danach Breadboard-Aufbau. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
+Konzept weitgehend fertig, großer Technik- und Doku-Review läuft ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Schritt 1, die Verbindungstabelle, ist da, es folgen Ausfallanalyse und Bestellliste. Danach Breadboard-Aufbau. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 
 ## Wo was steht
 
@@ -18,6 +18,7 @@ Konzept weitgehend fertig, großer Technik- und Doku-Review steht an ([`docs/kon
 - **Entscheidungen:** [`docs/konzept/07_entscheidungen.md`](docs/konzept/07_entscheidungen.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
 - **Offene Fragen:** nur in [`docs/konzept/08_offene_fragen_und_ideen.md`](docs/konzept/08_offene_fragen_und_ideen.md).
 - **Review-Funde:** [`docs/konzept/15_review.md`](docs/konzept/15_review.md).
+- **Pins, Leitungen, Bauteilwerte:** nur in [`hardware/verbindungstabelle.md`](hardware/verbindungstabelle.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
 - **Projektplan (Reihenfolge, Prioritäten):** [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 - **Quellen:** [`docs/quellen/`](docs/quellen/).
 

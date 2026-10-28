@@ -4,17 +4,17 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 
 ## Übersicht: Was das Gerät misst
 
-*Stand: 26. Oktober 2026. Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
+*Stand: 28. Oktober 2026. Füllstand: Schottky-Diode und Pull-up statt Spannungsteiler (E92), Lichtsensor-Modul (E93), Übersicht aktualisiert. Vorher 26.10.: Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
 
 | Messgröße | Im Gerät? | Wie | Details |
 |---|---|---|---|
 | Wassertemperatur | Ja, 2× (E70) | DS18B20 wasserdicht, je eigener GPIO, DFRobot KIT0021 | [unten](#temperatur) |
 | Leitwert (EC) | Ja, **1×** (E35) | Atlas Mini Conductivity K 1.0 Kit (E69), I²C, galvanisch getrennt | [unten](#leitwert-ec) |
-| Füllstand | Ja, 2 Pegelpunkte | 2× optischer Sensor, Kandidat DFRobot SEN0205 | [unten](#füllstand) |
+| Füllstand | Ja, 2 Pegelpunkte | 2× optischer Sensor DFRobot SEN0205 (gewählt 22.10.2026) | [unten](#füllstand) |
 | Leckage | Ja, 1× (E79) | Adafruit 4965 im Boden des Rucksacks | [02](02_hardware.md) |
-| Umgebungslicht | Ja | Kleiner digitaler Sensor | [02](02_hardware.md) |
+| Umgebungslicht | Ja | VEML7700, Modul Adafruit 4162 (E93) | [02](02_hardware.md) |
 | Lüfterdrehzahl | Ja | Tacho-Signal des Noctua | [02](02_hardware.md) |
-| Kühlkörpertemperatur | **Offen** | Die Lüfterregelung braucht sie, ein Sensor ist aber noch nicht vorgesehen | [08](08_offene_fragen_und_ideen.md) |
+| Kühlkörpertemperatur | Ja (ab Stufe 3) | DS18B20 am Kühlkörper, am 1-Wire-Bus von Nr. 2 (entschieden 22.10.2026) | [02](02_hardware.md) |
 | **pH** | **Nein** | **Wöchentlich manuell mit externem Messgerät**, Wert als Eintrag auf der Plattform | [unten](#ph-wert) |
 
 ## Schnittstelle: I²C statt Modbus/RS485 (E34)
@@ -111,8 +111,8 @@ Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik steh
 | Eigenschaft | Wert | Bedeutung für uns |
 |---|---|---|
 | Prinzip | Optisch (Prisma, IR), keine beweglichen Teile | Passt zu „keine beweglichen Teile“ |
-| Versorgung | 5 V, laut Hersteller auch an 3,3 V betreibbar | **Prüfen:** Läuft er zuverlässig an 3,3 V? Sonst Spannungsteiler am Ausgang |
-| Ausgang | Digital-Pegel: low < 0,1 V, high > 4,6 V (bei 5 V) | Bei 5 V-Betrieb **nicht direkt** an den ESP32 (verträgt nur 3,3 V) |
+| Versorgung | 5 V | Betrieb an 5 V (entschieden 22.10.2026) |
+| Ausgang | Digital-Pegel: low < 0,1 V, high > 4,6 V (bei 5 V), bis 12 mA. **Im Wasser High, in Luft Low** | Nicht direkt an 3,3-V-Eingänge. Anpassung über Schottky-Diode und Pull-up, ein abgefallenes Kabel liest dann „nass“ (E92, [Verbindungstabelle](../../hardware/verbindungstabelle.md)) |
 | Genauigkeit | ±0,5 mm Schaltpunkt | Mehr als genug |
 | Bauform | 28 × 28 mm, PC-Gehäuse, 45 cm Kabel, Wandlerboard dabei | Halterung selbst drucken |
 | Temperatur | −25 bis 105 °C | Unkritisch |

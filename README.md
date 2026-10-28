@@ -10,6 +10,7 @@ Das Projekt steht kurz vor dem großen Review. Danach beginnt der Aufbau auf dem
 |---|---|
 | [`docs/konzept/`](docs/konzept/00_README.md) | Das Konzept. **Einstieg: [`00_README.md`](docs/konzept/00_README.md)** |
 | [`docs/quellen/`](docs/quellen/) | Herstelleranleitungen, Datenblätter, Fotos |
+| [`hardware/`](hardware/verbindungstabelle.md) | Verbindungstabelle (Pins, Leitungen, Bauteilwerte). Später Schaltplan und Gehäuse |
 
 Geplant, sobald die Umsetzung beginnt:
 
@@ -20,7 +21,6 @@ Geplant, sobald die Umsetzung beginnt:
 | `backend/` | Backend der Plattform |
 | `web/` | Web-App (PWA) |
 | `shared/` | Schnittstellen zwischen Gerät, Backend und Web-App (Nachrichtenformate, API) |
-| `hardware/` | Schaltplan, Verbindungstabelle, Gehäuse |
 
 ## Versionen
 
