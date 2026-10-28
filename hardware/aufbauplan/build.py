@@ -371,7 +371,7 @@ def main():
                 return True
         return False
 
-    routable = [e for e in edge_list if e["kind"] != "gnd"] + \
+    routable = list(edge_list) + \
                [dict(a=c["from"], ap=None, b=c["to"], bp=None, kind="cable", volt=None, id=c["id"])
                 for c in cables if not c["doppelt"]]
     for e in edge_list:

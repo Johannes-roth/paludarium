@@ -376,13 +376,13 @@ const colorOf = e => e.kind === "gnd" ? "var(--gnd)" : e.kind === "cable" ? "var
 const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.wire ? 1.2 + e.wire * 1.1 : 2;
 const dashOf = e => e.kind === "switched" ? "7 4" : e.kind === "cable" ? "2 5" : "";
 const ALL_EDGES = DATA.kanten.map(e => ({ ...e, prio: minPrio(e.lines.map(nr => LINES[nr].prio)) }));
-const EDGES = ALL_EDGES.filter(e => e.kind !== "gnd")
+const EDGES = ALL_EDGES
   .concat(DATA.kabel.filter(c => !c.doppelt).map(c => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: c.id, weg: c.weg, weg_fahnen: c.weg_fahnen })));
 /* Masse und (wahlweise) Versorgung als Zeichen am Bauteil statt als Leitung */
 function badgesOf(id) {
   const out = [];
   const g = ALL_EDGES.filter(e => e.kind === "gnd" && (e.a === id || e.b === id) && id !== "GND");
-  if (g.length) out.push({ k: "gnd", txt: "⏚", tip: "an Masse: " + [...new Set(g.flatMap(e => e.lines))].join(", "), prio: minPrio(g.map(e => e.prio)) });
+  if (g.length && !S.kinds.gnd) out.push({ k: "gnd", txt: "⏚", tip: "an Masse: " + [...new Set(g.flatMap(e => e.lines))].join(", "), prio: minPrio(g.map(e => e.prio)) });
   if (S.fahnen) {
     for (const [v, lab] of [[5, "5 V"], [3.3, "3,3 V"]]) {
       const f = ALL_EDGES.filter(e => e.versorgung && e.volt === v && (e.a === id || e.b === id) && !(id === "U1" && v === 5) && !(id === "U4" && v === 3.3));
@@ -395,7 +395,7 @@ function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); ret
 
 /* ---------- Zustand ---------- */
 const GROUPS = Object.keys(DATA.zonen);
-let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, cable: true }, mode: "fade", view: "eckig", fahnen: false, sel: null };
+let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "eckig", fahnen: false, sel: null };
 try { const saved = JSON.parse(localStorage.getItem("aufbauplan2") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
 const save = () => { try { localStorage.setItem("aufbauplan2", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
 
@@ -500,9 +500,9 @@ function toolbar() {
     else { S.groups[g] = !S.groups[g]; if (!GROUPS.some(x => S.groups[x])) GROUPS.forEach(x => S.groups[x] = true); }
     apply();
   };
-  const kinds = [["power", "Versorgung", "var(--w12)", ""], ["switched", "geschaltetes Minus", "var(--w12)", "dash"], ["signal", "Signale", "var(--sig)", ""], ["cable", "Kabel nach außen", "var(--cable)", "dot"]];
+  const kinds = [["power", "Versorgung", "var(--w12)", ""], ["switched", "geschaltetes Minus", "var(--w12)", "dash"], ["signal", "Signale", "var(--sig)", ""], ["gnd", "Masse als Leitung", "var(--gnd)", ""], ["cable", "Kabel nach außen", "var(--cable)", "dot"]];
   document.getElementById("kindTogs").innerHTML = kinds.map(([k, l, c, d]) => `<button type="button" class="tog" data-k="${k}"><span class="sw ${d}" style="border-color:${c}"></span>${l}</button>`).join("");
-  document.getElementById("kindTogs").onclick = e => { const b = e.target.closest(".tog"); if (b) { S.kinds[b.dataset.k] = !S.kinds[b.dataset.k]; apply(); } };
+  document.getElementById("kindTogs").onclick = e => { const b = e.target.closest(".tog"); if (!b) return; S.kinds[b.dataset.k] = !S.kinds[b.dataset.k]; if (b.dataset.k === "gnd") build(); apply(); };
   document.getElementById("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; apply(); } };
   document.getElementById("viewSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.view = b.dataset.v; build(); apply(); } };
   document.getElementById("fahnenTog").onclick = () => { S.fahnen = !S.fahnen; build(); apply(); };
@@ -542,7 +542,8 @@ function intro() {
     <span class="sw" style="border-color:var(--w33)"></span><span>3,3 V</span>
     <span class="sw" style="border-color:var(--sig)"></span><span>Steuer- und Datensignale</span>
     <span class="sw dash" style="border-color:var(--w12)"></span><span>geschalteter Minuspol: darf nie GND berühren</span>
-    <span class="bdg">⏚</span><span>an Masse (GND), als Zeichen statt Leitung</span>
+    <span class="bdg">⏚</span><span>an Masse (GND). Mit „Masse als Leitung“ siehst du stattdessen jedes Massekabel bis zum Sternpunkt</span>
+    <span class="sw" style="border-color:var(--gnd)"></span><span>Masseleitung</span>
     <span class="bdg v5">5 V</span><span>Schild statt 5-V-Leitung (Schalter „als Schild“)</span>
     <span class="sw dot" style="border-color:var(--cable)"></span><span>Kabel zu einem Gerät außerhalb</span></div>
   <p class="sub">Dicke Linien sind Leistungsdrähte, die Dicke folgt dem Querschnitt. Ein Punkt am Chip markiert den Pin. Laufen Leitungen ein Stück gemeinsam, gehören sie zum selben Netz, z. B. derselbe Pin oder die 5-V-Verteilung.</p>

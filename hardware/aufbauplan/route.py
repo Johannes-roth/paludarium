@@ -226,10 +226,11 @@ def route_all(nodes, edges, canvas, skip, zones=None):
             continue
         a, b = nodes[e["a"]], nodes[e["b"]]
         dist = abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
-        order.append((dist, e))
-    order.sort(key=lambda t: t[0])
-    for _, e in order:
-        net = 0
+        order.append((e["kind"] == "gnd", dist, e))
+    # Masse zuletzt: So liegen alle anderen Leitungen gleich, egal ob Masse gezeigt wird
+    order.sort(key=lambda t: (t[0], t[1]))
+    for _, _, e in order:
+        net = bit("GND") if e["kind"] == "gnd" else 0
         for node, pin in ((e["a"], e.get("ap")), (e["b"], e.get("bp"))):
             if pin:
                 net |= bit((node, pin))

@@ -26,7 +26,7 @@ Das Skript meldet **Hinweise**, wenn die Tabelle nicht in sich stimmt: Leitungen
 ## Wie das Skript die Tabelle liest
 
 - **Bauteile** erkennt es an ihren Kennzeichen (U, Q, M, F, X, LS, JP) und an festen Namen aus `layout.json` → `aliases`, z. B. „ESP32 GPIO15“ → U4, Pin J1-8 oder „`+5V`“ → U1 (der 5-V-Wandler).
-- **Netze** wie `+5V` oder `+12V_SW` werden als Leitung von dem Bauteil gezeichnet, das sie erzeugt (U1, Q1 …). Masse wird als ⏚-Zeichen am Bauteil gezeigt (siehe „Darstellungen“).
+- **Netze** wie `+5V` oder `+12V_SW` werden als Leitung von dem Bauteil gezeichnet, das sie erzeugt (U1, Q1 …). Masse ist ein eigener Knoten, gezeigt als ⏚-Zeichen oder als Leitung (siehe „Darstellungen“).
 - **Kleine Transistoren** (BC547 usw.) werden dem Bauteil zugeordnet, das sie schalten (`owners` in `layout.json`), z. B. Q10 → Q9. Die Leitung „ESP32 GPIO4 → Q10“ erscheint deshalb als ESP32 → ATO-Schalter.
 - **Pins** werden für ESP32, MCP23017, ATtiny85 und die 74HCT245 aufgelöst und im Bild am richtigen Beinchen angeschlossen.
 - **Art der Leitung:** Versorgung oder Signal ergibt sich aus den Spalten „Signal / Strom“ und „Ausführung“, die Farbe aus der Spannung, die Dicke aus dem Drahtquerschnitt. „geschaltet“ in der Spalte „Bezug“ wird gestrichelt gezeichnet.
@@ -35,7 +35,7 @@ Das Skript meldet **Hinweise**, wenn die Tabelle nicht in sich stimmt: Leitungen
 
 - **Eckig** (Standard): Ein Wegfinder legt jede Leitung waagerecht und senkrecht auf ein 8-px-Raster, um Bauteile und Beschriftungen herum. Zwei Leitungen liegen nie auf derselben Spur, außer sie gehören zum selben Netz (gleicher Pin, z. B. der I²C-Bus, oder dieselbe Verteilung, z. B. 5 V vom Wandler U1). Kreuzungen sind erlaubt, werden aber vermieden. Die Wege berechnet `build.py` (dauert ca. 25 s) und speichert sie in `verbindungen.json`.
 - **Geschwungen:** direkte Bögen von Bauteil zu Bauteil, kompakter, aber unübersichtlicher.
-- **Masse** erscheint immer als ⏚-Zeichen am Bauteil statt als Leitung, wie in Schaltplänen üblich.
+- **Masse** erscheint als ⏚-Zeichen am Bauteil, wie in Schaltplänen üblich. Der Schalter „Masse als Leitung“ zeigt stattdessen jedes Massekabel bis zum Sternpunkt. Masseleitungen werden zuletzt verlegt, deshalb liegen alle anderen Leitungen in beiden Fällen gleich.
 - **„5 V / 3,3 V als Schild“:** blendet die Versorgungsleitungen vom 5-V-Wandler und vom 3,3-V-Pin des ESP32 aus und zeigt stattdessen ein Schild am Bauteil. Für diese Ansicht sind die Wege getrennt berechnet, damit die übrigen Leitungen den frei gewordenen Platz nutzen.
 
 ## Grenzen
