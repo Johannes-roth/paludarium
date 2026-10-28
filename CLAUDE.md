@@ -10,7 +10,7 @@ Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („V
 
 ## Stand
 
-Konzept weitgehend fertig, großer Technik- und Doku-Review läuft ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Verbindungstabelle und Ausfallanalyse sind da (Schritte 1 und 2), es folgen Checkliste nach Fehlerklassen und Bestellliste. Danach Breadboard-Aufbau. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
+Konzept weitgehend fertig, Technik-Review läuft ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Ziel ist, schnell bestellen zu können (E107, Abschnitt „Weg zur Bestellung“ in 18): Verbindungstabelle und Ausfallanalyse sind da (Schritte 1 und 2), es folgen Checkliste nach Fehlerklassen (zuerst Prio 1 und 2), zweiter Blick von außen und Bestellliste. Danach Breadboard-Aufbau. Der Doku-Review ist in einen Umbau des Repos verlegt (nach der Bestellung, vor dem ersten Code). Veraltetes in der Doku bis dahin nur in 15 notieren, nicht nebenbei aufräumen. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 
 ## Wo was steht
 
