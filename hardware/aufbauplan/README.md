@@ -26,7 +26,7 @@ Das Skript meldet **Hinweise**, wenn die Tabelle nicht in sich stimmt: Leitungen
 ## Wie das Skript die Tabelle liest
 
 - **Bauteile** erkennt es an ihren Kennzeichen (U, Q, M, F, X, LS, JP) und an festen Namen aus `layout.json` → `aliases`, z. B. „ESP32 GPIO15“ → U4, Pin J1-8 oder „`+5V`“ → U1 (der 5-V-Wandler).
-- **Netze** wie `+5V` oder `+12V_SW` werden als Leitung von dem Bauteil gezeichnet, das sie erzeugt (U1, Q1 …). Masse ist ein eigener Knoten, anfangs ausgeblendet.
+- **Netze** wie `+5V` oder `+12V_SW` werden als Leitung von dem Bauteil gezeichnet, das sie erzeugt (U1, Q1 …). Masse wird als ⏚-Zeichen am Bauteil gezeigt (siehe „Darstellungen“).
 - **Kleine Transistoren** (BC547 usw.) werden dem Bauteil zugeordnet, das sie schalten (`owners` in `layout.json`), z. B. Q10 → Q9. Die Leitung „ESP32 GPIO4 → Q10“ erscheint deshalb als ESP32 → ATO-Schalter.
 - **Pins** werden für ESP32, MCP23017, ATtiny85 und die 74HCT245 aufgelöst und im Bild am richtigen Beinchen angeschlossen.
 - **Art der Leitung:** Versorgung oder Signal ergibt sich aus den Spalten „Signal / Strom“ und „Ausführung“, die Farbe aus der Spannung, die Dicke aus dem Drahtquerschnitt. „geschaltet“ in der Spalte „Bezug“ wird gestrichelt gezeichnet.
