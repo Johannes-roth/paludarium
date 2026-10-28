@@ -1,6 +1,6 @@
 # 14 · Watchdog und Hauptschalter
 
-*Stand: 28. Oktober 2026. Rückmeldung des Hauptschalters und Selbsttest (E100), I²C-Fehler als Abschaltgrund präzisiert ([Ausfallanalyse](../../hardware/ausfallanalyse.md)). Davor am selben Tag: Werte der Schaltung und sanftes Einschalten (E87), Pinbelegung des ATtiny (E88), Dosierpumpen jetzt high-side (E96); Werte und Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Vorher 27.10.: BC547 statt 2N7000 (E82). Programmer Arduino Uno (E85). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
+*Stand: 28. Oktober 2026. Rückmeldung des Hauptschalters und Selbsttest (E100, nach dem Review nur beim Start), I²C-Fehler als Abschaltgrund präzisiert ([Ausfallanalyse](../../hardware/ausfallanalyse.md)). Davor am selben Tag: Werte der Schaltung und sanftes Einschalten (E87), Pinbelegung des ATtiny (E88), Dosierpumpen jetzt high-side (E96); Werte und Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Vorher 27.10.: BC547 statt 2N7000 (E82). Programmer Arduino Uno (E85). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
 
 ## Wozu
 
@@ -73,7 +73,7 @@ Werte und Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabell
 
 ### Rückmeldung und Selbsttest (E100)
 
-Fällt einer der Schalter still aus (Q1 oder ein BC547 durchlegiert, der Pull-up am Gate offen), merkt es zunächst niemand. Jede Last hat dann nur noch einen Schalter, und erst der zweite Fehler wäre gefährlich. Deshalb meldet ein Spannungsteiler dem MCP23017, ob hinter dem Hauptschalter Spannung ist. Beim Start und zu Beginn jeder Wartung prüft die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet. Die fünf Schritte stehen in der [Ausfallanalyse](../../hardware/ausfallanalyse.md) (MA3). Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt.
+Fällt einer der Schalter still aus (Q1 oder ein BC547 durchlegiert, der Pull-up am Gate offen), merkt es zunächst niemand. Jede Last hat dann nur noch einen Schalter, und erst der zweite Fehler wäre gefährlich. Deshalb meldet ein Spannungsteiler dem MCP23017, ob hinter dem Hauptschalter Spannung ist. Bei jedem Start prüft die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet. Von Hand lässt sich der Test im Bauteiltest auslösen (Neustart, dann Test). Ein regelmäßiger Test im Betrieb ginge nicht ohne Neustart, denn der Watchdog lässt sich nur abschalten, indem der ESP32 keine Lebenszeichen mehr schickt. Die fünf Schritte stehen in der [Ausfallanalyse](../../hardware/ausfallanalyse.md) (MA3). Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt.
 
 ## Watchdog: ATtiny85
 
@@ -127,7 +127,7 @@ Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, 
 
 | Wer | Wann öffnet er den Hauptschalter? |
 |---|---|
-| **ESP32** | Wenn er selbst merkt, dass etwas nicht stimmt, aber noch normal arbeitet. Kandidaten: Temperaturfühler widersprechen sich, I²C-Bus hängt (Ausgänge des MCP23017 eingefroren, Ablauf in der [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1), Wasserstand unplausibel, eine Rückmeldung passt nicht (E100, E101), die Temperatur steigt, obwohl nichts heizt. Der ESP32 bleibt dabei wach, misst weiter und gibt Alarm. Den MCP23017 kann er nur über den Watchdog zurücksetzen, indem er absichtlich keine Lebenszeichen mehr schickt |
+| **ESP32** | Wenn er selbst merkt, dass etwas nicht stimmt, aber noch normal arbeitet. Kandidaten: Temperaturfühler widersprechen sich, I²C-Bus hängt (Ausgänge des MCP23017 eingefroren, Ablauf in der [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1), Wasserstand unplausibel, eine Rückmeldung passt nicht (E100, E101), das Wasser ist über der Obergrenze (E104). Der ESP32 bleibt dabei wach, misst weiter und gibt Alarm. Den MCP23017 kann er nur über den Watchdog zurücksetzen, indem er absichtlich keine Lebenszeichen mehr schickt |
 | **Watchdog** | Wenn der ESP32 gar nicht mehr arbeitet (abgestürzt, hängt) |
 | **Netzteil** (indirekt) | Bei einem Kurzschluss, den die Zweigsicherung nicht schnell genug trennt (vor allem Peltier-Zweig): Das Netzteil schaltet kurz ab, der ESP32 startet neu, der Hauptschalter ist dabei aus |
 

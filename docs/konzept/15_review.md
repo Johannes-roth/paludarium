@@ -37,6 +37,8 @@ Die Spalte **Ausführung** legt pro Verbindung fest, wie sie auf den EPLZON-Plat
 
 Eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer merkt es?“ **„niemand“**, ist eine Lücke gefunden.
 
+**Nicht jede Lücke braucht neue Hardware (E103).** Neue Teile nur, wenn ohne sie ein Fehler die Tiere gefährden kann, den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Das gilt für alle weiteren Schritte des Reviews.
+
 | Bauteil | Wie kann es ausfallen? | Was passiert im Becken? | Wer merkt es? | Was schützt? |
 |---|---|---|---|---|
 | *Beispiel:* D4184 Heizer | Legiert durch (leitet dauerhaft) | Heizt ohne Ende | Firmware (Temperatur steigt) | Hauptschalter, fester Thermostat im Heizer (grob, bis ca. 28,5 °C) |
@@ -44,7 +46,7 @@ Eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer
 
 Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss.
 
-**Erledigt am 28.10.2026:** [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“.
+**Erledigt am 28.10.2026:** [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Im Review mit dem Nutzer am selben Tag vereinfacht (E103, E104, V67, V68).
 
 ### Schritt 3 · Checkliste nach Fehlerklassen
 
@@ -140,7 +142,7 @@ Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hä
 | [02](02_hardware.md) | Ein klemmender Ausgang des MCP23017 wirkt wie ein durchlegierter Schalter | Sicherer Zustand pro Last | Gelöst: Ausgänge zurücklesen (Firmware, MA6) |
 | [02](02_hardware.md) | Die 5-V- und 3,3-V-Abgänge nach außen hatten keine eigene Sicherung: Ein nasses Kabel an Pumpe, Matrix oder Sensor hätte ESP32, Watchdog und Alarm mitgenommen. Die Aussage in 02, ein nasses Kabel lege nicht das ganze Gerät lahm, galt nur für die 12-V-Zweige | Feuchte, Strombelastbarkeit | Gelöst: F7, F8, 47 Ω (E102) |
 | [03](03_firmware_und_betrieb.md) | Mit falscher Uhrzeit (Knopfzelle leer) startet der Tag über die Fallback-Uhrzeit zur falschen Zeit, CO2 kann nachts laufen | Zustandswechsel | Gelöst: Regel für die Firmware (MA7) |
-| [03](03_firmware_und_betrieb.md) | Ein dauernd laufender Nebler bringt bis zu 24 W Wärme ins Wasser, mehr als der Heizer | Wärme | Gelöst: Diagnose „Temperatur steigt, obwohl nichts heizt“ (MA8) |
+| [03](03_firmware_und_betrieb.md) | Ein dauernd laufender Nebler bringt bis zu 24 W Wärme ins Wasser, mehr als der Heizer | Wärme | Gelöst: feste Obergrenze 27 °C (E104, MA8) |
 | [12](12_bestand_dooa.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Offen, Idee Stromsensor ([08](08_offene_fragen_und_ideen.md)) |
 | [04](04_bedienung_und_alarme.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Offen, Doku-Review |
 
