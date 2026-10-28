@@ -19,6 +19,7 @@ Konzept weitgehend fertig, großer Technik- und Doku-Review läuft ([`docs/konze
 - **Offene Fragen:** nur in [`docs/konzept/08_offene_fragen_und_ideen.md`](docs/konzept/08_offene_fragen_und_ideen.md).
 - **Review-Funde:** [`docs/konzept/15_review.md`](docs/konzept/15_review.md).
 - **Pins, Leitungen, Bauteilwerte:** nur in [`hardware/verbindungstabelle.md`](hardware/verbindungstabelle.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
+- **Aufbauplan und maschinenlesbare Netzliste:** [`hardware/aufbauplan/`](hardware/aufbauplan/README.md), erzeugt aus der Verbindungstabelle. Nach jeder Änderung an der Tabelle `python3 hardware/aufbauplan/build.py` laufen lassen und die erzeugten Dateien mit committen. Meldet das Skript Hinweise, sind das Unstimmigkeiten in der Tabelle.
 - **Was passiert, wenn ein Bauteil ausfällt:** [`hardware/ausfallanalyse.md`](hardware/ausfallanalyse.md).
 - **Projektplan (Reihenfolge, Prioritäten):** [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 - **Quellen:** [`docs/quellen/`](docs/quellen/).

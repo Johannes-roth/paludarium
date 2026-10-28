@@ -1,6 +1,6 @@
 # Smartes Nano-Paludarium – Projektübersicht
 
-*Stand: 28. Oktober 2026. Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
+*Stand: 28. Oktober 2026. Aufbauplan ergänzt (`hardware/aufbauplan/`). Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
 
 ## Worum es geht
 
@@ -82,6 +82,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | [19_heizung.md](19_heizung.md) | Heizung: gewählter Heizer (Nissō Super Mini 20 W), Einbau, Sicherheit, mitgeliefertes Netzteil, Wärmebedarf, Marktübersicht und Selbstbau-Recherche |
 | [`../../hardware/verbindungstabelle.md`](../../hardware/verbindungstabelle.md) | **Verbindungstabelle:** jede Leitung, Pinzuordnung von ESP32, MCP23017 und ATtiny, alle Bauteilwerte, Bauteillisten pro Baugruppe |
 | [`../../hardware/ausfallanalyse.md`](../../hardware/ausfallanalyse.md) | **Ausfallanalyse:** jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz, gemeinsame Ursachen, Maßnahmen |
+| [`../../hardware/aufbauplan/`](../../hardware/aufbauplan/README.md) | **Aufbauplan:** interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt |
 | `quellen/` | Unterlagen von außen: Herstelleranleitungen (DOOA), Datenblatt des Matrix-Treiberchips, Fotos |
 
 **Wenn du dir eine Frage zum zweiten Mal stellst:** Zuerst in `07_entscheidungen.md` nachsehen.
