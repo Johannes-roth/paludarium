@@ -1,6 +1,6 @@
 # 02 · Hardware
 
-*Stand: 28. Oktober 2026. Steckerregel ergänzt (E99). Davor am selben Tag: Verbindungstabelle angelegt ([hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md)): Pinzuordnung und alle Werte stehen jetzt dort (E86–E98), die Pin-Bilanz hier ist nur noch eine Zusammenfassung. Strom-Szenarien neu gerechnet, Abschnitt Lastmanagement gekürzt. Dosierpumpen high-side (E96), Umwälzpumpe mit Pull-up auf 5 V (E95), Füllstand mit Schottky-Diode (E92), Lichtsensor-Modul (E93). Vorher 27.10.: Bauform „Rucksack“ hinter dem Becken (E78), Leckagesensor Adafruit 4965 im Rucksackboden (E79), Hinweise zum Gehäuse angepasst. Hauptschalter: IPP120P04P4L-03 ohne Kühlkörper statt IRF4905 (E77). Watchdog mit eigenem 3,3-V-Regler (E74), zwei Pins am MCP23017 für Rückmeldung und Freigabe des Watchdogs (E75). Boost-Wandler gewählt: Pololu U3V50F24 (E73, V53), Hinweis zur geschalteten Masse der D4184-Lasten. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52), Details jetzt in [19](19_heizung.md). Verwechslungsschutz der Ausgänge durch Beschriftung (E80). Netzteil-Anschluss R7B mit Einbaubuchse KPJX-PM-4S (E81). BC547 statt 2N7000 (E82). MCP23017 an 3,3 V (E83). RTC DFR0821 mit DS3232, Freilaufdiode 1N4007 (E84). Piezo zunächst an 5 V (E85). Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
+*Stand: 28. Oktober 2026. Steckerregel ergänzt (E99). Aus der Ausfallanalyse ([hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md)): F7 und F8 (flink) für Umwälzpumpe und Matrix (E103), Rückmeldungen am MCP23017 (E101, E102), zweiter I²C-Bus als erste Verwendung freier Pins (E100). Davor am selben Tag: Verbindungstabelle angelegt ([hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md)): Pinzuordnung und alle Werte stehen jetzt dort (E86–E98), die Pin-Bilanz hier ist nur noch eine Zusammenfassung. Strom-Szenarien neu gerechnet, Abschnitt Lastmanagement gekürzt. Dosierpumpen high-side (E96), Umwälzpumpe mit Pull-up auf 5 V (E95), Füllstand mit Schottky-Diode (E92), Lichtsensor-Modul (E93). Vorher 27.10.: Bauform „Rucksack“ hinter dem Becken (E78), Leckagesensor Adafruit 4965 im Rucksackboden (E79), Hinweise zum Gehäuse angepasst. Hauptschalter: IPP120P04P4L-03 ohne Kühlkörper statt IRF4905 (E77). Watchdog mit eigenem 3,3-V-Regler (E74), zwei Pins am MCP23017 für Rückmeldung und Freigabe des Watchdogs (E75). Boost-Wandler gewählt: Pololu U3V50F24 (E73, V53), Hinweis zur geschalteten Masse der D4184-Lasten. Heizung: fertiger 12-V-Heizer statt selbst gebauter Heizpatrone (E71, V51, V52), Details jetzt in [19](19_heizung.md). Verwechslungsschutz der Ausgänge durch Beschriftung (E80). Netzteil-Anschluss R7B mit Einbaubuchse KPJX-PM-4S (E81). BC547 statt 2N7000 (E82). MCP23017 an 3,3 V (E83). RTC DFR0821 mit DS3232, Freilaufdiode 1N4007 (E84). Piezo zunächst an 5 V (E85). Vorher 26.10.: Encoder auf der Oberseite des Gehäuses (E67), Modell gewählt (E68). Leitwertsensor Atlas (E69), externer ADC entfällt, Temperatur nur zweifach (E70).*
 
 ## Grundsätze
 
@@ -24,7 +24,7 @@
 | Externer Watchdog | **ATtiny85** (DIP-8, im IC-Sockel), mit eigener ISP-Steckleiste (gewählt 22.10.2026, E44) und **eigenem 3,3-V-Regler MCP1702-3302E/TO** am 5-V-Kreis (E74) | Totmannschaltung: Bleibt das Lebenszeichen des ESP32 aus, nimmt er die Freigabe für den Hauptschalter weg und startet den ESP32 neu. Frei wählbare Schonfrist nach dem Start, zählt nur Pulse, zählt Neustarts selbst. Vom ESP32 aus nicht programmierbar. Details in [14](14_watchdog_hauptschalter.md) |
 | Hauptschalter | **Infineon IPP120P04P4L-03** (P-Kanal-MOSFET, TO-220) auf der **Plus-Seite** (high-side), ohne Kühlkörper, Pull-up am Gate, eingeschaltet über **2× BC547 in Reihe** (gewählt 22.10.2026, E43, Typ seit 27.10.2026, E77, Transistoren E82) | Standardmäßig aus (fail-safe), nur ein, wenn ESP32 **und** Watchdog zustimmen. Zwei Schalter in Reihe (Hauptschalter + Schalter der Last) → schützt auch gegen einen durchlegierten MOSFET. High-side, damit die gemeinsame Masse erhalten bleibt. Schaltet **sanft** ein (E87, siehe „Absicherung“). Details in [14](14_watchdog_hauptschalter.md), Werte in der [Verbindungstabelle](../../hardware/verbindungstabelle.md) |
 | RTC | **DFRobot Fermion DFR0821 mit DS3232** (E84, vorher DS3231 gewählt 22.10.2026): I²C, temperaturkompensierter Quarz (±3,5 ppm über −40 bis 85 °C), 22,5 × 21 mm, Knopfzelle **CR1220** (nicht im Lieferumfang), **Versorgung 3,3 V** (die Pull-ups des Moduls hängen an seiner Versorgung, E83) | Zeitstempel und Zeitpläne auch ohne Netz. Zusätzlich **236 Byte Speicher, den die Knopfzelle erhält**: nutzt sich nicht ab wie Flash und übersteht Stromausfälle, z. B. für den Wartungszustand und den Vermerk „Freigabe läuft“ ([08](08_offene_fragen_und_ideen.md)). Keine Ladeschaltung laut Schaltplan, die Knopfzelle hängt nur an VBAT. Software wie DS3231 |
-| Sicherungen | **6 Feinsicherungen 5 × 20 mm, träge („T“)**, in Platinenhaltern mit Schutzkappe (E48, E49): F1 5-V-Kreis 3 A vor dem Hauptschalter, F2–F6 je Zweig dahinter. **Keine Hauptsicherung** (das Netzteil begrenzt selbst). Halter: ein Typ für alle, **5 × 20 Printmontage RM 15 mm, 10 A, mit Haube** (Alternative BLX-A) | Hauptzweck ist Brandschutz: Ein Kurzschluss soll kein Kabel überhitzen. Nebeneffekt: Ein Fehler in einem Zweig (defektes Bauteil, nasses oder gequetschtes Kabel außerhalb des Gehäuses) legt nicht das ganze Gerät lahm. Werte und Reihenfolge im Abschnitt „Absicherung“ |
+| Sicherungen | **8 Feinsicherungen 5 × 20 mm, träge („T“), nur F7 und F8 flink („F“, E103)**, in Platinenhaltern mit Schutzkappe (E48, E49): F1 5-V-Kreis 3 A vor dem Hauptschalter, F2–F6 je Zweig dahinter, F7 und F8 auf der 5-V-Seite für Umwälzpumpe und Matrix (E103). **Keine Hauptsicherung** (das Netzteil begrenzt selbst). Halter: ein Typ für alle, **5 × 20 Printmontage RM 15 mm, 10 A, mit Haube** (Alternative BLX-A) | Hauptzweck ist Brandschutz: Ein Kurzschluss soll kein Kabel überhitzen. Nebeneffekt: Ein Fehler in einem Zweig (defektes Bauteil, nasses oder gequetschtes Kabel außerhalb des Gehäuses) legt nicht das ganze Gerät lahm. Werte und Reihenfolge im Abschnitt „Absicherung“ |
 | H-Brücke | BTS7960-Modul (43 A) | Polaritätsumkehr für das Peltier des AQ-75C; stark überdimensioniert = kalt und langlebig |
 | MOSFET-Module | D4184 (15 A, Logic-Level), **Bauform mit zwei MOSFETs ohne Optokoppler** (E94), dazu je ein 10-kΩ-Pull-down an der Eingangsklemme | Schaltet bei 3,3-V-GPIO durch, lautlos, verschleißfrei, ein Ersatzteiltyp. Für CO2, Nebler, Heizer, das Peltier in Stufe 3 (E97) und die **Umwälzpumpe** (dort mit Pull-up auf 5 V statt Pull-down, E95). **Nicht** für den Hauptschalter und nicht für die Dosierpumpen: D4184 schalten nur auf der Masse-Seite, und beide haben Signalleitungen ([14](14_watchdog_hauptschalter.md), E96) |
 | Buck-Wandler | 12 V → 5 V, **5,5 A**, **Pololu D36V50F5** (gewählt 22.10.2026) (ca. 25 × 25 mm, 7 g) | ESP32, Sensorik, Umwälzpumpe, LED-Matrix. Reserve für die Matrix, deren Verbrauch noch unbekannt ist. Kleiner als viele 3-A-Module. Stabile 5 V für saubere Messwerte |
@@ -120,14 +120,15 @@ Höchstwerte je Zweig, gemessen am 12-V-Eingang:
 
 Der Hauptzweck ist **Brandschutz:** Bei einem Kurzschluss fließt so viel Strom, dass ein Kabel heiß wird und die Isolierung schmilzt. Die Sicherung trennt vorher. Sie schützt die Leitung **hinter** sich, deshalb ist es normal, dass alle Sicherungen an einem Ort sitzen.
 
-Dass der Rest weiterläuft, ist ein Nebeneffekt. Er hilft bei Fehlern, die auf einen Zweig beschränkt sind: ein defektes Bauteil (MOSFET, Peltier, blockierter Pumpenmotor) oder ein nasses bzw. gequetschtes Kabel **außerhalb** des Gehäuses (CO2-Ventil, Pumpen, Heizer). Läuft Wasser ins Gehäuse selbst, ist ohnehin alles betroffen.
+Dass der Rest weiterläuft, ist ein Nebeneffekt. Er hilft bei Fehlern, die auf einen Zweig beschränkt sind: ein defektes Bauteil (MOSFET, Peltier, blockierter Pumpenmotor) oder ein nasses bzw. gequetschtes Kabel **außerhalb** des Gehäuses (CO2-Ventil, Pumpen, Heizer). Seit E103 gilt das auch für die 5-V-Abgänge: Umwälzpumpe und Matrix haben eigene Sicherungen (F7, F8), die Sensoren je 47 Ω in der Versorgung. Vorher hätte ein nasses Kabel dort ESP32, Watchdog und Alarm mitgenommen. Läuft Wasser ins Gehäuse selbst, ist ohnehin alles betroffen.
 
 ### Reihenfolge
 
 ```
 Eingangsbuchse (Leitungen bis hier und bis zu den Zweigsicherungen für 20 A)
-   ├─ F1  3 A ──► 5-V-Buck (immer an: ESP32, Watchdog, Sensorik, Matrix,
-   │               Umwälzpumpe über D4184 mit Pull-up = Grundzustand an, E58)
+   ├─ F1  3 A ──► 5-V-Buck (immer an: ESP32, Watchdog, Sensorik)
+   │               ├─ F7 1 A F ──► D4184 (Pull-up = Grundzustand an, E58) ► Umwälzpumpe
+   │               └─ F8 2,5 A F ► Matrix
    └─ Hauptschalter IPP120P04P4L-03
          ├─ F2 10 A ──► BTS7960 → Peltier + Lüfter
          ├─ F3  5 A ──► D4184 → Heizer (1–2×)
@@ -150,6 +151,8 @@ Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner 
 | F4 | Nebler | ca. 2,2 A | 4 A | 55 % |
 | F5 | Pumpen-Buck | eine Pumpe bis 1,0 A, beide bis 2,0 A | 3 A (bzw. 3,15 A) | bis 67 % |
 | F6 | CO2-Ventil | ca. 0,45 A | 2 A (nach Messung ggf. 1 A) | |
+| F7 | Umwälzpumpe (5-V-Seite) | bis 0,6 A | 1 A flink | 60 % |
+| F8 | Matrix (5-V-Seite) | gedeckelt 1 A, höchstens 2 A | 2,5 A flink | 40–80 % |
 
 - **F1 von 2 auf 3 A** angehoben: Der Buck ist auf 5,5 A ausgelegt, bei voller Matrix plus Rest wäre 2 A zu knapp.
 - **3 A oder 3,15 A:** Feinsicherungen 5 × 20 mm gibt es in beiden Werten, im Sortiment meist 3,15 A. Beide passen für F1 und F5.
@@ -158,7 +161,7 @@ Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner 
 
 ### Bauform (E49)
 
-- **Feinsicherungen 5 × 20 mm**, die kleinen Glasröhrchen, für alle sechs Sicherungen. Ein einziges System, überall erhältlich (Reichelt, Conrad, Amazon, Baumarkt), Ersatz als Sortimentskasten. Bewusst kein Kfz-Flachsicherungssystem.
+- **Feinsicherungen 5 × 20 mm**, die kleinen Glasröhrchen, für alle acht Sicherungen. Ein einziges System, überall erhältlich (Reichelt, Conrad, Amazon, Baumarkt), Ersatz als Sortimentskasten. Bewusst kein Kfz-Flachsicherungssystem.
 - **Träge** Varianten (Aufdruck „T“), weil Wandler, Boost und Motoren beim Einschalten kurz mehr Strom ziehen. Eine flinke Sicherung würde dabei grundlos auslösen.
 - **Platinenhalter zum Einlöten, mit Schutzkappe**, damit nichts blank liegt. Die Sicherung selbst lässt sich ohne Werkzeug tauschen.
 - **Raster:** Kein 5 × 20-Platinenhalter liegt exakt im 2,54-mm-Raster. Sie passen trotzdem, weil die Löcher etwas Spiel haben. Fotos von BLX-A-Haltern auf Lochraster ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) bestätigen das. Je kleiner die Abweichung, desto leichter sitzt der Halter.
@@ -254,7 +257,7 @@ Alle Schaltglieder werden vom ESP32 angesteuert, direkt oder über den MCP23017 
 | MCP23017 Interrupt | 1 |
 | **Summe** | **32 von 32** |
 
-**Am MCP23017:** Gates von CO2, Nebler und Peltier (Stufe 3, derselbe Pin wird in Stufe 4 RPWM), Abschalten der Umwälzpumpe (E95), H-Brücke (LPWM, Enable), 2× Füllstand, Leck, Watchdog (Rückmeldung, Sperre aufheben, E75), Lautstärkestufe des Piezos (Option, E85). Zusammen **12 von 16** (mit der Piezo-Option 13), 2 frei, 2 für Tasten reserviert (E59).
+**Am MCP23017:** Gates von CO2, Nebler und Peltier (Stufe 3, derselbe Pin wird in Stufe 4 RPWM), Abschalten der Umwälzpumpe (E95), H-Brücke (LPWM, Enable), 2× Füllstand, Leck, Watchdog (Rückmeldung, Sperre aufheben, E75), Lautstärkestufe des Piezos (Option, E85), Rückmeldungen von Hauptschalter und CO2-Schalter (E101, E102). Zusammen **14 von 16** (mit der Piezo-Option 15), 2 für Tasten reserviert (E59).
 
 **Begründung der Aufteilung:**
 - **Ohne I/O-Erweiterung reicht es nicht:** Über 40 Signale stehen 32 Pins gegenüber, und alle ESP32-S3-Module haben dieselbe Pinzahl. Ein größerer Speicher hilft hier nicht.
@@ -262,7 +265,7 @@ Alle Schaltglieder werden vom ESP32 angesteuert, direkt oder über den MCP23017 
 - **Was über den Expander läuft:** Langsames. Das Peltier wird nur ein- und ausgeschaltet (V20), die H-Brücke braucht also kein PWM. Die Umwälzpumpe ebenfalls: Bei ihr ist ein hängender Bus sogar harmlos, weil der Ausgang im letzten Zustand bleibt, im Normalbetrieb also „an“ (E58).
 - **Risiko:** Hängt der I²C-Bus, bleiben die Expander-Ausgänge im letzten Zustand. Die Firmware erkennt I²C-Fehler und öffnet den Hauptschalter. Hängt der ESP32 selbst, greift der Watchdog.
 - **Fühler:** DS18B20 Nr. 2 und der Kühlkörperfühler teilen sich einen Bus. Fällt er aus, bleibt nur DS18B20 Nr. 1, und das Heizen wird gesperrt ([03](03_firmware_und_betrieb.md)).
-- **Reserve:** Gerechnet ist mit allen fünf Adressleitungen der Matrix. Braucht der Zeilentreiber RT5960 nur drei ([13](13_led_matrix.md)), werden GPIO47 und GPIO48 frei. Darüber hinaus: zweiter MCP23017 am selben Bus (Adresse 0x21), oder die Interrupt-Leitung des MCP23017 aufgeben und den Expander abfragen.
+- **Reserve:** Gerechnet ist mit allen fünf Adressleitungen der Matrix. Braucht der Zeilentreiber RT5960 nur drei ([13](13_led_matrix.md)), werden GPIO47 und GPIO48 frei. Sie bekommen zuerst einen zweiten I²C-Bus, damit der MCP23017 einen Bus für sich allein hat (E100). Darüber hinaus: zweiter MCP23017 am selben Bus (Adresse 0x21), oder die Interrupt-Leitung des MCP23017 aufgeben und den Expander abfragen.
 
 ## Gehäuse und Kabelführung (Hinweise)
 
