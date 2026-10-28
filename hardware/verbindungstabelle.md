@@ -73,7 +73,7 @@ Vom Netzteil bis zu den Sicherungen. Alles vor den Zweigsicherungen F2–F6 ist 
 | A18 | X2 Minus | Leistungsmasse (Strang an den Lastanschlüssen entlang) | `GND`, bis 11,2 A | – | – | Draht 2,5 mm² | 2 | Rückleiter aller Lastzweige. Getrennt von der Signalmasse A07 bis zum Sternpunkt |
 | A19 | `+5V`-Verteilung | C2 | Puffer 5-V-Kreis | 5 V | GND | Beinchen | 1 | gegen Einbrüche durch Matrix, WLAN und Umwälzpumpe |
 
-**Bauhinweise (Ausfallanalyse, M11):** Litze in Schraubklemmen immer mit Aderendhülsen. Die Klemmen im 20-A-Pfad nach einigen Tagen Betrieb nachziehen, eine lockere Klemme wird heiß, ohne dass es jemand merkt. Den Wert jeder Sicherung neben ihren Halter schreiben. Polung der Elkos und der Freilaufdiode vor dem ersten Einschalten prüfen.
+**Bauhinweise (Ausfallanalyse, MA11):** Litze in Schraubklemmen immer mit Aderendhülsen. Die Klemmen im 20-A-Pfad nach einigen Tagen Betrieb nachziehen, eine lockere Klemme wird heiß, ohne dass es jemand merkt. Den Wert jeder Sicherung neben ihren Halter schreiben. Polung der Elkos und der Freilaufdiode vor dem ersten Einschalten prüfen.
 
 **X2 ist der Verteilpunkt:** Das Kabel von X1 ist oben eingeschraubt, die Drähte zu C1, F1 und Q1 (A04, A05, A11) sind unten an die Lötstifte von X2 gelötet. Ebenso am Minus: Signalmasse (A07) und Leistungsmasse (A18) gehen getrennt vom Lötstift ab.
 
@@ -132,7 +132,7 @@ Aufbau und Begründung in [14](../docs/konzept/14_watchdog_hauptschalter.md). Hi
 | B16 | U3 VOUT (Pin 3) | ATtiny VCC (Pin 8) | `+3V3_WD` | 3,3 V | GND | verlötet | 2 | C7 (1 µF) VOUT → GND, C5 (100 nF) direkt an Pin 8/Pin 4 |
 | B17 | U3 GND (Pin 1), ATtiny GND (Pin 4) | GND | | – | – | verlötet | 2 | |
 | B18 | ATtiny PB1 (Pin 6) | – | frei | – | – | – | Reserve | MISO der ISP-Leiste. In der Firmware als Ausgang Low setzen |
-| B20 | `+12V_SW` | R63 (27 kΩ) → MCP23017 GPB6 | Rückmeldung: Spannung hinter dem Hauptschalter, High = an | 12 V → 3,3 V | GND | verlötet | 2 | E100. R64 (10 kΩ) GPB6 → GND, C16 (100 nF) GPB6 → GND. Bei 12,6 V liegen 3,4 V am Eingang, bei 11,4 V noch 3,1 V (Schwelle 2,64 V). Selbsttest in 5 Schritten ([Ausfallanalyse](ausfallanalyse.md), M3). Der Teiler entlädt die Kondensatoren hinter Q1 nach dem Abschalten in einigen Sekunden |
+| B20 | `+12V_SW` | R63 (27 kΩ) → MCP23017 GPB6 | Rückmeldung: Spannung hinter dem Hauptschalter, High = an | 12 V → 3,3 V | GND | verlötet | 2 | E100. R64 (10 kΩ) GPB6 → GND, C16 (100 nF) GPB6 → GND. Bei 12,6 V liegen 3,4 V am Eingang, bei 11,4 V noch 3,1 V (Schwelle 2,64 V). Selbsttest in 5 Schritten ([Ausfallanalyse](ausfallanalyse.md), MA3). Der Teiler entlädt die Kondensatoren hinter Q1 nach dem Abschalten in einigen Sekunden |
 | B19 | X3 ISP-Steckleiste 2 × 3 | ATtiny Pins 1, 5, 6, 7, 8, 4 | Programmieren in der Schaltung | 3,3 V | GND | Stiftleiste 2 × 3 | Option | Nicht bestückt (E85): Der ATtiny wird außerhalb am Arduino Uno programmiert. **Nie den Uno (5 V) in der Schaltung anschließen** |
 
 **ATtiny85, Pinbelegung (E88):**
@@ -553,11 +553,11 @@ Was die Schaltung von der Firmware verlangt. Die Regeln aus [03](../docs/konzept
 - **Konsole über USB:** GPIO43 ist Matrix R1. Die Ausgabe der Firmware läuft über das native USB (in ESP-IDF „USB Serial/JTAG“), nicht über UART0. Nur der Bootloader schreibt beim Start noch kurz auf GPIO43, das ist harmlos.
 - **Matrix:** OE erst freigeben, wenn der DMA-Strom läuft. Helligkeitssumme auf ca. 1 A deckeln ([13](../docs/konzept/13_led_matrix.md)).
 - **Hauptschalter:** Q1 braucht nach der Freigabe ca. 3 ms bis „an“ und nach dem Wegnehmen ca. 45 ms bis „aus“ (B, E87). Lasten nach der Freigabe erst einschalten, wenn Q1 an ist.
-- **Selbsttest des Hauptschalters** beim Start und zu Beginn jeder Wartung, in fünf Schritten über die Rückmeldung an GPB6 ([Ausfallanalyse](ausfallanalyse.md), M3, E100). Schlägt ein Schritt fehl: Alarm, Lasten gesperrt.
-- **I²C-Fehler am MCP23017** ([Ausfallanalyse](ausfallanalyse.md), M1): sofort Hauptschalter aus, ATO und Dünger sperren, Alarm. Dann Bus freimachen (neun Takte auf SCL) und neu initialisieren. Gelingt das nicht: Grund im Flash vermerken und absichtlich keine Lebenszeichen mehr senden, damit der Watchdog ESP32 und MCP23017 zurücksetzt. Bleibt der Bus danach tot: Notbetrieb (Hauptschalter aus, nur zum Heizen wieder an, wenn das Wasser unter die Untergrenze fällt, ATO und Dünger gesperrt). Lebenszeichen nur aus einem Durchlauf, der seine Pflichtlesungen geschafft hat.
-- **Ausgänge des MCP23017 zurücklesen** (M6): bei jedem Durchlauf den Pinzustand (Register GPIO) mit dem Sollwert (OLAT) vergleichen und die Konfiguration (IODIR, IOCON) prüfen. Abweichung: Hauptschalter aus, Alarm, MCP neu setzen.
-- **CO2-Rückmeldung** (M4, E101): Bei eingeschaltetem Hauptschalter muss GPA6 High sein, solange das Ventil zu sein soll, und Low, solange es auf ist. Sonst Hauptschalter aus, Alarm.
-- **Gültige Uhrzeit** (M7): Die Uhrzeit des DS3232 gilt nur, wenn sein Merker für einen Oszillator-Stopp nicht gesetzt ist, oder wenn die Zeit aus dem Netz kommt. Ohne gültige Uhrzeit startet der Tag nur auf ein echtes Signal, nie über die Fallback-Uhrzeit.
+- **Selbsttest des Hauptschalters** beim Start und zu Beginn jeder Wartung, in fünf Schritten über die Rückmeldung an GPB6 ([Ausfallanalyse](ausfallanalyse.md), MA3, E100). Schlägt ein Schritt fehl: Alarm, Lasten gesperrt.
+- **I²C-Fehler am MCP23017** ([Ausfallanalyse](ausfallanalyse.md), MA1): sofort Hauptschalter aus, ATO und Dünger sperren, Alarm. Dann Bus freimachen (neun Takte auf SCL) und neu initialisieren. Gelingt das nicht: Grund im Flash vermerken und absichtlich keine Lebenszeichen mehr senden, damit der Watchdog ESP32 und MCP23017 zurücksetzt. Bleibt der Bus danach tot: Notbetrieb (Hauptschalter aus, nur zum Heizen wieder an, wenn das Wasser unter die Untergrenze fällt, ATO und Dünger gesperrt). Lebenszeichen nur aus einem Durchlauf, der seine Pflichtlesungen geschafft hat.
+- **Ausgänge des MCP23017 zurücklesen** (MA6): bei jedem Durchlauf den Pinzustand (Register GPIO) mit dem Sollwert (OLAT) vergleichen und die Konfiguration (IODIR, IOCON) prüfen. Abweichung: Hauptschalter aus, Alarm, MCP neu setzen.
+- **CO2-Rückmeldung** (MA4, E101): Bei eingeschaltetem Hauptschalter muss GPA6 High sein, solange das Ventil zu sein soll, und Low, solange es auf ist. Sonst Hauptschalter aus, Alarm.
+- **Gültige Uhrzeit** (MA7): Die Uhrzeit des DS3232 gilt nur, wenn sein Merker für einen Oszillator-Stopp nicht gesetzt ist, oder wenn die Zeit aus dem Netz kommt. Ohne gültige Uhrzeit startet der Tag nur auf ein echtes Signal, nie über die Fallback-Uhrzeit.
 - **Pumpen abschalten:** erst Servo auf Stopp, dann den Schalter aus.
 
 ## Prüfen beim Aufbau

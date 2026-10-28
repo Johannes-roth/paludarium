@@ -1,6 +1,6 @@
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (Schritt 1 erledigt: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
 
 Zwei Arten von Review:
 
@@ -43,6 +43,8 @@ Eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer
 | *Beispiel:* Peltier-Zweig | Kurzschluss | Ganzes Gerät startet neu, Netzteil schaltet kurz ab | Firmware (Neustart nach Freigabe, E48) | Hauptschalter beim Neustart aus, Sperre nach N Versuchen |
 
 Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss.
+
+**Erledigt am 28.10.2026:** [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“.
 
 ### Schritt 3 · Checkliste nach Fehlerklassen
 
@@ -125,6 +127,22 @@ Beim Einarbeiten des Interaktionskonzepts (E59–E66) aufgefallen:
 | [03](03_firmware_und_betrieb.md), [04](04_bedienung_und_alarme.md) | Laut 03 (Modi) stoppt die Wartung „Alarme“, also alle. Laut 04 (Quittieren) unterdrückt sie „die passenden Alarme“. Wichtig für die Frage, ob ein Leck-Alarm während Wartung und Bauteiltest durchkommt ([08](08_offene_fragen_und_ideen.md)) | Widerspruch |
 | [13](13_led_matrix.md) | Abschnitt „Helligkeit und Calm Tech“: „Farbe ergänzt die Status-LED, ersetzt sie aber nicht“. Die Status-LED ist seit E12 (22.10.2026) entfallen. **Erledigt am 28.10.2026** | Veraltet |
 | [00](00_README.md) | Zum Fund vom 22.10.: Die Frage „Tasten“ ist seit E59 entschieden (keine Tasten). **Erledigt am 26.10.2026** | Veraltet |
+
+### Funde aus der Ausfallanalyse (28.10.2026)
+
+Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hätte. Details und Nummern in der [Ausfallanalyse](../../hardware/ausfallanalyse.md).
+
+| Datei | Fund | Klasse | Stand |
+|---|---|---|---|
+| [02](02_hardware.md), [14](14_watchdog_hauptschalter.md) | **I²C-Bus als gemeinsamer Engpass** (Hinweis des Nutzers): Hängt er, frieren die Ausgänge des MCP23017 ein (offenes CO2-Ventil bleibt offen), Füllstand und Leck sind unlesbar, der ESP32 kann den Expander nicht selbst zurücksetzen, und der Watchdog merkt nichts | Unabhängigkeit der Schutzschichten | Gelöst: Ablauf für die Firmware (MA1), zweiter Bus sobald Pins frei (E99) |
+| [14](14_watchdog_hauptschalter.md) | Ein durchlegierter Hauptschalter, ein durchlegierter BC547 oder ein offener Gate-Pull-up ist still, die zweite Schicht fehlt dann unbemerkt | Unabhängigkeit der Schutzschichten | Gelöst: Rückmeldung und Selbsttest (E100) |
+| [10](10_aktorik.md), [03](03_firmware_und_betrieb.md) | Ein durchlegierter CO2-Schalter leitet nachts CO2 ein, ohne dass das Gerät es merkt | Sicherer Zustand pro Last | Gelöst: Rückmeldung des CO2-Schalters (E101) |
+| [02](02_hardware.md) | Ein klemmender Ausgang des MCP23017 wirkt wie ein durchlegierter Schalter | Sicherer Zustand pro Last | Gelöst: Ausgänge zurücklesen (Firmware, MA6) |
+| [02](02_hardware.md) | Die 5-V- und 3,3-V-Abgänge nach außen hatten keine eigene Sicherung: Ein nasses Kabel an Pumpe, Matrix oder Sensor hätte ESP32, Watchdog und Alarm mitgenommen. Die Aussage in 02, ein nasses Kabel lege nicht das ganze Gerät lahm, galt nur für die 12-V-Zweige | Feuchte, Strombelastbarkeit | Gelöst: F7, F8, 47 Ω (E102) |
+| [03](03_firmware_und_betrieb.md) | Mit falscher Uhrzeit (Knopfzelle leer) startet der Tag über die Fallback-Uhrzeit zur falschen Zeit, CO2 kann nachts laufen | Zustandswechsel | Gelöst: Regel für die Firmware (MA7) |
+| [03](03_firmware_und_betrieb.md) | Ein dauernd laufender Nebler bringt bis zu 24 W Wärme ins Wasser, mehr als der Heizer | Wärme | Gelöst: Diagnose „Temperatur steigt, obwohl nichts heizt“ (MA8) |
+| [12](12_bestand_dooa.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Offen, Idee Stromsensor ([08](08_offene_fragen_und_ideen.md)) |
+| [04](04_bedienung_und_alarme.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Offen, Doku-Review |
 
 ### Funde aus der Verbindungstabelle (28.10.2026)
 
