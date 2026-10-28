@@ -1,13 +1,13 @@
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
 
 Zwei Arten von Review:
 
 1. **Technik-Review:** Passen die Bauteile zusammen? Was passiert, wenn eines ausfällt?
 2. **Doku-Review:** Ist das Konzept widerspruchsfrei, aktuell und verständlich?
 
-Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten stehen. Der **Doku-Review** bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
+Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten stehen. Der **Doku-Review** bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). **Seit E107:** Der Doku-Review findet beim Umbau des Repos statt, nach der Bestellung und vor dem ersten Code ([18](18_projektplan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
 
 ---
 
@@ -50,7 +50,7 @@ Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · lief
 
 ### Schritt 3 · Checkliste nach Fehlerklassen
 
-Für jede Verbindung und jeden Betriebszustand:
+Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
 
 - [ ] **Masse und Rückströme:** Wird irgendwo eine Masse geschaltet? Wohin fließt der Strom, wenn ein Teil stromlos ist, aber noch Signalleitungen hat?
 - [ ] **Zustandswechsel:** Was passiert beim Einschalten, Booten, Absturz, Reset, Abschalten, Firmware-Update? Was tun die Pins in jeder dieser Phasen?
@@ -69,6 +69,7 @@ Für jede Verbindung und jeden Betriebszustand:
 - [ ] **Störungen:** Motoren, Ultraschall, WLAN, PWM neben empfindlichen Sensorleitungen?
 - [ ] **Unabhängigkeit der Schutzschichten:** Hängen zwei Schutzschichten heimlich vom selben Bauteil ab (gleiche Versorgung, gleicher Bus, gleiche Firmware)?
 - [ ] **Datenblatt der Versorgung:** Wie verhält sich das Netzteil bei Überlast und Kurzschluss? Passt das zu Sicherungen und Firmware?
+- [ ] **Ersetzte Teile:** Wurde ein Teil ersetzt (in [07](07_entscheidungen.md) „statt“, „vorher“, „geändert“), war ein anderes Teil vielleicht wegen des alten gewählt (Spannung, Strom, Pins, Platz). Passt es zum neuen noch?
 - [ ] **Lieferbarkeit:** Läuft ein Bauteil aus? Gibt es einen Ersatztyp? SMD vermeiden. Ist es einfach zu kaufen (E49)?
 
 ### Schritt 4 · Zweiter Blick von außen
@@ -147,6 +148,16 @@ Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hä
 | [08](08_offene_fragen_und_ideen.md), FG20 | Ein klemmender Peltier-Schalter kühlt das Wasser dauernd ab, die Obergrenze fängt das nicht | Sicherer Zustand pro Last | Gelöst: Kühlkörperfühler, Lüfter nach dem Nachlauf aus (E106) |
 | [12](12_bestand_dooa.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Offen, Idee Stromsensor ([08](08_offene_fragen_und_ideen.md)) |
 | [04](04_bedienung_und_alarme.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Offen, Doku-Review |
+
+### Veraltete Stellen nach ersetzten Teilen (28.10.2026)
+
+Bei einer Stichprobe zur Frage „A wurde wegen B gewählt, B ist inzwischen C“ aufgefallen. Alle nur Doku, kein technischer Konflikt. Daraus entstand der Prüfpunkt „Ersetzte Teile“ in Schritt 3.
+
+| Datei | Fund | Art | Stand |
+|---|---|---|---|
+| [03](03_firmware_und_betrieb.md) | „Sommer: Kühlen“ beschreibt das Kühlen über die H-Brücke. In Stufe 3 schaltet ein D4184 das Peltier, die H-Brücke kommt erst in Stufe 4 (E97) | Veraltet | Offen, Doku-Review beim Umbau |
+| [07](07_entscheidungen.md), E8 | Nennt die RTC DS3231 ohne Hinweis auf E84 (DFR0821 mit DS3232). Harmlos, der Chip ist kompatibel | Veraltet | Offen, Doku-Review beim Umbau |
+| [18](18_projektplan.md) | Stufe 3: „Mit welchem Schalter, ist offen“, entschieden mit E97 | Veraltet | Erledigt am 28.10.2026 |
 
 ### Funde aus der Verbindungstabelle (28.10.2026)
 
