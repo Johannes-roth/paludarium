@@ -1,57 +1,57 @@
 {
   "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware/verbindungstabelle.md.",
   "canvas": {
-    "w": 1780,
-    "h": 1330
+    "w": 2312,
+    "h": 1728
   },
   "zones": {
     "A": {
-      "x": 20,
-      "y": 20,
-      "w": 410,
-      "h": 1290,
+      "x": 24,
+      "y": 24,
+      "w": 536,
+      "h": 1680,
       "label": "A · Versorgung und Absicherung"
     },
     "B": {
-      "x": 450,
-      "y": 20,
-      "w": 410,
-      "h": 300,
+      "x": 584,
+      "y": 24,
+      "w": 536,
+      "h": 392,
       "label": "B · Hauptschalter und Watchdog"
     },
     "C": {
-      "x": 450,
-      "y": 340,
-      "w": 410,
-      "h": 480,
+      "x": 584,
+      "y": 440,
+      "w": 536,
+      "h": 624,
       "label": "C · ESP32 und MCP23017"
     },
     "D": {
-      "x": 880,
-      "y": 20,
-      "w": 440,
-      "h": 380,
+      "x": 1144,
+      "y": 24,
+      "w": 576,
+      "h": 560,
       "label": "D · Matrix"
     },
     "E": {
-      "x": 880,
-      "y": 420,
-      "w": 440,
-      "h": 400,
+      "x": 1144,
+      "y": 600,
+      "w": 576,
+      "h": 464,
       "label": "E · Bedienung"
     },
     "F": {
-      "x": 1340,
-      "y": 20,
-      "w": 420,
-      "h": 800,
+      "x": 1744,
+      "y": 24,
+      "w": 544,
+      "h": 1040,
       "label": "F · Sensoren"
     },
     "G": {
-      "x": 450,
-      "y": 840,
-      "w": 1310,
-      "h": 470,
+      "x": 584,
+      "y": 1088,
+      "w": 1704,
+      "h": 608,
       "label": "G · Lasten"
     }
   },
@@ -59,8 +59,8 @@
     "PSU": {
       "type": "psu",
       "group": "A",
-      "x": 40,
-      "y": 54,
+      "x": 48,
+      "y": 72,
       "label": "Netzteil",
       "sub": "Meanwell GST220A12, 12 V / 15 A",
       "prio": "1",
@@ -71,77 +71,77 @@
     "X1": {
       "type": "jack",
       "group": "A",
-      "x": 220,
-      "y": 58,
+      "x": 288,
+      "y": 72,
       "sub": "Netzteil-Buchse"
     },
     "X2": {
       "type": "terminal",
       "group": "A",
-      "x": 330,
-      "y": 58,
+      "x": 432,
+      "y": 72,
       "sub": "Einspeisung + Sternpunkt"
     },
     "F1": {
       "type": "fuse",
       "group": "A",
-      "x": 40,
-      "y": 190
+      "x": 48,
+      "y": 248
     },
     "U1": {
       "type": "pololu",
       "group": "A",
-      "x": 40,
-      "y": 260,
+      "x": 48,
+      "y": 336,
       "sub": "Buck 12 → 5 V"
     },
     "F8": {
       "type": "fuse",
       "group": "A",
-      "x": 230,
-      "y": 270
+      "x": 296,
+      "y": 352
     },
     "F7": {
       "type": "fuse",
       "group": "A",
-      "x": 230,
-      "y": 330
+      "x": 296,
+      "y": 432
     },
     "F2": {
       "type": "fuse",
       "group": "A",
-      "x": 250,
-      "y": 720
+      "x": 328,
+      "y": 936
     },
     "F3": {
       "type": "fuse",
       "group": "A",
-      "x": 250,
-      "y": 790
+      "x": 328,
+      "y": 1024
     },
     "F4": {
       "type": "fuse",
       "group": "A",
-      "x": 250,
-      "y": 860
+      "x": 328,
+      "y": 1120
     },
     "F5": {
       "type": "fuse",
       "group": "A",
-      "x": 250,
-      "y": 930
+      "x": 328,
+      "y": 1208
     },
     "F6": {
       "type": "fuse",
       "group": "A",
-      "x": 250,
-      "y": 1000
+      "x": 328,
+      "y": 1296
     },
     "GND": {
       "type": "gnd",
       "group": "A",
-      "x": 40,
-      "y": 1200,
+      "x": 48,
+      "y": 1560,
       "label": "Masse (GND)",
       "sub": "Sternpunkt an X2 Minus",
       "prio": "1",
@@ -150,91 +150,91 @@
     "Q1": {
       "type": "to220",
       "group": "B",
-      "x": 480,
-      "y": 80,
+      "x": 624,
+      "y": 104,
       "sub": "Hauptschalter (high-side)"
     },
     "U3": {
       "type": "to92",
       "group": "B",
-      "x": 620,
-      "y": 90,
+      "x": 808,
+      "y": 120,
       "sub": "3,3 V Watchdog"
     },
     "U2": {
       "type": "dip",
       "group": "B",
-      "x": 740,
-      "y": 84,
+      "x": 960,
+      "y": 112,
       "pins": 8,
       "sub": "Watchdog"
     },
     "X3": {
       "type": "header",
       "group": "B",
-      "x": 740,
-      "y": 250,
+      "x": 960,
+      "y": 328,
       "poles": 6,
       "sub": "ISP (Option)"
     },
     "U4": {
       "type": "devkit",
       "group": "C",
-      "x": 470,
-      "y": 420
+      "x": 608,
+      "y": 544
     },
     "U5": {
       "type": "dip",
       "group": "C",
-      "x": 740,
-      "y": 444,
+      "x": 960,
+      "y": 576,
       "pins": 28,
       "sub": "I/O-Erweiterung"
     },
     "U6": {
       "type": "dip",
       "group": "D",
-      "x": 900,
-      "y": 86,
+      "x": 1176,
+      "y": 96,
       "pins": 20,
       "sub": "Pegelwandler"
     },
     "U7": {
       "type": "dip",
       "group": "D",
-      "x": 1010,
-      "y": 86,
+      "x": 1176,
+      "y": 368,
       "pins": 20,
       "sub": "Pegelwandler"
     },
     "X4": {
       "type": "boxheader",
       "group": "D",
-      "x": 1120,
-      "y": 70,
+      "x": 1416,
+      "y": 168,
       "sub": "HUB75"
     },
     "JP1": {
       "type": "header",
       "group": "D",
-      "x": 1120,
-      "y": 170,
+      "x": 1416,
+      "y": 280,
       "poles": 2,
       "sub": "Jumper E"
     },
     "X5": {
       "type": "jst",
       "group": "D",
-      "x": 1120,
-      "y": 290,
+      "x": 1416,
+      "y": 440,
       "poles": 2,
       "sub": "Matrix-Strom"
     },
     "PANEL": {
       "type": "panel",
       "group": "D",
-      "x": 1190,
-      "y": 150,
+      "x": 1560,
+      "y": 232,
       "label": "LED-Matrix",
       "sub": "Houkem P1.25 64×32",
       "prio": "1",
@@ -245,16 +245,16 @@
     "X6": {
       "type": "header",
       "group": "E",
-      "x": 910,
-      "y": 480,
+      "x": 1184,
+      "y": 664,
       "poles": 4,
       "sub": "Encoder"
     },
     "ENC": {
       "type": "knob",
       "group": "E",
-      "x": 1080,
-      "y": 462,
+      "x": 1408,
+      "y": 648,
       "label": "Drehencoder",
       "sub": "KY-040, später Elma E33",
       "prio": "2",
@@ -265,31 +265,31 @@
     "X24": {
       "type": "header",
       "group": "E",
-      "x": 910,
-      "y": 650,
+      "x": 1184,
+      "y": 888,
       "poles": 2,
       "sub": "Piezo"
     },
     "LS1": {
       "type": "piezo",
       "group": "E",
-      "x": 1080,
-      "y": 630,
+      "x": 1408,
+      "y": 856,
       "sub": "Piezo-Signalgeber"
     },
     "X7": {
       "type": "header",
       "group": "F",
-      "x": 1360,
-      "y": 64,
+      "x": 1768,
+      "y": 80,
       "poles": 3,
       "sub": "Temp. 1"
     },
     "T1": {
       "type": "probe",
       "group": "F",
-      "x": 1530,
-      "y": 56,
+      "x": 1992,
+      "y": 72,
       "label": "Temperaturfühler 1",
       "sub": "DS18B20 (KIT0021)",
       "prio": "4",
@@ -300,16 +300,16 @@
     "X8": {
       "type": "header",
       "group": "F",
-      "x": 1360,
-      "y": 144,
+      "x": 1768,
+      "y": 184,
       "poles": 3,
       "sub": "Temp. 2"
     },
     "T2": {
       "type": "probe",
       "group": "F",
-      "x": 1530,
-      "y": 136,
+      "x": 1992,
+      "y": 176,
       "label": "Temperaturfühler 2",
       "sub": "DS18B20 (KIT0021)",
       "prio": "4",
@@ -320,8 +320,8 @@
     "T3": {
       "type": "probe",
       "group": "F",
-      "x": 1530,
-      "y": 212,
+      "x": 1992,
+      "y": 272,
       "label": "Kühlkörperfühler",
       "sub": "DS18B20",
       "prio": "6",
@@ -332,56 +332,56 @@
     "U8": {
       "type": "module",
       "group": "F",
-      "x": 1360,
-      "y": 296,
+      "x": 1768,
+      "y": 384,
       "sub": "RTC DS3232",
       "color": "#1f6fb2"
     },
     "X10": {
       "type": "header",
       "group": "F",
-      "x": 1360,
-      "y": 392,
+      "x": 1768,
+      "y": 512,
       "poles": 4,
       "sub": "Licht"
     },
     "U9": {
       "type": "module",
       "group": "F",
-      "x": 1530,
-      "y": 380,
+      "x": 1992,
+      "y": 496,
       "sub": "Lichtsensor VEML7700",
       "color": "#1d1d1f"
     },
     "X11": {
       "type": "header",
       "group": "F",
-      "x": 1360,
-      "y": 472,
+      "x": 1768,
+      "y": 616,
       "poles": 4,
       "sub": "Leitwert"
     },
     "U10": {
       "type": "module",
       "group": "F",
-      "x": 1530,
-      "y": 460,
+      "x": 1992,
+      "y": 600,
       "sub": "Leitwert EZO-EC",
       "color": "#2b2b2b"
     },
     "X12": {
       "type": "header",
       "group": "F",
-      "x": 1360,
-      "y": 552,
+      "x": 1768,
+      "y": 720,
       "poles": 3,
       "sub": "Füllstand 1"
     },
     "L1": {
       "type": "level",
       "group": "F",
-      "x": 1530,
-      "y": 540,
+      "x": 1992,
+      "y": 704,
       "label": "Füllstand 1",
       "sub": "SEN0205, Arbeitsniveau",
       "prio": "4",
@@ -392,16 +392,16 @@
     "X13": {
       "type": "header",
       "group": "F",
-      "x": 1360,
-      "y": 632,
+      "x": 1768,
+      "y": 824,
       "poles": 3,
       "sub": "Füllstand 2"
     },
     "L2": {
       "type": "level",
       "group": "F",
-      "x": 1530,
-      "y": 620,
+      "x": 1992,
+      "y": 808,
       "label": "Füllstand 2",
       "sub": "SEN0205, Überfüllschutz",
       "prio": "4",
@@ -412,16 +412,16 @@
     "X14": {
       "type": "header",
       "group": "F",
-      "x": 1360,
-      "y": 712,
+      "x": 1768,
+      "y": 928,
       "poles": 3,
       "sub": "Leck"
     },
     "LEAK": {
       "type": "leak",
       "group": "F",
-      "x": 1530,
-      "y": 700,
+      "x": 1992,
+      "y": 912,
       "label": "Leckagesensor",
       "sub": "Adafruit 4965",
       "prio": "4",
@@ -432,22 +432,22 @@
     "M1": {
       "type": "d4184",
       "group": "G",
-      "x": 470,
-      "y": 884,
+      "x": 608,
+      "y": 1152,
       "sub": "CO2"
     },
     "X15": {
       "type": "jack",
       "group": "G",
-      "x": 800,
-      "y": 892,
+      "x": 1040,
+      "y": 1160,
       "sub": "„CO2“"
     },
     "CO2V": {
       "type": "valve",
       "group": "G",
-      "x": 930,
-      "y": 880,
+      "x": 1208,
+      "y": 1144,
       "label": "CO2-Magnetventil",
       "sub": "12 V, Freilaufdiode D4",
       "prio": "2",
@@ -458,29 +458,29 @@
     "M2": {
       "type": "d4184",
       "group": "G",
-      "x": 470,
-      "y": 984,
+      "x": 608,
+      "y": 1280,
       "sub": "Nebler"
     },
     "U11": {
       "type": "pololu",
       "group": "G",
-      "x": 640,
-      "y": 984,
+      "x": 832,
+      "y": 1280,
       "sub": "Boost 12 → 24 V"
     },
     "X16": {
       "type": "jack",
       "group": "G",
-      "x": 800,
-      "y": 992,
+      "x": 1040,
+      "y": 1288,
       "sub": "„NEBEL 24 V“"
     },
     "MIST": {
       "type": "mist",
       "group": "G",
-      "x": 930,
-      "y": 980,
+      "x": 1208,
+      "y": 1272,
       "label": "Nebler",
       "sub": "DOOA Mistflow, 24 V",
       "prio": "3",
@@ -491,23 +491,23 @@
     "M3": {
       "type": "d4184",
       "group": "G",
-      "x": 470,
-      "y": 1084,
+      "x": 608,
+      "y": 1408,
       "sub": "Umwälzpumpe"
     },
     "X17": {
       "type": "jst",
       "group": "G",
-      "x": 800,
-      "y": 1096,
+      "x": 1040,
+      "y": 1424,
       "poles": 2,
       "sub": "Pumpe"
     },
     "UWP": {
       "type": "pump",
       "group": "G",
-      "x": 930,
-      "y": 1080,
+      "x": 1208,
+      "y": 1408,
       "label": "Umwälzpumpe",
       "sub": "5 V, sicherer Zustand: an",
       "prio": "3",
@@ -518,29 +518,29 @@
     "M4": {
       "type": "d4184",
       "group": "G",
-      "x": 470,
-      "y": 1184,
+      "x": 608,
+      "y": 1536,
       "sub": "Heizer"
     },
     "X20": {
       "type": "jack",
       "group": "G",
-      "x": 730,
-      "y": 1192,
+      "x": 952,
+      "y": 1552,
       "sub": "Heizer 1"
     },
     "X21": {
       "type": "jack",
       "group": "G",
-      "x": 830,
-      "y": 1192,
+      "x": 1080,
+      "y": 1552,
       "sub": "Heizer 2"
     },
     "HEIZ": {
       "type": "heater",
       "group": "G",
-      "x": 930,
-      "y": 1180,
+      "x": 1208,
+      "y": 1536,
       "label": "Heizer",
       "sub": "Nissō, 12 V",
       "prio": "6",
@@ -551,30 +551,30 @@
     "U12": {
       "type": "pololu",
       "group": "G",
-      "x": 1110,
-      "y": 900,
+      "x": 1440,
+      "y": 1168,
       "sub": "Buck 12 → 6 V"
     },
     "Q9": {
       "type": "to220",
       "group": "G",
-      "x": 1280,
-      "y": 872,
+      "x": 1664,
+      "y": 1136,
       "sub": "ATO-Schalter"
     },
     "X18": {
       "type": "header",
       "group": "G",
-      "x": 1440,
-      "y": 896,
+      "x": 1872,
+      "y": 1168,
       "poles": 3,
       "sub": "ATO"
     },
     "ATO": {
       "type": "pump",
       "group": "G",
-      "x": 1580,
-      "y": 880,
+      "x": 2056,
+      "y": 1144,
       "label": "ATO-Pumpe",
       "sub": "DFR0523, 6 V",
       "prio": "4",
@@ -585,23 +585,23 @@
     "Q11": {
       "type": "to220",
       "group": "G",
-      "x": 1280,
-      "y": 984,
+      "x": 1664,
+      "y": 1280,
       "sub": "Dünger-Schalter"
     },
     "X19": {
       "type": "header",
       "group": "G",
-      "x": 1440,
-      "y": 1008,
+      "x": 1872,
+      "y": 1312,
       "poles": 3,
       "sub": "Dünger"
     },
     "DUENG": {
       "type": "pump",
       "group": "G",
-      "x": 1580,
-      "y": 992,
+      "x": 2056,
+      "y": 1288,
       "label": "Dünger-Pumpe",
       "sub": "DFR0523, 6 V",
       "prio": "4",
@@ -612,29 +612,29 @@
     "M5": {
       "type": "d4184",
       "group": "G",
-      "x": 1110,
-      "y": 1096,
+      "x": 1440,
+      "y": 1424,
       "sub": "Peltier (Stufe 3)"
     },
     "M6": {
       "type": "bts7960",
       "group": "G",
-      "x": 1110,
-      "y": 1196,
+      "x": 1440,
+      "y": 1552,
       "sub": "H-Brücke (Stufe 4)"
     },
     "X22": {
       "type": "terminal",
       "group": "G",
-      "x": 1440,
-      "y": 1108,
+      "x": 1872,
+      "y": 1440,
       "sub": "Peltier"
     },
     "PELT": {
       "type": "peltier",
       "group": "G",
-      "x": 1580,
-      "y": 1096,
+      "x": 2056,
+      "y": 1424,
       "label": "Peltier-Kühler",
       "sub": "DYT AQ-75C, umgebaut",
       "prio": "6",
@@ -645,16 +645,16 @@
     "X23": {
       "type": "header",
       "group": "G",
-      "x": 1440,
-      "y": 1220,
+      "x": 1872,
+      "y": 1584,
       "poles": 4,
       "sub": "Lüfter"
     },
     "FAN": {
       "type": "fan",
       "group": "G",
-      "x": 1580,
-      "y": 1196,
+      "x": 2056,
+      "y": 1552,
       "label": "Lüfter",
       "sub": "Noctua, 12 V PWM",
       "prio": "6",

@@ -14,10 +14,14 @@ Aufruf aus dem Repo-Wurzelverzeichnis:  python3 hardware/aufbauplan/build.py
 Mit --check endet das Skript mit Fehlercode 1, wenn es Hinweise gibt.
 """
 import json
+import time
 import re
 import sys
 from datetime import date
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import route  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -189,6 +193,7 @@ def main():
         elif not n.get("extern") and nid != "GND":
             warnings.append(f"{nid} ist im Layout, fehlt aber in den Bauteillisten")
         node.setdefault("label", nid)
+        node["w"], node["h"] = route.node_size(node)
         nodes[nid] = node
 
     owners = layout["owners"]
@@ -342,8 +347,49 @@ def main():
     # Kabel zu externen Geräten (aus dem Layout)
     cables = []
     pairs = {frozenset((e["a"], e["b"])) for e in edges.values()}
+    edge_list = []
+    for i, e in enumerate(edges.values()):
+        e["id"] = f"e{i}"
+        edge_list.append(e)
+    k = 0
     for c in layout["cables"]:
-        cables.append(dict(c, kind="cable", doppelt=frozenset((c["from"], c["to"])) in pairs))
+        doppelt = frozenset((c["from"], c["to"])) in pairs
+        cab = dict(c, kind="cable", doppelt=doppelt)
+        if not doppelt:
+            cab["id"] = f"c{k}"
+            k += 1
+        cables.append(cab)
+
+    # ---- Eckige Leitungsführung ----
+    def is_supply(e):
+        if e["kind"] != "power":
+            return False
+        for n_, p_ in ((e["a"], e["ap"]), (e["b"], e["bp"])):
+            if n_ == "U1" and e["volt"] == 5.0:
+                return True
+            if n_ == "U4" and p_ == "J1-1":
+                return True
+        return False
+
+    routable = [e for e in edge_list if e["kind"] != "gnd"] + \
+               [dict(a=c["from"], ap=None, b=c["to"], bp=None, kind="cable", volt=None, id=c["id"])
+                for c in cables if not c["doppelt"]]
+    for e in edge_list:
+        e["versorgung"] = is_supply(e)
+    t0 = time.time()
+    r_all = route.route_all(nodes, routable, layout["canvas"], skip=set(), zones=layout["zones"])
+    r_flag = route.route_all(nodes, routable, layout["canvas"], skip={e["id"] for e in edge_list if e["versorgung"]}, zones=layout["zones"])
+    for e in edge_list:
+        e["weg"] = r_all.get(e["id"])
+        e["weg_fahnen"] = r_flag.get(e["id"])
+    for c in cables:
+        if not c["doppelt"]:
+            c["weg"] = r_all.get(c["id"])
+            c["weg_fahnen"] = r_flag.get(c["id"])
+    unrouted = [e["id"] for e in routable if e["id"] not in r_all]
+    if unrouted:
+        warnings.append(f"Für {len(unrouted)} Verbindungen fand sich kein eckiger Weg (Layout zu eng?)")
+    print(f"Leitungsführung: {time.time() - t0:.1f} s")
 
     # ---- Prüfungen ----
     nrs = [l["nr"] for l in lines_out]
@@ -397,12 +443,13 @@ def main():
         "prioritaeten": prio_names,
         "netze": nets,
         "zonen": layout["zones"],
+        "raster": route.G,
         "canvas": layout["canvas"],
         "bauteile": nodes,
         "kleinteile": {k: v for k, v in parts.items() if k != "_ohne" and k not in nodes},
         "sonstige_teile": parts.get("_ohne", []),
         "leitungen": lines_out,
-        "kanten": list(edges.values()),
+        "kanten": edge_list,
         "kabel": cables,
         "pins": {"U4": esp_pin_rows, "U5": mcp_pin_rows, "U2": tiny_pin_rows},
         "hinweise": warnings,

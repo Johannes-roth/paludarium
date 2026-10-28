@@ -150,6 +150,12 @@ a { color: var(--accent); }
 .node:focus { outline: none; }
 .node:focus-visible .sel { opacity: 1; }
 .pinmark { fill: var(--accent); }
+.badge rect { fill: var(--surface); stroke: var(--gnd); stroke-width: 1.2; }
+.badge text { font: 600 10px var(--f-mono); fill: var(--ink); }
+.badge.gnd text { font-size: 12px; }
+.badge.v5 rect { stroke: var(--w5); } .badge.v33 rect { stroke: var(--w33); }
+.bdg { font: 600 11px var(--f-mono); border: 1.2px solid var(--gnd); border-radius: 4px; padding: 0 4px; justify-self: start; }
+.bdg.v5 { border-color: var(--w5); }
 .faded { opacity: .09; }
 .ghost { opacity: .42; }
 .hidden { display: none; }
@@ -179,6 +185,8 @@ a { color: var(--accent); }
       <span class="prio-name" id="prioName"></span></div>
     <div class="tgroup"><span class="tlabel">Baugruppen</span><span id="groupTogs" class="tgroup"></span></div>
     <div class="tgroup"><span class="tlabel">Leitungen</span><span id="kindTogs" class="tgroup"></span></div>
+    <div class="tgroup"><span class="tlabel">Linien</span><div class="seg" id="viewSeg"><button type="button" data-v="eckig">eckig</button><button type="button" data-v="bogen">geschwungen</button></div>
+      <button class="tog" id="fahnenTog" type="button" title="5-V- und 3,3-V-Leitungen ausblenden und als Schild am Bauteil zeigen">5 V / 3,3 V als Schild</button></div>
     <div class="tgroup"><span class="tlabel">Ausgefiltertes</span><div class="seg" id="modeSeg"><button type="button" data-m="fade">abblenden</button><button type="button" data-m="hide">ausblenden</button></div></div>
   </div></div>
   <main class="stage">
@@ -211,44 +219,19 @@ const STDPINS = {
 };
 STDPINS.U7 = STDPINS.U6;
 
-/* ---------- Größen der Bauteilformen ---------- */
-function size(n) {
-  switch (n.type) {
-    case "psu": return [160, 64];
-    case "jack": return [56, 46];
-    case "terminal": return [90, 46];
-    case "fuse": return [120, 30];
-    case "pololu": return [120, 70];
-    case "to220": return [62, 96];
-    case "to92": return [52, 60];
-    case "dip": return [n.pins >= 20 ? 92 : 78, n.pins / 2 * 16 + 26];
-    case "devkit": return [210, 22 * 15 + 66];
-    case "header": return [n.poles * 12 + 30, 32];
-    case "boxheader": return [84, 40];
-    case "jst": return [n.poles * 12 + 34, 32];
-    case "panel": return [124, 70];
-    case "knob": return [80, 80];
-    case "piezo": return [70, 70];
-    case "module": return [124, 58];
-    case "d4184": return [140, 62];
-    case "bts7960": return [150, 72];
-    case "gnd": return [170, 54];
-    default: return [140, 56];
-  }
-}
-for (const n of Object.values(N)) { const [w, h] = size(n); n.w = w; n.h = h; }
-
+/* ---------- Geometrie: Größen und Pinraster kommen aus build.py/route.py ---------- */
+const DIP_TOP = 24, PITCH = 16, DEVKIT_TOP = 56;
 function pinPos(n, pin) {
   if (!pin) return null;
   if (n.type === "devkit") {
     const m = /^J([13])-(\d+)/.exec(pin); if (!m) return null;
     const i = +m[2], left = m[1] === "1";
-    return { x: n.x + (left ? 0 : n.w), y: n.y + 52 + (i - 1) * 15, dx: left ? -1 : 1, dy: 0 };
+    return { x: n.x + (left ? 0 : n.w), y: n.y + DEVKIT_TOP + (i - 1) * PITCH, dx: left ? -1 : 1, dy: 0 };
   }
   if (n.type === "dip") {
     const k = +pin, half = n.pins / 2; if (!k) return null;
-    if (k <= half) return { x: n.x, y: n.y + 22 + (k - 1) * 16, dx: -1, dy: 0 };
-    return { x: n.x + n.w, y: n.y + 22 + (n.pins - k) * 16, dx: 1, dy: 0 };
+    if (k <= half) return { x: n.x, y: n.y + DIP_TOP + (k - 1) * PITCH, dx: -1, dy: 0 };
+    return { x: n.x + n.w, y: n.y + DIP_TOP + (n.pins - k) * PITCH, dx: 1, dy: 0 };
   }
   return null;
 }
@@ -309,12 +292,12 @@ function drawNode(n) {
         t(10, 22, n.kennz, "on") + below(n); break;
     case "dip": {
       const half = n.pins / 2, names = STDPINS[n.id] || [];
-      s = `<rect width="${w}" height="${h}" rx="4" fill="var(--chip)"/><path d="M${w/2-8},0 A8,8 0 0 0 ${w/2+8},0" fill="var(--bg)"/>`;
+      s = `<rect width="${w}" height="${h}" rx="4" fill="var(--chip)"/><path d="M${w/2-8},0 A8,8 0 0 0 ${w/2+8},0" fill="var(--bg)"/><circle cx="12" cy="10" r="2.5" fill="var(--metal-dark)"/>`;
       for (let k = 1; k <= n.pins; k++) {
         const p = pinPos(n, String(k)), ly = p.y - n.y, left = k <= half;
         s += `<rect x="${left ? -7 : w}" y="${ly - 2.5}" width="7" height="5" fill="var(--metal)"/>`;
-        s += t(left ? 4 : w - 4, ly + 3, names[k - 1] || k, "ptxt" + (/^NC$/.test(names[k-1]) ? " dim" : ""), left ? "" : 'text-anchor="end"');
-        s += t(left ? -9 : w + 9, ly + 3, k, "pnum", left ? 'text-anchor="end"' : "");
+        const nm = names[k - 1] || "";
+        s += t(left ? 4 : w - 4, ly + 3, left ? `${k} ${nm}` : `${nm} ${k}`, "ptxt" + (/^NC$/.test(nm) ? " dim" : ""), left ? "" : 'text-anchor="end"');
       }
       s += t(0, -22, titleOf(n), "lbl") + t(0, -8, captionOf(n), "lbl2");
       break; }
@@ -392,15 +375,29 @@ const colorOf = e => e.kind === "gnd" ? "var(--gnd)" : e.kind === "cable" ? "var
   ({24: "var(--w24)", 12: "var(--w12)", 6: "var(--w6)", 5: "var(--w5)", 3.3: "var(--w33)"}[e.volt] || "var(--gnd)");
 const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.wire ? 1.2 + e.wire * 1.1 : 2;
 const dashOf = e => e.kind === "switched" ? "7 4" : e.kind === "cable" ? "2 5" : "";
-const EDGES = DATA.kanten.map((e, i) => ({ ...e, id: "e" + i, prio: minPrio(e.lines.map(nr => LINES[nr].prio)) }))
-  .concat(DATA.kabel.filter(c => !c.doppelt).map((c, i) => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: "c" + i })));
+const ALL_EDGES = DATA.kanten.map(e => ({ ...e, prio: minPrio(e.lines.map(nr => LINES[nr].prio)) }));
+const EDGES = ALL_EDGES.filter(e => e.kind !== "gnd")
+  .concat(DATA.kabel.filter(c => !c.doppelt).map(c => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: c.id, weg: c.weg, weg_fahnen: c.weg_fahnen })));
+/* Masse und (wahlweise) Versorgung als Zeichen am Bauteil statt als Leitung */
+function badgesOf(id) {
+  const out = [];
+  const g = ALL_EDGES.filter(e => e.kind === "gnd" && (e.a === id || e.b === id) && id !== "GND");
+  if (g.length) out.push({ k: "gnd", txt: "⏚", tip: "an Masse: " + [...new Set(g.flatMap(e => e.lines))].join(", "), prio: minPrio(g.map(e => e.prio)) });
+  if (S.fahnen) {
+    for (const [v, lab] of [[5, "5 V"], [3.3, "3,3 V"]]) {
+      const f = ALL_EDGES.filter(e => e.versorgung && e.volt === v && (e.a === id || e.b === id) && !(id === "U1" && v === 5) && !(id === "U4" && v === 3.3));
+      if (f.length) out.push({ k: v === 5 ? "v5" : "v33", txt: lab, tip: `${lab} über ` + [...new Set(f.flatMap(e => e.lines))].join(", "), prio: minPrio(f.map(e => e.prio)) });
+    }
+  }
+  return out;
+}
 function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); return d.length ? String(Math.min(...d)) : (ps.includes("Option") ? "Option" : ps.includes("Reserve") ? "Reserve" : ""); }
 
 /* ---------- Zustand ---------- */
 const GROUPS = Object.keys(DATA.zonen);
-let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", sel: null };
-try { const saved = JSON.parse(localStorage.getItem("aufbauplan") || "null"); if (saved) S = { ...S, ...saved, sel: null }; } catch (e) {}
-const save = () => { try { localStorage.setItem("aufbauplan", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
+let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, cable: true }, mode: "fade", view: "eckig", fahnen: false, sel: null };
+try { const saved = JSON.parse(localStorage.getItem("aufbauplan2") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
+const save = () => { try { localStorage.setItem("aufbauplan2", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
 
 /* ---------- SVG aufbauen ---------- */
 const svg = document.getElementById("plan"), world = document.getElementById("world");
@@ -408,15 +405,39 @@ function build() {
   document.getElementById("zones").innerHTML = Object.entries(DATA.zonen).map(([g, z]) =>
     `<g class="zone" data-g="${g}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14"/><text x="${z.x + 14}" y="${z.y + 22}">${esc(z.label)}</text></g>`).join("");
   document.getElementById("nodes").innerHTML = Object.values(N).map(n =>
-    `<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})" tabindex="0" role="button" aria-label="${esc(titleOf(n))}"><title>${esc(titleOf(n) + " – " + captionOf(n))}</title>${drawNode(n)}</g>`).join("");
-  document.getElementById("edges").innerHTML = EDGES.map(e => {
+    `<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})" tabindex="0" role="button" aria-label="${esc(titleOf(n))}"><title>${esc(titleOf(n) + " – " + captionOf(n))}</title>${drawNode(n)}${drawBadges(n)}</g>`).join("");
+  document.getElementById("edges").innerHTML = EDGES.filter(e => !(S.fahnen && e.versorgung)).map(e => {
     const a = N[e.a], b = N[e.b];
     const pa = pinPos(a, e.ap) || sideAnchor(a, b), pb = pinPos(b, e.bp) || sideAnchor(b, a);
-    const d = pathFor(pa, pb), sw = widthOf(e);
+    const weg = S.fahnen ? e.weg_fahnen : e.weg;
+    const d = S.view === "eckig" && weg ? orthoPath(weg) : pathFor(pa, pb), sw = widthOf(e);
     const tip = e.kind === "cable" ? e.label : e.lines.map(nr => `${nr}: ${LINES[nr].signal}`).join("\n");
     const marks = [e.ap && pinPos(a, e.ap), e.bp && pinPos(b, e.bp)].filter(Boolean).map(p => `<circle class="pinmark" cx="${p.x}" cy="${p.y}" r="2.6"/>`).join("");
     return `<g class="edge" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title><path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
   }).join("");
+}
+
+function orthoPath(p) {
+  const r = 5; let d = `M${p[0][0]},${p[0][1]}`;
+  for (let i = 1; i < p.length - 1; i++) {
+    const [x0, y0] = p[i - 1], [x1, y1] = p[i], [x2, y2] = p[i + 1];
+    const l1 = Math.hypot(x1 - x0, y1 - y0), l2 = Math.hypot(x2 - x1, y2 - y1), rr = Math.min(r, l1 / 2, l2 / 2);
+    const ax = x1 - (x1 - x0) / (l1 || 1) * rr, ay = y1 - (y1 - y0) / (l1 || 1) * rr;
+    const bx = x1 + (x2 - x1) / (l2 || 1) * rr, by = y1 + (y2 - y1) / (l2 || 1) * rr;
+    d += ` L${ax},${ay} Q${x1},${y1} ${bx},${by}`;
+  }
+  const z = p[p.length - 1]; return d + ` L${z[0]},${z[1]}`;
+}
+function drawBadges(n) {
+  const bs = badgesOf(n.id); if (!bs.length) return "";
+  const above = !["dip", "devkit"].includes(n.type);
+  let x = n.w, out = "";
+  for (const b of bs.slice().reverse()) {
+    const bw = b.k === "gnd" ? 18 : b.txt.length * 6.4 + 10; x -= bw;
+    out += `<g class="badge ${b.k}" data-prio="${b.prio}" transform="translate(${x},${above ? -20 : n.h + 4})"><title>${esc(b.tip)}</title><rect width="${bw}" height="16" rx="4"/><text x="${bw / 2}" y="12" text-anchor="middle">${esc(b.txt)}</text></g>`;
+    x -= 4;
+  }
+  return out;
 }
 
 /* ---------- Filter ---------- */
@@ -425,7 +446,7 @@ const nodeOn = n => prioOK(n.prio || "") && S.groups[n.group];
 function apply() {
   const edgeOn = {}, touched = new Set();
   for (const e of EDGES) {
-    const on = S.kinds[e.kind] && prioOK(e.prio) && (S.groups[N[e.a].group] || S.groups[N[e.b].group]) && prioOK(N[e.a].prio || "") && prioOK(N[e.b].prio || "");
+    const on = S.kinds[e.kind] && !(S.fahnen && e.versorgung) && prioOK(e.prio) && (S.groups[N[e.a].group] || S.groups[N[e.b].group]) && prioOK(N[e.a].prio || "") && prioOK(N[e.b].prio || "");
     edgeOn[e.id] = on; if (on) { touched.add(e.a); touched.add(e.b); }
   }
   let focus = null;
@@ -455,6 +476,9 @@ function apply() {
   document.querySelectorAll("#groupTogs .tog").forEach(b => b.classList.toggle("on", S.groups[b.dataset.g]));
   document.querySelectorAll("#kindTogs .tog").forEach(b => b.classList.toggle("on", S.kinds[b.dataset.k]));
   document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.m === S.mode));
+  document.querySelectorAll("#viewSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
+  document.getElementById("fahnenTog").classList.toggle("on", S.fahnen);
+  document.querySelectorAll(".badge").forEach(el => el.classList.toggle("faded", !prioOK(el.dataset.prio || "")));
   save();
 }
 
@@ -476,10 +500,12 @@ function toolbar() {
     else { S.groups[g] = !S.groups[g]; if (!GROUPS.some(x => S.groups[x])) GROUPS.forEach(x => S.groups[x] = true); }
     apply();
   };
-  const kinds = [["power", "Versorgung", "var(--w12)", ""], ["switched", "geschaltetes Minus", "var(--w12)", "dash"], ["signal", "Signale", "var(--sig)", ""], ["gnd", "Masse", "var(--gnd)", ""], ["cable", "Kabel nach außen", "var(--cable)", "dot"]];
+  const kinds = [["power", "Versorgung", "var(--w12)", ""], ["switched", "geschaltetes Minus", "var(--w12)", "dash"], ["signal", "Signale", "var(--sig)", ""], ["cable", "Kabel nach außen", "var(--cable)", "dot"]];
   document.getElementById("kindTogs").innerHTML = kinds.map(([k, l, c, d]) => `<button type="button" class="tog" data-k="${k}"><span class="sw ${d}" style="border-color:${c}"></span>${l}</button>`).join("");
   document.getElementById("kindTogs").onclick = e => { const b = e.target.closest(".tog"); if (b) { S.kinds[b.dataset.k] = !S.kinds[b.dataset.k]; apply(); } };
   document.getElementById("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; apply(); } };
+  document.getElementById("viewSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.view = b.dataset.v; build(); apply(); } };
+  document.getElementById("fahnenTog").onclick = () => { S.fahnen = !S.fahnen; build(); apply(); };
 }
 
 /* ---------- Detailfeld ---------- */
@@ -516,9 +542,10 @@ function intro() {
     <span class="sw" style="border-color:var(--w33)"></span><span>3,3 V</span>
     <span class="sw" style="border-color:var(--sig)"></span><span>Steuer- und Datensignale</span>
     <span class="sw dash" style="border-color:var(--w12)"></span><span>geschalteter Minuspol: darf nie GND berühren</span>
-    <span class="sw" style="border-color:var(--gnd)"></span><span>Masse (anfangs ausgeblendet)</span>
+    <span class="bdg">⏚</span><span>an Masse (GND), als Zeichen statt Leitung</span>
+    <span class="bdg v5">5 V</span><span>Schild statt 5-V-Leitung (Schalter „als Schild“)</span>
     <span class="sw dot" style="border-color:var(--cable)"></span><span>Kabel zu einem Gerät außerhalb</span></div>
-  <p class="sub">Dicke Linien sind Leistungsdrähte, die Dicke folgt dem Querschnitt. Ein Punkt am Chip markiert den Pin.</p>
+  <p class="sub">Dicke Linien sind Leistungsdrähte, die Dicke folgt dem Querschnitt. Ein Punkt am Chip markiert den Pin. Laufen Leitungen ein Stück gemeinsam, gehören sie zum selben Netz, z. B. derselbe Pin oder die 5-V-Verteilung.</p>
   <h3>Ausbau nach Prio</h3><p>Mit den Zahlen oben blendest du ab, was erst in späteren Stufen dazukommt (Projektplan, Datei 18).</p>
   <h3>Prüfung der Tabelle</h3>${DATA.hinweise.length ? `<ul class="hints">${DATA.hinweise.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : `<p>Keine Unstimmigkeiten gefunden: Jede Leitung hat erkannte Bauteile, jedes Kennzeichen steht in einer Leitung, kein Pin ist doppelt belegt.</p>`}
   <p class="sub">Erzeugt am ${esc(DATA.erzeugt)} aus <a href="${REPO}${DATA.quelle}" target="_blank" rel="noopener">${esc(DATA.quelle)}</a>. Änderungen immer dort, danach den Plan neu erzeugen.</p>`;

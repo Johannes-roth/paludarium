@@ -89,65 +89,66 @@
  ],
  "zonen": {
   "A": {
-   "x": 20,
-   "y": 20,
-   "w": 410,
-   "h": 1290,
+   "x": 24,
+   "y": 24,
+   "w": 536,
+   "h": 1680,
    "label": "A · Versorgung und Absicherung"
   },
   "B": {
-   "x": 450,
-   "y": 20,
-   "w": 410,
-   "h": 300,
+   "x": 584,
+   "y": 24,
+   "w": 536,
+   "h": 392,
    "label": "B · Hauptschalter und Watchdog"
   },
   "C": {
-   "x": 450,
-   "y": 340,
-   "w": 410,
-   "h": 480,
+   "x": 584,
+   "y": 440,
+   "w": 536,
+   "h": 624,
    "label": "C · ESP32 und MCP23017"
   },
   "D": {
-   "x": 880,
-   "y": 20,
-   "w": 440,
-   "h": 380,
+   "x": 1144,
+   "y": 24,
+   "w": 576,
+   "h": 560,
    "label": "D · Matrix"
   },
   "E": {
-   "x": 880,
-   "y": 420,
-   "w": 440,
-   "h": 400,
+   "x": 1144,
+   "y": 600,
+   "w": 576,
+   "h": 464,
    "label": "E · Bedienung"
   },
   "F": {
-   "x": 1340,
-   "y": 20,
-   "w": 420,
-   "h": 800,
+   "x": 1744,
+   "y": 24,
+   "w": 544,
+   "h": 1040,
    "label": "F · Sensoren"
   },
   "G": {
-   "x": 450,
-   "y": 840,
-   "w": 1310,
-   "h": 470,
+   "x": 584,
+   "y": 1088,
+   "w": 1704,
+   "h": 608,
    "label": "G · Lasten"
   }
  },
+ "raster": 8,
  "canvas": {
-  "w": 1780,
-  "h": 1330
+  "w": 2312,
+  "h": 1728
  },
  "bauteile": {
   "PSU": {
    "type": "psu",
    "group": "A",
-   "x": 40,
-   "y": 54,
+   "x": 48,
+   "y": 72,
    "label": "Netzteil",
    "sub": "Meanwell GST220A12, 12 V / 15 A",
    "prio": "1",
@@ -155,6 +156,8 @@
    "info": "Externes Tischnetzteil hinter dem Schrank. Am Gerät kommt nur 12 V an (E29, E81).",
    "docs": "docs/konzept/02_hardware.md",
    "id": "PSU",
+   "w": 160,
+   "h": 64,
    "eigene": [],
    "leitungen": [
     "A01"
@@ -163,8 +166,8 @@
   "X1": {
    "type": "jack",
    "group": "A",
-   "x": 220,
-   "y": 58,
+   "x": 288,
+   "y": 72,
    "sub": "Netzteil-Buchse",
    "id": "X1",
    "label": "Netzteil-Einbaubuchse",
@@ -174,6 +177,8 @@
    "bauform": "Gehäusewand",
    "hinweis": "E81",
    "prio": "1",
+   "w": 56,
+   "h": 48,
    "eigene": [],
    "leitungen": [
     "A01",
@@ -184,8 +189,8 @@
   "X2": {
    "type": "terminal",
    "group": "A",
-   "x": 330,
-   "y": 58,
+   "x": 432,
+   "y": 72,
    "sub": "Einspeisung + Sternpunkt",
    "id": "X2",
    "label": "Einspeiseklemme",
@@ -195,6 +200,8 @@
    "bauform": "THT",
    "hinweis": "E86. Billige Klemmen (oft 8–16 A) reichen hier nicht",
    "prio": "1",
+   "w": 88,
+   "h": 48,
    "eigene": [],
    "leitungen": [
     "A02",
@@ -209,8 +216,8 @@
   "F1": {
    "type": "fuse",
    "group": "A",
-   "x": 40,
-   "y": 190,
+   "x": 48,
+   "y": 248,
    "id": "F1",
    "label": "Feinsicherung",
    "kennz": "F1",
@@ -219,6 +226,8 @@
    "bauform": "im Halter",
    "hinweis": "E48",
    "prio": "1",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "A05",
@@ -229,8 +238,8 @@
   "U1": {
    "type": "pololu",
    "group": "A",
-   "x": 40,
-   "y": 260,
+   "x": 48,
+   "y": 336,
    "sub": "Buck 12 → 5 V",
    "id": "U1",
    "label": "Buck 12 → 5 V",
@@ -240,6 +249,8 @@
    "bauform": "Modul, Stiftleiste",
    "hinweis": "",
    "prio": "1",
+   "w": 120,
+   "h": 72,
    "eigene": [],
    "leitungen": [
     "A06",
@@ -261,8 +272,8 @@
   "F8": {
    "type": "fuse",
    "group": "A",
-   "x": 230,
-   "y": 270,
+   "x": 296,
+   "y": 352,
    "id": "F8",
    "label": "Feinsicherung Matrix (5-V-Seite)",
    "kennz": "F8",
@@ -271,6 +282,8 @@
    "bauform": "im Halter",
    "hinweis": "E103",
    "prio": "1",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "D19"
@@ -279,8 +292,8 @@
   "F7": {
    "type": "fuse",
    "group": "A",
-   "x": 230,
-   "y": 330,
+   "x": 296,
+   "y": 432,
    "id": "F7",
    "label": "Feinsicherung Umwälzpumpe (5-V-Seite)",
    "kennz": "F7",
@@ -289,6 +302,8 @@
    "bauform": "im Halter",
    "hinweis": "E103",
    "prio": "3",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "G14"
@@ -297,8 +312,8 @@
   "F2": {
    "type": "fuse",
    "group": "A",
-   "x": 250,
-   "y": 720,
+   "x": 328,
+   "y": 936,
    "id": "F2",
    "label": "Feinsicherung",
    "kennz": "F2",
@@ -307,6 +322,8 @@
    "bauform": "im Halter",
    "hinweis": "E49, erst mit dem Peltier",
    "prio": "6",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "A12",
@@ -319,8 +336,8 @@
   "F3": {
    "type": "fuse",
    "group": "A",
-   "x": 250,
-   "y": 790,
+   "x": 328,
+   "y": 1024,
    "id": "F3",
    "label": "Feinsicherung",
    "kennz": "F3",
@@ -329,6 +346,8 @@
    "bauform": "im Halter",
    "hinweis": "",
    "prio": "6",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "A12",
@@ -339,8 +358,8 @@
   "F4": {
    "type": "fuse",
    "group": "A",
-   "x": 250,
-   "y": 860,
+   "x": 328,
+   "y": 1120,
    "id": "F4",
    "label": "Feinsicherung",
    "kennz": "F4",
@@ -349,6 +368,8 @@
    "bauform": "im Halter",
    "hinweis": "",
    "prio": "3",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "A12",
@@ -359,8 +380,8 @@
   "F5": {
    "type": "fuse",
    "group": "A",
-   "x": 250,
-   "y": 930,
+   "x": 328,
+   "y": 1208,
    "id": "F5",
    "label": "Feinsicherung",
    "kennz": "F5",
@@ -369,6 +390,8 @@
    "bauform": "im Halter",
    "hinweis": "",
    "prio": "4",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "A12",
@@ -379,8 +402,8 @@
   "F6": {
    "type": "fuse",
    "group": "A",
-   "x": 250,
-   "y": 1000,
+   "x": 328,
+   "y": 1296,
    "id": "F6",
    "label": "Feinsicherung",
    "kennz": "F6",
@@ -389,6 +412,8 @@
    "bauform": "im Halter",
    "hinweis": "",
    "prio": "2",
+   "w": 120,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "A12",
@@ -399,13 +424,15 @@
   "GND": {
    "type": "gnd",
    "group": "A",
-   "x": 40,
-   "y": 1200,
+   "x": 48,
+   "y": 1560,
    "label": "Masse (GND)",
    "sub": "Sternpunkt an X2 Minus",
    "prio": "1",
    "info": "Alle Massen laufen sternförmig zur Minusklemme von X2 (E86). Leistungs- und Signalmasse getrennt bis zum Sternpunkt. Über das Netzteil mit dem Schutzleiter verbunden.",
    "id": "GND",
+   "w": 168,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "A03",
@@ -444,8 +471,8 @@
   "Q1": {
    "type": "to220",
    "group": "B",
-   "x": 480,
-   "y": 80,
+   "x": 624,
+   "y": 104,
    "sub": "Hauptschalter (high-side)",
    "id": "Q1",
    "label": "Hauptschalter",
@@ -455,6 +482,8 @@
    "bauform": "TO-220",
    "hinweis": "E77. Pin 1 Gate, 2 Drain (Fahne), 3 Source",
    "prio": "2",
+   "w": 64,
+   "h": 96,
    "eigene": [
     "Q2",
     "Q3"
@@ -481,8 +510,8 @@
   "U3": {
    "type": "to92",
    "group": "B",
-   "x": 620,
-   "y": 90,
+   "x": 808,
+   "y": 120,
    "sub": "3,3 V Watchdog",
    "id": "U3",
    "label": "Regler Watchdog",
@@ -492,6 +521,8 @@
    "bauform": "TO-92",
    "hinweis": "E74. Pin 1 GND, 2 VIN, 3 VOUT",
    "prio": "2",
+   "w": 56,
+   "h": 64,
    "eigene": [],
    "leitungen": [
     "B14",
@@ -503,8 +534,8 @@
   "U2": {
    "type": "dip",
    "group": "B",
-   "x": 740,
-   "y": 84,
+   "x": 960,
+   "y": 112,
    "pins": 8,
    "sub": "Watchdog",
    "id": "U2",
@@ -515,6 +546,8 @@
    "bauform": "DIP-8 im Sockel",
    "hinweis": "E44",
    "prio": "2",
+   "w": 80,
+   "h": 96,
    "eigene": [
     "Q4"
    ],
@@ -535,8 +568,8 @@
   "X3": {
    "type": "header",
    "group": "B",
-   "x": 740,
-   "y": 250,
+   "x": 960,
+   "y": 328,
    "poles": 6,
    "sub": "ISP (Option)",
    "id": "X3",
@@ -547,6 +580,8 @@
    "bauform": "THT",
    "hinweis": "E85",
    "prio": "Option",
+   "w": 104,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "B19"
@@ -555,8 +590,8 @@
   "U4": {
    "type": "devkit",
    "group": "C",
-   "x": 470,
-   "y": 420,
+   "x": 608,
+   "y": 544,
    "id": "U4",
    "label": "Controller",
    "kennz": "U4",
@@ -565,6 +600,8 @@
    "bauform": "Modul",
    "hinweis": "E41. Revision prüfen (GPIO38/48)",
    "prio": "1",
+   "w": 208,
+   "h": 416,
    "eigene": [],
    "leitungen": [
     "A09",
@@ -615,8 +652,8 @@
   "U5": {
    "type": "dip",
    "group": "C",
-   "x": 740,
-   "y": 444,
+   "x": 960,
+   "y": 576,
    "pins": 28,
    "sub": "I/O-Erweiterung",
    "id": "U5",
@@ -627,6 +664,8 @@
    "bauform": "DIP-28 (schmal, 7,62 mm) im Sockel",
    "hinweis": "E83",
    "prio": "2",
+   "w": 96,
+   "h": 256,
    "eigene": [],
    "leitungen": [
     "B09",
@@ -655,8 +694,8 @@
   "U6": {
    "type": "dip",
    "group": "D",
-   "x": 900,
-   "y": 86,
+   "x": 1176,
+   "y": 96,
    "pins": 20,
    "sub": "Pegelwandler",
    "id": "U6",
@@ -667,6 +706,8 @@
    "bauform": "DIP-20 im Sockel",
    "hinweis": "E38",
    "prio": "1",
+   "w": 96,
+   "h": 192,
    "eigene": [],
    "leitungen": [
     "D01",
@@ -684,8 +725,8 @@
   "U7": {
    "type": "dip",
    "group": "D",
-   "x": 1010,
-   "y": 86,
+   "x": 1176,
+   "y": 368,
    "pins": 20,
    "sub": "Pegelwandler",
    "id": "U7",
@@ -696,6 +737,8 @@
    "bauform": "DIP-20 im Sockel",
    "hinweis": "E38",
    "prio": "1",
+   "w": 96,
+   "h": 192,
    "eigene": [],
    "leitungen": [
     "D07",
@@ -712,8 +755,8 @@
   "X4": {
    "type": "boxheader",
    "group": "D",
-   "x": 1120,
-   "y": 70,
+   "x": 1416,
+   "y": 168,
    "sub": "HUB75",
    "id": "X4",
    "label": "HUB75-Anschluss",
@@ -723,6 +766,8 @@
    "bauform": "THT",
    "hinweis": "E90",
    "prio": "1",
+   "w": 88,
+   "h": 40,
    "eigene": [],
    "leitungen": [
     "D01",
@@ -746,8 +791,8 @@
   "JP1": {
    "type": "header",
    "group": "D",
-   "x": 1120,
-   "y": 170,
+   "x": 1416,
+   "y": 280,
    "poles": 2,
    "sub": "Jumper E",
    "id": "JP1",
@@ -758,6 +803,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "1",
+   "w": 56,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "D11"
@@ -766,8 +813,8 @@
   "X5": {
    "type": "jst",
    "group": "D",
-   "x": 1120,
-   "y": 290,
+   "x": 1416,
+   "y": 440,
    "poles": 2,
    "sub": "Matrix-Strom",
    "id": "X5",
@@ -778,6 +825,8 @@
    "bauform": "THT",
    "hinweis": "E99. Kabel mit AWG 22",
    "prio": "1",
+   "w": 56,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "D19",
@@ -787,8 +836,8 @@
   "PANEL": {
    "type": "panel",
    "group": "D",
-   "x": 1190,
-   "y": 150,
+   "x": 1560,
+   "y": 232,
    "label": "LED-Matrix",
    "sub": "Houkem P1.25 64×32",
    "prio": "1",
@@ -796,6 +845,8 @@
    "info": "RGB-Matrix über HUB75 (Flachbandkabel) und eigene 5-V-Zuleitung. Pin 1 am Panel mit „MARK“ markiert.",
    "docs": "docs/konzept/13_led_matrix.md",
    "id": "PANEL",
+   "w": 128,
+   "h": 72,
    "eigene": [],
    "leitungen": [
     "D19",
@@ -806,8 +857,8 @@
   "X6": {
    "type": "header",
    "group": "E",
-   "x": 910,
-   "y": 480,
+   "x": 1184,
+   "y": 664,
    "poles": 4,
    "sub": "Encoder",
    "id": "X6",
@@ -818,6 +869,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "2",
+   "w": 80,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "E01",
@@ -829,8 +882,8 @@
   "ENC": {
    "type": "knob",
    "group": "E",
-   "x": 1080,
-   "y": 462,
+   "x": 1408,
+   "y": 648,
    "label": "Drehencoder",
    "sub": "KY-040, später Elma E33",
    "prio": "2",
@@ -838,6 +891,8 @@
    "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Auf dem Breadboard das KY-040-Modul an 3,3 V.",
    "docs": "docs/konzept/17_encoder.md",
    "id": "ENC",
+   "w": 80,
+   "h": 80,
    "eigene": [],
    "leitungen": [
     "E02",
@@ -849,8 +904,8 @@
   "X24": {
    "type": "header",
    "group": "E",
-   "x": 910,
-   "y": 650,
+   "x": 1184,
+   "y": 888,
    "poles": 2,
    "sub": "Piezo",
    "id": "X24",
@@ -861,6 +916,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "2",
+   "w": 56,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "Kabel X24–LS1"
@@ -869,8 +926,8 @@
   "LS1": {
    "type": "piezo",
    "group": "E",
-   "x": 1080,
-   "y": 630,
+   "x": 1408,
+   "y": 856,
    "sub": "Piezo-Signalgeber",
    "id": "LS1",
    "label": "Piezo",
@@ -880,6 +937,8 @@
    "bauform": "THT",
    "hinweis": "E12",
    "prio": "2",
+   "w": 72,
+   "h": 72,
    "eigene": [
     "Q5",
     "Q6",
@@ -898,8 +957,8 @@
   "X7": {
    "type": "header",
    "group": "F",
-   "x": 1360,
-   "y": 64,
+   "x": 1768,
+   "y": 80,
    "poles": 3,
    "sub": "Temp. 1",
    "id": "X7",
@@ -910,6 +969,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "4",
+   "w": 72,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "F01",
@@ -919,8 +980,8 @@
   "T1": {
    "type": "probe",
    "group": "F",
-   "x": 1530,
-   "y": 56,
+   "x": 1992,
+   "y": 72,
    "label": "Temperaturfühler 1",
    "sub": "DS18B20 (KIT0021)",
    "prio": "4",
@@ -928,6 +989,8 @@
    "info": "Wassertemperatur, eigener 1-Wire-Bus (E70).",
    "docs": "docs/konzept/09_sensorik.md",
    "id": "T1",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "F01"
@@ -936,8 +999,8 @@
   "X8": {
    "type": "header",
    "group": "F",
-   "x": 1360,
-   "y": 144,
+   "x": 1768,
+   "y": 184,
    "poles": 3,
    "sub": "Temp. 2",
    "id": "X8",
@@ -948,6 +1011,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "4",
+   "w": 72,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "F02",
@@ -958,8 +1023,8 @@
   "T2": {
    "type": "probe",
    "group": "F",
-   "x": 1530,
-   "y": 136,
+   "x": 1992,
+   "y": 176,
    "label": "Temperaturfühler 2",
    "sub": "DS18B20 (KIT0021)",
    "prio": "4",
@@ -967,6 +1032,8 @@
    "info": "Zweiter Wasserfühler, eigener 1-Wire-Bus (E70).",
    "docs": "docs/konzept/09_sensorik.md",
    "id": "T2",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "F02"
@@ -975,8 +1042,8 @@
   "T3": {
    "type": "probe",
    "group": "F",
-   "x": 1530,
-   "y": 212,
+   "x": 1992,
+   "y": 272,
    "label": "Kühlkörperfühler",
    "sub": "DS18B20",
    "prio": "6",
@@ -984,6 +1051,8 @@
    "info": "Am Kühlkörper des AQ-75C, parallel am Bus von Fühler 2. Ab Stufe 3.",
    "docs": "docs/konzept/02_hardware.md",
    "id": "T3",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "F09"
@@ -992,8 +1061,8 @@
   "U8": {
    "type": "module",
    "group": "F",
-   "x": 1360,
-   "y": 296,
+   "x": 1768,
+   "y": 384,
    "sub": "RTC DS3232",
    "color": "#1f6fb2",
    "id": "U8",
@@ -1004,6 +1073,8 @@
    "bauform": "Modul",
    "hinweis": "E84",
    "prio": "2",
+   "w": 128,
+   "h": 56,
    "eigene": [
     "X9"
    ],
@@ -1016,8 +1087,8 @@
   "X10": {
    "type": "header",
    "group": "F",
-   "x": 1360,
-   "y": 392,
+   "x": 1768,
+   "y": 512,
    "poles": 4,
    "sub": "Licht",
    "id": "X10",
@@ -1028,6 +1099,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "2",
+   "w": 80,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "F05"
@@ -1036,8 +1109,8 @@
   "U9": {
    "type": "module",
    "group": "F",
-   "x": 1530,
-   "y": 380,
+   "x": 1992,
+   "y": 496,
    "sub": "Lichtsensor VEML7700",
    "color": "#1d1d1f",
    "id": "U9",
@@ -1048,6 +1121,8 @@
    "bauform": "Modul",
    "hinweis": "E93",
    "prio": "2",
+   "w": 128,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "C02",
@@ -1058,8 +1133,8 @@
   "X11": {
    "type": "header",
    "group": "F",
-   "x": 1360,
-   "y": 472,
+   "x": 1768,
+   "y": 616,
    "poles": 4,
    "sub": "Leitwert",
    "id": "X11",
@@ -1070,6 +1145,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "5",
+   "w": 80,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "F06"
@@ -1078,8 +1155,8 @@
   "U10": {
    "type": "module",
    "group": "F",
-   "x": 1530,
-   "y": 460,
+   "x": 1992,
+   "y": 600,
    "sub": "Leitwert EZO-EC",
    "color": "#2b2b2b",
    "id": "U10",
@@ -1090,6 +1167,8 @@
    "bauform": "Kit",
    "hinweis": "E69",
    "prio": "5",
+   "w": 128,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "C02",
@@ -1100,8 +1179,8 @@
   "X12": {
    "type": "header",
    "group": "F",
-   "x": 1360,
-   "y": 552,
+   "x": 1768,
+   "y": 720,
    "poles": 3,
    "sub": "Füllstand 1",
    "id": "X12",
@@ -1112,6 +1191,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "4",
+   "w": 72,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "F07",
@@ -1121,8 +1202,8 @@
   "L1": {
    "type": "level",
    "group": "F",
-   "x": 1530,
-   "y": 540,
+   "x": 1992,
+   "y": 704,
    "label": "Füllstand 1",
    "sub": "SEN0205, Arbeitsniveau",
    "prio": "4",
@@ -1130,6 +1211,8 @@
    "info": "Optischer Sensor. Kabelbruch liest „nass“: die ATO pumpt dann nicht (E92).",
    "docs": "docs/konzept/09_sensorik.md",
    "id": "L1",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "F07"
@@ -1138,8 +1221,8 @@
   "X13": {
    "type": "header",
    "group": "F",
-   "x": 1360,
-   "y": 632,
+   "x": 1768,
+   "y": 824,
    "poles": 3,
    "sub": "Füllstand 2",
    "id": "X13",
@@ -1150,6 +1233,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "4",
+   "w": 72,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "F08",
@@ -1159,8 +1244,8 @@
   "L2": {
    "type": "level",
    "group": "F",
-   "x": 1530,
-   "y": 620,
+   "x": 1992,
+   "y": 808,
    "label": "Füllstand 2",
    "sub": "SEN0205, Überfüllschutz",
    "prio": "4",
@@ -1168,6 +1253,8 @@
    "info": "Zweiter Pegelpunkt als Überfüllschutz. Kabelbruch = nass = Alarm (E92).",
    "docs": "docs/konzept/09_sensorik.md",
    "id": "L2",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "F08"
@@ -1176,8 +1263,8 @@
   "X14": {
    "type": "header",
    "group": "F",
-   "x": 1360,
-   "y": 712,
+   "x": 1768,
+   "y": 928,
    "poles": 3,
    "sub": "Leck",
    "id": "X14",
@@ -1188,6 +1275,8 @@
    "bauform": "THT",
    "hinweis": "",
    "prio": "4",
+   "w": 72,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "F12",
@@ -1198,8 +1287,8 @@
   "LEAK": {
    "type": "leak",
    "group": "F",
-   "x": 1530,
-   "y": 700,
+   "x": 1992,
+   "y": 912,
    "label": "Leckagesensor",
    "sub": "Adafruit 4965",
    "prio": "4",
@@ -1207,6 +1296,8 @@
    "info": "Am Rucksackboden. Kabelbruch = Leck-Alarm (E79).",
    "docs": "docs/konzept/09_sensorik.md",
    "id": "LEAK",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X14–LEAK"
@@ -1215,8 +1306,8 @@
   "M1": {
    "type": "d4184",
    "group": "G",
-   "x": 470,
-   "y": 884,
+   "x": 608,
+   "y": 1152,
    "sub": "CO2",
    "id": "M1",
    "label": "Schalter CO2",
@@ -1226,6 +1317,8 @@
    "bauform": "Modul",
    "hinweis": "E94",
    "prio": "2",
+   "w": 144,
+   "h": 64,
    "eigene": [],
    "leitungen": [
     "G01",
@@ -1239,8 +1332,8 @@
   "X15": {
    "type": "jack",
    "group": "G",
-   "x": 800,
-   "y": 892,
+   "x": 1040,
+   "y": 1160,
    "sub": "„CO2“",
    "id": "X15",
    "label": "Ausgangsbuchse CO2, Nebler",
@@ -1250,6 +1343,8 @@
    "bauform": "Gehäusewand",
    "hinweis": "E80",
    "prio": "2",
+   "w": 56,
+   "h": 48,
    "eigene": [],
    "leitungen": [
     "G02",
@@ -1262,8 +1357,8 @@
   "CO2V": {
    "type": "valve",
    "group": "G",
-   "x": 930,
-   "y": 880,
+   "x": 1208,
+   "y": 1144,
    "label": "CO2-Magnetventil",
    "sub": "12 V, Freilaufdiode D4",
    "prio": "2",
@@ -1271,6 +1366,8 @@
    "info": "Erste Last, die den Tieren schaden kann. Sicherer Zustand: zu.",
    "docs": "docs/konzept/10_aktorik.md",
    "id": "CO2V",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X15–CO2V"
@@ -1279,8 +1376,8 @@
   "M2": {
    "type": "d4184",
    "group": "G",
-   "x": 470,
-   "y": 984,
+   "x": 608,
+   "y": 1280,
    "sub": "Nebler",
    "id": "M2",
    "label": "Schalter Nebler",
@@ -1290,6 +1387,8 @@
    "bauform": "Modul",
    "hinweis": "",
    "prio": "3",
+   "w": 144,
+   "h": 64,
    "eigene": [],
    "leitungen": [
     "G07",
@@ -1302,8 +1401,8 @@
   "U11": {
    "type": "pololu",
    "group": "G",
-   "x": 640,
-   "y": 984,
+   "x": 832,
+   "y": 1280,
    "sub": "Boost 12 → 24 V",
    "id": "U11",
    "label": "Boost 12 → 24 V",
@@ -1313,6 +1412,8 @@
    "bauform": "Modul",
    "hinweis": "E73",
    "prio": "3",
+   "w": 120,
+   "h": 72,
    "eigene": [],
    "leitungen": [
     "G08",
@@ -1324,8 +1425,8 @@
   "X16": {
    "type": "jack",
    "group": "G",
-   "x": 800,
-   "y": 992,
+   "x": 1040,
+   "y": 1288,
    "sub": "„NEBEL 24 V“",
    "id": "X16",
    "label": "Ausgangsbuchse CO2, Nebler",
@@ -1335,6 +1436,8 @@
    "bauform": "Gehäusewand",
    "hinweis": "E80",
    "prio": "2",
+   "w": 56,
+   "h": 48,
    "eigene": [],
    "leitungen": [
     "G12",
@@ -1345,8 +1448,8 @@
   "MIST": {
    "type": "mist",
    "group": "G",
-   "x": 930,
-   "y": 980,
+   "x": 1208,
+   "y": 1272,
    "label": "Nebler",
    "sub": "DOOA Mistflow, 24 V",
    "prio": "3",
@@ -1354,6 +1457,8 @@
    "info": "Hinter dem Hauptschalter (E46). Der ganze Boost hängt an der geschalteten Masse NEB_GND.",
    "docs": "docs/konzept/12_bestand_dooa.md",
    "id": "MIST",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X16–MIST"
@@ -1362,8 +1467,8 @@
   "M3": {
    "type": "d4184",
    "group": "G",
-   "x": 470,
-   "y": 1084,
+   "x": 608,
+   "y": 1408,
    "sub": "Umwälzpumpe",
    "id": "M3",
    "label": "Schalter Umwälzpumpe",
@@ -1373,6 +1478,8 @@
    "bauform": "Modul",
    "hinweis": "E95",
    "prio": "3",
+   "w": 144,
+   "h": 64,
    "eigene": [
     "Q8"
    ],
@@ -1388,8 +1495,8 @@
   "X17": {
    "type": "jst",
    "group": "G",
-   "x": 800,
-   "y": 1096,
+   "x": 1040,
+   "y": 1424,
    "poles": 2,
    "sub": "Pumpe",
    "id": "X17",
@@ -1400,6 +1507,8 @@
    "bauform": "THT",
    "hinweis": "E95, E99",
    "prio": "3",
+   "w": 56,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "G17",
@@ -1410,8 +1519,8 @@
   "UWP": {
    "type": "pump",
    "group": "G",
-   "x": 930,
-   "y": 1080,
+   "x": 1208,
+   "y": 1408,
    "label": "Umwälzpumpe",
    "sub": "5 V, sicherer Zustand: an",
    "prio": "3",
@@ -1419,6 +1528,8 @@
    "info": "Einzige Last, die ohne Signal läuft (E58, E95). Hängt vor dem Hauptschalter am 5-V-Kreis.",
    "docs": "docs/konzept/02_hardware.md",
    "id": "UWP",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X17–UWP"
@@ -1427,8 +1538,8 @@
   "M4": {
    "type": "d4184",
    "group": "G",
-   "x": 470,
-   "y": 1184,
+   "x": 608,
+   "y": 1536,
    "sub": "Heizer",
    "id": "M4",
    "label": "Schalter Heizer",
@@ -1438,6 +1549,8 @@
    "bauform": "Modul",
    "hinweis": "E97",
    "prio": "6",
+   "w": 144,
+   "h": 64,
    "eigene": [],
    "leitungen": [
     "G33",
@@ -1449,8 +1562,8 @@
   "X20": {
    "type": "jack",
    "group": "G",
-   "x": 730,
-   "y": 1192,
+   "x": 952,
+   "y": 1552,
    "sub": "Heizer 1",
    "id": "X20",
    "label": "Ausgangsbuchse Heizer",
@@ -1460,6 +1573,8 @@
    "bauform": "Gehäusewand",
    "hinweis": "",
    "prio": "6",
+   "w": 56,
+   "h": 48,
    "eigene": [],
    "leitungen": [
     "G34",
@@ -1470,8 +1585,8 @@
   "X21": {
    "type": "jack",
    "group": "G",
-   "x": 830,
-   "y": 1192,
+   "x": 1080,
+   "y": 1552,
    "sub": "Heizer 2",
    "id": "X21",
    "label": "Ausgangsbuchse Heizer",
@@ -1481,6 +1596,8 @@
    "bauform": "Gehäusewand",
    "hinweis": "",
    "prio": "6",
+   "w": 56,
+   "h": 48,
    "eigene": [],
    "leitungen": [
     "G34",
@@ -1491,8 +1608,8 @@
   "HEIZ": {
    "type": "heater",
    "group": "G",
-   "x": 930,
-   "y": 1180,
+   "x": 1208,
+   "y": 1536,
    "label": "Heizer",
    "sub": "Nissō, 12 V",
    "prio": "6",
@@ -1500,6 +1617,8 @@
    "info": "Stufe 2 des Temperaturplans. Ein Gate für beide Heizer (E97).",
    "docs": "docs/konzept/19_heizung.md",
    "id": "HEIZ",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X20–HEIZ",
@@ -1509,8 +1628,8 @@
   "U12": {
    "type": "pololu",
    "group": "G",
-   "x": 1110,
-   "y": 900,
+   "x": 1440,
+   "y": 1168,
    "sub": "Buck 12 → 6 V",
    "id": "U12",
    "label": "Buck 12 → 6 V",
@@ -1520,6 +1639,8 @@
    "bauform": "Modul",
    "hinweis": "",
    "prio": "4",
+   "w": 120,
+   "h": 72,
    "eigene": [],
    "leitungen": [
     "G20",
@@ -1530,8 +1651,8 @@
   "Q9": {
    "type": "to220",
    "group": "G",
-   "x": 1280,
-   "y": 872,
+   "x": 1664,
+   "y": 1136,
    "sub": "ATO-Schalter",
    "id": "Q9",
    "label": "Pumpenschalter",
@@ -1541,6 +1662,8 @@
    "bauform": "TO-220",
    "hinweis": "E96, gleicher Typ wie Q1",
    "prio": "4",
+   "w": 64,
+   "h": 96,
    "eigene": [
     "Q10"
    ],
@@ -1554,8 +1677,8 @@
   "X18": {
    "type": "header",
    "group": "G",
-   "x": 1440,
-   "y": 896,
+   "x": 1872,
+   "y": 1168,
    "poles": 3,
    "sub": "ATO",
    "id": "X18",
@@ -1566,6 +1689,8 @@
    "bauform": "THT",
    "hinweis": "für das mitgelieferte Adapterkabel",
    "prio": "4",
+   "w": 72,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "G23",
@@ -1577,8 +1702,8 @@
   "ATO": {
    "type": "pump",
    "group": "G",
-   "x": 1580,
-   "y": 880,
+   "x": 2056,
+   "y": 1144,
    "label": "ATO-Pumpe",
    "sub": "DFR0523, 6 V",
    "prio": "4",
@@ -1586,6 +1711,8 @@
    "info": "Nachfüllen mit Osmosewasser. Kritische Last (Überschwemmung). Servo-Signal nie im Rückwärtsbereich.",
    "docs": "docs/konzept/10_aktorik.md",
    "id": "ATO",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X18–ATO"
@@ -1594,8 +1721,8 @@
   "Q11": {
    "type": "to220",
    "group": "G",
-   "x": 1280,
-   "y": 984,
+   "x": 1664,
+   "y": 1280,
    "sub": "Dünger-Schalter",
    "id": "Q11",
    "label": "Pumpenschalter",
@@ -1605,6 +1732,8 @@
    "bauform": "TO-220",
    "hinweis": "E96, gleicher Typ wie Q1",
    "prio": "4",
+   "w": 64,
+   "h": 96,
    "eigene": [
     "Q12"
    ],
@@ -1618,8 +1747,8 @@
   "X19": {
    "type": "header",
    "group": "G",
-   "x": 1440,
-   "y": 1008,
+   "x": 1872,
+   "y": 1312,
    "poles": 3,
    "sub": "Dünger",
    "id": "X19",
@@ -1630,6 +1759,8 @@
    "bauform": "THT",
    "hinweis": "für das mitgelieferte Adapterkabel",
    "prio": "4",
+   "w": 72,
+   "h": 32,
    "eigene": [],
    "leitungen": [
     "G29",
@@ -1641,8 +1772,8 @@
   "DUENG": {
    "type": "pump",
    "group": "G",
-   "x": 1580,
-   "y": 992,
+   "x": 2056,
+   "y": 1288,
    "label": "Dünger-Pumpe",
    "sub": "DFR0523, 6 V",
    "prio": "4",
@@ -1650,6 +1781,8 @@
    "info": "Gleicher Pumpentyp wie ATO (E42), eigener Schalter (V67).",
    "docs": "docs/konzept/10_aktorik.md",
    "id": "DUENG",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X19–DUENG"
@@ -1658,8 +1791,8 @@
   "M5": {
    "type": "d4184",
    "group": "G",
-   "x": 1110,
-   "y": 1096,
+   "x": 1440,
+   "y": 1424,
    "sub": "Peltier (Stufe 3)",
    "id": "M5",
    "label": "Schalter Peltier (Stufe 3)",
@@ -1669,6 +1802,8 @@
    "bauform": "Modul",
    "hinweis": "E97",
    "prio": "6",
+   "w": 144,
+   "h": 64,
    "eigene": [],
    "leitungen": [
     "G37",
@@ -1680,8 +1815,8 @@
   "M6": {
    "type": "bts7960",
    "group": "G",
-   "x": 1110,
-   "y": 1196,
+   "x": 1440,
+   "y": 1552,
    "sub": "H-Brücke (Stufe 4)",
    "id": "M6",
    "label": "H-Brücke (Stufe 4)",
@@ -1691,6 +1826,8 @@
    "bauform": "Modul",
    "hinweis": "ersetzt M5",
    "prio": "6",
+   "w": 152,
+   "h": 72,
    "eigene": [],
    "leitungen": [
     "G37",
@@ -1703,8 +1840,8 @@
   "X22": {
    "type": "terminal",
    "group": "G",
-   "x": 1440,
-   "y": 1108,
+   "x": 1872,
+   "y": 1440,
    "sub": "Peltier",
    "id": "X22",
    "label": "Peltier",
@@ -1714,6 +1851,8 @@
    "bauform": "THT",
    "hinweis": "1,5 mm²",
    "prio": "6",
+   "w": 88,
+   "h": 48,
    "eigene": [],
    "leitungen": [
     "G38",
@@ -1725,8 +1864,8 @@
   "PELT": {
    "type": "peltier",
    "group": "G",
-   "x": 1580,
-   "y": 1096,
+   "x": 2056,
+   "y": 1424,
    "label": "Peltier-Kühler",
    "sub": "DYT AQ-75C, umgebaut",
    "prio": "6",
@@ -1734,6 +1873,8 @@
    "info": "Kühlt im Sommer. Stufe 3 über M5, Stufe 4 (heizen per Umpolen) über die H-Brücke M6 (E40).",
    "docs": "docs/konzept/10_aktorik.md",
    "id": "PELT",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "G38",
@@ -1743,8 +1884,8 @@
   "X23": {
    "type": "header",
    "group": "G",
-   "x": 1440,
-   "y": 1220,
+   "x": 1872,
+   "y": 1584,
    "poles": 4,
    "sub": "Lüfter",
    "id": "X23",
@@ -1755,6 +1896,8 @@
    "bauform": "THT",
    "hinweis": "E98",
    "prio": "6",
+   "w": 80,
+   "h": 32,
    "eigene": [
     "Q13"
    ],
@@ -1768,8 +1911,8 @@
   "FAN": {
    "type": "fan",
    "group": "G",
-   "x": 1580,
-   "y": 1196,
+   "x": 2056,
+   "y": 1552,
    "label": "Lüfter",
    "sub": "Noctua, 12 V PWM",
    "prio": "6",
@@ -1777,6 +1920,8 @@
    "info": "Kühlkörperlüfter des Peltier. Masse fest an GND, nie an PELT− (E98).",
    "docs": "docs/konzept/10_aktorik.md",
    "id": "FAN",
+   "w": 144,
+   "h": 56,
    "eigene": [],
    "leitungen": [
     "Kabel X23–FAN"
@@ -6624,6 +6769,28 @@
    "wire": null,
    "lines": [
     "A01"
+   ],
+   "id": "e0",
+   "versorgung": false,
+   "weg": [
+    [
+     208,
+     80
+    ],
+    [
+     288,
+     80
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     208,
+     80
+    ],
+    [
+     288,
+     80
+    ]
    ]
   },
   {
@@ -6636,6 +6803,28 @@
    "wire": 2.5,
    "lines": [
     "A02"
+   ],
+   "id": "e1",
+   "versorgung": false,
+   "weg": [
+    [
+     344,
+     80
+    ],
+    [
+     432,
+     80
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     344,
+     80
+    ],
+    [
+     432,
+     80
+    ]
    ]
   },
   {
@@ -6648,6 +6837,28 @@
    "wire": 2.5,
    "lines": [
     "A03"
+   ],
+   "id": "e2",
+   "versorgung": false,
+   "weg": [
+    [
+     344,
+     88
+    ],
+    [
+     432,
+     88
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     344,
+     88
+    ],
+    [
+     432,
+     88
+    ]
    ]
   },
   {
@@ -6660,7 +6871,11 @@
    "wire": 2.5,
    "lines": [
     "A03"
-   ]
+   ],
+   "id": "e3",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "X2",
@@ -6672,6 +6887,52 @@
    "wire": 2.5,
    "lines": [
     "A05"
+   ],
+   "id": "e4",
+   "versorgung": false,
+   "weg": [
+    [
+     432,
+     112
+    ],
+    [
+     392,
+     112
+    ],
+    [
+     392,
+     240
+    ],
+    [
+     160,
+     240
+    ],
+    [
+     160,
+     248
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     432,
+     112
+    ],
+    [
+     392,
+     112
+    ],
+    [
+     392,
+     240
+    ],
+    [
+     160,
+     240
+    ],
+    [
+     160,
+     248
+    ]
    ]
   },
   {
@@ -6684,6 +6945,44 @@
    "wire": 0.75,
    "lines": [
     "A06"
+   ],
+   "id": "e5",
+   "versorgung": false,
+   "weg": [
+    [
+     48,
+     272
+    ],
+    [
+     40,
+     272
+    ],
+    [
+     40,
+     344
+    ],
+    [
+     48,
+     344
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     48,
+     272
+    ],
+    [
+     40,
+     272
+    ],
+    [
+     40,
+     344
+    ],
+    [
+     48,
+     344
+    ]
    ]
   },
   {
@@ -6696,6 +6995,44 @@
    "wire": 0.75,
    "lines": [
     "A07"
+   ],
+   "id": "e6",
+   "versorgung": false,
+   "weg": [
+    [
+     168,
+     344
+    ],
+    [
+     424,
+     344
+    ],
+    [
+     424,
+     112
+    ],
+    [
+     432,
+     112
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     168,
+     344
+    ],
+    [
+     424,
+     344
+    ],
+    [
+     424,
+     112
+    ],
+    [
+     432,
+     112
+    ]
    ]
   },
   {
@@ -6709,7 +7046,11 @@
    "lines": [
     "A07",
     "A18"
-   ]
+   ],
+   "id": "e7",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U1",
@@ -6721,7 +7062,28 @@
    "wire": null,
    "lines": [
     "A09"
-   ]
+   ],
+   "id": "e8",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     400
+    ],
+    [
+     288,
+     400
+    ],
+    [
+     288,
+     920
+    ],
+    [
+     608,
+     920
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "X2",
@@ -6733,6 +7095,28 @@
    "wire": 2.5,
    "lines": [
     "A11"
+   ],
+   "id": "e9",
+   "versorgung": false,
+   "weg": [
+    [
+     520,
+     112
+    ],
+    [
+     624,
+     112
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     520,
+     112
+    ],
+    [
+     624,
+     112
+    ]
    ]
   },
   {
@@ -6746,6 +7130,52 @@
    "lines": [
     "A12",
     "A13"
+   ],
+   "id": "e10",
+   "versorgung": false,
+   "weg": [
+    [
+     624,
+     184
+    ],
+    [
+     464,
+     184
+    ],
+    [
+     464,
+     928
+    ],
+    [
+     440,
+     928
+    ],
+    [
+     440,
+     936
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     624,
+     184
+    ],
+    [
+     464,
+     184
+    ],
+    [
+     464,
+     928
+    ],
+    [
+     440,
+     928
+    ],
+    [
+     440,
+     936
+    ]
    ]
   },
   {
@@ -6759,6 +7189,52 @@
    "lines": [
     "A12",
     "A14"
+   ],
+   "id": "e11",
+   "versorgung": false,
+   "weg": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1016
+    ],
+    [
+     440,
+     1016
+    ],
+    [
+     440,
+     1024
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1016
+    ],
+    [
+     440,
+     1016
+    ],
+    [
+     440,
+     1024
+    ]
    ]
   },
   {
@@ -6772,6 +7248,52 @@
    "lines": [
     "A12",
     "A15"
+   ],
+   "id": "e12",
+   "versorgung": false,
+   "weg": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1112
+    ],
+    [
+     440,
+     1112
+    ],
+    [
+     440,
+     1120
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1112
+    ],
+    [
+     440,
+     1112
+    ],
+    [
+     440,
+     1120
+    ]
    ]
   },
   {
@@ -6785,6 +7307,52 @@
    "lines": [
     "A12",
     "A16"
+   ],
+   "id": "e13",
+   "versorgung": false,
+   "weg": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1200
+    ],
+    [
+     440,
+     1200
+    ],
+    [
+     440,
+     1208
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1200
+    ],
+    [
+     440,
+     1200
+    ],
+    [
+     440,
+     1208
+    ]
    ]
   },
   {
@@ -6798,6 +7366,52 @@
    "lines": [
     "A12",
     "A17"
+   ],
+   "id": "e14",
+   "versorgung": false,
+   "weg": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1288
+    ],
+    [
+     440,
+     1288
+    ],
+    [
+     440,
+     1296
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     624,
+     184
+    ],
+    [
+     496,
+     184
+    ],
+    [
+     496,
+     1288
+    ],
+    [
+     440,
+     1288
+    ],
+    [
+     440,
+     1296
+    ]
    ]
   },
   {
@@ -6810,7 +7424,11 @@
    "wire": null,
    "lines": [
     "B06"
-   ]
+   ],
+   "id": "e15",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -6822,6 +7440,44 @@
    "wire": null,
    "lines": [
     "B07"
+   ],
+   "id": "e16",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     712
+    ],
+    [
+     584,
+     712
+    ],
+    [
+     584,
+     192
+    ],
+    [
+     624,
+     192
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     712
+    ],
+    [
+     584,
+     712
+    ],
+    [
+     584,
+     192
+    ],
+    [
+     624,
+     192
+    ]
    ]
   },
   {
@@ -6834,6 +7490,44 @@
    "wire": null,
    "lines": [
     "B08"
+   ],
+   "id": "e17",
+   "versorgung": false,
+   "weg": [
+    [
+     960,
+     152
+    ],
+    [
+     872,
+     152
+    ],
+    [
+     872,
+     112
+    ],
+    [
+     688,
+     112
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     960,
+     152
+    ],
+    [
+     872,
+     152
+    ],
+    [
+     872,
+     112
+    ],
+    [
+     688,
+     112
+    ]
    ]
   },
   {
@@ -6846,6 +7540,44 @@
    "wire": null,
    "lines": [
     "B09"
+   ],
+   "id": "e18",
+   "versorgung": false,
+   "weg": [
+    [
+     960,
+     152
+    ],
+    [
+     920,
+     152
+    ],
+    [
+     920,
+     648
+    ],
+    [
+     960,
+     648
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     960,
+     152
+    ],
+    [
+     920,
+     152
+    ],
+    [
+     920,
+     648
+    ],
+    [
+     960,
+     648
+    ]
    ]
   },
   {
@@ -6858,6 +7590,60 @@
    "wire": null,
    "lines": [
     "B10"
+   ],
+   "id": "e19",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     728
+    ],
+    [
+     568,
+     728
+    ],
+    [
+     568,
+     240
+    ],
+    [
+     1088,
+     240
+    ],
+    [
+     1088,
+     152
+    ],
+    [
+     1040,
+     152
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     728
+    ],
+    [
+     568,
+     728
+    ],
+    [
+     568,
+     240
+    ],
+    [
+     1088,
+     240
+    ],
+    [
+     1088,
+     152
+    ],
+    [
+     1040,
+     152
+    ]
    ]
   },
   {
@@ -6870,6 +7656,60 @@
    "wire": null,
    "lines": [
     "B11"
+   ],
+   "id": "e20",
+   "versorgung": false,
+   "weg": [
+    [
+     960,
+     712
+    ],
+    [
+     912,
+     712
+    ],
+    [
+     912,
+     224
+    ],
+    [
+     1080,
+     224
+    ],
+    [
+     1080,
+     184
+    ],
+    [
+     1040,
+     184
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     960,
+     712
+    ],
+    [
+     928,
+     712
+    ],
+    [
+     928,
+     224
+    ],
+    [
+     1080,
+     224
+    ],
+    [
+     1080,
+     184
+    ],
+    [
+     1040,
+     184
+    ]
    ]
   },
   {
@@ -6882,6 +7722,60 @@
    "wire": null,
    "lines": [
     "B13"
+   ],
+   "id": "e21",
+   "versorgung": false,
+   "weg": [
+    [
+     984,
+     208
+    ],
+    [
+     984,
+     312
+    ],
+    [
+     576,
+     312
+    ],
+    [
+     576,
+     632
+    ],
+    [
+     608,
+     632
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     984,
+     208
+    ],
+    [
+     984,
+     312
+    ],
+    [
+     832,
+     312
+    ],
+    [
+     832,
+     504
+    ],
+    [
+     592,
+     504
+    ],
+    [
+     592,
+     632
+    ],
+    [
+     608,
+     632
+    ]
    ]
   },
   {
@@ -6894,6 +7788,68 @@
    "wire": null,
    "lines": [
     "B13"
+   ],
+   "id": "e22",
+   "versorgung": false,
+   "weg": [
+    [
+     976,
+     208
+    ],
+    [
+     976,
+     320
+    ],
+    [
+     904,
+     320
+    ],
+    [
+     904,
+     848
+    ],
+    [
+     1096,
+     848
+    ],
+    [
+     1096,
+     760
+    ],
+    [
+     1056,
+     760
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     976,
+     208
+    ],
+    [
+     976,
+     320
+    ],
+    [
+     912,
+     320
+    ],
+    [
+     912,
+     848
+    ],
+    [
+     1096,
+     848
+    ],
+    [
+     1096,
+     760
+    ],
+    [
+     1056,
+     760
+    ]
    ]
   },
   {
@@ -6906,6 +7862,28 @@
    "wire": null,
    "lines": [
     "B14"
+   ],
+   "id": "e23",
+   "versorgung": false,
+   "weg": [
+    [
+     960,
+     136
+    ],
+    [
+     864,
+     136
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     960,
+     136
+    ],
+    [
+     864,
+     136
+    ]
    ]
   },
   {
@@ -6918,7 +7896,32 @@
    "wire": null,
    "lines": [
     "B15"
-   ]
+   ],
+   "id": "e24",
+   "versorgung": true,
+   "weg": [
+    [
+     160,
+     336
+    ],
+    [
+     160,
+     320
+    ],
+    [
+     792,
+     320
+    ],
+    [
+     792,
+     176
+    ],
+    [
+     808,
+     176
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "U3",
@@ -6930,6 +7933,60 @@
    "wire": null,
    "lines": [
     "B16"
+   ],
+   "id": "e25",
+   "versorgung": false,
+   "weg": [
+    [
+     864,
+     176
+    ],
+    [
+     928,
+     176
+    ],
+    [
+     928,
+     216
+    ],
+    [
+     1072,
+     216
+    ],
+    [
+     1072,
+     136
+    ],
+    [
+     1040,
+     136
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     864,
+     176
+    ],
+    [
+     928,
+     176
+    ],
+    [
+     928,
+     216
+    ],
+    [
+     1072,
+     216
+    ],
+    [
+     1072,
+     136
+    ],
+    [
+     1040,
+     136
+    ]
    ]
   },
   {
@@ -6942,7 +7999,11 @@
    "wire": null,
    "lines": [
     "B17"
-   ]
+   ],
+   "id": "e26",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U2",
@@ -6954,7 +8015,11 @@
    "wire": null,
    "lines": [
     "B17"
-   ]
+   ],
+   "id": "e27",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "Q1",
@@ -6966,6 +8031,60 @@
    "wire": null,
    "lines": [
     "B20"
+   ],
+   "id": "e28",
+   "versorgung": false,
+   "weg": [
+    [
+     688,
+     192
+    ],
+    [
+     800,
+     192
+    ],
+    [
+     800,
+     440
+    ],
+    [
+     848,
+     440
+    ],
+    [
+     848,
+     696
+    ],
+    [
+     960,
+     696
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     688,
+     192
+    ],
+    [
+     800,
+     192
+    ],
+    [
+     800,
+     440
+    ],
+    [
+     856,
+     440
+    ],
+    [
+     856,
+     696
+    ],
+    [
+     960,
+     696
+    ]
    ]
   },
   {
@@ -6978,6 +8097,28 @@
    "wire": null,
    "lines": [
     "B19"
+   ],
+   "id": "e29",
+   "versorgung": false,
+   "weg": [
+    [
+     968,
+     328
+    ],
+    [
+     968,
+     208
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     968,
+     328
+    ],
+    [
+     968,
+     208
+    ]
    ]
   },
   {
@@ -6990,7 +8131,36 @@
    "wire": null,
    "lines": [
     "C01"
-   ]
+   ],
+   "id": "e30",
+   "versorgung": true,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     592,
+     600
+    ],
+    [
+     592,
+     504
+    ],
+    [
+     928,
+     504
+    ],
+    [
+     928,
+     728
+    ],
+    [
+     960,
+     728
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -7002,6 +8172,60 @@
    "wire": null,
    "lines": [
     "C02"
+   ],
+   "id": "e31",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     776
+    ],
+    [
+     592,
+     776
+    ],
+    [
+     592,
+     968
+    ],
+    [
+     928,
+     968
+    ],
+    [
+     928,
+     792
+    ],
+    [
+     960,
+     792
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     776
+    ],
+    [
+     592,
+     776
+    ],
+    [
+     592,
+     968
+    ],
+    [
+     928,
+     968
+    ],
+    [
+     928,
+     792
+    ],
+    [
+     960,
+     792
+    ]
    ]
   },
   {
@@ -7014,6 +8238,84 @@
    "wire": null,
    "lines": [
     "C02"
+   ],
+   "id": "e32",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     776
+    ],
+    [
+     592,
+     776
+    ],
+    [
+     592,
+     968
+    ],
+    [
+     928,
+     968
+    ],
+    [
+     928,
+     976
+    ],
+    [
+     1752,
+     976
+    ],
+    [
+     1752,
+     456
+    ],
+    [
+     1760,
+     456
+    ],
+    [
+     1760,
+     432
+    ],
+    [
+     1768,
+     432
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     776
+    ],
+    [
+     592,
+     776
+    ],
+    [
+     592,
+     968
+    ],
+    [
+     928,
+     968
+    ],
+    [
+     928,
+     976
+    ],
+    [
+     1752,
+     976
+    ],
+    [
+     1752,
+     432
+    ],
+    [
+     1768,
+     432
+    ]
    ]
   },
   {
@@ -7026,6 +8328,60 @@
    "wire": null,
    "lines": [
     "C02"
+   ],
+   "id": "e33",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     776
+    ],
+    [
+     512,
+     776
+    ],
+    [
+     512,
+     1064
+    ],
+    [
+     1984,
+     1064
+    ],
+    [
+     1984,
+     544
+    ],
+    [
+     1992,
+     544
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     776
+    ],
+    [
+     512,
+     776
+    ],
+    [
+     512,
+     1064
+    ],
+    [
+     1984,
+     1064
+    ],
+    [
+     1984,
+     544
+    ],
+    [
+     1992,
+     544
+    ]
    ]
   },
   {
@@ -7038,6 +8394,60 @@
    "wire": null,
    "lines": [
     "C02"
+   ],
+   "id": "e34",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     776
+    ],
+    [
+     512,
+     776
+    ],
+    [
+     512,
+     1064
+    ],
+    [
+     1984,
+     1064
+    ],
+    [
+     1984,
+     648
+    ],
+    [
+     1992,
+     648
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     776
+    ],
+    [
+     512,
+     776
+    ],
+    [
+     512,
+     1064
+    ],
+    [
+     1984,
+     1064
+    ],
+    [
+     1984,
+     648
+    ],
+    [
+     1992,
+     648
+    ]
    ]
   },
   {
@@ -7050,6 +8460,60 @@
    "wire": null,
    "lines": [
     "C03"
+   ],
+   "id": "e35",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     824
+    ],
+    [
+     584,
+     824
+    ],
+    [
+     584,
+     976
+    ],
+    [
+     920,
+     976
+    ],
+    [
+     920,
+     776
+    ],
+    [
+     960,
+     776
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     824
+    ],
+    [
+     584,
+     824
+    ],
+    [
+     584,
+     976
+    ],
+    [
+     920,
+     976
+    ],
+    [
+     920,
+     776
+    ],
+    [
+     960,
+     776
+    ]
    ]
   },
   {
@@ -7062,6 +8526,60 @@
    "wire": null,
    "lines": [
     "C03"
+   ],
+   "id": "e36",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     824
+    ],
+    [
+     536,
+     824
+    ],
+    [
+     536,
+     1056
+    ],
+    [
+     1944,
+     1056
+    ],
+    [
+     1944,
+     432
+    ],
+    [
+     1896,
+     432
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     824
+    ],
+    [
+     536,
+     824
+    ],
+    [
+     536,
+     1056
+    ],
+    [
+     1728,
+     1056
+    ],
+    [
+     1728,
+     424
+    ],
+    [
+     1768,
+     424
+    ]
    ]
   },
   {
@@ -7074,6 +8592,60 @@
    "wire": null,
    "lines": [
     "C03"
+   ],
+   "id": "e37",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     824
+    ],
+    [
+     536,
+     824
+    ],
+    [
+     536,
+     1056
+    ],
+    [
+     1976,
+     1056
+    ],
+    [
+     1976,
+     536
+    ],
+    [
+     1992,
+     536
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     824
+    ],
+    [
+     536,
+     824
+    ],
+    [
+     536,
+     1056
+    ],
+    [
+     1976,
+     1056
+    ],
+    [
+     1976,
+     536
+    ],
+    [
+     1992,
+     536
+    ]
    ]
   },
   {
@@ -7086,6 +8658,60 @@
    "wire": null,
    "lines": [
     "C03"
+   ],
+   "id": "e38",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     824
+    ],
+    [
+     536,
+     824
+    ],
+    [
+     536,
+     1056
+    ],
+    [
+     1976,
+     1056
+    ],
+    [
+     1976,
+     640
+    ],
+    [
+     1992,
+     640
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     824
+    ],
+    [
+     536,
+     824
+    ],
+    [
+     536,
+     1056
+    ],
+    [
+     1976,
+     1056
+    ],
+    [
+     1976,
+     640
+    ],
+    [
+     1992,
+     640
+    ]
    ]
   },
   {
@@ -7098,7 +8724,11 @@
    "wire": null,
    "lines": [
     "C04"
-   ]
+   ],
+   "id": "e39",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U5",
@@ -7110,6 +8740,60 @@
    "wire": null,
    "lines": [
     "C05"
+   ],
+   "id": "e40",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     728
+    ],
+    [
+     1088,
+     728
+    ],
+    [
+     1088,
+     840
+    ],
+    [
+     832,
+     840
+    ],
+    [
+     832,
+     664
+    ],
+    [
+     816,
+     664
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     728
+    ],
+    [
+     1088,
+     728
+    ],
+    [
+     1088,
+     840
+    ],
+    [
+     832,
+     840
+    ],
+    [
+     832,
+     664
+    ],
+    [
+     816,
+     664
+    ]
    ]
   },
   {
@@ -7122,6 +8806,60 @@
    "wire": null,
    "lines": [
     "C06"
+   ],
+   "id": "e41",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     760
+    ],
+    [
+     1096,
+     760
+    ],
+    [
+     1096,
+     984
+    ],
+    [
+     576,
+     984
+    ],
+    [
+     576,
+     632
+    ],
+    [
+     608,
+     632
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     760
+    ],
+    [
+     1096,
+     760
+    ],
+    [
+     1096,
+     984
+    ],
+    [
+     576,
+     984
+    ],
+    [
+     576,
+     632
+    ],
+    [
+     608,
+     632
+    ]
    ]
   },
   {
@@ -7134,6 +8872,60 @@
    "wire": null,
    "lines": [
     "D01"
+   ],
+   "id": "e42",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     616
+    ],
+    [
+     832,
+     616
+    ],
+    [
+     832,
+     400
+    ],
+    [
+     1144,
+     400
+    ],
+    [
+     1144,
+     136
+    ],
+    [
+     1176,
+     136
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     616
+    ],
+    [
+     840,
+     616
+    ],
+    [
+     840,
+     400
+    ],
+    [
+     1144,
+     400
+    ],
+    [
+     1144,
+     136
+    ],
+    [
+     1176,
+     136
+    ]
    ]
   },
   {
@@ -7146,6 +8938,44 @@
    "wire": null,
    "lines": [
     "D01"
+   ],
+   "id": "e43",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     152
+    ],
+    [
+     1408,
+     152
+    ],
+    [
+     1408,
+     176
+    ],
+    [
+     1416,
+     176
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     152
+    ],
+    [
+     1408,
+     152
+    ],
+    [
+     1408,
+     176
+    ],
+    [
+     1416,
+     176
+    ]
    ]
   },
   {
@@ -7158,6 +8988,84 @@
    "wire": null,
    "lines": [
     "D02"
+   ],
+   "id": "e44",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     808
+    ],
+    [
+     896,
+     808
+    ],
+    [
+     896,
+     856
+    ],
+    [
+     1376,
+     856
+    ],
+    [
+     1376,
+     296
+    ],
+    [
+     1136,
+     296
+    ],
+    [
+     1136,
+     152
+    ],
+    [
+     1176,
+     152
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     808
+    ],
+    [
+     840,
+     808
+    ],
+    [
+     840,
+     624
+    ],
+    [
+     832,
+     624
+    ],
+    [
+     832,
+     512
+    ],
+    [
+     848,
+     512
+    ],
+    [
+     848,
+     416
+    ],
+    [
+     1136,
+     416
+    ],
+    [
+     1136,
+     152
+    ],
+    [
+     1176,
+     152
+    ]
    ]
   },
   {
@@ -7170,6 +9078,44 @@
    "wire": null,
    "lines": [
     "D02"
+   ],
+   "id": "e45",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     168
+    ],
+    [
+     1400,
+     168
+    ],
+    [
+     1400,
+     184
+    ],
+    [
+     1416,
+     184
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     168
+    ],
+    [
+     1400,
+     168
+    ],
+    [
+     1400,
+     184
+    ],
+    [
+     1416,
+     184
+    ]
    ]
   },
   {
@@ -7182,6 +9128,76 @@
    "wire": null,
    "lines": [
     "D03"
+   ],
+   "id": "e46",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     824
+    ],
+    [
+     888,
+     824
+    ],
+    [
+     888,
+     872
+    ],
+    [
+     1384,
+     872
+    ],
+    [
+     1384,
+     304
+    ],
+    [
+     1128,
+     304
+    ],
+    [
+     1128,
+     168
+    ],
+    [
+     1176,
+     168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     824
+    ],
+    [
+     840,
+     824
+    ],
+    [
+     840,
+     872
+    ],
+    [
+     1376,
+     872
+    ],
+    [
+     1376,
+     296
+    ],
+    [
+     1128,
+     296
+    ],
+    [
+     1128,
+     168
+    ],
+    [
+     1176,
+     168
+    ]
    ]
   },
   {
@@ -7194,6 +9210,44 @@
    "wire": null,
    "lines": [
     "D03"
+   ],
+   "id": "e47",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     184
+    ],
+    [
+     1392,
+     184
+    ],
+    [
+     1392,
+     192
+    ],
+    [
+     1416,
+     192
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     184
+    ],
+    [
+     1392,
+     184
+    ],
+    [
+     1392,
+     192
+    ],
+    [
+     1416,
+     192
+    ]
    ]
   },
   {
@@ -7206,6 +9260,60 @@
    "wire": null,
    "lines": [
     "D04"
+   ],
+   "id": "e48",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     792
+    ],
+    [
+     560,
+     792
+    ],
+    [
+     560,
+     248
+    ],
+    [
+     1120,
+     248
+    ],
+    [
+     1120,
+     184
+    ],
+    [
+     1176,
+     184
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     792
+    ],
+    [
+     560,
+     792
+    ],
+    [
+     560,
+     248
+    ],
+    [
+     1120,
+     248
+    ],
+    [
+     1120,
+     184
+    ],
+    [
+     1176,
+     184
+    ]
    ]
   },
   {
@@ -7218,6 +9326,28 @@
    "wire": null,
    "lines": [
     "D04"
+   ],
+   "id": "e49",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
    ]
   },
   {
@@ -7230,6 +9360,60 @@
    "wire": null,
    "lines": [
     "D05"
+   ],
+   "id": "e50",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     808
+    ],
+    [
+     552,
+     808
+    ],
+    [
+     552,
+     256
+    ],
+    [
+     1112,
+     256
+    ],
+    [
+     1112,
+     200
+    ],
+    [
+     1176,
+     200
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     808
+    ],
+    [
+     552,
+     808
+    ],
+    [
+     552,
+     256
+    ],
+    [
+     1112,
+     256
+    ],
+    [
+     1112,
+     200
+    ],
+    [
+     1176,
+     200
+    ]
    ]
   },
   {
@@ -7242,6 +9426,44 @@
    "wire": null,
    "lines": [
     "D05"
+   ],
+   "id": "e51",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     216
+    ],
+    [
+     1384,
+     216
+    ],
+    [
+     1384,
+     176
+    ],
+    [
+     1416,
+     176
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     216
+    ],
+    [
+     1384,
+     216
+    ],
+    [
+     1384,
+     176
+    ],
+    [
+     1416,
+     176
+    ]
    ]
   },
   {
@@ -7254,6 +9476,60 @@
    "wire": null,
    "lines": [
     "D06"
+   ],
+   "id": "e52",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     760
+    ],
+    [
+     536,
+     760
+    ],
+    [
+     536,
+     264
+    ],
+    [
+     1104,
+     264
+    ],
+    [
+     1104,
+     216
+    ],
+    [
+     1176,
+     216
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     760
+    ],
+    [
+     536,
+     760
+    ],
+    [
+     536,
+     264
+    ],
+    [
+     1104,
+     264
+    ],
+    [
+     1104,
+     216
+    ],
+    [
+     1176,
+     216
+    ]
    ]
   },
   {
@@ -7266,6 +9542,52 @@
    "wire": null,
    "lines": [
     "D06"
+   ],
+   "id": "e53",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     232
+    ],
+    [
+     1376,
+     232
+    ],
+    [
+     1376,
+     160
+    ],
+    [
+     1424,
+     160
+    ],
+    [
+     1424,
+     168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     232
+    ],
+    [
+     1376,
+     232
+    ],
+    [
+     1376,
+     160
+    ],
+    [
+     1424,
+     160
+    ],
+    [
+     1424,
+     168
+    ]
    ]
   },
   {
@@ -7278,6 +9600,44 @@
    "wire": null,
    "lines": [
     "D07"
+   ],
+   "id": "e54",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     760
+    ],
+    [
+     896,
+     760
+    ],
+    [
+     896,
+     408
+    ],
+    [
+     1176,
+     408
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     760
+    ],
+    [
+     904,
+     760
+    ],
+    [
+     904,
+     408
+    ],
+    [
+     1176,
+     408
+    ]
    ]
   },
   {
@@ -7290,6 +9650,44 @@
    "wire": null,
    "lines": [
     "D07"
+   ],
+   "id": "e55",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     424
+    ],
+    [
+     1400,
+     424
+    ],
+    [
+     1400,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     424
+    ],
+    [
+     1400,
+     424
+    ],
+    [
+     1400,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
    ]
   },
   {
@@ -7302,6 +9700,44 @@
    "wire": null,
    "lines": [
     "D08"
+   ],
+   "id": "e56",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     776
+    ],
+    [
+     888,
+     776
+    ],
+    [
+     888,
+     424
+    ],
+    [
+     1176,
+     424
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     776
+    ],
+    [
+     896,
+     776
+    ],
+    [
+     896,
+     424
+    ],
+    [
+     1176,
+     424
+    ]
    ]
   },
   {
@@ -7314,6 +9750,68 @@
    "wire": null,
    "lines": [
     "D08"
+   ],
+   "id": "e57",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     440
+    ],
+    [
+     1368,
+     440
+    ],
+    [
+     1368,
+     256
+    ],
+    [
+     1352,
+     256
+    ],
+    [
+     1352,
+     128
+    ],
+    [
+     1448,
+     128
+    ],
+    [
+     1448,
+     168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     440
+    ],
+    [
+     1368,
+     440
+    ],
+    [
+     1368,
+     256
+    ],
+    [
+     1352,
+     256
+    ],
+    [
+     1352,
+     128
+    ],
+    [
+     1448,
+     128
+    ],
+    [
+     1448,
+     168
+    ]
    ]
   },
   {
@@ -7326,6 +9824,44 @@
    "wire": null,
    "lines": [
     "D09"
+   ],
+   "id": "e58",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     792
+    ],
+    [
+     880,
+     792
+    ],
+    [
+     880,
+     440
+    ],
+    [
+     1176,
+     440
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     792
+    ],
+    [
+     888,
+     792
+    ],
+    [
+     888,
+     440
+    ],
+    [
+     1176,
+     440
+    ]
    ]
   },
   {
@@ -7338,6 +9874,60 @@
    "wire": null,
    "lines": [
     "D09"
+   ],
+   "id": "e59",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     456
+    ],
+    [
+     1392,
+     456
+    ],
+    [
+     1392,
+     208
+    ],
+    [
+     1408,
+     208
+    ],
+    [
+     1408,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     456
+    ],
+    [
+     1392,
+     456
+    ],
+    [
+     1392,
+     208
+    ],
+    [
+     1408,
+     208
+    ],
+    [
+     1408,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
    ]
   },
   {
@@ -7350,6 +9940,60 @@
    "wire": null,
    "lines": [
     "D10"
+   ],
+   "id": "e60",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     840
+    ],
+    [
+     832,
+     840
+    ],
+    [
+     832,
+     848
+    ],
+    [
+     872,
+     848
+    ],
+    [
+     872,
+     456
+    ],
+    [
+     1176,
+     456
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     840
+    ],
+    [
+     832,
+     840
+    ],
+    [
+     832,
+     848
+    ],
+    [
+     880,
+     848
+    ],
+    [
+     880,
+     456
+    ],
+    [
+     1176,
+     456
+    ]
    ]
   },
   {
@@ -7362,6 +10006,60 @@
    "wire": null,
    "lines": [
     "D10"
+   ],
+   "id": "e61",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     472
+    ],
+    [
+     1400,
+     472
+    ],
+    [
+     1400,
+     432
+    ],
+    [
+     1736,
+     432
+    ],
+    [
+     1736,
+     192
+    ],
+    [
+     1504,
+     192
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     472
+    ],
+    [
+     1400,
+     472
+    ],
+    [
+     1400,
+     432
+    ],
+    [
+     1736,
+     432
+    ],
+    [
+     1736,
+     192
+    ],
+    [
+     1504,
+     192
+    ]
    ]
   },
   {
@@ -7374,6 +10072,44 @@
    "wire": null,
    "lines": [
     "D11"
+   ],
+   "id": "e62",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     856
+    ],
+    [
+     864,
+     856
+    ],
+    [
+     864,
+     472
+    ],
+    [
+     1176,
+     472
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     856
+    ],
+    [
+     872,
+     856
+    ],
+    [
+     872,
+     472
+    ],
+    [
+     1176,
+     472
+    ]
    ]
   },
   {
@@ -7386,6 +10122,44 @@
    "wire": null,
    "lines": [
     "D11"
+   ],
+   "id": "e63",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     488
+    ],
+    [
+     1408,
+     488
+    ],
+    [
+     1408,
+     304
+    ],
+    [
+     1416,
+     304
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     488
+    ],
+    [
+     1408,
+     488
+    ],
+    [
+     1408,
+     304
+    ],
+    [
+     1416,
+     304
+    ]
    ]
   },
   {
@@ -7398,6 +10172,44 @@
    "wire": null,
    "lines": [
     "D11"
+   ],
+   "id": "e64",
+   "versorgung": false,
+   "weg": [
+    [
+     1416,
+     288
+    ],
+    [
+     1408,
+     288
+    ],
+    [
+     1408,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1416,
+     288
+    ],
+    [
+     1408,
+     288
+    ],
+    [
+     1408,
+     200
+    ],
+    [
+     1416,
+     200
+    ]
    ]
   },
   {
@@ -7410,6 +10222,84 @@
    "wire": null,
    "lines": [
     "D12"
+   ],
+   "id": "e65",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     680
+    ],
+    [
+     920,
+     680
+    ],
+    [
+     920,
+     656
+    ],
+    [
+     832,
+     656
+    ],
+    [
+     832,
+     608
+    ],
+    [
+     840,
+     608
+    ],
+    [
+     840,
+     232
+    ],
+    [
+     1176,
+     232
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     680
+    ],
+    [
+     920,
+     680
+    ],
+    [
+     920,
+     768
+    ],
+    [
+     904,
+     768
+    ],
+    [
+     904,
+     856
+    ],
+    [
+     1384,
+     856
+    ],
+    [
+     1384,
+     304
+    ],
+    [
+     1096,
+     304
+    ],
+    [
+     1096,
+     232
+    ],
+    [
+     1176,
+     232
+    ]
    ]
   },
   {
@@ -7422,6 +10312,52 @@
    "wire": null,
    "lines": [
     "D12"
+   ],
+   "id": "e66",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     248
+    ],
+    [
+     1368,
+     248
+    ],
+    [
+     1368,
+     144
+    ],
+    [
+     1432,
+     144
+    ],
+    [
+     1432,
+     168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     248
+    ],
+    [
+     1368,
+     248
+    ],
+    [
+     1368,
+     144
+    ],
+    [
+     1432,
+     144
+    ],
+    [
+     1432,
+     168
+    ]
    ]
   },
   {
@@ -7434,6 +10370,76 @@
    "wire": null,
    "lines": [
     "D13"
+   ],
+   "id": "e67",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     696
+    ],
+    [
+     848,
+     696
+    ],
+    [
+     848,
+     1032
+    ],
+    [
+     528,
+     1032
+    ],
+    [
+     528,
+     272
+    ],
+    [
+     1120,
+     272
+    ],
+    [
+     1120,
+     248
+    ],
+    [
+     1176,
+     248
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     696
+    ],
+    [
+     856,
+     696
+    ],
+    [
+     856,
+     1032
+    ],
+    [
+     528,
+     1032
+    ],
+    [
+     528,
+     272
+    ],
+    [
+     1120,
+     272
+    ],
+    [
+     1120,
+     248
+    ],
+    [
+     1176,
+     248
+    ]
    ]
   },
   {
@@ -7446,6 +10452,52 @@
    "wire": null,
    "lines": [
     "D13"
+   ],
+   "id": "e68",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     264
+    ],
+    [
+     1360,
+     264
+    ],
+    [
+     1360,
+     136
+    ],
+    [
+     1440,
+     136
+    ],
+    [
+     1440,
+     168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     264
+    ],
+    [
+     1360,
+     264
+    ],
+    [
+     1360,
+     136
+    ],
+    [
+     1440,
+     136
+    ],
+    [
+     1440,
+     168
+    ]
    ]
   },
   {
@@ -7458,6 +10510,44 @@
    "wire": null,
    "lines": [
     "D14"
+   ],
+   "id": "e69",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     712
+    ],
+    [
+     856,
+     712
+    ],
+    [
+     856,
+     488
+    ],
+    [
+     1176,
+     488
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     712
+    ],
+    [
+     864,
+     712
+    ],
+    [
+     864,
+     488
+    ],
+    [
+     1176,
+     488
+    ]
    ]
   },
   {
@@ -7470,6 +10560,60 @@
    "wire": null,
    "lines": [
     "D14"
+   ],
+   "id": "e70",
+   "versorgung": false,
+   "weg": [
+    [
+     1272,
+     504
+    ],
+    [
+     1408,
+     504
+    ],
+    [
+     1408,
+     512
+    ],
+    [
+     1744,
+     512
+    ],
+    [
+     1744,
+     184
+    ],
+    [
+     1504,
+     184
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1272,
+     504
+    ],
+    [
+     1408,
+     504
+    ],
+    [
+     1408,
+     512
+    ],
+    [
+     1744,
+     512
+    ],
+    [
+     1744,
+     184
+    ],
+    [
+     1504,
+     184
+    ]
    ]
   },
   {
@@ -7482,7 +10626,11 @@
    "wire": null,
    "lines": [
     "D15"
-   ]
+   ],
+   "id": "e71",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U7",
@@ -7494,7 +10642,11 @@
    "wire": null,
    "lines": [
     "D16"
-   ]
+   ],
+   "id": "e72",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U1",
@@ -7506,7 +10658,44 @@
    "wire": null,
    "lines": [
     "D17"
-   ]
+   ],
+   "id": "e73",
+   "versorgung": true,
+   "weg": [
+    [
+     160,
+     336
+    ],
+    [
+     160,
+     320
+    ],
+    [
+     520,
+     320
+    ],
+    [
+     520,
+     304
+    ],
+    [
+     1120,
+     304
+    ],
+    [
+     1120,
+     312
+    ],
+    [
+     1184,
+     312
+    ],
+    [
+     1184,
+     288
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "U1",
@@ -7518,7 +10707,60 @@
    "wire": null,
    "lines": [
     "D17"
-   ]
+   ],
+   "id": "e74",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     352
+    ],
+    [
+     288,
+     352
+    ],
+    [
+     288,
+     304
+    ],
+    [
+     1120,
+     304
+    ],
+    [
+     1120,
+     312
+    ],
+    [
+     1360,
+     312
+    ],
+    [
+     1360,
+     280
+    ],
+    [
+     1384,
+     280
+    ],
+    [
+     1384,
+     264
+    ],
+    [
+     1520,
+     264
+    ],
+    [
+     1520,
+     392
+    ],
+    [
+     1272,
+     392
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "U1",
@@ -7530,6 +10772,80 @@
    "wire": null,
    "lines": [
     "D18"
+   ],
+   "id": "e75",
+   "versorgung": false,
+   "weg": [
+    [
+     168,
+     344
+    ],
+    [
+     176,
+     344
+    ],
+    [
+     176,
+     336
+    ],
+    [
+     280,
+     336
+    ],
+    [
+     280,
+     296
+    ],
+    [
+     1112,
+     296
+    ],
+    [
+     1112,
+     320
+    ],
+    [
+     1192,
+     320
+    ],
+    [
+     1192,
+     288
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     160,
+     336
+    ],
+    [
+     160,
+     320
+    ],
+    [
+     280,
+     320
+    ],
+    [
+     280,
+     288
+    ],
+    [
+     1080,
+     288
+    ],
+    [
+     1080,
+     320
+    ],
+    [
+     1184,
+     320
+    ],
+    [
+     1184,
+     288
+    ]
    ]
   },
   {
@@ -7542,6 +10858,64 @@
    "wire": null,
    "lines": [
     "D18"
+   ],
+   "id": "e76",
+   "versorgung": false,
+   "weg": [
+    [
+     160,
+     336
+    ],
+    [
+     160,
+     328
+    ],
+    [
+     952,
+     328
+    ],
+    [
+     952,
+     416
+    ],
+    [
+     1136,
+     416
+    ],
+    [
+     1136,
+     392
+    ],
+    [
+     1176,
+     392
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     168,
+     352
+    ],
+    [
+     288,
+     352
+    ],
+    [
+     288,
+     296
+    ],
+    [
+     1120,
+     296
+    ],
+    [
+     1120,
+     392
+    ],
+    [
+     1176,
+     392
+    ]
    ]
   },
   {
@@ -7555,7 +10929,11 @@
    "lines": [
     "D18",
     "G46"
-   ]
+   ],
+   "id": "e77",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -7567,7 +10945,11 @@
    "wire": null,
    "lines": [
     "D18"
-   ]
+   ],
+   "id": "e78",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -7579,7 +10961,11 @@
    "wire": null,
    "lines": [
     "D18"
-   ]
+   ],
+   "id": "e79",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U1",
@@ -7591,7 +10977,20 @@
    "wire": 0.75,
    "lines": [
     "D19"
-   ]
+   ],
+   "id": "e80",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     360
+    ],
+    [
+     296,
+     360
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "F8",
@@ -7603,6 +11002,84 @@
    "wire": 0.75,
    "lines": [
     "D19"
+   ],
+   "id": "e81",
+   "versorgung": false,
+   "weg": [
+    [
+     408,
+     352
+    ],
+    [
+     408,
+     24
+    ],
+    [
+     1744,
+     24
+    ],
+    [
+     1744,
+     176
+    ],
+    [
+     1752,
+     176
+    ],
+    [
+     1752,
+     448
+    ],
+    [
+     1472,
+     448
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     408,
+     352
+    ],
+    [
+     408,
+     304
+    ],
+    [
+     1088,
+     304
+    ],
+    [
+     1088,
+     312
+    ],
+    [
+     1360,
+     312
+    ],
+    [
+     1360,
+     280
+    ],
+    [
+     1384,
+     280
+    ],
+    [
+     1384,
+     264
+    ],
+    [
+     1520,
+     264
+    ],
+    [
+     1520,
+     448
+    ],
+    [
+     1472,
+     448
+    ]
    ]
   },
   {
@@ -7615,6 +11092,44 @@
    "wire": 0.75,
    "lines": [
     "D19"
+   ],
+   "id": "e82",
+   "versorgung": false,
+   "weg": [
+    [
+     1472,
+     448
+    ],
+    [
+     1552,
+     448
+    ],
+    [
+     1552,
+     296
+    ],
+    [
+     1560,
+     296
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1472,
+     448
+    ],
+    [
+     1552,
+     448
+    ],
+    [
+     1552,
+     296
+    ],
+    [
+     1560,
+     296
+    ]
    ]
   },
   {
@@ -7627,7 +11142,11 @@
    "wire": 0.75,
    "lines": [
     "D19"
-   ]
+   ],
+   "id": "e83",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "X6",
@@ -7639,7 +11158,11 @@
    "wire": null,
    "lines": [
     "E01"
-   ]
+   ],
+   "id": "e84",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "ENC",
@@ -7653,6 +11176,28 @@
     "E02",
     "E03",
     "E04"
+   ],
+   "id": "e85",
+   "versorgung": false,
+   "weg": [
+    [
+     1408,
+     672
+    ],
+    [
+     1264,
+     672
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1408,
+     672
+    ],
+    [
+     1264,
+     672
+    ]
    ]
   },
   {
@@ -7665,6 +11210,60 @@
    "wire": null,
    "lines": [
     "E02"
+   ],
+   "id": "e86",
+   "versorgung": false,
+   "weg": [
+    [
+     1184,
+     688
+    ],
+    [
+     1112,
+     688
+    ],
+    [
+     1112,
+     992
+    ],
+    [
+     568,
+     992
+    ],
+    [
+     568,
+     840
+    ],
+    [
+     608,
+     840
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1184,
+     688
+    ],
+    [
+     1112,
+     688
+    ],
+    [
+     1112,
+     992
+    ],
+    [
+     568,
+     992
+    ],
+    [
+     568,
+     840
+    ],
+    [
+     608,
+     840
+    ]
    ]
   },
   {
@@ -7677,6 +11276,60 @@
    "wire": null,
    "lines": [
     "E03"
+   ],
+   "id": "e87",
+   "versorgung": false,
+   "weg": [
+    [
+     1184,
+     688
+    ],
+    [
+     1176,
+     688
+    ],
+    [
+     1176,
+     1000
+    ],
+    [
+     560,
+     1000
+    ],
+    [
+     560,
+     856
+    ],
+    [
+     608,
+     856
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1184,
+     688
+    ],
+    [
+     1176,
+     688
+    ],
+    [
+     1176,
+     1000
+    ],
+    [
+     560,
+     1000
+    ],
+    [
+     560,
+     856
+    ],
+    [
+     608,
+     856
+    ]
    ]
   },
   {
@@ -7689,6 +11342,60 @@
    "wire": null,
    "lines": [
     "E04"
+   ],
+   "id": "e88",
+   "versorgung": false,
+   "weg": [
+    [
+     1184,
+     680
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     1120,
+     1008
+    ],
+    [
+     552,
+     1008
+    ],
+    [
+     552,
+     872
+    ],
+    [
+     608,
+     872
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1184,
+     680
+    ],
+    [
+     1120,
+     680
+    ],
+    [
+     1120,
+     1008
+    ],
+    [
+     552,
+     1008
+    ],
+    [
+     552,
+     872
+    ],
+    [
+     608,
+     872
+    ]
    ]
   },
   {
@@ -7701,6 +11408,60 @@
    "wire": null,
    "lines": [
     "E05"
+   ],
+   "id": "e89",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     1016
+    ],
+    [
+     1392,
+     1016
+    ],
+    [
+     1392,
+     720
+    ],
+    [
+     1408,
+     720
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     1016
+    ],
+    [
+     1392,
+     1016
+    ],
+    [
+     1392,
+     720
+    ],
+    [
+     1408,
+     720
+    ]
    ]
   },
   {
@@ -7713,7 +11474,44 @@
    "wire": null,
    "lines": [
     "E06"
-   ]
+   ],
+   "id": "e90",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     400
+    ],
+    [
+     288,
+     400
+    ],
+    [
+     288,
+     1096
+    ],
+    [
+     576,
+     1096
+    ],
+    [
+     576,
+     1072
+    ],
+    [
+     1384,
+     1072
+    ],
+    [
+     1384,
+     912
+    ],
+    [
+     1408,
+     912
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -7725,6 +11523,60 @@
    "wire": null,
    "lines": [
     "E08"
+   ],
+   "id": "e91",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     744
+    ],
+    [
+     520,
+     744
+    ],
+    [
+     520,
+     1040
+    ],
+    [
+     1400,
+     1040
+    ],
+    [
+     1400,
+     920
+    ],
+    [
+     1408,
+     920
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     744
+    ],
+    [
+     520,
+     744
+    ],
+    [
+     520,
+     1040
+    ],
+    [
+     1400,
+     1040
+    ],
+    [
+     1400,
+     920
+    ],
+    [
+     1408,
+     920
+    ]
    ]
   },
   {
@@ -7737,6 +11589,84 @@
    "wire": null,
    "lines": [
     "E09"
+   ],
+   "id": "e92",
+   "versorgung": false,
+   "weg": [
+    [
+     48,
+     272
+    ],
+    [
+     32,
+     272
+    ],
+    [
+     32,
+     1008
+    ],
+    [
+     488,
+     1008
+    ],
+    [
+     488,
+     1024
+    ],
+    [
+     736,
+     1024
+    ],
+    [
+     736,
+     1048
+    ],
+    [
+     1376,
+     1048
+    ],
+    [
+     1376,
+     904
+    ],
+    [
+     1408,
+     904
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     168,
+     272
+    ],
+    [
+     272,
+     272
+    ],
+    [
+     272,
+     1104
+    ],
+    [
+     568,
+     1104
+    ],
+    [
+     568,
+     1072
+    ],
+    [
+     1384,
+     1072
+    ],
+    [
+     1384,
+     912
+    ],
+    [
+     1408,
+     912
+    ]
    ]
   },
   {
@@ -7749,6 +11679,44 @@
    "wire": null,
    "lines": [
     "E11"
+   ],
+   "id": "e93",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     600
+    ],
+    [
+     1400,
+     600
+    ],
+    [
+     1400,
+     864
+    ],
+    [
+     1408,
+     864
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     600
+    ],
+    [
+     1400,
+     600
+    ],
+    [
+     1400,
+     864
+    ],
+    [
+     1408,
+     864
+    ]
    ]
   },
   {
@@ -7761,6 +11729,84 @@
    "wire": null,
    "lines": [
     "F01"
+   ],
+   "id": "e94",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     888
+    ],
+    [
+     472,
+     888
+    ],
+    [
+     472,
+     160
+    ],
+    [
+     416,
+     160
+    ],
+    [
+     416,
+     0
+    ],
+    [
+     1888,
+     0
+    ],
+    [
+     1888,
+     72
+    ],
+    [
+     1832,
+     72
+    ],
+    [
+     1832,
+     80
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     888
+    ],
+    [
+     488,
+     888
+    ],
+    [
+     488,
+     168
+    ],
+    [
+     584,
+     168
+    ],
+    [
+     584,
+     8
+    ],
+    [
+     1888,
+     8
+    ],
+    [
+     1888,
+     72
+    ],
+    [
+     1832,
+     72
+    ],
+    [
+     1832,
+     80
+    ]
    ]
   },
   {
@@ -7773,6 +11819,28 @@
    "wire": null,
    "lines": [
     "F01"
+   ],
+   "id": "e95",
+   "versorgung": false,
+   "weg": [
+    [
+     1840,
+     88
+    ],
+    [
+     1992,
+     88
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1840,
+     88
+    ],
+    [
+     1992,
+     88
+    ]
    ]
   },
   {
@@ -7785,6 +11853,84 @@
    "wire": null,
    "lines": [
     "F02"
+   ],
+   "id": "e96",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     904
+    ],
+    [
+     504,
+     904
+    ],
+    [
+     504,
+     168
+    ],
+    [
+     576,
+     168
+    ],
+    [
+     576,
+     8
+    ],
+    [
+     1728,
+     8
+    ],
+    [
+     1728,
+     160
+    ],
+    [
+     1776,
+     160
+    ],
+    [
+     1776,
+     184
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     904
+    ],
+    [
+     504,
+     904
+    ],
+    [
+     504,
+     160
+    ],
+    [
+     568,
+     160
+    ],
+    [
+     568,
+     16
+    ],
+    [
+     1736,
+     16
+    ],
+    [
+     1736,
+     168
+    ],
+    [
+     1776,
+     168
+    ],
+    [
+     1776,
+     184
+    ]
    ]
   },
   {
@@ -7797,6 +11943,28 @@
    "wire": null,
    "lines": [
     "F02"
+   ],
+   "id": "e97",
+   "versorgung": false,
+   "weg": [
+    [
+     1840,
+     192
+    ],
+    [
+     1992,
+     192
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1840,
+     192
+    ],
+    [
+     1992,
+     192
+    ]
    ]
   },
   {
@@ -7809,7 +11977,44 @@
    "wire": null,
    "lines": [
     "F03"
-   ]
+   ],
+   "id": "e98",
+   "versorgung": true,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     176
+    ],
+    [
+     584,
+     176
+    ],
+    [
+     584,
+     16
+    ],
+    [
+     1736,
+     16
+    ],
+    [
+     1736,
+     88
+    ],
+    [
+     1768,
+     88
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -7821,7 +12026,52 @@
    "wire": null,
    "lines": [
     "F03"
-   ]
+   ],
+   "id": "e99",
+   "versorgung": true,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     176
+    ],
+    [
+     584,
+     176
+    ],
+    [
+     584,
+     16
+    ],
+    [
+     1720,
+     16
+    ],
+    [
+     1720,
+     168
+    ],
+    [
+     1760,
+     168
+    ],
+    [
+     1760,
+     192
+    ],
+    [
+     1768,
+     192
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -7833,7 +12083,11 @@
    "wire": null,
    "lines": [
     "F03"
-   ]
+   ],
+   "id": "e100",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -7845,7 +12099,11 @@
    "wire": null,
    "lines": [
     "F03"
-   ]
+   ],
+   "id": "e101",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -7857,6 +12115,84 @@
    "wire": null,
    "lines": [
     "F04"
+   ],
+   "id": "e102",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     160
+    ],
+    [
+     584,
+     160
+    ],
+    [
+     584,
+     16
+    ],
+    [
+     1736,
+     16
+    ],
+    [
+     1736,
+     168
+    ],
+    [
+     1760,
+     168
+    ],
+    [
+     1760,
+     392
+    ],
+    [
+     1768,
+     392
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     600
+    ],
+    [
+     576,
+     600
+    ],
+    [
+     576,
+     24
+    ],
+    [
+     1744,
+     24
+    ],
+    [
+     1744,
+     176
+    ],
+    [
+     1760,
+     176
+    ],
+    [
+     1760,
+     392
+    ],
+    [
+     1768,
+     392
+    ]
    ]
   },
   {
@@ -7869,7 +12205,11 @@
    "wire": null,
    "lines": [
     "F04"
-   ]
+   ],
+   "id": "e103",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -7881,6 +12221,68 @@
    "wire": null,
    "lines": [
     "F05"
+   ],
+   "id": "e104",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     1016
+    ],
+    [
+     1760,
+     1016
+    ],
+    [
+     1760,
+     536
+    ],
+    [
+     1768,
+     536
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     600
+    ],
+    [
+     576,
+     600
+    ],
+    [
+     576,
+     24
+    ],
+    [
+     1744,
+     24
+    ],
+    [
+     1744,
+     176
+    ],
+    [
+     1760,
+     176
+    ],
+    [
+     1760,
+     520
+    ],
+    [
+     1768,
+     520
+    ]
    ]
   },
   {
@@ -7893,7 +12295,11 @@
    "wire": null,
    "lines": [
     "F05"
-   ]
+   ],
+   "id": "e105",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "X10",
@@ -7905,6 +12311,28 @@
    "wire": null,
    "lines": [
     "F05"
+   ],
+   "id": "e106",
+   "versorgung": false,
+   "weg": [
+    [
+     1848,
+     520
+    ],
+    [
+     1992,
+     520
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1848,
+     520
+    ],
+    [
+     1992,
+     520
+    ]
    ]
   },
   {
@@ -7917,6 +12345,60 @@
    "wire": null,
    "lines": [
     "F06"
+   ],
+   "id": "e107",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     1016
+    ],
+    [
+     1760,
+     1016
+    ],
+    [
+     1760,
+     640
+    ],
+    [
+     1768,
+     640
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     1016
+    ],
+    [
+     1760,
+     1016
+    ],
+    [
+     1760,
+     640
+    ],
+    [
+     1768,
+     640
+    ]
    ]
   },
   {
@@ -7929,7 +12411,11 @@
    "wire": null,
    "lines": [
     "F06"
-   ]
+   ],
+   "id": "e108",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "X11",
@@ -7941,6 +12427,28 @@
    "wire": null,
    "lines": [
     "F06"
+   ],
+   "id": "e109",
+   "versorgung": false,
+   "weg": [
+    [
+     1848,
+     624
+    ],
+    [
+     1992,
+     624
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1848,
+     624
+    ],
+    [
+     1992,
+     624
+    ]
    ]
   },
   {
@@ -7953,7 +12461,44 @@
    "wire": null,
    "lines": [
     "F07"
-   ]
+   ],
+   "id": "e110",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     400
+    ],
+    [
+     288,
+     400
+    ],
+    [
+     288,
+     1096
+    ],
+    [
+     560,
+     1096
+    ],
+    [
+     560,
+     1072
+    ],
+    [
+     1888,
+     1072
+    ],
+    [
+     1888,
+     744
+    ],
+    [
+     1840,
+     744
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -7965,7 +12510,11 @@
    "wire": null,
    "lines": [
     "F07"
-   ]
+   ],
+   "id": "e111",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "X12",
@@ -7977,6 +12526,28 @@
    "wire": null,
    "lines": [
     "F07"
+   ],
+   "id": "e112",
+   "versorgung": false,
+   "weg": [
+    [
+     1840,
+     728
+    ],
+    [
+     1992,
+     728
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1840,
+     728
+    ],
+    [
+     1992,
+     728
+    ]
    ]
   },
   {
@@ -7989,7 +12560,44 @@
    "wire": null,
    "lines": [
     "F08"
-   ]
+   ],
+   "id": "e113",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     400
+    ],
+    [
+     288,
+     400
+    ],
+    [
+     288,
+     1096
+    ],
+    [
+     560,
+     1096
+    ],
+    [
+     560,
+     1072
+    ],
+    [
+     1888,
+     1072
+    ],
+    [
+     1888,
+     848
+    ],
+    [
+     1840,
+     848
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -8001,7 +12609,11 @@
    "wire": null,
    "lines": [
     "F08"
-   ]
+   ],
+   "id": "e114",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "X13",
@@ -8013,6 +12625,28 @@
    "wire": null,
    "lines": [
     "F08"
+   ],
+   "id": "e115",
+   "versorgung": false,
+   "weg": [
+    [
+     1840,
+     832
+    ],
+    [
+     1992,
+     832
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1840,
+     832
+    ],
+    [
+     1992,
+     832
+    ]
    ]
   },
   {
@@ -8025,6 +12659,44 @@
    "wire": null,
    "lines": [
     "F09"
+   ],
+   "id": "e116",
+   "versorgung": false,
+   "weg": [
+    [
+     1992,
+     280
+    ],
+    [
+     1888,
+     280
+    ],
+    [
+     1888,
+     208
+    ],
+    [
+     1840,
+     208
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1992,
+     280
+    ],
+    [
+     1888,
+     280
+    ],
+    [
+     1888,
+     208
+    ],
+    [
+     1840,
+     208
+    ]
    ]
   },
   {
@@ -8037,6 +12709,76 @@
    "wire": null,
    "lines": [
     "F10"
+   ],
+   "id": "e117",
+   "versorgung": false,
+   "weg": [
+    [
+     1768,
+     744
+    ],
+    [
+     1536,
+     744
+    ],
+    [
+     1536,
+     848
+    ],
+    [
+     1136,
+     848
+    ],
+    [
+     1136,
+     864
+    ],
+    [
+     840,
+     864
+    ],
+    [
+     840,
+     600
+    ],
+    [
+     960,
+     600
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1768,
+     744
+    ],
+    [
+     1536,
+     744
+    ],
+    [
+     1536,
+     848
+    ],
+    [
+     1136,
+     848
+    ],
+    [
+     1136,
+     864
+    ],
+    [
+     848,
+     864
+    ],
+    [
+     848,
+     600
+    ],
+    [
+     960,
+     600
+    ]
    ]
   },
   {
@@ -8049,6 +12791,100 @@
    "wire": null,
    "lines": [
     "F11"
+   ],
+   "id": "e118",
+   "versorgung": false,
+   "weg": [
+    [
+     1768,
+     832
+    ],
+    [
+     1544,
+     832
+    ],
+    [
+     1544,
+     272
+    ],
+    [
+     1304,
+     272
+    ],
+    [
+     1304,
+     328
+    ],
+    [
+     1112,
+     328
+    ],
+    [
+     1112,
+     536
+    ],
+    [
+     936,
+     536
+    ],
+    [
+     936,
+     568
+    ],
+    [
+     928,
+     568
+    ],
+    [
+     928,
+     616
+    ],
+    [
+     960,
+     616
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1768,
+     832
+    ],
+    [
+     1544,
+     832
+    ],
+    [
+     1544,
+     272
+    ],
+    [
+     1304,
+     272
+    ],
+    [
+     1304,
+     328
+    ],
+    [
+     1112,
+     328
+    ],
+    [
+     1112,
+     536
+    ],
+    [
+     848,
+     536
+    ],
+    [
+     848,
+     616
+    ],
+    [
+     960,
+     616
+    ]
    ]
   },
   {
@@ -8061,6 +12897,108 @@
    "wire": null,
    "lines": [
     "F12"
+   ],
+   "id": "e119",
+   "versorgung": false,
+   "weg": [
+    [
+     1768,
+     952
+    ],
+    [
+     1528,
+     952
+    ],
+    [
+     1528,
+     968
+    ],
+    [
+     936,
+     968
+    ],
+    [
+     936,
+     880
+    ],
+    [
+     912,
+     880
+    ],
+    [
+     912,
+     720
+    ],
+    [
+     920,
+     720
+    ],
+    [
+     920,
+     632
+    ],
+    [
+     960,
+     632
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1768,
+     952
+    ],
+    [
+     1528,
+     952
+    ],
+    [
+     1528,
+     968
+    ],
+    [
+     936,
+     968
+    ],
+    [
+     936,
+     880
+    ],
+    [
+     896,
+     880
+    ],
+    [
+     896,
+     784
+    ],
+    [
+     928,
+     784
+    ],
+    [
+     928,
+     688
+    ],
+    [
+     920,
+     688
+    ],
+    [
+     920,
+     656
+    ],
+    [
+     832,
+     656
+    ],
+    [
+     832,
+     632
+    ],
+    [
+     960,
+     632
+    ]
    ]
   },
   {
@@ -8073,7 +13011,36 @@
    "wire": null,
    "lines": [
     "F13"
-   ]
+   ],
+   "id": "e120",
+   "versorgung": true,
+   "weg": [
+    [
+     608,
+     600
+    ],
+    [
+     544,
+     600
+    ],
+    [
+     544,
+     1016
+    ],
+    [
+     1760,
+     1016
+    ],
+    [
+     1760,
+     952
+    ],
+    [
+     1768,
+     952
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -8085,7 +13052,11 @@
    "wire": null,
    "lines": [
     "F13"
-   ]
+   ],
+   "id": "e121",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "F6",
@@ -8097,6 +13068,44 @@
    "wire": 0.5,
    "lines": [
     "G01"
+   ],
+   "id": "e122",
+   "versorgung": false,
+   "weg": [
+    [
+     448,
+     1304
+    ],
+    [
+     600,
+     1304
+    ],
+    [
+     600,
+     1208
+    ],
+    [
+     608,
+     1208
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     448,
+     1304
+    ],
+    [
+     600,
+     1304
+    ],
+    [
+     600,
+     1208
+    ],
+    [
+     608,
+     1208
+    ]
    ]
   },
   {
@@ -8109,6 +13118,28 @@
    "wire": 0.5,
    "lines": [
     "G02"
+   ],
+   "id": "e123",
+   "versorgung": false,
+   "weg": [
+    [
+     752,
+     1168
+    ],
+    [
+     1040,
+     1168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     752,
+     1168
+    ],
+    [
+     1040,
+     1168
+    ]
    ]
   },
   {
@@ -8121,6 +13152,52 @@
    "wire": null,
    "lines": [
     "G03"
+   ],
+   "id": "e124",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     712
+    ],
+    [
+     1128,
+     712
+    ],
+    [
+     1128,
+     1144
+    ],
+    [
+     744,
+     1144
+    ],
+    [
+     744,
+     1152
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     712
+    ],
+    [
+     1128,
+     712
+    ],
+    [
+     1128,
+     1144
+    ],
+    [
+     744,
+     1144
+    ],
+    [
+     744,
+     1152
+    ]
    ]
   },
   {
@@ -8133,6 +13210,28 @@
    "wire": 0.5,
    "lines": [
     "G04"
+   ],
+   "id": "e125",
+   "versorgung": false,
+   "weg": [
+    [
+     1040,
+     1176
+    ],
+    [
+     752,
+     1176
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1040,
+     1176
+    ],
+    [
+     752,
+     1176
+    ]
    ]
   },
   {
@@ -8145,7 +13244,11 @@
    "wire": 0.5,
    "lines": [
     "G05"
-   ]
+   ],
+   "id": "e126",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "F4",
@@ -8157,6 +13260,44 @@
    "wire": 0.75,
    "lines": [
     "G07"
+   ],
+   "id": "e127",
+   "versorgung": false,
+   "weg": [
+    [
+     448,
+     1144
+    ],
+    [
+     592,
+     1144
+    ],
+    [
+     592,
+     1288
+    ],
+    [
+     608,
+     1288
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     448,
+     1144
+    ],
+    [
+     592,
+     1144
+    ],
+    [
+     592,
+     1288
+    ],
+    [
+     608,
+     1288
+    ]
    ]
   },
   {
@@ -8169,6 +13310,28 @@
    "wire": 0.75,
    "lines": [
     "G08"
+   ],
+   "id": "e128",
+   "versorgung": false,
+   "weg": [
+    [
+     752,
+     1288
+    ],
+    [
+     832,
+     1288
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     752,
+     1288
+    ],
+    [
+     832,
+     1288
+    ]
    ]
   },
   {
@@ -8181,6 +13344,52 @@
    "wire": null,
    "lines": [
     "G09"
+   ],
+   "id": "e129",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     696
+    ],
+    [
+     1144,
+     696
+    ],
+    [
+     1144,
+     1264
+    ],
+    [
+     744,
+     1264
+    ],
+    [
+     744,
+     1280
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     696
+    ],
+    [
+     1144,
+     696
+    ],
+    [
+     1144,
+     1264
+    ],
+    [
+     744,
+     1264
+    ],
+    [
+     744,
+     1280
+    ]
    ]
   },
   {
@@ -8193,6 +13402,28 @@
    "wire": 0.75,
    "lines": [
     "G10"
+   ],
+   "id": "e130",
+   "versorgung": false,
+   "weg": [
+    [
+     832,
+     1296
+    ],
+    [
+     752,
+     1296
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     832,
+     1296
+    ],
+    [
+     752,
+     1296
+    ]
    ]
   },
   {
@@ -8206,7 +13437,11 @@
    "lines": [
     "G10",
     "G11"
-   ]
+   ],
+   "id": "e131",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U11",
@@ -8218,6 +13453,28 @@
    "wire": 0.5,
    "lines": [
     "G12"
+   ],
+   "id": "e132",
+   "versorgung": false,
+   "weg": [
+    [
+     952,
+     1296
+    ],
+    [
+     1040,
+     1296
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     952,
+     1296
+    ],
+    [
+     1040,
+     1296
+    ]
    ]
   },
   {
@@ -8230,6 +13487,28 @@
    "wire": 0.5,
    "lines": [
     "G13"
+   ],
+   "id": "e133",
+   "versorgung": false,
+   "weg": [
+    [
+     1040,
+     1304
+    ],
+    [
+     952,
+     1304
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1040,
+     1304
+    ],
+    [
+     952,
+     1304
+    ]
    ]
   },
   {
@@ -8242,7 +13521,11 @@
    "wire": 0.5,
    "lines": [
     "G13"
-   ]
+   ],
+   "id": "e134",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U1",
@@ -8254,7 +13537,28 @@
    "wire": 0.5,
    "lines": [
     "G14"
-   ]
+   ],
+   "id": "e135",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     400
+    ],
+    [
+     288,
+     400
+    ],
+    [
+     288,
+     440
+    ],
+    [
+     296,
+     440
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "F7",
@@ -8266,6 +13570,44 @@
    "wire": 0.5,
    "lines": [
     "G14"
+   ],
+   "id": "e136",
+   "versorgung": false,
+   "weg": [
+    [
+     296,
+     456
+    ],
+    [
+     280,
+     456
+    ],
+    [
+     280,
+     1416
+    ],
+    [
+     608,
+     1416
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     296,
+     456
+    ],
+    [
+     288,
+     456
+    ],
+    [
+     288,
+     1416
+    ],
+    [
+     608,
+     1416
+    ]
    ]
   },
   {
@@ -8278,6 +13620,68 @@
    "wire": null,
    "lines": [
     "G15"
+   ],
+   "id": "e137",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     680
+    ],
+    [
+     1112,
+     680
+    ],
+    [
+     1112,
+     672
+    ],
+    [
+     1152,
+     672
+    ],
+    [
+     1152,
+     1400
+    ],
+    [
+     744,
+     1400
+    ],
+    [
+     744,
+     1408
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     680
+    ],
+    [
+     1112,
+     680
+    ],
+    [
+     1112,
+     672
+    ],
+    [
+     1152,
+     672
+    ],
+    [
+     1152,
+     1400
+    ],
+    [
+     744,
+     1400
+    ],
+    [
+     744,
+     1408
+    ]
    ]
   },
   {
@@ -8290,6 +13694,28 @@
    "wire": 0.5,
    "lines": [
     "G17"
+   ],
+   "id": "e138",
+   "versorgung": false,
+   "weg": [
+    [
+     752,
+     1432
+    ],
+    [
+     1040,
+     1432
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     752,
+     1432
+    ],
+    [
+     1040,
+     1432
+    ]
    ]
   },
   {
@@ -8302,6 +13728,28 @@
    "wire": 0.5,
    "lines": [
     "G18"
+   ],
+   "id": "e139",
+   "versorgung": false,
+   "weg": [
+    [
+     1040,
+     1440
+    ],
+    [
+     752,
+     1440
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1040,
+     1440
+    ],
+    [
+     752,
+     1440
+    ]
    ]
   },
   {
@@ -8314,7 +13762,11 @@
    "wire": 0.5,
    "lines": [
     "G19"
-   ]
+   ],
+   "id": "e140",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "F5",
@@ -8326,6 +13778,60 @@
    "wire": 0.75,
    "lines": [
     "G20"
+   ],
+   "id": "e141",
+   "versorgung": false,
+   "weg": [
+    [
+     448,
+     1232
+    ],
+    [
+     576,
+     1232
+    ],
+    [
+     576,
+     1256
+    ],
+    [
+     1432,
+     1256
+    ],
+    [
+     1432,
+     1232
+    ],
+    [
+     1440,
+     1232
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     448,
+     1232
+    ],
+    [
+     576,
+     1232
+    ],
+    [
+     576,
+     1256
+    ],
+    [
+     1432,
+     1256
+    ],
+    [
+     1432,
+     1232
+    ],
+    [
+     1440,
+     1232
+    ]
    ]
   },
   {
@@ -8338,7 +13844,11 @@
    "wire": 0.75,
    "lines": [
     "G20"
-   ]
+   ],
+   "id": "e142",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -8350,6 +13860,68 @@
    "wire": null,
    "lines": [
     "G21"
+   ],
+   "id": "e143",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     648
+    ],
+    [
+     488,
+     648
+    ],
+    [
+     488,
+     960
+    ],
+    [
+     504,
+     960
+    ],
+    [
+     504,
+     1128
+    ],
+    [
+     1672,
+     1128
+    ],
+    [
+     1672,
+     1136
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     648
+    ],
+    [
+     480,
+     648
+    ],
+    [
+     480,
+     960
+    ],
+    [
+     504,
+     960
+    ],
+    [
+     504,
+     1128
+    ],
+    [
+     1672,
+     1128
+    ],
+    [
+     1672,
+     1136
+    ]
    ]
   },
   {
@@ -8362,6 +13934,68 @@
    "wire": null,
    "lines": [
     "G23"
+   ],
+   "id": "e144",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     680
+    ],
+    [
+     304,
+     680
+    ],
+    [
+     304,
+     1104
+    ],
+    [
+     568,
+     1104
+    ],
+    [
+     568,
+     1088
+    ],
+    [
+     1880,
+     1088
+    ],
+    [
+     1880,
+     1168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     680
+    ],
+    [
+     304,
+     680
+    ],
+    [
+     304,
+     1096
+    ],
+    [
+     576,
+     1096
+    ],
+    [
+     576,
+     1088
+    ],
+    [
+     1880,
+     1088
+    ],
+    [
+     1880,
+     1168
+    ]
    ]
   },
   {
@@ -8374,6 +14008,28 @@
    "wire": 0.5,
    "lines": [
     "G24"
+   ],
+   "id": "e145",
+   "versorgung": false,
+   "weg": [
+    [
+     1560,
+     1176
+    ],
+    [
+     1664,
+     1176
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1560,
+     1176
+    ],
+    [
+     1664,
+     1176
+    ]
    ]
   },
   {
@@ -8386,6 +14042,28 @@
    "wire": 0.5,
    "lines": [
     "G25"
+   ],
+   "id": "e146",
+   "versorgung": false,
+   "weg": [
+    [
+     1728,
+     1176
+    ],
+    [
+     1872,
+     1176
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1728,
+     1176
+    ],
+    [
+     1872,
+     1176
+    ]
    ]
   },
   {
@@ -8398,7 +14076,11 @@
    "wire": null,
    "lines": [
     "G26"
-   ]
+   ],
+   "id": "e147",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -8410,6 +14092,76 @@
    "wire": null,
    "lines": [
     "G27"
+   ],
+   "id": "e148",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     664
+    ],
+    [
+     312,
+     664
+    ],
+    [
+     312,
+     1384
+    ],
+    [
+     824,
+     1384
+    ],
+    [
+     824,
+     1408
+    ],
+    [
+     1200,
+     1408
+    ],
+    [
+     1200,
+     1368
+    ],
+    [
+     1664,
+     1368
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     664
+    ],
+    [
+     312,
+     664
+    ],
+    [
+     312,
+     1384
+    ],
+    [
+     824,
+     1384
+    ],
+    [
+     824,
+     1408
+    ],
+    [
+     1200,
+     1408
+    ],
+    [
+     1200,
+     1368
+    ],
+    [
+     1664,
+     1368
+    ]
    ]
   },
   {
@@ -8422,6 +14174,76 @@
    "wire": null,
    "lines": [
     "G29"
+   ],
+   "id": "e149",
+   "versorgung": false,
+   "weg": [
+    [
+     608,
+     696
+    ],
+    [
+     296,
+     696
+    ],
+    [
+     296,
+     1512
+    ],
+    [
+     1432,
+     1512
+    ],
+    [
+     1432,
+     1416
+    ],
+    [
+     1864,
+     1416
+    ],
+    [
+     1864,
+     1336
+    ],
+    [
+     1872,
+     1336
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     608,
+     696
+    ],
+    [
+     296,
+     696
+    ],
+    [
+     296,
+     1512
+    ],
+    [
+     1432,
+     1512
+    ],
+    [
+     1432,
+     1416
+    ],
+    [
+     1864,
+     1416
+    ],
+    [
+     1864,
+     1336
+    ],
+    [
+     1872,
+     1336
+    ]
    ]
   },
   {
@@ -8434,6 +14256,44 @@
    "wire": 0.5,
    "lines": [
     "G30"
+   ],
+   "id": "e150",
+   "versorgung": false,
+   "weg": [
+    [
+     1560,
+     1232
+    ],
+    [
+     1656,
+     1232
+    ],
+    [
+     1656,
+     1288
+    ],
+    [
+     1664,
+     1288
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1560,
+     1232
+    ],
+    [
+     1656,
+     1232
+    ],
+    [
+     1656,
+     1288
+    ],
+    [
+     1664,
+     1288
+    ]
    ]
   },
   {
@@ -8446,6 +14306,28 @@
    "wire": 0.5,
    "lines": [
     "G31"
+   ],
+   "id": "e151",
+   "versorgung": false,
+   "weg": [
+    [
+     1728,
+     1320
+    ],
+    [
+     1872,
+     1320
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1728,
+     1320
+    ],
+    [
+     1872,
+     1320
+    ]
    ]
   },
   {
@@ -8458,7 +14340,11 @@
    "wire": null,
    "lines": [
     "G32"
-   ]
+   ],
+   "id": "e152",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U4",
@@ -8470,6 +14356,68 @@
    "wire": null,
    "lines": [
     "G33"
+   ],
+   "id": "e153",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     872
+    ],
+    [
+     832,
+     872
+    ],
+    [
+     832,
+     1272
+    ],
+    [
+     800,
+     1272
+    ],
+    [
+     800,
+     1520
+    ],
+    [
+     736,
+     1520
+    ],
+    [
+     736,
+     1536
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     872
+    ],
+    [
+     832,
+     872
+    ],
+    [
+     832,
+     1272
+    ],
+    [
+     800,
+     1272
+    ],
+    [
+     800,
+     1520
+    ],
+    [
+     736,
+     1520
+    ],
+    [
+     736,
+     1536
+    ]
    ]
   },
   {
@@ -8482,6 +14430,44 @@
    "wire": 0.75,
    "lines": [
     "G34"
+   ],
+   "id": "e154",
+   "versorgung": false,
+   "weg": [
+    [
+     448,
+     1048
+    ],
+    [
+     584,
+     1048
+    ],
+    [
+     584,
+     1544
+    ],
+    [
+     608,
+     1544
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     448,
+     1048
+    ],
+    [
+     584,
+     1048
+    ],
+    [
+     584,
+     1544
+    ],
+    [
+     608,
+     1544
+    ]
    ]
   },
   {
@@ -8494,6 +14480,28 @@
    "wire": 0.75,
    "lines": [
     "G34"
+   ],
+   "id": "e155",
+   "versorgung": false,
+   "weg": [
+    [
+     752,
+     1560
+    ],
+    [
+     952,
+     1560
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     752,
+     1560
+    ],
+    [
+     952,
+     1560
+    ]
    ]
   },
   {
@@ -8506,6 +14514,52 @@
    "wire": 0.75,
    "lines": [
     "G34"
+   ],
+   "id": "e156",
+   "versorgung": false,
+   "weg": [
+    [
+     744,
+     1536
+    ],
+    [
+     744,
+     1528
+    ],
+    [
+     1072,
+     1528
+    ],
+    [
+     1072,
+     1560
+    ],
+    [
+     1080,
+     1560
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     744,
+     1536
+    ],
+    [
+     744,
+     1528
+    ],
+    [
+     1072,
+     1528
+    ],
+    [
+     1072,
+     1560
+    ],
+    [
+     1080,
+     1560
+    ]
    ]
   },
   {
@@ -8518,6 +14572,28 @@
    "wire": 0.75,
    "lines": [
     "G35"
+   ],
+   "id": "e157",
+   "versorgung": false,
+   "weg": [
+    [
+     952,
+     1568
+    ],
+    [
+     752,
+     1568
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     952,
+     1568
+    ],
+    [
+     752,
+     1568
+    ]
    ]
   },
   {
@@ -8530,6 +14606,52 @@
    "wire": 0.75,
    "lines": [
     "G35"
+   ],
+   "id": "e158",
+   "versorgung": false,
+   "weg": [
+    [
+     1088,
+     1552
+    ],
+    [
+     1088,
+     1536
+    ],
+    [
+     760,
+     1536
+    ],
+    [
+     760,
+     1544
+    ],
+    [
+     752,
+     1544
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1088,
+     1552
+    ],
+    [
+     1088,
+     1536
+    ],
+    [
+     760,
+     1536
+    ],
+    [
+     760,
+     1544
+    ],
+    [
+     752,
+     1544
+    ]
    ]
   },
   {
@@ -8542,7 +14664,11 @@
    "wire": 0.75,
    "lines": [
     "G36"
-   ]
+   ],
+   "id": "e159",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "U5",
@@ -8554,6 +14680,60 @@
    "wire": null,
    "lines": [
     "G37"
+   ],
+   "id": "e160",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     664
+    ],
+    [
+     1176,
+     664
+    ],
+    [
+     1176,
+     656
+    ],
+    [
+     1368,
+     656
+    ],
+    [
+     1368,
+     1432
+    ],
+    [
+     1440,
+     1432
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     664
+    ],
+    [
+     1176,
+     664
+    ],
+    [
+     1176,
+     656
+    ],
+    [
+     1368,
+     656
+    ],
+    [
+     1368,
+     1432
+    ],
+    [
+     1440,
+     1432
+    ]
    ]
   },
   {
@@ -8566,6 +14746,60 @@
    "wire": null,
    "lines": [
     "G37"
+   ],
+   "id": "e161",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     664
+    ],
+    [
+     1176,
+     664
+    ],
+    [
+     1176,
+     656
+    ],
+    [
+     1368,
+     656
+    ],
+    [
+     1368,
+     1560
+    ],
+    [
+     1440,
+     1560
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     664
+    ],
+    [
+     1176,
+     664
+    ],
+    [
+     1176,
+     656
+    ],
+    [
+     1368,
+     656
+    ],
+    [
+     1368,
+     1560
+    ],
+    [
+     1440,
+     1560
+    ]
    ]
   },
   {
@@ -8578,6 +14812,52 @@
    "wire": 1.5,
    "lines": [
     "G38"
+   ],
+   "id": "e162",
+   "versorgung": false,
+   "weg": [
+    [
+     328,
+     960
+    ],
+    [
+     320,
+     960
+    ],
+    [
+     320,
+     1392
+    ],
+    [
+     1448,
+     1392
+    ],
+    [
+     1448,
+     1424
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     328,
+     960
+    ],
+    [
+     320,
+     960
+    ],
+    [
+     320,
+     1392
+    ],
+    [
+     1448,
+     1392
+    ],
+    [
+     1448,
+     1424
+    ]
    ]
   },
   {
@@ -8590,6 +14870,28 @@
    "wire": 1.5,
    "lines": [
     "G38"
+   ],
+   "id": "e163",
+   "versorgung": false,
+   "weg": [
+    [
+     1584,
+     1448
+    ],
+    [
+     1872,
+     1448
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1584,
+     1448
+    ],
+    [
+     1872,
+     1448
+    ]
    ]
   },
   {
@@ -8602,6 +14904,28 @@
    "wire": 1.5,
    "lines": [
     "G38"
+   ],
+   "id": "e164",
+   "versorgung": false,
+   "weg": [
+    [
+     1960,
+     1448
+    ],
+    [
+     2056,
+     1448
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1960,
+     1448
+    ],
+    [
+     2056,
+     1448
+    ]
    ]
   },
   {
@@ -8614,6 +14938,44 @@
    "wire": null,
    "lines": [
     "G39"
+   ],
+   "id": "e165",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     648
+    ],
+    [
+     1360,
+     648
+    ],
+    [
+     1360,
+     1568
+    ],
+    [
+     1440,
+     1568
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     648
+    ],
+    [
+     1360,
+     648
+    ],
+    [
+     1360,
+     1568
+    ],
+    [
+     1440,
+     1568
+    ]
    ]
   },
   {
@@ -8626,6 +14988,68 @@
    "wire": null,
    "lines": [
     "G40"
+   ],
+   "id": "e166",
+   "versorgung": false,
+   "weg": [
+    [
+     1056,
+     632
+    ],
+    [
+     1144,
+     632
+    ],
+    [
+     1144,
+     640
+    ],
+    [
+     1632,
+     640
+    ],
+    [
+     1632,
+     1544
+    ],
+    [
+     1584,
+     1544
+    ],
+    [
+     1584,
+     1552
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1056,
+     632
+    ],
+    [
+     1144,
+     632
+    ],
+    [
+     1144,
+     640
+    ],
+    [
+     1632,
+     640
+    ],
+    [
+     1632,
+     1544
+    ],
+    [
+     1584,
+     1544
+    ],
+    [
+     1584,
+     1552
+    ]
    ]
   },
   {
@@ -8638,6 +15062,60 @@
    "wire": null,
    "lines": [
     "G41"
+   ],
+   "id": "e167",
+   "versorgung": false,
+   "weg": [
+    [
+     816,
+     648
+    ],
+    [
+     856,
+     648
+    ],
+    [
+     856,
+     1120
+    ],
+    [
+     1856,
+     1120
+    ],
+    [
+     1856,
+     1592
+    ],
+    [
+     1872,
+     1592
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     816,
+     648
+    ],
+    [
+     864,
+     648
+    ],
+    [
+     864,
+     1120
+    ],
+    [
+     1856,
+     1120
+    ],
+    [
+     1856,
+     1592
+    ],
+    [
+     1872,
+     1592
+    ]
    ]
   },
   {
@@ -8650,6 +15128,76 @@
    "wire": null,
    "lines": [
     "G42"
+   ],
+   "id": "e168",
+   "versorgung": false,
+   "weg": [
+    [
+     1872,
+     1600
+    ],
+    [
+     1776,
+     1600
+    ],
+    [
+     1776,
+     1032
+    ],
+    [
+     880,
+     1032
+    ],
+    [
+     880,
+     800
+    ],
+    [
+     896,
+     800
+    ],
+    [
+     896,
+     768
+    ],
+    [
+     920,
+     768
+    ],
+    [
+     920,
+     728
+    ],
+    [
+     816,
+     728
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1872,
+     1600
+    ],
+    [
+     1776,
+     1600
+    ],
+    [
+     1776,
+     1032
+    ],
+    [
+     888,
+     1032
+    ],
+    [
+     888,
+     728
+    ],
+    [
+     816,
+     728
+    ]
    ]
   },
   {
@@ -8662,6 +15210,28 @@
    "wire": 1.5,
    "lines": [
     "G43"
+   ],
+   "id": "e169",
+   "versorgung": false,
+   "weg": [
+    [
+     1872,
+     1456
+    ],
+    [
+     1584,
+     1456
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1872,
+     1456
+    ],
+    [
+     1584,
+     1456
+    ]
    ]
   },
   {
@@ -8674,7 +15244,11 @@
    "wire": 1.5,
    "lines": [
     "G44"
-   ]
+   ],
+   "id": "e170",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "F2",
@@ -8686,6 +15260,60 @@
    "wire": 1.5,
    "lines": [
     "G45"
+   ],
+   "id": "e171",
+   "versorgung": false,
+   "weg": [
+    [
+     328,
+     960
+    ],
+    [
+     320,
+     960
+    ],
+    [
+     320,
+     1640
+    ],
+    [
+     1432,
+     1640
+    ],
+    [
+     1432,
+     1616
+    ],
+    [
+     1440,
+     1616
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     328,
+     960
+    ],
+    [
+     320,
+     960
+    ],
+    [
+     320,
+     1640
+    ],
+    [
+     1432,
+     1640
+    ],
+    [
+     1432,
+     1616
+    ],
+    [
+     1440,
+     1616
+    ]
    ]
   },
   {
@@ -8699,7 +15327,11 @@
    "lines": [
     "G45",
     "G46"
-   ]
+   ],
+   "id": "e172",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "M6",
@@ -8711,6 +15343,44 @@
    "wire": 1.5,
    "lines": [
     "G45"
+   ],
+   "id": "e173",
+   "versorgung": false,
+   "weg": [
+    [
+     1592,
+     1560
+    ],
+    [
+     1864,
+     1560
+    ],
+    [
+     1864,
+     1480
+    ],
+    [
+     1872,
+     1480
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1592,
+     1560
+    ],
+    [
+     1864,
+     1560
+    ],
+    [
+     1864,
+     1480
+    ],
+    [
+     1872,
+     1480
+    ]
    ]
   },
   {
@@ -8723,7 +15393,36 @@
    "wire": null,
    "lines": [
     "G46"
-   ]
+   ],
+   "id": "e174",
+   "versorgung": true,
+   "weg": [
+    [
+     168,
+     400
+    ],
+    [
+     272,
+     400
+    ],
+    [
+     272,
+     1648
+    ],
+    [
+     1424,
+     1648
+    ],
+    [
+     1424,
+     1608
+    ],
+    [
+     1440,
+     1608
+    ]
+   ],
+   "weg_fahnen": null
   },
   {
    "a": "F2",
@@ -8735,6 +15434,60 @@
    "wire": 0.5,
    "lines": [
     "G47"
+   ],
+   "id": "e175",
+   "versorgung": false,
+   "weg": [
+    [
+     328,
+     960
+    ],
+    [
+     320,
+     960
+    ],
+    [
+     320,
+     1664
+    ],
+    [
+     1864,
+     1664
+    ],
+    [
+     1864,
+     1608
+    ],
+    [
+     1872,
+     1608
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     328,
+     960
+    ],
+    [
+     320,
+     960
+    ],
+    [
+     320,
+     1664
+    ],
+    [
+     1864,
+     1664
+    ],
+    [
+     1864,
+     1608
+    ],
+    [
+     1872,
+     1608
+    ]
    ]
   },
   {
@@ -8747,7 +15500,11 @@
    "wire": 0.5,
    "lines": [
     "G47"
-   ]
+   ],
+   "id": "e176",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "GND",
@@ -8759,7 +15516,11 @@
    "wire": 0.5,
    "lines": [
     "G47"
-   ]
+   ],
+   "id": "e177",
+   "versorgung": false,
+   "weg": null,
+   "weg_fahnen": null
   },
   {
    "a": "M1",
@@ -8771,6 +15532,52 @@
    "wire": null,
    "lines": [
     "G48"
+   ],
+   "id": "e178",
+   "versorgung": false,
+   "weg": [
+    [
+     744,
+     1152
+    ],
+    [
+     744,
+     1024
+    ],
+    [
+     1104,
+     1024
+    ],
+    [
+     1104,
+     616
+    ],
+    [
+     1056,
+     616
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     744,
+     1152
+    ],
+    [
+     744,
+     1024
+    ],
+    [
+     1104,
+     1024
+    ],
+    [
+     1104,
+     616
+    ],
+    [
+     1056,
+     616
+    ]
    ]
   },
   {
@@ -8783,6 +15590,44 @@
    "wire": null,
    "lines": [
     "G48"
+   ],
+   "id": "e179",
+   "versorgung": false,
+   "weg": [
+    [
+     1096,
+     1168
+    ],
+    [
+     1104,
+     1168
+    ],
+    [
+     1104,
+     616
+    ],
+    [
+     1056,
+     616
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1096,
+     1168
+    ],
+    [
+     1104,
+     1168
+    ],
+    [
+     1104,
+     616
+    ],
+    [
+     1056,
+     616
+    ]
    ]
   }
  ],
@@ -8793,7 +15638,44 @@
    "label": "Flachbandkabel 16-polig (W2)",
    "prio": "1",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c0",
+   "weg": [
+    [
+     1504,
+     200
+    ],
+    [
+     1552,
+     200
+    ],
+    [
+     1552,
+     240
+    ],
+    [
+     1560,
+     240
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1504,
+     200
+    ],
+    [
+     1552,
+     200
+    ],
+    [
+     1552,
+     240
+    ],
+    [
+     1560,
+     240
+    ]
+   ]
   },
   {
    "from": "X5",
@@ -8809,7 +15691,28 @@
    "label": "Piezo-Kabel",
    "prio": "2",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c1",
+   "weg": [
+    [
+     1240,
+     896
+    ],
+    [
+     1408,
+     896
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1240,
+     896
+    ],
+    [
+     1408,
+     896
+    ]
+   ]
   },
   {
    "from": "X14",
@@ -8817,7 +15720,28 @@
    "label": "Kabel zum Rucksackboden",
    "prio": "4",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c2",
+   "weg": [
+    [
+     1840,
+     936
+    ],
+    [
+     1992,
+     936
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1840,
+     936
+    ],
+    [
+     1992,
+     936
+    ]
+   ]
   },
   {
    "from": "X15",
@@ -8825,7 +15749,28 @@
    "label": "Hohlstecker 5,5 × 2,1, Mitte Plus",
    "prio": "2",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c3",
+   "weg": [
+    [
+     1096,
+     1168
+    ],
+    [
+     1208,
+     1168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1096,
+     1168
+    ],
+    [
+     1208,
+     1168
+    ]
+   ]
   },
   {
    "from": "X16",
@@ -8833,7 +15778,28 @@
    "label": "Hohlstecker 5,5 × 2,1, Mitte Plus",
    "prio": "3",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c4",
+   "weg": [
+    [
+     1096,
+     1296
+    ],
+    [
+     1208,
+     1296
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1096,
+     1296
+    ],
+    [
+     1208,
+     1296
+    ]
+   ]
   },
   {
    "from": "X17",
@@ -8841,7 +15807,28 @@
    "label": "JST-XH 2-polig",
    "prio": "3",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c5",
+   "weg": [
+    [
+     1096,
+     1432
+    ],
+    [
+     1208,
+     1432
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1096,
+     1432
+    ],
+    [
+     1208,
+     1432
+    ]
+   ]
   },
   {
    "from": "X18",
@@ -8849,7 +15836,28 @@
    "label": "Adapterkabel der Pumpe (D, +, −)",
    "prio": "4",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c6",
+   "weg": [
+    [
+     1944,
+     1176
+    ],
+    [
+     2056,
+     1176
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1944,
+     1176
+    ],
+    [
+     2056,
+     1176
+    ]
+   ]
   },
   {
    "from": "X19",
@@ -8857,7 +15865,28 @@
    "label": "Adapterkabel der Pumpe (D, +, −)",
    "prio": "4",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c7",
+   "weg": [
+    [
+     1944,
+     1320
+    ],
+    [
+     2056,
+     1320
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1944,
+     1320
+    ],
+    [
+     2056,
+     1320
+    ]
+   ]
   },
   {
    "from": "X20",
@@ -8865,7 +15894,36 @@
    "label": "Hohlstecker, Maß nach dem Nissō",
    "prio": "6",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c8",
+   "weg": [
+    [
+     1000,
+     1552
+    ],
+    [
+     1000,
+     1544
+    ],
+    [
+     1208,
+     1544
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1000,
+     1552
+    ],
+    [
+     1000,
+     1544
+    ],
+    [
+     1208,
+     1544
+    ]
+   ]
   },
   {
    "from": "X21",
@@ -8873,7 +15931,28 @@
    "label": "Hohlstecker, Maß nach dem Nissō",
    "prio": "6",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c9",
+   "weg": [
+    [
+     1136,
+     1560
+    ],
+    [
+     1208,
+     1560
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1136,
+     1560
+    ],
+    [
+     1208,
+     1560
+    ]
+   ]
   },
   {
    "from": "X22",
@@ -8889,7 +15968,28 @@
    "label": "Lüfterstecker 4-polig",
    "prio": "6",
    "kind": "cable",
-   "doppelt": false
+   "doppelt": false,
+   "id": "c10",
+   "weg": [
+    [
+     1952,
+     1592
+    ],
+    [
+     2056,
+     1592
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1952,
+     1592
+    ],
+    [
+     2056,
+     1592
+    ]
+   ]
   }
  ],
  "pins": {
