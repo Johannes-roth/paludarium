@@ -189,7 +189,7 @@ Beim Ausfüllen der [Verbindungstabelle](../../hardware/verbindungstabelle.md) a
 | [02](02_hardware.md) | Die Leitung von der Einspeisung zu F1 liegt vor F1, ist also nicht abgesichert und muss ebenfalls 20 A tragen | Reihenfolge von Schaltern und Sicherungen | Gelöst: 2,5 mm², kurz (A05) |
 | [02](02_hardware.md), E85 | Die 12-V-Option des Piezos sollte „vor dem Hauptschalter“ abgreifen. Ein Abgriff direkt an der Einspeisung wäre ungesichert | Reihenfolge von Schaltern und Sicherungen | Gelöst: hinter F1 über 100 Ω (E91) |
 | [10](10_aktorik.md) | Der Lüfter hat PWM- und Tacho-Leitung zum ESP32. Hinge seine Masse am Schalter des Peltier, flösse sein Strom bei ausgeschaltetem Peltier über diese Leitungen. Außerdem zieht der Lüfter PWM intern auf bis zu 5 V | Masse und Rückströme, Spannungspegel | Gelöst: Masse fest an GND, PWM über BC547 (E98) |
-| [13](13_led_matrix.md) | Auf manchen HUB75-Panels ist Pin 8 GND statt E. Der Pegelwandler würde dann gegen Masse treiben | Verwechselbare Stecker, Spannungspegel | Gelöst: E über Jumper, erst nach Messung (E90) |
+| [13](13_led_matrix.md) | Auf manchen HUB75-Panels ist Pin 8 GND statt E. Der Pegelwandler würde dann gegen Masse treiben | Verwechselbare Stecker, Spannungspegel | Gelöst: E über Jumper, erst nach Messung (E90). Gemessen am 28.10.2026: Pin 8 ist GND, JP1 bleibt offen |
 | [02](02_hardware.md) | „D4184“ heißen zwei verschiedene Module, eines mit Optokoppler, das erst ab ca. 6 V Lastspannung arbeitet (für die 5-V-Umwälzpumpe ungeeignet). Ob die gemeinte Bauform einen Pull-down hat, war nicht zu klären | Lieferbarkeit, Offene Eingänge | Gelöst: Bauform festgelegt, eigener Pull-down an jedem Modul (E94). Messen beim Kauf ([08](08_offene_fragen_und_ideen.md)) |
 | [02](02_hardware.md), E79 | Die Kabelbruch-Erkennung des Leckagesensors über den internen Pull-up setzt voraus, dass der Sensor trocken kräftig nach GND zieht. Ein Schaltplan des Moduls war nicht zu finden | Offene Eingänge | Offen: am Teil messen ([08](08_offene_fragen_und_ideen.md)) |
 | [10](10_aktorik.md) | Ob die DFR0523 ein 3,3-V-Servo-Signal sicher erkennen, ist nicht dokumentiert | Spannungspegel | Offen: am Breadboard prüfen, Ausweichlösung in [08](08_offene_fragen_und_ideen.md) |
@@ -200,6 +200,17 @@ Beim Ausfüllen der [Verbindungstabelle](../../hardware/verbindungstabelle.md) a
 | [18](18_projektplan.md) | Mit dem CO2-Ventil (Prio 2) kommt die erste Last, die den Tieren schaden kann. Hauptschalter und Watchdog gehören deshalb schon zu Prio 2, nicht erst zu den Heizern | Betriebsmodi gegen Hardware | Gelöst: Spalte Prio in der Verbindungstabelle, Hinweis in 18 |
 | [02](02_hardware.md) | Das Modul des Lichtsensors fehlte in der Bauteilliste | Lieferbarkeit | Gelöst: Adafruit 4162 (E93) |
 | [13](13_led_matrix.md) | „13 GPIOs“ für die Matrix, die Pin-Bilanz rechnet 14 (6 Farbe, 5 Adresse, CLK, LAT, OE) | Widerspruch | Erledigt am 28.10.2026 |
+
+### Folgen der Pin-8-Messung (28.10.2026)
+
+HUB75-Pin 8 ist GND (E90). Dabei aufgefallen, noch nicht bearbeitet, damit der Umbau-PR sie mitnimmt.
+
+| Datei | Fund | Art | Stand |
+|---|---|---|---|
+| [02](02_hardware.md), Abschnitt „Reserve“ | „Gerechnet ist mit allen fünf Adressleitungen“. E (GPIO47) ist jetzt sicher frei, offen sind nur A–D, also GPIO48 | Veraltet | Offen, Doku-Review beim Umbau |
+| [13](13_led_matrix.md), „Ressourcen am S3“ | Nennt „5 Adresse“. E entfällt, und der RT5960 braucht nach Datenblatt vermutlich nur drei Leitungen | Veraltet | Offen, Doku-Review beim Umbau |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FD04 | Maßnahme „JP1 erst nach Messung“. Die Messung ist erfolgt, JP1 bleibt offen | Veraltet | Offen, Doku-Review beim Umbau |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), D11 | GPIO47 hängt weiter an U7 A5, dessen Ausgang B5 auf den offenen JP1 führt. Wird GPIO47 als Reserve genutzt (zweiter I²C-Bus, E100), liegt U7 A5 an dieser Leitung. Vermutlich harmlos, solange JP1 offen bleibt | Zu prüfen | Offen, beim Umbau auf Reserve klären, ob D11 entfällt |
 
 ### README-Review (26.10.2026)
 
