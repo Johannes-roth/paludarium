@@ -1,6 +1,6 @@
 # 18 · Projektplan
 
-*Stand: 28. Oktober 2026. Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
+*Stand: 28. Oktober 2026. Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
 
 ## Vorgehen
 
@@ -12,6 +12,22 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 - **Teure Importe kommen spät:** Der Peltier-Kühler (Taiwan oder Singapur) und der Heizer (Japan oder USA) sind teuer in der Einfuhr. Heizen und Kühlen kommen deshalb zuletzt, nach eigenem Stufenplan (siehe unten).
 - Offene Fragen zum Plan stehen wie alle offenen Fragen in [08](08_offene_fragen_und_ideen.md).
 - **Welche Leitung zu welcher Priorität gehört**, zeigt die Spalte „Prio“ der [Verbindungstabelle](../../hardware/verbindungstabelle.md). Daraus entsteht die Bestellliste.
+
+## Weg zur Bestellung
+
+Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
+
+| Schritt | Was | Stand |
+|---|---|---|
+| 1 | Technik-Review Schritt 1 und 2: Verbindungstabelle, Ausfallanalyse ([15](15_review.md)) | erledigt 28.10.2026 |
+| 2 | Technik-Review Schritt 3: Checkliste nach Fehlerklassen gegen die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst für Prio 1 und 2** | offen |
+| 3 | Technik-Review Schritt 4: zweiter Blick von außen (frischer Claude-Durchgang ohne Vorwissen) | offen |
+| 4 | Bestellliste aus der Spalte „Prio“ der Verbindungstabelle, dann bestellen | offen |
+| 5 | Breadboard nach den Prioritäten unten | offen |
+| 6 | **Umbau des Repos** mit Doku-Review, vor dem ersten Code ([08](08_offene_fragen_und_ideen.md), „Umbau des Repos“) | offen |
+
+- **Bestellt wird aus der Verbindungstabelle.** Sie ist der aktuelle Stand der Hardware. Veraltete Sätze in anderen Dateien ändern nichts an der Bestellung.
+- **Der Doku-Review wartet bis zum Umbau.** Der Umbau schreibt die Doku ohnehin um, vorher aufzuräumen wäre doppelte Arbeit. Funde, die beim Prüfen auffallen, werden nur in [15](15_review.md) notiert.
 
 ## Prioritäten
 
@@ -61,7 +77,7 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 ### Stufe 3: Kühler umbauen und einsetzen
 
 - Den AQ-75C nach dem Umbauplan in [10](10_aktorik.md#plan) umbauen: vorher einmal original als Referenz betreiben, Original-Steuerung raus, Noctua-Lüfter rein, Kälteblock und Kühlkörper ins eigene Gehäuse.
-- **Noch ohne H-Brücke, also nur Kühlen.** Das Peltier wird in einer Richtung ein- und ausgeschaltet. Mit welchem Schalter, ist offen ([08](08_offene_fragen_und_ideen.md)).
+- **Noch ohne H-Brücke, also nur Kühlen.** Das Peltier wird in einer Richtung ein- und ausgeschaltet, über ein D4184 an F2 (E97). Ob 3,3 V am Gate reichen, ist offen ([08](08_offene_fragen_und_ideen.md)).
 - Der Kühler kühlt im Sommer, die Nissō heizen im Winter. Beide arbeiten im Wechsel und nie gleichzeitig.
 - Lüfterregelung, Kühlkörperfühler und Tacho-Überwachung gehören schon zu dieser Stufe ([10](10_aktorik.md), Abschnitt Kühlung, „Elektrik“).
 

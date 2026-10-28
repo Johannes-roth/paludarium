@@ -1,6 +1,6 @@
 # Smartes Nano-Paludarium – Projektübersicht
 
-*Stand: 28. Oktober 2026. Aufbauplan ergänzt (`hardware/aufbauplan/`). Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
+*Stand: 28. Oktober 2026. „Wo das Projekt steht“: Weg zur Bestellung (E107). Davor: Aufbauplan ergänzt (`hardware/aufbauplan/`). Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
 
 ## Worum es geht
 
@@ -54,7 +54,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 
 - **Konzept:** Die Hardware-Komponenten sind weitgehend gewählt, das Interaktionskonzept am Gerät steht (E59–E66).
 - **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [18](18_projektplan.md), Heizen und Kühlen kommen zuletzt.
-- **Als Nächstes:** großer Technik-Review und Doku-Review nach [15](15_review.md). Schritt 1, die [Verbindungstabelle](../../hardware/verbindungstabelle.md), und Schritt 2, die [Ausfallanalyse](../../hardware/ausfallanalyse.md), sind erledigt. Es folgen die Checkliste nach Fehlerklassen und die Bestellliste. Danach Aufbau auf dem Breadboard, beginnend mit dem Display.
+- **Als Nächstes:** der Weg zur Bestellung ([18](18_projektplan.md), E107). Vom Technik-Review ([15](15_review.md)) sind Schritt 1, die [Verbindungstabelle](../../hardware/verbindungstabelle.md), und Schritt 2, die [Ausfallanalyse](../../hardware/ausfallanalyse.md), erledigt. Es folgen die Checkliste nach Fehlerklassen (zuerst Prio 1 und 2), der zweite Blick von außen und die Bestellliste. Danach Aufbau auf dem Breadboard, beginnend mit dem Display. Der Doku-Review folgt beim Umbau des Repos vor dem ersten Code.
 - **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([06](06_plattform.md)). Alle übrigen offenen Fragen stehen in [08](08_offene_fragen_und_ideen.md).
 
 ## Die Dokumente
