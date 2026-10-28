@@ -1,6 +1,6 @@
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
 
 Zwei Arten von Review:
 
@@ -37,7 +37,7 @@ Die Spalte **Ausführung** legt pro Verbindung fest, wie sie auf den EPLZON-Plat
 
 Eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer merkt es?“ **„niemand“**, ist eine Lücke gefunden.
 
-**Nicht jede Lücke braucht neue Hardware (E104).** Neue Teile nur, wenn ohne sie ein Fehler die Tiere gefährden kann, den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Das gilt für alle weiteren Schritte des Reviews.
+**Nicht jede Lücke braucht neue Hardware (E104).** Neue Teile nur, wenn ohne sie ein Fehler die Tiere oder die Pflanzen gefährden kann (Pflanzen ohne Nebel gehen schnell ein), den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Das gilt für alle weiteren Schritte des Reviews.
 
 | Bauteil | Wie kann es ausfallen? | Was passiert im Becken? | Wer merkt es? | Was schützt? |
 |---|---|---|---|---|
@@ -148,6 +148,19 @@ Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hä
 | [08](08_offene_fragen_und_ideen.md), FG20 | Ein klemmender Peltier-Schalter kühlt das Wasser dauernd ab, die Obergrenze fängt das nicht | Sicherer Zustand pro Last | Gelöst: Kühlkörperfühler, Lüfter nach dem Nachlauf aus (E106) |
 | [12](12_bestand_dooa.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Offen, Idee Stromsensor ([08](08_offene_fragen_und_ideen.md)) |
 | [04](04_bedienung_und_alarme.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Offen, Doku-Review |
+
+### Neu zu bewerten nach der Ergänzung von E104 (28.10.2026)
+
+Die Ausfallanalyse hat einen stehenden Nebler als harmlos bewertet. Seit E104 zählen die Pflanzen wie die Tiere. Diese Zeilen in Schritt 3 neu bewerten, mit der Regel „so einfach wie möglich“:
+
+| Datei | Fund | Klasse | Stand |
+|---|---|---|---|
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FA08 | Sicherung des Nebler-Zweigs löst aus: „Nebler: niemand“ merkt es, bewertet als harmlos | Sicherer Zustand pro Last | Offen, Schritt 3 |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1 | I²C-Bus bleibt tot: Hauptschalter bleibt aus, damit auch der Nebler, bis jemand nachsieht (z. B. Urlaub) | Sicherer Zustand pro Last | Offen, Schritt 3 |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FF09 | Leckagesensor meldet nass ohne Leck: Nebler steht, akzeptiert (E79) | Sicherer Zustand pro Last | Offen, Schritt 3 |
+| alle | Weitere Fälle, in denen der Nebler steht, ohne dass jemand es merkt (Wandler, Nebler selbst, Kabel) | Sicherer Zustand pro Last | Offen, Schritt 3 |
+
+**Maßstab (Schätzung des Nutzers, 28.10.2026):** Die Pflanzen halten ohne Nebel etwa **einen halben bis einen ganzen Tag** durch. Ein stehender Nebler muss also innerhalb weniger Stunden bemerkt werden und jemanden erreichen, auch nachts und im Urlaub. Ein Fall, der „bis jemand nachsieht“ wartet, reicht nicht.
 
 ### Veraltete Stellen nach ersetzten Teilen (28.10.2026)
 
