@@ -186,7 +186,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 ## Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
 
-*Stand: 26. Oktober 2026 (Antworten von DYT und Zensui eingearbeitet), „Elektrik“ am 28. Oktober 2026 ergänzt (Stufe 3, Lüfter, klemmendes Peltier, E97, E98, E106). Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
+*Stand: 28. Oktober 2026, zweite Antwort von DYT eingearbeitet (Peltier-Element, Bedingungen für das Heizen, Vertrieb in der EU). Davor: Antworten von DYT und Zensui vom 26. Oktober 2026, „Elektrik“ am 28. Oktober 2026 ergänzt (Stufe 3, Lüfter, klemmendes Peltier, E97, E98, E106). Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
 
 ### Das Gerät
 
@@ -204,8 +204,8 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 | Einsatzbereich | Laut Hersteller für Becken unter 30 L, Süß- und Salzwasser |
 | Laufzeit | Auslegungsregel: Kühler soll **innerhalb von 2 Stunden** abschalten, ideal im Sommer innerhalb 1 Stunde. Keine Schutzabschaltung `[Zensui, Mail]`. Details unter Kühlleistung |
 | Heizfunktion | **Keine.** Nur Kühlen, eine Heizversion ist nicht geplant `[DYT, Mail]` `[Zensui, Mail]`. Details unter „Heizen durch Umpolen“ |
-| Kontakt | DYT: Michael Wang, michael_wang@dunyutech.com, antwortet auf Englisch. Zensui: Kontaktformular auf zensui.co.jp, Kategorie „その他“, antwortet auf Japanisch. Beide haben am 26.10.2026 geantwortet |
-| Bezug | Singapur ca. 156 €, Taiwan ca. 130 € (Stand 08/2026, plus Versand, Zoll, Einfuhrumsatzsteuer). Die Taiwan-Version wird mit 110-V-Netzteil geliefert. **Das ist für uns egal**, weil wir es ohnehin nicht nutzen |
+| Kontakt | DYT: Michael Wang, michael_wang@dunyutech.com, antwortet auf Englisch. Zensui: Kontaktformular auf zensui.co.jp, Kategorie „その他“, antwortet auf Japanisch. Beide haben am 26.10.2026 geantwortet, DYT ein zweites Mal am 28.10.2026 |
+| Bezug | Singapur ca. 156 €, Taiwan ca. 130 € (Stand 08/2026, plus Versand, Zoll, Einfuhrumsatzsteuer). Die Taiwan-Version wird mit 110-V-Netzteil geliefert. **Das ist für uns egal**, weil wir es ohnehin nicht nutzen. Einen Vertrieb in der EU gibt es nicht: DYT hat in mehreren Ländern Vertriebspartner, mit EU-Ländern aber noch keine Verträge und arbeitet daran `[DYT, Mail 28.10.2026]` |
 
 ### Kühlleistung
 
@@ -259,7 +259,7 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 
 ### Beim Öffnen herausfinden
 
-- [ ] **Peltier-Element:** Typ (Aufdruck auf der Kante, z. B. TEC1-12706), ein oder zwei Elemente, Nennstrom, maximale Spannung.
+- [ ] **Peltier-Element:** Laut DYT eine **Sonderanfertigung des Lieferanten**, kein Standardtyp, Leistung ca. 75 W `[DYT, Mail 28.10.2026]`. Ein Datenblatt ist also nicht zu erwarten. Selbst feststellen: ein oder zwei Elemente, Aufdruck auf der Kante (falls vorhanden), Strom bei 12 V im Betrieb, Innenwiderstand.
 - [ ] **Wie die Original-Steuerung schaltet:** Relais oder MOSFET, nur Ein/Aus oder PWM. Am besten vor dem Zerlegen im Betrieb messen (Spannung am Peltier, Strom).
 - [x] ~~**Begrenzt die Original-Steuerung die Laufzeit?**~~ Nein. Laut Zensui gibt es keine Schutzvorrichtung, das Gerät läuft durch (Mail 26.10.2026).
 - [ ] **Lüfter:** Größe und Tiefe, Anschluss (2-, 3- oder 4-polig), Spannung. Passt ein NF-A12x25 (120 × 25 mm) in den Rahmen?
@@ -286,7 +286,10 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 
 - **DYT:** In der frühen Entwicklung war der Chiller als **kombiniertes Kühl- und Heizgerät** geplant. Daher stammt die technische Zeichnung auf dem DYT-Instagram mit zwei Anzeige-LEDs „COOLING“ und „HEATING“, laut DYT eine der allerersten Entwurfsskizzen. Verkauft wird nur die Kühlversion mit einer LED. **Gründe für das Streichen:** Die Sicherheitszertifizierung ist von Land zu Land unterschiedlich, und die Heizfunktion hätte Mehrkosten verursacht, obwohl es günstige Heizstäbe gibt.
 - **Zensui:** Das KAKErU ist ein reines Kühlgerät. Eine Version mit Kühlen und Heizen ist nicht beschlossen.
-- **Bedeutung für uns:** Die Gründe sind Zertifizierung und Kosten, nicht die Technik. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([03](03_firmware_und_betrieb.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([18](18_projektplan.md)).
+- **DYT, zweite Mail (28.10.2026):** In der frühen Entwicklung hat DYT eine **Steuerplatine gebaut, die erfolgreich kühlen und heizen konnte**. In Serie ging sie nie. Änderungen am Original genehmigt DYT grundsätzlich nicht. Für einen Eigenumbau mit Heizen nennt DYT **zwei Bedingungen**:
+  1. **Ein robuster Übertemperaturschutz.**
+  2. **Genug Wasserströmung an den Metallrohren.** Sonst staut sich die Wärme in den Rohren, und sie können gefährlich heiß werden.
+- **Bedeutung für uns:** Die Gründe für das Streichen sind Zertifizierung und Kosten, nicht die Technik, und bei DYT hat das Heizen im Prototyp funktioniert. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die zwei Bedingungen von DYT sind Voraussetzung für Stufe 4. Wie sie umgesetzt werden, ist offen ([08](08_offene_fragen_und_ideen.md)). Heute gibt es beim Peltier-Heizen keine Grenze außerhalb der Firmware, nur den Hauptschalter (V6). Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([03](03_firmware_und_betrieb.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([18](18_projektplan.md)).
 
 **Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([19](19_heizung.md)).
 
