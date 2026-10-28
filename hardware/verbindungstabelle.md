@@ -1,6 +1,6 @@
 # Verbindungstabelle
 
-*Stand: 28. Oktober 2026. Neu angelegt: Schritt 1 des Technik-Reviews ([15](../docs/konzept/15_review.md)), mit den Schaltplan-Werten aus E86–E98 ([07](../docs/konzept/07_entscheidungen.md)).*
+*Stand: 28. Oktober 2026. Steckerregel ergänzt (E99): Matrix-Strom (X5) und Umwälzpumpe (X17) mit JST-XH, Liste der Anschlüsse für den Endausbau. Davor am selben Tag neu angelegt: Schritt 1 des Technik-Reviews ([15](../docs/konzept/15_review.md)), mit den Schaltplan-Werten aus E86–E98 ([07](../docs/konzept/07_entscheidungen.md)).*
 
 Hier steht **jede Leitung des Geräts** im Zielbild: woher, wohin, was sie führt, auf welche Masse sie sich bezieht und wie sie aufgebaut wird. Auch Leitungen, die erst in einer späteren Stufe gebraucht werden, stehen schon drin. So sind Pins, Sicherungsplätze und Leitungen reserviert, und später muss nichts umverdrahtet werden ([18](../docs/konzept/18_projektplan.md)). Die Tabelle ist die Vorstufe zum Schaltplan in KiCad und die Grundlage für die Bestellliste.
 
@@ -15,7 +15,7 @@ Hier steht **jede Leitung des Geräts** im Zielbild: woher, wohin, was sie führ
 | Signal / Strom | Was die Leitung führt, bei Lasten der höchste Dauerstrom |
 | Spannung | Höchste Spannung, die im Betrieb anliegt |
 | Bezug | Auf welche Masse sich die Spannung bezieht. Fast überall GND. Bei Lasten hinter einem D4184 ist der Minuspol **geschaltet** (siehe Netze) |
-| Ausführung | Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistung), Draht (verlötet) oder Steckverbinder (E49). „Breadboard“ steht nur dort, wo der erste Aufbau anders aussieht als die Platine |
+| Ausführung | Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistung), Draht (verlötet) oder Steckverbinder (E49). „Breadboard“ steht nur dort, wo der erste Aufbau anders aussieht als die Platine. Bei Kabeln, die von der Platine abgehen, gilt die Stiftleiste für den Erstaufbau, im Endausbau kommt JST-XH (E99, „Stecker“ unten) |
 | Prio | Hardware-Priorität aus [18](../docs/konzept/18_projektplan.md), in der die Leitung gebraucht wird (1–6). „Option“: vorbereitet, nur bei Bedarf bestückt. „Reserve“: frei gehalten |
 | Bemerkung | Pull-up, Pull-down, sicherer Zustand, Besonderheiten |
 
@@ -315,7 +315,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 | D16 | U7 A7, A8 (Pins 8, 9) | GND | unbenutzte Eingänge | – | – | verlötet | 1 | CMOS-Eingänge nie offen lassen. Die zugehörigen Ausgänge bleiben frei |
 | D17 | `+5V` | U6, U7 VCC (Pin 20) | Versorgung Pegelwandler | 5 V | GND | verlötet | 1 | GND an Pin 10. C9, C10 (100 nF) je direkt an Pin 20/10 |
 | D18 | `+5V` / GND | U6, U7 DIR (Pin 1) an `+5V`, OE̅ (Pin 19) an GND | Richtung A → B, immer an | 5 V | GND | verlötet | 1 | |
-| D19 | `+5V`-Verteilung | X5 → Matrix POWER1 (VCC, GND) | Matrix, bis 2 A (Firmware deckelt auf 1 A) | 5 V | GND | Schraubklemme 2-polig 5,08 mm, Kabel 0,75 mm² | 1 | Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei |
+| D19 | `+5V`-Verteilung | X5 → Matrix POWER1 (VCC, GND) | Matrix, bis 2 A (Firmware deckelt auf 1 A) | 5 V | GND | JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm² | 1 | Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei |
 
 ### Bauteile D
 
@@ -328,7 +328,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 | JP1 | Jumper E | Stiftleiste 1 × 2 und Jumper | THT | 1 | |
 | X4 | HUB75-Anschluss | Breadboard: Adafruit IDC Breakout Helper 2x8 (2104). Platine: Wannenstecker 2 × 8, gerade, 2,54 mm (z. B. WSL 16G) | THT | 1 | E90 |
 | W2 | Flachbandkabel | 16-polig, zwei Pfostenbuchsen 2 × 8 | – | 1 | Liegt dem Panel meist bei. Für den Einbau ggf. passend lang neu konfektionieren |
-| X5 | Matrix-Strom | Schraubklemme 2-polig, 5,08 mm | THT | 1 | |
+| X5 | Matrix-Strom | JST-XH Stiftleiste 2-polig, gerade, mit Gegenstecker | THT | 1 | E99. Kabel mit AWG 22 |
 
 ---
 
@@ -450,7 +450,7 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | G15 | MCP23017 GPA2 | Q8 Basis über R41 (10 kΩ) | Pumpe **aus**, High = aus | 3,3 V | GND | Stiftleiste | 3 | R42 (100 kΩ) Basis → GND: ohne Signal läuft die Pumpe. Q8 Emitter an GND |
 | G16 | Q8 Kollektor | M3 TRIG | Gate-Steuerung | 5 V | GND | Kabel zum Modul | 3 | R40 (1 kΩ) TRIG → `+5V` an der Modulklemme. **Kein** Pull-down an diesem Modul |
 | G17 | M3 OUT+ | X17 Plus | Pumpe Plus | 5 V | GND | Draht 0,5 mm² | 3 | |
-| G18 | X17 Minus | M3 OUT− | `UWP−`, geschaltet | 5 V | geschaltet | Draht 0,5 mm² | 3 | E95: USB-Stecker der Pumpe abschneiden, Kabel in X17. So passt es durch die Kabelverschraubung, und das Metallgehäuse eines Steckers kann den Schalter nicht überbrücken |
+| G18 | X17 Minus | M3 OUT− | `UWP−`, geschaltet | 5 V | geschaltet | Draht 0,5 mm² | 3 | E95: USB-Stecker der Pumpe abschneiden, Kabel durch die Kabelverschraubung, dann JST-XH-Stecker anlöten (vorgecrimptes Kabel, E99). Polarität vorher messen und markieren. Der Kunststoffstecker kann den Schalter nicht überbrücken, ein Metallgehäuse hätte es gekonnt |
 | G19 | M3 VIN− | GND am 5-V-Buck | Rückleiter | – | – | Draht 0,5 mm² | 3 | |
 | G20 | F5 Ausgang | U12 VIN; U12 GND an Leistungsmasse; U12 VOUT an `+6V_P` | Pumpen-Buck, 12-V-seitig bis 2 A | 12 V → 6 V | GND | Draht 0,75 mm², beide VOUT-Pins | 4 | C14 (1000 µF / 16 V) an `+6V_P` gegen Einbrüche beim Anlauf ([10](../docs/konzept/10_aktorik.md)). Masse fest verbunden |
 | G21 | ESP32 GPIO4 | Q10 Basis über R45 (10 kΩ) | ATO-Pumpe Strom an, High = an | 3,3 V | GND | Stiftleiste | 4 | R46 (100 kΩ) Basis → GND. Q10 Emitter an GND |
@@ -501,7 +501,7 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | X15, X16 | Ausgangsbuchse CO2, Nebler | Einbaubuchse Hohlstecker 5,5 × 2,1 mm, Kunststoff | Gehäusewand | 2, 3 | E80 |
 | X20, X21 | Ausgangsbuchse Heizer | Einbaubuchse Hohlstecker, Kunststoff, Maß nach dem Nissō | Gehäusewand | 6 | |
 | U11 | Boost 12 → 24 V | Pololu U3V50F24 | Modul | 3 | E73 |
-| X17 | Umwälzpumpe | Schraubklemme 2-polig, 5,08 mm | THT | 3 | E95 |
+| X17 | Umwälzpumpe | JST-XH Stiftleiste 2-polig, gerade, mit Gegenstecker | THT | 3 | E95, E99 |
 | U12 | Buck 12 → 6 V | Pololu D36V50F6 | Modul | 4 | |
 | C14 | Elko Pumpen | 1000 µF / 16 V, 105 °C | radial | 4 | |
 | Q9, Q11 | Pumpenschalter | Infineon IPP120P04P4L-03 | TO-220 | 4 | E96, gleicher Typ wie Q1 |
@@ -522,6 +522,25 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | C15 | Filter Tacho | 100 nF / 50 V, Keramik | radial | 6 | |
 
 ---
+
+## Stecker (E99)
+
+Erst mit den mitgelieferten Kabeln aufbauen und testen (Dupont-Buchsen auf Stiftleisten), danach die Kabel, die dauerhaft von der Platine abgehen, auf **JST-XH** umrüsten. An gekauften Teilen wird nichts abgeschnitten: Teile mit eigener Buchse bekommen ein eigenes Kabel, das Original bleibt. Die Umrüstung steht als Aufgabe in [08](../docs/konzept/08_offene_fragen_und_ideen.md).
+
+| Anschluss | Pole | Zu | Erstaufbau | Endausbau |
+|---|---|---|---|---|
+| X5 | 2 | Matrix-Strom | JST-XH | JST-XH (Kabel AWG 22) |
+| X17 | 2 | Umwälzpumpe | JST-XH | JST-XH |
+| X24 | 2 | Piezo | Stiftleiste | JST-XH |
+| X7, X8 | 3 | Temperaturfühler (Adapter KIT0021) | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
+| X12, X13 | 3 | Füllstand (Adapter SEN0205) | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
+| X18, X19 | 3 | Dosierpumpen DFR0523 | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
+| X14 | 3 | Leckagesensor Adafruit 4965 | JST-PH-Kabel auf Stiftleiste | eigenes Kabel PH → XH |
+| X6 | 4 | Encoder (Trägerplatinchen) | Stiftleiste | JST-XH, auch am Trägerplatinchen |
+| X10 | 4 | Lichtsensor | Stiftleiste | JST-XH |
+| X11 | 4 | EZO-EC | Stiftleiste | JST-XH, falls das Carrier Board über ein Kabel angebunden ist |
+
+Für die Bestellliste: XH-Stiftleisten und vorgecrimpte XH-Kabel (2-, 3- und 4-polig, möglichst schwarz), dazu vorgecrimpte PH2.0-Kabel 3-polig für die DFRobot- und Adafruit-Teile. XH (2,50 mm) passt bis 4 Pole ohne Weiteres ins 2,54-mm-Lochraster. Nicht betroffen: Leistung über Schraubklemmen (E49), Hohlstecker am Gehäuse (E80), Netzteil (E81), HUB75 (E90), Lüfter (E98) und Module, die direkt auf der Platine stecken.
 
 ## Strombudget
 
