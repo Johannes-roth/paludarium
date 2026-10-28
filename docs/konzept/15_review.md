@@ -158,7 +158,9 @@ Die Ausfallanalyse hat einen stehenden Nebler als harmlos bewertet. Seit E104 z�
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md), FA08 | Sicherung des Nebler-Zweigs löst aus: „Nebler: niemand“ merkt es, bewertet als harmlos | Sicherer Zustand pro Last | Offen, Schritt 3 |
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1 | I²C-Bus bleibt tot: Hauptschalter bleibt aus, damit auch der Nebler, bis jemand nachsieht (z. B. Urlaub) | Sicherer Zustand pro Last | Offen, Schritt 3 |
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md), FF09 | Leckagesensor meldet nass ohne Leck: Nebler steht, akzeptiert (E79) | Sicherer Zustand pro Last | Offen, Schritt 3 |
-| alle | Weitere Fälle, in denen der Nebler steht, ohne dass jemand es merkt (Wandler, Nebler selbst, Kabel). Wie lange halten die Pflanzen ohne Nebel? | Sicherer Zustand pro Last | Offen, Schritt 3, Frage an den Nutzer |
+| alle | Weitere Fälle, in denen der Nebler steht, ohne dass jemand es merkt (Wandler, Nebler selbst, Kabel) | Sicherer Zustand pro Last | Offen, Schritt 3 |
+
+**Maßstab (Schätzung des Nutzers, 28.10.2026):** Die Pflanzen halten ohne Nebel etwa **einen halben bis einen ganzen Tag** durch. Ein stehender Nebler muss also innerhalb weniger Stunden bemerkt werden und jemanden erreichen, auch nachts und im Urlaub. Ein Fall, der „bis jemand nachsieht“ wartet, reicht nicht.
 
 ### Veraltete Stellen nach ersetzten Teilen (28.10.2026)
 
