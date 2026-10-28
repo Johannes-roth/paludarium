@@ -372,3 +372,185 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 | R31 | Strombegrenzung 12 V | 100 Ω | 0,25 W | Option | |
 | R32, R33, R34 | | 10 kΩ | 0,25 W | Option | |
 | R35 | Basis-Pull-down | 100 kΩ | 0,25 W | Option | |
+
+---
+
+## F · Sensoren
+
+Alle Sensoren außer den Füllstandssensoren laufen an `+3V3`, damit ihre Pegel zum ESP32 und MCP23017 passen (E83). Die Füllstandssensoren brauchen 5 V ([09](../docs/konzept/09_sensorik.md)).
+
+**Füllstand (E92):** Der SEN0205 gibt im Wasser High (über 4,6 V), in Luft Low (unter 0,1 V), und kann 12 mA treiben. Statt eines Spannungsteilers sitzt eine Schottky-Diode zwischen Sensor und Eingang, der Eingang hat einen Pull-up auf 3,3 V. Sensor Low zieht den Eingang über die Diode auf ca. 0,3 V herunter (Schwelle 0,66 V), Sensor High sperrt die Diode, dann liefert der Pull-up 3,3 V. **Fällt das Kabel ab, liest das Gerät „nass“:** Die ATO pumpt dann nicht, und der Überfüllschutz löst aus. Mit einem Spannungsteiler wäre es umgekehrt gewesen: Ein abgefallener Arbeitssensor hätte „trocken“ gemeldet, und die Pumpe wäre gelaufen (V62).
+
+| Nr. | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Prio | Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| F01 | ESP32 GPIO13 | X7 → Adapter DS18B20 Nr. 1 (D) | 1-Wire Bus 1 | 3,3 V | GND | Stiftleiste 3-polig, Gravity-Kabel | 4 | Pull-up 4,7 kΩ sitzt auf dem Adapter von KIT0021, deshalb Adapter an `+3V3` (nicht 5 V). Eigener Pin pro Fühler (E70) |
+| F02 | ESP32 GPIO14 | X8 → Adapter DS18B20 Nr. 2 (D) | 1-Wire Bus 2 | 3,3 V | GND | wie F01 | 4 | Der Kühlkörperfühler (F09) hängt parallel an diesem Bus ([02](../docs/konzept/02_hardware.md)) |
+| F03 | `+3V3`, GND | X7, X8 (+, −) | Versorgung Fühler | 3,3 V | GND | wie F01 | 4 | |
+| F04 | `+3V3`, GND, SCL, SDA | X9 → RTC DFR0821 (VCC, GND, SCL, SDA) | I²C, Adresse 0x68 | 3,3 V | GND | Buchsenleiste, Modul gesteckt | 2 | E84. CR1220 einsetzen. Übrige Pins des Moduls offen. Modul hat eigene Pull-ups an VCC (E83) |
+| F05 | `+3V3`, GND, SCL, SDA | X10 → Kabel zur Brücke → Lichtsensor (VIN, GND, SCL, SDA) | I²C, Adresse 0x10 | 3,3 V | GND | Stiftleiste 4-polig, Kabel ca. 40 cm | 2 | E93: Adafruit VEML7700 (4162). Pin 3Vo offen. Hinter der Gehäusewand, optisch von der Matrix getrennt ([02](../docs/konzept/02_hardware.md)) |
+| F06 | `+3V3`, GND, SDA, SCL | X11 → EZO-EC auf isoliertem Carrier Board (VCC, GND, SDA/TX, SCL/RX) | I²C, Adresse 0x64 | 3,3 V | GND | Stiftleiste 4-polig | 5 | E69. Das EZO kommt im **UART-Modus** und muss einmal auf I²C umgestellt werden (Befehl oder Brücke beim Einschalten, Anleitung von Atlas). Sondenseite galvanisch getrennt |
+| F07 | `+5V`, GND | X12 → Füllstand 1 (VCC, GND) | Versorgung, ca. 15–25 mA | 5 V | GND | Stiftleiste 3-polig (OUT, VCC, GND), Gravity-Kabel | 4 | Adapterplatine des SEN0205 nahe am Board, Sensorkabel 45 cm |
+| F08 | `+5V`, GND | X13 → Füllstand 2 (VCC, GND) | wie F07 | 5 V | GND | wie F07 | 4 | |
+| F09 | Kühlkörperfühler DS18B20 | Bus 2 (F02), parallel zu Nr. 2 | 1-Wire | 3,3 V | GND | an die Schraubklemmen des Adapters von F02 | 6 | Stufe 3. Bauform offen (TO-92 aufgeklebt oder Hülse) |
+| F10 | X12 OUT | D2 (BAT85, Kathode zum Sensor) → MCP23017 GPB0 | Füllstand 1, High = nass | 5 V → 3,3 V | GND | Stiftleiste, verlötet | 4 | R36 (10 kΩ) GPB0 → `+3V3`. Kabelbruch = nass (sicher) |
+| F11 | X13 OUT | D3 (BAT85) → MCP23017 GPB1 | Füllstand 2, High = nass | 5 V → 3,3 V | GND | wie F10 | 4 | R37 (10 kΩ) → `+3V3`. Kabelbruch = nass = Alarm |
+| F12 | X14 S | MCP23017 GPB2 | Leck, High = nass | 3,3 V | GND | Stiftleiste 3-polig, Kabel zum Rucksackboden | 4 | Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
+| F13 | `+3V3`, GND | X14 (+, −) | Versorgung Leckagesensor | 3,3 V | GND | wie F12 | 4 | Fällt nur die Versorgung ab, bleibt er stumm (E79), Test mit nassem Finger |
+
+### Bauteile F
+
+| Kennz. | Bauteil | Wert / Typ | Bauform | Prio | Hinweis |
+|---|---|---|---|---|---|
+| – | Temperaturfühler (2×) | DFRobot KIT0021 (DS18B20 mit Adapter) | Kit | 4 | E70 |
+| – | Kühlkörperfühler | DS18B20 | TO-92 oder Hülse | 6 | |
+| X7, X8 | Fühler-Anschluss | Stiftleiste 1 × 3 | THT | 4 | |
+| U8 | RTC | DFRobot Fermion DFR0821 (DS3232) mit CR1220 | Modul | 2 | E84 |
+| X9 | RTC-Steckplatz | Buchsenleiste passend zum Modul | THT | 2 | |
+| U9 | Lichtsensor | Adafruit VEML7700 Lux Sensor (4162) | Modul | 2 | E93 |
+| X10 | Lichtsensor-Anschluss | Stiftleiste 1 × 4 und 4-adriges Kabel ca. 40 cm | THT | 2 | |
+| U10 | Leitwert | Atlas Mini Conductivity K 1.0 Kit | Kit | 5 | E69 |
+| X11 | EZO-Anschluss | Stiftleiste 1 × 4 | THT | 5 | |
+| – | Füllstandssensor (2×) | DFRobot SEN0205 | Kit | 4 | |
+| X12, X13 | Füllstand-Anschluss | Stiftleiste 1 × 3 | THT | 4 | |
+| D2, D3 | Schottky-Diode | BAT85 (Ersatz BAT43) | DO-35 | 4 | E92 |
+| R36, R37 | Pull-up Füllstand | 10 kΩ | 0,25 W | 4 | |
+| – | Leckagesensor | Adafruit Simple Water Detection Sensor (4965) mit Kabel JST PH 3-polig auf Buchsen | Modul | 4 | E79 |
+| X14 | Leck-Anschluss | Stiftleiste 1 × 3 | THT | 4 | |
+
+---
+
+## G · Lasten
+
+Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren eigenen (E6). Die Leitungen von den Sicherungen zu den Lasten haben den Querschnitt, der zur Sicherung passt ([02](../docs/konzept/02_hardware.md)): bis 5 A 0,5–0,75 mm², 10 A 1,5 mm².
+
+**D4184-Module (E94):** Im Handel gibt es zwei Bauformen unter diesem Namen: eine mit zwei MOSFETs parallel, die direkt vom Eingang angesteuert werden (für 3,3–20 V Eingang, die im Konzept gemeinte), und eine mit Optokoppler, die die Gate-Spannung aus der Lastspannung erzeugt und erst ab ca. 6 V Lastspannung arbeitet. **Gemeint ist die erste.** Ob sie einen Pull-down am Gate hat, ließ sich nicht sicher klären. Deshalb bekommt jedes Modul einen eigenen **10-kΩ-Pull-down direkt an seiner Eingangsklemme** (TRIG–GND). Er hält den Eingang auch dann auf Low, wenn das Steuerkabel abfällt. Hat das Modul schon einen, schadet der zweite nicht. Anschluss der Module: VIN+/VIN− an die Versorgung, OUT+/OUT− an die Last, TRIG (oft „PWM“) und GND an die Steuerleitung. GND des Eingangs und VIN− sind auf dem Modul verbunden.
+
+**Umwälzpumpe (E95):** Hier ist der sichere Zustand „an“ (E58). Ein Pull-up von 1 kΩ auf **5 V** hält den Eingang des D4184 hoch, Q8 zieht ihn zum Abschalten nach unten. Der MCP23017 steuert Q8: High = Pumpe aus. Ohne Signal (Start, Reset des MCP, abgefallenes Steuerkabel, **ausgefallener 3,3-V-Regler**) läuft die Pumpe, solange 5 V da sind. Mit dem bisherigen Pull-up auf 3,3 V wäre sie bei einem Ausfall des 3,3-V-Reglers stehen geblieben (V63). Die 5 V liefern außerdem genug Gate-Spannung, auch wenn das Modul einen eigenen Pull-down hat. Kein zusätzlicher Pull-down an diesem Modul.
+
+**Dosierpumpen high-side (E96):** Die DFR0523 haben eine Signalleitung zum ESP32 und Masse am selben Stecker. Ein D4184 auf der Masse-Seite hätte ihre Masse abgetrennt, dann sucht sich der Strom den Weg über die Servo-Leitung in den ESP32 (dasselbe Problem wie beim Hauptschalter, [14](../docs/konzept/14_watchdog_hauptschalter.md), V64). Deshalb schaltet jede Pumpe ein P-Kanal-MOSFET in der Plus-Leitung, derselbe Typ wie der Hauptschalter. Masse bleibt immer verbunden. Q10 bzw. Q12 zieht das Gate über 1 kΩ nach unten, das Gate liegt dann bei ca. −5,5 V (Datenblatt-Wert gilt ab −4,5 V). Ohne Signal hält R43 bzw. R49 das Gate auf Source: aus. Die Servo-Leitung hat 1 kΩ in Reihe (begrenzt den Strom, falls sie bei ausgeschalteter Pumpe High ist) und 10 kΩ nach GND.
+
+| Nr. | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Prio | Bemerkung |
+|---|---|---|---|---|---|---|---|---|
+| G01 | F6 Ausgang | M1 VIN+ | `+12V_F6`, ca. 0,45 A | 12 V | GND | Draht 0,5 mm², Schraubklemme des Moduls | 2 | |
+| G02 | M1 OUT+ | X15 Mitte (Plus) | CO2-Ventil Plus | 12 V | GND | Draht 0,5 mm² | 2 | Mitte = Plus wie am Original-Netzteil (Polarität beim Auspacken messen, [10](../docs/konzept/10_aktorik.md)) |
+| G03 | MCP23017 GPA0 | M1 TRIG | CO2 auf, High = auf | 3,3 V | GND | Stiftleiste, Kabel zum Modul | 2 | R38 (10 kΩ) TRIG–GND an der Modulklemme. Sicherer Zustand: zu |
+| G04 | X15 Hülse (Minus) | M1 OUT− | `CO2−`, geschaltet | 12 V | geschaltet | Draht 0,5 mm² | 2 | X15 aus Kunststoff, Hülse nirgends an GND. Beschriftung „CO2“ (E80) |
+| G05 | M1 VIN− | Leistungsmasse | Rückleiter | – | – | Draht 0,5 mm² | 2 | |
+| G06 | D4 Kathode an X15 Mitte, Anode an X15 Hülse | | Freilauf | 12 V | – | direkt an die Buchse gelötet | 2 | 1N4007, Kathode an Plus (E84) |
+| G07 | F4 Ausgang | M2 VIN+ | `+12V_F4`, bis 2,2 A | 12 V | GND | Draht 0,75 mm² | 3 | |
+| G08 | M2 OUT+ | U11 VIN | Boost-Eingang | 12 V | `NEB_GND` | Draht 0,75 mm² | 3 | Geschaltet wird der Eingang, ENABLE bleibt offen (E73) |
+| G09 | MCP23017 GPA1 | M2 TRIG | Nebler an, High = an | 3,3 V | GND | Stiftleiste, Kabel | 3 | R39 (10 kΩ) TRIG–GND an der Modulklemme. Hinter dem Hauptschalter (E46) |
+| G10 | U11 GND | M2 OUT− | `NEB_GND`, geschaltet | 12 V | geschaltet | Draht 0,75 mm² | 3 | Ein- und Ausgangsmasse des Boost sind dieselbe: Der ganze Boost und der Mistflow hängen an der geschalteten Masse. Boost isoliert montieren |
+| G11 | M2 VIN− | Leistungsmasse | Rückleiter | – | – | Draht 0,75 mm² | 3 | |
+| G12 | U11 VOUT | X16 Mitte (Plus) | `+24V_NEB`, bis 1 A | 24 V | `NEB_GND` | Draht 0,5 mm² | 3 | Mistflow Mitte Plus ([12](../docs/konzept/12_bestand_dooa.md)) |
+| G13 | X16 Hülse | U11 GND | `NEB_GND` | – | geschaltet | Draht 0,5 mm² | 3 | X16 aus Kunststoff. Beschriftung „NEBEL 24 V“ (E80) |
+| G14 | `+5V` | M3 VIN+ | Umwälzpumpe, bis 0,6 A | 5 V | GND | Draht 0,5 mm² | 3 | Vor dem Hauptschalter (E58) |
+| G15 | MCP23017 GPA2 | Q8 Basis über R41 (10 kΩ) | Pumpe **aus**, High = aus | 3,3 V | GND | Stiftleiste | 3 | R42 (100 kΩ) Basis → GND: ohne Signal läuft die Pumpe. Q8 Emitter an GND |
+| G16 | Q8 Kollektor | M3 TRIG | Gate-Steuerung | 5 V | GND | Kabel zum Modul | 3 | R40 (1 kΩ) TRIG → `+5V` an der Modulklemme. **Kein** Pull-down an diesem Modul |
+| G17 | M3 OUT+ | X17 Plus | Pumpe Plus | 5 V | GND | Draht 0,5 mm² | 3 | |
+| G18 | X17 Minus | M3 OUT− | `UWP−`, geschaltet | 5 V | geschaltet | Draht 0,5 mm² | 3 | E95: USB-Stecker der Pumpe abschneiden, Kabel in X17. So passt es durch die Kabelverschraubung, und das Metallgehäuse eines Steckers kann den Schalter nicht überbrücken |
+| G19 | M3 VIN− | GND am 5-V-Buck | Rückleiter | – | – | Draht 0,5 mm² | 3 | |
+| G20 | F5 Ausgang | U12 VIN; U12 GND an Leistungsmasse; U12 VOUT an `+6V_P` | Pumpen-Buck, 12-V-seitig bis 2 A | 12 V → 6 V | GND | Draht 0,75 mm², beide VOUT-Pins | 4 | C14 (1000 µF / 16 V) an `+6V_P` gegen Einbrüche beim Anlauf ([10](../docs/konzept/10_aktorik.md)). Masse fest verbunden |
+| G21 | ESP32 GPIO4 | Q10 Basis über R45 (10 kΩ) | ATO-Pumpe Strom an, High = an | 3,3 V | GND | Stiftleiste | 4 | R46 (100 kΩ) Basis → GND. Q10 Emitter an GND |
+| G22 | Q10 Kollektor | R44 (1 kΩ) → Q9 Gate | Gate-Steuerung | 6 V | `+6V_P` | verlötet | 4 | R43 (10 kΩ) Q9 Gate–Source: ohne Signal aus |
+| G23 | ESP32 GPIO6 | R47 (1 kΩ) → X18 Pin D | Servo-Signal ATO | 3,3 V | GND | Stiftleiste 3-polig (D, +, −), Adapterkabel der Pumpe | 4 | R48 (10 kΩ) X18-D → GND. Erkennt die Pumpe 3,3 V sicher? Prüfen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
+| G24 | `+6V_P` | Q9 Source (Pin 3) | Versorgung ATO-Pumpe | 6 V | GND | Draht 0,5 mm² | 4 | |
+| G25 | Q9 Drain (Pin 2) | X18 Pin + | ATO-Pumpe, bis 1,8 A (Spitze 2,5 A) | 6 V | GND | Draht 0,5 mm² | 4 | Fahne von Q9 liegt an Drain, nichts berühren lassen |
+| G26 | X18 Pin − | GND | Masse der Pumpe, **fest** | – | – | Stiftleiste | 4 | |
+| G27 | ESP32 GPIO5 | Q12 Basis über R51 (10 kΩ) | Dünger-Pumpe Strom an, High = an | 3,3 V | GND | Stiftleiste | 4 | R52 (100 kΩ) Basis → GND |
+| G28 | Q12 Kollektor | R50 (1 kΩ) → Q11 Gate | Gate-Steuerung | 6 V | `+6V_P` | verlötet | 4 | R49 (10 kΩ) Q11 Gate–Source |
+| G29 | ESP32 GPIO7 | R53 (1 kΩ) → X19 Pin D | Servo-Signal Dünger | 3,3 V | GND | wie G23 | 4 | R54 (10 kΩ) X19-D → GND |
+| G30 | `+6V_P` | Q11 Source | Versorgung Dünger-Pumpe | 6 V | GND | Draht 0,5 mm² | 4 | |
+| G31 | Q11 Drain | X19 Pin + | Dünger-Pumpe, bis 1,8 A | 6 V | GND | Draht 0,5 mm² | 4 | |
+| G32 | X19 Pin − | GND | Masse, fest | – | – | Stiftleiste | 4 | |
+| G33 | ESP32 GPIO21 | M4 TRIG | Heizer an, High = an | 3,3 V | GND | Stiftleiste, Kabel | 6 | R55 (10 kΩ) TRIG–GND an der Modulklemme. Ein Gate für beide Heizer (E97) |
+| G34 | F3 Ausgang → M4 VIN+, M4 OUT+ | X20 Mitte, X21 Mitte | Heizer Plus, zusammen bis 3,3 A | 12 V | GND | Draht 0,75 mm² | 6 | Stufe 2 |
+| G35 | X20 Hülse, X21 Hülse | M4 OUT− | `HEIZ−`, geschaltet | 12 V | geschaltet | Draht 0,75 mm² | 6 | X20, X21 aus Kunststoff, Maß passend zum Stecker des Nissō (noch offen, [19](../docs/konzept/19_heizung.md)). Beschriftung „HEIZER“ (E80) |
+| G36 | M4 VIN− | Leistungsmasse | Rückleiter | – | – | Draht 0,75 mm² | 6 | |
+| G37 | MCP23017 GPA3 | M5 TRIG (Stufe 3), später M6 RPWM (Stufe 4) | Peltier kühlen, High = an | 3,3 V | GND | Stiftleiste, Kabel | 6 | R56 (10 kΩ) an M5, in Stufe 4 R57 (10 kΩ) an M6. Ob 3,3 V am Gate für 6,5 A reichen, ist offen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
+| G38 | F2 Ausgang → M5 VIN+, M5 OUT+ | X22 Plus → Peltier | `+12V_F2`, 6,5 A | 12 V | GND | Draht 1,5 mm², Schraubklemme 2-polig 5,08 mm | 6 | Stufe 3. Ein Thermoschalter des Originals bleibt in Reihe ([10](../docs/konzept/10_aktorik.md)) |
+| G39 | MCP23017 GPA4 | M6 LPWM | Peltier heizen (Stufe 4) | 3,3 V | GND | Stiftleiste, Kabel | 6 | R58 (10 kΩ) an M6 → GND |
+| G40 | MCP23017 GPA5 | M6 R_EN und L_EN (gebrückt) | H-Brücke freigeben (Stufe 4) | 3,3 V | GND | Stiftleiste, Kabel | 6 | R59 (10 kΩ) an M6 → GND. M6 braucht 5-V-Signale, Anpassung offen (E83, [08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
+| G41 | ESP32 GPIO1 | Q13 Basis über R60 (10 kΩ); Q13 Kollektor → X23 Pin 4 | Lüfter-PWM, 25 kHz, **invertiert** | 3,3 V | GND | Stiftleiste, Lüfterstecker | 6 | E98. R61 (100 kΩ) Basis → GND. Der Lüfter zieht Pin 4 intern auf 3,3 oder 5 V, Q13 zieht ihn nur nach unten (offener Kollektor) |
+| G42 | X23 Pin 3 | ESP32 GPIO39 | Tacho, 2 Pulse pro Umdrehung | 3,3 V | GND | Lüfterstecker | 6 | R62 (4,7 kΩ) → `+3V3`, C15 (100 nF) → GND. Offener Kollektor im Lüfter, höchstens 5 mA |
+| G43 | X22 Minus | M5 OUT− | `PELT−`, geschaltet | 12 V | geschaltet | Draht 1,5 mm² | 6 | Stufe 3 |
+| G44 | M5 VIN− | Leistungsmasse | Rückleiter, 6,5 A | – | – | Draht 1,5 mm² | 6 | |
+| G45 | `+12V_F2`, Leistungsmasse | M6 B+, B−; M6 M+/M− → X22 | H-Brücke ersetzt M5 (Stufe 4) | 12 V | GND | Draht 1,5 mm², Schraubklemmen | 6 | Peltier dann zwischen M+ und M−, kein geschalteter Minuspol mehr. R_IS, L_IS offen |
+| G46 | `+5V`, GND | M6 VCC, GND | Logik der H-Brücke | 5 V | GND | Stiftleiste | 6 | Stufe 4 |
+| G47 | `+12V_F2`, Leistungsmasse | X23 Pin 2 (+12 V), Pin 1 (GND) | Lüfter, ca. 0,15 A | 12 V | GND | Draht 0,5 mm², Lüfterstecker 4-polig | 6 | E98: **Masse fest an GND, nie an `PELT−`**: Sonst flösse der Strom des Lüfters bei ausgeschaltetem Peltier über PWM- und Tacho-Leitung in den ESP32. Läuft bei 0 % PWM nicht ([Noctua](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)) |
+
+### Bauteile G
+
+| Kennz. | Bauteil | Wert / Typ | Bauform | Prio | Hinweis |
+|---|---|---|---|---|---|
+| M1 | Schalter CO2 | D4184-Modul (zwei MOSFETs, ohne Optokoppler) | Modul | 2 | E94 |
+| M2 | Schalter Nebler | D4184-Modul | Modul | 3 | |
+| M3 | Schalter Umwälzpumpe | D4184-Modul | Modul | 3 | E95 |
+| M4 | Schalter Heizer | D4184-Modul | Modul | 6 | E97 |
+| M5 | Schalter Peltier (Stufe 3) | D4184-Modul | Modul | 6 | E97 |
+| M6 | H-Brücke (Stufe 4) | BTS7960-Modul | Modul | 6 | ersetzt M5 |
+| R38, R39, R55, R56 | Pull-down an der Modulklemme | 10 kΩ | 0,25 W | 2, 3, 6, 6 | E94 |
+| R57, R58, R59 | Pull-down H-Brücke | 10 kΩ | 0,25 W | 6 | |
+| R40 | Pull-up Umwälzpumpe | 1 kΩ | 0,25 W | 3 | E95 |
+| Q8 | Abschalter Umwälzpumpe | BC547 | TO-92 | 3 | |
+| R41 | Basiswiderstand | 10 kΩ | 0,25 W | 3 | |
+| R42 | Basis-Pull-down | 100 kΩ | 0,25 W | 3 | |
+| D4 | Freilaufdiode | 1N4007 | DO-41 | 2 | E84 |
+| X15, X16 | Ausgangsbuchse CO2, Nebler | Einbaubuchse Hohlstecker 5,5 × 2,1 mm, Kunststoff | Gehäusewand | 2, 3 | E80 |
+| X20, X21 | Ausgangsbuchse Heizer | Einbaubuchse Hohlstecker, Kunststoff, Maß nach dem Nissō | Gehäusewand | 6 | |
+| U11 | Boost 12 → 24 V | Pololu U3V50F24 | Modul | 3 | E73 |
+| X17 | Umwälzpumpe | Schraubklemme 2-polig, 5,08 mm | THT | 3 | E95 |
+| U12 | Buck 12 → 6 V | Pololu D36V50F6 | Modul | 4 | |
+| C14 | Elko Pumpen | 1000 µF / 16 V, 105 °C | radial | 4 | |
+| Q9, Q11 | Pumpenschalter | Infineon IPP120P04P4L-03 | TO-220 | 4 | E96, gleicher Typ wie Q1 |
+| Q10, Q12 | Ansteuerung | BC547 | TO-92 | 4 | |
+| R43, R49 | Gate–Source | 10 kΩ | 0,25 W | 4 | |
+| R44, R50 | Gate-Widerstand | 1 kΩ | 0,25 W | 4 | |
+| R45, R51 | Basiswiderstand | 10 kΩ | 0,25 W | 4 | |
+| R46, R52 | Basis-Pull-down | 100 kΩ | 0,25 W | 4 | |
+| R47, R53 | Reihenwiderstand Servo | 1 kΩ | 0,25 W | 4 | |
+| R48, R54 | Pull-down Servo | 10 kΩ | 0,25 W | 4 | |
+| X18, X19 | Pumpenanschluss | Stiftleiste 1 × 3 | THT | 4 | für das mitgelieferte Adapterkabel |
+| X22 | Peltier | Schraubklemme 2-polig, 5,08 mm | THT | 6 | 1,5 mm² |
+| X23 | Lüfter | Lüfter-Stiftleiste 4-polig mit Führung (PC-Standard, 2,54 mm) | THT | 6 | E98 |
+| Q13 | Lüfter-PWM | BC547 | TO-92 | 6 | |
+| R60 | Basiswiderstand | 10 kΩ | 0,25 W | 6 | |
+| R61 | Basis-Pull-down | 100 kΩ | 0,25 W | 6 | |
+| R62 | Pull-up Tacho | 4,7 kΩ | 0,25 W | 6 | |
+| C15 | Filter Tacho | 100 nF / 50 V, Keramik | radial | 6 | |
+
+---
+
+## Strombudget
+
+Die Ströme der Zweige und die Szenarien stehen in [02](../docs/konzept/02_hardware.md) (Abschnitt „Strombedarf“). Kurz: im ungünstigsten Fall ca. 12,7 A am Netzteil (15 A), davon höchstens ca. 11,2 A durch den Hauptschalter.
+
+## Folgen für die Firmware
+
+Was die Schaltung von der Firmware verlangt. Die Regeln aus [03](../docs/konzept/03_firmware_und_betrieb.md) gelten zusätzlich.
+
+- **MCP23017 nach jedem Start neu setzen.** Ein Software-Neustart des ESP32 (Absturz, Update) setzt den MCP23017 nicht zurück (C06), seine Ausgänge stehen dann noch auf dem alten Wert. Deshalb beim Start zuerst die Ausgangswerte schreiben (alle Lasten aus, Umwälzpumpe an), dann die Richtungen. GPA7 und GPB7 als Ausgänge setzen. IOCON: MIRROR und Open-Drain für INTA. Interne Pull-ups nur an GPB2 (Leck) und an benutzten Tasten, **nicht an GPB3** (B09).
+- **Umgekehrte Logik:** GPA2 High = Umwälzpumpe **aus** (G15). Lüfter-PWM invertiert ausgeben, 25 kHz (G41).
+- **Dosierpumpen:** Servo-Signal nur senden, solange der Pumpenschalter an ist (GPIO4 bzw. GPIO5 High), und nur im Vorwärts- und Stoppbereich (≤ 1600 µs, [03](../docs/konzept/03_firmware_und_betrieb.md)).
+- **Konsole über USB:** GPIO43 ist Matrix R1. Die Ausgabe der Firmware läuft über das native USB (in ESP-IDF „USB Serial/JTAG“), nicht über UART0. Nur der Bootloader schreibt beim Start noch kurz auf GPIO43, das ist harmlos.
+- **Matrix:** OE erst freigeben, wenn der DMA-Strom läuft. Helligkeitssumme auf ca. 1 A deckeln ([13](../docs/konzept/13_led_matrix.md)).
+- **Hauptschalter:** Q1 braucht nach der Freigabe ca. 3 ms bis „an“ und nach dem Wegnehmen ca. 45 ms bis „aus“ (B, E87). Lasten nach der Freigabe erst einschalten, wenn Q1 an ist.
+
+## Prüfen beim Aufbau
+
+Die Prüfpunkte zu dieser Tabelle stehen in [08](../docs/konzept/08_offene_fragen_und_ideen.md), Abschnitt „Früh am Prototyp testen“, die der Matrix in [13](../docs/konzept/13_led_matrix.md). Die wichtigsten vor dem ersten Einschalten: Revision des DevKitC (GPIO38/48), HUB75-Pin 8 gegen GND, Widerstand TRIG–GND an jedem D4184-Modul, Pinbelegung jedes BC547 (C-B-E).
+
+## Quellen
+
+- ESP32-S3 Datenblatt (Espressif), Tabelle 2-1 (Pin-Zustand beim Reset) und 2-2 (Pulse beim Einschalten): [documentation.espressif.com](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
+- ESP32-S3-DevKitC-1 v1.1, Benutzerhandbuch und Schaltplan: [Benutzerhandbuch](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html), [Schaltplan](https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf)
+- Infineon IPP120P04P4L-03 Datenblatt: [infineon.com](https://www.infineon.com/dgdl/Infineon-IPP_B_I120P04P4L_03-DataSheet-v01_02-EN.pdf)
+- MCP23017 Datenblatt (GPA7/GPB7 nur Ausgang, Pegel): [farnell.com](https://www.farnell.com/datasheets/4797368.pdf)
+- MCP1702 Datenblatt (Pinbelegung TO-92): [reichelt.de](https://cdn-reichelt.de/documents/datenblatt/A200/MCP1702_MIC.pdf)
+- Pololu D36V50F5 (EN, Header-Pins): [pololu.com](https://www.pololu.com/product/4091)
+- DFRobot SEN0205 (Pegel im Wasser): [DFRobot-Wiki](https://github.com/jimaobian/DFRobotWiki/wiki/Liquid_Level_Sensor-FS-IR02_SKU__SEN0205)
+- DFRobot DFR0523 (Strom, Signal): [DFRobot-Wiki](https://wiki.dfrobot.com/Gravity__Digital_Peristaltic_Pump_SKU__DFR0523)
+- Noctua PWM-Spezifikation (Pull-up im Lüfter, Tacho): [noctua.at](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)
+- D4184-Module, zwei Bauformen: [ProtoSupplies](https://protosupplies.com/product/d4184-mosfet-control-module/) (mit Optokoppler), [Codrey](https://www.codrey.com/electronics/dual-mosfet-switch-module/) (zwei MOSFETs parallel)
+- Adafruit IDC Breakout Helper 2x8: [adafruit.com](https://www.adafruit.com/product/2104)
+- Meanwell GST220A Datenblatt (Toleranz, Anstiegszeit, −V an FG): [meanwellaustralia.com.au](https://meanwellaustralia.com.au/sites/default/files/2024-12/MEAN%20WELL%20GST220A%20DATA%20SHEET.pdf)
