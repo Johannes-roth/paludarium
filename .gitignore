@@ -27,3 +27,4 @@ fp-info-cache
 Thumbs.db
 .vscode/
 .idea/
+__pycache__/
