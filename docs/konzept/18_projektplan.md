@@ -1,6 +1,6 @@
 # 18 · Projektplan
 
-*Stand: 28. Oktober 2026. Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
+*Stand: 28. Oktober 2026. Stufe 4: Bedingungen von DYT für das Heizen verlinkt. Davor: Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
 
 ## Vorgehen
 
@@ -90,3 +90,4 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
   - Der Kühlkörper kann beschlagen, direkt neben der Elektronik.
   - Vor allem: **Das Peltier hat keinen eigenen Thermostat.** Bleibt es im Heizbetrieb hängen, bringt es mehr Wärme ins Wasser als die 75 W, die es aufnimmt, und nur Firmware und Hauptschalter halten es auf. Bei den Nissō greift zusätzlich ihr fester Thermostat (V6).
   - Fallen die Nissō weg, fällt deshalb auch diese zweite Grenze weg. Das bei der Entscheidung nach Stufe 4 mit abwägen.
+  - DYT nennt für einen Eigenumbau mit Heizen zwei Bedingungen: robuster Übertemperaturschutz und genug Strömung an den Rohren ([10](10_aktorik.md#heizen-durch-umpolen)). Offene Punkte dazu in [08](08_offene_fragen_und_ideen.md).
