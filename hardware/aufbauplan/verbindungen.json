@@ -4629,7 +4629,7 @@
    "ausfuehrung": "wie D01, JP1: Stiftleiste 1 × 2 mit Jumper",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "JP1 erst nach Messung stecken. Wird nach dem Test vielleicht Reserve",
+   "bemerkung": "JP1 bleibt offen: Pin 8 ist GND (gemessen 28.10.2026). GPIO47 ist damit Reserve",
    "bauteile": [
     "JP1",
     "U4",
@@ -4737,7 +4737,7 @@
    "ausfuehrung": "Flachbandkabel, Wannenstecker",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "Pin 8 nur dann GND, wenn die Messung es zeigt (dann JP1 offen lassen)",
+   "bemerkung": "Pin 8 ist ebenfalls GND (gemessen 28.10.2026), JP1 bleibt offen",
    "bauteile": [
     "GND",
     "X4"
