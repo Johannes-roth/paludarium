@@ -1,6 +1,6 @@
 # 08 · Offene Fragen und Ideen
 
-*Stand: 27. Oktober 2026. Hohlstecker Mistflow/CO2: gleicher Typ 5,5 × 2,1 mm, Einbaubuchsen am Gerät, Verwechslungsschutz durch Beschriftung (E80). Netzteil-Anschluss entschieden (E81). BC547 statt 2N7000 (E82). MCP23017 an 3,3 V (E83), Folgepunkt H-Brücke. RTC DFR0821, 1N4007 (E84). Piezo an 5 V, Programmer Arduino Uno (E85). Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
+*Stand: 28. Oktober 2026. Verbindungstabelle angelegt ([hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md)): Schaltplan-Werte, ATtiny-Pins, Strom-Szenarien, Heizer-Gate und Peltier in Stufe 3 erledigt (E86–E98), Pull-down am D4184 geklärt (E94, E95), neue Prüfpunkte und Folgepunkte. Vorher 27.10.: Hohlstecker Mistflow/CO2: gleicher Typ 5,5 × 2,1 mm, Einbaubuchsen am Gerät, Verwechslungsschutz durch Beschriftung (E80). Netzteil-Anschluss entschieden (E81). BC547 statt 2N7000 (E82). MCP23017 an 3,3 V (E83), Folgepunkt H-Brücke. RTC DFR0821, 1N4007 (E84). Piezo an 5 V, Programmer Arduino Uno (E85). Bauform „Rucksack“ (E78), Leckagesensor im Rucksackboden (E79, V57, V58): Leckagesensor Adafruit 4965 gewählt, Standort der Tanks offen. MOSFET-Typ des Hauptschalters entschieden (E77). Versorgung des Watchdogs (E74) und Rückmeldung an den ESP32 (E75) entschieden, Folgepunkte und Tests ergänzt. Strommessung am Mistflow entfällt (E73). Heizer gewählt (E71), offene Punkte zur Heizung (jetzt in [19](19_heizung.md)) und zum Projektplan (E72) ergänzt. Vorher 26.10.: Offene Fragen zur Bedienung am Gerät ergänzt (seit E59–E66). Nest-Analyse erledigt (16), Anregungen daraus und Prüfpunkt zur Drehrichtung bei Encoder oben (E67) ergänzt. Encoder gewählt (E68), Folgepunkte ergänzt. Leitwertsensor (E69) und Temperatur-Logik (E70) entschieden, Folgepunkte ergänzt.*
 
 ## Offene Entscheidungen
 
@@ -24,7 +24,7 @@
 - [ ] **Sicherungen kaufen:** Halter RM 15 mm mit Haube (10er-Pack), Sortiment träger 5 × 20-Sicherungen (2, 3,15, 4, 5 A), für F2 später eine 10-A-Sicherung träge nach UL (meist Keramik).
 - [ ] **Halter nach Ankunft prüfen:** Sitzt er im Lochraster ohne Gewalt? Wirken Kontakte und Haube solide?
 - [ ] **F2 im Betrieb prüfen** (wenn das Peltier kommt): Strom messen, Halter nach einer Stunde anfassen. Wird er spürbar warm, auf einen Markenhalter mit 10 A wechseln (Kandidat Schurter OGN).
-- [ ] **Aufbau auf Steckplatinen (EPLZON):** Grundregel steht (E49, „Gehäuse und Kabelführung“ in [02](02_hardware.md)): Signale über Stiftleisten, Leistungspfade über Schraubklemmen 5,08 mm. Offen: konkrete Zuordnung pro Modul, Platinengröße, wie viele Platinen. Wird in der Verbindungstabelle im Technik-Review festgelegt ([15](15_review.md)).
+- [ ] **Aufbau auf Steckplatinen (EPLZON):** Grundregel steht (E49, „Gehäuse und Kabelführung“ in [02](02_hardware.md)): Signale über Stiftleisten, Leistungspfade über Schraubklemmen 5,08 mm. Die Ausführung jeder Verbindung steht seit 28.10.2026 in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Leistungspfade als Draht statt über die Bahnen (E86). Offen: Platinengröße, wie viele Platinen, welche Baugruppe auf welche Platine.
 - [x] ~~**Füllstandssensoren:** Modell und Anzahl~~ Entschieden 22.10.2026: **2× DFRobot SEN0205**, nur 5 V, Ausgang über Spannungsteiler. Rolle der zwei Sensoren siehe ATO unten.
 - [ ] **Beschattete Halterung** der Füllstandssensoren (Filterkammer?).
 - [x] ~~**Leckagesensor auswählen**~~ Entschieden 27.10.2026: **Adafruit 4965**, aktiv High am MCP23017 mit internem Pull-up (E79).
@@ -45,7 +45,8 @@
 - [x] ~~**Konkreter Watchdog-Baustein** und Schaltung des Hauptschalters.~~ Entschieden 22.10.2026: **ATtiny85** als Watchdog, **IRF4905** high-side als Hauptschalter (E43, E44), Typ seit 27.10.2026 IPP120P04P4L-03 (E77). Details in [14](14_watchdog_hauptschalter.md), offene Punkte unten.
 - [x] ~~**Umwälzpumpe schaltbar?**~~ Entschieden 23.10.2026: **ja**, eigenes D4184 am 5-V-Kreis vor dem Hauptschalter, Pull-up am Gate (Grundzustand an), Gate am MCP23017 (E58).
 - [ ] **H-Brücke BTS7960 an 3,3 V** (Stufe 4, E83): Fertige Module haben meist einen Eingangsbaustein für 5-V-Signale, der MCP23017 liefert 3,3 V. Erkennt das Modul sie sicher? Sonst anpassen, z. B. Versorgung des Eingangsbausteins auf 3,3 V, ein HCT-Puffer oder je ein BC547. Beim Kauf des Moduls klären.
-- [ ] **D4184-Modul der Umwälzpumpe:** Hat das Modul einen Pull-down am Gate auf der Platine? Dann entfernen oder so überstimmen, dass der Pull-up sicher gewinnt (E58). Wert des Pull-ups im Schaltplan festlegen, er geht auf 3,3 V (E83).
+- [ ] **D4184 des Peltier in Stufe 3 an 3,3 V** (E97): Das D4184-Modul ist bei 4,5 V am Gate spezifiziert, der MCP23017 liefert 3,3 V. Für Heizer (1,7 A pro MOSFET) unkritisch, für das Peltier (6,5 A) knapp. Beim Aufbau von Stufe 3 messen: Spannung über dem Modul bei 6,5 A, nach einer Stunde anfassen. Wird es warm, das Gate auf 5 V heben (gleiche Lösung wie bei der H-Brücke).
+- [x] ~~**D4184-Modul der Umwälzpumpe:** Hat das Modul einen Pull-down am Gate auf der Platine? Dann entfernen oder so überstimmen, dass der Pull-up sicher gewinnt (E58). Wert des Pull-ups im Schaltplan festlegen, er geht auf 3,3 V (E83).~~ Geklärt 28.10.2026: Aus Beschreibungen und Händlerseiten nicht sicher zu klären, es gibt zwei Bauformen unter dem Namen. Die Schaltung ist jetzt so ausgelegt, dass es egal ist: eigener Pull-down an jedem Modul (E94), bei der Umwälzpumpe 1 kΩ Pull-up auf 5 V über einen BC547 (E95). Messen am Teil siehe „Früh am Prototyp testen“.
 - [x] ~~**Heizpatrone auswählen** (Modell, Hülse, Thermosicherung).~~ Entschieden 27.10.2026: fertiger 12-V-Heizer Nissō Super Mini 20 W oder baugleich MINEHO (E71). Selbstbau verworfen (V51, V52). Folgepunkte unter „Heizung“.
 - [x] ~~**Encoder:** Modell mit passender Schutzklasse.~~ Entschieden 26.10.2026: **Elma E33-VT652-M45T** (E68, Details in [17](17_encoder.md)). Achs- und Frontplattendichtung IP68, auch gegen Tropfwasser auf der Oberseite (E67).
 - [ ] **Encoder kaufen:** E33-VT652-M45T bei Farnell (3935230), am besten zusammen mit anderen Teilen wegen der Versandkosten. Die Variante läuft womöglich aus, vor dem Gehäusebau Lieferbarkeit prüfen. Bis dahin für den Breadboard-Aufbau ein günstiges Modul (KY-040).
@@ -86,14 +87,14 @@
 - [ ] **Klick-Prototyp im Browser:** Mausrad als Encoder (Rasten, Mittelklick als Druck), 64 × 32-Ansicht. So lässt sich die Struktur testen, bevor die Matrix da ist.
 
 ### Watchdog und Hauptschalter (seit E43–E46, siehe [14](14_watchdog_hauptschalter.md))
-- [ ] **Schaltplan** mit allen Widerstandswerten (Pull-up am Gate des Hauptschalters IPP120P04P4L-03, Basiswiderstände und Pull-downs der BC547 (E82)). Dazu die **sanfte Einschaltflanke** (Widerstand und Kondensator am Gate, einige Millisekunden) und der **Puffer-Elko** vor dem Hauptschalter (E48).
+- [x] ~~**Schaltplan** mit allen Widerstandswerten (Pull-up am Gate des Hauptschalters IPP120P04P4L-03, Basiswiderstände und Pull-downs der BC547 (E82)). Dazu die **sanfte Einschaltflanke** (Widerstand und Kondensator am Gate, einige Millisekunden) und der **Puffer-Elko** vor dem Hauptschalter (E48).~~ Erledigt 28.10.2026 (E87), Werte in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Den Schaltplan in KiCad gibt es noch nicht, er folgt aus der Tabelle.
 - [x] ~~**Versorgung des ATtiny85:** Aus welchem 3,3-V-Regler? Ziel: Fällt seine Versorgung aus, ist der Hauptschalter aus.~~ Entschieden 27.10.2026: eigener Regler MCP1702-3302E/TO am 5-V-Kreis, dazu Pull-down, Widerstände gegen Rückwärts-Speisung, EN über Transistor, Brown-out-Erkennung (E74, [14](14_watchdog_hauptschalter.md)).
 - [x] ~~**Rückmeldung an den ESP32:** Soll der ESP32 erfahren, dass der Watchdog gesperrt hat (z. B. über einen freien Eingang am MCP23017)? Wird für die Anzeige der Sperre am Gerät und in der Web-App gebraucht (E53).~~ Entschieden 27.10.2026: ja, über einen Eingang am MCP23017. Dazu eine Leitung in die Gegenrichtung zum Aufheben der Sperre, und die Sperre übersteht einen Stromausfall (E75, [14](14_watchdog_hauptschalter.md)).
 - [x] ~~**Transistoren an 3,3 V:**~~ Entschieden 27.10.2026: **BC547** an allen drei Stellen (E82, V61). Bisher: Der 2N7000 schaltet laut Datenblatt erst zwischen 0,8 und 3 V Gate-Spannung sicher ein. An 3,3 V vom ESP32 und ATtiny ist das knapp. Das sichere Ausschalten betrifft es nicht, aber im ungünstigsten Fall ließe sich der Hauptschalter nicht einschalten, und die Heizung bliebe aus. Beim Schaltplan prüfen, ob ein anderer kleiner Transistor besser passt (gilt auch für den Transistor an EN, E74).
-- [ ] **Pinbelegung des ATtiny:** 4 von 5 Pins sind belegt (E75), drei davon teilt er sich mit der ISP-Steckleiste. So belegen, dass Programmieren und Betrieb sich nicht stören.
+- [x] ~~**Pinbelegung des ATtiny:** 4 von 5 Pins sind belegt (E75), drei davon teilt er sich mit der ISP-Steckleiste. So belegen, dass Programmieren und Betrieb sich nicht stören.~~ Erledigt 28.10.2026 (E88): Ausgänge auf PB3 und PB4, die die ISP nicht benutzt.
 - [x] ~~**MOSFET-Typ:** Reicht der IRF4905 mit Kühlkörper, oder gibt es einen bedrahteten P-Kanal-Typ mit kleinerem Widerstand, der ohne Kühlkörper auskommt?~~ Entschieden 27.10.2026: Infineon IPP120P04P4L-03 ohne Kühlkörper (E77, V56).
 - [x] ~~**Programmer für den ATtiny:** USBasp kaufen oder einen vorhandenen Arduino nutzen?~~ Entschieden 27.10.2026: vorhandener **Arduino Uno**, ATtiny außerhalb der Schaltung programmieren (E85).
-- [ ] **Strom-Szenarien neu rechnen:** Der Nebler (ca. 2,2 A) läuft jetzt über den Hauptschalter.
+- [x] ~~**Strom-Szenarien neu rechnen:** Der Nebler (ca. 2,2 A) läuft jetzt über den Hauptschalter.~~ Erledigt 28.10.2026 in [02](02_hardware.md): höchstens ca. 12,7 A am Netzteil, ca. 11,2 A durch den Hauptschalter.
 
 ### Kühlung: DYT AQ-75C (seit E40, siehe [10](10_aktorik.md))
 - [ ] **Platz in Filterkammer 2:** Passen die vier Rohre neben die drei Schwämme? Was muss gekürzt oder umsortiert werden? K2 war auch für die Füllstandssensoren vorgesehen. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
@@ -107,7 +108,7 @@
 
 ### Heizung (seit E71, siehe [19](19_heizung.md))
 - [ ] **Einer oder zwei Heizer?** Die Abschätzung sagt: Einer reicht im Dauerbetrieb vermutlich, zwei bringen Reserve für Wasserwechsel und kalte Nächte. Klärt Stufe 1 des Stufenplans ([18](18_projektplan.md)), später die mitgeschriebene Einschaltdauer ([03](03_firmware_und_betrieb.md)).
-- [ ] **Ein gemeinsames D4184 oder je eines?** Gemeinsam: ein Pin, einfacher. Getrennt: ein Pin mehr (Pin-Bilanz knapp, [02](02_hardware.md)), dafür einzeln testbar, und ein durchlegierter MOSFET betrifft nur einen Heizer.
+- [x] ~~**Ein gemeinsames D4184 oder je eines?** Gemeinsam: ein Pin, einfacher. Getrennt: ein Pin mehr (Pin-Bilanz knapp, [02](02_hardware.md)), dafür einzeln testbar, und ein durchlegierter MOSFET betrifft nur einen Heizer.~~ Entschieden 28.10.2026: gemeinsam (E97, V65). Option für später, falls nach dem Matrix-Test Pins frei werden.
 - [ ] **Schacht ausmessen:** Öffnung und Verlauf bis zum Durchgang. Passt der 130 mm lange, starre Heizer hindurch, auch zwei übereinander? Wie läuft das Kabel nach oben, mit Tropfschlaufe?
 - [ ] **Bezug:** Nissō aus Japan (Händler mit Auslandsversand oder Kaufdienst) oder MINEHO aus den USA. Am besten zwei auf einmal bestellen, der zweite ist sonst der Ersatz. Versand und Einfuhrumsatzsteuer einrechnen.
 - [ ] **Am Teil prüfen:** Trockenlaufschutz vorhanden? Kabellänge, Maß des Hohlsteckers (Mitte Plus ist bekannt, [19](19_heizung.md)), Material der Kabeleinführung. Sind Nissō und MINEHO wirklich baugleich?
@@ -117,7 +118,8 @@
 
 ### Projektplan (seit E72, siehe [18](18_projektplan.md))
 - [ ] **Stufe 1, Testheizer:** Welches Modell (ca. 20 W, 230 V, möglichst einstellbar)? Wie messen: Thermometer im Becken, dazu ein Zwischenstecker mit Verbrauchsmessung (Kilowattstunden pro Tag geteilt durch 24 Stunden ergibt den mittleren Wärmebedarf in Watt).
-- [ ] **Stufe 3, Peltier ohne H-Brücke:** Der Kühler wird umgebaut, aber erst in Stufe 4 kommt die H-Brücke. Womit wird das Peltier bis dahin geschaltet? Naheliegend ist ein D4184 (15 A, für 6,5 A ausreichend) an F2. Die H-Brücke ersetzt ihn dann in Stufe 4. Und wie wechseln sich Kühler und Heizer ab, ohne gegeneinander zu arbeiten (Abstand zwischen den Schaltpunkten)?
+- [x] ~~**Stufe 3, Peltier ohne H-Brücke:** Womit wird das Peltier bis dahin geschaltet?~~ Entschieden 28.10.2026: D4184 an F2, Gate am MCP23017 GPA3, der in Stufe 4 RPWM der H-Brücke wird (E97). Ob 3,3 V am Gate reichen, siehe „D4184 des Peltier in Stufe 3“ oben.
+- [ ] **Stufe 3, Kühler und Heizer im Wechsel:** Wie wechseln sie sich ab, ohne gegeneinander zu arbeiten (Abstand zwischen den Schaltpunkten)?
 
 ### Vorhandene Hardware (seit 19.10.2026, siehe [12](12_bestand_dooa.md))
 - [x] ~~Typenschilder ablesen~~ Erledigt 19.10.2026: Mistflow 24 V / 1 A, Sol Stand G LED-Treiber 18–24 V / 0,8 A, Umwälzpumpe JYC-D1022 5 V / 1–3 W ([12](12_bestand_dooa.md)).
@@ -175,6 +177,7 @@
 - [ ] **Lebenszeichen an den Watchdog** aus der echten Regelschleife senden (Sensoren gelesen, Plausibilität geprüft), nicht aus einem Timer, der weiterläuft, während die Regelung hängt.
 - [ ] **Werte für den Watchdog** (Programm im ATtiny): Schonfrist nach dem Start, Wartezeit im Betrieb, N Eingriffe pro Zeitraum bis zur Sperre (E45), Muster zum Aufheben der Sperre (Größenordnung 3 s, E75). Wie lange muss der ESP32 Lebenszeichen schicken, bevor er „Watchdog gibt nicht frei“ als Sperre anzeigt?
 - [ ] **Vorsichtig hochfahren** nach jedem Neustart: erst Sensoren lesen und prüfen, dann den Hauptschalter freigeben.
+- [ ] **Startablauf aus der Verbindungstabelle übernehmen** (Abschnitt „Folgen für die Firmware“): MCP23017 nach jedem Start neu setzen (ein Software-Neustart setzt ihn nicht zurück), umgekehrte Logik bei Umwälzpumpe und Lüfter, Servo-Signal nur bei eingeschaltetem Pumpenschalter, Konsole über natives USB.
 - [ ] **Neustarts protokollieren und eskalieren:** Jeder Watchdog-Neustart ein digitaler Hinweis, wiederholt ohne Reaktion ein Alarm, Sperre mit Alarm (E45). Wie erfährt der ESP32 nach dem Booten, dass der Neustart vom Watchdog kam? Der Grund erscheint auch auf der Info-Seite (E51).
 - [ ] **Neustart-Schleife durch Kurzschluss erkennen** (E48): Vor dem Freigeben vermerken „Freigabe läuft“ (naheliegend im Speicher des DS3232, E84, statt im Flash), nach einigen Sekunden stabilen Betriebs löschen. Steht der Vermerk beim Booten noch da und war der Grund ein Spannungseinbruch, mitzählen und nach N Versuchen sperren. Wie viele Sekunden, wie viele Versuche? Lasten nach der Freigabe nacheinander einschalten, um den Zweig zu benennen? Flash-Verschleiß beachten ([14](14_watchdog_hauptschalter.md)).
 - [x] ~~**Sperre aufheben:** am Encoder, in der App oder beides?~~ Entschieden 23.10.2026: **nur am Gerät**, die Web-App zeigt die Sperre nur an (E53). ATO-Fehler dagegen am Gerät und in der Web-App.
@@ -191,7 +194,8 @@
 - [ ] **Apple-TV-Modell:** aktuelle Modelle kurz vor dem Kauf prüfen (Ethernet/Thread-Variante empfohlen).
 
 ### Review (seit E47, siehe [15](15_review.md))
-- [ ] **Großer Technik-Review**, sobald alle Hardware-Komponenten feststehen: Verbindungstabelle, Ausfallanalyse, Checkliste.
+- [ ] **Großer Technik-Review**, sobald alle Hardware-Komponenten feststehen: ~~Verbindungstabelle~~ (erledigt 28.10.2026, [hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md)), Ausfallanalyse, Checkliste.
+- [ ] **Bestellliste Prio 1–4** aus den Bauteillisten der Verbindungstabelle.
 - [ ] **Doku-Review** beim nächsten Meilenstein, inklusive der ersten Funde in [15](15_review.md).
 
 ## Früh am Prototyp testen
@@ -212,7 +216,14 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] Drehrichtung beim Encoder oben (E67): Von oben gesehen läuft beim Drehen im Uhrzeigersinn die Vorderkante nach links. Bedeutet „im Uhrzeigersinn“ trotzdem intuitiv „weiter, nach rechts“ (wie beim Lautstärkeknopf), auch wenn man mit einem Finger an der Vorderkante dreht? Beide Varianten am Klick-Prototyp oder am Breadboard ausprobieren ([16](16_vorbilder_drehbedienung.md)). Beim E33 kommt im Uhrzeigersinn A vor B ([17](17_encoder.md)), die Zuordnung in der Firmware also umschaltbar halten.
 - [ ] Lesbarkeit der Button-Labels und der Fokusmarkierung auf der Matrix aus 1–2 m Abstand.
 - [ ] Beide DS18B20 vor dem Einbau mit einem Referenzthermometer vergleichen (Fälschungen, [09](09_sensorik.md)). Montageorte festlegen: zwei verschiedene Stellen, beide unter dem ATO-Startpunkt (E70).
-- [ ] Verhalten der ESP32-Pins beim Booten mit den gewählten Pins (Oszilloskop oder LED).
+- [ ] Verhalten der ESP32-Pins beim Booten mit den gewählten Pins (Oszilloskop oder LED). Zuordnung in der [Verbindungstabelle](../../hardware/verbindungstabelle.md) (E89).
+- [ ] DevKitC beim Auspacken: Revision v1.0 oder v1.1? Bei v1.0 sitzt die RGB-LED an GPIO48 statt GPIO38, dann tauschen die beiden die Rollen (E89).
+- [ ] Jedes D4184-Modul vor dem Einbau: Bauform mit zwei MOSFETs ohne Optokoppler? Widerstand TRIG–GND ohne Strom messen (zeigt, ob ein Pull-down auf dem Modul sitzt). Nach dem Einbau der Umwälzpumpe: Spannung an TRIG über 3 V, wenn die Pumpe läuft (E94, E95).
+- [ ] Leckagesensor Adafruit 4965 ohne Strom: Widerstand S–GND messen. Zieht er trocken nur schwach nach GND (über ca. 10 kΩ), gewinnt der interne Pull-up des MCP23017, und das Gerät meldet dauernd Leck. Dann Pull-up aus und die Kabelbruch-Erkennung aus E79 aufgeben (F12).
+- [ ] DFR0523 an 3,3 V: Erkennt der Treiber das Servo-Signal sicher? Sonst einen BC547 mit Pull-up auf die geschaltete 6-V-Leitung der Pumpe davorsetzen (Signal dann invertiert, G23).
+- [ ] Füllstandssensor abziehen: Meldet das Gerät „nass“ (E92)?
+- [ ] Netzteil einschalten, dann erst den Stecker ins Gerät: Bleibt der Hauptschalter dabei aus (Spannung an `+12V_SW` mit dem Oszilloskop oder einer LED mit Vorwiderstand, E87)?
+- [ ] EZO-EC: vom UART- in den I²C-Modus umstellen (Anleitung von Atlas), Adresse 0x64 prüfen.
 - [ ] CO2-Menge einstellen: einmal einen Tagesverlauf mit dem pH-Handmessgerät aufnehmen (vor CO2-Start, in der ersten Stunde alle 15 min, mittags, abends). Zeigt auch, wie schnell das CO2 nach dem Start ansteigt.
 - [ ] CO2-Nadelventil: Welche Einstellung ist auch im Dauerbetrieb unbedenklich?
 - [ ] CO2-Set nach Ankunft: Prüfliste in [10](10_aktorik.md) (Hohlstecker, Polarität, Spulenstrom, Dichtigkeit).

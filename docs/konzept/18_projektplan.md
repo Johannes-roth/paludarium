@@ -1,6 +1,6 @@
 # 18 · Projektplan
 
-*Stand: 27. Oktober 2026. Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
+*Stand: 28. Oktober 2026. Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
 
 ## Vorgehen
 
@@ -11,6 +11,7 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 - **Die Leitprinzipien gelten in jeder Stufe** ([00](00_README.md)). Sobald das Gerät eine Last schaltet, die den Tieren schaden kann, gelten dafür die sicheren Zustände und Verriegelungen aus [03](03_firmware_und_betrieb.md), auch wenn die Einstellungen noch im Code stehen.
 - **Teure Importe kommen spät:** Der Peltier-Kühler (Taiwan oder Singapur) und der Heizer (Japan oder USA) sind teuer in der Einfuhr. Heizen und Kühlen kommen deshalb zuletzt, nach eigenem Stufenplan (siehe unten).
 - Offene Fragen zum Plan stehen wie alle offenen Fragen in [08](08_offene_fragen_und_ideen.md).
+- **Welche Leitung zu welcher Priorität gehört**, zeigt die Spalte „Prio“ der [Verbindungstabelle](../../hardware/verbindungstabelle.md). Daraus entsteht die Bestellliste.
 
 ## Prioritäten
 
@@ -19,7 +20,7 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 | Prio | Aufgabe | Hinweis |
 |---|---|---|
 | 1 | Display testen | Lieferung aus China ist angekommen. Prüfliste in [13](13_led_matrix.md) |
-| 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: für das Breadboard ein günstiges Modul (KY-040), der Elma E33 später ([17](17_encoder.md))<br>CO2: Magnetventil über D4184 ([10](10_aktorik.md#co2-anlage)) |
+| 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: für das Breadboard ein günstiges Modul (KY-040), der Elma E33 später ([17](17_encoder.md))<br>CO2: Magnetventil über D4184 ([10](10_aktorik.md#co2-anlage)). **Das Ventil ist die erste Last, die den Tieren schaden kann:** Hauptschalter, Watchdog, MCP23017, RTC und die Sicherungshalter gehören deshalb schon zu Prio 2 |
 | 3 | Vorhandene Hardware integrieren: Umwälzpumpe und Nebler | [12](12_bestand_dooa.md) |
 | 4 | Füllstand und Dosieranlage (ATO, Dünger)<br>Temperatur messen | Füllstand und Dosierung: [02](02_hardware.md), [10](10_aktorik.md), [11](11_vorratstanks.md)<br>Temperatur: 2× DS18B20 ([09](09_sensorik.md)), nur messen und anzeigen, noch nicht regeln |
 | 5 | Leitwert messen | Atlas EZO-EC ([09](09_sensorik.md)) |

@@ -1,6 +1,6 @@
 # 13 · LED-Matrix (Houkem P1.25 64×32)
 
-*Stand: 22. Oktober 2026 · Modul bestellt, noch nicht angekommen*
+*Stand: 28. Oktober 2026 · Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das bestellte Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
 
@@ -87,7 +87,7 @@ Standardbelegung des 16-poligen Steckers. **Auf diesem Panel noch zu bestätigen
 - **Taktbudget:** 16 Takte × 64 Zeilen × 8 Bitebenen × 200 Hz ≈ 1,6 MHz pro Datenleitung, dazu der Zeilentakt. Weit unter dem, was Treiber und ESP32 können `[Einschätzung]`.
 - **Bildwiederholrate eher 200 Hz als 100 Hz.** Bei 1/64 Scan leuchtet jede Zeile nur kurz, bei 100 Hz kann man im Augenwinkel Flimmern sehen `[Einschätzung]`.
 - **Grafik und Ausgabe trennen.** Icons, Zahlen und Framebuffer unabhängig von der Ausgabeschicht schreiben. Dann lässt sich die Grafik schon vorher (z. B. am Rechner oder an einem Standard-Panel) entwickeln und nur die Ausgabeschicht hängt am Modul.
-- **Ressourcen am S3:** 13 GPIOs plus Pegelwandler, dauerhaft die LCD-Peripherie mit DMA. Der Ausgabepuffer braucht grob 50–100 KB RAM, je nach Bitbreite und Zahl der Bitebenen `[Einschätzung]`.
+- **Ressourcen am S3:** 14 GPIOs (6 Farbe, 5 Adresse, CLK, LAT, OE) plus Pegelwandler, dauerhaft die LCD-Peripherie mit DMA. Der Ausgabepuffer braucht grob 50–100 KB RAM, je nach Bitbreite und Zahl der Bitebenen `[Einschätzung]`.
 
 ### Fertige Library?
 
@@ -124,7 +124,7 @@ Der Hersteller nennt keine Leistung. Abschätzung aus der Architektur `[Einschä
 
 Dazu kommt der Eigenverbrauch der Treiber. Beim DP5125D wird der LED-Strom über den Widerstand R-EXT eingestellt: I_OUT = 20 / R-EXT [Ω] × 1000 mA, z. B. 1 kΩ → 20 mA `[Datenblatt DP5125D]`. Auf dem Foto sind neben jedem Spaltentreiber kleine Widerstände zu sehen (RR1, RG1, RB1 usw.), vermutlich die R-EXT. Wert ablesen `[prüfen]`.
 
-**Folgen für den 5-V-Kreis** ([02](02_hardware.md)): Am 3-A-Buck hängen auch ESP32, Sensorik und die Umwälzpumpe (bis 0,6 A). Volles Weiß würde ihn an die Grenze bringen. Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist der Verbrauch ein Bruchteil davon. Absichern über:
+**Folgen für den 5-V-Kreis** ([02](02_hardware.md)): Am 5-V-Buck (5,5 A) hängen auch ESP32, Sensorik und die Umwälzpumpe (bis 0,6 A). Volles Weiß ginge, wäre aber mit Abstand der größte Verbraucher im 5-V-Kreis. Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist der Verbrauch ein Bruchteil davon. Absichern über:
 
 - **Strombegrenzung in der Firmware:** Summe der Helligkeit aller Pixel deckeln, sodass die Matrix nie mehr als z. B. 1 A ziehen kann, egal was angezeigt wird.
 - Versorgung der Matrix direkt vom Buck über die POWER1-Buchse, nicht über das ESP32-Board. Der 220-µF-Elko auf der Platine fängt einen Teil der Scan-Stromspitzen ab.
@@ -132,13 +132,13 @@ Dazu kommt der Eigenverbrauch der Treiber. Beim DP5125D wird der LED-Strom über
 
 ## Sicherer Zustand bei Absturz
 
-Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft an bleiben. Sie leuchtet dann 64-mal heller als im Betrieb, mit voller Last auf diesen LEDs. Passend zu E5: OE per Widerstand auf „aus“ ziehen (bzw. den Pegelwandler so beschalten), sodass die Matrix dunkel ist, solange der ESP32 nicht aktiv treibt `[Einschätzung]`.
+Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft an bleiben. Sie leuchtet dann 64-mal heller als im Betrieb, mit voller Last auf diesen LEDs. Passend zu E5: OE per Widerstand auf „aus“ ziehen, sodass die Matrix dunkel ist, solange der ESP32 nicht aktiv treibt `[Einschätzung]`. **Umgesetzt (E90):** 10 kΩ Pull-up an OE vor dem Pegelwandler, OE auf einem Pin ohne Strapping-Funktion ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Ein Absturz, bei dem der ESP32 OE aktiv auf Low hält, bleibt möglich, dann hilft nur der Watchdog-Neustart.
 
 ## Helligkeit und Calm Tech
 
 - Jede LED leuchtet nur 1/64 der Zeit. Die maximale Helligkeit ist daher moderat, für innen ausreichend. Im Schlafzimmer ist das eher ein Vorteil `[Einschätzung]`.
 - Entscheidend ist die **kleinste** Helligkeit: Über BCM-Tiefe und OE-Pulsbreite lässt sie sich sehr weit absenken. Mit 8 Bit und Gammakorrektur bleiben ganz unten aber nur wenige Stufen. Abhilfe: Grundhelligkeit über die OE-Pulsbreite absenken und die Bitebenen nur für Farbe nutzen, oder mehr Bitebenen. Im dunklen Schlafzimmer testen ([08](08_offene_fragen_und_ideen.md)).
-- Farbe ergänzt die Status-LED, ersetzt sie aber nicht ([04](04_bedienung_und_alarme.md)).
+- Farbe ergänzt die atmenden Status-Pixel und den Text, ersetzt sie aber nicht ([04](04_bedienung_und_alarme.md)). Eine eigene Status-LED gibt es seit E12 nicht mehr.
 
 ## Einbau
 
@@ -150,6 +150,8 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 
 - [ ] Ist es wirklich V1.1 mit HUB75? Aufdrucke von Treiber- und Zeilenchips bestätigen.
 - [ ] HUB75-Signalzuordnung mit dem Durchgangsprüfer kartieren (vor allem A–E → DIN/LCK/BK der RT5960).
+- [ ] **Vor dem ersten Anschluss:** HUB75-Pin 8 gegen GND messen. Ist er GND, bleibt der Jumper JP1 für E offen (E90).
+- [ ] Welche Adressleitungen werden gebraucht? Freie Leitungen so legen, dass GPIO47 und GPIO48 Reserve werden (E89).
 - [ ] DP2450: Ein- und Ausgänge zuordnen, Aufdruck nach weiteren Hinweisen absuchen.
 - [ ] Erst mit ESP32-HUB75-MatrixPanel-DMA probieren, bevor ein eigenes Protokoll geschrieben wird.
 - [ ] R-EXT ablesen, Stromaufnahme messen (volles Weiß, typische Anzeige).

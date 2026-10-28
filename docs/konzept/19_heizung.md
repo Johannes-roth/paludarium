@@ -1,6 +1,6 @@
 # 19 · Heizung
 
-*Stand: 27. Oktober 2026. Neu angelegt: Der Heizer bekommt eine eigene Datei. Inhalt aus 02 (Bauteil, Einbau, Sicherheit) und 10 (Recherche, Wärmeabschätzung) hierher verschoben, mitgeliefertes Netzteil ergänzt. Verwechslungsschutz durch Beschriftung (E80).*
+*Stand: 28. Oktober 2026. Ein D4184 für beide Heizer (E97). Vorher 27.10.: Neu angelegt: Der Heizer bekommt eine eigene Datei. Inhalt aus 02 (Bauteil, Einbau, Sicherheit) und 10 (Recherche, Wärmeabschätzung) hierher verschoben, mitgeliefertes Netzteil ergänzt. Verwechslungsschutz durch Beschriftung (E80).*
 
 Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit, Wärmebedarf und die Recherche dahinter. **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [18](18_projektplan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 
@@ -24,7 +24,7 @@ E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stuf
 
 **Einbauort:** im Durchgang unten zwischen Filterkammer 1 und 2, gemessen **200 × 75 × 60 mm**. Zwei Heizer passen übereinander (2 × 16 mm). Durch diesen Durchgang fließt das Wasser von K1 nach K2, er darf also nicht zugestellt werden. Der Heizer muss von oben durch den Schacht eingeführt werden, dessen Maße noch offen sind ([08](08_offene_fragen_und_ideen.md)).
 
-**Elektrisch:** eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Zwei Heizer ziehen zusammen 3,3 A. Ob sie an einem gemeinsamen D4184 hängen oder an je einem eigenen, ist offen ([08](08_offene_fragen_und_ideen.md)).
+**Elektrisch:** eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Zwei Heizer ziehen zusammen 3,3 A. Beide hängen an **einem gemeinsamen D4184** mit je einer eigenen Ausgangsbuchse (E97). Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe G.
 
 **Warum ein Fertigheizer** (E71):
 - **Keine selbst gebaute Abdichtung.** Eine Tauchhülse mit Epoxid oder Kabelverschraubung ist ein Leckagerisiko (V51).

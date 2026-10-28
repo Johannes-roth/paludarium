@@ -1,6 +1,6 @@
 # 14 · Watchdog und Hauptschalter
 
-*Stand: 27. Oktober 2026. BC547 statt 2N7000 (E82). Programmer Arduino Uno (E85). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
+*Stand: 28. Oktober 2026. Werte der Schaltung und sanftes Einschalten (E87), Pinbelegung des ATtiny (E88), Dosierpumpen jetzt high-side (E96); Werte und Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Vorher 27.10.: BC547 statt 2N7000 (E82). Programmer Arduino Uno (E85). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
 
 ## Wozu
 
@@ -26,14 +26,15 @@ Die Firmware kann hängen, abstürzen oder fehlerhaft sein, und ein MOSFET kann 
                                        │
                                        ├─► F2 10 A → H-Brücke BTS7960 → Peltier
                                        ├─► F6 2 A  → D4184 → CO2-Ventil
-                                       ├─► F5 3 A  → Pumpen-Buck → D4184 → ATO / Dünger
+                                       ├─► F5 3 A  → Pumpen-Buck → P-MOSFET → ATO / Dünger
                                        ├─► F3 5 A  → D4184 → Heizer
                                        └─► F4 4 A  → D4184 → Boost 24 V → Nebler
 
-Dauerhaft an, NICHT hinter dem Hauptschalter: F1 3 A → 5-V-Buck → ESP32, Watchdog, Sensorik, Umwälzpumpe, Matrix
+NICHT hinter dem Hauptschalter: F1 3 A → 5-V-Buck → ESP32, Watchdog, Sensorik, Matrix (immer an),
+                                               Umwälzpumpe über D4184 (Grundzustand an, in der Wartung aus, E58)
 ```
 
-Jede kritische Last hat damit **zwei Schalter in Reihe**: den gemeinsamen Hauptschalter und ihren eigenen D4184. Sie läuft nur, wenn beide eingeschaltet sind. Ein durchlegierter D4184 lässt sich so trotzdem abschalten.
+Jede kritische Last hat damit **zwei Schalter in Reihe**: den gemeinsamen Hauptschalter und ihren eigenen (ein D4184, bei den Dosierpumpen ein P-MOSFET, E96). Sie läuft nur, wenn beide eingeschaltet sind. Ein durchlegierter Schalter lässt sich so trotzdem abschalten.
 
 Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48). Eine Hauptsicherung gibt es nicht (E49). Werte, Bauform und Begründung: Abschnitt „Absicherung“ in [02](02_hardware.md).
 
@@ -41,7 +42,7 @@ Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48)
 
 ### Warum high-side
 
-Ein Schalter kann auf der Plus-Seite vor der Last sitzen (**high-side**) oder auf der Masse-Seite nach der Last (**low-side**). Die D4184 der einzelnen Lasten sind low-side, das bleibt so.
+Ein Schalter kann auf der Plus-Seite vor der Last sitzen (**high-side**) oder auf der Masse-Seite nach der Last (**low-side**). Die D4184 der einzelnen Lasten sind low-side, das bleibt so. Ausnahme sind die Dosierpumpen: Aus demselben Grund wie unten haben sie eigene High-side-Schalter (E96).
 
 Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [02](02_hardware.md)).
 
@@ -51,17 +52,24 @@ Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, P
 |---|---|---|
 | Schalter | **Infineon IPP120P04P4L-03** (P-Kanal-MOSFET, TO-220, bedrahtet, 40 V, max. 3,4 mΩ bei −10 V am Gate, Gate bis −16 V / +5 V) (E77) | Aktiv, bei den großen Elektronikhändlern lieferbar. Beinchen im 2,54-mm-Raster. Am Gate liegen im eingeschalteten Zustand −12 V, erlaubt sind −16 V |
 | Kühlung | **Kein Kühlkörper** (E77) | Bei ca. 10 A ca. 0,35–0,5 W Verlust, ca. 20–30 K über der Luft im Gehäuse. Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
-| Fail-safe | Pull-up-Widerstand vom Gate nach +12 V | Ohne aktives Signal ist der Schalter **aus** |
-| UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, je mit Basiswiderstand (ca. 10 kΩ) und Pull-down an der Basis (ca. 100 kΩ) (E82) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen (auf ca. 0,2 V) und der Schalter ist **ein**. Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Der 2N7000 war dafür zu knapp (V61) |
-| Sanftes Einschalten | Widerstand und Kondensator am Gate (einige Millisekunden) | Siehe unten |
+| Fail-safe | Pull-up-Widerstand vom Gate nach Source (+12 V), 10 kΩ (E87) | Ohne aktives Signal ist der Schalter **aus** |
+| UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, über 2,2 kΩ am Gate, je mit Basiswiderstand 10 kΩ und Pull-down an der Basis 100 kΩ (E82, E87) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein**. Mit dem Teiler aus 10 kΩ und 2,2 kΩ liegen dann ca. −9,8 V zwischen Gate und Source, dort gilt der Datenblattwert von 3,4 mΩ. Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Der 2N7000 war dafür zu knapp (V61) |
+| Sanftes Einschalten | 220 nF zwischen Gate und Drain, 3,3 µF zwischen Gate und Source (E87) | Siehe unten |
 
 **Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Das hält der IPP120P04P4L-03 problemlos aus, im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](02_hardware.md)).
 
-**Strom:** Im Sommer real ca. 7–8 A (Peltier und Heizer laufen nie gleichzeitig), mit Nebler im ungünstigsten Fall ca. 10 A. **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
+**Strom:** Im Sommer üblich ca. 7–9 A (Peltier und Heizer laufen nie gleichzeitig), im ungünstigsten Fall ca. 11,2 A (Strombedarf in [02](02_hardware.md)). **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
 
 ### Sanftes Einschalten
 
-Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der Hauptschalter schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf. Das Netzteil könnte das für einen Kurzschluss halten und kurz abschalten, dann startet das ganze Gerät neu. Deshalb wird die Einschaltflanke mit einem Widerstand und einem Kondensator am Gate auf einige Millisekunden verlangsamt. Ausschalten darf schnell bleiben. Ein größerer Puffer-Elko auf der 12-V-Schiene sitzt **vor** dem Hauptschalter. Werte folgen im Schaltplan.
+Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der Hauptschalter schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf. Das Netzteil könnte das für einen Kurzschluss halten und kurz abschalten, dann startet das ganze Gerät neu. Deshalb wird die Einschaltflanke verlangsamt (E87):
+
+- **Kondensator zwischen Gate und Drain (220 nF).** Das eigentliche Umschalten passiert, während das Gate auf einer festen Spannung verharrt (Miller-Plateau), und dauert ohne Hilfe nur Mikrosekunden. Ein Kondensator nur zwischen Gate und Source würde daran nichts ändern. Der Kondensator zum Drain bremst genau diesen Schritt: Die Ausgangsspannung steigt mit ca. 16 V pro ms, die Kondensatoren dahinter laden sich in knapp 1 ms.
+- **Kondensator zwischen Gate und Source (3,3 µF).** Wird das laufende Netzteil eingesteckt, springt die Source auf 12 V. Ohne diesen Kondensator würde der erste das Gate festhalten, und der Hauptschalter würde einige Millisekunden leiten. Mit ihm bleiben weniger als 1 V zwischen Gate und Source, der Schalter bleibt aus.
+- **Folgen:** Einschalten ca. 3 ms nach der Freigabe, Ausschalten ca. 45 ms nach dem Wegnehmen der Freigabe. Beides ist für den Zweck egal. Beim Ausschalten ist der MOSFET ca. 8 ms im Übergang, die Wärme dabei ist gering.
+- **Puffer-Elko (1000 µF / 25 V)** auf der 12-V-Schiene **vor** dem Hauptschalter. Er liefert den Ladestrom, das Netzteil sieht ihn kaum.
+
+Werte und Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Ob das Netzteil beim Einschalten mit allen Lasten ruhig bleibt, prüft der Prototyp ([08](08_offene_fragen_und_ideen.md)).
 
 ## Watchdog: ATtiny85
 
@@ -101,7 +109,7 @@ Das hängt nicht am Regler, sondern an vier Details der Schaltung (E74):
 | Watchdog → ESP32 | **Rückmeldung:** Die Freigabe-Leitung des ATtiny wird über einen Eingang am MCP23017 mitgelesen, abgegriffen **vor** dem Basiswiderstand von BC547 Nr. 2 (an der Basis selbst liegen beim Einschalten nur ca. 0,7 V, E82) | Läuft der ESP32, schickt seit einigen Sekunden Lebenszeichen, und der Watchdog gibt trotzdem nicht frei, ist er **gesperrt** oder **stromlos bzw. fehlt**. Das Gerät zeigt beides als Sperre an (Sperrseite, Web-App, E53). In beiden Fällen muss jemand hinsehen |
 | ESP32 → Watchdog | **Sperre aufheben:** Ausgang am MCP23017 zu einem Eingang am ATtiny, mit Pull-down | Der ATtiny hebt die Sperre nur bei einem **festen Muster** auf (Größenordnung: 3 s durchgehend an). Ein abstürzender ESP32 oder ein MCP23017 im Reset (alle Pins offen) erzeugt es nicht. Ausgelöst vom Button „Freigeben“ am Encoder (E53). Gibt der Watchdog danach immer noch nicht frei, ist er stromlos oder defekt, und das Gerät sagt das |
 
-Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, sonst ließe er sich nicht mehr über die ISP-Steckleiste programmieren.
+Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, sonst ließe er sich nicht mehr über die ISP-Steckleiste programmieren. **Belegung (E88):** PB3 Freigabe, PB4 Reset des ESP32, PB2 Lebenszeichen, PB0 Sperre aufheben, PB1 frei. Die beiden Ausgänge liegen auf Pins, die die ISP nicht benutzt. Jeder Eingang des ATtiny hat einen Pull-down (100 kΩ), damit ein ESP32 im Reset sauber Low liefert und keine Störungen als Lebenszeichen zählen.
 
 **Sperre dauerhaft gespeichert (E75):** Der ATtiny legt die Sperre im **EEPROM** ab, einem kleinen Speicher, der ohne Strom erhalten bleibt. Ein Stromausfall hebt sie nicht auf, nur „Freigeben“ am Gerät. Geschrieben wird nur beim Sperren und Freigeben, das schont den Speicher. Der Zähler der Eingriffe darf bei einem Stromausfall verloren gehen.
 
