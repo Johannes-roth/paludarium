@@ -120,7 +120,7 @@ Aufbau und Begründung in [14](../docs/konzept/14_watchdog_hauptschalter.md). Hi
 | B04 | Q1 Gate | R2 (2,2 kΩ) → Q2 Kollektor | Gate-Strom, ca. 1 mA | 12 V | GND | verlötet | 2 | |
 | B05 | Q2 Emitter | Q3 Kollektor | Reihenschaltung = UND | < 1 V | GND | verlötet | 2 | Q2 oben (ESP32), Q3 unten (Watchdog) |
 | B06 | Q3 Emitter | GND (Signalmasse) | | – | – | verlötet | 2 | |
-| B07 | ESP32 GPIO15 | Q2 Basis über R3 (10 kΩ) | Freigabe ESP32, High = an | 3,3 V | GND | Stiftleiste | 2 | R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen Puls (E89) |
+| B07 | ESP32 GPIO15 | Q2 Basis über R3 (10 kΩ) | Freigabe ESP32, High = an | 3,3 V | GND | Stiftleiste | 2 | R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen High-Puls, nur wie GPIO1–17 einen Low-Puls von ca. 60 µs: harmlos, Low heißt aus (E89, Datenblatt Tabelle 2-2, Schritt 4) |
 | B08 | ATtiny PB3 (Pin 2) | Q3 Basis über R5 (10 kΩ) | Freigabe Watchdog, High = an | 3,3 V | GND | verlötet | 2 | R6 (100 kΩ) Basis → GND: stromloser ATtiny = aus (E74) |
 | B09 | ATtiny PB3 (Pin 2) | MCP23017 GPB3 über R7 (10 kΩ) | Rückmeldung: gibt der Watchdog frei? | 3,3 V | GND | verlötet | 2 | Abgriff **vor** R5 (E82). R8 (100 kΩ) an GPB3 → GND, interner Pull-up des MCP **aus**: Er würde einen stromlosen ATtiny über R7 mitversorgen. High am MCP: 3,0 V (Schwelle 2,64 V) |
 | B10 | ESP32 GPIO16 | ATtiny PB2 (Pin 7) über R12 (10 kΩ) | Lebenszeichen (Pulse) | 3,3 V | GND | Stiftleiste | 2 | R13 (100 kΩ) an PB2 → GND: Ein ESP32 im Reset liefert sauber Low statt Störungen, die als Wechsel zählen könnten. PB2 = INT0 zum Zählen |
@@ -186,7 +186,7 @@ Aus dem Datenblatt des ESP32-S3 (Tabelle 2-1: Zustand der Pins beim Reset, Tabel
 
 - **Nicht nutzbar:** GPIO19/20 (USB zum Programmieren), **GPIO38** (RGB-LED auf dem Board, bei v1.0 des Boards ist es GPIO48; nur als Notlösung, siehe D10) und **GPIO44** (Empfangsleitung von UART0, wird vom USB-UART-Wandler auf dem Board aktiv getrieben). **Seit E108 außerdem GPIO35–37:** Das Modul N8R8 hat Octal-PSRAM, der diese drei Pins intern belegt. Damit bleiben **29 Pins**.
 - **Strapping-Pins** GPIO0, 3, 45, 46, dazu **GPIO43** (gibt beim Booten Text aus) und **GPIO18** (kurzer High-Puls beim Einschalten): nur für die Farbdaten der Matrix. Die gehen in hochohmige Eingänge der 74HCT245 und ziehen nichts. Solange OE die Matrix dunkel hält, ist ihr Zucken unsichtbar.
-- **Lasten, Hauptschalter, Lebenszeichen:** nur Pins ohne Pull-up beim Reset und ohne High-Puls. GPIO1–14 und 17 haben beim Einschalten einen Low-Puls von ca. 60 µs. Das ist für eine Last mit Pull-down harmlos, Low heißt ohnehin aus.
+- **Lasten, Hauptschalter, Lebenszeichen:** nur Pins ohne Pull-up beim Reset und ohne High-Puls. GPIO1–17 (auch GPIO15 und 16, im Datenblatt XTAL_32K_P/N) haben beim Einschalten einen Low-Puls von ca. 60 µs. Das ist für eine Last mit Pull-down harmlos, Low heißt ohnehin aus.
 - **GPIO39** hat nach dem Reset einen schwachen Pull-up. Er bekommt deshalb einen Eingang, der ohnehin einen Pull-up hat (Lüfter-Tacho).
 - **Eingänge mit Pull-up** nie an GPIO0, 45, 46: Ein hängender Bus oder ein gedrückter Taster könnte den Bootmodus verstellen.
 

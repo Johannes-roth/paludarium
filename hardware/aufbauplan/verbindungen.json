@@ -3874,7 +3874,7 @@
    "ausfuehrung": "Stiftleiste",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen Puls (E89)",
+   "bemerkung": "R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen High-Puls, nur wie GPIO1–17 einen Low-Puls von ca. 60 µs: harmlos, Low heißt aus (E89, Datenblatt Tabelle 2-2, Schritt 4)",
    "bauteile": [
     "Q1",
     "U4"

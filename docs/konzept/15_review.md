@@ -350,7 +350,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 |---|---|---|---|
 | A | geprüft | – (alles Prio 1–4, F2/F3 nur Werte) | 1 neuer Fund (S4-01), 2 bestätigt. Korrektur S4-01 wartet auf Rückfrage |
 | B | geprüft | – (alles Prio 2 oder Option) | 1 neuer Fund (S4-04), 1 Hinweis (S4-05). S4-04 wartet auf Rückfrage |
-| C | offen | offen | |
+| C | geprüft | Prio 6 (GPIO1, 21, 39) nur Pinzustand | 1 Fund (S4-06), in der Tabelle korrigiert. Offener Prüfpunkt „Strombedarf am 3,3-V-Regler“ erledigt (unten) |
 | D | offen | offen | |
 | E | offen | offen | |
 | F | offen | offen | |
@@ -366,6 +366,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 | S4-03 | A (X1, Netze) | X1 trägt 15 A (7,5 A pro Kontakt), nicht 20 A. Das ist in E81 bewusst so entschieden, der Stecker am Netzteil hat dieselbe Grenze. Die Tabelle „Netze“ sagt bei `+12V_IN` pauschal „für 20 A ausgelegt“ | Hinweis | Bestätigt, kein Handlungsbedarf |
 | S4-04 | B (B10, B13, E111) | **Entwickeln und Flashen mit eingestecktem Watchdog.** Solange die Firmware noch keine Lebenszeichen schickt (erste Schritte am Breadboard ab Prio 2), im Download-Modus beim Flashen über USB und beim Debuggen setzt der ATtiny den ESP32 nach ca. 30 s über EN zurück. Jeder dieser Eingriffe zählt für die Sperre nach N Eingriffen (E45). Ein Flashvorgang kann so abbrechen, und für einen Einsteiger sieht es aus wie ein Fehler in der Firmware. Steht nirgends | Mittel (Aufbau, nicht Sicherheit) | Offen, Rückfrage |
 | S4-05 | B (Q1, E112) | Der SUP53P06-20-E3 verträgt höchstens **150 °C** in der Sperrschicht, der alte IPP120P04P4L-03 175 °C. Bis Prio 4 reicht das auch im Fehlerfall (Rechnung unten), für die Entscheidung vor Prio 6 muss mit 150 °C gerechnet werden | Hinweis | Für die Entscheidung vor Prio 6 ([08](08_offene_fragen_und_ideen.md)) |
+| S4-06 | C (B07, Regeln für die Pinwahl, E89) | GPIO15 und GPIO16 haben beim Einschalten doch einen **Low-Puls von ca. 60 µs** (im Datenblatt heißen sie XTAL_32K_P/N, Tabelle 2-2, und Hardware Design Guidelines). B07 sagte „kein Puls“. Harmlos: Low heißt Hauptschalter aus, und an PB2 des ATtiny ist Low ohnehin der Ruhezustand | Hinweis | **Korrigiert** in B07 und den Regeln für die Pinwahl (Faktenkorrektur ohne Änderung am Aufbau). E89 in 07 nennt den Puls nicht, für den Umbau |
 
 **Ohne Fund geprüft:**
 
@@ -373,11 +374,14 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 
 - **B (Prio 2):** Q1 nach Datenblatt (Vishay, Rev. C 2020): Pins 1 G, 2 D (Fahne), 3 S, Gate ±20 V, Schwelle −1 bis −3 V, 19,5 mΩ bei −10 V, Sperrschicht höchstens 150 °C. Gate über R1/R2: −9,6 bis −10,3 V (bei 16,2 V Überspannung −13,3 V), Gate-Strom ca. 1 mA, Basisstrom von Q2/Q3 ca. 0,25 mA (sicher gesättigt). Q2 an, Q3 aus: kein Strompfad. Beim Einstecken teilen C3/C4 einen Sprung auf ca. −0,75 V am Gate, unter der Schwelle. Einschalten nach ca. 2,8 ms, Flanke ca. 16 V/ms, Ausschalten nach ca. 36 ms plus 7,5 ms Übergang, dabei ca. 0,17 J bei 11 A, im sicheren Arbeitsbereich. Wärme bei 4,7 A ca. 0,6 W, ca. 35 K bei 62 K/W. **Fehlerfall bis Prio 4:** U11 begrenzt seinen Eingangsstrom auf ca. 5 A (Pololu), mit beiden Pumpen und CO2 also höchstens ca. 7,5 A durch Q1, ca. 1,5 W, Sperrschicht ca. 135 °C bei 40 °C Gehäuseluft, knapp unter 150 °C. Ein harter Kurzschluss löst F4 oder den Hiccup aus, bevor Q1 heiß wird. Pegel: B09 3,0 V an GPB3, B10 3,0 V an PB2 (ATtiny erkennt ab 0,6 × VCC = 2,0 V), B20 3,1–3,4 V an GPB6. Bei 16,2 V Überspannung 4,4 V an GPB6, über VDD + 0,6 V, der Klemmstrom bleibt mit ca. 70 µA weit unter den erlaubten 20 mA (gilt ebenso für G48). Reset über Q4/R11 zieht EN auf ca. 0,1 V. ATtiny stromlos oder im Reset: R6 und R10 halten Q3 und Q4 aus, GPB3 liest „gesperrt“. MCP1702 nach Datenblatt: TO-92 Pin 1 GND, 2 VIN, 3 VOUT, Eingang bis 13,2 V, stabil ab 1 µF. Selbsttest Schritt 5: Die Kondensatoren hinter Q1 entladen sich über U12 und den Teiler in deutlich unter 10 s.
 
+- **C (Prio 1–4):** Schaltplan DevKitC v1.1 (Espressif, 30.11.2022): Regler SGM2212-3.3 (800 mA), zwei Schottky-Dioden 1N5819HW von den USB-Buchsen auf 5 V (A09 stimmt; Espressif nennt die drei Versorgungsarten „mutually exclusive“, die Dioden verhindern aber die Rückspeisung in den USB-Anschluss), EN mit 10 kΩ und 1 µF, Pinbelegung J1/J3 wie in der Tabelle. **Strombedarf am 3,3-V-Regler** (offener Prüfpunkt oben): ESP32-S3 beim Senden bis 340 mA (Datenblatt Tabelle 5-7) plus Octal-PSRAM, dazu ca. 30 mA an externen 3,3-V-Lasten, im Fehlerfall bis 4 × 70 mA (nasse Fühlerkabel über 47 Ω): unter ca. 0,7 A, der SGM2212 reicht. Pinzustände nach Datenblatt v2.2, Tabelle 2-1: GPIO40 (OE) ohne Pull beim Reset, R20 hält OE also hoch. GPIO39 Pull-up nur, solange EFUSE_DIS_PAD_JTAG nicht gebrannt ist. GPIO45/46 Pull-down, GPIO0, 43, 44 Pull-up, GPIO47/48 ohne Puls. ESP32-Eingänge: High ab 0,75 × VDD, interne Pulls ca. 45 kΩ, Ausgänge High mindestens 2,64 V (genug für 74HCT245 und BC547). MCP23017 (Datenblatt DS20001952): GPIO Low bis 0,2 × VDD, High ab 0,8 × VDD, RESET ebenso, höchstens 25 mA pro Ausgang, Klemmstrom ±20 mA, GPA7/GPB7 nur Ausgang. Reset über EN: R11 entlädt die 1 µF auf dem Board mit höchstens 15 mA. Offene Eingänge am MCP haben alle einen Pull (intern oder R8, R36/R37, R64, R66). Pull-ups am zweiten I²C-Bus im ungünstigsten Fall ca. 1,4 kΩ, unter 3 mA.
+
 **Datenblätter, die nicht abgerufen werden konnten:**
 
 - Meanwell GST220A: Der Link in der Tabelle (meanwellaustralia.com.au) ließ sich mit dem Werkzeug nicht direkt öffnen. Gelesen wurde die aktuelle Fassung auf meanwell.com, gleiche Werte.
 - Kycon KPJX-PM-4S: kein Datenblatt des Herstellers gefunden, nur Händlerangaben (RS, Jameco: 7,5 A pro Kontakt).
 - Pololu D36V50F5: Produktseite gelesen, einen Kurzschlussstrom nennt Pololu nicht (S4-02).
+- ESP32-S3: Datenblatt v2.2 und Hardware Design Guidelines gelesen (Link der Tabelle führt auf dieselbe Datei).
 - ATtiny85 und BC547: Datenblätter nicht abgerufen, Werte aus Kenntnis (ATtiny85: 0–10 MHz ab 2,7 V, Eingang High ab 0,6 × VCC; BC547 im TO-92: C-B-E). Die Pinbelegung jedes BC547 steht ohnehin als Prüfpunkt in der Tabelle.
 
 **Veraltetes in anderen Dateien (nur notiert, für den Umbau):**
