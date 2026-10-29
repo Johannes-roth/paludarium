@@ -214,14 +214,6 @@
       "y": 168,
       "sub": "HUB75"
     },
-    "JP1": {
-      "type": "header",
-      "group": "D",
-      "x": 1416,
-      "y": 280,
-      "poles": 2,
-      "sub": "Jumper E"
-    },
     "X5": {
       "type": "jst",
       "group": "D",
@@ -462,6 +454,13 @@
       "y": 1280,
       "sub": "Nebler"
     },
+    "U13": {
+      "type": "module",
+      "group": "G",
+      "x": 832,
+      "y": 1152,
+      "sub": "Strom Nebler"
+    },
     "U11": {
       "type": "pololu",
       "group": "G",
@@ -494,6 +493,13 @@
       "x": 608,
       "y": 1408,
       "sub": "Umwälzpumpe"
+    },
+    "U14": {
+      "type": "module",
+      "group": "G",
+      "x": 832,
+      "y": 1408,
+      "sub": "Strom Pumpe"
     },
     "X17": {
       "type": "jst",

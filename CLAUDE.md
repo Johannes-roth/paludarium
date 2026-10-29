@@ -10,7 +10,7 @@ Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („V
 
 ## Stand
 
-Konzept weitgehend fertig, Technik-Review läuft ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Ziel ist, schnell bestellen zu können (E107, Abschnitt „Weg zur Bestellung“ in 18): Verbindungstabelle und Ausfallanalyse sind da (Schritte 1 und 2), es folgen Checkliste nach Fehlerklassen (zuerst Prio 1 und 2), zweiter Blick von außen und Bestellliste. Danach Breadboard-Aufbau. Der Doku-Review ist in einen Umbau des Repos verlegt (nach der Bestellung, vor dem ersten Code). Veraltetes in der Doku bis dahin nur in 15 notieren, nicht nebenbei aufräumen. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
+Konzept weitgehend fertig, Technik-Review läuft ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Ziel ist, schnell bestellen zu können (E107, Abschnitt „Weg zur Bestellung“ in 18): Verbindungstabelle, Ausfallanalyse und Checkliste nach Fehlerklassen sind erledigt (Schritte 1 bis 3, Schritt 3 mit Lücken, siehe „Grenzen dieses Durchgangs“ in 15), die Bestellliste für Prio 1–4 liegt in [`hardware/bestellliste.md`](hardware/bestellliste.md). Es folgt der zweite Blick von außen (Schritt 4), dann wird bestellt. Danach Breadboard-Aufbau. Der Doku-Review ist in einen Umbau des Repos verlegt (nach der Bestellung, vor dem ersten Code). Veraltetes in der Doku bis dahin nur in 15 notieren, nicht nebenbei aufräumen. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 
 ## Wo was steht
 
@@ -21,14 +21,15 @@ Konzept weitgehend fertig, Technik-Review läuft ([`docs/konzept/15_review.md`](
 - **Pins, Leitungen, Bauteilwerte:** nur in [`hardware/verbindungstabelle.md`](hardware/verbindungstabelle.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
 - **Aufbauplan und maschinenlesbare Netzliste:** [`hardware/aufbauplan/`](hardware/aufbauplan/README.md), erzeugt aus der Verbindungstabelle. Nach jeder Änderung an der Tabelle `python3 hardware/aufbauplan/build.py` laufen lassen und die erzeugten Dateien mit committen. Meldet das Skript Hinweise, sind das Unstimmigkeiten in der Tabelle.
 - **Was passiert, wenn ein Bauteil ausfällt:** [`hardware/ausfallanalyse.md`](hardware/ausfallanalyse.md).
+- **Was bestellt wird (Prio 1–4):** [`hardware/bestellliste.md`](hardware/bestellliste.md), erzeugt von Hand aus den Bauteillisten der Verbindungstabelle.
 - **Projektplan (Reihenfolge, Prioritäten):** [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 - **Quellen:** [`docs/quellen/`](docs/quellen/).
 
 ## Technischer Rahmen (Kurzfassung, Details im Konzept)
 
-- Controller: ESP32-S3-DevKitC-1-N8R2 mit MCP23017 als I/O-Erweiterung (E4, E41). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
+- Controller: ESP32-S3-DevKitC-1-N8R8 mit MCP23017 als I/O-Erweiterung, zwei I²C-Busse (E4, E41, E108). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
 - Externer Watchdog: ATtiny85, eigenes kleines Programm, **nicht** vom ESP32 aus programmierbar (E44, V31).
-- Hauptschalter Infineon IPP120P04P4L-03 (ohne Kühlkörper) high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43, E77).
+- Hauptschalter Vishay SUP53P06-20-E3 (ohne Kühlkörper bis ca. 5 A, vor Prio 6 neu entscheiden) high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43, E112).
 - Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck, Elma E33 auf der Oberseite (E38, E59–E68, Details in docs/konzept/17_encoder.md).
 - Plattform: Backend-as-a-Service, Web-App (PWA) zuerst. **Welcher Backend-Dienst, ist noch offen** (06, 08).
 - Frameworks und Build-Werkzeuge für Firmware, Backend und Web-App sind noch nicht festgelegt. Nicht stillschweigend festlegen, sondern vorschlagen und als Entscheidung in 07 eintragen lassen.

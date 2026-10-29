@@ -1,6 +1,6 @@
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 28. Oktober 2026 (Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 29. Oktober 2026 (Review von PR #20, Abschnitt unten: Board N8R8, CO2-Prüfung immer, Wartezeit des Watchdogs, Alarme erklären sich selbst, Wasser als Leiter, E102, E108, E110, E111, E113, V72. Davor 28.10.: Schritt 3 erledigt, für die ganze Verbindungstabelle: Funde unten, Entscheidungen E108–E112, Fälle aus E104 neu bewertet, veraltete Stellen für den Umbau notiert. Neu: wann Schritte wiederholt werden. Davor: Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
 
 Zwei Arten von Review:
 
@@ -52,6 +52,8 @@ Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · lief
 
 Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
 
+**Erledigt am 28.10.2026, für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers, Lücken in „Grenzen dieses Durchgangs“): Funde unten in „Funde aus Schritt 3“, Entscheidungen E108–E112 in [07](07_entscheidungen.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
+
 - [ ] **Masse und Rückströme:** Wird irgendwo eine Masse geschaltet? Wohin fließt der Strom, wenn ein Teil stromlos ist, aber noch Signalleitungen hat?
 - [ ] **Zustandswechsel:** Was passiert beim Einschalten, Booten, Absturz, Reset, Abschalten, Firmware-Update? Was tun die Pins in jeder dieser Phasen?
 - [ ] **Sicherer Zustand pro Last:** Ist „aus“ wirklich für jede Last der sichere Zustand? Lebenserhaltung (z. B. Umwälzpumpe, E58) kann die Ausnahme sein.
@@ -75,6 +77,14 @@ Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungsta
 ### Schritt 4 · Zweiter Blick von außen
 
 Jemand, der nicht am Konzept mitgeschrieben hat, prüft Verbindungstabelle und Ausfallanalyse.
+
+### Wann Schritte wiederholt werden
+
+Frage des Nutzers vom 28.10.2026: Was ist zu tun, wenn später ein Teil dazukommt oder ersetzt wird?
+
+- **Gleichwertiger Ersatz** (gleiche Aufgabe, anderer Typ): Datenblätter vergleichen (Spannung, Strom, Pegel, Pins, Wärme), den Prüfpunkt „Ersetzte Teile“ durchgehen, die Verbindungstabelle anpassen und `build.py` laufen lassen.
+- **Neues Teil oder neue Funktion:** Schritte 1 bis 3 für den betroffenen Bereich, also Leitungen in der Verbindungstabelle, Zeilen in der Ausfallanalyse und die Checkliste. Schritt 4 nur, wenn die Änderung nach dem zweiten Blick kommt und eine Funktion dazukommt.
+- In beiden Fällen danach die [Bestellliste](../../hardware/bestellliste.md) nachziehen.
 
 ---
 
@@ -146,7 +156,7 @@ Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hä
 | [03](03_firmware_und_betrieb.md) | Ein dauernd laufender Nebler bringt bis zu 24 W Wärme ins Wasser, mehr als der Heizer | Wärme | Gelöst: Obergrenze 27 °C (E105, MA8) |
 | [07](07_entscheidungen.md), E105 | Die Obergrenze schaltete „egal warum“ den Hauptschalter ab. Ab Stufe 3 hängt der Kühler dahinter: An einem heißen Tag hätte sie genau ihn abgeschaltet. Ohne Kühler hätte bei einer Hitzewelle tagelang das Nachfüllen gestanden. Außerdem hätte sie den Nebler gesperrt, den die Pflanzen brauchen | Sicherer Zustand pro Last, Betriebsmodi gegen Hardware | Gelöst: nicht abschalten, solange gekühlt wird, nach einer Stunde wieder an, wenn das Zimmer die Ursache ist, Nebler nie gesperrt (E105) |
 | [08](08_offene_fragen_und_ideen.md), FG20 | Ein klemmender Peltier-Schalter kühlt das Wasser dauernd ab, die Obergrenze fängt das nicht | Sicherer Zustand pro Last | Gelöst: Kühlkörperfühler, Lüfter nach dem Nachlauf aus (E106) |
-| [12](12_bestand_dooa.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Offen, Idee Stromsensor ([08](08_offene_fragen_und_ideen.md)) |
+| [12](12_bestand_dooa.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Gelöst: Strommessung (E109), am 28.10.2026 in Schritt 3 |
 | [04](04_bedienung_und_alarme.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Offen, Doku-Review |
 
 ### Neu zu bewerten nach der Ergänzung von E104 (28.10.2026)
@@ -155,12 +165,14 @@ Die Ausfallanalyse hat einen stehenden Nebler als harmlos bewertet. Seit E104 z�
 
 | Datei | Fund | Klasse | Stand |
 |---|---|---|---|
-| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FA08 | Sicherung des Nebler-Zweigs löst aus: „Nebler: niemand“ merkt es, bewertet als harmlos | Sicherer Zustand pro Last | Offen, Schritt 3 |
-| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1 | I²C-Bus bleibt tot: Hauptschalter bleibt aus, damit auch der Nebler, bis jemand nachsieht (z. B. Urlaub). **Früher schon einmal überlegt:** Ein Notbetrieb wurde mit V68 verworfen, die Begründung („übersteht der Besatz einige Tage“) bedachte nur die Tiere. Zweiter Bus: E100. Beides mit neuem Maßstab neu abwägen | Sicherer Zustand pro Last | Offen, Schritt 3 |
-| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FF09 | Leckagesensor meldet nass ohne Leck: Nebler steht, akzeptiert (E79) | Sicherer Zustand pro Last | Offen, Schritt 3 |
-| alle | Weitere Fälle, in denen der Nebler steht, ohne dass jemand es merkt (Wandler, Nebler selbst, Kabel) | Sicherer Zustand pro Last | Offen, Schritt 3 |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FA08 | Sicherung des Nebler-Zweigs löst aus: „Nebler: niemand“ merkt es, bewertet als harmlos | Sicherer Zustand pro Last | Gelöst: Strommessung am Nebler (E109) |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1 | I²C-Bus bleibt tot: Hauptschalter bleibt aus, damit auch der Nebler, bis jemand nachsieht (z. B. Urlaub). **Früher schon einmal überlegt:** Ein Notbetrieb wurde mit V68 verworfen, die Begründung („übersteht der Besatz einige Tage“) bedachte nur die Tiere. Zweiter Bus: E100. Beides mit neuem Maßstab neu abwägen | Sicherer Zustand pro Last | Neu abgewogen: Notbetrieb bleibt verworfen, mit neuer Begründung (V68). Der zweite Bus ist fest (E108), am ersten hängt nur noch der MCP23017. Ist er tot, lässt sich der Nebler ohnehin nicht schalten. Der Ausfall löst sofort Alarm aus |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FF09 | Leckagesensor meldet nass ohne Leck: Nebler steht, akzeptiert (E79) | Sicherer Zustand pro Last | Gelöst: Ein Leck stoppt den Nebler nicht mehr (E110) |
+| alle | Weitere Fälle, in denen der Nebler steht, ohne dass jemand es merkt (Wandler, Nebler selbst, Kabel) | Sicherer Zustand pro Last | Gelöst: Strommessung (E109) für Boost, Nebler, Kabel, Schalter M2 (auch FG07). Abschaltungen durch das Gerät nehmen den Nebler nicht mehr unnötig mit (E110). Offen: Vorrat der ATO im Urlaub, ein leerer Vorrat lässt den Pegel sinken, dann schaltet sich der Mistflow selbst ab ([08](08_offene_fragen_und_ideen.md)) |
 
 **Maßstab (Schätzung des Nutzers, 28.10.2026):** Die Pflanzen halten ohne Nebel etwa **einen halben bis einen ganzen Tag** durch. Ein stehender Nebler muss also innerhalb weniger Stunden bemerkt werden und jemanden erreichen, auch nachts und im Urlaub. Ein Fall, der „bis jemand nachsieht“ wartet, reicht nicht.
+
+**Erledigt am 28.10.2026** in Schritt 3, siehe Spalte „Stand“.
 
 ### Veraltete Stellen nach ersetzten Teilen (28.10.2026)
 
@@ -201,6 +213,120 @@ Beim Ausfüllen der [Verbindungstabelle](../../hardware/verbindungstabelle.md) a
 | [02](02_hardware.md) | Das Modul des Lichtsensors fehlte in der Bauteilliste | Lieferbarkeit | Gelöst: Adafruit 4162 (E93) |
 | [13](13_led_matrix.md) | „13 GPIOs“ für die Matrix, die Pin-Bilanz rechnet 14 (6 Farbe, 5 Adresse, CLK, LAT, OE) | Widerspruch | Erledigt am 28.10.2026 |
 
+### Funde aus Schritt 3 (28.10.2026)
+
+Die Checkliste nach Fehlerklassen gegen die ganze [Verbindungstabelle](../../hardware/verbindungstabelle.md), alle Prio. Technische Korrekturen stehen dort, Entscheidungen in [07](07_entscheidungen.md). Die Fälle aus E104 stehen oben in „Neu zu bewerten“.
+
+| Datei | Fund | Klasse | Stand |
+|---|---|---|---|
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), U4, E41 | Das gewählte Board ESP32-S3-DevKitC-1-N8R2 ist in Deutschland und der EU kaum noch als Original zu bekommen. Die lieferbaren N8R8 und N16R8 haben Octal-PSRAM, es belegt GPIO35–37, dort lagen die Adressleitungen A–C der Matrix | Lieferbarkeit | Gelöst: N8R8 mit neuer Pinzuordnung (bis zum Review von PR #20 „N16R8 oder N8R8“, V72). Adressleitung E entfällt (Pin 8 ist GND), drei statt vier Adressleitungen, zweiter I²C-Bus fest, INTA entfällt, Pumpenschalter am MCP23017 (E108, V70) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), C02–C08 | Seit E108 hängt am ersten I²C-Bus nur der MCP23017. RTC, Lichtsensor, EZO-EC und die Strommesser können die Sicherheitssignale nicht mehr blockieren, das Ziel von E100 ist von Anfang an erreicht | Unabhängigkeit der Schutzschichten | Gelöst (E108) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe C | Bei Varianten mit „V“ (z. B. N32R16V) laufen GPIO47/48 mit 1,8 V, dort liegen jetzt Adressleitungen. Bei Revision v1.0 sitzt die RGB-LED an GPIO48 | Spannungspegel, Lieferbarkeit | Prüfen beim Auspacken, Notlösung beschrieben (D10) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), Q1, Q9, Q11, E77, E96 | Der IPP120P04P4L-03 ist abgekündigt (Mouser, RS, TME) | Lieferbarkeit | Gelöst: SUP53P06-20-E3 (E112, V71) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), Q1, E77 | Ersetztes Teil: Der Verzicht auf den Kühlkörper hing am sehr kleinen Widerstand des IPP120P04P4L-03. Mit dem SUP53P06-20-E3 reicht es nur bis ca. 5 A. Geprüft und in Ordnung: Das sanfte Einschalten (E87) bestimmen die externen Kondensatoren, nicht der Typ, die Schwellspannung liegt wie vorher bei mindestens 1 V. Q9 und Q11 mit ca. −5,5 V am Gate: Logic Level, 25 mΩ | Ersetzte Teile, Wärme | Bis Prio 4 gelöst. Vor Prio 6 offen ([08](08_offene_fragen_und_ideen.md)) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), A01 | Das Netzteil schaltet bei Überspannung erst zwischen 12,6 und 16,2 V ab. Bis dahin liegen bis ca. −13 V am Gate von Q1, der SUP53P06-20-E3 verträgt ±20 V. Die übrigen 12-V-Teile vertragen das ebenfalls | Datenblatt der Versorgung, Spannungspegel | Geprüft, in A01 eingetragen. Beantwortet den Punkt „Überspannungsschutz des Netzteils“ in [08](08_offene_fragen_und_ideen.md) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), A09 | Steckt nur USB (Netzteil aus), speist das DevKitC über seine Diode den ganzen 5-V-Kreis: Matrix, Sensoren und Watchdog hängen dann am USB-Anschluss des Computers | Masse und Rückströme, Zustandswechsel | Bauhinweis: nur mit eingestecktem Netzteil programmieren, auf dem Breadboard die 5 V zuerst einschalten |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), Prio 1 | Der Strom der Matrix (bis 2 A) darf nicht über die Schienen des Breadboards laufen | Strombelastbarkeit | Hinweis bei Prio 1 |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), D14 | Wird das DevKitC unter Strom gezogen oder gesteckt, fehlen kurz die 3,3 V für den Pull-up an OE, und eine Zeile der Matrix kann mit den letzten Daten statisch leuchten | Zustandswechsel | Bauhinweis: DevKitC nur stromlos stecken und ziehen |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), D10, D11 | Eingänge des Pegelwandlers, die nicht mehr gebraucht werden (früher E, ggf. D) | Offene Eingänge | an GND |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), E06–E09 | Ein Kurzschluss im Piezo-Kabel (X24) lag ohne Begrenzung am 5-V-Kreis, wie die anderen Abgänge vor E103 | Strombelastbarkeit, Feuchte | Gelöst: R29 in die Plus-Leitung vor X24, begrenzt auf ca. 50 mA, mit der 12-V-Option ca. 60 mA. R29 und R31 mit 0,6 W |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), G23, G29 | Mit 1 kΩ in Reihe und 10 kΩ nach GND kamen an der Pumpe nur ca. 3,0 V Servo-Signal an | Spannungspegel | Gelöst: R48, R54 mit 100 kΩ, ca. 3,27 V. Ob die Pumpe das sicher erkennt, prüft das Breadboard ([08](08_offene_fragen_und_ideen.md)) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), Netze | Über das Beckenwasser sind alle Teile im Wasser leitend verbunden. Hätte eines eine Verbindung zu GND, würde es geschaltete Massen (Umwälzpumpe) überbrücken und Strom durchs Wasser leiten | Masse und Rückströme, Feuchte | Regel in den Netzen der Verbindungstabelle, am Prototyp messen ([08](08_offene_fragen_und_ideen.md)) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), Stecker | Lose Dupont-Buchsen im Erstaufbau lassen sich verdreht oder am falschen Anschluss aufstecken. Die drei 2-poligen XH-Anschlüsse sind untereinander verwechselbar | Verwechselbare Stecker | Gelöst: 3-polig immer Signal, Plus, Minus (Plus in der Mitte), 4-polig GND an Pin 1, X10 und X11 gleich belegt, XH beschriften |
+| Bestellliste | Hohlbuchsen aus Metall (z. B. Reichelt HEBL 21) würden über ihr Gehäuse die geschaltete Masse von CO2, Nebler oder Heizer mit anderen Teilen verbinden | Masse und Rückströme | Nur Kunststoffbuchsen in der [Bestellliste](../../hardware/bestellliste.md) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), F06 | Das EZO-EC kommt im UART-Modus und sendet dann auf SDA. Am zweiten Bus würde es RTC, Lichtsensor und Strommesser stören | Zustandswechsel | Hinweis: erst nach dem Umstellen an den Bus hängen |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), MCP23017 | Vor Prio 4 sind GPB0–GPB2 ohne Sensor. Offene Eingänge lesen zufällig, mit Pull-up dauernd „nass“ bzw. Leck | Offene Eingänge | Gelöst: interne Pull-ups (lesen „nass“, ATO pumpt nicht), Funktionen ohne Hardware in der Konfiguration aus |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), C07, C08 | Am zweiten Bus hängen das 40-cm-Kabel zum Lichtsensor über dem Nebel und die Strommesser nahe an Lastleitungen | Störungen | Unkritisch bei 100 kHz und den parallelen Pull-ups (ca. 1,5–2,5 kΩ). Stört es doch, fallen nur Messungen aus, das meldet die Firmware. Der MCP23017 ist nicht betroffen (E108) |
+| [14](14_watchdog_hauptschalter.md), Verbindungstabelle „Folgen für die Firmware“ | Ein sofortiger Neustart durch den Watchdog verträgt sich schlecht mit dem Rollback nach Updates: Eine kurze Pause einer guten neuen Firmware hätte sie verworfen | Zustandswechsel, Neustart-Schleifen | Gelöst: Freigabe sofort weg, Neustart erst nach ca. 30 s, jeder Ausfall zählt für E45, damit der späte Neustart keine Schleife verdeckt (E111) |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA3 | Selbsttest fehlgeschlagen: „Lasten gesperrt“. Wegen einer fehlenden Schutzschicht hätten Heizer und Nebler gestanden | Sicherer Zustand pro Last | Gelöst: Alarm, der Betrieb läuft weiter (E110) |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA4 | Passt die CO2-Rückmeldung nicht, ging der Hauptschalter auch in der CO2-Zeit aus, obwohl das Ventil dann ohnehin offen ist, und mit ihm Nebler und Heizer | Sicherer Zustand pro Last | Gelöst: Hauptschalter aus nur außerhalb der CO2-Zeit (E110) |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FG07, FG09 | Boost des Neblers aus oder Umwälzpumpe steht: niemand merkt es | Sicherer Zustand pro Last | Gelöst: Strommessung (E109) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), G07, U13 | Kurzschluss hinter U13 (Nebler-Zweig): Bis F4 (4 A träge) auslöst, fließt der volle Kurzschlussstrom durch den Shunt des Strommessers, bis ca. 16–20 A (Grenze des Netzteils), also ca. 25–40 W für Bruchteile einer Sekunde bis einige Sekunden. Der Shunt auf solchen Modulen ist für ca. 1–2 W gebaut und brennt dann vermutlich vor F4 durch. Das fällt auf (Nebler steht, Messung fehlt), aber ob dabei etwas heiß wird oder qualmt, ist nicht geprüft. Bei U14 begrenzt der 5-V-Wandler den Strom auf wenige Ampere, F7 ist flink, dort unkritisch | Auslösen der Sicherungen, Wärme | **Offen**, vor Prio 3 entscheiden ([08](08_offene_fragen_und_ideen.md)) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), U13, U14 | Neue Teile: Was passiert, wenn ein Strommesser selbst ausfällt? Siehe Tabelle unten | Ausfallanalyse für neue Teile | Jeder Ausfall fällt auf, keiner schaltet eine Last ein. Zeilen beim Umbau in die Ausfallanalyse übernehmen |
+
+Ohne neuen Fund: Betriebsmodi gegen Hardware (jede Last, die ein Modus schaltet, hat einen Schalter, die Strommesser zeigen zusätzlich, ob er wirkt), Einschaltströme (das sanfte Einschalten bestimmen die externen Kondensatoren, der Shunt im Nebler-Zweig bremst den Anlauf eher), Reihenfolge von Schaltern und Sicherungen (die Strommesser sitzen hinter F4 bzw. F7). Diese vier Klassen wurden nach der zweiten Unterbrechung noch einmal gezielt für die neuen Teile durchgegangen, dabei kam der Fund zum Shunt von U13 dazu (siehe „Grenzen dieses Durchgangs“ unten).
+
+**Ausfallarten der Strommesser U13, U14 (E109):**
+
+| Ausfall | Was passiert? | Wer merkt es? |
+|---|---|---|
+| Modul antwortet nicht | Last läuft weiter, nur die Messung fehlt | Firmware, Alarm |
+| Shunt unterbrochen | Last steht | Firmware (kein Strom, Spannung fehlt), Alarm |
+| zeigt falsche Werte | Fehlalarm oder übersehener Stillstand | Firmware: Wert ändert sich beim Ein- und Ausschalten nicht, Strom bei ausgeschalteter Last. Bauteiltest |
+| hält den zweiten Bus fest | RTC, Lichtsensor, EZO-EC und beide Messungen unlesbar | Firmware, Alarm. MCP23017 und Lasten unberührt (E108) |
+| Kurzschluss auf dem Modul (Feuchte) | F4 bzw. F7 löst aus, die Last steht | Firmware (keine Antwort oder kein Strom), Alarm |
+
+### Grenzen dieses Durchgangs (ehrliche Einordnung, 28.10.2026)
+
+Schritt 3 wurde zweimal unterbrochen, weil Claude an Nutzungsgrenzen kam. Was dadurch nicht oder nur teilweise geschah:
+
+**Erste Unterbrechung (nachmittags, Grenze für Webabrufe):** Mitten in der Recherche zu Bauteilen und Preisen ging kein Seitenabruf mehr. Die Recherche lief danach weiter, die Einzelergebnisse (welche Preise und Lagerbestände geprüft waren) gingen aber bei der zweiten Unterbrechung verloren. Erhalten sind: Abkündigung des IPP120P04P4L-03 (Mouser, RS, TME), Preise und Lieferbarkeit der Alternativen (E112, V71, SUP53P06-20-E3 ca. 3,70 € bei Mouser, lieferbar), die Hohlbuchse HEBL 21 von Reichelt ist aus Metall.
+
+**Zweite Unterbrechung (abends, der Gesprächsverlauf wurde gekürzt und zusammengefasst, danach Wochengrenze für Webabrufe bis 31.10.2026, 5 Uhr):**
+
+- **Bestellliste:** Preise und Lieferbarkeit sind **nicht** geprüft, mit Ausnahme des SUP53P06-20-E3. Alle anderen Preise sind Schätzungen, die Links meist Suchseiten der Händler. Vor dem Bestellen im Warenkorb prüfen, oder Claude prüft es nach dem 31.10. nach ([Bestellliste](../../hardware/bestellliste.md)).
+- **Funde oben:** Die Tabelle „Funde aus Schritt 3“ ist aus den Änderungen in der Verbindungstabelle und der Zusammenfassung des Gesprächs nachgebaut, nicht aus den ursprünglichen Notizen. Einzelne Funde aus dem ersten Teil des Durchgangs können fehlen oder anders formuliert sein. Die technischen Korrekturen selbst stehen vollständig in der Verbindungstabelle.
+- **Begründungen in 07:** Die Entscheidungen E108–E112 hat der Nutzer bestätigt. Die Begründungstexte, besonders bei E111 (Watchdog und Rollback) und bei der neuen Begründung zu V68, sind nach der Unterbrechung aus dem vereinbarten Ergebnis neu geschrieben.
+- **„Ohne neuen Fund“:** Diese Aussage beruhte zuerst auf dem Durchgang vor der Unterbrechung. Für die neuen Teile wurden die betroffenen Klassen danach noch einmal gezielt geprüft, dabei kam der Fund zum Shunt von U13 dazu. Die übrigen Klassen wurden nach der Unterbrechung nicht Zeile für Zeile wiederholt.
+- **Ausfallanalyse:** Die Zeilen für U13 und U14 stehen nur hier (Tabelle oben), nicht in der [Ausfallanalyse](../../hardware/ausfallanalyse.md). Das ist Absicht (Korrekturen nur in der Verbindungstabelle), muss aber beim Umbau nachgetragen werden.
+- **Zweiter Blick von außen (Schritt 4)** fehlt noch und soll gerade solche Lücken finden.
+
+### Offene Prüfungen für die neu gewählten Teile (28.10.2026)
+
+| Teil | Geprüft | Noch offen |
+|---|---|---|
+| **SUP53P06-20-E3** (Q1, Q9, Q11, E112) | Datenblatt: Gate ±20 V, Schwelle −1 bis −3 V, 19,5 mΩ bei −10 V, 25 mΩ bei −4,5 V, Gate-Ladung ca. 76 nC. Sanftes Einschalten (E87) bleibt gleich | Sicherer Arbeitsbereich (SOA) beim langsamen Aus- und Einschalten nicht gegen das Diagramm im Datenblatt geprüft (Schätzung: unkritisch, ca. 8 ms Übergang). Wärme ohne Kühlkörper nur gerechnet, messen bei Prio 4 ([08](08_offene_fragen_und_ideen.md)). Pinbelegung am Teil bestätigen (G, D mit Fahne, S). Vor Prio 6 neu entscheiden ([08](08_offene_fragen_und_ideen.md)) |
+| **ESP32-S3-DevKitC-1-N8R8** (U4, E108) | Octal-PSRAM belegt GPIO35–37, neue Pinzuordnung nach den Regeln aus E89 (kein Pull-up, kein High-Puls an Lasten), Varianten mit „V“ ausgeschlossen | Strombedarf am 3,3-V-Regler des Boards nicht neu gerechnet (Octal-PSRAM und zwei Strommesser kommen dazu, erwartet wenige mA). Verhalten der neuen Pins beim Booten am Teil messen ([08](08_offene_fragen_und_ideen.md)). Ob der RT5960 mit drei Adressleitungen auskommt, zeigt erst der Matrix-Test |
+| **INA219-Modul** (U13, U14, E109) | Messbereich (3,2 A, 26 V) passt zu Nebler (bis 2,2 A, 12 V) und Pumpe (0,6 A, 5 V). Adressen 0x40/0x41. Ausfallarten (Tabelle oben) | **Kurzschluss hinter U13** (Fund oben, vor Prio 3 entscheiden). Kein bestimmtes Modul festgelegt: Belastbarkeit des Shunts, Lötbrücken für die Adresse und die Pull-ups auf dem Modul je nach Hersteller verschieden. Mit allen Modul-Pull-ups sollte der zweite Bus unter 3 mA bleiben, am gewählten Modul nachrechnen. Ob sich der Strom des Mistflow beim Trockenlauf ändert ([08](08_offene_fragen_und_ideen.md)) |
+| **R29, R48, R54** (neue Werte) | Rechnung im Review (ca. 50 mA bzw. 3,27 V) | Ob die DFR0523 3,27 V sicher erkennen, am Breadboard ([08](08_offene_fragen_und_ideen.md)) |
+
+### Veraltete Stellen nach Schritt 3 (28.10.2026)
+
+Durch E108–E112 überholt. Nur notiert, aufgeräumt wird beim Umbau des Repos (E107).
+
+| Datei | Fund | Art | Stand |
+|---|---|---|---|
+| [02](02_hardware.md) | Controller-Zeile (N8R2, „Quad statt Octal“), Pin-Bilanz (36 bzw. 32 Pins, Reserve, zweiter Bus erst nach dem Matrix-Test), Hauptschalter und Dosierpumpen mit IPP120P04P4L-03, beide Schaubilder | Veraltet (E108, E112) | Offen, Umbau |
+| [03](03_firmware_und_betrieb.md), Ausfallszenarien | „Wasser im Gerät“: Leck stoppt auch den Nebler | Veraltet (E110) | Offen, Umbau |
+| [09](09_sensorik.md) | Nur ein I²C-Bus beschrieben, Strommesser fehlen | Veraltet (E108, E109) | Offen, Umbau |
+| [10](10_aktorik.md) | Dosierpumpen: Schalter am ESP32 und Typ IPP120P04P4L-03. Umwälzpumpe und Nebler ohne Strommessung | Veraltet (E108, E109, E112) | Offen, Umbau |
+| [13](13_led_matrix.md) | Zuordnung der Adressleitungen zu GPIO35–37 und GPIO47/48 als Reserve | Veraltet (E108) | Offen, Umbau |
+| [14](14_watchdog_hauptschalter.md) | Schaubild und Tabelle mit IPP120P04P4L-03, „Bei Ausbleiben“ ohne die 30 s bis zum Neustart, Ablauf „Verhalten nach einem Neustart“ | Veraltet (E111, E112) | Offen, Umbau |
+| [07](07_entscheidungen.md), E77 | Begründung nennt „2× 2N7000“, seit E82 BC547 | Veraltet | Offen, Umbau |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md) | FA08, FG07, FG09, MA10 (Strommessung), FF09 (Leck), MA2 (zweiter Bus), MA3 (Lasten gesperrt), MA4 (CO2), FC10 (INTA), FB-Zeilen mit dem alten Typ. Zeilen für U13 und U14 fehlen | Veraltet (E108–E112) | Offen, Umbau |
+| [hardware/aufbauplan/README.md](../../hardware/aufbauplan/README.md) | Beispiel „ESP32 GPIO4 → Q10“, Q10 hängt jetzt am MCP23017 | Veraltet (E108) | Offen, Umbau |
+
+### Review von PR #20 (29.10.2026)
+
+Schritt 3 wurde zweimal unterbrochen (siehe „Grenzen dieses Durchgangs“), deshalb hat ein eigener Claude-Durchgang den PR geprüft, bevor er zusammengeführt wird. Geprüft wurden die Änderungen des PR, nachgeschlagen in Datenblättern und bei den Herstellern, nicht Schritt 3 für jede Leitung neu. Die Entscheidungen hat der Nutzer im Gespräch Punkt für Punkt bestätigt.
+
+| Datei | Fund | Klasse | Stand |
+|---|---|---|---|
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), U4, E108 | Ein „Original-N16R8“ steht nicht in Espressifs Bestelltabelle für das DevKitC-1. Angebote unter diesem Namen sind meist Nachbauten, deren 5-V-Pin, RGB-LED, Regler und Reset-Beschaltung abweichen können. Das widerspricht V70 | Lieferbarkeit, Ersetzte Teile | Gelöst: nur N8R8, bei DigiKey (E108, V72) |
+| [07](07_entscheidungen.md), E102, E110 | Nach E110 schaltete ein CO2-Fehler die CO2-Funktion aus, und nach E102 gab es bei ausgeschalteter CO2-Funktion nur einen Hinweis. Damit wäre gerade die Prüfung für die Nacht entfallen: Ein klemmender Schalter hätte die ganze Nacht CO2 eingeleitet | Widerspruch, Sicherer Zustand pro Last | Gelöst: Die Prüfung läuft immer, das Kabel bleibt beim Flaschenwechsel stecken (E102, E110) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), G48 | „Bestromt“ zeigen drei Fälle: Schalter durchlegiert, Kabel ab oder Spule offen, F6 ausgelöst. Auch die beiden harmlosen schalten nachts den Hauptschalter und damit Heizer und Nebler ab | Sicherer Zustand pro Last | Bewusst akzeptiert (E102, E104) |
+| [07](07_entscheidungen.md), E110 | Über 27 °C sperrt E105 das CO2, beim Kühlen bleibt der Hauptschalter aber an. Klemmt dann der Schalter, läuft CO2 bis zum Ende der CO2-Zeit | Sicherer Zustand pro Last | Bewusst akzeptiert, Nadelventil begrenzt (E110) |
+| [07](07_entscheidungen.md), E108, [13](13_led_matrix.md) | E108 rechnet mit drei Adressleitungen. Die Mail des Herstellers (PR #22, nach dem Abzweig von PR #20 zusammengeführt) nennt vier | Widerspruch | Für die Bestellung egal. Klärt der Display-Test (Prio 1). Mit vier kommt D auf GPIO38, die RGB-LED wird abgeklebt, am Board wird nichts aufgetrennt (D10) |
+| [07](07_entscheidungen.md), E111 | Begründung widersprüchlich: Der späte Neustart sollte normale kurze Pausen abfangen, aber jede Pause schaltet die Lasten ab und zählt für die Sperre. Wären solche Pausen normal, sperrte sich das Gerät nach N harmlosen Pausen selbst. Die Wartezeit bis zum Wegfall der Freigabe stand nirgends | Widerspruch, Neustart-Schleifen | Gelöst: Lebenszeichen setzt im Normalbetrieb nie aus, Startwert 3 s, Messung beim Update ([08](08_offene_fragen_und_ideen.md)) |
+| [07](07_entscheidungen.md), E110 | Leck stoppt den Nebler nicht mehr. Kondensat aus dem Nebel an der Brücke könnte aber selbst die Wasserquelle sein ([02](02_hardware.md)) | Sicherer Zustand pro Last | E110 bleibt, die Leck-Seite bekommt „Nebler stoppen“ |
+| alle | Viele Alarme mit verschiedenen Reaktionen, ohne Regel, wie sie dem Nutzer erklärt werden. Ein Fehler kann mehrere Folgealarme auslösen | Verständlichkeit | Gelöst: E113, Alarmkatalog als Aufgabe in [08](08_offene_fragen_und_ideen.md) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), Netze | Liste der Teile für die Messung „Wasser als Leiter“: Es fehlen der Mistflow (Wassersensor und Schwingplatte im Wasser) und der Heizer. Grund für die Messung ist auch Gleichstrom durchs Wasser, der Metall aus Hülsen und Kontakten löst | Masse und Rückströme, Feuchte | Gelöst: Prüfpunkt in [08](08_offene_fragen_und_ideen.md) und Regel in den Netzen ergänzt |
+| [18](18_projektplan.md), [08](08_offene_fragen_und_ideen.md), CLAUDE.md | Schritt 3 steht als „erledigt“, laut „Grenzen dieses Durchgangs“ wurden nach der Unterbrechung nicht alle Klassen wiederholt | Widerspruch | Gelöst: „erledigt, mit Lücken“, Hinweis für Schritt 4 in [18](18_projektplan.md) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), C07, C08 | Am zweiten I²C-Bus kommen im ungünstigsten Fall, wenn jedes Modul eigene Pull-ups mitbringt, ca. 1,2 kΩ zusammen (knapp 3 mA). R73, R74 erst nach Messung bestücken? | Strombelastbarkeit | Gelöst: mitbestellen, erst nach Messung einlöten (C07) |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), D15 | HUB75-Pin 8 ist GND, hängt auf der Platine aber an nichts. Mit GND verbunden gäbe er dem schnellen Takt einen weiteren Rückweg | Störungen | Gelöst: an GND (D15) |
+| [Bestellliste](../../hardware/bestellliste.md), X4 | Der Wannenstecker 2 × 8 für die Platine (Prio 1) fehlt in der Bestellliste | Lieferbarkeit | Gelöst: bei Reichelt ergänzt |
+
+**Bestätigt:** Die Werte des SUP53P06-20-E3 stimmen mit dem Datenblatt (Schwelle −1 bis −3 V, 25 mΩ bei −4,5 V, Gate-Ladung 76 nC). Vishay nennt ohne Kühlkörper höchstens 40 K/W, die Rechnung mit 62 K/W liegt also auf der sicheren Seite. Der Fund zum Shunt von U13 stimmt: Adafruit gibt ihn mit 2 W an, bei 16–20 A wäre es das 13- bis 20-Fache. Pinbilanz 29 von 29, `build.py` erzeugt dieselben Dateien und meldet keine Hinweise. Die Bestellliste deckt alle Teile mit Prio 1–4 ab, X4 ist ergänzt.
+
+**Veraltet durch dieses Review, für den Umbau:**
+
+| Datei | Fund | Art | Stand |
+|---|---|---|---|
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA4 | Prüfung nur bei eingeschalteter CO2-Funktion, sonst Hinweis | Veraltet (E102) | Offen, Umbau |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md), FA08, FG04, FG05 | Ausgelöste F6 beim CO2: „niemand“, „harmlos“. Seit MA4 erkennt die Firmware sie, schaltet nachts aber den Hauptschalter ab (G48) | Veraltet (E102) | Offen, Umbau |
+| [13](13_led_matrix.md), „Widerspruch bei A–D“, „Reverse Engineering am Modul“ | „GPIO47 frei“, „ob GPIO48 Reserve wird“: Seit E108 tragen beide Adressleitungen. Test mit dem Leonardo: wird jetzt beim Display-Test mit dem ESP32 geklärt | Veraltet (E108) | Offen, Umbau |
+| [14](14_watchdog_hauptschalter.md) | Wartezeit von 3 s bis zum Wegfall der Freigabe fehlt, Regel „Lebenszeichen setzt nie aus“ fehlt | Veraltet (E111) | Offen, Umbau |
+
 ### Folgen der Pin-8-Messung (28.10.2026)
 
 HUB75-Pin 8 ist GND (E90). Dabei aufgefallen, noch nicht bearbeitet, damit der Umbau-PR sie mitnimmt.
@@ -210,7 +336,7 @@ HUB75-Pin 8 ist GND (E90). Dabei aufgefallen, noch nicht bearbeitet, damit der U
 | [02](02_hardware.md), Abschnitt „Reserve“ | „Gerechnet ist mit allen fünf Adressleitungen“. E (GPIO47) ist jetzt sicher frei, offen sind nur A–D, also GPIO48 | Veraltet | Offen, Doku-Review beim Umbau |
 | [13](13_led_matrix.md), „Ressourcen am S3“ | Nennt „5 Adresse“. E entfällt, und der RT5960 braucht nach Datenblatt vermutlich nur drei Leitungen | Veraltet | Offen, Doku-Review beim Umbau |
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md), FD04 | Maßnahme „JP1 erst nach Messung“. Die Messung ist erfolgt, JP1 bleibt offen | Veraltet | Offen, Doku-Review beim Umbau |
-| [Verbindungstabelle](../../hardware/verbindungstabelle.md), D11 | GPIO47 hängt weiter an U7 A5, dessen Ausgang B5 auf den offenen JP1 führt. Wird GPIO47 als Reserve genutzt (zweiter I²C-Bus, E100), liegt U7 A5 an dieser Leitung. Vermutlich harmlos, solange JP1 offen bleibt | Zu prüfen | Offen, beim Umbau auf Reserve klären, ob D11 entfällt |
+| [Verbindungstabelle](../../hardware/verbindungstabelle.md), D11 | GPIO47 hängt weiter an U7 A5, dessen Ausgang B5 auf den offenen JP1 führt. Wird GPIO47 als Reserve genutzt (zweiter I²C-Bus, E100), liegt U7 A5 an dieser Leitung. Vermutlich harmlos, solange JP1 offen bleibt | Zu prüfen | Erledigt am 28.10.2026 (E108): GPIO47 trägt jetzt die Adressleitung A über U7 A1, U7 A5 liegt an GND, JP1 entfällt |
 
 ### README-Review (26.10.2026)
 
