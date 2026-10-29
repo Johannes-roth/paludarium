@@ -1,10 +1,10 @@
 # 13 · LED-Matrix (Houkem P1.25 64×32)
 
-*Stand: 28. Oktober 2026 · HUB75-Pin 8 gemessen: GND, JP1 bleibt offen (E90). Zuvor am selben Tag: Stromanschluss über JST-XH (E99). Davor: Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
+*Stand: 29. Oktober 2026 · HUB75-Belegung per Mail vom Hersteller, Widerspruch bei A–D notiert, Kontakt zum Hersteller ausgereizt, offene Fragen jetzt unter „Reverse Engineering am Modul“. Davor 28.10.: HUB75-Pin 8 gemessen: GND, JP1 bleibt offen (E90). Zuvor am selben Tag: Stromanschluss über JST-XH (E99). Davor: Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das bestellte Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
 
-**Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = nach Ankunft am Modul klären.
+**Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Hersteller-Mail]` = Mail des Herstellers an den Nutzer vom 29.10.2026 zur HUB75-Belegung, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = nach Ankunft am Modul klären.
 
 ## Das Modul
 
@@ -48,7 +48,7 @@ HUB75 IN ──► 2× DP2450 (Puffer)
 
 - **Spalten:** Jede der sechs HUB75-Datenleitungen speist genau einen 16-Bit-Treiber. Pro Scanschritt werden also nur **16 Takte** gebraucht, dann sind alle 32 RGB-Pixel einer Zeile geladen `[Einschätzung]`. Welche Pixel zu R1 und welche zu R2 gehören (z. B. linke und rechte Hälfte der kurzen Seite), ist noch zu kartieren.
 - **Zeilen:** Der RT5960 ist **kein Adressdecoder**. Er hat statt A/B/C einen seriellen Dateneingang (DIN), einen Übernahme-Eingang (LCK), einen Freigabe-Eingang (BK) und einen Ausgang DOUT zum Weiterreichen `[Datenblatt RT5960]`. Laut Datenblatt ersetzt er die klassischen 74HC138-Decoder. Vier Stück hintereinander bilden ein 64-Bit-Schieberegister: Die aktive Zeile wird gewählt, indem eine einzelne „1“ Takt für Takt durch die Kette geschoben wird `[Einschätzung]`.
-- **Folge für HUB75:** Die Pins A, B, C, D, E werden auf diesem Panel ziemlich sicher **nicht als Binäradresse** genutzt, sondern führen (über den Puffer) auf DIN, LCK und BK der Zeilentreiber `[Einschätzung]` `[prüfen]`.
+- **Folge für HUB75:** E gibt es auf diesem Panel nicht, Pin 8 ist GND (gemessen und `[Hersteller-Mail]`). Die Pins A, B, C, D werden ziemlich sicher **nicht als Binäradresse** genutzt, sondern führen (über den Puffer) auf DIN, LCK und BK der Zeilentreiber `[Einschätzung]` `[prüfen]`. Die Hersteller-Mail sagt das Gegenteil, siehe „Widerspruch bei A–D“.
 
 ### RT5960 (Zeilentreiber) in Kürze `[Datenblatt RT5960]`
 
@@ -64,18 +64,37 @@ HUB75 IN ──► 2× DP2450 (Puffer)
 
 ## HUB75-Belegung
 
-Standardbelegung des 16-poligen Steckers. **Auf diesem Panel noch zu bestätigen**, vor allem die Bedeutung von A–D `[prüfen]`. Pin 8 ist bereits gemessen (siehe Tabelle):
+Belegung laut Hersteller-Mail `[Hersteller-Mail]`. Sie entspricht der Standardbelegung des 16-poligen Steckers. Pin 8 ist zusätzlich gemessen. **Offen ist nur, was A–D auf diesem Panel tun** `[prüfen]`:
 
 | Pin | Signal | Pin | Signal |
 |---|---|---|---|
-| 1 | R1 | 2 | G1 |
+| 1 | R1 (Daten obere Hälfte) | 2 | G1 |
 | 3 | B1 | 4 | GND |
-| 5 | R2 | 6 | G2 |
-| 7 | B2 | 8 | **GND** (gemessen 28.10.2026) |
+| 5 | R2 (Daten untere Hälfte) | 6 | G2 |
+| 7 | B2 | 8 | **GND** (gemessen 28.10.2026, bestätigt per Mail) |
 | 9 | A | 10 | B |
 | 11 | C | 12 | D |
 | 13 | CLK | 14 | LAT |
-| 15 | OE | 16 | GND |
+| 15 | OE (Low = an) | 16 | GND |
+
+### Widerspruch bei A–D
+
+**Laut Hersteller-Mail:** „Pin 9‑12: A, B, C, D (Row address lines; A is the least significant bit)“, also eine Binäradresse für die Zeile `[Hersteller-Mail]`.
+
+**Dagegen spricht die Bestückung** `[Einschätzung]`:
+
+- 4 Bit wählen nur 16 Zeilen aus. Das wäre 1/16 Scan, laut Produktseite hat das Panel aber 1/64 Scan `[Hersteller]`.
+- Bei 1/16 Scan müssten pro Schritt eine ganze Zeile mit 64 Pixeln in jeder Hälfte geladen werden: 64 Spalten × 3 Farben × 2 Hälften = 384 Kanäle, also 24 Spaltentreiber mit je 16 Kanälen. Verbaut sind 6 `[Foto V1.1]`. Die passen nur zu 1/64 Scan (siehe „Aufbau“ oben).
+- Die Zeilentreiber RT5960 haben keinen Adresseingang, nur DIN, LCK und BK `[Datenblatt RT5960]`.
+
+**Mögliche Erklärungen:**
+
+1. Die Mail ist ein Standardtext für HUB75-Panels und beschreibt dieses Panel nicht genau. Dann führen A–D auf DIN, LCK und BK, und vermutlich wird eine der vier Leitungen nicht gebraucht. *Wahrscheinlicher.*
+2. Der DP2450 (U1, U2) übersetzt die Binäradresse in die Signale für die Schiebekette. Dann stimmt die Mail aus Sicht des Steckers, alle vier Leitungen werden gebraucht, und eine Standard-Library könnte ohne Anpassung funktionieren. Für einen 1/64-Scan reichen 4 Bit aber auch dann nicht, das Panel müsste die Zeilen anders zählen.
+
+**Kontakt ausgereizt (Nutzer, 29.10.2026):** Vom Hersteller sind keine weiteren Antworten zu erwarten. Was offen ist, klären wir selbst am Modul (Fragen unter „Reverse Engineering am Modul“).
+
+**Folge für die Pins:** GPIO47 (E) ist frei, jetzt doppelt bestätigt. Ob GPIO48 frei wird, bleibt offen: Stimmt Erklärung 1, vermutlich ja, stimmt Erklärung 2, nein.
 
 **Zuordnung ohne Strom ermitteln:** Mit dem Durchgangsprüfer von den HUB75-Pins über den DP2450 bis zu den Pins 2 (DIN), 3 (LCK) und 4 (BK) von UH1 messen. Am Puffer liegen Ein- und Ausgang meist gegenüber (wie beim 74HC245). Bei den Spaltentreibern ebenso prüfen, welcher HUB75-Pin auf welchen Chip geht.
 
@@ -99,12 +118,16 @@ ESP32-HUB75-MatrixPanel-DMA unterstützt laut README bereits Schieberegister-Zei
 
 ### Reverse Engineering am Modul
 
-Durch die Chip-Identifikation ist das meiste geklärt. Offen bleibt:
+Durch die Chip-Identifikation ist das meiste geklärt. Vom Hersteller kommt nichts mehr (29.10.2026), alles Offene klären wir selbst. Offen bleibt:
 
-1. **Signalzuordnung:** Welcher HUB75-Pin geht auf DIN, LCK und BK der Zeilentreiber (siehe oben)?
-2. **Pixel-Zuordnung:** Welche Pixel hängen an R1/G1/B1, welche an R2/G2/B2, und in welcher Reihenfolge? Mit Testmustern kartieren.
+1. **Signalzuordnung:** Welcher HUB75-Pin geht auf DIN, LCK und BK der Zeilentreiber (siehe oben)? Oder stimmt die Hersteller-Mail, und A–D sind eine Binäradresse, die der DP2450 übersetzt („Widerspruch bei A–D“)?
+2. **Pixel-Zuordnung:** Welche Pixel hängen an R1/G1/B1, welche an R2/G2/B2, und in welcher Reihenfolge? Laut Mail gehört R1/G1/B1 zur oberen und R2/G2/B2 zur unteren Hälfte `[Hersteller-Mail]`. Ob „oben“ die lange oder die kurze Seite meint, mit Testmustern kartieren.
 3. **Richtung der Zeilenkette:** Beginnt UH1 oben oder unten, läuft die „1“ von DIN nach OUT0 oder OUT15?
-4. **DP5125F:** Timing wie beim D, oder Init-Sequenz nötig? Datenblatt beim Hersteller anfragen.
+4. **DP5125F:** Timing wie beim D, oder Init-Sequenz nötig? Kein Datenblatt zu erwarten, am Modul ausprobieren.
+5. **DP2450:** Nur Puffer (wie 74HC245), oder ein Baustein mit eigener Logik? Kein Datenblatt zu erwarten. Hinweis gibt Frage 1: Kommt jede Adressleitung an genau einem Bein an, und liegt ihr ein Bein gegenüber, das zu DIN, LCK oder BK führt, ist er vermutlich ein reiner Puffer.
+6. **Werden alle vier Adressleitungen gebraucht?** Entscheidet, ob GPIO48 Reserve wird (E89).
+
+**Test ohne ESP32 möglich** `[Einschätzung]`: Der Arduino Leonardo arbeitet mit 5-V-Pegeln und braucht deshalb keinen Pegelwandler. Für ein ganzes Bild ist er zu langsam, für statische Tests reicht er: wenige Pixel über R1 einschieben, mit LAT übernehmen, OE kurz auf Low, dann A–D nacheinander umschalten und beobachten, was passiert. Springt die leuchtende Zeile mit der Binärzahl, stimmt die Mail. Wandert sie nur bei Pulsen an einer bestimmten Leitung um eine Zeile weiter, ist es die Schiebekette, und die Leitung ist der Takt für die Zeilen. Vorsicht: Das Panel braucht dafür ein eigenes 5-V-Netzteil, nicht den USB-Anschluss. Nur wenige Pixel einschalten und OE nur kurz auf Low lassen, weil eine stehende Zeile die volle Last bekommt (siehe „Sicherer Zustand bei Absturz“).
 
 ## Pegel: 3,3 V reichen vermutlich nicht
 
@@ -149,7 +172,7 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 ## Nach Ankunft prüfen
 
 - [ ] Ist es wirklich V1.1 mit HUB75? Aufdrucke von Treiber- und Zeilenchips bestätigen.
-- [ ] HUB75-Signalzuordnung mit dem Durchgangsprüfer kartieren (vor allem A–E → DIN/LCK/BK der RT5960).
+- [ ] HUB75-Signalzuordnung mit dem Durchgangsprüfer kartieren (vor allem A–D → DIN/LCK/BK der RT5960). Oder Binäradresse laut Hersteller-Mail? Siehe „Widerspruch bei A–D“.
 - [x] ~~**Vor dem ersten Anschluss:** HUB75-Pin 8 gegen GND messen. Ist er GND, bleibt der Jumper JP1 für E offen (E90).~~ Erledigt 28.10.2026: Pin 8 ist GND, JP1 bleibt offen. Gemessen mit einem Arduino Leonardo (Eingang mit Pull-up, Panel stromlos, Pin 4 an GND). Gegenprobe: Pin 7 (ein Signal) zeigt HIGH, Pin 8 wieder LOW.
 - [ ] Welche Adressleitungen werden gebraucht? Freie Leitungen so legen, dass GPIO47 und GPIO48 Reserve werden (E89). Seit 28.10.2026 sicher: E entfällt (Pin 8 ist GND), damit ist GPIO47 frei. Offen bleibt, ob auch A–D alle gebraucht werden (GPIO48).
 - [ ] DP2450: Ein- und Ausgänge zuordnen, Aufdruck nach weiteren Hinweisen absuchen.
@@ -163,9 +186,11 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 
 ## Beim Hersteller anfragen
 
-- Datenblatt DP5125F (Timing, Init-Sequenz nötig?)
-- Datenblatt oder Funktion DP2450
-- Belegung des HUB75-Steckers für diese Revision und Ansteuerungs-Timing der Zeilentreiber
+**Abgeschlossen (29.10.2026):** Der Kontakt ist ausgereizt, weitere Antworten sind nicht zu erwarten (Nutzer). Was offen ist, steht jetzt unter „Reverse Engineering am Modul“.
+
+- Datenblatt DP5125F (Timing, Init-Sequenz nötig?): *keine Antwort, Frage 4 im Reverse Engineering*
+- Datenblatt oder Funktion DP2450: *keine Antwort, Frage 5*
+- Belegung des HUB75-Steckers für diese Revision und Ansteuerungs-Timing der Zeilentreiber: *Belegung beantwortet per Mail (siehe „HUB75-Belegung“), A–D widersprüchlich. Timing nicht beantwortet, Fragen 1 und 3*
 
 ## Quellen
 
@@ -173,3 +198,4 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 - ESP32-HUB75-MatrixPanel-DMA: https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA
 - rpi-rgb-led-matrix Forum, DP5125B: https://rpi-rgb-led-matrix.discourse.group/t/support-for-dp5125b-chipset/1056
 - DP5125D-Datenblatt (Depuw, Rev 1.2, 2023): liegt lokal vor, noch nicht im Projekt abgelegt
+- Mail des Herstellers an den Nutzer vom 29.10.2026 mit der HUB75-Belegung: liegt beim Nutzer. Inhalt vollständig in der Tabelle unter „HUB75-Belegung“, die Zeile zu A–D wörtlich unter „Widerspruch bei A–D“
