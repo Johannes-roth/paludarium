@@ -348,7 +348,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 
 | Baugruppe | Prio 1–4 | Rest | Bemerkung |
 |---|---|---|---|
-| A | offen | offen | |
+| A | geprüft | – (alles Prio 1–4, F2/F3 nur Werte) | 1 neuer Fund (S4-01), 2 bestätigt. Korrektur S4-01 wartet auf Rückfrage |
 | B | offen | offen | |
 | C | offen | offen | |
 | D | offen | offen | |
@@ -361,8 +361,19 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 
 | Nr. | Baugruppe | Fund | Schwere | Stand |
 |---|---|---|---|---|
+| S4-01 | A (A07, A08, D19, G19) | **Rückströme des 5-V-Kreises:** Die Lasten am 5-V-Kreis (Matrix bis 2 A, Umwälzpumpe 0,6 A, ESP32) führen ihren Strom über die GND-Pins von U1 zurück, zusammen bis ca. 3,2 A. Ein Header-Pin des Pololu trägt 3 A, deshalb nutzt A08 beide VOUT-Pins. Für GND steht das nirgends, und für den Minus von X5 (Matrix, D19) ist kein Draht angegeben: Er liefe sonst über die Bahnen der Lochrasterplatine (E86: über ca. 1 A als Draht) | Hinweis | Offen, Rückfrage: in A07 „beide GND-Pins“, in D19 „Minus von X5 als Draht 0,75 mm² direkt an U1 GND“ |
+| S4-02 | A (F7, F8, E103) | **Ob F7 und F8 auslösen, ist nicht belegt.** Pololu nennt für den D36V50F5 nur „over-current and short-circuit protection“, keinen Strom, dazu einen Unterspannungsschutz am Ausgang. Bei vielen Wandlern führt der in einen Hiccup-Betrieb mit wenig mittlerem Strom. Dann löst eine flinke Sicherung womöglich gar nicht aus, und der 5-V-Kreis bricht immer wieder ein: ESP32, Watchdog und Piezo sind aus, im Gerät merkt es niemand, nur der Wächter in der Cloud. Der Test steht schon in [08](08_offene_fragen_und_ideen.md) („Kurzschluss an einem Abgang nach außen“), es fehlt nur, was dann zu tun ist | Mittel (bekannt) | Bestätigt. Test vor dem Einbau ins Becken. Plan B noch offen, erst nach dem Test entscheiden (E104) |
+| S4-03 | A (X1, Netze) | X1 trägt 15 A (7,5 A pro Kontakt), nicht 20 A. Das ist in E81 bewusst so entschieden, der Stecker am Netzteil hat dieselbe Grenze. Die Tabelle „Netze“ sagt bei `+12V_IN` pauschal „für 20 A ausgelegt“ | Hinweis | Bestätigt, kein Handlungsbedarf |
+
+**Ohne Fund geprüft:**
+
+- **A (Prio 1–4):** Netzteil nach dem aktuellen Datenblatt (meanwell.com, Fassung 2026-04-03): 12 V ±5 % (11,4–12,6 V), Überlast bei 105–135 % der Leistung mit Hiccup, Überspannung bei 105–135 % (12,6–16,2 V), −V am Schutzleiter, Pinbelegung R7B (1 und 4 Plus, 2 und 3 Minus), Anstiegszeit 50 ms, Kabel 16 AWG. Gate von Q1 bei 16,2 V: −13,3 V (erlaubt ±20 V). Strombudget nachgerechnet: 12,7 A am Netzteil, 11,2 A durch Q1. F1 (3,15 A T) trägt höchstens ca. 1,6 A (3,2 A bei 5 V, 11,4 V, 88 %). D36V50F5: EN mit 100 kΩ nach VIN (offen = an), 3 A pro Header-Pin, Eingang bis 50 V, Verpolschutz bis 40 V, Soft-Start. Querschnitte A02–A18 passen zu den Strömen. C1 (25 V) liegt über der Überspannungsgrenze. Einschalten, Abschalten und USB ohne Netzteil (A09) wie beschrieben.
 
 **Datenblätter, die nicht abgerufen werden konnten:**
+
+- Meanwell GST220A: Der Link in der Tabelle (meanwellaustralia.com.au) ließ sich mit dem Werkzeug nicht direkt öffnen. Gelesen wurde die aktuelle Fassung auf meanwell.com, gleiche Werte.
+- Kycon KPJX-PM-4S: kein Datenblatt des Herstellers gefunden, nur Händlerangaben (RS, Jameco: 7,5 A pro Kontakt).
+- Pololu D36V50F5: Produktseite gelesen, einen Kurzschlussstrom nennt Pololu nicht (S4-02).
 
 **Veraltetes in anderen Dateien (nur notiert, für den Umbau):**
 
