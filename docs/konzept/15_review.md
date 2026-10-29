@@ -52,7 +52,7 @@ Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · lief
 
 Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
 
-**Erledigt am 28.10.2026, für die ganze Tabelle** (alle Prio, Wunsch des Nutzers): Funde unten in „Funde aus Schritt 3“, Entscheidungen E108–E112 in [07](07_entscheidungen.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
+**Erledigt am 28.10.2026, für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers, Lücken in „Grenzen dieses Durchgangs“): Funde unten in „Funde aus Schritt 3“, Entscheidungen E108–E112 in [07](07_entscheidungen.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
 
 - [ ] **Masse und Rückströme:** Wird irgendwo eine Masse geschaltet? Wohin fließt der Strom, wenn ein Teil stromlos ist, aber noch Signalleitungen hat?
 - [ ] **Zustandswechsel:** Was passiert beim Einschalten, Booten, Absturz, Reset, Abschalten, Firmware-Update? Was tun die Pins in jeder dieser Phasen?
@@ -311,7 +311,7 @@ Schritt 3 wurde zweimal unterbrochen (siehe „Grenzen dieses Durchgangs“), de
 | [07](07_entscheidungen.md), E110 | Leck stoppt den Nebler nicht mehr. Kondensat aus dem Nebel an der Brücke könnte aber selbst die Wasserquelle sein ([02](02_hardware.md)) | Sicherer Zustand pro Last | E110 bleibt, die Leck-Seite bekommt „Nebler stoppen“ |
 | alle | Viele Alarme mit verschiedenen Reaktionen, ohne Regel, wie sie dem Nutzer erklärt werden. Ein Fehler kann mehrere Folgealarme auslösen | Verständlichkeit | Gelöst: E113, Alarmkatalog als Aufgabe in [08](08_offene_fragen_und_ideen.md) |
 | [Verbindungstabelle](../../hardware/verbindungstabelle.md), Netze | Liste der Teile für die Messung „Wasser als Leiter“: Es fehlen der Mistflow (Wassersensor und Schwingplatte im Wasser) und der Heizer. Grund für die Messung ist auch Gleichstrom durchs Wasser, der Metall aus Hülsen und Kontakten löst | Masse und Rückströme, Feuchte | Gelöst: Prüfpunkt in [08](08_offene_fragen_und_ideen.md) und Regel in den Netzen ergänzt |
-| [18](18_projektplan.md), [08](08_offene_fragen_und_ideen.md), CLAUDE.md | Schritt 3 steht als „erledigt“, laut „Grenzen dieses Durchgangs“ wurden nach der Unterbrechung nicht alle Klassen wiederholt | Widerspruch | Offen |
+| [18](18_projektplan.md), [08](08_offene_fragen_und_ideen.md), CLAUDE.md | Schritt 3 steht als „erledigt“, laut „Grenzen dieses Durchgangs“ wurden nach der Unterbrechung nicht alle Klassen wiederholt | Widerspruch | Gelöst: „erledigt, mit Lücken“, Hinweis für Schritt 4 in [18](18_projektplan.md) |
 | [Verbindungstabelle](../../hardware/verbindungstabelle.md), C07, C08 | Am zweiten I²C-Bus kommen im ungünstigsten Fall, wenn jedes Modul eigene Pull-ups mitbringt, ca. 1,2 kΩ zusammen (knapp 3 mA). R73, R74 erst nach Messung bestücken? | Strombelastbarkeit | Offen |
 | [Verbindungstabelle](../../hardware/verbindungstabelle.md), D15 | HUB75-Pin 8 ist GND, hängt auf der Platine aber an nichts. Mit GND verbunden gäbe er dem schnellen Takt einen weiteren Rückweg | Störungen | Offen |
 | [Bestellliste](../../hardware/bestellliste.md), X4 | Der Wannenstecker 2 × 8 für die Platine (Prio 1) fehlt in der Bestellliste | Lieferbarkeit | Offen |

@@ -1,6 +1,6 @@
 # 18 · Projektplan
 
-*Stand: 28. Oktober 2026. Weg zur Bestellung: Schritt 3 des Reviews erledigt (ganze Tabelle), Bestellliste Prio 1–4 angelegt. Davor: Stufe 4: Bedingungen von DYT für das Heizen verlinkt. Davor: Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
+*Stand: 29. Oktober 2026. Schritt 3 als „erledigt, mit Lücken“ markiert, Hinweis für Schritt 4 (Review von PR #20). Davor 28.10.: Weg zur Bestellung: Schritt 3 des Reviews erledigt (ganze Tabelle), Bestellliste Prio 1–4 angelegt. Davor: Stufe 4: Bedingungen von DYT für das Heizen verlinkt. Davor: Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
 
 ## Vorgehen
 
@@ -20,8 +20,8 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 | Schritt | Was | Stand |
 |---|---|---|
 | 1 | Technik-Review Schritt 1 und 2: Verbindungstabelle, Ausfallanalyse ([15](15_review.md)) | erledigt 28.10.2026 |
-| 2 | Technik-Review Schritt 3: Checkliste nach Fehlerklassen gegen die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst für Prio 1 und 2** | erledigt 28.10.2026, für die ganze Tabelle (Funde in [15](15_review.md), E108–E112) |
-| 3 | Technik-Review Schritt 4: zweiter Blick von außen (frischer Claude-Durchgang ohne Vorwissen) | offen |
+| 2 | Technik-Review Schritt 3: Checkliste nach Fehlerklassen gegen die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst für Prio 1 und 2** | erledigt 28.10.2026, **mit Lücken** (siehe „Grenzen dieses Durchgangs“ in [15](15_review.md)), für die ganze Tabelle (Funde in [15](15_review.md), E108–E112). Der PR wurde am 29.10.2026 geprüft (15, „Review von PR #20“) |
+| 3 | Technik-Review Schritt 4: zweiter Blick von außen (frischer Claude-Durchgang ohne Vorwissen). Besonders die Prüfklassen ansehen, die in Schritt 3 nach der Unterbrechung nicht wiederholt wurden ([15](15_review.md), „Grenzen dieses Durchgangs“) | offen |
 | 4 | Bestellliste aus der Spalte „Prio“ der Verbindungstabelle, dann bestellen | Liste für Prio 1–4 angelegt 28.10.2026 ([hardware/bestellliste.md](../../hardware/bestellliste.md)), bestellt wird nach dem zweiten Blick von außen (Zeile 3) |
 | 5 | Breadboard nach den Prioritäten unten | offen |
 | 6 | **Umbau des Repos** mit Doku-Review, vor dem ersten Code ([08](08_offene_fragen_und_ideen.md), „Umbau des Repos“) | offen |

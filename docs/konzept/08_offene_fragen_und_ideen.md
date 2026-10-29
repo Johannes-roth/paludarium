@@ -209,7 +209,7 @@
 - [ ] **Apple-TV-Modell:** aktuelle Modelle kurz vor dem Kauf prüfen (Ethernet/Thread-Variante empfohlen).
 
 ### Review (seit E47, siehe [15](15_review.md))
-- [ ] **Großer Technik-Review**, sobald alle Hardware-Komponenten feststehen: ~~Verbindungstabelle~~ (erledigt 28.10.2026, [hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md)), ~~Ausfallanalyse~~ (erledigt 28.10.2026, [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md)), ~~Checkliste~~ (erledigt 28.10.2026, Funde in [15](15_review.md)), zweiter Blick von außen.
+- [ ] **Großer Technik-Review**, sobald alle Hardware-Komponenten feststehen: ~~Verbindungstabelle~~ (erledigt 28.10.2026, [hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md)), ~~Ausfallanalyse~~ (erledigt 28.10.2026, [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md)), ~~Checkliste~~ (erledigt 28.10.2026, mit Lücken, Funde und Grenzen in [15](15_review.md)), zweiter Blick von außen.
 - [x] ~~**Bestellliste Prio 1–4** aus den Bauteillisten der Verbindungstabelle.~~ Angelegt 28.10.2026: [hardware/bestellliste.md](../../hardware/bestellliste.md). Bestellt wird nach dem zweiten Blick von außen (E107).
 - [ ] **Doku-Review** beim Umbau des Repos (E107), inklusive der Funde in [15](15_review.md).
 
