@@ -314,9 +314,9 @@ Schritt 3 wurde zweimal unterbrochen (siehe „Grenzen dieses Durchgangs“), de
 | [18](18_projektplan.md), [08](08_offene_fragen_und_ideen.md), CLAUDE.md | Schritt 3 steht als „erledigt“, laut „Grenzen dieses Durchgangs“ wurden nach der Unterbrechung nicht alle Klassen wiederholt | Widerspruch | Gelöst: „erledigt, mit Lücken“, Hinweis für Schritt 4 in [18](18_projektplan.md) |
 | [Verbindungstabelle](../../hardware/verbindungstabelle.md), C07, C08 | Am zweiten I²C-Bus kommen im ungünstigsten Fall, wenn jedes Modul eigene Pull-ups mitbringt, ca. 1,2 kΩ zusammen (knapp 3 mA). R73, R74 erst nach Messung bestücken? | Strombelastbarkeit | Gelöst: mitbestellen, erst nach Messung einlöten (C07) |
 | [Verbindungstabelle](../../hardware/verbindungstabelle.md), D15 | HUB75-Pin 8 ist GND, hängt auf der Platine aber an nichts. Mit GND verbunden gäbe er dem schnellen Takt einen weiteren Rückweg | Störungen | Gelöst: an GND (D15) |
-| [Bestellliste](../../hardware/bestellliste.md), X4 | Der Wannenstecker 2 × 8 für die Platine (Prio 1) fehlt in der Bestellliste | Lieferbarkeit | Offen |
+| [Bestellliste](../../hardware/bestellliste.md), X4 | Der Wannenstecker 2 × 8 für die Platine (Prio 1) fehlt in der Bestellliste | Lieferbarkeit | Gelöst: bei Reichelt ergänzt |
 
-**Bestätigt:** Die Werte des SUP53P06-20-E3 stimmen mit dem Datenblatt (Schwelle −1 bis −3 V, 25 mΩ bei −4,5 V, Gate-Ladung 76 nC). Vishay nennt ohne Kühlkörper höchstens 40 K/W, die Rechnung mit 62 K/W liegt also auf der sicheren Seite. Der Fund zum Shunt von U13 stimmt: Adafruit gibt ihn mit 2 W an, bei 16–20 A wäre es das 13- bis 20-Fache. Pinbilanz 29 von 29, `build.py` erzeugt dieselben Dateien und meldet keine Hinweise. Die Bestellliste deckt alle Teile mit Prio 1–4 ab, bis auf X4.
+**Bestätigt:** Die Werte des SUP53P06-20-E3 stimmen mit dem Datenblatt (Schwelle −1 bis −3 V, 25 mΩ bei −4,5 V, Gate-Ladung 76 nC). Vishay nennt ohne Kühlkörper höchstens 40 K/W, die Rechnung mit 62 K/W liegt also auf der sicheren Seite. Der Fund zum Shunt von U13 stimmt: Adafruit gibt ihn mit 2 W an, bei 16–20 A wäre es das 13- bis 20-Fache. Pinbilanz 29 von 29, `build.py` erzeugt dieselben Dateien und meldet keine Hinweise. Die Bestellliste deckt alle Teile mit Prio 1–4 ab, X4 ist ergänzt.
 
 **Veraltet durch dieses Review, für den Umbau:**
 

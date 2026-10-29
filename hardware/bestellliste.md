@@ -1,6 +1,6 @@
 # Bestellliste Prio 1–4
 
-*Stand: 29. Oktober 2026. Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72). Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
+*Stand: 29. Oktober 2026. Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
 
 > **Wichtig: Preise und Lieferbarkeit sind fast alle NICHT geprüft.** Geprüft sind nur der SUP53P06-20-E3 (Mouser, ca. 3,72 €, lieferbar, 28.10.) und das Board ESP32-S3-DevKitC-1-N8R8 (DigiKey 50 Stück vorrätig, Mouser vergriffen, vom Nutzer geprüft am 29.10.2026). Alle anderen Preise sind Schätzungen. Die Recherche wurde zweimal von Nutzungsgrenzen unterbrochen, die Ergebnisse der ersten Runde sind verloren gegangen, und seit dem Abend des 28.10. sind Seitenabrufe bis zum 31.10.2026, 5 Uhr gesperrt (Einzelheiten in [15](../docs/konzept/15_review.md), „Grenzen dieses Durchgangs“). Links sind deshalb meist **Suchseiten** der Händler, keine geprüften Produktseiten. Vor dem Bestellen im Warenkorb Preis, Lagerbestand und genaue Typbezeichnung prüfen.
 
@@ -104,6 +104,7 @@ Links sind Suchseiten. Bei Widerständen ist ein Sortiment einfacher als einzeln
 
 | Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. |
 |---|---|---|---|---|---|
+| X4 | 1 | Wannenstecker HUB75 für die Platine | 2 × 8, gerade, 2,54 mm, z. B. **WSL 16G** (auf dem Breadboard reicht der Adafruit 2104) | 2 (1 Reserve) | unter 1 € |
 | X2 | 1 | Einspeiseklemme | Phoenix Contact **MKDS 3/2-5,08** (24 A, bis 2,5 mm²) | 2 (1 Reserve) | 2 × 1,50–2,50 € |
 | X6–X8, X10, X12–X14, X18, X19, X24, X3 | 1–4, Option | Stiftleisten | 1 × 40, gerade, 2,54 mm, zum Abbrechen (X3 aus einer 2 × 40) | 5 + 1 | 2–3 € |
 | U4, X9, Module | 1, 2 | Buchsenleisten | 1 × 40, 2,54 mm, auf Länge kürzen (2 × 22 für das DevKitC) | 6 | 4–6 € |
