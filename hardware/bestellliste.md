@@ -57,7 +57,7 @@ Links sind Suchseiten. Bei Widerständen ist ein Sortiment einfacher als einzeln
 | U5 | 2 | I/O-Erweiterung | **MCP23017-E/SP** (DIP-28 schmal) | 2 (1 Reserve) | 2 × 1,50–2,50 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=MCP23017-E%2FSP) |
 | U6, U7 | 1 | Pegelwandler | **74HCT245** DIP-20, **HCT, nicht HC** | 3 (1 Reserve) | 3 × 0,50–1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=74HCT245) |
 | U3 | 2 | Regler Watchdog | **MCP1702-3302E/TO** | 2 (1 Reserve) | 2 × 0,50–1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=MCP1702-3302) |
-| – | 1, 2 | IC-Sockel | 8-polig (2), 20-polig (3), 28-polig schmal (2) | 7 | 2–4 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=IC-Sockel) |
+| – | 1, 2 | IC-Sockel | 8-polig **mit gedrehten Kontakten** (2, für den ATtiny, E114), 20-polig (3), 28-polig schmal (2) | 7 | 2–4 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=IC-Sockel) |
 | Q2–Q5, Q7, Q8, Q10, Q12 | 2–4, Option | Kleinsignaltransistor | **BC547B** (oder C) | 20 | 1–2 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=BC547B) |
 | Q6 | Option | 12-V-Schalter Piezo | **BC557B** | 5 | unter 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=BC557B) |
 | D1 | 2 | Schottky-Diode | **1N5819** | 5 | unter 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=1N5819) |

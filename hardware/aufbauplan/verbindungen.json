@@ -3161,11 +3161,11 @@
   {
    "kennz": "–",
    "bauteil": "IC-Sockel",
-   "wert": "8-polig",
+   "wert": "8-polig, **mit gedrehten Kontakten** (Präzisionssockel)",
    "bauform": "DIP",
    "prio": "2",
    "prio_text": "2",
-   "hinweis": "",
+   "hinweis": "Der ATtiny wird vor jedem Flashen über USB umgesteckt (E114), ein Präzisionssockel verträgt das besser",
    "group": "B"
   },
   {

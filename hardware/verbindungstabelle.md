@@ -150,7 +150,7 @@ Aufbau und Begründung in [14](../docs/konzept/14_watchdog_hauptschalter.md). Hi
 
 Die beiden Ausgänge liegen auf Pins, die die ISP nicht benutzt. Würde der ATtiny später doch in der Schaltung programmiert, bewegt der Programmer nur Eingänge, die über 10 kΩ entkoppelt sind. Freigabe und Reset zucken dabei nicht. Takt: interner Oszillator, PB3 und PB4 sind deshalb frei. Fuses: BOD 2,7 V (E74).
 
-**Bauhinweis Flashen (E114):** Vor jedem Flashen oder Debuggen des ESP32 über USB den ATtiny aus dem Sockel nehmen, danach wieder einstecken (Kerbe beachten). Ebenso, solange die Firmware noch keine Lebenszeichen schickt. Ohne ATtiny bleibt der Hauptschalter aus (R6) und es gibt keinen Reset (R10). Lasten lassen sich nur mit eingestecktem ATtiny testen. Updates über WLAN brauchen das nicht.
+**Bauhinweis Flashen (E114):** Vor jedem Flashen oder Debuggen des ESP32 über USB den ATtiny aus dem Sockel nehmen, danach wieder einstecken. Ebenso, solange die Firmware noch keine Lebenszeichen schickt. **Den ATtiny nur stromlos ziehen und stecken**, wie das DevKitC (D14): Unter Strom bekommen die Beinchen in zufälliger Reihenfolge Kontakt, und verkehrt herum gesteckt liegen Plus und Minus vertauscht. Geflasht wird aber mit gestecktem Netzteil (A09). Reihenfolge: Netzteil ab, ATtiny ziehen, Netzteil an, flashen, Netzteil ab, ATtiny stecken (Kerbe beachten), Netzteil an. Ohne ATtiny bleibt der Hauptschalter aus (R6) und es gibt keinen Reset (R10). Lasten lassen sich nur mit eingestecktem ATtiny testen. Updates über WLAN brauchen das nicht.
 
 ### Bauteile B
 
@@ -169,7 +169,7 @@ Die beiden Ausgänge liegen auf Pins, die die ISP nicht benutzt. Würde der ATti
 | R11 | Kollektorwiderstand EN | 220 Ω | 0,25 W | 2 | |
 | R16 | Reset-Pull-up | 10 kΩ | 0,25 W | 2 | |
 | U2 | Watchdog | ATtiny85-20PU | DIP-8 im Sockel | 2 | E44 |
-| – | IC-Sockel | 8-polig | DIP | 2 | |
+| – | IC-Sockel | 8-polig, **mit gedrehten Kontakten** (Präzisionssockel) | DIP | 2 | Der ATtiny wird vor jedem Flashen über USB umgesteckt (E114), ein Präzisionssockel verträgt das besser |
 | U3 | Regler Watchdog | MCP1702-3302E/TO | TO-92 | 2 | E74. Pin 1 GND, 2 VIN, 3 VOUT |
 | C5 | Abblockkondensator | 100 nF / 50 V, Keramik | radial | 2 | |
 | C6, C7 | Regler-Kondensatoren | 1 µF / 50 V, Keramik X7R | radial | 2 | laut Datenblatt mindestens 1 µF am Ausgang |
@@ -588,7 +588,7 @@ Was die Schaltung von der Firmware verlangt. Die Regeln aus [03](../docs/konzept
 - **Fehlende Hardware abschalten:** Funktionen, deren Teile noch nicht aufgebaut sind (z. B. Leck und Füllstand vor Prio 4), in der Konfiguration ausschalten. Sonst meldet der Pull-up dauernd „nass“ bzw. ein Leck.
 - **Umgekehrte Logik:** GPA2 High = Umwälzpumpe **aus** (G15). Lüfter-PWM invertiert ausgeben, 25 kHz (G41).
 - **Dosierpumpen:** Servo-Signal nur senden, solange der Pumpenschalter an ist (GPB4 bzw. GPB5 High, E108), und nur im Vorwärts- und Stoppbereich (≤ 1600 µs, [03](../docs/konzept/03_firmware_und_betrieb.md)).
-- **Reihenfolge (E114):** Lebenszeichen an den Watchdog (GPIO16) und Update über WLAN mit Rollback (E111) gehören zu den ersten Funktionen der Firmware. Bis dahin wird über USB geflasht, und dafür muss der ATtiny jedes Mal aus dem Sockel. Danach laufen Updates nur noch über WLAN, das Gehäuse bleibt zu. Nach dem Neustart eines Updates muss die neue Firmware innerhalb von ca. 3 s wieder Lebenszeichen schicken (E111), Regelschleife und Lebenszeichen deshalb vor WLAN und Matter starten.
+- **Reihenfolge (E114):** Lebenszeichen an den Watchdog (GPIO16) und Update über WLAN mit Rollback (E111) gehören zu den ersten Funktionen der Firmware. Bis dahin wird über USB geflasht, und dafür muss der ATtiny jedes Mal aus dem Sockel. Danach laufen Updates nur noch über WLAN, das Gehäuse bleibt zu. Nach **jedem** Neustart, nicht nur nach einem Update, muss die Firmware innerhalb von ca. 3 s wieder Lebenszeichen schicken (E111), sonst zählt der Neustart für die Sperre (E45). Regelschleife und Lebenszeichen deshalb vor WLAN und Matter starten.
 - **Konsole über USB:** GPIO43 ist Matrix R1. Die Ausgabe der Firmware läuft über das native USB (in ESP-IDF „USB Serial/JTAG“), nicht über UART0. Nur der Bootloader schreibt beim Start noch kurz auf GPIO43, das ist harmlos.
 - **Matrix:** OE erst freigeben, wenn der DMA-Strom läuft. Helligkeitssumme auf ca. 1 A deckeln ([13](../docs/konzept/13_led_matrix.md)).
 - **Hauptschalter:** Q1 braucht nach der Freigabe ca. 3 ms bis „an“ und nach dem Wegnehmen ca. 45 ms bis „aus“ (B, E87). Lasten nach der Freigabe erst einschalten, wenn Q1 an ist.
