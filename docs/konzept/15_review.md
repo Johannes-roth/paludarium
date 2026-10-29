@@ -349,7 +349,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 | Baugruppe | Prio 1–4 | Rest | Bemerkung |
 |---|---|---|---|
 | A | geprüft | – (alles Prio 1–4, F2/F3 nur Werte) | 1 neuer Fund (S4-01), 2 bestätigt. Korrektur S4-01 wartet auf Rückfrage |
-| B | offen | offen | |
+| B | geprüft | – (alles Prio 2 oder Option) | 1 neuer Fund (S4-04), 1 Hinweis (S4-05). S4-04 wartet auf Rückfrage |
 | C | offen | offen | |
 | D | offen | offen | |
 | E | offen | offen | |
@@ -364,16 +364,21 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 | S4-01 | A (A07, A08, D19, G19) | **Rückströme des 5-V-Kreises:** Die Lasten am 5-V-Kreis (Matrix bis 2 A, Umwälzpumpe 0,6 A, ESP32) führen ihren Strom über die GND-Pins von U1 zurück, zusammen bis ca. 3,2 A. Ein Header-Pin des Pololu trägt 3 A, deshalb nutzt A08 beide VOUT-Pins. Für GND steht das nirgends, und für den Minus von X5 (Matrix, D19) ist kein Draht angegeben: Er liefe sonst über die Bahnen der Lochrasterplatine (E86: über ca. 1 A als Draht) | Hinweis | Offen, Rückfrage: in A07 „beide GND-Pins“, in D19 „Minus von X5 als Draht 0,75 mm² direkt an U1 GND“ |
 | S4-02 | A (F7, F8, E103) | **Ob F7 und F8 auslösen, ist nicht belegt.** Pololu nennt für den D36V50F5 nur „over-current and short-circuit protection“, keinen Strom, dazu einen Unterspannungsschutz am Ausgang. Bei vielen Wandlern führt der in einen Hiccup-Betrieb mit wenig mittlerem Strom. Dann löst eine flinke Sicherung womöglich gar nicht aus, und der 5-V-Kreis bricht immer wieder ein: ESP32, Watchdog und Piezo sind aus, im Gerät merkt es niemand, nur der Wächter in der Cloud. Der Test steht schon in [08](08_offene_fragen_und_ideen.md) („Kurzschluss an einem Abgang nach außen“), es fehlt nur, was dann zu tun ist | Mittel (bekannt) | Bestätigt. Test vor dem Einbau ins Becken. Plan B noch offen, erst nach dem Test entscheiden (E104) |
 | S4-03 | A (X1, Netze) | X1 trägt 15 A (7,5 A pro Kontakt), nicht 20 A. Das ist in E81 bewusst so entschieden, der Stecker am Netzteil hat dieselbe Grenze. Die Tabelle „Netze“ sagt bei `+12V_IN` pauschal „für 20 A ausgelegt“ | Hinweis | Bestätigt, kein Handlungsbedarf |
+| S4-04 | B (B10, B13, E111) | **Entwickeln und Flashen mit eingestecktem Watchdog.** Solange die Firmware noch keine Lebenszeichen schickt (erste Schritte am Breadboard ab Prio 2), im Download-Modus beim Flashen über USB und beim Debuggen setzt der ATtiny den ESP32 nach ca. 30 s über EN zurück. Jeder dieser Eingriffe zählt für die Sperre nach N Eingriffen (E45). Ein Flashvorgang kann so abbrechen, und für einen Einsteiger sieht es aus wie ein Fehler in der Firmware. Steht nirgends | Mittel (Aufbau, nicht Sicherheit) | Offen, Rückfrage |
+| S4-05 | B (Q1, E112) | Der SUP53P06-20-E3 verträgt höchstens **150 °C** in der Sperrschicht, der alte IPP120P04P4L-03 175 °C. Bis Prio 4 reicht das auch im Fehlerfall (Rechnung unten), für die Entscheidung vor Prio 6 muss mit 150 °C gerechnet werden | Hinweis | Für die Entscheidung vor Prio 6 ([08](08_offene_fragen_und_ideen.md)) |
 
 **Ohne Fund geprüft:**
 
 - **A (Prio 1–4):** Netzteil nach dem aktuellen Datenblatt (meanwell.com, Fassung 2026-04-03): 12 V ±5 % (11,4–12,6 V), Überlast bei 105–135 % der Leistung mit Hiccup, Überspannung bei 105–135 % (12,6–16,2 V), −V am Schutzleiter, Pinbelegung R7B (1 und 4 Plus, 2 und 3 Minus), Anstiegszeit 50 ms, Kabel 16 AWG. Gate von Q1 bei 16,2 V: −13,3 V (erlaubt ±20 V). Strombudget nachgerechnet: 12,7 A am Netzteil, 11,2 A durch Q1. F1 (3,15 A T) trägt höchstens ca. 1,6 A (3,2 A bei 5 V, 11,4 V, 88 %). D36V50F5: EN mit 100 kΩ nach VIN (offen = an), 3 A pro Header-Pin, Eingang bis 50 V, Verpolschutz bis 40 V, Soft-Start. Querschnitte A02–A18 passen zu den Strömen. C1 (25 V) liegt über der Überspannungsgrenze. Einschalten, Abschalten und USB ohne Netzteil (A09) wie beschrieben.
+
+- **B (Prio 2):** Q1 nach Datenblatt (Vishay, Rev. C 2020): Pins 1 G, 2 D (Fahne), 3 S, Gate ±20 V, Schwelle −1 bis −3 V, 19,5 mΩ bei −10 V, Sperrschicht höchstens 150 °C. Gate über R1/R2: −9,6 bis −10,3 V (bei 16,2 V Überspannung −13,3 V), Gate-Strom ca. 1 mA, Basisstrom von Q2/Q3 ca. 0,25 mA (sicher gesättigt). Q2 an, Q3 aus: kein Strompfad. Beim Einstecken teilen C3/C4 einen Sprung auf ca. −0,75 V am Gate, unter der Schwelle. Einschalten nach ca. 2,8 ms, Flanke ca. 16 V/ms, Ausschalten nach ca. 36 ms plus 7,5 ms Übergang, dabei ca. 0,17 J bei 11 A, im sicheren Arbeitsbereich. Wärme bei 4,7 A ca. 0,6 W, ca. 35 K bei 62 K/W. **Fehlerfall bis Prio 4:** U11 begrenzt seinen Eingangsstrom auf ca. 5 A (Pololu), mit beiden Pumpen und CO2 also höchstens ca. 7,5 A durch Q1, ca. 1,5 W, Sperrschicht ca. 135 °C bei 40 °C Gehäuseluft, knapp unter 150 °C. Ein harter Kurzschluss löst F4 oder den Hiccup aus, bevor Q1 heiß wird. Pegel: B09 3,0 V an GPB3, B10 3,0 V an PB2 (ATtiny erkennt ab 0,6 × VCC = 2,0 V), B20 3,1–3,4 V an GPB6. Bei 16,2 V Überspannung 4,4 V an GPB6, über VDD + 0,6 V, der Klemmstrom bleibt mit ca. 70 µA weit unter den erlaubten 20 mA (gilt ebenso für G48). Reset über Q4/R11 zieht EN auf ca. 0,1 V. ATtiny stromlos oder im Reset: R6 und R10 halten Q3 und Q4 aus, GPB3 liest „gesperrt“. MCP1702 nach Datenblatt: TO-92 Pin 1 GND, 2 VIN, 3 VOUT, Eingang bis 13,2 V, stabil ab 1 µF. Selbsttest Schritt 5: Die Kondensatoren hinter Q1 entladen sich über U12 und den Teiler in deutlich unter 10 s.
 
 **Datenblätter, die nicht abgerufen werden konnten:**
 
 - Meanwell GST220A: Der Link in der Tabelle (meanwellaustralia.com.au) ließ sich mit dem Werkzeug nicht direkt öffnen. Gelesen wurde die aktuelle Fassung auf meanwell.com, gleiche Werte.
 - Kycon KPJX-PM-4S: kein Datenblatt des Herstellers gefunden, nur Händlerangaben (RS, Jameco: 7,5 A pro Kontakt).
 - Pololu D36V50F5: Produktseite gelesen, einen Kurzschlussstrom nennt Pololu nicht (S4-02).
+- ATtiny85 und BC547: Datenblätter nicht abgerufen, Werte aus Kenntnis (ATtiny85: 0–10 MHz ab 2,7 V, Eingang High ab 0,6 × VCC; BC547 im TO-92: C-B-E). Die Pinbelegung jedes BC547 steht ohnehin als Prüfpunkt in der Tabelle.
 
 **Veraltetes in anderen Dateien (nur notiert, für den Umbau):**
 
