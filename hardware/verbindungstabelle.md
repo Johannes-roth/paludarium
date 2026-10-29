@@ -15,7 +15,7 @@ Hier steht **jede Leitung des Geräts** im Zielbild: woher, wohin, was sie führ
 | Signal / Strom | Was die Leitung führt, bei Lasten der höchste Dauerstrom |
 | Spannung | Höchste Spannung, die im Betrieb anliegt |
 | Bezug | Auf welche Masse sich die Spannung bezieht. Fast überall GND. Bei Lasten hinter einem D4184 ist der Minuspol **geschaltet** (siehe Netze) |
-| Ausführung | Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistung), Draht (verlötet) oder Steckverbinder (E49). „Breadboard“ steht nur dort, wo der erste Aufbau anders aussieht als die Platine. Bei Kabeln, die von der Platine abgehen, gilt die Stiftleiste für den Erstaufbau, im Endausbau kommt JST-XH (E99, „Stecker“ unten) |
+| Ausführung | Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistung), Draht (verlötet) oder Steckverbinder (E49). „Breadboard“ steht nur dort, wo der erste Aufbau anders aussieht als die Platine. Bei Kabeln, die von der Platine abgehen, gilt die Stiftleiste für den Erstaufbau, im Endausbau kommt JST-XH (E99, „Stecker“ unten). **Querschnitte sind Mindestwerte**, dicker ist erlaubt, wenn er an den Anschluss passt. Welche Querschnitte gekauft werden, entscheidet der Nutzer später (29.10.2026) |
 | Prio | Hardware-Priorität aus [18](../docs/konzept/18_projektplan.md), in der die Leitung gebraucht wird (1–6). „Option“: vorbereitet, nur bei Bedarf bestückt. „Reserve“: frei gehalten |
 | Bemerkung | Pull-up, Pull-down, sicherer Zustand, Besonderheiten |
 
