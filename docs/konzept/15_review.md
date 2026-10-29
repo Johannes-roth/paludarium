@@ -78,6 +78,8 @@ Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungsta
 
 Jemand, der nicht am Konzept mitgeschrieben hat, prüft Verbindungstabelle und Ausfallanalyse.
 
+**Läuft seit 29.10.2026:** Stand, Funde und Grenzen unten in „Schritt 4 · Zweiter Blick von außen (29.10.2026)“.
+
 ### Wann Schritte wiederholt werden
 
 Frage des Nutzers vom 28.10.2026: Was ist zu tun, wenn später ein Teil dazukommt oder ersetzt wird?
@@ -337,6 +339,32 @@ HUB75-Pin 8 ist GND (E90). Dabei aufgefallen, noch nicht bearbeitet, damit der U
 | [13](13_led_matrix.md), „Ressourcen am S3“ | Nennt „5 Adresse“. E entfällt, und der RT5960 braucht nach Datenblatt vermutlich nur drei Leitungen | Veraltet | Offen, Doku-Review beim Umbau |
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md), FD04 | Maßnahme „JP1 erst nach Messung“. Die Messung ist erfolgt, JP1 bleibt offen | Veraltet | Offen, Doku-Review beim Umbau |
 | [Verbindungstabelle](../../hardware/verbindungstabelle.md), D11 | GPIO47 hängt weiter an U7 A5, dessen Ausgang B5 auf den offenen JP1 führt. Wird GPIO47 als Reserve genutzt (zweiter I²C-Bus, E100), liegt U7 A5 an dieser Leitung. Vermutlich harmlos, solange JP1 offen bleibt | Zu prüfen | Erledigt am 28.10.2026 (E108): GPIO47 trägt jetzt die Adressleitung A über U7 A1, U7 A5 liegt an GND, JP1 entfällt |
+
+### Schritt 4 · Zweiter Blick von außen (29.10.2026)
+
+Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbindungstabelle](../../hardware/verbindungstabelle.md) gegen die Checkliste aus Teil 1, Schritt 3, zuerst alles mit Prio 1–4, Baugruppe für Baugruppe (A bis G), danach den Rest, am Ende die [Bestellliste](../../hardware/bestellliste.md). Fundlisten in 15 und Begründungen in 07 werden zu einer Baugruppe erst nach der eigenen Prüfung gelesen. Branch `claude/review-schritt4`.
+
+**Stand (damit ein neuer Chat weitermachen kann):**
+
+| Baugruppe | Prio 1–4 | Rest | Bemerkung |
+|---|---|---|---|
+| A | offen | offen | |
+| B | offen | offen | |
+| C | offen | offen | |
+| D | offen | offen | |
+| E | offen | offen | |
+| F | offen | offen | |
+| G | offen | offen | |
+| Bestellliste | offen | – | |
+
+**Funde:**
+
+| Nr. | Baugruppe | Fund | Schwere | Stand |
+|---|---|---|---|---|
+
+**Datenblätter, die nicht abgerufen werden konnten:**
+
+**Veraltetes in anderen Dateien (nur notiert, für den Umbau):**
 
 ### README-Review (26.10.2026)
 
