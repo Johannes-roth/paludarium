@@ -413,7 +413,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 - **Datenblätter nur aus Händlerangaben oder gar nicht:** siehe Liste oben, außerdem nicht geöffnet: DFR0821, DFR0523 (Servo-Eingang), Adapter des KIT0021, INA219 selbst (Werte aus Adafruit und Schritt 3), BAT85, Phoenix MKDS, Sicherungshalter von Wittko, die Seiten zu den D4184-Modulen (ProtoSupplies, Codrey). Vom U3V50F24 nur Händlerseiten (Schaltgrenze 5 A).
 
 **Veraltetes in anderen Dateien (nur notiert, für den Umbau):**
-- [03](03_firmware_und_betrieb.md), „Bewusst akzeptiertes Restrisiko“, und [04](04_bedienung_und_alarme.md): E116 nachtragen (Matrix ohne 3,3 V, Bedienhinweis „Zeile steht hell: Gerät vom Strom trennen“). In der [Ausfallanalyse](../../hardware/ausfallanalyse.md) beim „3,3-V-Regler aus“ ergänzen.
+- [03](03_firmware_und_betrieb.md), „Bewusst akzeptiertes Restrisiko“, und [04](04_bedienung_und_alarme.md): E116 nachtragen (Matrix ohne 3,3 V, Bedienhinweis „Zeile steht hell: Gerät kurz vom Strom trennen, X5 abziehen, wieder einstecken, die Pumpe läuft weiter“). In der [Ausfallanalyse](../../hardware/ausfallanalyse.md) beim „3,3-V-Regler aus“ ergänzen.
 - [08](08_offene_fragen_und_ideen.md), „Kurzschluss hinter dem Strommesser des Neblers“: entschieden (E115), abhaken.
 - [14](14_watchdog_hauptschalter.md), [18](18_projektplan.md): auf E114 verweisen (ATtiny vor dem Flashen über USB ziehen, Lebenszeichen und WLAN-Update früh).
 - [07](07_entscheidungen.md), E99: „JST PH am Adafruit 4965“, der Sensor hat eine Stiftleiste (S4-13).
@@ -421,6 +421,14 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 
 - [Ausfallanalyse](../../hardware/ausfallanalyse.md), FD02: „Watchdog (Neustart nach ca. 1 s)“. Seit E111 fällt die Freigabe nach ca. 3 s weg, der Neustart kommt erst nach ca. 30 s. Hängt der ESP32 mit OE aktiv auf Low, kann eine Zeile also bis zu ca. 30 s leuchten (die Watchdogs in ESP-IDF starten bei den meisten Hängern früher neu).
 - [Ausfallanalyse](../../hardware/ausfallanalyse.md), „3,3-V-Regler des DevKitC aus“: Folge für die Matrix fehlt (S4-07).
+
+### Review von PR #23 (29.10.2026)
+
+Ein eigener Claude-Durchgang hat die Änderungen von PR #23 (Schritt 4) geprüft, vor allem E114–E116, V73–V77 und die Verbindungstabelle. Geprüft wurden die Änderungen des PR, nicht Schritt 4 für jede Leitung neu. Die Entscheidungen hat der Nutzer im Gespräch Punkt für Punkt bestätigt.
+
+| Datei | Fund | Klasse | Stand |
+|---|---|---|---|
+| [07](07_entscheidungen.md), E116, [Verbindungstabelle](../../hardware/verbindungstabelle.md), D14 | Der Bedienhinweis „Gerät vom Strom trennen“ stoppt auch die Umwälzpumpe, und zwar genau bei dem Ausfall, für den E95 sie weiterlaufen lässt (3,3-V-Regler aus). E116 begründet die Ungefährlichkeit selbst mit der laufenden Pumpe. Widerspricht Regel 3 | Widerspruch, Sicherer Zustand pro Last | Gelöst: Gerät kurz trennen, X5 abziehen, wieder einstecken. Die Pumpe läuft weiter |
 
 ### README-Review (26.10.2026)
 

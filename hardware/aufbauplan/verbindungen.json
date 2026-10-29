@@ -4798,7 +4798,7 @@
    "ausfuehrung": "wie D01",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten. Ebenso, wenn der 3,3-V-Regler des DevKitC ausfällt: R20 hängt dann an einer Leitung nahe 0 V und zieht OE sogar nach unten. Für Tiere und Pflanzen ungefährlich, das Panel kann bei längerem Leuchten Schaden nehmen (1/64-Scan). Bewusst akzeptiert (E116). **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, Gerät vom Strom trennen",
+   "bemerkung": "R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten. Ebenso, wenn der 3,3-V-Regler des DevKitC ausfällt: R20 hängt dann an einer Leitung nahe 0 V und zieht OE sogar nach unten. Für Tiere und Pflanzen ungefährlich, das Panel kann bei längerem Leuchten Schaden nehmen (1/64-Scan). Bewusst akzeptiert (E116). **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, Gerät kurz vom Strom trennen, Gehäuse öffnen, X5 abziehen, Gerät wieder einstecken. So läuft die Umwälzpumpe weiter (E95), die Matrix bleibt bis zur Reparatur dunkel",
    "bauteile": [
     "U4",
     "U7",
