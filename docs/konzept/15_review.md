@@ -351,7 +351,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 | A | geprüft | – (alles Prio 1–4, F2/F3 nur Werte) | 1 neuer Fund (S4-01), 2 bestätigt. Korrektur S4-01 wartet auf Rückfrage |
 | B | geprüft | – (alles Prio 2 oder Option) | 1 neuer Fund (S4-04), 1 Hinweis (S4-05). S4-04 wartet auf Rückfrage |
 | C | geprüft | Prio 6 (GPIO1, 21, 39) nur Pinzustand | 1 Fund (S4-06), in der Tabelle korrigiert. Offener Prüfpunkt „Strombedarf am 3,3-V-Regler“ erledigt (unten) |
-| D | offen | offen | |
+| D | geprüft | D10 (Option) mitgeprüft | 2 neue Hinweise (S4-07, S4-08), S4-08 in der Tabelle ergänzt, S4-07 wartet auf Rückfrage |
 | E | offen | offen | |
 | F | offen | offen | |
 | G | offen | offen | |
@@ -367,6 +367,8 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 | S4-04 | B (B10, B13, E111) | **Entwickeln und Flashen mit eingestecktem Watchdog.** Solange die Firmware noch keine Lebenszeichen schickt (erste Schritte am Breadboard ab Prio 2), im Download-Modus beim Flashen über USB und beim Debuggen setzt der ATtiny den ESP32 nach ca. 30 s über EN zurück. Jeder dieser Eingriffe zählt für die Sperre nach N Eingriffen (E45). Ein Flashvorgang kann so abbrechen, und für einen Einsteiger sieht es aus wie ein Fehler in der Firmware. Steht nirgends | Mittel (Aufbau, nicht Sicherheit) | Offen, Rückfrage |
 | S4-05 | B (Q1, E112) | Der SUP53P06-20-E3 verträgt höchstens **150 °C** in der Sperrschicht, der alte IPP120P04P4L-03 175 °C. Bis Prio 4 reicht das auch im Fehlerfall (Rechnung unten), für die Entscheidung vor Prio 6 muss mit 150 °C gerechnet werden | Hinweis | Für die Entscheidung vor Prio 6 ([08](08_offene_fragen_und_ideen.md)) |
 | S4-06 | C (B07, Regeln für die Pinwahl, E89) | GPIO15 und GPIO16 haben beim Einschalten doch einen **Low-Puls von ca. 60 µs** (im Datenblatt heißen sie XTAL_32K_P/N, Tabelle 2-2, und Hardware Design Guidelines). B07 sagte „kein Puls“. Harmlos: Low heißt Hauptschalter aus, und an PB2 des ATtiny ist Low ohnehin der Ruhezustand | Hinweis | **Korrigiert** in B07 und den Regeln für die Pinwahl (Faktenkorrektur ohne Änderung am Aufbau). E89 in 07 nennt den Puls nicht, für den Umbau |
+| S4-07 | D (D14, Ausfallanalyse „3,3-V-Regler aus“) | **Fällt der 3,3-V-Regler aus, leuchtet die Matrix.** R20 hängt an `+3V3`. Ohne 3,3 V liegt diese Leitung nahe 0 V (ESP32, MCP23017 und Sensoren hängen unversorgt daran) und zieht OE nach unten statt nach oben. Die Pegelwandler laufen an 5 V weiter, die Matrix ist also freigegeben und zeigt eine Zeile dauerhaft mit zufälligen oder den letzten Daten, bis zu ca. 2 A (bei mehr löst F8 aus). Für die Tiere ungefährlich, die Umwälzpumpe läuft (E95). Aber Licht im Schlafzimmer, eine Zeile mit vielfacher Helligkeit, und der Ausfall bleibt im Gerät stumm (Piezo hängt am ESP32). Die Ausfallanalyse bewertet „3,3-V-Regler aus“ als ok, ohne die Matrix. Abhilfe ginge nur mit zusätzlicher Schaltung | Hinweis | Offen, Vorschlag: bewusst akzeptieren (E104), beim Umbau in der Ausfallanalyse nachtragen. Rückfrage |
+| S4-08 | D (Ausführung) | Das Panel hat zwei HUB75-Stecker (IN rechts, OUT links, [13](13_led_matrix.md)). Steckt das Kabel in OUT, treiben die 74HCT245 gegen Ausgänge des Panels. Die Tabelle nannte nur „MARK“ für Pin 1 | Hinweis | **Ergänzt** als Bauhinweis in Baugruppe D |
 
 **Ohne Fund geprüft:**
 
@@ -376,15 +378,21 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 
 - **C (Prio 1–4):** Schaltplan DevKitC v1.1 (Espressif, 30.11.2022): Regler SGM2212-3.3 (800 mA), zwei Schottky-Dioden 1N5819HW von den USB-Buchsen auf 5 V (A09 stimmt; Espressif nennt die drei Versorgungsarten „mutually exclusive“, die Dioden verhindern aber die Rückspeisung in den USB-Anschluss), EN mit 10 kΩ und 1 µF, Pinbelegung J1/J3 wie in der Tabelle. **Strombedarf am 3,3-V-Regler** (offener Prüfpunkt oben): ESP32-S3 beim Senden bis 340 mA (Datenblatt Tabelle 5-7) plus Octal-PSRAM, dazu ca. 30 mA an externen 3,3-V-Lasten, im Fehlerfall bis 4 × 70 mA (nasse Fühlerkabel über 47 Ω): unter ca. 0,7 A, der SGM2212 reicht. Pinzustände nach Datenblatt v2.2, Tabelle 2-1: GPIO40 (OE) ohne Pull beim Reset, R20 hält OE also hoch. GPIO39 Pull-up nur, solange EFUSE_DIS_PAD_JTAG nicht gebrannt ist. GPIO45/46 Pull-down, GPIO0, 43, 44 Pull-up, GPIO47/48 ohne Puls. ESP32-Eingänge: High ab 0,75 × VDD, interne Pulls ca. 45 kΩ, Ausgänge High mindestens 2,64 V (genug für 74HCT245 und BC547). MCP23017 (Datenblatt DS20001952): GPIO Low bis 0,2 × VDD, High ab 0,8 × VDD, RESET ebenso, höchstens 25 mA pro Ausgang, Klemmstrom ±20 mA, GPA7/GPB7 nur Ausgang. Reset über EN: R11 entlädt die 1 µF auf dem Board mit höchstens 15 mA. Offene Eingänge am MCP haben alle einen Pull (intern oder R8, R36/R37, R64, R66). Pull-ups am zweiten I²C-Bus im ungünstigsten Fall ca. 1,4 kΩ, unter 3 mA.
 
+- **D (Prio 1):** Pinbelegung 74HCT245 (1 DIR, 2–9 A1–A8, 10 GND, 11–18 B8–B1, 19 OE̅, 20 VCC) und Zuordnung A → B in D01–D14 stimmen, DIR an 5 V heißt A → B, OE̅ an GND heißt immer frei. HUB75-Belegung (1 R1, 2 G1, 3 B1, 4 GND, 5 R2, 6 G2, 7 B2, 8 GND, 9–12 A–D, 13 CLK, 14 LAT, 15 OE, 16 GND) passt zu den Leitungen. HCT erkennt 3,3 V sicher (High ab 2,0 V), die Ausgänge des ESP32 liefern mindestens 2,64 V. Alle unbenutzten Eingänge von U7 liegen an GND (D11, D16, D10 falls D nicht gebraucht). Beim Einschalten folgt `+3V3` dem 5-V-Kreis innerhalb von Millisekunden, OE ist also hoch, bevor das Panel arbeitet. Reset durch den Watchdog: GPIO40 hochohmig, R20 hält OE hoch. Strapping-Pins an Eingängen der 74HCT245 ziehen nichts. Matrix-Strom über JST-XH (3 A) und AWG 22 bei 2 A ungedeckelt in Ordnung.
+
 **Datenblätter, die nicht abgerufen werden konnten:**
 
 - Meanwell GST220A: Der Link in der Tabelle (meanwellaustralia.com.au) ließ sich mit dem Werkzeug nicht direkt öffnen. Gelesen wurde die aktuelle Fassung auf meanwell.com, gleiche Werte.
 - Kycon KPJX-PM-4S: kein Datenblatt des Herstellers gefunden, nur Händlerangaben (RS, Jameco: 7,5 A pro Kontakt).
 - Pololu D36V50F5: Produktseite gelesen, einen Kurzschlussstrom nennt Pololu nicht (S4-02).
 - ESP32-S3: Datenblatt v2.2 und Hardware Design Guidelines gelesen (Link der Tabelle führt auf dieselbe Datei).
+- 74HCT245: Datenblatt nicht abgerufen, Standardwerte (High ab 2,0 V bei 5 V).
 - ATtiny85 und BC547: Datenblätter nicht abgerufen, Werte aus Kenntnis (ATtiny85: 0–10 MHz ab 2,7 V, Eingang High ab 0,6 × VCC; BC547 im TO-92: C-B-E). Die Pinbelegung jedes BC547 steht ohnehin als Prüfpunkt in der Tabelle.
 
 **Veraltetes in anderen Dateien (nur notiert, für den Umbau):**
+
+- [Ausfallanalyse](../../hardware/ausfallanalyse.md), FD02: „Watchdog (Neustart nach ca. 1 s)“. Seit E111 fällt die Freigabe nach ca. 3 s weg, der Neustart kommt erst nach ca. 30 s. Hängt der ESP32 mit OE aktiv auf Low, kann eine Zeile also bis zu ca. 30 s leuchten (die Watchdogs in ESP-IDF starten bei den meisten Hängern früher neu).
+- [Ausfallanalyse](../../hardware/ausfallanalyse.md), „3,3-V-Regler des DevKitC aus“: Folge für die Matrix fehlt (S4-07).
 
 ### README-Review (26.10.2026)
 
