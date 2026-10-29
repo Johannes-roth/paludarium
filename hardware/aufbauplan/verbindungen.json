@@ -2327,7 +2327,7 @@
    "bauform": "0,25 W",
    "prio": "2",
    "prio_text": "2",
-   "hinweis": "E108",
+   "hinweis": "E108. Mitbestellen, erst nach Messung einlöten (C07)",
    "group": "C",
    "ref": "R73"
   },
@@ -2338,7 +2338,7 @@
    "bauform": "0,25 W",
    "prio": "2",
    "prio_text": "2",
-   "hinweis": "E108",
+   "hinweis": "E108. Mitbestellen, erst nach Messung einlöten (C07)",
    "group": "C",
    "ref": "R74"
   },
@@ -4391,7 +4391,7 @@
    "ausfuehrung": "Stiftleiste, verlötet",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "R73 (4,7 kΩ) → `+3V3`. Zweiter Bus (E100, E108). GPIO4 hat beim Start nur einen kurzen Low-Puls, harmlos. Zusammen mit den Pull-ups der Module ca. 1,5–2,5 kΩ, unter 3 mA: in Ordnung",
+   "bemerkung": "R73 (4,7 kΩ) → `+3V3`. Zweiter Bus (E100, E108). GPIO4 hat beim Start nur einen kurzen Low-Puls, harmlos. Mit den Pull-ups der Module im ungünstigsten Fall ca. 1,2 kΩ, knapp 3 mA. **R73, R74 erst nach Messung einlöten:** alle Module gesteckt, stromlos, Widerstand SDA → `+3V3` messen. Unter ca. 2 kΩ bleiben R73 und R74 weg",
    "bauteile": [
     "U10",
     "U13",
@@ -4401,7 +4401,8 @@
     "U9"
    ],
    "kleinteile": [
-    "R73"
+    "R73",
+    "R74"
    ],
    "kind": "signal",
    "volt": 3.3,
@@ -4425,7 +4426,7 @@
    "ausfuehrung": "Stiftleiste, verlötet",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "R74 (4,7 kΩ) → `+3V3`",
+   "bemerkung": "R74 (4,7 kΩ) → `+3V3`, nach Messung wie C07",
    "bauteile": [
     "U10",
     "U13",
@@ -4815,7 +4816,7 @@
   {
    "nr": "D15",
    "group": "D",
-   "von": "HUB75 Pin 4, 16",
+   "von": "HUB75 Pin 4, 8, 16",
    "nach": "GND",
    "signal": "Masse der Signale",
    "spannung": "–",
@@ -4823,7 +4824,7 @@
    "ausfuehrung": "Flachbandkabel, Wannenstecker",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "Pin 8 ist ebenfalls GND (gemessen 28.10.2026)",
+   "bemerkung": "Pin 8 ist am Panel GND (gemessen 28.10.2026) und wird seit dem Review von PR #20 auch auf der Platine an GND gelegt, auf dem Breadboard am Adafruit 2104 ebenso",
    "bauteile": [
     "GND",
     "X4"

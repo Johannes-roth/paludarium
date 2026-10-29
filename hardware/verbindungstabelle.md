@@ -308,7 +308,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 
 **Sicherer Zustand (E90):** R20 zieht OE vor dem Pegelwandler auf High. Solange der ESP32 nicht aktiv treibt (Start, Absturz, Reset), bleibt die Matrix dunkel, und keine Zeile kann mit voller Last stehen bleiben ([13](../docs/konzept/13_led_matrix.md)). Deshalb liegt OE auf einem normalen Pin (GPIO40) und nicht auf einem Strapping-Pin: GPIO45/46 brauchen beim Start Low und vertragen keinen Pull-up.
 
-**HUB75-Pin 8 (E90):** Auf manchen Panels ist Pin 8 nicht E, sondern GND. Dann würde der Pegelwandler gegen Masse treiben. Deshalb war für E ein Jumper JP1 vorgesehen, der erst nach der Messung gesteckt wird. **Ergebnis (28.10.2026):** Pin 8 ist GND. Seit E108 entfallen die Leitung E und JP1 ganz, der Eingang U7 A5 liegt an GND (D11), am Wannenstecker hängt Pin 8 an nichts außer der Masse des Panels.
+**HUB75-Pin 8 (E90):** Auf manchen Panels ist Pin 8 nicht E, sondern GND. Dann würde der Pegelwandler gegen Masse treiben. Deshalb war für E ein Jumper JP1 vorgesehen, der erst nach der Messung gesteckt wird. **Ergebnis (28.10.2026):** Pin 8 ist GND. Seit E108 entfallen die Leitung E und JP1 ganz, der Eingang U7 A5 liegt an GND (D11), Pin 8 wird wie Pin 4 und 16 mit GND verbunden (D15): ein weiterer Rückweg für den schnellen Takt. Bei einem anderen Panel, bei dem Pin 8 die Leitung E ist, läge E damit nur fest auf Low, kaputt geht nichts.
 
 **Ausführung (E90):** Auf dem Breadboard der **Adafruit IDC Breakout Helper 2x8** (Produkt 2104): Die Buchse sitzt über der Mittelrille, das Flachbandkabel wird oben aufgesteckt. Auf der Platine ein **Wannenstecker 2 × 8** (gerade, 2,54 mm, z. B. WSL 16G). Die Nase des Wannensteckers sorgt dafür, dass das Kabel nur richtig herum passt. Flachbandkabel 16-polig mit zwei Pfostenbuchsen, Pin 1 am Panel ist mit „MARK“ markiert. Kabel möglichst kurz halten (unter ca. 50 cm).
 
@@ -328,7 +328,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 | D12 | ESP32 GPIO42 | U6 A7 (8) → B7 (12) → HUB75 Pin 13 | CLK (Takt) | 3,3 V → 5 V | GND | wie D01 | 1 | Schnellste Leitung. Bei Bildfehlern 33 Ω in Reihe am Ausgang ergänzen |
 | D13 | ESP32 GPIO41 | U6 A8 (9) → B8 (11) → HUB75 Pin 14 | LAT (Übernahme) | 3,3 V → 5 V | GND | wie D01 | 1 | |
 | D14 | ESP32 GPIO40 | U7 A6 (7) → B6 (13) → HUB75 Pin 15 | OE (Low = Matrix leuchtet) | 3,3 V → 5 V | GND | wie D01 | 1 | R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten |
-| D15 | HUB75 Pin 4, 16 | GND | Masse der Signale | – | – | Flachbandkabel, Wannenstecker | 1 | Pin 8 ist ebenfalls GND (gemessen 28.10.2026) |
+| D15 | HUB75 Pin 4, 8, 16 | GND | Masse der Signale | – | – | Flachbandkabel, Wannenstecker | 1 | Pin 8 ist am Panel GND (gemessen 28.10.2026) und wird seit dem Review von PR #20 auch auf der Platine an GND gelegt, auf dem Breadboard am Adafruit 2104 ebenso |
 | D16 | U7 A7, A8 (Pins 8, 9) | GND | unbenutzte Eingänge | – | – | verlötet | 1 | CMOS-Eingänge nie offen lassen. Die zugehörigen Ausgänge bleiben frei |
 | D17 | `+5V` | U6, U7 VCC (Pin 20) | Versorgung Pegelwandler | 5 V | GND | verlötet | 1 | GND an Pin 10. C9, C10 (100 nF) je direkt an Pin 20/10 |
 | D18 | `+5V` / GND | U6, U7 DIR (Pin 1) an `+5V`, OE̅ (Pin 19) an GND | Richtung A → B, immer an | 5 V | GND | verlötet | 1 | |
