@@ -352,8 +352,8 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 | B | geprüft | – (alles Prio 2 oder Option) | 1 neuer Fund (S4-04), 1 Hinweis (S4-05). S4-04 wartet auf Rückfrage |
 | C | geprüft | Prio 6 (GPIO1, 21, 39) nur Pinzustand | 1 Fund (S4-06), in der Tabelle korrigiert. Offener Prüfpunkt „Strombedarf am 3,3-V-Regler“ erledigt (unten) |
 | D | geprüft | D10 (Option) mitgeprüft | 2 neue Hinweise (S4-07, S4-08), S4-08 in der Tabelle ergänzt, S4-07 wartet auf Rückfrage |
-| E | offen | offen | |
-| F | offen | offen | |
+| E | geprüft | Q6, Q7, R31–R35 (Option) mitgeprüft | ohne Fund |
+| F | geprüft | F06 (EZO-EC, Prio 5) und F09 (Prio 6) nur Leitungen | 1 Fund (S4-09), Messkriterium in F12 ergänzt |
 | G | offen | offen | |
 | Bestellliste | offen | – | |
 
@@ -369,6 +369,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 | S4-06 | C (B07, Regeln für die Pinwahl, E89) | GPIO15 und GPIO16 haben beim Einschalten doch einen **Low-Puls von ca. 60 µs** (im Datenblatt heißen sie XTAL_32K_P/N, Tabelle 2-2, und Hardware Design Guidelines). B07 sagte „kein Puls“. Harmlos: Low heißt Hauptschalter aus, und an PB2 des ATtiny ist Low ohnehin der Ruhezustand | Hinweis | **Korrigiert** in B07 und den Regeln für die Pinwahl (Faktenkorrektur ohne Änderung am Aufbau). E89 in 07 nennt den Puls nicht, für den Umbau |
 | S4-07 | D (D14, Ausfallanalyse „3,3-V-Regler aus“) | **Fällt der 3,3-V-Regler aus, leuchtet die Matrix.** R20 hängt an `+3V3`. Ohne 3,3 V liegt diese Leitung nahe 0 V (ESP32, MCP23017 und Sensoren hängen unversorgt daran) und zieht OE nach unten statt nach oben. Die Pegelwandler laufen an 5 V weiter, die Matrix ist also freigegeben und zeigt eine Zeile dauerhaft mit zufälligen oder den letzten Daten, bis zu ca. 2 A (bei mehr löst F8 aus). Für die Tiere ungefährlich, die Umwälzpumpe läuft (E95). Aber Licht im Schlafzimmer, eine Zeile mit vielfacher Helligkeit, und der Ausfall bleibt im Gerät stumm (Piezo hängt am ESP32). Die Ausfallanalyse bewertet „3,3-V-Regler aus“ als ok, ohne die Matrix. Abhilfe ginge nur mit zusätzlicher Schaltung | Hinweis | Offen, Vorschlag: bewusst akzeptieren (E104), beim Umbau in der Ausfallanalyse nachtragen. Rückfrage |
 | S4-08 | D (Ausführung) | Das Panel hat zwei HUB75-Stecker (IN rechts, OUT links, [13](13_led_matrix.md)). Steckt das Kabel in OUT, treiben die 74HCT245 gegen Ausgänge des Panels. Die Tabelle nannte nur „MARK“ für Pin 1 | Hinweis | **Ergänzt** als Bauhinweis in Baugruppe D |
+| S4-09 | F (F12, E79) | **Leckagesensor: Nass-Pegel nicht gesichert.** Bekannt war nur die Frage, ob der Sensor trocken kräftig genug nach GND zieht ([08](08_offene_fragen_und_ideen.md), Widerstand S–GND unter ca. 10 kΩ). Die Gegenrichtung fehlt: Der MCP23017 erkennt High erst sicher ab 0,8 × VDD = 2,64 V (Schmitt-Trigger). Adafruit beschreibt einen „leicht vorgespannten Transistor“, dessen Ausgangsspannung mit der Wassermenge schwankt. Ist es ein Emitterfolger, kommt er an 3,3 V (über R71) auf höchstens ca. 2,6 V. Beide Bedingungen ziehen in entgegengesetzte Richtungen: Ein kräftiger Pull-down auf dem Modul senkt auch den Nass-Pegel. Dann würde ein Tropfen womöglich nicht erkannt, der Test mit dem nassen Finger (viel Wasser) aber bestehen. Das Datenblatt von Adafruit ist nur ein Bild und war nicht lesbar | Mittel | Messkriterien in F12 ergänzt (trocken unter 0,66 V, nass über 2,64 V an GPB2). Was bei Nichterfüllen geschieht, erst nach der Messung entscheiden (E104). Für 08 beim Umbau: den Tropfen-Test (Prüfpunkt „Osmosewasser und Kondensat“) mit Spannungsmessung an GPB2 verbinden |
 
 **Ohne Fund geprüft:**
 
@@ -380,12 +381,16 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 
 - **D (Prio 1):** Pinbelegung 74HCT245 (1 DIR, 2–9 A1–A8, 10 GND, 11–18 B8–B1, 19 OE̅, 20 VCC) und Zuordnung A → B in D01–D14 stimmen, DIR an 5 V heißt A → B, OE̅ an GND heißt immer frei. HUB75-Belegung (1 R1, 2 G1, 3 B1, 4 GND, 5 R2, 6 G2, 7 B2, 8 GND, 9–12 A–D, 13 CLK, 14 LAT, 15 OE, 16 GND) passt zu den Leitungen. HCT erkennt 3,3 V sicher (High ab 2,0 V), die Ausgänge des ESP32 liefern mindestens 2,64 V. Alle unbenutzten Eingänge von U7 liegen an GND (D11, D16, D10 falls D nicht gebraucht). Beim Einschalten folgt `+3V3` dem 5-V-Kreis innerhalb von Millisekunden, OE ist also hoch, bevor das Panel arbeitet. Reset durch den Watchdog: GPIO40 hochohmig, R20 hält OE hoch. Strapping-Pins an Eingängen der 74HCT245 ziehen nichts. Matrix-Strom über JST-XH (3 A) und AWG 22 bei 2 A ungedeckelt in Ordnung.
 
+- **E (Prio 2, Option):** Piezo nach Murata: 12 nF ±30 %, höchstens ±15 V, 4 kHz. Laden über R29 in ca. 1,2 µs, Entladen über R30 in ca. 12 µs, beides weit unter einer halben Periode (125 µs). Spitzenstrom ca. 47 mA, Q5 mit ca. 0,55 mA Basisstrom ausreichend gesättigt. Kurzschluss am Piezo-Kabel: 47 mA (5 V) bzw. 58 mA (12-V-Option), R29/R31 je höchstens 0,34 W bei 0,6 W. 12-V-Option: Q6 mit ca. 1,1 mA Basisstrom, D1 (40 V) sperrt den Rückweg in den 5-V-Kreis, Q5 sperrt bis 45 V. Encoder: Zeitkonstanten 0,1 ms (fallend) und 0,2 ms (steigend), Pegel über R21/R24 sicher, der Low-Puls von GPIO10–12 beim Einschalten ist harmlos. Den Elma E33 nicht nachgeprüft (passiver Encoder).
+- **F (Prio 2–4):** SEN0205 nach DFRobot: 5 V, Ausgang bis 12 mA, Low unter 0,1 V, High über 4,6 V. Mit R67/R68 (47 Ω) sinkt die Versorgung um ca. 1 V, laut Hersteller läuft der Sensor auch an 3,3 V. Low kommt über BAT85 (bei 0,33 mA ca. 0,3 V) mit höchstens ca. 0,4 V an GPB0/1 an, erkannt wird bis 0,66 V. High sperrt die Diode. Kurzschluss im Sensorkabel: 0,53 W in R67/R68 (1 W). DS18B20: 47 Ω kosten bei 1,5 mA Wandlungsstrom ca. 70 mV, Kurzschluss 0,23 W in 0,6 W. Lichtsensor und RTC an 3,3 V mit eigenen Pull-ups, Adressen 0x10 und 0x68 ohne Konflikt am zweiten Bus.
+
 **Datenblätter, die nicht abgerufen werden konnten:**
 
 - Meanwell GST220A: Der Link in der Tabelle (meanwellaustralia.com.au) ließ sich mit dem Werkzeug nicht direkt öffnen. Gelesen wurde die aktuelle Fassung auf meanwell.com, gleiche Werte.
 - Kycon KPJX-PM-4S: kein Datenblatt des Herstellers gefunden, nur Händlerangaben (RS, Jameco: 7,5 A pro Kontakt).
 - Pololu D36V50F5: Produktseite gelesen, einen Kurzschlussstrom nennt Pololu nicht (S4-02).
 - ESP32-S3: Datenblatt v2.2 und Hardware Design Guidelines gelesen (Link der Tabelle führt auf dieselbe Datei).
+- Adafruit 4965: Das „Datasheet“ auf adafruit.com ist nur ein Bild, nicht lesbar (S4-09).
 - 74HCT245: Datenblatt nicht abgerufen, Standardwerte (High ab 2,0 V bei 5 V).
 - ATtiny85 und BC547: Datenblätter nicht abgerufen, Werte aus Kenntnis (ATtiny85: 0–10 MHz ab 2,7 V, Eingang High ab 0,6 × VCC; BC547 im TO-92: C-B-E). Die Pinbelegung jedes BC547 steht ohnehin als Prüfpunkt in der Tabelle.
 

@@ -5576,7 +5576,7 @@
    "ausfuehrung": "Stiftleiste 3-polig (S, +, −), Kabel zum Rucksackboden",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md))",
+   "bemerkung": "Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)). **Kriterien an GPB2 mit eingeschaltetem Pull-up:** trocken unter 0,66 V, nass (auch mit einem einzelnen Tropfen) über 2,64 V. Laut Adafruit treibt ein „leicht vorgespannter Transistor“ den Ausgang, die Spannung schwankt mit der Wassermenge. Ist es ein Emitterfolger, liefert er an 3,3 V höchstens ca. 2,6 V, also genau an der Grenze (Schritt 4)",
    "bauteile": [
     "U5",
     "X14"
