@@ -285,8 +285,8 @@ Adresse 0x20 (A0–A2 an GND). Nach einem Reset sind alle Pins Eingänge und hoc
 | C04 | U5 A0, A1, A2 (Pins 15–17) | GND | Adresse 0x20 | – | – | verlötet | 2 | Erster Bus: MCP23017 0x20. Zweiter Bus: VEML7700 0x10, INA219 0x40 und 0x41, EZO-EC 0x64, DS3232 0x68 |
 | C05 | U5 INTA (Pin 20) | – | frei | – | – | – | Reserve | E108: wird nicht mehr benutzt, der ESP32 fragt den MCP23017 ab. INTA und INTB (Pin 19) offen lassen, es sind Ausgänge |
 | C06 | U5 RESET (Pin 18) | ESP32 EN (J1-3) | Reset gemeinsam mit dem ESP32 | 3,3 V | GND | verlötet | 2 | Setzt den MCP zurück, wenn EN Low ist (Einschalten, Watchdog). **Ein Software-Neustart des ESP32 setzt ihn nicht zurück**, siehe „Folgen für die Firmware“ |
-| C07 | ESP32 GPIO4 | I²C-2 SDA: RTC, Lichtsensor, EZO-EC, U13, U14 | Daten, 100 kHz | 3,3 V | GND | Stiftleiste, verlötet | 2 | R73 (4,7 kΩ) → `+3V3`. Zweiter Bus (E100, E108). GPIO4 hat beim Start nur einen kurzen Low-Puls, harmlos. Zusammen mit den Pull-ups der Module ca. 1,5–2,5 kΩ, unter 3 mA: in Ordnung |
-| C08 | ESP32 GPIO5 | I²C-2 SCL: RTC, Lichtsensor, EZO-EC, U13, U14 | Takt, 100 kHz | 3,3 V | GND | Stiftleiste, verlötet | 2 | R74 (4,7 kΩ) → `+3V3` |
+| C07 | ESP32 GPIO4 | I²C-2 SDA: RTC, Lichtsensor, EZO-EC, U13, U14 | Daten, 100 kHz | 3,3 V | GND | Stiftleiste, verlötet | 2 | R73 (4,7 kΩ) → `+3V3`. Zweiter Bus (E100, E108). GPIO4 hat beim Start nur einen kurzen Low-Puls, harmlos. Mit den Pull-ups der Module im ungünstigsten Fall ca. 1,2 kΩ, knapp 3 mA. **R73, R74 erst nach Messung einlöten:** alle Module gesteckt, stromlos, Widerstand SDA → `+3V3` messen. Unter ca. 2 kΩ bleiben R73 und R74 weg |
+| C08 | ESP32 GPIO5 | I²C-2 SCL: RTC, Lichtsensor, EZO-EC, U13, U14 | Takt, 100 kHz | 3,3 V | GND | Stiftleiste, verlötet | 2 | R74 (4,7 kΩ) → `+3V3`, nach Messung wie C07 |
 
 ### Bauteile C
 
@@ -298,7 +298,7 @@ Adresse 0x20 (A0–A2 an GND). Nach einem Reset sind alle Pins Eingänge und hoc
 | – | IC-Sockel | 28-polig, schmal | DIP | 2 | |
 | C8 | Abblockkondensator | 100 nF / 50 V, Keramik | radial | 2 | |
 | R18, R19 | I²C-Pull-ups, erster Bus | 4,7 kΩ | 0,25 W | 2 | |
-| R73, R74 | I²C-Pull-ups, zweiter Bus | 4,7 kΩ | 0,25 W | 2 | E108 |
+| R73, R74 | I²C-Pull-ups, zweiter Bus | 4,7 kΩ | 0,25 W | 2 | E108. Mitbestellen, erst nach Messung einlöten (C07) |
 
 ---
 

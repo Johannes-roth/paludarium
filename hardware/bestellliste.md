@@ -73,7 +73,7 @@ Links sind Suchseiten. Bei Widerständen ist ein Sortiment einfacher als einzeln
 | 220 Ω | R11 | 1 |
 | 1 kΩ | R30, R40, R44, R47, R50, R53 | 6 |
 | 2,2 kΩ | R2 | 1 |
-| 4,7 kΩ | R18, R19, R27, R73, R74 | 5 |
+| 4,7 kΩ | R18, R19, R27, R73, R74 (R73, R74 erst nach Messung einlöten, C07) | 5 |
 | 10 kΩ | R1, R3, R5, R7, R9, R12, R14, R16, R20–R26, R32–R34, R36–R39, R41, R43, R45, R49, R51, R64, R66 | 29 |
 | 27 kΩ | R63, R65 | 2 |
 | 100 kΩ | R4, R6, R8, R10, R13, R15, R28, R35, R42, R46, R48, R52, R54 | 13 |
