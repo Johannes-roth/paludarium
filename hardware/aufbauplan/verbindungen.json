@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-10-28",
+ "erzeugt": "2026-10-29",
  "quelle": "hardware/verbindungstabelle.md",
- "stand_tabelle": "28. Oktober 2026",
+ "stand_tabelle": "29. Oktober 2026",
  "baugruppen": {
   "A": "Versorgung und Absicherung",
   "B": "Hauptschalter und Watchdog",
@@ -598,9 +598,9 @@
    "label": "Controller",
    "kennz": "U4",
    "bauteil": "Controller",
-   "wert": "Espressif ESP32-S3-DevKitC-1-N16R8 (gleichwertig: -N8R8), Original",
+   "wert": "Espressif ESP32-S3-DevKitC-1-N8R8, Original",
    "bauform": "Modul",
-   "hinweis": "E108, statt des N8R2 (E41), das in Deutschland und der EU kaum noch als Original zu bekommen ist. Keine Variante mit „V“. Revision prüfen (GPIO38/48)",
+   "hinweis": "E108, statt des N8R2 (E41), das in Deutschland und der EU kaum noch als Original zu bekommen ist. Kein N16R8 (V72), keine Variante mit „V“. Revision prüfen (GPIO38/48)",
    "prio": "1",
    "w": 208,
    "h": 416,
@@ -4693,7 +4693,7 @@
    "ausfuehrung": "wie D01",
    "prio": "Option",
    "prio_text": "Option",
-   "bemerkung": "Nur falls der Matrix-Test vier Adressleitungen zeigt (E108). GPIO38 steuert auch die RGB-LED des Boards, sie flackert dann. Ihre Datenleitung ggf. auftrennen. Wird D nicht gebraucht: U7 A4 an GND wie A7 und A8",
+   "bemerkung": "Nur falls der Matrix-Test vier Adressleitungen zeigt (E108). GPIO38 steuert auch die RGB-LED des Boards, sie blinkt dann zufällig bunt. Die LED mit schwarzem Klebeband abdecken, am Board nichts auftrennen (Nutzer, 29.10.2026). Ob D gebraucht wird, zeigt der Display-Test (Prio 1). Wird D nicht gebraucht: U7 A4 an GND wie A7 und A8",
    "bauteile": [
     "U4",
     "U7",
@@ -6830,7 +6830,7 @@
    "ausfuehrung": "verlötet",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND. Bei eingeschaltetem Hauptschalter: Ventil zu → High, Ventil auf → Low. Low, obwohl zu sein soll: M1 durchlegiert oder Ventilkabel ab → Hauptschalter aus (außerhalb der CO2-Zeit, E110), Alarm. Bei ausgeschaltetem Hauptschalter immer Low. Der Teiler verbindet `CO2−` über 37 kΩ mit GND, das sind 0,3 mA, das Ventil bleibt zu",
+   "bemerkung": "E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND. Bei eingeschaltetem Hauptschalter: Ventil zu → High, Ventil auf → Low. Low, obwohl zu sein soll: M1 durchlegiert, Ventilkabel ab oder Spule unterbrochen, F6 ausgelöst. Die Firmware kann die drei Fälle nicht unterscheiden → Alarm, Hauptschalter aus (in der CO2-Zeit erst zu deren Ende, E110). Die Prüfung läuft immer, auch bei ausgeschalteter CO2-Funktion (E102). Bei ausgeschaltetem Hauptschalter immer Low. Der Teiler verbindet `CO2−` über 37 kΩ mit GND, das sind 0,3 mA, das Ventil bleibt zu",
    "bauteile": [
     "M1",
     "U5",

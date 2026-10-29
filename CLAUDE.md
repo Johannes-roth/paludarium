@@ -27,7 +27,7 @@ Konzept weitgehend fertig, Technik-Review läuft ([`docs/konzept/15_review.md`](
 
 ## Technischer Rahmen (Kurzfassung, Details im Konzept)
 
-- Controller: ESP32-S3-DevKitC-1-N16R8 (gleichwertig N8R8) mit MCP23017 als I/O-Erweiterung, zwei I²C-Busse (E4, E41, E108). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
+- Controller: ESP32-S3-DevKitC-1-N8R8 mit MCP23017 als I/O-Erweiterung, zwei I²C-Busse (E4, E41, E108). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
 - Externer Watchdog: ATtiny85, eigenes kleines Programm, **nicht** vom ESP32 aus programmierbar (E44, V31).
 - Hauptschalter Vishay SUP53P06-20-E3 (ohne Kühlkörper bis ca. 5 A, vor Prio 6 neu entscheiden) high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43, E112).
 - Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck, Elma E33 auf der Oberseite (E38, E59–E68, Details in docs/konzept/17_encoder.md).

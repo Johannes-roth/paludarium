@@ -1,8 +1,8 @@
 # Bestellliste Prio 1–4
 
-*Stand: 28. Oktober 2026. Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
+*Stand: 29. Oktober 2026. Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72). Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
 
-> **Wichtig: Preise und Lieferbarkeit sind fast alle NICHT geprüft.** Geprüft ist nur der SUP53P06-20-E3 (Mouser, ca. 3,72 €, lieferbar). Alle anderen Preise sind Schätzungen. Die Recherche wurde zweimal von Nutzungsgrenzen unterbrochen, die Ergebnisse der ersten Runde sind verloren gegangen, und seit dem Abend des 28.10. sind Seitenabrufe bis zum 31.10.2026, 5 Uhr gesperrt (Einzelheiten in [15](../docs/konzept/15_review.md), „Grenzen dieses Durchgangs“). Links sind deshalb meist **Suchseiten** der Händler, keine geprüften Produktseiten. Vor dem Bestellen im Warenkorb Preis, Lagerbestand und genaue Typbezeichnung prüfen.
+> **Wichtig: Preise und Lieferbarkeit sind fast alle NICHT geprüft.** Geprüft sind nur der SUP53P06-20-E3 (Mouser, ca. 3,72 €, lieferbar, 28.10.) und das Board ESP32-S3-DevKitC-1-N8R8 (DigiKey 50 Stück vorrätig, Mouser vergriffen, vom Nutzer geprüft am 29.10.2026). Alle anderen Preise sind Schätzungen. Die Recherche wurde zweimal von Nutzungsgrenzen unterbrochen, die Ergebnisse der ersten Runde sind verloren gegangen, und seit dem Abend des 28.10. sind Seitenabrufe bis zum 31.10.2026, 5 Uhr gesperrt (Einzelheiten in [15](../docs/konzept/15_review.md), „Grenzen dieses Durchgangs“). Links sind deshalb meist **Suchseiten** der Händler, keine geprüften Produktseiten. Vor dem Bestellen im Warenkorb Preis, Lagerbestand und genaue Typbezeichnung prüfen.
 
 Die Kennzeichen (U4, Q1, …) verweisen auf die Verbindungstabelle. Bei Kleinteilen ist Reserve eingerechnet.
 
@@ -12,16 +12,18 @@ Die Kennzeichen (U4, Q1, …) verweisen auf die Verbindungstabelle. Bei Kleintei
 - **Später:** Prio 5 (Atlas Mini Conductivity K 1.0 Kit, X11), Prio 6 (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [08](../docs/konzept/08_offene_fragen_und_ideen.md)).
 - **Werkzeug und Verbrauchsmaterial, falls nicht vorhanden:** Breadboards und Steckbrücken, EPLZON-Lochrasterplatinen, Aderendhülsen mit Crimpzange (Schraubklemmen immer mit Aderendhülsen), Schrumpfschlauch, Lötzinn, Multimeter.
 
-## 1 · Mouser (Versand frei ab ca. 50 €)
+## 1 · DigiKey und Mouser
+
+Das Board gibt es am 29.10.2026 nur bei DigiKey. Ob DigiKey auch die übrigen Teile dieses Abschnitts führt, ist nicht geprüft. Wenn ja, alles dort bestellen: Ohne das Board liegt die Bestellung bei Mouser unter der Grenze für freien Versand (ca. 50 €).
 
 | Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
 |---|---|---|---|---|---|---|
-| U4 | 1 | Controller-Board | Espressif **ESP32-S3-DevKitC-1-N16R8** (gleichwertig -N8R8), Original, keine Variante mit „V“ (E108) | 2 (1 Reserve) | 2 × 15–17 € | [Suche](https://www.mouser.de/c/?q=ESP32-S3-DevKitC-1-N16R8) |
+| U4 | 1 | Controller-Board | Espressif **ESP32-S3-DevKitC-1-N8R8** („ESP32-S3-WROOM-1-N8R8 DEV BRD“), Original, kein N16R8, kein „1U“, keine Variante mit „V“ (E108, V72) | 2 (1 Reserve) | 2 × 15–18 € | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) (**am 29.10.2026 vorrätig**) |
 | Q1, Q9, Q11 | 2, 4 | P-Kanal-MOSFET | Vishay **SUP53P06-20-E3**, TO-220 (E112) | 4 (1 Reserve) | 4 × 3,72 € (**geprüft**) | [Suche](https://www.mouser.de/c/?q=SUP53P06-20-E3), Alternative [Farnell 1684102](https://de.farnell.com/vishay/sup53p06-20-e3/mosfet-p-to-220/dp/1684102) |
 | X1 | 1 | Einbaubuchse Netzteil | Kycon **KPJX-PM-4S** (passt zum Stecker R7B, E81) | 1 | 4–7 € | [Suche](https://www.mouser.de/c/?q=KPJX-PM-4S) |
 | LS1 | 2 | Piezo | Murata **PKM22EPPH4001-B0** | 2 (1 Reserve) | 2 × 1–2 € | [Suche](https://www.mouser.de/c/?q=PKM22EPPH4001-B0) |
 
-Zwischensumme ca. 55–65 €.
+Zwischensumme ca. 50–65 €, davon Board bei DigiKey ca. 30–36 €.
 
 ## 2 · Maker-Händler: Pololu, Adafruit, DFRobot
 
@@ -145,7 +147,7 @@ Bei den D4184 auf die Fotos achten: zwei MOSFETs nebeneinander, kein vierbeinige
 
 | Händler | ca. |
 |---|---|
-| Mouser | 55–65 € |
+| DigiKey und Mouser | 50–65 € |
 | Maker-Händler | 230–290 € |
 | Reichelt | 70–110 € |
 | RS oder Farnell (ohne Encoder) | 55–75 € |
@@ -153,12 +155,12 @@ Bei den D4184 auf die Fotos achten: zwei MOSFETs nebeneinander, kein vierbeinige
 | Amazon oder AZ-Delivery | 20–35 € |
 | **Zusammen** | **ca. 430–580 € plus Versand**, mit Elma-Encoder 30–50 € mehr |
 
-Größte Posten: die drei Pololu-Wandler (ca. 70–90 €), die beiden Dosierpumpen (ca. 50–65 €) und das Netzteil. Versand: bei sechs Händlern mehrmals, Zusammenlegen spart (z. B. Adafruit und DFRobot über Mouser).
+Größte Posten: die drei Pololu-Wandler (ca. 70–90 €), die beiden Dosierpumpen (ca. 50–65 €) und das Netzteil. Versand: bei sieben Händlern mehrmals, Zusammenlegen spart (z. B. die Mouser-Teile mit dem Board bei DigiKey, Adafruit und DFRobot über einen der beiden).
 
 ## Beim Bestellen prüfen
 
 - [ ] Preise und Lagerbestand im Warenkorb (siehe Hinweis oben).
-- [ ] DevKitC genau **-N16R8** oder **-N8R8**, Original von Espressif, keine Variante mit „V“, kein Nachbau.
+- [ ] DevKitC genau **-N8R8** („ESP32-S3-WROOM-1-N8R8 DEV BRD“), Original von Espressif, kein „1U“ (externe Antenne), keine Variante mit „V“, kein Nachbau.
 - [ ] **74HCT245**, nicht 74HC245.
 - [ ] MCP23017 und ATtiny85 in der **DIP**-Bauform (E/SP bzw. 20PU).
 - [ ] D4184 in der Bauform ohne Optokoppler.
