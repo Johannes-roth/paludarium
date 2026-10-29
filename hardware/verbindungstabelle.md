@@ -432,7 +432,7 @@ Alle Sensoren außer den Füllstandssensoren laufen an `+3V3`, damit ihre Pegel 
 | X12, X13 | Füllstand-Anschluss | Stiftleiste 1 × 3 | THT | 4 | |
 | D2, D3 | Schottky-Diode | BAT85 (Ersatz BAT43) | DO-35 | 4 | E92 |
 | R36, R37 | Pull-up Füllstand | 10 kΩ | 0,25 W | 4 | |
-| – | Leckagesensor | Adafruit Simple Water Detection Sensor (4965) mit Kabel JST PH 3-polig auf Buchsen | Modul | 4 | E79 |
+| – | Leckagesensor | Adafruit Simple Water Detection Sensor (4965). Am Sensor sitzt laut Adafruit eine 3-polige Stiftleiste 2,54 mm (−, +, S), kein JST PH. Dazu ein Kabel Buchse–Buchse 3-polig (Schritt 4, beim Auspacken prüfen) | Modul | 4 | E79 |
 | X14 | Leck-Anschluss | Stiftleiste 1 × 3 | THT | 4 | |
 | R67, R68 | Strombegrenzung Füllstand | 47 Ω | 1 W, Metallschicht | 4 | E103. Hält einen Kurzschluss im Kabel auf Dauer aus (0,53 W) |
 | R69, R70 | Strombegrenzung Temperaturfühler | 47 Ω | 0,6 W | 4 | E103. 0,6 W statt 0,25 W: Ein Kurzschluss setzt 0,23 W um |
@@ -561,7 +561,7 @@ Erst mit den mitgelieferten Kabeln aufbauen und testen (Dupont-Buchsen auf Stift
 | X7, X8 | 3 | Temperaturfühler (Adapter KIT0021) | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
 | X12, X13 | 3 | Füllstand (Adapter SEN0205) | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
 | X18, X19 | 3 | Dosierpumpen DFR0523 | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
-| X14 | 3 | Leckagesensor Adafruit 4965 | JST-PH-Kabel auf Stiftleiste | eigenes Kabel PH → XH |
+| X14 | 3 | Leckagesensor Adafruit 4965 | Kabel Buchse–Buchse (Dupont) auf beide Stiftleisten | eigenes Kabel: Dupont-Buchse am Sensor, XH an der Platine |
 | X6 | 4 | Encoder (Trägerplatinchen) | Stiftleiste | JST-XH, auch am Trägerplatinchen |
 | X10 | 4 | Lichtsensor | Stiftleiste | JST-XH |
 | X11 | 4 | EZO-EC | Stiftleiste | JST-XH, falls das Carrier Board über ein Kabel angebunden ist |
@@ -572,7 +572,7 @@ Erst mit den mitgelieferten Kabeln aufbauen und testen (Dupont-Buchsen auf Stift
 - **4-polig:** GND an Pin 1. X10 und X11 gleich belegt (GND, `+3V3`, SDA, SCL): Beide hängen am zweiten I²C-Bus, ein Vertauschen schadet nicht.
 - **2-polig JST-XH (X5, X17, X24):** XH lässt sich nicht verpolen, die drei Anschlüsse aber untereinander verwechseln. Auf der Platine beschriften. Das Pumpenkabel (X17) kommt durch die Kabelverschraubung und wird getrennt von den anderen Kabeln geführt.
 
-Für die Bestellliste: XH-Stiftleisten und vorgecrimpte XH-Kabel (2-, 3- und 4-polig, möglichst schwarz), dazu vorgecrimpte PH2.0-Kabel 3-polig für die DFRobot- und Adafruit-Teile. XH (2,50 mm) passt bis 4 Pole ohne Weiteres ins 2,54-mm-Lochraster. Nicht betroffen: Leistung über Schraubklemmen (E49), Hohlstecker am Gehäuse (E80), Netzteil (E81), HUB75 (E90), Lüfter (E98) und Module, die direkt auf der Platine stecken.
+Für die Bestellliste: XH-Stiftleisten und vorgecrimpte XH-Kabel (2-, 3- und 4-polig, möglichst schwarz), dazu vorgecrimpte PH2.0-Kabel 3-polig für die DFRobot-Teile. Der Adafruit 4965 hat eine Stiftleiste, dort für den Endausbau eine 3-polige Dupont-Buchse (Schritt 4). XH (2,50 mm) passt bis 4 Pole ohne Weiteres ins 2,54-mm-Lochraster. Nicht betroffen: Leistung über Schraubklemmen (E49), Hohlstecker am Gehäuse (E80), Netzteil (E81), HUB75 (E90), Lüfter (E98) und Module, die direkt auf der Platine stecken.
 
 ## Strombudget
 

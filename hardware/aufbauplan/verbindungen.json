@@ -3249,7 +3249,7 @@
   {
    "kennz": "–",
    "bauteil": "Leckagesensor",
-   "wert": "Adafruit Simple Water Detection Sensor (4965) mit Kabel JST PH 3-polig auf Buchsen",
+   "wert": "Adafruit Simple Water Detection Sensor (4965). Am Sensor sitzt laut Adafruit eine 3-polige Stiftleiste 2,54 mm (−, +, S), kein JST PH. Dazu ein Kabel Buchse–Buchse 3-polig (Schritt 4, beim Auspacken prüfen)",
    "bauform": "Modul",
    "prio": "4",
    "prio_text": "4",
