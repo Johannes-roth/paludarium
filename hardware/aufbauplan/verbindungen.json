@@ -5949,7 +5949,7 @@
    "ausfuehrung": "Draht 0,5 mm², Schraubklemmen des Moduls",
    "prio": "3",
    "prio_text": "3",
-   "bemerkung": "U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103)",
+   "bemerkung": "U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103). **Am Breadboard prüfen:** Pumpe mit eingesetzter F7 ca. 50-mal ein- und ausschalten. Den Anlaufstrom der JYC-D1022 kennt niemand, und wiederholte Stromstöße können eine flinke Sicherung mit der Zeit auslösen lassen (Schritt 4). U14 würde das melden",
    "bauteile": [
     "F7",
     "M3",
@@ -18769,5 +18769,7 @@
    }
   ]
  },
- "hinweise": []
+ "hinweise": [
+  "D1022 kommt in einer Leitung vor, fehlt aber in den Bauteillisten"
+ ]
 }
