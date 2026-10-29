@@ -59,7 +59,7 @@ Vom Netzteil bis zu den Sicherungen. Alles vor den Zweigsicherungen F2–F6 ist 
 | A04 | X2 Plus | C1 Plus | Puffer | 12 V | GND | Beinchen direkt an X2 | 2 | Puffer-Elko **vor** dem Hauptschalter (E48, E87). Fängt den Ladestrom der Kondensatoren hinter Q1 ab. Für den Display-Test (Prio 1) nicht nötig |
 | A05 | X2 Plus | F1 Eingang | `+12V_IN`, bis 1,5 A | 12 V | GND | Draht 2,5 mm², kurz | 1 | Liegt **vor** F1 und ist damit nicht abgesichert: Querschnitt für 20 A (E49) |
 | A06 | F1 Ausgang | U1 VIN | `+12V_F1`, bis 1,5 A | 12 V | GND | Draht 0,75 mm² auf Stiftleiste des Pololu | 1 | D36V50F5: Header-Pin 3 A, Strom 12-V-seitig höchstens ca. 1,5 A |
-| A07 | U1 GND | X2 Minus | Signalmasse | – | – | Draht 0,75 mm² | 1 | eigene Ader zum Sternpunkt |
+| A07 | U1 GND | X2 Minus | Signalmasse | – | – | Draht 0,75 mm², **beide GND-Pins von U1** benutzen (je 3 A) | 1 | eigene Ader zum Sternpunkt. An U1 GND kommen auch die Rückströme des 5-V-Kreises an (Matrix über X5, Umwälzpumpe über M3), zusammen bis ca. 3,2 A (Schritt 4) |
 | A08 | U1 VOUT (beide Pins) | `+5V`-Verteilung, C2 | 5 V, bis 3,2 A | 5 V | GND | Draht 0,75 mm², beide VOUT-Pins benutzen (je 3 A) | 1 | EN offen lassen: intern 100 kΩ nach VIN, Wandler immer an. PG unbenutzt |
 | A09 | `+5V`-Verteilung | ESP32 Pin J1-21 (5V) | 5 V, bis 0,45 A | 5 V | GND | Stiftleiste (Buchsenleiste für das DevKitC) | 1 | Das DevKitC hat Schottky-Dioden zwischen USB und 5V: USB-Kabel darf bei laufendem Gerät stecken. **Umgekehrt nicht:** Ohne Netzteil versorgt ein gestecktes USB-Kabel über diese Dioden (1 A) den ganzen 5-V-Kreis, auch Umwälzpumpe und Matrix. Deshalb nur mit gestecktem Netzteil programmieren, am Breadboard zuerst die 5-V-Versorgung einschalten |
 | A10 | ESP32 Pin J1-1, J1-2 (3V3) | `+3V3`-Verteilung | 3,3 V, Zusatzlast ca. 0,1 A | 3,3 V | GND | Stiftleiste | 1 | Regler auf dem DevKitC (SGM2212). Versorgt MCP23017, RTC, Lichtsensor, EZO-EC, DS18B20, Leckagesensor, Pull-ups |
@@ -334,7 +334,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 | D16 | U7 A7, A8 (Pins 8, 9) | GND | unbenutzte Eingänge | – | – | verlötet | 1 | CMOS-Eingänge nie offen lassen. Die zugehörigen Ausgänge bleiben frei |
 | D17 | `+5V` | U6, U7 VCC (Pin 20) | Versorgung Pegelwandler | 5 V | GND | verlötet | 1 | GND an Pin 10. C9, C10 (100 nF) je direkt an Pin 20/10 |
 | D18 | `+5V` / GND | U6, U7 DIR (Pin 1) an `+5V`, OE̅ (Pin 19) an GND | Richtung A → B, immer an | 5 V | GND | verlötet | 1 | |
-| D19 | `+5V`-Verteilung | F8 (2,5 A F) → X5 → Matrix POWER1 (VCC, GND) | Matrix, bis 2 A (Firmware deckelt auf 1 A) | 5 V | GND | JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm² | 1 | F8: Ein Kurzschluss im Kabel in der Brücke trennt nur die Matrix (E103). Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei |
+| D19 | `+5V`-Verteilung | F8 (2,5 A F) → X5 → Matrix POWER1 (VCC, GND) | Matrix, bis 2 A (Firmware deckelt auf 1 A) | 5 V | GND | JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm². **Minus von X5 als eigener Draht 0,75 mm² direkt an U1 GND**, nicht über die Bahnen der Platine (E86, Schritt 4) | 1 | F8: Ein Kurzschluss im Kabel in der Brücke trennt nur die Matrix (E103). Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei |
 
 ### Bauteile D
 
@@ -480,13 +480,13 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | G23 | ESP32 GPIO6 | R47 (1 kΩ) → X18 Pin D | Servo-Signal ATO | 3,3 V | GND | Stiftleiste 3-polig (D, +, −), Adapterkabel der Pumpe | 4 | R48 (100 kΩ) X18-D → GND. 100 statt 10 kΩ: Mit R47 zusammen kommen so 3,27 V statt 3,0 V an. Erkennt die Pumpe 3,3 V sicher? Prüfen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
 | G24 | `+6V_P` | Q9 Source (Pin 3) | Versorgung ATO-Pumpe | 6 V | GND | Draht 0,5 mm² | 4 | |
 | G25 | Q9 Drain (Pin 2) | X18 Pin + | ATO-Pumpe, bis 1,8 A (Spitze 2,5 A) | 6 V | GND | Draht 0,5 mm² | 4 | Fahne von Q9 liegt an Drain, nichts berühren lassen |
-| G26 | X18 Pin − | GND | Masse der Pumpe, **fest** | – | – | Stiftleiste | 4 | |
+| G26 | X18 Pin − | U12 GND (Leistungsmasse) | Masse der Pumpe, **fest**, Rückstrom bis 1,8 A (Anlauf 2,5 A) | – | – | Draht 0,75 mm² vom Lötpunkt der Stiftleiste X18 direkt an U12 GND | 4 | Nicht über die Signalmasse der Platine: Der Motorstrom ist getaktet und würde I²C und Fühler stören (E86, Schritt 4). Die Servo-Leitung bezieht sich auf dieselbe Masse |
 | G27 | MCP23017 GPB5 | Q12 Basis über R51 (10 kΩ) | Dünger-Pumpe Strom an, High = an | 3,3 V | GND | verlötet | 4 | E108 (vorher GPIO5). R52 (100 kΩ) Basis → GND |
 | G28 | Q12 Kollektor | R50 (1 kΩ) → Q11 Gate | Gate-Steuerung | 6 V | `+6V_P` | verlötet | 4 | R49 (10 kΩ) Q11 Gate–Source |
 | G29 | ESP32 GPIO7 | R53 (1 kΩ) → X19 Pin D | Servo-Signal Dünger | 3,3 V | GND | wie G23 | 4 | R54 (100 kΩ) X19-D → GND |
 | G30 | `+6V_P` | Q11 Source | Versorgung Dünger-Pumpe | 6 V | GND | Draht 0,5 mm² | 4 | |
 | G31 | Q11 Drain | X19 Pin + | Dünger-Pumpe, bis 1,8 A | 6 V | GND | Draht 0,5 mm² | 4 | |
-| G32 | X19 Pin − | GND | Masse, fest | – | – | Stiftleiste | 4 | |
+| G32 | X19 Pin − | U12 GND (Leistungsmasse) | Masse, fest | – | – | wie G26 | 4 | wie G26 |
 | G33 | ESP32 GPIO21 | M4 TRIG | Heizer an, High = an | 3,3 V | GND | Stiftleiste, Kabel | 6 | R55 (10 kΩ) TRIG–GND an der Modulklemme. Ein Gate für beide Heizer (E97) |
 | G34 | F3 Ausgang → M4 VIN+, M4 OUT+ | X20 Mitte, X21 Mitte | Heizer Plus, zusammen bis 3,3 A | 12 V | GND | Draht 0,75 mm² | 6 | Stufe 2 |
 | G35 | X20 Hülse, X21 Hülse | M4 OUT− | `HEIZ−`, geschaltet | 12 V | geschaltet | Draht 0,75 mm² | 6 | X20, X21 aus Kunststoff, Maß passend zum Stecker des Nissō (noch offen, [19](../docs/konzept/19_heizung.md)). Beschriftung „HEIZER“ (E80) |
