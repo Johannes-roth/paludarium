@@ -1,6 +1,6 @@
 # Bestellliste Prio 1–4
 
-*Stand: 29. Oktober 2026. Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
+*Stand: 29. Oktober 2026. Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
 
 > **Wichtig: Preise und Lieferbarkeit sind fast alle NICHT geprüft.** Geprüft sind nur der SUP53P06-20-E3 (Mouser, ca. 3,72 €, lieferbar, 28.10.) und das Board ESP32-S3-DevKitC-1-N8R8 (DigiKey 50 Stück vorrätig, Mouser vergriffen, vom Nutzer geprüft am 29.10.2026). Alle anderen Preise sind Schätzungen. Die Recherche wurde zweimal von Nutzungsgrenzen unterbrochen, die Ergebnisse der ersten Runde sind verloren gegangen, und seit dem Abend des 28.10. sind Seitenabrufe bis zum 31.10.2026, 5 Uhr gesperrt (Einzelheiten in [15](../docs/konzept/15_review.md), „Grenzen dieses Durchgangs“). Links sind deshalb meist **Suchseiten** der Händler, keine geprüften Produktseiten. Vor dem Bestellen im Warenkorb Preis, Lagerbestand und genaue Typbezeichnung prüfen.
 
@@ -43,7 +43,7 @@ Vorschlag Berrybase oder Eckstein (beide in Deutschland, führen die drei Marken
 | – | 4 | Füllstandssensor | DFRobot **SEN0205** | 2 | 2 × 9–12 € | [Suche Eckstein](https://eckstein-shop.de/navi.php?qs=SEN0205) |
 | – | 4 | Dosierpumpe (ATO, Dünger) | DFRobot **DFR0523** | 2 | 2 × 25–32 € | [Suche Eckstein](https://eckstein-shop.de/navi.php?qs=DFR0523) |
 
-Zwischensumme ca. 230–290 €. **Strommesser:** Bevor sie bestellt werden, die offene Frage zum Kurzschluss hinter U13 entscheiden ([08](../docs/konzept/08_offene_fragen_und_ideen.md)), sie kann die Wahl des Moduls ändern. Sie werden erst für Prio 3 gebraucht.
+Zwischensumme ca. 230–290 €. **Strommesser:** Die Frage zum Kurzschluss hinter U13 ist entschieden (E115): Die Firmware schaltet den Nebler bei Überstrom ab, das Modul bleibt Adafruit 904. Sie werden erst für Prio 3 gebraucht.
 
 ## 3 · Reichelt: ICs, Transistoren, Kleinteile, Sicherungen, Stecker
 
@@ -57,7 +57,7 @@ Links sind Suchseiten. Bei Widerständen ist ein Sortiment einfacher als einzeln
 | U5 | 2 | I/O-Erweiterung | **MCP23017-E/SP** (DIP-28 schmal) | 2 (1 Reserve) | 2 × 1,50–2,50 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=MCP23017-E%2FSP) |
 | U6, U7 | 1 | Pegelwandler | **74HCT245** DIP-20, **HCT, nicht HC** | 3 (1 Reserve) | 3 × 0,50–1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=74HCT245) |
 | U3 | 2 | Regler Watchdog | **MCP1702-3302E/TO** | 2 (1 Reserve) | 2 × 0,50–1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=MCP1702-3302) |
-| – | 1, 2 | IC-Sockel | 8-polig (2), 20-polig (3), 28-polig schmal (2) | 7 | 2–4 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=IC-Sockel) |
+| – | 1, 2 | IC-Sockel | 8-polig **mit gedrehten Kontakten** (2, für den ATtiny, E114), 20-polig (3), 28-polig schmal (2) | 7 | 2–4 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=IC-Sockel) |
 | Q2–Q5, Q7, Q8, Q10, Q12 | 2–4, Option | Kleinsignaltransistor | **BC547B** (oder C) | 20 | 1–2 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=BC547B) |
 | Q6 | Option | 12-V-Schalter Piezo | **BC557B** | 5 | unter 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=BC557B) |
 | D1 | 2 | Schottky-Diode | **1N5819** | 5 | unter 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=1N5819) |
@@ -114,6 +114,8 @@ Links sind Suchseiten. Bei Widerständen ist ein Sortiment einfacher als einzeln
 | W1 | 1 | Litze | 2,5 mm², rot und schwarz | je 1 m | 3–5 € |
 | – | 1–4 | Litze | 1,5 mm², 0,75 mm², 0,5 mm², je rot und schwarz | je einige m | 10–15 € |
 | X10 | 2 | Kabel zum Lichtsensor | 4-adrig, ca. 40 cm | 1 m | 1–2 € |
+| X14 | 4 | Kabel zum Leckagesensor | Steckbrücken **Buchse–Buchse** (Dupont), ca. 30–50 cm. Der Adafruit 4965 hat eine Stiftleiste, keinen JST-PH-Stecker (Schritt 4). Entfällt, falls vorhanden | 3 (besser ein Set) | 1–3 € |
+| – | 2 (vor dem Gehäusebau) | Stiftleiste gewinkelt | 1 × 40, 2,54 mm, **gewinkelt**, für das Trägerplatinchen des Encoders (Bauteile E). Kann warten | 1 | unter 1 € |
 
 **Hohlbuchsen:** Der genaue Typ ist **nicht festgelegt**. Die Buchse HEBL 21 von Reichelt ist aus Metall und fällt weg: Über ein Metallgehäuse könnte die geschaltete Masse von CO2 oder Nebler mit anderen Teilen verbunden werden. Beim Bestellen auf „Kunststoff“ im Datenblatt achten.
 
@@ -167,5 +169,6 @@ Größte Posten: die drei Pololu-Wandler (ca. 70–90 €), die beiden Dosierpum
 - [ ] D4184 in der Bauform ohne Optokoppler.
 - [ ] Hohlbuchsen mit Kunststoffgehäuse.
 - [ ] Sicherungen: F7 und F8 **flink**, alle anderen **träge**.
-- [ ] Strommesser erst nach der Entscheidung zum Kurzschluss hinter U13 ([08](../docs/konzept/08_offene_fragen_und_ideen.md)).
+- [ ] Strommesser: Adafruit **904** (Frage zum Kurzschluss hinter U13 entschieden, E115).
+- [ ] Für den Leckagesensor Steckbrücken **Buchse–Buchse** (nicht Stecker–Stecker).
 - [ ] Netzteil mit Stecker **R7B** (passend zu X1).

@@ -1,6 +1,6 @@
 # Verbindungstabelle
 
-*Stand: 29. Oktober 2026. Review von PR #20 ([15](../docs/konzept/15_review.md)): Board N8R8 (E108, V72), CO2-Rückmeldung wird immer geprüft (E102, E110), Wartezeit des Watchdogs 3 s (E111), Leck-Seite mit „Nebler stoppen“, Notlösung für D ohne Auftrennen am Board, Grund für die Messung „Wasser als Leiter“ ergänzt. Davor 28.10.: Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Controller-Board mit neuer Pinzuordnung, zweiter I²C-Bus fest eingeplant, INTA entfällt, Pumpenschalter am MCP23017 (E108). Strommessung für Nebler und Umwälzpumpe (U13, U14, E109). Regeln für die Firmware zu Rückmeldungen und Watchdog (E110, E111). Schalt-MOSFET SUP53P06-20-E3 statt des abgekündigten IPP120P04P4L-03 (E112). R29 in die Plus-Leitung des Piezos, R48/R54 100 kΩ, Steckerbelegung, Bauhinweise. Davor: HUB75-Pin 8 gemessen, ist GND (E90). Davor: Firmware-Regel für den Lüfter ergänzt (E106), CO2-Rückmeldung klarer formuliert. Davor: Steckerregel ergänzt (E99): Matrix-Strom (X5) und Umwälzpumpe (X17) mit JST-XH, Liste der Anschlüsse für den Endausbau. Neu angelegt: Schritt 1 des Technik-Reviews ([15](../docs/konzept/15_review.md)), mit den Schaltplan-Werten aus E86–E98 ([07](../docs/konzept/07_entscheidungen.md)). Ergänzt um die Maßnahmen der [Ausfallanalyse](ausfallanalyse.md): Rückmeldungen von Hauptschalter und CO2-Schalter (E101, E102), Absicherung der Abgänge nach außen (E103), zweiter I²C-Bus als erste Verwendung freier Pins (E100), Regeln für die Firmware. Nach dem Review vereinfacht (E104): F7 und F8 flink, 47-Ω-Widerstände stärker, kein Notbetrieb, Selbsttest nur beim Start.*
+*Stand: 29. Oktober 2026. Review von PR #23 ([15](../docs/konzept/15_review.md)): Bedienhinweis bei D14, die Umwälzpumpe läuft weiter (E116). Anschlag des INA219 zählt als Überstrom (E115). ATtiny nur stromlos umstecken, Reihenfolge im Bauhinweis, 3 s nach jedem Neustart (E114), IC-Sockel 8-polig mit gedrehten Kontakten. Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): E114 (ATtiny vor dem Flashen über USB ziehen), E115 (Überstrom am Nebler), E116 (Matrix ohne 3,3 V, Restrisiko akzeptiert), Rückströme als Draht an U1 GND und U12 GND, Querschnitte als Mindestwerte. Faktenkorrekturen ohne Änderung am Aufbau (Low-Puls an GPIO15/16, Anschluss des Leckagesensors), Bauhinweis IN/OUT am Panel, Prüfkriterien für Leckagesensor und F7. Davor: Review von PR #20 ([15](../docs/konzept/15_review.md)): Board N8R8 (E108, V72), CO2-Rückmeldung wird immer geprüft (E102, E110), Wartezeit des Watchdogs 3 s (E111), Leck-Seite mit „Nebler stoppen“, Notlösung für D ohne Auftrennen am Board, Grund für die Messung „Wasser als Leiter“ ergänzt. Davor 28.10.: Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Controller-Board mit neuer Pinzuordnung, zweiter I²C-Bus fest eingeplant, INTA entfällt, Pumpenschalter am MCP23017 (E108). Strommessung für Nebler und Umwälzpumpe (U13, U14, E109). Regeln für die Firmware zu Rückmeldungen und Watchdog (E110, E111). Schalt-MOSFET SUP53P06-20-E3 statt des abgekündigten IPP120P04P4L-03 (E112). R29 in die Plus-Leitung des Piezos, R48/R54 100 kΩ, Steckerbelegung, Bauhinweise. Davor: HUB75-Pin 8 gemessen, ist GND (E90). Davor: Firmware-Regel für den Lüfter ergänzt (E106), CO2-Rückmeldung klarer formuliert. Davor: Steckerregel ergänzt (E99): Matrix-Strom (X5) und Umwälzpumpe (X17) mit JST-XH, Liste der Anschlüsse für den Endausbau. Neu angelegt: Schritt 1 des Technik-Reviews ([15](../docs/konzept/15_review.md)), mit den Schaltplan-Werten aus E86–E98 ([07](../docs/konzept/07_entscheidungen.md)). Ergänzt um die Maßnahmen der [Ausfallanalyse](ausfallanalyse.md): Rückmeldungen von Hauptschalter und CO2-Schalter (E101, E102), Absicherung der Abgänge nach außen (E103), zweiter I²C-Bus als erste Verwendung freier Pins (E100), Regeln für die Firmware. Nach dem Review vereinfacht (E104): F7 und F8 flink, 47-Ω-Widerstände stärker, kein Notbetrieb, Selbsttest nur beim Start.*
 
 Hier steht **jede Leitung des Geräts** im Zielbild: woher, wohin, was sie führt, auf welche Masse sie sich bezieht und wie sie aufgebaut wird. Auch Leitungen, die erst in einer späteren Stufe gebraucht werden, stehen schon drin. So sind Pins, Sicherungsplätze und Leitungen reserviert, und später muss nichts umverdrahtet werden ([18](../docs/konzept/18_projektplan.md)). Die Tabelle ist die Vorstufe zum Schaltplan in KiCad und die Grundlage für die Bestellliste.
 
@@ -15,7 +15,7 @@ Hier steht **jede Leitung des Geräts** im Zielbild: woher, wohin, was sie führ
 | Signal / Strom | Was die Leitung führt, bei Lasten der höchste Dauerstrom |
 | Spannung | Höchste Spannung, die im Betrieb anliegt |
 | Bezug | Auf welche Masse sich die Spannung bezieht. Fast überall GND. Bei Lasten hinter einem D4184 ist der Minuspol **geschaltet** (siehe Netze) |
-| Ausführung | Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistung), Draht (verlötet) oder Steckverbinder (E49). „Breadboard“ steht nur dort, wo der erste Aufbau anders aussieht als die Platine. Bei Kabeln, die von der Platine abgehen, gilt die Stiftleiste für den Erstaufbau, im Endausbau kommt JST-XH (E99, „Stecker“ unten) |
+| Ausführung | Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistung), Draht (verlötet) oder Steckverbinder (E49). „Breadboard“ steht nur dort, wo der erste Aufbau anders aussieht als die Platine. Bei Kabeln, die von der Platine abgehen, gilt die Stiftleiste für den Erstaufbau, im Endausbau kommt JST-XH (E99, „Stecker“ unten). **Querschnitte sind Mindestwerte**, dicker ist erlaubt, wenn er an den Anschluss passt. Welche Querschnitte gekauft werden, entscheidet der Nutzer später (29.10.2026) |
 | Prio | Hardware-Priorität aus [18](../docs/konzept/18_projektplan.md), in der die Leitung gebraucht wird (1–6). „Option“: vorbereitet, nur bei Bedarf bestückt. „Reserve“: frei gehalten |
 | Bemerkung | Pull-up, Pull-down, sicherer Zustand, Besonderheiten |
 
@@ -59,7 +59,7 @@ Vom Netzteil bis zu den Sicherungen. Alles vor den Zweigsicherungen F2–F6 ist 
 | A04 | X2 Plus | C1 Plus | Puffer | 12 V | GND | Beinchen direkt an X2 | 2 | Puffer-Elko **vor** dem Hauptschalter (E48, E87). Fängt den Ladestrom der Kondensatoren hinter Q1 ab. Für den Display-Test (Prio 1) nicht nötig |
 | A05 | X2 Plus | F1 Eingang | `+12V_IN`, bis 1,5 A | 12 V | GND | Draht 2,5 mm², kurz | 1 | Liegt **vor** F1 und ist damit nicht abgesichert: Querschnitt für 20 A (E49) |
 | A06 | F1 Ausgang | U1 VIN | `+12V_F1`, bis 1,5 A | 12 V | GND | Draht 0,75 mm² auf Stiftleiste des Pololu | 1 | D36V50F5: Header-Pin 3 A, Strom 12-V-seitig höchstens ca. 1,5 A |
-| A07 | U1 GND | X2 Minus | Signalmasse | – | – | Draht 0,75 mm² | 1 | eigene Ader zum Sternpunkt |
+| A07 | U1 GND | X2 Minus | Signalmasse | – | – | Draht 0,75 mm², **beide GND-Pins von U1** benutzen (je 3 A) | 1 | eigene Ader zum Sternpunkt. An U1 GND kommen auch die Rückströme des 5-V-Kreises an (Matrix über X5, Umwälzpumpe über M3), zusammen bis ca. 3,2 A (Schritt 4) |
 | A08 | U1 VOUT (beide Pins) | `+5V`-Verteilung, C2 | 5 V, bis 3,2 A | 5 V | GND | Draht 0,75 mm², beide VOUT-Pins benutzen (je 3 A) | 1 | EN offen lassen: intern 100 kΩ nach VIN, Wandler immer an. PG unbenutzt |
 | A09 | `+5V`-Verteilung | ESP32 Pin J1-21 (5V) | 5 V, bis 0,45 A | 5 V | GND | Stiftleiste (Buchsenleiste für das DevKitC) | 1 | Das DevKitC hat Schottky-Dioden zwischen USB und 5V: USB-Kabel darf bei laufendem Gerät stecken. **Umgekehrt nicht:** Ohne Netzteil versorgt ein gestecktes USB-Kabel über diese Dioden (1 A) den ganzen 5-V-Kreis, auch Umwälzpumpe und Matrix. Deshalb nur mit gestecktem Netzteil programmieren, am Breadboard zuerst die 5-V-Versorgung einschalten |
 | A10 | ESP32 Pin J1-1, J1-2 (3V3) | `+3V3`-Verteilung | 3,3 V, Zusatzlast ca. 0,1 A | 3,3 V | GND | Stiftleiste | 1 | Regler auf dem DevKitC (SGM2212). Versorgt MCP23017, RTC, Lichtsensor, EZO-EC, DS18B20, Leckagesensor, Pull-ups |
@@ -120,7 +120,7 @@ Aufbau und Begründung in [14](../docs/konzept/14_watchdog_hauptschalter.md). Hi
 | B04 | Q1 Gate | R2 (2,2 kΩ) → Q2 Kollektor | Gate-Strom, ca. 1 mA | 12 V | GND | verlötet | 2 | |
 | B05 | Q2 Emitter | Q3 Kollektor | Reihenschaltung = UND | < 1 V | GND | verlötet | 2 | Q2 oben (ESP32), Q3 unten (Watchdog) |
 | B06 | Q3 Emitter | GND (Signalmasse) | | – | – | verlötet | 2 | |
-| B07 | ESP32 GPIO15 | Q2 Basis über R3 (10 kΩ) | Freigabe ESP32, High = an | 3,3 V | GND | Stiftleiste | 2 | R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen Puls (E89) |
+| B07 | ESP32 GPIO15 | Q2 Basis über R3 (10 kΩ) | Freigabe ESP32, High = an | 3,3 V | GND | Stiftleiste | 2 | R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen High-Puls, nur wie GPIO1–17 einen Low-Puls von ca. 60 µs: harmlos, Low heißt aus (E89, Datenblatt Tabelle 2-2, Schritt 4) |
 | B08 | ATtiny PB3 (Pin 2) | Q3 Basis über R5 (10 kΩ) | Freigabe Watchdog, High = an | 3,3 V | GND | verlötet | 2 | R6 (100 kΩ) Basis → GND: stromloser ATtiny = aus (E74) |
 | B09 | ATtiny PB3 (Pin 2) | MCP23017 GPB3 über R7 (10 kΩ) | Rückmeldung: gibt der Watchdog frei? | 3,3 V | GND | verlötet | 2 | Abgriff **vor** R5 (E82). R8 (100 kΩ) an GPB3 → GND, interner Pull-up des MCP **aus**: Er würde einen stromlosen ATtiny über R7 mitversorgen. High am MCP: 3,0 V (Schwelle 2,64 V) |
 | B10 | ESP32 GPIO16 | ATtiny PB2 (Pin 7) über R12 (10 kΩ) | Lebenszeichen (Pulse) | 3,3 V | GND | Stiftleiste | 2 | R13 (100 kΩ) an PB2 → GND: Ein ESP32 im Reset liefert sauber Low statt Störungen, die als Wechsel zählen könnten. PB2 = INT0 zum Zählen |
@@ -150,6 +150,8 @@ Aufbau und Begründung in [14](../docs/konzept/14_watchdog_hauptschalter.md). Hi
 
 Die beiden Ausgänge liegen auf Pins, die die ISP nicht benutzt. Würde der ATtiny später doch in der Schaltung programmiert, bewegt der Programmer nur Eingänge, die über 10 kΩ entkoppelt sind. Freigabe und Reset zucken dabei nicht. Takt: interner Oszillator, PB3 und PB4 sind deshalb frei. Fuses: BOD 2,7 V (E74).
 
+**Bauhinweis Flashen (E114):** Vor jedem Flashen oder Debuggen des ESP32 über USB den ATtiny aus dem Sockel nehmen, danach wieder einstecken. Ebenso, solange die Firmware noch keine Lebenszeichen schickt. **Den ATtiny nur stromlos ziehen und stecken**, wie das DevKitC (D14): Unter Strom bekommen die Beinchen in zufälliger Reihenfolge Kontakt, und verkehrt herum gesteckt liegen Plus und Minus vertauscht. Geflasht wird aber mit gestecktem Netzteil (A09). Reihenfolge: Netzteil ab, ATtiny ziehen, Netzteil an, flashen, Netzteil ab, ATtiny stecken (Kerbe beachten), Netzteil an. Ohne ATtiny bleibt der Hauptschalter aus (R6) und es gibt keinen Reset (R10). Lasten lassen sich nur mit eingestecktem ATtiny testen. Updates über WLAN brauchen das nicht.
+
 ### Bauteile B
 
 | Kennz. | Bauteil | Wert / Typ | Bauform | Prio | Hinweis |
@@ -167,7 +169,7 @@ Die beiden Ausgänge liegen auf Pins, die die ISP nicht benutzt. Würde der ATti
 | R11 | Kollektorwiderstand EN | 220 Ω | 0,25 W | 2 | |
 | R16 | Reset-Pull-up | 10 kΩ | 0,25 W | 2 | |
 | U2 | Watchdog | ATtiny85-20PU | DIP-8 im Sockel | 2 | E44 |
-| – | IC-Sockel | 8-polig | DIP | 2 | |
+| – | IC-Sockel | 8-polig, **mit gedrehten Kontakten** (Präzisionssockel) | DIP | 2 | Der ATtiny wird vor jedem Flashen über USB umgesteckt (E114), ein Präzisionssockel verträgt das besser |
 | U3 | Regler Watchdog | MCP1702-3302E/TO | TO-92 | 2 | E74. Pin 1 GND, 2 VIN, 3 VOUT |
 | C5 | Abblockkondensator | 100 nF / 50 V, Keramik | radial | 2 | |
 | C6, C7 | Regler-Kondensatoren | 1 µF / 50 V, Keramik X7R | radial | 2 | laut Datenblatt mindestens 1 µF am Ausgang |
@@ -186,7 +188,7 @@ Aus dem Datenblatt des ESP32-S3 (Tabelle 2-1: Zustand der Pins beim Reset, Tabel
 
 - **Nicht nutzbar:** GPIO19/20 (USB zum Programmieren), **GPIO38** (RGB-LED auf dem Board, bei v1.0 des Boards ist es GPIO48; nur als Notlösung, siehe D10) und **GPIO44** (Empfangsleitung von UART0, wird vom USB-UART-Wandler auf dem Board aktiv getrieben). **Seit E108 außerdem GPIO35–37:** Das Modul N8R8 hat Octal-PSRAM, der diese drei Pins intern belegt. Damit bleiben **29 Pins**.
 - **Strapping-Pins** GPIO0, 3, 45, 46, dazu **GPIO43** (gibt beim Booten Text aus) und **GPIO18** (kurzer High-Puls beim Einschalten): nur für die Farbdaten der Matrix. Die gehen in hochohmige Eingänge der 74HCT245 und ziehen nichts. Solange OE die Matrix dunkel hält, ist ihr Zucken unsichtbar.
-- **Lasten, Hauptschalter, Lebenszeichen:** nur Pins ohne Pull-up beim Reset und ohne High-Puls. GPIO1–14 und 17 haben beim Einschalten einen Low-Puls von ca. 60 µs. Das ist für eine Last mit Pull-down harmlos, Low heißt ohnehin aus.
+- **Lasten, Hauptschalter, Lebenszeichen:** nur Pins ohne Pull-up beim Reset und ohne High-Puls. GPIO1–17 (auch GPIO15 und 16, im Datenblatt XTAL_32K_P/N) haben beim Einschalten einen Low-Puls von ca. 60 µs. Das ist für eine Last mit Pull-down harmlos, Low heißt ohnehin aus.
 - **GPIO39** hat nach dem Reset einen schwachen Pull-up. Er bekommt deshalb einen Eingang, der ohnehin einen Pull-up hat (Lüfter-Tacho).
 - **Eingänge mit Pull-up** nie an GPIO0, 45, 46: Ein hängender Bus oder ein gedrückter Taster könnte den Bootmodus verstellen.
 
@@ -310,7 +312,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 
 **HUB75-Pin 8 (E90):** Auf manchen Panels ist Pin 8 nicht E, sondern GND. Dann würde der Pegelwandler gegen Masse treiben. Deshalb war für E ein Jumper JP1 vorgesehen, der erst nach der Messung gesteckt wird. **Ergebnis (28.10.2026):** Pin 8 ist GND. Seit E108 entfallen die Leitung E und JP1 ganz, der Eingang U7 A5 liegt an GND (D11), Pin 8 wird wie Pin 4 und 16 mit GND verbunden (D15): ein weiterer Rückweg für den schnellen Takt. Bei einem anderen Panel, bei dem Pin 8 die Leitung E ist, läge E damit nur fest auf Low, kaputt geht nichts.
 
-**Ausführung (E90):** Auf dem Breadboard der **Adafruit IDC Breakout Helper 2x8** (Produkt 2104): Die Buchse sitzt über der Mittelrille, das Flachbandkabel wird oben aufgesteckt. Auf der Platine ein **Wannenstecker 2 × 8** (gerade, 2,54 mm, z. B. WSL 16G). Die Nase des Wannensteckers sorgt dafür, dass das Kabel nur richtig herum passt. Flachbandkabel 16-polig mit zwei Pfostenbuchsen, Pin 1 am Panel ist mit „MARK“ markiert. Kabel möglichst kurz halten (unter ca. 50 cm).
+**Ausführung (E90):** Auf dem Breadboard der **Adafruit IDC Breakout Helper 2x8** (Produkt 2104): Die Buchse sitzt über der Mittelrille, das Flachbandkabel wird oben aufgesteckt. Auf der Platine ein **Wannenstecker 2 × 8** (gerade, 2,54 mm, z. B. WSL 16G). Die Nase des Wannensteckers sorgt dafür, dass das Kabel nur richtig herum passt. Flachbandkabel 16-polig mit zwei Pfostenbuchsen, Pin 1 am Panel ist mit „MARK“ markiert. **Am Panel in den Stecker IN** (rechts, [13](../docs/konzept/13_led_matrix.md)), nicht in OUT: Dort liegen Ausgänge des Panels, und die Pegelwandler würden gegen sie treiben (Schritt 4). Kabel möglichst kurz halten (unter ca. 50 cm).
 
 | Nr. | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Prio | Bemerkung |
 |---|---|---|---|---|---|---|---|---|
@@ -327,12 +329,12 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [13](../docs/konzept/13_led_matrix.
 | D11 | U7 A5 (Pin 6) | GND | unbenutzter Eingang (früher E) | – | – | verlötet | 1 | E entfällt: HUB75-Pin 8 ist GND (E90). Ausgang B5 bleibt frei |
 | D12 | ESP32 GPIO42 | U6 A7 (8) → B7 (12) → HUB75 Pin 13 | CLK (Takt) | 3,3 V → 5 V | GND | wie D01 | 1 | Schnellste Leitung. Bei Bildfehlern 33 Ω in Reihe am Ausgang ergänzen |
 | D13 | ESP32 GPIO41 | U6 A8 (9) → B8 (11) → HUB75 Pin 14 | LAT (Übernahme) | 3,3 V → 5 V | GND | wie D01 | 1 | |
-| D14 | ESP32 GPIO40 | U7 A6 (7) → B6 (13) → HUB75 Pin 15 | OE (Low = Matrix leuchtet) | 3,3 V → 5 V | GND | wie D01 | 1 | R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten |
+| D14 | ESP32 GPIO40 | U7 A6 (7) → B6 (13) → HUB75 Pin 15 | OE (Low = Matrix leuchtet) | 3,3 V → 5 V | GND | wie D01 | 1 | R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten. Ebenso, wenn der 3,3-V-Regler des DevKitC ausfällt: R20 hängt dann an einer Leitung nahe 0 V und zieht OE sogar nach unten. Für Tiere und Pflanzen ungefährlich, das Panel kann bei längerem Leuchten Schaden nehmen (1/64-Scan). Bewusst akzeptiert (E116). **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, Gerät kurz vom Strom trennen, Gehäuse öffnen, X5 abziehen, Gerät wieder einstecken. So läuft die Umwälzpumpe weiter (E95), die Matrix bleibt bis zur Reparatur dunkel |
 | D15 | HUB75 Pin 4, 8, 16 | GND | Masse der Signale | – | – | Flachbandkabel, Wannenstecker | 1 | Pin 8 ist am Panel GND (gemessen 28.10.2026) und wird seit dem Review von PR #20 auch auf der Platine an GND gelegt, auf dem Breadboard am Adafruit 2104 ebenso |
 | D16 | U7 A7, A8 (Pins 8, 9) | GND | unbenutzte Eingänge | – | – | verlötet | 1 | CMOS-Eingänge nie offen lassen. Die zugehörigen Ausgänge bleiben frei |
 | D17 | `+5V` | U6, U7 VCC (Pin 20) | Versorgung Pegelwandler | 5 V | GND | verlötet | 1 | GND an Pin 10. C9, C10 (100 nF) je direkt an Pin 20/10 |
 | D18 | `+5V` / GND | U6, U7 DIR (Pin 1) an `+5V`, OE̅ (Pin 19) an GND | Richtung A → B, immer an | 5 V | GND | verlötet | 1 | |
-| D19 | `+5V`-Verteilung | F8 (2,5 A F) → X5 → Matrix POWER1 (VCC, GND) | Matrix, bis 2 A (Firmware deckelt auf 1 A) | 5 V | GND | JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm² | 1 | F8: Ein Kurzschluss im Kabel in der Brücke trennt nur die Matrix (E103). Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei |
+| D19 | `+5V`-Verteilung | F8 (2,5 A F) → X5 → Matrix POWER1 (VCC, GND) | Matrix, bis 2 A (Firmware deckelt auf 1 A) | 5 V | GND | JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm². **Minus von X5 als eigener Draht 0,75 mm² direkt an U1 GND**, nicht über die Bahnen der Platine (E86, Schritt 4) | 1 | F8: Ein Kurzschluss im Kabel in der Brücke trennt nur die Matrix (E103). Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei |
 
 ### Bauteile D
 
@@ -412,7 +414,7 @@ Alle Sensoren außer den Füllstandssensoren laufen an `+3V3`, damit ihre Pegel 
 | F09 | Kühlkörperfühler DS18B20 | Bus 2 (F02), parallel zu Nr. 2 | 1-Wire | 3,3 V | GND | an die Schraubklemmen des Adapters von F02 | 6 | Stufe 3. Bauform offen (TO-92 aufgeklebt oder Hülse) |
 | F10 | X12 OUT | D2 (BAT85, Kathode zum Sensor) → MCP23017 GPB0 | Füllstand 1, High = nass | 5 V → 3,3 V | GND | Stiftleiste, verlötet | 4 | R36 (10 kΩ) GPB0 → `+3V3`. Kabelbruch = nass (sicher) |
 | F11 | X13 OUT | D3 (BAT85) → MCP23017 GPB1 | Füllstand 2, High = nass | 5 V → 3,3 V | GND | wie F10 | 4 | R37 (10 kΩ) → `+3V3`. Kabelbruch = nass = Alarm |
-| F12 | X14 S | MCP23017 GPB2 | Leck, High = nass | 3,3 V | GND | Stiftleiste 3-polig (S, +, −), Kabel zum Rucksackboden | 4 | Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
+| F12 | X14 S | MCP23017 GPB2 | Leck, High = nass | 3,3 V | GND | Stiftleiste 3-polig (S, +, −), Kabel zum Rucksackboden | 4 | Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)). **Kriterien an GPB2 mit eingeschaltetem Pull-up:** trocken unter 0,66 V, nass (auch mit einem einzelnen Tropfen) über 2,64 V. Laut Adafruit treibt ein „leicht vorgespannter Transistor“ den Ausgang, die Spannung schwankt mit der Wassermenge. Ist es ein Emitterfolger, liefert er an 3,3 V höchstens ca. 2,6 V, also genau an der Grenze (Schritt 4) |
 | F13 | `+3V3`, GND | X14 (+, −) | Versorgung Leckagesensor | 3,3 V | GND | wie F12 | 4 | Über R71 (47 Ω, E103), der Sensor liegt an der nassesten Stelle. Fällt nur die Versorgung ab, bleibt er stumm (E79), Test mit nassem Finger |
 
 ### Bauteile F
@@ -432,7 +434,7 @@ Alle Sensoren außer den Füllstandssensoren laufen an `+3V3`, damit ihre Pegel 
 | X12, X13 | Füllstand-Anschluss | Stiftleiste 1 × 3 | THT | 4 | |
 | D2, D3 | Schottky-Diode | BAT85 (Ersatz BAT43) | DO-35 | 4 | E92 |
 | R36, R37 | Pull-up Füllstand | 10 kΩ | 0,25 W | 4 | |
-| – | Leckagesensor | Adafruit Simple Water Detection Sensor (4965) mit Kabel JST PH 3-polig auf Buchsen | Modul | 4 | E79 |
+| – | Leckagesensor | Adafruit Simple Water Detection Sensor (4965). Am Sensor sitzt laut Adafruit eine 3-polige Stiftleiste 2,54 mm (−, +, S), kein JST PH. Dazu ein Kabel Buchse–Buchse 3-polig (Schritt 4, beim Auspacken prüfen) | Modul | 4 | E79 |
 | X14 | Leck-Anschluss | Stiftleiste 1 × 3 | THT | 4 | |
 | R67, R68 | Strombegrenzung Füllstand | 47 Ω | 1 W, Metallschicht | 4 | E103. Hält einen Kurzschluss im Kabel auf Dauer aus (0,53 W) |
 | R69, R70 | Strombegrenzung Temperaturfühler | 47 Ω | 0,6 W | 4 | E103. 0,6 W statt 0,25 W: Ein Kurzschluss setzt 0,23 W um |
@@ -466,7 +468,7 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | G11 | M2 VIN− | Leistungsmasse | Rückleiter | – | – | Draht 0,75 mm² | 3 | |
 | G12 | U11 VOUT | X16 Mitte (Plus) | `+24V_NEB`, bis 1 A | 24 V | `NEB_GND` | Draht 0,5 mm² | 3 | Mistflow Mitte Plus ([12](../docs/konzept/12_bestand_dooa.md)) |
 | G13 | X16 Hülse | U11 GND | `NEB_GND` | – | geschaltet | Draht 0,5 mm² | 3 | X16 aus Kunststoff. Beschriftung „NEBEL 24 V“ (E80) |
-| G14 | `+5V` | F7 (1 A F) → U14 VIN+, U14 VIN− → M3 VIN+ | Umwälzpumpe, bis 0,6 A | 5 V | GND | Draht 0,5 mm², Schraubklemmen des Moduls | 3 | U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103) |
+| G14 | `+5V` | F7 (1 A F) → U14 VIN+, U14 VIN− → M3 VIN+ | Umwälzpumpe, bis 0,6 A | 5 V | GND | Draht 0,5 mm², Schraubklemmen des Moduls | 3 | U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103). **Am Breadboard prüfen:** Pumpe mit eingesetzter F7 ca. 50-mal ein- und ausschalten. Den Anlaufstrom der Umwälzpumpe ([12](../docs/konzept/12_bestand_dooa.md)) kennt niemand, und wiederholte Stromstöße können eine flinke Sicherung mit der Zeit auslösen lassen (Schritt 4). U14 würde das melden |
 | G15 | MCP23017 GPA2 | Q8 Basis über R41 (10 kΩ) | Pumpe **aus**, High = aus | 3,3 V | GND | Stiftleiste | 3 | R42 (100 kΩ) Basis → GND: ohne Signal läuft die Pumpe. Q8 Emitter an GND |
 | G16 | Q8 Kollektor | M3 TRIG | Gate-Steuerung | 5 V | GND | Kabel zum Modul | 3 | R40 (1 kΩ) TRIG → `+5V` an der Modulklemme. **Kein** Pull-down an diesem Modul |
 | G17 | M3 OUT+ | X17 Plus | Pumpe Plus | 5 V | GND | Draht 0,5 mm² | 3 | |
@@ -478,13 +480,13 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | G23 | ESP32 GPIO6 | R47 (1 kΩ) → X18 Pin D | Servo-Signal ATO | 3,3 V | GND | Stiftleiste 3-polig (D, +, −), Adapterkabel der Pumpe | 4 | R48 (100 kΩ) X18-D → GND. 100 statt 10 kΩ: Mit R47 zusammen kommen so 3,27 V statt 3,0 V an. Erkennt die Pumpe 3,3 V sicher? Prüfen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
 | G24 | `+6V_P` | Q9 Source (Pin 3) | Versorgung ATO-Pumpe | 6 V | GND | Draht 0,5 mm² | 4 | |
 | G25 | Q9 Drain (Pin 2) | X18 Pin + | ATO-Pumpe, bis 1,8 A (Spitze 2,5 A) | 6 V | GND | Draht 0,5 mm² | 4 | Fahne von Q9 liegt an Drain, nichts berühren lassen |
-| G26 | X18 Pin − | GND | Masse der Pumpe, **fest** | – | – | Stiftleiste | 4 | |
+| G26 | X18 Pin − | U12 GND (Leistungsmasse) | Masse der Pumpe, **fest**, Rückstrom bis 1,8 A (Anlauf 2,5 A) | – | – | Draht 0,75 mm² vom Lötpunkt der Stiftleiste X18 direkt an U12 GND | 4 | Nicht über die Signalmasse der Platine: Der Motorstrom ist getaktet und würde I²C und Fühler stören (E86, Schritt 4). Die Servo-Leitung bezieht sich auf dieselbe Masse |
 | G27 | MCP23017 GPB5 | Q12 Basis über R51 (10 kΩ) | Dünger-Pumpe Strom an, High = an | 3,3 V | GND | verlötet | 4 | E108 (vorher GPIO5). R52 (100 kΩ) Basis → GND |
 | G28 | Q12 Kollektor | R50 (1 kΩ) → Q11 Gate | Gate-Steuerung | 6 V | `+6V_P` | verlötet | 4 | R49 (10 kΩ) Q11 Gate–Source |
 | G29 | ESP32 GPIO7 | R53 (1 kΩ) → X19 Pin D | Servo-Signal Dünger | 3,3 V | GND | wie G23 | 4 | R54 (100 kΩ) X19-D → GND |
 | G30 | `+6V_P` | Q11 Source | Versorgung Dünger-Pumpe | 6 V | GND | Draht 0,5 mm² | 4 | |
 | G31 | Q11 Drain | X19 Pin + | Dünger-Pumpe, bis 1,8 A | 6 V | GND | Draht 0,5 mm² | 4 | |
-| G32 | X19 Pin − | GND | Masse, fest | – | – | Stiftleiste | 4 | |
+| G32 | X19 Pin − | U12 GND (Leistungsmasse) | Masse, fest | – | – | wie G26 | 4 | wie G26 |
 | G33 | ESP32 GPIO21 | M4 TRIG | Heizer an, High = an | 3,3 V | GND | Stiftleiste, Kabel | 6 | R55 (10 kΩ) TRIG–GND an der Modulklemme. Ein Gate für beide Heizer (E97) |
 | G34 | F3 Ausgang → M4 VIN+, M4 OUT+ | X20 Mitte, X21 Mitte | Heizer Plus, zusammen bis 3,3 A | 12 V | GND | Draht 0,75 mm² | 6 | Stufe 2 |
 | G35 | X20 Hülse, X21 Hülse | M4 OUT− | `HEIZ−`, geschaltet | 12 V | geschaltet | Draht 0,75 mm² | 6 | X20, X21 aus Kunststoff, Maß passend zum Stecker des Nissō (noch offen, [19](../docs/konzept/19_heizung.md)). Beschriftung „HEIZER“ (E80) |
@@ -545,7 +547,7 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | R65 | Teiler CO2-Rückmeldung, oben | 27 kΩ | 0,25 W | 2 | E102 |
 | R66 | Teiler CO2-Rückmeldung, unten | 10 kΩ | 0,25 W | 2 | |
 | C17 | Filter CO2-Rückmeldung | 100 nF / 50 V, Keramik | radial | 2 | |
-| U13, U14 | Strommesser Nebler, Umwälzpumpe | INA219-Modul (Shunt 0,1 Ω, bis 3,2 A und 26 V, I²C) | Modul | 3 | E109. In der Plus-Leitung hinter F4 bzw. F7. U14 mit Adresse 0x41 (Lötbrücke A0 schließen) |
+| U13, U14 | Strommesser Nebler, Umwälzpumpe | INA219-Modul (Shunt 0,1 Ω, bis 3,2 A und 26 V, I²C) | Modul | 3 | E109, E115 (Überstrom am Nebler schaltet ab, schützt den Shunt). In der Plus-Leitung hinter F4 bzw. F7. U14 mit Adresse 0x41 (Lötbrücke A0 schließen) |
 
 ---
 
@@ -561,7 +563,7 @@ Erst mit den mitgelieferten Kabeln aufbauen und testen (Dupont-Buchsen auf Stift
 | X7, X8 | 3 | Temperaturfühler (Adapter KIT0021) | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
 | X12, X13 | 3 | Füllstand (Adapter SEN0205) | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
 | X18, X19 | 3 | Dosierpumpen DFR0523 | Gravity-Kabel auf Stiftleiste | eigenes Kabel PH2.0 → XH |
-| X14 | 3 | Leckagesensor Adafruit 4965 | JST-PH-Kabel auf Stiftleiste | eigenes Kabel PH → XH |
+| X14 | 3 | Leckagesensor Adafruit 4965 | Kabel Buchse–Buchse (Dupont) auf beide Stiftleisten | eigenes Kabel: Dupont-Buchse am Sensor, XH an der Platine |
 | X6 | 4 | Encoder (Trägerplatinchen) | Stiftleiste | JST-XH, auch am Trägerplatinchen |
 | X10 | 4 | Lichtsensor | Stiftleiste | JST-XH |
 | X11 | 4 | EZO-EC | Stiftleiste | JST-XH, falls das Carrier Board über ein Kabel angebunden ist |
@@ -572,7 +574,7 @@ Erst mit den mitgelieferten Kabeln aufbauen und testen (Dupont-Buchsen auf Stift
 - **4-polig:** GND an Pin 1. X10 und X11 gleich belegt (GND, `+3V3`, SDA, SCL): Beide hängen am zweiten I²C-Bus, ein Vertauschen schadet nicht.
 - **2-polig JST-XH (X5, X17, X24):** XH lässt sich nicht verpolen, die drei Anschlüsse aber untereinander verwechseln. Auf der Platine beschriften. Das Pumpenkabel (X17) kommt durch die Kabelverschraubung und wird getrennt von den anderen Kabeln geführt.
 
-Für die Bestellliste: XH-Stiftleisten und vorgecrimpte XH-Kabel (2-, 3- und 4-polig, möglichst schwarz), dazu vorgecrimpte PH2.0-Kabel 3-polig für die DFRobot- und Adafruit-Teile. XH (2,50 mm) passt bis 4 Pole ohne Weiteres ins 2,54-mm-Lochraster. Nicht betroffen: Leistung über Schraubklemmen (E49), Hohlstecker am Gehäuse (E80), Netzteil (E81), HUB75 (E90), Lüfter (E98) und Module, die direkt auf der Platine stecken.
+Für die Bestellliste: XH-Stiftleisten und vorgecrimpte XH-Kabel (2-, 3- und 4-polig, möglichst schwarz), dazu vorgecrimpte PH2.0-Kabel 3-polig für die DFRobot-Teile. Der Adafruit 4965 hat eine Stiftleiste, dort für den Endausbau eine 3-polige Dupont-Buchse (Schritt 4). XH (2,50 mm) passt bis 4 Pole ohne Weiteres ins 2,54-mm-Lochraster. Nicht betroffen: Leistung über Schraubklemmen (E49), Hohlstecker am Gehäuse (E80), Netzteil (E81), HUB75 (E90), Lüfter (E98) und Module, die direkt auf der Platine stecken.
 
 ## Strombudget
 
@@ -586,6 +588,7 @@ Was die Schaltung von der Firmware verlangt. Die Regeln aus [03](../docs/konzept
 - **Fehlende Hardware abschalten:** Funktionen, deren Teile noch nicht aufgebaut sind (z. B. Leck und Füllstand vor Prio 4), in der Konfiguration ausschalten. Sonst meldet der Pull-up dauernd „nass“ bzw. ein Leck.
 - **Umgekehrte Logik:** GPA2 High = Umwälzpumpe **aus** (G15). Lüfter-PWM invertiert ausgeben, 25 kHz (G41).
 - **Dosierpumpen:** Servo-Signal nur senden, solange der Pumpenschalter an ist (GPB4 bzw. GPB5 High, E108), und nur im Vorwärts- und Stoppbereich (≤ 1600 µs, [03](../docs/konzept/03_firmware_und_betrieb.md)).
+- **Reihenfolge (E114):** Lebenszeichen an den Watchdog (GPIO16) und Update über WLAN mit Rollback (E111) gehören zu den ersten Funktionen der Firmware. Bis dahin wird über USB geflasht, und dafür muss der ATtiny jedes Mal aus dem Sockel. Danach laufen Updates nur noch über WLAN, das Gehäuse bleibt zu. Nach **jedem** Neustart, nicht nur nach einem Update, muss die Firmware innerhalb von ca. 3 s wieder Lebenszeichen schicken (E111), sonst zählt der Neustart für die Sperre (E45). Regelschleife und Lebenszeichen deshalb vor WLAN und Matter starten.
 - **Konsole über USB:** GPIO43 ist Matrix R1. Die Ausgabe der Firmware läuft über das native USB (in ESP-IDF „USB Serial/JTAG“), nicht über UART0. Nur der Bootloader schreibt beim Start noch kurz auf GPIO43, das ist harmlos.
 - **Matrix:** OE erst freigeben, wenn der DMA-Strom läuft. Helligkeitssumme auf ca. 1 A deckeln ([13](../docs/konzept/13_led_matrix.md)).
 - **Hauptschalter:** Q1 braucht nach der Freigabe ca. 3 ms bis „an“ und nach dem Wegnehmen ca. 45 ms bis „aus“ (B, E87). Lasten nach der Freigabe erst einschalten, wenn Q1 an ist.
@@ -597,7 +600,7 @@ Was die Schaltung von der Firmware verlangt. Die Regeln aus [03](../docs/konzept
 - **Gültige Uhrzeit** (MA7): Die Uhrzeit des DS3232 gilt nur, wenn sein Merker für einen Oszillator-Stopp nicht gesetzt ist, oder wenn die Zeit aus dem Netz kommt. Ohne gültige Uhrzeit startet der Tag nur auf ein echtes Signal, nie über die Fallback-Uhrzeit.
 - **Pumpen abschalten:** erst Servo auf Stopp, dann den Schalter aus.
 - **Leck** (E79, E110): stoppt ATO- und Dünger-Pumpe, Alarm. Der Nebler läuft weiter: Er pumpt kein Wasser, und ein Fehlalarm würde sonst die Pflanzen austrocknen. Die Alarmseite bietet „Nebler stoppen“, falls das Wasser vom Nebel kommt (E110). Wie lange er dann aus bleibt, klärt der Alarmkatalog (E113).
-- **Strommessung Nebler und Umwälzpumpe** (U13, U14, E109): In jedem Durchlauf den Strom lesen. Den üblichen Strom lernt die Firmware in den ersten Tagen. Alarm, wenn bei eingeschalteter Last deutlich zu wenig fließt (Last steht, Sicherung, Kabel ab, Wandler) oder deutlich zu viel (Motor blockiert), und wenn bei ausgeschalteter Last Strom fließt (Schalter klemmt). Der Nebler hat nur Strom, solange der Hauptschalter an ist. Antwortet ein INA219 nicht, ist das selbst ein Alarm. Die Messung schaltet nichts ab, sie meldet nur.
+- **Strommessung Nebler und Umwälzpumpe** (U13, U14, E109): In jedem Durchlauf den Strom lesen. Den üblichen Strom lernt die Firmware in den ersten Tagen. Alarm, wenn bei eingeschalteter Last deutlich zu wenig fließt (Last steht, Sicherung, Kabel ab, Wandler) oder deutlich zu viel (Motor blockiert), und wenn bei ausgeschalteter Last Strom fließt (Schalter klemmt). Der Nebler hat nur Strom, solange der Hauptschalter an ist. Antwortet ein INA219 nicht, ist das selbst ein Alarm. Die Messung schaltet nichts ab, sie meldet nur. **Ausnahme (E115):** Zeigt U13 länger als ca. 5 s mehr als ca. 3 A, Nebler aus (GPA1 Low) und Alarm, wieder ein nur über die Alarmseite. Über ca. 3,2 A zeigt der INA219 nur seinen Höchstwert oder setzt das Überlauf-Bit: **Ein Messwert am Anschlag zählt als Überstrom**, nicht als unsinniger Wert eines defekten Moduls. Gerade dann ist der Strom am größten, denn bricht die Ausgangsspannung von U11 unter 12 V ein, fließt er an dessen 5-A-Grenze vorbei (E115).
 - **Watchdog** (E111): Ausgeblieben heißt ca. **3 s** ohne Lebenszeichen (Startwert). **Im Normalbetrieb darf das nie passieren:** Speicher in kleinen Stücken schreiben und löschen, WLAN und Speicher blockieren die Regelung nicht. Bleibt das Lebenszeichen aus, nimmt der Watchdog **sofort** die Freigabe weg, setzt den ESP32 über EN aber erst nach **ca. 30 s** ohne Lebenszeichen zurück. Kommen die Lebenszeichen vorher wieder, gibt er wieder frei, ohne Neustart. Jeder Ausfall zählt für die Sperre nach N Eingriffen (E45). Die Firmware muss deshalb damit rechnen, dass der Hauptschalter zwischendurch aus war: Rückmeldung an GPB6 lesen, Lasten erst nach der neuen Freigabe wieder einschalten, Vorfall melden.
 - **Firmware-Update** (E111): Die neue Firmware erst dann als gültig markieren (ESP-IDF, App-Rollback), wenn ein Durchlauf mit allen Pflichtlesungen gelaufen ist und der Watchdog freigibt. Hängt sie vorher, setzt der Watchdog sie nach ca. 30 s zurück, und der Bootloader startet wieder die alte Firmware.
 

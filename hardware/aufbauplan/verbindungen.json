@@ -1390,7 +1390,7 @@
    "bauteil": "Strommesser Nebler, Umwälzpumpe",
    "wert": "INA219-Modul (Shunt 0,1 Ω, bis 3,2 A und 26 V, I²C)",
    "bauform": "Modul",
-   "hinweis": "E109. In der Plus-Leitung hinter F4 bzw. F7. U14 mit Adresse 0x41 (Lötbrücke A0 schließen)",
+   "hinweis": "E109, E115 (Überstrom am Nebler schaltet ab, schützt den Shunt). In der Plus-Leitung hinter F4 bzw. F7. U14 mit Adresse 0x41 (Lötbrücke A0 schließen)",
    "prio": "3",
    "w": 128,
    "h": 56,
@@ -1508,7 +1508,7 @@
    "bauteil": "Strommesser Nebler, Umwälzpumpe",
    "wert": "INA219-Modul (Shunt 0,1 Ω, bis 3,2 A und 26 V, I²C)",
    "bauform": "Modul",
-   "hinweis": "E109. In der Plus-Leitung hinter F4 bzw. F7. U14 mit Adresse 0x41 (Lötbrücke A0 schließen)",
+   "hinweis": "E109, E115 (Überstrom am Nebler schaltet ab, schützt den Shunt). In der Plus-Leitung hinter F4 bzw. F7. U14 mit Adresse 0x41 (Lötbrücke A0 schließen)",
    "prio": "3",
    "w": 128,
    "h": 56,
@@ -1673,7 +1673,9 @@
    "leitungen": [
     "G20",
     "G24",
-    "G30"
+    "G26",
+    "G30",
+    "G32"
    ]
   },
   "Q9": {
@@ -3159,11 +3161,11 @@
   {
    "kennz": "–",
    "bauteil": "IC-Sockel",
-   "wert": "8-polig",
+   "wert": "8-polig, **mit gedrehten Kontakten** (Präzisionssockel)",
    "bauform": "DIP",
    "prio": "2",
    "prio_text": "2",
-   "hinweis": "",
+   "hinweis": "Der ATtiny wird vor jedem Flashen über USB umgesteckt (E114), ein Präzisionssockel verträgt das besser",
    "group": "B"
   },
   {
@@ -3249,7 +3251,7 @@
   {
    "kennz": "–",
    "bauteil": "Leckagesensor",
-   "wert": "Adafruit Simple Water Detection Sensor (4965) mit Kabel JST PH 3-polig auf Buchsen",
+   "wert": "Adafruit Simple Water Detection Sensor (4965). Am Sensor sitzt laut Adafruit eine 3-polige Stiftleiste 2,54 mm (−, +, S), kein JST PH. Dazu ein Kabel Buchse–Buchse 3-polig (Schritt 4, beim Auspacken prüfen)",
    "bauform": "Modul",
    "prio": "4",
    "prio_text": "4",
@@ -3411,10 +3413,10 @@
    "signal": "Signalmasse",
    "spannung": "–",
    "bezug": "–",
-   "ausfuehrung": "Draht 0,75 mm²",
+   "ausfuehrung": "Draht 0,75 mm², **beide GND-Pins von U1** benutzen (je 3 A)",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "eigene Ader zum Sternpunkt",
+   "bemerkung": "eigene Ader zum Sternpunkt. An U1 GND kommen auch die Rückströme des 5-V-Kreises an (Matrix über X5, Umwälzpumpe über M3), zusammen bis ca. 3,2 A (Schritt 4)",
    "bauteile": [
     "GND",
     "U1",
@@ -3874,7 +3876,7 @@
    "ausfuehrung": "Stiftleiste",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen Puls (E89)",
+   "bemerkung": "R4 (100 kΩ) Basis → GND. GPIO15 hat beim Start keinen Pull-up und keinen High-Puls, nur wie GPIO1–17 einen Low-Puls von ca. 60 µs: harmlos, Low heißt aus (E89, Datenblatt Tabelle 2-2, Schritt 4)",
    "bauteile": [
     "Q1",
     "U4"
@@ -4796,7 +4798,7 @@
    "ausfuehrung": "wie D01",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten",
+   "bemerkung": "R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten. Ebenso, wenn der 3,3-V-Regler des DevKitC ausfällt: R20 hängt dann an einer Leitung nahe 0 V und zieht OE sogar nach unten. Für Tiere und Pflanzen ungefährlich, das Panel kann bei längerem Leuchten Schaden nehmen (1/64-Scan). Bewusst akzeptiert (E116). **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, Gerät kurz vom Strom trennen, Gehäuse öffnen, X5 abziehen, Gerät wieder einstecken. So läuft die Umwälzpumpe weiter (E95), die Matrix bleibt bis zur Reparatur dunkel",
    "bauteile": [
     "U4",
     "U7",
@@ -4929,7 +4931,7 @@
    "signal": "Matrix, bis 2 A (Firmware deckelt auf 1 A)",
    "spannung": "5 V",
    "bezug": "GND",
-   "ausfuehrung": "JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm²",
+   "ausfuehrung": "JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm². **Minus von X5 als eigener Draht 0,75 mm² direkt an U1 GND**, nicht über die Bahnen der Platine (E86, Schritt 4)",
    "prio": "1",
    "prio_text": "1",
    "bemerkung": "F8: Ein Kurzschluss im Kabel in der Brücke trennt nur die Matrix (E103). Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei",
@@ -5576,7 +5578,7 @@
    "ausfuehrung": "Stiftleiste 3-polig (S, +, −), Kabel zum Rucksackboden",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md))",
+   "bemerkung": "Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)). **Kriterien an GPB2 mit eingeschaltetem Pull-up:** trocken unter 0,66 V, nass (auch mit einem einzelnen Tropfen) über 2,64 V. Laut Adafruit treibt ein „leicht vorgespannter Transistor“ den Ausgang, die Spannung schwankt mit der Wassermenge. Ist es ein Emitterfolger, liefert er an 3,3 V höchstens ca. 2,6 V, also genau an der Grenze (Schritt 4)",
    "bauteile": [
     "U5",
     "X14"
@@ -5949,7 +5951,7 @@
    "ausfuehrung": "Draht 0,5 mm², Schraubklemmen des Moduls",
    "prio": "3",
    "prio_text": "3",
-   "bemerkung": "U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103)",
+   "bemerkung": "U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103). **Am Breadboard prüfen:** Pumpe mit eingesetzter F7 ca. 50-mal ein- und ausschalten. Den Anlaufstrom der Umwälzpumpe ([12](../docs/konzept/12_bestand_dooa.md)) kennt niemand, und wiederholte Stromstöße können eine flinke Sicherung mit der Zeit auslösen lassen (Schritt 4). U14 würde das melden",
    "bauteile": [
     "F7",
     "M3",
@@ -6250,23 +6252,25 @@
    "nr": "G26",
    "group": "G",
    "von": "X18 Pin −",
-   "nach": "GND",
-   "signal": "Masse der Pumpe, **fest**",
+   "nach": "U12 GND (Leistungsmasse)",
+   "signal": "Masse der Pumpe, **fest**, Rückstrom bis 1,8 A (Anlauf 2,5 A)",
    "spannung": "–",
    "bezug": "–",
-   "ausfuehrung": "Stiftleiste",
+   "ausfuehrung": "Draht 0,75 mm² vom Lötpunkt der Stiftleiste X18 direkt an U12 GND",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "",
+   "bemerkung": "Nicht über die Signalmasse der Platine: Der Motorstrom ist getaktet und würde I²C und Fühler stören (E86, Schritt 4). Die Servo-Leitung bezieht sich auf dieselbe Masse",
    "bauteile": [
     "GND",
+    "U12",
     "X18"
    ],
    "kleinteile": [],
-   "kind": "signal",
+   "kind": "power",
    "volt": null,
-   "wire": null,
+   "wire": 0.75,
    "kanten": [
+    "X18–U12",
     "X18–GND"
    ]
   },
@@ -6402,23 +6406,25 @@
    "nr": "G32",
    "group": "G",
    "von": "X19 Pin −",
-   "nach": "GND",
+   "nach": "U12 GND (Leistungsmasse)",
    "signal": "Masse, fest",
    "spannung": "–",
    "bezug": "–",
-   "ausfuehrung": "Stiftleiste",
+   "ausfuehrung": "wie G26",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "",
+   "bemerkung": "wie G26",
    "bauteile": [
     "GND",
+    "U12",
     "X19"
    ],
    "kleinteile": [],
-   "kind": "signal",
+   "kind": "power",
    "volt": null,
-   "wire": null,
+   "wire": 0.75,
    "kanten": [
+    "X19–U12",
     "X19–GND"
    ]
   },
@@ -11943,11 +11949,11 @@
     ],
     [
      1552,
-     1160
+     1120
     ],
     [
      1368,
-     1160
+     1120
     ],
     [
      1368,
@@ -11973,11 +11979,19 @@
     ],
     [
      1544,
-     1160
+     632
+    ],
+    [
+     1552,
+     632
+    ],
+    [
+     1552,
+     1120
     ],
     [
      1376,
-     1160
+     1120
     ],
     [
      1376,
@@ -12559,11 +12573,11 @@
      1064
     ],
     [
-     1376,
+     1384,
      1064
     ],
     [
-     1376,
+     1384,
      912
     ],
     [
@@ -15587,15 +15601,19 @@
     ],
     [
      912,
-     1128
+     1112
     ],
     [
-     1672,
-     1128
+     1656,
+     1112
     ],
     [
-     1672,
-     1136
+     1656,
+     1144
+    ],
+    [
+     1664,
+     1144
     ]
    ],
    "weg_fahnen": [
@@ -15617,15 +15635,19 @@
     ],
     [
      872,
-     1128
+     1112
     ],
     [
-     1672,
-     1128
+     1656,
+     1112
     ],
     [
-     1672,
-     1136
+     1656,
+     1144
+    ],
+    [
+     1664,
+     1144
     ]
    ]
   },
@@ -15664,11 +15686,11 @@
      1080
     ],
     [
-     1880,
+     1888,
      1080
     ],
     [
-     1880,
+     1888,
      1168
     ]
    ],
@@ -15694,11 +15716,11 @@
      1080
     ],
     [
-     1880,
+     1888,
      1080
     ],
     [
-     1880,
+     1888,
      1168
     ]
    ]
@@ -15774,15 +15796,65 @@
   {
    "a": "X18",
    "ap": null,
-   "b": "GND",
+   "b": "U12",
    "bp": null,
-   "kind": "gnd",
+   "kind": "power",
    "volt": null,
-   "wire": null,
+   "wire": 0.75,
    "lines": [
     "G26"
    ],
    "id": "e150",
+   "versorgung": false,
+   "weg": [
+    [
+     1880,
+     1168
+    ],
+    [
+     1880,
+     1128
+    ],
+    [
+     1552,
+     1128
+    ],
+    [
+     1552,
+     1168
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1880,
+     1168
+    ],
+    [
+     1880,
+     1128
+    ],
+    [
+     1552,
+     1128
+    ],
+    [
+     1552,
+     1168
+    ]
+   ]
+  },
+  {
+   "a": "X18",
+   "ap": null,
+   "b": "GND",
+   "bp": null,
+   "kind": "gnd",
+   "volt": null,
+   "wire": 0.75,
+   "lines": [
+    "G26"
+   ],
+   "id": "e151",
    "versorgung": false,
    "weg": [
     [
@@ -15840,7 +15912,7 @@
    "lines": [
     "G27"
    ],
-   "id": "e151",
+   "id": "e152",
    "versorgung": false,
    "weg": [
     [
@@ -15861,11 +15933,11 @@
     ],
     [
      904,
-     1112
+     1128
     ],
     [
      1424,
-     1112
+     1128
     ],
     [
      1424,
@@ -15906,11 +15978,19 @@
      960
     ],
     [
-     1384,
+     864,
      960
     ],
     [
-     1384,
+     864,
+     1128
+    ],
+    [
+     1424,
+     1128
+    ],
+    [
+     1424,
      1296
     ],
     [
@@ -15930,7 +16010,7 @@
    "lines": [
     "G29"
    ],
-   "id": "e152",
+   "id": "e153",
    "versorgung": false,
    "weg": [
     [
@@ -15996,7 +16076,7 @@
    "lines": [
     "G30"
    ],
-   "id": "e153",
+   "id": "e154",
    "versorgung": false,
    "weg": [
     [
@@ -16046,7 +16126,7 @@
    "lines": [
     "G31"
    ],
-   "id": "e154",
+   "id": "e155",
    "versorgung": false,
    "weg": [
     [
@@ -16072,15 +16152,73 @@
   {
    "a": "X19",
    "ap": null,
+   "b": "U12",
+   "bp": null,
+   "kind": "power",
+   "volt": null,
+   "wire": 0.75,
+   "lines": [
+    "G32"
+   ],
+   "id": "e156",
+   "versorgung": false,
+   "weg": [
+    [
+     1880,
+     1312
+    ],
+    [
+     1880,
+     1272
+    ],
+    [
+     1608,
+     1272
+    ],
+    [
+     1608,
+     1224
+    ],
+    [
+     1560,
+     1224
+    ]
+   ],
+   "weg_fahnen": [
+    [
+     1880,
+     1312
+    ],
+    [
+     1880,
+     1272
+    ],
+    [
+     1608,
+     1272
+    ],
+    [
+     1608,
+     1224
+    ],
+    [
+     1560,
+     1224
+    ]
+   ]
+  },
+  {
+   "a": "X19",
+   "ap": null,
    "b": "GND",
    "bp": null,
    "kind": "gnd",
    "volt": null,
-   "wire": null,
+   "wire": 0.75,
    "lines": [
     "G32"
    ],
-   "id": "e155",
+   "id": "e157",
    "versorgung": false,
    "weg": [
     [
@@ -16138,7 +16276,7 @@
    "lines": [
     "G33"
    ],
-   "id": "e156",
+   "id": "e158",
    "versorgung": false,
    "weg": [
     [
@@ -16204,7 +16342,7 @@
    "lines": [
     "G34"
    ],
-   "id": "e157",
+   "id": "e159",
    "versorgung": false,
    "weg": [
     [
@@ -16254,7 +16392,7 @@
    "lines": [
     "G34"
    ],
-   "id": "e158",
+   "id": "e160",
    "versorgung": false,
    "weg": [
     [
@@ -16288,7 +16426,7 @@
    "lines": [
     "G34"
    ],
-   "id": "e159",
+   "id": "e161",
    "versorgung": false,
    "weg": [
     [
@@ -16346,7 +16484,7 @@
    "lines": [
     "G35"
    ],
-   "id": "e160",
+   "id": "e162",
    "versorgung": false,
    "weg": [
     [
@@ -16380,7 +16518,7 @@
    "lines": [
     "G35"
    ],
-   "id": "e161",
+   "id": "e163",
    "versorgung": false,
    "weg": [
     [
@@ -16438,7 +16576,7 @@
    "lines": [
     "G36"
    ],
-   "id": "e162",
+   "id": "e164",
    "versorgung": false,
    "weg": [
     [
@@ -16472,7 +16610,7 @@
    "lines": [
     "G37"
    ],
-   "id": "e163",
+   "id": "e165",
    "versorgung": false,
    "weg": [
     [
@@ -16538,7 +16676,7 @@
    "lines": [
     "G37"
    ],
-   "id": "e164",
+   "id": "e166",
    "versorgung": false,
    "weg": [
     [
@@ -16604,7 +16742,7 @@
    "lines": [
     "G38"
    ],
-   "id": "e165",
+   "id": "e167",
    "versorgung": false,
    "weg": [
     [
@@ -16670,7 +16808,7 @@
    "lines": [
     "G38"
    ],
-   "id": "e166",
+   "id": "e168",
    "versorgung": false,
    "weg": [
     [
@@ -16704,7 +16842,7 @@
    "lines": [
     "G38"
    ],
-   "id": "e167",
+   "id": "e169",
    "versorgung": false,
    "weg": [
     [
@@ -16738,7 +16876,7 @@
    "lines": [
     "G39"
    ],
-   "id": "e168",
+   "id": "e170",
    "versorgung": false,
    "weg": [
     [
@@ -16800,7 +16938,7 @@
    "lines": [
     "G40"
    ],
-   "id": "e169",
+   "id": "e171",
    "versorgung": false,
    "weg": [
     [
@@ -16846,19 +16984,27 @@
      640
     ],
     [
-     1632,
+     1544,
      640
     ],
     [
-     1632,
+     1544,
+     1160
+    ],
+    [
+     1416,
+     1160
+    ],
+    [
+     1416,
      1544
     ],
     [
-     1584,
+     1448,
      1544
     ],
     [
-     1584,
+     1448,
      1552
     ]
    ]
@@ -16874,7 +17020,7 @@
    "lines": [
     "G41"
    ],
-   "id": "e170",
+   "id": "e172",
    "versorgung": false,
    "weg": [
     [
@@ -16988,7 +17134,7 @@
    "lines": [
     "G42"
    ],
-   "id": "e171",
+   "id": "e173",
    "versorgung": false,
    "weg": [
     [
@@ -17046,19 +17192,19 @@
      1048
     ],
     [
-     856,
+     912,
      1048
     ],
     [
-     856,
-     872
+     912,
+     784
     ],
     [
-     832,
-     872
+     920,
+     784
     ],
     [
-     832,
+     920,
      728
     ],
     [
@@ -17078,7 +17224,7 @@
    "lines": [
     "G43"
    ],
-   "id": "e172",
+   "id": "e174",
    "versorgung": false,
    "weg": [
     [
@@ -17112,7 +17258,7 @@
    "lines": [
     "G44"
    ],
-   "id": "e173",
+   "id": "e175",
    "versorgung": false,
    "weg": [
     [
@@ -17170,7 +17316,7 @@
    "lines": [
     "G45"
    ],
-   "id": "e174",
+   "id": "e176",
    "versorgung": false,
    "weg": [
     [
@@ -17237,7 +17383,7 @@
     "G45",
     "G46"
    ],
-   "id": "e175",
+   "id": "e177",
    "versorgung": false,
    "weg": [
     [
@@ -17295,7 +17441,7 @@
    "lines": [
     "G45"
    ],
-   "id": "e176",
+   "id": "e178",
    "versorgung": false,
    "weg": [
     [
@@ -17345,7 +17491,7 @@
    "lines": [
     "G46"
    ],
-   "id": "e177",
+   "id": "e179",
    "versorgung": true,
    "weg": [
     [
@@ -17386,7 +17532,7 @@
    "lines": [
     "G47"
    ],
-   "id": "e178",
+   "id": "e180",
    "versorgung": false,
    "weg": [
     [
@@ -17452,7 +17598,7 @@
    "lines": [
     "G47"
    ],
-   "id": "e179",
+   "id": "e181",
    "versorgung": false,
    "weg": [
     [
@@ -17494,7 +17640,7 @@
    "lines": [
     "G47"
    ],
-   "id": "e180",
+   "id": "e182",
    "versorgung": false,
    "weg": [
     [
@@ -17552,7 +17698,7 @@
    "lines": [
     "G48"
    ],
-   "id": "e181",
+   "id": "e183",
    "versorgung": false,
    "weg": [
     [
@@ -17610,7 +17756,7 @@
    "lines": [
     "G48"
    ],
-   "id": "e182",
+   "id": "e184",
    "versorgung": false,
    "weg": [
     [
@@ -17660,7 +17806,7 @@
    "lines": [
     "G49"
    ],
-   "id": "e183",
+   "id": "e185",
    "versorgung": true,
    "weg": [
     [
@@ -17697,7 +17843,7 @@
    "lines": [
     "G49"
    ],
-   "id": "e184",
+   "id": "e186",
    "versorgung": false,
    "weg": [
     [
@@ -17739,7 +17885,7 @@
    "lines": [
     "G49"
    ],
-   "id": "e185",
+   "id": "e187",
    "versorgung": true,
    "weg": [
     [
@@ -17780,7 +17926,7 @@
    "lines": [
     "G49"
    ],
-   "id": "e186",
+   "id": "e188",
    "versorgung": false,
    "weg": [
     [
@@ -17858,7 +18004,7 @@
    "lines": [
     "G49"
    ],
-   "id": "e187",
+   "id": "e189",
    "versorgung": false,
    "weg": [
     [
