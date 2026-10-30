@@ -13,7 +13,7 @@
 
 **Conrad:** Octopart zeigt die Preise von Conrad netto. Ob sie für Privatkunden auf conrad.de genauso gelten, beim ersten Shop-Durchgang an einem Teil gegenprüfen.
 
-**Händler:** DigiKey, Mouser, Reichelt, Conrad, Berrybase, Eckstein, RobotShop EU, Botland. Farnell fehlt, weil es nur an Gewerbe liefert. **Botland ist vorläufig:** Der internationale Shop (botland.store) verkauft nur an registrierte Geschäftskunden, für botland.de ist das im ersten Durchgang zu prüfen. Amazon und AZ-Delivery stehen nur in der kleinen Tabelle unten, für die zwei Teile, die es vor allem dort gibt.
+**Händler:** DigiKey, Mouser, Reichelt, Conrad, Berrybase, Eckstein, RobotShop EU, Botland. Farnell fehlt, weil es nur an Gewerbe liefert. **Botland:** Gemeint ist **botland.de**. Der internationale Shop (botland.store) verkauft nur an registrierte Geschäftskunden, botland.de dagegen an Privatkunden (geprüft 30.10. auf botland.de: Bestellen ohne Konto, Widerrufsrecht „steht Verbrauchern zu“, Versand nach Deutschland, Preise mit 19 % deutscher MwSt.). Versand aus Polen, 4,69 € (GLS), frei ab 100 €. Botlands EAN (590…) ist eine eigene Händlernummer, nicht die Hersteller-EAN, geprüft wird über die Pololu-Nummer im Titel. Botland nennt bei den D36V50Fx den Spitzenstrom („5V 8A“), Pololu den Dauerstrom (5,5 A): gleiches Teil. Amazon und AZ-Delivery stehen nur in der kleinen Tabelle unten, für die zwei Teile, die es vor allem dort gibt.
 
 ### Module, Board, Netzteil, Encoder
 
@@ -21,7 +21,7 @@
 |---|---|---|---|---|---|---|---|---|---|---|
 | U4 | Espressif ESP32-S3-DevKitC-1-**N8R8** | 2 | 15,67 € · 50 · [↗](https://www.digikey.de/de/products/result?keywords=1965-ESP32-S3-DEVKITC-1-N8R8-ND) · ✓ · O 30.10. | kein Angebot · O 30.10. | offen | kein Angebot · O 30.10. | 20,90 € · **nicht verfügbar** · [↗](https://www.berrybase.de/en/espressif-esp32-s3-devkitc-1-n8r8-wifi-bluetooth-le-8mb-flash-8mb-psram-240mhz-5v-3-3v) · S 30.10. | offen | offen | offen |
 | – | Mean Well GST220A12-R7B | 1 | 75,65 € · 439 · [↗](https://www.digikey.de/de/products/result?keywords=1866-2082-ND) · ✓ · O 30.10. | 77,25 € · 82 · [↗](https://www.mouser.de/c/?q=709-GST220A12-R7B) · ✓ · O 30.10. | offen | kein Angebot · O 30.10. | offen | offen | offen | offen |
-| – | Elma E33-VT652-M45T | 1 | kein Angebot · O 30.10. | kein Angebot · O 30.10. | offen | kein Angebot · O 30.10. | offen | offen | offen | offen |
+| – | Elma E33-VT652-M45T | 1 | kein Angebot · O 30.10. | kein Angebot · O 30.10. | offen · Suche o. Treffer 30.10. | kein Angebot · O 30.10. | offen · Suche o. Treffer 30.10. | offen · Suche o. Treffer 30.10. | offen · Suche o. Treffer 30.10. | offen · Suche o. Treffer 30.10. |
 | U1 | Pololu D36V50F5 | 1 | kein Angebot · O 30.10. | kein Angebot · O 30.10. | offen | kein Angebot · O 30.10. | 34,95 € · **nicht verfügbar** · [↗](https://www.berrybase.de/en/pololu-d36v50f5-5v-5.5a-step-down-voltage-regulator) · S 30.10. | 41,59 € · 8–10 Tage · [↗](https://eckstein-shop.de/Pololu-5V-55A-Step-Down-Voltage-Regulator-D36V50F5-EN) · S 30.10. | offen | offen |
 | U11 | Pololu U3V50F24 | 1 | kein Angebot · O 30.10. | kein Angebot · O 30.10. | offen | kein Angebot · O 30.10. | offen | 38,02 € · 8–10 Tage · [↗](https://eckstein-shop.de/Pololu-24V-Step-Up-Spannungsregler-U3V50F24-EN) · S 30.10. | offen | offen |
 | U12 | Pololu D36V50F6 | 1 | kein Angebot · O 30.10. | kein Angebot · O 30.10. | offen | kein Angebot · O 30.10. | offen | 41,59 € · 8–10 Tage · [↗](https://eckstein-shop.de/Pololu-6V-55A-Step-Down-Voltage-Regulator-D36V50F6-EN) · S 30.10. | offen | offen |
@@ -105,10 +105,9 @@
 
 ## Offene Punkte
 
-- **Encoder E33:** Bei DigiKey, Mouser und Conrad laut Octopart kein Angebot. Gefunden bisher nur bei Farnell, das nur an Gewerbe liefert (33,90 € netto, 30.10.). Bezugsweg für Privatkunden klären, z. B. über einen Farnell-Fachhändler für Privatkunden (früher HBE, ungeprüft), oder über ein Gewerbe.
+- **Encoder E33, Bezugsweg für Privatkunden: RS Components (de.rs-online.com).** RS liefert seit Kurzem auch an Privatkunden, nur per Gastbestellung und Kreditkarte, mit eigenen AGB für Verbraucher (S 30.10., Hilfeseite „Privatkunden“). RS führt die M45T als Einzelstück unter **RS-Nr. 241-2353** (241-2352 ist die 10er-Box). Preis und Lager auf der deutschen Produktseite sind **noch nicht geprüft** (Durchgang 2). Achtung: RS beschreibt die Achse als „6 mm, geschlitzt“, Farnell und [17](../docs/konzept/17_encoder.md) als 4,5 mm Vierkant mit Gewindebohrung (Typ 45). Vor der Bestellung auf der Produktseite die Herstellernummer **E33-VT652-M45T** prüfen, nicht die Achsangabe. Farnell liefert nur an Gewerbe (33,90 € netto, 30.10.). Bei den Hobby-Shops (Reichelt, Berrybase, Eckstein, RobotShop EU, Botland) hat die Websuche am 30.10. keinen Treffer ergeben, im Shop selbst ist das noch nicht geprüft. don-audio.com (Privatkunden) führt die E33-VT652-**M03T** (andere Achse, siehe 17), die M45T dort nicht gefunden.
 - **Adafruit 4162:** Octopart ordnet die Nummer einem falschen Teil zu. Bei DigiKey (Bestellnummer 1528-2891-ND) und Mouser über die Shopseite prüfen.
-- **Botland:** Liefert botland.de an Privatkunden? Wenn nicht, Spalte streichen.
-- **Conrad:** Gilt der Octopart-Preis (netto × 1,19) auch für Privatkunden?
+- **Conrad:** Gilt der Octopart-Preis (netto × 1,19) auch für Privatkunden? Im ersten Durchgang **nicht prüfbar**: conrad.de blockiert den automatischen Abruf (Bot-Erkennung, 30.10.). Den Abgleich an MCP23017-E/SP (Conrad 651440, Octopart 3,61 € netto = 4,30 € brutto) einmal von Hand im Browser machen. Bis dahin gelten die Conrad-Zellen nur unter diesem Vorbehalt.
 - **Bei keinem der drei Distributoren ein Angebot:** Pololu D36V50F5, D36V50F6, U3V50F24, DFR0821, Piezo PKM22, MKDS 3/2-5,08. Kommen in den Shop-Durchgängen dran.
 
 ## So wird die Matrix gefüllt
