@@ -1,6 +1,6 @@
 # 17 · Encoder
 
-*Stand: 28. Oktober 2026. Beschaltung bestätigt, Pins zugeordnet (E91, E89, [Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 26.10.: Modell gewählt (E68), Einbau auf der Oberseite (E67). Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
+*Stand: 30. Oktober 2026. E33 gleich für den Breadboard-Aufbau, kein KY-040 (E117). Vorher 28.10.: Beschaltung bestätigt, Pins zugeordnet (E91, E89, [Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 26.10.: Modell gewählt (E68), Einbau auf der Oberseite (E67). Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
 
 Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder und Drehrichtung siehe [16](16_vorbilder_drehbedienung.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
 
@@ -20,7 +20,7 @@ Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rast
 
 **Bezug:** Farnell, Bestellnummer 3935230. Am 26.10.2026: 40,34 € für 1 Stück, 100 auf Lager, Mindestmenge 1. Eine andere Farnell-Landesseite zeigte den Hinweis „No Longer Manufactured“, die Variante läuft womöglich aus. Lieferbare Alternativen siehe „Andere Achsen“ unten.
 
-**Für den Breadboard-Aufbau** reicht ein günstiges Encoder-Modul (Typ KY-040 mit EC11-Encoder). Die Firmware ist praktisch dieselbe. Unterschiede: meist 20 Rasten, Pull-ups oft schon auf dem Modul, keine Abdichtung. Beschriftung dort: CLK = A, DT = B, SW = Taster.
+**Für den Breadboard-Aufbau** wird gleich der E33 verwendet und mit der ersten Bestellung gekauft (E117). Er kommt dafür direkt auf sein Trägerplatinchen (siehe unten), weil Jumperkabel nicht zuverlässig auf die flachen Pins passen. Ein KY-040 (EC11-Encoder) bleibt eine Notlösung, falls der E33 nicht lieferbar ist. Die Firmware ist praktisch dieselbe. Unterschiede: meist 20 Rasten, Pull-ups oft schon auf dem Modul, keine Abdichtung. Beschriftung dort: CLK = A, DT = B, SW = Taster.
 
 ## Warum dieses Modell
 
