@@ -1,0 +1,8 @@
+Menge,Hersteller-Teilenummer,Hersteller,Kennzeichen,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
+2,ATTINY85-20PU,Microchip,U2,ATTINY85-20PU,Microchip,Exact,MCU 8-bit AVR RISC 8KB Flash 3.3V/5V 8-Pin PDIP W Tube / IC MCU 8BIT 8KB FLASH 8DIP,Conrad,3027679,75,4.61,2,9.22
+2,MCP23017-E/SP,Microchip,U5,MCP23017-E/SP,Microchip,Exact,MCP23017 Series 5.5 V 1.7 MHz SMT 16-Bit I2C I/O Expander - SPDIP-28,Conrad,651440,1111,3.61,2,7.22
+3,SN74HCT245N,Texas Instruments,"U6, U7",SN74HCT245N,Texas Instruments,Exact,6mA 8 4.5V~5.5V 6mA 1 DIP-20 Buffer/Driver/Transceiver ROHS,Conrad,2993683,256,1.67,3,5.01
+20,BC547B,,"Q2, Q3, Q4, Q5, Q7, Q8, Q10, Q12",BC547B,Diotec,Similar,"Small Signal Bipolar Transistor, 0.1A I(C), 45V V(BR)CEO, 1-Element, NPN, Silicon, TO-92",Conrad,155012,4686,0.03,20,0.6
+5,BC557B,,Q6,BC557B,Diotec,Exact,"Small Signal Bipolar Transistor, 0.1A I(C), 45V V(BR)CEO, 1-Element, Silicon, TO-92",Conrad,155098,1137,0.03,5,0.15
+5,1N5819,,D1,1N5819,Taiwan Semiconductor,Similar,"Rectifier Diode, Schottky, 1 Phase, 1 Element, 1A, 40V V(RRM), DO-41",Conrad,2994469,338,0.08,5,0.4
+5,BAT85,,"D2, D3",BAT85S-TAP,Vishay,Similar,BAT85S Series 30 V 5 A Small Signal Schottky Diode - DO-35,Conrad,3028246,980,0.11,5,0.55
