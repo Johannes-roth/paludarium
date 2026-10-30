@@ -1,0 +1,28 @@
+Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
+2,ESP32-S3-DevKitC-1-N8R8,Espressif,Controller-Board (kein N16R8 / 1U),U4
+4,SUP53P06-20-E3,Vishay,P-Kanal-MOSFET TO-220,"Q1, Q9, Q11"
+1,KPJX-PM-4S,Kycon,Einbaubuchse Power-DIN 4-polig,X1
+2,PKM22EPPH4001-B0,Murata,Piezo,LS1
+1,D36V50F5,Pololu,Buck 12 -> 5 V,U1
+1,U3V50F24,Pololu,Boost 12 -> 24 V,U11
+1,D36V50F6,Pololu,Buck 12 -> 6 V,U12
+1,2104,Adafruit,IDC Breakout Helper 2x8 (HUB75),X4
+1,4162,Adafruit,VEML7700 Lichtsensor,U9
+3,904,Adafruit,INA219 Strommesser,"U13, U14"
+1,4965,Adafruit,Leckagesensor,-
+1,DFR0821,DFRobot,RTC DS3232,U8
+2,KIT0021,DFRobot,DS18B20 Kit,-
+2,SEN0205,DFRobot,Füllstandssensor,-
+2,DFR0523,DFRobot,Dosierpumpe,-
+2,ATTINY85-20PU,Microchip,Watchdog DIP-8,U2
+2,MCP23017-E/SP,Microchip,I/O-Erweiterung DIP-28,U5
+3,SN74HCT245N,Texas Instruments,Pegelwandler DIP-20 (HCT; Beispiel-Typ),"U6, U7"
+2,MCP1702-3302E/TO,Microchip,Regler 3.3 V TO-92,U3
+20,BC547B,,Kleinsignaltransistor,"Q2-Q5, Q7, Q8, Q10, Q12"
+5,BC557B,,Kleinsignaltransistor,Q6
+5,1N5819,,Schottky-Diode,D1
+5,BAT85,,Schottky-Diode,"D2, D3"
+5,1N4007,,Diode,D4
+2,MKDS 3/2-5.08,Phoenix Contact,Einspeiseklemme 24 A,X2
+1,GST220A12-R7B,Mean Well,Netzteil 12 V 15 A,-
+1,E33-VT652-M45T,Elma,Encoder,-
