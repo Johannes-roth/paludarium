@@ -28,8 +28,6 @@ Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
 1,E33-VT652-M45T,Elma,Encoder,-
 10,FMP100JR-52-47R,YAGEO,Widerstand 47 Ohm 1 W Metallschicht,R67-R72
 5,FMP100JR-52-100R,YAGEO,Widerstand 100 Ohm 1 W Metallschicht,"R29, R31"
-25,MFR-25FBF52-10K,YAGEO,"Widerstand 10 kOhm 0,25 W (Ergänzung zum Sortiment)",R1 …
-10,MFR-25FBF52-27K,YAGEO,"Widerstand 27 kOhm 0,25 W","R63, R65"
 20,C320C104K5R5TA,KEMET,Keramik 100 nF 50 V X7R radial,"C5, C8-C10, C16, C17"
 10,C320C103K5R5TA,KEMET,Keramik 10 nF 50 V X7R radial,C11-C13
 5,FG14X7R1H105KRT06,TDK,Keramik 1 uF 50 V X7R radial,"C6, C7"

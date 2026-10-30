@@ -1,6 +1,6 @@
 # Preismatrix: Module bei jedem Händler, Kleinteile bei DigiKey
 
-*Stand: 30. Oktober 2026, Durchgang 3, Teil 1: Kleinteile ohne Preisvergleich, nur noch DigiKey (Regel unten). Für jede Zeile ist eine Herstellernummer gewählt, Preis und Lager fehlen noch (Octopart-Export DigiKey). Widerstände bis auf vier Werte aus dem vorhandenen Sortiment. Davor Durchgang 2: Reichelt, Berrybase und Eckstein für die Module nach der Shop-Recherche des Nutzers, Treffer von Claude auf der Shopseite gegengeprüft. Davor Durchgang 1: DigiKey, Mouser und Conrad aus je einem Octopart-Export, bei dem nur dieser Händler zugelassen war, automatisch geprüft mit [`octopart/pruefen.py`](octopart/pruefen.py). Alle Zeilen der [Bestellliste](bestellliste.md), nur Preise für Privatkunden. Wird in Durchgängen gefüllt, siehe „So wird die Matrix gefüllt“ unten.*
+*Stand: 30. Oktober 2026, Durchgang 3, Teil 1: Kleinteile ohne Preisvergleich, nur noch DigiKey (Regel unten). Für jede Zeile ist eine Herstellernummer gewählt, Preis und Lager fehlen noch (Octopart-Export DigiKey). Von den Widerständen werden nur die 1-W-Typen bestellt, der Rest ist vorhanden. Davor Durchgang 2: Reichelt, Berrybase und Eckstein für die Module nach der Shop-Recherche des Nutzers, Treffer von Claude auf der Shopseite gegengeprüft. Davor Durchgang 1: DigiKey, Mouser und Conrad aus je einem Octopart-Export, bei dem nur dieser Händler zugelassen war, automatisch geprüft mit [`octopart/pruefen.py`](octopart/pruefen.py). Alle Zeilen der [Bestellliste](bestellliste.md), nur Preise für Privatkunden. Wird in Durchgängen gefüllt, siehe „So wird die Matrix gefüllt“ unten.*
 
 **Zelle:** Stückpreis **brutto** · Lager · Link · Prüfergebnis · Quelle und Datum.
 - **✓** = richtiges Teil: Teilenummer, Hersteller, Gehäuse, Preisspanne und Lager passen zu den Regeln in [`octopart/typpruefung.csv`](octopart/typpruefung.csv).
@@ -63,8 +63,6 @@ Spalte DigiKey wie oben (Stückpreis brutto · Lager · Link · Prüfergebnis ·
 | U5 | IC-Sockel 28-polig schmal | Mill-Max **110-43-328-41-001000** | 2 | offen |
 | R67–R72 | 47 Ω, 1 W, Metallschicht | YAGEO **FMP100JR-52-47R** (Bauform wie 0,25 W, 2,4 × 6,3 mm) | 10 | offen |
 | R29, R31 | 100 Ω, 1 W | YAGEO **FMP100JR-52-100R** | 5 | offen |
-| R1 … | 10 kΩ, 0,25 W (Ergänzung zum Sortiment) | YAGEO **MFR-25FBF52-10K** | 25 | offen |
-| R63, R65 | 27 kΩ, 0,25 W | YAGEO **MFR-25FBF52-27K** | 10 | offen |
 | C5, C8–C10, C16, C17 | 100 nF / 50 V, X7R, RM 2,54 | KEMET **C320C104K5R5TA** | 20 | offen |
 | C11–C13 | 10 nF / 50 V, X7R, RM 2,54 | KEMET **C320C103K5R5TA** | 10 | offen |
 | C6, C7 | 1 µF / 50 V, X7R | TDK **FG14X7R1H105KRT06**, Alternative FG24X7R1H105KRT00 | 5 | offen |
@@ -81,19 +79,21 @@ Spalte DigiKey wie oben (Stückpreis brutto · Lager · Link · Prüfergebnis ·
 
 Sicherungen: je eine im Halter und eine Reserve, bei 3,15 A für zwei Plätze. Littelfuse 213 ist träge, 217 flink, beide aus Glas.
 
-### Widerstände aus dem vorhandenen Sortiment
+### Widerstände: nur die 1-W-Typen werden bestellt
 
-Vorhanden: Quadrios 201711P002, Metallschicht 0,25 W, 1 %, 400 Stück, 20 Werte (also vermutlich 20 Stück je Wert): 1, 10, 47, 100, 150, 220, 330, 470 Ω, 1, 1,5, 2,2, 4,7, 10, 22, 33, 47, 100, 220, 470 kΩ, 1 MΩ.
+Alle Widerstände mit 0,25 W sind vorhanden (Nutzer, 30.10.2026): Sortiment, Arduino-Starter-Kit (u. a. 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4,7 kΩ) und Widerstände in der Werkstatt. Bestellt werden nur 47 Ω und 100 Ω mit 1 W (Tabelle oben).
 
-| Wert | Bedarf | Aus dem Sortiment? |
+Sortiment: Quadrios 201711P002, Metallschicht 0,25 W, 1 %, 400 Stück, 20 Werte (also vermutlich 20 Stück je Wert): 1, 10, 47, 100, 150, 220, 330, 470 Ω, 1, 1,5, 2,2, 4,7, 10, 22, 33, 47, 100, 220, 470 kΩ, 1 MΩ.
+
+| Wert | Bedarf | Woher |
 |---|---|---|
 | 220 Ω | 1 | ja |
 | 1 kΩ | 6 | ja |
 | 2,2 kΩ | 1 | ja |
 | 4,7 kΩ | 5 | ja |
 | 100 kΩ | 13 | ja, **nachzählen** (13 von vermutlich 20) |
-| 10 kΩ | 29 | nur 20 drin, **25 dazu** bei DigiKey |
-| 27 kΩ | 2 | fehlt, bei DigiKey |
+| 10 kΩ | 29 | 20 im Sortiment, 20 im Starter-Kit |
+| 27 kΩ | 2 | nicht im Sortiment und nicht im Starter-Kit, aus der Werkstatt |
 | 47 Ω (R69–R72, 0,6 W) | 4 | nein: Im Sortiment nur 0,25 W, ein Kurzschluss setzt 0,23 W um (E103). Zusammen mit R67, R68 als 47 Ω, 1 W |
 | 100 Ω (R29, R31, 0,6 W) | 2 | nein, 0,25 W reicht nicht, bei DigiKey 1 W |
 
