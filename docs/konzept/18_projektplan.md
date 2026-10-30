@@ -1,6 +1,6 @@
 # 18 · Projektplan
 
-*Stand: 29. Oktober 2026. Schritt 4 erledigt, mit Lücken (Ausfallanalyse folgt in der Breadboard-Phase), als Nächstes wird bestellt (PR #23). Davor: Schritt 3 als „erledigt, mit Lücken“ markiert, Hinweis für Schritt 4 (Review von PR #20). Davor 28.10.: Weg zur Bestellung: Schritt 3 des Reviews erledigt (ganze Tabelle), Bestellliste Prio 1–4 angelegt. Davor: Stufe 4: Bedingungen von DYT für das Heizen verlinkt. Davor: Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
+*Stand: 30. Oktober 2026. Prio 2: Encoder E33 gleich auf dem Breadboard, kein KY-040 (E117). Davor 29.10.: Schritt 4 erledigt, mit Lücken (Ausfallanalyse folgt in der Breadboard-Phase), als Nächstes wird bestellt (PR #23). Davor: Schritt 3 als „erledigt, mit Lücken“ markiert, Hinweis für Schritt 4 (Review von PR #20). Davor 28.10.: Weg zur Bestellung: Schritt 3 des Reviews erledigt (ganze Tabelle), Bestellliste Prio 1–4 angelegt. Davor: Stufe 4: Bedingungen von DYT für das Heizen verlinkt. Davor: Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
 
 ## Vorgehen
 
@@ -36,7 +36,7 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 | Prio | Aufgabe | Hinweis |
 |---|---|---|
 | 1 | Display testen | Lieferung aus China ist angekommen. Prüfliste in [13](13_led_matrix.md) |
-| 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: für das Breadboard ein günstiges Modul (KY-040), der Elma E33 später ([17](17_encoder.md))<br>CO2: Magnetventil über D4184 ([10](10_aktorik.md#co2-anlage)). **Das Ventil ist die erste Last, die den Tieren schaden kann:** Hauptschalter, Watchdog, MCP23017, RTC und die Sicherungshalter gehören deshalb schon zu Prio 2 |
+| 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: gleich der Elma E33 auf seinem Trägerplatinchen, auch auf dem Breadboard (E117, [17](17_encoder.md))<br>CO2: Magnetventil über D4184 ([10](10_aktorik.md#co2-anlage)). **Das Ventil ist die erste Last, die den Tieren schaden kann:** Hauptschalter, Watchdog, MCP23017, RTC und die Sicherungshalter gehören deshalb schon zu Prio 2 |
 | 3 | Vorhandene Hardware integrieren: Umwälzpumpe und Nebler | [12](12_bestand_dooa.md) |
 | 4 | Füllstand und Dosieranlage (ATO, Dünger)<br>Temperatur messen | Füllstand und Dosierung: [02](02_hardware.md), [10](10_aktorik.md), [11](11_vorratstanks.md)<br>Temperatur: 2× DS18B20 ([09](09_sensorik.md)), nur messen und anzeigen, noch nicht regeln |
 | 5 | Leitwert messen | Atlas EZO-EC ([09](09_sensorik.md)) |

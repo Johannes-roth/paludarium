@@ -1,6 +1,6 @@
 # Bestellliste Prio 1–4
 
-*Stand: 29. Oktober 2026. Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
+*Stand: 30. Oktober 2026. Encoder Elma E33 gleich mit der ersten Bestellung, KY-040 entfällt (E117). Kalibrierlösung für den Leitwert ist vorhanden. Davor 29.10.: Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
 
 > **Wichtig: Preise und Lieferbarkeit sind fast alle NICHT geprüft.** Geprüft sind nur der SUP53P06-20-E3 (Mouser, ca. 3,72 €, lieferbar, 28.10.) und das Board ESP32-S3-DevKitC-1-N8R8 (DigiKey 50 Stück vorrätig, Mouser vergriffen, vom Nutzer geprüft am 29.10.2026). Alle anderen Preise sind Schätzungen. Die Recherche wurde zweimal von Nutzungsgrenzen unterbrochen, die Ergebnisse der ersten Runde sind verloren gegangen, und seit dem Abend des 28.10. sind Seitenabrufe bis zum 31.10.2026, 5 Uhr gesperrt (Einzelheiten in [15](../docs/konzept/15_review.md), „Grenzen dieses Durchgangs“). Links sind deshalb meist **Suchseiten** der Händler, keine geprüften Produktseiten. Vor dem Bestellen im Warenkorb Preis, Lagerbestand und genaue Typbezeichnung prüfen.
 
@@ -8,7 +8,7 @@ Die Kennzeichen (U4, Q1, …) verweisen auf die Verbindungstabelle. Bei Kleintei
 
 ## Was nicht auf der Liste steht
 
-- **Schon vorhanden:** LED-Matrix mit Flachbandkabel (W2, [13](../docs/konzept/13_led_matrix.md)), DOOA Mistflow und Umwälzpumpe JYC-D1022 ([12](../docs/konzept/12_bestand_dooa.md)), CO2-Set mit 12-V-Magnetventil (bestellt), Arduino Uno (Programmer für den ATtiny, E85).
+- **Schon vorhanden:** LED-Matrix mit Flachbandkabel (W2, [13](../docs/konzept/13_led_matrix.md)), DOOA Mistflow und Umwälzpumpe JYC-D1022 ([12](../docs/konzept/12_bestand_dooa.md)), CO2-Set mit 12-V-Magnetventil (bestellt), Arduino Uno (Programmer für den ATtiny, E85), Kalibrierlösung für den Leitwert.
 - **Später:** Prio 5 (Atlas Mini Conductivity K 1.0 Kit, X11), Prio 6 (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [08](../docs/konzept/08_offene_fragen_und_ideen.md)).
 - **Werkzeug und Verbrauchsmaterial, falls nicht vorhanden:** Breadboards und Steckbrücken, EPLZON-Lochrasterplatinen, Aderendhülsen mit Crimpzange (Schraubklemmen immer mit Aderendhülsen), Schrumpfschlauch, Lötzinn, Multimeter.
 
@@ -115,7 +115,7 @@ Links sind Suchseiten. Bei Widerständen ist ein Sortiment einfacher als einzeln
 | – | 1–4 | Litze | 1,5 mm², 0,75 mm², 0,5 mm², je rot und schwarz | je einige m | 10–15 € |
 | X10 | 2 | Kabel zum Lichtsensor | 4-adrig, ca. 40 cm | 1 m | 1–2 € |
 | X14 | 4 | Kabel zum Leckagesensor | Steckbrücken **Buchse–Buchse** (Dupont), ca. 30–50 cm. Der Adafruit 4965 hat eine Stiftleiste, keinen JST-PH-Stecker (Schritt 4). Entfällt, falls vorhanden | 3 (besser ein Set) | 1–3 € |
-| – | 2 (vor dem Gehäusebau) | Stiftleiste gewinkelt | 1 × 40, 2,54 mm, **gewinkelt**, für das Trägerplatinchen des Encoders (Bauteile E). Kann warten | 1 | unter 1 € |
+| – | 2 | Stiftleiste gewinkelt | 1 × 40, 2,54 mm, **gewinkelt**, für das Trägerplatinchen des Encoders (Bauteile E, E117) | 1 | unter 1 € |
 
 **Hohlbuchsen:** Der genaue Typ ist **nicht festgelegt**. Die Buchse HEBL 21 von Reichelt ist aus Metall und fällt weg: Über ein Metallgehäuse könnte die geschaltete Masse von CO2 oder Nebler mit anderen Teilen verbunden werden. Beim Bestellen auf „Kunststoff“ im Datenblatt achten.
 
@@ -126,9 +126,9 @@ Zwischensumme Reichelt ca. 70–110 €.
 | Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
 |---|---|---|---|---|---|---|
 | – | 1 | Netzteil | Mean Well **GST220A12-R7B** (12 V, 15 A, Stecker R7B, E29, E81) | 1 | 55–75 € | [RS 1176154](https://de.rs-online.com/web/p/steckernetzteile/1176154), [Farnell 2815872](https://de.farnell.com/mean-well/gst220a12-r7b/adaptor-ac-dc-12v-15a/dp/2815872) |
-| – | 2 (vor dem Gehäusebau) | Encoder | Elma **E33-VT652-M45T** (E68) | 1 | 30–50 €, sehr unsicher | Farnell-Bestellnummer 3935230 ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
+| – | 2 | Encoder | Elma **E33-VT652-M45T** (E68, E117) | 1 | 30–50 €, sehr unsicher | Farnell-Bestellnummer 3935230 ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
 
-Bei RS die genaue Bezeichnung GST220A12-**R7B** prüfen, der Treffer nannte nur „GST220A“. Der Encoder kann warten, für das Breadboard reicht ein KY-040. Läuft die Variante aus (Hinweis in 08), lohnt es sich, ihn jetzt mitzubestellen.
+Bei RS die genaue Bezeichnung GST220A12-**R7B** prüfen, der Treffer nannte nur „GST220A“. Der Encoder kommt gleich mit dieser Bestellung, er wird auch auf dem Breadboard verwendet (E117). Gefunden wurde er bisher nur bei Farnell, das Netzteil dann am besten auch dort bestellen, das spart einen Versand. Die Variante läuft womöglich aus: Ist sie nicht mehr lieferbar, eine der anderen Achsen aus [17](../docs/konzept/17_encoder.md) wählen.
 
 ## 5 · Wittko: Sicherungshalter
 
@@ -141,7 +141,6 @@ Bei RS die genaue Bezeichnung GST220A12-**R7B** prüfen, der Treffer nannte nur 
 | Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
 |---|---|---|---|---|---|---|
 | M1, M2, M3 | 2, 3 | Lastschalter | **D4184-Modul, Bauform mit zwei MOSFETs ohne Optokoppler** (E94). Die Bauform mit Optokoppler arbeitet erst ab ca. 6 V Last und ist für die Umwälzpumpe ungeeignet | 5er-Pack (M4, M5 für Prio 6 gleich mit) | 8–15 € | [Suche](https://www.amazon.de/s?k=D4184+MOSFET+Modul) |
-| – | 2 | Encoder fürs Breadboard | **KY-040** (EC11) | 2 | 2–5 € | [Suche](https://www.amazon.de/s?k=KY-040) |
 | X5, X17, X24 | 1–3 | JST-XH-Set | Stiftleisten und vorgecrimpte Kabel 2-, 3- und 4-polig, möglichst schwarz (E99) | 1 Set | 10–15 € | [Suche](https://www.amazon.de/s?k=JST+XH+2.54+vorgecrimpt) |
 
 Bei den D4184 auf die Fotos achten: zwei MOSFETs nebeneinander, kein vierbeiniger Optokoppler. Nach Ankunft jedes Modul messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)).
@@ -153,10 +152,10 @@ Bei den D4184 auf die Fotos achten: zwei MOSFETs nebeneinander, kein vierbeinige
 | DigiKey und Mouser | 50–65 € |
 | Maker-Händler | 230–290 € |
 | Reichelt | 70–110 € |
-| RS oder Farnell (ohne Encoder) | 55–75 € |
+| RS oder Farnell (mit Encoder) | 85–125 € |
 | Wittko | 3–6 € |
-| Amazon oder AZ-Delivery | 20–35 € |
-| **Zusammen** | **ca. 430–580 € plus Versand**, mit Elma-Encoder 30–50 € mehr |
+| Amazon oder AZ-Delivery | 18–30 € |
+| **Zusammen** | **ca. 455–625 € plus Versand** |
 
 Größte Posten: die drei Pololu-Wandler (ca. 70–90 €), die beiden Dosierpumpen (ca. 50–65 €) und das Netzteil. Versand: bei sieben Händlern mehrmals, Zusammenlegen spart (z. B. die Mouser-Teile mit dem Board bei DigiKey, Adafruit und DFRobot über einen der beiden).
 
@@ -172,3 +171,4 @@ Größte Posten: die drei Pololu-Wandler (ca. 70–90 €), die beiden Dosierpum
 - [ ] Strommesser: Adafruit **904** (Frage zum Kurzschluss hinter U13 entschieden, E115).
 - [ ] Für den Leckagesensor Steckbrücken **Buchse–Buchse** (nicht Stecker–Stecker).
 - [ ] Netzteil mit Stecker **R7B** (passend zu X1).
+- [ ] Encoder genau **E33-VT652-M45T** (Achse Typ 45, [17](../docs/konzept/17_encoder.md)).

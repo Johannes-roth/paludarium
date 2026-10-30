@@ -248,10 +248,10 @@
       "x": 1408,
       "y": 648,
       "label": "Drehencoder",
-      "sub": "KY-040, später Elma E33",
+      "sub": "Elma E33",
       "prio": "2",
       "extern": true,
-      "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Auf dem Breadboard das KY-040-Modul an 3,3 V.",
+      "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
       "docs": "docs/konzept/17_encoder.md"
     },
     "X24": {
