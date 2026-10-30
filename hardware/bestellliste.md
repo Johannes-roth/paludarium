@@ -1,174 +1,194 @@
 # Bestellliste Prio 1–4
 
-*Stand: 30. Oktober 2026. Preisvergleich jetzt in der [Preismatrix](preismatrix.md). Davor am selben Tag: Encoder Elma E33 gleich mit der ersten Bestellung, KY-040 entfällt (E117). Kalibrierlösung für den Leitwert ist vorhanden. Davor 29.10.: Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
+*Stand: 30. Oktober 2026. Neu geordnet nach Händlern und mit der Verbindungstabelle abgeglichen (Durchgang 3 der [Preismatrix](preismatrix.md)): Kleinteile und Module bei DigiKey, Board als Nachbau über Amazon (E118), RTC Adafruit 5188 statt DFR0821 (E119), Pololu-Wandler bei Eckstein, Encoder bei RS. Neu auf der Liste: HUB75-Flachbandkabel (lag der Matrix nicht bei) und Kaltgerätekabel. Widerstände mit 0,25 W sind vorhanden. Gegen vergessene Teile gibt es den Abschnitt „Damit nichts fehlt“. Davor am selben Tag: Preisvergleich in die [Preismatrix](preismatrix.md) verlegt. Davor am selben Tag: Encoder Elma E33 gleich mit der ersten Bestellung, KY-040 entfällt (E117). Kalibrierlösung für den Leitwert ist vorhanden. Davor 29.10.: Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
 
-> **Wichtig: Preise und Lieferbarkeit sind fast alle NICHT geprüft.** Geprüft sind nur der SUP53P06-20-E3 (Mouser, ca. 3,72 €, lieferbar, 28.10.) und das Board ESP32-S3-DevKitC-1-N8R8 (DigiKey 50 Stück vorrätig, Mouser vergriffen, vom Nutzer geprüft am 29.10.2026). Alle anderen Preise sind Schätzungen. Die Recherche wurde zweimal von Nutzungsgrenzen unterbrochen, die Ergebnisse der ersten Runde sind verloren gegangen, und seit dem Abend des 28.10. sind Seitenabrufe bis zum 31.10.2026, 5 Uhr gesperrt (Einzelheiten in [15](../docs/konzept/15_review.md), „Grenzen dieses Durchgangs“). Links sind deshalb meist **Suchseiten** der Händler, keine geprüften Produktseiten. Vor dem Bestellen im Warenkorb Preis, Lagerbestand und genaue Typbezeichnung prüfen. Preise und Lager je Händler stehen in der [Preismatrix](preismatrix.md).
+Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](verbindungstabelle.md). Preise brutto: DigiKey aus dem Octopart-Export vom 30.10.2026 (vier Zeilen aus der Websuche), Eckstein und RS aus den Warenkörben des Nutzers, Amazon geschätzt. Preise und Lager je Händler stehen in der [Preismatrix](preismatrix.md).
 
-Die Kennzeichen (U4, Q1, …) verweisen auf die Verbindungstabelle. Bei Kleinteilen ist Reserve eingerechnet.
+## Überblick
 
-## Was nicht auf der Liste steht
-
-- **Schon vorhanden:** LED-Matrix mit Flachbandkabel (W2, [13](../docs/konzept/13_led_matrix.md)), DOOA Mistflow und Umwälzpumpe JYC-D1022 ([12](../docs/konzept/12_bestand_dooa.md)), CO2-Set mit 12-V-Magnetventil (bestellt), Arduino Uno (Programmer für den ATtiny, E85), Kalibrierlösung für den Leitwert.
-- **Später:** Prio 5 (Atlas Mini Conductivity K 1.0 Kit, X11), Prio 6 (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [08](../docs/konzept/08_offene_fragen_und_ideen.md)).
-- **Werkzeug und Verbrauchsmaterial, falls nicht vorhanden:** Breadboards und Steckbrücken, EPLZON-Lochrasterplatinen, Aderendhülsen mit Crimpzange (Schraubklemmen immer mit Aderendhülsen), Schrumpfschlauch, Lötzinn, Multimeter.
-
-## 1 · DigiKey und Mouser
-
-Das Board gibt es am 29.10.2026 nur bei DigiKey. Ob DigiKey auch die übrigen Teile dieses Abschnitts führt, ist nicht geprüft. Wenn ja, alles dort bestellen: Ohne das Board liegt die Bestellung bei Mouser unter der Grenze für freien Versand (ca. 50 €).
-
-| Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
-|---|---|---|---|---|---|---|
-| U4 | 1 | Controller-Board | Espressif **ESP32-S3-DevKitC-1-N8R8** („ESP32-S3-WROOM-1-N8R8 DEV BRD“), Original, kein N16R8, kein „1U“, keine Variante mit „V“ (E108, V72) | 2 (1 Reserve) | 2 × 15–18 € | [DigiKey](https://www.digikey.com/en/products/detail/espressif-systems/ESP32-S3-DEVKITC-1-N8R8/15295894) (**am 29.10.2026 vorrätig**) |
-| Q1, Q9, Q11 | 2, 4 | P-Kanal-MOSFET | Vishay **SUP53P06-20-E3**, TO-220 (E112) | 4 (1 Reserve) | 4 × 3,72 € (**geprüft**) | [Suche](https://www.mouser.de/c/?q=SUP53P06-20-E3), Alternative [Farnell 1684102](https://de.farnell.com/vishay/sup53p06-20-e3/mosfet-p-to-220/dp/1684102) |
-| X1 | 1 | Einbaubuchse Netzteil | Kycon **KPJX-PM-4S** (passt zum Stecker R7B, E81) | 1 | 4–7 € | [Suche](https://www.mouser.de/c/?q=KPJX-PM-4S) |
-| LS1 | 2 | Piezo | Murata **PKM22EPPH4001-B0** | 2 (1 Reserve) | 2 × 1–2 € | [Suche](https://www.mouser.de/c/?q=PKM22EPPH4001-B0) |
-
-Zwischensumme ca. 50–65 €, davon Board bei DigiKey ca. 30–36 €.
-
-## 2 · Maker-Händler: Pololu, Adafruit, DFRobot
-
-Vorschlag Berrybase oder Eckstein (beide in Deutschland, führen die drei Marken). Ob jeder Artikel dort lieferbar ist, ist nicht geprüft. Mouser führt Adafruit und DFRobot ebenfalls, dann ließe sich mit Abschnitt 1 zusammenlegen.
-
-| Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
-|---|---|---|---|---|---|---|
-| U1 | 1 | Buck 12 → 5 V | Pololu **D36V50F5** (5,5 A) | 1 | 27–32 € | [Berrybase](https://www.berrybase.de/en/pololu-d36v50f5-5v-5.5a-step-down-voltage-regulator), [Eckstein](https://eckstein-shop.de/Pololu-5V-55A-Step-Down-Voltage-Regulator-D36V50F5-EN) |
-| U11 | 3 | Boost 12 → 24 V | Pololu **U3V50F24** | 1 | 18–23 € | [Pololu, mit Händlerliste](https://www.pololu.com/product/2569/distributors) |
-| U12 | 4 | Buck 12 → 6 V | Pololu **D36V50F6** | 1 | 27–32 € | [Suche Eckstein](https://eckstein-shop.de/navi.php?qs=D36V50F6) |
-| X4 | 1 | HUB75-Breakout fürs Breadboard | Adafruit **2104** (IDC Breakout Helper 2x8) | 1 | 3–4 € | [Adafruit](https://www.adafruit.com/product/2104) |
-| U9 | 2 | Lichtsensor | Adafruit **4162** (VEML7700) | 1 | 5–7 € | [Adafruit](https://www.adafruit.com/product/4162) |
-| U13, U14 | 3 | Strommesser | INA219-Modul, Vorschlag Adafruit **904** (Shunt 0,1 Ω, Lötbrücken für die Adresse) | 3 (1 Reserve) | 3 × 10–12 € | [Adafruit](https://www.adafruit.com/product/904) |
-| – | 4 | Leckagesensor | Adafruit **4965** | 1 | 3–4 € | [Adafruit](https://www.adafruit.com/product/4965) |
-| U8 | 2 | RTC | DFRobot **DFR0821** (DS3232) | 1 | 6–9 € | [Suche Eckstein](https://eckstein-shop.de/navi.php?qs=DFR0821) |
-| – | 4 | Temperaturfühler | DFRobot **KIT0021** (DS18B20 mit Adapter) | 2 | 2 × 8–10 € | [Suche Eckstein](https://eckstein-shop.de/navi.php?qs=KIT0021) |
-| – | 4 | Füllstandssensor | DFRobot **SEN0205** | 2 | 2 × 9–12 € | [Suche Eckstein](https://eckstein-shop.de/navi.php?qs=SEN0205) |
-| – | 4 | Dosierpumpe (ATO, Dünger) | DFRobot **DFR0523** | 2 | 2 × 25–32 € | [Suche Eckstein](https://eckstein-shop.de/navi.php?qs=DFR0523) |
-
-Zwischensumme ca. 230–290 €. **Strommesser:** Die Frage zum Kurzschluss hinter U13 ist entschieden (E115): Die Firmware schaltet den Nebler bei Überstrom ab, das Modul bleibt Adafruit 904. Sie werden erst für Prio 3 gebraucht.
-
-## 3 · Reichelt: ICs, Transistoren, Kleinteile, Sicherungen, Stecker
-
-Links sind Suchseiten. Bei Widerständen ist ein Sortiment einfacher als einzelne Werte.
-
-**ICs und Halbleiter**
-
-| Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
-|---|---|---|---|---|---|---|
-| U2 | 2 | Watchdog | **ATtiny85-20PU** (DIP-8) | 2 (1 Reserve) | 2 × 1,50–2,50 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=ATtiny85-20PU) |
-| U5 | 2 | I/O-Erweiterung | **MCP23017-E/SP** (DIP-28 schmal) | 2 (1 Reserve) | 2 × 1,50–2,50 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=MCP23017-E%2FSP) |
-| U6, U7 | 1 | Pegelwandler | **74HCT245** DIP-20, **HCT, nicht HC** | 3 (1 Reserve) | 3 × 0,50–1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=74HCT245) |
-| U3 | 2 | Regler Watchdog | **MCP1702-3302E/TO** | 2 (1 Reserve) | 2 × 0,50–1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=MCP1702-3302) |
-| – | 1, 2 | IC-Sockel | 8-polig **mit gedrehten Kontakten** (2, für den ATtiny, E114), 20-polig (3), 28-polig schmal (2) | 7 | 2–4 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=IC-Sockel) |
-| Q2–Q5, Q7, Q8, Q10, Q12 | 2–4, Option | Kleinsignaltransistor | **BC547B** (oder C) | 20 | 1–2 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=BC547B) |
-| Q6 | Option | 12-V-Schalter Piezo | **BC557B** | 5 | unter 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=BC557B) |
-| D1 | 2 | Schottky-Diode | **1N5819** | 5 | unter 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=1N5819) |
-| D2, D3 | 4 | Schottky-Diode | **BAT85** (Ersatz BAT43) | 5 | ca. 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=BAT85) |
-| D4 | 2 | Freilaufdiode | **1N4007** | 5 | unter 1 € | [Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=1N4007) |
-
-**Widerstände:** ein Sortiment Metallschicht 0,6 W, Reihe E12 (enthält alle Werte unten, 0,6 W statt 0,25 W schadet nirgends), ca. 10–20 € ([Suche](https://www.reichelt.de/index.html?ACTION=446&SEARCH=Widerstandssortiment+Metallschicht)). Prüfen, dass jeder Wert in ausreichender Zahl drin ist, sonst einzeln nachkaufen. Dazu einzeln: **47 Ω, 1 W, Metallschicht** für R67, R68, 5 Stück, ca. 1–2 €.
-
-| Wert | Kennzeichen (Prio 1–4 und Option) | Bedarf |
-|---|---|---|
-| 47 Ω (0,6 W) | R69–R72 | 4 |
-| 100 Ω (0,6 W) | R29, R31 | 2 |
-| 220 Ω | R11 | 1 |
-| 1 kΩ | R30, R40, R44, R47, R50, R53 | 6 |
-| 2,2 kΩ | R2 | 1 |
-| 4,7 kΩ | R18, R19, R27, R73, R74 (R73, R74 erst nach Messung einlöten, C07) | 5 |
-| 10 kΩ | R1, R3, R5, R7, R9, R12, R14, R16, R20–R26, R32–R34, R36–R39, R41, R43, R45, R49, R51, R64, R66 | 29 |
-| 27 kΩ | R63, R65 | 2 |
-| 100 kΩ | R4, R6, R8, R10, R13, R15, R28, R35, R42, R46, R48, R52, R54 | 13 |
-
-**Kondensatoren**
-
-| Kennz. | Prio | Typ | Menge | Preis ca. |
+| Händler | Was | ca. brutto | Versand | Lieferung |
 |---|---|---|---|---|
-| C5, C8–C10, C16, C17 | 1, 2 | 100 nF / 50 V, Keramik, radial | 20 | ca. 2 € |
-| C6, C7 | 2 | 1 µF / 50 V, Keramik X7R, radial | 5 | 1–2 € |
-| C4 | 2 | 3,3 µF / 50 V, Keramik X7R, RM 5,08 mm | 3 | 1–2 € |
-| C3 | 2 | 220 nF / 100 V, Folie, RM 5 mm (z. B. WIMA MKS2) | 3 | ca. 1 € |
-| C11–C13 | 2 | 10 nF / 50 V, Keramik | 10 | unter 1 € |
-| C1, C14 | 2, 4 | 1000 µF / 25 V, 105 °C, low-ESR, RM 5 mm (25 V auch für C14, ein Typ für beide) | 3 | 2–3 € |
-| C2 | 1 | 470 µF / 16 V (oder 25 V), 105 °C | 2 | ca. 1 € |
+| **DigiKey** | Netzteil, Sensoren und Module, RTC, ICs, alle Kleinteile | 319 € | kostenlos (ab 50 €). An der Kasse **UPS** wählen: DDP, Zoll und Einfuhrabgaben zahlt DigiKey | ca. 3 Tage (Probewarenkorb des Nutzers, 30.10.) |
+| **Amazon** | Board (Nachbau), D4184-Module, Sets, Kabel, Litze, Knopfzelle | ca. 90–110 € (geschätzt) | kostenlos mit Prime oder ab 29 €, aber nur bei „Versand durch Amazon“ | 1–2 Tage |
+| **Eckstein** | drei Pololu-Wandler | 121,20 € | ab 6,50 € | 5-V-Wandler sofort, die anderen bis 14.11. |
+| **RS** | Encoder | ca. 40 € | fällig, frei erst ab 100 € netto | |
+| **Sicherungshalter** | Würth 696106003002 mit Haube (Abschnitt 5), bei DigiKey oder RS | ca. 10 € | ohne eigenen Versand | |
+| **Zusammen** | | **ca. 580–600 €** plus ca. 15–25 € Versand | | |
 
-**Sicherungen 5 × 20 mm** (je eine Packung, ca. 1–2 € pro Wert)
+## 1 · DigiKey
 
-| Kennz. | Prio | Wert |
-|---|---|---|
-| F1, F5 | 1, 4 | 3,15 A **träge** |
-| F4 | 3 | 4 A **träge** |
-| F6 | 2 | 2 A **träge**, dazu 1 A träge für den Fall, dass die Messung am Ventil es erlaubt |
-| F7 | 3 | 1 A **flink** |
-| F8 | 1 | 2,5 A **flink** |
+Die Datei [`octopart/digikey_warenkorb.csv`](octopart/digikey_warenkorb.csv) (41 Zeilen: Menge, DigiKey-Nummer, Kennzeichen als Kundenreferenz) im Warenkorb hochladen. Danach die Zeilenzahl vergleichen.
 
-**Stecker, Leisten, Kabel**
-
-| Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. |
+| Kennz. | Teil | Typ | Menge | ca. | DigiKey-Nr. |
 |---|---|---|---|---|---|
-| X4 | 1 | Wannenstecker HUB75 für die Platine | 2 × 8, gerade, 2,54 mm, z. B. **WSL 16G** (auf dem Breadboard reicht der Adafruit 2104) | 2 (1 Reserve) | unter 1 € |
-| X2 | 1 | Einspeiseklemme | Phoenix Contact **MKDS 3/2-5,08** (24 A, bis 2,5 mm²) | 2 (1 Reserve) | 2 × 1,50–2,50 € |
-| X6–X8, X10, X12–X14, X18, X19, X24, X3 | 1–4, Option | Stiftleisten | 1 × 40, gerade, 2,54 mm, zum Abbrechen (X3 aus einer 2 × 40) | 5 + 1 | 2–3 € |
-| U4, X9, Module | 1, 2 | Buchsenleisten | 1 × 40, 2,54 mm, auf Länge kürzen (2 × 22 für das DevKitC) | 6 | 4–6 € |
-| X5, X17 | 1, 3 | JST-XH 2-polig | Stiftleiste gerade mit Gegenstecker und Crimpkontakten, oder vorgecrimpte Kabel (siehe Abschnitt 6) | je 2 | 1–2 € |
-| X15, X16 | 2, 3 | Hohlstecker-Einbaubuchse | 5,5 × 2,1 mm, **Gehäuse aus Kunststoff** (E80) | 3 (1 Reserve) | 3 × 1–3 € |
-| – | 2 | Knopfzelle für U8 | CR1220 | 2 | 1–2 € |
-| W1 | 1 | Litze | 2,5 mm², rot und schwarz | je 1 m | 3–5 € |
-| – | 1–4 | Litze | 1,5 mm², 0,75 mm², 0,5 mm², je rot und schwarz | je einige m | 10–15 € |
-| X10 | 2 | Kabel zum Lichtsensor | 4-adrig, ca. 40 cm | 1 m | 1–2 € |
-| X14 | 4 | Kabel zum Leckagesensor | Steckbrücken **Buchse–Buchse** (Dupont), ca. 30–50 cm. Der Adafruit 4965 hat eine Stiftleiste, keinen JST-PH-Stecker (Schritt 4). Entfällt, falls vorhanden | 3 (besser ein Set) | 1–3 € |
-| – | 2 | Stiftleiste gewinkelt | 1 × 40, 2,54 mm, **gewinkelt**, für das Trägerplatinchen des Encoders (Bauteile E, E117) | 1 | unter 1 € |
+| – | Netzteil 12 V, 15 A, Stecker R7B | Mean Well **GST220A12-R7B** | 1 | 75,65 € | 1866-2082-ND |
+| U13, U14 | Strommesser INA219 (1 Reserve) | Adafruit **904** | 3 | 31,20 € | 1528-904-ND |
+| – | Leckagesensor | Adafruit **4965** | 1 | 2,03 € | 1528-4965-ND |
+| T1, T2 | Temperaturfühler mit Adapter | DFRobot **KIT0021** | 2 | 15,68 € | 1738-1257-ND |
+| L1, L2 | Füllstandssensor | DFRobot **SEN0205** | 2 | 14,42 € | 1738-1193-ND |
+| – | Dosierpumpe (ATO, Dünger) | DFRobot **DFR0523** | 2 | 50,15 € | DFR0523-ND |
+| U9 | Lichtsensor | Adafruit **4162** (VEML7700) | 1 | 5,00 € | 1528-2891-ND |
+| U8 | RTC | Adafruit **5188** (DS3231, STEMMA QT, schwarz), E119. Ersatz bei fehlendem Lager: 3013 (1528-3013-ND) | 1 | 14,20 € | 1528-5188-ND |
+| Q1, Q9, Q11 | P-Kanal-MOSFET (1 Reserve) | Vishay **SUP53P06-20-E3** | 4 | 21,23 € | SUP53P06-20-E3-ND |
+| U2 | Watchdog (1 Reserve) | **ATtiny85-20PU** | 2 | 3,47 € | ATTINY85-20PU-ND |
+| U5 | I/O-Erweiterung (1 Reserve) | **MCP23017-E/SP** | 2 | 3,52 € | MCP23017-E/SP-ND |
+| U6, U7 | Pegelwandler, **HCT** | TI **SN74HCT245N** | 3 | 3,18 € | 296-1612-5-ND |
+| U3 | Regler 3,3 V Watchdog | **MCP1702-3302E/TO** | 2 | 1,36 € | MCP1702-3302E/TO-ND |
+| Q2–Q5, Q7, Q8, Q10, Q12 | NPN | **BC547B** | 20 | 1,83 € | 4878-BC547BCT-ND |
+| Q6 | PNP (Option) | **BC557B** | 5 | 0,77 € | 4878-BC557BCT-ND |
+| D1 | Schottky | **1N5819** | 5 | 1,67 € | 1801-1N5819CT-ND |
+| D2, D3 | Schottky | **BAT85** | 5 | 2,62 € | BAT85S-TAPCT-ND |
+| D4 | Freilaufdiode | **1N4007** | 5 | 1,25 € | 1N4007-TPMSCT-ND |
+| X1 | Einbaubuchse Netzteil | Kycon **KPJX-PM-4S** | 1 | 2,56 € | 2092-KPJX-PM-4S-ND |
+| X2 | Einspeiseklemme 24 A | Phoenix Contact **1711725** (MKDS 3/2-5,08) | 2 | 3,78 € | 277-1027-ND |
+| X4 | Wannenstecker 2 × 8 (einer für den Breadboard-Adapter) | Würth **61201621621** | 2 | 1,26 € | 732-2095-ND |
+| X15, X16 | Hohlbuchse 5,5 × 2,1, Kunststoffgehäuse | Switchcraft **721A** | 2 | 10,57 € | SC3508-ND |
+| LS1 | Piezo (läuft aus, deshalb 1 Reserve mehr) | Murata **PKM22EPPH4001-B0** | 3 | 2,14 € | 490-4692-ND |
+| R67–R72 | 47 Ω, 1 W (R69–R72 brauchen 0,6 W) | YAGEO **FMP100JR-52-47R** | 10 | 0,93 € | 47WCT-ND |
+| R29, R31 | 100 Ω, 1 W (0,6 W gebraucht) | YAGEO **FMP100JR-52-100R** | 5 | 0,77 € | 100WCT-ND |
+| C5, C8–C10, C16, C17 | 100 nF / 50 V, X7R | TDK **FG18X7R1H104KNT06** | 10 | 1,42 € | 445-173265-1-ND |
+| C11–C13 | 10 nF / 50 V, X7R | KEMET **C320C103K5R5TA** | 5 | 1,55 € | 399-9772-ND |
+| C6, C7 | 1 µF / 50 V, X7R | TDK **FG14X7R1H105KRT06** | 5 | 2,80 € | 445-173135-1-ND |
+| C4 | 3,3 µF / 50 V, X7R, RM 5 | TDK **FG26X7R1H335KRT06** | 3 | 2,96 € | 445-173440-1-ND |
+| C3 | 220 nF / 100 V, Folie, RM 5 | WIMA **MKS2D032201C00KSSD** | 3 | 2,18 € | 1928-MKS2D032201C00KSSD-ND |
+| C1, C14 | 1000 µF / 25 V, 105 °C, low-ESR, RM 5 | Nichicon **UHE1E102MHD6** | 3 | 4,11 € | 493-1558-ND |
+| C2 | 470 µF / 16 V, 105 °C | Nichicon **UHE1C471MPD** | 2 | 1,57 € | 493-1522-ND |
+| F1, F5 | Feinsicherung 3,15 A **träge** | Littelfuse **02133.15MXP** | 4 | 6,24 € | F3086-ND |
+| F4 | Feinsicherung 4 A **träge** | Littelfuse **0213004.MXP** | 2 | 3,21 € | F3594-ND |
+| F6 | Feinsicherung 2 A **träge** | Littelfuse **0213002.MXP** | 2 | 3,12 € | F3085-ND |
+| F6 | Feinsicherung 1 A **träge** (falls die Messung am Ventil es erlaubt) | Littelfuse **0213001.MXP** | 2 | 3,12 € | F3084-ND |
+| F7 | Feinsicherung 1 A **flink** | Littelfuse **0217001.MXP** | 2 | 1,29 € | F5929-ND |
+| F8 | Feinsicherung 2,5 A **flink** | Littelfuse **021702.5MXP** | 2 | 1,43 € | F4639-ND |
+| U2 | IC-Sockel 8-polig, gedrehte Kontakte (E114) | Mill-Max **110-43-308-41-001000** | 2 | 4,02 € | ED90032-ND |
+| U6, U7 | IC-Sockel 20-polig | Mill-Max **110-44-320-41-001000** | 2 | 3,21 € | ED90052-ND |
+| U5 | IC-Sockel 28-polig schmal | Mill-Max **110-43-328-41-001000** | 1 | 6,10 € | ED90038-ND |
+| | **Summe** | | | **319 €** | |
 
-**Hohlbuchsen:** Der genaue Typ ist **nicht festgelegt**. Die Buchse HEBL 21 von Reichelt ist aus Metall und fällt weg: Über ein Metallgehäuse könnte die geschaltete Masse von CO2 oder Nebler mit anderen Teilen verbunden werden. Beim Bestellen auf „Kunststoff“ im Datenblatt achten.
+Mengen mit Reserve. Littelfuse 213 ist träge, 217 flink. Das Board ist **nicht** dabei (kein Original lieferbar, E118).
 
-Zwischensumme Reichelt ca. 70–110 €.
+## 2 · Amazon
 
-## 4 · RS oder Farnell: Netzteil, Encoder
+Nur Angebote mit „Versand durch Amazon“ nehmen, dann kommt alles in einer kostenlosen Lieferung. Lieferdatum im Warenkorb prüfen.
 
-| Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
-|---|---|---|---|---|---|---|
-| – | 1 | Netzteil | Mean Well **GST220A12-R7B** (12 V, 15 A, Stecker R7B, E29, E81) | 1 | 55–75 € | [RS 1176154](https://de.rs-online.com/web/p/steckernetzteile/1176154), [Farnell 2815872](https://de.farnell.com/mean-well/gst220a12-r7b/adaptor-ac-dc-12v-15a/dp/2815872) |
-| – | 2 | Encoder | Elma **E33-VT652-M45T** (E68, E117) | 1 | 30–50 €, sehr unsicher | Farnell-Bestellnummer 3935230 ([08](../docs/konzept/08_offene_fragen_und_ideen.md)) |
+| Kennz. | Teil | Menge | Worauf achten |
+|---|---|---|---|
+| U4 | **ESP32-S3-DevKitC-1 N16R8, Nachbau** (diymore, 2er-Pack, ca. 23 €) | 2 (1 Reserve) | Ohne „V“ im Namen. Prüfpunkte beim Auspacken stehen in der Verbindungstabelle, Baugruppe C (E118) |
+| M1–M3 | D4184-Modul, **Bauform mit zwei MOSFETs ohne Optokoppler** (E94) | 5er-Pack (M4, M5 für Prio 6 gleich mit) | Auf den Fotos: zwei MOSFETs nebeneinander, kein vierbeiniger Optokoppler. Die Bauform mit Optokoppler schaltet erst ab ca. 6 V Last |
+| X5, X17, X24 | JST-XH-Set: **Stiftleisten für die Platine** (gerade) **und** vorgecrimpte Kabel mit Buchsengehäuse, 2-, 3- und 4-polig | 1 Set | XH (2,50 mm), nicht PH oder Dupont. Beide Seiten müssen dabei sein. Kabel **AWG 22** (Matrix-Strom X5), möglichst schwarz (E99) |
+| X3, X6–X8, X10, X12–X14, X18, X19, X24, U4, X9 | **Set Stift- und Buchsenleisten**, 2,54 mm | 1 Set | Stiftleisten einreihig gerade und gewinkelt (Encoder-Platinchen), Buchsenleisten mindestens so viele wie 6 × 1 × 40 (2 × 22 für das Board, X9 für die RTC, Module). Zweireihige Stiftleiste wäre gut für X3 (ISP, Option) |
+| W2 | **HUB75-Flachbandkabel**, 16-polig, an beiden Enden Pfostenbuchse 2 × 8 | 1–2 | Liegt der Matrix nicht bei (Nutzer, 30.10.). Länge ca. 20–30 cm |
+| W1 … | Litze 2,5 / 1,5 / 0,75 / 0,5 mm², je rot und schwarz | je einige m | Querschnitt in **mm²**, nicht AWG. 12 AWG passt nicht mehr in die Einspeiseklemme, 14 AWG ist zu dünn für W1 |
+| U8 | Knopfzelle **CR1220** | 2 | Nicht CR1225 oder CR1216 |
+| – | **Kaltgerätekabel** C13 auf Schuko, ca. 1,5–2 m | 1 | Liegt dem Netzteil nicht bei. Dreipolig mit Schutzleiter, über das Netzteil ist GND geerdet |
 
-Bei RS die genaue Bezeichnung GST220A12-**R7B** prüfen, der Treffer nannte nur „GST220A“. Der Encoder kommt gleich mit dieser Bestellung, er wird auch auf dem Breadboard verwendet (E117). Gefunden wurde er bisher nur bei Farnell, das Netzteil dann am besten auch dort bestellen, das spart einen Versand. Die Variante läuft womöglich aus: Ist sie nicht mehr lieferbar, eine der anderen Achsen aus [17](../docs/konzept/17_encoder.md) wählen.
+## 3 · Eckstein
 
-## 5 · Wittko: Sicherungshalter
+| Kennz. | Teil | Typ | Menge | ca. |
+|---|---|---|---|---|
+| U1 | Buck 12 → 5 V | Pololu **D36V50F5** (Eckstein PO4091) | 1 | im Warenkorb zusammen 121,20 € |
+| U11 | Boost 12 → 24 V | Pololu **U3V50F24** (PO2569) | 1 | |
+| U12 | Buck 12 → 6 V | Pololu **D36V50F6** (PO4092) | 1 | |
 
-| Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
-|---|---|---|---|---|---|---|
-| F1–F8 | 1, 2 | Sicherungshalter | 5 × 20 mm, Printmontage, **RM 15 mm**, 10 A, mit Haube (E49) | 10 Stück (8 gebraucht) | 3–6 € | [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v) |
+Für Prio 1 wird nur U1 gebraucht, U11 erst ab Prio 3, U12 ab Prio 4. Verschickt Eckstein nur komplett, nach einer Teillieferung fragen. Am 30.10. waren die drei Wandler nirgends sofort lieferbar, bei Eckstein mit dem besten Liefertermin.
 
-## 6 · Amazon oder AZ-Delivery: einfache Module
+## 4 · RS
 
-| Kennz. | Prio | Teil | Genauer Typ | Menge | Preis ca. | Link |
-|---|---|---|---|---|---|---|
-| M1, M2, M3 | 2, 3 | Lastschalter | **D4184-Modul, Bauform mit zwei MOSFETs ohne Optokoppler** (E94). Die Bauform mit Optokoppler arbeitet erst ab ca. 6 V Last und ist für die Umwälzpumpe ungeeignet | 5er-Pack (M4, M5 für Prio 6 gleich mit) | 8–15 € | [Suche](https://www.amazon.de/s?k=D4184+MOSFET+Modul) |
-| X5, X17, X24 | 1–3 | JST-XH-Set | Stiftleisten und vorgecrimpte Kabel 2-, 3- und 4-polig, möglichst schwarz (E99) | 1 Set | 10–15 € | [Suche](https://www.amazon.de/s?k=JST+XH+2.54+vorgecrimpt) |
+| Kennz. | Teil | Typ | Menge | ca. |
+|---|---|---|---|---|
+| – | Encoder | Elma **E33-VT652-M45T**, RS-Nr. **241-2353** (Einzelstück, 241-2352 ist die 10er-Box) | 1 | ca. 40 € |
 
-Bei den D4184 auf die Fotos achten: zwei MOSFETs nebeneinander, kein vierbeiniger Optokoppler. Nach Ankunft jedes Modul messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)).
+**Verwechslungsgefahr:** E33-VT**6C2**-M45T (RS 241-2357, 241-2358) sieht fast gleich aus, hat aber **32 Rasten**. Die fünfte Stelle muss eine **5** sein (16 Rasten, 16 Impulse, 1,5 Ncm).
 
-## Summe (geschätzt)
+RS beschreibt die Achse anders als Farnell. Maßgeblich ist die Herstellernummer **M45T** (Achse Typ 45, [17](../docs/konzept/17_encoder.md)). Das Netzteil kostet bei RS 122,36 € statt 75,65 € bei DigiKey (Nutzer, 30.10.) und bleibt deshalb bei DigiKey.
 
-| Händler | ca. |
+## 5 · Sicherungshalter
+
+| Kennz. | Teil | Typ | Menge | Bezug |
+|---|---|---|---|---|
+| F1–F8 | Sicherungshalter 5 × 20 mm, Printmontage, **Rastermaß 15 mm, ohne Polarisationsstift** | Würth **696106003002** (WR-FSH) | 10 (8 gebraucht) | DigiKey (per Herstellernummer in den Warenkorb) oder RS 893-0586 (10er-Pack) zusammen mit dem Encoder |
+| F1–F8 | **Haube** dazu, wird **separat** verkauft | Würth **696122003001** | 10 | DigiKey 732-11379-ND oder RS 893-0596 (10er-Pack) |
+
+Gefunden vom Nutzer, 30.10.2026. Erfüllt E49: 5 × 20 mm, zum Einlöten, Rastermaß 15 mm, laut Würth 20 A nach UL (E49 rechnet mit der UL-Angabe), mit Haube. Nicht die Variante **mit** Polarisationsstift (696105003002): Der Stift braucht ein zusätzliches Loch an fester Stelle, das im Lochraster womöglich nicht liegt. Nach VDE ist der Halter nur für 6,3 A zugelassen. Für Prio 1–4 reicht das (größte Sicherung 4 A), für F2 (Peltier, Prio 6) gilt die Prüfung aus [08](../docs/konzept/08_offene_fragen_und_ideen.md): wird der Halter im Betrieb warm, auf einen Halter mit 10 A wechseln.
+
+Ersatz, falls nicht lieferbar: Wittko ([10 Stück, RM 15 mm, 10 A, mit Haube](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v)) oder Typ BLX-A (in E49 zugelassen, Rastermaß ca. 22,3 mm). Suchbegriffe: „Sicherungshalter 5x20 Print“, „PCB fuse holder 5x20mm cover“, dazu „RM 15“. Worauf achten: 5 × 20 mm, zum Einlöten, zwei Lötbeine im Abstand 15 mm, 10 A, mit Haube (bei Marken oft separat), Lötbeine dünn genug für das Lochraster.
+
+## Schon vorhanden
+
+Nur, was der Nutzer selbst nachgesehen hat (Datum in Klammern).
+
+- **LED-Matrix** Houkem P1.25 64 × 32 mit **Stromkabel** (28.10.), **ohne HUB75-Kabel** (30.10., wird bestellt).
+- DOOA Mistflow und Umwälzpumpe JYC-D1022 ([12](../docs/konzept/12_bestand_dooa.md)), CO2-Set mit 12-V-Magnetventil (bestellt), Arduino Uno (Programmer für den ATtiny, E85), Kalibrierlösung für den Leitwert.
+- **Werkzeug und Verbrauchsmaterial** (30.10.): Breadboard, Steckbrücken und Jumperkabel, **Dupont-Kabel, „jede Menge“** (Antwort auf die Frage nach Buchse–Buchse mit mindestens 30 cm, für X10 und X14), Lochrasterplatinen, Lötkolben und Lötzinn, Multimeter, Schrumpfschlauch, USB-C-Datenkabel, Aderendhülsen mit Crimpzange.
+- **Widerstände mit 0,25 W** (30.10.): Metallschicht-Sortiment Quadrios 201711P002 (20 Werte, vermutlich 20 Stück je Wert), Arduino-Starter-Kit (u. a. 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4,7 kΩ), dazu Widerstände in der Werkstatt:
+
+| Wert | Bedarf | Woher |
+|---|---|---|
+| 220 Ω | 1 | Sortiment, Starter-Kit |
+| 1 kΩ | 6 | Sortiment |
+| 2,2 kΩ | 1 | Sortiment |
+| 4,7 kΩ | 5 | Sortiment |
+| 10 kΩ | 29 | Sortiment (20) und Starter-Kit (20) |
+| 27 kΩ | 2 | Werkstatt, **noch nachsehen** |
+| 100 kΩ | 13 | Sortiment, **nachzählen** (13 von vermutlich 20) |
+| 47 Ω und 100 Ω mit 0,6 W | 6 | nicht vorhanden, 1-W-Typen bei DigiKey |
+
+## Später, nicht in dieser Bestellung
+
+- **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [08](../docs/konzept/08_offene_fragen_und_ideen.md)).
+- **Gehäuse und Befestigung:** Gehäuse, Abstandsbolzen, Schrauben, Kabelverschraubung für das Pumpenkabel (G18), Beschriftung der Buchsen (E80). Noch nicht geplant. Mit dem Gehäuse klären: Hohlbuchsen im Metallgehäuse ([08](../docs/konzept/08_offene_fragen_und_ideen.md)).
+- **Original-Board** für das fertige Gerät, sobald lieferbar ([08](../docs/konzept/08_offene_fragen_und_ideen.md)).
+
+## Vor dem Bestellen entscheiden oder prüfen
+
+- [ ] Sicherungshalter Würth 696106003002 und Haube 696122003001: bei DigiKey in den Warenkorb, sonst bei RS mit dem Encoder (Abschnitt 5).
+- [ ] 27 kΩ (2 Stück) in der Werkstatt nachsehen, 100 kΩ im Sortiment nachzählen (13). Fehlt etwas, aus dem Sortiment kombinieren: 27 kΩ als **22 kΩ + 4,7 kΩ in Reihe** (26,7 kΩ: bei 12,6 V liegen 3,43 V am Eingang, bei 11,4 V 3,11 V, Schwelle 2,64 V). Nicht 22 kΩ allein (3,9 V, zu viel für den MCP23017) und nicht 33 kΩ allein (bei 11,4 V nur 2,65 V, zu knapp).
+- [ ] DigiKey: Datei hochladen, 41 Zeilen, kein Board. Versand 0 €, UPS mit DDP.
+- [ ] Amazon: nur „Versand durch Amazon“. D4184 ohne Optokoppler, JST-XH mit AWG 22.
+- [ ] Eckstein: Teillieferung für den 5-V-Wandler.
+- [ ] RS: genau **E33-VT652-M45T** (RS-Nr. 241-2353). **Nicht E33-VT6C2-M45T** (RS 241-2357, 241-2358): Das ist die Variante mit **32 Rasten**, gewählt sind 16 ([17](../docs/konzept/17_encoder.md)).
+
+## Beim Auspacken prüfen
+
+- [ ] **Board-Nachbau:** 44 Pins in der richtigen Reihenfolge, Pin der RGB-LED, Lötbrücke zwischen USB und 5-V-Pin offen (Verbindungstabelle, Baugruppe C). Stimmt die Pinbelegung nicht, nicht verbauen.
+- [ ] **Mitgeliefertes:** Gravity-Kabel bei KIT0021 und SEN0205, Adapterkabel bei DFR0523, Stiftleisten bei den Pololu- und Adafruit-Modulen, Schraubklemmen beim INA219. Fehlt etwas, vor dem Aufbau nachbestellen.
+- [ ] **D4184:** zwei MOSFETs, kein Optokoppler. Jedes Modul messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)).
+- [ ] **Sicherungen:** F7 und F8 flink (Littelfuse 217), alle anderen träge (213).
+- [ ] **Encoder:** E33-VT652-M45T (Achse Typ 45).
+- [ ] **RTC:** Reihenfolge der Pins am Modul ablesen, Buchsenleiste X9 danach zuschneiden.
+- [ ] **INA219 für U14:** Lötbrücke A0 schließen (Adresse 0x41).
+
+## Damit nichts fehlt
+
+Entstanden aus dem vergessenen HUB75-Kabel ([15](../docs/konzept/15_review.md), „Funde aus der Bestellung“). Vor jeder Bestellung und nach jeder Änderung an dieser Liste durchgehen:
+
+1. **„Vorhanden“ nur nach Nachsehen.** Ein Teil steht unter „Schon vorhanden“ nur, wenn der Nutzer es gesehen hat, mit Datum. „Liegt meist bei“ zählt nicht.
+2. **Jede Verbindung nach außen hat zwei Enden.** Für jedes Teil außerhalb der Platine und jedes Kabel im Aufbauplan (`aufbauplan/verbindungen.json`, Liste „kabel“) steht in der Tabelle unten, woher Kabel und Gegenstecker kommen. Kommt ein Anschluss dazu, kommt auch eine Zeile dazu.
+3. **Zubehör, das nicht mitgeliefert wird:** Bei jedem Gerät mit Netz- oder Datenanschluss klären, was im Karton liegt (Netzteil: kein Kaltgerätekabel).
+4. **Werkzeug und Verbrauchsmaterial abfragen,** nicht als „falls nicht vorhanden“ stehen lassen.
+5. **Lieferbarkeit vor der Auswahl:** Bevor ein Teil ins Konzept kommt, Lebenszyklus („End of Life“, „Last Time Buy“) und Lager bei mindestens zwei Händlern für Privatkunden prüfen (E118, E119).
+6. **Was der Aufbau-Schritt zusätzlich braucht:** Breadboard-Phase: HUB75-Adapter (selbst gebaut, Verbindungstabelle D), ATtiny programmieren mit dem Arduino Uno („Arduino as ISP“): Der Uno braucht dafür einen Elko zwischen RESET und GND, üblich sind 10 µF. Die 100 µF aus dem Starter-Kit gehen in der Regel auch.
+7. **Warenkorb gegen Liste:** Nach dem Hochladen die Zeilenzahl vergleichen. Fehlende Zeilen sind oft Teile, die nicht lieferbar sind.
+8. **Teilenummern statt Namen** in Stücklisten (MKDS 3/2-5,08 findet Octopart nur als 1711725), jeden Export mit `octopart/pruefen.py` prüfen.
+
+### Kabel und Gegenstecker nach außen (Stand 30.10.2026)
+
+| Verbindung | Woher |
 |---|---|
-| DigiKey und Mouser | 50–65 € |
-| Maker-Händler | 230–290 € |
-| Reichelt | 70–110 € |
-| RS oder Farnell (mit Encoder) | 85–125 € |
-| Wittko | 3–6 € |
-| Amazon oder AZ-Delivery | 18–30 € |
-| **Zusammen** | **ca. 455–625 € plus Versand** |
-
-Größte Posten: die drei Pololu-Wandler (ca. 70–90 €), die beiden Dosierpumpen (ca. 50–65 €) und das Netzteil. Versand: bei sieben Händlern mehrmals, Zusammenlegen spart (z. B. die Mouser-Teile mit dem Board bei DigiKey, Adafruit und DFRobot über einen der beiden).
-
-## Beim Bestellen prüfen
-
-- [ ] Preise und Lagerbestand im Warenkorb (siehe Hinweis oben).
-- [ ] DevKitC genau **-N8R8** („ESP32-S3-WROOM-1-N8R8 DEV BRD“), Original von Espressif, kein „1U“ (externe Antenne), keine Variante mit „V“, kein Nachbau.
-- [ ] **74HCT245**, nicht 74HC245.
-- [ ] MCP23017 und ATtiny85 in der **DIP**-Bauform (E/SP bzw. 20PU).
-- [ ] D4184 in der Bauform ohne Optokoppler.
-- [ ] Hohlbuchsen mit Kunststoffgehäuse.
-- [ ] Sicherungen: F7 und F8 **flink**, alle anderen **träge**.
-- [ ] Strommesser: Adafruit **904** (Frage zum Kurzschluss hinter U13 entschieden, E115).
-- [ ] Für den Leckagesensor Steckbrücken **Buchse–Buchse** (nicht Stecker–Stecker).
-- [ ] Netzteil mit Stecker **R7B** (passend zu X1).
-- [ ] Encoder genau **E33-VT652-M45T** (Achse Typ 45, [17](../docs/konzept/17_encoder.md)).
+| Steckdose → Netzteil | Kaltgerätekabel (Amazon) |
+| Netzteil → X1 | Stecker R7B am Netzteil, Einbaubuchse X1 (DigiKey) |
+| X1 → X2 und Leistungspfade | Litze 2,5 mm² (Amazon), Aderendhülsen (vorhanden) |
+| X4 → Matrix (HUB75) | Flachbandkabel W2 (Amazon). Auf dem Breadboard der selbstgebaute Adapter |
+| X5 → Matrix (Strom) | Stromkabel der Matrix (vorhanden), vorgecrimptes JST-XH-Kabel AWG 22 (Amazon) |
+| X6 → Encoder | Trägerplatinchen aus Lochraster mit gewinkelter Stiftleiste (Set), Dupont-Kabel (vorhanden) |
+| X24 → Piezo | Zwei Adern (Dupont-Kabel oder Litze) an den Piezo gelötet, Schrumpfschlauch |
+| X7, X8 → Temperaturfühler | Gravity-Kabel aus KIT0021 (beim Auspacken prüfen) |
+| X9 → RTC | Modul in Buchsenleiste gesteckt (Set) |
+| X10 → Lichtsensor | Dupont-Kabel Buchse–Buchse, 4 Adern, ca. 40 cm (vorhanden) |
+| X12, X13 → Füllstand | Gravity-Kabel aus SEN0205 (beim Auspacken prüfen) |
+| X14 → Leckagesensor | Dupont-Kabel Buchse–Buchse, 3 Adern (vorhanden) |
+| X15 → CO2-Ventil | Hohlstecker am Ventilkabel (vorhanden) |
+| X16 → Nebler | Hohlstecker am Mistflow (vorhanden) |
+| X17 → Umwälzpumpe | Pumpenkabel (vorhanden, USB-Stecker wird abgeschnitten, E95), JST-XH (Amazon) |
+| X18, X19 → Dosierpumpen | Adapterkabel aus DFR0523 (beim Auspacken prüfen) |
+| Board → PC | USB-C-Datenkabel (vorhanden) |
+| ATtiny → Arduino Uno | Breadboard und Steckbrücken (vorhanden) |
