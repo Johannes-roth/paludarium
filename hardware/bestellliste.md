@@ -1,6 +1,6 @@
 # Bestellliste Prio 1–4
 
-*Stand: 30. Oktober 2026. Neu geordnet nach Händlern und mit der Verbindungstabelle abgeglichen (Durchgang 3 der [Preismatrix](preismatrix.md)): Kleinteile und Module bei DigiKey, Board als Nachbau über Amazon (E118), RTC Adafruit 3013 statt DFR0821 (E119), Pololu-Wandler bei Eckstein, Encoder bei RS. Neu auf der Liste: HUB75-Flachbandkabel (lag der Matrix nicht bei) und Kaltgerätekabel. Widerstände mit 0,25 W sind vorhanden. Gegen vergessene Teile gibt es den Abschnitt „Damit nichts fehlt“. Davor am selben Tag: Preisvergleich in die [Preismatrix](preismatrix.md) verlegt. Davor am selben Tag: Encoder Elma E33 gleich mit der ersten Bestellung, KY-040 entfällt (E117). Kalibrierlösung für den Leitwert ist vorhanden. Davor 29.10.: Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
+*Stand: 30. Oktober 2026. Neu geordnet nach Händlern und mit der Verbindungstabelle abgeglichen (Durchgang 3 der [Preismatrix](preismatrix.md)): Kleinteile und Module bei DigiKey, Board als Nachbau über Amazon (E118), RTC Adafruit 5188 statt DFR0821 (E119), Pololu-Wandler bei Eckstein, Encoder bei RS. Neu auf der Liste: HUB75-Flachbandkabel (lag der Matrix nicht bei) und Kaltgerätekabel. Widerstände mit 0,25 W sind vorhanden. Gegen vergessene Teile gibt es den Abschnitt „Damit nichts fehlt“. Davor am selben Tag: Preisvergleich in die [Preismatrix](preismatrix.md) verlegt. Davor am selben Tag: Encoder Elma E33 gleich mit der ersten Bestellung, KY-040 entfällt (E117). Kalibrierlösung für den Leitwert ist vorhanden. Davor 29.10.: Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
 
 Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](verbindungstabelle.md). Preise brutto: DigiKey aus dem Octopart-Export vom 30.10.2026 (vier Zeilen aus der Websuche), Eckstein und RS aus den Warenkörben des Nutzers, Amazon geschätzt. Preise und Lager je Händler stehen in der [Preismatrix](preismatrix.md).
 
@@ -8,7 +8,7 @@ Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](verbindungs
 
 | Händler | Was | ca. brutto | Versand | Lieferung |
 |---|---|---|---|---|
-| **DigiKey** | Netzteil, Sensoren und Module, RTC, ICs, alle Kleinteile | 323 € | kostenlos (ab 50 €). An der Kasse **UPS** wählen: DDP, Zoll und Einfuhrabgaben zahlt DigiKey | ca. 3 Tage (Probewarenkorb des Nutzers, 30.10.) |
+| **DigiKey** | Netzteil, Sensoren und Module, RTC, ICs, alle Kleinteile | 319 € | kostenlos (ab 50 €). An der Kasse **UPS** wählen: DDP, Zoll und Einfuhrabgaben zahlt DigiKey | ca. 3 Tage (Probewarenkorb des Nutzers, 30.10.) |
 | **Amazon** | Board (Nachbau), D4184-Module, Sets, Kabel, Litze, Knopfzelle | ca. 90–110 € (geschätzt) | kostenlos mit Prime oder ab 29 €, aber nur bei „Versand durch Amazon“ | 1–2 Tage |
 | **Eckstein** | drei Pololu-Wandler | 121,20 € | ab 6,50 € | 5-V-Wandler sofort, die anderen bis 14.11. |
 | **RS** | Encoder | ca. 40 € | fällig, frei erst ab 100 € netto | |
@@ -28,7 +28,7 @@ Die Datei [`octopart/digikey_warenkorb.csv`](octopart/digikey_warenkorb.csv) (41
 | L1, L2 | Füllstandssensor | DFRobot **SEN0205** | 2 | 14,42 € | 1738-1193-ND |
 | – | Dosierpumpe (ATO, Dünger) | DFRobot **DFR0523** | 2 | 50,15 € | DFR0523-ND |
 | U9 | Lichtsensor | Adafruit **4162** (VEML7700) | 1 | 5,00 € | 1528-2891-ND |
-| U8 | RTC | Adafruit **3013** (DS3231), E119 | 1 | 17,85 € | 1528-3013-ND |
+| U8 | RTC | Adafruit **5188** (DS3231, STEMMA QT, schwarz), E119. Ersatz bei fehlendem Lager: 3013 (1528-3013-ND) | 1 | 14,20 € | 1528-5188-ND |
 | Q1, Q9, Q11 | P-Kanal-MOSFET (1 Reserve) | Vishay **SUP53P06-20-E3** | 4 | 21,23 € | SUP53P06-20-E3-ND |
 | U2 | Watchdog (1 Reserve) | **ATtiny85-20PU** | 2 | 3,47 € | ATTINY85-20PU-ND |
 | U5 | I/O-Erweiterung (1 Reserve) | **MCP23017-E/SP** | 2 | 3,52 € | MCP23017-E/SP-ND |
@@ -62,7 +62,7 @@ Die Datei [`octopart/digikey_warenkorb.csv`](octopart/digikey_warenkorb.csv) (41
 | U2 | IC-Sockel 8-polig, gedrehte Kontakte (E114) | Mill-Max **110-43-308-41-001000** | 2 | 4,02 € | ED90032-ND |
 | U6, U7 | IC-Sockel 20-polig | Mill-Max **110-44-320-41-001000** | 2 | 3,21 € | ED90052-ND |
 | U5 | IC-Sockel 28-polig schmal | Mill-Max **110-43-328-41-001000** | 1 | 6,10 € | ED90038-ND |
-| | **Summe** | | | **323 €** | |
+| | **Summe** | | | **319 €** | |
 
 Mengen mit Reserve. Littelfuse 213 ist träge, 217 flink. Das Board ist **nicht** dabei (kein Original lieferbar, E118).
 

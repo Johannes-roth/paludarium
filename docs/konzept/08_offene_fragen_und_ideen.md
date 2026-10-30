@@ -58,7 +58,7 @@
 - [ ] **Encoder im Prototyp prüfen:** Kommt „kräftig nach links“ sauber an, obwohl das Datenblatt nur 60 U/min nennt? Fühlt sich das Rastmoment mit O-Ring und dem gewählten Knopf gut an? Reicht der Glitch-Filter des PCNT, oder bleibt das RC-Glied nötig?
 - [ ] **Knopf gestalten** (mit dem Gehäuse): Durchmesser 1,5–2 cm, höchstens 10 mm hoch, Mitnehmer für die Achse Typ 45, Sicherung per M2-Schraube oder Passung, Platz für die Mutter. Wandstärke am Durchbruch in der Oberseite 3–4 mm ([17](17_encoder.md)).
 - [x] ~~**Interaktionskonzept:** Reicht der Encoder allein, oder braucht es 1–2 Tasten?~~ Entschieden 24.10.2026: **Encoder allein**, zwei Gesten, kein langer Druck (E59–E66). Die Pins für 1–2 Tasten bleiben am MCP23017 reserviert. Offene Details siehe „Bedienung am Gerät“ unten.
-- [x] ~~**RTC**~~ DS3231, Modul ohne Ladeschaltung (22.10.2026). Seit 27.10.2026 **DFRobot DFR0821 mit DS3232** (E84), mit batteriegepuffertem Zusatzspeicher. Seit 30.10.2026 **Adafruit 3013 mit DS3231** (E119), der DFR0821 ist nicht lieferbar.
+- [x] ~~**RTC**~~ DS3231, Modul ohne Ladeschaltung (22.10.2026). Seit 27.10.2026 **DFRobot DFR0821 mit DS3232** (E84), mit batteriegepuffertem Zusatzspeicher. Seit 30.10.2026 **Adafruit 5188 mit DS3231** (E119), der DFR0821 ist nicht lieferbar.
 - [x] ~~**Status-LED**~~ Entfällt (22.10.2026), Lebenszeichen über atmende Pixel der Matrix ([04](04_bedienung_und_alarme.md)).
 - [x] ~~**Lichtsensor**~~ VEML7700 bleibt, unsichtbar hinter der Gehäusewand (22.10.2026).
 - [ ] **Lichtsensor hinter dem Diffusor testen:** Wie viel Licht kommt durch die weiße Wand? Reicht die optische Trennung zur Matrix?

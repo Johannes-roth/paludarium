@@ -9,7 +9,7 @@ U12;Buck 6 V;D36V50F6;exakt;Pololu;;;25;45;Stück;D36V50F5 und andere Spannungen
 U9;Lichtsensor-Modul;4162;exakt;Adafruit;;;3;12;Stück;der nackte Chip VEML7700 (Vishay), Adafruit 5378 (rechtwinklige Version), bei Octopart falsche Treffer auf die Zahl „4162“
 U13, U14;Strommesser INA219;904;exakt;Adafruit;;;6;14;Stück;INA219-Chip ohne Platine, Adafruit 3650 (FeatherWing), No-Name-Module
 –;Leckagesensor;4965;exakt;Adafruit;;;1;6;Stück;andere Adafruit-Nummern
-U8;RTC DS3231 (E119);3013;exakt;Adafruit;;;8;25;Stück;Adafruit 5188 (DS3231 mit STEMMA QT, gleichwertig), Adafruit 3295 (PCF8523, ungenauer), DFR0821 (nicht lieferbar), bei Octopart falsche Treffer auf die Zahl „3013“
+U8;RTC DS3231, STEMMA QT (E119);5188;exakt;Adafruit;;;6;20;Stück;Adafruit 3013 (DS3231 ohne STEMMA QT, gleichwertig), Adafruit 5189 (PCF8523, bis 2 s pro Tag Abweichung, nicht nehmen), DFR0821 (nicht lieferbar), bei Octopart falsche Treffer auf die Zahl „5188“
 –;DS18B20-Kit;KIT0021;exakt;DFRobot;;;5;12;Stück;DFR0198 (nur Fühler ohne Adapter), lose DS18B20 im TO-92
 –;Füllstandssensor;SEN0205;exakt;DFRobot;;;4;12;Stück;SEN0204 (berührungslos, anderes Prinzip)
 –;Dosierpumpe;DFR0523;exakt;DFRobot;;;15;35;Stück;Adafruit-Peristaltikpumpe ohne Treiber, 12-V-Versionen
