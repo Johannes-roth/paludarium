@@ -12,7 +12,7 @@ Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](verbindungs
 | **Amazon** | Board (Nachbau), D4184-Module, Sets, Kabel, Litze, Knopfzelle | ca. 90–110 € (geschätzt) | kostenlos mit Prime oder ab 29 €, aber nur bei „Versand durch Amazon“ | 1–2 Tage |
 | **Eckstein** | drei Pololu-Wandler | 121,20 € | ab 6,50 € | 5-V-Wandler sofort, die anderen bis 14.11. |
 | **RS** | Encoder | ca. 40 € | fällig, frei erst ab 100 € netto | |
-| **Sicherungshalter** | noch zu entscheiden (Abschnitt 5) | wenige € | je nach Händler | |
+| **Sicherungshalter** | Würth 696106003002 mit Haube (Abschnitt 5), bei DigiKey oder RS | ca. 10 € | ohne eigenen Versand | |
 | **Zusammen** | | **ca. 580–600 €** plus ca. 15–25 € Versand | | |
 
 ## 1 · DigiKey
@@ -101,17 +101,16 @@ Für Prio 1 wird nur U1 gebraucht, U11 erst ab Prio 3, U12 ab Prio 4. Verschickt
 
 RS beschreibt die Achse anders als Farnell. Maßgeblich ist die Herstellernummer **M45T** (Achse Typ 45, [17](../docs/konzept/17_encoder.md)). Das Netzteil kostet bei RS 122,36 € statt 75,65 € bei DigiKey (Nutzer, 30.10.) und bleibt deshalb bei DigiKey.
 
-## 5 · Sicherungshalter (noch zu entscheiden)
+## 5 · Sicherungshalter
 
-10 Stück, 8 werden gebraucht (F1–F8). DigiKey hat keinen passenden Halter (15 mm Rastermaß, 10 A, mit Haube).
+| Kennz. | Teil | Typ | Menge | Bezug |
+|---|---|---|---|---|
+| F1–F8 | Sicherungshalter 5 × 20 mm, Printmontage, **Rastermaß 15 mm, ohne Polarisationsstift** | Würth **696106003002** (WR-FSH) | 10 (8 gebraucht) | DigiKey (per Herstellernummer in den Warenkorb) oder RS 893-0586 (10er-Pack) zusammen mit dem Encoder |
+| F1–F8 | **Haube** dazu, wird **separat** verkauft | Würth **696122003001** | 10 | DigiKey 732-11379-ND oder RS 893-0596 (10er-Pack) |
 
-**Suchbegriffe:** „Sicherungshalter 5x20 Print“, „Platinen-Sicherungshalter 5x20 mm mit Abdeckung“, „PCB fuse holder 5x20mm cover“, dazu „RM 15“ oder „15 mm“. E49 lässt als Alternative auch den Typ **BLX-A** zu (Rastermaß ca. 22,3 mm), der bei Amazon häufig ist.
+Gefunden vom Nutzer, 30.10.2026. Erfüllt E49: 5 × 20 mm, zum Einlöten, Rastermaß 15 mm, laut Würth 20 A nach UL (E49 rechnet mit der UL-Angabe), mit Haube. Nicht die Variante **mit** Polarisationsstift (696105003002): Der Stift braucht ein zusätzliches Loch an fester Stelle, das im Lochraster womöglich nicht liegt. Nach VDE ist der Halter nur für 6,3 A zugelassen. Für Prio 1–4 reicht das (größte Sicherung 4 A), für F2 (Peltier, Prio 6) gilt die Prüfung aus [08](../docs/konzept/08_offene_fragen_und_ideen.md): wird der Halter im Betrieb warm, auf einen Halter mit 10 A wechseln.
 
-**Worauf achten:** für Feinsicherungen **5 × 20 mm** (nicht 6,3 × 32, keine Kfz-Flachsicherungen); **zum Einlöten** in die Platine (Print, PCB, THT), kein Kabel-Sicherungshalter und kein Einbauhalter für die Frontplatte mit Schraubkappe; **zwei Lötbeine** im Abstand **15 mm** (oder BLX-A); **10 A, 250 V**; **mit Haube** (bei manchen Marken separat, „inklusive“ prüfen); Lötbeine dünn genug für die Löcher der Lochrasterplatine.
-
-- **Wittko** wie in E49 geplant: [10 Stück, RM 15 mm, 10 A, mit Haube](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v), wenige Euro, aber eigener Versand.
-- **RS zusammen mit dem Encoder:** Schurter OGN (10 A, mit Haube), dann zahlt man den RS-Versand nur einmal. Rastermaß 22,5 statt 15 mm, das wäre eine Änderung an E49 (passt über das Spiel der Löcher auch ins Lochraster, [08](../docs/konzept/08_offene_fragen_und_ideen.md)).
-- Gibt es genau den Halter aus E49 bei Amazon mit „Versand durch Amazon“, geht er dort mit.
+Ersatz, falls nicht lieferbar: Wittko ([10 Stück, RM 15 mm, 10 A, mit Haube](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v)) oder Typ BLX-A (in E49 zugelassen, Rastermaß ca. 22,3 mm). Suchbegriffe: „Sicherungshalter 5x20 Print“, „PCB fuse holder 5x20mm cover“, dazu „RM 15“. Worauf achten: 5 × 20 mm, zum Einlöten, zwei Lötbeine im Abstand 15 mm, 10 A, mit Haube (bei Marken oft separat), Lötbeine dünn genug für das Lochraster.
 
 ## Schon vorhanden
 
@@ -141,7 +140,7 @@ Nur, was der Nutzer selbst nachgesehen hat (Datum in Klammern).
 
 ## Vor dem Bestellen entscheiden oder prüfen
 
-- [ ] Sicherungshalter: Wittko, RS oder Amazon (Abschnitt 5).
+- [ ] Sicherungshalter Würth 696106003002 und Haube 696122003001: bei DigiKey in den Warenkorb, sonst bei RS mit dem Encoder (Abschnitt 5).
 - [ ] 27 kΩ (2 Stück) in der Werkstatt nachsehen, 100 kΩ im Sortiment nachzählen (13). Fehlt etwas, aus dem Sortiment kombinieren: 27 kΩ als **22 kΩ + 4,7 kΩ in Reihe** (26,7 kΩ: bei 12,6 V liegen 3,43 V am Eingang, bei 11,4 V 3,11 V, Schwelle 2,64 V). Nicht 22 kΩ allein (3,9 V, zu viel für den MCP23017) und nicht 33 kΩ allein (bei 11,4 V nur 2,65 V, zu knapp).
 - [ ] DigiKey: Datei hochladen, 41 Zeilen, kein Board. Versand 0 €, UPS mit DDP.
 - [ ] Amazon: nur „Versand durch Amazon“. D4184 ohne Optokoppler, JST-XH mit AWG 22.
