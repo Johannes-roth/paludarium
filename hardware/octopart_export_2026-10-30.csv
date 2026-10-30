@@ -1,0 +1,28 @@
+Menge,Hersteller-Teilenummer,Hersteller,Kennzeichen,Part Match,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
+2,ESP32-S3-DevKitC-1-N8R8,Espressif,U4,Exact,DigiKey,1965-ESP32-S3-DEVKITC-1-N8R8-ND,50,13.17,2,26.34
+4,SUP53P06-20-E3,Vishay,"Q1, Q9, Q11",Exact,RC Electronics,SUP53P06-20-E3,20651,1.78,4,7.14
+1,KPJX-PM-4S,Kycon,X1,Exact,DigiKey,2092-KPJX-PM-4S-ND,21114,2.15,1,2.15
+2,PKM22EPPH4001-B0,Murata,LS1,Exact,Farnell,PKM22EPPH4001-B0,2324,0.568,2,1.14
+1,D36V50F5,Pololu,U1,Exact,,,,,,
+1,U3V50F24,Pololu,U11,Exact,,,,,,
+1,D36V50F6,Pololu,U12,Exact,,,,,,
+1,2104,Adafruit,X4,Exact,Mouser,485-2104,114,1.12,1,1.12
+1,4162,Adafruit,U9,Similar,DigiKey,A131448CT-ND,72326,0.25,1,0.25
+3,904,Adafruit,"U13, U14",Exact,DigiKey,1528-904-ND,1039,8.74,3,26.22
+1,4965,Adafruit,-,Exact,DigiKey,1528-4965-ND,153,1.71,1,1.71
+1,DFR0821,DFRobot,U8,Exact,Farnell,DFR0821,8,10.35,1,10.35
+2,KIT0021,DFRobot,-,Exact,Farnell,KIT0021,36,6.47,2,12.94
+2,SEN0205,DFRobot,-,Exact,DigiKey,1738-1193-ND,212,6.06,2,12.12
+2,DFR0523,DFRobot,-,Exact,DigiKey,DFR0523-ND,23,21.07,2,42.14
+2,ATTINY85-20PU,Microchip,U2,Exact,RC Electronics,ATTINY85-20PU,20637,1.37,2,2.74
+2,MCP23017-E/SP,Microchip,U5,Exact,RC Electronics,MCP23017-E/SP,24296,1.1,2,2.21
+3,SN74HCT245N,Texas Instruments,"U6, U7",Exact,RC Electronics,SN74HCT245N,42123,0.26012,3,0.78036
+2,MCP1702-3302E/TO,Microchip,U3,Exact,RC Electronics,MCP1702-3302E/TO,29594,0.43054,2,0.86109
+20,BC547B,,"Q2, Q3, Q4, Q5, Q7, Q8, Q10, Q12",Similar,Farnell,BC547B,12570,0.0725,20,1.45
+5,BC557B,,Q6,Exact,Farnell,BC557B,2140,0.0984,5,0.492
+5,1N5819,,D1,Similar,Mouser,821-1N5819,20589,0.12737,10,1.27
+5,BAT85,,"D2, D3",Similar,RC Electronics,BAT85S-TAP,76339,0.05382,5,0.26909
+5,1N4007,,D4,Similar,DigiKey,1N4007-TPMSCT-ND,419898,0.21,5,1.05
+2,MKDS 3/2-5.08,Phoenix Contact,X2,Exact,,,,,,
+1,GST220A12-R7B,Mean Well,-,Exact,Schukat,GST220A12-R7B,74,62.8,1,62.8
+1,E33-VT652-M45T,Elma,-,Exact,Farnell,E33-VT652-M45T,100,33.9,1,33.9
