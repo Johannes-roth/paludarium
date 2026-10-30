@@ -105,6 +105,8 @@ Lieferdatum im Warenkorb prüfen, nur Angebote mit Lieferung in wenigen Tagen. A
 |---|---|---|---|
 | U4 | **ESP32-S3-DevKitC-1 N16R8, Nachbau** (diymore, 2er-Pack, ca. 23 €) | 2 | Kein Original lieferbar (30.10.: DigiKey nicht auf Lager, bei Mouser „End of Life“). Beim Auspacken prüfen: 44 Pins in der Reihenfolge des Originals (Pin-Tabelle U4 in der Verbindungstabelle), an welchem GPIO die RGB-LED hängt (38 oder 48), Lötbrücke zwischen USB und 5-V-Pin offen (sonst speist das Netzteil in den PC). Antenne auf der Platine lassen. Entscheidung folgt als E118 |
 | W2 | **HUB75-Flachbandkabel**, 16-polig, an beiden Enden Pfostenbuchse 2 × 8 | 1–2 | Liegt der Matrix nicht bei (Nutzer, 30.10.), stand fälschlich unter „vorhanden“. Länge ca. 20–30 cm |
+| – | **Kaltgerätekabel** (C13 auf Schuko), ca. 1,5–2 m | 1 | Liegt dem Netzteil nicht bei. Dreipolig mit Schutzleiter: Über das Netzteil ist GND des Geräts geerdet |
+| – | **Aderendhülsen-Set mit Crimpzange** | 1 | Isolierte Hülsen mindestens für 0,5 / 0,75 / 1,5 / 2,5 mm². Jede Litze an einer Schraubklemme bekommt eine Hülse |
 | M1–M3 | D4184-Modul ohne Optokoppler | 5er-Pack | zwei MOSFETs nebeneinander, kein vierbeiniger Optokoppler (E94) |
 | X5, X17, X24 | JST-XH-Set mit vorgecrimpten Kabeln | 1 Set | XH (2,50 mm), nicht PH oder Dupont, 2-polige Stecker dabei, möglichst schwarz (E99) |
 | X3, X6–X8, X10, X12–X14, X18, X19, X24, U4, X9 | **Set Stift- und Buchsenleisten**, 2,54 mm | 1 Set | einreihig gerade, einreihig gewinkelt (Encoder-Platinchen), Buchsenleisten mindestens 6 × 1 × 40 (2 × 22 für das DevKitC). Ersetzt die drei Einzelzeilen |
