@@ -1,0 +1,28 @@
+MPN;Teil;Abgleich;Hersteller;Muss in Beschreibung;Darf nicht in Beschreibung;Preis min;Preis max;Verwechslungsgefahr
+ESP32-S3-DevKitC-1-N8R8;Controller-Board;exakt;Espressif;;;10;30;N16R8, N8R2, Variante 1U (externe Antenne), Variante mit „V“, nur das Modul ESP32-S3-WROOM-1 ohne Board, Nachbauten
+SUP53P06-20-E3;P-Kanal-MOSFET;exakt;Vishay;;;1;6;SUP53P06-20-GE3 (gleichwertig, halogenfrei), andere P-MOSFETs in TO-220
+KPJX-PM-4S;Einbaubuchse;exakt;Kycon;;;1.5;9;KPJX-PM-4S-S (mit Schirmblech), KPJX-4S (Platinenversion), KPJX-PM-3S (3-polig)
+PKM22EPPH4001-B0;Piezo;exakt;Murata;;;0.3;3;PKM22EPPH4005 (Schwestertyp), PKM17
+D36V50F5;Buck 5 V;exakt;Pololu;;;25;45;D36V50F6 und andere Ausgangsspannungen, D24V50F5 (andere Serie)
+U3V50F24;Boost 24 V;exakt;Pololu;;;20;40;U3V50F12 und andere Spannungen, U3V70x
+D36V50F6;Buck 6 V;exakt;Pololu;;;25;45;D36V50F5 und andere Spannungen
+2104;HUB75-Breakout;exakt;Adafruit;;;1;6;Octopart sucht nur nach „2104“ und kann andere Teile mit dieser Nummer finden
+4162;Lichtsensor-Modul;exakt;Adafruit;;;3;12;der nackte Chip VEML7700 (Vishay), Adafruit 5378 (rechtwinklige Version), bei Octopart falsche Treffer auf die Zahl „4162“
+904;Strommesser INA219;exakt;Adafruit;;;6;14;INA219-Chip ohne Platine, Adafruit 3650 (FeatherWing), No-Name-Module
+4965;Leckagesensor;exakt;Adafruit;;;1;6;andere Adafruit-Nummern
+DFR0821;RTC DS3232;exakt;DFRobot;;;6;15;DFR0819 (DS3231), DFR0641 (DS3231M), DFR0151 (DS1307)
+KIT0021;DS18B20-Kit;exakt;DFRobot;;;5;12;DFR0198 (nur Fühler ohne Adapter), lose DS18B20 im TO-92
+SEN0205;Füllstandssensor;exakt;DFRobot;;;4;12;SEN0204 (berührungslos, anderes Prinzip)
+DFR0523;Dosierpumpe;exakt;DFRobot;;;15;35;Adafruit-Peristaltikpumpe ohne Treiber, 12-V-Versionen
+ATTINY85-20PU;Watchdog;exakt;Microchip;;;0.8;5;ATTINY85-20SU (SMD, SOIC), ATTINY85V-10PU, ATTINY45
+MCP23017-E/SP;I/O-Erweiterung;exakt;Microchip;;;0.8;4;MCP23017-E/SO oder -E/SS (SMD), MCP23S17 (SPI statt I²C)
+SN74HCT245N;Pegelwandler;exakt;Texas Instruments;;;0.2;2.5;74HC245 ohne T (falsche Eingangspegel), SMD-Gehäuse DW/PW
+MCP1702-3302E/TO;Regler 3,3 V;exakt;Microchip;;;0.2;1.5;MCP1702-3302E/CB (SMD), andere Spannungen (z. B. 5002)
+BC547B;Transistor NPN;gleichwertig;;TO-92;SOT-23;0.02;0.5;BC847 (SMD), BC547A/C (andere Verstärkung, C geht auch). Pinbelegung C-B-E im Datenblatt prüfen
+BC557B;Transistor PNP;gleichwertig;;TO-92;SOT-23;0.02;0.5;BC857 (SMD). Pinbelegung C-B-E prüfen
+1N5819;Schottky-Diode;gleichwertig;;DO-41;SOD-123|SMA|SMD;0.03;0.8;1N5819HW (SOD-123), SS14 (SMD)
+BAT85;Schottky-Diode;gleichwertig;;DO-35|DO-34|SOD-27|axial;SOD-80|MiniMELF|SMD;0.03;0.8;BAT85 im MiniMELF-Gehäuse (SMD), BAT54 (SMD)
+1N4007;Diode;gleichwertig;;DO-41|DO-204;SMA|SMD|1N4007W;0.01;0.4;1N4007W und M7 (SMD)
+MKDS 3/2-5.08;Einspeiseklemme;exakt;Phoenix Contact;;;0.4;4;MKDS 1,5/2-5,08 (nur 17,5 A), andere Polzahlen
+GST220A12-R7B;Netzteil;exakt;Mean Well;;;50;100;GSM220A12 (Medizin, teurer), GST220A24 (24 V), andere Stecker statt R7B
+E33-VT652-M45T;Encoder;exakt;Elma;;;20;60;andere Achsen (M03T, M01T), E33-VT632 (8 PPR), E33-CT… (liegend)

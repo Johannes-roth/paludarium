@@ -23,7 +23,7 @@ Konzept weitgehend fertig, Technik-Review abgeschlossen ([`docs/konzept/15_revie
 - **Was passiert, wenn ein Bauteil ausfällt:** [`hardware/ausfallanalyse.md`](hardware/ausfallanalyse.md).
 - **Was bestellt wird (Prio 1–4):** [`hardware/bestellliste.md`](hardware/bestellliste.md), erzeugt von Hand aus den Bauteillisten der Verbindungstabelle.
 - **Preismatrix (jedes Teil bei jedem Händler, wird in Durchgängen gefüllt):** [`hardware/preismatrix.md`](hardware/preismatrix.md). Arbeitsweise steht unten in der Datei.
-- **Preisvergleich der Bestellliste (Momentaufnahme):** [`hardware/preisvergleich.md`](hardware/preisvergleich.md), dazu [`hardware/stueckliste_octopart.csv`](hardware/stueckliste_octopart.csv) für das BOM-Tool von Octopart und der Export vom 30.10.2026.
+- **Preisvergleich der Bestellliste (Momentaufnahme):** [`hardware/preisvergleich.md`](hardware/preisvergleich.md), dazu [`hardware/octopart/stueckliste.csv`](hardware/octopart/stueckliste.csv) für das BOM-Tool von Octopart Exporte und Prüfregeln in [`hardware/octopart/`](hardware/octopart/).
 - **Projektplan (Reihenfolge, Prioritäten):** [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 - **Quellen:** [`docs/quellen/`](docs/quellen/).
 

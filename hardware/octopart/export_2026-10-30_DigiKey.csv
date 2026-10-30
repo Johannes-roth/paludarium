@@ -1,0 +1,20 @@
+Menge,Hersteller-Teilenummer,Hersteller,Kennzeichen,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
+2,ESP32-S3-DevKitC-1-N8R8,Espressif,U4,ESP32-S3-DevKitC-1-N8R8,Espressif,Exact,Espressif ESP32-S3-DevKitC-1-N8R8 PCB Board Wi-Fi BT USB DevKit,DigiKey,1965-ESP32-S3-DEVKITC-1-N8R8-ND,50,13.17,2,26.34
+4,SUP53P06-20-E3,Vishay,"Q1, Q9, Q11",SUP53P06-20-E3,Vishay,Exact,SUP53P06-20 Series 60 V 19.5 mOhm P-Channel MOSFET - TO-220AB,DigiKey,SUP53P06-20-E3-ND,3964,4.46,4,17.84
+1,KPJX-PM-4S,Kycon,X1,KPJX-PM-4S,Kycon,Exact,"4 (Power) Position Circular Connector Jack, Female Sockets Solder",DigiKey,2092-KPJX-PM-4S-ND,21114,2.15,1,2.15
+1,4162,Adafruit,U9,4-1625885-3,TE Connectivity,Similar,ROX Neohm FIXED RESISTOR Axial Through Hole Resistor ±5% ±350ppm/C 220kOhm 1W,DigiKey,A131448CT-ND,72326,0.25,1,0.25
+3,904,Adafruit,"U13, U14",904,Adafruit,Exact,Ina219 High Side Dc Current Sensor Breakout - 26V 3.2A Max - Stemma Qt |Adafruit 904,DigiKey,1528-904-ND,1039,8.74,3,26.22
+1,4965,Adafruit,-,4965,Adafruit,Exact,Simple Water Detection Sensor With Digital Output |Adafruit 4965,DigiKey,1528-4965-ND,153,1.71,1,1.71
+2,KIT0021,DFRobot,-,KIT0021,DFRobot,Exact,"Sensor Kit, Digital Temperature Sensor;",DigiKey,1738-1257-ND,166,6.59,2,13.18
+2,SEN0205,DFRobot,-,SEN0205,DFRobot,Exact,Gravity: Photoelectric Water / Liquid Level Sensor For Arduino,DigiKey,1738-1193-ND,212,6.06,2,12.12
+2,DFR0523,DFRobot,-,DFR0523,DFRobot,Exact,Gravity Digital Peristaltic Pump,DigiKey,DFR0523-ND,23,21.07,2,42.14
+2,ATTINY85-20PU,Microchip,U2,ATTINY85-20PU,Microchip,Exact,MCU 8-bit AVR RISC 8KB Flash 3.3V/5V 8-Pin PDIP W Tube / IC MCU 8BIT 8KB FLASH 8DIP,DigiKey,ATTINY85-20PU-ND,17951,1.46,2,2.92
+2,MCP23017-E/SP,Microchip,U5,MCP23017-E/SP,Microchip,Exact,MCP23017 Series 5.5 V 1.7 MHz SMT 16-Bit I2C I/O Expander - SPDIP-28,DigiKey,MCP23017-E/SP-ND,7690,1.48,2,2.96
+3,SN74HCT245N,Texas Instruments,"U6, U7",SN74HCT245N,Texas Instruments,Exact,6mA 8 4.5V~5.5V 6mA 1 DIP-20 Buffer/Driver/Transceiver ROHS,DigiKey,296-1612-5-ND,1978,0.89,3,2.67
+2,MCP1702-3302E/TO,Microchip,U3,MCP1702-3302E/TO,Microchip,Exact,"Microchip LDO Regulator, 3.3V Out, 250mA Max, Single Output, TO-92, TH, 3-Pin",DigiKey,MCP1702-3302E/TO-ND,3411,0.57,2,1.14
+20,BC547B,,"Q2, Q3, Q4, Q5, Q7, Q8, Q10, Q12",BC547B,Diotec,Similar,"Small Signal Bipolar Transistor, 0.1A I(C), 45V V(BR)CEO, 1-Element, NPN, Silicon, TO-92",DigiKey,4878-BC547BCT-ND,23059,0.077,20,1.54
+5,BC557B,,Q6,BC557B,Diotec,Exact,"Small Signal Bipolar Transistor, 0.1A I(C), 45V V(BR)CEO, 1-Element, Silicon, TO-92",DigiKey,4878-BC557BCT-ND,2454,0.13,5,0.65
+5,1N5819,,D1,1N5819,Taiwan Semiconductor,Similar,"Rectifier Diode, Schottky, 1 Phase, 1 Element, 1A, 40V V(RRM), DO-41",DigiKey,1801-1N5819CT-ND,8587,0.28,5,1.4
+5,BAT85,,"D2, D3",BAT85S-TAP,Vishay,Similar,BAT85S Series 30 V 5 A Small Signal Schottky Diode - DO-35,DigiKey,BAT85S-TAPCT-ND,31132,0.44,5,2.2
+5,1N4007,,D4,1N4007-TP,MCC,Similar,"Diode, Rectifier, Vr 1000V, If 1A, Pkg DO-41, Vf 1.1V, Trr 2US, Cj 15PF, Tj +125DEGC",DigiKey,1N4007-TPMSCT-ND,419898,0.21,5,1.05
+1,GST220A12-R7B,Mean Well,-,GST220A12-R7B,Mean Well,Exact,"AC/DC Desktop Adapter 180W, 12V, 15A with DIN 4Pin Output Type; Class I, 3 pole Inlet, Level VI",DigiKey,1866-2082-ND,439,63.57,1,63.57

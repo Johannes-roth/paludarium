@@ -1,6 +1,6 @@
 # Preisvergleich Prio 1–4
 
-*Stand: 30. Oktober 2026, zweiter Durchgang. Quellen: Octopart-BOM-Export des Nutzers vom 30.10.2026 ([`octopart_export_2026-10-30.csv`](octopart_export_2026-10-30.csv), Live-Preise und Lager der Distributoren) und Shopseiten von Eckstein und Berrybase, am 30.10. direkt geöffnet. Grundlage ist die [Bestellliste](bestellliste.md) nach PR #24.*
+*Stand: 30. Oktober 2026, zweiter Durchgang. Quellen: Octopart-BOM-Export des Nutzers vom 30.10.2026 ([`octopart/export_2026-10-30_auto.csv`](octopart/export_2026-10-30_auto.csv), Live-Preise und Lager der Distributoren) und Shopseiten von Eckstein und Berrybase, am 30.10. direkt geöffnet. Grundlage ist die [Bestellliste](bestellliste.md) nach PR #24.*
 
 Preise von Distributoren (DigiKey, Mouser, Farnell) sind **netto**, in Klammern brutto mit 19 % MwSt. Eckstein, Berrybase, Conrad und Reichelt zeigen brutto.
 
