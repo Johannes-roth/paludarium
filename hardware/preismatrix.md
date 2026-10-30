@@ -13,7 +13,7 @@
 
 **Conrad:** Octopart zeigt die Preise von Conrad netto. Ob sie für Privatkunden auf conrad.de genauso gelten, beim ersten Shop-Durchgang an einem Teil gegenprüfen.
 
-**Händler:** DigiKey, Mouser, Reichelt, Conrad, Berrybase, Eckstein, RobotShop EU, Botland. Farnell fehlt, weil es nur an Gewerbe liefert. **Botland ist vorläufig:** Der internationale Shop (botland.store) verkauft nur an registrierte Geschäftskunden, für botland.de ist das im ersten Durchgang zu prüfen. Amazon und AZ-Delivery stehen nur in der kleinen Tabelle unten, für die zwei Teile, die es vor allem dort gibt.
+**Händler:** DigiKey, Mouser, Reichelt, Conrad, Berrybase, Eckstein, RobotShop EU, Botland. Farnell fehlt, weil es nur an Gewerbe liefert. **Botland:** Gemeint ist **botland.de**. Der internationale Shop (botland.store) verkauft nur an registrierte Geschäftskunden, botland.de dagegen an Privatkunden (geprüft 30.10. auf botland.de: Bestellen ohne Konto, Widerrufsrecht „steht Verbrauchern zu“, Versand nach Deutschland, Preise mit 19 % deutscher MwSt.). Versand aus Polen, 4,69 € (GLS), frei ab 100 €. Botlands EAN (590…) ist eine eigene Händlernummer, nicht die Hersteller-EAN, geprüft wird über die Pololu-Nummer im Titel. Botland nennt bei den D36V50Fx den Spitzenstrom („5V 8A“), Pololu den Dauerstrom (5,5 A): gleiches Teil. Amazon und AZ-Delivery stehen nur in der kleinen Tabelle unten, für die zwei Teile, die es vor allem dort gibt.
 
 ### Module, Board, Netzteil, Encoder
 
@@ -107,7 +107,6 @@
 
 - **Encoder E33:** Bei DigiKey, Mouser und Conrad laut Octopart kein Angebot. Gefunden bisher nur bei Farnell, das nur an Gewerbe liefert (33,90 € netto, 30.10.). Bezugsweg für Privatkunden klären, z. B. über einen Farnell-Fachhändler für Privatkunden (früher HBE, ungeprüft), oder über ein Gewerbe.
 - **Adafruit 4162:** Octopart ordnet die Nummer einem falschen Teil zu. Bei DigiKey (Bestellnummer 1528-2891-ND) und Mouser über die Shopseite prüfen.
-- **Botland:** Liefert botland.de an Privatkunden? Wenn nicht, Spalte streichen.
 - **Conrad:** Gilt der Octopart-Preis (netto × 1,19) auch für Privatkunden?
 - **Bei keinem der drei Distributoren ein Angebot:** Pololu D36V50F5, D36V50F6, U3V50F24, DFR0821, Piezo PKM22, MKDS 3/2-5,08. Kommen in den Shop-Durchgängen dran.
 
