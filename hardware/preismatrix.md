@@ -8,6 +8,7 @@
 - **✗** = Octopart hat ein anderes Teil zugeordnet. Zählt nicht.
 - **kein Angebot** = Octopart hat bei diesem Händler kein lieferbares Angebot gefunden. Heißt nicht sicher, dass er das Teil nicht führt.
 - **offen** = noch nicht geprüft. **–** = Händler führt das Teil nicht (auf der Shopseite geprüft).
+- **Prüfregel:** Jede Zeile hat eine Regel in [`octopart/typpruefung.csv`](octopart/typpruefung.csv), auch die Teile ohne Octopart-Angebot: was genau stimmen muss, plausible Preisspanne, bekannte Verwechslungen. Ein Shop-Eintrag bekommt ✓ nur, wenn er dagegen geprüft ist.
 - **S** = Shopseite direkt geöffnet. **O** = Octopart. Octopart liefert netto, hier mal 1,19 gerechnet. Treffer aus Suchmaschinen zählen nicht.
 
 **Conrad:** Octopart zeigt die Preise von Conrad netto. Ob sie für Privatkunden auf conrad.de genauso gelten, beim ersten Shop-Durchgang an einem Teil gegenprüfen.
@@ -101,6 +102,14 @@
 |---|---|---|---|---|
 | M1–M3 | D4184-Modul ohne Optokoppler | 5er-Pack | offen | offen |
 | X5, X17, X24 | JST-XH-Set mit vorgecrimpten Kabeln | 1 | offen | offen |
+
+## Offene Punkte
+
+- **Encoder E33:** Bei DigiKey, Mouser und Conrad laut Octopart kein Angebot. Gefunden bisher nur bei Farnell, das nur an Gewerbe liefert (33,90 € netto, 30.10.). Bezugsweg für Privatkunden klären, z. B. über einen Farnell-Fachhändler für Privatkunden (früher HBE, ungeprüft), oder über ein Gewerbe.
+- **Adafruit 4162:** Octopart ordnet die Nummer einem falschen Teil zu. Bei DigiKey (Bestellnummer 1528-2891-ND) und Mouser über die Shopseite prüfen.
+- **Botland:** Liefert botland.de an Privatkunden? Wenn nicht, Spalte streichen.
+- **Conrad:** Gilt der Octopart-Preis (netto × 1,19) auch für Privatkunden?
+- **Bei keinem der drei Distributoren ein Angebot:** Pololu D36V50F5, D36V50F6, U3V50F24, DFR0821, Piezo PKM22, MKDS 3/2-5,08. Kommen in den Shop-Durchgängen dran.
 
 ## So wird die Matrix gefüllt
 

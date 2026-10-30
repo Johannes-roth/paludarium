@@ -6,7 +6,7 @@ import csv, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).parent
 norm = lambda s: re.sub(r"[^A-Z0-9]", "", (s or "").upper())
-regeln = {norm(r["MPN"]): r for r in csv.DictReader(open(HERE / "typpruefung.csv", encoding="utf-8"), delimiter=";")}
+regeln = {norm(r["MPN"]): r for r in csv.DictReader(open(HERE / "typpruefung.csv", encoding="utf-8"), delimiter=";") if r["MPN"]}
 
 def pruefe(z):
     r = regeln.get(norm(z["Hersteller-Teilenummer"]))
@@ -46,7 +46,11 @@ def pruefe(z):
 if __name__ == "__main__":
     for datei in sys.argv[1:]:
         print(f"== {pathlib.Path(datei).name}")
-        for z in csv.DictReader(open(datei, encoding="utf-8")):
+        leser = csv.DictReader(open(datei, encoding="utf-8"))
+        if "Matched Part Number" not in (leser.fieldnames or []):
+            print("  übersprungen: Spalte „Matched Part Number“ fehlt (alter Export)")
+            continue
+        for z in leser:
             status, text = pruefe(z)
             if status != "kein Angebot":
                 print(f"  {status:11} {z['Hersteller-Teilenummer']:24} {z.get('Selected Distributor_SKU', z.get('Selected Distributor SKU','')):30} {text}")
