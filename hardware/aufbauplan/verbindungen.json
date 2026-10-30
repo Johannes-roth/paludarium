@@ -598,9 +598,9 @@
    "label": "Controller",
    "kennz": "U4",
    "bauteil": "Controller",
-   "wert": "Espressif ESP32-S3-DevKitC-1-N8R8, Original",
+   "wert": "ESP32-S3-DevKitC-1 **N16R8, Nachbau** (vorerst, E118). Original N8R8 (E108) am 30.10.2026 nicht lieferbar",
    "bauform": "Modul",
-   "hinweis": "E108, statt des N8R2 (E41), das in Deutschland und der EU kaum noch als Original zu bekommen ist. Kein N16R8 (V72), keine Variante mit „V“. Revision prüfen (GPIO38/48)",
+   "hinweis": "E118, Pinzuordnung wie E108. Keine Variante mit „V“. Prüfpunkte beim Auspacken oben in Baugruppe C",
    "prio": "1",
    "w": 208,
    "h": 416,
@@ -765,7 +765,7 @@
    "label": "HUB75-Anschluss",
    "kennz": "X4",
    "bauteil": "HUB75-Anschluss",
-   "wert": "Breadboard: Adafruit IDC Breakout Helper 2x8 (2104). Platine: Wannenstecker 2 × 8, gerade, 2,54 mm (z. B. WSL 16G)",
+   "wert": "Breadboard: selbstgebauter Adapter mit dem zweiten Wannenstecker. Platine: Wannenstecker 2 × 8, gerade, 2,54 mm (Würth 61201621621)",
    "bauform": "THT",
    "hinweis": "E90",
    "prio": "1",
@@ -1049,9 +1049,9 @@
    "label": "RTC",
    "kennz": "U8",
    "bauteil": "RTC",
-   "wert": "DFRobot Fermion DFR0821 (DS3232) mit CR1220",
+   "wert": "Adafruit DS3231 Precision RTC (3013) mit CR1220",
    "bauform": "Modul",
-   "hinweis": "E84",
+   "hinweis": "E119, statt DFR0821 (DS3232, nicht lieferbar)",
    "prio": "2",
    "w": 128,
    "h": 56,
@@ -2384,7 +2384,7 @@
    "bauform": "–",
    "prio": "1",
    "prio_text": "1",
-   "hinweis": "Liegt dem Panel meist bei. Für den Einbau ggf. passend lang neu konfektionieren",
+   "hinweis": "Liegt dem Panel **nicht** bei (Nutzer, 30.10.2026), wird bestellt. Für den Einbau ggf. passend lang neu konfektionieren",
    "group": "D",
    "ref": "W2"
   },
@@ -3465,7 +3465,7 @@
    "ausfuehrung": "Stiftleiste (Buchsenleiste für das DevKitC)",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "Das DevKitC hat Schottky-Dioden zwischen USB und 5V: USB-Kabel darf bei laufendem Gerät stecken. **Umgekehrt nicht:** Ohne Netzteil versorgt ein gestecktes USB-Kabel über diese Dioden (1 A) den ganzen 5-V-Kreis, auch Umwälzpumpe und Matrix. Deshalb nur mit gestecktem Netzteil programmieren, am Breadboard zuerst die 5-V-Versorgung einschalten",
+   "bemerkung": "Das DevKitC hat Schottky-Dioden zwischen USB und 5V (beim Nachbau prüfen, Baugruppe C): USB-Kabel darf bei laufendem Gerät stecken. **Umgekehrt nicht:** Ohne Netzteil versorgt ein gestecktes USB-Kabel über diese Dioden (1 A) den ganzen 5-V-Kreis, auch Umwälzpumpe und Matrix. Deshalb nur mit gestecktem Netzteil programmieren, am Breadboard zuerst die 5-V-Versorgung einschalten",
    "bauteile": [
     "U1",
     "U4"
@@ -4324,7 +4324,7 @@
    "ausfuehrung": "verlötet",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "Erster Bus: MCP23017 0x20. Zweiter Bus: VEML7700 0x10, INA219 0x40 und 0x41, EZO-EC 0x64, DS3232 0x68",
+   "bemerkung": "Erster Bus: MCP23017 0x20. Zweiter Bus: VEML7700 0x10, INA219 0x40 und 0x41, EZO-EC 0x64, DS3231 0x68",
    "bauteile": [
     "GND",
     "U5"
@@ -4826,7 +4826,7 @@
    "ausfuehrung": "Flachbandkabel, Wannenstecker",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "Pin 8 ist am Panel GND (gemessen 28.10.2026) und wird seit dem Review von PR #20 auch auf der Platine an GND gelegt, auf dem Breadboard am Adafruit 2104 ebenso",
+   "bemerkung": "Pin 8 ist am Panel GND (gemessen 28.10.2026) und wird seit dem Review von PR #20 auch auf der Platine an GND gelegt, auf dem Breadboard am Adapter ebenso",
    "bauteile": [
     "GND",
     "X4"
@@ -5342,20 +5342,22 @@
    "nr": "F04",
    "group": "F",
    "von": "`+3V3`, GND, SCL, SDA",
-   "nach": "X9 → RTC DFR0821 (VCC, GND, SCL, SDA)",
+   "nach": "X9 → RTC Adafruit 3013 (VIN, GND, SCL, SDA)",
    "signal": "I²C, Adresse 0x68",
    "spannung": "3,3 V",
    "bezug": "GND",
    "ausfuehrung": "Buchsenleiste, Modul gesteckt",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "E84. Am zweiten I²C-Bus (C07, C08, E108). CR1220 einsetzen. Übrige Pins des Moduls offen. Modul hat eigene Pull-ups an VCC (E83)",
+   "bemerkung": "E119 (vorher DFR0821, E84). Am zweiten I²C-Bus (C07, C08, E108). CR1220 einsetzen. Übrige Pins des Moduls (32K, SQW, RST, BAT) offen. Pull-ups des Moduls hängen an VIN, also an 3,3 V (E83), Wert beim Messen für R73/R74 mit erfasst (C07). Reihenfolge der Pins am Teil ablesen, X9 entsprechend",
    "bauteile": [
     "GND",
     "U4",
     "U8"
    ],
    "kleinteile": [
+    "R73",
+    "R74",
     "X9"
    ],
    "kind": "signal",

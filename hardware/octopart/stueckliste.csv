@@ -6,11 +6,10 @@ Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
 1,D36V50F5,Pololu,Buck 12 -> 5 V,U1
 1,U3V50F24,Pololu,Boost 12 -> 24 V,U11
 1,D36V50F6,Pololu,Buck 12 -> 6 V,U12
-1,2104,Adafruit,IDC Breakout Helper 2x8 (HUB75),X4
 1,4162,Adafruit,VEML7700 Lichtsensor,U9
 3,904,Adafruit,INA219 Strommesser,"U13, U14"
 1,4965,Adafruit,Leckagesensor,-
-1,DFR0821,DFRobot,RTC DS3232,U8
+1,3013,Adafruit,"RTC DS3231 (statt DFR0821, E119)",U8
 2,KIT0021,DFRobot,DS18B20 Kit,-
 2,SEN0205,DFRobot,Füllstandssensor,-
 2,DFR0523,DFRobot,Dosierpumpe,-

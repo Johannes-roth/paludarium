@@ -10,7 +10,7 @@ Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („V
 
 ## Stand
 
-Konzept weitgehend fertig, Technik-Review abgeschlossen ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Ziel ist, schnell bestellen zu können (E107, Abschnitt „Weg zur Bestellung“ in 18): Verbindungstabelle, Ausfallanalyse, Checkliste nach Fehlerklassen und zweiter Blick von außen sind erledigt (Schritte 1 bis 4, Schritte 3 und 4 mit Lücken, siehe „Grenzen dieses Durchgangs“ in 15). Den zweiten Blick auf die Ausfallanalyse holt die Breadboard-Phase nach (08). Die Bestellliste für Prio 1–4 liegt in [`hardware/bestellliste.md`](hardware/bestellliste.md). Als Nächstes wird bestellt, vorher Preise, Lagerbestand und genaue Typen prüfen. Das läuft seit dem 30.10.2026 in Durchgängen in der Preismatrix (`hardware/preismatrix.md`). Danach Breadboard-Aufbau. Der Doku-Review ist in einen Umbau des Repos verlegt (nach der Bestellung, vor dem ersten Code). Veraltetes in der Doku bis dahin nur in 15 notieren, nicht nebenbei aufräumen. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
+Konzept weitgehend fertig, Technik-Review abgeschlossen ([`docs/konzept/15_review.md`](docs/konzept/15_review.md)). Ziel ist, schnell bestellen zu können (E107, Abschnitt „Weg zur Bestellung“ in 18): Verbindungstabelle, Ausfallanalyse, Checkliste nach Fehlerklassen und zweiter Blick von außen sind erledigt (Schritte 1 bis 4, Schritte 3 und 4 mit Lücken, siehe „Grenzen dieses Durchgangs“ in 15). Den zweiten Blick auf die Ausfallanalyse holt die Breadboard-Phase nach (08). Die Bestellliste für Prio 1–4 in [`hardware/bestellliste.md`](hardware/bestellliste.md) ist seit dem 30.10.2026 nach Händlern geordnet und vollständig (Preise und Lager in der Preismatrix, `hardware/preismatrix.md`). Als Nächstes wird bestellt. Danach Breadboard-Aufbau. Der Doku-Review ist in einen Umbau des Repos verlegt (nach der Bestellung, vor dem ersten Code). Veraltetes in der Doku bis dahin nur in 15 notieren, nicht nebenbei aufräumen. Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 
 ## Wo was steht
 
@@ -28,7 +28,7 @@ Konzept weitgehend fertig, Technik-Review abgeschlossen ([`docs/konzept/15_revie
 
 ## Technischer Rahmen (Kurzfassung, Details im Konzept)
 
-- Controller: ESP32-S3-DevKitC-1-N8R8 mit MCP23017 als I/O-Erweiterung, zwei I²C-Busse (E4, E41, E108). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
+- Controller: ESP32-S3-DevKitC-1, vorerst Nachbau N16R8 (E118, kein Original lieferbar; Pinzuordnung wie N8R8, E108) mit MCP23017 als I/O-Erweiterung, zwei I²C-Busse (E4, E41, E108). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
 - Externer Watchdog: ATtiny85, eigenes kleines Programm, **nicht** vom ESP32 aus programmierbar (E44, V31).
 - Hauptschalter Vishay SUP53P06-20-E3 (ohne Kühlkörper bis ca. 5 A, vor Prio 6 neu entscheiden) high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43, E112).
 - Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck, Elma E33 auf der Oberseite (E38, E59–E68, Details in docs/konzept/17_encoder.md).
@@ -54,4 +54,5 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 - **Konzeptänderungen über einen eigenen Branch und Pull Request**, damit Kürzungen im Diff sichtbar sind. Nichts aus dem Konzept löschen, ohne es im PR zu nennen.
 - **Doku-Regeln aus `00_README.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in 07, offene Fragen nur in 08, Stand-Datum bei größeren Änderungen aktualisieren.
 - Wenn Code eine Entscheidung trifft, die im Konzept fehlt: im Konzept nachtragen oder als offene Frage in 08 eintragen.
+- **Bestellungen:** „vorhanden“ oder „liegt bei“ gilt erst, wenn der Nutzer nachgesehen hat. Vor jeder Bestellung den Abschnitt „Damit nichts fehlt“ in der Bestellliste durchgehen. Ein Teil kommt erst ins Konzept, wenn es bei mindestens zwei Händlern für Privatkunden lieferbar ist und nicht ausläuft.
 - **Keine Geheimnisse im Repo:** WLAN-Daten, Backend-Schlüssel, Matter-Pairing-Code gehören in eine `.env`-Datei oder eine andere Datei, die in `.gitignore` steht.

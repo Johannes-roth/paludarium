@@ -1,6 +1,6 @@
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 29. Oktober 2026 (Schritt 4 erledigt, mit Lücken: Ausfallanalyse in der Breadboard-Phase. Review von PR #23, Abschnitt unten: Bedienhinweis zu E116, Anschlag bei E115, ATtiny stromlos umstecken (E114), Frage zu U13 in 08 abgehakt, V78. Davor: Schritt 4, zweiter Blick von außen: alle Baugruppen und die Bestellliste geprüft, Funde S4-01 bis S4-14, Rückfragen offen. Davor am selben Tag: Review von PR #20, Abschnitt unten: Board N8R8, CO2-Prüfung immer, Wartezeit des Watchdogs, Alarme erklären sich selbst, Wasser als Leiter, E102, E108, E110, E111, E113, V72. Davor 28.10.: Schritt 3 erledigt, für die ganze Verbindungstabelle: Funde unten, Entscheidungen E108–E112, Fälle aus E104 neu bewertet, veraltete Stellen für den Umbau notiert. Neu: wann Schritte wiederholt werden. Davor: Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 30. Oktober 2026 (neu: Funde aus der Bestellung). Davor 29. Oktober 2026 (Schritt 4 erledigt, mit Lücken: Ausfallanalyse in der Breadboard-Phase. Review von PR #23, Abschnitt unten: Bedienhinweis zu E116, Anschlag bei E115, ATtiny stromlos umstecken (E114), Frage zu U13 in 08 abgehakt, V78. Davor: Schritt 4, zweiter Blick von außen: alle Baugruppen und die Bestellliste geprüft, Funde S4-01 bis S4-14, Rückfragen offen. Davor am selben Tag: Review von PR #20, Abschnitt unten: Board N8R8, CO2-Prüfung immer, Wartezeit des Watchdogs, Alarme erklären sich selbst, Wasser als Leiter, E102, E108, E110, E111, E113, V72. Davor 28.10.: Schritt 3 erledigt, für die ganze Verbindungstabelle: Funde unten, Entscheidungen E108–E112, Fälle aus E104 neu bewertet, veraltete Stellen für den Umbau notiert. Neu: wann Schritte wiederholt werden. Davor: Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
 
 Zwei Arten von Review:
 
@@ -435,6 +435,26 @@ Ein eigener Claude-Durchgang hat die Änderungen von PR #23 (Schritt 4) geprüft
 | [08](08_offene_fragen_und_ideen.md), [Bestellliste](../../hardware/bestellliste.md) | „Kurzschluss hinter dem Strommesser des Neblers“ stand in 08 weiter als offen, die Bestellliste sagte schon „entschieden (E115)“. Weil 08 der einzige Ort für offene Fragen ist und der PR die Frage selbst entscheidet, gehört das Abhaken in diesen PR, nicht in den Umbau | Widerspruch | Gelöst: in 08 abgehakt |
 
 **Bestätigt:** Nichts aus dem Konzept gekürzt (wortweiser Vergleich, alles Entfernte ist umformuliert oder als Korrektur genannt). `build.py` erzeugt dieselben Dateien und meldet keine Hinweise. S4-13 stimmt: Adafruit gibt die Maße des 4965 mit Stiftleiste an und schließt ihn in der eigenen Anleitung über ein Kabel mit Buchsen an. V73 ist gut begründet: Ein vergessener ATtiny fällt sofort auf (Hauptschalter bleibt aus), eine vergessene offene Steckbrücke nicht. V75 stimmt: Beim 1,25-Fachen des Nennstroms löst keine Feinsicherung aus.
+
+### Funde aus der Bestellung (30.10.2026)
+
+Beim Zusammenstellen der Bestellung aufgefallen. Neue Fehlerklassen, Gegenmaßnahmen stehen in der [Bestellliste](../../hardware/bestellliste.md), Abschnitt „Damit nichts fehlt“.
+
+| Fund | Fehlerklasse | Stand |
+|---|---|---|
+| HUB75-Flachbandkabel stand als „liegt dem Panel meist bei“ unter „vorhanden“, lag aber nicht bei | **Ungeprüfte Annahme „vorhanden“ oder „liegt bei“** | Kabel bestellt. Regel: „vorhanden“ nur nach Nachsehen durch den Nutzer |
+| Kaltgerätekabel für das Netzteil fehlte auf jeder Liste | **Zubehör, das nicht zum Lieferumfang gehört** | Bestellt. Regel: für jedes Gerät mit Stecker die Gegenseite klären |
+| Board (N8R8) und RTC (DFR0821) nach der Auswahl nicht mehr lieferbar, Piezo läuft aus, Adafruit 2104 nirgends lieferbar | **Lieferbarkeit und Lebenszyklus nicht geprüft** | E118, E119, Piezo in 08, Adapter selbst gebaut. Regel: vor dem Festlegen Lebenszyklus und Lager bei mindestens zwei Händlern für Privatkunden prüfen |
+| Einspeiseklemme bei Octopart nicht gefunden (Suche über den Namen), 2,5-A-Sicherung mit falscher Nummer, Lichtsensor 4162 falsch zugeordnet | **Teilenummer statt Name, Zuordnung nicht geprüft** | Korrigiert, `pruefen.py` meldet Fehlzuordnungen |
+
+#### Veraltete Stellen nach E118 und E119 (30.10.2026)
+
+Nur notiert, aufgeräumt wird beim Umbau des Repos (E107).
+
+| Datei | Fund | Art | Stand |
+|---|---|---|---|
+| [02](02_hardware.md) | RTC-Zeile nennt DFR0821 mit DS3232 und den Zusatzspeicher | Veraltet (E119) | Offen, Umbau |
+| [Ausfallanalyse](../../hardware/ausfallanalyse.md) | FF11 und MA7 nennen den Merker „im DS3232“, gilt gleich für den DS3231 | Veraltet (E119), harmlos | Offen, Umbau |
 
 ### README-Review (26.10.2026)
 

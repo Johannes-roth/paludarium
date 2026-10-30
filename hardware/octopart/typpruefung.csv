@@ -6,11 +6,10 @@ LS1;Piezo;PKM22EPPH4001-B0;exakt;Murata;;;0.3;3;Stück;PKM22EPPH4005 (Schwestert
 U1;Buck 5 V;D36V50F5;exakt;Pololu;;;25;45;Stück;D36V50F6 und andere Ausgangsspannungen, D24V50F5 (andere Serie)
 U11;Boost 24 V;U3V50F24;exakt;Pololu;;;20;40;Stück;U3V50F12 und andere Spannungen, U3V70x
 U12;Buck 6 V;D36V50F6;exakt;Pololu;;;25;45;Stück;D36V50F5 und andere Spannungen
-X4;HUB75-Breakout;2104;exakt;Adafruit;;;1;6;Stück;Octopart sucht nur nach „2104“ und kann andere Teile mit dieser Nummer finden
 U9;Lichtsensor-Modul;4162;exakt;Adafruit;;;3;12;Stück;der nackte Chip VEML7700 (Vishay), Adafruit 5378 (rechtwinklige Version), bei Octopart falsche Treffer auf die Zahl „4162“
 U13, U14;Strommesser INA219;904;exakt;Adafruit;;;6;14;Stück;INA219-Chip ohne Platine, Adafruit 3650 (FeatherWing), No-Name-Module
 –;Leckagesensor;4965;exakt;Adafruit;;;1;6;Stück;andere Adafruit-Nummern
-U8;RTC DS3232;DFR0821;exakt;DFRobot;;;6;15;Stück;DFR0819 (DS3231), DFR0641 (DS3231M), DFR0151 (DS1307)
+U8;RTC DS3231 (E119);3013;exakt;Adafruit;;;8;25;Stück;Adafruit 5188 (DS3231 mit STEMMA QT, gleichwertig), Adafruit 3295 (PCF8523, ungenauer), DFR0821 (nicht lieferbar), bei Octopart falsche Treffer auf die Zahl „3013“
 –;DS18B20-Kit;KIT0021;exakt;DFRobot;;;5;12;Stück;DFR0198 (nur Fühler ohne Adapter), lose DS18B20 im TO-92
 –;Füllstandssensor;SEN0205;exakt;DFRobot;;;4;12;Stück;SEN0204 (berührungslos, anderes Prinzip)
 –;Dosierpumpe;DFR0523;exakt;DFRobot;;;15;35;Stück;Adafruit-Peristaltikpumpe ohne Treiber, 12-V-Versionen
