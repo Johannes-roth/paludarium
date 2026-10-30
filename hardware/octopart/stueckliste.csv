@@ -28,8 +28,8 @@ Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
 1,E33-VT652-M45T,Elma,Encoder,-
 10,FMP100JR-52-47R,YAGEO,Widerstand 47 Ohm 1 W Metallschicht,R67-R72
 5,FMP100JR-52-100R,YAGEO,Widerstand 100 Ohm 1 W Metallschicht,"R29, R31"
-20,C320C104K5R5TA,KEMET,Keramik 100 nF 50 V X7R radial,"C5, C8-C10, C16, C17"
-10,C320C103K5R5TA,KEMET,Keramik 10 nF 50 V X7R radial,C11-C13
+10,FG18X7R1H104KNT06,TDK,Keramik 100 nF 50 V X7R radial,"C5, C8-C10, C16, C17"
+5,C320C103K5R5TA,KEMET,Keramik 10 nF 50 V X7R radial,C11-C13
 5,FG14X7R1H105KRT06,TDK,Keramik 1 uF 50 V X7R radial,"C6, C7"
 5,FG24X7R1H105KRT00,TDK,Alternative zu FG14X7R1H105KRT06,"C6, C7"
 3,FG26X7R1H335KRT06,TDK,"Keramik 3,3 uF 50 V X7R RM 5",C4
@@ -44,10 +44,10 @@ Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
 2,0213002.MXP,Littelfuse,Feinsicherung 5x20 2 A träge,F6
 2,0213001.MXP,Littelfuse,Feinsicherung 5x20 1 A träge (F6 nach Messung),F6
 2,0217001.MXP,Littelfuse,Feinsicherung 5x20 1 A flink,F7
-2,02172.5MXP,Littelfuse,"Feinsicherung 5x20 2,5 A flink",F8
+2,021702.5MXP,Littelfuse,"Feinsicherung 5x20 2,5 A flink",F8
 2,110-43-308-41-001000,Mill-Max,IC-Sockel 8-polig gedrehte Kontakte,U2
-3,110-43-320-41-001000,Mill-Max,IC-Sockel 20-polig gedrehte Kontakte,"U6, U7"
-2,110-43-328-41-001000,Mill-Max,IC-Sockel 28-polig schmal gedrehte Kontakte,U5
+2,110-44-320-41-001000,Mill-Max,"IC-Sockel 20-polig gedrehte Kontakte, verzinnt","U6, U7"
+1,110-43-328-41-001000,Mill-Max,IC-Sockel 28-polig schmal gedrehte Kontakte,U5
 2,61201621621,Würth Elektronik,Wannenstecker 2x8 gerade,X4
 2,302-S161,On Shore Technology,Alternative zu 61201621621,X4
-3,721A,Switchcraft,"Hohlbuchse 5,5 x 2,1 Einbau, Kunststoffgehäuse","X15, X16"
+2,721A,Switchcraft,"Hohlbuchse 5,5 x 2,1 Einbau, Kunststoffgehäuse","X15, X16"

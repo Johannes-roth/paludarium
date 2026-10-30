@@ -39,11 +39,11 @@
 
 ### Kleinteile: nur DigiKey
 
-Spalte DigiKey wie oben (Stückpreis brutto · Lager · Link · Prüfergebnis · Quelle). **offen** = Typ gewählt, Preis und Lager kommen mit dem nächsten Octopart-Export. Zeilen mit „Alternative“ werden nur bestellt, wenn der erste Typ nicht lieferbar ist.
+Spalte DigiKey wie oben (Stückpreis brutto · Lager · Link · Prüfergebnis · Quelle). Quelle ist der Octopart-Export vom 30.10. ([`octopart/export_2026-10-30_DigiKey_d3.csv`](octopart/export_2026-10-30_DigiKey_d3.csv)), bei vier Zeilen die Websuche, dort Lager im Warenkorb prüfen. Alle Zeilen zum Hochladen in den DigiKey-Warenkorb: [`octopart/digikey_warenkorb.csv`](octopart/digikey_warenkorb.csv), zusammen mit Board, Netzteil und den Modulen aus der ersten Tabelle, die bei DigiKey am günstigsten sind. Summe ca. 337 € brutto, Versand kostenlos (UPS, DDP, Probewarenkorb des Nutzers 30.10.).
 
 | Kennz. | Teil | Gewählter Typ | Menge | DigiKey |
 |---|---|---|---|---|
-| Q1, Q9, Q11 | P-Kanal-MOSFET | Vishay **SUP53P06-20-E3** | 4 | 5,31 € · 3 964 · [↗](https://www.digikey.de/de/products/result?keywords=SUP53P06-20-E3-ND) · ✓ · O 30.10. (Mouser 4,61 €, Unterschied 2,80 € für 4 Stück) |
+| Q1, Q9, Q11 | P-Kanal-MOSFET | Vishay **SUP53P06-20-E3** | 4 | 5,31 € · 3 964 · [↗](https://www.digikey.de/de/products/result?keywords=SUP53P06-20-E3-ND) · ✓ · O 30.10. (Mouser 4,61 €, für 4 Stück 2,80 € billiger, Regel: ein Händler) |
 | U2 | Watchdog | Microchip **ATtiny85-20PU** | 2 | 1,74 € · 17 951 · [↗](https://www.digikey.de/de/products/result?keywords=ATTINY85-20PU-ND) · ✓ · O 30.10. |
 | U5 | I/O-Erweiterung | Microchip **MCP23017-E/SP** | 2 | 1,76 € · 7 690 · [↗](https://www.digikey.de/de/products/result?keywords=MCP23017-E/SP-ND) · ✓ · O 30.10. |
 | U6, U7 | Pegelwandler | TI **SN74HCT245N** | 3 | 1,06 € · 1 978 · [↗](https://www.digikey.de/de/products/result?keywords=296-1612-5-ND) · ✓ · O 30.10. |
@@ -54,30 +54,30 @@ Spalte DigiKey wie oben (Stückpreis brutto · Lager · Link · Prüfergebnis ·
 | D2, D3 | Schottky | **BAT85** | 5 | 0,52 € · 31 132 · [↗](https://www.digikey.de/de/products/result?keywords=BAT85S-TAPCT-ND) · ✓ · O 30.10. |
 | D4 | Freilaufdiode | **1N4007** | 5 | 0,25 € · 419 898 · [↗](https://www.digikey.de/de/products/result?keywords=1N4007-TPMSCT-ND) · ✓ · O 30.10. |
 | X1 | Einbaubuchse Netzteil | Kycon **KPJX-PM-4S** | 1 | 2,56 € · 21 114 · [↗](https://www.digikey.de/de/products/result?keywords=2092-KPJX-PM-4S-ND) · ✓ · O 30.10. |
-| X2 | Einspeiseklemme | Phoenix Contact **1711725** (MKDS 3/2-5,08, 24 A) | 2 | offen. DigiKey-Nr. 277-1027-ND |
-| X4 | Wannenstecker 2 × 8, gerade | Würth **61201621621**, Alternative On Shore 302-S161 | 2 | offen. DigiKey-Nr. 732-2095-ND |
-| X15, X16 | Hohlbuchse 5,5 × 2,1, Einbau | Switchcraft **721A** (Kunststoffgehäuse) | 3 | offen, siehe Offene Punkte |
-| LS1 | Piezo | Murata **PKM22EPPH4001-B0** | 3 | offen (Last Time Buy, siehe Offene Punkte) |
-| U2 | IC-Sockel 8-polig, gedrehte Kontakte | Mill-Max **110-43-308-41-001000** | 2 | offen |
-| U6, U7 | IC-Sockel 20-polig | Mill-Max **110-43-320-41-001000** | 3 | offen |
-| U5 | IC-Sockel 28-polig schmal | Mill-Max **110-43-328-41-001000** | 2 | offen |
-| R67–R72 | 47 Ω, 1 W, Metallschicht | YAGEO **FMP100JR-52-47R** (Bauform wie 0,25 W, 2,4 × 6,3 mm) | 10 | offen |
-| R29, R31 | 100 Ω, 1 W | YAGEO **FMP100JR-52-100R** | 5 | offen |
-| C5, C8–C10, C16, C17 | 100 nF / 50 V, X7R, RM 2,54 | KEMET **C320C104K5R5TA** | 20 | offen |
-| C11–C13 | 10 nF / 50 V, X7R, RM 2,54 | KEMET **C320C103K5R5TA** | 10 | offen |
-| C6, C7 | 1 µF / 50 V, X7R | TDK **FG14X7R1H105KRT06**, Alternative FG24X7R1H105KRT00 | 5 | offen |
-| C4 | 3,3 µF / 50 V, X7R, RM 5 | TDK **FG26X7R1H335KRT06**, Alternative KEMET C322C335K5R5TA | 3 | offen |
-| C3 | 220 nF / 100 V, Folie, RM 5 | WIMA **MKS2D032201C00KSSD** | 3 | offen |
-| C1, C14 | 1000 µF / 25 V, 105 °C, low-ESR, RM 5 | Nichicon **UHE1E102MHD6** (12,5 × 20 mm), Alternative Panasonic EEU-FR1E102L | 3 | offen |
-| C2 | 470 µF / 16 V, 105 °C | Nichicon **UHE1C471MPD**, Alternative Panasonic EEU-FR1C471 | 2 | offen |
-| F1, F5 | Feinsicherung 3,15 A träge | Littelfuse **02133.15MXP** | 4 | offen |
-| F4 | Feinsicherung 4 A träge | Littelfuse **0213004.MXP** | 2 | offen |
-| F6 | Feinsicherung 2 A träge | Littelfuse **0213002.MXP** | 2 | offen |
-| F6 | Feinsicherung 1 A träge (nach Messung) | Littelfuse **0213001.MXP** | 2 | offen |
-| F7 | Feinsicherung 1 A flink | Littelfuse **0217001.MXP** | 2 | offen |
-| F8 | Feinsicherung 2,5 A flink | Littelfuse **02172.5MXP** | 2 | offen |
+| X2 | Einspeiseklemme | Phoenix Contact **1711725** (MKDS 3/2-5,08, 24 A) | 2 | 1,89 € · 4 921 · [↗](https://www.digikey.de/de/products/result?keywords=277-1027-ND) · ✓ · O 30.10. |
+| X4 | Wannenstecker 2 × 8, gerade | Würth **61201621621** | 2 | 0,63 € · 6 987 · [↗](https://www.digikey.de/de/products/result?keywords=732-2095-ND) · ✓ · O 30.10. |
+| X15, X16 | Hohlbuchse 5,5 × 2,1, Einbau | Switchcraft **721A** (Kunststoffgehäuse) | 2 | 5,28 € · 2 309 · [↗](https://www.digikey.de/de/products/result?keywords=SC3508-ND) · ✓ · O 30.10. (2 statt 3 Stück, keine Reserve) |
+| LS1 | Piezo | Murata **PKM22EPPH4001-B0** | 3 | 0,71 € · 5 566 · [↗](https://www.digikey.de/de/products/result?keywords=490-4692-ND) · Websuche DigiKey 30.10. Octopart findet ihn nicht, im Warenkorb prüfen. Last Time Buy |
+| U2 | IC-Sockel 8-polig, gedrehte Kontakte | Mill-Max **110-43-308-41-001000** | 2 | 2,01 € · 23 267 · [↗](https://www.digikey.de/de/products/result?keywords=ED90032-ND) · ✓ · O 30.10. |
+| U6, U7 | IC-Sockel 20-polig | Mill-Max **110-44-320-41-001000** (verzinnt) | 2 | ca. 1,60 € · [↗](https://www.digikey.de/de/products/result?keywords=ED90052-ND) · Websuche DigiKey 30.10., im Warenkorb prüfen. Statt 110-43-320 (3,55 € netto) |
+| U5 | IC-Sockel 28-polig schmal | Mill-Max **110-43-328-41-001000** | 1 | 6,10 € · 1 256 · [↗](https://www.digikey.de/de/products/result?keywords=ED90038-ND) · ✓ · O 30.10. (teuer, deshalb nur 1 Stück) |
+| R67–R72 | 47 Ω, 1 W, Metallschicht | YAGEO **FMP100JR-52-47R** (Bauform wie 0,25 W) | 10 | 0,09 € · 28 801 · [↗](https://www.digikey.de/de/products/result?keywords=47WCT-ND) · ✓ · O 30.10. |
+| R29, R31 | 100 Ω, 1 W | YAGEO **FMP100JR-52-100R** | 5 | 0,15 € · 76 581 · [↗](https://www.digikey.de/de/products/result?keywords=100WCT-ND) · ✓ · O 30.10. |
+| C5, C8–C10, C16, C17 | 100 nF / 50 V, X7R, RM 2,5 | TDK **FG18X7R1H104KNT06** | 10 | 0,14 € · 31 020 · [↗](https://www.digikey.de/de/products/result?keywords=445-173265-1-ND) · Websuche DigiKey 30.10. Statt KEMET C320C104K5R5TA (im Export 1,00 € pro Stück) |
+| C11–C13 | 10 nF / 50 V, X7R, RM 2,54 | KEMET **C320C103K5R5TA** | 5 | 0,31 € · 2 143 · [↗](https://www.digikey.de/de/products/result?keywords=399-9772-ND) · ✓ · O 30.10. |
+| C6, C7 | 1 µF / 50 V, X7R | TDK **FG14X7R1H105KRT06** | 5 | 0,56 € · 322 · [↗](https://www.digikey.de/de/products/result?keywords=445-173135-1-ND) · ✓ · O 30.10. |
+| C4 | 3,3 µF / 50 V, X7R, RM 5 | TDK **FG26X7R1H335KRT06** | 3 | 0,99 € · 13 980 · [↗](https://www.digikey.de/de/products/result?keywords=445-173440-1-ND) · ✓ · O 30.10. |
+| C3 | 220 nF / 100 V, Folie, RM 5 | WIMA **MKS2D032201C00KSSD** | 3 | 0,73 € · 8 460 · [↗](https://www.digikey.de/de/products/result?keywords=1928-MKS2D032201C00KSSD-ND) · ✓ · O 30.10. |
+| C1, C14 | 1000 µF / 25 V, 105 °C, low-ESR, RM 5 | Nichicon **UHE1E102MHD6** (12,5 × 20 mm) | 3 | 1,37 € · 22 · [↗](https://www.digikey.de/de/products/result?keywords=493-1558-ND) · ✓ · O 30.10. Octopart nennt als Hersteller KYOCERA AVX, die DigiKey-Nummer gehört aber zum Nichicon-Teil. Ersatz Panasonic EEU-FR1E102L (1,52 €) |
+| C2 | 470 µF / 16 V, 105 °C | Nichicon **UHE1C471MPD** | 2 | 0,79 € · 2 568 · [↗](https://www.digikey.de/de/products/result?keywords=493-1522-ND) · ✓ · O 30.10. |
+| F1, F5 | Feinsicherung 3,15 A träge | Littelfuse **02133.15MXP** | 4 | 1,56 € · 2 912 · [↗](https://www.digikey.de/de/products/result?keywords=F3086-ND) · ✓ · O 30.10. |
+| F4 | Feinsicherung 4 A träge | Littelfuse **0213004.MXP** | 2 | 1,61 € · 211 · [↗](https://www.digikey.de/de/products/result?keywords=F3594-ND) · ✓ · O 30.10. |
+| F6 | Feinsicherung 2 A träge | Littelfuse **0213002.MXP** | 2 | 1,56 € · 3 799 · [↗](https://www.digikey.de/de/products/result?keywords=F3085-ND) · ✓ · O 30.10. |
+| F6 | Feinsicherung 1 A träge (nach Messung) | Littelfuse **0213001.MXP** | 2 | 1,56 € · 7 346 · [↗](https://www.digikey.de/de/products/result?keywords=F3084-ND) · ✓ · O 30.10. |
+| F7 | Feinsicherung 1 A flink | Littelfuse **0217001.MXP** | 2 | 0,64 € · 37 484 · [↗](https://www.digikey.de/de/products/result?keywords=F5929-ND) · ✓ · O 30.10. |
+| F8 | Feinsicherung 2,5 A flink | Littelfuse **021702.5MXP** | 2 | [↗](https://www.digikey.de/de/products/result?keywords=F4639-ND) · nicht im Export, weil die Nummer in der Stückliste falsch war (02172.5MXP). Lager im Warenkorb prüfen, Ersatz 021702.5HXP (F2400-ND) |
 
-Sicherungen: je eine im Halter und eine Reserve, bei 3,15 A für zwei Plätze. Littelfuse 213 ist träge, 217 flink, beide aus Glas.
+Sicherungen: je eine im Halter und eine Reserve, bei 3,15 A für zwei Plätze. Littelfuse 213 ist träge, 217 flink, beide aus Glas. Den Mouser-Export ([`octopart/export_2026-10-30_Mouser_d3.csv`](octopart/export_2026-10-30_Mouser_d3.csv)) gibt es nur zum Vergleich.
 
 ### Widerstände: nur die 1-W-Typen werden bestellt
 
@@ -113,9 +113,9 @@ Lieferdatum im Warenkorb prüfen, nur Angebote mit Lieferung in wenigen Tagen. A
 
 ## Offene Punkte
 
-- **Durchgang 3, als Nächstes:** Octopart-Export nur mit DigiKey für die ganze [`octopart/stueckliste.csv`](octopart/stueckliste.csv) (jetzt mit allen Kleinteilen), dann `python3 hardware/octopart/pruefen.py <Export>` und die Zellen „offen“ füllen. Zum Schluss eine CSV mit DigiKey-Nummern und Mengen für den Warenkorb.
+- **Durchgang 3, Teil 2 (30.10.):** Octopart-Export DigiKey geprüft. Ersetzt wurden zu teure Teile (100 nF, Sockel 20-polig), eine falsche Nummer (2,5 A flink) und einige Mengen. Im Warenkorb noch prüfen: Lager bei Adafruit 4162, Piezo, 2,5-A-Sicherung und Sockel 20-polig (nicht oder falsch im Export).
 - **MKDS 3/2-5,08:** Octopart fand die Klemme nicht, weil nach dem Namen gesucht wurde. Die Bestellnummer ist **1711725** (24 A). Achtung, 1715721 ist die MKDS 1,5/2-5,08 mit nur 17,5 A.
-- **Piezo PKM22EPPH4001-B0:** Murata führt ihn als „Last Time Buy“, letzte Bestellung bis 31.03.2027. DigiKey hatte am 30.10. laut Websuche noch Lager. Deshalb 3 statt 2 Stück. Ist er beim Export nicht mehr lieferbar, braucht es einen Ersatz, und das wäre eine Änderung an E12 (Entscheidung in 07).
+- **Piezo PKM22EPPH4001-B0:** Murata führt ihn als „Last Time Buy“, letzte Bestellung bis 31.03.2027. Octopart findet ihn bei DigiKey nicht, laut DigiKey-Liste am 30.10. aber 5 566 auf Lager (0,60 € netto). Deshalb 3 statt 2 Stück. Fehlt er im Warenkorb, braucht es einen Ersatz, und das wäre eine Änderung an E12 (Entscheidung in 07).
 - **Hohlbuchsen X15, X16 (Switchcraft 721A):** Gehäuse aus Kunststoff, Gewindehülse und Mutter aber aus Metall. Laut Switchcraft gibt es für isolierte Montage eigene Isolierscheiben, die Hülse ist also vermutlich mit dem Minus-Kontakt verbunden. In einem Kunststoffgehäuse unkritisch, in einem Metallgehäuse nur mit Isolierscheiben (geschaltete Masse, E80). Das Gehäusematerial ist noch offen.
 - **Nicht bei DigiKey, kommt in den Durchgang für RobotShop EU und Botland** (zusammen mit den Pololu-Wandlern, damit es eine Lieferung bleibt): DFRobot **DFR0821** (Mouser nur ab Werk, 4–6 Wochen), Adafruit **2104** und **4162** falls DigiKey sie beim Export nicht auf Lager hat (4162 gibt es bei Eckstein lieferbar).
 - **Encoder E33, Bezugsweg für Privatkunden: RS Components (de.rs-online.com).** RS liefert seit Kurzem auch an Privatkunden, nur per Gastbestellung und Kreditkarte, mit eigenen AGB für Verbraucher (S 30.10., Hilfeseite „Privatkunden“). RS führt die M45T als Einzelstück unter **RS-Nr. 241-2353** (241-2352 ist die 10er-Box). Preis und Lager auf der deutschen Produktseite sind **noch nicht geprüft** (Durchgang 2). Achtung: RS beschreibt die Achse als „6 mm, geschlitzt“, Farnell und [17](../docs/konzept/17_encoder.md) als 4,5 mm Vierkant mit Gewindebohrung (Typ 45). Vor der Bestellung auf der Produktseite die Herstellernummer **E33-VT652-M45T** prüfen, nicht die Achsangabe. Farnell liefert nur an Gewerbe (33,90 € netto, 30.10.). Bei den Hobby-Shops (Reichelt, Berrybase, Eckstein, RobotShop EU, Botland) hat die Websuche am 30.10. keinen Treffer ergeben, im Shop selbst ist das noch nicht geprüft. don-audio.com (Privatkunden) führt die E33-VT652-**M03T** (andere Achse, siehe 17), die M45T dort nicht gefunden.
