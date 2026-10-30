@@ -2,7 +2,7 @@ Kennz;Teil;MPN;Abgleich;Hersteller;Muss in Beschreibung;Darf nicht in Beschreibu
 U4;Controller-Board;ESP32-S3-DevKitC-1-N8R8;exakt;Espressif;;;10;30;Stück;N16R8, N8R2, Variante 1U (externe Antenne), Variante mit „V“, nur das Modul ESP32-S3-WROOM-1 ohne Board, Nachbauten
 Q1, Q9, Q11;P-Kanal-MOSFET;SUP53P06-20-E3;exakt;Vishay;;;1;6;Stück;SUP53P06-20-GE3 (gleichwertig, halogenfrei), andere P-MOSFETs in TO-220
 X1;Einbaubuchse;KPJX-PM-4S;exakt;Kycon;;;1.5;9;Stück;KPJX-PM-4S-S (mit Schirmblech), KPJX-4S (Platinenversion), KPJX-PM-3S (3-polig)
-LS1;Piezo;PKM22EPPH4001-B0;exakt;Murata;;;0.3;3;Stück;PKM22EPPH4005 (Schwestertyp), PKM17
+LS1;Piezo;PKM22EPPH4001-B0;exakt;Murata;;;0.3;3;Stück;PKM22EPPH4005 (Schwestertyp), PKM17. Status „Last Time Buy“ (Murata, letzte Bestellung bis 31.03.2027)
 U1;Buck 5 V;D36V50F5;exakt;Pololu;;;25;45;Stück;D36V50F6 und andere Ausgangsspannungen, D24V50F5 (andere Serie)
 U11;Boost 24 V;U3V50F24;exakt;Pololu;;;20;40;Stück;U3V50F12 und andere Spannungen, U3V70x
 U12;Buck 6 V;D36V50F6;exakt;Pololu;;;25;45;Stück;D36V50F5 und andere Spannungen
@@ -23,35 +23,40 @@ Q6;Transistor PNP;BC557B;gleichwertig;;TO-92;SOT-23;0.02;0.5;Stück;BC857 (SMD).
 D1;Schottky-Diode;1N5819;gleichwertig;;DO-41;SOD-123|SMA|SMD;0.03;0.8;Stück;1N5819HW (SOD-123), SS14 (SMD)
 D2, D3;Schottky-Diode;BAT85;gleichwertig;;DO-35|DO-34|SOD-27|axial;SOD-80|MiniMELF|SMD;0.03;0.8;Stück;BAT85 im MiniMELF-Gehäuse (SMD), BAT54 (SMD)
 D4;Diode;1N4007;gleichwertig;;DO-41|DO-204;SMA|SMD|1N4007W;0.01;0.4;Stück;1N4007W und M7 (SMD)
-X2;Einspeiseklemme;MKDS 3/2-5.08;exakt;Phoenix Contact;;;0.4;4;Stück;MKDS 1,5/2-5,08 (nur 17,5 A), andere Polzahlen
+X2;Einspeiseklemme;1711725;exakt;Phoenix Contact;;;0.4;4;Stück;1715721 = MKDS 1,5/2-5,08 (nur 17,5 A), andere Polzahlen. Octopart findet die Klemme nur über die Bestellnummer 1711725, nicht über den Namen
 –;Netzteil;GST220A12-R7B;exakt;Mean Well;;;50;100;Stück;GSM220A12 (Medizin, teurer), GST220A24 (24 V), andere Stecker statt R7B
 –;Encoder;E33-VT652-M45T;exakt;Elma;;;20;60;Stück;andere Achsen (M03T, M01T), E33-VT632 (8 PPR), E33-CT… (liegend)
 M1–M3;D4184-Modul;;gleichwertig;;D4184|zwei MOSFET;Optokoppler|PC817;1;5;Stück;Variante mit Optokoppler (arbeitet erst ab ca. 6 V Last, E94), Module mit nur einem MOSFET. Auf dem Foto: zwei MOSFETs nebeneinander, kein vierbeiniger Optokoppler
-R…;Widerstandssortiment Metallschicht;;gleichwertig;;Metallschicht|E12;Kohleschicht;8;25;Sortiment;Kohleschicht statt Metallschicht, Sortiment ohne 27 kΩ oder mit zu wenig 10 kΩ (29 gebraucht), 0,25 W geht bis auf R29, R31, R69–R72 (dort 0,6 W)
-R67, R68;Widerstand 47 Ω, 1 W;;gleichwertig;;47|1 W|Metallschicht;0,25 W|0,6 W|SMD;0.05;0.8;Stück;0,25 W oder 0,6 W statt 1 W, SMD
-C5, C8–C10, C16, C17;Kondensator 100 nF / 50 V, Keramik, radial;;gleichwertig;;100 nF|50 V;SMD|0805|0603;0.02;0.4;Stück;SMD-Bauformen, unter 50 V
-C6, C7;Kondensator 1 µF / 50 V, Keramik X7R;;gleichwertig;;1 µF|X7R;Y5V|Z5U|SMD|Elko;0.05;1;Stück;Y5V oder Z5U (verliert viel Kapazität), Elko statt Keramik
-C4;Kondensator 3,3 µF / 50 V, Keramik X7R, RM 5,08;;gleichwertig;;3,3 µF|X7R|50 V;Y5V|Z5U|SMD|16 V|25 V;0.1;2;Stück;geringere Spannung (16 V, 25 V), Y5V, falsches Rastermaß
-C3;Kondensator 220 nF / 100 V, Folie, RM 5;;gleichwertig;;220 nF|100 V|Folie;Keramik|SMD;0.1;1.5;Stück;Keramik statt Folie, 63 V statt 100 V
-C11–C13;Kondensator 10 nF / 50 V, Keramik;;gleichwertig;;10 nF;SMD;0.02;0.4;Stück;SMD-Bauformen
-C1, C14;Elko 1000 µF / 25 V, 105 °C, low-ESR, RM 5;;gleichwertig;;1000 µF|25 V|105;85 °C|16 V;0.15;2;Stück;85 °C statt 105 °C, 16 V statt 25 V, Rastermaß 7,5 mm
-C2;Elko 470 µF / 16 V, 105 °C;;gleichwertig;;470 µF|105;85 °C|6,3 V|10 V;0.1;1.5;Stück;85 °C, zu geringe Spannung
+R1 …;Widerstand 10 kΩ, 0,25 W (Ergänzung);MFR-25FBF52-10K;exakt;YAGEO;;;0.005;0.2;Stück;andere Werte (10K0 vs. 1K0), Kohleschicht CFR-25
+R63, R65;Widerstand 27 kΩ, 0,25 W;MFR-25FBF52-27K;exakt;YAGEO;;;0.005;0.2;Stück;MFR-25FBF52-2K7 (2,7 kΩ), 22K oder 33K
+R67–R72;Widerstand 47 Ω, 1 W (auch für R69–R72, dort reichen 0,6 W);FMP100JR-52-47R;exakt;YAGEO;;;0.02;0.5;Stück;FMP100JR-52-47K (47 kΩ), FMP100JR-52-4R7 (4,7 Ω), RSF100 (Metalloxid, größer)
+R29, R31;Widerstand 100 Ω, 1 W (0,6 W gefordert);FMP100JR-52-100R;exakt;YAGEO;;;0.02;0.5;Stück;FMP100JR-52-100K (100 kΩ), FMP100JR-52-10R
+C5, C8–C10, C16, C17;Keramik 100 nF / 50 V, X7R, radial;C320C104K5R5TA;exakt;KEMET;;;0.03;0.6;Stück;C320C104M5R5TA (±20 %, gleichwertig), C320C104K5U5TA (Z5U), SMD 0805
+C6, C7;Keramik 1 µF / 50 V, X7R, radial;FG14X7R1H105KRT06;exakt;TDK;;;0.05;1;Stück;FG18X7R1E105KRT06 (nur 25 V), Y5V/Z5U-Typen
+C6, C7;Alternative: Keramik 1 µF / 50 V, X7R, radial;FG24X7R1H105KRT00;exakt;TDK;;;0.05;1;Stück;wie oben
+C4;Keramik 3,3 µF / 50 V, X7R, RM 5;FG26X7R1H335KRT06;exakt;TDK;;;0.1;2;Stück;FG26X7R1H335KRT00 (nicht auf Lager, gleichwertig), C350C335K5R5TA (RM 10,16), 1210-SMD
+C4;Alternative: Keramik 3,3 µF / 50 V, X7R, RM 5,08;C322C335K5R5TA;exakt;KEMET;;;0.1;2;Stück;C350C335K5R5TA (RM 10,16)
+C3;Folie 220 nF / 100 V, RM 5;MKS2D032201C00KSSD;exakt;WIMA;;;0.05;1.5;Stück;MKS2C032201… (nur 63 V), MKP2 (RM 5, Polypropylen, auch geeignet, aber größer)
+C11–C13;Keramik 10 nF / 50 V, X7R, radial;C320C103K5R5TA;exakt;KEMET;;;0.03;0.6;Stück;C320C102… (1 nF), C320C104… (100 nF)
+C1, C14;Elko 1000 µF / 25 V, 105 °C, low-ESR, RM 5;UHE1E102MHD6;exakt;Nichicon;;;0.2;2.5;Stück;UHE1C102… (16 V), UVR-Serie (85 °C, nicht low-ESR)
+C1, C14;Alternative: Elko 1000 µF / 25 V, 105 °C, low-ESR, RM 5;EEU-FR1E102L;exakt;Panasonic;;;0.2;2.5;Stück;EEU-FR1C102 (16 V)
+C2;Elko 470 µF / 16 V, 105 °C;UHE1C471MPD;exakt;Nichicon;;;0.1;1.5;Stück;UHE0J471… (6,3 V), UHE1A471… (10 V)
+C2;Alternative: Elko 470 µF / 16 V, 105 °C;EEU-FR1C471;exakt;Panasonic;;;0.1;1.5;Stück;EEU-FR1A471 (10 V)
 F1–F8;Sicherungshalter 5 × 20, RM 15 mm, mit Haube;;gleichwertig;;5 x 20|15 mm;22,5 mm|6,3 x 32;0.2;2;Stück;Rastermaß 22,5 mm, Halter ohne Haube, Halter für 6,3 A, Halter für 6,3 × 32 mm
-F1, F5;Feinsicherung 3,15 A träge;;gleichwertig;;5 x 20|3,15 A|träge|T;flink|mittelträge|6,3 x 32;0.05;1;Stück;flink (F) oder mittelträge (M) statt träge (T), Bauform 6,3 × 32
-F4;Feinsicherung 4 A träge;;gleichwertig;;5 x 20|4 A|träge|T;flink|mittelträge|6,3 x 32;0.05;1;Stück;wie oben
-F6;Feinsicherung 2 A träge, dazu 1 A träge;;gleichwertig;;5 x 20|träge|T;flink|mittelträge|6,3 x 32;0.05;1;Stück;wie oben
-F7;Feinsicherung 1 A flink;;gleichwertig;;5 x 20|1 A|flink|F;träge|6,3 x 32;0.05;1;Stück;träge statt flink (E103)
-F8;Feinsicherung 2,5 A flink;;gleichwertig;;5 x 20|2,5 A|flink|F;träge|6,3 x 32;0.05;1;Stück;träge statt flink (E103)
-X4;Wannenstecker 2 × 8, gerade;;gleichwertig;;2 x 8|16|gerade|2,54;gewinkelt|abgewinkelt|2 x 5;0.1;1.5;Stück;gewinkelte Ausführung, 2 × 5 oder 2 × 10, Stiftleiste ohne Wanne
+F1, F5;Feinsicherung 5 × 20, 3,15 A träge (T);02133.15MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0217… und 0218… (flink), 0215… (Keramik, auch träge, gleichwertig)
+F4;Feinsicherung 5 × 20, 4 A träge (T);0213004.MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0217004.MXP (flink)
+F6;Feinsicherung 5 × 20, 2 A träge (T);0213002.MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0217002.MXP (flink)
+F6;Feinsicherung 5 × 20, 1 A träge (T), falls die Messung am Ventil es erlaubt;0213001.MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0217001.MXP (flink, das ist F7)
+F7;Feinsicherung 5 × 20, 1 A flink (F);0217001.MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0213001.MXP (träge, E103)
+F8;Feinsicherung 5 × 20, 2,5 A flink (F);02172.5MXP;exakt;Littelfuse;;;0.2;1.5;Stück;02132.5MXP (träge, E103)
+X4;Wannenstecker 2 × 8, gerade, 2,54 mm;61201621621;exakt;;;;0.1;1.5;Stück;61201621721 (gewinkelt), 61201021621 (2 × 5). Hersteller absichtlich leer: Octopart schreibt Würth mit und ohne ü
+X4;Alternative: Wannenstecker 2 × 8, gerade;302-S161;exakt;On Shore;;;0.1;1.5;Stück;302-R161 (gewinkelt)
 X5, X17, X24;JST-XH-Set mit vorgecrimpten Kabeln;;gleichwertig;;XH|2,5 mm;PH|2,0 mm|Dupont;5;25;Set;JST-PH (2,0 mm) oder Dupont (2,54 mm) statt XH (2,5 mm), Set ohne 2-polige Stecker
-X15, X16;Hohlstecker-Einbaubuchse 5,5 × 2,1, Kunststoff;;gleichwertig;;5,5|2,1|Kunststoff;2,5 mm|Metall;0.3;3;Stück;5,5 × 2,5 mm statt 2,1 mm, Metallgehäuse (E80)
-X6 …;Stiftleiste 1 × 40, gerade;;gleichwertig;;1 x 40|2,54|gerade;gewinkelt|2,0 mm|1,27;0.1;1.5;Stück;Raster 2,0 mm, gewinkelte Ausführung
-–;Stiftleiste 1 × 40, gewinkelt;;gleichwertig;;1 x 40|2,54|gewinkelt;gerade|2,0 mm;0.1;1.5;Stück;gerade statt gewinkelt
-U4, X9;Buchsenleiste 1 × 40;;gleichwertig;;1 x 40|2,54|Buchse;2,0 mm|Stift;0.2;3;Stück;Raster 2,0 mm, Stiftleiste statt Buchsenleiste
-U2;IC-Sockel 8-polig, gedrehte Kontakte;;gleichwertig;;8|gedreht|Präzision|rund;Federkontakt|Flachfeder;0.1;1.5;Stück;einfacher Federkontakt-Sockel statt gedrehter Kontakte (E114)
-U6, U7;IC-Sockel 20-polig;;gleichwertig;;20|7,62;15,24;0.05;1;Stück;breite Ausführung 15,24 mm
-U5;IC-Sockel 28-polig schmal;;gleichwertig;;28|7,62|schmal;15,24|breit;0.05;1.5;Stück;breite Ausführung 15,24 mm passt nicht zum MCP23017-E/SP
-X14;Steckbrücken Buchse–Buchse;;gleichwertig;;Buchse|female;Stecker-Stecker|male-male;1;6;Set;Stecker–Stecker oder Stecker–Buchse
+X15, X16;Hohlbuchse 5,5 × 2,1 Einbau, Gehäuse Kunststoff;721A;exakt;Switchcraft;;;0.8;8;Stück;722A und 712A (2,0 bzw. 2,5 mm Stift), L721A (längere Hülse, auch geeignet). Gewindehülse und Mutter sind aus Metall, siehe Preismatrix
+X3, X6 …, X24, U4, X9;Set Stift- und Buchsenleisten 2,54 mm (gerade, gewinkelt, Buchse);;gleichwertig;;2,54;2,0 mm|1,27;4;20;Set;Raster 2,0 mm oder 1,27 mm, Set nur mit Stiftleisten ohne Buchsenleisten
+U2;IC-Sockel 8-polig, gedrehte Kontakte;110-43-308-41-001000;exakt;Mill-Max;;;0.3;2.5;Stück;110-43-308-41-105000 (andere Anschlüsse), 110-44-308-41-001000 (verzinnt, auch geeignet)
+U6, U7;IC-Sockel 20-polig, gedrehte Kontakte;110-43-320-41-001000;exakt;Mill-Max;;;0.4;4;Stück;110-43-620-… (breit, 15,24 mm)
+U5;IC-Sockel 28-polig schmal (7,62 mm), gedrehte Kontakte;110-43-328-41-001000;exakt;Mill-Max;;;0.5;5;Stück;110-43-628-41-001000 (breit, 15,24 mm, passt nicht zum MCP23017-E/SP)
+X14, X10;Dupont-Kabel Buchse–Buchse, 30–40 cm (Leckagesensor, Lichtsensor);;gleichwertig;;Buchse|female;Stecker-Stecker|male-male;1;8;Set;Stecker–Stecker oder Stecker–Buchse, nur 10–20 cm lang
 U8;Knopfzelle CR1220;;gleichwertig;;CR1220;CR1225|CR2032|CR1216;0.5;3;Stück;CR1225 oder CR1216 (ähnliche Maße)
 W1 …;Litze 2,5 / 1,5 / 0,75 / 0,5 mm²;;gleichwertig;;Litze|mm²;Massivdraht|Schaltdraht|AWG;0.1;2;m;Schaltdraht (massiv) statt Litze, Angabe in AWG falsch umgerechnet
-X10;Kabel 4-adrig;;gleichwertig;;4-adrig|Litze;;0.2;3;m;Massivdraht

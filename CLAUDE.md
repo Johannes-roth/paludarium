@@ -22,7 +22,7 @@ Konzept weitgehend fertig, Technik-Review abgeschlossen ([`docs/konzept/15_revie
 - **Aufbauplan und maschinenlesbare Netzliste:** [`hardware/aufbauplan/`](hardware/aufbauplan/README.md), erzeugt aus der Verbindungstabelle. Nach jeder Änderung an der Tabelle `python3 hardware/aufbauplan/build.py` laufen lassen und die erzeugten Dateien mit committen. Meldet das Skript Hinweise, sind das Unstimmigkeiten in der Tabelle.
 - **Was passiert, wenn ein Bauteil ausfällt:** [`hardware/ausfallanalyse.md`](hardware/ausfallanalyse.md).
 - **Was bestellt wird (Prio 1–4):** [`hardware/bestellliste.md`](hardware/bestellliste.md), erzeugt von Hand aus den Bauteillisten der Verbindungstabelle.
-- **Preismatrix (jedes Teil bei jedem Händler, wird in Durchgängen gefüllt):** [`hardware/preismatrix.md`](hardware/preismatrix.md). Arbeitsweise steht unten in der Datei. Prüfregeln für jede Zeile, Octopart-Exporte und Prüfskript in [`hardware/octopart/`](hardware/octopart/).
+- **Preismatrix (Module bei jedem Händler, Kleinteile seit Durchgang 3 nur bei DigiKey, wird in Durchgängen gefüllt):** [`hardware/preismatrix.md`](hardware/preismatrix.md). Arbeitsweise steht unten in der Datei. Prüfregeln für jede Zeile, Octopart-Exporte und Prüfskript in [`hardware/octopart/`](hardware/octopart/).
 - **Projektplan (Reihenfolge, Prioritäten):** [`docs/konzept/18_projektplan.md`](docs/konzept/18_projektplan.md).
 - **Quellen:** [`docs/quellen/`](docs/quellen/).
 
