@@ -24,7 +24,7 @@ D2, D3;Schottky-Diode;BAT85;gleichwertig;;DO-35|DO-34|SOD-27|axial;SOD-80|MiniME
 D4;Diode;1N4007;gleichwertig;;DO-41|DO-204;SMA|SMD|1N4007W;0.01;0.4;Stück;1N4007W und M7 (SMD)
 X2;Einspeiseklemme;1711725;exakt;Phoenix Contact;;;0.4;4;Stück;1715721 = MKDS 1,5/2-5,08 (nur 17,5 A), andere Polzahlen. Octopart findet die Klemme nur über die Bestellnummer 1711725, nicht über den Namen
 –;Netzteil;GST220A12-R7B;exakt;Mean Well;;;50;100;Stück;GSM220A12 (Medizin, teurer), GST220A24 (24 V), andere Stecker statt R7B
-–;Encoder;E33-VT652-M45T;exakt;Elma;;;20;60;Stück;andere Achsen (M03T, M01T), E33-VT632 (8 PPR), E33-CT… (liegend)
+–;Encoder;E33-VT652-M45T;exakt;Elma;;;20;60;Stück;andere Achsen (M03T, M01T), E33-VT632 (8 PPR), E33-CT… (liegend). E33-VT6C2-M45T hat 32 Rasten (RS 241-2357, 241-2358), nicht nehmen
 M1–M3;D4184-Modul;;gleichwertig;;D4184|zwei MOSFET;Optokoppler|PC817;1;5;Stück;Variante mit Optokoppler (arbeitet erst ab ca. 6 V Last, E94), Module mit nur einem MOSFET. Auf dem Foto: zwei MOSFETs nebeneinander, kein vierbeiniger Optokoppler
 R67–R72;Widerstand 47 Ω, 1 W (auch für R69–R72, dort reichen 0,6 W);FMP100JR-52-47R;exakt;YAGEO;;;0.02;0.5;Stück;FMP100JR-52-47K (47 kΩ), FMP100JR-52-4R7 (4,7 Ω), RSF100 (Metalloxid, größer)
 R29, R31;Widerstand 100 Ω, 1 W (0,6 W gefordert);FMP100JR-52-100R;exakt;YAGEO;;;0.02;0.5;Stück;FMP100JR-52-100K (100 kΩ), FMP100JR-52-10R

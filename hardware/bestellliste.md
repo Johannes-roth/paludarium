@@ -74,9 +74,8 @@ Nur Angebote mit „Versand durch Amazon“ nehmen, dann kommt alles in einer ko
 |---|---|---|---|
 | U4 | **ESP32-S3-DevKitC-1 N16R8, Nachbau** (diymore, 2er-Pack, ca. 23 €) | 2 (1 Reserve) | Ohne „V“ im Namen. Prüfpunkte beim Auspacken stehen in der Verbindungstabelle, Baugruppe C (E118) |
 | M1–M3 | D4184-Modul, **Bauform mit zwei MOSFETs ohne Optokoppler** (E94) | 5er-Pack (M4, M5 für Prio 6 gleich mit) | Auf den Fotos: zwei MOSFETs nebeneinander, kein vierbeiniger Optokoppler. Die Bauform mit Optokoppler schaltet erst ab ca. 6 V Last |
-| X5, X17, X24 | JST-XH-Set mit vorgecrimpten Kabeln, 2-, 3- und 4-polig | 1 Set | XH (2,50 mm), nicht PH oder Dupont. Kabel **AWG 22** (Matrix-Strom X5), möglichst schwarz (E99) |
-| X3, X6–X8, X10, X12–X14, X18, X19, X24, U4, X9 | **Set Stift- und Buchsenleisten**, 2,54 mm | 1 Set | Stiftleisten einreihig gerade und gewinkelt (Encoder-Platinchen), Buchsenleisten mindestens so viele wie 6 × 1 × 40 (2 × 22 für das Board, X9 für die RTC, Module) |
-| X10, X14 | Dupont-Kabel **Buchse–Buchse**, 30–40 cm | 1 Set | Entfällt, falls passende vorhanden (siehe „Vor dem Bestellen“). Vier zusammenhängende Adern zum Lichtsensor, drei zum Leckagesensor (E99: erst Dupont, später JST-XH) |
+| X5, X17, X24 | JST-XH-Set: **Stiftleisten für die Platine** (gerade) **und** vorgecrimpte Kabel mit Buchsengehäuse, 2-, 3- und 4-polig | 1 Set | XH (2,50 mm), nicht PH oder Dupont. Beide Seiten müssen dabei sein. Kabel **AWG 22** (Matrix-Strom X5), möglichst schwarz (E99) |
+| X3, X6–X8, X10, X12–X14, X18, X19, X24, U4, X9 | **Set Stift- und Buchsenleisten**, 2,54 mm | 1 Set | Stiftleisten einreihig gerade und gewinkelt (Encoder-Platinchen), Buchsenleisten mindestens so viele wie 6 × 1 × 40 (2 × 22 für das Board, X9 für die RTC, Module). Zweireihige Stiftleiste wäre gut für X3 (ISP, Option) |
 | W2 | **HUB75-Flachbandkabel**, 16-polig, an beiden Enden Pfostenbuchse 2 × 8 | 1–2 | Liegt der Matrix nicht bei (Nutzer, 30.10.). Länge ca. 20–30 cm |
 | W1 … | Litze 2,5 / 1,5 / 0,75 / 0,5 mm², je rot und schwarz | je einige m | Querschnitt in **mm²**, nicht AWG. 12 AWG passt nicht mehr in die Einspeiseklemme, 14 AWG ist zu dünn für W1 |
 | U8 | Knopfzelle **CR1220** | 2 | Nicht CR1225 oder CR1216 |
@@ -98,11 +97,17 @@ Für Prio 1 wird nur U1 gebraucht, U11 erst ab Prio 3, U12 ab Prio 4. Verschickt
 |---|---|---|---|---|
 | – | Encoder | Elma **E33-VT652-M45T**, RS-Nr. **241-2353** (Einzelstück, 241-2352 ist die 10er-Box) | 1 | ca. 40 € |
 
+**Verwechslungsgefahr:** E33-VT**6C2**-M45T (RS 241-2357, 241-2358) sieht fast gleich aus, hat aber **32 Rasten**. Die fünfte Stelle muss eine **5** sein (16 Rasten, 16 Impulse, 1,5 Ncm).
+
 RS beschreibt die Achse anders als Farnell. Maßgeblich ist die Herstellernummer **M45T** (Achse Typ 45, [17](../docs/konzept/17_encoder.md)). Das Netzteil kostet bei RS 122,36 € statt 75,65 € bei DigiKey (Nutzer, 30.10.) und bleibt deshalb bei DigiKey.
 
 ## 5 · Sicherungshalter (noch zu entscheiden)
 
 10 Stück, 8 werden gebraucht (F1–F8). DigiKey hat keinen passenden Halter (15 mm Rastermaß, 10 A, mit Haube).
+
+**Suchbegriffe:** „Sicherungshalter 5x20 Print“, „Platinen-Sicherungshalter 5x20 mm mit Abdeckung“, „PCB fuse holder 5x20mm cover“, dazu „RM 15“ oder „15 mm“. E49 lässt als Alternative auch den Typ **BLX-A** zu (Rastermaß ca. 22,3 mm), der bei Amazon häufig ist.
+
+**Worauf achten:** für Feinsicherungen **5 × 20 mm** (nicht 6,3 × 32, keine Kfz-Flachsicherungen); **zum Einlöten** in die Platine (Print, PCB, THT), kein Kabel-Sicherungshalter und kein Einbauhalter für die Frontplatte mit Schraubkappe; **zwei Lötbeine** im Abstand **15 mm** (oder BLX-A); **10 A, 250 V**; **mit Haube** (bei manchen Marken separat, „inklusive“ prüfen); Lötbeine dünn genug für die Löcher der Lochrasterplatine.
 
 - **Wittko** wie in E49 geplant: [10 Stück, RM 15 mm, 10 A, mit Haube](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v), wenige Euro, aber eigener Versand.
 - **RS zusammen mit dem Encoder:** Schurter OGN (10 A, mit Haube), dann zahlt man den RS-Versand nur einmal. Rastermaß 22,5 statt 15 mm, das wäre eine Änderung an E49 (passt über das Spiel der Löcher auch ins Lochraster, [08](../docs/konzept/08_offene_fragen_und_ideen.md)).
@@ -114,7 +119,7 @@ Nur, was der Nutzer selbst nachgesehen hat (Datum in Klammern).
 
 - **LED-Matrix** Houkem P1.25 64 × 32 mit **Stromkabel** (28.10.), **ohne HUB75-Kabel** (30.10., wird bestellt).
 - DOOA Mistflow und Umwälzpumpe JYC-D1022 ([12](../docs/konzept/12_bestand_dooa.md)), CO2-Set mit 12-V-Magnetventil (bestellt), Arduino Uno (Programmer für den ATtiny, E85), Kalibrierlösung für den Leitwert.
-- **Werkzeug und Verbrauchsmaterial** (30.10.): Breadboard, Steckbrücken und Jumperkabel, Lochrasterplatinen, Lötkolben und Lötzinn, Multimeter, Schrumpfschlauch, USB-C-Datenkabel, Aderendhülsen mit Crimpzange.
+- **Werkzeug und Verbrauchsmaterial** (30.10.): Breadboard, Steckbrücken und Jumperkabel, **Dupont-Kabel, „jede Menge“** (Antwort auf die Frage nach Buchse–Buchse mit mindestens 30 cm, für X10 und X14), Lochrasterplatinen, Lötkolben und Lötzinn, Multimeter, Schrumpfschlauch, USB-C-Datenkabel, Aderendhülsen mit Crimpzange.
 - **Widerstände mit 0,25 W** (30.10.): Metallschicht-Sortiment Quadrios 201711P002 (20 Werte, vermutlich 20 Stück je Wert), Arduino-Starter-Kit (u. a. 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4,7 kΩ), dazu Widerstände in der Werkstatt:
 
 | Wert | Bedarf | Woher |
@@ -137,12 +142,11 @@ Nur, was der Nutzer selbst nachgesehen hat (Datum in Klammern).
 ## Vor dem Bestellen entscheiden oder prüfen
 
 - [ ] Sicherungshalter: Wittko, RS oder Amazon (Abschnitt 5).
-- [ ] Dupont-Kabel Buchse–Buchse mit mindestens 30 cm vorhanden? Dann entfällt das Set.
-- [ ] 27 kΩ (2 Stück) in der Werkstatt nachsehen, 100 kΩ im Sortiment nachzählen (13).
+- [ ] 27 kΩ (2 Stück) in der Werkstatt nachsehen, 100 kΩ im Sortiment nachzählen (13). Fehlt etwas, aus dem Sortiment kombinieren: 27 kΩ als **22 kΩ + 4,7 kΩ in Reihe** (26,7 kΩ: bei 12,6 V liegen 3,43 V am Eingang, bei 11,4 V 3,11 V, Schwelle 2,64 V). Nicht 22 kΩ allein (3,9 V, zu viel für den MCP23017) und nicht 33 kΩ allein (bei 11,4 V nur 2,65 V, zu knapp).
 - [ ] DigiKey: Datei hochladen, 41 Zeilen, kein Board. Versand 0 €, UPS mit DDP.
 - [ ] Amazon: nur „Versand durch Amazon“. D4184 ohne Optokoppler, JST-XH mit AWG 22.
 - [ ] Eckstein: Teillieferung für den 5-V-Wandler.
-- [ ] RS: E33-VT652-**M45T**.
+- [ ] RS: genau **E33-VT652-M45T** (RS-Nr. 241-2353). **Nicht E33-VT6C2-M45T** (RS 241-2357, 241-2358): Das ist die Variante mit **32 Rasten**, gewählt sind 16 ([17](../docs/konzept/17_encoder.md)).
 
 ## Beim Auspacken prüfen
 
@@ -176,13 +180,13 @@ Entstanden aus dem vergessenen HUB75-Kabel ([15](../docs/konzept/15_review.md), 
 | X1 → X2 und Leistungspfade | Litze 2,5 mm² (Amazon), Aderendhülsen (vorhanden) |
 | X4 → Matrix (HUB75) | Flachbandkabel W2 (Amazon). Auf dem Breadboard der selbstgebaute Adapter |
 | X5 → Matrix (Strom) | Stromkabel der Matrix (vorhanden), vorgecrimptes JST-XH-Kabel AWG 22 (Amazon) |
-| X6 → Encoder | Trägerplatinchen aus Lochraster mit gewinkelter Stiftleiste (Set), Dupont-Kabel |
+| X6 → Encoder | Trägerplatinchen aus Lochraster mit gewinkelter Stiftleiste (Set), Dupont-Kabel (vorhanden) |
 | X24 → Piezo | Zwei Adern (Dupont-Kabel oder Litze) an den Piezo gelötet, Schrumpfschlauch |
 | X7, X8 → Temperaturfühler | Gravity-Kabel aus KIT0021 (beim Auspacken prüfen) |
 | X9 → RTC | Modul in Buchsenleiste gesteckt (Set) |
-| X10 → Lichtsensor | Dupont-Kabel Buchse–Buchse, 4 Adern, ca. 40 cm |
+| X10 → Lichtsensor | Dupont-Kabel Buchse–Buchse, 4 Adern, ca. 40 cm (vorhanden) |
 | X12, X13 → Füllstand | Gravity-Kabel aus SEN0205 (beim Auspacken prüfen) |
-| X14 → Leckagesensor | Dupont-Kabel Buchse–Buchse, 3 Adern |
+| X14 → Leckagesensor | Dupont-Kabel Buchse–Buchse, 3 Adern (vorhanden) |
 | X15 → CO2-Ventil | Hohlstecker am Ventilkabel (vorhanden) |
 | X16 → Nebler | Hohlstecker am Mistflow (vorhanden) |
 | X17 → Umwälzpumpe | Pumpenkabel (vorhanden, USB-Stecker wird abgeschnitten, E95), JST-XH (Amazon) |
