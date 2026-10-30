@@ -56,7 +56,7 @@ Octopart führt für die drei Wandler keinen Händler. **Berrybase** hat den D36
 
 | Händler | Preis | Hinweis |
 |---|---|---|
-| Schukat | 62,80 € netto (74,73 €), 74 lagernd | aus dem Octopart-Export. Liefert nach eigener Ausrichtung an Gewerbe, für Privatkunden prüfen |
+| Schukat | 62,80 € netto (74,73 €), 74 lagernd | aus dem Octopart-Export. Ob Schukat an Privatkunden liefert, ist nicht geprüft |
 | Conrad | ca. 73,90 € brutto, 101 lagernd | aus der Händlerübersicht von Conrad, Seite nicht einzeln geöffnet |
 | Reichelt | 82,95 € brutto | aus der Händlerübersicht, Seite nicht einzeln geöffnet |
 
