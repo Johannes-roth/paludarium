@@ -22,8 +22,8 @@ Teilweise. **Octopart** (octopart.com) vergleicht Preise und Lagerbestände viel
 | Q1, Q9, Q11 | Vishay SUP53P06-20-E3 | 4 | DigiKey: 1,40 USD, ca. 3 200 lagernd<br>Mouser: 2,40–2,83 USD (am 28.10. als 3,72 € geprüft)<br>Farnell: ca. 1 460 lagernd, Preis nicht im Ergebnis | DigiKey | 4 × 3,72 € |
 | X1 | Kycon KPJX-PM-4S | 1 | RS: 6,13 £ netto (UK-Seite), DE-Preis nicht gefunden<br>DigiKey DE: nur **KPJX-PM-4S-S** gelistet, 2,19 €, 298 lagernd<br>Mouser: KPJX-PM-4S-S, ca. 9 970 lagernd | DigiKey (Variante -S) | 4–7 € |
 | LS1 | Murata PKM22EPPH4001-B0 | 2 | nicht geprüft | – | 2 × 1–2 € |
-| U1 | Pololu D36V50F5 | 1 | Berrybase: **34,95 €** brutto, 99 lagernd<br>Eckstein: 41,59 € brutto, nicht lagernd (Zulauf angekündigt)<br>Pololu direkt: 39,95 USD, Versand aus den USA und Einfuhrabgaben kommen dazu | Berrybase | 27–32 € |
-| U11 | Pololu U3V50F24 | 1 | Eckstein: **38,02 €** brutto, lieferbar<br>RobotShop EU: 33,16 € brutto, nur auf Bestellung<br>opencircuit (NL): 44,10 €<br>Pololu direkt: 27,95 USD (+ Versand, Einfuhr)<br>Berrybase: nicht gefunden | Eckstein (lagernd) | 18–23 € |
+| U1 | Pololu D36V50F5 | 1 | Berrybase: **34,95 €** brutto, 99 lagernd<br>Eckstein: 41,59 € brutto, lieferbar in ca. 8–10 Tagen, also nicht ab Lager (**Shopseite am 30.10. geprüft**)<br>Pololu direkt: 39,95 USD, Versand aus den USA und Einfuhrabgaben kommen dazu | Berrybase | 27–32 € |
+| U11 | Pololu U3V50F24 | 1 | Eckstein: **38,02 €** brutto, lieferbar in ca. 8–10 Tagen, laut Shop „selten verkauft, meist nicht aktiv gelagert“ (**Shopseite am 30.10. geprüft**)<br>RobotShop EU: 33,16 € brutto, nur auf Bestellung<br>opencircuit (NL): 44,10 €<br>Pololu direkt: 27,95 USD (+ Versand, Einfuhr)<br>Berrybase: nicht gefunden | Eckstein | 18–23 € |
 | U12 | Pololu D36V50F6 | 1 | Eckstein: **41,59 €** brutto, Lager nicht im Ergebnis<br>Pololu direkt: 39,95 USD, dort „rationed“ (knapp)<br>Berrybase: nicht gefunden | Eckstein | 27–32 € |
 | X4 | Adafruit 2104 (HUB75-Breakout) | 1 | nicht geprüft | – | 3–4 € |
 | U9 | Adafruit 4162 (VEML7700) | 1 | DigiKey: 4,95 USD, 125 lagernd<br>Paradisetronic (eBay): 9,75 € brutto inkl. Versand<br>Berrybase: führt das Teil, Preis nicht gefunden | DigiKey | 5–7 € |
@@ -47,7 +47,7 @@ Teilweise. **Octopart** (octopart.com) vergleicht Preise und Lagerbestände viel
 - **Die Pololu-Wandler sind teurer als geschätzt.** Zusammen ca. 115–121 € statt 72–87 €. Auch Pololu selbst verlangt für D36V50F5 und F6 je 39,95 USD.
 - **Das Netzteil ist teurer als geschätzt.** In Deutschland gefunden ab ca. 74 € brutto (Conrad), bei Reichelt 83 €.
 - **Der Encoder ist günstiger als geschätzt:** ca. 30 € brutto bei Farnell. In 17 steht für den 26.10. ein Preis von 40,34 €, die Abweichung beim Bestellen prüfen. Ebenso, ob Farnell an Privatkunden liefert.
-- **Engpässe:** Das ESP32-Board ist bei Berrybase nicht verfügbar, bei Mouser widersprüchlich. Der D36V50F5 ist bei Eckstein nicht lagernd. Die RTC DFR0821 gibt es bei Mouser nur ab Werk, TME hat sie ausgelistet. KIT0021 ist bei Farnell DE nicht lagernd.
+- **Engpässe:** Das ESP32-Board ist bei Berrybase nicht verfügbar, bei Mouser widersprüchlich. Eckstein liefert die Pololu-Wandler in ca. 8–10 Tagen, nicht ab Lager. Die RTC DFR0821 gibt es bei Mouser nur ab Werk, TME hat sie ausgelistet. KIT0021 ist bei Farnell DE nicht lagernd.
 - **Einbaubuchse X1:** DigiKey und Mouser führen die Variante **KPJX-PM-4S-S** mit Schirmblech, die ungeschirmte KPJX-PM-4S fand sich nur bei RS. Ob die -S-Variante passt, vor dem Bestellen klären (E81 nennt die ungeschirmte).
 
 ## Summe (grob)
