@@ -1,6 +1,6 @@
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 30. Oktober 2026 (neu: Funde aus der Bestellung). Davor 29. Oktober 2026 (Schritt 4 erledigt, mit Lücken: Ausfallanalyse in der Breadboard-Phase. Review von PR #23, Abschnitt unten: Bedienhinweis zu E116, Anschlag bei E115, ATtiny stromlos umstecken (E114), Frage zu U13 in 08 abgehakt, V78. Davor: Schritt 4, zweiter Blick von außen: alle Baugruppen und die Bestellliste geprüft, Funde S4-01 bis S4-14, Rückfragen offen. Davor am selben Tag: Review von PR #20, Abschnitt unten: Board N8R8, CO2-Prüfung immer, Wartezeit des Watchdogs, Alarme erklären sich selbst, Wasser als Leiter, E102, E108, E110, E111, E113, V72. Davor 28.10.: Schritt 3 erledigt, für die ganze Verbindungstabelle: Funde unten, Entscheidungen E108–E112, Fälle aus E104 neu bewertet, veraltete Stellen für den Umbau notiert. Neu: wann Schritte wiederholt werden. Davor: Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie hier dazu. Stand: 31. Oktober 2026 (neu: Schlusscheck der Bestellliste). Davor 30. Oktober 2026 (Funde aus der Bestellung). Davor 29. Oktober 2026 (Schritt 4 erledigt, mit Lücken: Ausfallanalyse in der Breadboard-Phase. Review von PR #23, Abschnitt unten: Bedienhinweis zu E116, Anschlag bei E115, ATtiny stromlos umstecken (E114), Frage zu U13 in 08 abgehakt, V78. Davor: Schritt 4, zweiter Blick von außen: alle Baugruppen und die Bestellliste geprüft, Funde S4-01 bis S4-14, Rückfragen offen. Davor am selben Tag: Review von PR #20, Abschnitt unten: Board N8R8, CO2-Prüfung immer, Wartezeit des Watchdogs, Alarme erklären sich selbst, Wasser als Leiter, E102, E108, E110, E111, E113, V72. Davor 28.10.: Schritt 3 erledigt, für die ganze Verbindungstabelle: Funde unten, Entscheidungen E108–E112, Fälle aus E104 neu bewertet, veraltete Stellen für den Umbau notiert. Neu: wann Schritte wiederholt werden. Davor: Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
 
 Zwei Arten von Review:
 
@@ -455,6 +455,44 @@ Nur notiert, aufgeräumt wird beim Umbau des Repos (E107).
 |---|---|---|---|
 | [02](02_hardware.md) | RTC-Zeile nennt DFR0821 mit DS3232 und den Zusatzspeicher | Veraltet (E119) | Offen, Umbau |
 | [Ausfallanalyse](../../hardware/ausfallanalyse.md) | FF11 und MA7 nennen den Merker „im DS3232“, gilt gleich für den DS3231 | Veraltet (E119), harmlos | Offen, Umbau |
+
+### Schlusscheck der Bestellliste (30. und 31.10.2026)
+
+Unabhängiger Schlusscheck vor der Bestellung, im Auftrag des Nutzers, als hätte ein anderer die Liste geschrieben. Per Skript: Vollständigkeit aller Kennzeichen mit Prio 1–4 oder „Option“ aus `aufbauplan/verbindungen.json` (154 Bauteile, 11 sonstige Teile, 9 Kabel), Warenkorb-Datei gegen die DigiKey-Tabelle (41 von 41 Zeilen gleich), Warenkorb gegen den Octopart-Export, Fundstellen für DFR0821, 2104 und N8R8. Danach die Warenkörbe des Nutzers (DigiKey als Export, RS, Eckstein und Amazon als Screenshots) gegen die Liste. Mengen, Werte und die verwechselbaren Typen der Liste stimmten. Die Funde lagen am Rand:
+
+| Fund | Fehlerklasse | Stand |
+|---|---|---|
+| Sicherungshalter und Hauben hatten keinen festen Händler („DigiKey oder RS“) und standen in keiner Upload-Datei. Der Zeilen-Check hätte ihr Fehlen nicht bemerkt, ohne sie kein F1 und F8 im ersten Test | **Teil ohne festen Bezugsweg** | Bei RS bestellt (Halter 893-0586, Haube 893-0596) |
+| Im RS-Warenkorb lag der Encoder E33-VT6C2 (32 Rasten) statt der VT652 | **Fast gleich heißende Variante** | Vom Nutzer bewusst behalten (E120) |
+| Nach dem Hochladen fehlte im DigiKey-Warenkorb die Zeile F3086-ND (3,15 A träge für F1 und F5), obwohl auf Lager | **Upload unvollständig** | Von Hand ergänzt, Regel 7 der Bestellliste ergänzt |
+| Murata-Piezo im Warenkorb nicht auf Lager, Same Sky CPT-2207-84T und Soberton PT-2207 bei diesen Händlern auch nicht | **Lieferbarkeit und Lebenszyklus** | PUI Audio AT-2440-TWT-R (E121) |
+| Das JST-XH-Set bei Amazon enthält Stiftleisten, Gehäuse und lose Kontakte, aber keine vorgecrimpten Kabel | **Set-Inhalt nicht am Foto geprüft** | XH-Crimpzange oder fertige Kabel aus der Werkstatt (Bestellliste, „Nicht bestellt“), neue Regel 9 |
+| Das Board bei Amazon ist nach Titel und Foto die Variante mit Antennenbuchse (WROOM-1U), E118 rechnete mit der Antenne auf der Platine | **Variante** | Nachtrag zu E118, Prüfpunkt (4) in der Verbindungstabelle |
+| Fehlten auf der Liste: PH2.0-Kabel (verlangt im Abschnitt „Stecker“ der Verbindungstabelle), Elko 10 µF für „Arduino as ISP“ (nur Annahme „Starter-Kit“), Vorratstanks für Prio 4 | **Fehlendes Teil** | PH2.0 und Tanks unter „Später“, Elko aus der Werkstatt |
+| Annahmen ohne Nachsehen: welche Werte das Widerstands-Sortiment hat, CO2-Set als „bestellt“ unter „vorhanden“, Mistflow, Pumpe und Uno ohne Datum, Werkzeug nur teilweise abgefragt (Bohrer, Seitenschneider, Breadboard-Größe), USB-Kabel des Uno | **Ungeprüfte Annahme „vorhanden“** | In der Bestellliste als „aus der Werkstatt, nachsehen“ oder „Datum fehlt“ markiert |
+| Preismatrix, `stueckliste.csv` und `typpruefung.csv` verlangten noch das Original-N8R8 und führten N16R8 als Verwechslung, die Preismatrix nannte DFR0821 und 2104 als offen | **Veraltet nach E118, E119** | Korrigiert |
+| Bestellliste: „vier Zeilen aus der Websuche“ (es waren sechs), Bedarf 47 Ω und 100 Ω mit 6 statt 8 | **Zählfehler** | Korrigiert |
+| Die Liste „kabel“ im Aufbauplan wird von Hand in `layout.json` gepflegt und ist unvollständig: PSU → X1, X6, X7, X8, X10, X11, X12 und X13 fehlen. Die Kabeltabelle der Bestellliste ist vollständiger als ihre Referenz | **Prüfwerkzeug unvollständig** | Offen. Vorschlag: `build.py` leitet die Kabel aus allen Kanten zu externen Teilen ab. Bis dahin prüft Regel 2 auch gegen die Stecker der Verbindungstabelle |
+| In `verbindungen.json` haben R38, R39, R55 und R56 alle Prio „2“: Die Tabellenzeile „2, 3, 6, 6“ liefert nur den ersten Wert | **Prüfwerkzeug** | Offen, für die Bestellung harmlos |
+| Regel „zwei Händler für Privatkunden“: RTC 5188 nur bei DigiKey geprüft, E33-M45T nur bei RS | **Lieferbarkeit** | Zur Kenntnis, keine Änderung |
+
+**Nicht geprüft:** Lager und Preise außerhalb der Warenkörbe des Nutzers, die RS-Nummern, die Angaben zum Würth-Halter (RM 15, 20 A nach UL, 6,3 A nach VDE, passende Haube), der Inhalt der Amazon-Sets über die Fotos hinaus, ob die Lötstifte von Einspeiseklemme und Sicherungshaltern ins Lochraster passen, das Raster des HUB75-Steckers am Panel, ob 2,5 mm² in die Lötkelche von X1 passt, Pins und Pull-ups der RTC 5188. Die Schaltung selbst wurde nicht neu bewertet, nur die Typen gegen die Tabelle.
+
+#### Veraltete Stellen nach E120, E121 und aus dem Schlusscheck (31.10.2026)
+
+Nur notiert, aufgeräumt wird beim Umbau des Repos (E107). Was eine E-Nummer berührt, ist ein Vorschlag für 07.
+
+| Datei | Fund | Art | Stand |
+|---|---|---|---|
+| [02](02_hardware.md) | Bedienelemente: E33-VT652 mit 16 Rasten. Tongeber: Murata PKM22, dazu „87 dB bei ±1,5 V“ (DigiKey nennt 75 dB bei 1,5 V) | Veraltet (E120, E121) | Offen, Umbau |
+| [04](04_bedienung_und_alarme.md) | „Elma E33 mit 16 Rasten“, „Gewählt ist der Murata PKM22EPPH4001-B0“ | Veraltet (E120, E121) | Offen, Umbau |
+| [17](17_encoder.md) | Auf die VT652 ausgelegt: Bestellschlüssel, „32 Rasten wären zu fein“, Firmware-Hinweis „4 Flanken pro Raste“ | Veraltet (E120). Für die Firmware gilt die Verbindungstabelle, „Folgen für die Firmware“ | Offen, Umbau |
+| [07](07_entscheidungen.md), E41 | „Board seit E108: -N8R8“ ohne Hinweis auf E118 | Veraltet (E118) | Offen. Vorschlag: Hinweis „seit E118 Nachbau N16R8“ |
+| [07](07_entscheidungen.md), E49 | „ein Typ für alle sechs Plätze“, seit E103 sind es acht | Veraltet (E103) | Offen. Vorschlag: „acht Plätze“ |
+| [07](07_entscheidungen.md), E90 | Breadboard noch mit Adafruit 2104. Der selbstgebaute Adapter (30.10.) steht nur in der Verbindungstabelle, ohne E-Nummer | Entscheidung ohne E-Nummer | Offen. Vorschlag: Nachtrag in E90 |
+| [07](07_entscheidungen.md), E99 | „JST PH am Adafruit 4965“, laut Verbindungstabelle (Schritt 4) eine Stiftleiste | Widerspruch | Offen, beim Auspacken klären, dann Nachtrag in E99 |
+| [08](08_offene_fragen_und_ideen.md), „Konkretes S3-Modul“ | nennt -N8R8 als letzten Stand | Veraltet (E118) | Offen, Umbau |
+| [12](12_bestand_dooa.md) | CO2 „noch nicht gekauft“, laut [10](10_aktorik.md) war der Stecker am 27.10. schon gemessen | Widerspruch | Offen, Nutzer fragen |
 
 ### README-Review (26.10.2026)
 
