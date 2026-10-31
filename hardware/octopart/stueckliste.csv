@@ -1,15 +1,15 @@
 Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
-2,ESP32-S3-DevKitC-1-N8R8,Espressif,Controller-Board (kein N16R8 / 1U),U4
+2,ESP32-S3-DevKitC-1 N16R8,diymore,"Controller-Board, Nachbau (E118, Bezug Amazon, nicht über Octopart)",U4
 4,SUP53P06-20-E3,Vishay,P-Kanal-MOSFET TO-220,"Q1, Q9, Q11"
 1,KPJX-PM-4S,Kycon,Einbaubuchse Power-DIN 4-polig,X1
-3,PKM22EPPH4001-B0,Murata,Piezo,LS1
+2,AT-2440-TWT-R,PUI Audio,Piezo (E121),LS1
 1,D36V50F5,Pololu,Buck 12 -> 5 V,U1
 1,U3V50F24,Pololu,Boost 12 -> 24 V,U11
 1,D36V50F6,Pololu,Buck 12 -> 6 V,U12
 1,4162,Adafruit,VEML7700 Lichtsensor,U9
 3,904,Adafruit,INA219 Strommesser,"U13, U14"
 1,4965,Adafruit,Leckagesensor,-
-1,5188,Adafruit,"RTC DS3231 STEMMA QT (statt DFR0821, E119)",U8
+1,5188,Adafruit,"RTC DS3231 STEMMA QT (E119)",U8
 2,KIT0021,DFRobot,DS18B20 Kit,-
 2,SEN0205,DFRobot,Füllstandssensor,-
 2,DFR0523,DFRobot,Dosierpumpe,-
@@ -24,7 +24,7 @@ Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
 5,1N4007,,Diode,D4
 2,1711725,Phoenix Contact,"Einspeiseklemme MKDS 3/2-5,08 (24 A)",X2
 1,GST220A12-R7B,Mean Well,Netzteil 12 V 15 A,-
-1,E33-VT652-M45T,Elma,Encoder,-
+1,E33-VT6C2-M45T,Elma,Encoder (E120),-
 10,FMP100JR-52-47R,YAGEO,Widerstand 47 Ohm 1 W Metallschicht,R67-R72
 5,FMP100JR-52-100R,YAGEO,Widerstand 100 Ohm 1 W Metallschicht,"R29, R31"
 10,FG18X7R1H104KNT06,TDK,Keramik 100 nF 50 V X7R radial,"C5, C8-C10, C16, C17"
