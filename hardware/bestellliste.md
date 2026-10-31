@@ -194,7 +194,8 @@ Entstanden aus dem vergessenen HUB75-Kabel ([15](../docs/konzept/15_review.md), 
 6. **Was der Aufbau-Schritt zusätzlich braucht:** Breadboard-Phase: HUB75-Adapter (selbst gebaut, Verbindungstabelle D), ATtiny programmieren mit dem Arduino Uno („Arduino as ISP“): Der Uno braucht dafür einen Elko zwischen RESET und GND, üblich sind 10 µF (aus der Werkstatt, oben).
 7. **Warenkorb gegen Liste:** Nach dem Hochladen die Zeilenzahl vergleichen. Fehlende Zeilen sind oft Teile, die nicht lieferbar sind. Am 30.10. fehlte aber auch eine Zeile, die auf Lager war (F3086-ND), deshalb immer zählen. Teile, die bei einem anderen Händler bestellt werden, stehen dort als eigene Zeile, nie als „hier oder dort“.
 8. **Teilenummern statt Namen** in Stücklisten (MKDS 3/2-5,08 findet Octopart nur als 1711725), jeden Export mit `octopart/pruefen.py` prüfen.
-9. **Sets und Angebote am Foto prüfen,** bevor sie in den Warenkorb kommen: Was liegt bei, welche Variante? Am 30.10. hatte das JST-XH-Set keine Kabel, das Board eine Antennenbuchse, und im RS-Warenkorb lag die Encoder-Variante mit 32 Rasten.
+9. **Jedes Teil mit konkretem Angebot.** Steht nur ein Gattungsname in der Liste (z. B. „D4184-Modul“), vor der Bestellung ein Angebot auswählen, den Link eintragen und Fotos und Beschreibung gegen die Prüfregel in [`octopart/typpruefung.csv`](octopart/typpruefung.csv) prüfen. Unter einem Gattungsnamen verkaufen Händler oft mehrere Bauformen.
+10. **Sets und Varianten am Foto prüfen,** bevor sie in den Warenkorb kommen: Was liegt bei, welche Variante? Am 30.10. hatte das JST-XH-Set keine Kabel, das Board eine Antennenbuchse, und im RS-Warenkorb lag die Encoder-Variante mit 32 Rasten.
 
 ### Kabel und Gegenstecker nach außen (Stand 31.10.2026)
 
