@@ -71,6 +71,27 @@ def parse_prio(text):
     return ""
 
 
+def prio_per_ref(refs, text):
+    """'R38, R39, R55, R56' mit Prio '2, 3, 6, 6': jedem Kennzeichen seinen Wert.
+    Passt die Anzahl nicht, gilt für alle die kleinste Zahl (parse_prio)."""
+    vals = [v.strip() for v in text.split(",")]
+    if len(refs) > 1 and len(vals) == len(refs) and all(parse_prio(v) for v in vals):
+        return {r: parse_prio(v) for r, v in zip(refs, vals)}
+    return {r: parse_prio(text) for r in refs}
+
+
+# Ab diesem Strom gehört eine Leitung nicht übers Steckbrett: Kontakte und
+# Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A (E86, 08).
+STECKBRETT_A = 1.0
+CURRENT = re.compile(r"(\d+(?:,\d+)?)\s?(mA|A)\b")
+
+
+def max_current(text):
+    """Größter Strom in einem Text in Ampere ('bis 1,8 A (Spitze 2,5 A)' -> 2.5), sonst None."""
+    vals = [float(n.replace(",", ".")) / (1000 if u == "mA" else 1) for n, u in CURRENT.findall(text)]
+    return max(vals) if vals else None
+
+
 def parse_table_md(md):
     """Liefert alle Tabellen mit Abschnitt, Überschrift und Zeilen."""
     tables = []
@@ -119,6 +140,7 @@ def main():
     esp_pins, mcp_pins, tiny_pins = {}, {}, {}
     esp_pin_rows, mcp_pin_rows, tiny_pin_rows = [], [], []
     nets = []
+    stecker = {}  # Abschnitt „Stecker“: Anschluss -> Zeile
 
     for t in tables:
         h = t["header"]
@@ -144,10 +166,11 @@ def main():
                          "group": sec[0] if sec else ""}
                 if not ks:
                     parts.setdefault("_ohne", []).append(entry)
+                prios = prio_per_ref(ks, r[4])
                 for k in ks:
                     if k in parts:
                         warnings.append(f"Kennzeichen {k} steht zweimal in den Bauteillisten")
-                    parts[k] = dict(entry, ref=k)
+                    parts[k] = dict(entry, ref=k, prio=prios[k])
         elif h[:4] == ["Pin", "Name", "Belegung", "Nr."]:
             for r in t["rows"]:
                 esp_pin_rows.append({"pin": r[0], "name": r[1], "belegung": r[2], "nr": r[3], "prio": r[4]})
@@ -166,6 +189,10 @@ def main():
         elif h[0] == "Netz":
             for r in t["rows"]:
                 nets.append({"netz": r[0], "was": r[1], "woher": r[2], "sicherung": r[3]})
+        elif h[:3] == ["Anschluss", "Pole", "Zu"]:
+            for r in t["rows"]:
+                for k in split_kennz(r[0]):
+                    stecker[k] = {"pole": r[1], "zu": r[2], "erstaufbau": r[3], "endausbau": r[4]}
 
     # Prioritäten aus dem Projektplan
     prio_names = {}
@@ -283,10 +310,14 @@ def main():
         mm = re.search(r"(\d+(?:,\d+)?) mm²", ausf)
         wire = float(mm.group(1).replace(",", ".")) if mm else None
         switched = "geschaltet" in bez
+        strom = max_current(sig)
         return {
             "kind": ("switched" if switched else "power") if is_power or switched else "signal",
             "volt": volt,
             "wire": wire,
+            "strom": strom,
+            "hochstrom": strom is not None and strom >= STECKBRETT_A,
+            "ausf_aufgeloest": ausf,
         }
 
     # ---- Leitungen auflösen ----
@@ -320,6 +351,7 @@ def main():
                                    if m.group(0) in parts and m.group(0) not in nodes},
                                   key=lambda k: (k[0], int(re.sub(r"\D", "", k) or 0)))
         ln.update(kind_of(ln))
+        ausf_aufgeloest = ln.pop("ausf_aufgeloest")
         ln["kanten"] = []
         for a_seg, b_seg in zip(resolved, resolved[1:]):
             for a in a_seg:
@@ -335,30 +367,73 @@ def main():
                     if rkey in edges:
                         key = rkey
                     e = edges.setdefault(key, {"a": key[0], "ap": key[1], "b": key[2], "bp": key[3],
-                                               "kind": kind, "volt": volt, "wire": ln["wire"], "lines": []})
+                                               "kind": kind, "volt": volt, "wire": ln["wire"], "lines": [],
+                                               "strom": None, "hochstrom": False})
                     if ln["wire"] and (not e["wire"] or ln["wire"] > e["wire"]):
                         e["wire"] = ln["wire"]
+                    if ln["strom"] is not None and (e["strom"] is None or ln["strom"] > e["strom"]):
+                        e["strom"] = ln["strom"]
+                        e["hochstrom"] = ln["hochstrom"]
                     if ln["nr"] not in e["lines"]:
                         e["lines"].append(ln["nr"])
                     ln["kanten"].append(f"{a[0]}–{b[0]}")
         if not ln["bauteile"]:
             warnings.append(f"{ln['nr']}: kein Bauteil erkannt ({ln['von']} → {ln['nach']})")
+        if ln["kind"] != "signal" and re.search(r"Draht|mm²", ausf_aufgeloest) and ln["strom"] is None:
+            warnings.append(f"{ln['nr']}: Leistungsleitung ohne Strom in „Signal / Strom“ "
+                            f"(nötig für die Markierung „nicht übers Steckbrett“)")
 
-    # Kabel zu externen Geräten (aus dem Layout)
-    cables = []
-    pairs = {frozenset((e["a"], e["b"])) for e in edges.values()}
+    # ---- Kabel nach außen ----
+    # 1. Abgeleitet: jede Verbindung von einem Anschluss X… zu einem Teil außerhalb der Platine
+    #    (im Layout "extern" oder "am_kabel").
+    # 2. Aus dem Layout: Kabel, die in der Tabelle keine eigene Leitung haben (z. B. X4 → Matrix),
+    #    und Beschriftungen.
     edge_list = []
     for i, e in enumerate(edges.values()):
         e["id"] = f"e{i}"
         edge_list.append(e)
+    pairs = {frozenset((e["a"], e["b"])) for e in edge_list}
+    aussen = {nid for nid, n in nodes.items() if n.get("extern") or n.get("am_kabel")}
+    is_conn = lambda nid: re.fullmatch(r"X\d+", nid) is not None
+    lines_of = {}
+    for e in edge_list:
+        a, b = e["a"], e["b"]
+        if (is_conn(a) and b in aussen) or (is_conn(b) and a in aussen):
+            x, other = (a, b) if is_conn(a) else (b, a)
+            lines_of.setdefault((x, other), set()).update(e["lines"])
+    from_layout = {frozenset((c["from"], c["to"])): c for c in layout["cables"]}
+    cables = []
     k = 0
     for c in layout["cables"]:
         doppelt = frozenset((c["from"], c["to"])) in pairs
-        cab = dict(c, kind="cable", doppelt=doppelt)
+        cab = dict(c, kind="cable", doppelt=doppelt, quelle="layout")
         if not doppelt:
             cab["id"] = f"c{k}"
             k += 1
         cables.append(cab)
+    for (x, other), nrs in sorted(lines_of.items(), key=lambda kv: (int(kv[0][0][1:]), kv[0][1])):
+        if frozenset((x, other)) in from_layout:
+            continue
+        nrs = sorted(nrs)
+        st = stecker.get(x)
+        direkt = any(re.search(rf"\b{x}\b", by_nr[n]["von"] + " " + by_nr[n]["nach"]) for n in nrs)
+        if st and direkt:
+            label = f"{st['zu']}, {st['pole']}-polig. Erstaufbau: {st['erstaufbau']}. Endausbau: {st['endausbau']}"
+        else:
+            label = by_nr[nrs[0]]["ausfuehrung"]
+        ps = [by_nr[n]["prio"] for n in nrs if by_nr[n]["prio"].isdigit()]
+        cables.append({"from": x, "to": other, "label": label, "prio": min(ps) if ps else "",
+                       "kind": "cable", "doppelt": True, "quelle": "tabelle", "leitungen": nrs})
+    # Strom eines Kabels: größter Strom an seinem Anschluss X…
+    for c in cables:
+        x = c["from"] if is_conn(c["from"]) else c["to"]
+        ss = [e["strom"] for e in edge_list if x in (e["a"], e["b"]) and e["strom"] is not None]
+        c["strom"] = max(ss) if ss else None
+        c["hochstrom"] = c["strom"] is not None and c["strom"] >= STECKBRETT_A
+    have = {c["from"] for c in cables} | {c["to"] for c in cables}
+    for x in stecker:
+        if x not in have:
+            warnings.append(f"{x} steht im Abschnitt „Stecker“, hat im Plan aber kein Kabel nach außen")
 
     # ---- Eckige Leitungsführung ----
     def is_supply(e):
@@ -430,6 +505,7 @@ def main():
         n["eigene"] = sorted([k for k, o in owners.items() if o == nid])
         n["leitungen"] = [l["nr"] for l in lines_out if nid in l["bauteile"]]
         n["leitungen"] += [f"Kabel {c['from']}–{c['to']}" for c in cables if nid in (c["from"], c["to"])]
+        n["hochstrom"] = [l["nr"] for l in lines_out if nid in l["bauteile"] and l["hochstrom"]]
         if not n.get("prio"):
             ps = [l["prio"] for l in lines_out if nid in l["bauteile"] and l["prio"].isdigit()]
             n["prio"] = min(ps) if ps else ""

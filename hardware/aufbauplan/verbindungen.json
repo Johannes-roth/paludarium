@@ -160,6 +160,10 @@
    "h": 64,
    "eigene": [],
    "leitungen": [
+    "A01",
+    "Kabel X1–PSU"
+   ],
+   "hochstrom": [
     "A01"
    ]
   },
@@ -181,6 +185,12 @@
    "h": 48,
    "eigene": [],
    "leitungen": [
+    "A01",
+    "A02",
+    "A03",
+    "Kabel X1–PSU"
+   ],
+   "hochstrom": [
     "A01",
     "A02",
     "A03"
@@ -211,6 +221,14 @@
     "A07",
     "A11",
     "A18"
+   ],
+   "hochstrom": [
+    "A02",
+    "A03",
+    "A05",
+    "A07",
+    "A11",
+    "A18"
    ]
   },
   "F1": {
@@ -233,6 +251,10 @@
     "A05",
     "A06",
     "E09"
+   ],
+   "hochstrom": [
+    "A05",
+    "A06"
    ]
   },
   "U1": {
@@ -267,6 +289,12 @@
     "F08",
     "G14",
     "G46"
+   ],
+   "hochstrom": [
+    "A06",
+    "A07",
+    "A08",
+    "D19"
    ]
   },
   "F8": {
@@ -286,6 +314,9 @@
    "h": 32,
    "eigene": [],
    "leitungen": [
+    "D19"
+   ],
+   "hochstrom": [
     "D19"
    ]
   },
@@ -307,7 +338,8 @@
    "eigene": [],
    "leitungen": [
     "G14"
-   ]
+   ],
+   "hochstrom": []
   },
   "F2": {
    "type": "fuse",
@@ -331,6 +363,12 @@
     "G38",
     "G45",
     "G47"
+   ],
+   "hochstrom": [
+    "A12",
+    "A13",
+    "G38",
+    "G45"
    ]
   },
   "F3": {
@@ -350,6 +388,11 @@
    "h": 32,
    "eigene": [],
    "leitungen": [
+    "A12",
+    "A14",
+    "G34"
+   ],
+   "hochstrom": [
     "A12",
     "A14",
     "G34"
@@ -375,6 +418,11 @@
     "A12",
     "A15",
     "G07"
+   ],
+   "hochstrom": [
+    "A12",
+    "A15",
+    "G07"
    ]
   },
   "F5": {
@@ -394,6 +442,11 @@
    "h": 32,
    "eigene": [],
    "leitungen": [
+    "A12",
+    "A16",
+    "G20"
+   ],
+   "hochstrom": [
     "A12",
     "A16",
     "G20"
@@ -419,6 +472,9 @@
     "A12",
     "A17",
     "G01"
+   ],
+   "hochstrom": [
+    "A12"
    ]
   },
   "GND": {
@@ -468,6 +524,21 @@
     "G46",
     "G47",
     "G49"
+   ],
+   "hochstrom": [
+    "A03",
+    "A07",
+    "A18",
+    "D19",
+    "G10",
+    "G11",
+    "G13",
+    "G20",
+    "G26",
+    "G32",
+    "G36",
+    "G44",
+    "G45"
    ]
   },
   "Q1": {
@@ -507,6 +578,14 @@
     "B07",
     "B08",
     "B20"
+   ],
+   "hochstrom": [
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15",
+    "A16"
    ]
   },
   "U3": {
@@ -531,7 +610,8 @@
     "B15",
     "B16",
     "B17"
-   ]
+   ],
+   "hochstrom": []
   },
   "U2": {
    "type": "dip",
@@ -565,7 +645,8 @@
     "B17",
     "B18",
     "B19"
-   ]
+   ],
+   "hochstrom": []
   },
   "X3": {
    "type": "header",
@@ -587,7 +668,8 @@
    "eigene": [],
    "leitungen": [
     "B19"
-   ]
+   ],
+   "hochstrom": []
   },
   "U4": {
    "type": "devkit",
@@ -648,7 +730,8 @@
     "G41",
     "G42",
     "G49"
-   ]
+   ],
+   "hochstrom": []
   },
   "U5": {
    "type": "dip",
@@ -692,7 +775,8 @@
     "G39",
     "G40",
     "G48"
-   ]
+   ],
+   "hochstrom": []
   },
   "U6": {
    "type": "dip",
@@ -723,7 +807,8 @@
     "D13",
     "D17",
     "D18"
-   ]
+   ],
+   "hochstrom": []
   },
   "U7": {
    "type": "dip",
@@ -753,7 +838,8 @@
     "D16",
     "D17",
     "D18"
-   ]
+   ],
+   "hochstrom": []
   },
   "X4": {
    "type": "boxheader",
@@ -788,7 +874,8 @@
     "D14",
     "D15",
     "Kabel X4–PANEL"
-   ]
+   ],
+   "hochstrom": []
   },
   "X5": {
    "type": "jst",
@@ -811,6 +898,9 @@
    "leitungen": [
     "D19",
     "Kabel X5–PANEL"
+   ],
+   "hochstrom": [
+    "D19"
    ]
   },
   "PANEL": {
@@ -832,6 +922,9 @@
     "D19",
     "Kabel X4–PANEL",
     "Kabel X5–PANEL"
+   ],
+   "hochstrom": [
+    "D19"
    ]
   },
   "X6": {
@@ -856,8 +949,10 @@
     "E01",
     "E02",
     "E03",
-    "E04"
-   ]
+    "E04",
+    "Kabel X6–ENC"
+   ],
+   "hochstrom": []
   },
   "ENC": {
    "type": "knob",
@@ -865,10 +960,10 @@
    "x": 1408,
    "y": 648,
    "label": "Drehencoder",
-   "sub": "Elma E33",
+   "sub": "Elma E33-VT6C2, 32 Rasten",
    "prio": "2",
    "extern": true,
-   "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
+   "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Bestellt als E33-VT6C2-M45T mit 32 Rasten, eine Raste ist ein halber Signalzyklus (E120, Folgen für die Firmware in der Verbindungstabelle). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
    "docs": "docs/konzept/17_encoder.md",
    "id": "ENC",
    "w": 80,
@@ -878,8 +973,10 @@
     "E02",
     "E03",
     "E04",
-    "E05"
-   ]
+    "E05",
+    "Kabel X6–ENC"
+   ],
+   "hochstrom": []
   },
   "X24": {
    "type": "header",
@@ -901,7 +998,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X24–LS1"
-   ]
+   ],
+   "hochstrom": []
   },
   "LS1": {
    "type": "piezo",
@@ -932,7 +1030,8 @@
     "E10",
     "E11",
     "Kabel X24–LS1"
-   ]
+   ],
+   "hochstrom": []
   },
   "X7": {
    "type": "header",
@@ -954,8 +1053,10 @@
    "eigene": [],
    "leitungen": [
     "F01",
-    "F03"
-   ]
+    "F03",
+    "Kabel X7–T1"
+   ],
+   "hochstrom": []
   },
   "T1": {
    "type": "probe",
@@ -973,8 +1074,10 @@
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "F01"
-   ]
+    "F01",
+    "Kabel X7–T1"
+   ],
+   "hochstrom": []
   },
   "X8": {
    "type": "header",
@@ -997,8 +1100,11 @@
    "leitungen": [
     "F02",
     "F03",
-    "F09"
-   ]
+    "F09",
+    "Kabel X8–T2",
+    "Kabel X8–T3"
+   ],
+   "hochstrom": []
   },
   "T2": {
    "type": "probe",
@@ -1016,8 +1122,10 @@
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "F02"
-   ]
+    "F02",
+    "Kabel X8–T2"
+   ],
+   "hochstrom": []
   },
   "T3": {
    "type": "probe",
@@ -1035,15 +1143,17 @@
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "F09"
-   ]
+    "F09",
+    "Kabel X8–T3"
+   ],
+   "hochstrom": []
   },
   "U8": {
    "type": "module",
    "group": "F",
    "x": 1768,
    "y": 384,
-   "sub": "RTC DS3232",
+   "sub": "RTC DS3231",
    "color": "#1f6fb2",
    "id": "U8",
    "label": "RTC",
@@ -1062,7 +1172,8 @@
     "C07",
     "C08",
     "F04"
-   ]
+   ],
+   "hochstrom": []
   },
   "X10": {
    "type": "header",
@@ -1083,8 +1194,10 @@
    "h": 32,
    "eigene": [],
    "leitungen": [
-    "F05"
-   ]
+    "F05",
+    "Kabel X10–U9"
+   ],
+   "hochstrom": []
   },
   "U9": {
    "type": "module",
@@ -1092,6 +1205,7 @@
    "x": 1992,
    "y": 496,
    "sub": "Lichtsensor VEML7700",
+   "am_kabel": true,
    "color": "#1d1d1f",
    "id": "U9",
    "label": "Lichtsensor",
@@ -1107,8 +1221,10 @@
    "leitungen": [
     "C07",
     "C08",
-    "F05"
-   ]
+    "F05",
+    "Kabel X10–U9"
+   ],
+   "hochstrom": []
   },
   "X11": {
    "type": "header",
@@ -1129,8 +1245,10 @@
    "h": 32,
    "eigene": [],
    "leitungen": [
-    "F06"
-   ]
+    "F06",
+    "Kabel X11–U10"
+   ],
+   "hochstrom": []
   },
   "U10": {
    "type": "module",
@@ -1138,6 +1256,7 @@
    "x": 1992,
    "y": 600,
    "sub": "Leitwert EZO-EC",
+   "am_kabel": true,
    "color": "#2b2b2b",
    "id": "U10",
    "label": "Leitwert",
@@ -1153,8 +1272,10 @@
    "leitungen": [
     "C07",
     "C08",
-    "F06"
-   ]
+    "F06",
+    "Kabel X11–U10"
+   ],
+   "hochstrom": []
   },
   "X12": {
    "type": "header",
@@ -1176,8 +1297,10 @@
    "eigene": [],
    "leitungen": [
     "F07",
-    "F10"
-   ]
+    "F10",
+    "Kabel X12–L1"
+   ],
+   "hochstrom": []
   },
   "L1": {
    "type": "level",
@@ -1195,8 +1318,10 @@
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "F07"
-   ]
+    "F07",
+    "Kabel X12–L1"
+   ],
+   "hochstrom": []
   },
   "X13": {
    "type": "header",
@@ -1218,8 +1343,10 @@
    "eigene": [],
    "leitungen": [
     "F08",
-    "F11"
-   ]
+    "F11",
+    "Kabel X13–L2"
+   ],
+   "hochstrom": []
   },
   "L2": {
    "type": "level",
@@ -1237,8 +1364,10 @@
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "F08"
-   ]
+    "F08",
+    "Kabel X13–L2"
+   ],
+   "hochstrom": []
   },
   "X14": {
    "type": "header",
@@ -1262,7 +1391,8 @@
     "F12",
     "F13",
     "Kabel X14–LEAK"
-   ]
+   ],
+   "hochstrom": []
   },
   "LEAK": {
    "type": "leak",
@@ -1281,7 +1411,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X14–LEAK"
-   ]
+   ],
+   "hochstrom": []
   },
   "M1": {
    "type": "d4184",
@@ -1307,7 +1438,8 @@
     "G04",
     "G05",
     "G48"
-   ]
+   ],
+   "hochstrom": []
   },
   "X15": {
    "type": "jack",
@@ -1332,7 +1464,8 @@
     "G06",
     "G48",
     "Kabel X15–CO2V"
-   ]
+   ],
+   "hochstrom": []
   },
   "CO2V": {
    "type": "valve",
@@ -1351,7 +1484,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X15–CO2V"
-   ]
+   ],
+   "hochstrom": []
   },
   "M2": {
    "type": "d4184",
@@ -1374,6 +1508,12 @@
     "G07",
     "G08",
     "G09",
+    "G10",
+    "G11"
+   ],
+   "hochstrom": [
+    "G07",
+    "G08",
     "G10",
     "G11"
    ]
@@ -1400,6 +1540,9 @@
     "C08",
     "G07",
     "G49"
+   ],
+   "hochstrom": [
+    "G07"
    ]
   },
   "U11": {
@@ -1424,6 +1567,12 @@
     "G10",
     "G12",
     "G13"
+   ],
+   "hochstrom": [
+    "G08",
+    "G10",
+    "G12",
+    "G13"
    ]
   },
   "X16": {
@@ -1439,7 +1588,7 @@
    "wert": "Einbaubuchse Hohlstecker 5,5 × 2,1 mm, Kunststoff",
    "bauform": "Gehäusewand",
    "hinweis": "E80",
-   "prio": "2",
+   "prio": "3",
    "w": 56,
    "h": 48,
    "eigene": [],
@@ -1447,6 +1596,10 @@
     "G12",
     "G13",
     "Kabel X16–MIST"
+   ],
+   "hochstrom": [
+    "G12",
+    "G13"
    ]
   },
   "MIST": {
@@ -1466,7 +1619,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X16–MIST"
-   ]
+   ],
+   "hochstrom": []
   },
   "M3": {
    "type": "d4184",
@@ -1494,7 +1648,8 @@
     "G17",
     "G18",
     "G19"
-   ]
+   ],
+   "hochstrom": []
   },
   "U14": {
    "type": "module",
@@ -1518,7 +1673,8 @@
     "C08",
     "G14",
     "G49"
-   ]
+   ],
+   "hochstrom": []
   },
   "X17": {
    "type": "jst",
@@ -1542,7 +1698,8 @@
     "G17",
     "G18",
     "Kabel X17–UWP"
-   ]
+   ],
+   "hochstrom": []
   },
   "UWP": {
    "type": "pump",
@@ -1561,7 +1718,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X17–UWP"
-   ]
+   ],
+   "hochstrom": []
   },
   "M4": {
    "type": "d4184",
@@ -1582,6 +1740,11 @@
    "eigene": [],
    "leitungen": [
     "G33",
+    "G34",
+    "G35",
+    "G36"
+   ],
+   "hochstrom": [
     "G34",
     "G35",
     "G36"
@@ -1608,6 +1771,10 @@
     "G34",
     "G35",
     "Kabel X20–HEIZ"
+   ],
+   "hochstrom": [
+    "G34",
+    "G35"
    ]
   },
   "X21": {
@@ -1631,6 +1798,10 @@
     "G34",
     "G35",
     "Kabel X21–HEIZ"
+   ],
+   "hochstrom": [
+    "G34",
+    "G35"
    ]
   },
   "HEIZ": {
@@ -1651,7 +1822,8 @@
    "leitungen": [
     "Kabel X20–HEIZ",
     "Kabel X21–HEIZ"
-   ]
+   ],
+   "hochstrom": []
   },
   "U12": {
    "type": "pololu",
@@ -1671,6 +1843,13 @@
    "h": 72,
    "eigene": [],
    "leitungen": [
+    "G20",
+    "G24",
+    "G26",
+    "G30",
+    "G32"
+   ],
+   "hochstrom": [
     "G20",
     "G24",
     "G26",
@@ -1702,6 +1881,10 @@
     "G22",
     "G24",
     "G25"
+   ],
+   "hochstrom": [
+    "G24",
+    "G25"
    ]
   },
   "X18": {
@@ -1727,6 +1910,10 @@
     "G25",
     "G26",
     "Kabel X18–ATO"
+   ],
+   "hochstrom": [
+    "G25",
+    "G26"
    ]
   },
   "ATO": {
@@ -1746,7 +1933,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X18–ATO"
-   ]
+   ],
+   "hochstrom": []
   },
   "Q11": {
    "type": "to220",
@@ -1770,6 +1958,10 @@
    "leitungen": [
     "G27",
     "G28",
+    "G30",
+    "G31"
+   ],
+   "hochstrom": [
     "G30",
     "G31"
    ]
@@ -1797,6 +1989,10 @@
     "G31",
     "G32",
     "Kabel X19–DUENG"
+   ],
+   "hochstrom": [
+    "G31",
+    "G32"
    ]
   },
   "DUENG": {
@@ -1816,7 +2012,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X19–DUENG"
-   ]
+   ],
+   "hochstrom": []
   },
   "M5": {
    "type": "d4184",
@@ -1837,6 +2034,11 @@
    "eigene": [],
    "leitungen": [
     "G37",
+    "G38",
+    "G43",
+    "G44"
+   ],
+   "hochstrom": [
     "G38",
     "G43",
     "G44"
@@ -1865,6 +2067,9 @@
     "G40",
     "G45",
     "G46"
+   ],
+   "hochstrom": [
+    "G45"
    ]
   },
   "X22": {
@@ -1889,6 +2094,11 @@
     "G43",
     "G45",
     "Kabel X22–PELT"
+   ],
+   "hochstrom": [
+    "G38",
+    "G43",
+    "G45"
    ]
   },
   "PELT": {
@@ -1909,6 +2119,9 @@
    "leitungen": [
     "G38",
     "Kabel X22–PELT"
+   ],
+   "hochstrom": [
+    "G38"
    ]
   },
   "X23": {
@@ -1936,7 +2149,8 @@
     "G42",
     "G47",
     "Kabel X23–FAN"
-   ]
+   ],
+   "hochstrom": []
   },
   "FAN": {
    "type": "fan",
@@ -1955,7 +2169,8 @@
    "eigene": [],
    "leitungen": [
     "Kabel X23–FAN"
-   ]
+   ],
+   "hochstrom": []
   }
  },
  "kleinteile": {
@@ -2767,7 +2982,7 @@
    "bauteil": "Pull-down an der Modulklemme",
    "wert": "10 kΩ",
    "bauform": "0,25 W",
-   "prio": "2",
+   "prio": "3",
    "prio_text": "2, 3, 6, 6",
    "hinweis": "E94",
    "group": "G",
@@ -2778,7 +2993,7 @@
    "bauteil": "Pull-down an der Modulklemme",
    "wert": "10 kΩ",
    "bauform": "0,25 W",
-   "prio": "2",
+   "prio": "6",
    "prio_text": "2, 3, 6, 6",
    "hinweis": "E94",
    "group": "G",
@@ -2789,7 +3004,7 @@
    "bauteil": "Pull-down an der Modulklemme",
    "wert": "10 kΩ",
    "bauform": "0,25 W",
-   "prio": "2",
+   "prio": "6",
    "prio_text": "2, 3, 6, 6",
    "hinweis": "E94",
    "group": "G",
@@ -3290,6 +3505,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": null,
+   "strom": 20.0,
+   "hochstrom": true,
    "kanten": [
     "PSU–X1"
    ]
@@ -3314,6 +3531,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 20.0,
+   "hochstrom": true,
    "kanten": [
     "X1–X2"
    ]
@@ -3339,6 +3558,8 @@
    "kind": "power",
    "volt": null,
    "wire": 2.5,
+   "strom": 20.0,
+   "hochstrom": true,
    "kanten": [
     "X1–X2",
     "X1–GND"
@@ -3365,6 +3586,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3387,6 +3610,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 1.5,
+   "hochstrom": true,
    "kanten": [
     "X2–F1"
    ]
@@ -3411,6 +3636,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.75,
+   "strom": 1.5,
+   "hochstrom": true,
    "kanten": [
     "F1–U1"
    ]
@@ -3420,7 +3647,7 @@
    "group": "A",
    "von": "U1 GND",
    "nach": "X2 Minus",
-   "signal": "Signalmasse",
+   "signal": "Signalmasse, bis ca. 3,2 A",
    "spannung": "–",
    "bezug": "–",
    "ausfuehrung": "Draht 0,75 mm², **beide GND-Pins von U1** benutzen (je 3 A)",
@@ -3436,6 +3663,8 @@
    "kind": "power",
    "volt": null,
    "wire": 0.75,
+   "strom": 3.2,
+   "hochstrom": true,
    "kanten": [
     "U1–X2",
     "GND–X2"
@@ -3462,6 +3691,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": 0.75,
+   "strom": 3.2,
+   "hochstrom": true,
    "kanten": []
   },
   {
@@ -3484,6 +3715,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": 0.45,
+   "hochstrom": false,
    "kanten": [
     "U1–U4"
    ]
@@ -3507,6 +3740,8 @@
    "kind": "power",
    "volt": 3.3,
    "wire": null,
+   "strom": 0.1,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3529,6 +3764,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 20.0,
+   "hochstrom": true,
    "kanten": [
     "X2–Q1"
    ]
@@ -3557,6 +3794,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 20.0,
+   "hochstrom": true,
    "kanten": [
     "Q1–F2",
     "Q1–F3",
@@ -3570,7 +3809,7 @@
    "group": "A",
    "von": "`+12V_SW`",
    "nach": "F2 Eingang",
-   "signal": "Peltier und Lüfter",
+   "signal": "Peltier und Lüfter, bis ca. 6,7 A",
    "spannung": "12 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 2,5 mm²",
@@ -3585,6 +3824,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 6.7,
+   "hochstrom": true,
    "kanten": [
     "Q1–F2"
    ]
@@ -3594,7 +3835,7 @@
    "group": "A",
    "von": "`+12V_SW`",
    "nach": "F3 Eingang",
-   "signal": "Heizer",
+   "signal": "Heizer, zusammen bis 3,3 A",
    "spannung": "12 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 2,5 mm²",
@@ -3609,6 +3850,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 3.3,
+   "hochstrom": true,
    "kanten": [
     "Q1–F3"
    ]
@@ -3618,7 +3861,7 @@
    "group": "A",
    "von": "`+12V_SW`",
    "nach": "F4 Eingang",
-   "signal": "Nebler",
+   "signal": "Nebler, bis 2,2 A",
    "spannung": "12 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 2,5 mm²",
@@ -3633,6 +3876,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 2.2,
+   "hochstrom": true,
    "kanten": [
     "Q1–F4"
    ]
@@ -3642,7 +3887,7 @@
    "group": "A",
    "von": "`+12V_SW`",
    "nach": "F5 Eingang",
-   "signal": "Pumpen-Buck",
+   "signal": "Pumpen-Buck, bis 2 A",
    "spannung": "12 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 2,5 mm²",
@@ -3657,6 +3902,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 2.0,
+   "hochstrom": true,
    "kanten": [
     "Q1–F5"
    ]
@@ -3666,7 +3913,7 @@
    "group": "A",
    "von": "`+12V_SW`",
    "nach": "F6 Eingang",
-   "signal": "CO2-Ventil",
+   "signal": "CO2-Ventil, ca. 0,45 A",
    "spannung": "12 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 2,5 mm²",
@@ -3681,6 +3928,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 2.5,
+   "strom": 0.45,
+   "hochstrom": false,
    "kanten": [
     "Q1–F6"
    ]
@@ -3705,6 +3954,8 @@
    "kind": "power",
    "volt": null,
    "wire": 2.5,
+   "strom": 11.2,
+   "hochstrom": true,
    "kanten": [
     "X2–GND"
    ]
@@ -3730,6 +3981,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3753,6 +4006,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3776,6 +4031,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3799,6 +4056,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3823,6 +4082,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": null,
+   "strom": 0.001,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3847,6 +4108,8 @@
    "kind": "signal",
    "volt": 1.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -3871,6 +4134,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "Q1–GND"
    ]
@@ -3899,6 +4164,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–Q1"
    ]
@@ -3927,6 +4194,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U2–Q1"
    ]
@@ -3955,6 +4224,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U2–U5"
    ]
@@ -3982,6 +4253,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U2"
    ]
@@ -4009,6 +4282,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–U2"
    ]
@@ -4036,6 +4311,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -4062,6 +4339,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U2–U4",
     "U2–U5"
@@ -4089,6 +4368,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U2–U3"
    ]
@@ -4115,6 +4396,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U1–U3"
    ]
@@ -4142,6 +4425,8 @@
    "kind": "power",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U3–U2"
    ]
@@ -4167,6 +4452,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U3–GND",
     "U2–GND"
@@ -4191,6 +4478,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -4217,6 +4506,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "Q1–U5"
    ]
@@ -4241,6 +4532,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "X3–U2"
    ]
@@ -4267,6 +4560,8 @@
    "kind": "power",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U5"
    ]
@@ -4293,6 +4588,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U5"
    ]
@@ -4319,6 +4616,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U5"
    ]
@@ -4343,6 +4642,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–GND"
    ]
@@ -4366,6 +4667,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -4388,6 +4691,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–U4"
    ]
@@ -4419,6 +4724,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U8",
     "U4–U9",
@@ -4453,6 +4760,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U8",
     "U4–U9",
@@ -4482,6 +4791,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4508,6 +4819,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4534,6 +4847,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4560,6 +4875,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4586,6 +4903,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4612,6 +4931,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4638,6 +4959,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U7",
     "U7–X4"
@@ -4664,6 +4987,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U7",
     "U7–X4"
@@ -4690,6 +5015,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U7",
     "U7–X4"
@@ -4716,6 +5043,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U7",
     "U7–X4"
@@ -4741,6 +5070,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U7–GND"
    ]
@@ -4766,6 +5097,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4792,6 +5125,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U6",
     "U6–X4"
@@ -4820,6 +5155,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U7",
     "U7–X4"
@@ -4845,6 +5182,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "X4–GND"
    ]
@@ -4869,6 +5208,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U7–GND"
    ]
@@ -4897,6 +5238,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U1–U6",
     "U1–U7"
@@ -4924,6 +5267,8 @@
    "kind": "signal",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U1–U6",
     "U1–U7",
@@ -4956,6 +5301,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": 0.75,
+   "strom": 2.0,
+   "hochstrom": true,
    "kanten": [
     "U1–F8",
     "F8–X5",
@@ -4983,6 +5330,8 @@
    "kind": "signal",
    "volt": null,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "X6–GND"
    ]
@@ -5012,6 +5361,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "ENC–X6",
     "X6–U4"
@@ -5042,6 +5393,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "ENC–X6",
     "X6–U4"
@@ -5072,6 +5425,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "ENC–X6",
     "X6–U4"
@@ -5097,6 +5452,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–ENC"
    ]
@@ -5124,6 +5481,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": 0.05,
+   "hochstrom": false,
    "kanten": [
     "U1–LS1"
    ]
@@ -5151,6 +5510,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": 0.05,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -5177,6 +5538,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–LS1"
    ]
@@ -5207,6 +5570,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "F1–LS1"
    ]
@@ -5234,6 +5599,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -5260,6 +5627,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–LS1"
    ]
@@ -5285,6 +5654,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X7",
     "X7–T1"
@@ -5311,6 +5682,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X8",
     "X8–T2"
@@ -5341,6 +5714,8 @@
    "kind": "power",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X7",
     "U4–X8",
@@ -5373,6 +5748,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U8",
     "GND–U8",
@@ -5403,6 +5780,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X10",
     "GND–X10",
@@ -5432,6 +5811,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X11",
     "GND–X11",
@@ -5463,6 +5844,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": 0.025,
+   "hochstrom": false,
    "kanten": [
     "U1–X12",
     "GND–X12",
@@ -5494,6 +5877,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": 0.025,
+   "hochstrom": false,
    "kanten": [
     "U1–X13",
     "GND–X13",
@@ -5521,6 +5906,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "T3–X8"
    ]
@@ -5548,6 +5935,8 @@
    "kind": "signal",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "X12–U5"
    ]
@@ -5575,6 +5964,8 @@
    "kind": "signal",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "X13–U5"
    ]
@@ -5599,6 +5990,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "X14–U5"
    ]
@@ -5626,6 +6019,8 @@
    "kind": "power",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X14",
     "GND–X14"
@@ -5651,6 +6046,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.5,
+   "strom": 0.45,
+   "hochstrom": false,
    "kanten": [
     "F6–M1"
    ]
@@ -5660,7 +6057,7 @@
    "group": "G",
    "von": "M1 OUT+",
    "nach": "X15 Mitte (Plus)",
-   "signal": "CO2-Ventil Plus",
+   "signal": "CO2-Ventil Plus, ca. 0,45 A",
    "spannung": "12 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -5675,6 +6072,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.5,
+   "strom": 0.45,
+   "hochstrom": false,
    "kanten": [
     "M1–X15"
    ]
@@ -5701,6 +6100,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–M1"
    ]
@@ -5710,7 +6111,7 @@
    "group": "G",
    "von": "X15 Hülse (Minus)",
    "nach": "M1 OUT−",
-   "signal": "`CO2−`, geschaltet",
+   "signal": "`CO2−`, geschaltet, ca. 0,45 A",
    "spannung": "12 V",
    "bezug": "geschaltet",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -5725,6 +6126,8 @@
    "kind": "switched",
    "volt": 12.0,
    "wire": 0.5,
+   "strom": 0.45,
+   "hochstrom": false,
    "kanten": [
     "X15–M1"
    ]
@@ -5734,7 +6137,7 @@
    "group": "G",
    "von": "M1 VIN−",
    "nach": "Leistungsmasse",
-   "signal": "Rückleiter",
+   "signal": "Rückleiter, ca. 0,45 A",
    "spannung": "–",
    "bezug": "–",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -5749,6 +6152,8 @@
    "kind": "power",
    "volt": null,
    "wire": 0.5,
+   "strom": 0.45,
+   "hochstrom": false,
    "kanten": [
     "M1–GND"
    ]
@@ -5774,6 +6179,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -5797,6 +6204,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.75,
+   "strom": 2.2,
+   "hochstrom": true,
    "kanten": [
     "F4–U13",
     "U13–M2"
@@ -5807,7 +6216,7 @@
    "group": "G",
    "von": "M2 OUT+",
    "nach": "U11 VIN",
-   "signal": "Boost-Eingang",
+   "signal": "Boost-Eingang, bis 2,2 A",
    "spannung": "12 V",
    "bezug": "`NEB_GND`",
    "ausfuehrung": "Draht 0,75 mm²",
@@ -5822,6 +6231,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.75,
+   "strom": 2.2,
+   "hochstrom": true,
    "kanten": [
     "M2–U11"
    ]
@@ -5848,6 +6259,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–M2"
    ]
@@ -5857,7 +6270,7 @@
    "group": "G",
    "von": "U11 GND",
    "nach": "M2 OUT−",
-   "signal": "`NEB_GND`, geschaltet",
+   "signal": "`NEB_GND`, geschaltet, bis 2,2 A",
    "spannung": "12 V",
    "bezug": "geschaltet",
    "ausfuehrung": "Draht 0,75 mm²",
@@ -5873,6 +6286,8 @@
    "kind": "switched",
    "volt": 12.0,
    "wire": 0.75,
+   "strom": 2.2,
+   "hochstrom": true,
    "kanten": [
     "U11–M2",
     "GND–M2"
@@ -5883,7 +6298,7 @@
    "group": "G",
    "von": "M2 VIN−",
    "nach": "Leistungsmasse",
-   "signal": "Rückleiter",
+   "signal": "Rückleiter, bis 2,2 A",
    "spannung": "–",
    "bezug": "–",
    "ausfuehrung": "Draht 0,75 mm²",
@@ -5898,6 +6313,8 @@
    "kind": "power",
    "volt": null,
    "wire": 0.75,
+   "strom": 2.2,
+   "hochstrom": true,
    "kanten": [
     "M2–GND"
    ]
@@ -5922,6 +6339,8 @@
    "kind": "power",
    "volt": 24.0,
    "wire": 0.5,
+   "strom": 1.0,
+   "hochstrom": true,
    "kanten": [
     "U11–X16"
    ]
@@ -5931,7 +6350,7 @@
    "group": "G",
    "von": "X16 Hülse",
    "nach": "U11 GND",
-   "signal": "`NEB_GND`",
+   "signal": "`NEB_GND`, bis 1 A",
    "spannung": "–",
    "bezug": "geschaltet",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -5947,6 +6366,8 @@
    "kind": "switched",
    "volt": null,
    "wire": 0.5,
+   "strom": 1.0,
+   "hochstrom": true,
    "kanten": [
     "X16–U11",
     "X16–GND"
@@ -5974,6 +6395,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": 0.5,
+   "strom": 0.6,
+   "hochstrom": false,
    "kanten": [
     "U1–F7",
     "F7–U14",
@@ -6004,6 +6427,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–M3"
    ]
@@ -6030,6 +6455,8 @@
    "kind": "signal",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -6037,7 +6464,7 @@
    "group": "G",
    "von": "M3 OUT+",
    "nach": "X17 Plus",
-   "signal": "Pumpe Plus",
+   "signal": "Pumpe Plus, bis 0,6 A",
    "spannung": "5 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -6052,6 +6479,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": 0.5,
+   "strom": 0.6,
+   "hochstrom": false,
    "kanten": [
     "M3–X17"
    ]
@@ -6061,7 +6490,7 @@
    "group": "G",
    "von": "X17 Minus",
    "nach": "M3 OUT−",
-   "signal": "`UWP−`, geschaltet",
+   "signal": "`UWP−`, geschaltet, bis 0,6 A",
    "spannung": "5 V",
    "bezug": "geschaltet",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -6076,6 +6505,8 @@
    "kind": "switched",
    "volt": 5.0,
    "wire": 0.5,
+   "strom": 0.6,
+   "hochstrom": false,
    "kanten": [
     "X17–M3"
    ]
@@ -6085,7 +6516,7 @@
    "group": "G",
    "von": "M3 VIN−",
    "nach": "GND am 5-V-Buck",
-   "signal": "Rückleiter",
+   "signal": "Rückleiter, bis 0,6 A",
    "spannung": "–",
    "bezug": "–",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -6100,6 +6531,8 @@
    "kind": "power",
    "volt": null,
    "wire": 0.5,
+   "strom": 0.6,
+   "hochstrom": false,
    "kanten": [
     "M3–GND"
    ]
@@ -6127,6 +6560,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.75,
+   "strom": 2.0,
+   "hochstrom": true,
    "kanten": [
     "F5–U12",
     "F5–GND"
@@ -6156,6 +6591,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–Q9"
    ]
@@ -6183,6 +6620,8 @@
    "kind": "signal",
    "volt": 6.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -6208,6 +6647,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X18"
    ]
@@ -6217,7 +6658,7 @@
    "group": "G",
    "von": "`+6V_P`",
    "nach": "Q9 Source (Pin 3)",
-   "signal": "Versorgung ATO-Pumpe",
+   "signal": "Versorgung ATO-Pumpe, bis 1,8 A (Spitze 2,5 A)",
    "spannung": "6 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -6232,6 +6673,8 @@
    "kind": "power",
    "volt": 6.0,
    "wire": 0.5,
+   "strom": 2.5,
+   "hochstrom": true,
    "kanten": [
     "U12–Q9"
    ]
@@ -6256,6 +6699,8 @@
    "kind": "power",
    "volt": 6.0,
    "wire": 0.5,
+   "strom": 2.5,
+   "hochstrom": true,
    "kanten": [
     "Q9–X18"
    ]
@@ -6281,6 +6726,8 @@
    "kind": "power",
    "volt": null,
    "wire": 0.75,
+   "strom": 2.5,
+   "hochstrom": true,
    "kanten": [
     "X18–U12",
     "X18–GND"
@@ -6310,6 +6757,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–Q11"
    ]
@@ -6337,6 +6786,8 @@
    "kind": "signal",
    "volt": 6.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": []
   },
   {
@@ -6362,6 +6813,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X19"
    ]
@@ -6371,7 +6824,7 @@
    "group": "G",
    "von": "`+6V_P`",
    "nach": "Q11 Source",
-   "signal": "Versorgung Dünger-Pumpe",
+   "signal": "Versorgung Dünger-Pumpe, bis 1,8 A",
    "spannung": "6 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 0,5 mm²",
@@ -6386,6 +6839,8 @@
    "kind": "power",
    "volt": 6.0,
    "wire": 0.5,
+   "strom": 1.8,
+   "hochstrom": true,
    "kanten": [
     "U12–Q11"
    ]
@@ -6410,6 +6865,8 @@
    "kind": "power",
    "volt": 6.0,
    "wire": 0.5,
+   "strom": 1.8,
+   "hochstrom": true,
    "kanten": [
     "Q11–X19"
    ]
@@ -6419,7 +6876,7 @@
    "group": "G",
    "von": "X19 Pin −",
    "nach": "U12 GND (Leistungsmasse)",
-   "signal": "Masse, fest",
+   "signal": "Masse, fest, Rückstrom bis 1,8 A",
    "spannung": "–",
    "bezug": "–",
    "ausfuehrung": "wie G26",
@@ -6435,6 +6892,8 @@
    "kind": "power",
    "volt": null,
    "wire": 0.75,
+   "strom": 1.8,
+   "hochstrom": true,
    "kanten": [
     "X19–U12",
     "X19–GND"
@@ -6462,6 +6921,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–M4"
    ]
@@ -6488,6 +6949,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.75,
+   "strom": 3.3,
+   "hochstrom": true,
    "kanten": [
     "F3–M4",
     "M4–X20",
@@ -6499,7 +6962,7 @@
    "group": "G",
    "von": "X20 Hülse, X21 Hülse",
    "nach": "M4 OUT−",
-   "signal": "`HEIZ−`, geschaltet",
+   "signal": "`HEIZ−`, geschaltet, zusammen bis 3,3 A",
    "spannung": "12 V",
    "bezug": "geschaltet",
    "ausfuehrung": "Draht 0,75 mm²",
@@ -6515,6 +6978,8 @@
    "kind": "switched",
    "volt": 12.0,
    "wire": 0.75,
+   "strom": 3.3,
+   "hochstrom": true,
    "kanten": [
     "X20–M4",
     "X21–M4"
@@ -6525,7 +6990,7 @@
    "group": "G",
    "von": "M4 VIN−",
    "nach": "Leistungsmasse",
-   "signal": "Rückleiter",
+   "signal": "Rückleiter, bis 3,3 A",
    "spannung": "–",
    "bezug": "–",
    "ausfuehrung": "Draht 0,75 mm²",
@@ -6540,6 +7005,8 @@
    "kind": "power",
    "volt": null,
    "wire": 0.75,
+   "strom": 3.3,
+   "hochstrom": true,
    "kanten": [
     "M4–GND"
    ]
@@ -6568,6 +7035,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–M5",
     "U5–M6"
@@ -6595,6 +7064,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 1.5,
+   "strom": 6.5,
+   "hochstrom": true,
    "kanten": [
     "F2–M5",
     "M5–X22",
@@ -6623,6 +7094,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–M6"
    ]
@@ -6649,6 +7122,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U5–M6"
    ]
@@ -6677,6 +7152,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–X23"
    ]
@@ -6704,6 +7181,8 @@
    "kind": "signal",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "X23–U4"
    ]
@@ -6713,7 +7192,7 @@
    "group": "G",
    "von": "X22 Minus",
    "nach": "M5 OUT−",
-   "signal": "`PELT−`, geschaltet",
+   "signal": "`PELT−`, geschaltet, 6,5 A",
    "spannung": "12 V",
    "bezug": "geschaltet",
    "ausfuehrung": "Draht 1,5 mm²",
@@ -6728,6 +7207,8 @@
    "kind": "switched",
    "volt": 12.0,
    "wire": 1.5,
+   "strom": 6.5,
+   "hochstrom": true,
    "kanten": [
     "X22–M5"
    ]
@@ -6752,6 +7233,8 @@
    "kind": "power",
    "volt": null,
    "wire": 1.5,
+   "strom": 6.5,
+   "hochstrom": true,
    "kanten": [
     "M5–GND"
    ]
@@ -6761,7 +7244,7 @@
    "group": "G",
    "von": "`+12V_F2`, Leistungsmasse",
    "nach": "M6 B+, B−; M6 M+/M− → X22",
-   "signal": "H-Brücke ersetzt M5 (Stufe 4)",
+   "signal": "H-Brücke ersetzt M5 (Stufe 4), 6,5 A",
    "spannung": "12 V",
    "bezug": "GND",
    "ausfuehrung": "Draht 1,5 mm², Schraubklemmen",
@@ -6778,6 +7261,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 1.5,
+   "strom": 6.5,
+   "hochstrom": true,
    "kanten": [
     "F2–M6",
     "GND–M6",
@@ -6805,6 +7290,8 @@
    "kind": "power",
    "volt": 5.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U1–M6",
     "U1–GND",
@@ -6832,6 +7319,8 @@
    "kind": "power",
    "volt": 12.0,
    "wire": 0.5,
+   "strom": 0.15,
+   "hochstrom": false,
    "kanten": [
     "F2–X23",
     "F2–GND",
@@ -6863,6 +7352,8 @@
    "kind": "signal",
    "volt": 12.0,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "M1–U5",
     "X15–U5"
@@ -6890,6 +7381,8 @@
    "kind": "power",
    "volt": 3.3,
    "wire": null,
+   "strom": null,
+   "hochstrom": false,
    "kanten": [
     "U4–U13",
     "U4–GND",
@@ -6911,6 +7404,8 @@
    "lines": [
     "A01"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e0",
    "versorgung": false,
    "weg": [
@@ -6945,6 +7440,8 @@
    "lines": [
     "A02"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e1",
    "versorgung": false,
    "weg": [
@@ -6979,6 +7476,8 @@
    "lines": [
     "A03"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e2",
    "versorgung": false,
    "weg": [
@@ -7013,6 +7512,8 @@
    "lines": [
     "A03"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e3",
    "versorgung": false,
    "weg": [
@@ -7075,6 +7576,8 @@
    "lines": [
     "A05"
    ],
+   "strom": 1.5,
+   "hochstrom": true,
    "id": "e4",
    "versorgung": false,
    "weg": [
@@ -7133,6 +7636,8 @@
    "lines": [
     "A06"
    ],
+   "strom": 1.5,
+   "hochstrom": true,
    "id": "e5",
    "versorgung": false,
    "weg": [
@@ -7183,6 +7688,8 @@
    "lines": [
     "A07"
    ],
+   "strom": 3.2,
+   "hochstrom": true,
    "id": "e6",
    "versorgung": false,
    "weg": [
@@ -7234,6 +7741,8 @@
     "A07",
     "A18"
    ],
+   "strom": 11.2,
+   "hochstrom": true,
    "id": "e7",
    "versorgung": false,
    "weg": [
@@ -7292,6 +7801,8 @@
    "lines": [
     "A09"
    ],
+   "strom": 0.45,
+   "hochstrom": false,
    "id": "e8",
    "versorgung": true,
    "weg": [
@@ -7325,6 +7836,8 @@
    "lines": [
     "A11"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e9",
    "versorgung": false,
    "weg": [
@@ -7360,6 +7873,8 @@
     "A12",
     "A13"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e10",
    "versorgung": false,
    "weg": [
@@ -7419,6 +7934,8 @@
     "A12",
     "A14"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e11",
    "versorgung": false,
    "weg": [
@@ -7478,6 +7995,8 @@
     "A12",
     "A15"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e12",
    "versorgung": false,
    "weg": [
@@ -7537,6 +8056,8 @@
     "A12",
     "A16"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e13",
    "versorgung": false,
    "weg": [
@@ -7596,6 +8117,8 @@
     "A12",
     "A17"
    ],
+   "strom": 20.0,
+   "hochstrom": true,
    "id": "e14",
    "versorgung": false,
    "weg": [
@@ -7654,6 +8177,8 @@
    "lines": [
     "B06"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e15",
    "versorgung": false,
    "weg": [
@@ -7716,6 +8241,8 @@
    "lines": [
     "B07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e16",
    "versorgung": false,
    "weg": [
@@ -7766,6 +8293,8 @@
    "lines": [
     "B08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e17",
    "versorgung": false,
    "weg": [
@@ -7816,6 +8345,8 @@
    "lines": [
     "B09"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e18",
    "versorgung": false,
    "weg": [
@@ -7866,6 +8397,8 @@
    "lines": [
     "B10"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e19",
    "versorgung": false,
    "weg": [
@@ -7932,6 +8465,8 @@
    "lines": [
     "B11"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e20",
    "versorgung": false,
    "weg": [
@@ -7998,6 +8533,8 @@
    "lines": [
     "B13"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e21",
    "versorgung": false,
    "weg": [
@@ -8064,6 +8601,8 @@
    "lines": [
     "B13"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e22",
    "versorgung": false,
    "weg": [
@@ -8138,6 +8677,8 @@
    "lines": [
     "B14"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e23",
    "versorgung": false,
    "weg": [
@@ -8172,6 +8713,8 @@
    "lines": [
     "B15"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e24",
    "versorgung": true,
    "weg": [
@@ -8209,6 +8752,8 @@
    "lines": [
     "B16"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e25",
    "versorgung": false,
    "weg": [
@@ -8275,6 +8820,8 @@
    "lines": [
     "B17"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e26",
    "versorgung": false,
    "weg": [
@@ -8337,6 +8884,8 @@
    "lines": [
     "B17"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e27",
    "versorgung": false,
    "weg": [
@@ -8411,6 +8960,8 @@
    "lines": [
     "B20"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e28",
    "versorgung": false,
    "weg": [
@@ -8477,6 +9028,8 @@
    "lines": [
     "B19"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e29",
    "versorgung": false,
    "weg": [
@@ -8511,6 +9064,8 @@
    "lines": [
     "C01"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e30",
    "versorgung": true,
    "weg": [
@@ -8552,6 +9107,8 @@
    "lines": [
     "C02"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e31",
    "versorgung": false,
    "weg": [
@@ -8618,6 +9175,8 @@
    "lines": [
     "C03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e32",
    "versorgung": false,
    "weg": [
@@ -8684,6 +9243,8 @@
    "lines": [
     "C04"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e33",
    "versorgung": false,
    "weg": [
@@ -8758,6 +9319,8 @@
    "lines": [
     "C06"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e34",
    "versorgung": false,
    "weg": [
@@ -8824,6 +9387,8 @@
    "lines": [
     "C07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e35",
    "versorgung": false,
    "weg": [
@@ -8922,6 +9487,8 @@
    "lines": [
     "C07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e36",
    "versorgung": false,
    "weg": [
@@ -8988,6 +9555,8 @@
    "lines": [
     "C07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e37",
    "versorgung": false,
    "weg": [
@@ -9054,6 +9623,8 @@
    "lines": [
     "C07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e38",
    "versorgung": false,
    "weg": [
@@ -9112,6 +9683,8 @@
    "lines": [
     "C07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e39",
    "versorgung": false,
    "weg": [
@@ -9178,6 +9751,8 @@
    "lines": [
     "C08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e40",
    "versorgung": false,
    "weg": [
@@ -9244,6 +9819,8 @@
    "lines": [
     "C08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e41",
    "versorgung": false,
    "weg": [
@@ -9310,6 +9887,8 @@
    "lines": [
     "C08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e42",
    "versorgung": false,
    "weg": [
@@ -9376,6 +9955,8 @@
    "lines": [
     "C08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e43",
    "versorgung": false,
    "weg": [
@@ -9434,6 +10015,8 @@
    "lines": [
     "C08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e44",
    "versorgung": false,
    "weg": [
@@ -9500,6 +10083,8 @@
    "lines": [
     "D01"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e45",
    "versorgung": false,
    "weg": [
@@ -9566,6 +10151,8 @@
    "lines": [
     "D01"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e46",
    "versorgung": false,
    "weg": [
@@ -9616,6 +10203,8 @@
    "lines": [
     "D02"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e47",
    "versorgung": false,
    "weg": [
@@ -9690,6 +10279,8 @@
    "lines": [
     "D02"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e48",
    "versorgung": false,
    "weg": [
@@ -9740,6 +10331,8 @@
    "lines": [
     "D03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e49",
    "versorgung": false,
    "weg": [
@@ -9830,6 +10423,8 @@
    "lines": [
     "D03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e50",
    "versorgung": false,
    "weg": [
@@ -9880,6 +10475,8 @@
    "lines": [
     "D04"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e51",
    "versorgung": false,
    "weg": [
@@ -9946,6 +10543,8 @@
    "lines": [
     "D04"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e52",
    "versorgung": false,
    "weg": [
@@ -9980,6 +10579,8 @@
    "lines": [
     "D05"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e53",
    "versorgung": false,
    "weg": [
@@ -10046,6 +10647,8 @@
    "lines": [
     "D05"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e54",
    "versorgung": false,
    "weg": [
@@ -10096,6 +10699,8 @@
    "lines": [
     "D06"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e55",
    "versorgung": false,
    "weg": [
@@ -10170,6 +10775,8 @@
    "lines": [
     "D06"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e56",
    "versorgung": false,
    "weg": [
@@ -10220,6 +10827,8 @@
    "lines": [
     "D07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e57",
    "versorgung": false,
    "weg": [
@@ -10270,6 +10879,8 @@
    "lines": [
     "D07"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e58",
    "versorgung": false,
    "weg": [
@@ -10344,6 +10955,8 @@
    "lines": [
     "D08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e59",
    "versorgung": false,
    "weg": [
@@ -10394,6 +11007,8 @@
    "lines": [
     "D08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e60",
    "versorgung": false,
    "weg": [
@@ -10444,6 +11059,8 @@
    "lines": [
     "D09"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e61",
    "versorgung": false,
    "weg": [
@@ -10494,6 +11111,8 @@
    "lines": [
     "D09"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e62",
    "versorgung": false,
    "weg": [
@@ -10568,6 +11187,8 @@
    "lines": [
     "D10"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e63",
    "versorgung": false,
    "weg": [
@@ -10618,6 +11239,8 @@
    "lines": [
     "D10"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e64",
    "versorgung": false,
    "weg": [
@@ -10684,6 +11307,8 @@
    "lines": [
     "D11"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e65",
    "versorgung": false,
    "weg": [
@@ -10750,6 +11375,8 @@
    "lines": [
     "D12"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e66",
    "versorgung": false,
    "weg": [
@@ -10824,6 +11451,8 @@
    "lines": [
     "D12"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e67",
    "versorgung": false,
    "weg": [
@@ -10882,6 +11511,8 @@
    "lines": [
     "D13"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e68",
    "versorgung": false,
    "weg": [
@@ -10988,6 +11619,8 @@
    "lines": [
     "D13"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e69",
    "versorgung": false,
    "weg": [
@@ -11046,6 +11679,8 @@
    "lines": [
     "D14"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e70",
    "versorgung": false,
    "weg": [
@@ -11096,6 +11731,8 @@
    "lines": [
     "D14"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e71",
    "versorgung": false,
    "weg": [
@@ -11162,6 +11799,8 @@
    "lines": [
     "D15"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e72",
    "versorgung": false,
    "weg": [
@@ -11224,6 +11863,8 @@
    "lines": [
     "D16"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e73",
    "versorgung": false,
    "weg": [
@@ -11306,6 +11947,8 @@
    "lines": [
     "D17"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e74",
    "versorgung": true,
    "weg": [
@@ -11355,6 +11998,8 @@
    "lines": [
     "D17"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e75",
    "versorgung": true,
    "weg": [
@@ -11404,6 +12049,8 @@
    "lines": [
     "D18"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e76",
    "versorgung": false,
    "weg": [
@@ -11498,6 +12145,8 @@
    "lines": [
     "D18"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e77",
    "versorgung": false,
    "weg": [
@@ -11569,6 +12218,8 @@
     "D18",
     "G46"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e78",
    "versorgung": false,
    "weg": [
@@ -11619,6 +12270,8 @@
    "lines": [
     "D18"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e79",
    "versorgung": false,
    "weg": [
@@ -11717,6 +12370,8 @@
    "lines": [
     "D18"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e80",
    "versorgung": false,
    "weg": [
@@ -11799,6 +12454,8 @@
    "lines": [
     "D19"
    ],
+   "strom": 2.0,
+   "hochstrom": true,
    "id": "e81",
    "versorgung": true,
    "weg": [
@@ -11824,6 +12481,8 @@
    "lines": [
     "D19"
    ],
+   "strom": 2.0,
+   "hochstrom": true,
    "id": "e82",
    "versorgung": false,
    "weg": [
@@ -11898,6 +12557,8 @@
    "lines": [
     "D19"
    ],
+   "strom": 2.0,
+   "hochstrom": true,
    "id": "e83",
    "versorgung": false,
    "weg": [
@@ -11940,6 +12601,8 @@
    "lines": [
     "D19"
    ],
+   "strom": 2.0,
+   "hochstrom": true,
    "id": "e84",
    "versorgung": false,
    "weg": [
@@ -12030,6 +12693,8 @@
    "lines": [
     "E01"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e85",
    "versorgung": false,
    "weg": [
@@ -12106,6 +12771,8 @@
     "E03",
     "E04"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e86",
    "versorgung": false,
    "weg": [
@@ -12140,6 +12807,8 @@
    "lines": [
     "E02"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e87",
    "versorgung": false,
    "weg": [
@@ -12206,6 +12875,8 @@
    "lines": [
     "E03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e88",
    "versorgung": false,
    "weg": [
@@ -12272,6 +12943,8 @@
    "lines": [
     "E04"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e89",
    "versorgung": false,
    "weg": [
@@ -12338,6 +13011,8 @@
    "lines": [
     "E05"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e90",
    "versorgung": false,
    "weg": [
@@ -12412,6 +13087,8 @@
    "lines": [
     "E06"
    ],
+   "strom": 0.05,
+   "hochstrom": false,
    "id": "e91",
    "versorgung": true,
    "weg": [
@@ -12461,6 +13138,8 @@
    "lines": [
     "E08"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e92",
    "versorgung": false,
    "weg": [
@@ -12527,6 +13206,8 @@
    "lines": [
     "E09"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e93",
    "versorgung": false,
    "weg": [
@@ -12609,6 +13290,8 @@
    "lines": [
     "E11"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e94",
    "versorgung": false,
    "weg": [
@@ -12659,6 +13342,8 @@
    "lines": [
     "F01"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e95",
    "versorgung": false,
    "weg": [
@@ -12741,6 +13426,8 @@
    "lines": [
     "F01"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e96",
    "versorgung": false,
    "weg": [
@@ -12775,6 +13462,8 @@
    "lines": [
     "F02"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e97",
    "versorgung": false,
    "weg": [
@@ -12865,6 +13554,8 @@
    "lines": [
     "F02"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e98",
    "versorgung": false,
    "weg": [
@@ -12899,6 +13590,8 @@
    "lines": [
     "F03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e99",
    "versorgung": true,
    "weg": [
@@ -12956,6 +13649,8 @@
    "lines": [
     "F03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e100",
    "versorgung": true,
    "weg": [
@@ -13021,6 +13716,8 @@
    "lines": [
     "F03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e101",
    "versorgung": false,
    "weg": [
@@ -13091,6 +13788,8 @@
    "lines": [
     "F03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e102",
    "versorgung": false,
    "weg": [
@@ -13165,6 +13864,8 @@
    "lines": [
     "F04"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e103",
    "versorgung": false,
    "weg": [
@@ -13255,6 +13956,8 @@
    "lines": [
     "F04"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e104",
    "versorgung": false,
    "weg": [
@@ -13313,6 +14016,8 @@
    "lines": [
     "F05"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e105",
    "versorgung": false,
    "weg": [
@@ -13403,6 +14108,8 @@
    "lines": [
     "F05"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e106",
    "versorgung": false,
    "weg": [
@@ -13461,6 +14168,8 @@
    "lines": [
     "F05"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e107",
    "versorgung": false,
    "weg": [
@@ -13495,6 +14204,8 @@
    "lines": [
     "F06"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e108",
    "versorgung": false,
    "weg": [
@@ -13585,6 +14296,8 @@
    "lines": [
     "F06"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e109",
    "versorgung": false,
    "weg": [
@@ -13643,6 +14356,8 @@
    "lines": [
     "F06"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e110",
    "versorgung": false,
    "weg": [
@@ -13677,6 +14392,8 @@
    "lines": [
     "F07"
    ],
+   "strom": 0.025,
+   "hochstrom": false,
    "id": "e111",
    "versorgung": true,
    "weg": [
@@ -13730,6 +14447,8 @@
    "lines": [
     "F07"
    ],
+   "strom": 0.025,
+   "hochstrom": false,
    "id": "e112",
    "versorgung": false,
    "weg": [
@@ -13788,6 +14507,8 @@
    "lines": [
     "F07"
    ],
+   "strom": 0.025,
+   "hochstrom": false,
    "id": "e113",
    "versorgung": false,
    "weg": [
@@ -13822,6 +14543,8 @@
    "lines": [
     "F08"
    ],
+   "strom": 0.025,
+   "hochstrom": false,
    "id": "e114",
    "versorgung": true,
    "weg": [
@@ -13875,6 +14598,8 @@
    "lines": [
     "F08"
    ],
+   "strom": 0.025,
+   "hochstrom": false,
    "id": "e115",
    "versorgung": false,
    "weg": [
@@ -13933,6 +14658,8 @@
    "lines": [
     "F08"
    ],
+   "strom": 0.025,
+   "hochstrom": false,
    "id": "e116",
    "versorgung": false,
    "weg": [
@@ -13967,6 +14694,8 @@
    "lines": [
     "F09"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e117",
    "versorgung": false,
    "weg": [
@@ -14017,6 +14746,8 @@
    "lines": [
     "F10"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e118",
    "versorgung": false,
    "weg": [
@@ -14091,6 +14822,8 @@
    "lines": [
     "F11"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e119",
    "versorgung": false,
    "weg": [
@@ -14181,6 +14914,8 @@
    "lines": [
     "F12"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e120",
    "versorgung": false,
    "weg": [
@@ -14279,6 +15014,8 @@
    "lines": [
     "F13"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e121",
    "versorgung": true,
    "weg": [
@@ -14320,6 +15057,8 @@
    "lines": [
     "F13"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e122",
    "versorgung": false,
    "weg": [
@@ -14378,6 +15117,8 @@
    "lines": [
     "G01"
    ],
+   "strom": 0.45,
+   "hochstrom": false,
    "id": "e123",
    "versorgung": false,
    "weg": [
@@ -14428,6 +15169,8 @@
    "lines": [
     "G02"
    ],
+   "strom": 0.45,
+   "hochstrom": false,
    "id": "e124",
    "versorgung": false,
    "weg": [
@@ -14486,6 +15229,8 @@
    "lines": [
     "G03"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e125",
    "versorgung": false,
    "weg": [
@@ -14544,6 +15289,8 @@
    "lines": [
     "G04"
    ],
+   "strom": 0.45,
+   "hochstrom": false,
    "id": "e126",
    "versorgung": false,
    "weg": [
@@ -14594,6 +15341,8 @@
    "lines": [
     "G05"
    ],
+   "strom": 0.45,
+   "hochstrom": false,
    "id": "e127",
    "versorgung": false,
    "weg": [
@@ -14636,6 +15385,8 @@
    "lines": [
     "G07"
    ],
+   "strom": 2.2,
+   "hochstrom": true,
    "id": "e128",
    "versorgung": false,
    "weg": [
@@ -14686,6 +15437,8 @@
    "lines": [
     "G07"
    ],
+   "strom": 2.2,
+   "hochstrom": true,
    "id": "e129",
    "versorgung": false,
    "weg": [
@@ -14744,6 +15497,8 @@
    "lines": [
     "G08"
    ],
+   "strom": 2.2,
+   "hochstrom": true,
    "id": "e130",
    "versorgung": false,
    "weg": [
@@ -14778,6 +15533,8 @@
    "lines": [
     "G09"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e131",
    "versorgung": false,
    "weg": [
@@ -14836,6 +15593,8 @@
    "lines": [
     "G10"
    ],
+   "strom": 2.2,
+   "hochstrom": true,
    "id": "e132",
    "versorgung": false,
    "weg": [
@@ -14871,6 +15630,8 @@
     "G10",
     "G11"
    ],
+   "strom": 2.2,
+   "hochstrom": true,
    "id": "e133",
    "versorgung": false,
    "weg": [
@@ -14921,6 +15682,8 @@
    "lines": [
     "G12"
    ],
+   "strom": 1.0,
+   "hochstrom": true,
    "id": "e134",
    "versorgung": false,
    "weg": [
@@ -14955,6 +15718,8 @@
    "lines": [
     "G13"
    ],
+   "strom": 1.0,
+   "hochstrom": true,
    "id": "e135",
    "versorgung": false,
    "weg": [
@@ -14989,6 +15754,8 @@
    "lines": [
     "G13"
    ],
+   "strom": 1.0,
+   "hochstrom": true,
    "id": "e136",
    "versorgung": false,
    "weg": [
@@ -15063,6 +15830,8 @@
    "lines": [
     "G14"
    ],
+   "strom": 0.6,
+   "hochstrom": false,
    "id": "e137",
    "versorgung": true,
    "weg": [
@@ -15096,6 +15865,8 @@
    "lines": [
     "G14"
    ],
+   "strom": 0.6,
+   "hochstrom": false,
    "id": "e138",
    "versorgung": false,
    "weg": [
@@ -15162,6 +15933,8 @@
    "lines": [
     "G14"
    ],
+   "strom": 0.6,
+   "hochstrom": false,
    "id": "e139",
    "versorgung": false,
    "weg": [
@@ -15196,6 +15969,8 @@
    "lines": [
     "G15"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e140",
    "versorgung": false,
    "weg": [
@@ -15278,6 +16053,8 @@
    "lines": [
     "G17"
    ],
+   "strom": 0.6,
+   "hochstrom": false,
    "id": "e141",
    "versorgung": false,
    "weg": [
@@ -15336,6 +16113,8 @@
    "lines": [
     "G18"
    ],
+   "strom": 0.6,
+   "hochstrom": false,
    "id": "e142",
    "versorgung": false,
    "weg": [
@@ -15386,6 +16165,8 @@
    "lines": [
     "G19"
    ],
+   "strom": 0.6,
+   "hochstrom": false,
    "id": "e143",
    "versorgung": false,
    "weg": [
@@ -15428,6 +16209,8 @@
    "lines": [
     "G20"
    ],
+   "strom": 2.0,
+   "hochstrom": true,
    "id": "e144",
    "versorgung": false,
    "weg": [
@@ -15494,6 +16277,8 @@
    "lines": [
     "G20"
    ],
+   "strom": 2.0,
+   "hochstrom": true,
    "id": "e145",
    "versorgung": false,
    "weg": [
@@ -15536,6 +16321,8 @@
    "lines": [
     "G21"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e146",
    "versorgung": false,
    "weg": [
@@ -15674,6 +16461,8 @@
    "lines": [
     "G23"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e147",
    "versorgung": false,
    "weg": [
@@ -15748,6 +16537,8 @@
    "lines": [
     "G24"
    ],
+   "strom": 2.5,
+   "hochstrom": true,
    "id": "e148",
    "versorgung": false,
    "weg": [
@@ -15782,6 +16573,8 @@
    "lines": [
     "G25"
    ],
+   "strom": 2.5,
+   "hochstrom": true,
    "id": "e149",
    "versorgung": false,
    "weg": [
@@ -15816,6 +16609,8 @@
    "lines": [
     "G26"
    ],
+   "strom": 2.5,
+   "hochstrom": true,
    "id": "e150",
    "versorgung": false,
    "weg": [
@@ -15866,6 +16661,8 @@
    "lines": [
     "G26"
    ],
+   "strom": 2.5,
+   "hochstrom": true,
    "id": "e151",
    "versorgung": false,
    "weg": [
@@ -15924,6 +16721,8 @@
    "lines": [
     "G27"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e152",
    "versorgung": false,
    "weg": [
@@ -16022,6 +16821,8 @@
    "lines": [
     "G29"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e153",
    "versorgung": false,
    "weg": [
@@ -16088,6 +16889,8 @@
    "lines": [
     "G30"
    ],
+   "strom": 1.8,
+   "hochstrom": true,
    "id": "e154",
    "versorgung": false,
    "weg": [
@@ -16138,6 +16941,8 @@
    "lines": [
     "G31"
    ],
+   "strom": 1.8,
+   "hochstrom": true,
    "id": "e155",
    "versorgung": false,
    "weg": [
@@ -16172,6 +16977,8 @@
    "lines": [
     "G32"
    ],
+   "strom": 1.8,
+   "hochstrom": true,
    "id": "e156",
    "versorgung": false,
    "weg": [
@@ -16230,6 +17037,8 @@
    "lines": [
     "G32"
    ],
+   "strom": 1.8,
+   "hochstrom": true,
    "id": "e157",
    "versorgung": false,
    "weg": [
@@ -16288,6 +17097,8 @@
    "lines": [
     "G33"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e158",
    "versorgung": false,
    "weg": [
@@ -16354,6 +17165,8 @@
    "lines": [
     "G34"
    ],
+   "strom": 3.3,
+   "hochstrom": true,
    "id": "e159",
    "versorgung": false,
    "weg": [
@@ -16404,6 +17217,8 @@
    "lines": [
     "G34"
    ],
+   "strom": 3.3,
+   "hochstrom": true,
    "id": "e160",
    "versorgung": false,
    "weg": [
@@ -16438,6 +17253,8 @@
    "lines": [
     "G34"
    ],
+   "strom": 3.3,
+   "hochstrom": true,
    "id": "e161",
    "versorgung": false,
    "weg": [
@@ -16496,6 +17313,8 @@
    "lines": [
     "G35"
    ],
+   "strom": 3.3,
+   "hochstrom": true,
    "id": "e162",
    "versorgung": false,
    "weg": [
@@ -16530,6 +17349,8 @@
    "lines": [
     "G35"
    ],
+   "strom": 3.3,
+   "hochstrom": true,
    "id": "e163",
    "versorgung": false,
    "weg": [
@@ -16588,6 +17409,8 @@
    "lines": [
     "G36"
    ],
+   "strom": 3.3,
+   "hochstrom": true,
    "id": "e164",
    "versorgung": false,
    "weg": [
@@ -16622,6 +17445,8 @@
    "lines": [
     "G37"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e165",
    "versorgung": false,
    "weg": [
@@ -16688,6 +17513,8 @@
    "lines": [
     "G37"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e166",
    "versorgung": false,
    "weg": [
@@ -16754,6 +17581,8 @@
    "lines": [
     "G38"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e167",
    "versorgung": false,
    "weg": [
@@ -16820,6 +17649,8 @@
    "lines": [
     "G38"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e168",
    "versorgung": false,
    "weg": [
@@ -16854,6 +17685,8 @@
    "lines": [
     "G38"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e169",
    "versorgung": false,
    "weg": [
@@ -16888,6 +17721,8 @@
    "lines": [
     "G39"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e170",
    "versorgung": false,
    "weg": [
@@ -16950,6 +17785,8 @@
    "lines": [
     "G40"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e171",
    "versorgung": false,
    "weg": [
@@ -17032,6 +17869,8 @@
    "lines": [
     "G41"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e172",
    "versorgung": false,
    "weg": [
@@ -17146,6 +17985,8 @@
    "lines": [
     "G42"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e173",
    "versorgung": false,
    "weg": [
@@ -17236,6 +18077,8 @@
    "lines": [
     "G43"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e174",
    "versorgung": false,
    "weg": [
@@ -17270,6 +18113,8 @@
    "lines": [
     "G44"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e175",
    "versorgung": false,
    "weg": [
@@ -17328,6 +18173,8 @@
    "lines": [
     "G45"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e176",
    "versorgung": false,
    "weg": [
@@ -17395,6 +18242,8 @@
     "G45",
     "G46"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e177",
    "versorgung": false,
    "weg": [
@@ -17453,6 +18302,8 @@
    "lines": [
     "G45"
    ],
+   "strom": 6.5,
+   "hochstrom": true,
    "id": "e178",
    "versorgung": false,
    "weg": [
@@ -17503,6 +18354,8 @@
    "lines": [
     "G46"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e179",
    "versorgung": true,
    "weg": [
@@ -17544,6 +18397,8 @@
    "lines": [
     "G47"
    ],
+   "strom": 0.15,
+   "hochstrom": false,
    "id": "e180",
    "versorgung": false,
    "weg": [
@@ -17610,6 +18465,8 @@
    "lines": [
     "G47"
    ],
+   "strom": 0.15,
+   "hochstrom": false,
    "id": "e181",
    "versorgung": false,
    "weg": [
@@ -17652,6 +18509,8 @@
    "lines": [
     "G47"
    ],
+   "strom": 0.15,
+   "hochstrom": false,
    "id": "e182",
    "versorgung": false,
    "weg": [
@@ -17710,6 +18569,8 @@
    "lines": [
     "G48"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e183",
    "versorgung": false,
    "weg": [
@@ -17768,6 +18629,8 @@
    "lines": [
     "G48"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e184",
    "versorgung": false,
    "weg": [
@@ -17818,6 +18681,8 @@
    "lines": [
     "G49"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e185",
    "versorgung": true,
    "weg": [
@@ -17855,6 +18720,8 @@
    "lines": [
     "G49"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e186",
    "versorgung": false,
    "weg": [
@@ -17897,6 +18764,8 @@
    "lines": [
     "G49"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e187",
    "versorgung": true,
    "weg": [
@@ -17938,6 +18807,8 @@
    "lines": [
     "G49"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e188",
    "versorgung": false,
    "weg": [
@@ -18016,6 +18887,8 @@
    "lines": [
     "G49"
    ],
+   "strom": null,
+   "hochstrom": false,
    "id": "e189",
    "versorgung": false,
    "weg": [
@@ -18072,7 +18945,10 @@
    "prio": "1",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c0",
+   "strom": null,
+   "hochstrom": false,
    "weg": [
     [
      1504,
@@ -18116,7 +18992,10 @@
    "label": "Matrix-Strom, JST-XH, AWG 22",
    "prio": "1",
    "kind": "cable",
-   "doppelt": true
+   "doppelt": true,
+   "quelle": "layout",
+   "strom": 2.0,
+   "hochstrom": true
   },
   {
    "from": "X24",
@@ -18125,7 +19004,10 @@
    "prio": "2",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c1",
+   "strom": null,
+   "hochstrom": false,
    "weg": [
     [
      1240,
@@ -18154,7 +19036,10 @@
    "prio": "4",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c2",
+   "strom": null,
+   "hochstrom": false,
    "weg": [
     [
      1840,
@@ -18183,7 +19068,10 @@
    "prio": "2",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c3",
+   "strom": 0.45,
+   "hochstrom": false,
    "weg": [
     [
      1096,
@@ -18212,7 +19100,10 @@
    "prio": "3",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c4",
+   "strom": 1.0,
+   "hochstrom": true,
    "weg": [
     [
      1096,
@@ -18241,7 +19132,10 @@
    "prio": "3",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c5",
+   "strom": 0.6,
+   "hochstrom": false,
    "weg": [
     [
      1096,
@@ -18270,7 +19164,10 @@
    "prio": "4",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c6",
+   "strom": 2.5,
+   "hochstrom": true,
    "weg": [
     [
      1944,
@@ -18299,7 +19196,10 @@
    "prio": "4",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c7",
+   "strom": 1.8,
+   "hochstrom": true,
    "weg": [
     [
      1944,
@@ -18328,7 +19228,10 @@
    "prio": "6",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c8",
+   "strom": 3.3,
+   "hochstrom": true,
    "weg": [
     [
      1000,
@@ -18365,7 +19268,10 @@
    "prio": "6",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c9",
+   "strom": 3.3,
+   "hochstrom": true,
    "weg": [
     [
      1136,
@@ -18393,7 +19299,10 @@
    "label": "1,5 mm², Thermoschalter des Originals in Reihe",
    "prio": "6",
    "kind": "cable",
-   "doppelt": true
+   "doppelt": true,
+   "quelle": "layout",
+   "strom": 6.5,
+   "hochstrom": true
   },
   {
    "from": "X23",
@@ -18402,7 +19311,10 @@
    "prio": "6",
    "kind": "cable",
    "doppelt": false,
+   "quelle": "layout",
    "id": "c10",
+   "strom": 0.15,
+   "hochstrom": false,
    "weg": [
     [
      1952,
@@ -18423,6 +19335,134 @@
      1592
     ]
    ]
+  },
+  {
+   "from": "X1",
+   "to": "PSU",
+   "label": "Power-DIN-Stecker, verriegelt (E81)",
+   "prio": "1",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "A01"
+   ],
+   "strom": 20.0,
+   "hochstrom": true
+  },
+  {
+   "from": "X6",
+   "to": "ENC",
+   "label": "Encoder (Trägerplatinchen), 4-polig. Erstaufbau: Stiftleiste. Endausbau: JST-XH, auch am Trägerplatinchen",
+   "prio": "2",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "E02",
+    "E03",
+    "E04"
+   ],
+   "strom": null,
+   "hochstrom": false
+  },
+  {
+   "from": "X7",
+   "to": "T1",
+   "label": "Temperaturfühler (Adapter KIT0021), 3-polig. Erstaufbau: Gravity-Kabel auf Stiftleiste. Endausbau: eigenes Kabel PH2.0 → XH",
+   "prio": "4",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "F01"
+   ],
+   "strom": null,
+   "hochstrom": false
+  },
+  {
+   "from": "X8",
+   "to": "T2",
+   "label": "Temperaturfühler (Adapter KIT0021), 3-polig. Erstaufbau: Gravity-Kabel auf Stiftleiste. Endausbau: eigenes Kabel PH2.0 → XH",
+   "prio": "4",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "F02"
+   ],
+   "strom": null,
+   "hochstrom": false
+  },
+  {
+   "from": "X8",
+   "to": "T3",
+   "label": "an die Schraubklemmen des Adapters von F02",
+   "prio": "6",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "F09"
+   ],
+   "strom": null,
+   "hochstrom": false
+  },
+  {
+   "from": "X10",
+   "to": "U9",
+   "label": "Lichtsensor, 4-polig. Erstaufbau: Stiftleiste. Endausbau: JST-XH",
+   "prio": "2",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "F05"
+   ],
+   "strom": null,
+   "hochstrom": false
+  },
+  {
+   "from": "X11",
+   "to": "U10",
+   "label": "EZO-EC, 4-polig. Erstaufbau: Stiftleiste. Endausbau: JST-XH, falls das Carrier Board über ein Kabel angebunden ist",
+   "prio": "5",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "F06"
+   ],
+   "strom": null,
+   "hochstrom": false
+  },
+  {
+   "from": "X12",
+   "to": "L1",
+   "label": "Füllstand (Adapter SEN0205), 3-polig. Erstaufbau: Gravity-Kabel auf Stiftleiste. Endausbau: eigenes Kabel PH2.0 → XH",
+   "prio": "4",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "F07"
+   ],
+   "strom": 0.025,
+   "hochstrom": false
+  },
+  {
+   "from": "X13",
+   "to": "L2",
+   "label": "Füllstand (Adapter SEN0205), 3-polig. Erstaufbau: Gravity-Kabel auf Stiftleiste. Endausbau: eigenes Kabel PH2.0 → XH",
+   "prio": "4",
+   "kind": "cable",
+   "doppelt": true,
+   "quelle": "tabelle",
+   "leitungen": [
+    "F08"
+   ],
+   "strom": 0.025,
+   "hochstrom": false
   }
  ],
  "pins": {

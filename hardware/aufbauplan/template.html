@@ -141,6 +141,16 @@ a { color: var(--accent); }
 .zone text { font-family: var(--f-display); font-weight: 600; font-size: 15px; letter-spacing: .06em; fill: var(--muted); text-transform: uppercase; }
 .edge path.vis { fill: none; stroke-linecap: round; }
 .edge path.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+/* Über 1 A: Leitung mit Rand in Warnfarbe („nicht übers Steckbrett“) */
+.edge path.rand { fill: none; stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+.edge path.rand.innen { stroke: var(--zone); }
+.nohoch .edge path.rand { display: none; }
+.badge.gnd.hi rect { stroke: var(--warn); stroke-width: 2.2; fill: var(--warn-soft); }
+.nohoch .badge.gnd.hi rect { stroke: var(--gnd); stroke-width: 1.2; fill: var(--surface); }
+.sw.rand { position: relative; border-top-width: 3px; box-shadow: 0 -3px 0 1px var(--zone), 0 -3px 0 3px var(--warn); margin-top: 4px; }
+.hi-pill { display: inline-block; font: 600 11px var(--f-mono); border-radius: 6px; padding: 1px 6px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
+.hiwarn { margin: 12px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); font-size: 13px; line-height: 1.5; }
+.hiwarn b { color: var(--warn); }
 .edge:hover path.vis { stroke-width: calc(var(--sw) + 2px); }
 .node { cursor: pointer; }
 .node .lbl { font-family: var(--f-mono); font-weight: 600; font-size: 12px; fill: var(--ink); }
@@ -162,6 +172,7 @@ a { color: var(--accent); }
 .badge.v5 rect { stroke: var(--w5); } .badge.v33 rect { stroke: var(--w33); }
 .bdg { white-space: nowrap; font: 600 11px var(--f-mono); border: 1.2px solid var(--gnd); border-radius: 4px; padding: 0 4px; justify-self: start; }
 .bdg.v5 { border-color: var(--w5); }
+.bdg.hi { border-color: var(--warn); background: var(--warn-soft); }
 .faded { opacity: .09; }
 .ghost { opacity: .42; }
 .hidden { display: none; }
@@ -193,7 +204,8 @@ a { color: var(--accent); }
     <div class="tgroup"><span class="tlabel">Baugruppen</span><span id="groupTogs" class="tgroup"></span></div>
     <div class="tgroup"><span class="tlabel">Leitungen</span><span id="kindTogs" class="tgroup"></span></div>
     <div class="tgroup"><span class="tlabel">Linien</span><div class="seg" id="viewSeg"><button type="button" data-v="eckig">eckig</button><button type="button" data-v="bogen">geschwungen</button></div>
-      <button class="tog" id="fahnenTog" type="button" title="5-V- und 3,3-V-Leitungen ausblenden und als Schild am Bauteil zeigen">5 V / 3,3 V als Schild</button></div>
+      <button class="tog" id="fahnenTog" type="button" title="5-V- und 3,3-V-Leitungen ausblenden und als Schild am Bauteil zeigen">5 V / 3,3 V als Schild</button>
+      <button class="tog" id="hochTog" type="button" title="Leitungen ab ca. 1 A mit einem Rand markieren: nicht übers Steckbrett, direkt verdrahten">ab 1 A markieren</button></div>
     <div class="tgroup"><span class="tlabel">Ausgefiltertes</span><div class="seg" id="modeSeg"><button type="button" data-m="fade">abblenden</button><button type="button" data-m="hide">ausblenden</button></div></div>
   </div></div>
   <main class="stage">
@@ -384,12 +396,16 @@ const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.wi
 const dashOf = e => e.kind === "switched" ? "7 4" : e.kind === "cable" ? "2 5" : "";
 const ALL_EDGES = DATA.kanten.map(e => ({ ...e, prio: minPrio(e.lines.map(nr => LINES[nr].prio)) }));
 const EDGES = ALL_EDGES
-  .concat(DATA.kabel.filter(c => !c.doppelt).map(c => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: c.id, weg: c.weg, weg_fahnen: c.weg_fahnen })));
+  .concat(DATA.kabel.filter(c => !c.doppelt).map(c => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: c.id, weg: c.weg, weg_fahnen: c.weg_fahnen, strom: c.strom, hochstrom: c.hochstrom })));
 /* Masse und (wahlweise) Versorgung als Zeichen am Bauteil statt als Leitung */
 function badgesOf(id) {
   const out = [];
   const g = ALL_EDGES.filter(e => e.kind === "gnd" && (e.a === id || e.b === id) && id !== "GND");
-  if (g.length && !S.kinds.gnd) out.push({ k: "gnd", txt: "⏚", tip: "an Masse: " + [...new Set(g.flatMap(e => e.lines))].join(", "), prio: minPrio(g.map(e => e.prio)) });
+  if (g.length && !S.kinds.gnd) {
+    const hi = g.filter(e => e.hochstrom), a = Math.max(0, ...hi.map(e => e.strom));
+    out.push({ k: hi.length ? "gnd hi" : "gnd", txt: "⏚", tip: "an Masse: " + [...new Set(g.flatMap(e => e.lines))].join(", ") +
+      (hi.length ? `\nMasse mit bis ${fmtA(a)}: nicht übers Steckbrett` : ""), prio: minPrio(g.map(e => e.prio)) });
+  }
   if (S.fahnen) {
     for (const [v, lab] of [[5, "5 V"], [3.3, "3,3 V"]]) {
       const f = ALL_EDGES.filter(e => e.versorgung && e.volt === v && (e.a === id || e.b === id) && !(id === "U1" && v === 5) && !(id === "U4" && v === 3.3));
@@ -398,11 +414,13 @@ function badgesOf(id) {
   }
   return out;
 }
+const fmtA = a => (a < 1 ? (a * 1000).toLocaleString("de-DE", { maximumFractionDigits: 0 }) + " mA" : a.toLocaleString("de-DE", { maximumFractionDigits: 2 }) + " A");
+const HOCH_TXT = "Nicht übers Steckbrett: Kontakte und Steckbrücken vertragen meist nur ca. 1 A. Direkt verdrahten, im Querschnitt der Leitung (E86)";
 function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); return d.length ? String(Math.min(...d)) : (ps.includes("Option") ? "Option" : ps.includes("Reserve") ? "Reserve" : ""); }
 
 /* ---------- Zustand ---------- */
 const GROUPS = Object.keys(DATA.zonen);
-let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "eckig", fahnen: false, sel: null };
+let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "eckig", fahnen: false, hoch: true, sel: null };
 try { const saved = JSON.parse(localStorage.getItem("aufbauplan2") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
 const save = () => { try { localStorage.setItem("aufbauplan2", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
 
@@ -418,9 +436,10 @@ function build() {
     const pa = pinPos(a, e.ap) || sideAnchor(a, b), pb = pinPos(b, e.bp) || sideAnchor(b, a);
     const weg = S.fahnen ? e.weg_fahnen : e.weg;
     const d = S.view === "eckig" && weg ? orthoPath(weg) : pathFor(pa, pb), sw = widthOf(e);
-    const tip = e.kind === "cable" ? e.label : e.lines.map(nr => `${nr}: ${LINES[nr].signal}`).join("\n");
+    const tip = (e.kind === "cable" ? e.label : e.lines.map(nr => `${nr}: ${LINES[nr].signal}`).join("\n")) + (e.hochstrom ? "\n⚠ " + HOCH_TXT : "");
+    const rand = e.hochstrom ? `<path class="rand" d="${d}" stroke-width="${sw + 5}"/><path class="rand innen" d="${d}" stroke-width="${sw + 1.6}"/>` : "";
     const marks = [e.ap && pinPos(a, e.ap), e.bp && pinPos(b, e.bp)].filter(Boolean).map(p => `<circle class="pinmark" cx="${p.x}" cy="${p.y}" r="2.6"/>`).join("");
-    return `<g class="edge" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title><path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
+    return `<g class="edge" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title>${rand}<path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
   }).join("");
 }
 
@@ -440,7 +459,7 @@ function drawBadges(n) {
   const above = !["dip", "devkit"].includes(n.type);
   let x = n.w, out = "";
   for (const b of bs.slice().reverse()) {
-    const bw = b.k === "gnd" ? 18 : b.txt.length * 6.4 + 10; x -= bw;
+    const bw = b.k.startsWith("gnd") ? 18 : b.txt.length * 6.4 + 10; x -= bw;
     out += `<g class="badge ${b.k}" data-prio="${b.prio}" transform="translate(${x},${above ? -20 : n.h + 4})"><title>${esc(b.tip)}</title><rect width="${bw}" height="16" rx="4"/><text x="${bw / 2}" y="12" text-anchor="middle">${esc(b.txt)}</text></g>`;
     x -= 4;
   }
@@ -485,6 +504,8 @@ function apply() {
   document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.m === S.mode));
   document.querySelectorAll("#viewSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
   document.getElementById("fahnenTog").classList.toggle("on", S.fahnen);
+  document.getElementById("hochTog").classList.toggle("on", S.hoch);
+  document.body.classList.toggle("nohoch", !S.hoch);
   document.querySelectorAll(".badge").forEach(el => el.classList.toggle("faded", !prioOK(el.dataset.prio || "")));
   save();
 }
@@ -513,6 +534,7 @@ function toolbar() {
   document.getElementById("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; apply(); } };
   document.getElementById("viewSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.view = b.dataset.v; build(); apply(); } };
   document.getElementById("fahnenTog").onclick = () => { S.fahnen = !S.fahnen; build(); apply(); };
+  document.getElementById("hochTog").onclick = () => { S.hoch = !S.hoch; apply(); };
 }
 
 /* ---------- Detailfeld ---------- */
@@ -520,10 +542,10 @@ const panel = document.getElementById("panel");
 const prioPill = p => p ? `<span class="prio-pill ${/^\d$/.test(p) && +p <= S.prio ? "" : "later"}" title="${esc(DATA.prioritaeten[p] || "")}">${/^\d$/.test(p) ? "Prio " + p : p}</span>` : "";
 function lineSw(l) { const e = { kind: l.kind, volt: l.volt }; return `<span class="sw ${l.kind === "switched" ? "dash" : ""}" style="border-color:${colorOf(e)}"></span>`; }
 function lineHtml(l, open) {
-  return `<details class="ln" ${open ? "open" : ""}><summary><span class="nr">${esc(l.nr)}</span><span class="what">${lineSw(l)}${md(l.signal)}</span>${prioPill(l.prio)}</summary><div class="body">
+  return `<details class="ln" ${open ? "open" : ""}><summary><span class="nr">${esc(l.nr)}</span><span class="what">${lineSw(l)}${md(l.signal)}${l.hochstrom ? ` <span class="hi-pill" title="${esc(HOCH_TXT)}">ab 1 A</span>` : ""}</span>${prioPill(l.prio)}</summary><div class="body">
     <div><b>Von</b> ${md(l.von)}</div><div><b>Nach</b> ${md(l.nach)}</div>
     <div><b>Spannung</b> ${md(l.spannung)} <b>Bezug</b> ${md(l.bezug)}</div>
-    <div><b>Ausführung</b> ${md(l.ausfuehrung)}</div>${l.bemerkung ? `<div><b>Bemerkung</b> ${md(l.bemerkung)}</div>` : ""}</div></details>`;
+    <div><b>Ausführung</b> ${md(l.ausfuehrung)}</div>${l.hochstrom ? `<div><b>Strom</b> bis ${fmtA(l.strom)}: nicht übers Steckbrett</div>` : ""}${l.bemerkung ? `<div><b>Bemerkung</b> ${md(l.bemerkung)}</div>` : ""}</div></details>`;
 }
 function partChips(refs) {
   if (!refs.length) return "";
@@ -552,11 +574,18 @@ function intro() {
     <span class="bdg">⏚</span><span>an Masse (GND). Mit „Masse als Leitung“ siehst du stattdessen jedes Massekabel bis zum Sternpunkt</span>
     <span class="sw" style="border-color:var(--gnd)"></span><span>Masseleitung</span>
     <span class="bdg v5">5 V</span><span>Schild statt 5-V-Leitung (Schalter „als Schild“)</span>
-    <span class="sw dot" style="border-color:var(--cable)"></span><span>Kabel zu einem Gerät außerhalb</span></div>
+    <span class="sw dot" style="border-color:var(--cable)"></span><span>Kabel zu einem Gerät außerhalb</span>
+    <span class="sw rand" style="border-color:var(--w12)"></span><span><b>Rand in Orange: ab ca. 1 A, nicht übers Steckbrett.</b> Kontakte und Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A. Diese Leitungen auch auf dem Breadboard direkt verdrahten (E86). Schalter „ab 1 A markieren“</span>
+    <span class="bdg hi">⏚</span><span>Masse mit ab ca. 1 A, ebenfalls nicht übers Steckbrett</span></div>
   <p class="sub">Dicke Linien sind Leistungsdrähte, die Dicke folgt dem Querschnitt. Ein Punkt am Chip markiert den Pin. Laufen Leitungen ein Stück gemeinsam, gehören sie zum selben Netz, z. B. derselbe Pin oder die 5-V-Verteilung.</p>
   <h3>Ausbau nach Prio</h3><p>Mit den Zahlen oben blendest du ab, was erst in späteren Stufen dazukommt (Projektplan, Datei 18).</p>
   <h3>Prüfung der Tabelle</h3>${DATA.hinweise.length ? `<ul class="hints">${DATA.hinweise.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : `<p>Keine Unstimmigkeiten gefunden: Jede Leitung hat erkannte Bauteile, jedes Kennzeichen steht in einer Leitung, kein Pin ist doppelt belegt.</p>`}
   <p class="sub">Erzeugt am ${esc(DATA.erzeugt)} aus <a href="${REPO}${DATA.quelle}" target="_blank" rel="noopener">${esc(DATA.quelle)}</a>. Änderungen immer dort, danach den Plan neu erzeugen.</p>`;
+}
+function hochBox(nrs) {
+  if (!nrs.length) return "";
+  const a = Math.max(...nrs.map(nr => LINES[nr].strom || 0));
+  return `<div class="hiwarn"><b>Nicht übers Steckbrett.</b> Hier fließen bis ${fmtA(a)} (${nrs.join(", ")}). Kontakte und Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A: diese Anschlüsse direkt verdrahten, im Querschnitt der Leitung (E86).</div>`;
 }
 function nodeHtml(n) {
   const lines = n.leitungen.filter(x => LINES[x]).map(x => LINES[x]);
@@ -573,9 +602,9 @@ function nodeHtml(n) {
     <div class="eyebrow">${n.kennz ? esc(n.kennz) + " · " : ""}Baugruppe ${esc(n.group)}</div><h2>${esc(n.kennz ? (n.bauteil || n.label) : n.label)}</h2>${n.sub && n.sub !== n.bauteil ? `<div class="sub">${esc(n.sub)}</div>` : ""}
     <dl class="facts">${n.wert ? `<dt>Typ</dt><dd>${md(n.wert)}</dd>` : ""}${n.bauform ? `<dt>Bauform</dt><dd>${md(n.bauform)}</dd>` : ""}
       <dt>Gebraucht ab</dt><dd>${prioPill(n.prio) || "–"} <span class="sub">${esc(DATA.prioritaeten[n.prio] || "")}</span></dd>
-      ${n.hinweis ? `<dt>Hinweis</dt><dd>${md(n.hinweis)}</dd>` : ""}${n.info ? `<dt>Rolle</dt><dd>${md(n.info)}</dd>` : ""}</dl>${docs}
+      ${n.hinweis ? `<dt>Hinweis</dt><dd>${md(n.hinweis)}</dd>` : ""}${n.info ? `<dt>Rolle</dt><dd>${md(n.info)}</dd>` : ""}</dl>${hochBox(n.hochstrom || [])}${docs}
     ${pins}
-    ${cables.length ? `<h3>Kabel</h3>${cables.map(c => `<p><a href="#" data-goto="${c.from === n.id ? c.to : c.from}">${esc(N[c.from === n.id ? c.to : c.from].label)}</a>: ${md(c.label)}</p>`).join("")}` : ""}
+    ${cables.length ? `<h3>Kabel</h3>${cables.map(c => `<p><a href="#" data-goto="${c.from === n.id ? c.to : c.from}">${esc(N[c.from === n.id ? c.to : c.from].label)}</a>: ${md(c.label)}${c.hochstrom ? ` <span class="hi-pill" title="${esc(HOCH_TXT)}">bis ${fmtA(c.strom)}</span>` : ""}</p>`).join("")}` : ""}
     <h3>Leitungen (${lines.length})</h3><div class="lines">${lines.map(l => lineHtml(l, false)).join("") || '<p class="sub">Keine.</p>'}</div>
     ${partChips(small)}`;
 }
@@ -584,9 +613,9 @@ function edgeHtml(e) {
   const head = `<button class="back" type="button" onclick="select(null)">← Übersicht</button>
     <div class="eyebrow">Verbindung</div><h2><a href="#" data-goto="${a.id}">${esc(a.kennz || a.label)}</a> ↔ <a href="#" data-goto="${b.id}">${esc(b.kennz || b.label)}</a></h2>
     <div class="sub">${esc(a.label)}${e.ap ? " (Pin " + esc(e.ap) + ")" : ""} und ${esc(b.label)}${e.bp ? " (Pin " + esc(e.bp) + ")" : ""}</div>`;
-  if (e.kind === "cable") return head + `<p>${md(e.label)}</p>`;
+  if (e.kind === "cable") return head + (e.hochstrom ? `<div class="hiwarn"><b>Nicht übers Steckbrett.</b> Über dieses Kabel fließen bis ${fmtA(e.strom)}. Den Anschluss auch auf dem Breadboard direkt verdrahten (E86).</div>` : "") + `<p>${md(e.label)}</p>`;
   const lines = e.lines.map(nr => LINES[nr]);
-  return head + `<h3>Aus der Verbindungstabelle</h3><div class="lines">${lines.map(l => lineHtml(l, lines.length < 3)).join("")}</div>` +
+  return head + hochBox(lines.filter(l => l.hochstrom).map(l => l.nr)) + `<h3>Aus der Verbindungstabelle</h3><div class="lines">${lines.map(l => lineHtml(l, lines.length < 3)).join("")}</div>` +
     partChips([...new Set(lines.flatMap(l => l.kleinteile))].filter(r => DATA.kleinteile[r]));
 }
 function select(sel) {
