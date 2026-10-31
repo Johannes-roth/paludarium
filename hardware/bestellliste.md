@@ -1,6 +1,6 @@
 # Bestellliste Prio 1–4
 
-*Stand: 31. Oktober 2026. **Bestellt** bei DigiKey, Amazon, Eckstein und RS (gemeldet vom Nutzer am 31.10.2026). Davor Schlusscheck der Liste und der Warenkörbe ([15](../docs/konzept/15_review.md), „Schlusscheck der Bestellliste“): Encoder als E33-VT6C2-M45T mit 32 Rasten (E120), Piezo PUI Audio AT-2440-TWT-R statt Murata (E121), Board-Nachbau mit Antennenbuchse (Nachtrag zu E118), Sicherungshalter und Hauben bei RS, Litze nur mit 2,5 und 0,75 mm², Amazon-Teile wie bestellt. Was nicht bestellt wurde und in der Werkstatt sein müsste, steht unter „Nicht bestellt, aus der Werkstatt“. Davor 30.10.: Neu geordnet nach Händlern und mit der Verbindungstabelle abgeglichen (Durchgang 3 der [Preismatrix](preismatrix.md)): Kleinteile und Module bei DigiKey, Board als Nachbau über Amazon (E118), RTC Adafruit 5188 statt DFR0821 (E119), Pololu-Wandler bei Eckstein, Encoder bei RS. Neu auf der Liste: HUB75-Flachbandkabel (lag der Matrix nicht bei) und Kaltgerätekabel. Widerstände mit 0,25 W sind vorhanden. Gegen vergessene Teile gibt es den Abschnitt „Damit nichts fehlt“. Davor am selben Tag: Preisvergleich in die [Preismatrix](preismatrix.md) verlegt. Davor am selben Tag: Encoder Elma E33 gleich mit der ersten Bestellung, KY-040 entfällt (E117). Kalibrierlösung für den Leitwert ist vorhanden. Davor 29.10.: Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
+*Stand: 31. Oktober 2026. **Bestellt** bei DigiKey, Amazon, Eckstein und RS (gemeldet vom Nutzer am 31.10.2026). Davor Schlusscheck der Liste und der Warenkörbe ([15](../docs/konzept/15_review.md), „Schlusscheck der Bestellliste“): Encoder als E33-VT6C2-M45T mit 32 Rasten (E120), Piezo PUI Audio AT-2440-TWT-R statt Murata (E121), Board-Nachbau mit Antennenbuchse (Nachtrag zu E118), Sicherungshalter und Hauben bei RS, Litze nur mit 2,5 und 0,75 mm², Amazon-Teile wie bestellt. Was nicht bestellt wurde und in der Werkstatt sein müsste, steht unter „Nicht bestellt, aus der Werkstatt“. Piezo (2) und Hauben (10) vom Nutzer bestätigt, Fotos des Board-Angebots ausgewertet (zwei verschiedene Boards, Antennenwahl per Lötbrücke, Verbindungstabelle Baugruppe C). Davor 30.10.: D4184-Module: Angebot bei Amazon ausgewählt (8er-Pack) und an den Produktfotos geprüft, neue Regel „Jedes Teil mit konkretem Angebot“ (PR #29). Davor am selben Tag: Neu geordnet nach Händlern und mit der Verbindungstabelle abgeglichen (Durchgang 3 der [Preismatrix](preismatrix.md)): Kleinteile und Module bei DigiKey, Board als Nachbau über Amazon (E118), RTC Adafruit 5188 statt DFR0821 (E119), Pololu-Wandler bei Eckstein, Encoder bei RS. Neu auf der Liste: HUB75-Flachbandkabel (lag der Matrix nicht bei) und Kaltgerätekabel. Widerstände mit 0,25 W sind vorhanden. Gegen vergessene Teile gibt es den Abschnitt „Damit nichts fehlt“. Davor am selben Tag: Preisvergleich in die [Preismatrix](preismatrix.md) verlegt. Davor am selben Tag: Encoder Elma E33 gleich mit der ersten Bestellung, KY-040 entfällt (E117). Kalibrierlösung für den Leitwert ist vorhanden. Davor 29.10.: Review von PR #23: IC-Sockel 8-polig mit gedrehten Kontakten (E114). Davor: Schritt 4 des Technik-Reviews ([15](../docs/konzept/15_review.md)): Kabel Buchse–Buchse für den Leckagesensor und gewinkelte Stiftleiste ergänzt, Strommesser entschieden (E115). Davor: Review von PR #20: Board N8R8 bei DigiKey statt N16R8 bei Mouser (E108, V72), Wannenstecker X4 ergänzt, R73/R74 erst nach Messung. Davor 28.10.: Neu angelegt nach Schritt 3 des Technik-Reviews ([15](../docs/konzept/15_review.md)), aus den Bauteillisten der [Verbindungstabelle](verbindungstabelle.md) (Spalte „Prio“, 1 bis 4 und „Option“). Bestellt wird erst nach dem zweiten Blick von außen (E107, [18](../docs/konzept/18_projektplan.md)).*
 
 Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](verbindungstabelle.md). Preise: DigiKey brutto aus dem Octopart-Export vom 30.10.2026 (sechs Zeilen aus der Websuche), Eckstein brutto, RS netto und Amazon aus den Warenkörben des Nutzers. Preise und Lager je Händler stehen in der [Preismatrix](preismatrix.md).
 
@@ -63,7 +63,7 @@ Hochgeladen aus [`octopart/digikey_warenkorb.csv`](octopart/digikey_warenkorb.cs
 | U5 | IC-Sockel 28-polig schmal | Mill-Max **110-43-328-41-001000** | 1 | 6,10 € | ED90038-ND |
 | | **Summe** | | | **ca. 322 €** | |
 
-Mengen mit Reserve. Littelfuse 213 ist träge, 217 flink. Das Board ist nicht dabei (E118). Piezo: 2 Stück nach dem Vorschlag aus dem Schlusscheck. Welche Menge im Warenkorb lag, hat der Nutzer nicht genannt, beim Auspacken nachzählen.
+Mengen mit Reserve. Littelfuse 213 ist träge, 217 flink. Das Board ist nicht dabei (E118). Piezo: 2 Stück (vom Nutzer bestätigt, 31.10.).
 
 ## 2 · Amazon
 
@@ -71,8 +71,8 @@ Wie bestellt, alles mit „Versand durch Amazon“ (Prime).
 
 | Kennz. | Teil, wie bestellt | Menge | Preis | Hinweis |
 |---|---|---|---|---|
-| U4 | **ESP32-S3-DevKitC-1 N16R8, Nachbau** (diymore, 2er-Pack), **Variante mit Antennenbuchse**, zwei Antennen liegen bei | 2 (1 Reserve) | 18,88 € | Nachbau (E118). Nach Titel und Foto das Modul WROOM-1U: Antenne anschrauben, bevor das WLAN zum ersten Mal läuft (Nachtrag zu E118). Ohne „V“, USB-C. Prüfpunkte beim Auspacken in der Verbindungstabelle, Baugruppe C |
-| M1–M3 | D4184-Modul „Dual MOSFET“, 16 Stück | 1 Pack | 8,99 € | Laut Titel die Bauform mit zwei MOSFETs. Beim Auspacken prüfen: kein Optokoppler (E94). M4, M5 (Prio 6) und Reserve gleich mit |
+| U4 | **ESP32-S3-DevKitC-1 N16R8, Nachbau** (diymore, 2er-Pack, Variante „with antenna“, [Amazon B0FKBPJRQC](https://www.amazon.de/dp/B0FKBPJRQC)), zwei Antennen liegen bei | 2 (1 Reserve) | 18,88 € | Nachbau (E118): In keinem der Shops war ein Original lieferbar (Nutzer, 31.10.). Die Fotos im Angebot zeigen **zwei verschiedene Boards** und eine **Lötbrücke für die Antenne** (Platine oder Buchse). Was das heißt und was beim Auspacken zu prüfen ist: Verbindungstabelle, Baugruppe C. Ohne „V“, USB-C |
+| M1–M3 | D4184-Modul „Dual MOSFET“, 16er-Pack (Titel „16pcs DC 5V-36V 400W FET Trigger Switch Drive Module Board, Dual MOSFET …“) | 1 Pack | 8,99 € | Bestellt wurde ein **anderes Angebot** als das in PR #29 an den Fotos geprüfte ([B0GXDLXPW4](https://www.amazon.de/dp/B0GXDLXPW4), 8er-Pack). Nach Titel und Vorschaubild dieselbe Bauform mit zwei MOSFETs, die Fotos sind aber nicht im Einzelnen geprüft: Beim Auspacken prüfen (unten, E94). M4, M5 (Prio 6) und reichlich Reserve gleich mit |
 | X5, X17, X24 (Platinenseite) | JST-XH-Set JTAREA, 600 Teile, 2- bis 8-polig: Stiftleisten gerade und gewinkelt, Buchsengehäuse, **lose Crimpkontakte** | 1 Set | 9,99 € | **Keine vorgecrimpten Kabel.** Für die Kabelseite braucht es eine XH-Crimpzange oder fertige Kabel (unten, „Nicht bestellt“) |
 | X6–X8, X9, X10, X12–X14, X18, X19, X24, U4, HUB75-Adapter | **Set Stift- und Buchsenleisten**, 2,54 mm | 1 Set | | Einreihig gerade (HUB75-Adapter, schon für Prio 1) und gewinkelt (Encoder-Platinchen), Buchsenleisten (2 × 22 für das Board, X9 für die RTC) |
 | W2 | **HUB75-Flachbandkabel** (sourcing map), 16-polig, 2,54 mm, 30 cm, Buchse–Buchse, „A Type“ | 1 | 7,69 € | Liegt der Matrix nicht bei (Nutzer, 30.10.). Beim Auspacken Pin 1 an beiden Enden durchmessen |
@@ -99,7 +99,7 @@ Bestellt, Typen im Warenkorb geprüft (30.10.). Für Prio 1 wird nur U1 gebrauch
 |---|---|---|---|---|
 | – | Encoder | Elma **E33-VT6C2-M45T** (32 Rasten, 16 PPR, 1,5 Ncm, E120), RS-Nr. **241-2358** | 1 | 36,79 € |
 | F1–F8 | Sicherungshalter 5 × 20 mm, Printmontage, **Rastermaß 15 mm, ohne Polarisationsstift** | Würth **696106003002** (WR-FSH), RS-Nr. **893-0586** (VPE 10) | 10 (8 gebraucht) | 6,82 € |
-| F1–F8 | **Haube** dazu, wird **separat** verkauft | Würth **696122003001**, RS-Nr. **893-0596** | 10 | im Warenkorb nachgetragen, Preis nicht notiert |
+| F1–F8 | **Haube** dazu, wird **separat** verkauft | Würth **696122003001**, RS-Nr. **893-0596** | 10 (bestätigt 31.10.) | Preis nicht notiert |
 
 Versand 14,95 € netto, Lieferung 04.11. (Warenkorb des Nutzers).
 
@@ -164,15 +164,15 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 
 - [x] Sicherungshalter und Hauben bei RS, zusammen mit dem Encoder.
 - [x] DigiKey: Datei hochgeladen. F3086-ND fehlte danach und wurde von Hand ergänzt, Piezo getauscht (E121). 41 Zeilen.
-- [x] Amazon: wie in Abschnitt 2. D4184 laut Titel mit zwei MOSFETs. Das JST-XH-Set hat keine vorgecrimpten Kabel (Abschnitt „Nicht bestellt“).
+- [x] Amazon: wie in Abschnitt 2. D4184 als 16er-Pack aus einem anderen Angebot als B0GXDLXPW4, laut Titel mit zwei MOSFETs. Das JST-XH-Set hat keine vorgecrimpten Kabel (Abschnitt „Nicht bestellt“).
 - [x] Eckstein: drei Wandler. Teillieferung nicht notiert.
 - [x] RS: E33-VT6C2-M45T statt VT652, vom Nutzer so gewollt (E120).
 
 ## Beim Auspacken prüfen
 
-- [ ] **Board-Nachbau:** 44 Pins in der richtigen Reihenfolge, Pin der RGB-LED, Lötbrücke zwischen USB und 5-V-Pin offen, Aufdruck des Moduls (WROOM-1U: Antenne anschrauben, bevor das WLAN läuft). Alles in der Verbindungstabelle, Baugruppe C. Stimmt die Pinbelegung nicht, nicht verbauen.
+- [ ] **Board-Nachbau:** 44 Pins in der Reihenfolge des Originals (eines der Boards im Angebot hat 42 Pins in anderer Reihenfolge), Pin der RGB-LED, Lötbrücke zwischen USB und 5-V-Pin offen, Stellung der Antennen-Lötbrücke am Modul (auf „extern“: Antenne anschrauben, bevor das WLAN läuft), Flash und PSRAM beim ersten Anschließen. Alles in der Verbindungstabelle, Baugruppe C. Stimmt die Pinbelegung nicht, nicht verbauen.
 - [ ] **Mitgeliefertes:** Gravity-Kabel bei KIT0021 und SEN0205, Adapterkabel bei DFR0523, Stiftleisten bei den Pololu- und Adafruit-Modulen, Schraubklemmen beim INA219, Anschluss am Leckagesensor 4965 (laut Verbindungstabelle eine Stiftleiste, laut E99 JST PH). Fehlt etwas, vor dem Aufbau nachbestellen.
-- [ ] **D4184:** zwei MOSFETs, kein Optokoppler. Jedes Modul messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)).
+- [ ] **D4184:** zwei Chips mit Aufdruck „D4184“ und dem Logo von Alpha & Omega, kein Optokoppler. Die Produktfotos zeigen nicht unbedingt den gelieferten Stand, und bestellt wurde ein anderes Angebot als das geprüfte. Jedes Modul messen und unter Last testen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)). Was durchfällt, gegen ein Reservemodul tauschen.
 - [ ] **Sicherungen:** F7 und F8 flink (Littelfuse 217), alle anderen träge (213).
 - [ ] **Lochraster:** Lötstifte von Einspeiseklemme (MKDS 3) und Sicherungshaltern in ein Reststück stecken. Passen sie nicht, aufbohren.
 - [ ] **Encoder:** E33-VT6C2-M45T (Achse Typ 45).
@@ -195,7 +195,7 @@ Entstanden aus dem vergessenen HUB75-Kabel ([15](../docs/konzept/15_review.md), 
 7. **Warenkorb gegen Liste:** Nach dem Hochladen die Zeilenzahl vergleichen. Fehlende Zeilen sind oft Teile, die nicht lieferbar sind. Am 30.10. fehlte aber auch eine Zeile, die auf Lager war (F3086-ND), deshalb immer zählen. Teile, die bei einem anderen Händler bestellt werden, stehen dort als eigene Zeile, nie als „hier oder dort“.
 8. **Teilenummern statt Namen** in Stücklisten (MKDS 3/2-5,08 findet Octopart nur als 1711725), jeden Export mit `octopart/pruefen.py` prüfen.
 9. **Jedes Teil mit konkretem Angebot.** Steht nur ein Gattungsname in der Liste (z. B. „D4184-Modul“), vor der Bestellung ein Angebot auswählen, den Link eintragen und Fotos und Beschreibung gegen die Prüfregel in [`octopart/typpruefung.csv`](octopart/typpruefung.csv) prüfen. Unter einem Gattungsnamen verkaufen Händler oft mehrere Bauformen.
-10. **Sets und Varianten am Foto prüfen,** bevor sie in den Warenkorb kommen: Was liegt bei, welche Variante? Am 30.10. hatte das JST-XH-Set keine Kabel, das Board eine Antennenbuchse, und im RS-Warenkorb lag die Encoder-Variante mit 32 Rasten.
+10. **Sets und Varianten am Foto prüfen,** bevor sie in den Warenkorb kommen: Was liegt bei, welche Variante? Am 30.10. hatte das JST-XH-Set keine Kabel, das Angebot für das Board zeigte zwei verschiedene Boards, beim D4184 landete ein anderes Angebot als das geprüfte im Warenkorb, und im RS-Warenkorb lag die Encoder-Variante mit 32 Rasten.
 
 ### Kabel und Gegenstecker nach außen (Stand 31.10.2026)
 
