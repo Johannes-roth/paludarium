@@ -1,15 +1,15 @@
 Kennz;Teil;MPN;Abgleich;Hersteller;Muss in Beschreibung;Darf nicht in Beschreibung;Preis min;Preis max;Preis je;Verwechslungsgefahr
-U4;Controller-Board;ESP32-S3-DevKitC-1-N8R8;exakt;Espressif;;;10;30;Stück;N16R8, N8R2, Variante 1U (externe Antenne), Variante mit „V“, nur das Modul ESP32-S3-WROOM-1 ohne Board, Nachbauten
+U4;Controller-Board, Nachbau (E118, Bezug Amazon);ESP32-S3-DevKitC-1 N16R8;gleichwertig;;;;10;30;Stück;Varianten mit „V“ (z. B. N32R16V, dort 1,8 V an GPIO47/48), Boards mit 42 Pins oder anderer Pinreihenfolge, nur das Modul ohne Board. Gekauft: diymore, Amazon B0FKBPJRQC, Variante mit Antennenbuchse, Antennenwahl per Lötbrücke am Modul (Nachtrag E118). Auf den Fotos des Angebots auch ein Board mit 42 Pins in anderer Reihenfolge, nicht nehmen
 Q1, Q9, Q11;P-Kanal-MOSFET;SUP53P06-20-E3;exakt;Vishay;;;1;6;Stück;SUP53P06-20-GE3 (gleichwertig, halogenfrei), andere P-MOSFETs in TO-220
 X1;Einbaubuchse;KPJX-PM-4S;exakt;Kycon;;;1.5;9;Stück;KPJX-PM-4S-S (mit Schirmblech), KPJX-4S (Platinenversion), KPJX-PM-3S (3-polig)
-LS1;Piezo;PKM22EPPH4001-B0;exakt;Murata;;;0.3;3;Stück;PKM22EPPH4005 (Schwestertyp), PKM17. Status „Last Time Buy“ (Murata, letzte Bestellung bis 31.03.2027)
+LS1;Piezo, passiv (E121);AT-2440-TWT-R;exakt;PUI Audio;;;1;4;Stück;andere Größen der Reihe (AT-2428 u. a.), magnetische Summer, Summer mit eingebauter Elektronik („internally driven“). Vorher Murata PKM22EPPH4001-B0 (Last Time Buy, nicht mehr lieferbar)
 U1;Buck 5 V;D36V50F5;exakt;Pololu;;;25;45;Stück;D36V50F6 und andere Ausgangsspannungen, D24V50F5 (andere Serie)
 U11;Boost 24 V;U3V50F24;exakt;Pololu;;;20;40;Stück;U3V50F12 und andere Spannungen, U3V70x
 U12;Buck 6 V;D36V50F6;exakt;Pololu;;;25;45;Stück;D36V50F5 und andere Spannungen
 U9;Lichtsensor-Modul;4162;exakt;Adafruit;;;3;12;Stück;der nackte Chip VEML7700 (Vishay), Adafruit 5378 (rechtwinklige Version), bei Octopart falsche Treffer auf die Zahl „4162“
 U13, U14;Strommesser INA219;904;exakt;Adafruit;;;6;14;Stück;INA219-Chip ohne Platine, Adafruit 3650 (FeatherWing), No-Name-Module
 –;Leckagesensor;4965;exakt;Adafruit;;;1;6;Stück;andere Adafruit-Nummern
-U8;RTC DS3231, STEMMA QT (E119);5188;exakt;Adafruit;;;6;20;Stück;Adafruit 3013 (DS3231 ohne STEMMA QT, gleichwertig), Adafruit 5189 (PCF8523, bis 2 s pro Tag Abweichung, nicht nehmen), DFR0821 (nicht lieferbar), bei Octopart falsche Treffer auf die Zahl „5188“
+U8;RTC DS3231, STEMMA QT (E119);5188;exakt;Adafruit;;;6;20;Stück;Adafruit 3013 (DS3231 ohne STEMMA QT, gleichwertig), Adafruit 5189 (PCF8523, bis 2 s pro Tag Abweichung, nicht nehmen), bei Octopart falsche Treffer auf die Zahl „5188“
 –;DS18B20-Kit;KIT0021;exakt;DFRobot;;;5;12;Stück;DFR0198 (nur Fühler ohne Adapter), lose DS18B20 im TO-92
 –;Füllstandssensor;SEN0205;exakt;DFRobot;;;4;12;Stück;SEN0204 (berührungslos, anderes Prinzip)
 –;Dosierpumpe;DFR0523;exakt;DFRobot;;;15;35;Stück;Adafruit-Peristaltikpumpe ohne Treiber, 12-V-Versionen
@@ -24,7 +24,7 @@ D2, D3;Schottky-Diode;BAT85;gleichwertig;;DO-35|DO-34|SOD-27|axial;SOD-80|MiniME
 D4;Diode;1N4007;gleichwertig;;DO-41|DO-204;SMA|SMD|1N4007W;0.01;0.4;Stück;1N4007W und M7 (SMD)
 X2;Einspeiseklemme;1711725;exakt;Phoenix Contact;;;0.4;4;Stück;1715721 = MKDS 1,5/2-5,08 (nur 17,5 A), andere Polzahlen. Octopart findet die Klemme nur über die Bestellnummer 1711725, nicht über den Namen
 –;Netzteil;GST220A12-R7B;exakt;Mean Well;;;50;100;Stück;GSM220A12 (Medizin, teurer), GST220A24 (24 V), andere Stecker statt R7B
-–;Encoder;E33-VT652-M45T;exakt;Elma;;;20;60;Stück;andere Achsen (M03T, M01T), E33-VT632 (8 PPR), E33-CT… (liegend). E33-VT6C2-M45T hat 32 Rasten (RS 241-2357, 241-2358), nicht nehmen
+–;Encoder (E120);E33-VT6C2-M45T;exakt;Elma;;;20;60;Stück;andere Achsen (M03T, M01T), E33-VT652-M45T (16 Rasten, ursprünglich geplant, E68), E33-VT632 (8 PPR), E33-CT… (liegend)
 M1–M3;D4184-Modul;;gleichwertig;;D4184|zwei MOSFET|Dual MOS|XY-MOS;Optokoppler|Optocoupler|PC817|Isolated|isoliert|HW-532;1;5;Stück;Variante mit Optokoppler (arbeitet erst ab ca. 6 V Last, E94, im Handel „Isolated“, „Relais-Ersatz“, HW-532A), Module mit nur einem MOSFET. Auf dem Foto: zwei MOSFETs nebeneinander mit Aufdruck D4184, kein vierbeiniger Optokoppler, Rückseite oft „XY-MOS“. Die richtige Bauform heißt im Titel oft gar nicht D4184, sondern „Dual MOSFET 15A 400W“ oder „Trigger Switch Drive Module“
 R67–R72;Widerstand 47 Ω, 1 W (auch für R69–R72, dort reichen 0,6 W);FMP100JR-52-47R;exakt;YAGEO;;;0.02;0.5;Stück;FMP100JR-52-47K (47 kΩ), FMP100JR-52-4R7 (4,7 Ω), RSF100 (Metalloxid, größer)
 R29, R31;Widerstand 100 Ω, 1 W (0,6 W gefordert);FMP100JR-52-100R;exakt;YAGEO;;;0.02;0.5;Stück;FMP100JR-52-100K (100 kΩ), FMP100JR-52-10R
@@ -39,7 +39,8 @@ C1, C14;Elko 1000 µF / 25 V, 105 °C, low-ESR, RM 5;UHE1E102MHD6;exakt;Nichicon
 C1, C14;Alternative: Elko 1000 µF / 25 V, 105 °C, low-ESR, RM 5;EEU-FR1E102L;exakt;Panasonic;;;0.2;2.5;Stück;EEU-FR1C102 (16 V)
 C2;Elko 470 µF / 16 V, 105 °C;UHE1C471MPD;exakt;Nichicon;;;0.1;1.5;Stück;UHE0J471… (6,3 V), UHE1A471… (10 V)
 C2;Alternative: Elko 470 µF / 16 V, 105 °C;EEU-FR1C471;exakt;Panasonic;;;0.1;1.5;Stück;EEU-FR1A471 (10 V)
-F1–F8;Sicherungshalter 5 × 20, RM 15 mm, mit Haube;;gleichwertig;;5 x 20|15 mm;22,5 mm|6,3 x 32;0.2;2;Stück;Rastermaß 22,5 mm, Halter ohne Haube, Halter für 6,3 A, Halter für 6,3 × 32 mm
+F1–F8;Sicherungshalter 5 × 20, RM 15 mm (Bezug RS 893-0586);696106003002;exakt;Würth Elektronik;;;0.2;2;Stück;696105003002 (mit Polarisationsstift), Rastermaß 22,5 mm, Halter für 6,3 × 32 mm. Nach VDE 6,3 A, nach UL 20 A (E49 rechnet mit UL)
+F1–F8;Haube zum Sicherungshalter (Bezug RS 893-0596);696122003001;exakt;Würth Elektronik;;;0.1;2;Stück;Hauben anderer Halter, wird separat verkauft
 F1, F5;Feinsicherung 5 × 20, 3,15 A träge (T);02133.15MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0217… (flink). 0218… und 0219… sind ebenfalls träge und gleichwertig
 F4;Feinsicherung 5 × 20, 4 A träge (T);0213004.MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0217004.MXP (flink)
 F6;Feinsicherung 5 × 20, 2 A träge (T);0213002.MXP;exakt;Littelfuse;;;0.2;1.5;Stück;0217002.MXP (flink)

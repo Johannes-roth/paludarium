@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-10-30",
+ "erzeugt": "2026-10-31",
  "quelle": "hardware/verbindungstabelle.md",
- "stand_tabelle": "30. Oktober 2026",
+ "stand_tabelle": "31. Oktober 2026",
  "baugruppen": {
   "A": "Versorgung und Absicherung",
   "B": "Hauptschalter und Watchdog",
@@ -598,7 +598,7 @@
    "label": "Controller",
    "kennz": "U4",
    "bauteil": "Controller",
-   "wert": "ESP32-S3-DevKitC-1 **N16R8, Nachbau** (vorerst, E118). Original N8R8 (E108) am 30.10.2026 nicht lieferbar",
+   "wert": "ESP32-S3-DevKitC-1 **N16R8, Nachbau** (vorerst, E118, kein Original lieferbar), gekauft mit Antennenbuchse, Antennenwahl per Lötbrücke",
    "bauform": "Modul",
    "hinweis": "E118, Pinzuordnung wie E108. Keine Variante mit „V“. Prüfpunkte beim Auspacken oben in Baugruppe C",
    "prio": "1",
@@ -913,9 +913,9 @@
    "label": "Piezo",
    "kennz": "LS1",
    "bauteil": "Piezo",
-   "wert": "Murata PKM22EPPH4001-B0",
+   "wert": "PUI Audio AT-2440-TWT-R (passiv, Ø 24 mm, 4 kHz, 21 nF)",
    "bauform": "THT",
-   "hinweis": "E12",
+   "hinweis": "E12, E121. Plus-Markierung am Gehäuse an R29",
    "prio": "2",
    "w": 72,
    "h": 72,
@@ -1051,7 +1051,7 @@
    "bauteil": "RTC",
    "wert": "Adafruit DS3231 Precision RTC, STEMMA QT (5188), mit CR1220",
    "bauform": "Modul",
-   "hinweis": "E119, statt DFR0821 (DS3232, nicht lieferbar). Ersatz: Adafruit 3013 (gleicher Chip, gleiche Pins)",
+   "hinweis": "E119. Ersatz: Adafruit 3013 (gleicher Chip, gleiche Pins)",
    "prio": "2",
    "w": 128,
    "h": 56,
@@ -3151,11 +3151,21 @@
   {
    "kennz": "–",
    "bauteil": "Litze",
-   "wert": "1,5 mm² und 0,75 mm²",
+   "wert": "0,75 mm², rot und schwarz",
    "bauform": "–",
    "prio": "1",
    "prio_text": "1",
-   "hinweis": "",
+   "hinweis": "Gekauft mit der ersten Bestellung, auch für alle Leitungen mit 0,5 mm² (Querschnitte sind Mindestwerte). 2,5 mm² siehe W1",
+   "group": "A"
+  },
+  {
+   "kennz": "–",
+   "bauteil": "Litze",
+   "wert": "1,5 mm²",
+   "bauform": "–",
+   "prio": "6",
+   "prio_text": "6",
+   "hinweis": "Nur Peltier-Zweig (G38, G43–G45), noch nicht gekauft",
    "group": "A"
   },
   {
@@ -3211,11 +3221,11 @@
   {
    "kennz": "–",
    "bauteil": "Encoder",
-   "wert": "Elma E33-VT652-M45T auf Lochraster-Trägerplatinchen ca. 2 × 2 cm, Stiftleiste 4-polig gewinkelt",
+   "wert": "Elma E33-VT6C2-M45T (32 Rasten, 16 PPR, 1,5 Ncm) auf Lochraster-Trägerplatinchen ca. 2 × 2 cm, Stiftleiste 4-polig gewinkelt",
    "bauform": "THT",
    "prio": "2",
    "prio_text": "2",
-   "hinweis": "E68, auch auf dem Breadboard (E117)",
+   "hinweis": "E68, E120, auch auf dem Breadboard (E117)",
    "group": "E"
   },
   {
@@ -5349,7 +5359,7 @@
    "ausfuehrung": "Buchsenleiste, Modul gesteckt",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "E119 (vorher DFR0821, E84). Am zweiten I²C-Bus (C07, C08, E108). CR1220 einsetzen. Übrige Pins des Moduls (32K, SQW, RST, BAT) offen. Pull-ups des Moduls hängen an VIN, also an 3,3 V (E83), Wert beim Messen für R73/R74 mit erfasst (C07). Reihenfolge der Pins am Teil ablesen, X9 entsprechend. STEMMA-QT-Buchsen bleiben frei. Die ON-LED des Moduls leuchtet, solange 3,3 V anliegen (im Gehäuse unsichtbar)",
+   "bemerkung": "E119 (ändert E84). Am zweiten I²C-Bus (C07, C08, E108). CR1220 einsetzen. Übrige Pins des Moduls (32K, SQW, RST, BAT) offen. Pull-ups des Moduls hängen an VIN, also an 3,3 V (E83), Wert beim Messen für R73/R74 mit erfasst (C07). Reihenfolge der Pins am Teil ablesen, X9 entsprechend. STEMMA-QT-Buchsen bleiben frei. Die ON-LED des Moduls leuchtet, solange 3,3 V anliegen (im Gehäuse unsichtbar)",
    "bauteile": [
     "GND",
     "U4",
