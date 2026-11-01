@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware/verbindungstabelle.md.",
+  "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. \"extern\" = Gerät außerhalb, \"am_kabel\" = Modul im Plan, aber über ein Kabel angeschlossen: Zu beiden leitet build.py die Kabel nach außen ab. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware/verbindungstabelle.md.",
   "canvas": {
     "w": 2312,
     "h": 1728
@@ -248,10 +248,10 @@
       "x": 1408,
       "y": 648,
       "label": "Drehencoder",
-      "sub": "Elma E33",
+      "sub": "Elma E33-VT6C2, 32 Rasten",
       "prio": "2",
       "extern": true,
-      "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
+      "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Bestellt als E33-VT6C2-M45T mit 32 Rasten, eine Raste ist ein halber Signalzyklus (E120, Folgen für die Firmware in der Verbindungstabelle). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
       "docs": "docs/konzept/17_encoder.md"
     },
     "X24": {
@@ -326,7 +326,7 @@
       "group": "F",
       "x": 1768,
       "y": 384,
-      "sub": "RTC DS3232",
+      "sub": "RTC DS3231",
       "color": "#1f6fb2"
     },
     "X10": {
@@ -343,6 +343,7 @@
       "x": 1992,
       "y": 496,
       "sub": "Lichtsensor VEML7700",
+      "am_kabel": true,
       "color": "#1d1d1f"
     },
     "X11": {
@@ -359,6 +360,7 @@
       "x": 1992,
       "y": 600,
       "sub": "Leitwert EZO-EC",
+      "am_kabel": true,
       "color": "#2b2b2b"
     },
     "X12": {
