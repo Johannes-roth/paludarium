@@ -4,7 +4,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 
 ## Übersicht: Was das Gerät misst
 
-*Stand: 28. Oktober 2026. Füllstand: Schottky-Diode und Pull-up statt Spannungsteiler (E92), Lichtsensor-Modul (E93), Übersicht aktualisiert. Vorher 26.10.: Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
+*Stand: 1. November 2026. Umbau, Teil A ([15](15_review.md)): zwei I²C-Busse (E108) und Strommessung (E109) ergänzt. Davor 28.10.: Füllstand: Schottky-Diode und Pull-up statt Spannungsteiler (E92), Lichtsensor-Modul (E93), Übersicht aktualisiert. Vorher 26.10.: Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
 
 | Messgröße | Im Gerät? | Wie | Details |
 |---|---|---|---|
@@ -15,12 +15,14 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 | Umgebungslicht | Ja | VEML7700, Modul Adafruit 4162 (E93) | [02](02_hardware.md) |
 | Lüfterdrehzahl | Ja | Tacho-Signal des Noctua | [02](02_hardware.md) |
 | Kühlkörpertemperatur | Ja (ab Stufe 3) | DS18B20 am Kühlkörper, am 1-Wire-Bus von Nr. 2 (entschieden 22.10.2026) | [02](02_hardware.md) |
+| Strom von Nebler und Umwälzpumpe | Ja, 2× (E109) | INA219-Module (Adafruit 904) in den Zuleitungen, U13 und U14 | [02](02_hardware.md) |
 | **pH** | **Nein** | **Wöchentlich manuell mit externem Messgerät**, Wert als Eintrag auf der Plattform | [unten](#ph-wert) |
 
 ## Schnittstelle: I²C statt Modbus/RS485 (E34)
 
 - **RS485 mit Modbus-RTU** ist für Industrie, Landwirtschaft und lange Kabelwege gedacht. Sensoren dieser Klasse brauchen typischerweise eine eigene Versorgung (z. B. 10–30 V beim DFRobot SEN0708) und einen RS485-Transceiver am Controller. Am Nano-Becken mit Kabelwegen von wenigen Zentimetern bringt das nichts.
 - **I²C** geht direkt an den ESP32, mehrere Sensoren teilen sich zwei Leitungen, und gängige Sensorboards (z. B. Atlas Scientific EZO) unterstützen es.
+- **Zwei I²C-Busse (E108):** Am ersten hängt nur der MCP23017 mit den Sicherheitssignalen (Füllstand, Leck, Watchdog, Lastschalter). Am zweiten hängen RTC, Lichtsensor, EZO-EC und die beiden Strommesser. Ein hängendes Modul am zweiten Bus kann so die Sicherheitssignale nicht blockieren (E100). Adressen am zweiten Bus: Lichtsensor 0x10, Strommesser 0x40 und 0x41, EZO-EC 0x64, RTC 0x68 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), C04).
 - **Analoge Ausgänge** meiden: Der ADC des ESP32 ist ungenau (siehe V2 in [07](07_entscheidungen.md)). Wenn ein Sensor nur analog kann, dann nur mit externem ADC.
 
 ## pH-Wert
@@ -161,7 +163,7 @@ Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgä
 | Sonde | Graphit-Elektroden, Lebensdauer ca. 10 Jahre | |
 | Dauerbetrieb | Laut Datenblatt dauerhaft vollständig in Süß- oder Salzwasser tauchbar, bis zum SMA-Stecker. Der Stecker selbst muss trocken bleiben (auf der Kit-Seite fehlt dieser Hinweis) | Passt für 24/7 im Becken. Steckverbindungen trocken führen ([02](02_hardware.md)) |
 | Temperatur | Kein eingebauter Fühler | Kompensation über DS18B20 Nr. 1, ersatzweise Nr. 2 (E70). Die Firmware schickt den Wert per Befehl ([03](03_firmware_und_betrieb.md)) |
-| Schnittstelle | I²C, Standardadresse 0x64 (beim Aufbau prüfen), alternativ UART | Fertiger Wert, keine Umrechnung in der Firmware (E34). Kein Adresskonflikt mit MCP23017 (0x20–0x27) und DS3231 (0x68) |
+| Schnittstelle | I²C, Standardadresse 0x64 (beim Aufbau prüfen), alternativ UART | Fertiger Wert, keine Umrechnung in der Firmware (E34). Am zweiten I²C-Bus (E108), kein Adresskonflikt mit den anderen Modulen dort. **Kommt im UART-Modus** und wird vor dem Anschluss an den Bus einmal auf I²C umgestellt ([Verbindungstabelle](../../hardware/verbindungstabelle.md), F06) |
 | Versorgung | **3,3 V** | Die I²C-Pegel des EZO-Boards folgen seiner Versorgung, und der ESP32 verträgt kein 5 V an den Pins |
 | Galvanische Trennung | Durch das isolierte Carrier Board | Schützt vor Störungen über die gemeinsame Masse (siehe Erkenntnisse) |
 | Kalibrierung | Speichert das EZO-Board selbst. Zwei Punkte nahe am eigenen Bereich, z. B. 1413 µS/cm und optional 447 µS/cm | Geführt in der Web-App (E54). Welche Lösungen beiliegen: [08](08_offene_fragen_und_ideen.md) |

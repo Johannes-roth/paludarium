@@ -1,6 +1,6 @@
 # 12 · Vorhandene Hardware (DOOA)
 
-*Stand: 28. Oktober 2026. Anschluss der Umwälzpumpe entschieden (E95). Vorher 27.10.: Spritzwasser-Hinweis an die Bauform „Rucksack“ angepasst (E78). Boost-Wandler eingetragen (E73), Strommessung am Mistflow entfällt.*
+*Stand: 1. November 2026. CO2-Set als vorhanden eingetragen (Nutzer), Strommessung an Nebler und Umwälzpumpe (E109). Davor 28.10.: Anschluss der Umwälzpumpe entschieden (E95). Vorher 27.10.: Spritzwasser-Hinweis an die Bauform „Rucksack“ angepasst (E78). Boost-Wandler eingetragen (E73), Strommessung am Mistflow entfällt.*
 
 Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da ist, welche technischen Daten die Herstelleranleitungen nennen und was daraus fürs Konzept folgt. Bepflanzung und Tierhaltung gehören nicht hierher.
 
@@ -16,7 +16,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 | Nebler | **DOOA Mistflow** | Ultraschall, 37 mm Ø × 25 mm `[Händler]`. Betrieb 1–35 °C `[Hersteller]`. Netzteil Fuyuan FY2401000: **24 V DC / 1 A**, Hohlstecker, Mitte Plus `[Typenschild]`. Anschluss 5,5 × 2,1 mm, Stecker am Nebler, Buchse am Netzteil (gemessen 27.10.2026) |
 | Licht | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1.200–1.500 lm, 7.500–8.500 K, 54 LEDs à 0,3 W, Lebensdauer > 30.000 h, Betrieb 0–35 °C `[Hersteller]`. Nur Touch-Ein/Aus, kein Dimmer. Netzteil Fuyuan FY2101200: **LED-Treiber 18–24 V / 0,8 A**, Ausgang 24 V DC / 0,8 A, Mitte Plus `[Typenschild]` |
 | Abdeckung | DOOA Glass Cover für Terra 30 | 28,2 × 9,5 cm `[Händler]`, deckt nur einen Streifen ab. Becken sonst oben offen |
-| CO2 | Noch nicht gekauft | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]` |
+| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden** (vom Nutzer nachgesehen, 01.11.2026), Details in [10](10_aktorik.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]` |
 
 ## Aufbau des System Terra 30
 
@@ -61,7 +61,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 - **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7): Bei 1 cm Abstand sind das ca. 0,6 L, also etwa 2 Tage Vorrat ([10](10_aktorik.md), [11](11_vorratstanks.md)).
 - **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([09](09_sensorik.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`.
 - **Pumpe beim Wasserwechsel aus** `[Hersteller]`. Passt zum Wartungsmodus.
-- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten im Abschnitt [Umwälzpumpe: Ersatz für die DOOA-Pumpe](#umwälzpumpe-ersatz-für-die-dooa-pumpe) unten. Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zur bisherigen Annahme in [02](02_hardware.md) und läuft am 5-V-Kreis des Geräts mit. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
+- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten im Abschnitt [Umwälzpumpe: Ersatz für die DOOA-Pumpe](#umwälzpumpe-ersatz-für-die-dooa-pumpe) unten. Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zur bisherigen Annahme in [02](02_hardware.md) und läuft am 5-V-Kreis des Geräts mit. Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
 - **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt, wenn die Pumpe aus unserem 5-V-Kreis versorgt wird.
 
 ### Nebel: DOOA Mistflow
@@ -76,7 +76,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 - **Verschleißteil:** Schwingplatte alle 3–4 Monate tauschen. Ersatz und Werkzeug liegen bei. Dabei Netzteil ziehen, Gerät aus dem Wasser nehmen und abtrocknen, den O-Ring unter der Platte nicht entfernen, weiße Seite nach oben `[Hersteller]`.
 - **Läuft nur periodisch,** nicht dauerhaft.
 
-- **Versorgung:** Das Original-Netzteil liefert **24 V DC, max. 1 A** (Hohlstecker, Mitte Plus) `[Typenschild]`. Das passt zum Konzept in [02](02_hardware.md): Boost-Wandler 12 → 24 V (Pololu U3V50F24, ca. 2 A, E73), eingangsseitig per D4184 geschaltet, gerechnet mit ca. 27 W inklusive Wandlerverlust. Der Mistflow kann also direkt vom Gerät versorgt werden, sein eigenes Netzteil entfällt. Die 1 A sind die Grenze des Netzteils, der echte Verbrauch ist vermutlich kleiner. Messen ist nicht nötig, weil alles auf die vollen 1 A ausgelegt ist.
+- **Versorgung:** Das Original-Netzteil liefert **24 V DC, max. 1 A** (Hohlstecker, Mitte Plus) `[Typenschild]`. Das passt zum Konzept in [02](02_hardware.md): Boost-Wandler 12 → 24 V (Pololu U3V50F24, ca. 2 A, E73), eingangsseitig per D4184 geschaltet, gerechnet mit ca. 27 W inklusive Wandlerverlust. Der Mistflow kann also direkt vom Gerät versorgt werden, sein eigenes Netzteil entfällt. Die 1 A sind die Grenze des Netzteils, der echte Verbrauch ist vermutlich kleiner. Messen ist nicht nötig, weil alles auf die vollen 1 A ausgelegt ist. Im Betrieb misst das Gerät den Strom in der Zuleitung ohnehin (U13, E109), damit ein stehender Nebler auffällt.
 
 ### Licht: DOOA Sol Stand G
 

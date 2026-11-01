@@ -1,6 +1,6 @@
 # 13 · LED-Matrix (Houkem P1.25 64×32)
 
-*Stand: 29. Oktober 2026 · HUB75-Belegung per Mail vom Hersteller, Widerspruch bei A–D notiert, Kontakt zum Hersteller ausgereizt, offene Fragen jetzt unter „Reverse Engineering am Modul“. Davor 28.10.: HUB75-Pin 8 gemessen: GND, JP1 bleibt offen (E90). Zuvor am selben Tag: Stromanschluss über JST-XH (E99). Davor: Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
+*Stand: 1. November 2026 · Umbau, Teil A ([15](15_review.md)): Adressleitungen nach E108 (drei auf GPIO47, 48 und 2, Notlösung D auf GPIO38), Watchdog-Zeit und 3,3-V-Ausfall im sicheren Zustand (E111, E116). Davor 29.10.: HUB75-Belegung per Mail vom Hersteller, Widerspruch bei A–D notiert, Kontakt zum Hersteller ausgereizt, offene Fragen jetzt unter „Reverse Engineering am Modul“. Davor 28.10.: HUB75-Pin 8 gemessen: GND, JP1 bleibt offen (E90). Zuvor am selben Tag: Stromanschluss über JST-XH (E99). Davor: Anschluss und Pins jetzt in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe D (E89, E90). Prüfpunkt HUB75-Pin 8 ergänzt. Vorher 22.10.: Modul bestellt, noch nicht angekommen*
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das bestellte Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
 
@@ -94,7 +94,7 @@ Belegung laut Hersteller-Mail `[Hersteller-Mail]`. Sie entspricht der Standardbe
 
 **Kontakt ausgereizt (Nutzer, 29.10.2026):** Vom Hersteller sind keine weiteren Antworten zu erwarten. Was offen ist, klären wir selbst am Modul (Fragen unter „Reverse Engineering am Modul“).
 
-**Folge für die Pins:** GPIO47 (E) ist frei, jetzt doppelt bestätigt. Ob GPIO48 frei wird, bleibt offen: Stimmt Erklärung 1, vermutlich ja, stimmt Erklärung 2, nein.
+**Folge für die Pins (seit E108):** Die Leitung E entfällt. Gerechnet ist mit Erklärung 1, also drei Adressleitungen, sie liegen auf GPIO47, 48 und 2. Stimmt Erklärung 2 und werden alle vier gebraucht, kommt D als Notlösung auf GPIO38, die RGB-LED des Boards wird dann abgeklebt ([Verbindungstabelle](../../hardware/verbindungstabelle.md), D10). Das klärt der Display-Test mit dem ESP32 (Prio 1). Vor E108 hieß es hier: „GPIO47 (E) ist frei, ob GPIO48 frei wird, bleibt offen“, beide waren als Reserve gedacht.
 
 **Zuordnung ohne Strom ermitteln:** Mit dem Durchgangsprüfer von den HUB75-Pins über den DP2450 bis zu den Pins 2 (DIN), 3 (LCK) und 4 (BK) von UH1 messen. Am Puffer liegen Ein- und Ausgang meist gegenüber (wie beim 74HC245). Bei den Spaltentreibern ebenso prüfen, welcher HUB75-Pin auf welchen Chip geht.
 
@@ -106,7 +106,7 @@ Belegung laut Hersteller-Mail `[Hersteller-Mail]`. Sie entspricht der Standardbe
 - **Taktbudget:** 16 Takte × 64 Zeilen × 8 Bitebenen × 200 Hz ≈ 1,6 MHz pro Datenleitung, dazu der Zeilentakt. Weit unter dem, was Treiber und ESP32 können `[Einschätzung]`.
 - **Bildwiederholrate eher 200 Hz als 100 Hz.** Bei 1/64 Scan leuchtet jede Zeile nur kurz, bei 100 Hz kann man im Augenwinkel Flimmern sehen `[Einschätzung]`.
 - **Grafik und Ausgabe trennen.** Icons, Zahlen und Framebuffer unabhängig von der Ausgabeschicht schreiben. Dann lässt sich die Grafik schon vorher (z. B. am Rechner oder an einem Standard-Panel) entwickeln und nur die Ausgabeschicht hängt am Modul.
-- **Ressourcen am S3:** 14 GPIOs (6 Farbe, 5 Adresse, CLK, LAT, OE) plus Pegelwandler, dauerhaft die LCD-Peripherie mit DMA. Der Ausgabepuffer braucht grob 50–100 KB RAM, je nach Bitbreite und Zahl der Bitebenen `[Einschätzung]`.
+- **Ressourcen am S3:** 12 GPIOs (6 Farbe, 3 Adresse, CLK, LAT, OE), mit vier Adressleitungen 13 (E108), plus Pegelwandler, dauerhaft die LCD-Peripherie mit DMA. Der Ausgabepuffer braucht grob 50–100 KB RAM, je nach Bitbreite und Zahl der Bitebenen `[Einschätzung]`.
 
 ### Fertige Library?
 
@@ -125,9 +125,9 @@ Durch die Chip-Identifikation ist das meiste geklärt. Vom Hersteller kommt nich
 3. **Richtung der Zeilenkette:** Beginnt UH1 oben oder unten, läuft die „1“ von DIN nach OUT0 oder OUT15?
 4. **DP5125F:** Timing wie beim D, oder Init-Sequenz nötig? Kein Datenblatt zu erwarten, am Modul ausprobieren.
 5. **DP2450:** Nur Puffer (wie 74HC245), oder ein Baustein mit eigener Logik? Kein Datenblatt zu erwarten. Hinweis gibt Frage 1: Kommt jede Adressleitung an genau einem Bein an, und liegt ihr ein Bein gegenüber, das zu DIN, LCK oder BK führt, ist er vermutlich ein reiner Puffer.
-6. **Werden alle vier Adressleitungen gebraucht?** Entscheidet, ob GPIO48 Reserve wird (E89).
+6. **Werden alle vier Adressleitungen gebraucht?** Entscheidet, ob D als Notlösung auf GPIO38 muss (E108). Vor E108 entschied das, ob GPIO48 Reserve wird.
 
-**Test ohne ESP32 möglich** `[Einschätzung]`: Der Arduino Leonardo arbeitet mit 5-V-Pegeln und braucht deshalb keinen Pegelwandler. Für ein ganzes Bild ist er zu langsam, für statische Tests reicht er: wenige Pixel über R1 einschieben, mit LAT übernehmen, OE kurz auf Low, dann A–D nacheinander umschalten und beobachten, was passiert. Springt die leuchtende Zeile mit der Binärzahl, stimmt die Mail. Wandert sie nur bei Pulsen an einer bestimmten Leitung um eine Zeile weiter, ist es die Schiebekette, und die Leitung ist der Takt für die Zeilen. Vorsicht: Das Panel braucht dafür ein eigenes 5-V-Netzteil, nicht den USB-Anschluss. Nur wenige Pixel einschalten und OE nur kurz auf Low lassen, weil eine stehende Zeile die volle Last bekommt (siehe „Sicherer Zustand bei Absturz“).
+**Test ohne ESP32 möglich** `[Einschätzung]`, seit E108 aber nicht mehr nötig: Der Display-Test mit dem ESP32 (Prio 1) klärt die Frage ohnehin, und am Breadboard lassen sich die Adressleitungen danach frei zuordnen. Der Weg bleibt als Notlösung: Der Arduino Leonardo arbeitet mit 5-V-Pegeln und braucht deshalb keinen Pegelwandler. Für ein ganzes Bild ist er zu langsam, für statische Tests reicht er: wenige Pixel über R1 einschieben, mit LAT übernehmen, OE kurz auf Low, dann A–D nacheinander umschalten und beobachten, was passiert. Springt die leuchtende Zeile mit der Binärzahl, stimmt die Mail. Wandert sie nur bei Pulsen an einer bestimmten Leitung um eine Zeile weiter, ist es die Schiebekette, und die Leitung ist der Takt für die Zeilen. Vorsicht: Das Panel braucht dafür ein eigenes 5-V-Netzteil, nicht den USB-Anschluss. Nur wenige Pixel einschalten und OE nur kurz auf Low lassen, weil eine stehende Zeile die volle Last bekommt (siehe „Sicherer Zustand bei Absturz“).
 
 ## Pegel: 3,3 V reichen vermutlich nicht
 
@@ -155,7 +155,7 @@ Dazu kommt der Eigenverbrauch der Treiber. Beim DP5125D wird der LED-Strom über
 
 ## Sicherer Zustand bei Absturz
 
-Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft an bleiben. Sie leuchtet dann 64-mal heller als im Betrieb, mit voller Last auf diesen LEDs. Passend zu E5: OE per Widerstand auf „aus“ ziehen, sodass die Matrix dunkel ist, solange der ESP32 nicht aktiv treibt `[Einschätzung]`. **Umgesetzt (E90):** 10 kΩ Pull-up an OE vor dem Pegelwandler, OE auf einem Pin ohne Strapping-Funktion ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Ein Absturz, bei dem der ESP32 OE aktiv auf Low hält, bleibt möglich, dann hilft nur der Watchdog-Neustart.
+Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft an bleiben. Sie leuchtet dann 64-mal heller als im Betrieb, mit voller Last auf diesen LEDs. Passend zu E5: OE per Widerstand auf „aus“ ziehen, sodass die Matrix dunkel ist, solange der ESP32 nicht aktiv treibt `[Einschätzung]`. **Umgesetzt (E90):** 10 kΩ Pull-up an OE vor dem Pegelwandler, OE auf einem Pin ohne Strapping-Funktion ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Ein Absturz, bei dem der ESP32 OE aktiv auf Low hält, bleibt möglich, dann hilft nur der Watchdog-Neustart. Der kommt erst nach ca. 30 s (E111), so lange kann die Zeile leuchten. **Fällt der 3,3-V-Regler aus**, hält der Pull-up OE nicht mehr hoch, und eine Zeile kann dauerhaft leuchten. Das ist bewusst akzeptiert, mit einem Bedienhinweis (E116).
 
 ## Helligkeit und Calm Tech
 
@@ -174,7 +174,7 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 - [ ] Ist es wirklich V1.1 mit HUB75? Aufdrucke von Treiber- und Zeilenchips bestätigen.
 - [ ] HUB75-Signalzuordnung mit dem Durchgangsprüfer kartieren (vor allem A–D → DIN/LCK/BK der RT5960). Oder Binäradresse laut Hersteller-Mail? Siehe „Widerspruch bei A–D“.
 - [x] ~~**Vor dem ersten Anschluss:** HUB75-Pin 8 gegen GND messen. Ist er GND, bleibt der Jumper JP1 für E offen (E90).~~ Erledigt 28.10.2026: Pin 8 ist GND, JP1 bleibt offen. Gemessen mit einem Arduino Leonardo (Eingang mit Pull-up, Panel stromlos, Pin 4 an GND). Gegenprobe: Pin 7 (ein Signal) zeigt HIGH, Pin 8 wieder LOW.
-- [ ] Welche Adressleitungen werden gebraucht? Freie Leitungen so legen, dass GPIO47 und GPIO48 Reserve werden (E89). Seit 28.10.2026 sicher: E entfällt (Pin 8 ist GND), damit ist GPIO47 frei. Offen bleibt, ob auch A–D alle gebraucht werden (GPIO48).
+- [ ] Welche Adressleitungen werden gebraucht? E entfällt (Pin 8 ist GND, 28.10.2026). Drei Leitungen liegen auf GPIO47, 48 und 2 (E108), am Breadboard frei zuzuordnen. Werden alle vier gebraucht, D auf GPIO38 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), D10). Vor E108 sollten GPIO47 und GPIO48 hier Reserve werden.
 - [ ] DP2450: Ein- und Ausgänge zuordnen, Aufdruck nach weiteren Hinweisen absuchen.
 - [ ] Erst mit ESP32-HUB75-MatrixPanel-DMA probieren, bevor ein eigenes Protokoll geschrieben wird.
 - [ ] R-EXT ablesen, Stromaufnahme messen (volles Weiß, typische Anzeige).

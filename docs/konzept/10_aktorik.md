@@ -4,7 +4,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile,
 
 ## ATO-Pumpe (Nachfüllen)
 
-*Stand: 18. Oktober 2026, Beckenmaße ergänzt am 19. Oktober 2026, Elektrik am 28. Oktober 2026 an die Verbindungstabelle angepasst (Pumpen high-side, E96)*
+*Stand: 18. Oktober 2026, Beckenmaße ergänzt am 19. Oktober 2026, Elektrik am 28. Oktober 2026 an die Verbindungstabelle angepasst (Pumpen high-side, E96), am 1. November 2026 Schaltertyp (E112) und Schalter am MCP23017 (E108) nachgetragen*
 
 ### Anforderung
 
@@ -69,7 +69,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 **Elektrik**
 - Versorgung 5–6 V, mindestens 2 A (Pumpe ca. 5 W). Treiber: 1,8 A Dauer, 2,5 A Spitze, < 1 mA Ruhestrom.
-- **Eigener Buck-Wandler 12 → 6 V für beide Pumpen (Pololu D36V50F6), hinter dem Hauptschalter.** Jede Pumpe hat zusätzlich einen eigenen Schalter in der **Plus-Leitung** (P-Kanal-MOSFET, E96). Gründe:
+- **Eigener Buck-Wandler 12 → 6 V für beide Pumpen (Pololu D36V50F6), hinter dem Hauptschalter.** Jede Pumpe hat zusätzlich einen eigenen Schalter in der **Plus-Leitung** (P-Kanal-MOSFET SUP53P06-20-E3, E96, E112). Den Schalter steuert der MCP23017, das Servo-Signal kommt direkt vom ESP32 (E108). Eine Pumpe läuft also nur, wenn beide Signale stimmen. Gründe:
   - Am 5-V-Buck hängen schon ESP32, Sensorik, Umwälzpumpe und Matrix. 1,8 A dauernd und 2,5 A Spitze passen da nicht mehr dazu.
   - Die ATO-Pumpe ist eine **kritische Last** (Überschwemmung). Sie muss stromlos werden können, wenn Watchdog oder Firmware es verlangen, statt sich nur auf ein Stopp-Signal zu verlassen (Prinzip „sichere Zustände in Hardware“, E5).
   - **Plus statt Masse schalten:** Signal und Masse liegen am selben Stecker. Würde die Masse abgetrennt, flösse Strom über die Servo-Leitung in den ESP32 (V64).
@@ -103,11 +103,11 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 **2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [12](12_bestand_dooa.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.
 
-**3. Dünger-Pumpe.** ~~Offen~~ Entschieden am 22.10.2026: **ebenfalls DFR0523** (E42). Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem D4184, damit jede einzeln stromlos werden kann ([02](02_hardware.md)).
+**3. Dünger-Pumpe.** ~~Offen~~ Entschieden am 22.10.2026: **ebenfalls DFR0523** (E42). Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([02](02_hardware.md)). Seit E96 ist das ein P-Kanal-MOSFET in der Plus-Leitung, vorher war hier je ein D4184 vorgesehen.
 
 ## CO2-Anlage
 
-*Stand: 22. Oktober 2026, bestellt, noch nicht angekommen. Sicherung in „Elektrik“ am 28. Oktober 2026 auf 02 verwiesen*
+*Stand: 1. November 2026, das Set ist da (vom Nutzer nachgesehen). Rückmeldung des Schalters in „Elektrik“ nachgetragen (E102). Davor: 22. Oktober 2026 bestellt, Sicherung in „Elektrik“ am 28. Oktober 2026 auf 02 verwiesen*
 
 ### Bestellte Teile
 
@@ -137,6 +137,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 ### Elektrik
 
 - Zweig wie in [02](02_hardware.md): 12-V-Schiene → Hauptschalter → eigene Sicherung (Wert unter „Absicherung“ in [02](02_hardware.md)) → **D4184** → Magnetventil. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5, E94).
+- **Rückmeldung (E102):** Ein Spannungsteiler am geschalteten Minuspol zeigt dem MCP23017, ob das Ventil wirklich stromlos ist. So fällt ein durchlegierter Schalter auf, bevor er nachts CO2 einleitet. Was dann passiert, steht in E102 und E110.
 - **Ventilkabel nicht abschneiden.** Am Gehäuse eine passende Einbaubuchse vorsehen, dann bleibt das Ventil tauschbar und lässt sich mit dem beiliegenden Netzteil auch einzeln testen.
 - **Verwechslungsschutz:** durch Beschriftung von Kabeln und Anschlüssen (E80). Der Mistflow hat denselben Hohlstecker wie das Ventil.
 - **Polarität:** Die Spule ist unpolarisiert, die Freilaufdiode nicht. Belegung des beiliegenden Netzteils messen, üblich ist Mitte = Plus, und die Einbaubuchse genauso belegen.
