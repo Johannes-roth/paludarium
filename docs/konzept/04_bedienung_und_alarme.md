@@ -1,6 +1,6 @@
 # 04 · Bedienung und Alarme
 
-*Stand: 26. Oktober 2026. Interaktionskonzept am Gerät ergänzt (E59–E66): Seiten statt Popups, Vorauswahl nur nach eigener Eingabe, kein langer Druck. E56 und E57 entsprechend geändert. Verweis auf die Vorbild-Analyse (16) und Encoder oben (E67) ergänzt. Encoder-Modell gewählt (E68).*
+*Stand: 1. November 2026. Umbau, Teil A ([15](15_review.md)): Wartung unterdrückt nur die passenden Alarme (E124), Nebler im Bauteiltest ohne Messwert (E65), keine Seite „Luftfeuchte“ im Karussell (Nutzer), Encoder mit 32 Rasten (E120), Piezo PUI (E121), Bedienhinweis bei Matrix ohne 3,3 V (E116), Tasten-Pins seit E108 belegt, die Frage zur hängenden Matrix nach 08. Davor 26.10.: Interaktionskonzept am Gerät ergänzt (E59–E66): Seiten statt Popups, Vorauswahl nur nach eigener Eingabe, kein langer Druck. E56 und E57 entsprechend geändert. Verweis auf die Vorbild-Analyse (16) und Encoder oben (E67) ergänzt. Encoder-Modell gewählt (E68).*
 
 ## Calm Tech als übergeordnetes Designprinzip
 
@@ -57,7 +57,9 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 
 **Geändert am 22.10.2026:** Bisher war dafür eine eigene Status-LED vorgesehen, unabhängig von der Matrix. Sie entfällt aus Designgründen. **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und Piezo, und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
 
-**Zu prüfen:** Was zeigt die Matrix, wenn die Firmware hängt? Läuft die Ausgabe per DMA weiter (eingefrorenes Bild), oder bleibt der Zeilen-Scan stehen? Im zweiten Fall leuchtet womöglich eine Zeile dauerhaft mit vollem Strom. Das wäre hell und belastet die LEDs ([13](13_led_matrix.md)).
+**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([08](08_offene_fragen_und_ideen.md)). Hält der ESP32 OE fest, kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [13](13_led_matrix.md)).
+
+**Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile dauerhaft hell leuchten. Das ist bewusst akzeptiert. **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, das Gerät kurz vom Strom trennen, das Gehäuse öffnen, den Matrix-Stecker X5 abziehen und das Gerät wieder einstecken. Die Umwälzpumpe läuft dann weiter, die Matrix bleibt bis zur Reparatur dunkel.
 
 ### LED-Matrix
 
@@ -81,8 +83,8 @@ Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (
 | Kurz drücken | Löst den Button aus, der gerade den Fokus hat. Hat kein Button den Fokus, passiert nichts |
 
 - **Kein langer Druck.** Zurück geht über den Eintrag „Zurück“ am linken Anschlag oder durch Weggehen (E64). So kann ein Druck schon beim Herunterdrücken reagieren. Der lange Druck bleibt als Reserve unbelegt (V42).
-- Pins für 1–2 Tasten bleiben am MCP23017 reserviert, falls der Prototyp zeigt, dass sie fehlen (V43).
-- Gewählt ist ein Elma E33 mit 16 Rasten und IP68 (E68, Details in [17](17_encoder.md)).
+- Zeigt der Prototyp, dass Tasten fehlen (V43), bräuchten sie einen zweiten MCP23017. Die dafür reservierten Pins tragen seit E108 die Pumpenschalter.
+- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 statt 16 Rasten (E120, Details in [17](17_encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um, und der Ton pro Raste (E66) kommt doppelt so oft.
 
 ### Seiten: eine Sache pro Seite (E60)
 
@@ -92,8 +94,8 @@ Es gibt kein Dashboard und möglichst keine Listen, sondern immer **eine Sache p
 Ebene 0  Ruhe (dunkel, atmende Pixel) · in der Wartung: Wartungsseite
 
 Ebene 1  Karussell
-         |◀ [Alarm/Warnung] [Sperre] [ATO-Fehler] [Wartung] [Aktion läuft] · Temperatur · Luftfeuchte · Leitwert · … · Menü ▶|
-            └──────────────── erscheinen nur bei Bedarf ───────────────┘                                              immer ganz rechts
+         |◀ [Alarm/Warnung] [Sperre] [ATO-Fehler] [Wartung] [Aktion läuft] · Temperatur · Leitwert · … · Menü ▶|
+            └──────────────── erscheinen nur bei Bedarf ───────────────┘                                immer ganz rechts
 
 Ebene 2  Menü          |◀ Zurück · Nebel · Nachfüllen · Düngen · Wartung starten · Info ▶|
          Bauteiltest   |◀ Zurück · Heizer · Peltier · Nebler · ATO-Pumpe · Dünger · CO2 · Umwälzpumpe ▶|   (über „Test“ auf der Wartungsseite)
@@ -104,6 +106,8 @@ Ebene 3  Info          |◀ Zurück · Verbindungen · Firmware und Uptime · Le
 **Anschlag statt Kreis:** Jede Reihe hat einen Anfang und ein Ende. Am Ende geht es nicht weiter, ein eigener Ton und ein kurzes Zurückfedern der Seite zeigen den Anschlag. Damit geht vieles blind:
 - **Kräftig nach links** heißt im Karussell immer: das Wichtigste. In Menü und Bauteiltest: „Zurück“.
 - **Kräftig nach rechts** heißt im Karussell immer: Menü, egal wie viele Sonderseiten gerade da sind.
+
+Eine Statusseite „Luftfeuchte“ gibt es nicht, das Gerät hat keinen Feuchtesensor (Nutzer, 01.11.2026, vorher stand sie im Karussell).
 
 **Sonderseiten** erscheinen nur bei Bedarf, immer links und nach Wichtigkeit geordnet. Sie verschieben die Statusseiten, das Menü bleibt am Anschlag.
 
@@ -168,7 +172,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 
 - Nach ein paar Sekunden ohne Eingabe kehrt das Gerät **nach Hause** zurück. Das erledigt die meisten Wege zurück: aufwecken, draufschauen, weggehen.
 - **Zuhause** ist normalerweise der dunkle Ruhezustand. **Während der Wartung ist es die Wartungsseite** mit dem Countdown, die Anzeige geht dann nicht in den Ruhezustand.
-- **Die laufende Wartung ist überall sichtbar**, auf jeder Seite und im Ruhezustand. Sie unterdrückt Alarme, wer sie vergisst, verlässt sich auf eine Überwachung, die gerade aus ist. Darstellung offen: Rahmen in der Wartungsfarbe, Statusleiste oder die atmenden Pixel in der Wartungsfarbe. Favorit ist Rahmen plus atmende Pixel ([08](08_offene_fragen_und_ideen.md)).
+- **Die laufende Wartung ist überall sichtbar**, auf jeder Seite und im Ruhezustand. Sie unterdrückt die passenden Alarme (E124), wer sie vergisst, verlässt sich auf eine Überwachung, die zum Teil gerade aus ist. Darstellung offen: Rahmen in der Wartungsfarbe, Statusleiste oder die atmenden Pixel in der Wartungsfarbe. Favorit ist Rahmen plus atmende Pixel ([08](08_offene_fragen_und_ideen.md)).
 - Wer die Wartungsseite verlässt, um z. B. die Temperatur anzusehen, **beendet die Wartung nicht**.
 
 ### Wartung und Bauteiltest (E56, E65)
@@ -190,9 +194,10 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 |---|---|
 | Heizer | Wassertemperatur |
 | Peltier | Wassertemperatur |
-| Nebler | Luftfeuchte |
 | ATO-Pumpe | Füllstandssensor nass oder trocken |
-| Dünger-Pumpe, CO2-Ventil, Umwälzpumpe | Kein passender Sensor, man schaut hin |
+| Nebler, Dünger-Pumpe, CO2-Ventil, Umwälzpumpe | Kein passender Sensor, man schaut hin (Nebler: E65, geändert 01.11.2026, vorher „Luftfeuchte“) |
+
+- **Ein Leck und Fehler am Gerät** werden auch im Bauteiltest gemeldet (E124).
 
 - **Wer die Seite verlässt, schaltet das Bauteil aus.** So läuft höchstens das Bauteil der sichtbaren Seite, und nichts läuft roh weiter, das man nicht mehr sieht.
 - Der Bauteiltest endet spätestens mit dem Wartungsmodus.
@@ -222,7 +227,7 @@ Die offenen Fragen zum Interaktionskonzept stehen in [08](08_offene_fragen_und_i
 
 Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Bestätigungstöne, Vorwarnung, Alarm). Im Rest des Dokuments heißt er der Einfachheit halber „Piezo“.
 
-**Entschieden am 22.10.2026: Piezo, kein Lautsprecher.** Gewählt ist der Murata PKM22EPPH4001-B0 ([02](02_hardware.md)). Zur Einordnung der Vergleich:
+**Entschieden am 22.10.2026: Piezo, kein Lautsprecher.** Gewählt war der Murata PKM22EPPH4001-B0, bestellt ist der PUI Audio AT-2440-TWT-R, weil der Murata ausläuft (E121, [02](02_hardware.md)). Für Töne und Klang ändert sich nichts. Zur Einordnung der Vergleich:
 
 | | Passiver Piezo + Transistor | Kleiner Lautsprecher + I²S-Verstärker (z. B. MAX98357A) |
 |---|---|---|
@@ -230,7 +235,7 @@ Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Best�
 | Lautstärke | Sehr laut bei wenig Strom, gut für Alarme | Ausreichend laut (bis ca. 3 W), in Stufen regelbar |
 | Robustheit | Unverwüstlich, unempfindlich gegen Feuchte | Membran braucht Schutz vor Feuchte und eine kleine Resonanzkammer im Gehäuse |
 | Pins | 1 (PWM) | 3 (I²S), dazu Abschaltung des Verstärkers, damit er nachts nicht rauscht |
-| Platz | Scheibe ca. 20 mm | Lautsprecher ca. 20–30 mm plus Verstärkerplatine (ca. 18 × 18 mm) |
+| Platz | Scheibe ca. 24 mm (PUI) | Lautsprecher ca. 20–30 mm plus Verstärkerplatine (ca. 18 × 18 mm) |
 
 **Was mit dem Piezo fürs Sounddesign geht:** Töne beliebiger Höhe, Melodien, Glissandi (gleitende Tonhöhe), Rhythmen, Triller, Pausen. Lautstärke über das Tastverhältnis. Am besten klingen Töne zwischen ca. 2 und 5 kHz, darunter wird er leiser. Ein- und Ausblenden geht nur grob. Das Sounddesign lebt also eher von Tonfolgen und Rhythmus als von Klangfarbe.
 
@@ -290,7 +295,7 @@ Manche Zustände lassen sich nicht sofort beheben, z. B. ist das Becken im Hochs
 - **„Schlimmer“ ist fest definiert**, sonst ginge er bei jedem Zehntelgrad wieder los: Die nächste Stufe wird erreicht (Warnung wird Alarm), oder der Wert entfernt sich um einen festen Betrag weiter, z. B. 1 °C. Dann beginnt sofort eine neue Eskalation, die man wieder quittieren kann.
 - **Erinnerung nur selten und je nach Schwere:** Bei einer Warnung höchstens eine Erinnerung am nächsten Morgen, falls es dann noch so ist. Bei einem Alarm nach einigen Stunden.
 - Ein Alarm erlischt erst, wenn der Messwert wieder sicher im Normalbereich ist (mit Hysterese).
-- **Es gibt kein eigenes Stummschalten** (V34). Wer sich um ein Problem kümmert, steht am Becken und schaltet den Wartungsmodus ein. Der unterdrückt die passenden Alarme, mit Ablaufzeit.
+- **Es gibt kein eigenes Stummschalten** (V34). Wer sich um ein Problem kümmert, steht am Becken und schaltet den Wartungsmodus ein. Der unterdrückt die passenden Alarme, mit Ablaufzeit. Ein Leck und Fehler am Gerät kommen trotzdem durch (E124).
 
 Beispiel Hochsommer: Das Becken hat 26 °C, es kommt eine Push-Nachricht, du quittierst. Danach ist Ruhe. Erreicht es 27 °C, kommt eine neue Meldung. Erst im wirklich gefährlichen Bereich eskaliert es bis zum Piezo.
 

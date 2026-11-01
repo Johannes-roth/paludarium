@@ -1,6 +1,6 @@
 # 06 · Plattform
 
-*Stand: 23. Oktober 2026. Web-App als Zentrale (E50) und ihre Bedienfunktionen ergänzt. E50 präzisiert: Bauteiltest nur am Gerät, Wartung verlängern und Aktionen stoppen auch hier (E56, E57).*
+*Stand: 1. November 2026. Verweis auf die offene Backend-Frage in 08 (Umbau, Teil A, [15](15_review.md)). Davor 23.10.: Web-App als Zentrale (E50) und ihre Bedienfunktionen ergänzt. E50 präzisiert: Bauteiltest nur am Gerät, Wartung verlängern und Aktionen stoppen auch hier (E56, E57).*
 
 ## Was die Plattform können muss
 
@@ -58,7 +58,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 | Web-App-Hosting | Nicht enthalten → zusätzlicher Hoster nötig | **Enthalten** |
 | Sonstiges | Open Source, Umzug auf eigenen Server möglich. Sehr verbreitet bei KI-Coding-Werkzeugen | Ein Anbieter für Datenbank, Hosting, Funktionen und Push |
 
-**Noch offen.** Fachlich passt Supabase besser zu Messreihen. Beim Prinzip „wenige Dienste“ hat Firebase einen Vorteil, weil Hosting und Push dabei sind. Preise und Limits vor der Entscheidung erneut prüfen.
+**Noch offen**, die Frage steht in [08](08_offene_fragen_und_ideen.md) („Plattform“). Fachlich passt Supabase besser zu Messreihen. Beim Prinzip „wenige Dienste“ hat Firebase einen Vorteil, weil Hosting und Push dabei sind. Preise und Limits vor der Entscheidung erneut prüfen.
 
 ### Worauf achten
 

@@ -2,7 +2,7 @@
 
 Ein smartes Nano-Paludarium: ein Steuergerät um ein DOOA System Terra 30, das Temperatur, Nachfüllen, CO2, Dünger und Nebel selbstständig regelt, mit eigener Web-App und Anbindung an Apple Home.
 
-Das Projekt steht kurz vor dem großen Review. Danach beginnt der Aufbau auf dem Breadboard.
+Das Konzept steht, der Technik-Review ist abgeschlossen, und die Teile für die ersten Ausbaustufen sind bestellt. Als Nächstes kommt der Aufbau auf dem Breadboard. Wo das Projekt genau steht: [`00_README.md`](docs/konzept/00_README.md), „Wo das Projekt steht“.
 
 ## Wo was liegt
 

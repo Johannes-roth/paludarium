@@ -1,6 +1,6 @@
 # Smartes Nano-Paludarium – Projektübersicht
 
-*Stand: 28. Oktober 2026. „Wo das Projekt steht“: Weg zur Bestellung (E107). Davor: Aufbauplan ergänzt (`hardware/aufbauplan/`). Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
+*Stand: 1. November 2026. „Wo das Projekt steht“: bestellt, Technik-Review abgeschlossen, Umbau Teil A erledigt. Davor 28.10.: „Wo das Projekt steht“: Weg zur Bestellung (E107). Davor: Aufbauplan ergänzt (`hardware/aufbauplan/`). Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
 
 ## Worum es geht
 
@@ -52,9 +52,10 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 
 ## Wo das Projekt steht
 
-- **Konzept:** Die Hardware-Komponenten sind weitgehend gewählt, das Interaktionskonzept am Gerät steht (E59–E66).
+- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../../hardware/bestellliste.md)). Das Interaktionskonzept am Gerät steht (E59–E66).
 - **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [18](18_projektplan.md), Heizen und Kühlen kommen zuletzt.
-- **Als Nächstes:** der Weg zur Bestellung ([18](18_projektplan.md), E107). Vom Technik-Review ([15](15_review.md)) sind Schritt 1, die [Verbindungstabelle](../../hardware/verbindungstabelle.md), und Schritt 2, die [Ausfallanalyse](../../hardware/ausfallanalyse.md), erledigt. Es folgen die Checkliste nach Fehlerklassen (zuerst Prio 1 und 2), der zweite Blick von außen und die Bestellliste. Danach Aufbau auf dem Breadboard, beginnend mit dem Display. Der Doku-Review folgt beim Umbau des Repos vor dem ersten Code.
+- **Technik-Review abgeschlossen** ([15](15_review.md)): [Verbindungstabelle](../../hardware/verbindungstabelle.md), [Ausfallanalyse](../../hardware/ausfallanalyse.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Teil A des Umbaus (Funde aus 15 in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
+- **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([18](18_projektplan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden und Teil B des Umbaus ([08](08_offene_fragen_und_ideen.md), „Review“ und „Umbau des Repos“).
 - **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([06](06_plattform.md)). Alle übrigen offenen Fragen stehen in [08](08_offene_fragen_und_ideen.md).
 
 ## Die Dokumente

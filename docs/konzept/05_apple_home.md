@@ -1,6 +1,6 @@
 # 05 · Apple Home und Matter
 
-*Stand: 27. Oktober 2026. Optionaler Leckagesensor unter dem Becken (V58). Vorher 23.10.2026: Rolle von Apple Home (E50) und Einrichtung ergänzt.*
+*Stand: 1. November 2026. Pairing-Code und Backend-Schlüssel in der `.env`-Datei statt im Repo (Umbau, Teil A, [15](15_review.md)). Davor 27.10.: Optionaler Leckagesensor unter dem Becken (V58). Vorher 23.10.2026: Rolle von Apple Home (E50) und Einrichtung ergänzt.*
 
 ## Rolle von Apple Home
 
@@ -71,8 +71,8 @@ Gerät: Umgebungslichtsensor prüft, ob es wirklich hell ist
 
 Gilt für ein Gerät, das nur ein Nutzer hat. Am Gerät selbst gibt es dafür keine Funktionen (V36).
 
-- **Koppeln:** Ein noch nicht gekoppeltes Matter-Gerät öffnet das Pairing nach dem Start von selbst. Man scannt den Code mit der Home-App. Dabei übergibt Apple Home per Bluetooth auch die WLAN-Zugangsdaten. Der Code steht auf einem Aufkleber unter dem Gerät und im Doku-Repo.
-- **Zugang zum Backend:** Wird beim Flashen fest in die Firmware eingetragen. Damit gehört das Gerät automatisch zum eigenen Konto, ein Verknüpfungscode ist nicht nötig.
+- **Koppeln:** Ein noch nicht gekoppeltes Matter-Gerät öffnet das Pairing nach dem Start von selbst. Man scannt den Code mit der Home-App. Dabei übergibt Apple Home per Bluetooth auch die WLAN-Zugangsdaten. Der Code steht auf einem Aufkleber unter dem Gerät und in einer `.env`-Datei, die per `.gitignore` nicht ins Repo kommt. Im Repo selbst steht er nicht, auch nicht, solange es privat ist (vorher hieß es hier „im Doku-Repo“).
+- **Zugang zum Backend:** Wird beim Flashen fest in die Firmware eingetragen. Der Schlüssel kommt dabei aus der `.env`-Datei, nicht aus dem Code im Repo. Damit gehört das Gerät automatisch zum eigenen Konto, ein Verknüpfungscode ist nicht nötig.
 - **WLAN-Wechsel** (neuer Router, neues Passwort): Apple Home ändert die WLAN-Daten nicht nachträglich. Deshalb den Speicher des ESP32 per USB am Laptop löschen und neu koppeln. Passiert alle paar Jahre.
 - **Werksreset:** genauso, per USB am Laptop.
 
