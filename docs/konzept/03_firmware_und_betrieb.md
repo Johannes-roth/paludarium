@@ -1,21 +1,21 @@
 # 03 · Firmware und Betrieb
 
-*Stand: 28. Oktober 2026. Obergrenze präzisiert (E105: nicht abschalten, solange gekühlt wird, Nebler nie gesperrt), klemmendes Peltier (E106). Davor: Aus der Ausfallanalyse: Rückmeldungen (E101, E102), Ausfallszenario I²C-Bus, feste Obergrenze der Wassertemperatur als Schutzregel (E105) statt der Diagnose „Temperatur steigt, obwohl nichts heizt“. Davor am selben Tag: Verriegelung Nebler ⟷ Peltier nur noch Reserve (E30), Hinweis auf die Folgen der Schaltung für die Firmware ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 27.10.: Leckage: Sensor im Rucksack, Reaktion ohne Hauptschalter (E78, E79, V57, V58). Watchdog-Sperre übersteht Stromausfall, Rückmeldung an den ESP32 (E75). Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
+*Stand: 1. November 2026. Umbau, Teil A ([15](15_review.md)): Wartung unterdrückt nur die passenden Alarme (E124), Leck stoppt den Nebler nicht mehr (E110), Peltier in Stufe 3 über D4184 (E97), Watchdog-Zeiten (E111), zweiter I²C-Bus (E108), Strommessung als Diagnose (E109, E115), Restrisiken E102 und E116, ATO-Frage nur noch in 08. Davor 28.10.: Obergrenze präzisiert (E105: nicht abschalten, solange gekühlt wird, Nebler nie gesperrt), klemmendes Peltier (E106). Davor: Aus der Ausfallanalyse: Rückmeldungen (E101, E102), Ausfallszenario I²C-Bus, feste Obergrenze der Wassertemperatur als Schutzregel (E105) statt der Diagnose „Temperatur steigt, obwohl nichts heizt“. Davor am selben Tag: Verriegelung Nebler ⟷ Peltier nur noch Reserve (E30), Hinweis auf die Folgen der Schaltung für die Firmware ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 27.10.: Leckage: Sensor im Rucksack, Reaktion ohne Hauptschalter (E78, E79, V57, V58). Watchdog-Sperre übersteht Stromausfall, Rückmeldung an den ESP32 (E75). Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
 
 ## Regelung
 
 ### Sommer: Kühlen
-H-Brücke in Richtung „Kühlen“, Zweipunktregelung mit Hysterese (z. B. ein bei 22,5 °C, aus bei 21,5 °C). Die Lüfterdrehzahl folgt per PWM der Kühlkörpertemperatur. Das Peltier wird **nur ein- und ausgeschaltet, nicht per PWM gedimmt**: Schnelle Thermozyklen sind der Hauptverschleißmechanismus von Peltier-Elementen, wenige lange Zyklen schonen es.
+In Stufe 3 schaltet ein D4184 das Peltier ein und aus (E97), ab Stufe 4 die H-Brücke in Richtung „Kühlen“ ([18](18_projektplan.md)). Zweipunktregelung mit Hysterese (z. B. ein bei 22,5 °C, aus bei 21,5 °C). Die Lüfterdrehzahl folgt per PWM der Kühlkörpertemperatur. Das Peltier wird **nur ein- und ausgeschaltet, nicht per PWM gedimmt**: Schnelle Thermozyklen sind der Hauptverschleißmechanismus von Peltier-Elementen, wenige lange Zyklen schonen es.
 
 ### Winter: Heizen
-Primär über den Heizer (1–2× Nissō Super Mini, E71, [19](19_heizung.md)), gleiche Hysterese-Logik. Der Heizer hat einen eigenen festen Thermostat (26 °C ± 2,5 °C). Die Solltemperatur bleibt deshalb **deutlich unter 23,5 °C**, sonst schaltet er sich selbst ab, und die Diagnose „Heizung wirkt nicht“ meldet einen Fehler, den es nicht gibt. **Die Einschaltdauer wird mitgeschrieben:** Sie misst nebenbei den echten Wärmebedarf (Einschaltdauer × Heizleistung = Wärmeverlust des Beckens) und zeigt, ob ein zweiter Heizer nötig ist ([18](18_projektplan.md), Stufenplan Temperatur). Peltier-Heizen als Backup: H-Brücke in Richtung „Heizen“, Noctua auf Minimaldrehzahl. Beim Wechsel der Stromrichtung gilt eine **Totzeit von ca. 5 Minuten stromlos**, damit sich das Temperaturgefälle im Element abbaut. Das vermeidet mechanischen Stress auf die internen Lötstellen.
+Primär über den Heizer (1–2× Nissō Super Mini, E71, [19](19_heizung.md)), gleiche Hysterese-Logik. Der Heizer hat einen eigenen festen Thermostat (26 °C ± 2,5 °C). Die Solltemperatur bleibt deshalb **deutlich unter 23,5 °C**, sonst schaltet er sich selbst ab, und die Diagnose „Heizung wirkt nicht“ meldet einen Fehler, den es nicht gibt. **Die Einschaltdauer wird mitgeschrieben:** Sie misst nebenbei den echten Wärmebedarf (Einschaltdauer × Heizleistung = Wärmeverlust des Beckens) und zeigt, ob ein zweiter Heizer nötig ist ([18](18_projektplan.md), Stufenplan Temperatur). Peltier-Heizen als Backup (ab Stufe 4): H-Brücke in Richtung „Heizen“, Noctua auf Minimaldrehzahl. Beim Wechsel der Stromrichtung gilt eine **Totzeit von ca. 5 Minuten stromlos**, damit sich das Temperaturgefälle im Element abbaut. Das vermeidet mechanischen Stress auf die internen Lötstellen.
 
 ### ATO (Nachfüllen)
 - Sensor 1 (Arbeitsniveau) trocken → Peristaltikpumpe läuft, bis Sensor 1 wieder nass ist.
 - Sensor 2 (Überfüllschutz) nass → Pumpe hart aus, Alarm.
 - Maximale Pumplaufzeit **pro Nachfüllvorgang** und **pro Tag**. Wird eine Grenze erreicht, stoppt die Pumpe und es gibt eine Warnung.
 
-> ⚠️ **Offen:** Die Pumpen-Recherche nutzt die zwei Sensoren als Start und Stopp (180 ml dazwischen). Das widerspricht der Rolle von Sensor 2 als Überfüllschutz. Siehe [10](10_aktorik.md) und [08](08_offene_fragen_und_ideen.md).
+**Offen:** welche Rolle die zwei Sensoren haben. Frage und Optionen stehen in [08](08_offene_fragen_und_ideen.md) („Rolle der Füllstandssensoren klären“).
 
 **Ergänzt aus der Pumpen-Recherche** ([10](10_aktorik.md)):
 - **Entprellung:** Ein Sensor gilt erst nach 10–30 s durchgehend gleichem Signal als umgeschaltet (Wellen).
@@ -67,7 +67,7 @@ Begründung: Eine Verschiebung um ein paar Stunden ist für die meisten Bewohner
 | Modus | Was er tut | Ende |
 |---|---|---|
 | **Nachtruhe** | Kein Nebel, kein Nachfüllen (ATO), Matrix aus, Bedienungstöne aus, nicht dringende Warnungen warten bis zum Aufwachen | Tagesbeginn |
-| **Wartung** | Stoppt alle Pumpen **einschließlich der Umwälzpumpe** (E58), Heizung, Nebler und Alarme, z. B. für Wasserwechsel. Der Mistflow muss stromlos sein, bevor man ihn aus dem Wasser nimmt ([12](12_bestand_dooa.md)). Startet auch automatisch mit einer Kalibrierung aus der Web-App (E54). Die Matrix bleibt an, die laufende Wartung ist auf jeder Seite sichtbar (E64) | **Automatisch nach z. B. 30 Minuten**, damit man es nicht vergessen kann. 2 Minuten vorher Vorwarnung, verlängern oder beenden auf der Wartungsseite (E56, Bedienung in [04](04_bedienung_und_alarme.md)) |
+| **Wartung** | Stoppt alle Pumpen **einschließlich der Umwälzpumpe** (E58), Heizung und Nebler, z. B. für Wasserwechsel. Sie unterdrückt **nur die passenden Alarme**, also die der Funktionen, die sie stoppt oder die man bei ihr absichtlich stört. Ein Leck und Fehler am Gerät selbst kommen immer durch, auch im Bauteiltest (E124, vorher hieß es hier „stoppt … Alarme“). Der Mistflow muss stromlos sein, bevor man ihn aus dem Wasser nimmt ([12](12_bestand_dooa.md)). Startet auch automatisch mit einer Kalibrierung aus der Web-App (E54). Die Matrix bleibt an, die laufende Wartung ist auf jeder Seite sichtbar (E64) | **Automatisch nach z. B. 30 Minuten**, damit man es nicht vergessen kann. 2 Minuten vorher Vorwarnung, verlängern oder beenden auf der Wartungsseite (E56, Bedienung in [04](04_bedienung_und_alarme.md)) |
 | **Bauteiltest** | Einzelne Bauteile roh ein und aus, nur innerhalb des Wartungsmodus und nur am Gerät (E50, E51). Eine Seite pro Bauteil, es läuft höchstens das Bauteil der sichtbaren Seite (E65) | Bauteil aus, sobald man seine Seite verlässt. Spätestens mit dem Wartungsmodus |
 | **Aktion** (z. B. Nebel für einige Minuten, jetzt nachfüllen, jetzt düngen) | Übersteuert den Automatikbetrieb, mit denselben Schutzregeln wie die Automatik (Laufzeitgrenzen, Sensoren) | **Zeitlich bzw. mengenmäßig begrenzt**, danach zurück zur Automatik. Vorzeitig stoppbar (E57) |
 
@@ -96,7 +96,8 @@ Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist d
 | Temperatur steigt während jeder Nebelsession | Normal: Der Mistflow gibt Wärme ans Wasser ab | Kein Fehler, aber bei der Kühlleistung im Sommer einplanen ([12](12_bestand_dooa.md)) |
 | Licht soll an sein, Lichtsensor sieht dunkel | Steckdose oder Apple-Home-Automation hat nicht geschaltet | |
 | Messwert ändert sich unmöglich schnell | Sensorfehler | Plausibilitätsprüfung |
-| Rückmeldung passt nicht zum Sollzustand (Hauptschalter, CO2-Schalter) | Schalter durchlegiert oder unterbrochen, Ventilkabel ab | Hauptschalter aus, Alarm (E101, E102) |
+| Rückmeldung passt nicht zum Sollzustand (Hauptschalter, CO2-Schalter) | Schalter durchlegiert oder unterbrochen, Ventilkabel ab | Hauptschalter: Alarm, der Betrieb läuft weiter (E101, E110). CO2-Schalter: Alarm, CO2 bleibt aus, Hauptschalter aus, in der CO2-Zeit erst zu deren Ende (E102, E110) |
+| Strom von Nebler oder Umwälzpumpe passt nicht (U13, U14) | Last steht (Sicherung, Wandler, Kabel, Gerät), Motor blockiert, Schalter klemmt | Alarm (E109). Überstrom am Nebler länger als ca. 5 s: Nebler aus (E115) |
 
 **CO2:** Ohne pH-Sensor im Gerät gibt es keine Kurzzeit-Diagnose für das CO2 („Flasche leer“, „Ventil undicht“). Ersatz ist offen, siehe [08](08_offene_fragen_und_ideen.md). Die alten pH-Diagnosen stehen im Archiv von [09](09_sensorik.md).
 
@@ -120,7 +121,7 @@ Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist d
 
 ### Der externe Watchdog
 
-Prinzip Totmannschaltung (wie das Pedal beim Lokführer): Der ESP32 gibt einem kleinen externen Chip alle paar Sekunden einen Impuls. Bleibt er aus, gibt der Chip den Hauptschalter nicht mehr frei und startet den ESP32 neu.
+Prinzip Totmannschaltung (wie das Pedal beim Lokführer): Der ESP32 gibt einem kleinen externen Chip regelmäßig einen Impuls. Bleibt er ca. 3 s aus, gibt der Chip den Hauptschalter nicht mehr frei, nach ca. 30 s startet er den ESP32 neu. Im Normalbetrieb setzt der Impuls nie aus (E111, Details in [14](14_watchdog_hauptschalter.md)).
 
 - **Warum extern?** Der interne Watchdog sitzt im selben Chip und kann bei einem seltsamen Zustand (Spannungseinbruch, Hängen im Boot) mit betroffen sein. Außerdem startet er nur neu und schaltet keine Lasten ab. Der externe hält die Lasten auch während Neustart und Boot-Schleife aus.
 - **Wichtig:** Den Impuls **nicht blind per Timer** senden, sondern erst nach einem sauberen Durchlauf der Hauptschleife (Sensoren gelesen, Plausibilität geprüft, Aktoren gesetzt). Sonst „lebt“ die Firmware für den Watchdog, obwohl die Regelung hängt.
@@ -135,13 +136,17 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 
 **Seit E58:** Hängt die Firmware mitten im Wasserwechsel, läuft die Umwälzpumpe nach dem Neustart an, weil ihr sicherer Zustand „an“ ist. Ob die Wartung einen Neustart übersteht, ist offen ([08](08_offene_fragen_und_ideen.md)).
 
+**Seit E102 und E110:** Zeigt die Rückmeldung des CO2-Schalters außerhalb der CO2-Zeit „bestromt“, geht der Hauptschalter aus, mit ihm Nebler und Heizer. Das passiert auch bei harmlosen Ursachen (Ventilkabel ab, Spule offen, F6 ausgelöst), die Firmware kann sie nicht vom durchlegierten Schalter unterscheiden ([Verbindungstabelle](../../hardware/verbindungstabelle.md), G48).
+
+**Seit E116:** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile der Matrix dauerhaft hell leuchten. Für Tiere und Pflanzen ungefährlich, die Umwälzpumpe läuft weiter. Bedienhinweis in [04](04_bedienung_und_alarme.md).
+
 ## Ausfallszenarien
 
 | Szenario | Was passiert | Schutz |
 |---|---|---|
 | Kurzer Stromausfall | Alles steht. Das Wasser puffert die Temperatur für Stunden | Sauberer Neustart, **nichts nachholen**, Dauer per RTC notieren und melden. Cloud-Wächter alarmiert |
-| Flackernder Strom | Ständige Neustarts, Stress für das Peltier | Boot-Schleifen erkennen → Notbetrieb |
-| Firmware hängt | Regelung steht still | Externer Watchdog startet neu, Lasten aus; die atmenden Pixel der Matrix bleiben stehen. Die Umwälzpumpe läuft weiter (E58) |
+| Flackernder Strom | Ständige Neustarts, Stress für das Peltier | Boot-Schleifen erkennen → Notbetrieb. Was „Notbetrieb“ hier heißt, ist offen ([08](08_offene_fragen_und_ideen.md)) |
+| Firmware hängt | Regelung steht still | Externer Watchdog: Lasten nach ca. 3 s aus, Neustart nach ca. 30 s (E111); die atmenden Pixel der Matrix bleiben stehen. Die Umwälzpumpe läuft weiter (E58) |
 | Fehlerhaftes Update | Gerät startet nicht mehr | Zwei Firmware-Partitionen mit automatischem Zurückrollen |
 | Heizung bleibt an | Überhitzung | Hauptschalter, fester Thermostat im Heizer (spätestens ca. 28,5 °C, E71). Beim Peltier-Heizen nur der Hauptschalter |
 | **ATO-Pumpe bleibt an** | **Überschwemmung** | Überfüllsensor, Laufzeitgrenze, Hauptschalter, Vorratsbehälter kleiner als freier Platz im Becken |
@@ -154,8 +159,8 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 | Lüfter fällt aus | Warme Seite des Peltier überhitzt | Tacho überwachen, Peltier abschalten |
 | Sensor defekt oder widersprüchlich | Falsche Regelung | Redundanz, Plausibilität, sicherer Zustand |
 | Wasser läuft aus dem Becken | Leeres Becken | Auffällig häufiges Nachfüllen (oben), ATO durch die Tankgröße begrenzt (E7). Kein verkabelter Sensor unter dem Becken (V58), optional ein Apple-Home-Sensor ([05](05_apple_home.md)) |
-| I²C-Bus hängt | Ausgänge des MCP23017 frieren ein, Füllstand und Leck unlesbar | Hauptschalter aus, ATO und Dünger gesperrt, Reset über den Watchdog. Bleibt der Bus tot: Hauptschalter aus und Alarm, kein Notbetrieb (V68) ([Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1). Zweiter Bus, sobald Pins frei sind (E100) |
-| Wasser im Gerät (Schlauch abgesprungen, Kondensat, Brücke undicht) | Wasser an der Elektronik | Konstruktion des Rucksacks (E78). Leckagesensor im Rucksackboden (E79): **Nebler, ATO- und Dünger-Pumpe stoppen, Alarm.** Heizer, Peltier und Umwälzpumpe laufen weiter, der Hauptschalter bleibt unberührt (V57) |
+| I²C-Bus hängt | Ausgänge des MCP23017 frieren ein, Füllstand und Leck unlesbar | Hauptschalter aus, ATO und Dünger gesperrt, Reset über den Watchdog. Bleibt der Bus tot: Hauptschalter aus und Alarm, kein Notbetrieb (V68) ([Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1). Am ersten Bus hängt seit E108 nur der MCP23017, RTC, Lichtsensor, EZO-EC und Strommesser am zweiten (E100, E108) |
+| Wasser im Gerät (Schlauch abgesprungen, Kondensat, Brücke undicht) | Wasser an der Elektronik | Konstruktion des Rucksacks (E78). Leckagesensor im Rucksackboden (E79): **ATO- und Dünger-Pumpe stoppen, Alarm.** Der Nebler läuft weiter, die Alarmseite bietet „Nebler stoppen“, falls das Wasser vom Nebel kommt (E110, vorher stoppte auch er). Heizer, Peltier und Umwälzpumpe laufen weiter, der Hauptschalter bleibt unberührt (V57). Der Alarm kommt auch in der Wartung durch (E124) |
 | Vorratstank undicht (Ventil, Klebestelle) | Osmosewasser oder Dünger läuft am Tankplatz aus | Tank fasst wenig (E7). Kein Leckagesensor am Tankplatz (V58) |
 | WLAN oder Internet weg | Kein Logging, keine Push-Nachrichten | Gerät arbeitet weiter, puffert, eskaliert lokal |
 | Backend ausgefallen | Kein Logging, keine Erinnerungen | Gerät arbeitet weiter; Eskalation mangels Reaktion bis zum Piezo |

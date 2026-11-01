@@ -1,5 +1,7 @@
 # 01 · Architektur
 
+*Stand: 26. Oktober 2026 (Umzug ins Repo). Beim Umbau, Teil A am 1. November 2026 gegengelesen, ohne inhaltliche Änderung ([15](15_review.md)).*
+
 ## Drei Schichten mit abnehmender Wichtigkeit
 
 | Schicht | Aufgabe | Darf abhängen von |
