@@ -1,6 +1,6 @@
 # Aufbauplan
 
-*Angelegt am 28. Oktober 2026. Stand: 31. Oktober 2026 (Markierung „nicht übers Steckbrett“, Kabel nach außen werden abgeleitet, Prio pro Kennzeichen).*
+*Angelegt am 28. Oktober 2026. Stand: 1. November 2026 (Beispiel zu Q10 an E108 angepasst). Davor 31. Oktober 2026 (Markierung „nicht übers Steckbrett“, Kabel nach außen werden abgeleitet, Prio pro Kennzeichen).*
 
 Ein interaktiver Plan des ganzen Geräts zum Nachbauen: Die Bauteile sehen ungefähr so aus wie die echten Teile, jede Leitung aus der [Verbindungstabelle](../verbindungstabelle.md) ist eingezeichnet. Er wird **automatisch aus der Verbindungstabelle erzeugt** und enthält selbst keine eigenen Informationen über die Schaltung.
 
@@ -27,7 +27,7 @@ Das Skript meldet **Hinweise**, wenn die Tabelle nicht in sich stimmt: Leitungen
 
 - **Bauteile** erkennt es an ihren Kennzeichen (U, Q, M, F, X, LS, JP) und an festen Namen aus `layout.json` → `aliases`, z. B. „ESP32 GPIO15“ → U4, Pin J1-8 oder „`+5V`“ → U1 (der 5-V-Wandler).
 - **Netze** wie `+5V` oder `+12V_SW` werden als Leitung von dem Bauteil gezeichnet, das sie erzeugt (U1, Q1 …). Masse ist ein eigener Knoten, gezeigt als ⏚-Zeichen oder als Leitung (siehe „Darstellungen“).
-- **Kleine Transistoren** (BC547 usw.) werden dem Bauteil zugeordnet, das sie schalten (`owners` in `layout.json`), z. B. Q10 → Q9. Die Leitung „ESP32 GPIO4 → Q10“ erscheint deshalb als ESP32 → ATO-Schalter.
+- **Kleine Transistoren** (BC547 usw.) werden dem Bauteil zugeordnet, das sie schalten (`owners` in `layout.json`), z. B. Q10 → Q9. Die Leitung „MCP23017 GPB4 → Q10“ (G21) erscheint deshalb als MCP23017 → ATO-Schalter. Bis E108 hing Q10 an GPIO4 des ESP32.
 - **Pins** werden für ESP32, MCP23017, ATtiny85 und die 74HCT245 aufgelöst und im Bild am richtigen Beinchen angeschlossen.
 - **Art der Leitung:** Versorgung oder Signal ergibt sich aus den Spalten „Signal / Strom“ und „Ausführung“, die Farbe aus der Spannung, die Dicke aus dem Drahtquerschnitt. „geschaltet“ in der Spalte „Bezug“ wird gestrichelt gezeichnet.
 - **Strom und „nicht übers Steckbrett“:** Der größte Strom in „Signal / Strom“ gilt für die Leitung („bis 1,8 A (Spitze 2,5 A)“ → 2,5 A, „wie G26“ wird aufgelöst). Ab 1 A (`STECKBRETT_A` in `build.py`) bekommt sie einen orangen Rand, ebenso ein Kabel nach außen mit so viel Strom an seinem Anschluss und das Masse-Zeichen eines Bauteils. Kontakte und Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A, solche Leitungen werden auch auf dem Breadboard direkt verdrahtet (E86). Leitungen innerhalb eines Bauteils (z. B. A08, die 5-V-Hauptleitung am Ausgang von U1) haben keinen Strich im Bild, das Detailfeld des Bauteils nennt sie.
