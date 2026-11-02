@@ -56,7 +56,7 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 - **Nicht zu früh aufhören.** Offene Punkte als Checkliste führen. Nicht mit einer Zusammenfassung oder einer Ankündigung des nächsten Schritts enden, solange noch etwas offen ist und keine Frage an den Nutzer den Weg blockiert.
 - **Wie der Nutzer Aufgaben stellt**, steht in [`docs/konzept/20_arbeiten_mit_claude.md`](docs/konzept/20_arbeiten_mit_claude.md).
 - **Konzeptänderungen über einen eigenen Branch und Pull Request**, damit Kürzungen im Diff sichtbar sind. Nichts aus dem Konzept löschen, ohne es im PR zu nennen.
-- **Doku-Regeln aus `00_README.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in 07, offene Fragen nur in 08, Stand-Datum bei größeren Änderungen aktualisieren.
+- **Doku-Regeln aus `00_README.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in 07, offene Fragen nur in 08, jede Änderung mit einem Eintrag im Änderungsprotokoll [`log.md`](log.md) statt in Stand-Zeilen, Frontmatter pflegen (E127).
 - Wenn Code eine Entscheidung trifft, die im Konzept fehlt: im Konzept nachtragen oder als offene Frage in 08 eintragen.
 - **Bestellungen:** „vorhanden“ oder „liegt bei“ gilt erst, wenn der Nutzer nachgesehen hat. Vor jeder Bestellung den Abschnitt „Damit nichts fehlt“ in der Bestellliste durchgehen. Ein Teil kommt erst ins Konzept, wenn es bei mindestens zwei Händlern für Privatkunden lieferbar ist und nicht ausläuft.
 - **Keine Geheimnisse im Repo:** WLAN-Daten, Backend-Schlüssel, Matter-Pairing-Code gehören in eine `.env`-Datei oder eine andere Datei, die in `.gitignore` steht.
