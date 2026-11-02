@@ -3,7 +3,7 @@ type: einstieg
 status: aktuell
 description: Einstieg ins Konzept mit Leitprinzipien, Systemüberblick, Stand des Projekts, Dateiliste und Regeln für die Doku.
 updated: 2026-11-02
-decisions: [E1, E2, E5, E6, E9, E14, E25, E47, E58, E127]
+decisions: [E1, E2, E5, E6, E9, E14, E25, E47, E58, E127, E129]
 ---
 # Smartes Nano-Paludarium – Projektübersicht
 
@@ -91,7 +91,6 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | [`../../hardware/aufbauplan/`](../../hardware/aufbauplan/README.md) | **Aufbauplan:** interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt |
 | [`../archiv/`](../archiv/index.md) | **Archiv:** abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Herleitungen. Nur lesen, wenn danach gefragt wird (E127) |
 | [`../../log.md`](../../log.md) | **Änderungsprotokoll:** was sich wann geändert hat, das Neueste oben (E127) |
-| `quellen/` | Unterlagen von außen: Herstelleranleitungen (DOOA), Datenblatt des Matrix-Treiberchips, Fotos |
 
 **Wenn du dir eine Frage zum zweiten Mal stellst:** Zuerst in `07_entscheidungen.md` nachsehen.
 
@@ -124,6 +123,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
 7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären.
 8. Funde, die gegen diese Regeln verstoßen, werden in [08](08_offene_fragen_und_ideen.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archiv/index.md).
+9. **Unterlagen von außen** (Anleitungen, Datenblätter, Fotos) liegen nicht im Repo. Die Datei, die sie nutzt, nennt sie im Abschnitt „Quellen“ mit Link und hält die Werte fest, auf die wir uns verlassen (E129).
 
 **Übergang, bis Teil B des Umbaus fertig ist:** Dateien ohne Frontmatter behalten ihre alte Stand-Zeile, bis B5 sie umstellt. Seit B4a sind das nur noch Dateien in `hardware/`, in `docs/konzept/` hat keine Datei mehr eine Stand-Zeile (im Archiv können alte stehen bleiben, es wird nicht gepflegt). Sie wird nicht mehr verlängert. Bei der ersten Änderung kommt vorne „Änderungen ab Umbau B1 im Änderungsprotokoll“ dazu, die alte Kette dahinter beginnt mit „Davor“ und ihrem Datum. Bei jeder weiteren Änderung wird nur das Datum vorne angepasst. Die Änderung selbst steht im Änderungsprotokoll.
 

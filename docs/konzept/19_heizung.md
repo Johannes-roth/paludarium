@@ -50,7 +50,7 @@ E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stuf
 
 ## Mitgeliefertes Netzteil
 
-Laut Foto des Typenschilds ([`quellen/nisso_netzteil_typenschild.png`](../quellen/nisso_netzteil_typenschild.png)), Vertrieb Marukan Nissō:
+Laut Typenschild (vom Nutzer fotografiert), Vertrieb Marukan Nissō:
 
 | Eigenschaft | Wert |
 |---|---|

@@ -9,7 +9,6 @@ Das Konzept steht, der Technik-Review ist abgeschlossen, und die Teile für die 
 | Ordner | Inhalt |
 |---|---|
 | [`docs/konzept/`](docs/konzept/00_README.md) | Das Konzept. **Einstieg: [`00_README.md`](docs/konzept/00_README.md)** |
-| [`docs/quellen/`](docs/quellen/) | Herstelleranleitungen, Datenblätter, Fotos |
 | [`hardware/`](hardware/verbindungstabelle.md) | [Verbindungstabelle](hardware/verbindungstabelle.md) (Pins, Leitungen, Bauteilwerte) und [Ausfallanalyse](hardware/ausfallanalyse.md), daraus erzeugt der interaktive [Aufbauplan](hardware/aufbauplan/README.md). Später Schaltplan und Gehäuse |
 
 Geplant, sobald die Umsetzung beginnt:

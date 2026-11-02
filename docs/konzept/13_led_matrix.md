@@ -9,7 +9,7 @@ decisions: [E13, E38, E90, E108, E116]
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
 
-**Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Hersteller-Mail]` = Mail des Herstellers an den Nutzer vom 29.10.2026 zur HUB75-Belegung, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = nach Ankunft am Modul klären.
+**Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Hersteller-Mail]` = Mail des Herstellers an den Nutzer vom 29.10.2026 zur HUB75-Belegung, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026, nicht im Repo, das Modul liegt beim Nutzer), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = nach Ankunft am Modul klären.
 
 ## Das Modul
 
@@ -194,5 +194,5 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 - Raffar RT5960 Datenblatt: https://www.raffar.com.tw/upload_file/2019071018020117705.pdf
 - ESP32-HUB75-MatrixPanel-DMA: https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA
 - rpi-rgb-led-matrix Forum, DP5125B: https://rpi-rgb-led-matrix.discourse.group/t/support-for-dp5125b-chipset/1056
-- DP5125D-Datenblatt (Depuw, Rev 1.2, 2023): liegt lokal vor, noch nicht im Projekt abgelegt
+- DP5125D-Datenblatt (Depuw, Rev 1.2, 2023): öffentlich nicht zu finden. Das PDF liegt beim Nutzer, außerdem im Tag `stand-2026-10-26`: [DP5125D_REV1.2_EN.pdf](https://github.com/Johannes-roth/paludarium/blob/stand-2026-10-26/docs/quellen/DP5125D_REV1.2_EN.pdf). Die genutzten Werte (V_IH, R-EXT) stehen oben mit `[Datenblatt DP5125D]`
 - Mail des Herstellers an den Nutzer vom 29.10.2026 mit der HUB75-Belegung: liegt beim Nutzer. Inhalt vollständig in der Tabelle unter „HUB75-Belegung“, die Zeile zu A–D wörtlich unter „Widerspruch bei A–D“
