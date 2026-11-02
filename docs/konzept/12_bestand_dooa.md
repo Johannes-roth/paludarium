@@ -1,9 +1,9 @@
 ---
 type: thema
 status: aktuell
-description: Vorhandene Hardware (DOOA System Terra 30, Mistflow, Sol Stand G, Umwälzpumpe flintronic D1) mit technischen Daten und was sie fürs Konzept bedeuten.
+description: Vorhandene Hardware im Überblick, Aufbau des DOOA System Terra 30, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
 updated: 2026-11-02
-decisions: [E21, E73, E76, E95]
+decisions: [E7, E21, E78]
 ---
 # 12 · Vorhandene Hardware (DOOA)
 

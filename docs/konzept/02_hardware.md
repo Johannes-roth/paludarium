@@ -1,9 +1,9 @@
 ---
 type: thema
 status: aktuell
-description: Hardware des Geräts im Überblick mit Komponenten, Netzteil und Strombedarf, Absicherung, Füllstand, Systemschema, Pin-Bilanz, Gehäuse und passiven Schutzmaßnahmen.
+description: "Randbedingungen für Gehäuse und Kabelführung: Bauform „Rucksack“, Durchführungen, Feuchte, Kondensat, Luftführung, Öffnungen, Aufbau auf Steckplatinen und Stecker."
 updated: 2026-11-02
-decisions: [E29, E31, E48, E49, E78, E86, E103, E108, E112, E118]
+decisions: [E67, E78, E79, E86, E99]
 ---
 # Gehäuse und Kabelführung (Hinweise)
 

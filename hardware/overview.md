@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Hardware des Geräts im Überblick mit Grundsätzen, Komponenten, Systemschema, Pin-Bilanz und passiven Schutzmaßnahmen.
+updated: 2026-11-02
+decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118]
+---
 # Hardware
 
 ## Grundsätze

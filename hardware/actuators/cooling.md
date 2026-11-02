@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Kühlung und Peltier-Heizen mit dem umgebauten DYT AQ-75C mit Gerät, Kühlleistung, Plan, Elektrik, Heizen durch Umpolen, Mechanik und Einbauort.
+updated: 2026-11-02
+decisions: [E40, E97, E98, E106]
+---
 # Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
 
 *Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*

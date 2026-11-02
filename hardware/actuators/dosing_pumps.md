@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: ATO-Pumpe und Dünger-Pumpe DFRobot DFR0523 mit Anforderung, Lautstärke, Wahl, Umsetzung und den offenen Widersprüchen zur Recherche.
+updated: 2026-11-02
+decisions: [E36, E42, E96, E108, E112]
+---
 # ATO-Pumpe (Nachfüllen)
 
 Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../archiv/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [hardware/actuators/heating.md](../../hardware/actuators/heating.md).

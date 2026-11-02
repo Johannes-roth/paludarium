@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Leitwert (EC) mit dem Atlas Scientific Mini Conductivity K 1.0 Kit, die Erkenntnisse dazu und warum es nur eine Sonde gibt.
+updated: 2026-11-02
+decisions: [E35, E69]
+---
 # Leitwert (EC)
 
 ## Erkenntnisse

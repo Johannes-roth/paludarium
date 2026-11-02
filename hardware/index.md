@@ -2,14 +2,20 @@
 
 Die Hardware des Geräts: Bauteile mit ihrem Warum, die Sicherheitsabschaltung, jede Leitung und jeder Ausfall, Bestellung und Aufbauplan.
 
+## Überblick und Stromversorgung
+
+- [Hardware](overview.md) – Hardware des Geräts im Überblick mit Grundsätzen, Komponenten, Systemschema, Pin-Bilanz und passiven Schutzmaßnahmen.
+- [Stromversorgung](power_supply.md) – Stromversorgung mit dem externen Netzteil, Strombedarf der 12-V-Schiene und Absicherung jedes Zweigs mit Werten, Bauform und Zusammenspiel mit dem Netzteil.
+
 ## Sicherheit
 
 - [Watchdog und Hauptschalter](watchdog_main_switch.md) – Sicherheitsabschaltung mit Hauptschalter (high-side) und externem Watchdog (ATtiny85), wer wann abschaltet und was nach einem Neustart passiert.
 
 ## Bauteile
 
-- [Anzeige und Bedienung](display_and_controls/index.md) – Was am Gerät zu sehen und zu bedienen ist: LED-Matrix und Encoder.
-- [Heizung](actuators/heating.md) – Heizung mit dem gewählten Heizer Nissō Super Mini 20 W, Einbau, Sicherheit, mitgeliefertem Netzteil und Wärmebedarf.
+- [Sensoren](sensors/index.md) – Was das Gerät misst und mit welchen Sensoren: Übersicht, Temperatur, Füllstand, Leitwert, und warum es keine pH-Sonde gibt.
+- [Aktoren](actuators/index.md) – Was das Gerät schaltet: Pumpen, CO2, Kühlung, Heizung und Nebler.
+- [Anzeige und Bedienung](display_and_controls/index.md) – Was am Gerät zu sehen, zu hören und zu bedienen ist: LED-Matrix, Encoder und Tongeber.
 
 ## Verbindungen und Aufbau
 

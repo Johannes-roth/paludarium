@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Nebler DOOA Mistflow, was seine Anleitung fürs Konzept bedeutet und wie das Gerät ihn versorgt.
+updated: 2026-11-02
+decisions: [E73, E109]
+---
 # Nebel: DOOA Mistflow
 
 - **Eigener Trockenlaufschutz:** Liegt der Wassersensor trocken, schaltet der Mistflow selbst ab `[Hersteller]`. Eine zusätzliche, vom Gerät unabhängige Schutzschicht.

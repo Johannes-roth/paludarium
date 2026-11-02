@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Wassertemperatur mit zwei DS18B20 (DFRobot KIT0021), die Erkenntnisse zu Genauigkeit und Abgleich und die Montage.
+updated: 2026-11-02
+decisions: [E70]
+---
 # Temperatur
 
 ## Erkenntnisse
