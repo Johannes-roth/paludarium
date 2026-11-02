@@ -3,7 +3,7 @@ type: offene-fragen
 status: aktuell
 description: Offene Fragen und Entscheidungen, Review-Funde, Plan für den Umbau des Repos, Prüfpunkte für den Prototyp und Ideen für später.
 updated: 2026-11-02
-decisions: [E107, E125, E127]
+decisions: [E107, E125, E127, E128]
 ---
 # 08 · Offene Fragen und Ideen
 
@@ -84,7 +84,7 @@ decisions: [E107, E125, E127]
 - [ ] **Zeichen für „öffnet etwas“** (Anregung aus [16](../archiv/16_vorbilder_drehbedienung.md), iPod): „›“ hinter Einträgen, die eine Unterseite öffnen, im Unterschied zu Buttons, die sofort auslösen (passt zu E61 und zur Frage „Menüeinträge mit ‚Starten‘“ unten).
 - [ ] **Wartung überall sichtbar machen** (E64): Rahmen in der Wartungsfarbe, Statusleiste oder atmende Pixel in der Wartungsfarbe? Favorit: Rahmen plus atmende Pixel. Eine Statusleiste kostet Höhe, ein Rahmen kann nur einen Zustand eindeutig zeigen.
 - [ ] **Alarmseite:** Was ist die zweite Option neben „Gesehen“? Kandidaten: „Wartung“ („ich kümmere mich drum“, passt zu V34) oder „Details“ (Verlauf des Werts, seit wann, wie schnell). Endgültiges Label für „Gesehen“ (Alternative „Ton aus“).
-- [ ] **Alarmkatalog anlegen (E113),** vor der Firmware für die Alarme: eine Zeile pro Alarm, eine Spalte pro Frage (was ist passiert, wie dringend, mögliche Gründe, was hat das Gerät getan, Optionen, was prüfen, zurück zum Normalbetrieb), dazu welche Alarme Folgen anderer sind und gebündelt werden. Quellen: [Ausfallanalyse](../../hardware/ausfallanalyse.md) und „Folgen für die Firmware“ in der [Verbindungstabelle](../../hardware/verbindungstabelle.md). Beantwortet pro Alarm auch die Frage nach dem zweiten Button (oben). Wohin der Katalog kommt (04 oder eigene Datei), beim Umbau des Repos entscheiden. **Schon offen beim Leck:** Wie lange bleibt der Nebler nach „Nebler stoppen“ aus (E110)? Laufen ATO und Dünger von selbst wieder an, wenn der Sensor trocken ist?
+- [ ] **Alarmkatalog anlegen (E113),** vor der Firmware für die Alarme: eine Zeile pro Alarm, eine Spalte pro Frage (was ist passiert, wie dringend, mögliche Gründe, was hat das Gerät getan, Optionen, was prüfen, zurück zum Normalbetrieb), dazu welche Alarme Folgen anderer sind und gebündelt werden. Quellen: [Ausfallanalyse](../../hardware/ausfallanalyse.md) und „Folgen für die Firmware“ in der [Verbindungstabelle](../../hardware/verbindungstabelle.md). Beantwortet pro Alarm auch die Frage nach dem zweiten Button (oben). Er kommt nach dem Umzug in `ux_design/alarms.md` (E128, „Zielstruktur für B4d“ unten). **Schon offen beim Leck:** Wie lange bleibt der Nebler nach „Nebler stoppen“ aus (E110)? Laufen ATO und Dünger von selbst wieder an, wenn der Sensor trocken ist?
 - [ ] **Hinweis auf einen Alarm während der Bedienung** (E63): Die Paginierung ist nur beim Drehen sichtbar. Reicht dann der rote Punkt plus Ton, oder braucht es ein dauerhaftes Zeichen, solange man auf einer anderen Seite ist?
 - [ ] **Bleibt die Alarmseite fest, solange der Ton läuft?** Früher vorgeschlagen (Drehen wechselt die Seite nicht, damit „Gesehen“ immer sichtbar ist), vor E63. Passt das zu „nie wegreißen“, oder entfällt es?
 - [ ] **Menüeinträge mit „Starten“:** Ist jeder Eintrag (Nebel, Nachfüllen, Düngen, Wartung) eine Seite mit dem Button „Starten“? Hat „Starten“ beim Durchdrehen des Menüs den Fokus, startet ein versehentlicher Doppeldruck sofort eine Aktion. Alternative: Eintrag öffnet erst eine Unterseite.
@@ -276,17 +276,18 @@ Ziel: Jede Datei hat einen Zweck. Drei Arten von Inhalt werden getrennt:
 - **Entscheidungen:** E- und V-Nummern in [07](07_entscheidungen.md), das Warum. Kein Archiv, sie werden beim Coden gebraucht.
 - **Archiv:** abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Herleitungen. Wird nur gelesen, wenn jemand danach fragt.
 
-Die Geschichte steht im Git-Verlauf und im Tag `stand-2026-10-26`. **Dateinamen bleiben in Teil B, wie sie sind**, außer beim Verschieben ins Archiv. Englische Namen bekommen die Dateien erst in Teil C, sonst würden alle Links zweimal umgebogen.
+Die Geschichte steht im Git-Verlauf und im Tag `stand-2026-10-26`. **Dateinamen bleiben bis B4d, wie sie sind**, außer beim Verschieben ins Archiv. In B4d bekommt jede Datei ihren Ort in der neuen Struktur und gleich ihren englischen Namen (E128), damit alle Links nur einmal umgebogen werden.
 
 - [x] ~~**B1 · Regeln und Gerüst.**~~ Erledigt 02.11.2026 (PR #39, E127): Die Doku-Regeln in [00](00_README.md) trennen aktuellen Stand, Entscheidungen und Archiv. Konventionen nach dem Vorbild von OKF, ohne es formal einzuführen (V79): YAML-Frontmatter (bisher nur in 00), `index.md` pro Ordner und ein [Änderungsprotokoll](../../log.md) im Hauptordner statt der langen Stand-Zeilen (V80). Die Checkliste für den Doku-Review steht jetzt in 00. [`docs/archiv/`](../archiv/index.md) ist angelegt, noch leer. Die Liste der alten Branches steht in PR #39.
 - [x] ~~**B2 · Archiv.**~~ Erledigt 02.11.2026 (PR #40): Im [Archiv](../archiv/index.md) liegen jetzt [16](../archiv/16_vorbilder_drehbedienung.md) ganz, die Protokolle und Funde aus 15 ([Protokoll](../archiv/15_review_protokoll.md)), die angesehenen Modelle und Marktübersichten aus 09, 10 und 19 und das alte pH-Konzept aus 09. Das Verfahren des Technik-Reviews bleibt in [15](15_review.md), weil es weiter gebraucht wird. Die offenen Punkte aus 15 stehen vollständig oben unter „Review“, neue Review-Funde ebenfalls dort (Regel 8 in [00](00_README.md)). Jede verschobene Stelle steht im PR.
 - [x] ~~**B3 · Entscheidungen.**~~ Erledigt 02.11.2026 (PR #41): In [07](07_entscheidungen.md) tragen ersetzte und geänderte Entscheidungen am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, die neueren nennen die älteren („Ändert E…“), V-Einträge enden mit „Stattdessen E…“. „Ergänzt durch“ ist in „Geändert durch“ aufgegangen. Form in [00](00_README.md), „Regeln für die Doku“. 07 hat Frontmatter, die Stand-Zeile steht im [Änderungsprotokoll](../../log.md). Die Liste aller Vermerke steht im PR.
 - [ ] **B4 · Aktueller Stand im Konzept.** Die Themendateien 00–15 und 17–19 auf den aktuellen Stand schreiben (15 enthält seit B2 nur noch das Verfahren des Technik-Reviews), in drei Schritten (Nutzer, 02.11.2026):
   - [x] ~~**B4a · Frontmatter und Stand-Ketten.** Jede Datei in `docs/konzept/` (auch 20) bekommt Frontmatter nach [00](00_README.md), die Stand-Ketten kommen nach `log.md`.~~ Erledigt 02.11.2026 (PR #42): Alle Dateien haben Frontmatter, keine hat mehr eine Stand-Zeile, auch nicht in einzelnen Abschnitten. Die Ketten stehen im [Änderungsprotokoll](../../log.md), ergänzt um Änderungen, die nur der Git-Verlauf zeigt. Die Gegenprüfung jedes Kettenpunkts steht im PR.
-  - [ ] **B4b · Aktueller Stand**, in zwei Schritten (Nutzer, 02.11.2026):
+  - [x] **B4b · Aktueller Stand**, in zwei Schritten (Nutzer, 02.11.2026):
     - [x] ~~**B4b1 · Geschichte aus den Themendateien.** Sätze wie „vorher X, geändert am …“ in 01–06, 09–15 und 17–20 auf den aktuellen Stand schreiben, was als Herleitung noch nützt, ins Archiv, und die Funde „Für B4“ und „Für B4b“ unter „Review“ abarbeiten.~~ Erledigt 02.11.2026 (PR #43): Keine Themendatei erzählt mehr, was vorher galt. Herkunftsangaben (gemessen am, Mail vom, Stand einer Händlerseite) sind geblieben. Ins Archiv kamen die Gegenüberstellung alt gegen neu aus 09 ([altes pH-Konzept](../archiv/09_ph_konzept_alt.md)) und die Achsen der VT652 aus 17 ([Archiv](../archiv/17_encoder_achsen.md)). Die Überschriften in 08 tragen kein „seit“ mehr. Jede gelöschte oder verschobene Stelle steht im PR. Neue Funde oben unter „Funde für den Doku-Review“.
-    - [ ] **B4b2 · Dateien teilen.** Ein Thema pro Datei, große Dateien teilen, wo es sich lohnt (Regel 5 in 00).
-  - [ ] **B4c · Datenblätter.** Die Frage zu den Datenblättern: Vorschlag, nicht alle als PDF ins Repo (Größe, Weitergabe bei einem öffentlichen Repo oft nicht erlaubt). Stattdessen eine Bauteilliste mit Link zum Datenblatt und den Werten, auf die wir uns verlassen. PDFs nur für schwer auffindbare Unterlagen wie die DOOA-Anleitungen.
+    - [x] ~~**B4b2 · Dateien teilen.** Ein Thema pro Datei, große Dateien teilen, wo es sich lohnt (Regel 5 in 00).~~ Erledigt 02.11.2026 (PR #44) als „Zielstruktur festlegen“ (Nutzer): Beim Sichten der Kandidaten zeigte sich, dass Sammeldateien wie 02, 09 und 10 eher Ordner sind. Statt einzelne Dateien im alten Ordner zu teilen, gibt es eine neue Ordnerstruktur nach Bereichen (E128, V81–V83). Die Zuordnung jeder Datei und jedes Abschnitts steht unten unter „Zielstruktur für B4d“. Geteilt und verschoben wird in B4d.
+  - [ ] **B4c · Datenblätter.** Die Frage zu den Datenblättern: Vorschlag, nicht alle als PDF ins Repo (Größe, Weitergabe bei einem öffentlichen Repo oft nicht erlaubt). Stattdessen eine Bauteilliste mit Link zum Datenblatt und den Werten, auf die wir uns verlassen. PDFs nur für schwer auffindbare Unterlagen wie die DOOA-Anleitungen. Dabei entscheiden, wohin `docs/quellen/` beim Umzug kommt (Vorschlag `hardware/sources/`).
+  - [ ] **B4d · Umzug in die neue Struktur (E128).** Teilen und verschieben nach der Zielstruktur unten, Wortlaut unverändert, nur Verweise angepasst: Links, Anker, Textverweise wie „siehe 10, Abschnitt …“ und Pfade in Backticks, überall im Repo, auch in 07, in `log.md` und im Archiv (dort nur Links). Ein PR pro Bereich, z. B. erst `project/` und `getting_started/`, dann `hardware/`, `software/`, `ux_design/`, `industrial_design/`, zuletzt das Archiv. Eine Datei, aus der erst ein Teil umgezogen ist, behält den Rest bis zu dem PR, der ihn holt. Neue Dateien bekommen Frontmatter, jeder neue Ordner seine `index.md`. Im PR für `project/` Regel 5 und die Beispiele in den Doku-Regeln an E128 anpassen, im PR für `hardware/` die Pfade in `build.py` und die erzeugten Dateien. Jeder PR belegt, dass kein Text verloren ging, und prüft alle Links samt Ankern.
 - [ ] **B5 · Ordner `hardware/`.** Eigene `hardware/CLAUDE.md`, die nur geladen wird, wenn Claude dort arbeitet: was wo steht und wie `build.py` läuft. Dieser Abschnitt kommt aus der CLAUDE.md im Hauptordner hierher. Stand-Zeilen von Verbindungstabelle, Ausfallanalyse, Bestellliste und Preismatrix kürzen. Prüfen, ob die Preismatrix nach der Bestellung ins Archiv gehört.
 - [ ] **B6 · Einstieg.** `CLAUDE.md` wird ein kurzer Wegweiser:
   - Regeln, die nie gebrochen werden
@@ -296,11 +297,84 @@ Die Geschichte steht im Git-Verlauf und im Tag `stand-2026-10-26`. **Dateinamen 
   **Kein „Stand“-Absatz mehr**, der Stand steht in [00](00_README.md), „Wo das Projekt steht“, und in [18](18_projektplan.md). Hinweis: „`docs/archiv/` nur lesen, wenn danach gefragt wird.“ Dazu README und 00 auf die neue Struktur ziehen.
 - [ ] **B7 · Doku-Review.** Ein vollständiger Durchgang mit der Checkliste aus [00](00_README.md), „Regeln für die Doku“, auf der neuen Struktur: Widersprüche, Veraltetes, Doppeltes, tote Verweise, Verständlichkeit (siehe „Review“ oben). Am besten in einer frischen Sitzung ohne Vorwissen, wie der zweite Blick von außen.
 
+##### Zielstruktur für B4d (E128)
+
+Sechs Bereiche im Hauptordner, eine Datei pro Thema, englische Namen ohne Nummern. Der Code bekommt in Teil D einen eigenen Hauptordner (D3). Jeder Ordner bekommt seine `index.md`.
+
+```
+README.md, CLAUDE.md, log.md
+getting_started/      overview.md, glossary.md
+project/              decisions.md, open_questions.md, project_plan.md, review.md,
+                      doc_rules.md, working_with_claude.md
+hardware/             overview.md, power_supply.md, watchdog_main_switch.md,
+                      connection_table.md, failure_analysis.md, order_list.md, price_matrix.md
+  sensors/            overview.md, temperature.md, water_level.md, conductivity.md, ph.md
+  actuators/          dosing_pumps.md, co2.md, cooling.md, heating.md, mister.md, circulation_pump.md
+  display_and_controls/  led_matrix.md, encoder.md, buzzer.md
+  assembly_plan/      heute aufbauplan/
+  octopart/
+software/             architecture.md, platform.md, apple_home.md
+  firmware/           control.md, operation.md, diagnostics.md, safety.md
+ux_design/            device_use.md, interaction_concept.md, sound_design.md, alarms.md
+industrial_design/    enclosure.md, refill_tanks.md, aquarium.md
+archive/              heute docs/archiv/, Dateinamen bleiben
+```
+
+Woher der Inhalt kommt (Abschnitte mit ihren heutigen Überschriften; einleitende Absätze gehen mit dem ersten Abschnitt):
+
+| Heute | Was | Ziel |
+|---|---|---|
+| [00](00_README.md) | Worum es geht, Die Leitprinzipien, Das System auf einen Blick, Wo das Projekt steht | `getting_started/overview.md` |
+| 00 | Begriffe | `getting_started/glossary.md`, in C1 zum Glossar Deutsch–Englisch erweitert |
+| 00 | Regeln für die Doku, mit der Checkliste | `project/doc_rules.md` |
+| 00 | Die Dokumente | entfällt, ersetzt durch die `index.md` der Ordner |
+| [01](01_architektur.md) | ganz | `software/architecture.md` |
+| [02](02_hardware.md) | Grundsätze, Komponenten, Systemschema, Pin-Bilanz, Passive Schutzmaßnahmen | `hardware/overview.md` |
+| 02 | Netzteil, Absicherung | `hardware/power_supply.md` |
+| 02 | Füllstand und ATO | `hardware/sensors/water_level.md` |
+| 02 | Gehäuse und Kabelführung | `industrial_design/enclosure.md` |
+| [03](03_firmware_und_betrieb.md) | Regelung, mit Verriegelungen und Sicherheitsregeln | `software/firmware/control.md` |
+| 03 | Tagesrhythmus, Modi, Regelmäßige Wartung | `software/firmware/operation.md` |
+| 03 | Diagnosen (virtuelle Sensorik) | `software/firmware/diagnostics.md` |
+| 03 | Sicherheit in drei Ebenen, Ausfallszenarien | `software/firmware/safety.md` |
+| [04](04_bedienung_und_alarme.md) | Calm Tech, Lokale Bedienung am Gerät | `ux_design/device_use.md` |
+| 04 | Interaktionskonzept | `ux_design/interaction_concept.md` |
+| 04 | Tongeber und Sounddesign: Vergleich Piezo und Lautsprecher, Lautstärke, Plan mit 5 V und 12-V-Stufe (E85) | `hardware/display_and_controls/buzzer.md` |
+| 04 | Tongeber und Sounddesign: was fürs Sounddesign geht, welcher Ton wann kommt | `ux_design/sound_design.md` |
+| 04 | Alarmstufen, Eskalation, Alarmkanäle im Überblick, Durchgespielt, Probealarm | `ux_design/alarms.md`, später auch der Alarmkatalog (E113) |
+| [05](05_apple_home.md) | ganz | `software/apple_home.md` |
+| [06](06_plattform.md) | ganz | `software/platform.md` |
+| [07](07_entscheidungen.md) | ganz | `project/decisions.md` |
+| 08 | ganz | `project/open_questions.md` |
+| [09](09_sensorik.md) | Übersicht, Schnittstelle | `hardware/sensors/overview.md` |
+| 09 | pH-Wert | `hardware/sensors/ph.md` |
+| 09 | Füllstand | `hardware/sensors/water_level.md`, zusammen mit dem Teil aus 02 |
+| 09 | Leitwert (EC) | `hardware/sensors/conductivity.md` |
+| 09 | Temperatur | `hardware/sensors/temperature.md` |
+| [10](10_aktorik.md) | ATO-Pumpe, mit der Dünger-Pumpe | `hardware/actuators/dosing_pumps.md` |
+| 10 | CO2-Anlage | `hardware/actuators/co2.md` |
+| 10 | Kühlung und Peltier-Heizen | `hardware/actuators/cooling.md` |
+| [11](11_vorratstanks.md) | ganz | `industrial_design/refill_tanks.md` |
+| [12](12_bestand_dooa.md) | Überblick, Aufbau des System Terra 30, aus „Was die Anleitungen für unser Konzept bedeuten“ die Teile Becken, Wasserstand und Pumpe, Licht, dazu Wartung laut Hersteller, Quellen | `industrial_design/aquarium.md` |
+| 12 | Nebel: DOOA Mistflow | `hardware/actuators/mister.md` |
+| 12 | Umwälzpumpe: Ersatz für die DOOA-Pumpe | `hardware/actuators/circulation_pump.md` |
+| [13](13_led_matrix.md) | ganz | `hardware/display_and_controls/led_matrix.md` |
+| [14](14_watchdog_hauptschalter.md) | ganz | `hardware/watchdog_main_switch.md` |
+| [15](15_review.md) | ganz | `project/review.md` |
+| [17](17_encoder.md) | ganz | `hardware/display_and_controls/encoder.md` |
+| [18](18_projektplan.md) | ganz | `project/project_plan.md` |
+| [19](19_heizung.md) | ganz | `hardware/actuators/heating.md` |
+| [20](20_arbeiten_mit_claude.md) | ganz | `project/working_with_claude.md` |
+| [`hardware/`](../../hardware/verbindungstabelle.md) | Verbindungstabelle, Ausfallanalyse, Bestellliste, Preismatrix | `hardware/connection_table.md`, `failure_analysis.md`, `order_list.md`, `price_matrix.md` |
+| [`hardware/aufbauplan/`](../../hardware/aufbauplan/README.md) | ganz, Pfade in `build.py` angepasst | `hardware/assembly_plan/` |
+| [`docs/archiv/`](../archiv/index.md) | ganz, Dateinamen bleiben | `archive/` |
+| [`docs/quellen/`](../quellen/) | in B4c entscheiden | Vorschlag `hardware/sources/` |
+
 #### Teil C: Übersetzung ins Englische (E125)
 
 Nach Teil B. Der aktuelle Stand wird übersetzt, das Archiv bleibt deutsch. Ab Teil C werden die Dateien auf Englisch gepflegt.
 - [ ] **C1 · Glossar, Verbindungstabelle und Aufbauplan zuerst.** Glossar Deutsch–Englisch für alle Fachbegriffe (z. B. Hauptschalter, Lebenszeichen, Umwälzpumpe), damit Gespräche auf Deutsch eindeutig zu den englischen Texten passen. Dann die Verbindungstabelle und die Texte im Aufbauplan (`template.html`, `build.py`). Den Aufbauplan will der Nutzer bei Fragen zum Aufbau weitergeben können.
-- [ ] **C2 · Konzept.** Die Themendateien, mit englischen Dateinamen und angepassten Links.
+- [ ] **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128).
 - [ ] **C3 · Entscheidungen** ([07](07_entscheidungen.md)). E- und V-Nummern bleiben gleich.
 - [ ] **C4 · Rest und Einstieg.** Ausfallanalyse, Bestellliste, README, CLAUDE.md. CLAUDE.md bekommt die Sprachregel aus E125.
 
@@ -309,7 +383,7 @@ Teil C muss nicht ganz fertig sein, bevor Teil D beginnt. C1 sollte zuerst komme
 #### Teil D: Vorbereitung auf den Code
 
 Alles, was hier neu entsteht, ist gleich englisch (E125).
-- [ ] **D1 · Anforderungen sammeln.** Neuer Ordner `docs/anforderungen/` (in Teil C englisch benannt), eine Datei pro Komponente: Firmware, Watchdog, Backend, Web-App, Apple Home. Bisher stehen die Anforderungen verstreut: in [06](06_plattform.md) („Was die Plattform können muss“), [03](03_firmware_und_betrieb.md), [04](04_bedienung_und_alarme.md), in den E-Nummern, in „Folgen für die Firmware“ der Verbindungstabelle und in den AA-Vorschlägen. Jede Anforderung bekommt:
+- [ ] **D1 · Anforderungen sammeln.** Ort in der Struktur nach E128 hier festlegen (z. B. neben dem Konzept der Komponente in `software/`), eine Datei pro Komponente: Firmware, Watchdog, Backend, Web-App, Apple Home. Bisher stehen die Anforderungen verstreut: in [06](06_plattform.md) („Was die Plattform können muss“), [03](03_firmware_und_betrieb.md), [04](04_bedienung_und_alarme.md), in den E-Nummern, in „Folgen für die Firmware“ der Verbindungstabelle und in den AA-Vorschlägen. Jede Anforderung bekommt:
   - eine ID
   - einen Muss-Satz
   - einen Link zur E-Nummer
@@ -323,7 +397,7 @@ Alles, was hier neu entsteht, ist gleich englisch (E125).
   - Web-Framework
   - wie getestet wird
 - [ ] **D3 · Repo für Claude Code einrichten:**
-  - Ordner `firmware/`, `watchdog/`, `backend/`, `web/`, `shared/`, jeweils mit eigener `CLAUDE.md` (Befehle für Bauen, Testen, Flashen)
+  - ein eigener Hauptordner für den Code, nicht unter `software/` (E128, V83, Name hier festlegen), darin `firmware/`, `watchdog/`, `backend/`, `web/`, `shared/`, jeweils mit eigener `CLAUDE.md` (Befehle für Bauen, Testen, Flashen, Link auf das Konzept unter `software/`)
   - path-scoped Rules unter `.claude/rules/`, z. B. die Sicherheitsregeln für alles unter `firmware/` und `watchdog/`
   - ein Hook, der nach jeder Änderung an der Verbindungstabelle `build.py` ausführt
   - wenige eigene Skills, z. B. „Entscheidung eintragen“ und „Sicherheitsprüfung gegen die Leitprinzipien“
