@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem Watchdog (ATtiny85), wer wann abschaltet und was nach einem Neustart passiert.
-updated: 2026-11-01
+updated: 2026-11-02
 decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
 ---
 # 14 · Watchdog und Hauptschalter
@@ -55,10 +55,10 @@ Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, P
 
 | Teil | Auswahl | Hinweise |
 |---|---|---|
-| Schalter | **Vishay SUP53P06-20-E3** (P-Kanal-MOSFET, TO-220, bedrahtet, 60 V, max. 19,5 mΩ bei −10 V und 25 mΩ bei −4,5 V am Gate, Gate ±20 V, Sperrschicht höchstens 150 °C) (E112). Vorher Infineon IPP120P04P4L-03 (E77), der ist abgekündigt | Lieferbar. Beinchen im 2,54-mm-Raster: 1 Gate, 2 Drain (Fahne), 3 Source, am Teil bestätigen. Am Gate liegen im eingeschalteten Zustand ca. −10 V, bei der Überspannungsgrenze des Netzteils bis ca. −13 V, erlaubt sind ±20 V |
-| Kühlung | **Kein Kühlkörper bis Prio 4** (E112) | Bis ca. 5 A ca. 0,7 W Verlust, ca. 40 K über der Luft im Gehäuse. Ab Prio 6 (Heizer, Peltier, bis ca. 11 A) wären es über 3 W, das geht nur mit Kühlkörper oder einem anderen Typ: vor Prio 6 neu entscheiden ([08](08_offene_fragen_und_ideen.md)). Die frühere Rechnung (ca. 0,35–0,5 W bei 10 A) galt für den IPP120P04P4L-03. Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
+| Schalter | **Vishay SUP53P06-20-E3** (P-Kanal-MOSFET, TO-220, bedrahtet, 60 V, max. 19,5 mΩ bei −10 V und 25 mΩ bei −4,5 V am Gate, Gate ±20 V, Sperrschicht höchstens 150 °C) (E112) | Lieferbar. Beinchen im 2,54-mm-Raster: 1 Gate, 2 Drain (Fahne), 3 Source, am Teil bestätigen. Am Gate liegen im eingeschalteten Zustand ca. −10 V, bei der Überspannungsgrenze des Netzteils bis ca. −13 V, erlaubt sind ±20 V |
+| Kühlung | **Kein Kühlkörper bis Prio 4** (E112) | Bis ca. 5 A ca. 0,7 W Verlust, ca. 40 K über der Luft im Gehäuse. Ab Prio 6 (Heizer, Peltier, bis ca. 11 A) wären es über 3 W, das geht nur mit Kühlkörper oder einem anderen Typ: vor Prio 6 neu entscheiden ([08](08_offene_fragen_und_ideen.md)). Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
 | Fail-safe | Pull-up-Widerstand vom Gate nach Source (+12 V), 10 kΩ (E87) | Ohne aktives Signal ist der Schalter **aus** |
-| UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, über 2,2 kΩ am Gate, je mit Basiswiderstand 10 kΩ und Pull-down an der Basis 100 kΩ (E82, E87) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein**. Mit dem Teiler aus 10 kΩ und 2,2 kΩ liegen dann ca. −9,8 V zwischen Gate und Source, dort gilt etwa der Datenblattwert bei −10 V (19,5 mΩ). Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Der 2N7000 war dafür zu knapp (V61) |
+| UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, über 2,2 kΩ am Gate, je mit Basiswiderstand 10 kΩ und Pull-down an der Basis 100 kΩ (E82, E87) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein**. Mit dem Teiler aus 10 kΩ und 2,2 kΩ liegen dann ca. −9,8 V zwischen Gate und Source, dort gilt etwa der Datenblattwert bei −10 V (19,5 mΩ). Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Ein 2N7000 wäre dafür zu knapp (V61) |
 | Sanftes Einschalten | 220 nF zwischen Gate und Drain, 3,3 µF zwischen Gate und Source (E87) | Siehe unten |
 
 **Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Ob der SUP53P06-20-E3 dabei und beim Einschalten in einen Kurzschluss im sicheren Arbeitsbereich bleibt, ist nur abgeschätzt, nicht am Diagramm im Datenblatt geprüft (AA-04 in [15](../archiv/15_review_protokoll.md), Test in [08](08_offene_fragen_und_ideen.md)). Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](02_hardware.md)).
@@ -87,7 +87,7 @@ Ein kleiner Mikrocontroller (DIP-8, im **IC-Sockel**), der nur eine Aufgabe hat:
 | Aufgabe | Umsetzung |
 |---|---|
 | Lebenszeichen prüfen | Nur **Wechsel** am Eingang zählen. Ein festhängender Pin gilt nicht als „lebt“ |
-| Nach dem Start | Die Freigabe gibt er erst, wenn Lebenszeichen kommen (E101). Nach **jedem** Neustart muss das erste innerhalb von ca. 3 s da sein, sonst zählt der Neustart für die Sperre (E111). Regelschleife und Lebenszeichen starten deshalb vor WLAN und Matter ([Verbindungstabelle](../../hardware/verbindungstabelle.md), „Folgen für die Firmware“). Vorher war hier eine frei wählbare Schonfrist (ca. 30 s) und danach ca. 1 s Wartezeit vorgesehen |
+| Nach dem Start | Die Freigabe gibt er erst, wenn Lebenszeichen kommen (E101). Nach **jedem** Neustart muss das erste innerhalb von ca. 3 s da sein, sonst zählt der Neustart für die Sperre (E111). Regelschleife und Lebenszeichen starten deshalb vor WLAN und Matter ([Verbindungstabelle](../../hardware/verbindungstabelle.md), „Folgen für die Firmware“) |
 | Bei Ausbleiben | Nach ca. **3 s** ohne Lebenszeichen nimmt er **sofort** die Freigabe für den Hauptschalter weg. Den ESP32 startet er über **EN** erst nach ca. **30 s** ohne Lebenszeichen neu. Kommen die Lebenszeichen vorher wieder, gibt er wieder frei, ohne Neustart. Jeder Ausfall zählt für die Sperre (E111) |
 | Im Normalbetrieb | Das Lebenszeichen setzt **nie** aus, jede Pause ist ein Fehler. Die Firmware schreibt den Speicher in kleinen Stücken, Speicher und WLAN blockieren die Regelung nicht (E111) |
 | Neustart-Schleife verhindern | Eingriffe selbst zählen. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt (siehe unten). Die Sperre übersteht einen Stromausfall (E75) |
@@ -148,7 +148,7 @@ Einer von beiden genügt zum Abschalten. Zum Einschalten müssen ESP32 und Watch
 3. Kommen die Lebenszeichen innerhalb von ca. 30 s wieder, gibt er wieder frei, ohne Neustart. Sonst startet er den ESP32 über EN neu, damit auch den MCP23017.
 4. ESP32 bootet, schickt nach spätestens ca. 3 s Lebenszeichen, liest die Sensoren, prüft sie (Selbsttest, E101) und gibt erst dann den Hauptschalter frei.
 
-Vor E111 nahm der Watchdog die Freigabe weg und startete den ESP32 sofort neu. Der späte Neustart verträgt sich mit dem Rollback nach Updates: Eine neue Firmware wird erst verworfen, wenn sie wirklich hängt (E111).
+Der späte Neustart verträgt sich mit dem Rollback nach Updates: Eine neue Firmware wird erst verworfen, wenn sie wirklich hängt (E111).
 
 **Regel:** Nach einem Eingriff wird automatisch wieder freigegeben, aber nur begrenzt oft. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt, bis ein Mensch freigibt, auch über einen Stromausfall hinweg (E75).
 
@@ -179,6 +179,6 @@ Stehen gesammelt in [08](08_offene_fragen_und_ideen.md) (Abschnitte „Watchdog 
 - **MAX6303** (Watchdog-IC, DIP): Lange Startphase nur über einen Umweg, bei dem sich der Watchdog bei offenem Eingang abschaltet. Für den Einstieg zu fehleranfällig (V29).
 - **D4184 als Hauptschalter:** Nur low-side (V30).
 - **Infineon BTS50085** („intelligenter“ High-side-Schalter, TO-220-7): Auslaufmodell, Beinchen im 1,27-mm-Raster. Moderne Nachfolger gibt es nur als SMD oder auf teuren Evaluation-Boards (ca. 100 €) (V30).
-- **IRF4905 mit Kühlkörper:** Ursprüngliche Wahl. Bei ca. 10 A 2–3 W Wärme, braucht einen isoliert montierten Kühlkörper (V56).
-- **Infineon IPP120P04P4L-03:** Wahl vom 27.10.2026 (E77), abgekündigt, ersetzt durch den SUP53P06-20-E3 (E112). Weitere geprüfte Typen in E112 und V71.
+- **IRF4905 mit Kühlkörper:** Bei ca. 10 A 2–3 W Wärme, braucht einen isoliert montierten Kühlkörper (V56).
+- **Infineon IPP120P04P4L-03:** abgekündigt (E77 ist durch E112 ersetzt). Weitere geprüfte Typen in E112 und V71.
 - **ATtiny vom ESP32 aus programmieren:** Watchdog wäre nicht mehr unabhängig (V31).

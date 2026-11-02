@@ -7,7 +7,7 @@ decisions: [E31, E33, E34, E35, E69, E70, E92, E93]
 ---
 # 09 · Sensorik
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), hier steht das **Warum** und die Details.
+Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), hier steht das **Warum** und die Details. Welche Modelle angesehen wurden, steht im [Archiv](../archiv/09_sensorik_recherche.md).
 
 ## Übersicht: Was das Gerät misst
 
@@ -15,11 +15,11 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 |---|---|---|---|
 | Wassertemperatur | Ja, 2× (E70) | DS18B20 wasserdicht, je eigener GPIO, DFRobot KIT0021 | [unten](#temperatur) |
 | Leitwert (EC) | Ja, **1×** (E35) | Atlas Mini Conductivity K 1.0 Kit (E69), I²C, galvanisch getrennt | [unten](#leitwert-ec) |
-| Füllstand | Ja, 2 Pegelpunkte | 2× optischer Sensor DFRobot SEN0205 (gewählt 22.10.2026) | [unten](#füllstand) |
+| Füllstand | Ja, 2 Pegelpunkte | 2× optischer Sensor DFRobot SEN0205 | [unten](#füllstand) |
 | Leckage | Ja, 1× (E79) | Adafruit 4965 im Boden des Rucksacks | [02](02_hardware.md) |
 | Umgebungslicht | Ja | VEML7700, Modul Adafruit 4162 (E93) | [02](02_hardware.md) |
 | Lüfterdrehzahl | Ja | Tacho-Signal des Noctua | [02](02_hardware.md) |
-| Kühlkörpertemperatur | Ja (ab Stufe 3) | DS18B20 am Kühlkörper, am 1-Wire-Bus von Nr. 2 (entschieden 22.10.2026) | [02](02_hardware.md) |
+| Kühlkörpertemperatur | Ja (ab Stufe 3) | DS18B20 am Kühlkörper, am 1-Wire-Bus von Nr. 2 | [02](02_hardware.md) |
 | Strom von Nebler und Umwälzpumpe | Ja, 2× (E109) | INA219-Module (Adafruit 904) in den Zuleitungen, U13 und U14 | [02](02_hardware.md) |
 | **pH** | **Nein** | **Wöchentlich manuell mit externem Messgerät**, Wert als Eintrag auf der Plattform | [unten](#ph-wert) |
 
@@ -79,19 +79,11 @@ Das Handmessgerät hat dieselbe Art Elektrode und altert genauso. Deshalb:
 
 ### Folgen für den Rest des Konzepts
 
-| Bereich | Vorher | Jetzt |
-|---|---|---|
-| CO2-Dosierung | Implizit mit pH als Rückmeldung | **Rein zeitgesteuert**, Menge über das Nadelventil. Keine Rückkopplung |
-| Diagnose „CO2-Flasche leer“ | pH sinkt trotz offenem Ventil nicht | **Entfällt auf dem Gerät.** Ersatz offen (siehe [08](08_offene_fragen_und_ideen.md)) |
-| Diagnose „CO2-Ventil undicht“ | pH sinkt trotz geschlossenem Ventil | **Entfällt auf dem Gerät** |
-| Ausfall „CO2-Ventil bleibt offen“ | Nadelventil, Hauptschalter, pH-Abfall als Indiz | Nur noch **Nadelventil und Hauptschalter**. Die konservative Einstellung des Nadelventils wird damit noch wichtiger |
-| Langzeit-Diagnose | Elektrodendrift | Verlauf der wöchentlichen Handmessungen, langsamer Indikator für CO2- oder KH-Änderungen |
-| Galvanische Trennung | pH und Leitwert stören sich | Entfällt für pH. Ob das Leitwert-Board trotzdem isoliert werden sollte, ist offen |
-| Wartungsanker | Monatlicher pH-Check | Wöchentliche pH-Messung |
+Ohne pH-Sonde ist das CO2 rein zeitgesteuert, und das Gerät hat keine eigenen CO2-Diagnosen. Was das für Dosierung, Diagnosen, Ausfälle und Wartung heißt, steht in [03](03_firmware_und_betrieb.md) und [10](10_aktorik.md#co2-anlage). Die Gegenüberstellung mit dem verworfenen pH-Konzept steht im [Archiv](../archiv/09_ph_konzept_alt.md#aus-09-folgen-für-den-rest-des-konzepts).
 
-**Bewusst akzeptiert:** Das Gerät merkt nicht mehr selbst, wenn die CO2-Flasche leer ist oder zu viel CO2 ins Wasser geht. Eine leere Flasche ist für die Tiere ungefährlich. Gegen Überdosierung schützt weiterhin die passive Drossel (Ebene 3).
+**Bewusst akzeptiert:** Das Gerät merkt nicht selbst, wenn die CO2-Flasche leer ist oder zu viel CO2 ins Wasser geht. Eine leere Flasche ist für die Tiere ungefährlich. Gegen Überdosierung schützt die passive Drossel (Ebene 3). Deshalb ist die konservative Einstellung des Nadelventils besonders wichtig.
 
-Die vor E33 angesehenen pH-Sensoren stehen im [Archiv](../archiv/09_sensorik_recherche.md#angesehene-ph-sensoren), das ursprüngliche pH-Konzept mit den damals verschobenen Textstellen aus den anderen Dateien ebenfalls ([altes pH-Konzept](../archiv/09_ph_konzept_alt.md)).
+Die angesehenen pH-Sensoren stehen im [Archiv](../archiv/09_sensorik_recherche.md#angesehene-ph-sensoren), das verworfene pH-Konzept mit den Textstellen, die dafür aus den anderen Dateien verschoben wurden, ebenfalls ([altes pH-Konzept](../archiv/09_ph_konzept_alt.md)).
 
 ## Füllstand
 
@@ -99,14 +91,14 @@ Die vor E33 angesehenen pH-Sensoren stehen im [Archiv](../archiv/09_sensorik_rec
 
 Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik stehen in [02](02_hardware.md) und [03](03_firmware_und_betrieb.md). Bewährt, billig, digital, nichts zu kalibrieren. Alternativen, die eher experimentell sind, werden nicht weiter verfolgt.
 
-### Kandidat: DFRobot SEN0205
+### Gewählt: DFRobot SEN0205
 
 [Gravity: Photoelectric High Accuracy Liquid Level Sensor (SEN0205, Typ FS-IR02)](https://www.dfrobot.com/product-1470.html), Stand 18. Oktober 2026:
 
 | Eigenschaft | Wert | Bedeutung für uns |
 |---|---|---|
 | Prinzip | Optisch (Prisma, IR), keine beweglichen Teile | Passt zu „keine beweglichen Teile“ |
-| Versorgung | 5 V | Betrieb an 5 V (entschieden 22.10.2026) |
+| Versorgung | 5 V | Betrieb an 5 V |
 | Ausgang | Digital-Pegel: low < 0,1 V, high > 4,6 V (bei 5 V), bis 12 mA. **Im Wasser High, in Luft Low** | Nicht direkt an 3,3-V-Eingänge. Anpassung über Schottky-Diode und Pull-up, ein abgefallenes Kabel liest dann „nass“ (E92, [Verbindungstabelle](../../hardware/verbindungstabelle.md)) |
 | Genauigkeit | ±0,5 mm Schaltpunkt | Mehr als genug |
 | Bauform | 28 × 28 mm, PC-Gehäuse, 45 cm Kabel, Wandlerboard dabei | Halterung selbst drucken |
@@ -130,7 +122,7 @@ Ein Ultraschallsensor für einen kontinuierlichen Pegel ist verworfen (V23), die
 - **Laborsonden sind nicht für den Dauerbetrieb gedacht:** Laut DFRobot-Guide wird die Platinschwarz-Schicht beschädigt, wenn sie lange untergetaucht bleiben. Für 24/7 im Becken braucht es eine **Industriesonde**.
 - **Temperaturkompensation ist Pflicht:** Der Leitwert hängt stark von der Temperatur ab. Entweder hat die Sonde einen eigenen Fühler, oder die Firmware rechnet mit den DS18B20-Werten.
 - Der Leitwert ist **nicht sicherheitskritisch:** Kein Aktor hängt davon ab, er dient nur der Wasserwechsel-Erinnerung und Trends.
-- **Galvanische Trennung** (Sensor und Controller ohne leitende Verbindung, das Signal läuft z. B. über einen Optokoppler): Der ursprüngliche Hauptgrund, die gegenseitige Störung von Leitwert und pH (siehe [Archiv](../archiv/09_ph_konzept_alt.md)), ist seit E33 und E35 entfallen. Es bleibt ein schwächerer Grund: Pumpe, Heizer, Nebler und später die Rohre des AQ-75C hängen im selben Wasser an der gemeinsamen Masse (E43). Kleine Leckströme oder Störungen über die Masse könnten die Werte verfälschen. Das isolierte Carrier Board von Atlas löst das ohne Zusatzaufwand.
+- **Galvanische Trennung** (Sensor und Controller ohne leitende Verbindung, das Signal läuft z. B. über einen Optokoppler): Eine gegenseitige Störung von Leitwert und pH gibt es nicht, weil es keine pH-Sonde und nur eine EC-Sonde gibt (E33, E35). Der Grund ist ein anderer: Pumpe, Heizer, Nebler und später die Rohre des AQ-75C hängen im selben Wasser an der gemeinsamen Masse (E43). Kleine Leckströme oder Störungen über die Masse könnten die Werte verfälschen. Das isolierte Carrier Board von Atlas löst das ohne Zusatzaufwand.
 - **Großer Messbereich ist kein Nachteil:** Das EZO-EC misst digital mit automatischer Bereichswahl, die Genauigkeit bezieht sich auf den Messwert. Bei 500 µS/cm sind ±2 % etwa ±10 µS/cm. Das eigene Beckenwasser liegt bei ca. 200–1000 µS/cm, nicht darunter.
 
 ### Gewählt: Atlas Scientific Mini Conductivity K 1.0 Kit (E69)
@@ -157,7 +149,7 @@ Die verworfene DFRobot-Lösung (V49), die angesehenen EC-Sensoren und der Vergle
 
 ### Entscheidung: nur eine EC-Sonde (E35)
 
-Ursprünglich waren 2× Leitwert vorgesehen. Entschieden für **eine** Sonde:
+Es gibt **eine** Sonde, nicht zwei:
 - Aus Geld- und Platzgründen geht nur eine.
 - Der Leitwert ist nicht sicherheitskritisch, kein Aktor hängt daran. Redundanz lohnt sich vor allem bei der Temperatur.
 - Die Sonde driftet kaum.
@@ -176,9 +168,9 @@ Plausibilität stattdessen: Ein unmöglich schneller Sprung wird erkannt (Plausi
 - **Nur ein Messprinzip, gemeinsame Fehler abfangen (E70):** Beide Fühler sind DS18B20 an derselben Versorgung. Nach einem Spannungseinbruch meldet ein DS18B20 genau 85,0 °C (Startwert seines Registers), bei Lesefehlern −127 °C, im ungünstigen Fall beide gleichzeitig. Dann wären sie sich einig, und die Regelung hielte ein normales Becken für zu heiß und würde eventuell kühlen. Deshalb verwirft die Firmware genau diese Werte und jede Messung mit falscher Prüfsumme (CRC) ([03](03_firmware_und_betrieb.md)). Gegen gemeinsames Herausrutschen hilft die getrennte Montage (siehe Ergebnis).
 - **Gefälschte DS18B20** sind bei Billigsonden verbreitet und teils ungenauer. Bei bekannten Händlern kaufen.
 
-### Kandidat: 2× DFRobot DS18B20
+### Gewählt: 2× DFRobot DS18B20
 
-Bleibt beim DS18B20. Gewählt ist das DFRobot KIT0021: Edelstahlhülse 6 × 35 mm, ±0,5 °C (−10 bis +85 °C), 90 cm Kabel, Adapter mit Pull-up. Die angesehenen Kandidaten (Stand 18. Oktober 2026) stehen im [Archiv](../archiv/09_sensorik_recherche.md#temperatur).
+Gewählt ist das DFRobot KIT0021: Edelstahlhülse 6 × 35 mm, ±0,5 °C (−10 bis +85 °C), 90 cm Kabel, Adapter mit Pull-up. Die angesehenen Kandidaten (Stand 18. Oktober 2026) stehen im [Archiv](../archiv/09_sensorik_recherche.md#temperatur).
 
 ### Ergebnis
 

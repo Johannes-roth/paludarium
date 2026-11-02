@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Bedienung am Gerät nach Calm Tech, Interaktionskonzept mit dem Encoder, Töne, Alarmstufen und Eskalation über alle Kanäle.
-updated: 2026-11-01
+updated: 2026-11-02
 decisions: [E14, E15, E16, E59, E60, E61, E62, E63, E64, E65, E66]
 ---
 # 04 · Bedienung und Alarme
@@ -60,7 +60,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 - Da das Atmen von der Firmware erzeugt wird, bleibt es bei einem Absturz stehen. **Stillstand heißt „etwas stimmt nicht“.**
 - Farbe als Ampel: grün/neutral = ok, gelb = Warnung, rot = Alarm.
 
-**Geändert am 22.10.2026:** Bisher war dafür eine eigene Status-LED vorgesehen, unabhängig von der Matrix. Sie entfällt aus Designgründen. **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und Piezo, und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
+**Keine eigene Status-LED** neben der Matrix, aus Designgründen (E12). **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und Piezo, und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
 
 **Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([08](08_offene_fragen_und_ideen.md)). Hält der ESP32 OE fest, kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [13](13_led_matrix.md)).
 
@@ -88,8 +88,8 @@ Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (
 | Kurz drücken | Löst den Button aus, der gerade den Fokus hat. Hat kein Button den Fokus, passiert nichts |
 
 - **Kein langer Druck.** Zurück geht über den Eintrag „Zurück“ am linken Anschlag oder durch Weggehen (E64). So kann ein Druck schon beim Herunterdrücken reagieren. Der lange Druck bleibt als Reserve unbelegt (V42).
-- Zeigt der Prototyp, dass Tasten fehlen (V43), bräuchten sie einen zweiten MCP23017. Die dafür reservierten Pins tragen seit E108 die Pumpenschalter.
-- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 statt 16 Rasten (E120, Details in [17](17_encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um, und der Ton pro Raste (E66) kommt doppelt so oft.
+- Zeigt der Prototyp, dass Tasten fehlen (V43), bräuchten sie einen zweiten MCP23017. Am ersten ist kein Pin frei (E108).
+- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 Rasten (E120, Details in [17](17_encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Der Ton pro Raste (E66) kommt 32-mal pro Umdrehung.
 
 ### Seiten: eine Sache pro Seite (E60)
 
@@ -112,7 +112,7 @@ Ebene 3  Info          |◀ Zurück · Verbindungen · Firmware und Uptime · Le
 - **Kräftig nach links** heißt im Karussell immer: das Wichtigste. In Menü und Bauteiltest: „Zurück“.
 - **Kräftig nach rechts** heißt im Karussell immer: Menü, egal wie viele Sonderseiten gerade da sind.
 
-Eine Statusseite „Luftfeuchte“ gibt es nicht, das Gerät hat keinen Feuchtesensor (Nutzer, 01.11.2026, vorher stand sie im Karussell).
+Eine Statusseite „Luftfeuchte“ gibt es nicht, das Gerät hat keinen Feuchtesensor (Nutzer).
 
 **Sonderseiten** erscheinen nur bei Bedarf, immer links und nach Wichtigkeit geordnet. Sie verschieben die Statusseiten, das Menü bleibt am Anschlag.
 
@@ -159,7 +159,7 @@ Im Bedienfluss ist die Aufmerksamkeit schon da, dann spart die Vorauswahl einen 
 
 **Die erste Eingabe im Dunkeln weckt nur.** Sie blättert nicht und löst nichts aus, man sieht zuerst die wichtigste Seite. Ein Druck genau während des Ausblendens zählt noch als „wach“, sonst wirkt das Gerät, als hätte es ihn verschluckt.
 
-**Preis:** Quittieren ist nicht mehr ein einzelner Druck, sondern drehen und drücken. Im Prototyp prüfen, ob das im Halbschlaf gut geht.
+**Preis:** Quittieren ist kein einzelner Druck, sondern drehen und drücken. Im Prototyp prüfen, ob das im Halbschlaf gut geht.
 
 ### Alarme während der Bedienung: nie wegreißen (E63)
 
@@ -200,7 +200,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 | Heizer | Wassertemperatur |
 | Peltier | Wassertemperatur |
 | ATO-Pumpe | Füllstandssensor nass oder trocken |
-| Nebler, Dünger-Pumpe, CO2-Ventil, Umwälzpumpe | Kein passender Sensor, man schaut hin (Nebler: E65, geändert 01.11.2026, vorher „Luftfeuchte“) |
+| Nebler, Dünger-Pumpe, CO2-Ventil, Umwälzpumpe | Kein passender Sensor, man schaut hin (Nebler: E65) |
 
 - **Ein Leck und Fehler am Gerät** werden auch im Bauteiltest gemeldet (E124).
 
@@ -232,7 +232,7 @@ Die offenen Fragen zum Interaktionskonzept stehen in [08](08_offene_fragen_und_i
 
 Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Bestätigungstöne, Vorwarnung, Alarm). Im Rest des Dokuments heißt er der Einfachheit halber „Piezo“.
 
-**Entschieden am 22.10.2026: Piezo, kein Lautsprecher.** Gewählt war der Murata PKM22EPPH4001-B0, bestellt ist der PUI Audio AT-2440-TWT-R, weil der Murata ausläuft (E121, [02](02_hardware.md)). Für Töne und Klang ändert sich nichts. Zur Einordnung der Vergleich:
+**Piezo, kein Lautsprecher** (E12): bestellt ist der PUI Audio AT-2440-TWT-R (E121, [02](02_hardware.md)). Zur Einordnung der Vergleich:
 
 | | Passiver Piezo + Transistor | Kleiner Lautsprecher + I²S-Verstärker (z. B. MAX98357A) |
 |---|---|---|
@@ -244,14 +244,14 @@ Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Best�
 
 **Was mit dem Piezo fürs Sounddesign geht:** Töne beliebiger Höhe, Melodien, Glissandi (gleitende Tonhöhe), Rhythmen, Triller, Pausen. Lautstärke über das Tastverhältnis. Am besten klingen Töne zwischen ca. 2 und 5 kHz, darunter wird er leiser. Ein- und Ausblenden geht nur grob. Das Sounddesign lebt also eher von Tonfolgen und Rhythmus als von Klangfarbe.
 
-**Lautstärke:** Die 87 dB aus dem Datenblatt gelten in 10 cm Abstand. In 1 m Abstand sind es schon rund 20 dB weniger, durch die Gehäusewand noch etwas weniger. Leiser machen lässt er sich auf zwei Wegen:
+**Lautstärke:** Die Angabe aus dem Datenblatt (mindestens 80 dBA bei 3 Vp-p, E121) gilt in 10 cm Abstand. In 1 m Abstand sind es schon rund 20 dB weniger, durch die Gehäusewand noch etwas weniger. Leiser machen lässt er sich auf zwei Wegen:
 
 | Weg | Wirkung auf den Klang |
 |---|---|
 | **Tastverhältnis** (Software) | Leiser, aber der Ton wird dünner und schnarrender, weil die Obertöne relativ stärker werden. Grob gestuft, bei sehr kleinen Werten klickt es eher |
 | **Treiberspannung** (Hardware) | Leiser bei **gleichem Klang**. Deshalb zwei Spannungsstufen: niedrig für Bedienungstöne am Gerät, 12 V für Alarme |
 
-Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [02](02_hardware.md)). Die Teile dafür werden gleich mitbestellt.
+Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [02](02_hardware.md)). Die Teile dafür sind mitbestellt ([Bestellliste](../../hardware/bestellliste.md)).
 
 - **Bedienungstöne** (Navigationstöne nach E66, Bestätigungen) folgen der Nachtruhe und sind abschaltbar.
 - **Ausnahme: der Vorwarnton vor dem Ende der Wartung** (E56). Er ist sanft wie ein Bedienungston, kommt aber immer.
@@ -330,7 +330,7 @@ Jeder Fehlalarm macht den nächsten echten Alarm unglaubwürdiger:
 | Backend ausgefallen | Keine Push-Nachrichten, lokale Eskalation greift |
 | Du schläfst, jemand anderes ist zuhause | Piezo bei echten Notfällen |
 
-## Probealarm (E27, geändert am 23.10.2026)
+## Probealarm (E27)
 
 Ein Button in der Web-App schickt einen Testalarm über alle Kanäle: Push, Matrix, Piezo. Du quittierst ihn, und die Web-App zeigt, welcher Kanal funktioniert hat. **Es gibt keinen automatischen Test**, der von selbst losgeht (V33), und keinen am Gerät.
 

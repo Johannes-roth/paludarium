@@ -7,7 +7,7 @@ decisions: [E36, E39, E40, E42, E96, E97, E98, E102, E106]
 ---
 # 10 · Aktorik
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [19_heizung.md](19_heizung.md).
+Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../archiv/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [19_heizung.md](19_heizung.md).
 
 ## ATO-Pumpe (Nachfüllen)
 
@@ -80,19 +80,21 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 - BPT-Schlauch im Pumpenkopf jährlich sichtprüfen. Bei dauerhafter Abflachung oder nachlassender Fördermenge tauschen. Ersatz auf Vorrat halten.
 - Der mitgelieferte Silikonschlauch ist für Zu- und Ableitung gedacht, nicht als Ersatz für den Pumpenkopf.
 
-### Widersprüche zum bisherigen Konzept (offen)
+### Dünger-Pumpe: ebenfalls DFR0523 (E42)
 
-**1. Bedeutung der zwei Füllstandssensoren.** Die Recherche nutzt die Sensoren als **Start** (unten) und **Stopp** (oben, 3 mm höher), dazwischen 180 ml. Das bisherige Konzept (E31) nutzt Sensor 1 für Start *und* Stopp und Sensor 2 als **eigenen Überfüllschutz**. Beides geht nicht mit zwei Sensoren. Optionen in [08](08_offene_fragen_und_ideen.md).
+Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([02](02_hardware.md)). Der Schalter ist ein P-Kanal-MOSFET in der Plus-Leitung (E96).
+
+### Widersprüche zwischen Recherche und Konzept (offen)
+
+**1. Bedeutung der zwei Füllstandssensoren.** Die Recherche nutzt die Sensoren als **Start** (unten) und **Stopp** (oben, 3 mm höher), dazwischen 180 ml. Das Konzept (E31) nutzt Sensor 1 für Start *und* Stopp und Sensor 2 als **eigenen Überfüllschutz**. Beides geht nicht mit zwei Sensoren. Optionen in [08](08_offene_fragen_und_ideen.md).
 
 **2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [12](12_bestand_dooa.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.
-
-**3. Dünger-Pumpe.** ~~Offen~~ Entschieden am 22.10.2026: **ebenfalls DFR0523** (E42). Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([02](02_hardware.md)). Seit E96 ist das ein P-Kanal-MOSFET in der Plus-Leitung, vorher war hier je ein D4184 vorgesehen.
 
 ## CO2-Anlage
 
 *Das Set ist da (vom Nutzer nachgesehen).*
 
-### Bestellte Teile
+### Teile des Sets
 
 | Teil | Details |
 |---|---|
@@ -160,7 +162,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 ### Bei Ankunft prüfen
 
-- [x] ~~Hohlstecker: 5,5 × 2,1 oder 5,5 × 2,5 mm?~~ 5,5 × 2,1 mm (27.10.2026, gleich wie beim Mistflow)
+- [x] Hohlstecker: 5,5 × 2,1 mm (gemessen 27.10.2026, gleich wie beim Mistflow)
 - [ ] Polarität des beiliegenden Netzteils messen.
 - [ ] Spulenstrom messen, Erwärmung nach mehreren Stunden Dauerbetrieb.
 - [ ] Schlauchmaß der Schnellsteckanschlüsse (vermutlich 4/6 mm) und Anschluss des Rückschlagventils.
@@ -245,7 +247,7 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 
 - [ ] **Peltier-Element:** Laut DYT eine **Sonderanfertigung des Lieferanten**, kein Standardtyp, Leistung ca. 75 W `[DYT, Mail 28.10.2026]`. Ein Datenblatt ist also nicht zu erwarten. Selbst feststellen: ein oder zwei Elemente, Aufdruck auf der Kante (falls vorhanden), Strom bei 12 V im Betrieb, Innenwiderstand.
 - [ ] **Wie die Original-Steuerung schaltet:** Relais oder MOSFET, nur Ein/Aus oder PWM. Am besten vor dem Zerlegen im Betrieb messen (Spannung am Peltier, Strom).
-- [x] ~~**Begrenzt die Original-Steuerung die Laufzeit?**~~ Nein. Laut Zensui gibt es keine Schutzvorrichtung, das Gerät läuft durch (Mail 26.10.2026).
+- [x] **Begrenzt die Original-Steuerung die Laufzeit?** Nein. Laut Zensui gibt es keine Schutzvorrichtung, das Gerät läuft durch (Mail 26.10.2026).
 - [ ] **Lüfter:** Größe und Tiefe, Anschluss (2-, 3- oder 4-polig), Spannung. Passt ein NF-A12x25 (120 × 25 mm) in den Rahmen?
 - [ ] **Weitere Sensoren oder Schutzbauteile:** Thermoschalter am Kühlkörper, NTC am Kälteblock? **Einen vorhandenen Thermoschalter behalten** und in Serie schalten.
 - [ ] **Aufbau der Kaltseite:** Wie ist das Peltier zwischen Kühlkörper und Rohrblock geklemmt? Wärmeleitpaste, Isolierung, Abdichtung gegen Kondensat.
@@ -253,7 +255,7 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 
 ### Elektrik
 
-- **BTS7960** an der 12-V-Schiene hinter dem Hauptschalter, eigene Sicherung (Wert unter „Absicherung“ in [02](02_hardware.md)), Leitungen für mindestens 7 A dauernd. 75 W laut Typenschild bestätigen die bisher angesetzten 6,5 A für Peltier und Lüfter ([02](02_hardware.md)). **In Stufe 3** schaltet statt der H-Brücke ein D4184 das Peltier, sein Gate sitzt am selben Pin des MCP23017, der später RPWM der H-Brücke wird (E97).
+- **BTS7960** an der 12-V-Schiene hinter dem Hauptschalter, eigene Sicherung (Wert unter „Absicherung“ in [02](02_hardware.md)), Leitungen für mindestens 7 A dauernd. 75 W laut Typenschild passen zu den 6,5 A für Peltier und Lüfter im Strombedarf ([02](02_hardware.md)). **In Stufe 3** schaltet statt der H-Brücke ein D4184 das Peltier, sein Gate sitzt am selben Pin des MCP23017, der später RPWM der H-Brücke wird (E97).
 - **Lüfter:** 12 V aus demselben Zweig, Masse fest an GND, nie am Schalter des Peltier. PWM über einen Transistor, weil der Lüfter seinen PWM-Eingang intern auf bis zu 5 V hochzieht (E98).
 - **Peltier nur Ein/Aus mit Hysterese, nicht per PWM dimmen** (V20). Schnelle Thermozyklen verschleißen das Element.
 - **Vor jedem Richtungswechsel eine Pause** von einigen Minuten. Abruptes Umpolen kehrt das Temperaturgefälle schlagartig um und belastet die Lötstellen im Element.
@@ -279,7 +281,7 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 
 ### Mechanik und Einbauort
 
-- **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([12](12_bestand_dooa.md)). Offen: Passen die vier Rohre daneben, oder müssen Schwämme gekürzt oder umsortiert werden? K2 war auch für die Füllstandssensoren im Gespräch. Das wird eng. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
+- **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([12](12_bestand_dooa.md)). Offen: Passen die vier Rohre daneben, oder müssen Schwämme gekürzt oder umsortiert werden? K2 ist auch ein möglicher Platz für die Füllstandssensoren (Einbauort in [02](02_hardware.md)). Das wird eng. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
 - **Temperaturfühler nicht direkt neben die Rohre** und nicht neben den Heizer, sonst messen sie die lokale Kälte oder Wärme statt der Beckentemperatur.
 - **Kondensat im Kühlbetrieb:** Der Rohrblock und die Rohre oberhalb der Wasserlinie sind kalt und beschlagen. Was an den Rohren herunterläuft, tropft ins Becken. Für den Rohrblock in der Brücke und die Elektronik darunter gibt es eine Rinne ([02](02_hardware.md)). Kaltseite isolieren (das Original hat dort eine schwarze Schaumstoffplatte).
 - **Das eigene Gehäuse ist ein Rucksack hinter dem Becken** (E78), die übrige Elektronik sitzt unter dem Kühlkörper. Folgen für Kondensat, Nebel aus K1 und Abluft stehen in „Gehäuse und Kabelführung“ in [02](02_hardware.md).
