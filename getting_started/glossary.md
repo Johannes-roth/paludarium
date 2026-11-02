@@ -1,3 +1,9 @@
+---
+type: einstieg
+status: aktuell
+description: Die wichtigsten Fachbegriffe aus der Übersicht, kurz erklärt.
+updated: 2026-11-02
+---
 # Begriffe
 
 Die wichtigsten Fachbegriffe dieser Übersicht, kurz erklärt:

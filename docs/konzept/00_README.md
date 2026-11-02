@@ -1,14 +1,15 @@
 ---
 type: einstieg
 status: aktuell
-description: Einstieg ins Konzept mit Leitprinzipien, Systemüberblick, Stand des Projekts, Dateiliste und Regeln für die Doku.
+description: Dateiliste des Konzepts in docs/konzept/, bis alle Dateien nach der Zielstruktur umgezogen sind (E128).
 updated: 2026-11-02
-decisions: [E1, E2, E5, E6, E9, E14, E25, E47, E58, E127, E129]
 ---
 # Die Dokumente
 
 | Datei | Inhalt |
 |---|---|
+| [getting_started/overview.md](../../getting_started/overview.md) | Worum es geht, Leitprinzipien, das System auf einen Blick, wo das Projekt steht |
+| [getting_started/glossary.md](../../getting_started/glossary.md) | Die wichtigsten Fachbegriffe, kurz erklärt |
 | [01_architektur.md](01_architektur.md) | Schichtenmodell, Kommunikation, wo Daten liegen |
 | [02_hardware.md](02_hardware.md) | Komponenten, Netzteil, Füllstand, Schema |
 | [03_firmware_und_betrieb.md](03_firmware_und_betrieb.md) | Regelung, Tagesrhythmus, Modi, Diagnosen, Sicherheit, Ausfallszenarien |
@@ -28,6 +29,7 @@ decisions: [E1, E2, E5, E6, E9, E14, E25, E47, E58, E127, E129]
 | [18_projektplan.md](18_projektplan.md) | Projektplan: agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur |
 | [19_heizung.md](19_heizung.md) | Heizung: gewählter Heizer (Nissō Super Mini 20 W), Einbau, Sicherheit, mitgeliefertes Netzteil, Wärmebedarf. Marktübersicht und Selbstbau-Recherche im Archiv |
 | [20_arbeiten_mit_claude.md](20_arbeiten_mit_claude.md) | Arbeiten mit Claude: eine Aufgabe pro Chat, Vorlage für Aufgaben mit Bedingung für „fertig“, Effort-Stufe, wo Claude arbeitet (Cloud oder lokal) |
+| [project/doc_rules.md](../../project/doc_rules.md) | Regeln für die Doku: drei Arten von Inhalt, Frontmatter, `index.md`, Änderungsprotokoll, Checkliste für den Doku-Review |
 | [`../../hardware/verbindungstabelle.md`](../../hardware/verbindungstabelle.md) | **Verbindungstabelle:** jede Leitung, Pinzuordnung von ESP32, MCP23017 und ATtiny, alle Bauteilwerte, Bauteillisten pro Baugruppe |
 | [`../../hardware/ausfallanalyse.md`](../../hardware/ausfallanalyse.md) | **Ausfallanalyse:** jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz, gemeinsame Ursachen, Maßnahmen |
 | [`../../hardware/aufbauplan/`](../../hardware/aufbauplan/README.md) | **Aufbauplan:** interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt |

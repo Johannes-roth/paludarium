@@ -5,7 +5,7 @@ description: Verfahren des Technik-Reviews in vier Schritten mit der Checkliste 
 updated: 2026-11-02
 decisions: [E47, E107]
 ---
-# 15 · Review
+# Review
 
 *Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie dazu.*
 

@@ -5,7 +5,7 @@ description: "Wie der Nutzer Claude Aufgaben stellt: eine Aufgabe pro Chat, Vorl
 updated: 2026-11-02
 decisions: [E126]
 ---
-# 20 · Arbeiten mit Claude
+# Arbeiten mit Claude
 
 Diese Datei ist für den Nutzer: wie man Claude eine Aufgabe gibt, damit das Ergebnis stimmt und nicht nachgearbeitet werden muss. Die Regeln, an die sich Claude selbst hält, stehen kurz in der [`CLAUDE.md`](../../CLAUDE.md) unter „Arbeitsweise“. Warum es diese Regeln gibt, steht in E126 in [07](07_entscheidungen.md).
 

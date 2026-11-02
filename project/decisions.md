@@ -4,7 +4,7 @@ status: aktuell
 description: Was entschieden (E-Nummern) und was verworfen wurde (V-Nummern), jeweils mit Begründung, ersetzte und geänderte Entscheidungen mit Vermerk.
 updated: 2026-11-02
 ---
-# 07 · Entscheidungen
+# Entscheidungen
 
 Hier steht, was entschieden wurde und vor allem **wogegen** und **warum**. Bevor eine Frage neu diskutiert wird: hier nachsehen. Eine Entscheidung darf natürlich wieder geöffnet werden, aber dann mit neuen Argumenten. Steht am Anfang einer Entscheidung fett **Ersetzt durch E…** oder **Geändert durch E…**, gilt dort die neuere ganz oder teilweise. Die Form steht in [00](00_README.md), „Regeln für die Doku“, die Geschichte im [Änderungsprotokoll](../../log.md).
 

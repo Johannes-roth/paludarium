@@ -5,7 +5,7 @@ description: Offene Fragen und Entscheidungen, Review-Funde, Plan für den Umbau
 updated: 2026-11-02
 decisions: [E107, E125, E127, E128, E129]
 ---
-# 08 · Offene Fragen und Ideen
+# Offene Fragen und Ideen
 
 ## Offene Entscheidungen
 

@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
+updated: 2026-11-02
+decisions: [E47, E127, E128, E129]
+---
 # Regeln für die Doku
 
 Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bleibt und niemand (auch Claude nicht) jedes Mal alles lesen muss, gelten diese Regeln (E47, E127).

@@ -1,3 +1,10 @@
+---
+type: einstieg
+status: aktuell
+description: Einstieg ins Projekt mit Zweck, Leitprinzipien, dem System auf einen Blick und dem Stand des Projekts.
+updated: 2026-11-02
+decisions: [E1, E2, E5, E6, E9, E14, E25, E58]
+---
 # Smartes Nano-Paludarium – Projektübersicht
 
 ## Worum es geht

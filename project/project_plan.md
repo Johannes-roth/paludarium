@@ -5,7 +5,7 @@ description: Projektplan mit agilem Vorgehen, Weg zur Bestellung, Prioritäten f
 updated: 2026-11-02
 decisions: [E72, E97, E107, E114, E117]
 ---
-# 18 · Projektplan
+# Projektplan
 
 ## Vorgehen
 
