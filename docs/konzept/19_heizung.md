@@ -7,7 +7,7 @@ decisions: [E7, E71, E97]
 ---
 # 19 · Heizung
 
-Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit, Wärmebedarf und die Recherche dahinter. **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [18](18_projektplan.md). Heizen und Kühlen bleiben in getrennten Dateien.
+Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../archiv/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [18](18_projektplan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 
 ## Gewählter Heizer
 
@@ -74,7 +74,7 @@ Laut Foto des Typenschilds ([`quellen/nisso_netzteil_typenschild.png`](../quelle
 
 ## Wärmebedarf (Abschätzung)
 
-Bisher gab es keine Rechnung, die 30 W der früheren Heizpatrone waren gesetzt. Grobe Abschätzung für Wasser 22 °C bei ca. 18 °C Raumtemperatur (4 °C Unterschied):
+Grobe Abschätzung für Wasser 22 °C bei ca. 18 °C Raumtemperatur (4 °C Unterschied):
 
 | Posten | Rechnung | Ergebnis |
 |---|---|---|

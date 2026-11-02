@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Encoder Elma E33-VT6C2-M45T mit Datenblattwerten, Einbau ins Gehäuse und Anschluss.
-updated: 2026-11-01
+updated: 2026-11-02
 decisions: [E67, E68, E91, E117, E120]
 ---
 # 17 · Encoder
@@ -13,7 +13,7 @@ Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rast
 
 ## Gewählt: Elma E33-VT6C2-M45T (E120)
 
-Gewählt war am 26.10.2026 die E33-VT652-M45T mit 16 Rasten (E68). Bestellt ist die VT6C2 mit 32 Rasten, sonst gleich (E120). Der Bestellschlüssel unterscheidet sich nur an einer Stelle.
+Bestellt ist die VT6C2 mit 32 Rasten (E68, E120).
 
 | Bestellschlüssel | Bedeutung |
 |---|---|
@@ -21,22 +21,22 @@ Gewählt war am 26.10.2026 die E33-VT652-M45T mit 16 Rasten (E68). Bestellt ist 
 | V | THT vertikal (bedrahtet, Achse senkrecht zur Platine) |
 | T | Zentralbefestigung mit Gewinde M7 × 0,75 × 6 mm, Mutter liegt bei |
 | 6 | Taster mit 6 N Betätigungskraft |
-| C | 32 Rasten, 16 PPR, Rastmoment 1,5 Ncm (E120). Bei der geplanten VT652 stand hier „5“: 16 Rasten, 16 PPR |
+| C | 32 Rasten, 16 PPR, Rastmoment 1,5 Ncm (E120) |
 | 2 | Achs- und Frontplattendichtung nach IP68 (O-Ring ist montiert) |
 | M | Achse montiert |
 | 45 | Achstyp 45: Edelstahl, kurz, mit M2-Innengewinde |
 | T | Blisterverpackung |
 
-**Bezug:** bestellt bei RS, Bestellnummer 241-2358 (30.10.2026, E120). Die geplante VT652 gab es bei Farnell (3935230, am 26.10.2026 40,34 €), eine andere Farnell-Landesseite zeigte dort aber den Hinweis „No Longer Manufactured“. Alternativen siehe „Andere Achsen“ unten.
+**Bezug:** bestellt bei RS, Bestellnummer 241-2358 (30.10.2026, E120). Andere Achsen der Serie mit ihrer Lieferbarkeit stehen im [Archiv](../archiv/17_encoder_achsen.md), sie gelten aber für die VT652 mit 16 Rasten.
 
-**Für den Breadboard-Aufbau** wird gleich der E33 verwendet und mit der ersten Bestellung gekauft (E117). Er kommt dafür direkt auf sein Trägerplatinchen (siehe unten), weil Jumperkabel nicht zuverlässig auf die flachen Pins passen. Ein KY-040 (EC11-Encoder) bleibt eine Notlösung, falls der E33 nicht lieferbar ist. Die Firmware ist praktisch dieselbe. Unterschiede: meist 20 Rasten, Pull-ups oft schon auf dem Modul, keine Abdichtung. Beschriftung dort: CLK = A, DT = B, SW = Taster.
+**Für den Breadboard-Aufbau** wird gleich der E33 verwendet, er ist mit der ersten Bestellung bestellt (E117). Er kommt dafür direkt auf sein Trägerplatinchen (siehe unten), weil Jumperkabel nicht zuverlässig auf die flachen Pins passen. Ein KY-040 (EC11-Encoder) bleibt eine Notlösung, falls der E33 nicht lieferbar ist. Die Firmware ist praktisch dieselbe. Unterschiede: meist 20 Rasten, Pull-ups oft schon auf dem Modul, keine Abdichtung. Beschriftung dort: CLK = A, DT = B, SW = Taster.
 
 ## Warum dieses Modell
 
 Gesucht war ein Encoder mit Rasten (eine Raste = ein Schritt, E60), einem Taster, der schon beim Herunterdrücken sauber schaltet (E59), einer Schutzklasse gegen den Nebel des Mistflow und gegen Tropfwasser von oben (Lage auf der Oberseite, E67), einfachem Einbau und kleiner Bauform.
 
 - **Mechanisch statt optisch:** passiv, keine Versorgung, direkt an 3,3 V. Der Vorteil optischer Encoder (kein Kontaktverschleiß) zählt hier nicht: Bei ein paar Dutzend Rasten am Tag reicht die Lebensdauer jahrzehntelang (V47).
-- **32 Rasten bei 16 PPR (E120):** Pro Raste ein halber Signalzyklus, 11,25° pro Raste. „Kräftig nach links“ (E60) braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Ob sich 32 Rasten unter dem kleinen Knopf blind gut zählen lassen, zeigt der Prototyp ([08](08_offene_fragen_und_ideen.md)). Geplant waren 16 Rasten (22,5°, eine halbe Umdrehung für „kräftig nach links“), hier stand „32 Rasten wären zu fein“. Im Warenkorb lag die VT6C2, der Nutzer hat sie bewusst behalten.
+- **32 Rasten bei 16 PPR (E120):** Pro Raste ein halber Signalzyklus, 11,25° pro Raste. „Kräftig nach links“ (E60) braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Ob sich 32 Rasten unter dem kleinen Knopf blind gut zählen lassen, zeigt der Prototyp ([08](08_offene_fragen_und_ideen.md)). Warum es 32 Rasten sind, steht in E120.
 - **1,5 Ncm Rastmoment:** Der Knopf wird klein (1–2 cm Durchmesser). Die Kraft am Rand ist Rastmoment geteilt durch Radius: bei 2 cm Knopf ca. 1,5 N, bei 1 cm ca. 3 N. Mit 2,5 Ncm wären es 2,5 bzw. 5 N, das fühlt sich bei kleinem Knopf zäh und grob an. Der O-Ring der Dichtung erhöht das Moment laut Datenblatt noch leicht. Nebeneffekt: Mit 1,5 Ncm hält er über 1 Million Umdrehungen statt 300.000.
 - **IP68 an Achse und Frontplatte**, vergoldete Kontakte. Die Frontplattendichtung ist genau das, was der Durchbruch auf der Oberseite gegen Tropfwasser braucht. Günstige Encoder (2–3 €) haben meist nur IP40 und oxidieren in feuchter Luft (V48).
 - **Achse Typ 45:** nur 5 mm lang, passt ohne Kürzen unter einen Knopf von höchstens 10 mm Höhe.
@@ -149,18 +149,6 @@ Signale sind **aktiv low**: geschlossener Kontakt = 0 V.
 ### Hinweise für die Firmware
 
 - Drehung über den Hardware-Zähler **PCNT** des ESP32-S3 auswerten, mit dessen Glitch-Filter gegen Prellen.
-- 16 PPR bei 32 Rasten: **eine Raste = ein halber Quadraturzyklus = 2 Flanken** (E120). Ein Schritt der Bedienung sind also 2 gezählte Flanken (bei Vierfach-Auswertung). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen. Bei der geplanten VT652 wären es 4 Flanken gewesen. Maßgeblich ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), „Folgen für die Firmware“.
+- 16 PPR bei 32 Rasten: **eine Raste = ein halber Quadraturzyklus = 2 Flanken** (E120). Ein Schritt der Bedienung sind also 2 gezählte Flanken (bei Vierfach-Auswertung). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen. Maßgeblich ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), „Folgen für die Firmware“.
 - A vor B = im Uhrzeigersinn (von oben gesehen). Welche Drehrichtung „weiter“ bedeutet, ist noch offen ([08](08_offene_fragen_und_ideen.md), E67), deshalb in der Firmware umschaltbar halten.
 - Taster: Auslösen bei der fallenden Flanke (Herunterdrücken), nicht beim Loslassen (E59).
-
-## Andere Achsen der E33-VT652 (Stand 26.10.2026)
-
-Falls die M45T nicht mehr lieferbar ist. Die Tabelle gilt für die geplante VT652 mit 16 Rasten. Ob es die anderen Achsen auch mit 32 Rasten (VT6C2) gibt, ist nicht geprüft. Alle Varianten sonst gleich (16 Rasten, 16 PPR, 1,5 Ncm, 6 N, IP68):
-
-| Variante | Achse | Lieferbarkeit 26.10.2026 |
-|---|---|---|
-| E33-VT652-M03T | Messing, Ø 6 mm mit Abflachung, 8,5 mm lang | Farnell nicht mehr auf Lager, don-audio Bestellware (ca. 6 Wochen) |
-| E33-VT652-M33T | Edelstahl, wie Typ 03 | kein Händler gefunden |
-| E33-VT652-M01T | Messing, Ø 6 mm mit Abflachung, 16 mm lang | RS nur als 10er-Box, ausverkauft |
-
-Achsen mit 8,5 mm brauchen eine flache Senkung für die Mutter in der Oberseite oder müssen um 2–3 mm gekürzt werden (Messing lässt sich leicht absägen, Edelstahl schwer). Im Notfall geht auch die Standardvariante mit 8 PPR (z. B. E33-VT632): Dann ist eine Raste ein halber Signalzyklus, die Firmware zählt 2 statt 4 Flanken pro Schritt.

@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Vorhandene Hardware (DOOA System Terra 30, Mistflow, Sol Stand G, Umwälzpumpe flintronic D1) mit technischen Daten und was sie fürs Konzept bedeuten.
-updated: 2026-11-01
+updated: 2026-11-02
 decisions: [E21, E73, E76, E95]
 ---
 # 12 · Vorhandene Hardware (DOOA)
@@ -51,14 +51,14 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 - **Nicht verändern** `[Hersteller]`: Kein Bohren, kein Kleben am Glas. Sensoren, Schläuche und Heizer müssen geklemmt, gehängt oder in die Filterkammern gelegt werden. Für Schläuche gibt es die **Rohröffnung in der Seitenscheibe** (gedacht für CO2). Ob dort auch ATO- und Dünger-Schlauch mit durchpassen, ist offen.
 - **Kein Wasser über 40 °C, Heizer nicht direkt ans Glas** (Spannungsrisse) `[Hersteller]`. Gilt auch für den Heizer (E71): Er darf das Glas nicht berühren.
-- **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Seit E78 sitzt die Elektronik im Rucksack neben dem Becken, Spritzwasser ist deshalb eine Aufgabe für die Konstruktion („Gehäuse und Kabelführung“ in [02](02_hardware.md)).
+- **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Die Elektronik sitzt im Rucksack neben dem Becken (E78), Spritzwasser ist deshalb eine Aufgabe für die Konstruktion („Gehäuse und Kabelführung“ in [02](02_hardware.md)).
 - **Standfläche:** eben, verwindungssteif, mit Gummi- oder PU-Matte darunter. ADA rät von Möbeln wie Sideboards ab `[Hersteller]`. Betrifft auch die Bodenplatte der Vorratstanks.
 
 ### Wasserstand und Pumpe
 
 - **Der Wasserstand muss immer über der Pumpe liegen.** Er sinkt durch Verdunstung laufend, ADA verlangt regelmäßiges Nachfüllen. Trockenlauf beschädigt die Pumpe `[Hersteller]`. Genau das übernimmt unsere ATO.
 - **Der Mistflow will einen genauen Pegel:** Die Spitze seines Wassersensors soll ca. **1 cm** unter der Oberfläche liegen. Zu tief oder zu flach gibt weniger Nebel `[Hersteller]`. Die ATO hält also nicht nur die Pumpe nass, sondern auch die Nebelmenge konstant. Der Pegel der ATO sollte deshalb auf den Mistflow abgestimmt werden.
-- **Wasserfläche:** Das vordere Becken ist innen 29 × 20,5 cm groß, also ca. **595 cm²** `[gemessen]`. Die bisherige Annahme von 600 cm² ([10](10_aktorik.md)) stimmt damit fast genau. Für das Volumen pro Millimeter Pegel zählt nur die Fläche auf Höhe des Wasserspiegels:
+- **Wasserfläche:** Das vordere Becken ist innen 29 × 20,5 cm groß, also ca. **595 cm²** `[gemessen]`. Für das Volumen pro Millimeter Pegel zählt nur die Fläche auf Höhe des Wasserspiegels:
   - Bodengrund und Hardscape **unter Wasser** verdrängen Volumen, ändern daran aber nichts.
   - **Weniger** wird es durch alles, was durch die Oberfläche ragt (Steine, Äste, Landteil).
   - **Mehr** wird es durch die Filterkammern, die über die Schlitze mit dem vorderen Becken verbunden sind. Ihre Fläche ist noch nicht gemessen.
@@ -66,8 +66,8 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 - **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7): Bei 1 cm Abstand sind das ca. 0,6 L, also etwa 2 Tage Vorrat ([10](10_aktorik.md), [11](11_vorratstanks.md)).
 - **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([09](09_sensorik.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`.
 - **Pumpe beim Wasserwechsel aus** `[Hersteller]`. Passt zum Wartungsmodus.
-- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten im Abschnitt [Umwälzpumpe: Ersatz für die DOOA-Pumpe](#umwälzpumpe-ersatz-für-die-dooa-pumpe) unten. Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zur bisherigen Annahme in [02](02_hardware.md) und läuft am 5-V-Kreis des Geräts mit. Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
-- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt, wenn die Pumpe aus unserem 5-V-Kreis versorgt wird.
+- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten im Abschnitt [Umwälzpumpe: Ersatz für die DOOA-Pumpe](#umwälzpumpe-ersatz-für-die-dooa-pumpe) unten. Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zum Strombedarf in [02](02_hardware.md) und läuft am 5-V-Kreis des Geräts mit. Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
+- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [02](02_hardware.md)).
 
 ### Nebel: DOOA Mistflow
 
@@ -96,9 +96,9 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 ## Umwälzpumpe: Ersatz für die DOOA-Pumpe
 
-*Eingetragen am 27. Oktober 2026 nach Fotos von Verpackung und Pumpe ([E76](07_entscheidungen.md)).*
+*Nach Fotos von Verpackung und Pumpe ([E76](07_entscheidungen.md)).*
 
-Die Original-Pumpe des Terra 30 wurde gegen eine Pumpe von Amazon getauscht. Verpackung und Gerät nennen verschiedene Namen und Nummern, deshalb hier alles an einem Ort.
+Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung und Gerät nennen verschiedene Namen und Nummern, deshalb hier alles an einem Ort.
 
 **Auswahl:** Mehrere Pumpen wurden ausprobiert. Diese war die **leiseste** (wichtig im Schlafzimmer), und der **Durchfluss passt** für die Kaskade `[gemessen]`. Welche Pumpen sonst getestet wurden, ist nicht festgehalten.
 

@@ -152,7 +152,7 @@ Die Werte von `type`:
 - `offene-fragen`: nur 08.
 - `anforderungen`: Anforderungen an eine Komponente (ab Umbau Teil D).
 - `recherche`: Marktübersichten, Vorbilder, Herleitungen, meist im Archiv.
-- `review`: Protokolle von Reviews, z. B. 15.
+- `review`: Verfahren und Protokolle von Reviews, z. B. 15 (Verfahren) und sein Protokoll im Archiv.
 
 Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in 07. Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 

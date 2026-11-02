@@ -1,7 +1,7 @@
 ---
 type: thema
 status: archiv
-description: Das ursprüngliche pH-Konzept mit pH-Dauermessung im Becken, seit E33 (18.10.2026) veraltet, mit den Textstellen, die damals aus 01, 02, 03, 04, 06 und 08 verschoben wurden.
+description: Das ursprüngliche pH-Konzept mit pH-Dauermessung im Becken, seit E33 (18.10.2026) veraltet, mit den Textstellen, die damals aus 01, 02, 03, 04, 06 und 08 verschoben wurden, und der Gegenüberstellung alt gegen neu aus 09.
 updated: 2026-11-02
 decisions: [E33]
 ---
@@ -54,3 +54,17 @@ decisions: [E33]
 **Aus [08_offene_fragen_und_ideen.md](../konzept/08_offene_fragen_und_ideen.md):**
 - Firmware: „Zeitfenster der Diagnosen (z. B. wie lange ohne pH-Änderung bis ‚CO2-Flasche leer‘)“
 - Früh am Prototyp testen: „Wie schnell reagiert der pH auf CO2 im konkreten Becken? (Für das Diagnose-Zeitfenster.)“
+
+## Aus 09: Folgen für den Rest des Konzepts
+
+> Verschoben aus [09](../konzept/09_sensorik.md), Abschnitt „pH-Wert“, im Umbau B4b1 (02.11.2026). Die Tabelle ist unverändert. Sie stellt das alte pH-Konzept dem Stand nach E33 gegenüber. Was heute gilt, steht in [03](../konzept/03_firmware_und_betrieb.md) und [09](../konzept/09_sensorik.md). Die Zeile „Galvanische Trennung“ ist überholt: Das Leitwert-Board ist isoliert (E69).
+
+| Bereich | Vorher | Jetzt |
+|---|---|---|
+| CO2-Dosierung | Implizit mit pH als Rückmeldung | **Rein zeitgesteuert**, Menge über das Nadelventil. Keine Rückkopplung |
+| Diagnose „CO2-Flasche leer“ | pH sinkt trotz offenem Ventil nicht | **Entfällt auf dem Gerät.** Ersatz offen (siehe [08](../konzept/08_offene_fragen_und_ideen.md)) |
+| Diagnose „CO2-Ventil undicht“ | pH sinkt trotz geschlossenem Ventil | **Entfällt auf dem Gerät** |
+| Ausfall „CO2-Ventil bleibt offen“ | Nadelventil, Hauptschalter, pH-Abfall als Indiz | Nur noch **Nadelventil und Hauptschalter**. Die konservative Einstellung des Nadelventils wird damit noch wichtiger |
+| Langzeit-Diagnose | Elektrodendrift | Verlauf der wöchentlichen Handmessungen, langsamer Indikator für CO2- oder KH-Änderungen |
+| Galvanische Trennung | pH und Leitwert stören sich | Entfällt für pH. Ob das Leitwert-Board trotzdem isoliert werden sollte, ist offen |
+| Wartungsanker | Monatlicher pH-Check | Wöchentliche pH-Messung |

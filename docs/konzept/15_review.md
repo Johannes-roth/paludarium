@@ -14,7 +14,7 @@ Zwei Arten von Review:
 1. **Technik-Review:** Passen die Bauteile zusammen? Was passiert, wenn eines ausfällt?
 2. **Doku-Review:** Ist das Konzept widerspruchsfrei, aktuell und verständlich?
 
-Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten stehen. Der **Doku-Review** bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). **Seit E107:** Der Doku-Review findet beim Umbau des Repos statt, nach der Bestellung und vor dem ersten Code ([18](18_projektplan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
+Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten stehen. Der **Doku-Review** bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review gehört zum Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, [18](18_projektplan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
 
 ---
 
@@ -31,7 +31,7 @@ Viele Fehler entstehen an den **Schnittstellen zwischen Teilen**: Jedes Teil ist
 
 ### Schritt 1 · Schaltplan statt Bauteilliste
 
-Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse bezogen. Zuerst als **Verbindungstabelle**, später als Schaltplan (KiCad, kostenlos). Das ist ohnehin der Schritt vor dem Breadboard. **Erledigt am 28.10.2026:** [hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md), mit einer zusätzlichen Spalte „Prio“ (Hardware-Priorität aus [18](18_projektplan.md)).
+Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse bezogen. Zuerst als **Verbindungstabelle**, später als Schaltplan (KiCad, kostenlos). Das ist ohnehin der Schritt vor dem Breadboard. **Ergebnis:** [hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md), mit einer zusätzlichen Spalte „Prio“ (Hardware-Priorität aus [18](18_projektplan.md)).
 
 | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Bemerkung |
 |---|---|---|---|---|---|---|
@@ -53,13 +53,13 @@ Eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer
 
 Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss.
 
-**Erledigt am 28.10.2026:** [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Im Review mit dem Nutzer am selben Tag vereinfacht (E104, E105, V68, V69).
+**Ergebnis:** [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Entscheidungen daraus: E104, E105, V68, V69.
 
 ### Schritt 3 · Checkliste nach Fehlerklassen
 
 Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
 
-**Erledigt am 28.10.2026, für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers, Lücken in „[Grenzen dieses Durchgangs](../archiv/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“): Funde im Archiv in „[Funde aus Schritt 3](../archiv/15_review_protokoll.md#funde-aus-schritt-3-28102026)“, Entscheidungen E108–E112 in [07](07_entscheidungen.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
+**Durchgang für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers): Protokoll im Archiv mit „[Funde aus Schritt 3](../archiv/15_review_protokoll.md#funde-aus-schritt-3-28102026)“ und „[Grenzen dieses Durchgangs](../archiv/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“, Entscheidungen E108–E112 in [07](07_entscheidungen.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
 
 - [ ] **Masse und Rückströme:** Wird irgendwo eine Masse geschaltet? Wohin fließt der Strom, wenn ein Teil stromlos ist, aber noch Signalleitungen hat?
 - [ ] **Zustandswechsel:** Was passiert beim Einschalten, Booten, Absturz, Reset, Abschalten, Firmware-Update? Was tun die Pins in jeder dieser Phasen?
@@ -78,14 +78,14 @@ Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungsta
 - [ ] **Störungen:** Motoren, Ultraschall, WLAN, PWM neben empfindlichen Sensorleitungen?
 - [ ] **Unabhängigkeit der Schutzschichten:** Hängen zwei Schutzschichten heimlich vom selben Bauteil ab (gleiche Versorgung, gleicher Bus, gleiche Firmware)?
 - [ ] **Datenblatt der Versorgung:** Wie verhält sich das Netzteil bei Überlast und Kurzschluss? Passt das zu Sicherungen und Firmware?
-- [ ] **Ersetzte Teile:** Wurde ein Teil ersetzt (in [07](07_entscheidungen.md) „statt“, „vorher“, „geändert“), war ein anderes Teil vielleicht wegen des alten gewählt (Spannung, Strom, Pins, Platz). Passt es zum neuen noch?
+- [ ] **Ersetzte Teile:** Wurde ein Teil ersetzt (in [07](07_entscheidungen.md) „Ersetzt durch“, „Geändert durch“), war ein anderes Teil vielleicht wegen des alten gewählt (Spannung, Strom, Pins, Platz). Passt es zum neuen noch?
 - [ ] **Lieferbarkeit:** Läuft ein Bauteil aus? Gibt es einen Ersatztyp? SMD vermeiden. Ist es einfach zu kaufen (E49)?
 
 ### Schritt 4 · Zweiter Blick von außen
 
 Jemand, der nicht am Konzept mitgeschrieben hat, prüft Verbindungstabelle und Ausfallanalyse.
 
-**Erledigt am 29.10.2026, mit Lücken:** Stand, Funde und Grenzen im Archiv in „[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../archiv/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)“, Nachbesserungen in „[Review von PR #23](../archiv/15_review_protokoll.md#review-von-pr-23-29102026)“. Die Ausfallanalyse wurde dabei nicht systematisch geprüft. **Nachgeholt am 31.10.2026**, vor dem Breadboard: „[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../archiv/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)“ im Archiv.
+**Durchgang mit Lücken:** Funde und Grenzen im Archiv in „[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../archiv/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)“, Nachbesserungen in „[Review von PR #23](../archiv/15_review_protokoll.md#review-von-pr-23-29102026)“. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: „[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../archiv/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)“ im Archiv.
 
 ### Wann Schritte wiederholt werden
 
