@@ -1,6 +1,13 @@
+---
+type: review
+status: aktuell
+description: Verfahren des Technik-Reviews in vier Schritten mit der Checkliste nach Fehlerklassen, wann Schritte wiederholt werden, und Verweis auf den Doku-Review.
+updated: 2026-11-02
+decisions: [E47, E107]
+---
 # 15 · Review
 
-*Angelegt am 22. Oktober 2026. Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie dazu. Stand: 2. November 2026, Änderungen ab Umbau B1 im [Änderungsprotokoll](../../log.md). Davor 1. November 2026 (Umbau, Teil A abgeschlossen mit PR A4: Betrieb, Bedienung und Einstieg, neue Aufgaben in 08. Davor am selben Tag: PR A3: Ausfallanalyse auf den Stand E108–E123, Funde AA-01 bis AA-18 eingetragen. Davor am selben Tag: PR A2: Hardware-Konzept auf den Stand E108–E123 gebracht, Funde abgehakt. Davor am selben Tag: neu: Umbau, Teil A, PR A1 erledigt: E124, E65 und Nachträge in 07. Davor am selben Tag: AA-02 und AA-14 entschieden, E122, E123). Davor 31. Oktober 2026 (neu: Zweiter Blick auf die Ausfallanalyse, davor zwei Funde zum Prüfwerkzeug im Schlusscheck erledigt und neu: Schlusscheck der Bestellliste). Davor 30. Oktober 2026 (drei Funde zu den D4184-Modulen unter „Funde aus der Bestellung“, davor am selben Tag: Funde aus der Bestellung angelegt). Davor 29. Oktober 2026 (Schritt 4 erledigt, mit Lücken: Ausfallanalyse in der Breadboard-Phase. Review von PR #23, Abschnitt unten: Bedienhinweis zu E116, Anschlag bei E115, ATtiny stromlos umstecken (E114), Frage zu U13 in 08 abgehakt, V78. Davor: Schritt 4, zweiter Blick von außen: alle Baugruppen und die Bestellliste geprüft, Funde S4-01 bis S4-14, Rückfragen offen. Davor am selben Tag: Review von PR #20, Abschnitt unten: Board N8R8, CO2-Prüfung immer, Wartezeit des Watchdogs, Alarme erklären sich selbst, Wasser als Leiter, E102, E108, E110, E111, E113, V72. Davor 28.10.: Schritt 3 erledigt, für die ganze Verbindungstabelle: Funde unten, Entscheidungen E108–E112, Fälle aus E104 neu bewertet, veraltete Stellen für den Umbau notiert. Neu: wann Schritte wiederholt werden. Davor: Verweis auf V68 beim toten I²C-Bus. Davor: E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle neu bewerten. Davor: Weg zur Bestellung, E107: Schritt 3 zuerst für Prio 1 und 2, neuer Prüfpunkt „Ersetzte Teile“, Doku-Review in den Umbau des Repos verlegt, drei Funde zu veralteten Stellen. Davor: Obergrenze präzisiert und klemmendes Peltier, E105, E106. Davor: Schritt 2 erledigt: [Ausfallanalyse](../../hardware/ausfallanalyse.md), Funde daraus unten. Davor Schritt 1: [Verbindungstabelle](../../hardware/verbindungstabelle.md), Funde daraus unten, Funde zu Strom und Absicherung in 02, 03, 10 und 14 erledigt). Vorher 26.10.: README-Review, Funde zu 00 erledigt, Umzug ins Git-Repo vorgemerkt.*
+*Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie dazu.*
 
 Zwei Arten von Review:
 

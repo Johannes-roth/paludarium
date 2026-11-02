@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: "Plattform aus Backend und Web-App: was sie können muss, Backend-Kandidaten, Wächter, App oder Web-App, Stufenplan und Kosten."
+updated: 2026-11-01
+decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55]
+---
 # 06 · Plattform
-
-*Stand: 1. November 2026. Verweis auf die offene Backend-Frage in 08 (Umbau, Teil A, [15](../archiv/15_review_protokoll.md)). Davor 23.10.: Web-App als Zentrale (E50) und ihre Bedienfunktionen ergänzt. E50 präzisiert: Bauteiltest nur am Gerät, Wartung verlängern und Aktionen stoppen auch hier (E56, E57).*
 
 ## Was die Plattform können muss
 

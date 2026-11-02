@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Schichtenmodell (Gerät, Heimnetz, Cloud), Kommunikation von innen nach außen, wo die Daten liegen und wo Diagnosen und Alarme laufen.
+updated: 2026-10-26
+decisions: [E1, E2, E3, E11]
+---
 # 01 · Architektur
-
-*Stand: 26. Oktober 2026 (Umzug ins Repo). Beim Umbau, Teil A am 1. November 2026 gegengelesen, ohne inhaltliche Änderung ([15](../archiv/15_review_protokoll.md)).*
 
 ## Drei Schichten mit abnehmender Wichtigkeit
 

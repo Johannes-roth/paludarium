@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Vorhandene Hardware (DOOA System Terra 30, Mistflow, Sol Stand G, Umwälzpumpe flintronic D1) mit technischen Daten und was sie fürs Konzept bedeuten.
+updated: 2026-11-01
+decisions: [E21, E73, E76, E95]
+---
 # 12 · Vorhandene Hardware (DOOA)
-
-*Stand: 1. November 2026. CO2-Set als vorhanden eingetragen (Nutzer), Strommessung an Nebler und Umwälzpumpe (E109). Davor 28.10.: Anschluss der Umwälzpumpe entschieden (E95). Vorher 27.10.: Spritzwasser-Hinweis an die Bauform „Rucksack“ angepasst (E78). Boost-Wandler eingetragen (E73), Strommessung am Mistflow entfällt.*
 
 Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da ist, welche technischen Daten die Herstelleranleitungen nennen und was daraus fürs Konzept folgt. Bepflanzung und Tierhaltung gehören nicht hierher.
 

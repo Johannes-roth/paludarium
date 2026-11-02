@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem Watchdog (ATtiny85), wer wann abschaltet und was nach einem Neustart passiert.
+updated: 2026-11-01
+decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
+---
 # 14 · Watchdog und Hauptschalter
-
-*Stand: 1. November 2026. Umbau, Teil A ([15](../archiv/15_review_protokoll.md)): SUP53P06-20-E3 statt IPP120P04P4L-03 (E112), Watchdog mit 3 s bis zum Wegfall der Freigabe und Neustart erst nach ca. 30 s, Lebenszeichen setzt nie aus (E111), Flashen über USB ohne ATtiny (E114), Strommesser im Schaubild (E109), Peltier in Stufe 3 über D4184 (E97). Davor 28.10.: Abschaltgründe um Obergrenze und klemmendes Peltier ergänzt (E105, E106). Davor: Rückmeldung des Hauptschalters und Selbsttest (E101, nach dem Review nur beim Start), I²C-Fehler als Abschaltgrund präzisiert ([Ausfallanalyse](../../hardware/ausfallanalyse.md)). Davor am selben Tag: Werte der Schaltung und sanftes Einschalten (E87), Pinbelegung des ATtiny (E88), Dosierpumpen jetzt high-side (E96); Werte und Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Vorher 27.10.: BC547 statt 2N7000 (E82). Programmer Arduino Uno (E85). Hauptschalter jetzt Infineon IPP120P04P4L-03 ohne Kühlkörper (E77). Versorgung des Watchdogs und Verbindungen zum ESP32 ergänzt (E74, E75). Vorher 22.10.2026: Ergebnis des Gesprächs vom 22.10.2026. Entscheidungen: E43–E46, E48 und E49 in [07](07_entscheidungen.md).*
 
 ## Wozu
 

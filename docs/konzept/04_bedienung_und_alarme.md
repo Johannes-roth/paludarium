@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Bedienung am Gerät nach Calm Tech, Interaktionskonzept mit dem Encoder, Töne, Alarmstufen und Eskalation über alle Kanäle.
+updated: 2026-11-01
+decisions: [E14, E15, E16, E59, E60, E61, E62, E63, E64, E65, E66]
+---
 # 04 · Bedienung und Alarme
-
-*Stand: 1. November 2026. Umbau, Teil A ([15](../archiv/15_review_protokoll.md)): Wartung unterdrückt nur die passenden Alarme (E124), Nebler im Bauteiltest ohne Messwert (E65), keine Seite „Luftfeuchte“ im Karussell (Nutzer), Encoder mit 32 Rasten (E120), Piezo PUI (E121), Bedienhinweis bei Matrix ohne 3,3 V (E116), Tasten-Pins seit E108 belegt, die Frage zur hängenden Matrix nach 08. Davor 26.10.: Interaktionskonzept am Gerät ergänzt (E59–E66): Seiten statt Popups, Vorauswahl nur nach eigener Eingabe, kein langer Druck. E56 und E57 entsprechend geändert. Verweis auf die Vorbild-Analyse (16) und Encoder oben (E67) ergänzt. Encoder-Modell gewählt (E68).*
 
 ## Calm Tech als übergeordnetes Designprinzip
 

@@ -1,10 +1,15 @@
+---
+type: thema
+status: aktuell
+description: "Gewählte Aktoren und die Erkenntnisse dazu: ATO-Pumpe, CO2-Anlage, Kühlung und Peltier-Heizen mit dem DYT AQ-75C."
+updated: 2026-11-02
+decisions: [E36, E39, E40, E42, E96, E97, E98, E102, E106]
+---
 # 10 · Aktorik
 
 Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [19_heizung.md](19_heizung.md).
 
 ## ATO-Pumpe (Nachfüllen)
-
-*Stand: 2. November 2026. Änderungen ab Umbau B1 im [Änderungsprotokoll](../../log.md). Davor 18. Oktober 2026, Beckenmaße ergänzt am 19. Oktober 2026, Elektrik am 28. Oktober 2026 an die Verbindungstabelle angepasst (Pumpen high-side, E96), am 1. November 2026 Schaltertyp (E112) und Schalter am MCP23017 (E108) nachgetragen*
 
 ### Anforderung
 
@@ -85,7 +90,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 ## CO2-Anlage
 
-*Stand: 1. November 2026, das Set ist da (vom Nutzer nachgesehen). Rückmeldung des Schalters in „Elektrik“ nachgetragen (E102). Davor: 22. Oktober 2026 bestellt, Sicherung in „Elektrik“ am 28. Oktober 2026 auf 02 verwiesen*
+*Das Set ist da (vom Nutzer nachgesehen).*
 
 ### Bestellte Teile
 
@@ -165,7 +170,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 ## Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
 
-*Stand: 28. Oktober 2026, zweite Antwort von DYT eingearbeitet (Peltier-Element, Bedingungen für das Heizen, Vertrieb in der EU). Davor: Antworten von DYT und Zensui vom 26. Oktober 2026, „Elektrik“ am 28. Oktober 2026 ergänzt (Stufe 3, Lüfter, klemmendes Peltier, E97, E98, E106). Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
+*Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
 
 ### Das Gerät
 
@@ -188,7 +193,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 ### Kühlleistung
 
-*Stand: 22. Oktober 2026. Zwei Herstellerangaben zum selben Gerät, keine eigenen Messungen. Die Absenkung ist immer relativ zur Raumtemperatur zu verstehen: Das Gerät kühlt nicht auf eine feste Temperatur, sondern um eine Differenz, die von Wassermenge und Raumtemperatur abhängt `[Shop-Hinweise DYT]`.*
+*Zwei Herstellerangaben zum selben Gerät, keine eigenen Messungen. Die Absenkung ist immer relativ zur Raumtemperatur zu verstehen: Das Gerät kühlt nicht auf eine feste Temperatur, sondern um eine Differenz, die von Wassermenge und Raumtemperatur abhängt `[Shop-Hinweise DYT]`.*
 
 **Angabe von DYT (Datenblatt, AQ-75C)**
 

@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Was die Firmware tut, mit Regelung, Verriegelungen, Tagesrhythmus, Modi, Diagnosen, Sicherheit in drei Ebenen, Ausfallszenarien und regelmäßiger Wartung.
+updated: 2026-11-01
+decisions: [E9, E10, E17, E18, E30, E58, E105, E110, E111, E124]
+---
 # 03 · Firmware und Betrieb
-
-*Stand: 1. November 2026. Umbau, Teil A ([15](../archiv/15_review_protokoll.md)): Wartung unterdrückt nur die passenden Alarme (E124), Leck stoppt den Nebler nicht mehr (E110), Peltier in Stufe 3 über D4184 (E97), Watchdog-Zeiten (E111), zweiter I²C-Bus (E108), Strommessung als Diagnose (E109, E115), Restrisiken E102 und E116, ATO-Frage nur noch in 08. Davor 28.10.: Obergrenze präzisiert (E105: nicht abschalten, solange gekühlt wird, Nebler nie gesperrt), klemmendes Peltier (E106). Davor: Aus der Ausfallanalyse: Rückmeldungen (E101, E102), Ausfallszenario I²C-Bus, feste Obergrenze der Wassertemperatur als Schutzregel (E105) statt der Diagnose „Temperatur steigt, obwohl nichts heizt“. Davor am selben Tag: Verriegelung Nebler ⟷ Peltier nur noch Reserve (E30), Hinweis auf die Folgen der Schaltung für die Firmware ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 27.10.: Leckage: Sensor im Rucksack, Reaktion ohne Hauptschalter (E78, E79, V57, V58). Watchdog-Sperre übersteht Stromausfall, Rückmeldung an den ESP32 (E75). Heizen mit dem fertigen 12-V-Heizer (E71): Solltemperatur unter seinem Thermostat, Einschaltdauer als Messung des Wärmebedarfs. Vorher 26.10.: Tagesrhythmus, Modi und Wartung an E16, E18, E27, E50–E55 angepasst. Wartung stoppt jetzt auch die Umwälzpumpe (E58), Vorwarnung vor dem Ende (E56), Aktionen stoppbar (E57). Bauteiltest an das Interaktionskonzept angepasst (E65). Ungültige DS18B20-Werte und Leitwert-Kompensation ergänzt (E69, E70).*
 
 ## Regelung
 
