@@ -104,7 +104,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 | Art | Wo | Was hineingehört |
 |---|---|---|
 | **Aktueller Stand** | Themendateien in `docs/konzept/` und `hardware/`, offene Fragen in [08](08_offene_fragen_und_ideen.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in 07, im [Änderungsprotokoll](../../log.md) und im Git-Verlauf |
-| **Entscheidungen** | nur [07](07_entscheidungen.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte Entscheidung bleibt stehen und bekommt „ersetzt durch E…“ bzw. „geändert durch E…“. **07 ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
+| **Entscheidungen** | nur [07](07_entscheidungen.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“). In V-Einträgen heißt die gewählte Alternative „Stattdessen E…“. **07 ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
 | **Archiv** | nur [`docs/archiv/`](../archiv/index.md) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
 
 **Für das Archiv gilt außerdem:**
