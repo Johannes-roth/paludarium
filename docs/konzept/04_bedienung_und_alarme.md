@@ -62,7 +62,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 
 **Keine eigene Status-LED** neben der Matrix, aus Designgründen (E12). **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und Piezo, und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
 
-**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([08](08_offene_fragen_und_ideen.md)). Hält der ESP32 OE fest, kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [13](13_led_matrix.md)).
+**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../../project/open_questions.md)). Hält der ESP32 OE fest, kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [13](13_led_matrix.md)).
 
 **Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile dauerhaft hell leuchten. Das ist bewusst akzeptiert. **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, das Gerät kurz vom Strom trennen, das Gehäuse öffnen, den Matrix-Stecker X5 abziehen und das Gerät wieder einstecken. Die Umwälzpumpe läuft dann weiter, die Matrix bleibt bis zur Reparatur dunkel.
 
@@ -76,7 +76,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 
 ## Interaktionskonzept (E59–E66)
 
-Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (drehbarer Ring, das ganze Gerät drückbar, keine Taste, immer nur eine Sache auf dem Bildschirm), außerdem der iPod Classic, Spielkonsolen und das erste BMW iDrive. Die Analyse dieser Vorbilder (Nest, iPod, Apple Watch, Surface Dial) steht im Archiv ([16](../archiv/16_vorbilder_drehbedienung.md)), die daraus abgeleiteten Anregungen als offene Fragen in [08](08_offene_fragen_und_ideen.md). Der Encoder sitzt auf der Oberseite des Gehäuses (E67).
+Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (drehbarer Ring, das ganze Gerät drückbar, keine Taste, immer nur eine Sache auf dem Bildschirm), außerdem der iPod Classic, Spielkonsolen und das erste BMW iDrive. Die Analyse dieser Vorbilder (Nest, iPod, Apple Watch, Surface Dial) steht im Archiv ([16](../archiv/16_vorbilder_drehbedienung.md)), die daraus abgeleiteten Anregungen als offene Fragen in [open_questions](../../project/open_questions.md). Der Encoder sitzt auf der Oberseite des Gehäuses (E67).
 
 ### Bedienelement (E59)
 
@@ -116,7 +116,7 @@ Eine Statusseite „Luftfeuchte“ gibt es nicht, das Gerät hat keinen Feuchtes
 
 **Sonderseiten** erscheinen nur bei Bedarf, immer links und nach Wichtigkeit geordnet. Sie verschieben die Statusseiten, das Menü bleibt am Anschlag.
 
-**Paginierung:** Beim Drehen erscheint eine Zeile Punkte (wie beim iPhone) und blendet nach ein, zwei Sekunden wieder aus. Sonderseiten tragen ihre Farbe im Punkt (rot für Alarm, Wartungsfarbe für Wartung), das Menü bekommt eine eigene Form, z. B. einen kleinen Strich. Details offen ([08](08_offene_fragen_und_ideen.md)).
+**Paginierung:** Beim Drehen erscheint eine Zeile Punkte (wie beim iPhone) und blendet nach ein, zwei Sekunden wieder aus. Sonderseiten tragen ihre Farbe im Punkt (rot für Alarm, Wartungsfarbe für Wartung), das Menü bekommt eine eigene Form, z. B. einen kleinen Strich. Details offen ([open_questions](../../project/open_questions.md)).
 
 ### Fokus und Druck (E61)
 
@@ -177,7 +177,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 
 - Nach ein paar Sekunden ohne Eingabe kehrt das Gerät **nach Hause** zurück. Das erledigt die meisten Wege zurück: aufwecken, draufschauen, weggehen.
 - **Zuhause** ist normalerweise der dunkle Ruhezustand. **Während der Wartung ist es die Wartungsseite** mit dem Countdown, die Anzeige geht dann nicht in den Ruhezustand.
-- **Die laufende Wartung ist überall sichtbar**, auf jeder Seite und im Ruhezustand. Sie unterdrückt die passenden Alarme (E124), wer sie vergisst, verlässt sich auf eine Überwachung, die zum Teil gerade aus ist. Darstellung offen: Rahmen in der Wartungsfarbe, Statusleiste oder die atmenden Pixel in der Wartungsfarbe. Favorit ist Rahmen plus atmende Pixel ([08](08_offene_fragen_und_ideen.md)).
+- **Die laufende Wartung ist überall sichtbar**, auf jeder Seite und im Ruhezustand. Sie unterdrückt die passenden Alarme (E124), wer sie vergisst, verlässt sich auf eine Überwachung, die zum Teil gerade aus ist. Darstellung offen: Rahmen in der Wartungsfarbe, Statusleiste oder die atmenden Pixel in der Wartungsfarbe. Favorit ist Rahmen plus atmende Pixel ([open_questions](../../project/open_questions.md)).
 - Wer die Wartungsseite verlässt, um z. B. die Temperatur anzusehen, **beendet die Wartung nicht**.
 
 ### Wartung und Bauteiltest (E56, E65)
@@ -206,7 +206,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 
 - **Wer die Seite verlässt, schaltet das Bauteil aus.** So läuft höchstens das Bauteil der sichtbaren Seite, und nichts läuft roh weiter, das man nicht mehr sieht.
 - Der Bauteiltest endet spätestens mit dem Wartungsmodus.
-- Offen: Zeitablauf, solange ein Bauteil an ist (der Heizer braucht Minuten, bis sich die Temperatur bewegt), und ob ein Test zwei Bauteile gleichzeitig braucht ([08](08_offene_fragen_und_ideen.md)).
+- Offen: Zeitablauf, solange ein Bauteil an ist (der Heizer braucht Minuten, bis sich die Temperatur bewegt), und ob ein Test zwei Bauteile gleichzeitig braucht ([open_questions](../../project/open_questions.md)).
 
 ### Aktion stoppen (E57)
 
@@ -222,11 +222,11 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 - Ein anderer Ton am Anschlag, er ersetzt den fühlbaren Anschlag, den der Encoder nicht hat.
 - Ein Klick beim Auslösen eines Buttons.
 
-Sie zählen zu den Bedienungstönen (siehe unten). Ausgestaltung im Sounddesign ([08](08_offene_fragen_und_ideen.md)).
+Sie zählen zu den Bedienungstönen (siehe unten). Ausgestaltung im Sounddesign ([open_questions](../../project/open_questions.md)).
 
 ### Offene Punkte
 
-Die offenen Fragen zum Interaktionskonzept stehen in [08](08_offene_fragen_und_ideen.md) unter „Bedienung am Gerät“.
+Die offenen Fragen zum Interaktionskonzept stehen in [open_questions](../../project/open_questions.md) unter „Bedienung am Gerät“.
 
 ## Tongeber und Sounddesign
 
@@ -267,7 +267,7 @@ Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (
 | **Warnung** | Becken wird zu warm, Vorrat wird knapp, eingetragener pH-Wert außerhalb des gewohnten Bereichs | Status-Pixel gelb | Push, dann Eskalation |
 | **Alarm** | Temperatur kritisch, Leck | Status-Pixel rot | Push, schnelle Eskalation bis Piezo |
 
-**Grenzwerte** stellt man pro Messwert in der Web-App ein: die Stufen nach oben und unten, was als „schlimmer“ zählt und die Erinnerungszeiten. Sie sind frei einstellbar, ohne feste Schranken in der Firmware (E52). Das Gerät speichert eine Kopie, weil die Eskalation lokal läuft. Die konkreten Werte sind offen ([08](08_offene_fragen_und_ideen.md)).
+**Grenzwerte** stellt man pro Messwert in der Web-App ein: die Stufen nach oben und unten, was als „schlimmer“ zählt und die Erinnerungszeiten. Sie sind frei einstellbar, ohne feste Schranken in der Firmware (E52). Das Gerät speichert eine Kopie, weil die Eskalation lokal läuft. Die konkreten Werte sind offen ([open_questions](../../project/open_questions.md)).
 
 ## Eskalation: erst leise und persönlich, dann laut und für alle
 

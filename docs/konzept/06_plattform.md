@@ -50,7 +50,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 
 - **Kern:** ein einziges Backend, das möglichst auch die Web-App hostet.
 - **Kein separater MQTT-Broker:** Das Gerät spricht direkt mit dem Backend.
-- **Kein Pushover:** siehe [07](07_entscheidungen.md).
+- **Kein Pushover:** siehe [decisions](../../project/decisions.md).
 - **Wächter:** Standard ist eine zeitgesteuerte Funktion im eigenen Backend. Siehe unten.
 
 ## Backend: Kandidaten (Stand Oktober 2026)
@@ -63,7 +63,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 | Web-App-Hosting | Nicht enthalten → zusätzlicher Hoster nötig | **Enthalten** |
 | Sonstiges | Open Source, Umzug auf eigenen Server möglich. Sehr verbreitet bei KI-Coding-Werkzeugen | Ein Anbieter für Datenbank, Hosting, Funktionen und Push |
 
-**Noch offen**, die Frage steht in [08](08_offene_fragen_und_ideen.md) („Plattform“). Fachlich passt Supabase besser zu Messreihen. Beim Prinzip „wenige Dienste“ hat Firebase einen Vorteil, weil Hosting und Push dabei sind. Preise und Limits vor der Entscheidung erneut prüfen.
+**Noch offen**, die Frage steht in [open_questions](../../project/open_questions.md) („Plattform“). Fachlich passt Supabase besser zu Messreihen. Beim Prinzip „wenige Dienste“ hat Firebase einen Vorteil, weil Hosting und Push dabei sind. Preise und Limits vor der Entscheidung erneut prüfen.
 
 ### Worauf achten
 

@@ -85,7 +85,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 ### Licht: DOOA Sol Stand G
 
-- **Kein 230-V-Gerät im engeren Sinn:** Die Leuchte läuft über ein Steckernetzteil (100–240 V AC). An der Leuchte selbst kommt Gleichspannung an: 24 V DC, 0,8 A `[Typenschild]`. Das betrifft die Begründung von V8 (siehe [07](07_entscheidungen.md)).
+- **Kein 230-V-Gerät im engeren Sinn:** Die Leuchte läuft über ein Steckernetzteil (100–240 V AC). An der Leuchte selbst kommt Gleichspannung an: 24 V DC, 0,8 A `[Typenschild]`. Das betrifft die Begründung von V8 (siehe [decisions](../../project/decisions.md)).
 - **Das Netzteil ist ein LED-Treiber:** Aufschrift „18–24 V 0.8A LED Driver“. Das spricht für einen **Konstantstrom-Treiber**, der 0,8 A liefert und die Spannung im Bereich 18–24 V anpasst `[Einschätzung]`. Folgen:
   - Die Leuchte **nicht direkt an eine feste 24-V-Spannung** (z. B. unseren Boost) hängen. Ob die Leuchte selbst den Strom begrenzt, ist unbekannt. Ohne Begrenzung könnten die LEDs überlastet werden.
   - Würde das Gerät die Leuchte schalten, dann am besten **auf der 230-V-Seite des Treibers** (also weiter per Matter-Steckdose) oder zwischen Treiber und Leuchte. Bei Letzterem kann es beim Wiedereinschalten einen Stromstoß aus dem Ausgangskondensator des Treibers geben → vorher prüfen.
@@ -96,7 +96,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 ## Umwälzpumpe: Ersatz für die DOOA-Pumpe
 
-*Nach Fotos von Verpackung und Pumpe ([E76](07_entscheidungen.md)).*
+*Nach Fotos von Verpackung und Pumpe ([E76](../../project/decisions.md)).*
 
 Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung und Gerät nennen verschiedene Namen und Nummern, deshalb hier alles an einem Ort.
 
@@ -120,7 +120,7 @@ Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung u
 - „**1–3 W**“ ist der Bereich, in dem sie je nach Gegendruck arbeitet. Für die Stromplanung zählt der Höchstwert 3 W (ca. 0,6 A, [02](02_hardware.md)).
 - „**Hmax 120 cm**“ und „**Qmax 150 L/h**“ sind Höchstwerte, die nicht gleichzeitig erreicht werden. Im Terra 30 sind Förderhöhe und Durchflussregler bremsend, der echte Durchfluss liegt darunter `[Einschätzung]`.
 
-**Offen:** Reicht die Förderung für eine halb gefüllte Kaskadenrinne (Voraussetzung für den Mistflow)? Steht in [08](08_offene_fragen_und_ideen.md).
+**Offen:** Reicht die Förderung für eine halb gefüllte Kaskadenrinne (Voraussetzung für den Mistflow)? Steht in [open_questions](../../project/open_questions.md).
 
 ## Wartung laut Hersteller
 

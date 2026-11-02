@@ -2,7 +2,7 @@
 
 Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen und veraltete Konzepte.
 
-**Nur lesen, wenn jemand ausdrücklich danach fragt.** Für den aktuellen Stand gelten die Themendateien und die Entscheidungen in [07](../konzept/07_entscheidungen.md), nicht das Archiv. Alle Regeln zum Archiv stehen in [00](../konzept/00_README.md), „Regeln für die Doku“ (E127).
+**Nur lesen, wenn jemand ausdrücklich danach fragt.** Für den aktuellen Stand gelten die Themendateien und die Entscheidungen in [decisions](../../project/decisions.md), nicht das Archiv. Alle Regeln zum Archiv stehen in [doc_rules](../../project/doc_rules.md) (E127).
 
 ## Reviews
 

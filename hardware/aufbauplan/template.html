@@ -226,7 +226,7 @@ const LINES = Object.fromEntries(DATA.leitungen.map(l => [l.nr, l]));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => {
-    const href = /^https?:/.test(u) ? u : REPO + u.replace(/^(\.\.\/)+/, "").replace(/^(?!docs|hardware)/, "hardware/");
+    const href = /^https?:/.test(u) ? u : REPO + u.replace(/^(\.\.\/)+/, "").replace(/^(?!docs|hardware|project|getting_started)/, "hardware/");
     return `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
   });
 
@@ -578,7 +578,7 @@ function intro() {
     <span class="sw rand" style="border-color:var(--w12)"></span><span><b>Rand in Orange: ab ca. 1 A, nicht übers Steckbrett.</b> Kontakte und Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A. Diese Leitungen auch auf dem Breadboard direkt verdrahten (E86). Schalter „ab 1 A markieren“</span>
     <span class="bdg hi">⏚</span><span>Masse mit ab ca. 1 A, ebenfalls nicht übers Steckbrett</span></div>
   <p class="sub">Dicke Linien sind Leistungsdrähte, die Dicke folgt dem Querschnitt. Ein Punkt am Chip markiert den Pin. Laufen Leitungen ein Stück gemeinsam, gehören sie zum selben Netz, z. B. derselbe Pin oder die 5-V-Verteilung.</p>
-  <h3>Ausbau nach Prio</h3><p>Mit den Zahlen oben blendest du ab, was erst in späteren Stufen dazukommt (Projektplan, Datei 18).</p>
+  <h3>Ausbau nach Prio</h3><p>Mit den Zahlen oben blendest du ab, was erst in späteren Stufen dazukommt (Projektplan, Datei project/project_plan.md).</p>
   <h3>Prüfung der Tabelle</h3>${DATA.hinweise.length ? `<ul class="hints">${DATA.hinweise.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : `<p>Keine Unstimmigkeiten gefunden: Jede Leitung hat erkannte Bauteile, jedes Kennzeichen steht in einer Leitung, kein Pin ist doppelt belegt.</p>`}
   <p class="sub">Erzeugt am ${esc(DATA.erzeugt)} aus <a href="${REPO}${DATA.quelle}" target="_blank" rel="noopener">${esc(DATA.quelle)}</a>. Änderungen immer dort, danach den Plan neu erzeugen.</p>`;
 }

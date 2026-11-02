@@ -553,7 +553,7 @@
    "bauteil": "Hauptschalter",
    "wert": "Vishay SUP53P06-20-E3 (P-Kanal, 60 V, 19,5 mΩ bei −10 V, Gate ±20 V)",
    "bauform": "TO-220",
-   "hinweis": "E112, statt des abgekündigten IPP120P04P4L-03 (E77). Pin 1 Gate, 2 Drain (Fahne), 3 Source. **Ohne Kühlkörper bis ca. 5 A**, das reicht bis Prio 4 (höchstens ca. 4,7 A, ca. 40 K über der Gehäuseluft). Vor Prio 6 (bis 11,2 A) neu entscheiden ([08](../docs/konzept/08_offene_fragen_und_ideen.md))",
+   "hinweis": "E112, statt des abgekündigten IPP120P04P4L-03 (E77). Pin 1 Gate, 2 Drain (Fahne), 3 Source. **Ohne Kühlkörper bis ca. 5 A**, das reicht bis Prio 4 (höchstens ca. 4,7 A, ca. 40 K über der Gehäuseluft). Vor Prio 6 (bis 11,2 A) neu entscheiden ([open_questions](../project/open_questions.md))",
    "prio": "2",
    "w": 64,
    "h": 96,
@@ -2742,7 +2742,7 @@
    "bauform": "0,6 W",
    "prio": "2",
    "prio_text": "2",
-   "hinweis": "In der Plus-Leitung (Schritt 3, [15](../docs/archiv/15_review_protokoll.md))",
+   "hinweis": "In der Plus-Leitung (Schritt 3, [15_review_protokoll](../docs/archiv/15_review_protokoll.md))",
    "group": "E",
    "ref": "R29"
   },
@@ -3356,7 +3356,7 @@
   {
    "kennz": "–",
    "bauteil": "Sicherungshalter (8×)",
-   "wert": "5 × 20 Printmontage RM 15 mm, mit Haube: Würth WR-FSH 696106003002, Haube 696122003001 (laut Würth 20 A nach UL, 6,3 A nach VDE, für F2 die Prüfung in [08](../docs/konzept/08_offene_fragen_und_ideen.md))",
+   "wert": "5 × 20 Printmontage RM 15 mm, mit Haube: Würth WR-FSH 696106003002, Haube 696122003001 (laut Würth 20 A nach UL, 6,3 A nach VDE, für F2 die Prüfung in [open_questions](../project/open_questions.md))",
    "bauform": "THT",
    "prio": "1",
    "prio_text": "1 (F1, F8), 2 (F2–F7)",
@@ -5981,7 +5981,7 @@
    "ausfuehrung": "Stiftleiste 3-polig (S, +, −), Kabel zum Rucksackboden",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([08](../docs/konzept/08_offene_fragen_und_ideen.md)). **Kriterien an GPB2 mit eingeschaltetem Pull-up:** trocken unter 0,66 V, nass (auch mit einem einzelnen Tropfen) über 2,64 V. Laut Adafruit treibt ein „leicht vorgespannter Transistor“ den Ausgang, die Spannung schwankt mit der Wassermenge. Ist es ein Emitterfolger, liefert er an 3,3 V höchstens ca. 2,6 V, also genau an der Grenze (Schritt 4)",
+   "bemerkung": "Interner Pull-up des MCP an (E79): Kabelbruch = Leck-Alarm. Voraussetzung: Der Sensor zieht trocken kräftig nach GND. Ein Schaltplan des Moduls war nicht zu finden, deshalb am Teil messen ([open_questions](../project/open_questions.md)). **Kriterien an GPB2 mit eingeschaltetem Pull-up:** trocken unter 0,66 V, nass (auch mit einem einzelnen Tropfen) über 2,64 V. Laut Adafruit treibt ein „leicht vorgespannter Transistor“ den Ausgang, die Spannung schwankt mit der Wassermenge. Ist es ein Emitterfolger, liefert er an 3,3 V höchstens ca. 2,6 V, also genau an der Grenze (Schritt 4)",
    "bauteile": [
     "U5",
     "X14"
@@ -6635,7 +6635,7 @@
    "ausfuehrung": "Stiftleiste 3-polig (D, +, −), Adapterkabel der Pumpe",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "R48 (100 kΩ) X18-D → GND. 100 statt 10 kΩ: Mit R47 zusammen kommen so 3,27 V statt 3,0 V an. Erkennt die Pumpe 3,3 V sicher? Prüfen ([08](../docs/konzept/08_offene_fragen_und_ideen.md))",
+   "bemerkung": "R48 (100 kΩ) X18-D → GND. 100 statt 10 kΩ: Mit R47 zusammen kommen so 3,27 V statt 3,0 V an. Erkennt die Pumpe 3,3 V sicher? Prüfen ([open_questions](../project/open_questions.md))",
    "bauteile": [
     "U4",
     "X18"
@@ -7022,7 +7022,7 @@
    "ausfuehrung": "Stiftleiste, eine Ader zu M5 (E122)",
    "prio": "6",
    "prio_text": "6",
-   "bemerkung": "R56 (10 kΩ) an M5, in Stufe 4 R57 (10 kΩ) an M6. Ob 3,3 V am Gate für 6,5 A reichen, ist offen ([08](../docs/konzept/08_offene_fragen_und_ideen.md))",
+   "bemerkung": "R56 (10 kΩ) an M5, in Stufe 4 R57 (10 kΩ) an M6. Ob 3,3 V am Gate für 6,5 A reichen, ist offen ([open_questions](../project/open_questions.md))",
    "bauteile": [
     "M5",
     "M6",
@@ -7111,7 +7111,7 @@
    "ausfuehrung": "Stiftleiste, Kabel",
    "prio": "6",
    "prio_text": "6",
-   "bemerkung": "R59 (10 kΩ) an M6 → GND. M6 braucht 5-V-Signale, Anpassung offen (E83, [08](../docs/konzept/08_offene_fragen_und_ideen.md))",
+   "bemerkung": "R59 (10 kΩ) an M6 → GND. M6 braucht 5-V-Signale, Anpassung offen (E83, [open_questions](../project/open_questions.md))",
    "bauteile": [
     "M6",
     "U5"
