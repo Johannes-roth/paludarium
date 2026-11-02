@@ -232,26 +232,7 @@ Die offenen Fragen zum Interaktionskonzept stehen in [open_questions](../../proj
 
 Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Bestätigungstöne, Vorwarnung, Alarm). Im Rest des Dokuments heißt er der Einfachheit halber „Piezo“.
 
-**Piezo, kein Lautsprecher** (E12): bestellt ist der PUI Audio AT-2440-TWT-R (E121, [02](02_hardware.md)). Zur Einordnung der Vergleich:
-
-| | Passiver Piezo + Transistor | Kleiner Lautsprecher + I²S-Verstärker (z. B. MAX98357A) |
-|---|---|---|
-| Klang | Nur Töne, hell und etwas schrill. Am lautesten nahe seiner Resonanzfrequenz (meist 2–4 kHz), tiefe Töne kaum hörbar | Echte Klänge: weiche Töne mit Ein- und Ausblenden, Akkorde, kurze Samples, Synthese in der Firmware |
-| Lautstärke | Sehr laut bei wenig Strom, gut für Alarme | Ausreichend laut (bis ca. 3 W), in Stufen regelbar |
-| Robustheit | Unverwüstlich, unempfindlich gegen Feuchte | Membran braucht Schutz vor Feuchte und eine kleine Resonanzkammer im Gehäuse |
-| Pins | 1 (PWM) | 3 (I²S), dazu Abschaltung des Verstärkers, damit er nachts nicht rauscht |
-| Platz | Scheibe ca. 24 mm (PUI) | Lautsprecher ca. 20–30 mm plus Verstärkerplatine (ca. 18 × 18 mm) |
-
 **Was mit dem Piezo fürs Sounddesign geht:** Töne beliebiger Höhe, Melodien, Glissandi (gleitende Tonhöhe), Rhythmen, Triller, Pausen. Lautstärke über das Tastverhältnis. Am besten klingen Töne zwischen ca. 2 und 5 kHz, darunter wird er leiser. Ein- und Ausblenden geht nur grob. Das Sounddesign lebt also eher von Tonfolgen und Rhythmus als von Klangfarbe.
-
-**Lautstärke:** Die Angabe aus dem Datenblatt (mindestens 80 dBA bei 3 Vp-p, E121) gilt in 10 cm Abstand. In 1 m Abstand sind es schon rund 20 dB weniger, durch die Gehäusewand noch etwas weniger. Leiser machen lässt er sich auf zwei Wegen:
-
-| Weg | Wirkung auf den Klang |
-|---|---|
-| **Tastverhältnis** (Software) | Leiser, aber der Ton wird dünner und schnarrender, weil die Obertöne relativ stärker werden. Grob gestuft, bei sehr kleinen Werten klickt es eher |
-| **Treiberspannung** (Hardware) | Leiser bei **gleichem Klang**. Deshalb zwei Spannungsstufen: niedrig für Bedienungstöne am Gerät, 12 V für Alarme |
-
-Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [02](02_hardware.md)). Die Teile dafür sind mitbestellt ([Bestellliste](../../hardware/order_list.md)).
 
 - **Bedienungstöne** (Navigationstöne nach E66, Bestätigungen) folgen der Nachtruhe und sind abschaltbar.
 - **Ausnahme: der Vorwarnton vor dem Ende der Wartung** (E56). Er ist sanft wie ein Bedienungston, kommt aber immer.
