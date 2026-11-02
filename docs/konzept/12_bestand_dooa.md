@@ -9,7 +9,7 @@ decisions: [E21, E73, E76, E95]
 
 Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da ist, welche technischen Daten die Herstelleranleitungen nennen und was daraus fürs Konzept folgt. Bepflanzung und Tierhaltung gehören nicht hierher.
 
-**Herkunft der Angaben:** `[Hersteller]` = Anleitung von ADA (PDFs, siehe [Quellen](#quellen)), `[Typenschild]` = abgelesen am eigenen Gerät (19.10.2026), `[gemessen]` = selbst nachgemessen oder ausprobiert (19.10.2026), `[Händler]` = Händlerseite, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = steht nirgends, am Gerät nachsehen.
+**Herkunft der Angaben:** `[Hersteller]` = Anleitung von ADA bzw. Herstellerangaben bei Händlern (siehe [Quellen](#quellen)), `[Typenschild]` = abgelesen am eigenen Gerät (19.10.2026), `[gemessen]` = selbst nachgemessen oder ausprobiert (19.10.2026), `[Händler]` = Händlerseite, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = steht nirgends, am Gerät nachsehen.
 
 ## Überblick
 
@@ -135,10 +135,10 @@ Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung u
 
 ## Quellen
 
-Herstelleranleitungen (Originale, im Ordner `konzept/quellen/`):
-- `DOOA_System_Terra_30_Anleitung.pdf`
-- `DOOA_Mistflow_Anleitung.pdf`
-- `DOOA_Sol_Stand_G_Anleitung.pdf`
+Herstelleranleitungen (ADA, Japanisch, Chinesisch und Englisch):
+- [System Terra 30 (PDF)](https://www.adana.co.jp/wp-content/uploads/sites/2/2018/04/DOOA_SYSTEM-TERRA30_S.pdf) (Filterkammern, 10 L, Netzteil der Pumpe)
+- [Mistflow (PDF)](https://www.adana.co.jp/wp-content/uploads/sites/3/2018/10/DOOA_MISTFLOW_S_WEB-2.pdf), verlinkt von der [Produktseite bei DOOA](https://dooa.jp/en/products/2018/10/mistflow/)
+- Sol Stand G: Die Leuchte ist ausgelaufen, eine Anleitung von ADA ist nicht mehr zu finden. Die technischen Daten stehen gleichlautend bei Händlern, z. B. [Gensou – DOOA Sol Stand G](https://gensou.sg/cabinets-stands/ada-dooa-sol-stand-g-c-plug/)
 
 Händlerseiten:
 - [Aquasabi – DOOA System TERRA](https://www.aquasabi.com/DOOA-System-TERRA) (Maße, Glas)
