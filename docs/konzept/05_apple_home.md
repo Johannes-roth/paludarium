@@ -1,6 +1,6 @@
 # 05 · Apple Home und Matter
 
-*Stand: 1. November 2026. Pairing-Code und Backend-Schlüssel in der `.env`-Datei statt im Repo (Umbau, Teil A, [15](15_review.md)). Davor 27.10.: Optionaler Leckagesensor unter dem Becken (V58). Vorher 23.10.2026: Rolle von Apple Home (E50) und Einrichtung ergänzt.*
+*Stand: 1. November 2026. Pairing-Code und Backend-Schlüssel in der `.env`-Datei statt im Repo (Umbau, Teil A, [15](../archiv/15_review_protokoll.md)). Davor 27.10.: Optionaler Leckagesensor unter dem Becken (V58). Vorher 23.10.2026: Rolle von Apple Home (E50) und Einrichtung ergänzt.*
 
 ## Rolle von Apple Home
 

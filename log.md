@@ -28,5 +28,5 @@ Die Einträge vor Umbau B1 stammen aus den alten Stand-Zeilen. Bisher ist nur di
 ## 2026-10-26
 
 - **Neu** (PR #2): [00](docs/konzept/00_README.md): Encoder gewählt, neue Datei [17](docs/konzept/17_encoder.md).
-- **Neu** (PR #1): [00](docs/konzept/00_README.md): Datei [16](docs/konzept/16_vorbilder_drehbedienung.md) (Vorbilder für die Drehbedienung) aufgenommen.
+- **Neu** (PR #1): [00](docs/konzept/00_README.md): Datei [16](docs/archiv/16_vorbilder_drehbedienung.md) (Vorbilder für die Drehbedienung) aufgenommen.
 - **Geändert** (ohne PR, Übernahme aus dem claude.ai-Projekt, Tag `stand-2026-10-26`): [00](docs/konzept/00_README.md): Schichtenbild an E12 und E59 angepasst, Projektstand und Begriffe ergänzt.

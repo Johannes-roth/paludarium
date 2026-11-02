@@ -4,7 +4,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 
 ## Übersicht: Was das Gerät misst
 
-*Stand: 1. November 2026. Umbau, Teil A ([15](15_review.md)): zwei I²C-Busse (E108) und Strommessung (E109) ergänzt. Davor 28.10.: Füllstand: Schottky-Diode und Pull-up statt Spannungsteiler (E92), Lichtsensor-Modul (E93), Übersicht aktualisiert. Vorher 26.10.: Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
+*Stand: 2. November 2026. Änderungen ab Umbau B1 im [Änderungsprotokoll](../../log.md). Davor 1. November 2026: Umbau, Teil A ([15](../archiv/15_review_protokoll.md)): zwei I²C-Busse (E108) und Strommessung (E109) ergänzt. Davor 28.10.: Füllstand: Schottky-Diode und Pull-up statt Spannungsteiler (E92), Lichtsensor-Modul (E93), Übersicht aktualisiert. Vorher 26.10.: Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
 
 | Messgröße | Im Gerät? | Wie | Details |
 |---|---|---|---|
@@ -86,19 +86,7 @@ Das Handmessgerät hat dieselbe Art Elektrode und altert genauso. Deshalb:
 
 **Bewusst akzeptiert:** Das Gerät merkt nicht mehr selbst, wenn die CO2-Flasche leer ist oder zu viel CO2 ins Wasser geht. Eine leere Flasche ist für die Tiere ungefährlich. Gegen Überdosierung schützt weiterhin die passive Drossel (Ebene 3).
 
-### Angesehene pH-Sensoren
-
-> Durch E33 nicht mehr aktuell, bleibt zur Nachvollziehbarkeit stehen. Preise: Shop-Preise in USD ohne Versand und Zoll, Stand 18. Oktober 2026.
-
-| Modell | Schnittstelle | Versorgung | Sonde | Preis | Notiz |
-|---|---|---|---|---|---|
-| [DFRobot Gravity 7/24 Industrial Analog pH Meter Kit V2 (SEN0169-V2)](https://www.dfrobot.com/product-2069.html) | Analog, 0–3 V | 3,3–5,5 V | Industriesonde für Dauerbetrieb, BNC, 5 m Kabel, ±0,1 pH. Lebensdauer im Dauerbetrieb > 0,5 Jahre | 64,90 $ | Analog → ESP32-ADC ungenau. Wandlerboard muss trocken und isoliert montiert sein |
-| [DFRobot RS485 Modbus Water Quality pH Sensor (SEN0708)](https://www.dfrobot.com/product-3101.html) | RS485, Modbus-RTU | 10–30 V | Integriertes IP68-Gehäuse mit Temperaturkompensation, ±0,15 pH | 129 $ | Vermutlich zu groß fürs Nano-Becken, Modbus unnötig |
-| [Seeed Studio Industrial pH Sensor S-pH-01A V2.0](https://www.seeedstudio.com/RS485-pH-Sensor-S-pH-01A-p-4632.html) | RS485 Modbus-RTU und 0–2 V analog | – | Industriebauform IP68, Temperaturkompensation | 139 $ | Wie oben: Modbus, Industriebauform |
-| [Atlas Scientific pH Kit (KIT-101P)](https://atlas-scientific.com/kits/ph-kit/) | EZO-Board, I²C oder UART | – | Gen 3 Lab Grade, Doppelkammer Ag/AgCl. Elektrisch isoliertes Carrier Board und Kalibrierlösungen dabei | 174,99 $ | Passte am besten zum Konzept (I²C, Isolator dabei) |
-| [Atlas Scientific Surveyor Analog pH Kit (KIT-103P)](https://atlas-scientific.com/kits/surveyor-analog-ph-kit/) | Analog | – | Consumer Grade, Doppelkammer Ag/AgCl | 89,99 $ | Günstig, aber analog |
-
-Von Atlas Scientific gibt es außerdem einzelne Sonden und Boards ohne Kit.
+Die vor E33 angesehenen pH-Sensoren stehen im [Archiv](../archiv/09_sensorik_recherche.md#angesehene-ph-sensoren), das ursprüngliche pH-Konzept mit den damals verschobenen Textstellen aus den anderen Dateien ebenfalls ([altes pH-Konzept](../archiv/09_ph_konzept_alt.md)).
 
 ## Füllstand
 
@@ -126,18 +114,7 @@ Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik steh
 - **Biofilm** auf dem Prisma: siehe [02](02_hardware.md) (Plausibilitätsregel, monatlich abwischen).
 - **Spritzwasser und Kondensat** an der Spitze könnten „nass“ vortäuschen, vor allem beim Überfüllsensor über der Wasserlinie bei laufendem Nebler. Am Prototyp prüfen.
 
-### Verworfen: Ultraschall (V23)
-
-Angesehen: [DFRobot URM14 (SEN0358)](https://www.dfrobot.com/product-2173.html), Industrie-Ultraschallsensor, ca. 1 mm Auflösung, 99 $.
-
-Reizvoll wäre ein **kontinuierlicher Pegel** statt zwei Schaltpunkten (Verdunstung in ml pro Tag, Leckerkennung). Trotzdem verworfen:
-- **RS485/Modbus und 7–15 V Versorgung:** widerspricht E34.
-- **Mindestabstand 10 cm** (Messbereich 10–150 cm): Der Sensor müsste mindestens 10 cm über der Wasseroberfläche hängen. Im Nano-Becken mit Deckel und Landteil kaum unterzubringen.
-- **Nebel und Kondensat:** Ein Nebler erzeugt genau die feuchte, tropfende Luft, in der Ultraschall unzuverlässig wird. Tropfen auf dem Schallwandler verfälschen die Messung.
-- **Pflanzen, Schwimmblätter, Wellen** an der Oberfläche stören das Echo.
-- **Preis:** Etwa das 15-Fache eines optischen Sensors.
-
-Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgänge: Die Pumpe dosiert über die Laufzeit, die nachgefüllte Menge ist also ungefähr bekannt (DC-Motor, zeitbasiert kalibriert, siehe [10](10_aktorik.md)). Zwischen Start- und Stopp-Sensor liegt außerdem ein festes Volumen (ca. 180 ml).
+Ein Ultraschallsensor für einen kontinuierlichen Pegel ist verworfen (V23), die Recherche dazu steht im [Archiv](../archiv/09_sensorik_recherche.md#verworfen-ultraschall-v23).
 
 ## Leitwert (EC)
 
@@ -148,7 +125,7 @@ Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgä
 - **Laborsonden sind nicht für den Dauerbetrieb gedacht:** Laut DFRobot-Guide wird die Platinschwarz-Schicht beschädigt, wenn sie lange untergetaucht bleiben. Für 24/7 im Becken braucht es eine **Industriesonde**.
 - **Temperaturkompensation ist Pflicht:** Der Leitwert hängt stark von der Temperatur ab. Entweder hat die Sonde einen eigenen Fühler, oder die Firmware rechnet mit den DS18B20-Werten.
 - Der Leitwert ist **nicht sicherheitskritisch:** Kein Aktor hängt davon ab, er dient nur der Wasserwechsel-Erinnerung und Trends.
-- **Galvanische Trennung** (Sensor und Controller ohne leitende Verbindung, das Signal läuft z. B. über einen Optokoppler): Der ursprüngliche Hauptgrund, die gegenseitige Störung von Leitwert und pH (siehe [Archiv](#archiv-ursprüngliches-ph-konzept)), ist seit E33 und E35 entfallen. Es bleibt ein schwächerer Grund: Pumpe, Heizer, Nebler und später die Rohre des AQ-75C hängen im selben Wasser an der gemeinsamen Masse (E43). Kleine Leckströme oder Störungen über die Masse könnten die Werte verfälschen. Das isolierte Carrier Board von Atlas löst das ohne Zusatzaufwand.
+- **Galvanische Trennung** (Sensor und Controller ohne leitende Verbindung, das Signal läuft z. B. über einen Optokoppler): Der ursprüngliche Hauptgrund, die gegenseitige Störung von Leitwert und pH (siehe [Archiv](../archiv/09_ph_konzept_alt.md)), ist seit E33 und E35 entfallen. Es bleibt ein schwächerer Grund: Pumpe, Heizer, Nebler und später die Rohre des AQ-75C hängen im selben Wasser an der gemeinsamen Masse (E43). Kleine Leckströme oder Störungen über die Masse könnten die Werte verfälschen. Das isolierte Carrier Board von Atlas löst das ohne Zusatzaufwand.
 - **Großer Messbereich ist kein Nachteil:** Das EZO-EC misst digital mit automatischer Bereichswahl, die Genauigkeit bezieht sich auf den Messwert. Bei 500 µS/cm sind ±2 % etwa ±10 µS/cm. Das eigene Beckenwasser liegt bei ca. 200–1000 µS/cm, nicht darunter.
 
 ### Gewählt: Atlas Scientific Mini Conductivity K 1.0 Kit (E69)
@@ -169,36 +146,9 @@ Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgä
 | Kalibrierung | Speichert das EZO-Board selbst. Zwei Punkte nahe am eigenen Bereich, z. B. 1413 µS/cm und optional 447 µS/cm | Geführt in der Web-App (E54). Welche Lösungen beiliegen: [08](08_offene_fragen_und_ideen.md) |
 | Preis | ca. 200 € bei sensorsandprobes.com (Niederlande) | Ob die MwSt. enthalten ist, im Checkout prüfen |
 
-### Verworfen: DFRobot SEN0451 (V49)
-
-War bis 26.10.2026 Favorit: [Gravity: Industrial Analog EC Meter Kit (K=1, IP68)](https://www.dfrobot.com/product-2565.html), ausdrücklich für Dauerbetrieb, PT1000 integriert, 199 $.
-- Analoger Ausgang 0–3 V: braucht einen externen ADC (z. B. ADS1115) und für die galvanische Trennung einen Analog-Isolator, der exakt 5,0 V braucht.
-- Messbereich 1–2200 µS/cm, praxistauglich 100–2000 µS/cm.
-- Mit ADC und Isolator ca. 241 € statt ca. 200 €.
-
 **Ersatzlösung,** falls das Atlas-Kit nicht mehr lieferbar ist: SEN0451 + ADS1115-Modul DFR0553 + Analog-Isolator DFR0504 (Preise und Hinweis zur 5,0-V-Versorgung des Isolators in V49). Das PT1000 der Sonde muss dabei nicht genutzt werden.
 
-Begründung in V49 ([07](07_entscheidungen.md)).
-
-### Angesehene EC-Sensoren
-
-| Modell | Schnittstelle | Sonde | Temperatur | Preis | Notiz |
-|---|---|---|---|---|---|
-| [DFRobot SEN0451](https://www.dfrobot.com/product-2565.html) | Analog 0–3 V | Industrie, K=1, IP68 | PT1000 integriert | 199 $ | Verworfen (V49). Braucht externen ADC |
-| [Seeed Industrial EC & TDS Sensor](https://www.seeedstudio.com/EC-RS485-p-4848.html) | RS485/Modbus und 0–2 V analog | Industrie, IP68 | Kompensation eingebaut | 139 $ | Modbus unnötig (E34). Messbereich auf der Seite nicht angegeben |
-| [Atlas Scientific Mini Conductivity K 1.0 Kit](https://atlas-scientific.com/kits/mini-conductivity-k-1-0-kit/) | EZO-Board, I²C oder UART | Mini-Sonde K=1,0, 5–200.000 µS/cm | Extern | 199,99 $ | **Gewählt (E69).** Natives I²C, **isoliertes Carrier Board dabei**. Dauerbetrieb laut Datenblatt bestätigt |
-| [Atlas Scientific Conductivity K 1.0 Kit](https://atlas-scientific.com/kits/conductivity-k-1-0-kit/) | EZO-Board, I²C oder UART | Sonde K=1,0, 5–200.000 µS/cm | Extern | 229,99 $ | Wie oben, größere Sonde |
-
-Weitere DFRobot-Modelle laut [DFRobot-Auswahlguide](https://www.dfrobot.com/blog-19290.html): DFR0300 (Labor, K=1, nicht für Dauerbetrieb), DFR0300-H (Labor, K=10), SEN0706 und SEN0707 (Industrie, RS485/Modbus).
-
-### Ergebnis: Atlas statt DFRobot
-
-- **Preis inkl. MwSt.:** Atlas ca. 200 €, DFRobot mit ADC und Isolator ca. 241 €.
-- **Schnittstelle:** Atlas liefert fertige Werte über I²C (E34), DFRobot nur analog.
-- **Trennung:** bei Atlas eingebaut, bei DFRobot ein Zusatzboard, das exakte 5,0 V braucht. Der 5-V-Kreis schwankt aber durch Matrix und Pumpe.
-- **Dauerbetrieb:** im Atlas-Datenblatt bestätigt, damit ist die offene Frage aus dem Vergleich geklärt.
-
-Entschieden in E69, verworfen in V49 ([07](07_entscheidungen.md)).
+Die verworfene DFRobot-Lösung (V49), die angesehenen EC-Sensoren und der Vergleich zwischen Atlas und DFRobot stehen im [Archiv](../archiv/09_sensorik_recherche.md#leitwert-ec).
 
 ### Entscheidung: nur eine EC-Sonde (E35)
 
@@ -223,15 +173,7 @@ Plausibilität stattdessen: Ein unmöglich schneller Sprung wird erkannt (Plausi
 
 ### Kandidat: 2× DFRobot DS18B20
 
-Bleibt beim DS18B20. Kandidaten (Stand 18. Oktober 2026):
-
-| Modell | Bauform | Genauigkeit | Kabel | Preis | Notiz |
-|---|---|---|---|---|---|
-| [DFRobot Gravity Waterproof DS18B20 Kit (KIT0021)](https://www.dfrobot.com/product-1354.html) | Edelstahlhülse 6 × 35 mm | ±0,5 °C (−10 bis +85 °C) | 90 cm | 7,50 $ inkl. Adapter mit Pull-up | **Favorit:** Maße bekannt, passt auch neben die Heizhülse |
-| [DFRobot Waterproof SMD DS18B20 (SEN0511)](https://www.dfrobot.com/product-2481.html) | Bauform auf der Seite nicht angegeben | ±0,5 °C (laut Datenblatt) | 1 m Silikonkabel | 6,90 $ | Silikonkabel ist flexibler. Maße prüfen |
-| [Seeed One Wire Temperature Sensor DS18B20](https://www.seeedstudio.com/One-Wire-Temperature-Sensor-p-1235.html) | Wasserdicht, Maße nicht angegeben | Nicht angegeben | 2 m | 8,99 $ | Kein Vorteil, Kabel unnötig lang |
-| [Seeed PT1000 Temperature Sensor](https://www.seeedstudio.com/PT1000-Temperature-Sensor-p-5827.html) | Edelstahl, −50 bis 300 °C | Nicht angegeben | Nicht angegeben | 9,90 $ | Nackte Sonde, braucht eigene Auswertung |
-| [Atlas Scientific Surveyor Analog Temperature Kit (KIT-304)](https://atlas-scientific.com/kits/surveyor-rtd-analog-kit/) | Klasse-B-Platin-RTD (PT1000) | ±0,3 °C (bei 0 °C) | – | 29,99 $ | Analog. Bei 22 °C kaum genauer als DS18B20, ein dritter Wert wird nicht gebraucht (E70) |
+Bleibt beim DS18B20. Gewählt ist das DFRobot KIT0021: Edelstahlhülse 6 × 35 mm, ±0,5 °C (−10 bis +85 °C), 90 cm Kabel, Adapter mit Pull-up. Die angesehenen Kandidaten (Stand 18. Oktober 2026) stehen im [Archiv](../archiv/09_sensorik_recherche.md#temperatur).
 
 ### Ergebnis
 
@@ -243,49 +185,3 @@ Bleibt beim DS18B20. Kandidaten (Stand 18. Oktober 2026):
 Kein dritter Wert, keine 2-aus-3-Logik: Bei Widerspruch oder Ausfall wird das Heizen gesperrt (E70, V50).
 
 **Montage:** Beide Fühler an **verschiedenen Stellen**, beide sicher unter dem niedrigsten Wasserstand (unter dem ATO-Startpunkt). Sonst messen sie gemeinsam Luft, wenn sie zusammen herausrutschen. Nicht direkt neben die Rohre oder den Heizer ([10](10_aktorik.md)). Konkrete Orte und der Vergleich mit einem Referenzthermometer vor dem Einbau: [08](08_offene_fragen_und_ideen.md).
-
-## Archiv: ursprüngliches pH-Konzept
-
-> ⚠️ **VERALTET seit 18. Oktober 2026** durch E33 (keine pH-Sonde im Gerät). Die Textstellen wurden aus den jeweiligen Dokumenten hierher verschoben, damit sie dort nicht stören. Sie gelten nicht mehr und stehen nur zur Nachvollziehbarkeit hier.
-
-**Aus [01_architektur.md](01_architektur.md), Tabelle „Diagnosen“:**
-- Kurzfristig, Beispiele: „CO2-Flasche leer, ATO-Timeout, Heizung wirkt nicht“
-- Langfristig, Beispiele: „Verdunstungsmuster, Leitwerttrend, Elektrodendrift, Verbrauchsprognosen“
-
-**Aus [02_hardware.md](02_hardware.md):**
-- Grundsätze: „Temperatur, Leitwert und pH werden doppelt gemessen. Widersprechen sich zwei Sensoren, geht das System in einen sicheren Zustand.“
-- Komponenten:
-
-  | Komponente | Auswahl | Begründung |
-  |---|---|---|
-  | pH / Leitwert | je 2×, I²C-Boards oder Atlas Scientific EZO mit Isolatorboards | Galvanische Trennung nötig, da die Leitwertmessung die pH-Messung stört; alternativ zeitversetzter Betrieb |
-
-- Wartung Füllstandssensoren: „Die Spitze beim monatlichen pH-Check kurz mitwischen.“
-
-**Aus [03_firmware_und_betrieb.md](03_firmware_und_betrieb.md):**
-- Diagnosen kurzfristig:
-
-  | Beobachtung | Mögliche Diagnose | Hinweis |
-  |---|---|---|
-  | CO2-Ventil lange offen, pH sinkt nicht | CO2-Flasche leer | pH reagiert verzögert → großzügiges Zeitfenster |
-  | pH sinkt, obwohl CO2-Ventil zu | Ventil undicht oder Zersetzung im Becken | |
-
-- Diagnosen langfristig:
-
-  | Beobachtung | Mögliche Diagnose | Hinweis |
-  |---|---|---|
-  | pH-Elektrode driftet | Kalibrierung oder Austausch fällig | |
-
-- Ausfallszenario „CO2-Ventil bleibt offen“, Schutz: „Gedrosselter Durchfluss, Hauptschalter, pH-Abfall als Indiz“
-- Regelmäßige Wartung: „Monatlich (beim pH-Check): Prismenspitzen der Füllstandssensoren kurz abwischen“ und „Nach Bedarf: Peristaltikpumpen kalibrieren, pH-Elektroden kalibrieren“
-
-**Aus [04_bedienung_und_alarme.md](04_bedienung_und_alarme.md), Alarmstufen:**
-- Erinnerung, Beispiele: „Wasserwechsel fällig, Elektrode kalibrieren“
-- Warnung, Beispiele: „Becken wird zu warm, pH driftet, Vorrat wird knapp“
-
-**Aus [06_plattform.md](06_plattform.md):**
-- „Langzeit-Diagnosen (Verdunstung, Trends, Verbrauch, Elektrodendrift)“
-
-**Aus [08_offene_fragen_und_ideen.md](08_offene_fragen_und_ideen.md):**
-- Firmware: „Zeitfenster der Diagnosen (z. B. wie lange ohne pH-Änderung bis ‚CO2-Flasche leer‘)“
-- Früh am Prototyp testen: „Wie schnell reagiert der pH auf CO2 im konkreten Becken? (Für das Diagnose-Zeitfenster.)“

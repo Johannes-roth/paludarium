@@ -1,6 +1,6 @@
 # 06 · Plattform
 
-*Stand: 1. November 2026. Verweis auf die offene Backend-Frage in 08 (Umbau, Teil A, [15](15_review.md)). Davor 23.10.: Web-App als Zentrale (E50) und ihre Bedienfunktionen ergänzt. E50 präzisiert: Bauteiltest nur am Gerät, Wartung verlängern und Aktionen stoppen auch hier (E56, E57).*
+*Stand: 1. November 2026. Verweis auf die offene Backend-Frage in 08 (Umbau, Teil A, [15](../archiv/15_review_protokoll.md)). Davor 23.10.: Web-App als Zentrale (E50) und ihre Bedienfunktionen ergänzt. E50 präzisiert: Bauteiltest nur am Gerät, Wartung verlängern und Aktionen stoppen auch hier (E56, E57).*
 
 ## Was die Plattform können muss
 

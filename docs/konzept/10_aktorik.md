@@ -4,7 +4,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile,
 
 ## ATO-Pumpe (Nachfüllen)
 
-*Stand: 18. Oktober 2026, Beckenmaße ergänzt am 19. Oktober 2026, Elektrik am 28. Oktober 2026 an die Verbindungstabelle angepasst (Pumpen high-side, E96), am 1. November 2026 Schaltertyp (E112) und Schalter am MCP23017 (E108) nachgetragen*
+*Stand: 2. November 2026. Änderungen ab Umbau B1 im [Änderungsprotokoll](../../log.md). Davor 18. Oktober 2026, Beckenmaße ergänzt am 19. Oktober 2026, Elektrik am 28. Oktober 2026 an die Verbindungstabelle angepasst (Pumpen high-side, E96), am 1. November 2026 Schaltertyp (E112) und Schalter am MCP23017 (E108) nachgetragen*
 
 ### Anforderung
 
@@ -20,19 +20,6 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile,
 - Die Verdunstung von 2 l pro Woche entspricht knapp 5 mm Pegel pro Tag. Das ist eher hoch angesetzt (Nebler, offenes Becken). Im Betrieb messen, die Plattform lernt den echten Wert ohnehin (siehe [03](03_firmware_und_betrieb.md)).
 - Weitere Anforderungen: Steuerung über den ESP32 (kein Fertiggerät), möglichst leise (Schlafzimmer), möglichst kompakt.
 
-### Erkenntnis: DC-Motor oder Schrittmotor?
-
-| | DC-Getriebemotor | Schrittmotor |
-|---|---|---|
-| Drehzahl bestimmt durch | Spannung und Last (variabel) | Taktfrequenz (exakt vorgegeben) |
-| Getriebe | Zwingend nötig | Entfällt, Direktantrieb |
-| Verschleiß | Bürsten und Getriebe | Nur Lager |
-| Fördermenge | Zeitbasiert geschätzt | In Schritten **zählbar** |
-| Ansteuerung | MOSFET oder PWM | Treiberboard (z. B. TMC2209) |
-| Geräuschquellen | Getriebe, Bürsten, Kommutierung | Rastmoment, Magnetostriktion, Chopper-Pfeifen des Treibers |
-
-Der wichtigste Unterschied ist **nicht die Lautstärke, sondern die Kontrolle:** Beim Schrittmotor entspricht eine Schrittzahl einem Volumen. Beim DC-Motor schwankt die Menge mit Spannung, Temperatur, Schlauchalterung und Förderhöhe.
-
 ### Erkenntnis: Lautstärke
 
 - **Herstellerangaben sind nicht vergleichbar.** Messabstand, Drehzahl und Untergrund werden nicht angegeben. Beispiel: Whadda Mini „< 40 dB“, Kamoer KPCS200 „≤ 60 dB“. Das wäre rechnerisch Faktor 100 in der Schallleistung, ist aber sehr wahrscheinlich ein Artefakt der Messverfahren.
@@ -41,16 +28,7 @@ Der wichtigste Unterschied ist **nicht die Lautstärke, sondern die Kontrolle:**
 - **Wirksamster Hebel: Entkopplung.** Pumpe nicht direkt auf Möbelholz schrauben, sondern auf Sorbothane oder Moosgummi oder in eine gedämmte Box. Der Unterschied ist meist größer als der zwischen den Motorkonzepten.
 - **Zweiter Hebel: langsam fahren.** Die langsamste Einstellung wählen, die die Menge in akzeptabler Zeit schafft.
 
-### Angesehene Pumpen
-
-| Option | Preis | Ansteuerung ESP32 | Vorteile | Nachteile |
-|---|---|---|---|---|
-| **DFRobot Gravity Digital Peristaltic Pump (DFR0523)** | 23,50 € | 1 GPIO, Servo-/PPM-Signal | Treiber integriert, stufenlos regelbar, BPT-Schlauch ab Werk, Messzylinder dabei, günstig, kompakt (Treiber 27,4 × 28,7 mm) | DC-Motor → Menge nur zeitbasiert. 5–6 V / 2 A Versorgung nötig |
-| Kamoer KCM + TMC2209 | ca. 60 € | STEP/DIR/EN, Treiber-Setup | Direktantrieb, Menge zählbar, Drehzahl frei wählbar (Resonanzen umgehbar), sanftes Anfahren | Aufwand: Treiber, Vref einstellen, 12 V. Ca. 450 g. Schlauch separat |
-| Kamoer KFS-ST | 70,69 € | Wie oben | Wie KCM, kompakter | 24 V nötig, teuerste Eigenbau-Variante |
-| Funduino 12 V, 60–150 ml/min | 15,65 € | MOSFET (300–350 mA) | Sehr günstig, trivial anzusteuern, gut fürs Prototyping | Silikonschlauch (kürzere Standzeit), PWM brummt oft, keine Feinregelung |
-| Fertige Dosierpumpen (Kamoer X1 ca. 77 €, D-D P1-STP) | ab 77 € | **Nicht möglich** | Hochwertig, leise, kalibriert | Eigene App, nicht vom ESP32 auslösbar → Anforderung verfehlt |
-| Fertige ATO-Systeme (z. B. aquaniveau 2.0) | – | Nicht nötig | Zwei-Sensor-Logik fertig verdrahtet | Kein Eigenbau, keine Integration (siehe V19) |
+Der Vergleich zwischen DC-Getriebemotor und Schrittmotor und die angesehenen Pumpen (V24) stehen im [Archiv](../archiv/10_aktorik_recherche.md).
 
 ### Entscheidung: DFRobot Gravity DFR0523 (E36)
 
