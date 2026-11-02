@@ -5,7 +5,7 @@ description: RGB-Matrix Houkem P1.25 64 × 32 mit Daten, HUB75-Belegung, Ansteue
 updated: 2026-11-02
 decisions: [E13, E38, E90, E108, E116]
 ---
-# 13 · LED-Matrix (Houkem P1.25 64×32)
+# LED-Matrix (Houkem P1.25 64×32)
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
 

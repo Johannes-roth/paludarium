@@ -5,7 +5,7 @@ description: Heizung mit dem gewählten Heizer Nissō Super Mini 20 W, Einbau, S
 updated: 2026-11-02
 decisions: [E7, E71, E97]
 ---
-# 19 · Heizung
+# Heizung
 
 Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../archiv/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 

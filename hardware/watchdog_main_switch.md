@@ -5,7 +5,7 @@ description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem W
 updated: 2026-11-02
 decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
 ---
-# 14 · Watchdog und Hauptschalter
+# Watchdog und Hauptschalter
 
 ## Wozu
 
