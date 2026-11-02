@@ -50,7 +50,11 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 ## Arbeitsweise
 
 - **Vor größeren Änderungen einen kurzen Plan zeigen** und auf Zustimmung warten.
-- **Kleine Schritte.** Eine Funktion nach der anderen, jeweils testen, dann committen.
+- **Kleine Schritte, aber jeder Schritt ganz.** Eine Funktion oder ein Umbauschritt pro PR, damit der Nutzer jeden einzeln prüfen kann. Innerhalb eines Schritts selbstständig arbeiten, bis er fertig ist, statt nach jedem Teil zu fragen (E126).
+- **Jede Aufgabe hat eine Bedingung für „fertig“.** Nennt der Nutzer keine, zu Beginn eine prüfbare vorschlagen (z. B. Tests grün, `build.py` ohne Hinweise, Links funktionieren, Punkt in 08 abgehakt).
+- **Fertig heißt geprüft.** Erst prüfen, dann „fertig“ melden. Was sich nicht prüfen ließ, ausdrücklich nennen.
+- **Nicht zu früh aufhören.** Offene Punkte als Checkliste führen. Nicht mit einer Zusammenfassung oder einer Ankündigung des nächsten Schritts enden, solange noch etwas offen ist und keine Frage an den Nutzer den Weg blockiert.
+- **Wie der Nutzer Aufgaben stellt**, steht in [`docs/konzept/20_arbeiten_mit_claude.md`](docs/konzept/20_arbeiten_mit_claude.md).
 - **Konzeptänderungen über einen eigenen Branch und Pull Request**, damit Kürzungen im Diff sichtbar sind. Nichts aus dem Konzept löschen, ohne es im PR zu nennen.
 - **Doku-Regeln aus `00_README.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in 07, offene Fragen nur in 08, Stand-Datum bei größeren Änderungen aktualisieren.
 - Wenn Code eine Entscheidung trifft, die im Konzept fehlt: im Konzept nachtragen oder als offene Frage in 08 eintragen.

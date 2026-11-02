@@ -1,6 +1,6 @@
 # Smartes Nano-Paludarium – Projektübersicht
 
-*Stand: 2. November 2026. „Wo das Projekt steht“: Umbau in Teil B bis D (E125). Davor 1. November 2026: „Wo das Projekt steht“: bestellt, Technik-Review abgeschlossen, Umbau Teil A erledigt. Davor 28.10.: „Wo das Projekt steht“: Weg zur Bestellung (E107). Davor: Aufbauplan ergänzt (`hardware/aufbauplan/`). Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
+*Stand: 2. November 2026. Neue Datei 20 (Arbeiten mit Claude, E126). Davor am selben Tag: „Wo das Projekt steht“: Umbau in Teil B bis D (E125). Davor 1. November 2026: „Wo das Projekt steht“: bestellt, Technik-Review abgeschlossen, Umbau Teil A erledigt. Davor 28.10.: „Wo das Projekt steht“: Weg zur Bestellung (E107). Davor: Aufbauplan ergänzt (`hardware/aufbauplan/`). Verbindungstabelle und Ausfallanalyse angelegt (`hardware/`), Schritte 1 und 2 des Technik-Reviews. Vorher 27.10.: Neue Dokumente 18 (Projektplan, E72) und 19 (Heizung), Heizer statt Heizpatrone (E71). Vorher 26.10.: Schichtenbild an E12/E59 angepasst, Projektstand und Begriffe ergänzt, Dokument 16 (Vorbilder für die Drehbedienung) aufgenommen. Encoder gewählt, neue Datei 17.*
 
 ## Worum es geht
 
@@ -81,6 +81,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | [17_encoder.md](17_encoder.md) | Encoder: gewähltes Modell Elma E33, Datenblattwerte, Einbau, Anschluss |
 | [18_projektplan.md](18_projektplan.md) | Projektplan: agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur |
 | [19_heizung.md](19_heizung.md) | Heizung: gewählter Heizer (Nissō Super Mini 20 W), Einbau, Sicherheit, mitgeliefertes Netzteil, Wärmebedarf, Marktübersicht und Selbstbau-Recherche |
+| [20_arbeiten_mit_claude.md](20_arbeiten_mit_claude.md) | Arbeiten mit Claude: eine Aufgabe pro Chat, Vorlage für Aufgaben mit Bedingung für „fertig“, Effort-Stufe, wo Claude arbeitet (Cloud oder lokal) |
 | [`../../hardware/verbindungstabelle.md`](../../hardware/verbindungstabelle.md) | **Verbindungstabelle:** jede Leitung, Pinzuordnung von ESP32, MCP23017 und ATtiny, alle Bauteilwerte, Bauteillisten pro Baugruppe |
 | [`../../hardware/ausfallanalyse.md`](../../hardware/ausfallanalyse.md) | **Ausfallanalyse:** jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz, gemeinsame Ursachen, Maßnahmen |
 | [`../../hardware/aufbauplan/`](../../hardware/aufbauplan/README.md) | **Aufbauplan:** interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt |
