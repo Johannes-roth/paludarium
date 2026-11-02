@@ -67,7 +67,7 @@ Die Werte von `type`:
 
 Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 
-Beispiel für eine Themendatei, nach dem Umzug `hardware/watchdog_main_switch.md` (die echten Werte stehen bis dahin in [watchdog_main_switch](../hardware/watchdog_main_switch.md)):
+Beispiel für eine Themendatei, `hardware/watchdog_main_switch.md` (die echten Werte stehen in [watchdog_main_switch](../hardware/watchdog_main_switch.md)):
 
 ```yaml
 ---
