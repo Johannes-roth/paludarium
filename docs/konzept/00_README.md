@@ -16,19 +16,19 @@ updated: 2026-11-02
 | [04_bedienung_und_alarme.md](04_bedienung_und_alarme.md) | Lokale Bedienung, Calm Tech, Alarmstufen, Eskalation |
 | [05_apple_home.md](05_apple_home.md) | Matter-Anbindung, Licht, Aufwach-Automation |
 | [06_plattform.md](06_plattform.md) | Backend, Web-App, Benachrichtigungen, Kosten |
-| [07_entscheidungen.md](07_entscheidungen.md) | **Was wir entschieden und was wir verworfen haben, mit Begründung** |
-| [08_offene_fragen_und_ideen.md](08_offene_fragen_und_ideen.md) | Offene Fragen, Prüfpunkte für den Prototyp, Ideen für später |
+| [project/decisions.md](../../project/decisions.md) | **Was wir entschieden und was wir verworfen haben, mit Begründung** |
+| [project/open_questions.md](../../project/open_questions.md) | Offene Fragen, Prüfpunkte für den Prototyp, Ideen für später |
 | [09_sensorik.md](09_sensorik.md) | Erkenntnisse und gewählte Modelle pro Sensor, warum es keine pH-Sonde gibt. Angesehene Modelle und das alte pH-Konzept im Archiv |
 | [10_aktorik.md](10_aktorik.md) | Erkenntnisse und gewählte Modelle pro Aktor (ATO-Pumpe, CO2-Anlage, Kühlung mit dem AQ-75C). Der Heizer steht in 19, die angesehenen Pumpen im Archiv |
 | [11_vorratstanks.md](11_vorratstanks.md) | Drop-in-Tanks für Osmosewasser und Dünger: Nespresso-Ventil, Eigenbau aus Acrylglas, Stückliste |
 | [12_bestand_dooa.md](12_bestand_dooa.md) | Vorhandene Hardware (DOOA System Terra 30, Mistflow, Sol Stand G): technische Daten und was sie fürs Konzept bedeuten |
 | [13_led_matrix.md](13_led_matrix.md) | RGB-Matrix Houkem P1.25 64×32: Daten, Schnittstelle, Ansteuerung, Pegel, Stromverbrauch, Prüfliste nach Ankunft |
 | [14_watchdog_hauptschalter.md](14_watchdog_hauptschalter.md) | Sicherheitsabschaltung: Hauptschalter (high-side) und Watchdog (ATtiny85), wer wann abschaltet, Verhalten nach Neustart |
-| [15_review.md](15_review.md) | Review-Prozess: Technik-Review in vier Schritten mit der Checkliste nach Fehlerklassen und wann Schritte wiederholt werden, Verweis auf den Doku-Review. Protokolle und Funde im Archiv |
+| [project/review.md](../../project/review.md) | Review-Prozess: Technik-Review in vier Schritten mit der Checkliste nach Fehlerklassen und wann Schritte wiederholt werden, Verweis auf den Doku-Review. Protokolle und Funde im Archiv |
 | [17_encoder.md](17_encoder.md) | Encoder: gewähltes Modell Elma E33, Datenblattwerte, Einbau, Anschluss |
-| [18_projektplan.md](18_projektplan.md) | Projektplan: agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur |
+| [project/project_plan.md](../../project/project_plan.md) | Projektplan: agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur |
 | [19_heizung.md](19_heizung.md) | Heizung: gewählter Heizer (Nissō Super Mini 20 W), Einbau, Sicherheit, mitgeliefertes Netzteil, Wärmebedarf. Marktübersicht und Selbstbau-Recherche im Archiv |
-| [20_arbeiten_mit_claude.md](20_arbeiten_mit_claude.md) | Arbeiten mit Claude: eine Aufgabe pro Chat, Vorlage für Aufgaben mit Bedingung für „fertig“, Effort-Stufe, wo Claude arbeitet (Cloud oder lokal) |
+| [project/working_with_claude.md](../../project/working_with_claude.md) | Arbeiten mit Claude: eine Aufgabe pro Chat, Vorlage für Aufgaben mit Bedingung für „fertig“, Effort-Stufe, wo Claude arbeitet (Cloud oder lokal) |
 | [project/doc_rules.md](../../project/doc_rules.md) | Regeln für die Doku: drei Arten von Inhalt, Frontmatter, `index.md`, Änderungsprotokoll, Checkliste für den Doku-Review |
 | [`../../hardware/verbindungstabelle.md`](../../hardware/verbindungstabelle.md) | **Verbindungstabelle:** jede Leitung, Pinzuordnung von ESP32, MCP23017 und ATtiny, alle Bauteilwerte, Bauteillisten pro Baugruppe |
 | [`../../hardware/ausfallanalyse.md`](../../hardware/ausfallanalyse.md) | **Ausfallanalyse:** jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz, gemeinsame Ursachen, Maßnahmen |
@@ -36,4 +36,4 @@ updated: 2026-11-02
 | [`../archiv/`](../archiv/index.md) | **Archiv:** abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Herleitungen. Nur lesen, wenn danach gefragt wird (E127) |
 | [`../../log.md`](../../log.md) | **Änderungsprotokoll:** was sich wann geändert hat, das Neueste oben (E127) |
 
-**Wenn du dir eine Frage zum zweiten Mal stellst:** Zuerst in `07_entscheidungen.md` nachsehen.
+**Wenn du dir eine Frage zum zweiten Mal stellst:** Zuerst in `project/decisions.md` nachsehen.

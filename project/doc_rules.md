@@ -13,27 +13,27 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 
 | Art | Wo | Was hineingehört |
 |---|---|---|
-| **Aktueller Stand** | Themendateien in `docs/konzept/` und `hardware/`, offene Fragen in [08](08_offene_fragen_und_ideen.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in 07, im [Änderungsprotokoll](../../log.md) und im Git-Verlauf |
-| **Entscheidungen** | nur [07](07_entscheidungen.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“). In V-Einträgen heißt die gewählte Alternative „Stattdessen E…“. **07 ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
-| **Archiv** | nur [`docs/archiv/`](../archiv/index.md) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
+| **Aktueller Stand** | Themendateien in `docs/konzept/` und `hardware/`, offene Fragen in [open_questions](open_questions.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in [decisions](decisions.md), im [Änderungsprotokoll](../log.md) und im Git-Verlauf |
+| **Entscheidungen** | nur [decisions](decisions.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“). In V-Einträgen heißt die gewählte Alternative „Stattdessen E…“. **07 ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
+| **Archiv** | nur [`docs/archiv/`](../docs/archiv/index.md) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
 
 **Für das Archiv gilt außerdem:**
-- **Nur lesen, wenn jemand ausdrücklich danach fragt.** Das Archiv ist keine Quelle für den aktuellen Stand. Widerspricht es einer Themendatei oder 07, gelten diese.
+- **Nur lesen, wenn jemand ausdrücklich danach fragt.** Das Archiv ist keine Quelle für den aktuellen Stand. Widerspricht es einer Themendatei oder [decisions](decisions.md), gelten diese.
 - Archivierte Dateien werden nicht mehr gepflegt, nur Links werden repariert. Sie bleiben deutsch (E125).
 - Wo im aktuellen Stand etwas ins Archiv wandert, bleibt dort ein Satz mit Link ins Archiv.
-- Offene Fragen aus einer archivierten Datei stehen vorher in 08.
+- Offene Fragen aus einer archivierten Datei stehen vorher in [open_questions](open_questions.md).
 - Wer archiviert, verschiebt: Die Datei behält ihren Namen und bekommt `status: archiv` (siehe „Frontmatter“). Im PR wird jede verschobene Stelle genannt.
 
 ## Allgemeine Regeln
 
 1. **Jede Information hat genau einen Ort.** Andere Dateien verlinken dorthin, statt zu wiederholen. Einzige gewollte Wiederholung: Die `description` aus dem Frontmatter steht auch in der `index.md` des Ordners.
-2. **Offene Fragen stehen nur in [08](08_offene_fragen_und_ideen.md)**, Prüfpunkte für den Prototyp ebenfalls. Themendateien verlinken dorthin.
-3. **Entscheidungen stehen in [07](07_entscheidungen.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
-4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in 07.
+2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Prüfpunkte für den Prototyp ebenfalls. Themendateien verlinken dorthin.
+3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
+4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
 5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei mit fortlaufender Nummer und einen Eintrag in der Dateiliste des Ordners (hier bis zum Umbau B6 die Tabelle oben, danach die `index.md`).
-6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
+6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
 7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären.
-8. Funde, die gegen diese Regeln verstoßen, werden in [08](08_offene_fragen_und_ideen.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archiv/index.md).
+8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../docs/archiv/index.md).
 9. **Unterlagen von außen** (Anleitungen, Datenblätter, Fotos) liegen nicht im Repo. Die Datei, die sie nutzt, nennt sie im Abschnitt „Quellen“ mit Link und hält die Werte fest, auf die wir uns verlassen (E129).
 
 **Übergang, bis Teil B des Umbaus fertig ist:** Dateien ohne Frontmatter behalten ihre alte Stand-Zeile, bis B5 sie umstellt. Seit B4a sind das nur noch Dateien in `hardware/`, in `docs/konzept/` hat keine Datei mehr eine Stand-Zeile (im Archiv können alte stehen bleiben, es wird nicht gepflegt). Sie wird nicht mehr verlängert. Bei der ersten Änderung kommt vorne „Änderungen ab Umbau B1 im Änderungsprotokoll“ dazu, die alte Kette dahinter beginnt mit „Davor“ und ihrem Datum. Bei jeder weiteren Änderung wird nur das Datum vorne angepasst. Die Änderung selbst steht im Änderungsprotokoll.
@@ -46,7 +46,7 @@ Die Konventionen folgen dem Vorbild des **Open Knowledge Format** (OKF, Version 
 
 Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Zeilen `---`, in **YAML** (einer einfachen Schreibweise „Schlüssel: Wert“). GitHub zeigt ihn als kleine Tabelle über dem Text. Claude kann damit Dateien finden und einordnen, ohne sie ganz zu lesen.
 
-**Wo:** in jeder Markdown-Datei unter `docs/` und `hardware/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner. Diese Datei hat es seit Umbau B1, das Archiv seit B2, 07 seit B3, die übrigen Dateien in `docs/konzept/` seit B4a. Die Dateien in `hardware/` bekommen es in B5.
+**Wo:** in jeder Markdown-Datei unter `docs/` und `hardware/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner. [00](../docs/konzept/00_README.md) hat es seit Umbau B1, das Archiv seit B2, [decisions](decisions.md) seit B3, die übrigen Dateien in `docs/konzept/` seit B4a. Die Dateien in `hardware/` bekommen es in B5.
 
 | Feld | Pflicht | Erlaubte Werte | Bedeutung |
 |---|---|---|---|
@@ -54,20 +54,20 @@ Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Z
 | `status` | ja | `aktuell`, `archiv` | `archiv` genau dann, wenn die Datei in `docs/archiv/` liegt |
 | `description` | ja | ein Satz | Was in der Datei steht. Wird wörtlich in die `index.md` des Ordners übernommen. Enthält der Satz einen Doppelpunkt, steht er in Anführungszeichen |
 | `updated` | ja | Datum als JJJJ-MM-TT | Letzte inhaltliche Änderung. Reine Link- oder Tippfehlerkorrekturen zählen nicht |
-| `decisions` | nein | Liste von E-Nummern, z. B. `[E43, E45]` | Die E-Nummern, die die Datei hauptsächlich beschreibt oder umsetzt, höchstens etwa zehn. Nicht jede Erwähnung. In 07 entfällt das Feld |
+| `decisions` | nein | Liste von E-Nummern, z. B. `[E43, E45]` | Die E-Nummern, die die Datei hauptsächlich beschreibt oder umsetzt, höchstens etwa zehn. Nicht jede Erwähnung. In [decisions](decisions.md) entfällt das Feld |
 
 Die Werte von `type`:
 - `einstieg`: Einstieg und Überblick (diese Datei).
 - `thema`: aktueller Stand eines Themas, z. B. 01–06, 09–14, 17–20, Verbindungstabelle, Ausfallanalyse, Bestellliste.
-- `entscheidungen`: nur 07.
-- `offene-fragen`: nur 08.
+- `entscheidungen`: nur [decisions](decisions.md).
+- `offene-fragen`: nur [open_questions](open_questions.md).
 - `anforderungen`: Anforderungen an eine Komponente (ab Umbau Teil D).
 - `recherche`: Marktübersichten, Vorbilder, Herleitungen, meist im Archiv.
-- `review`: Verfahren und Protokolle von Reviews, z. B. 15 (Verfahren) und sein Protokoll im Archiv.
+- `review`: Verfahren und Protokolle von Reviews, z. B. [review](review.md) (Verfahren) und sein Protokoll im Archiv.
 
-Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in 07. Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
+Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 
-Beispiel für eine Themendatei (die echten Werte stehen in [14](14_watchdog_hauptschalter.md)):
+Beispiel für eine Themendatei (die echten Werte stehen in [14](../docs/konzept/14_watchdog_hauptschalter.md)):
 
 ```yaml
 ---
@@ -109,11 +109,11 @@ Das Konzept des Geräts: aktueller Stand, Entscheidungen und offene Fragen.
 - [14 · Watchdog und Hauptschalter](14_watchdog_hauptschalter.md) – Sicherheitsabschaltung mit …
 ```
 
-Die erste `index.md` ist die des [Archivs](../archiv/index.md). Für `docs/konzept/` ersetzt sie in B6 die Tabelle „Die Dokumente“ oben.
+Die erste `index.md` ist die des [Archivs](../docs/archiv/index.md). Für `docs/konzept/` ersetzt sie in B6 die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md).
 
 ### Änderungsprotokoll (`log.md`)
 
-Es gibt **eine** `log.md` für die ganze Doku und die Hardware-Unterlagen, im Hauptordner: [`log.md`](../../log.md). Sie ersetzt die langen Stand-Zeilen. Eine pro Ordner wäre doppelt, weil die meisten Änderungen mehrere Ordner berühren (V80). Code-Ordner aus Teil D können eine eigene bekommen, wenn sie sie brauchen.
+Es gibt **eine** `log.md` für die ganze Doku und die Hardware-Unterlagen, im Hauptordner: [`log.md`](../log.md). Sie ersetzt die langen Stand-Zeilen. Eine pro Ordner wäre doppelt, weil die meisten Änderungen mehrere Ordner berühren (V80). Code-Ordner aus Teil D können eine eigene bekommen, wenn sie sie brauchen.
 
 Format eines Eintrags:
 - Das Datum steht als Überschrift (`## JJJJ-MM-TT`), das Neueste oben, auch innerhalb eines Tages.
@@ -138,13 +138,13 @@ Der Doku-Review prüft, ob die Regeln oben eingehalten werden. Die Checkliste w�
 - [ ] **Widersprüche:** Sagen zwei Dateien zum selben Thema etwas anderes?
 - [ ] **Veraltetes:** Stehen Aussagen drin, die durch spätere Entscheidungen überholt sind? („wird noch gewählt“ bei gewählten Teilen, Kaufhinweise nach dem Kauf, Rechnungen mit alten Annahmen)
 - [ ] **Doppeltes:** Steht dieselbe Information an mehreren Orten, statt zu verlinken?
-- [ ] **Offene Fragen außerhalb von 08:** Jede offene Frage gehört nach [08](08_offene_fragen_und_ideen.md), andere Dateien verlinken dorthin.
-- [ ] **Entscheidungen ohne Eintrag in 07:** Jede Entscheidung hat eine E-Nummer, jede Ablehnung eine V-Nummer. Ersetzte Entscheidungen sind als solche markiert.
+- [ ] **Offene Fragen außerhalb von open_questions:** Jede offene Frage gehört nach [open_questions](open_questions.md), andere Dateien verlinken dorthin.
+- [ ] **Entscheidungen ohne Eintrag in [decisions](decisions.md):** Jede Entscheidung hat eine E-Nummer, jede Ablehnung eine V-Nummer. Ersetzte Entscheidungen sind als solche markiert.
 - [ ] **Tote Verweise:** Zeigen alle Links und Nummern (E, V, Dateien) auf etwas, das existiert und passt?
 - [ ] **Datum:** Ist `updated` im Frontmatter (bis Teil B fertig ist: die Stand-Zeile) bei geänderten Dateien aktuell?
 - [ ] **Verständlichkeit:** Kann jemand Neues jede Datei verstehen, ohne die Gespräche zu kennen? Werden Fachbegriffe beim ersten Auftreten erklärt?
 - [ ] **Geschichte im aktuellen Stand:** Stehen in Themendateien noch Sätze wie „vorher X, geändert am …“? Sie gehören ins Änderungsprotokoll oder weg.
 - [ ] **Frontmatter:** Hat jede Datei die Pflichtfelder mit erlaubten Werten? Passen `description` und `decisions` zum Inhalt?
 - [ ] **`index.md`:** Steht jede Datei des Ordners darin, mit ihrer aktuellen `description`?
-- [ ] **Änderungsprotokoll:** Hat jede Änderung seit Umbau B1 einen Eintrag in [`log.md`](../../log.md)?
+- [ ] **Änderungsprotokoll:** Hat jede Änderung seit Umbau B1 einen Eintrag in [`log.md`](../log.md)?
 - [ ] **Archiv:** Verweist der aktuelle Stand nur mit einem Satz und Link ins Archiv? Stützt sich keine Themendatei auf das Archiv als Quelle?

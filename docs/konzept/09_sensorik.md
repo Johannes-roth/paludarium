@@ -28,7 +28,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was w
 - **RS485 mit Modbus-RTU** ist für Industrie, Landwirtschaft und lange Kabelwege gedacht. Sensoren dieser Klasse brauchen typischerweise eine eigene Versorgung (z. B. 10–30 V beim DFRobot SEN0708) und einen RS485-Transceiver am Controller. Am Nano-Becken mit Kabelwegen von wenigen Zentimetern bringt das nichts.
 - **I²C** geht direkt an den ESP32, mehrere Sensoren teilen sich zwei Leitungen, und gängige Sensorboards (z. B. Atlas Scientific EZO) unterstützen es.
 - **Zwei I²C-Busse (E108):** Am ersten hängt nur der MCP23017 mit den Sicherheitssignalen (Füllstand, Leck, Watchdog, Lastschalter). Am zweiten hängen RTC, Lichtsensor, EZO-EC und die beiden Strommesser. Ein hängendes Modul am zweiten Bus kann so die Sicherheitssignale nicht blockieren (E100). Adressen am zweiten Bus: Lichtsensor 0x10, Strommesser 0x40 und 0x41, EZO-EC 0x64, RTC 0x68 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), C04).
-- **Analoge Ausgänge** meiden: Der ADC des ESP32 ist ungenau (siehe V2 in [07](07_entscheidungen.md)). Wenn ein Sensor nur analog kann, dann nur mit externem ADC.
+- **Analoge Ausgänge** meiden: Der ADC des ESP32 ist ungenau (siehe V2 in [decisions](../../project/decisions.md)). Wenn ein Sensor nur analog kann, dann nur mit externem ADC.
 
 ## pH-Wert
 
@@ -140,7 +140,7 @@ Ein Ultraschallsensor für einen kontinuierlichen Pegel ist verworfen (V23), die
 | Schnittstelle | I²C, Standardadresse 0x64 (beim Aufbau prüfen), alternativ UART | Fertiger Wert, keine Umrechnung in der Firmware (E34). Am zweiten I²C-Bus (E108), kein Adresskonflikt mit den anderen Modulen dort. **Kommt im UART-Modus** und wird vor dem Anschluss an den Bus einmal auf I²C umgestellt ([Verbindungstabelle](../../hardware/verbindungstabelle.md), F06) |
 | Versorgung | **3,3 V** | Die I²C-Pegel des EZO-Boards folgen seiner Versorgung, und der ESP32 verträgt kein 5 V an den Pins |
 | Galvanische Trennung | Durch das isolierte Carrier Board | Schützt vor Störungen über die gemeinsame Masse (siehe Erkenntnisse) |
-| Kalibrierung | Speichert das EZO-Board selbst. Zwei Punkte nahe am eigenen Bereich, z. B. 1413 µS/cm und optional 447 µS/cm | Geführt in der Web-App (E54). Welche Lösungen beiliegen: [08](08_offene_fragen_und_ideen.md) |
+| Kalibrierung | Speichert das EZO-Board selbst. Zwei Punkte nahe am eigenen Bereich, z. B. 1413 µS/cm und optional 447 µS/cm | Geführt in der Web-App (E54). Welche Lösungen beiliegen: [open_questions](../../project/open_questions.md) |
 | Preis | ca. 200 € bei sensorsandprobes.com (Niederlande) | Ob die MwSt. enthalten ist, im Checkout prüfen |
 
 **Ersatzlösung,** falls das Atlas-Kit nicht mehr lieferbar ist: SEN0451 + ADS1115-Modul DFR0553 + Analog-Isolator DFR0504 (Preise und Hinweis zur 5,0-V-Versorgung des Isolators in V49). Das PT1000 der Sonde muss dabei nicht genutzt werden.
@@ -181,4 +181,4 @@ Gewählt ist das DFRobot KIT0021: Edelstahlhülse 6 × 35 mm, ±0,5 °C (−10 b
 
 Kein dritter Wert, keine 2-aus-3-Logik: Bei Widerspruch oder Ausfall wird das Heizen gesperrt (E70, V50).
 
-**Montage:** Beide Fühler an **verschiedenen Stellen**, beide sicher unter dem niedrigsten Wasserstand (unter dem ATO-Startpunkt). Sonst messen sie gemeinsam Luft, wenn sie zusammen herausrutschen. Nicht direkt neben die Rohre oder den Heizer ([10](10_aktorik.md)). Konkrete Orte und der Vergleich mit einem Referenzthermometer vor dem Einbau: [08](08_offene_fragen_und_ideen.md).
+**Montage:** Beide Fühler an **verschiedenen Stellen**, beide sicher unter dem niedrigsten Wasserstand (unter dem ATO-Startpunkt). Sonst messen sie gemeinsam Luft, wenn sie zusammen herausrutschen. Nicht direkt neben die Rohre oder den Heizer ([10](10_aktorik.md)). Konkrete Orte und der Vergleich mit einem Referenzthermometer vor dem Einbau: [open_questions](../../project/open_questions.md).

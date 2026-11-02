@@ -7,11 +7,11 @@ decisions: [E7, E71, E97]
 ---
 # 19 · Heizung
 
-Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../archiv/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [18](18_projektplan.md). Heizen und Kühlen bleiben in getrennten Dateien.
+Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../archiv/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 
 ## Gewählter Heizer
 
-E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stufen ([18](18_projektplan.md)).
+E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stufen ([project_plan](../../project/project_plan.md)).
 
 **Ziel:** 1–2× **Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, Modell NHA-110) oder das offenbar baugleiche Modell von **MINEHO** (ebenfalls 12 V / 20 W, gleiche Werbeaussagen; dass es dasselbe Gerät ist, ist eine Vermutung). Ein fertiger Aquarienheizer, der direkt mit 12 V läuft.
 
@@ -27,7 +27,7 @@ E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stuf
 | Anschluss | 12-V-Hohlstecker Mitte Plus, Maß offen (siehe „Mitgeliefertes Netzteil“) |
 | Nicht belegt | Trockenlaufschutz, Kabellänge |
 
-**Einbauort:** im Durchgang unten zwischen Filterkammer 1 und 2, gemessen **200 × 75 × 60 mm**. Zwei Heizer passen übereinander (2 × 16 mm). Durch diesen Durchgang fließt das Wasser von K1 nach K2, er darf also nicht zugestellt werden. Der Heizer muss von oben durch den Schacht eingeführt werden, dessen Maße noch offen sind ([08](08_offene_fragen_und_ideen.md)).
+**Einbauort:** im Durchgang unten zwischen Filterkammer 1 und 2, gemessen **200 × 75 × 60 mm**. Zwei Heizer passen übereinander (2 × 16 mm). Durch diesen Durchgang fließt das Wasser von K1 nach K2, er darf also nicht zugestellt werden. Der Heizer muss von oben durch den Schacht eingeführt werden, dessen Maße noch offen sind ([open_questions](../../project/open_questions.md)).
 
 **Elektrisch:** eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Zwei Heizer ziehen zusammen 3,3 A. Beide hängen an **einem gemeinsamen D4184** mit je einer eigenen Ausgangsbuchse (E97). Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe G.
 
@@ -37,7 +37,7 @@ E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stuf
 - **Fester Wert:** Wir schalten den Heizer ständig ein und aus. Ein einstellbarer Heizer müsste sich den Sollwert ohne Strom merken, beim festen Wert gibt es nichts zu vergessen.
 - **Keine Anzeige** (Calm Tech), flach, passt in den Durchgang.
 
-**Rollen:** Der Heizer ist der primäre Winterheizer (lautlos, der Lüfter muss nicht laufen). Peltier-Heizen bleibt Backup-Pfad. In welcher Reihenfolge das eingebaut wird und ob Peltier-Heizen den Heizer später ersetzt, regelt der Stufenplan ([18](18_projektplan.md)).
+**Rollen:** Der Heizer ist der primäre Winterheizer (lautlos, der Lüfter muss nicht laufen). Peltier-Heizen bleibt Backup-Pfad. In welcher Reihenfolge das eingebaut wird und ob Peltier-Heizen den Heizer später ersetzt, regelt der Stufenplan ([project_plan](../../project/project_plan.md)).
 
 **Sicherheitsauflagen:**
 1. **Betrieb nur unter Wasser.** In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist nicht belegt. Der Hersteller wirbt damit, dass sich Papier daran nicht entzündet. Das spricht für eine niedrige Oberflächentemperatur, ist aber kein Nachweis.
@@ -62,7 +62,7 @@ Laut Typenschild (vom Nutzer fotografiert), Vertrieb Marukan Nissō:
 **Was das bedeutet:**
 - **Bestätigt 12 V Gleichspannung.** Das Gerät versorgt den Heizer direkt, das Netzteil wird nicht verwendet (wie beim Mistflow und beim AQ-75C).
 - **2 A ist die Belastbarkeit des Netzteils, nicht der Verbrauch des Heizers.** 20 W bei 12 V sind ca. 1,7 A, das Netzteil hat also rund 20 % Reserve. Vermutlich auch für einen kurzen Einschaltstrom, falls das Keramikelement kalt etwas mehr zieht. An F3 (5 A, träge) ändert das nichts, auch nicht mit zwei Heizern.
-- **Hohlstecker Mitte Plus:** Das Maß (5,5 × 2,1 oder 5,5 × 2,5 mm) ist noch offen ([08](08_offene_fragen_und_ideen.md)). Wie beim CO2-Ventil endet der Heizer also in einem 12-V-Hohlstecker. **Verwechslungsschutz durch Beschriftung (E80):** Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts, und der Heizer liefe nach dem CO2-Zeitplan ([02](02_hardware.md)).
+- **Hohlstecker Mitte Plus:** Das Maß (5,5 × 2,1 oder 5,5 × 2,5 mm) ist noch offen ([open_questions](../../project/open_questions.md)). Wie beim CO2-Ventil endet der Heizer also in einem 12-V-Hohlstecker. **Verwechslungsschutz durch Beschriftung (E80):** Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts, und der Heizer liefe nach dem CO2-Zeitplan ([02](02_hardware.md)).
 - **100–240 V:** Mit einem Reiseadapter für Typ A läuft das Netzteil auch in Deutschland. Damit lässt sich ein Heizer nach der Ankunft vorab allein testen, z. B. in einem Eimer mit Thermometer, wo sein Thermostat wirklich abschaltet. Das Netzteil (IP20) dabei vom Wasser fernhalten. Am Becken mit Garnelen ist das kein Dauerbetrieb: Allein heizt der Heizer auf seine 26 °C.
 
 ## Anforderung
@@ -87,7 +87,7 @@ Grobe Abschätzung für Wasser 22 °C bei ca. 18 °C Raumtemperatur (4 °C Unter
 - **Das gleicht sich aus:** Der Nissō ist für 26 °C gebaut, seine Angabe „bis ca. 8 L“ gilt vermutlich für 8–10 °C über Raumtemperatur. Wir brauchen nur ca. 4 °C, und der Wärmeverlust wächst ungefähr mit diesem Unterschied. Ein Heizer mit 20 W hat damit grob die doppelte Reserve.
 - **Knapp wird es nach dem Wasserwechsel:** 2,5 L Leitungswasser mit 15 °C bringen ein Defizit von ca. 73 kJ. Mit einem Heizer bleiben nach Abzug der Verluste ca. 8 W übrig, das Aufholen dauert etwa 2,5 Stunden. Mit zwei Heizern etwa 45 Minuten.
 - **Und in kalten Nächten:** Bei 15 °C im Raum (z. B. Fenster offen) steigt der Bedarf auf ca. 18–20 W. Ein Heizer läuft dann an der Grenze.
-- **Messen statt rechnen:** Stufe 1 des Stufenplans ([18](18_projektplan.md)) prüft die Leistung mit einem günstigen 20-W-Heizer. Später schreibt die Firmware die Einschaltdauer mit ([03](03_firmware_und_betrieb.md)): Läuft ein 20-W-Heizer die Hälfte der Zeit, verliert das Becken 10 W.
+- **Messen statt rechnen:** Stufe 1 des Stufenplans ([project_plan](../../project/project_plan.md)) prüft die Leistung mit einem günstigen 20-W-Heizer. Später schreibt die Firmware die Einschaltdauer mit ([03](03_firmware_und_betrieb.md)): Läuft ein 20-W-Heizer die Hälfte der Zeit, verliert das Becken 10 W.
 
 ## Fertige Heizer mit Kleinspannung
 

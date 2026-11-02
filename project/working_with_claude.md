@@ -7,13 +7,13 @@ decisions: [E126]
 ---
 # Arbeiten mit Claude
 
-Diese Datei ist für den Nutzer: wie man Claude eine Aufgabe gibt, damit das Ergebnis stimmt und nicht nachgearbeitet werden muss. Die Regeln, an die sich Claude selbst hält, stehen kurz in der [`CLAUDE.md`](../../CLAUDE.md) unter „Arbeitsweise“. Warum es diese Regeln gibt, steht in E126 in [07](07_entscheidungen.md).
+Diese Datei ist für den Nutzer: wie man Claude eine Aufgabe gibt, damit das Ergebnis stimmt und nicht nachgearbeitet werden muss. Die Regeln, an die sich Claude selbst hält, stehen kurz in der [`CLAUDE.md`](../CLAUDE.md) unter „Arbeitsweise“. Warum es diese Regeln gibt, steht in E126 in [decisions](decisions.md).
 
 ## Eine Aufgabe, ein Chat
 
 - **Pro Aufgabe ein neuer Chat**, zum Beispiel ein Schritt des Umbaus oder eine Funktion der Firmware. Ein langer Chat schleppt alten Kontext mit, Claude verwechselt dann leichter alte und neue Stände.
-- **Reviews immer in einem frischen Chat**, ohne Vorwissen. Wer etwas selbst geschrieben hat, übersieht die eigenen Fehler (wie beim „zweiten Blick von außen“ in [15](15_review.md)).
-- Was zwischen zwei Chats weitergegeben werden muss, gehört ins Repo (meist in 08), nicht nur in den Chat.
+- **Reviews immer in einem frischen Chat**, ohne Vorwissen. Wer etwas selbst geschrieben hat, übersieht die eigenen Fehler (wie beim „zweiten Blick von außen“ in [review](review.md)).
+- Was zwischen zwei Chats weitergegeben werden muss, gehört ins Repo (meist in [open_questions](open_questions.md)), nicht nur in den Chat.
 
 ## Vorlage für eine Aufgabe
 
@@ -22,7 +22,7 @@ Claude arbeitet am besten, wenn die **ganze Aufgabe** auf einmal kommt, mit eine
 ```
 Ziel: [Was am Ende anders sein soll und warum.]
 
-Lies zuerst: [Dateien und Abschnitte, z. B. „08, Umbau des Repos“, E-Nummern.]
+Lies zuerst: [Dateien und Abschnitte, z. B. „open_questions, Umbau des Repos“, E-Nummern.]
 
 Aufgabe:
 1. [...]
@@ -34,7 +34,7 @@ Arbeitsweise: [z. B. „Erst einen kurzen Plan zeigen und auf Zustimmung warten.
 Branch claude/..., ein PR.]
 
 Fertig ist die Aufgabe, wenn: [prüfbare Liste, z. B. PR offen, Tests grün,
-build.py ohne Hinweise, alle Links funktionieren, Punkt in 08 abgehakt.]
+build.py ohne Hinweise, alle Links funktionieren, Punkt in open_questions abgehakt.]
 ```
 
 Ein vollständiges Beispiel ist der Prompt für Schritt B1 des Umbaus (Gespräch vom 02.11.2026): Ziel, zu lesende Dateien, fünf nummerierte Teilaufgaben, was nicht dazugehört, und eine Liste, wann B1 fertig ist.

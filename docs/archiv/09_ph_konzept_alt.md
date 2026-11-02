@@ -7,7 +7,7 @@ decisions: [E33]
 ---
 # 09 · Sensorik: ursprüngliches pH-Konzept (veraltet)
 
-> Herausgelöst aus [09](../konzept/09_sensorik.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Warum es keine pH-Sonde im Gerät gibt, steht in 09 (Abschnitt „pH-Wert“) und in E33 und V21 in [07](../konzept/07_entscheidungen.md). Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [09](../konzept/09_sensorik.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Warum es keine pH-Sonde im Gerät gibt, steht in 09 (Abschnitt „pH-Wert“) und in E33 und V21 in [07](../../project/decisions.md). Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Archiv: ursprüngliches pH-Konzept
 
@@ -51,7 +51,7 @@ decisions: [E33]
 **Aus [06_plattform.md](../konzept/06_plattform.md):**
 - „Langzeit-Diagnosen (Verdunstung, Trends, Verbrauch, Elektrodendrift)“
 
-**Aus [08_offene_fragen_und_ideen.md](../konzept/08_offene_fragen_und_ideen.md):**
+**Aus [08_offene_fragen_und_ideen.md](../../project/open_questions.md):**
 - Firmware: „Zeitfenster der Diagnosen (z. B. wie lange ohne pH-Änderung bis ‚CO2-Flasche leer‘)“
 - Früh am Prototyp testen: „Wie schnell reagiert der pH auf CO2 im konkreten Becken? (Für das Diagnose-Zeitfenster.)“
 
@@ -62,7 +62,7 @@ decisions: [E33]
 | Bereich | Vorher | Jetzt |
 |---|---|---|
 | CO2-Dosierung | Implizit mit pH als Rückmeldung | **Rein zeitgesteuert**, Menge über das Nadelventil. Keine Rückkopplung |
-| Diagnose „CO2-Flasche leer“ | pH sinkt trotz offenem Ventil nicht | **Entfällt auf dem Gerät.** Ersatz offen (siehe [08](../konzept/08_offene_fragen_und_ideen.md)) |
+| Diagnose „CO2-Flasche leer“ | pH sinkt trotz offenem Ventil nicht | **Entfällt auf dem Gerät.** Ersatz offen (siehe [08](../../project/open_questions.md)) |
 | Diagnose „CO2-Ventil undicht“ | pH sinkt trotz geschlossenem Ventil | **Entfällt auf dem Gerät** |
 | Ausfall „CO2-Ventil bleibt offen“ | Nadelventil, Hauptschalter, pH-Abfall als Indiz | Nur noch **Nadelventil und Hauptschalter**. Die konservative Einstellung des Nadelventils wird damit noch wichtiger |
 | Langzeit-Diagnose | Elektrodendrift | Verlauf der wöchentlichen Handmessungen, langsamer Indikator für CO2- oder KH-Änderungen |

@@ -9,7 +9,7 @@ decisions: [E67, E68, E91, E117, E120]
 
 *Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
 
-Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [08](08_offene_fragen_und_ideen.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
+Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [open_questions](../../project/open_questions.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
 
 ## Gewählt: Elma E33-VT6C2-M45T (E120)
 
@@ -36,7 +36,7 @@ Bestellt ist die VT6C2 mit 32 Rasten (E68, E120).
 Gesucht war ein Encoder mit Rasten (eine Raste = ein Schritt, E60), einem Taster, der schon beim Herunterdrücken sauber schaltet (E59), einer Schutzklasse gegen den Nebel des Mistflow und gegen Tropfwasser von oben (Lage auf der Oberseite, E67), einfachem Einbau und kleiner Bauform.
 
 - **Mechanisch statt optisch:** passiv, keine Versorgung, direkt an 3,3 V. Der Vorteil optischer Encoder (kein Kontaktverschleiß) zählt hier nicht: Bei ein paar Dutzend Rasten am Tag reicht die Lebensdauer jahrzehntelang (V47).
-- **32 Rasten bei 16 PPR (E120):** Pro Raste ein halber Signalzyklus, 11,25° pro Raste. „Kräftig nach links“ (E60) braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Ob sich 32 Rasten unter dem kleinen Knopf blind gut zählen lassen, zeigt der Prototyp ([08](08_offene_fragen_und_ideen.md)). Warum es 32 Rasten sind, steht in E120.
+- **32 Rasten bei 16 PPR (E120):** Pro Raste ein halber Signalzyklus, 11,25° pro Raste. „Kräftig nach links“ (E60) braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Ob sich 32 Rasten unter dem kleinen Knopf blind gut zählen lassen, zeigt der Prototyp ([open_questions](../../project/open_questions.md)). Warum es 32 Rasten sind, steht in E120.
 - **1,5 Ncm Rastmoment:** Der Knopf wird klein (1–2 cm Durchmesser). Die Kraft am Rand ist Rastmoment geteilt durch Radius: bei 2 cm Knopf ca. 1,5 N, bei 1 cm ca. 3 N. Mit 2,5 Ncm wären es 2,5 bzw. 5 N, das fühlt sich bei kleinem Knopf zäh und grob an. Der O-Ring der Dichtung erhöht das Moment laut Datenblatt noch leicht. Nebeneffekt: Mit 1,5 Ncm hält er über 1 Million Umdrehungen statt 300.000.
 - **IP68 an Achse und Frontplatte**, vergoldete Kontakte. Die Frontplattendichtung ist genau das, was der Durchbruch auf der Oberseite gegen Tropfwasser braucht. Günstige Encoder (2–3 €) haben meist nur IP40 und oxidieren in feuchter Luft (V48).
 - **Achse Typ 45:** nur 5 mm lang, passt ohne Kürzen unter einen Knopf von höchstens 10 mm Höhe.
@@ -51,7 +51,7 @@ Gesucht war ein Encoder mit Rasten (eine Raste = ein Schritt, E60), einem Taster
 | Rasten | 32 pro Umdrehung (11,25°), E120 |
 | Rastmoment | 1,5 Ncm ± 30 % im Neuzustand, O-Ring erhöht leicht |
 | Lebensdauer Drehung | > 1.000.000 Umdrehungen (bei 1,5 Ncm, Raumtemperatur) |
-| Drehzahl | < 60 U/min laut Datenblatt (siehe Prüfpunkte in [08](08_offene_fragen_und_ideen.md)) |
+| Drehzahl | < 60 U/min laut Datenblatt (siehe Prüfpunkte in [open_questions](../../project/open_questions.md)) |
 | Zulässige Achsbelastung | 50 N Druck, 50 N Zug, 50 N seitlich (statisch, 20 mm über Auflagefläche) |
 | Anzugsdrehmoment Mutter | < 100 Ncm |
 | Achse elektrisch isoliert | > 500 V DC zum Kontaktsystem |
@@ -150,5 +150,5 @@ Signale sind **aktiv low**: geschlossener Kontakt = 0 V.
 
 - Drehung über den Hardware-Zähler **PCNT** des ESP32-S3 auswerten, mit dessen Glitch-Filter gegen Prellen.
 - 16 PPR bei 32 Rasten: **eine Raste = ein halber Quadraturzyklus = 2 Flanken** (E120). Ein Schritt der Bedienung sind also 2 gezählte Flanken (bei Vierfach-Auswertung). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen. Maßgeblich ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), „Folgen für die Firmware“.
-- A vor B = im Uhrzeigersinn (von oben gesehen). Welche Drehrichtung „weiter“ bedeutet, ist noch offen ([08](08_offene_fragen_und_ideen.md), E67), deshalb in der Firmware umschaltbar halten.
+- A vor B = im Uhrzeigersinn (von oben gesehen). Welche Drehrichtung „weiter“ bedeutet, ist noch offen ([open_questions](../../project/open_questions.md), E67), deshalb in der Firmware umschaltbar halten.
 - Taster: Auslösen bei der fallenden Flanke (Herunterdrücken), nicht beim Loslassen (E59).

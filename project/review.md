@@ -14,7 +14,7 @@ Zwei Arten von Review:
 1. **Technik-Review:** Passen die Bauteile zusammen? Was passiert, wenn eines ausfällt?
 2. **Doku-Review:** Ist das Konzept widerspruchsfrei, aktuell und verständlich?
 
-Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten stehen. Der **Doku-Review** bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review gehört zum Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, [18](18_projektplan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
+Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten stehen. Der **Doku-Review** bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review gehört zum Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, [project_plan](project_plan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
 
 ---
 
@@ -24,21 +24,21 @@ Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten
 
 Viele Fehler entstehen an den **Schnittstellen zwischen Teilen**: Jedes Teil ist für sich richtig, nur zusammen passt es nicht. Beim Lesen einer Bauteilliste fallen sie nicht auf. Beispiele aus den Gesprächen vom 22. und 23.10.2026:
 
-- Ein Hauptschalter auf der Masse-Seite hätte im Notfall Ströme über die Signalleitungen in den ESP32 geschickt ([14](14_watchdog_hauptschalter.md)).
-- Das Systemschema zeigte den Sicherungsblock **vor** dem Hauptschalter. Dann hätte ein einzelner Schalter mehrere getrennt abgesicherte Zweige schalten müssen, was nicht geht ([02](02_hardware.md), E48).
-- Die 10-A-Sicherung im Peltier-Zweig löst bei einem Kurzschluss vermutlich nicht aus, weil das Netzteil vorher selbst abschaltet. Erst das Datenblatt des Netzteils hat das gezeigt ([02](02_hardware.md), E48).
-- Der Wartungsmodus sollte laut [03](03_firmware_und_betrieb.md) „alle Pumpen“ stoppen, die Umwälzpumpe hing laut [02](02_hardware.md) aber ungeschaltet am 5-V-Kreis. Beim Wasserwechsel wäre sie trocken gelaufen (E58). Fiel erst auf, als Bedienkonzept und Hardware nebeneinander gelesen wurden.
+- Ein Hauptschalter auf der Masse-Seite hätte im Notfall Ströme über die Signalleitungen in den ESP32 geschickt ([14](../docs/konzept/14_watchdog_hauptschalter.md)).
+- Das Systemschema zeigte den Sicherungsblock **vor** dem Hauptschalter. Dann hätte ein einzelner Schalter mehrere getrennt abgesicherte Zweige schalten müssen, was nicht geht ([02](../docs/konzept/02_hardware.md), E48).
+- Die 10-A-Sicherung im Peltier-Zweig löst bei einem Kurzschluss vermutlich nicht aus, weil das Netzteil vorher selbst abschaltet. Erst das Datenblatt des Netzteils hat das gezeigt ([02](../docs/konzept/02_hardware.md), E48).
+- Der Wartungsmodus sollte laut [03](../docs/konzept/03_firmware_und_betrieb.md) „alle Pumpen“ stoppen, die Umwälzpumpe hing laut [02](../docs/konzept/02_hardware.md) aber ungeschaltet am 5-V-Kreis. Beim Wasserwechsel wäre sie trocken gelaufen (E58). Fiel erst auf, als Bedienkonzept und Hardware nebeneinander gelesen wurden.
 
 ### Schritt 1 · Schaltplan statt Bauteilliste
 
-Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse bezogen. Zuerst als **Verbindungstabelle**, später als Schaltplan (KiCad, kostenlos). Das ist ohnehin der Schritt vor dem Breadboard. **Ergebnis:** [hardware/verbindungstabelle.md](../../hardware/verbindungstabelle.md), mit einer zusätzlichen Spalte „Prio“ (Hardware-Priorität aus [18](18_projektplan.md)).
+Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse bezogen. Zuerst als **Verbindungstabelle**, später als Schaltplan (KiCad, kostenlos). Das ist ohnehin der Schritt vor dem Breadboard. **Ergebnis:** [hardware/verbindungstabelle.md](../hardware/verbindungstabelle.md), mit einer zusätzlichen Spalte „Prio“ (Hardware-Priorität aus [project_plan](project_plan.md)).
 
 | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Bemerkung |
 |---|---|---|---|---|---|---|
 | *Beispiel:* ESP32 GPIOx | BC547 Nr. 1, Basis (über 10 kΩ) | Freigabe Hauptschalter | 3,3 V | GND | Stiftleiste | Pull-down an der Basis |
 | *Beispiel:* Hauptschalter | F2 (10 A) | 12 V, bis 10 A | 12 V | GND | Schraubklemme 5,08 mm | Leitung 1,5 mm² |
 
-Die Spalte **Ausführung** legt pro Verbindung fest, wie sie auf den EPLZON-Platinen umgesetzt wird: Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistungspfade) oder verlötet (E49, [02](02_hardware.md)).
+Die Spalte **Ausführung** legt pro Verbindung fest, wie sie auf den EPLZON-Platinen umgesetzt wird: Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistungspfade) oder verlötet (E49, [02](../docs/konzept/02_hardware.md)).
 
 ### Schritt 2 · Ausfallanalyse pro Bauteil (vereinfachte FMEA)
 
@@ -53,13 +53,13 @@ Eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer
 
 Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss.
 
-**Ergebnis:** [hardware/ausfallanalyse.md](../../hardware/ausfallanalyse.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Entscheidungen daraus: E104, E105, V68, V69.
+**Ergebnis:** [hardware/ausfallanalyse.md](../hardware/ausfallanalyse.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Entscheidungen daraus: E104, E105, V68, V69.
 
 ### Schritt 3 · Checkliste nach Fehlerklassen
 
-Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
+Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../hardware/verbindungstabelle.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
 
-**Durchgang für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers): Protokoll im Archiv mit „[Funde aus Schritt 3](../archiv/15_review_protokoll.md#funde-aus-schritt-3-28102026)“ und „[Grenzen dieses Durchgangs](../archiv/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“, Entscheidungen E108–E112 in [07](07_entscheidungen.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
+**Durchgang für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers): Protokoll im Archiv mit „[Funde aus Schritt 3](../docs/archiv/15_review_protokoll.md#funde-aus-schritt-3-28102026)“ und „[Grenzen dieses Durchgangs](../docs/archiv/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“, Entscheidungen E108–E112 in [decisions](decisions.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
 
 - [ ] **Masse und Rückströme:** Wird irgendwo eine Masse geschaltet? Wohin fließt der Strom, wenn ein Teil stromlos ist, aber noch Signalleitungen hat?
 - [ ] **Zustandswechsel:** Was passiert beim Einschalten, Booten, Absturz, Reset, Abschalten, Firmware-Update? Was tun die Pins in jeder dieser Phasen?
@@ -78,14 +78,14 @@ Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungsta
 - [ ] **Störungen:** Motoren, Ultraschall, WLAN, PWM neben empfindlichen Sensorleitungen?
 - [ ] **Unabhängigkeit der Schutzschichten:** Hängen zwei Schutzschichten heimlich vom selben Bauteil ab (gleiche Versorgung, gleicher Bus, gleiche Firmware)?
 - [ ] **Datenblatt der Versorgung:** Wie verhält sich das Netzteil bei Überlast und Kurzschluss? Passt das zu Sicherungen und Firmware?
-- [ ] **Ersetzte Teile:** Wurde ein Teil ersetzt (in [07](07_entscheidungen.md) „Ersetzt durch“, „Geändert durch“), war ein anderes Teil vielleicht wegen des alten gewählt (Spannung, Strom, Pins, Platz). Passt es zum neuen noch?
+- [ ] **Ersetzte Teile:** Wurde ein Teil ersetzt (in [decisions](decisions.md) „Ersetzt durch“, „Geändert durch“), war ein anderes Teil vielleicht wegen des alten gewählt (Spannung, Strom, Pins, Platz). Passt es zum neuen noch?
 - [ ] **Lieferbarkeit:** Läuft ein Bauteil aus? Gibt es einen Ersatztyp? SMD vermeiden. Ist es einfach zu kaufen (E49)?
 
 ### Schritt 4 · Zweiter Blick von außen
 
 Jemand, der nicht am Konzept mitgeschrieben hat, prüft Verbindungstabelle und Ausfallanalyse.
 
-**Durchgang mit Lücken:** Funde und Grenzen im Archiv in „[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../archiv/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)“, Nachbesserungen in „[Review von PR #23](../archiv/15_review_protokoll.md#review-von-pr-23-29102026)“. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: „[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../archiv/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)“ im Archiv.
+**Durchgang mit Lücken:** Funde und Grenzen im Archiv in „[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../docs/archiv/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)“, Nachbesserungen in „[Review von PR #23](../docs/archiv/15_review_protokoll.md#review-von-pr-23-29102026)“. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: „[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../docs/archiv/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)“ im Archiv.
 
 ### Wann Schritte wiederholt werden
 
@@ -93,7 +93,7 @@ Frage des Nutzers vom 28.10.2026: Was ist zu tun, wenn später ein Teil dazukomm
 
 - **Gleichwertiger Ersatz** (gleiche Aufgabe, anderer Typ): Datenblätter vergleichen (Spannung, Strom, Pegel, Pins, Wärme), den Prüfpunkt „Ersetzte Teile“ durchgehen, die Verbindungstabelle anpassen und `build.py` laufen lassen.
 - **Neues Teil oder neue Funktion:** Schritte 1 bis 3 für den betroffenen Bereich, also Leitungen in der Verbindungstabelle, Zeilen in der Ausfallanalyse und die Checkliste. Schritt 4 nur, wenn die Änderung nach dem zweiten Blick kommt und eine Funktion dazukommt.
-- In beiden Fällen danach die [Bestellliste](../../hardware/bestellliste.md) nachziehen.
+- In beiden Fällen danach die [Bestellliste](../hardware/bestellliste.md) nachziehen.
 
 ---
 
@@ -101,14 +101,14 @@ Frage des Nutzers vom 28.10.2026: Was ist zu tun, wenn später ein Teil dazukomm
 
 ### Regeln
 
-Die Regeln für die Doku stehen in [00_README.md](00_README.md) (Abschnitt „Regeln für die Doku“). Der Review prüft, ob sie eingehalten werden.
+Die Regeln für die Doku stehen in [project/doc_rules.md](doc_rules.md). Der Review prüft, ob sie eingehalten werden.
 
 ### Checkliste
 
-Die Checkliste für den Doku-Review steht in [00_README.md](00_README.md), „Regeln für die Doku“, direkt neben den Regeln, die sie prüft (E127).
+Die Checkliste für den Doku-Review steht in [project/doc_rules.md](doc_rules.md), direkt neben den Regeln, die sie prüft (E127).
 
 ---
 
 ## Protokolle und Funde
 
-Die Funde und Protokolle der Reviews vom 22.10. bis 01.11.2026 stehen im [Archiv](../archiv/15_review_protokoll.md): Technik-Review Schritt 1 bis 4 mit den Grenzen jedes Durchgangs, die Reviews von PR #20 und #23, Bestellung und Schlusscheck, der zweite Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A und der README-Review. Was daraus noch offen ist, steht in [08](08_offene_fragen_und_ideen.md), „Review“, neue Funde ebenfalls dort (Regel 8 in [00](00_README.md)).
+Die Funde und Protokolle der Reviews vom 22.10. bis 01.11.2026 stehen im [Archiv](../docs/archiv/15_review_protokoll.md): Technik-Review Schritt 1 bis 4 mit den Grenzen jedes Durchgangs, die Reviews von PR #20 und #23, Bestellung und Schlusscheck, der zweite Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A und der README-Review. Was daraus noch offen ist, steht in [open_questions](open_questions.md), „Review“, neue Funde ebenfalls dort (Regel 8 in [doc_rules](doc_rules.md)).

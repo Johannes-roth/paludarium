@@ -13,7 +13,7 @@ Ein vollautomatisiertes Nano-Paludarium (Wasser- und Landteil) im Schlafzimmer. 
 
 Motivation: Auf dem Markt gibt es nur Einzellösungen (ATO hier, Dosierpumpe da), die nichts voneinander wissen. Dieses Gerät kennt alles gleichzeitig. Außerdem ist es ein Lernprojekt: Vibe-Coding, Hardware, 3D-Druck.
 
-Das Gerät wird um ein vorhandenes Becken gebaut: **DOOA System Terra 30** (30 × 30 × 40 cm, ca. 10 L, Filter hinter der Rückwand) mit Mistflow-Nebler und Sol-Stand-G-Leuchte. Details in [12_bestand_dooa.md](12_bestand_dooa.md).
+Das Gerät wird um ein vorhandenes Becken gebaut: **DOOA System Terra 30** (30 × 30 × 40 cm, ca. 10 L, Filter hinter der Rückwand) mit Mistflow-Nebler und Sol-Stand-G-Leuchte. Details in [12_bestand_dooa.md](../docs/konzept/12_bestand_dooa.md).
 
 ## Die Leitprinzipien
 
@@ -57,8 +57,8 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 
 ## Wo das Projekt steht
 
-- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../../hardware/bestellliste.md)). Das Interaktionskonzept am Gerät steht (E59–E66).
-- **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [18](18_projektplan.md), Heizen und Kühlen kommen zuletzt.
-- **Technik-Review abgeschlossen** ([Protokoll im Archiv](../archiv/15_review_protokoll.md)): [Verbindungstabelle](../../hardware/verbindungstabelle.md), [Ausfallanalyse](../../hardware/ausfallanalyse.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Teil A des Umbaus (Funde aus 15 in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
-- **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([18](18_projektplan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden, Teil B des Umbaus (Struktur) und Teil D (Vorbereitung auf den Code), dazwischen Teil C (Übersetzung ins Englische, E125). Plan in [08](08_offene_fragen_und_ideen.md), „Review“ und „Umbau des Repos“.
-- **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([06](06_plattform.md)). Alle übrigen offenen Fragen stehen in [08](08_offene_fragen_und_ideen.md).
+- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../hardware/bestellliste.md)). Das Interaktionskonzept am Gerät steht (E59–E66).
+- **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [project_plan](../project/project_plan.md), Heizen und Kühlen kommen zuletzt.
+- **Technik-Review abgeschlossen** ([Protokoll im Archiv](../docs/archiv/15_review_protokoll.md)): [Verbindungstabelle](../hardware/verbindungstabelle.md), [Ausfallanalyse](../hardware/ausfallanalyse.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Teil A des Umbaus (Funde aus [15_review_protokoll](../docs/archiv/15_review_protokoll.md) in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
+- **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([project_plan](../project/project_plan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden, Teil B des Umbaus (Struktur) und Teil D (Vorbereitung auf den Code), dazwischen Teil C (Übersetzung ins Englische, E125). Plan in [open_questions](../project/open_questions.md), „Review“ und „Umbau des Repos“.
+- **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([06](../docs/konzept/06_plattform.md)). Alle übrigen offenen Fragen stehen in [open_questions](../project/open_questions.md).

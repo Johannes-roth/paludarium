@@ -3,7 +3,7 @@
 
 Liest:
   hardware/verbindungstabelle.md   Leitungen, Bauteile, Pinbelegungen (einzige Quelle)
-  docs/konzept/18_projektplan.md   Namen der Hardware-Prioritäten
+  project/project_plan.md          Namen der Hardware-Prioritäten
   hardware/aufbauplan/layout.json  nur Darstellung (Position, Aussehen)
 
 Schreibt:
@@ -26,7 +26,7 @@ import route  # noqa: E402
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 TABLE = ROOT / "hardware" / "verbindungstabelle.md"
-PLAN = ROOT / "docs" / "konzept" / "18_projektplan.md"
+PLAN = ROOT / "project" / "project_plan.md"
 LAYOUT = HERE / "layout.json"
 TEMPLATE = HERE / "template.html"
 OUT_JSON = HERE / "verbindungen.json"
@@ -81,7 +81,7 @@ def prio_per_ref(refs, text):
 
 
 # Ab diesem Strom gehört eine Leitung nicht übers Steckbrett: Kontakte und
-# Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A (E86, 08).
+# Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A (E86, project/open_questions.md).
 STECKBRETT_A = 1.0
 CURRENT = re.compile(r"(\d+(?:,\d+)?)\s?(mA|A)\b")
 

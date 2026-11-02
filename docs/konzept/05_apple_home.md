@@ -90,4 +90,4 @@ Gilt für ein Gerät, das nur ein Nutzer hat. Am Gerät selbst gibt es dafür ke
 
 ## Früh am Prototyp testen
 
-Apple-Ökosysteme halten an solchen Stellen gern Überraschungen bereit. Die Prüfpunkte (Sensor als Auslöser, „Beim Aufwachen“ bei manuell beendetem Schlafmodus, Schalter „Tag beginnt“ als Zurücksetzen, Neukopplung nach USB-Reset) stehen gesammelt in [08](08_offene_fragen_und_ideen.md).
+Apple-Ökosysteme halten an solchen Stellen gern Überraschungen bereit. Die Prüfpunkte (Sensor als Auslöser, „Beim Aufwachen“ bei manuell beendetem Schlafmodus, Schalter „Tag beginnt“ als Zurücksetzen, Neukopplung nach USB-Reset) stehen gesammelt in [open_questions](../../project/open_questions.md).

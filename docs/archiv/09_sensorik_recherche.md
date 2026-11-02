@@ -49,7 +49,7 @@ War bis 26.10.2026 Favorit: [Gravity: Industrial Analog EC Meter Kit (K=1, IP68)
 - Messbereich 1–2200 µS/cm, praxistauglich 100–2000 µS/cm.
 - Mit ADC und Isolator ca. 241 € statt ca. 200 €.
 
-Begründung in V49 ([07](../konzept/07_entscheidungen.md)).
+Begründung in V49 ([07](../../project/decisions.md)).
 
 ### Angesehene EC-Sensoren
 
@@ -69,7 +69,7 @@ Weitere DFRobot-Modelle laut [DFRobot-Auswahlguide](https://www.dfrobot.com/blog
 - **Trennung:** bei Atlas eingebaut, bei DFRobot ein Zusatzboard, das exakte 5,0 V braucht. Der 5-V-Kreis schwankt aber durch Matrix und Pumpe.
 - **Dauerbetrieb:** im Atlas-Datenblatt bestätigt, damit ist die offene Frage aus dem Vergleich geklärt.
 
-Entschieden in E69, verworfen in V49 ([07](../konzept/07_entscheidungen.md)).
+Entschieden in E69, verworfen in V49 ([07](../../project/decisions.md)).
 
 ## Temperatur
 

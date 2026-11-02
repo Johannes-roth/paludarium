@@ -86,7 +86,7 @@ Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen
 
 ### Widersprüche zwischen Recherche und Konzept (offen)
 
-**1. Bedeutung der zwei Füllstandssensoren.** Die Recherche nutzt die Sensoren als **Start** (unten) und **Stopp** (oben, 3 mm höher), dazwischen 180 ml. Das Konzept (E31) nutzt Sensor 1 für Start *und* Stopp und Sensor 2 als **eigenen Überfüllschutz**. Beides geht nicht mit zwei Sensoren. Optionen in [08](08_offene_fragen_und_ideen.md).
+**1. Bedeutung der zwei Füllstandssensoren.** Die Recherche nutzt die Sensoren als **Start** (unten) und **Stopp** (oben, 3 mm höher), dazwischen 180 ml. Das Konzept (E31) nutzt Sensor 1 für Start *und* Stopp und Sensor 2 als **eigenen Überfüllschutz**. Beides geht nicht mit zwei Sensoren. Optionen in [open_questions](../../project/open_questions.md).
 
 **2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [12](12_bestand_dooa.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.
 
@@ -137,7 +137,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 - Hintergrund: Die Faustregel aus der Aquaristik ist CO2 ca. 1 h vor Licht an, weil sich die Konzentration erst aufbauen muss. Der Tagesbeginn folgt aber dem Aufwachen (E18, E19), das Gerät kennt den Zeitpunkt also erst mit dem Ereignis. Ein Vorlauf würde die Logik verkomplizieren und bringt hier wenig: Bei 7–8 L ist die Zielkonzentration schnell erreicht (eher 30 min), und die emersen Pflanzen sind davon gar nicht betroffen. **Bewusst in Kauf genommen:** In der ersten halben Stunde Licht ist noch wenig CO2 im Wasser. Bei Algenproblemen neu bewerten.
 - **Die Garnelen (Caridina) haben Vorrang vor dem Pflanzenwachstum.** Sie reagieren empfindlich auf zu viel CO2 und auf pH-Schwankungen. Deshalb: niedrig dosieren (Easy), Oberflächenbewegung nicht reduzieren, kein CO2 über Nacht. Warnzeichen: Garnelen sammeln sich an der Oberfläche oder werden träge → Ventil zu, Nadelventil zurückdrehen.
 - **Sicherer Zustand: Ventil zu.** Nach Fehlern wird nichts nachgeholt (E9).
-- Die wichtigste Barriere gegen Überdosis bleibt das **konservativ eingestellte Nadelventil**: Die Einstellung muss auch bei dauerhaft offenem Magnetventil unbedenklich sein (E7, [08](08_offene_fragen_und_ideen.md)).
+- Die wichtigste Barriere gegen Überdosis bleibt das **konservativ eingestellte Nadelventil**: Die Einstellung muss auch bei dauerhaft offenem Magnetventil unbedenklich sein (E7, [open_questions](../../project/open_questions.md)).
 
 ### Kartuschen und Laufzeit
 
@@ -231,13 +231,13 @@ Bezugsbedingungen (Raumtemperatur, Abdeckung, Umwälzung) sind im Datenblatt nic
 - **Ideal:** Im Sommer kühlt er innerhalb 1 Stunde herunter und schaltet ab.
 - Im DYT-Material und in den Shop-Hinweisen steht diese Regel nicht.
 - **Für das eigene Becken** (7–8 L, unter der kleinsten Tabellenzeile) ist die Regel vermutlich leicht einzuhalten. Bei der Referenzmessung (Plan, Schritt 1) die Laufzeit pro Kühlzyklus an einem warmen Tag mitschreiben.
-- Was die eigene Firmware damit macht, ist offen ([08](08_offene_fragen_und_ideen.md)).
+- Was die eigene Firmware damit macht, ist offen ([open_questions](../../project/open_questions.md)).
 
 ### Plan
 
 1. **Vor dem Zerlegen einmal original betreiben:** Am Becken laufen lassen und als Referenz festhalten, wie weit es unter Raumtemperatur kühlt, wie laut es ist und wie viel Strom es zieht.
 2. **Original-Steuerung ausbauen** (Platine mit Anzeige, Tasten und Fühlereingang). Die Anzeige und der Fühler entfallen, das übernehmen Matrix und DS18B20.
-3. **Peltier-Element direkt an die BTS7960-H-Brücke**: Kühlen und Heizen durch Umpolen. Laut Stufenplan kommt die H-Brücke erst in Stufe 4. In Stufe 3 läuft das umgebaute Gerät zunächst nur als Kühler ([18](18_projektplan.md)).
+3. **Peltier-Element direkt an die BTS7960-H-Brücke**: Kühlen und Heizen durch Umpolen. Laut Stufenplan kommt die H-Brücke erst in Stufe 4. In Stufe 3 läuft das umgebaute Gerät zunächst nur als Kühler ([project_plan](../../project/project_plan.md)).
 4. **Lüfter gegen einen Noctua tauschen** (bei 120 mm: NF-A12x25 PWM), per PWM vom ESP32 geregelt, Drehzahl (Tacho) überwacht.
 5. **Kälteblock mit Rohren, Peltier und Kühlkörper in ein eigenes Gehäuse** einbauen, zusammen mit der restlichen Elektronik.
 
@@ -259,7 +259,7 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 - **Lüfter:** 12 V aus demselben Zweig, Masse fest an GND, nie am Schalter des Peltier. PWM über einen Transistor, weil der Lüfter seinen PWM-Eingang intern auf bis zu 5 V hochzieht (E98).
 - **Peltier nur Ein/Aus mit Hysterese, nicht per PWM dimmen** (V20). Schnelle Thermozyklen verschleißen das Element.
 - **Vor jedem Richtungswechsel eine Pause** von einigen Minuten. Abruptes Umpolen kehrt das Temperaturgefälle schlagartig um und belastet die Lötstellen im Element.
-- **Laufzeit am Stück:** Die Original-Steuerung begrenzt sie nicht, die 2 Stunden sind eine Auslegungsregel (siehe Kühlleistung). Ob die eigene Firmware die Laufzeit überwacht, warnt oder pausiert, ist offen ([08](08_offene_fragen_und_ideen.md)).
+- **Laufzeit am Stück:** Die Original-Steuerung begrenzt sie nicht, die 2 Stunden sind eine Auslegungsregel (siehe Kühlleistung). Ob die eigene Firmware die Laufzeit überwacht, warnt oder pausiert, ist offen ([open_questions](../../project/open_questions.md)).
 - **Lüfter läuft, solange das Peltier an ist**, in beiden Richtungen, und läuft danach kurz nach. Regelgröße ist die Kühlkörpertemperatur. **Nach dem Nachlauf bleibt er aus**, auch wenn der Kühlkörper warm ist: Nur so verrät ein heißer Kühlkörper ein Peltier, das ungewollt läuft (E106).
 - **Kühlkörperfühler:** ein DS18B20 am Kühlkörper. Liefert die Regelgröße für den Lüfter und schaltet bei Übertemperatur ab (z. B. Lüfter ausgefallen). Soll das Peltier aus sein und wird der Kühlkörper trotzdem heiß, klemmt sein Schalter: Dann schaltet die Firmware den Hauptschalter ab (E106). Erkennt im Heizbetrieb außerdem einen zu kalten Kühlkörper (Kondensat, siehe unten).
 - **Diagnose:** Peltier an, Tacho meldet Stillstand → sofort aus. Peltier an, Wassertemperatur bewegt sich nicht in der erwarteten Richtung → Warnung (Muster E10).
@@ -275,7 +275,7 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 - **DYT, zweite Mail (28.10.2026):** In der frühen Entwicklung hat DYT eine **Steuerplatine gebaut, die erfolgreich kühlen und heizen konnte**. In Serie ging sie nie. Änderungen am Original genehmigt DYT grundsätzlich nicht. Für einen Eigenumbau mit Heizen nennt DYT **zwei Bedingungen**:
   1. **Ein robuster Übertemperaturschutz.**
   2. **Genug Wasserströmung an den Metallrohren.** Sonst staut sich die Wärme in den Rohren, und sie können gefährlich heiß werden.
-- **Bedeutung für uns:** Die Gründe für das Streichen sind Zertifizierung und Kosten, nicht die Technik, und bei DYT hat das Heizen im Prototyp funktioniert. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die zwei Bedingungen von DYT sind Voraussetzung für Stufe 4. Wie sie umgesetzt werden, ist offen ([08](08_offene_fragen_und_ideen.md)). Heute gibt es beim Peltier-Heizen keine Grenze außerhalb der Firmware, nur den Hauptschalter (V6). Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([03](03_firmware_und_betrieb.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([18](18_projektplan.md)).
+- **Bedeutung für uns:** Die Gründe für das Streichen sind Zertifizierung und Kosten, nicht die Technik, und bei DYT hat das Heizen im Prototyp funktioniert. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die zwei Bedingungen von DYT sind Voraussetzung für Stufe 4. Wie sie umgesetzt werden, ist offen ([open_questions](../../project/open_questions.md)). Heute gibt es beim Peltier-Heizen keine Grenze außerhalb der Firmware, nur den Hauptschalter (V6). Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([03](03_firmware_und_betrieb.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([project_plan](../../project/project_plan.md)).
 
 **Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([19](19_heizung.md)).
 
