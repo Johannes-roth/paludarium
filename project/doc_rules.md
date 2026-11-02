@@ -30,7 +30,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Prüfpunkte für den Prototyp ebenfalls. Themendateien verlinken dorthin.
 3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
 4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
-5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei mit fortlaufender Nummer und einen Eintrag in der Dateiliste des Ordners (hier bis zum Umbau B6 die Tabelle oben, danach die `index.md`).
+5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (E128), und einen Eintrag in der `index.md` des Ordners (in `docs/konzept/` bis zum Umzug die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md)).
 6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
 7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären.
 8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../docs/archiv/index.md).
@@ -57,8 +57,8 @@ Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Z
 | `decisions` | nein | Liste von E-Nummern, z. B. `[E43, E45]` | Die E-Nummern, die die Datei hauptsächlich beschreibt oder umsetzt, höchstens etwa zehn. Nicht jede Erwähnung. In [decisions](decisions.md) entfällt das Feld |
 
 Die Werte von `type`:
-- `einstieg`: Einstieg und Überblick (diese Datei).
-- `thema`: aktueller Stand eines Themas, z. B. 01–06, 09–14, 17–20, Verbindungstabelle, Ausfallanalyse, Bestellliste.
+- `einstieg`: Einstieg und Überblick, z. B. [overview](../getting_started/overview.md) und [glossary](../getting_started/glossary.md).
+- `thema`: aktueller Stand eines Themas, z. B. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), diese Datei, Verbindungstabelle, Ausfallanalyse, Bestellliste und die Themendateien, die noch in `docs/konzept/` liegen.
 - `entscheidungen`: nur [decisions](decisions.md).
 - `offene-fragen`: nur [open_questions](open_questions.md).
 - `anforderungen`: Anforderungen an eine Komponente (ab Umbau Teil D).
@@ -67,7 +67,7 @@ Die Werte von `type`:
 
 Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 
-Beispiel für eine Themendatei (die echten Werte stehen in [14](../docs/konzept/14_watchdog_hauptschalter.md)):
+Beispiel für eine Themendatei, nach dem Umzug `hardware/watchdog_main_switch.md` (die echten Werte stehen bis dahin in [14](../docs/konzept/14_watchdog_hauptschalter.md)):
 
 ```yaml
 ---
@@ -77,7 +77,7 @@ description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem W
 updated: 2026-11-01
 decisions: [E43, E45, E74, E75, E101, E111, E112]
 ---
-# 14 · Watchdog und Hauptschalter
+# Watchdog und Hauptschalter
 ```
 
 Ein zweites Beispiel steht ganz oben in dieser Datei.
@@ -95,18 +95,18 @@ Was hineinkommt:
 Wer eine Datei anlegt, verschiebt oder ihre `description` ändert, passt die `index.md` im selben PR an.
 
 ```markdown
-# Konzept
+# Projekt
 
-Das Konzept des Geräts: aktueller Stand, Entscheidungen und offene Fragen.
+Wie das Projekt geführt wird: Entscheidungen, offene Fragen, Projektplan, Review, Regeln für die Doku und Arbeiten mit Claude.
 
-## Einstieg und Entscheidungen
+## Entscheidungen und offene Fragen
 
-- [00 · Projektübersicht](00_README.md) – Einstieg ins Konzept mit Leitprinzipien, …
-- [07 · Entscheidungen](07_entscheidungen.md) – …
+- [Entscheidungen](decisions.md) – Was entschieden (E-Nummern) und was verworfen wurde (V-Nummern), …
+- [Offene Fragen und Ideen](open_questions.md) – …
 
-## Themen
+## Plan und Arbeitsweise
 
-- [14 · Watchdog und Hauptschalter](14_watchdog_hauptschalter.md) – Sicherheitsabschaltung mit …
+- [Regeln für die Doku](doc_rules.md) – Regeln für die Doku mit den drei Arten von Inhalt, …
 ```
 
 Die erste `index.md` ist die des [Archivs](../docs/archiv/index.md). Für `docs/konzept/` ersetzt sie in B6 die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md).
@@ -127,7 +127,7 @@ Muster (Platzhalter in spitzen Klammern):
 ```markdown
 ## <JJJJ-MM-TT>
 
-- **Entschieden** (PR #<Nummer>): <Worum es geht> (E<Nummer>) in [07](docs/konzept/07_entscheidungen.md), Folgen in [02](docs/konzept/02_hardware.md), offene Punkte in [08](docs/konzept/08_offene_fragen_und_ideen.md).
+- **Entschieden** (PR #<Nummer>): <Worum es geht> (E<Nummer>) in [decisions](project/decisions.md), Folgen in [power_supply](hardware/power_supply.md), offene Punkte in [open_questions](project/open_questions.md).
 - **Geändert** (PR #<Nummer>): …
 ```
 
