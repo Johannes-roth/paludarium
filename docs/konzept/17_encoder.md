@@ -1,8 +1,8 @@
 # 17 · Encoder
 
-*Stand: 1. November 2026. Umbau, Teil A ([15](15_review.md)): auf die bestellte VT6C2 mit 32 Rasten umgestellt (E120): Bestellschlüssel, Bezug, Begründung, Firmware-Hinweis. Davor 30.10.: E33 gleich für den Breadboard-Aufbau, kein KY-040 (E117). Vorher 28.10.: Beschaltung bestätigt, Pins zugeordnet (E91, E89, [Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 26.10.: Modell gewählt (E68), Einbau auf der Oberseite (E67). Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
+*Stand: 1. November 2026. Umbau, Teil A ([15](../archiv/15_review_protokoll.md)): auf die bestellte VT6C2 mit 32 Rasten umgestellt (E120): Bestellschlüssel, Bezug, Begründung, Firmware-Hinweis. Davor 30.10.: E33 gleich für den Breadboard-Aufbau, kein KY-040 (E117). Vorher 28.10.: Beschaltung bestätigt, Pins zugeordnet (E91, E89, [Verbindungstabelle](../../hardware/verbindungstabelle.md)). Vorher 26.10.: Modell gewählt (E68), Einbau auf der Oberseite (E67). Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
 
-Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder und Drehrichtung siehe [16](16_vorbilder_drehbedienung.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
+Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [08](08_offene_fragen_und_ideen.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
 
 ## Gewählt: Elma E33-VT6C2-M45T (E120)
 

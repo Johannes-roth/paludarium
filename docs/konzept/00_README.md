@@ -59,7 +59,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 
 - **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../../hardware/bestellliste.md)). Das Interaktionskonzept am Gerät steht (E59–E66).
 - **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [18](18_projektplan.md), Heizen und Kühlen kommen zuletzt.
-- **Technik-Review abgeschlossen** ([15](15_review.md)): [Verbindungstabelle](../../hardware/verbindungstabelle.md), [Ausfallanalyse](../../hardware/ausfallanalyse.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Teil A des Umbaus (Funde aus 15 in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
+- **Technik-Review abgeschlossen** ([Protokoll im Archiv](../archiv/15_review_protokoll.md)): [Verbindungstabelle](../../hardware/verbindungstabelle.md), [Ausfallanalyse](../../hardware/ausfallanalyse.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Teil A des Umbaus (Funde aus 15 in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
 - **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([18](18_projektplan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden, Teil B des Umbaus (Struktur) und Teil D (Vorbereitung auf den Code), dazwischen Teil C (Übersetzung ins Englische, E125). Plan in [08](08_offene_fragen_und_ideen.md), „Review“ und „Umbau des Repos“.
 - **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([06](06_plattform.md)). Alle übrigen offenen Fragen stehen in [08](08_offene_fragen_und_ideen.md).
 
@@ -75,17 +75,16 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 | [06_plattform.md](06_plattform.md) | Backend, Web-App, Benachrichtigungen, Kosten |
 | [07_entscheidungen.md](07_entscheidungen.md) | **Was wir entschieden und was wir verworfen haben, mit Begründung** |
 | [08_offene_fragen_und_ideen.md](08_offene_fragen_und_ideen.md) | Offene Fragen, Prüfpunkte für den Prototyp, Ideen für später |
-| [09_sensorik.md](09_sensorik.md) | Recherche-Erkenntnisse und angesehene Modelle pro Sensor, Archiv des veralteten pH-Konzepts |
-| [10_aktorik.md](10_aktorik.md) | Recherche-Erkenntnisse und angesehene Modelle pro Aktor (Pumpen, später Ventil, Nebler, Peltier). Der Heizer steht in 19 |
+| [09_sensorik.md](09_sensorik.md) | Erkenntnisse und gewählte Modelle pro Sensor, warum es keine pH-Sonde gibt. Angesehene Modelle und das alte pH-Konzept im Archiv |
+| [10_aktorik.md](10_aktorik.md) | Erkenntnisse und gewählte Modelle pro Aktor (ATO-Pumpe, CO2-Anlage, Kühlung mit dem AQ-75C). Der Heizer steht in 19, die angesehenen Pumpen im Archiv |
 | [11_vorratstanks.md](11_vorratstanks.md) | Drop-in-Tanks für Osmosewasser und Dünger: Nespresso-Ventil, Eigenbau aus Acrylglas, Stückliste |
 | [12_bestand_dooa.md](12_bestand_dooa.md) | Vorhandene Hardware (DOOA System Terra 30, Mistflow, Sol Stand G): technische Daten und was sie fürs Konzept bedeuten |
 | [13_led_matrix.md](13_led_matrix.md) | RGB-Matrix Houkem P1.25 64×32: Daten, Schnittstelle, Ansteuerung, Pegel, Stromverbrauch, Prüfliste nach Ankunft |
 | [14_watchdog_hauptschalter.md](14_watchdog_hauptschalter.md) | Sicherheitsabschaltung: Hauptschalter (high-side) und Watchdog (ATtiny85), wer wann abschaltet, Verhalten nach Neustart |
-| [15_review.md](15_review.md) | Review-Prozess: Technik-Review (Verbindungstabelle, Ausfallanalyse, Checkliste) und Doku-Review, gesammelte Funde |
-| [16_vorbilder_drehbedienung.md](16_vorbilder_drehbedienung.md) | Vorbilder für die Drehbedienung: Nest-Thermostat (Menüarchitektur, Screens, Entwicklung), iPod, Apple Watch, Surface Dial, Abgleich mit E59–E67 |
+| [15_review.md](15_review.md) | Review-Prozess: Technik-Review in vier Schritten mit der Checkliste nach Fehlerklassen und wann Schritte wiederholt werden, Verweis auf den Doku-Review. Protokolle und Funde im Archiv |
 | [17_encoder.md](17_encoder.md) | Encoder: gewähltes Modell Elma E33, Datenblattwerte, Einbau, Anschluss |
 | [18_projektplan.md](18_projektplan.md) | Projektplan: agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur |
-| [19_heizung.md](19_heizung.md) | Heizung: gewählter Heizer (Nissō Super Mini 20 W), Einbau, Sicherheit, mitgeliefertes Netzteil, Wärmebedarf, Marktübersicht und Selbstbau-Recherche |
+| [19_heizung.md](19_heizung.md) | Heizung: gewählter Heizer (Nissō Super Mini 20 W), Einbau, Sicherheit, mitgeliefertes Netzteil, Wärmebedarf. Marktübersicht und Selbstbau-Recherche im Archiv |
 | [20_arbeiten_mit_claude.md](20_arbeiten_mit_claude.md) | Arbeiten mit Claude: eine Aufgabe pro Chat, Vorlage für Aufgaben mit Bedingung für „fertig“, Effort-Stufe, wo Claude arbeitet (Cloud oder lokal) |
 | [`../../hardware/verbindungstabelle.md`](../../hardware/verbindungstabelle.md) | **Verbindungstabelle:** jede Leitung, Pinzuordnung von ESP32, MCP23017 und ATtiny, alle Bauteilwerte, Bauteillisten pro Baugruppe |
 | [`../../hardware/ausfallanalyse.md`](../../hardware/ausfallanalyse.md) | **Ausfallanalyse:** jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz, gemeinsame Ursachen, Maßnahmen |
@@ -124,7 +123,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei mit fortlaufender Nummer und einen Eintrag in der Dateiliste des Ordners (hier bis zum Umbau B6 die Tabelle oben, danach die `index.md`).
 6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
 7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären.
-8. Funde, die gegen diese Regeln verstoßen, werden in [15](15_review.md) gesammelt und beim Doku-Review abgearbeitet.
+8. Funde, die gegen diese Regeln verstoßen, werden in [08](08_offene_fragen_und_ideen.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archiv/index.md).
 
 **Übergang, bis Teil B des Umbaus fertig ist:** Dateien ohne Frontmatter behalten ihre alte Stand-Zeile, bis B3 bis B5 sie umstellen. Sie wird nicht mehr verlängert. Bei der ersten Änderung kommt vorne „Änderungen ab Umbau B1 im Änderungsprotokoll“ dazu, die alte Kette dahinter beginnt mit „Davor“ und ihrem Datum. Bei jeder weiteren Änderung wird nur das Datum vorne angepasst. Die Änderung selbst steht im Änderungsprotokoll.
 

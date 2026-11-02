@@ -1,10 +1,17 @@
+---
+type: recherche
+status: archiv
+description: Vorbilder für die Drehbedienung (Nest-Thermostat, iPod, Apple Watch, Surface Dial), abgeglichen mit dem Interaktionskonzept E59–E67, mit fünf Anregungen, die als offene Fragen in 08 stehen.
+updated: 2026-10-26
+decisions: [E59, E60, E61, E62, E64, E66, E67]
+---
 # 16 · Vorbilder für die Drehbedienung
 
 *Stand: 26. Oktober 2026. Neu: Analyse von Nest-Thermostat, iPod, Apple Watch und Surface Dial mit Bezug zum Interaktionskonzept (E59–E66).*
 
-Diese Datei sammelt, was Geräte mit Drehbedienung vormachen, und prüft es gegen das Interaktionskonzept in [04](04_bedienung_und_alarme.md). Hauptvorbild ist das **Nest-Thermostat**: ein drehbarer Ring, das ganze Gerät drückbar, keine Taste. Ergänzend: **iPod** (Klickrad), **Apple Watch** (Digital Crown, das Drehrädchen an der Seite) und **Microsofts Surface Dial** (ein Drehknopf, der nur dreht, klickt und hält).
+Diese Datei sammelt, was Geräte mit Drehbedienung vormachen, und prüft es gegen das Interaktionskonzept in [04](../konzept/04_bedienung_und_alarme.md). Hauptvorbild ist das **Nest-Thermostat**: ein drehbarer Ring, das ganze Gerät drückbar, keine Taste. Ergänzend: **iPod** (Klickrad), **Apple Watch** (Digital Crown, das Drehrädchen an der Seite) und **Microsofts Surface Dial** (ein Drehknopf, der nur dreht, klickt und hält).
 
-**Ergebnis in einem Satz:** Die Vorbilder bestätigen die Grundlinie von E59–E66 (ein Bedienelement, „Zurück“ als Eintrag, eine Sache pro Seite, Planung und Texteingabe aufs Handy). Neu und prüfenswert sind fünf Anregungen, gesammelt unter [Anregungen](#anregungen-für-das-konzept). Was davon übernommen wird, entscheidet sich in [08](08_offene_fragen_und_ideen.md).
+**Ergebnis in einem Satz:** Die Vorbilder bestätigen die Grundlinie von E59–E66 (ein Bedienelement, „Zurück“ als Eintrag, eine Sache pro Seite, Planung und Texteingabe aufs Handy). Neu und prüfenswert sind fünf Anregungen, gesammelt unter [Anregungen](#anregungen-für-das-konzept). Was davon übernommen wird, entscheidet sich in [08](../konzept/08_offene_fragen_und_ideen.md).
 
 **Herkunft der Angaben:** Kürzel in eckigen Klammern verweisen auf die [Quellen](#quellen) am Ende. Die Nest-Angaben stammen aus der Google-Hilfe, dem Welcome Guide der 4. Generation, einem Nest-Patent und einer Reset-Anleitung mit Screenshots. Videos konnten nicht Bild für Bild ausgewertet werden. **Nicht belegbar** war deshalb: welcher Eintrag beim Öffnen des Nest-Menüs markiert ist, wie lange ein offenes Menü wartet und wie sich der Ring am Listenende verhält. Für das Konzept ist das unkritisch, E62 und E64 regeln diese Fragen bereits.
 
@@ -152,7 +159,7 @@ Kein iPod kam nur mit Drehen und Drücken aus: Jeder hatte eine eigene Taste „
 | Rückmeldung entweder in festen Drehabständen oder pro neuem Eintrag; Apple empfiehlt, sie abzuschalten, wenn sie nicht zur Animation passt | [HIG] | Ton und sichtbare Bewegung müssen gleichzeitig kommen. Im Konzept ist eine Raste ein Schritt (E59), damit fällt beides zusammen |
 | Ein Picker zeigt bei jeder Drehung sofort den neuen Wert | [HIG] | **Bestätigt** die Paginierung, die beim Drehen sofort erscheint |
 
-**Offen durch die Lage oben:** Im Uhrzeigersinn gedreht (von oben gesehen) läuft die **vordere** Kante des Knopfs nach links. Wer den Knopf greift, denkt „im Uhrzeigersinn = weiter, nach rechts“ wie beim Lautstärkeknopf oder beim Nest. Wer mit einem Finger an der Vorderkante wischt, erwartet womöglich das Gegenteil. Prüfpunkt in [08](08_offene_fragen_und_ideen.md).
+**Offen durch die Lage oben:** Im Uhrzeigersinn gedreht (von oben gesehen) läuft die **vordere** Kante des Knopfs nach links. Wer den Knopf greift, denkt „im Uhrzeigersinn = weiter, nach rechts“ wie beim Lautstärkeknopf oder beim Nest. Wer mit einem Finger an der Vorderkante wischt, erwartet womöglich das Gegenteil. Prüfpunkt in [08](../konzept/08_offene_fragen_und_ideen.md).
 
 ## Surface Dial (Microsoft)
 
@@ -164,7 +171,7 @@ Kein iPod kam nur mit Drehen und Drücken aus: Jeder hatte eine eigene Taste „
 
 ## Anregungen für das Konzept
 
-Noch nicht entschieden, stehen als offene Fragen in [08](08_offene_fragen_und_ideen.md):
+Noch nicht entschieden, stehen als offene Fragen in [08](../konzept/08_offene_fragen_und_ideen.md):
 
 1. **Vorschau beim Markieren** (Nest, iPod): Ein Menüeintrag zeigt schon einen Wert, z. B. „Nachfüllen“ mit Tankstand. Platz bei 10–12 Zeichen prüfen.
 2. **Drehgeste plus Abbruchfenster für „Freigeben“ der Watchdog-Sperre** (Nest-Werksreset): bis zum Anschlag drehen, drücken, danach einige Sekunden zum Abbrechen. Verträgt sich mit „kein langer Druck“ (E59).

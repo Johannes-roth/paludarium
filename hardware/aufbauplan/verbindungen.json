@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-01",
+ "erzeugt": "2026-11-02",
  "quelle": "hardware/verbindungstabelle.md",
  "stand_tabelle": "1. November 2026",
  "baugruppen": {
@@ -2742,7 +2742,7 @@
    "bauform": "0,6 W",
    "prio": "2",
    "prio_text": "2",
-   "hinweis": "In der Plus-Leitung (Schritt 3, [15](../docs/konzept/15_review.md))",
+   "hinweis": "In der Plus-Leitung (Schritt 3, [15](../docs/archiv/15_review_protokoll.md))",
    "group": "E",
    "ref": "R29"
   },
