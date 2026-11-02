@@ -7,7 +7,7 @@ decisions: [E13, E38, E90, E108, E116]
 ---
 # LED-Matrix (Houkem P1.25 64×32)
 
-Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](04_bedienung_und_alarme.md).
+Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](../../docs/konzept/04_bedienung_und_alarme.md).
 
 **Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Hersteller-Mail]` = Mail des Herstellers an den Nutzer vom 29.10.2026 zur HUB75-Belegung, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026, nicht im Repo, das Modul liegt beim Nutzer), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = nach Ankunft am Modul klären.
 
@@ -99,7 +99,7 @@ Belegung laut Hersteller-Mail `[Hersteller-Mail]`. Sie entspricht der Standardbe
 
 **Kontakt ausgereizt (Nutzer, 29.10.2026):** Vom Hersteller sind keine weiteren Antworten zu erwarten. Was offen ist, klären wir selbst am Modul (Fragen unter „Reverse Engineering am Modul“).
 
-**Folge für die Pins (E108):** Die Leitung E entfällt. Gerechnet ist mit Erklärung 1, also drei Adressleitungen, sie liegen auf GPIO47, 48 und 2. Stimmt Erklärung 2 und werden alle vier gebraucht, kommt D als Notlösung auf GPIO38, die RGB-LED des Boards wird dann abgeklebt ([Verbindungstabelle](../../hardware/verbindungstabelle.md), D10). Das klärt der Display-Test mit dem ESP32 (Prio 1).
+**Folge für die Pins (E108):** Die Leitung E entfällt. Gerechnet ist mit Erklärung 1, also drei Adressleitungen, sie liegen auf GPIO47, 48 und 2. Stimmt Erklärung 2 und werden alle vier gebraucht, kommt D als Notlösung auf GPIO38, die RGB-LED des Boards wird dann abgeklebt ([Verbindungstabelle](../connection_table.md), D10). Das klärt der Display-Test mit dem ESP32 (Prio 1).
 
 **Zuordnung ohne Strom ermitteln:** Mit dem Durchgangsprüfer von den HUB75-Pins über den DP2450 bis zu den Pins 2 (DIN), 3 (LCK) und 4 (BK) von UH1 messen. Am Puffer liegen Ein- und Ausgang meist gegenüber (wie beim 74HC245). Bei den Spaltentreibern ebenso prüfen, welcher HUB75-Pin auf welchen Chip geht.
 
@@ -152,7 +152,7 @@ Der Hersteller nennt keine Leistung. Abschätzung aus der Architektur `[Einschä
 
 Dazu kommt der Eigenverbrauch der Treiber. Beim DP5125D wird der LED-Strom über den Widerstand R-EXT eingestellt: I_OUT = 20 / R-EXT [Ω] × 1000 mA, z. B. 1 kΩ → 20 mA `[Datenblatt DP5125D]`. Auf dem Foto sind neben jedem Spaltentreiber kleine Widerstände zu sehen (RR1, RG1, RB1 usw.), vermutlich die R-EXT. Wert ablesen `[prüfen]`.
 
-**Folgen für den 5-V-Kreis** ([02](02_hardware.md)): Am 5-V-Buck (5,5 A) hängen auch ESP32, Sensorik und die Umwälzpumpe (bis 0,6 A). Volles Weiß ginge, wäre aber mit Abstand der größte Verbraucher im 5-V-Kreis. Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist der Verbrauch ein Bruchteil davon. Absichern über:
+**Folgen für den 5-V-Kreis** ([02](../../docs/konzept/02_hardware.md)): Am 5-V-Buck (5,5 A) hängen auch ESP32, Sensorik und die Umwälzpumpe (bis 0,6 A). Volles Weiß ginge, wäre aber mit Abstand der größte Verbraucher im 5-V-Kreis. Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist der Verbrauch ein Bruchteil davon. Absichern über:
 
 - **Strombegrenzung in der Firmware:** Summe der Helligkeit aller Pixel deckeln, sodass die Matrix nie mehr als z. B. 1 A ziehen kann, egal was angezeigt wird.
 - Versorgung der Matrix direkt vom Buck über die POWER1-Buchse, nicht über das ESP32-Board. Der 220-µF-Elko auf der Platine fängt einen Teil der Scan-Stromspitzen ab.
@@ -160,26 +160,26 @@ Dazu kommt der Eigenverbrauch der Treiber. Beim DP5125D wird der LED-Strom über
 
 ## Sicherer Zustand bei Absturz
 
-Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft an bleiben. Sie leuchtet dann 64-mal heller als im Betrieb, mit voller Last auf diesen LEDs. Passend zu E5: OE per Widerstand auf „aus“ ziehen, sodass die Matrix dunkel ist, solange der ESP32 nicht aktiv treibt `[Einschätzung]`. **Umgesetzt (E90):** 10 kΩ Pull-up an OE vor dem Pegelwandler, OE auf einem Pin ohne Strapping-Funktion ([Verbindungstabelle](../../hardware/verbindungstabelle.md)). Ein Absturz, bei dem der ESP32 OE aktiv auf Low hält, bleibt möglich, dann hilft nur der Watchdog-Neustart. Der kommt erst nach ca. 30 s (E111), so lange kann die Zeile leuchten. **Fällt der 3,3-V-Regler aus**, hält der Pull-up OE nicht mehr hoch, und eine Zeile kann dauerhaft leuchten. Das ist bewusst akzeptiert, mit einem Bedienhinweis (E116).
+Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft an bleiben. Sie leuchtet dann 64-mal heller als im Betrieb, mit voller Last auf diesen LEDs. Passend zu E5: OE per Widerstand auf „aus“ ziehen, sodass die Matrix dunkel ist, solange der ESP32 nicht aktiv treibt `[Einschätzung]`. **Umgesetzt (E90):** 10 kΩ Pull-up an OE vor dem Pegelwandler, OE auf einem Pin ohne Strapping-Funktion ([Verbindungstabelle](../connection_table.md)). Ein Absturz, bei dem der ESP32 OE aktiv auf Low hält, bleibt möglich, dann hilft nur der Watchdog-Neustart. Der kommt erst nach ca. 30 s (E111), so lange kann die Zeile leuchten. **Fällt der 3,3-V-Regler aus**, hält der Pull-up OE nicht mehr hoch, und eine Zeile kann dauerhaft leuchten. Das ist bewusst akzeptiert, mit einem Bedienhinweis (E116).
 
 ## Helligkeit und Calm Tech
 
 - Jede LED leuchtet nur 1/64 der Zeit. Die maximale Helligkeit ist daher moderat, für innen ausreichend. Im Schlafzimmer ist das eher ein Vorteil `[Einschätzung]`.
 - Entscheidend ist die **kleinste** Helligkeit: Über BCM-Tiefe und OE-Pulsbreite lässt sie sich sehr weit absenken. Mit 8 Bit und Gammakorrektur bleiben ganz unten aber nur wenige Stufen. Abhilfe: Grundhelligkeit über die OE-Pulsbreite absenken und die Bitebenen nur für Farbe nutzen, oder mehr Bitebenen. Im dunklen Schlafzimmer testen ([open_questions](../../project/open_questions.md)).
-- Farbe ergänzt die atmenden Status-Pixel und den Text, ersetzt sie aber nicht ([04](04_bedienung_und_alarme.md)). Eine eigene Status-LED gibt es nicht (E12).
+- Farbe ergänzt die atmenden Status-Pixel und den Text, ersetzt sie aber nicht ([04](../../docs/konzept/04_bedienung_und_alarme.md)). Eine eigene Status-LED gibt es nicht (E12).
 
 ## Einbau
 
 - Platine 80 × 60 × 9 mm mit Schraublöchern, sichtbare Fläche 80 × 40 mm.
 - Auf der Rückseite stehen die beiden Wannenstecker und die Strombuchse hervor. Platz für Flachbandkabel bzw. Stecker einplanen.
-- Strom über die POWER1-Buchse, also steckbar. Das mitgelieferte Kabel hat am Panel den passenden Stecker und am anderen Ende offene Adern (Nutzer, 28.10.2026). An die Adern kommt ein JST-XH-Stecker (E99), auf die Platine die Buchse X5 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), D19).
+- Strom über die POWER1-Buchse, also steckbar. Das mitgelieferte Kabel hat am Panel den passenden Stecker und am anderen Ende offene Adern (Nutzer, 28.10.2026). An die Adern kommt ein JST-XH-Stecker (E99), auf die Platine die Buchse X5 ([Verbindungstabelle](../connection_table.md), D19).
 
 ## Nach Ankunft prüfen
 
 - [ ] Ist es wirklich V1.1 mit HUB75? Aufdrucke von Treiber- und Zeilenchips bestätigen.
 - [ ] HUB75-Signalzuordnung mit dem Durchgangsprüfer kartieren (vor allem A–D → DIN/LCK/BK der RT5960). Oder Binäradresse laut Hersteller-Mail? Siehe „Widerspruch bei A–D“.
 - [x] **Vor dem ersten Anschluss:** HUB75-Pin 8 gegen GND messen. Ist er GND, bleibt der Jumper JP1 für E offen (E90). Ergebnis (28.10.2026): Pin 8 ist GND, JP1 bleibt offen. Gemessen mit einem Arduino Leonardo (Eingang mit Pull-up, Panel stromlos, Pin 4 an GND). Gegenprobe: Pin 7 (ein Signal) zeigt HIGH, Pin 8 wieder LOW.
-- [ ] Welche Adressleitungen werden gebraucht? E entfällt (Pin 8 ist GND, 28.10.2026). Drei Leitungen liegen auf GPIO47, 48 und 2 (E108), am Breadboard frei zuzuordnen. Werden alle vier gebraucht, D auf GPIO38 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), D10).
+- [ ] Welche Adressleitungen werden gebraucht? E entfällt (Pin 8 ist GND, 28.10.2026). Drei Leitungen liegen auf GPIO47, 48 und 2 (E108), am Breadboard frei zuzuordnen. Werden alle vier gebraucht, D auf GPIO38 ([Verbindungstabelle](../connection_table.md), D10).
 - [ ] DP2450: Ein- und Ausgänge zuordnen, Aufdruck nach weiteren Hinweisen absuchen.
 - [ ] Erst mit ESP32-HUB75-MatrixPanel-DMA probieren, bevor ein eigenes Protokoll geschrieben wird.
 - [ ] R-EXT ablesen, Stromaufnahme messen (volles Weiß, typische Anzeige).

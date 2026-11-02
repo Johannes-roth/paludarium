@@ -2,15 +2,15 @@
 """Erzeugt den Aufbauplan aus der Verbindungstabelle.
 
 Liest:
-  hardware/verbindungstabelle.md   Leitungen, Bauteile, Pinbelegungen (einzige Quelle)
+  hardware/connection_table.md     Leitungen, Bauteile, Pinbelegungen (einzige Quelle)
   project/project_plan.md          Namen der Hardware-Prioritäten
-  hardware/aufbauplan/layout.json  nur Darstellung (Position, Aussehen)
+  hardware/assembly_plan/layout.json  nur Darstellung (Position, Aussehen)
 
 Schreibt:
-  hardware/aufbauplan/verbindungen.json  maschinenlesbare Netzliste
-  hardware/aufbauplan/aufbauplan.html    interaktiver Plan (eine Datei, offline nutzbar)
+  hardware/assembly_plan/connections.json    maschinenlesbare Netzliste
+  hardware/assembly_plan/assembly_plan.html  interaktiver Plan (eine Datei, offline nutzbar)
 
-Aufruf aus dem Repo-Wurzelverzeichnis:  python3 hardware/aufbauplan/build.py
+Aufruf aus dem Repo-Wurzelverzeichnis:  python3 hardware/assembly_plan/build.py
 Mit --check endet das Skript mit Fehlercode 1, wenn es Hinweise gibt.
 """
 import json
@@ -25,12 +25,12 @@ import route  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-TABLE = ROOT / "hardware" / "verbindungstabelle.md"
+TABLE = ROOT / "hardware" / "connection_table.md"
 PLAN = ROOT / "project" / "project_plan.md"
 LAYOUT = HERE / "layout.json"
 TEMPLATE = HERE / "template.html"
-OUT_JSON = HERE / "verbindungen.json"
-OUT_HTML = HERE / "aufbauplan.html"
+OUT_JSON = HERE / "connections.json"
+OUT_HTML = HERE / "assembly_plan.html"
 
 # Kennzeichen, die im Plan als eigenes Bauteil erscheinen (Module, ICs, Schalter, Anschlüsse)
 NODE_REF = re.compile(r"\b(U|Q|M|F|X|LS|JP)([1-9]\d*)\b")
@@ -513,7 +513,7 @@ def main():
     warnings = sorted(set(warnings))
     data = {
         "erzeugt": date.today().isoformat(),
-        "quelle": "hardware/verbindungstabelle.md",
+        "quelle": "hardware/connection_table.md",
         "stand_tabelle": stand,
         "baugruppen": groups,
         "prioritaeten": prio_names,

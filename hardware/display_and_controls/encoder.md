@@ -9,7 +9,7 @@ decisions: [E67, E68, E91, E117, E120]
 
 *Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
 
-Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [open_questions](../../project/open_questions.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
+Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](../../docs/konzept/04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../../docs/archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [open_questions](../../project/open_questions.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
 
 ## Gewählt: Elma E33-VT6C2-M45T (E120)
 
@@ -27,7 +27,7 @@ Bestellt ist die VT6C2 mit 32 Rasten (E68, E120).
 | 45 | Achstyp 45: Edelstahl, kurz, mit M2-Innengewinde |
 | T | Blisterverpackung |
 
-**Bezug:** bestellt bei RS, Bestellnummer 241-2358 (30.10.2026, E120). Andere Achsen der Serie mit ihrer Lieferbarkeit stehen im [Archiv](../archiv/17_encoder_achsen.md), sie gelten aber für die VT652 mit 16 Rasten.
+**Bezug:** bestellt bei RS, Bestellnummer 241-2358 (30.10.2026, E120). Andere Achsen der Serie mit ihrer Lieferbarkeit stehen im [Archiv](../../docs/archiv/17_encoder_achsen.md), sie gelten aber für die VT652 mit 16 Rasten.
 
 **Für den Breadboard-Aufbau** wird gleich der E33 verwendet, er ist mit der ersten Bestellung bestellt (E117). Er kommt dafür direkt auf sein Trägerplatinchen (siehe unten), weil Jumperkabel nicht zuverlässig auf die flachen Pins passen. Ein KY-040 (EC11-Encoder) bleibt eine Notlösung, falls der E33 nicht lieferbar ist. Die Firmware ist praktisch dieselbe. Unterschiede: meist 20 Rasten, Pull-ups oft schon auf dem Modul, keine Abdichtung. Beschriftung dort: CLK = A, DT = B, SW = Taster.
 
@@ -138,7 +138,7 @@ Im Gehäuse sitzt der Encoder mit der Mutter in der Oberseite, das Platinchen h�
 | Leitung | Encoder-Pin | an | Beschaltung |
 |---|---|---|---|
 | GND | C + ein S | GND | |
-| A | A | ESP32 GPIO10 ([Verbindungstabelle](../../hardware/verbindungstabelle.md), E02) | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
+| A | A | ESP32 GPIO10 ([Verbindungstabelle](../connection_table.md), E02) | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
 | B | B | ESP32 GPIO11 | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
 | SW | anderes S | ESP32 GPIO12 | 10 kΩ Pull-up auf 3,3 V, RC-Filter 10 kΩ / 10 nF |
 
@@ -149,6 +149,6 @@ Signale sind **aktiv low**: geschlossener Kontakt = 0 V.
 ### Hinweise für die Firmware
 
 - Drehung über den Hardware-Zähler **PCNT** des ESP32-S3 auswerten, mit dessen Glitch-Filter gegen Prellen.
-- 16 PPR bei 32 Rasten: **eine Raste = ein halber Quadraturzyklus = 2 Flanken** (E120). Ein Schritt der Bedienung sind also 2 gezählte Flanken (bei Vierfach-Auswertung). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen. Maßgeblich ist die [Verbindungstabelle](../../hardware/verbindungstabelle.md), „Folgen für die Firmware“.
+- 16 PPR bei 32 Rasten: **eine Raste = ein halber Quadraturzyklus = 2 Flanken** (E120). Ein Schritt der Bedienung sind also 2 gezählte Flanken (bei Vierfach-Auswertung). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen. Maßgeblich ist die [Verbindungstabelle](../connection_table.md), „Folgen für die Firmware“.
 - A vor B = im Uhrzeigersinn (von oben gesehen). Welche Drehrichtung „weiter“ bedeutet, ist noch offen ([open_questions](../../project/open_questions.md), E67), deshalb in der Firmware umschaltbar halten.
 - Taster: Auslösen bei der fallenden Flanke (Herunterdrücken), nicht beim Loslassen (E59).

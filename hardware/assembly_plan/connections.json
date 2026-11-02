@@ -1,6 +1,6 @@
 {
  "erzeugt": "2026-11-02",
- "quelle": "hardware/verbindungstabelle.md",
+ "quelle": "hardware/connection_table.md",
  "stand_tabelle": "1. November 2026",
  "baugruppen": {
   "A": "Versorgung und Absicherung",
@@ -913,7 +913,7 @@
    "prio": "1",
    "extern": true,
    "info": "RGB-Matrix über HUB75 (Flachbandkabel) und eigene 5-V-Zuleitung. Pin 1 am Panel mit „MARK“ markiert.",
-   "docs": "docs/konzept/13_led_matrix.md",
+   "docs": "hardware/display_and_controls/led_matrix.md",
    "id": "PANEL",
    "w": 128,
    "h": 72,
@@ -964,7 +964,7 @@
    "prio": "2",
    "extern": true,
    "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Bestellt als E33-VT6C2-M45T mit 32 Rasten, eine Raste ist ein halber Signalzyklus (E120, Folgen für die Firmware in der Verbindungstabelle). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
-   "docs": "docs/konzept/17_encoder.md",
+   "docs": "hardware/display_and_controls/encoder.md",
    "id": "ENC",
    "w": 80,
    "h": 80,
@@ -1814,7 +1814,7 @@
    "prio": "6",
    "extern": true,
    "info": "Stufe 2 des Temperaturplans. Ein Gate für beide Heizer (E97).",
-   "docs": "docs/konzept/19_heizung.md",
+   "docs": "hardware/actuators/heating.md",
    "id": "HEIZ",
    "w": 144,
    "h": 56,
@@ -3430,7 +3430,7 @@
    "bauform": "Modul",
    "prio": "Option",
    "prio_text": "Option",
-   "hinweis": "Nicht bestellen, nur falls der E33 nicht lieferbar ist (E117, [17](../docs/konzept/17_encoder.md))",
+   "hinweis": "Nicht bestellen, nur falls der E33 nicht lieferbar ist (E117, [encoder](display_and_controls/encoder.md))",
    "group": "E"
   },
   {
@@ -4493,7 +4493,7 @@
    "ausfuehrung": "verlötet",
    "prio": "2",
    "prio_text": "2",
-   "bemerkung": "E101. R64 (10 kΩ) GPB6 → GND, C16 (100 nF) GPB6 → GND. Bei 12,6 V liegen 3,4 V am Eingang, bei 11,4 V noch 3,1 V (Schwelle 2,64 V). Selbsttest in 5 Schritten ([Ausfallanalyse](ausfallanalyse.md), MA3). Der Teiler entlädt die Kondensatoren hinter Q1 nach dem Abschalten in einigen Sekunden",
+   "bemerkung": "E101. R64 (10 kΩ) GPB6 → GND, C16 (100 nF) GPB6 → GND. Bei 12,6 V liegen 3,4 V am Eingang, bei 11,4 V noch 3,1 V (Schwelle 2,64 V). Selbsttest in 5 Schritten ([Ausfallanalyse](failure_analysis.md), MA3). Der Teiler entlädt die Kondensatoren hinter Q1 nach dem Abschalten in einigen Sekunden",
    "bauteile": [
     "Q1",
     "U5"
@@ -5289,7 +5289,7 @@
    "ausfuehrung": "JST-XH 2-polig (E99). Panel-Kabel: POWER1-Stecker am Panel, offene Adern am anderen Ende, dort ein vorgecrimptes XH-Kabel (AWG 22) angelötet, Schrumpfschlauch. Von X5 zur `+5V`-Verteilung Draht 0,75 mm². **Minus von X5 als eigener Draht 0,75 mm² direkt an U1 GND**, nicht über die Bahnen der Platine (E86, Schritt 4)",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "F8: Ein Kurzschluss im Kabel in der Brücke trennt nur die Matrix (E103). Direkt vom Buck, nicht über das DevKitC ([13](../docs/konzept/13_led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei",
+   "bemerkung": "F8: Ein Kurzschluss im Kabel in der Brücke trennt nur die Matrix (E103). Direkt vom Buck, nicht über das DevKitC ([led_matrix](display_and_controls/led_matrix.md)). Gegenstecker POWER1 am Panel bestimmen, ein Stromkabel liegt meist bei",
    "bauteile": [
     "F8",
     "GND",
@@ -6968,7 +6968,7 @@
    "ausfuehrung": "Draht 0,75 mm²",
    "prio": "6",
    "prio_text": "6",
-   "bemerkung": "X20, X21 aus Kunststoff, Maß passend zum Stecker des Nissō (noch offen, [19](../docs/konzept/19_heizung.md)). Beschriftung „HEIZER“ (E80)",
+   "bemerkung": "X20, X21 aus Kunststoff, Maß passend zum Stecker des Nissō (noch offen, [heating](actuators/heating.md)). Beschriftung „HEIZER“ (E80)",
    "bauteile": [
     "M4",
     "X20",
