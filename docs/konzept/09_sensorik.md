@@ -1,10 +1,15 @@
+---
+type: thema
+status: aktuell
+description: Gewählte Sensoren und die Erkenntnisse dazu (Schnittstelle, Füllstand, Leitwert, Temperatur) und warum es keine pH-Sonde gibt.
+updated: 2026-11-02
+decisions: [E31, E33, E34, E35, E69, E70, E92, E93]
+---
 # 09 · Sensorik
 
 Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was wir gelernt haben, welche Modelle angesehen wurden und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), hier steht das **Warum** und die Details.
 
 ## Übersicht: Was das Gerät misst
-
-*Stand: 2. November 2026. Änderungen ab Umbau B1 im [Änderungsprotokoll](../../log.md). Davor 1. November 2026: Umbau, Teil A ([15](../archiv/15_review_protokoll.md)): zwei I²C-Busse (E108) und Strommessung (E109) ergänzt. Davor 28.10.: Füllstand: Schottky-Diode und Pull-up statt Spannungsteiler (E92), Lichtsensor-Modul (E93), Übersicht aktualisiert. Vorher 26.10.: Leitwertsensor gewählt (E69), Temperatur nur zweifach (E70).*
 
 | Messgröße | Im Gerät? | Wie | Details |
 |---|---|---|---|

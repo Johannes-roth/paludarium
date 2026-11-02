@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Projektplan mit agilem Vorgehen, Weg zur Bestellung, Prioritäten für Hardware und Software und Stufenplan für die Temperatur.
+updated: 2026-11-02
+decisions: [E72, E97, E107, E114, E117]
+---
 # 18 · Projektplan
-
-*Stand: 2. November 2026. Änderungen ab Umbau B1 im [Änderungsprotokoll](../../log.md). Davor 2. November 2026: Schritt 6: Umbau jetzt in Teil B, C (Übersetzung, E125) und D, neu Schritt 8 (Vorbereitung auf den Code). Davor 1. November 2026: Umbau, Teil A erledigt, Schritt 7 neu (Vorschläge aus dem zweiten Blick), Reihenfolge für die Firmware nach E114. Davor 31.10.: Lücke aus dem Technik-Review Schritt 4 nachgeholt: zweiter Blick auf die Ausfallanalyse. Davor am selben Tag: Schritt 4 erledigt: Prio 1–4 bestellt bei DigiKey, Amazon, Eckstein und RS, nach einem Schlusscheck der Bestellliste ([15](../archiv/15_review_protokoll.md)). Als Nächstes: Breadboard. Davor 30.10.: Prio 2: Encoder E33 gleich auf dem Breadboard, kein KY-040 (E117). Davor 29.10.: Schritt 4 erledigt, mit Lücken (Ausfallanalyse folgt in der Breadboard-Phase), als Nächstes wird bestellt (PR #23). Davor: Schritt 3 als „erledigt, mit Lücken“ markiert, Hinweis für Schritt 4 (Review von PR #20). Davor 28.10.: Weg zur Bestellung: Schritt 3 des Reviews erledigt (ganze Tabelle), Bestellliste Prio 1–4 angelegt. Davor: Stufe 4: Bedingungen von DYT für das Heizen verlinkt. Davor: Neu: Abschnitt „Weg zur Bestellung“ und Umbau des Repos (E107). Stufe 3: Schalter des Peltier ist entschieden (E97). Davor: Hinweis zu Prio 2 (Hauptschalter und Watchdog mit dem CO2-Ventil), Verweis auf die Prio-Spalte der Verbindungstabelle. Vorher 27.10.: Neu angelegt (E72): agiles Vorgehen, Prioritäten für Hardware und Software, Stufenplan Temperatur. Prioritäten fortlaufend nummeriert, Stufe 3 präzisiert.*
 
 ## Vorgehen
 

@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Heizung mit dem gewählten Heizer Nissō Super Mini 20 W, Einbau, Sicherheit, mitgeliefertem Netzteil und Wärmebedarf.
+updated: 2026-11-02
+decisions: [E7, E71, E97]
+---
 # 19 · Heizung
-
-*Stand: 2. November 2026. Änderungen ab Umbau B1 im [Änderungsprotokoll](../../log.md). Davor 28. Oktober 2026: Ein D4184 für beide Heizer (E97). Vorher 27.10.: Neu angelegt: Der Heizer bekommt eine eigene Datei. Inhalt aus 02 (Bauteil, Einbau, Sicherheit) und 10 (Recherche, Wärmeabschätzung) hierher verschoben, mitgeliefertes Netzteil ergänzt. Verwechslungsschutz durch Beschriftung (E80).*
 
 Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit, Wärmebedarf und die Recherche dahinter. **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](03_firmware_und_betrieb.md), das Heizen per Peltier in [10](10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [18](18_projektplan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 

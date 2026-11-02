@@ -125,7 +125,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären.
 8. Funde, die gegen diese Regeln verstoßen, werden in [08](08_offene_fragen_und_ideen.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archiv/index.md).
 
-**Übergang, bis Teil B des Umbaus fertig ist:** Dateien ohne Frontmatter behalten ihre alte Stand-Zeile, bis B3 bis B5 sie umstellen. Sie wird nicht mehr verlängert. Bei der ersten Änderung kommt vorne „Änderungen ab Umbau B1 im Änderungsprotokoll“ dazu, die alte Kette dahinter beginnt mit „Davor“ und ihrem Datum. Bei jeder weiteren Änderung wird nur das Datum vorne angepasst. Die Änderung selbst steht im Änderungsprotokoll.
+**Übergang, bis Teil B des Umbaus fertig ist:** Dateien ohne Frontmatter behalten ihre alte Stand-Zeile, bis B5 sie umstellt. Seit B4a sind das nur noch Dateien in `hardware/`, in `docs/konzept/` hat keine Datei mehr eine Stand-Zeile (im Archiv können alte stehen bleiben, es wird nicht gepflegt). Sie wird nicht mehr verlängert. Bei der ersten Änderung kommt vorne „Änderungen ab Umbau B1 im Änderungsprotokoll“ dazu, die alte Kette dahinter beginnt mit „Davor“ und ihrem Datum. Bei jeder weiteren Änderung wird nur das Datum vorne angepasst. Die Änderung selbst steht im Änderungsprotokoll.
 
 ### Konventionen
 
@@ -135,7 +135,7 @@ Die Konventionen folgen dem Vorbild des **Open Knowledge Format** (OKF, Version 
 
 Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Zeilen `---`, in **YAML** (einer einfachen Schreibweise „Schlüssel: Wert“). GitHub zeigt ihn als kleine Tabelle über dem Text. Claude kann damit Dateien finden und einordnen, ohne sie ganz zu lesen.
 
-**Wo:** in jeder Markdown-Datei unter `docs/` und `hardware/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner. Seit Umbau B1 hat es diese Datei (00), die übrigen bekommen es in B2 bis B5.
+**Wo:** in jeder Markdown-Datei unter `docs/` und `hardware/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner. Diese Datei hat es seit Umbau B1, das Archiv seit B2, 07 seit B3, die übrigen Dateien in `docs/konzept/` seit B4a. Die Dateien in `hardware/` bekommen es in B5.
 
 | Feld | Pflicht | Erlaubte Werte | Bedeutung |
 |---|---|---|---|
@@ -156,7 +156,7 @@ Die Werte von `type`:
 
 Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in 07. Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 
-Beispiel für eine Themendatei (die echten Werte setzt B4):
+Beispiel für eine Themendatei (die echten Werte stehen in [14](14_watchdog_hauptschalter.md)):
 
 ```yaml
 ---
