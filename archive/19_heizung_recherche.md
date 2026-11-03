@@ -7,7 +7,7 @@ decisions: [E71]
 ---
 # 19 · Heizung: Marktübersicht und Selbstbau-Recherche
 
-> Herausgelöst aus [19](../../hardware/actuators/heating.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Der gewählte Heizer, die Anforderung, der Wärmebedarf und die Rückfalloption mit USB-Heizern stehen weiter in 19. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [19](../hardware/actuators/heating.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Der gewählte Heizer, die Anforderung, der Wärmebedarf und die Rückfalloption mit USB-Heizern stehen weiter in 19. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Fertige Heizer mit Kleinspannung
 

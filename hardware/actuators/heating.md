@@ -7,7 +7,7 @@ decisions: [E7, E71, E97]
 ---
 # Heizung
 
-Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../../docs/archiv/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [hardware/overview](../overview.md) (Gesamtsystem) und [power_supply](../power_supply.md), die Regelung und Verriegelungen in [control](../../software/firmware/control.md), das Heizen per Peltier in [cooling](cooling.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
+Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../../archive/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [hardware/overview](../overview.md) (Gesamtsystem) und [power_supply](../power_supply.md), die Regelung und Verriegelungen in [control](../../software/firmware/control.md), das Heizen per Peltier in [cooling](cooling.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 
 ## Gewählter Heizer
 
@@ -91,7 +91,7 @@ Grobe Abschätzung für Wasser 22 °C bei ca. 18 °C Raumtemperatur (4 °C Unter
 
 ## Fertige Heizer mit Kleinspannung
 
-Die Marktübersicht der fertigen Heizer mit Kleinspannung und die angesehenen Heizelemente für einen Selbstbau (V51, V52, mit der Rechnung zum Heizkabel im Durchgang) stehen im [Archiv](../../docs/archiv/19_heizung_recherche.md). Was davon für den aktuellen Stand gilt:
+Die Marktübersicht der fertigen Heizer mit Kleinspannung und die angesehenen Heizelemente für einen Selbstbau (V51, V52, mit der Rechnung zum Heizkabel im Durchgang) stehen im [Archiv](../../archive/19_heizung_recherche.md). Was davon für den aktuellen Stand gilt:
 
 - **USB-Heizer als Rückfalloption:** zwei à 10 W an einem eigenen 5-V-Wandler **hinter** dem Hauptschalter. Nicht am vorhandenen 5-V-Kreis: Der liegt vor dem Hauptschalter und ist durch die Matrix schon belastet.
 
@@ -100,4 +100,4 @@ Die Marktübersicht der fertigen Heizer mit Kleinspannung und die angesehenen He
 - Nissō Super Mini 20 W: [Marukan](https://page.mkgr.jp/product/13294/), [Monotaro](https://www.monotaro.com/g/07048475/), [Aqua Tailors](https://aquatailors.jp/SHOP/443000122000.html)
 - [MINEHO 12 V / 20 W (Amazon USA)](https://www.amazon.com/MINEHO-Aquarium-Heater%EF%BC%9ALow-Covering-Ultrathin/dp/B08LKN39RS)
 
-Quellen zu den übrigen angesehenen Heizern und Heizelementen stehen im [Archiv](../../docs/archiv/19_heizung_recherche.md#quellen).
+Quellen zu den übrigen angesehenen Heizern und Heizelementen stehen im [Archiv](../../archive/19_heizung_recherche.md#quellen).

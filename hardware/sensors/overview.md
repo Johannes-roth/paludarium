@@ -7,7 +7,7 @@ decisions: [E34, E100, E108]
 ---
 # Sensorik
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [hardware/overview.md](../overview.md), hier steht das **Warum** und die Details. Welche Modelle angesehen wurden, steht im [Archiv](../../docs/archiv/09_sensorik_recherche.md).
+Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [hardware/overview.md](../overview.md), hier steht das **Warum** und die Details. Welche Modelle angesehen wurden, steht im [Archiv](../../archive/09_sensorik_recherche.md).
 
 ## Übersicht: Was das Gerät misst
 

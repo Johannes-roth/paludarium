@@ -37,7 +37,7 @@ decisions: [E35, E69]
 
 **Ersatzlösung,** falls das Atlas-Kit nicht mehr lieferbar ist: SEN0451 + ADS1115-Modul DFR0553 + Analog-Isolator DFR0504 (Preise und Hinweis zur 5,0-V-Versorgung des Isolators in V49). Das PT1000 der Sonde muss dabei nicht genutzt werden.
 
-Die verworfene DFRobot-Lösung (V49), die angesehenen EC-Sensoren und der Vergleich zwischen Atlas und DFRobot stehen im [Archiv](../../docs/archiv/09_sensorik_recherche.md#leitwert-ec).
+Die verworfene DFRobot-Lösung (V49), die angesehenen EC-Sensoren und der Vergleich zwischen Atlas und DFRobot stehen im [Archiv](../../archive/09_sensorik_recherche.md#leitwert-ec).
 
 ## Entscheidung: nur eine EC-Sonde (E35)
 

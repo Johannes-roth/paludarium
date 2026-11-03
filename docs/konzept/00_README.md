@@ -36,7 +36,7 @@ updated: 2026-11-02
 | [`../../hardware/connection_table.md`](../../hardware/connection_table.md) | **Verbindungstabelle:** jede Leitung, Pinzuordnung von ESP32, MCP23017 und ATtiny, alle Bauteilwerte, Bauteillisten pro Baugruppe |
 | [`../../hardware/failure_analysis.md`](../../hardware/failure_analysis.md) | **Ausfallanalyse:** jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz, gemeinsame Ursachen, Maßnahmen |
 | [`../../hardware/assembly_plan/`](../../hardware/assembly_plan/README.md) | **Aufbauplan:** interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt |
-| [`../archiv/`](../archiv/index.md) | **Archiv:** abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Herleitungen. Nur lesen, wenn danach gefragt wird (E127) |
+| [`../../archive/`](../../archive/index.md) | **Archiv:** abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Herleitungen. Nur lesen, wenn danach gefragt wird (E127) |
 | [`../../log.md`](../../log.md) | **Änderungsprotokoll:** was sich wann geändert hat, das Neueste oben (E127) |
 
 **Wenn du dir eine Frage zum zweiten Mal stellst:** Zuerst in `project/decisions.md` nachsehen.
