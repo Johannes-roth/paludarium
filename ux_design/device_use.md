@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: "Bedienung am Gerät nach Calm Tech: was man am Gerät tun kann, die drei Zustände der Anzeige, die Status-Pixel und die LED-Matrix."
+updated: 2026-11-03
+decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116]
+---
 # Bedienung am Gerät
 
 ## Calm Tech als übergeordnetes Designprinzip

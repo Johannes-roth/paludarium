@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: "Interaktionskonzept mit dem Encoder: Bedienelement, Seiten im Karussell, Fokus und Druck, Vorauswahl, Alarme während der Bedienung, Zuhause, Wartung und Bauteiltest, Aktion stoppen und Töne."
+updated: 2026-11-03
+decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66]
+---
 # Interaktionskonzept (E59–E66)
 
 Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (drehbarer Ring, das ganze Gerät drückbar, keine Taste, immer nur eine Sache auf dem Bildschirm), außerdem der iPod Classic, Spielkonsolen und das erste BMW iDrive. Die Analyse dieser Vorbilder (Nest, iPod, Apple Watch, Surface Dial) steht im Archiv ([16](../archiv/16_vorbilder_drehbedienung.md)), die daraus abgeleiteten Anregungen als offene Fragen in [open_questions](../../project/open_questions.md). Der Encoder sitzt auf der Oberseite des Gehäuses (E67).

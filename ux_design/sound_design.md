@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: "Was der Piezo fürs Sounddesign kann und welcher Ton wann kommt: Bedienungstöne, Vorwarnton der Wartung und Alarmton."
+updated: 2026-11-03
+decisions: [E12, E56, E66]
+---
 # Tongeber und Sounddesign
 
 Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Bestätigungstöne, Vorwarnung, Alarm). Im Rest des Dokuments heißt er der Einfachheit halber „Piezo“.
