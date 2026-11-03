@@ -66,7 +66,7 @@
       "prio": "1",
       "extern": true,
       "info": "Externes Tischnetzteil hinter dem Schrank. Am Gerät kommt nur 12 V an (E29, E81).",
-      "docs": "docs/konzept/02_hardware.md"
+      "docs": "hardware/power_supply.md"
     },
     "X1": {
       "type": "jack",
@@ -287,7 +287,7 @@
       "prio": "4",
       "extern": true,
       "info": "Wassertemperatur, eigener 1-Wire-Bus (E70).",
-      "docs": "docs/konzept/09_sensorik.md"
+      "docs": "hardware/sensors/temperature.md"
     },
     "X8": {
       "type": "header",
@@ -307,7 +307,7 @@
       "prio": "4",
       "extern": true,
       "info": "Zweiter Wasserfühler, eigener 1-Wire-Bus (E70).",
-      "docs": "docs/konzept/09_sensorik.md"
+      "docs": "hardware/sensors/temperature.md"
     },
     "T3": {
       "type": "probe",
@@ -319,7 +319,7 @@
       "prio": "6",
       "extern": true,
       "info": "Am Kühlkörper des AQ-75C, parallel am Bus von Fühler 2. Ab Stufe 3.",
-      "docs": "docs/konzept/02_hardware.md"
+      "docs": "hardware/overview.md"
     },
     "U8": {
       "type": "module",
@@ -381,7 +381,7 @@
       "prio": "4",
       "extern": true,
       "info": "Optischer Sensor. Kabelbruch liest „nass“: die ATO pumpt dann nicht (E92).",
-      "docs": "docs/konzept/09_sensorik.md"
+      "docs": "hardware/sensors/water_level.md"
     },
     "X13": {
       "type": "header",
@@ -401,7 +401,7 @@
       "prio": "4",
       "extern": true,
       "info": "Zweiter Pegelpunkt als Überfüllschutz. Kabelbruch = nass = Alarm (E92).",
-      "docs": "docs/konzept/09_sensorik.md"
+      "docs": "hardware/sensors/water_level.md"
     },
     "X14": {
       "type": "header",
@@ -421,7 +421,7 @@
       "prio": "4",
       "extern": true,
       "info": "Am Rucksackboden. Kabelbruch = Leck-Alarm (E79).",
-      "docs": "docs/konzept/09_sensorik.md"
+      "docs": "hardware/sensors/overview.md"
     },
     "M1": {
       "type": "d4184",
@@ -447,7 +447,7 @@
       "prio": "2",
       "extern": true,
       "info": "Erste Last, die den Tieren schaden kann. Sicherer Zustand: zu.",
-      "docs": "docs/konzept/10_aktorik.md"
+      "docs": "hardware/actuators/co2.md"
     },
     "M2": {
       "type": "d4184",
@@ -487,7 +487,7 @@
       "prio": "3",
       "extern": true,
       "info": "Hinter dem Hauptschalter (E46). Der ganze Boost hängt an der geschalteten Masse NEB_GND.",
-      "docs": "docs/konzept/12_bestand_dooa.md"
+      "docs": "hardware/actuators/mister.md"
     },
     "M3": {
       "type": "d4184",
@@ -521,7 +521,7 @@
       "prio": "3",
       "extern": true,
       "info": "Einzige Last, die ohne Signal läuft (E58, E95). Hängt vor dem Hauptschalter am 5-V-Kreis.",
-      "docs": "docs/konzept/02_hardware.md"
+      "docs": "hardware/actuators/circulation_pump.md"
     },
     "M4": {
       "type": "d4184",
@@ -588,7 +588,7 @@
       "prio": "4",
       "extern": true,
       "info": "Nachfüllen mit Osmosewasser. Kritische Last (Überschwemmung). Servo-Signal nie im Rückwärtsbereich.",
-      "docs": "docs/konzept/10_aktorik.md"
+      "docs": "hardware/actuators/dosing_pumps.md"
     },
     "Q11": {
       "type": "to220",
@@ -615,7 +615,7 @@
       "prio": "4",
       "extern": true,
       "info": "Gleicher Pumpentyp wie ATO (E42), eigener Schalter (V67).",
-      "docs": "docs/konzept/10_aktorik.md"
+      "docs": "hardware/actuators/dosing_pumps.md"
     },
     "M5": {
       "type": "d4184",
@@ -648,7 +648,7 @@
       "prio": "6",
       "extern": true,
       "info": "Kühlt im Sommer. Stufe 3 über M5, Stufe 4 (heizen per Umpolen) über die H-Brücke M6 (E40).",
-      "docs": "docs/konzept/10_aktorik.md"
+      "docs": "hardware/actuators/cooling.md"
     },
     "X23": {
       "type": "header",
@@ -668,7 +668,7 @@
       "prio": "6",
       "extern": true,
       "info": "Kühlkörperlüfter des Peltier. Masse fest an GND, nie an PELT− (E98).",
-      "docs": "docs/konzept/10_aktorik.md"
+      "docs": "hardware/actuators/cooling.md"
     }
   },
   "owners": {

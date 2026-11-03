@@ -22,7 +22,7 @@ Primär über den Heizer (1–2× Nissō Super Mini, E71, [heating](../../hardwa
 
 **Offen:** welche Rolle die zwei Sensoren haben. Frage und Optionen stehen in [open_questions](../../project/open_questions.md) („Rolle der Füllstandssensoren klären“).
 
-**Aus der Pumpen-Recherche** ([10](10_aktorik.md)):
+**Aus der Pumpen-Recherche** ([dosing_pumps](../../hardware/actuators/dosing_pumps.md)):
 - **Entprellung:** Ein Sensor gilt erst nach 10–30 s durchgehend gleichem Signal als umgeschaltet (Wellen).
 - **Timeout pro Vorgang** ca. das Doppelte der kalibrierten Füllzeit (ca. 8 min). Danach **Fehlerzustand, der manuell freigegeben werden muss** (am Encoder oder in der Web-App, E53), statt nur einer Warnung.
 - **Sperrzeit** von mindestens 15 Minuten zwischen zwei Füllvorgängen.
@@ -32,19 +32,19 @@ Primär über den Heizer (1–2× Nissō Super Mini, E71, [heating](../../hardwa
 
 ### CO2
 - **Rein zeitgesteuert:** Das Magnetventil öffnet und schließt nach dem Tagesplan (siehe Tagesrhythmus). Die Menge bestimmt das Nadelventil.
-- **Keine Rückkopplung**, weil es im Gerät keinen pH-Sensor gibt (E33, siehe [09](09_sensorik.md)). Ob die Dosierung passt, zeigt die wöchentliche Handmessung.
+- **Keine Rückkopplung**, weil es im Gerät keinen pH-Sensor gibt (E33, siehe [ph](../../hardware/sensors/ph.md)). Ob die Dosierung passt, zeigt die wöchentliche Handmessung.
 
 ### Umwälzpumpe
-Läuft immer, außer im Wartungsmodus. Ihr sicherer Zustand ist „an“: Ohne aktives Signal der Firmware läuft sie, abgeschaltet wird sie nur aktiv (E58, Hardware in [02](02_hardware.md)).
+Läuft immer, außer im Wartungsmodus. Ihr sicherer Zustand ist „an“: Ohne aktives Signal der Firmware läuft sie, abgeschaltet wird sie nur aktiv (E58, Hardware in [hardware/overview](../../hardware/overview.md)).
 
 ### Leitwert
 Nur Messung, keine Regelung hängt daran (E35). Die Firmware schickt dem EZO-EC regelmäßig die Temperatur von DS18B20 Nr. 1, bei dessen Ausfall von Nr. 2, zur Temperaturkompensation (E69, E70). Fallen beide aus, wird der Leitwert als „unsicher“ markiert.
 
 ### Verriegelungen und Sicherheitsregeln
-- Heizen wird gesperrt, wenn sich die Temperatursensoren um mehr als ca. 1 °C widersprechen oder einer ausfällt. Voraussetzung: einmaliger **Offset-Abgleich** aller Fühler bei der Inbetriebnahme, sonst lösen die ±0,5 °C Toleranz des DS18B20 die Regel schon im Normalbetrieb aus (siehe [09](09_sensorik.md)). Es gibt nur zwei Fühler, keine 2-aus-3-Logik (E70).
+- Heizen wird gesperrt, wenn sich die Temperatursensoren um mehr als ca. 1 °C widersprechen oder einer ausfällt. Voraussetzung: einmaliger **Offset-Abgleich** aller Fühler bei der Inbetriebnahme, sonst lösen die ±0,5 °C Toleranz des DS18B20 die Regel schon im Normalbetrieb aus (siehe [temperature](../../hardware/sensors/temperature.md)). Es gibt nur zwei Fühler, keine 2-aus-3-Logik (E70).
 - Ein DS18B20-Wert von genau 85,0 °C (Startwert nach Spannungseinbruch) oder −127 °C (Lesefehler) sowie jede Messung mit falscher Prüfsumme (CRC) gilt als ungültig und wird wie ein ausgefallener Fühler behandelt (E70).
 - Peltier-Heizen und Heizer sind gegeneinander verriegelt.
-- **Verriegelung Nebler ⟷ Peltier: nur Reserve** (E30). Das Netzteil GST220A12 braucht sie nicht ([02](02_hardware.md), „Strombedarf“). Bleibt in der Firmware als Option: Während einer Nebelsession pausiert das Peltier. Dank der Trägheit des Wassers bewegt sich die Temperatur in den wenigen Minuten nur um Zehntelgrade.
+- **Verriegelung Nebler ⟷ Peltier: nur Reserve** (E30). Das Netzteil GST220A12 braucht sie nicht ([power_supply](../../hardware/power_supply.md), „Strombedarf“). Bleibt in der Firmware als Option: Während einer Nebelsession pausiert das Peltier. Dank der Trägheit des Wassers bewegt sich die Temperatur in den wenigen Minuten nur um Zehntelgrade.
 - **Obergrenze der Wassertemperatur** (E105): Über 27 °C sind Heizer und CO2 gesperrt, Alarm. Der Hauptschalter geht aus, außer es wird gerade gekühlt. Wird das Wasser damit in einer Stunde nicht kühler, liegt es am Zimmer: Der Hauptschalter darf wieder an und bleibt an, bis das Wasser unter 26 °C war. Der Heizer bleibt bis unter 26 °C gesperrt. **Der Nebler wird nie gesperrt**, er ist nur aus, solange der Hauptschalter aus ist. Fängt einen durchlegierten Heizer- oder Nebler-Schalter ab ([Ausfallanalyse](../../hardware/failure_analysis.md), MA8).
 - **Klemmendes Peltier** (E106, ab Stufe 3): Ist das Peltier aus, steht nach dem Nachlauf auch der Lüfter. Wird der Kühlkörper trotzdem heiß (über ca. 50 °C), läuft das Peltier ungewollt: Hauptschalter aus, Alarm.
 - Heizer nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist offen ([open_questions](../../project/open_questions.md)).
@@ -72,7 +72,7 @@ Begründung: Eine Verschiebung um ein paar Stunden ist für die meisten Bewohner
 | Modus | Was er tut | Ende |
 |---|---|---|
 | **Nachtruhe** | Kein Nebel, kein Nachfüllen (ATO), Matrix aus, Bedienungstöne aus, nicht dringende Warnungen warten bis zum Aufwachen | Tagesbeginn |
-| **Wartung** | Stoppt alle Pumpen **einschließlich der Umwälzpumpe** (E58), Heizung und Nebler, z. B. für Wasserwechsel. Sie unterdrückt **nur die passenden Alarme**, also die der Funktionen, die sie stoppt oder die man bei ihr absichtlich stört. Ein Leck und Fehler am Gerät selbst kommen immer durch, auch im Bauteiltest (E124). Der Mistflow muss stromlos sein, bevor man ihn aus dem Wasser nimmt ([12](12_bestand_dooa.md)). Startet auch automatisch mit einer Kalibrierung aus der Web-App (E54). Die Matrix bleibt an, die laufende Wartung ist auf jeder Seite sichtbar (E64) | **Automatisch nach z. B. 30 Minuten**, damit man es nicht vergessen kann. 2 Minuten vorher Vorwarnung, verlängern oder beenden auf der Wartungsseite (E56, Bedienung in [04](04_bedienung_und_alarme.md)) |
+| **Wartung** | Stoppt alle Pumpen **einschließlich der Umwälzpumpe** (E58), Heizung und Nebler, z. B. für Wasserwechsel. Sie unterdrückt **nur die passenden Alarme**, also die der Funktionen, die sie stoppt oder die man bei ihr absichtlich stört. Ein Leck und Fehler am Gerät selbst kommen immer durch, auch im Bauteiltest (E124). Der Mistflow muss stromlos sein, bevor man ihn aus dem Wasser nimmt ([mister](../../hardware/actuators/mister.md)). Startet auch automatisch mit einer Kalibrierung aus der Web-App (E54). Die Matrix bleibt an, die laufende Wartung ist auf jeder Seite sichtbar (E64) | **Automatisch nach z. B. 30 Minuten**, damit man es nicht vergessen kann. 2 Minuten vorher Vorwarnung, verlängern oder beenden auf der Wartungsseite (E56, Bedienung in [04](04_bedienung_und_alarme.md)) |
 | **Bauteiltest** | Einzelne Bauteile roh ein und aus, nur innerhalb des Wartungsmodus und nur am Gerät (E50, E51). Eine Seite pro Bauteil, es läuft höchstens das Bauteil der sichtbaren Seite (E65) | Bauteil aus, sobald man seine Seite verlässt. Spätestens mit dem Wartungsmodus |
 | **Aktion** (z. B. Nebel für einige Minuten, jetzt nachfüllen, jetzt düngen) | Übersteuert den Automatikbetrieb, mit denselben Schutzregeln wie die Automatik (Laufzeitgrenzen, Sensoren) | **Zeitlich bzw. mengenmäßig begrenzt**, danach zurück zur Automatik. Vorzeitig stoppbar (E57) |
 
@@ -98,7 +98,7 @@ Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist d
 | Heizung läuft, Temperatur steigt nicht | Heizer defekt oder nicht mehr im Wasser · eigener Thermostat des Heizers hat abgeschaltet (Solltemperatur zu nah an 23,5 °C) · Heizleistung reicht nicht (Raum sehr kalt) | |
 | Peltier kühlt lange ohne Ziel zu erreichen | Raum zu heiß für die Kühlleistung, Kühlkörper verstaubt | |
 | Lüfterdrehzahl passt nicht zum PWM | Lager alt, etwas blockiert | Bei Ausfall: Peltier abschalten |
-| Temperatur steigt während jeder Nebelsession | Normal: Der Mistflow gibt Wärme ans Wasser ab | Kein Fehler, aber bei der Kühlleistung im Sommer einplanen ([12](12_bestand_dooa.md)) |
+| Temperatur steigt während jeder Nebelsession | Normal: Der Mistflow gibt Wärme ans Wasser ab | Kein Fehler, aber bei der Kühlleistung im Sommer einplanen ([mister](../../hardware/actuators/mister.md)) |
 | Licht soll an sein, Lichtsensor sieht dunkel | Steckdose oder Apple-Home-Automation hat nicht geschaltet | |
 | Messwert ändert sich unmöglich schnell | Sensorfehler | Plausibilitätsprüfung |
 | Rückmeldung passt nicht zum Sollzustand (Hauptschalter, CO2-Schalter) | Schalter durchlegiert oder unterbrochen, Ventilkabel ab | Hauptschalter: Alarm, der Betrieb läuft weiter (E101, E110). CO2-Schalter: Alarm, CO2 bleibt aus, Hauptschalter aus, in der CO2-Zeit erst zu deren Ende (E102, E110) |
@@ -114,7 +114,7 @@ Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist d
 | Peristaltik-Zähler | Vorrat (Osmosewasser, Dünger) wird knapp | Hinweis, bevor er leer ist. Schläuche nutzen sich ab → gelegentlich kalibrieren. Die ATO-Pumpe (DC-Motor) zählt nur zeitbasiert, also ungenauer. Wurde das Auffüllen nicht eingetragen, kommt der Hinweis zu früh (E55). Optional genauer per Wägezelle unter dem Vorrat |
 | Leitwert steigt langsam über Wochen | Wasserwechsel fällig | Erinnerung nach Bedarf statt nach festem Kalender |
 | Wöchentliche pH-Handmessung weicht vom gewohnten Bereich ab | CO2-Flasche leer, CO2-Menge verändert oder KH verändert | Langsamer Indikator aus manuellen Einträgen. Mit KH-Tropfentest lässt sich der CO2-Gehalt berechnen |
-| Kalibrierwerte des pH-Handmessgeräts verschlechtern sich | Elektrode des Handmessgeräts bald tauschen | Nur wenn Steilheit und Offset eingetragen werden (siehe [09](09_sensorik.md)) |
+| Kalibrierwerte des pH-Handmessgeräts verschlechtern sich | Elektrode des Handmessgeräts bald tauschen | Nur wenn Steilheit und Offset eingetragen werden (siehe [ph](../../hardware/sensors/ph.md)) |
 
 ## Sicherheit in drei Ebenen
 
@@ -159,7 +159,7 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 | Pegel sinkt trotzdem weit ab | Mistflow schaltet ab (eigener Trockenlaufschutz), danach läuft die Umwälzpumpe trocken und wird beschädigt | ATO-Diagnosen; Heizer ist über „Wasserstand OK“ gesperrt |
 | Wasserwechsel, Pegel absichtlich niedrig | Umwälzpumpe könnte trocken laufen | Wartungsmodus stoppt sie (E58), Vorwarnung vor dem Ende (E56) |
 | Netzteil fällt aus | Wie Stromausfall | Netzteil extern und ohne Werkzeug tauschbar; Cloud-Wächter alarmiert |
-| **CO2-Ventil bleibt offen** | **Lebensgefahr für Tiere** | Gedrosselter Durchfluss, Hauptschalter. Das Gerät erkennt es nicht, weil es keinen pH-Sensor hat (E33, [09](09_sensorik.md)) |
+| **CO2-Ventil bleibt offen** | **Lebensgefahr für Tiere** | Gedrosselter Durchfluss, Hauptschalter. Das Gerät erkennt es nicht, weil es keinen pH-Sensor hat (E33, [ph](../../hardware/sensors/ph.md)) |
 | CO2-Flasche leer | Pflanzen bekommen kein CO2, für Tiere ungefährlich | Fällt erst bei der wöchentlichen pH-Messung auf. Bessere Erkennung offen |
 | Lüfter fällt aus | Warme Seite des Peltier überhitzt | Tacho überwachen, Peltier abschalten |
 | Sensor defekt oder widersprüchlich | Falsche Regelung | Redundanz, Plausibilität, sicherer Zustand |

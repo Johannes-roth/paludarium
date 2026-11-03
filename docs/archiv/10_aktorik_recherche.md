@@ -7,7 +7,7 @@ decisions: [E36, E42]
 ---
 # 10 · Aktorik: Recherche zur ATO-Pumpe
 
-> Herausgelöst aus [10](../konzept/10_aktorik.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Anforderung, Erkenntnisse zur Lautstärke und die gewählte Pumpe DFR0523 mit ihrer Ansteuerung stehen weiter in 10. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [10](../../hardware/actuators/dosing_pumps.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Anforderung, Erkenntnisse zur Lautstärke und die gewählte Pumpe DFR0523 mit ihrer Ansteuerung stehen weiter in 10. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## ATO-Pumpe (Nachfüllen)
 

@@ -4,7 +4,7 @@
 
 Hier steht **jede Leitung des Geräts** im Zielbild: woher, wohin, was sie führt, auf welche Masse sie sich bezieht und wie sie aufgebaut wird. Auch Leitungen, die erst in einer späteren Stufe gebraucht werden, stehen schon drin. So sind Pins, Sicherungsplätze und Leitungen reserviert, und später muss nichts umverdrahtet werden ([project_plan](../project/project_plan.md)). Die Tabelle ist die Vorstufe zum Schaltplan in KiCad und die Grundlage für die Bestellliste.
 
-**Diese Datei ist der einzige Ort für Pinzuordnung und Bauteilwerte.** Das Konzept erklärt das Warum ([02](../docs/konzept/02_hardware.md), [watchdog_main_switch](watchdog_main_switch.md)) und verlinkt hierher. Offene Prüfpunkte am Prototyp stehen in [open_questions](../project/open_questions.md).
+**Diese Datei ist der einzige Ort für Pinzuordnung und Bauteilwerte.** Das Konzept erklärt das Warum ([hardware/overview](overview.md), [watchdog_main_switch](watchdog_main_switch.md)) und verlinkt hierher. Offene Prüfpunkte am Prototyp stehen in [open_questions](../project/open_questions.md).
 
 ## Lesehilfe
 
@@ -36,10 +36,10 @@ Ein *Netz* ist alles, was elektrisch verbunden ist und deshalb einen gemeinsamen
 | `+3V3_WD` | 3,3 V nur für den Watchdog (E74) | U3 (MCP1702) | F1 |
 | `+6V_P` | 6 V für die beiden Dosierpumpen | U12 (D36V50F6) | F5 |
 | `+24V_NEB` | 24 V für den Nebler | U11 (U3V50F24) | F4 |
-| `GND` | gemeinsame Masse. **Über das Netzteil mit dem Schutzleiter verbunden**, das ganze Gerät ist damit geerdet ([02](../docs/konzept/02_hardware.md)) | X2 Minus | – |
+| `GND` | gemeinsame Masse. **Über das Netzteil mit dem Schutzleiter verbunden**, das ganze Gerät ist damit geerdet ([power_supply](power_supply.md)) | X2 Minus | – |
 | `CO2−`, `NEB_GND`, `HEIZ−`, `PELT−`, `UWP−` | **geschaltete Minuspole** hinter einem D4184 (CO2-Ventil, Boost samt Nebler, Heizer, Peltier in Stufe 3, Umwälzpumpe). Im ausgeschalteten Zustand liegen sie bei ca. +12 V bzw. +5 V gegenüber GND | OUT− des D4184 | – |
 
-**Regel für geschaltete Minuspole:** Sie dürfen nirgends GND berühren, auch nicht über ein Metallgehäuse, eine Buchse, eine Befestigungsschraube oder den Schirm eines Kabels. Sonst ist der D4184 überbrückt, und die Last läuft immer ([02](../docs/konzept/02_hardware.md)). Deshalb Einbaubuchsen aus Kunststoff. **Das gilt auch über das Beckenwasser:** Nebler, Heizer und Umwälzpumpe liegen im Wasser und haben ausgeschaltet ca. +12 V bzw. +5 V gegenüber GND. Ihre Original-Netzteile waren potentialfrei, jetzt hängt alles an einer Masse. Kein Teil im Wasser darf deshalb eine leitende Verbindung zu GND haben (z. B. die Edelstahlhülse eines Temperaturfühlers), sonst fließt Gleichstrom durchs Wasser. Der würde nicht nur Schalter überbrücken, sondern mit der Zeit auch Metall aus Hülsen und Kontakten lösen, darauf reagieren Garnelen empfindlich. Am Prototyp messen ([open_questions](../project/open_questions.md)).
+**Regel für geschaltete Minuspole:** Sie dürfen nirgends GND berühren, auch nicht über ein Metallgehäuse, eine Buchse, eine Befestigungsschraube oder den Schirm eines Kabels. Sonst ist der D4184 überbrückt, und die Last läuft immer ([hardware/overview](overview.md)). Deshalb Einbaubuchsen aus Kunststoff. **Das gilt auch über das Beckenwasser:** Nebler, Heizer und Umwälzpumpe liegen im Wasser und haben ausgeschaltet ca. +12 V bzw. +5 V gegenüber GND. Ihre Original-Netzteile waren potentialfrei, jetzt hängt alles an einer Masse. Kein Teil im Wasser darf deshalb eine leitende Verbindung zu GND haben (z. B. die Edelstahlhülse eines Temperaturfühlers), sonst fließt Gleichstrom durchs Wasser. Der würde nicht nur Schalter überbrücken, sondern mit der Zeit auch Metall aus Hülsen und Kontakten lösen, darauf reagieren Garnelen empfindlich. Am Prototyp messen ([open_questions](../project/open_questions.md)).
 
 **Masse als Stern (E86):** Die Minusklemme von X2 ist der Sternpunkt. Die Leistungsmasse (Lastzweige, D4184, Wandler) und die Signalmasse (ESP32, MCP23017, Sensoren über den 5-V-Buck) laufen getrennt zu diesem Punkt. So fließt der Strom des Peltier nicht durch die Masseleitung der Sensoren.
 
@@ -47,7 +47,7 @@ Ein *Netz* ist alles, was elektrisch verbunden ist und deshalb einen gemeinsamen
 
 ## A · Versorgung und Absicherung
 
-Vom Netzteil bis zu den Sicherungen. Alles vor den Zweigsicherungen F2–F6 ist für 20 A ausgelegt (E49). Reihenfolge und Werte der Sicherungen: „Absicherung“ in [02](../docs/konzept/02_hardware.md) (E48).
+Vom Netzteil bis zu den Sicherungen. Alles vor den Zweigsicherungen F2–F6 ist für 20 A ausgelegt (E49). Reihenfolge und Werte der Sicherungen: „Absicherung“ in [power_supply](power_supply.md) (E48).
 
 **Leistungspfade als Draht (E86):** Die Kupferbahnen der EPLZON-Platinen sind für Signale gedacht, eine Belastbarkeit ist nicht angegeben. Jede Verbindung über ca. 1 A läuft deshalb als Draht im Querschnitt der Leitung, direkt von Lötpunkt zu Lötpunkt verlötet (an Klemme, Sicherungshalter, Hauptschalter), nicht über die Bahnen.
 
@@ -402,17 +402,17 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [led_matrix](display_and_controls/l
 
 ## F · Sensoren
 
-Alle Sensoren außer den Füllstandssensoren laufen an `+3V3`, damit ihre Pegel zum ESP32 und MCP23017 passen (E83). Die Füllstandssensoren brauchen 5 V ([09](../docs/konzept/09_sensorik.md)).
+Alle Sensoren außer den Füllstandssensoren laufen an `+3V3`, damit ihre Pegel zum ESP32 und MCP23017 passen (E83). Die Füllstandssensoren brauchen 5 V ([water_level](sensors/water_level.md)).
 
 **Füllstand (E92):** Der SEN0205 gibt im Wasser High (über 4,6 V), in Luft Low (unter 0,1 V), und kann 12 mA treiben. Statt eines Spannungsteilers sitzt eine Schottky-Diode zwischen Sensor und Eingang, der Eingang hat einen Pull-up auf 3,3 V. Sensor Low zieht den Eingang über die Diode auf ca. 0,3 V herunter (Schwelle 0,66 V), Sensor High sperrt die Diode, dann liefert der Pull-up 3,3 V. **Fällt das Kabel ab, liest das Gerät „nass“:** Die ATO pumpt dann nicht, und der Überfüllschutz löst aus. Mit einem Spannungsteiler wäre es umgekehrt gewesen: Ein abgefallener Arbeitssensor hätte „trocken“ gemeldet, und die Pumpe wäre gelaufen (V62).
 
 | Nr. | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Prio | Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | F01 | ESP32 GPIO13 | X7 → Adapter DS18B20 Nr. 1 (D) | 1-Wire Bus 1 | 3,3 V | GND | Stiftleiste 3-polig (D, +, −), Gravity-Kabel | 4 | Pull-up 4,7 kΩ sitzt auf dem Adapter von KIT0021, deshalb Adapter an `+3V3` (nicht 5 V). Eigener Pin pro Fühler (E70) |
-| F02 | ESP32 GPIO14 | X8 → Adapter DS18B20 Nr. 2 (D) | 1-Wire Bus 2 | 3,3 V | GND | wie F01 | 4 | Der Kühlkörperfühler (F09) hängt parallel an diesem Bus ([02](../docs/konzept/02_hardware.md)) |
+| F02 | ESP32 GPIO14 | X8 → Adapter DS18B20 Nr. 2 (D) | 1-Wire Bus 2 | 3,3 V | GND | wie F01 | 4 | Der Kühlkörperfühler (F09) hängt parallel an diesem Bus ([hardware/overview](overview.md)) |
 | F03 | `+3V3`, GND | X7, X8 (+, −) | Versorgung Fühler | 3,3 V | GND | wie F01 | 4 | Je 47 Ω in der Versorgung (R69, R70): Ein nasses Fühlerkabel zieht dann höchstens ca. 70 mA statt den 3,3-V-Regler zu überlasten (E103) |
 | F04 | `+3V3`, GND, SCL, SDA | X9 → RTC Adafruit 5188 (VIN, GND, SCL, SDA) | I²C, Adresse 0x68 | 3,3 V | GND | Buchsenleiste, Modul gesteckt | 2 | E119 (ändert E84). Am zweiten I²C-Bus (C07, C08, E108). CR1220 einsetzen. Übrige Pins des Moduls (32K, SQW, RST, BAT) offen. Pull-ups des Moduls hängen an VIN, also an 3,3 V (E83), Wert beim Messen für R73/R74 mit erfasst (C07). Reihenfolge der Pins am Teil ablesen, X9 entsprechend. STEMMA-QT-Buchsen bleiben frei. Die ON-LED des Moduls leuchtet, solange 3,3 V anliegen (im Gehäuse unsichtbar) |
-| F05 | `+3V3`, GND, SCL, SDA | X10 → Kabel zur Brücke → Lichtsensor (VIN, GND, SCL, SDA) | I²C, Adresse 0x10 | 3,3 V | GND | Stiftleiste 4-polig (GND, `+3V3`, SDA, SCL wie X11), Kabel ca. 40 cm | 2 | E93: Adafruit VEML7700 (4162). Pin 3Vo offen. VIN über R72 (47 Ω, E103). Hinter der Gehäusewand, optisch von der Matrix getrennt ([02](../docs/konzept/02_hardware.md)). Längstes I²C-Kabel, deshalb am zweiten Bus (C07, C08, E100, E108): Ein Kurzschluss im Kabel legt den MCP23017 nicht lahm |
+| F05 | `+3V3`, GND, SCL, SDA | X10 → Kabel zur Brücke → Lichtsensor (VIN, GND, SCL, SDA) | I²C, Adresse 0x10 | 3,3 V | GND | Stiftleiste 4-polig (GND, `+3V3`, SDA, SCL wie X11), Kabel ca. 40 cm | 2 | E93: Adafruit VEML7700 (4162). Pin 3Vo offen. VIN über R72 (47 Ω, E103). Hinter der Gehäusewand, optisch von der Matrix getrennt ([hardware/overview](overview.md)). Längstes I²C-Kabel, deshalb am zweiten Bus (C07, C08, E100, E108): Ein Kurzschluss im Kabel legt den MCP23017 nicht lahm |
 | F06 | `+3V3`, GND, SDA, SCL | X11 → EZO-EC auf isoliertem Carrier Board (VCC, GND, SDA/TX, SCL/RX) | I²C, Adresse 0x64 | 3,3 V | GND | Stiftleiste 4-polig (GND, `+3V3`, SDA, SCL wie X10) | 5 | E69. Am zweiten I²C-Bus (E108). Das EZO kommt im **UART-Modus** und muss einmal auf I²C umgestellt werden (Befehl oder Brücke beim Einschalten, Anleitung von Atlas). **Erst nach dem Umstellen an den Bus hängen:** Im UART-Modus sendet es auf der SDA-Leitung und stört den Bus. Sondenseite galvanisch getrennt |
 | F07 | `+5V`, GND | X12 → Füllstand 1 (VCC, GND) | Versorgung, ca. 15–25 mA | 5 V | GND | Stiftleiste 3-polig (OUT, VCC, GND), Gravity-Kabel | 4 | Adapterplatine des SEN0205 nahe am Board, Sensorkabel 45 cm. VCC über R67 (47 Ω, 1 W): Kurzschluss im Sensorkabel höchstens ca. 0,1 A (E103). Der Sensor läuft laut Hersteller auch an 3,3 V, der Spannungsabfall stört nicht |
 | F08 | `+5V`, GND | X13 → Füllstand 2 (VCC, GND) | wie F07 | 5 V | GND | wie F07 | 4 | VCC über R68 (47 Ω) |
@@ -450,7 +450,7 @@ Alle Sensoren außer den Füllstandssensoren laufen an `+3V3`, damit ihre Pegel 
 
 ## G · Lasten
 
-Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren eigenen (E6). Die Leitungen von den Sicherungen zu den Lasten haben den Querschnitt, der zur Sicherung passt ([02](../docs/konzept/02_hardware.md)): bis 5 A 0,5–0,75 mm², 10 A 1,5 mm².
+Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren eigenen (E6). Die Leitungen von den Sicherungen zu den Lasten haben den Querschnitt, der zur Sicherung passt ([power_supply](power_supply.md)): bis 5 A 0,5–0,75 mm², 10 A 1,5 mm².
 
 **D4184-Module (E94):** Im Handel gibt es zwei Bauformen unter diesem Namen: eine mit zwei MOSFETs parallel, die direkt vom Eingang angesteuert werden (für 3,3–20 V Eingang, die im Konzept gemeinte), und eine mit Optokoppler, die die Gate-Spannung aus der Lastspannung erzeugt und erst ab ca. 6 V Lastspannung arbeitet. **Gemeint ist die erste.** Ob sie einen Pull-down am Gate hat, ließ sich vor der Bestellung nicht sicher klären. **Laut Produktfoto des bestellten Angebots** ([Bestellliste](order_list.md), Abschnitt 2, [15_review_protokoll](../docs/archiv/15_review_protokoll.md), „Funde aus der Bestellung“) sitzen auf dem Modul ein 10-kΩ-Widerstand (R1, Aufdruck 103, vermutlich der Pull-down am Gate) und eine Status-LED mit 1,2 kΩ (R2, Aufdruck 122, vermutlich am Eingang). Mit der LED zieht jeder Eingang bis ca. 2 mA (erlaubt am MCP23017: 25 mA), an M3 (ohne eigenen Pull-down, Pull-up R40, E95) liegen dann ca. 3,4–3,8 V an TRIG statt 5 V, über der 3-V-Grenze aus [open_questions](../project/open_questions.md). Am Teil messen ([open_questions](../project/open_questions.md): Widerstand TRIG–GND, Spannung an TRIG). Jedes Modul außer M3 bekommt trotzdem einen eigenen **10-kΩ-Pull-down direkt an seiner Eingangsklemme** (TRIG–GND). Er hält den Eingang auch dann auf Low, wenn das Steuerkabel abfällt. Hat das Modul schon einen, schadet der zweite nicht. Anschluss der Module: VIN+/VIN− an die Versorgung, OUT+/OUT− an die Last. **Steuerleitung einadrig (E122):** Nur TRIG (der Steuereingang, oft „PWM“ beschriftet) bekommt eine Ader vom MCP23017 bzw. ESP32. Die GND-Klemme des Steuereingangs trägt nur den Pull-down (bei M3 bleibt sie frei) und wird **nicht** mit der Signalmasse verbunden: GND des Eingangs und VIN− sind auf dem Modul verbunden, eine zweite Ader wäre ein zweiter Rückweg für den Laststrom (AA-02 in [15_review_protokoll](../docs/archiv/15_review_protokoll.md)). Das Signal bezieht sich über den Sternpunkt auf die Signalmasse. Für einen Test außerhalb des Geräts VIN− mit GND des ESP32 verbinden.
 
@@ -461,7 +461,7 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | Nr. | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Prio | Bemerkung |
 |---|---|---|---|---|---|---|---|---|
 | G01 | F6 Ausgang | M1 VIN+ | `+12V_F6`, ca. 0,45 A | 12 V | GND | Draht 0,5 mm², Schraubklemme des Moduls | 2 | |
-| G02 | M1 OUT+ | X15 Mitte (Plus) | CO2-Ventil Plus, ca. 0,45 A | 12 V | GND | Draht 0,5 mm² | 2 | Mitte = Plus wie am Original-Netzteil (Polarität beim Auspacken messen, [10](../docs/konzept/10_aktorik.md)) |
+| G02 | M1 OUT+ | X15 Mitte (Plus) | CO2-Ventil Plus, ca. 0,45 A | 12 V | GND | Draht 0,5 mm² | 2 | Mitte = Plus wie am Original-Netzteil (Polarität beim Auspacken messen, [co2](actuators/co2.md)) |
 | G03 | MCP23017 GPA0 | M1 TRIG | CO2 auf, High = auf | 3,3 V | GND | Stiftleiste, **eine Ader** zum Modul (E122) | 2 | R38 (10 kΩ) TRIG–GND an der Modulklemme. Sicherer Zustand: zu |
 | G04 | X15 Hülse (Minus) | M1 OUT− | `CO2−`, geschaltet, ca. 0,45 A | 12 V | geschaltet | Draht 0,5 mm² | 2 | X15 aus Kunststoff, Hülse nirgends an GND. Beschriftung „CO2“ (E80) |
 | G05 | M1 VIN− | Leistungsmasse | Rückleiter, ca. 0,45 A | – | – | Draht 0,5 mm² | 2 | |
@@ -471,15 +471,15 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | G09 | MCP23017 GPA1 | M2 TRIG | Nebler an, High = an | 3,3 V | GND | Stiftleiste, eine Ader (E122) | 3 | R39 (10 kΩ) TRIG–GND an der Modulklemme. Hinter dem Hauptschalter (E46) |
 | G10 | U11 GND | M2 OUT− | `NEB_GND`, geschaltet, bis 2,2 A | 12 V | geschaltet | Draht 0,75 mm² | 3 | Ein- und Ausgangsmasse des Boost sind dieselbe: Der ganze Boost und der Mistflow hängen an der geschalteten Masse. Boost isoliert montieren |
 | G11 | M2 VIN− | Leistungsmasse | Rückleiter, bis 2,2 A | – | – | Draht 0,75 mm² | 3 | |
-| G12 | U11 VOUT | X16 Mitte (Plus) | `+24V_NEB`, bis 1 A | 24 V | `NEB_GND` | Draht 0,5 mm² | 3 | Mistflow Mitte Plus ([12](../docs/konzept/12_bestand_dooa.md)) |
+| G12 | U11 VOUT | X16 Mitte (Plus) | `+24V_NEB`, bis 1 A | 24 V | `NEB_GND` | Draht 0,5 mm² | 3 | Mistflow Mitte Plus ([mister](actuators/mister.md)) |
 | G13 | X16 Hülse | U11 GND | `NEB_GND`, bis 1 A | – | geschaltet | Draht 0,5 mm² | 3 | X16 aus Kunststoff. Beschriftung „NEBEL 24 V“ (E80) |
-| G14 | `+5V` | F7 (1 A F) → U14 VIN+, U14 VIN− → M3 VIN+ | Umwälzpumpe, bis 0,6 A | 5 V | GND | Draht 0,5 mm², Schraubklemmen des Moduls | 3 | U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103). **Am Breadboard prüfen:** Pumpe mit eingesetzter F7 ca. 50-mal ein- und ausschalten. Den Anlaufstrom der Umwälzpumpe ([12](../docs/konzept/12_bestand_dooa.md)) kennt niemand, und wiederholte Stromstöße können eine flinke Sicherung mit der Zeit auslösen lassen (Schritt 4). U14 würde das melden |
+| G14 | `+5V` | F7 (1 A F) → U14 VIN+, U14 VIN− → M3 VIN+ | Umwälzpumpe, bis 0,6 A | 5 V | GND | Draht 0,5 mm², Schraubklemmen des Moduls | 3 | U14 misst den Strom der Pumpe (E109). Vor dem Hauptschalter (E58). F7: Ein Kurzschluss im Pumpenkabel (im Wasser) trennt nur die Pumpe. Vielleicht startet das Gerät dabei einmal neu, danach laufen ESP32 und Alarm ohne die Pumpe weiter (E103). **Am Breadboard prüfen:** Pumpe mit eingesetzter F7 ca. 50-mal ein- und ausschalten. Den Anlaufstrom der Umwälzpumpe ([circulation_pump](actuators/circulation_pump.md)) kennt niemand, und wiederholte Stromstöße können eine flinke Sicherung mit der Zeit auslösen lassen (Schritt 4). U14 würde das melden |
 | G15 | MCP23017 GPA2 | Q8 Basis über R41 (10 kΩ) | Pumpe **aus**, High = aus | 3,3 V | GND | Stiftleiste | 3 | R42 (100 kΩ) Basis → GND: ohne Signal läuft die Pumpe. Q8 Emitter an GND |
 | G16 | Q8 Kollektor | M3 TRIG | Gate-Steuerung | 5 V | GND | eine Ader zum Modul (E122) | 3 | R40 (1 kΩ) TRIG → `+5V` an der Modulklemme. **Kein** Pull-down an diesem Modul |
 | G17 | M3 OUT+ | X17 Plus | Pumpe Plus, bis 0,6 A | 5 V | GND | Draht 0,5 mm² | 3 | |
 | G18 | X17 Minus | M3 OUT− | `UWP−`, geschaltet, bis 0,6 A | 5 V | geschaltet | Draht 0,5 mm² | 3 | E95: USB-Stecker der Pumpe abschneiden, Kabel durch die Kabelverschraubung, dann JST-XH-Stecker anlöten (vorgecrimptes Kabel, E99). Polarität vorher messen und markieren. Der Kunststoffstecker kann den Schalter nicht überbrücken, ein Metallgehäuse hätte es gekonnt |
 | G19 | M3 VIN− | GND am 5-V-Buck | Rückleiter, bis 0,6 A | – | – | Draht 0,5 mm² | 3 | |
-| G20 | F5 Ausgang | U12 VIN; U12 GND an Leistungsmasse; U12 VOUT an `+6V_P` | Pumpen-Buck, 12-V-seitig bis 2 A | 12 V → 6 V | GND | Draht 0,75 mm², beide VOUT-Pins | 4 | C14 (1000 µF / 16 V) an `+6V_P` gegen Einbrüche beim Anlauf ([10](../docs/konzept/10_aktorik.md)). Masse fest verbunden |
+| G20 | F5 Ausgang | U12 VIN; U12 GND an Leistungsmasse; U12 VOUT an `+6V_P` | Pumpen-Buck, 12-V-seitig bis 2 A | 12 V → 6 V | GND | Draht 0,75 mm², beide VOUT-Pins | 4 | C14 (1000 µF / 16 V) an `+6V_P` gegen Einbrüche beim Anlauf ([dosing_pumps](actuators/dosing_pumps.md)). Masse fest verbunden |
 | G21 | MCP23017 GPB4 | Q10 Basis über R45 (10 kΩ) | ATO-Pumpe Strom an, High = an | 3,3 V | GND | verlötet | 4 | E108 (vorher GPIO4). R46 (100 kΩ) Basis → GND: nach einem Reset des MCP23017 aus. Q10 Emitter an GND |
 | G22 | Q10 Kollektor | R44 (1 kΩ) → Q9 Gate | Gate-Steuerung | 6 V | `+6V_P` | verlötet | 4 | R43 (10 kΩ) Q9 Gate–Source: ohne Signal aus |
 | G23 | ESP32 GPIO6 | R47 (1 kΩ) → X18 Pin D | Servo-Signal ATO | 3,3 V | GND | Stiftleiste 3-polig (D, +, −), Adapterkabel der Pumpe | 4 | R48 (100 kΩ) X18-D → GND. 100 statt 10 kΩ: Mit R47 zusammen kommen so 3,27 V statt 3,0 V an. Erkennt die Pumpe 3,3 V sicher? Prüfen ([open_questions](../project/open_questions.md)) |
@@ -497,7 +497,7 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | G35 | X20 Hülse, X21 Hülse | M4 OUT− | `HEIZ−`, geschaltet, zusammen bis 3,3 A | 12 V | geschaltet | Draht 0,75 mm² | 6 | X20, X21 aus Kunststoff, Maß passend zum Stecker des Nissō (noch offen, [heating](actuators/heating.md)). Beschriftung „HEIZER“ (E80) |
 | G36 | M4 VIN− | Leistungsmasse | Rückleiter, bis 3,3 A | – | – | Draht 0,75 mm² | 6 | |
 | G37 | MCP23017 GPA3 | M5 TRIG (Stufe 3), später M6 RPWM (Stufe 4) | Peltier kühlen, High = an | 3,3 V | GND | Stiftleiste, eine Ader zu M5 (E122) | 6 | R56 (10 kΩ) an M5, in Stufe 4 R57 (10 kΩ) an M6. Ob 3,3 V am Gate für 6,5 A reichen, ist offen ([open_questions](../project/open_questions.md)) |
-| G38 | F2 Ausgang → M5 VIN+, M5 OUT+ | X22 Plus → Peltier | `+12V_F2`, 6,5 A | 12 V | GND | Draht 1,5 mm², Schraubklemme 2-polig 5,08 mm | 6 | Stufe 3. Ein Thermoschalter des Originals bleibt in Reihe ([10](../docs/konzept/10_aktorik.md)) |
+| G38 | F2 Ausgang → M5 VIN+, M5 OUT+ | X22 Plus → Peltier | `+12V_F2`, 6,5 A | 12 V | GND | Draht 1,5 mm², Schraubklemme 2-polig 5,08 mm | 6 | Stufe 3. Ein Thermoschalter des Originals bleibt in Reihe ([cooling](actuators/cooling.md)) |
 | G39 | MCP23017 GPA4 | M6 LPWM | Peltier heizen (Stufe 4) | 3,3 V | GND | Stiftleiste, Kabel | 6 | R58 (10 kΩ) an M6 → GND |
 | G40 | MCP23017 GPA5 | M6 R_EN und L_EN (gebrückt) | H-Brücke freigeben (Stufe 4) | 3,3 V | GND | Stiftleiste, Kabel | 6 | R59 (10 kΩ) an M6 → GND. M6 braucht 5-V-Signale, Anpassung offen (E83, [open_questions](../project/open_questions.md)) |
 | G41 | ESP32 GPIO1 | Q13 Basis über R60 (10 kΩ); Q13 Kollektor → X23 Pin 4 | Lüfter-PWM, 25 kHz, **invertiert** | 3,3 V | GND | Stiftleiste, Lüfterstecker | 6 | E98. R61 (100 kΩ) Basis → GND. Der Lüfter zieht Pin 4 intern auf 3,3 oder 5 V, Q13 zieht ihn nur nach unten (offener Kollektor) |
@@ -583,7 +583,7 @@ Für die Bestellliste: XH-Stiftleisten und vorgecrimpte XH-Kabel (2-, 3- und 4-p
 
 ## Strombudget
 
-Die Ströme der Zweige und die Szenarien stehen in [02](../docs/konzept/02_hardware.md) (Abschnitt „Strombedarf“). Kurz: im ungünstigsten Fall ca. 12,7 A am Netzteil (15 A), davon höchstens ca. 11,2 A durch den Hauptschalter.
+Die Ströme der Zweige und die Szenarien stehen in [power_supply](power_supply.md) (Abschnitt „Strombedarf“). Kurz: im ungünstigsten Fall ca. 12,7 A am Netzteil (15 A), davon höchstens ca. 11,2 A durch den Hauptschalter.
 
 ## Folgen für die Firmware
 

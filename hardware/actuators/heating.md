@@ -7,7 +7,7 @@ decisions: [E7, E71, E97]
 ---
 # Heizung
 
-Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../../docs/archiv/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [02](../../docs/konzept/02_hardware.md) (Gesamtsystem), die Regelung und Verriegelungen in [03](../../docs/konzept/03_firmware_und_betrieb.md), das Heizen per Peltier in [10](../../docs/konzept/10_aktorik.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
+Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../../docs/archiv/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [hardware/overview](../overview.md) (Gesamtsystem) und [power_supply](../power_supply.md), die Regelung und Verriegelungen in [03](../../docs/konzept/03_firmware_und_betrieb.md), das Heizen per Peltier in [cooling](cooling.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 
 ## Gewählter Heizer
 
@@ -41,7 +41,7 @@ E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stuf
 
 **Sicherheitsauflagen:**
 1. **Betrieb nur unter Wasser.** In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist nicht belegt. Der Hersteller wirbt damit, dass sich Papier daran nicht entzündet. Das spricht für eine niedrige Oberflächentemperatur, ist aber kein Nachweis.
-2. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird. Die Temperaturfühler nicht direkt daneben ([09](../../docs/konzept/09_sensorik.md)).
+2. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird. Die Temperaturfühler nicht direkt daneben ([temperature](../sensors/temperature.md)).
 3. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([12](../../docs/konzept/12_bestand_dooa.md)).
 4. **Solltemperatur deutlich unter 23,5 °C**, sonst schaltet der eigene Thermostat ab (Toleranz ± 2,5 °C), siehe [03](../../docs/konzept/03_firmware_und_betrieb.md).
 5. **Grenze des eigenen Thermostats:** Im ungünstigsten Fall greift er erst bei 28,5 °C. Für die Caridina ist das schon gefährlich warm. Er ist eine Notbremse, kein Ersatz für die eigene Regelung.
@@ -62,7 +62,7 @@ Laut Typenschild (vom Nutzer fotografiert), Vertrieb Marukan Nissō:
 **Was das bedeutet:**
 - **Bestätigt 12 V Gleichspannung.** Das Gerät versorgt den Heizer direkt, das Netzteil wird nicht verwendet (wie beim Mistflow und beim AQ-75C).
 - **2 A ist die Belastbarkeit des Netzteils, nicht der Verbrauch des Heizers.** 20 W bei 12 V sind ca. 1,7 A, das Netzteil hat also rund 20 % Reserve. Vermutlich auch für einen kurzen Einschaltstrom, falls das Keramikelement kalt etwas mehr zieht. An F3 (5 A, träge) ändert das nichts, auch nicht mit zwei Heizern.
-- **Hohlstecker Mitte Plus:** Das Maß (5,5 × 2,1 oder 5,5 × 2,5 mm) ist noch offen ([open_questions](../../project/open_questions.md)). Wie beim CO2-Ventil endet der Heizer also in einem 12-V-Hohlstecker. **Verwechslungsschutz durch Beschriftung (E80):** Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts, und der Heizer liefe nach dem CO2-Zeitplan ([02](../../docs/konzept/02_hardware.md)).
+- **Hohlstecker Mitte Plus:** Das Maß (5,5 × 2,1 oder 5,5 × 2,5 mm) ist noch offen ([open_questions](../../project/open_questions.md)). Wie beim CO2-Ventil endet der Heizer also in einem 12-V-Hohlstecker. **Verwechslungsschutz durch Beschriftung (E80):** Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts, und der Heizer liefe nach dem CO2-Zeitplan ([power_supply](../power_supply.md)).
 - **100–240 V:** Mit einem Reiseadapter für Typ A läuft das Netzteil auch in Deutschland. Damit lässt sich ein Heizer nach der Ankunft vorab allein testen, z. B. in einem Eimer mit Thermometer, wo sein Thermostat wirklich abschaltet. Das Netzteil (IP20) dabei vom Wasser fernhalten. Am Becken mit Garnelen ist das kein Dauerbetrieb: Allein heizt der Heizer auf seine 26 °C.
 
 ## Anforderung
@@ -79,7 +79,7 @@ Grobe Abschätzung für Wasser 22 °C bei ca. 18 °C Raumtemperatur (4 °C Unter
 | Posten | Rechnung | Ergebnis |
 |---|---|---|
 | Verlust über Glas und nasse Außenflächen | ca. 0,15 m² × ca. 8 W pro m² und Grad × 4 °C | ca. 5 W |
-| **Verdunstung** | Annahme 285 ml pro Tag ([10](../../docs/konzept/10_aktorik.md#ato-pumpe-nachfüllen), noch nicht gemessen). Jedes verdunstete Gramm nimmt ca. 2,45 kJ mit | ca. 8 W |
+| **Verdunstung** | Annahme 285 ml pro Tag ([dosing_pumps](dosing_pumps.md), noch nicht gemessen). Jedes verdunstete Gramm nimmt ca. 2,45 kJ mit | ca. 8 W |
 | Abwärme der Umwälzpumpe | 1–3 W landen im Wasser | ca. −2 W |
 | **Bedarf im Dauerbetrieb** | | **ca. 10–13 W**, realistische Spanne 8–25 W |
 

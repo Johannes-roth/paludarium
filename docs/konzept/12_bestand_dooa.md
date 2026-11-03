@@ -1,9 +1,9 @@
 ---
 type: thema
 status: aktuell
-description: Vorhandene Hardware (DOOA System Terra 30, Mistflow, Sol Stand G, Umwälzpumpe flintronic D1) mit technischen Daten und was sie fürs Konzept bedeuten.
-updated: 2026-11-02
-decisions: [E21, E73, E76, E95]
+description: Vorhandene Hardware im Überblick, Aufbau des DOOA System Terra 30, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
+updated: 2026-11-03
+decisions: [E7, E21, E78]
 ---
 # 12 · Vorhandene Hardware (DOOA)
 
@@ -17,11 +17,11 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 |---|---|---|
 | Becken | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (B × T × H), Glas 5 mm `[Händler]`. Filter mit 3 Kammern hinter der Rückwand, Kaskade über 6 Wabi-Kusa-Matten |
 | Wasser | – | ca. 10 L gesamt `[Händler]`. ADA empfiehlt Heizer „für 10 L“ `[Hersteller]`. Vorderes Becken innen **29 × 20,5 × 12,5 cm**, befüllbar bis 2 mm unter die Kante `[gemessen]`. Brutto also höchstens ca. 7,3 L, abzüglich Bodengrund und Hardscape |
-| Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten ([Details](#umwälzpumpe-ersatz-für-die-dooa-pumpe)) | DC 5 V, 1–3 W, Förderhöhe max. 120 cm, max. 150 L/h, IPX8 `[Typenschild]`. Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
+| Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten ([Details](../../hardware/actuators/circulation_pump.md)) | DC 5 V, 1–3 W, Förderhöhe max. 120 cm, max. 150 L/h, IPX8 `[Typenschild]`. Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
 | Nebler | **DOOA Mistflow** | Ultraschall, 37 mm Ø × 25 mm `[Händler]`. Betrieb 1–35 °C `[Hersteller]`. Netzteil Fuyuan FY2401000: **24 V DC / 1 A**, Hohlstecker, Mitte Plus `[Typenschild]`. Anschluss 5,5 × 2,1 mm, Stecker am Nebler, Buchse am Netzteil (gemessen 27.10.2026) |
 | Licht | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1.200–1.500 lm, 7.500–8.500 K, 54 LEDs à 0,3 W, Lebensdauer > 30.000 h, Betrieb 0–35 °C `[Hersteller]`. Nur Touch-Ein/Aus, kein Dimmer. Netzteil Fuyuan FY2101200: **LED-Treiber 18–24 V / 0,8 A**, Ausgang 24 V DC / 0,8 A, Mitte Plus `[Typenschild]` |
 | Abdeckung | DOOA Glass Cover für Terra 30 | 28,2 × 9,5 cm `[Händler]`, deckt nur einen Streifen ab. Becken sonst oben offen |
-| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden** (vom Nutzer nachgesehen, 01.11.2026), Details in [10](10_aktorik.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]` |
+| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden** (vom Nutzer nachgesehen, 01.11.2026), Details in [co2](../../hardware/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]` |
 
 ## Aufbau des System Terra 30
 
@@ -63,25 +63,11 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
   - **Weniger** wird es durch alles, was durch die Oberfläche ragt (Steine, Äste, Landteil).
   - **Mehr** wird es durch die Filterkammern, die über die Schlitze mit dem vorderen Becken verbunden sind. Ihre Fläche ist noch nicht gemessen.
   - Grob: 1 mm Pegel ≈ 60 ml, 3 mm Sensorabstand ≈ 180 ml. Einmal mit Messbecher prüfen.
-- **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7): Bei 1 cm Abstand sind das ca. 0,6 L, also etwa 2 Tage Vorrat ([10](10_aktorik.md), [11](11_vorratstanks.md)).
-- **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([09](09_sensorik.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`.
+- **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7): Bei 1 cm Abstand sind das ca. 0,6 L, also etwa 2 Tage Vorrat ([dosing_pumps](../../hardware/actuators/dosing_pumps.md), [11](11_vorratstanks.md)).
+- **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([water_level](../../hardware/sensors/water_level.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`.
 - **Pumpe beim Wasserwechsel aus** `[Hersteller]`. Passt zum Wartungsmodus.
-- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten im Abschnitt [Umwälzpumpe: Ersatz für die DOOA-Pumpe](#umwälzpumpe-ersatz-für-die-dooa-pumpe) unten. Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zum Strombedarf in [02](02_hardware.md) und läuft am 5-V-Kreis des Geräts mit. Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
-- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [02](02_hardware.md)).
-
-### Nebel: DOOA Mistflow
-
-- **Eigener Trockenlaufschutz:** Liegt der Wassersensor trocken, schaltet der Mistflow selbst ab `[Hersteller]`. Eine zusätzliche, vom Gerät unabhängige Schutzschicht.
-- **Erst einschalten, wenn er unter Wasser liegt.** Vor dem Herausnehmen ausschalten `[Hersteller]`. → Wartungsmodus muss den Nebler stromlos machen.
-- **Erzeugt Wärme** und kühlt sich über das Beckenwasser. Kann die Wassertemperatur erhöhen `[Hersteller]`. → Zusätzliche Wärmelast im Sommer, außerdem Grund für einen Temperaturanstieg während der Nebelsessions. Passt zur Verriegelung Nebler ⟷ Peltier nur bedingt: Während das Peltier pausiert, heizt der Nebler sogar zu.
-- **Nicht berühren:** Schwingplatte und Wassersäule darüber schmerzen bei Berührung, Tiere dürfen nicht hinkommen `[Hersteller]`. Der Nebel selbst ist nicht heiß.
-- **Filterdeckel muss drauf sein** (mit Schutzaufkleber auf der Unterseite), sonst spritzt Wasser `[Hersteller]`. Wichtig, falls im Filterbereich Elektronik oder Kabel liegen.
-- **Waagerecht einsetzen,** sonst trifft der Wasserstrahl dauerhaft Acrylteile und verformt sie `[Hersteller]`.
-- **Kaskadenrinne halb gefüllt** halten (Durchflussregler), dann läuft der Nebel am besten. Die Glasabdeckung beruhigt die Luft `[Hersteller]`.
-- **Verschleißteil:** Schwingplatte alle 3–4 Monate tauschen. Ersatz und Werkzeug liegen bei. Dabei Netzteil ziehen, Gerät aus dem Wasser nehmen und abtrocknen, den O-Ring unter der Platte nicht entfernen, weiße Seite nach oben `[Hersteller]`.
-- **Läuft nur periodisch,** nicht dauerhaft.
-
-- **Versorgung:** Das Original-Netzteil liefert **24 V DC, max. 1 A** (Hohlstecker, Mitte Plus) `[Typenschild]`. Das passt zum Konzept in [02](02_hardware.md): Boost-Wandler 12 → 24 V (Pololu U3V50F24, ca. 2 A, E73), eingangsseitig per D4184 geschaltet, gerechnet mit ca. 27 W inklusive Wandlerverlust. Der Mistflow kann also direkt vom Gerät versorgt werden, sein eigenes Netzteil entfällt. Die 1 A sind die Grenze des Netzteils, der echte Verbrauch ist vermutlich kleiner. Messen ist nicht nötig, weil alles auf die vollen 1 A ausgelegt ist. Im Betrieb misst das Gerät den Strom in der Zuleitung ohnehin (U13, E109), damit ein stehender Nebler auffällt.
+- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten in [circulation_pump](../../hardware/actuators/circulation_pump.md). Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zum Strombedarf in [power_supply](../../hardware/power_supply.md) und läuft am 5-V-Kreis des Geräts mit. Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
+- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [hardware/overview](../../hardware/overview.md)).
 
 ### Licht: DOOA Sol Stand G
 
@@ -93,34 +79,6 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 - **Mechanik:** Edelstahlstab neben dem Becken, Leuchte gleitet daran auf und ab, ein Stopper fixiert die Höhe. Schwenken nur begrenzt, sonst kippt der Stand. Ein optionaler Halter für 5-mm-Glas verhindert das `[Hersteller]`. Kompatibel mit System Aqua 30, System Terra 30 und Neo Glass Air `[Hersteller]`.
 - **Helligkeit** lässt sich nur über die Höhe ändern. Leuchtfläche ca. 35 × 8,5 cm.
 - **Lichtsensor-Diagnose:** Unser Umgebungslichtsensor prüft, ob das Licht wirklich an ist. Da die Leuchte keinen Dimmer hat, ist „an“ oder „aus“ eindeutig.
-
-## Umwälzpumpe: Ersatz für die DOOA-Pumpe
-
-*Nach Fotos von Verpackung und Pumpe ([E76](../../project/decisions.md)).*
-
-Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung und Gerät nennen verschiedene Namen und Nummern, deshalb hier alles an einem Ort.
-
-**Auswahl:** Mehrere Pumpen wurden ausprobiert. Diese war die **leiseste** (wichtig im Schlafzimmer), und der **Durchfluss passt** für die Kaskade `[gemessen]`. Welche Pumpen sonst getestet wurden, ist nicht festgehalten.
-
-**Wie man sie wiederfindet:**
-
-| Quelle | Aufschrift |
-|---|---|
-| Händlername (Amazon-Angebot, Verpackung) | **flintronic D1** |
-| Verpackungsetikett, Produktzeile | „Submersible pump“, „FLI-A7-CE标-加工成品-3W USB (D-1022)“, chinesisch „直流水泵底吸“ (Gleichstrom-Wasserpumpe, Ansaugung unten) |
-| Pumpe selbst (Gravur) | **JIAYAOCHENG JYC-D1022**, „DC Submersible Pump“ |
-| Weitere Nummern auf dem Verpackungsetikett | X001Z10169 (Strichcode), 3040711, D4976814 (Bedeutung unklar, vermutlich Händler-/Lagernummern) |
-
-**Technische Daten (Gravur auf der Pumpe)** `[Typenschild]`: DC 5 V, 1–3 W, Hmax 0–120 cm, Qmax 0–150 L/h, IPX8 (dauerhaft untertauchbar), CE-Zeichen. Quadratisches Gehäuse, Kabel schwarz.
-
-**Hersteller laut Verpackung:** Shenzhen Xing Jia Yi Ke Ji You Xian Gong Si (China, Shenzhen). EU-Vertreter: Buren Sp. z o.o., Warschau (info@buren.pl). UK-Vertreter: Legaltank Ltd, London. Die Pumpe trägt den Markennamen Jiayaocheng, verkauft wird sie als flintronic: Das ist dieselbe Pumpe, die Verpackung nennt den Händlernamen, das Gerät den Herstellernamen.
-
-**Zu den verwirrenden Angaben:**
-- „**3W USB**“ auf der Verpackung heißt: 5-V-Pumpe mit USB-Stecker (USB liefert 5 V). Die Pumpe selbst braucht kein USB-Protokoll, nur 5 V Gleichspannung. **Anschluss (E95, E99):** Stecker abschneiden, Kabel durch die Kabelverschraubung, dann einen JST-XH-Stecker anlöten. Der USB-Stecker passt nicht durch die Kabelverschraubung, und sein Metallgehäuse dürfte die geschaltete Masse nicht berühren.
-- „**1–3 W**“ ist der Bereich, in dem sie je nach Gegendruck arbeitet. Für die Stromplanung zählt der Höchstwert 3 W (ca. 0,6 A, [02](02_hardware.md)).
-- „**Hmax 120 cm**“ und „**Qmax 150 L/h**“ sind Höchstwerte, die nicht gleichzeitig erreicht werden. Im Terra 30 sind Förderhöhe und Durchflussregler bremsend, der echte Durchfluss liegt darunter `[Einschätzung]`.
-
-**Offen:** Reicht die Förderung für eine halb gefüllte Kaskadenrinne (Voraussetzung für den Mistflow)? Steht in [open_questions](../../project/open_questions.md).
 
 ## Wartung laut Hersteller
 

@@ -115,7 +115,7 @@ Nur, was der Nutzer selbst nachgesehen hat (Datum in Klammern).
 
 - **LED-Matrix** Houkem P1.25 64 × 32 mit **Stromkabel** (28.10., offene Adern am anderen Ende), **ohne HUB75-Kabel** (30.10., bestellt).
 - **Kalibrierlösung** für den Leitwert (30.10.).
-- **CO2-Set** mit 12-V-Magnetventil (01.11., [10](../docs/konzept/10_aktorik.md)).
+- **CO2-Set** mit 12-V-Magnetventil (01.11., [co2](actuators/co2.md)).
 - **Ohne Datum, beim nächsten Nachsehen eintragen:** DOOA Mistflow und Umwälzpumpe JYC-D1022 ([12](../docs/konzept/12_bestand_dooa.md)), Arduino Uno (Programmer für den ATtiny, E85).
 - **Werkzeug und Verbrauchsmaterial** (30.10.): Breadboard, Steckbrücken und Jumperkabel, **Dupont-Kabel, „jede Menge“** (Antwort auf die Frage nach Buchse–Buchse mit mindestens 30 cm, für X10 und X14), Lochrasterplatinen, Lötkolben und Lötzinn, Multimeter, Schrumpfschlauch, USB-C-Datenkabel, Aderendhülsen mit Crimpzange.
 - **Widerstände mit 0,25 W** (30.10.): Metallschicht-Sortiment Quadrios 201711P002 (20 Werte, vermutlich 20 Stück je Wert), Arduino-Starter-Kit (u. a. 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4,7 kΩ), dazu Widerstände in der Werkstatt:
@@ -216,7 +216,7 @@ Entstanden aus dem vergessenen HUB75-Kabel ([15_review_protokoll](../docs/archiv
 | X10 → Lichtsensor | Dupont-Kabel Buchse–Buchse, 4 Adern (vorhanden; 40 cm für das Gehäuse, auf dem Breadboard reicht kürzer) |
 | X12, X13 → Füllstand | Gravity-Kabel aus SEN0205 (beim Auspacken prüfen). Endausbau: PH2.0-Kabel (später) |
 | X14 → Leckagesensor | Dupont-Kabel Buchse–Buchse, 3 Adern (vorhanden) |
-| X15 → CO2-Ventil | Hohlstecker am Ventilkabel (laut 10 am 27.10. gemessen, Set vorhanden seit 01.11.) |
+| X15 → CO2-Ventil | Hohlstecker am Ventilkabel (laut [co2](actuators/co2.md) am 27.10. gemessen, Set vorhanden seit 01.11.) |
 | X16 → Nebler | Hohlstecker am Mistflow (vorhanden) |
 | X17 → Umwälzpumpe | Pumpenkabel (vorhanden, USB-Stecker wird abgeschnitten, E95), JST-XH wie X5 |
 | X18, X19 → Dosierpumpen | Adapterkabel aus DFR0523 (beim Auspacken prüfen). Endausbau: PH2.0-Kabel (später) |
