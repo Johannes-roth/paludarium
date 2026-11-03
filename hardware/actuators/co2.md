@@ -31,7 +31,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 
 - Die Reihenfolge von Nadel- und Magnetventil gibt das Set vor. Funktional ist sie egal.
 - **Rückschlagventil:** außerhalb des Wassers, möglichst nah am Becken, Pfeil in Richtung Becken. Verhindert, dass bei leerer Kartusche oder geschlossenem Magnetventil Wasser in Blasenzähler, Ventil und Regler zurückläuft.
-- Schlauch durch die Brücke des Rucksacks (E78), das Becken wird nicht verändert ([12](../../docs/konzept/12_bestand_dooa.md)). Diffusor in die Strömung der Umwälzpumpe.
+- Schlauch durch die Brücke des Rucksacks (E78), das Becken wird nicht verändert ([aquarium](../../industrial_design/aquarium.md)). Diffusor in die Strömung der Umwälzpumpe.
 - **Kartusche nicht vorzeitig wechseln:** Beim Einschrauben wird sie angestochen. Eine halb volle Kartusche lässt sich nicht herausnehmen, ohne den Rest abzulassen.
 
 ## Elektrik

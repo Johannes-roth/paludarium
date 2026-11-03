@@ -27,7 +27,7 @@ decisions: [E35, E69]
 | Messbereich | 5–200.000 µS/cm | Deckt das eigene Wasser (ca. 200–1000 µS/cm) sicher ab |
 | Genauigkeit | ±2 % vom Messwert | Bei 500 µS/cm etwa ±10 µS/cm, für Trends mehr als genug |
 | Sonde | Graphit-Elektroden, Lebensdauer ca. 10 Jahre | |
-| Dauerbetrieb | Laut Datenblatt dauerhaft vollständig in Süß- oder Salzwasser tauchbar, bis zum SMA-Stecker. Der Stecker selbst muss trocken bleiben (auf der Kit-Seite fehlt dieser Hinweis) | Passt für 24/7 im Becken. Steckverbindungen trocken führen ([02](../../docs/konzept/02_hardware.md)) |
+| Dauerbetrieb | Laut Datenblatt dauerhaft vollständig in Süß- oder Salzwasser tauchbar, bis zum SMA-Stecker. Der Stecker selbst muss trocken bleiben (auf der Kit-Seite fehlt dieser Hinweis) | Passt für 24/7 im Becken. Steckverbindungen trocken führen ([enclosure](../../industrial_design/enclosure.md)) |
 | Temperatur | Kein eingebauter Fühler | Kompensation über DS18B20 Nr. 1, ersatzweise Nr. 2 (E70). Die Firmware schickt den Wert per Befehl ([control](../../software/firmware/control.md)) |
 | Schnittstelle | I²C, Standardadresse 0x64 (beim Aufbau prüfen), alternativ UART | Fertiger Wert, keine Umrechnung in der Firmware (E34). Am zweiten I²C-Bus (E108), kein Adresskonflikt mit den anderen Modulen dort. **Kommt im UART-Modus** und wird vor dem Anschluss an den Bus einmal auf I²C umgestellt ([Verbindungstabelle](../connection_table.md), F06) |
 | Versorgung | **3,3 V** | Die I²C-Pegel des EZO-Boards folgen seiner Versorgung, und der ESP32 verträgt kein 5 V an den Pins |

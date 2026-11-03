@@ -116,7 +116,7 @@ Nur, was der Nutzer selbst nachgesehen hat (Datum in Klammern).
 - **LED-Matrix** Houkem P1.25 64 × 32 mit **Stromkabel** (28.10., offene Adern am anderen Ende), **ohne HUB75-Kabel** (30.10., bestellt).
 - **Kalibrierlösung** für den Leitwert (30.10.).
 - **CO2-Set** mit 12-V-Magnetventil (01.11., [co2](actuators/co2.md)).
-- **Ohne Datum, beim nächsten Nachsehen eintragen:** DOOA Mistflow und Umwälzpumpe JYC-D1022 ([12](../docs/konzept/12_bestand_dooa.md)), Arduino Uno (Programmer für den ATtiny, E85).
+- **Ohne Datum, beim nächsten Nachsehen eintragen:** DOOA Mistflow und Umwälzpumpe JYC-D1022 ([aquarium](../industrial_design/aquarium.md)), Arduino Uno (Programmer für den ATtiny, E85).
 - **Werkzeug und Verbrauchsmaterial** (30.10.): Breadboard, Steckbrücken und Jumperkabel, **Dupont-Kabel, „jede Menge“** (Antwort auf die Frage nach Buchse–Buchse mit mindestens 30 cm, für X10 und X14), Lochrasterplatinen, Lötkolben und Lötzinn, Multimeter, Schrumpfschlauch, USB-C-Datenkabel, Aderendhülsen mit Crimpzange.
 - **Widerstände mit 0,25 W** (30.10.): Metallschicht-Sortiment Quadrios 201711P002 (20 Werte, vermutlich 20 Stück je Wert), Arduino-Starter-Kit (u. a. 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4,7 kΩ), dazu Widerstände in der Werkstatt:
 
@@ -156,7 +156,7 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 
 - **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter, Litze 1,5 mm²). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [open_questions](../project/open_questions.md)).
 - **PH2.0-Kabel 3-polig** (6 Stück und Reserve) für den Endausbau von X7, X8, X12, X13, X18 und X19: PH2.0 an den DFRobot-Teilen, XH an der Platine (E99, Verbindungstabelle, Abschnitt „Stecker“). Für den Breadboard-Aufbau nicht nötig.
-- **Vorratstanks und Schlauch** ([11](../docs/konzept/11_vorratstanks.md)) für den Betrieb von ATO und Dünger. Für den Pumpentest auf dem Breadboard reicht ein Glas Wasser.
+- **Vorratstanks und Schlauch** ([refill_tanks](../industrial_design/refill_tanks.md)) für den Betrieb von ATO und Dünger. Für den Pumpentest auf dem Breadboard reicht ein Glas Wasser.
 - **Gehäuse und Befestigung:** Gehäuse, Abstandsbolzen, Schrauben, Kabelverschraubung für das Pumpenkabel (G18), Beschriftung der Buchsen (E80), Platz für die Antenne des Boards (E118). Noch nicht geplant. Mit dem Gehäuse klären: Hohlbuchsen im Metallgehäuse ([open_questions](../project/open_questions.md)).
 - **Original-Board** für das fertige Gerät, sobald lieferbar ([open_questions](../project/open_questions.md)).
 - **Bewusst nicht bestellt, weil nur Option:** KY-040 (Notlösung, falls der E33 fehlt, E117), Stiftleiste 2 × 3 für X3 (ISP, nicht bestückt, E85; notfalls aus zwei einreihigen Stücken).
