@@ -152,7 +152,7 @@ Der Hersteller nennt keine Leistung. Abschätzung aus der Architektur `[Einschä
 
 Dazu kommt der Eigenverbrauch der Treiber. Beim DP5125D wird der LED-Strom über den Widerstand R-EXT eingestellt: I_OUT = 20 / R-EXT [Ω] × 1000 mA, z. B. 1 kΩ → 20 mA `[Datenblatt DP5125D]`. Auf dem Foto sind neben jedem Spaltentreiber kleine Widerstände zu sehen (RR1, RG1, RB1 usw.), vermutlich die R-EXT. Wert ablesen `[prüfen]`.
 
-**Folgen für den 5-V-Kreis** ([02](../../docs/konzept/02_hardware.md)): Am 5-V-Buck (5,5 A) hängen auch ESP32, Sensorik und die Umwälzpumpe (bis 0,6 A). Volles Weiß ginge, wäre aber mit Abstand der größte Verbraucher im 5-V-Kreis. Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist der Verbrauch ein Bruchteil davon. Absichern über:
+**Folgen für den 5-V-Kreis** ([power_supply](../power_supply.md)): Am 5-V-Buck (5,5 A) hängen auch ESP32, Sensorik und die Umwälzpumpe (bis 0,6 A). Volles Weiß ginge, wäre aber mit Abstand der größte Verbraucher im 5-V-Kreis. Im geplanten Betrieb (meist aus, gedimmt, wenige Icons) ist der Verbrauch ein Bruchteil davon. Absichern über:
 
 - **Strombegrenzung in der Firmware:** Summe der Helligkeit aller Pixel deckeln, sodass die Matrix nie mehr als z. B. 1 A ziehen kann, egal was angezeigt wird.
 - Versorgung der Matrix direkt vom Buck über die POWER1-Buchse, nicht über das ESP32-Board. Der 220-µF-Elko auf der Platine fängt einen Teil der Scan-Stromspitzen ab.

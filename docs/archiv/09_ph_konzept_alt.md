@@ -7,7 +7,7 @@ decisions: [E33]
 ---
 # 09 · Sensorik: ursprüngliches pH-Konzept (veraltet)
 
-> Herausgelöst aus [09](../konzept/09_sensorik.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Warum es keine pH-Sonde im Gerät gibt, steht in 09 (Abschnitt „pH-Wert“) und in E33 und V21 in [07](../../project/decisions.md). Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [09](../../hardware/sensors/ph.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Warum es keine pH-Sonde im Gerät gibt, steht in 09 (Abschnitt „pH-Wert“) und in E33 und V21 in [07](../../project/decisions.md). Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Archiv: ursprüngliches pH-Konzept
 
@@ -17,7 +17,7 @@ decisions: [E33]
 - Kurzfristig, Beispiele: „CO2-Flasche leer, ATO-Timeout, Heizung wirkt nicht“
 - Langfristig, Beispiele: „Verdunstungsmuster, Leitwerttrend, Elektrodendrift, Verbrauchsprognosen“
 
-**Aus [02_hardware.md](../konzept/02_hardware.md):**
+**Aus [02_hardware.md](../../hardware/overview.md):**
 - Grundsätze: „Temperatur, Leitwert und pH werden doppelt gemessen. Widersprechen sich zwei Sensoren, geht das System in einen sicheren Zustand.“
 - Komponenten:
 
@@ -57,7 +57,7 @@ decisions: [E33]
 
 ## Aus 09: Folgen für den Rest des Konzepts
 
-> Verschoben aus [09](../konzept/09_sensorik.md), Abschnitt „pH-Wert“, im Umbau B4b1 (02.11.2026). Die Tabelle ist unverändert. Sie stellt das alte pH-Konzept dem Stand nach E33 gegenüber. Was heute gilt, steht in [03](../konzept/03_firmware_und_betrieb.md) und [09](../konzept/09_sensorik.md). Die Zeile „Galvanische Trennung“ ist überholt: Das Leitwert-Board ist isoliert (E69).
+> Verschoben aus [09](../../hardware/sensors/ph.md), Abschnitt „pH-Wert“, im Umbau B4b1 (02.11.2026). Die Tabelle ist unverändert. Sie stellt das alte pH-Konzept dem Stand nach E33 gegenüber. Was heute gilt, steht in [03](../konzept/03_firmware_und_betrieb.md) und [09](../../hardware/sensors/ph.md). Die Zeile „Galvanische Trennung“ ist überholt: Das Leitwert-Board ist isoliert (E69).
 
 | Bereich | Vorher | Jetzt |
 |---|---|---|

@@ -41,7 +41,7 @@ NICHT hinter dem Hauptschalter: F1 3 A → 5-V-Buck → ESP32, Watchdog, Sensori
 
 Jede kritische Last hat damit **zwei Schalter in Reihe**: den gemeinsamen Hauptschalter und ihren eigenen (ein D4184, bei den Dosierpumpen ein P-MOSFET, E96). Sie läuft nur, wenn beide eingeschaltet sind. Ein durchlegierter Schalter lässt sich so trotzdem abschalten.
 
-Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48). Eine Hauptsicherung gibt es nicht (E49). Werte, Bauform und Begründung: Abschnitt „Absicherung“ in [02](../docs/konzept/02_hardware.md).
+Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48). Eine Hauptsicherung gibt es nicht (E49). Werte, Bauform und Begründung: Abschnitt „Absicherung“ in [power_supply](power_supply.md).
 
 ## Hauptschalter: P-Kanal-MOSFET auf der Plus-Seite
 
@@ -49,7 +49,7 @@ Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48)
 
 Ein Schalter kann auf der Plus-Seite vor der Last sitzen (**high-side**) oder auf der Masse-Seite nach der Last (**low-side**). Die D4184 der einzelnen Lasten sind low-side, das bleibt so. Ausnahme sind die Dosierpumpen: Aus demselben Grund wie unten haben sie eigene High-side-Schalter (E96).
 
-Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [02](../docs/konzept/02_hardware.md)).
+Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [hardware/overview](overview.md)).
 
 ### Bauteile
 
@@ -61,9 +61,9 @@ Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, P
 | UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, über 2,2 kΩ am Gate, je mit Basiswiderstand 10 kΩ und Pull-down an der Basis 100 kΩ (E82, E87) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein**. Mit dem Teiler aus 10 kΩ und 2,2 kΩ liegen dann ca. −9,8 V zwischen Gate und Source, dort gilt etwa der Datenblattwert bei −10 V (19,5 mΩ). Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Ein 2N7000 wäre dafür zu knapp (V61) |
 | Sanftes Einschalten | 220 nF zwischen Gate und Drain, 3,3 µF zwischen Gate und Source (E87) | Siehe unten |
 
-**Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Ob der SUP53P06-20-E3 dabei und beim Einschalten in einen Kurzschluss im sicheren Arbeitsbereich bleibt, ist nur abgeschätzt, nicht am Diagramm im Datenblatt geprüft (AA-04 in [15_review_protokoll](../docs/archiv/15_review_protokoll.md), Test in [open_questions](../project/open_questions.md)). Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](../docs/konzept/02_hardware.md)).
+**Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Ob der SUP53P06-20-E3 dabei und beim Einschalten in einen Kurzschluss im sicheren Arbeitsbereich bleibt, ist nur abgeschätzt, nicht am Diagramm im Datenblatt geprüft (AA-04 in [15_review_protokoll](../docs/archiv/15_review_protokoll.md), Test in [open_questions](../project/open_questions.md)). Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([power_supply](power_supply.md)).
 
-**Strom:** Bis Prio 4 höchstens ca. 5 A. Ab Prio 6 im Sommer üblich ca. 7–9 A (Peltier und Heizer laufen nie gleichzeitig), im ungünstigsten Fall ca. 11,2 A (Strombedarf in [02](../docs/konzept/02_hardware.md)). **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
+**Strom:** Bis Prio 4 höchstens ca. 5 A. Ab Prio 6 im Sommer üblich ca. 7–9 A (Peltier und Heizer laufen nie gleichzeitig), im ungünstigsten Fall ca. 11,2 A (Strombedarf in [power_supply](power_supply.md)). **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
 
 ### Sanftes Einschalten
 

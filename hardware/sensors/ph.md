@@ -54,8 +54,8 @@ Das Handmessgerät hat dieselbe Art Elektrode und altert genauso. Deshalb:
 
 ## Folgen für den Rest des Konzepts
 
-Ohne pH-Sonde ist das CO2 rein zeitgesteuert, und das Gerät hat keine eigenen CO2-Diagnosen. Was das für Dosierung, Diagnosen, Ausfälle und Wartung heißt, steht in [03](03_firmware_und_betrieb.md) und [10](10_aktorik.md#co2-anlage). Die Gegenüberstellung mit dem verworfenen pH-Konzept steht im [Archiv](../archiv/09_ph_konzept_alt.md#aus-09-folgen-für-den-rest-des-konzepts).
+Ohne pH-Sonde ist das CO2 rein zeitgesteuert, und das Gerät hat keine eigenen CO2-Diagnosen. Was das für Dosierung, Diagnosen, Ausfälle und Wartung heißt, steht in [03](../../docs/konzept/03_firmware_und_betrieb.md) und [co2](../actuators/co2.md). Die Gegenüberstellung mit dem verworfenen pH-Konzept steht im [Archiv](../../docs/archiv/09_ph_konzept_alt.md#aus-09-folgen-für-den-rest-des-konzepts).
 
 **Bewusst akzeptiert:** Das Gerät merkt nicht selbst, wenn die CO2-Flasche leer ist oder zu viel CO2 ins Wasser geht. Eine leere Flasche ist für die Tiere ungefährlich. Gegen Überdosierung schützt die passive Drossel (Ebene 3). Deshalb ist die konservative Einstellung des Nadelventils besonders wichtig.
 
-Die angesehenen pH-Sensoren stehen im [Archiv](../archiv/09_sensorik_recherche.md#angesehene-ph-sensoren), das verworfene pH-Konzept mit den Textstellen, die dafür aus den anderen Dateien verschoben wurden, ebenfalls ([altes pH-Konzept](../archiv/09_ph_konzept_alt.md)).
+Die angesehenen pH-Sensoren stehen im [Archiv](../../docs/archiv/09_sensorik_recherche.md#angesehene-ph-sensoren), das verworfene pH-Konzept mit den Textstellen, die dafür aus den anderen Dateien verschoben wurden, ebenfalls ([altes pH-Konzept](../../docs/archiv/09_ph_konzept_alt.md)).

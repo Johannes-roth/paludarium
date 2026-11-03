@@ -28,7 +28,7 @@ Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung u
 
 **Zu den verwirrenden Angaben:**
 - „**3W USB**“ auf der Verpackung heißt: 5-V-Pumpe mit USB-Stecker (USB liefert 5 V). Die Pumpe selbst braucht kein USB-Protokoll, nur 5 V Gleichspannung. **Anschluss (E95, E99):** Stecker abschneiden, Kabel durch die Kabelverschraubung, dann einen JST-XH-Stecker anlöten. Der USB-Stecker passt nicht durch die Kabelverschraubung, und sein Metallgehäuse dürfte die geschaltete Masse nicht berühren.
-- „**1–3 W**“ ist der Bereich, in dem sie je nach Gegendruck arbeitet. Für die Stromplanung zählt der Höchstwert 3 W (ca. 0,6 A, [02](02_hardware.md)).
+- „**1–3 W**“ ist der Bereich, in dem sie je nach Gegendruck arbeitet. Für die Stromplanung zählt der Höchstwert 3 W (ca. 0,6 A, [power_supply](../power_supply.md)).
 - „**Hmax 120 cm**“ und „**Qmax 150 L/h**“ sind Höchstwerte, die nicht gleichzeitig erreicht werden. Im Terra 30 sind Förderhöhe und Durchflussregler bremsend, der echte Durchfluss liegt darunter `[Einschätzung]`.
 
 **Offen:** Reicht die Förderung für eine halb gefüllte Kaskadenrinne (Voraussetzung für den Mistflow)? Steht in [open_questions](../../project/open_questions.md).

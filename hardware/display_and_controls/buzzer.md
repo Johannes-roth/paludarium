@@ -7,7 +7,7 @@ decisions: [E12, E85, E121]
 ---
 # Tongeber
 
-**Piezo, kein Lautsprecher** (E12): bestellt ist der PUI Audio AT-2440-TWT-R (E121, [02](02_hardware.md)). Zur Einordnung der Vergleich:
+**Piezo, kein Lautsprecher** (E12): bestellt ist der PUI Audio AT-2440-TWT-R (E121, [hardware/overview](../overview.md)). Zur Einordnung der Vergleich:
 
 | | Passiver Piezo + Transistor | Kleiner Lautsprecher + I²S-Verstärker (z. B. MAX98357A) |
 |---|---|---|
@@ -24,4 +24,4 @@ decisions: [E12, E85, E121]
 | **Tastverhältnis** (Software) | Leiser, aber der Ton wird dünner und schnarrender, weil die Obertöne relativ stärker werden. Grob gestuft, bei sehr kleinen Werten klickt es eher |
 | **Treiberspannung** (Hardware) | Leiser bei **gleichem Klang**. Deshalb zwei Spannungsstufen: niedrig für Bedienungstöne am Gerät, 12 V für Alarme |
 
-Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [02](02_hardware.md)). Die Teile dafür sind mitbestellt ([Bestellliste](../../hardware/order_list.md)).
+Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [hardware/overview](../overview.md)). Die Teile dafür sind mitbestellt ([Bestellliste](../order_list.md)).

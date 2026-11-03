@@ -7,20 +7,20 @@ decisions: [E36, E42, E96, E108, E112]
 ---
 # ATO-Pumpe (Nachfüllen)
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../archiv/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [hardware/actuators/heating.md](../../hardware/actuators/heating.md).
+Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../../docs/archiv/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [hardware/overview.md](../overview.md), die Sensoren stehen in [hardware/sensors/](../sensors/index.md). Der Heizer hat eine eigene Datei: [hardware/actuators/heating.md](heating.md).
 
 ## Anforderung
 
 | Größe | Wert |
 |---|---|
-| Wasserfläche | Vorderes Becken innen 29 × 20,5 cm ≈ **595 cm²** (gemessen). Dazu die Filterkammern, abzüglich allem, was durch die Oberfläche ragt (siehe [12](12_bestand_dooa.md)) |
+| Wasserfläche | Vorderes Becken innen 29 × 20,5 cm ≈ **595 cm²** (gemessen). Dazu die Filterkammern, abzüglich allem, was durch die Oberfläche ragt (siehe [12](../../docs/konzept/12_bestand_dooa.md)) |
 | Abstand der Füllstandssensoren | 3 mm = 0,3 cm |
 | **Volumen zwischen den Sensoren** | **ca. 180 ml** |
 | Verdunstung (**Annahme**, noch nicht gemessen) | ca. 2 l pro Woche ≈ 285 ml pro Tag |
 | Daraus | ca. 1–3 Füllvorgänge pro Tag, unter 10 Minuten Laufzeit pro Tag |
 
 - Für das Volumen pro Millimeter Pegel zählt nur die **Wasserfläche** auf Höhe der Sensoren. Bodengrund und Hardscape unter Wasser verdrängen zwar Volumen, ändern daran aber nichts. Weniger wird es nur durch Steine, Äste oder Landteil, die durch die Oberfläche ragen. Mehr wird es durch die Filterkammern, die mit dem vorderen Becken verbunden sind. **Vor Inbetriebnahme einmal von Hand mit Messbecher prüfen.**
-- Die Verdunstung von 2 l pro Woche entspricht knapp 5 mm Pegel pro Tag. Das ist eher hoch angesetzt (Nebler, offenes Becken). Im Betrieb messen, die Plattform lernt den echten Wert ohnehin (siehe [03](03_firmware_und_betrieb.md)).
+- Die Verdunstung von 2 l pro Woche entspricht knapp 5 mm Pegel pro Tag. Das ist eher hoch angesetzt (Nebler, offenes Becken). Im Betrieb messen, die Plattform lernt den echten Wert ohnehin (siehe [03](../../docs/konzept/03_firmware_und_betrieb.md)).
 - Weitere Anforderungen: Steuerung über den ESP32 (kein Fertiggerät), möglichst leise (Schlafzimmer), möglichst kompakt.
 
 ## Erkenntnis: Lautstärke
@@ -31,7 +31,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile,
 - **Wirksamster Hebel: Entkopplung.** Pumpe nicht direkt auf Möbelholz schrauben, sondern auf Sorbothane oder Moosgummi oder in eine gedämmte Box. Der Unterschied ist meist größer als der zwischen den Motorkonzepten.
 - **Zweiter Hebel: langsam fahren.** Die langsamste Einstellung wählen, die die Menge in akzeptabler Zeit schafft.
 
-Der Vergleich zwischen DC-Getriebemotor und Schrittmotor und die angesehenen Pumpen (V24) stehen im [Archiv](../archiv/10_aktorik_recherche.md).
+Der Vergleich zwischen DC-Getriebemotor und Schrittmotor und die angesehenen Pumpen (V24) stehen im [Archiv](../../docs/archiv/10_aktorik_recherche.md).
 
 ## Entscheidung: DFRobot Gravity DFR0523 (E36)
 
@@ -44,7 +44,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 5. **Drei Rollen, geringe Pulsation:** konstruktiv günstig für ruhigen Lauf (Video-Eindruck, mit Vorbehalt).
 6. **Preis-Leistung:** ein Drittel der Schrittmotor-Variante bei deutlich weniger Integrationsaufwand.
 
-**Bewusst in Kauf genommen:** Die Fördermenge ist nicht zählbar. Dosiert wird zeitbasiert, die Füllstandssensoren bleiben die maßgebliche Referenz. Der Restmengen-Zähler (siehe [03](03_firmware_und_betrieb.md)) wird dadurch ungenauer. Optional absicherbar durch eine **Wägezelle (HX711) unter dem Vorratsbehälter**, die gleichzeitig vor einem leeren Kanister warnt.
+**Bewusst in Kauf genommen:** Die Fördermenge ist nicht zählbar. Dosiert wird zeitbasiert, die Füllstandssensoren bleiben die maßgebliche Referenz. Der Restmengen-Zähler (siehe [03](../../docs/konzept/03_firmware_und_betrieb.md)) wird dadurch ungenauer. Optional absicherbar durch eine **Wägezelle (HX711) unter dem Vorratsbehälter**, die gleichzeitig vor einem leeren Kanister warnt.
 
 ## Umsetzung im Konzept
 
@@ -55,7 +55,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
   - Die ATO-Pumpe ist eine **kritische Last** (Überschwemmung). Sie muss stromlos werden können, wenn Watchdog oder Firmware es verlangen, statt sich nur auf ein Stopp-Signal zu verlassen (Prinzip „sichere Zustände in Hardware“, E5).
   - **Plus statt Masse schalten:** Signal und Masse liegen am selben Stecker. Würde die Masse abgetrennt, flösse Strom über die Servo-Leitung in den ESP32 (V64).
 - Elko 1000 µF am Ausgang des Pumpen-Buck gegen Spannungseinbruch beim Anlauf.
-- Masse von Pumpe und ESP32 bleibt immer verbunden. Anschluss Gravity PH2.0-3P, Adapterkabel liegt bei. Leitungen und Werte in der [Verbindungstabelle](../../hardware/connection_table.md), Baugruppe G.
+- Masse von Pumpe und ESP32 bleibt immer verbunden. Anschluss Gravity PH2.0-3P, Adapterkabel liegt bei. Leitungen und Werte in der [Verbindungstabelle](../connection_table.md), Baugruppe G.
 - Keine Freilaufdiode nötig, der Treiber ist integriert.
 - **Firmware sendet nie Pulse im Rückwärtsbereich** (> 1600 µs) und begrenzt den Wert hart. Rückwärts würde Beckenwasser in den Vorratsbehälter pumpen.
 
@@ -80,10 +80,10 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 ## Dünger-Pumpe: ebenfalls DFR0523 (E42)
 
-Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([02](02_hardware.md)). Der Schalter ist ein P-Kanal-MOSFET in der Plus-Leitung (E96).
+Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([hardware/overview](../overview.md)). Der Schalter ist ein P-Kanal-MOSFET in der Plus-Leitung (E96).
 
 ## Widersprüche zwischen Recherche und Konzept (offen)
 
 **1. Bedeutung der zwei Füllstandssensoren.** Die Recherche nutzt die Sensoren als **Start** (unten) und **Stopp** (oben, 3 mm höher), dazwischen 180 ml. Das Konzept (E31) nutzt Sensor 1 für Start *und* Stopp und Sensor 2 als **eigenen Überfüllschutz**. Beides geht nicht mit zwei Sensoren. Optionen in [open_questions](../../project/open_questions.md).
 
-**2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [12](12_bestand_dooa.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.
+**2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [12](../../docs/konzept/12_bestand_dooa.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.

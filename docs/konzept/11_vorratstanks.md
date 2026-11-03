@@ -7,7 +7,7 @@ decisions: [E7, E37]
 ---
 # 11 · Vorratstanks
 
-Das Gerät braucht zwei Vorräte: **Osmosewasser (RO) für die ATO** und **Flüssigdünger** für die Dünger-Pumpe. Als Standort kommen der schmale Spalt hinter dem Becken und ein Platz unter dem Becken in Frage (E78), das ist offen ([open_questions](../../project/open_questions.md)). Hier steht, wie die Tanks gebaut und angeschlossen werden. Die Pumpen stehen in [10_aktorik.md](10_aktorik.md), der Füllstand im Becken in [02_hardware.md](02_hardware.md) und [09_sensorik.md](09_sensorik.md).
+Das Gerät braucht zwei Vorräte: **Osmosewasser (RO) für die ATO** und **Flüssigdünger** für die Dünger-Pumpe. Als Standort kommen der schmale Spalt hinter dem Becken und ein Platz unter dem Becken in Frage (E78), das ist offen ([open_questions](../../project/open_questions.md)). Hier steht, wie die Tanks gebaut und angeschlossen werden. Die Pumpen stehen in [hardware/actuators/dosing_pumps.md](../../hardware/actuators/dosing_pumps.md), der Füllstand im Becken in [hardware/sensors/water_level.md](../../hardware/sensors/water_level.md).
 
 ## Anforderungen
 
@@ -75,7 +75,7 @@ Für RO-Wasser und Dünger wird alles doppelt gebraucht. Bezugsquelle der Nespre
   - Prüfen, dass die Pumpe im Stillstand sicher klemmt (siehe Prototyp-Tests in [open_questions](../../project/open_questions.md)).
 - **Heberwirkung:** Steht der Tankboden höher als der Schlauchauslass im Becken, will die Flüssigkeit von selbst fließen. Steht er tiefer und taucht der Auslass ins Wasser, will Beckenwasser zurück in den Tank. In beiden Fällen hält nur die Pumpe dagegen. Naheliegende Abhilfe: **Auslass oberhalb der Wasserlinie** enden lassen, dann kann nichts zurücklaufen. Offen.
 - **Neue Leckstelle am Tankplatz.** Basis, Dichtung und Klebestelle sind Stellen, an denen es tropfen kann, und die Pumpe dichtet nur die Strecke hinter der Basis ab. Ein Leckagesensor am Tankplatz ist trotzdem nicht vorgesehen, weil der Tank wenig fasst (E7, V58).
-- **Größe des RO-Tanks:** Es gilt die Grenze aus E7. Das vordere Becken hat ca. 595 cm² Wasserfläche (gemessen), 1 cm freie Höhe fasst also knapp 600 ml. Rand gibt es kaum, befüllbar ist bis 2 mm unter die Kante. Der freie Platz entsteht nur dadurch, dass der Arbeitspegel tiefer liegt: Bei 1 cm Abstand darf der RO-Tank ca. 0,6 l fassen, das reicht etwa 2 Tage (siehe [10](10_aktorik.md), [12](12_bestand_dooa.md)). Der Eigenbau hat den Vorteil, dass sich das Volumen genau darauf abstimmen lässt.
+- **Größe des RO-Tanks:** Es gilt die Grenze aus E7. Das vordere Becken hat ca. 595 cm² Wasserfläche (gemessen), 1 cm freie Höhe fasst also knapp 600 ml. Rand gibt es kaum, befüllbar ist bis 2 mm unter die Kante. Der freie Platz entsteht nur dadurch, dass der Arbeitspegel tiefer liegt: Bei 1 cm Abstand darf der RO-Tank ca. 0,6 l fassen, das reicht etwa 2 Tage (siehe [dosing_pumps](../../hardware/actuators/dosing_pumps.md), [12](12_bestand_dooa.md)). Der Eigenbau hat den Vorteil, dass sich das Volumen genau darauf abstimmen lässt.
 
 ## Wartung
 

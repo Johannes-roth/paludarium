@@ -17,15 +17,15 @@ Beim Lesen aufgefallen, bewusst nicht nebenbei aufgeräumt:
 
 | Datei | Fund | Art |
 |---|---|---|
-| [02](../konzept/02_hardware.md) | Abschnitt „Lastmanagement“ beschreibt ausführlich die Verriegelung für das GST160A12, obwohl das GST220A12 gewählt ist. **Erledigt am 28.10.2026** | Veraltet |
-| [02](../konzept/02_hardware.md) | Bei den Strom-Szenarien: „Beim Festlegen des Netzteils neu rechnen“, das Netzteil ist festgelegt. **Erledigt am 28.10.2026** | Veraltet |
-| [02](../konzept/02_hardware.md), [08](../../project/open_questions.md) | Die Frage zur Rolle der ATO-Sensoren steht als ⚠️-Hinweis in 02 und noch einmal in 08. **Erledigt am 01.11.2026** (A2): in 02 nur noch ein Verweis auf 08 | Doppelt, offene Frage außerhalb von 08 |
-| [02](../konzept/02_hardware.md) | „Beim Kauf prüfen“ bei den Füllstandssensoren, obwohl der SEN0205 gewählt und beide Punkte (5 V, Spannungsteiler) erledigt sind. **Erledigt am 28.10.2026** (Spannungsteiler seitdem durch E92 ersetzt) | Veraltet |
+| [02](../../hardware/power_supply.md) | Abschnitt „Lastmanagement“ beschreibt ausführlich die Verriegelung für das GST160A12, obwohl das GST220A12 gewählt ist. **Erledigt am 28.10.2026** | Veraltet |
+| [02](../../hardware/power_supply.md) | Bei den Strom-Szenarien: „Beim Festlegen des Netzteils neu rechnen“, das Netzteil ist festgelegt. **Erledigt am 28.10.2026** | Veraltet |
+| [02](../../hardware/sensors/water_level.md), [08](../../project/open_questions.md) | Die Frage zur Rolle der ATO-Sensoren steht als ⚠️-Hinweis in 02 und noch einmal in 08. **Erledigt am 01.11.2026** (A2): in 02 nur noch ein Verweis auf 08 | Doppelt, offene Frage außerhalb von 08 |
+| [02](../../hardware/sensors/water_level.md) | „Beim Kauf prüfen“ bei den Füllstandssensoren, obwohl der SEN0205 gewählt und beide Punkte (5 V, Spannungsteiler) erledigt sind. **Erledigt am 28.10.2026** (Spannungsteiler seitdem durch E92 ersetzt) | Veraltet |
 | [00](../konzept/00_README.md) | Das Schichtenbild nennt „Status-LED“ und „Tasten“, beide sind seit E12 (22.10.2026) entfallen bzw. offen. **Erledigt am 26.10.2026** | Veraltet |
-| [02](../konzept/02_hardware.md) | Die Strom-Szenarien rechnen noch mit 2× 12-V-Peristaltik statt DFR0523. **Erledigt am 28.10.2026** | Veraltet |
-| [10](../konzept/10_aktorik.md) | Abschnitt CO2, „Elektrik“: „eigene 2-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F6). **Erledigt am 28.10.2026** | Veraltet |
-| [10](../konzept/10_aktorik.md) | Abschnitt Kühlung, „Elektrik“: „10-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F2). **Erledigt am 28.10.2026** | Veraltet |
-| [10](../konzept/10_aktorik.md) | Die Sicherungswerte stehen in 10 noch einmal, statt auf „Absicherung“ in [02](../konzept/02_hardware.md) zu verweisen. **Erledigt am 28.10.2026** | Doppelt |
+| [02](../../hardware/power_supply.md) | Die Strom-Szenarien rechnen noch mit 2× 12-V-Peristaltik statt DFR0523. **Erledigt am 28.10.2026** | Veraltet |
+| [10](../../hardware/actuators/co2.md) | Abschnitt CO2, „Elektrik“: „eigene 2-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F6). **Erledigt am 28.10.2026** | Veraltet |
+| [10](../../hardware/actuators/cooling.md) | Abschnitt Kühlung, „Elektrik“: „10-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F2). **Erledigt am 28.10.2026** | Veraltet |
+| [10](../../hardware/actuators/index.md) | Die Sicherungswerte stehen in 10 noch einmal, statt auf „Absicherung“ in [02](../../hardware/power_supply.md) zu verweisen. **Erledigt am 28.10.2026** | Doppelt |
 
 ### Weitere Funde (23.10.2026, noch nicht bearbeitet)
 
@@ -33,7 +33,7 @@ Beim Einarbeiten von E56–E58 aufgefallen:
 
 | Datei | Fund | Art |
 |---|---|---|
-| [02](../konzept/02_hardware.md) | Zeile „I/O-Erweiterung“ nennt das Gate der Dünger-Pumpe am MCP23017, Pin-Bilanz und E41 führen es direkt am ESP32. **Erledigt am 28.10.2026** | Widerspruch |
+| [02](../../hardware/overview.md) | Zeile „I/O-Erweiterung“ nennt das Gate der Dünger-Pumpe am MCP23017, Pin-Bilanz und E41 führen es direkt am ESP32. **Erledigt am 28.10.2026** | Widerspruch |
 | [03](../konzept/03_firmware_und_betrieb.md) | „Verriegelungen und Sicherheitsregeln“ beschreibt die Verriegelung Nebler ⟷ Peltier als nötig für die Netzteil-Dimensionierung. Seit E29/E30 nur noch Reserve. **Erledigt am 28.10.2026** | Veraltet |
 | [14](../../hardware/watchdog_main_switch.md) | Das Schaubild nennt die Umwälzpumpe pauschal „dauerhaft an“. Seit E58 hängt sie über ein eigenes D4184 (Grundzustand an, in der Wartung aus). **Erledigt am 28.10.2026** | Veraltet |
 
@@ -53,16 +53,16 @@ Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hä
 
 | Datei | Fund | Klasse | Stand |
 |---|---|---|---|
-| [02](../konzept/02_hardware.md), [14](../../hardware/watchdog_main_switch.md) | **I²C-Bus als gemeinsamer Engpass** (Hinweis des Nutzers): Hängt er, frieren die Ausgänge des MCP23017 ein (offenes CO2-Ventil bleibt offen), Füllstand und Leck sind unlesbar, der ESP32 kann den Expander nicht selbst zurücksetzen, und der Watchdog merkt nichts | Unabhängigkeit der Schutzschichten | Gelöst: Ablauf für die Firmware (MA1), zweiter Bus sobald Pins frei (E100) |
+| [02](../../hardware/overview.md), [14](../../hardware/watchdog_main_switch.md) | **I²C-Bus als gemeinsamer Engpass** (Hinweis des Nutzers): Hängt er, frieren die Ausgänge des MCP23017 ein (offenes CO2-Ventil bleibt offen), Füllstand und Leck sind unlesbar, der ESP32 kann den Expander nicht selbst zurücksetzen, und der Watchdog merkt nichts | Unabhängigkeit der Schutzschichten | Gelöst: Ablauf für die Firmware (MA1), zweiter Bus sobald Pins frei (E100) |
 | [14](../../hardware/watchdog_main_switch.md) | Ein durchlegierter Hauptschalter, ein durchlegierter BC547 oder ein offener Gate-Pull-up ist still, die zweite Schicht fehlt dann unbemerkt | Unabhängigkeit der Schutzschichten | Gelöst: Rückmeldung und Selbsttest (E101) |
-| [10](../konzept/10_aktorik.md), [03](../konzept/03_firmware_und_betrieb.md) | Ein durchlegierter CO2-Schalter leitet nachts CO2 ein, ohne dass das Gerät es merkt | Sicherer Zustand pro Last | Gelöst: Rückmeldung des CO2-Schalters (E102) |
-| [02](../konzept/02_hardware.md) | Ein klemmender Ausgang des MCP23017 wirkt wie ein durchlegierter Schalter | Sicherer Zustand pro Last | Gelöst: Ausgänge zurücklesen (Firmware, MA6) |
-| [02](../konzept/02_hardware.md) | Die 5-V- und 3,3-V-Abgänge nach außen hatten keine eigene Sicherung: Ein nasses Kabel an Pumpe, Matrix oder Sensor hätte ESP32, Watchdog und Alarm mitgenommen. Die Aussage in 02, ein nasses Kabel lege nicht das ganze Gerät lahm, galt nur für die 12-V-Zweige | Feuchte, Strombelastbarkeit | Gelöst: F7, F8, 47 Ω (E103) |
+| [10](../../hardware/actuators/co2.md), [03](../konzept/03_firmware_und_betrieb.md) | Ein durchlegierter CO2-Schalter leitet nachts CO2 ein, ohne dass das Gerät es merkt | Sicherer Zustand pro Last | Gelöst: Rückmeldung des CO2-Schalters (E102) |
+| [02](../../hardware/overview.md) | Ein klemmender Ausgang des MCP23017 wirkt wie ein durchlegierter Schalter | Sicherer Zustand pro Last | Gelöst: Ausgänge zurücklesen (Firmware, MA6) |
+| [02](../../hardware/power_supply.md) | Die 5-V- und 3,3-V-Abgänge nach außen hatten keine eigene Sicherung: Ein nasses Kabel an Pumpe, Matrix oder Sensor hätte ESP32, Watchdog und Alarm mitgenommen. Die Aussage in 02, ein nasses Kabel lege nicht das ganze Gerät lahm, galt nur für die 12-V-Zweige | Feuchte, Strombelastbarkeit | Gelöst: F7, F8, 47 Ω (E103) |
 | [03](../konzept/03_firmware_und_betrieb.md) | Mit falscher Uhrzeit (Knopfzelle leer) startet der Tag über die Fallback-Uhrzeit zur falschen Zeit, CO2 kann nachts laufen | Zustandswechsel | Gelöst: Regel für die Firmware (MA7) |
 | [03](../konzept/03_firmware_und_betrieb.md) | Ein dauernd laufender Nebler bringt bis zu 24 W Wärme ins Wasser, mehr als der Heizer | Wärme | Gelöst: Obergrenze 27 °C (E105, MA8) |
 | [07](../../project/decisions.md), E105 | Die Obergrenze schaltete „egal warum“ den Hauptschalter ab. Ab Stufe 3 hängt der Kühler dahinter: An einem heißen Tag hätte sie genau ihn abgeschaltet. Ohne Kühler hätte bei einer Hitzewelle tagelang das Nachfüllen gestanden. Außerdem hätte sie den Nebler gesperrt, den die Pflanzen brauchen | Sicherer Zustand pro Last, Betriebsmodi gegen Hardware | Gelöst: nicht abschalten, solange gekühlt wird, nach einer Stunde wieder an, wenn das Zimmer die Ursache ist, Nebler nie gesperrt (E105) |
 | [08](../../project/open_questions.md), FG20 | Ein klemmender Peltier-Schalter kühlt das Wasser dauernd ab, die Obergrenze fängt das nicht | Sicherer Zustand pro Last | Gelöst: Kühlkörperfühler, Lüfter nach dem Nachlauf aus (E106) |
-| [12](../konzept/12_bestand_dooa.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Gelöst: Strommessung (E109), am 28.10.2026 in Schritt 3 |
+| [12](../../hardware/actuators/circulation_pump.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Gelöst: Strommessung (E109), am 28.10.2026 in Schritt 3 |
 | [04](../konzept/04_bedienung_und_alarme.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Entschieden am 01.11.2026: kein Wert, man schaut hin (E65 korrigiert). 04 erledigt am 01.11.2026 (A4), dort auch die Seite „Luftfeuchte“ aus dem Karussell entfernt (Nutzer) |
 
 ### Neu zu bewerten nach der Ergänzung von E104 (28.10.2026)
@@ -96,27 +96,27 @@ Beim Ausfüllen der [Verbindungstabelle](../../hardware/connection_table.md) auf
 
 | Datei | Fund | Klasse | Stand |
 |---|---|---|---|
-| [02](../konzept/02_hardware.md), E42 | Die D4184 der Dosierpumpen schalten deren Masse ab. Die DFR0523 haben aber eine Signalleitung zum ESP32: Der Strom hätte sich den Rückweg über die Servo-Leitung gesucht, genau das Problem, wegen dem der Hauptschalter high-side ist ([14](../../hardware/watchdog_main_switch.md)) | Masse und Rückströme | Gelöst: P-MOSFET in der Plus-Leitung (E96, V64) |
-| [02](../konzept/02_hardware.md), E58, E83 | Der Pull-up der Umwälzpumpe hing an 3,3 V. Fällt der 3,3-V-Regler aus, hat er keine Spannung, und die Pumpe steht. E83 nahm das Gegenteil an | Sicherer Zustand pro Last, Unabhängigkeit | Gelöst: Pull-up auf 5 V, Abschalten über BC547 (E95, V63) |
-| [02](../konzept/02_hardware.md) | Der Spannungsteiler am SEN0205 zieht den Eingang nach GND. Ein abgefallenes Kabel hätte „trocken“ gemeldet: ATO pumpt, Überfüllschutz stumm | Offene Eingänge | Gelöst: Schottky-Diode und Pull-up, Kabelbruch = nass (E92, V62) |
-| [02](../konzept/02_hardware.md) | Die Pin-Bilanz rechnete mit 34 Pins. Auf dem DevKitC hängen aber die RGB-LED an GPIO38 (bei v1.0 GPIO48) und der USB-UART-Wandler an GPIO44. Es bleiben 32, alle belegt, Reserve erst nach dem Matrix-Test | Lieferbarkeit/Datenblatt, Zustandswechsel | Gelöst: Pinzuordnung E89 |
-| [02](../konzept/02_hardware.md) | Laut Datenblatt haben GPIO0, 43, 44 beim Reset einen Pull-up, GPIO39 danach, und GPIO18 einen High-Puls beim Einschalten. Ein Pull-up an einer Basis-Leitung hätte den BC547 des Hauptschalters beim Booten eingeschaltet | Zustandswechsel | Gelöst: solche Pins nur für Matrix-Daten und Eingänge mit Pull-up (E89) |
-| [02](../konzept/02_hardware.md) | Am MCP23017 können GPA7 und GPB7 laut aktuellem Datenblatt nur Ausgang sein | Datenblatt | Gelöst: dort nur Ausgänge (E89) |
-| [02](../konzept/02_hardware.md), [14](../../hardware/watchdog_main_switch.md) | Ein Kondensator nur zwischen Gate und Source hätte das Einschalten nicht gebremst (das Umschalten läuft im Miller-Plateau). Ein Kondensator nur zwischen Gate und Drain hätte Q1 beim Einstecken des laufenden Netzteils kurz eingeschaltet | Einschaltströme, Zustandswechsel | Gelöst: beide Kondensatoren, Werte E87. Am Prototyp prüfen ([08](../../project/open_questions.md)) |
+| [02](../../hardware/overview.md), E42 | Die D4184 der Dosierpumpen schalten deren Masse ab. Die DFR0523 haben aber eine Signalleitung zum ESP32: Der Strom hätte sich den Rückweg über die Servo-Leitung gesucht, genau das Problem, wegen dem der Hauptschalter high-side ist ([14](../../hardware/watchdog_main_switch.md)) | Masse und Rückströme | Gelöst: P-MOSFET in der Plus-Leitung (E96, V64) |
+| [02](../../hardware/overview.md), E58, E83 | Der Pull-up der Umwälzpumpe hing an 3,3 V. Fällt der 3,3-V-Regler aus, hat er keine Spannung, und die Pumpe steht. E83 nahm das Gegenteil an | Sicherer Zustand pro Last, Unabhängigkeit | Gelöst: Pull-up auf 5 V, Abschalten über BC547 (E95, V63) |
+| [02](../../hardware/sensors/water_level.md) | Der Spannungsteiler am SEN0205 zieht den Eingang nach GND. Ein abgefallenes Kabel hätte „trocken“ gemeldet: ATO pumpt, Überfüllschutz stumm | Offene Eingänge | Gelöst: Schottky-Diode und Pull-up, Kabelbruch = nass (E92, V62) |
+| [02](../../hardware/overview.md) | Die Pin-Bilanz rechnete mit 34 Pins. Auf dem DevKitC hängen aber die RGB-LED an GPIO38 (bei v1.0 GPIO48) und der USB-UART-Wandler an GPIO44. Es bleiben 32, alle belegt, Reserve erst nach dem Matrix-Test | Lieferbarkeit/Datenblatt, Zustandswechsel | Gelöst: Pinzuordnung E89 |
+| [02](../../hardware/overview.md) | Laut Datenblatt haben GPIO0, 43, 44 beim Reset einen Pull-up, GPIO39 danach, und GPIO18 einen High-Puls beim Einschalten. Ein Pull-up an einer Basis-Leitung hätte den BC547 des Hauptschalters beim Booten eingeschaltet | Zustandswechsel | Gelöst: solche Pins nur für Matrix-Daten und Eingänge mit Pull-up (E89) |
+| [02](../../hardware/overview.md) | Am MCP23017 können GPA7 und GPB7 laut aktuellem Datenblatt nur Ausgang sein | Datenblatt | Gelöst: dort nur Ausgänge (E89) |
+| [02](../../hardware/power_supply.md), [14](../../hardware/watchdog_main_switch.md) | Ein Kondensator nur zwischen Gate und Source hätte das Einschalten nicht gebremst (das Umschalten läuft im Miller-Plateau). Ein Kondensator nur zwischen Gate und Drain hätte Q1 beim Einstecken des laufenden Netzteils kurz eingeschaltet | Einschaltströme, Zustandswechsel | Gelöst: beide Kondensatoren, Werte E87. Am Prototyp prüfen ([08](../../project/open_questions.md)) |
 | [02](../konzept/02_hardware.md) | Für die Bahnen der EPLZON-Platinen ist keine Strombelastbarkeit angegeben. Die 20 A vor den Zweigsicherungen dürfen nicht über sie laufen | Strombelastbarkeit | Gelöst: Leistungspfade als Draht (E86) |
-| [02](../konzept/02_hardware.md) | Die Leitung von der Einspeisung zu F1 liegt vor F1, ist also nicht abgesichert und muss ebenfalls 20 A tragen | Reihenfolge von Schaltern und Sicherungen | Gelöst: 2,5 mm², kurz (A05) |
-| [02](../konzept/02_hardware.md), E85 | Die 12-V-Option des Piezos sollte „vor dem Hauptschalter“ abgreifen. Ein Abgriff direkt an der Einspeisung wäre ungesichert | Reihenfolge von Schaltern und Sicherungen | Gelöst: hinter F1 über 100 Ω (E91) |
-| [10](../konzept/10_aktorik.md) | Der Lüfter hat PWM- und Tacho-Leitung zum ESP32. Hinge seine Masse am Schalter des Peltier, flösse sein Strom bei ausgeschaltetem Peltier über diese Leitungen. Außerdem zieht der Lüfter PWM intern auf bis zu 5 V | Masse und Rückströme, Spannungspegel | Gelöst: Masse fest an GND, PWM über BC547 (E98) |
+| [02](../../hardware/power_supply.md) | Die Leitung von der Einspeisung zu F1 liegt vor F1, ist also nicht abgesichert und muss ebenfalls 20 A tragen | Reihenfolge von Schaltern und Sicherungen | Gelöst: 2,5 mm², kurz (A05) |
+| [02](../../hardware/overview.md), E85 | Die 12-V-Option des Piezos sollte „vor dem Hauptschalter“ abgreifen. Ein Abgriff direkt an der Einspeisung wäre ungesichert | Reihenfolge von Schaltern und Sicherungen | Gelöst: hinter F1 über 100 Ω (E91) |
+| [10](../../hardware/actuators/cooling.md) | Der Lüfter hat PWM- und Tacho-Leitung zum ESP32. Hinge seine Masse am Schalter des Peltier, flösse sein Strom bei ausgeschaltetem Peltier über diese Leitungen. Außerdem zieht der Lüfter PWM intern auf bis zu 5 V | Masse und Rückströme, Spannungspegel | Gelöst: Masse fest an GND, PWM über BC547 (E98) |
 | [13](../../hardware/display_and_controls/led_matrix.md) | Auf manchen HUB75-Panels ist Pin 8 GND statt E. Der Pegelwandler würde dann gegen Masse treiben | Verwechselbare Stecker, Spannungspegel | Gelöst: E über Jumper, erst nach Messung (E90). Gemessen am 28.10.2026: Pin 8 ist GND, JP1 bleibt offen |
-| [02](../konzept/02_hardware.md) | „D4184“ heißen zwei verschiedene Module, eines mit Optokoppler, das erst ab ca. 6 V Lastspannung arbeitet (für die 5-V-Umwälzpumpe ungeeignet). Ob die gemeinte Bauform einen Pull-down hat, war nicht zu klären | Lieferbarkeit, Offene Eingänge | Gelöst: Bauform festgelegt, eigener Pull-down an jedem Modul (E94). Messen beim Kauf ([08](../../project/open_questions.md)) |
-| [02](../konzept/02_hardware.md), E79 | Die Kabelbruch-Erkennung des Leckagesensors über den internen Pull-up setzt voraus, dass der Sensor trocken kräftig nach GND zieht. Ein Schaltplan des Moduls war nicht zu finden | Offene Eingänge | Offen: am Teil messen ([08](../../project/open_questions.md)) |
-| [10](../konzept/10_aktorik.md) | Ob die DFR0523 ein 3,3-V-Servo-Signal sicher erkennen, ist nicht dokumentiert | Spannungspegel | Offen: am Breadboard prüfen, Ausweichlösung in [08](../../project/open_questions.md) |
-| [10](../konzept/10_aktorik.md) | Das D4184-Modul ist bei 4,5 V am Gate spezifiziert. Für das Peltier in Stufe 3 (6,5 A) sind 3,3 V vom MCP23017 knapp | Spannungspegel, Wärme | Offen bis Stufe 3 ([08](../../project/open_questions.md)) |
+| [02](../../hardware/overview.md) | „D4184“ heißen zwei verschiedene Module, eines mit Optokoppler, das erst ab ca. 6 V Lastspannung arbeitet (für die 5-V-Umwälzpumpe ungeeignet). Ob die gemeinte Bauform einen Pull-down hat, war nicht zu klären | Lieferbarkeit, Offene Eingänge | Gelöst: Bauform festgelegt, eigener Pull-down an jedem Modul (E94). Messen beim Kauf ([08](../../project/open_questions.md)) |
+| [02](../../hardware/overview.md), E79 | Die Kabelbruch-Erkennung des Leckagesensors über den internen Pull-up setzt voraus, dass der Sensor trocken kräftig nach GND zieht. Ein Schaltplan des Moduls war nicht zu finden | Offene Eingänge | Offen: am Teil messen ([08](../../project/open_questions.md)) |
+| [10](../../hardware/actuators/dosing_pumps.md) | Ob die DFR0523 ein 3,3-V-Servo-Signal sicher erkennen, ist nicht dokumentiert | Spannungspegel | Offen: am Breadboard prüfen, Ausweichlösung in [08](../../project/open_questions.md) |
+| [10](../../hardware/actuators/cooling.md) | Das D4184-Modul ist bei 4,5 V am Gate spezifiziert. Für das Peltier in Stufe 3 (6,5 A) sind 3,3 V vom MCP23017 knapp | Spannungspegel, Wärme | Offen bis Stufe 3 ([08](../../project/open_questions.md)) |
 | [14](../../hardware/watchdog_main_switch.md) | Der Reset des MCP23017 hängt an EN. Ein Software-Neustart des ESP32 zieht EN nicht, die Ausgänge des Expanders bleiben dann auf dem alten Wert | Zustandswechsel | Für die Firmware festgehalten (Verbindungstabelle, „Folgen für die Firmware“, [08](../../project/open_questions.md)) |
-| [09](../konzept/09_sensorik.md) | Das EZO-EC kommt im UART-Modus und muss für I²C einmal umgestellt werden | Inbetriebnahme | Prüfpunkt in [08](../../project/open_questions.md) |
-| [12](../konzept/12_bestand_dooa.md) | Der USB-Stecker der Umwälzpumpe passt nicht durch eine Kabelverschraubung, und ein Metallgehäuse an der geschalteten Masse könnte den D4184 überbrücken | Feuchte, Masse | Gelöst: Stecker ab, JST-XH (E95, E99) |
+| [09](../../hardware/sensors/conductivity.md) | Das EZO-EC kommt im UART-Modus und muss für I²C einmal umgestellt werden | Inbetriebnahme | Prüfpunkt in [08](../../project/open_questions.md) |
+| [12](../../hardware/actuators/circulation_pump.md) | Der USB-Stecker der Umwälzpumpe passt nicht durch eine Kabelverschraubung, und ein Metallgehäuse an der geschalteten Masse könnte den D4184 überbrücken | Feuchte, Masse | Gelöst: Stecker ab, JST-XH (E95, E99) |
 | [18](../../project/project_plan.md) | Mit dem CO2-Ventil (Prio 2) kommt die erste Last, die den Tieren schaden kann. Hauptschalter und Watchdog gehören deshalb schon zu Prio 2, nicht erst zu den Heizern | Betriebsmodi gegen Hardware | Gelöst: Spalte Prio in der Verbindungstabelle, Hinweis in 18 |
-| [02](../konzept/02_hardware.md) | Das Modul des Lichtsensors fehlte in der Bauteilliste | Lieferbarkeit | Gelöst: Adafruit 4162 (E93) |
+| [02](../../hardware/overview.md) | Das Modul des Lichtsensors fehlte in der Bauteilliste | Lieferbarkeit | Gelöst: Adafruit 4162 (E93) |
 | [13](../../hardware/display_and_controls/led_matrix.md) | „13 GPIOs“ für die Matrix, die Pin-Bilanz rechnet 14 (6 Farbe, 5 Adresse, CLK, LAT, OE) | Widerspruch | Erledigt am 28.10.2026 |
 
 ### Funde aus Schritt 3 (28.10.2026)
@@ -194,10 +194,10 @@ Durch E108–E112 überholt. Nur notiert, aufgeräumt wird beim Umbau des Repos 
 
 | Datei | Fund | Art | Stand |
 |---|---|---|---|
-| [02](../konzept/02_hardware.md) | Controller-Zeile (N8R2, „Quad statt Octal“), Pin-Bilanz (36 bzw. 32 Pins, Reserve, zweiter Bus erst nach dem Matrix-Test), Hauptschalter und Dosierpumpen mit IPP120P04P4L-03, beide Schaubilder | Veraltet (E108, E112) | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md) | Controller-Zeile (N8R2, „Quad statt Octal“), Pin-Bilanz (36 bzw. 32 Pins, Reserve, zweiter Bus erst nach dem Matrix-Test), Hauptschalter und Dosierpumpen mit IPP120P04P4L-03, beide Schaubilder | Veraltet (E108, E112) | Erledigt am 01.11.2026 (A2) |
 | [03](../konzept/03_firmware_und_betrieb.md), Ausfallszenarien | „Wasser im Gerät“: Leck stoppt auch den Nebler | Veraltet (E110) | Erledigt am 01.11.2026 (A4) |
-| [09](../konzept/09_sensorik.md) | Nur ein I²C-Bus beschrieben, Strommesser fehlen | Veraltet (E108, E109) | Erledigt am 01.11.2026 (A2) |
-| [10](../konzept/10_aktorik.md) | Dosierpumpen: Schalter am ESP32 und Typ IPP120P04P4L-03. Umwälzpumpe und Nebler ohne Strommessung | Veraltet (E108, E109, E112) | Erledigt am 01.11.2026 (A2). Umwälzpumpe und Nebler beschreibt 10 nicht, die Strommessung steht in 02, 09 und 12 |
+| [09](../../hardware/sensors/overview.md) | Nur ein I²C-Bus beschrieben, Strommesser fehlen | Veraltet (E108, E109) | Erledigt am 01.11.2026 (A2) |
+| [10](../../hardware/actuators/dosing_pumps.md) | Dosierpumpen: Schalter am ESP32 und Typ IPP120P04P4L-03. Umwälzpumpe und Nebler ohne Strommessung | Veraltet (E108, E109, E112) | Erledigt am 01.11.2026 (A2). Umwälzpumpe und Nebler beschreibt 10 nicht, die Strommessung steht in 02, 09 und 12 |
 | [13](../../hardware/display_and_controls/led_matrix.md) | Zuordnung der Adressleitungen zu GPIO35–37 und GPIO47/48 als Reserve | Veraltet (E108) | Erledigt am 01.11.2026 (A2) |
 | [14](../../hardware/watchdog_main_switch.md) | Schaubild und Tabelle mit IPP120P04P4L-03, „Bei Ausbleiben“ ohne die 30 s bis zum Neustart, Ablauf „Verhalten nach einem Neustart“ | Veraltet (E111, E112) | Erledigt am 01.11.2026 (A2) |
 | [07](../../project/decisions.md), E77 | Begründung nennt „2× 2N7000“, seit E82 BC547 | Veraltet | Erledigt am 01.11.2026 |
@@ -241,7 +241,7 @@ HUB75-Pin 8 ist GND (E90). Dabei aufgefallen, noch nicht bearbeitet, damit der U
 
 | Datei | Fund | Art | Stand |
 |---|---|---|---|
-| [02](../konzept/02_hardware.md), Abschnitt „Reserve“ | „Gerechnet ist mit allen fünf Adressleitungen“. E (GPIO47) ist jetzt sicher frei, offen sind nur A–D, also GPIO48 | Veraltet | Erledigt am 01.11.2026 (A2), nach E108 neu geschrieben |
+| [02](../../hardware/overview.md), Abschnitt „Reserve“ | „Gerechnet ist mit allen fünf Adressleitungen“. E (GPIO47) ist jetzt sicher frei, offen sind nur A–D, also GPIO48 | Veraltet | Erledigt am 01.11.2026 (A2), nach E108 neu geschrieben |
 | [13](../../hardware/display_and_controls/led_matrix.md), „Ressourcen am S3“ | Nennt „5 Adresse“. E entfällt, und der RT5960 braucht nach Datenblatt vermutlich nur drei Leitungen | Veraltet | Erledigt am 01.11.2026 (A2) |
 | [Ausfallanalyse](../../hardware/failure_analysis.md), FD04 | Maßnahme „JP1 erst nach Messung“. Die Messung ist erfolgt, JP1 bleibt offen | Veraltet | Erledigt am 01.11.2026 (A3), seit E108 entfällt JP1 ganz |
 | [Verbindungstabelle](../../hardware/connection_table.md), D11 | GPIO47 hängt weiter an U7 A5, dessen Ausgang B5 auf den offenen JP1 führt. Wird GPIO47 als Reserve genutzt (zweiter I²C-Bus, E100), liegt U7 A5 an dieser Leitung. Vermutlich harmlos, solange JP1 offen bleibt | Zu prüfen | Erledigt am 28.10.2026 (E108): GPIO47 trägt jetzt die Adressleitung A über U7 A1, U7 A5 liegt an GND, JP1 entfällt |
@@ -324,7 +324,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 - [08](../../project/open_questions.md), „Kurzschluss hinter dem Strommesser des Neblers“: entschieden (E115), abgehakt im Review von PR #23.
 - [14](../../hardware/watchdog_main_switch.md), [18](../../project/project_plan.md): auf E114 verweisen (ATtiny vor dem Flashen über USB ziehen, Lebenszeichen und WLAN-Update früh). **14 erledigt am 01.11.2026 (A2)**, 18 am 01.11.2026 (A4).
 - [07](../../project/decisions.md), E99: „JST PH am Adafruit 4965“, der Sensor hat eine Stiftleiste (S4-13). **Erledigt am 01.11.2026.**
-- [02](../konzept/02_hardware.md), „Strombedarf“: „Hauptschalter: Bei 11,2 A und warmem Bauteil (ca. 4,4 mΩ) ca. 0,55 W“ gilt für den alten IPP120P04P4L-03. Mit dem SUP53P06-20-E3 sind es ca. 3,7 W (vor Prio 6 neu entscheiden, S4-05). **Erledigt am 01.11.2026 (A2).**
+- [02](../../hardware/power_supply.md), „Strombedarf“: „Hauptschalter: Bei 11,2 A und warmem Bauteil (ca. 4,4 mΩ) ca. 0,55 W“ gilt für den alten IPP120P04P4L-03. Mit dem SUP53P06-20-E3 sind es ca. 3,7 W (vor Prio 6 neu entscheiden, S4-05). **Erledigt am 01.11.2026 (A2).**
 
 - [Ausfallanalyse](../../hardware/failure_analysis.md), FD02: „Watchdog (Neustart nach ca. 1 s)“. Seit E111 fällt die Freigabe nach ca. 3 s weg, der Neustart kommt erst nach ca. 30 s. Hängt der ESP32 mit OE aktiv auf Low, kann eine Zeile also bis zu ca. 30 s leuchten (die Watchdogs in ESP-IDF starten bei den meisten Hängern früher neu). **Erledigt am 01.11.2026 (A3).**
 - [Ausfallanalyse](../../hardware/failure_analysis.md), „3,3-V-Regler des DevKitC aus“: Folge für die Matrix fehlt (S4-07). **Erledigt am 01.11.2026 (A3)**, dazu die neue Zeile FD05.
@@ -362,7 +362,7 @@ Nur notiert, aufgeräumt wird beim Umbau des Repos (E107).
 
 | Datei | Fund | Art | Stand |
 |---|---|---|---|
-| [02](../konzept/02_hardware.md) | RTC-Zeile nennt DFR0821 mit DS3232 und den Zusatzspeicher | Veraltet (E119) | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md) | RTC-Zeile nennt DFR0821 mit DS3232 und den Zusatzspeicher | Veraltet (E119) | Erledigt am 01.11.2026 (A2) |
 | [Ausfallanalyse](../../hardware/failure_analysis.md) | FF11 und MA7 nennen den Merker „im DS3232“, gilt gleich für den DS3231 | Veraltet (E119), harmlos | Erledigt am 01.11.2026 (A3) |
 
 ### Schlusscheck der Bestellliste (30. und 31.10.2026)
@@ -394,7 +394,7 @@ Nur notiert, aufgeräumt wird beim Umbau des Repos (E107). Was eine E-Nummer ber
 
 | Datei | Fund | Art | Stand |
 |---|---|---|---|
-| [02](../konzept/02_hardware.md) | Bedienelemente: E33-VT652 mit 16 Rasten. Tongeber: Murata PKM22, dazu „87 dB bei ±1,5 V“ (DigiKey nennt 75 dB bei 1,5 V) | Veraltet (E120, E121) | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md) | Bedienelemente: E33-VT652 mit 16 Rasten. Tongeber: Murata PKM22, dazu „87 dB bei ±1,5 V“ (DigiKey nennt 75 dB bei 1,5 V) | Veraltet (E120, E121) | Erledigt am 01.11.2026 (A2) |
 | [04](../konzept/04_bedienung_und_alarme.md) | „Elma E33 mit 16 Rasten“, „Gewählt ist der Murata PKM22EPPH4001-B0“ | Veraltet (E120, E121) | Erledigt am 01.11.2026 (A4) |
 | [17](../../hardware/display_and_controls/encoder.md) | Auf die VT652 ausgelegt: Bestellschlüssel, „32 Rasten wären zu fein“, Firmware-Hinweis „4 Flanken pro Raste“ | Veraltet (E120). Für die Firmware gilt die Verbindungstabelle, „Folgen für die Firmware“ | Erledigt am 01.11.2026 (A2) |
 | [07](../../project/decisions.md), E41 | „Board seit E108: -N8R8“ ohne Hinweis auf E118 | Veraltet (E118) | Erledigt am 01.11.2026 |
@@ -402,7 +402,7 @@ Nur notiert, aufgeräumt wird beim Umbau des Repos (E107). Was eine E-Nummer ber
 | [07](../../project/decisions.md), E90 | Breadboard noch mit Adafruit 2104. Der selbstgebaute Adapter (30.10.) steht nur in der Verbindungstabelle, ohne E-Nummer | Entscheidung ohne E-Nummer | Erledigt am 01.11.2026 (Nachtrag in E90) |
 | [07](../../project/decisions.md), E99 | „JST PH am Adafruit 4965“, laut Verbindungstabelle (Schritt 4) eine Stiftleiste | Widerspruch | Korrigiert am 01.11.2026 (Stiftleiste laut Adafruit), beim Auspacken bestätigen |
 | [08](../../project/open_questions.md), „Konkretes S3-Modul“ | nennt -N8R8 als letzten Stand | Veraltet (E118) | Erledigt am 01.11.2026 (A4) |
-| [12](../konzept/12_bestand_dooa.md) | CO2 „noch nicht gekauft“, laut [10](../konzept/10_aktorik.md) war der Stecker am 27.10. schon gemessen | Widerspruch | Erledigt am 01.11.2026 (A2): Set vorhanden, vom Nutzer nachgesehen. Auch in 10 und der Bestellliste |
+| [12](../konzept/12_bestand_dooa.md) | CO2 „noch nicht gekauft“, laut [10](../../hardware/actuators/co2.md) war der Stecker am 27.10. schon gemessen | Widerspruch | Erledigt am 01.11.2026 (A2): Set vorhanden, vom Nutzer nachgesehen. Auch in 10 und der Bestellliste |
 
 ### Zweiter Blick auf die Ausfallanalyse (31.10.2026)
 
@@ -452,7 +452,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | PR | Inhalt | Stand |
 |---|---|---|
 | A1 | Entscheidungen in [07](../../project/decisions.md): neu E124 (Wartung und Alarme), E65 (Nebler im Bauteiltest), Nachträge in E8, E41, E49, E77, E89, E90, E99. Frage „Bauteiltest und Alarme“ in [08](../../project/open_questions.md) abgehakt | umgesetzt am 01.11.2026 (PR #33) |
-| A2 | Hardware-Konzept auf den Stand E108–E123: [02](../konzept/02_hardware.md), [09](../konzept/09_sensorik.md), [10](../konzept/10_aktorik.md), [12](../konzept/12_bestand_dooa.md), [13](../../hardware/display_and_controls/led_matrix.md), [14](../../hardware/watchdog_main_switch.md), [17](../../hardware/display_and_controls/encoder.md), dazu das CO2-Set in der [Bestellliste](../../hardware/order_list.md) | umgesetzt am 01.11.2026 (PR #34) |
+| A2 | Hardware-Konzept auf den Stand E108–E123: [02](../../hardware/overview.md), [09](../../hardware/sensors/index.md), [10](../../hardware/actuators/index.md), [12](../konzept/12_bestand_dooa.md), [13](../../hardware/display_and_controls/led_matrix.md), [14](../../hardware/watchdog_main_switch.md), [17](../../hardware/display_and_controls/encoder.md), dazu das CO2-Set in der [Bestellliste](../../hardware/order_list.md) | umgesetzt am 01.11.2026 (PR #34) |
 | A3 | [Ausfallanalyse](../../hardware/failure_analysis.md), dazu E94 in der Verbindungstabelle und das Beispiel im [Aufbauplan](../../hardware/assembly_plan/README.md) | umgesetzt am 01.11.2026 (PR #35) |
 | A4 | Betrieb, Bedienung, Einstieg: [03](../konzept/03_firmware_und_betrieb.md), [04](../konzept/04_bedienung_und_alarme.md), [05](../konzept/05_apple_home.md), [06](../konzept/06_plattform.md), [01](../konzept/01_architektur.md), [00](../konzept/00_README.md), README, [18](../../project/project_plan.md), [08](../../project/open_questions.md), CLAUDE.md. Neue Aufgaben aus Teil A in 08 eingetragen | umgesetzt am 01.11.2026 (PR #36) |
 
@@ -463,13 +463,13 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | Datei | Fund | Art | Stand |
 |---|---|---|---|
 | [07](../../project/decisions.md), E89 | Begründung: „Werden nach dem Matrix-Test zwei Adressleitungen frei, sind es GPIO47 und GPIO48“. Seit E108 tragen beide Adressleitungen | Veraltet (E108) | Erledigt am 01.11.2026 (A1) |
-| [02](../konzept/02_hardware.md), [04](../konzept/04_bedienung_und_alarme.md) | „Pins für 1–2 Tasten bleiben am MCP23017 reserviert“. Seit E108 tragen sie die Pumpenschalter, Tasten bräuchten einen zweiten MCP23017 | Veraltet (E108) | 02 erledigt am 01.11.2026 (A2), 04 am 01.11.2026 (A4) |
-| [02](../konzept/02_hardware.md), [14](../../hardware/watchdog_main_switch.md) | Peltier in Grundsätzen, Komponenten und Schaubildern nur mit H-Brücke. In Stufe 3 schaltet ein D4184 (E97) | Ersetzte Teile | Erledigt am 01.11.2026 (A2) |
-| [02](../konzept/02_hardware.md), [14](../../hardware/watchdog_main_switch.md) | Die Strommesser U13 und U14 fehlten in Komponenten und Schaubildern | Veraltet (E109) | Erledigt am 01.11.2026 (A2) |
-| [02](../konzept/02_hardware.md) | Pegelwandler „14 für die Matrix, 2 frei“, seit E108 sind es 12 | Veraltet (E108) | Erledigt am 01.11.2026 (A2) |
-| [02](../konzept/02_hardware.md) | D4184-Module „schalten bei 3,3-V-GPIO durch“. Laut „Funde aus der Bestellung“ ist das im ungünstigsten Fall knapp, Test unter Last in 08 | Typwerte statt ungünstigstem Fall | Erledigt am 01.11.2026 (A2) |
-| [02](../konzept/02_hardware.md) | Watchdog-Zeile „frei wählbare Schonfrist“, Gehäuse „Hauptschalter wird nur lauwarm (E77)“ | Veraltet (E111, E112) | Erledigt am 01.11.2026 (A2) |
-| [10](../konzept/10_aktorik.md) | Dünger-Pumpe „jede mit eigenem D4184“, seit E96 ein P-MOSFET. CO2: Stand „noch nicht angekommen“, die Rückmeldung (E102) fehlte | Veraltet (E96, E102) | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md), [04](../konzept/04_bedienung_und_alarme.md) | „Pins für 1–2 Tasten bleiben am MCP23017 reserviert“. Seit E108 tragen sie die Pumpenschalter, Tasten bräuchten einen zweiten MCP23017 | Veraltet (E108) | 02 erledigt am 01.11.2026 (A2), 04 am 01.11.2026 (A4) |
+| [02](../../hardware/overview.md), [14](../../hardware/watchdog_main_switch.md) | Peltier in Grundsätzen, Komponenten und Schaubildern nur mit H-Brücke. In Stufe 3 schaltet ein D4184 (E97) | Ersetzte Teile | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md), [14](../../hardware/watchdog_main_switch.md) | Die Strommesser U13 und U14 fehlten in Komponenten und Schaubildern | Veraltet (E109) | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md) | Pegelwandler „14 für die Matrix, 2 frei“, seit E108 sind es 12 | Veraltet (E108) | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md) | D4184-Module „schalten bei 3,3-V-GPIO durch“. Laut „Funde aus der Bestellung“ ist das im ungünstigsten Fall knapp, Test unter Last in 08 | Typwerte statt ungünstigstem Fall | Erledigt am 01.11.2026 (A2) |
+| [02](../../hardware/overview.md) | Watchdog-Zeile „frei wählbare Schonfrist“, Gehäuse „Hauptschalter wird nur lauwarm (E77)“ | Veraltet (E111, E112) | Erledigt am 01.11.2026 (A2) |
+| [10](../../hardware/actuators/dosing_pumps.md) | Dünger-Pumpe „jede mit eigenem D4184“, seit E96 ein P-MOSFET. CO2: Stand „noch nicht angekommen“, die Rückmeldung (E102) fehlte | Veraltet (E96, E102) | Erledigt am 01.11.2026 (A2) |
 | [13](../../hardware/display_and_controls/led_matrix.md) | „Sicherer Zustand bei Absturz“ ohne den späten Neustart (E111) und ohne den Ausfall des 3,3-V-Reglers (E116) | Veraltet (E111, E116) | Erledigt am 01.11.2026 (A2) |
 | [14](../../hardware/watchdog_main_switch.md) | Kühlung und Kurzschlussschutz mit den Werten des IPP120P04P4L-03. Der sichere Arbeitsbereich des neuen Typs ist nur abgeschätzt (AA-04) | Ersetzte Teile | Erledigt am 01.11.2026 (A2), mit Hinweis auf AA-04 |
 | [Ausfallanalyse](../../hardware/failure_analysis.md), MA3 | Begründung „Nur beim Start“: Der Watchdog starte den ESP32 neu, sobald die Lebenszeichen ausbleiben. Seit E111 erst nach ca. 30 s, jeder Ausfall zählt aber für die Sperre. Außerdem läuft der Test „von Hand im Bauteiltest“ über einen Software-Neustart, genau dabei fehlen die Schritte 1 und 2 (AA-05) | Veraltet (E111), Widerspruch | Begründung korrigiert am 01.11.2026 (A3), AA-05 bleibt offen |
@@ -480,7 +480,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | [03](../konzept/03_firmware_und_betrieb.md) | Watchdog-Abschnitt und Ausfallszenario „Firmware hängt“ ohne die Zeiten aus E111. Strommessung fehlte bei den Diagnosen (E109, E115). Restrisiken E102 (CO2-Rückmeldung nachts) und E116 fehlten | Veraltet | Erledigt am 01.11.2026 (A4) |
 | [03](../konzept/03_firmware_und_betrieb.md), Ausfallszenarien | „Flackernder Strom → Notbetrieb“. Einen Notbetrieb beschreibt das Konzept nirgends, beim toten I²C-Bus ist er verworfen (V68) | Unklar | Frage in [08](../../project/open_questions.md), „Firmware und Betrieb“. In 03 als offen markiert |
 | [04](../konzept/04_bedienung_und_alarme.md) | „Zu prüfen: Was zeigt die Matrix, wenn die Firmware hängt?“ stand in 04 statt in 08 | Offene Frage außerhalb von 08 | Erledigt am 01.11.2026 (A4): als Test in 08, in 04 ein Verweis |
-| [04](../konzept/04_bedienung_und_alarme.md) | Piezo „Scheibe ca. 20 mm“, der PUI hat 24 mm (E121) | Veraltet (E121) | Erledigt am 01.11.2026 (A4) |
+| [04](../../hardware/display_and_controls/buzzer.md) | Piezo „Scheibe ca. 20 mm“, der PUI hat 24 mm (E121) | Veraltet (E121) | Erledigt am 01.11.2026 (A4) |
 | [08](../../project/open_questions.md) | „Werte für den Watchdog“ nannte noch eine Schonfrist nach dem Start (E111). In der Liste der Vorschläge aus dem zweiten Blick fehlten AA-04 und AA-06. Der Test des Hauptschalters nannte zuerst den IPP120P04P4L-03 | Veraltet, Lücke | Erledigt am 01.11.2026 (A4) |
 | [00](../konzept/00_README.md), [18](../../project/project_plan.md), CLAUDE.md | „Als Nächstes: Weg zur Bestellung“ bzw. Umbau ohne Teil A und B. In 18 fehlte der Schritt „Vorschläge aus dem zweiten Blick entscheiden“ | Veraltet | Erledigt am 01.11.2026 (A4), in 18 als Schritt 7 |
 

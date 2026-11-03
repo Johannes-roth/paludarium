@@ -17,7 +17,7 @@ decisions: [E73, E109]
 - **Verschleißteil:** Schwingplatte alle 3–4 Monate tauschen. Ersatz und Werkzeug liegen bei. Dabei Netzteil ziehen, Gerät aus dem Wasser nehmen und abtrocknen, den O-Ring unter der Platte nicht entfernen, weiße Seite nach oben `[Hersteller]`.
 - **Läuft nur periodisch,** nicht dauerhaft.
 
-- **Versorgung:** Das Original-Netzteil liefert **24 V DC, max. 1 A** (Hohlstecker, Mitte Plus) `[Typenschild]`. Das passt zum Konzept in [02](02_hardware.md): Boost-Wandler 12 → 24 V (Pololu U3V50F24, ca. 2 A, E73), eingangsseitig per D4184 geschaltet, gerechnet mit ca. 27 W inklusive Wandlerverlust. Der Mistflow kann also direkt vom Gerät versorgt werden, sein eigenes Netzteil entfällt. Die 1 A sind die Grenze des Netzteils, der echte Verbrauch ist vermutlich kleiner. Messen ist nicht nötig, weil alles auf die vollen 1 A ausgelegt ist. Im Betrieb misst das Gerät den Strom in der Zuleitung ohnehin (U13, E109), damit ein stehender Nebler auffällt.
+- **Versorgung:** Das Original-Netzteil liefert **24 V DC, max. 1 A** (Hohlstecker, Mitte Plus) `[Typenschild]`. Das passt zum Konzept in [hardware/overview](../overview.md): Boost-Wandler 12 → 24 V (Pololu U3V50F24, ca. 2 A, E73), eingangsseitig per D4184 geschaltet, gerechnet mit ca. 27 W inklusive Wandlerverlust. Der Mistflow kann also direkt vom Gerät versorgt werden, sein eigenes Netzteil entfällt. Die 1 A sind die Grenze des Netzteils, der echte Verbrauch ist vermutlich kleiner. Messen ist nicht nötig, weil alles auf die vollen 1 A ausgelegt ist. Im Betrieb misst das Gerät den Strom in der Zuleitung ohnehin (U13, E109), damit ein stehender Nebler auffällt.
 
 ## Quellen
 

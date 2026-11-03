@@ -31,12 +31,12 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 
 - Die Reihenfolge von Nadel- und Magnetventil gibt das Set vor. Funktional ist sie egal.
 - **Rückschlagventil:** außerhalb des Wassers, möglichst nah am Becken, Pfeil in Richtung Becken. Verhindert, dass bei leerer Kartusche oder geschlossenem Magnetventil Wasser in Blasenzähler, Ventil und Regler zurückläuft.
-- Schlauch durch die Brücke des Rucksacks (E78), das Becken wird nicht verändert ([12](12_bestand_dooa.md)). Diffusor in die Strömung der Umwälzpumpe.
+- Schlauch durch die Brücke des Rucksacks (E78), das Becken wird nicht verändert ([12](../../docs/konzept/12_bestand_dooa.md)). Diffusor in die Strömung der Umwälzpumpe.
 - **Kartusche nicht vorzeitig wechseln:** Beim Einschrauben wird sie angestochen. Eine halb volle Kartusche lässt sich nicht herausnehmen, ohne den Rest abzulassen.
 
 ## Elektrik
 
-- Zweig wie in [02](02_hardware.md): 12-V-Schiene → Hauptschalter → eigene Sicherung (Wert unter „Absicherung“ in [02](02_hardware.md)) → **D4184** → Magnetventil. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5, E94).
+- Zweig wie in [power_supply](../power_supply.md): 12-V-Schiene → Hauptschalter → eigene Sicherung (Wert unter „Absicherung“ in [power_supply](../power_supply.md)) → **D4184** → Magnetventil. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5, E94).
 - **Rückmeldung (E102):** Ein Spannungsteiler am geschalteten Minuspol zeigt dem MCP23017, ob das Ventil wirklich stromlos ist. So fällt ein durchlegierter Schalter auf, bevor er nachts CO2 einleitet. Was dann passiert, steht in E102 und E110.
 - **Ventilkabel nicht abschneiden.** Am Gehäuse eine passende Einbaubuchse vorsehen, dann bleibt das Ventil tauschbar und lässt sich mit dem beiliegenden Netzteil auch einzeln testen.
 - **Verwechslungsschutz:** durch Beschriftung von Kabeln und Anschlüssen (E80). Der Mistflow hat denselben Hohlstecker wie das Ventil.

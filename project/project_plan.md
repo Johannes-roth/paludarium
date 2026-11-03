@@ -12,7 +12,7 @@ decisions: [E72, E97, E107, E114, E117]
 Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand anfangen, sondern früh etwas Lauffähiges bauen und es Schritt für Schritt erweitern.
 
 - **Das Konzept (00–12, [led_matrix](../hardware/display_and_controls/led_matrix.md), [watchdog_main_switch](../hardware/watchdog_main_switch.md), [review](review.md), [encoder](../hardware/display_and_controls/encoder.md), [heating](../hardware/actuators/heating.md) und [working_with_claude](working_with_claude.md)) beschreibt das Zielbild.** Dieses Dokument legt nur die **Reihenfolge** fest.
-- **Was billig ist, wird gleich für den Endausbau ausgelegt:** Netzteil, Sicherungsplätze und Leitungen ([02](../docs/konzept/02_hardware.md)). So muss später nichts neu verkabelt werden.
+- **Was billig ist, wird gleich für den Endausbau ausgelegt:** Netzteil, Sicherungsplätze und Leitungen ([power_supply](../hardware/power_supply.md)). So muss später nichts neu verkabelt werden.
 - **Die Leitprinzipien gelten in jeder Stufe** ([overview](../getting_started/overview.md)). Sobald das Gerät eine Last schaltet, die den Tieren schaden kann, gelten dafür die sicheren Zustände und Verriegelungen aus [03](../docs/konzept/03_firmware_und_betrieb.md), auch wenn die Einstellungen noch im Code stehen.
 - **Teure Importe kommen spät:** Der Peltier-Kühler (Taiwan oder Singapur) und der Heizer (Japan oder USA) sind teuer in der Einfuhr. Heizen und Kühlen kommen deshalb zuletzt, nach eigenem Stufenplan (siehe unten).
 - Offene Fragen zum Plan stehen wie alle offenen Fragen in [open_questions](open_questions.md).
@@ -43,10 +43,10 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 | Prio | Aufgabe | Hinweis |
 |---|---|---|
 | 1 | Display testen | Lieferung aus China ist angekommen. Prüfliste in [led_matrix](../hardware/display_and_controls/led_matrix.md) |
-| 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: gleich der Elma E33 auf seinem Trägerplatinchen, auch auf dem Breadboard (E117, [encoder](../hardware/display_and_controls/encoder.md))<br>CO2: Magnetventil über D4184 ([10](../docs/konzept/10_aktorik.md#co2-anlage)). **Das Ventil ist die erste Last, die den Tieren schaden kann:** Hauptschalter, Watchdog, MCP23017, RTC und die Sicherungshalter gehören deshalb schon zu Prio 2 |
-| 3 | Vorhandene Hardware integrieren: Umwälzpumpe und Nebler | [12](../docs/konzept/12_bestand_dooa.md) |
-| 4 | Füllstand und Dosieranlage (ATO, Dünger)<br>Temperatur messen | Füllstand und Dosierung: [02](../docs/konzept/02_hardware.md), [10](../docs/konzept/10_aktorik.md), [11](../docs/konzept/11_vorratstanks.md)<br>Temperatur: 2× DS18B20 ([09](../docs/konzept/09_sensorik.md)), nur messen und anzeigen, noch nicht regeln |
-| 5 | Leitwert messen | Atlas EZO-EC ([09](../docs/konzept/09_sensorik.md)) |
+| 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: gleich der Elma E33 auf seinem Trägerplatinchen, auch auf dem Breadboard (E117, [encoder](../hardware/display_and_controls/encoder.md))<br>CO2: Magnetventil über D4184 ([co2](../hardware/actuators/co2.md)). **Das Ventil ist die erste Last, die den Tieren schaden kann:** Hauptschalter, Watchdog, MCP23017, RTC und die Sicherungshalter gehören deshalb schon zu Prio 2 |
+| 3 | Vorhandene Hardware integrieren: Umwälzpumpe und Nebler | [circulation_pump](../hardware/actuators/circulation_pump.md), [mister](../hardware/actuators/mister.md) |
+| 4 | Füllstand und Dosieranlage (ATO, Dünger)<br>Temperatur messen | Füllstand und Dosierung: [water_level](../hardware/sensors/water_level.md), [dosing_pumps](../hardware/actuators/dosing_pumps.md), [11](../docs/konzept/11_vorratstanks.md)<br>Temperatur: 2× DS18B20 ([temperature](../hardware/sensors/temperature.md)), nur messen und anzeigen, noch nicht regeln |
+| 5 | Leitwert messen | Atlas EZO-EC ([conductivity](../hardware/sensors/conductivity.md)) |
 | 6 | Temperatur regeln | Nach dem Stufenplan unten |
 
 ### Software
@@ -83,18 +83,18 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 
 ### Stufe 3: Kühler umbauen und einsetzen
 
-- Den AQ-75C nach dem Umbauplan in [10](../docs/konzept/10_aktorik.md#plan) umbauen: vorher einmal original als Referenz betreiben, Original-Steuerung raus, Noctua-Lüfter rein, Kälteblock und Kühlkörper ins eigene Gehäuse.
+- Den AQ-75C nach dem Umbauplan in [cooling](../hardware/actuators/cooling.md#plan) umbauen: vorher einmal original als Referenz betreiben, Original-Steuerung raus, Noctua-Lüfter rein, Kälteblock und Kühlkörper ins eigene Gehäuse.
 - **Noch ohne H-Brücke, also nur Kühlen.** Das Peltier wird in einer Richtung ein- und ausgeschaltet, über ein D4184 an F2 (E97). Ob 3,3 V am Gate reichen, ist offen ([open_questions](open_questions.md)).
 - Der Kühler kühlt im Sommer, die Nissō heizen im Winter. Beide arbeiten im Wechsel und nie gleichzeitig.
-- Lüfterregelung, Kühlkörperfühler und Tacho-Überwachung gehören schon zu dieser Stufe ([10](../docs/konzept/10_aktorik.md), Abschnitt Kühlung, „Elektrik“).
+- Lüfterregelung, Kühlkörperfühler und Tacho-Überwachung gehören schon zu dieser Stufe ([cooling](../hardware/actuators/cooling.md), „Elektrik“).
 
 ### Stufe 4: Heizen per Umpolen (optional)
 
-- H-Brücke (BTS7960) einbauen und Heizen durch Umpolen testen ([10](../docs/konzept/10_aktorik.md#heizen-durch-umpolen)).
+- H-Brücke (BTS7960) einbauen und Heizen durch Umpolen testen ([cooling](../hardware/actuators/cooling.md#heizen-durch-umpolen)).
 - **Reicht die Heizleistung, können die Nissō wieder raus.** Dann gibt es ein Bauteil weniger im Becken.
 - **Vermutlich das riskanteste Thema im Projekt:**
   - Es gibt keine Herstellerfreigabe für den Heizbetrieb.
   - Der Kühlkörper kann beschlagen, direkt neben der Elektronik.
   - Vor allem: **Das Peltier hat keinen eigenen Thermostat.** Bleibt es im Heizbetrieb hängen, bringt es mehr Wärme ins Wasser als die 75 W, die es aufnimmt, und nur Firmware und Hauptschalter halten es auf. Bei den Nissō greift zusätzlich ihr fester Thermostat (V6).
   - Fallen die Nissō weg, fällt deshalb auch diese zweite Grenze weg. Das bei der Entscheidung nach Stufe 4 mit abwägen.
-  - DYT nennt für einen Eigenumbau mit Heizen zwei Bedingungen: robuster Übertemperaturschutz und genug Strömung an den Rohren ([10](../docs/konzept/10_aktorik.md#heizen-durch-umpolen)). Offene Punkte dazu in [open_questions](open_questions.md).
+  - DYT nennt für einen Eigenumbau mit Heizen zwei Bedingungen: robuster Übertemperaturschutz und genug Strömung an den Rohren ([cooling](../hardware/actuators/cooling.md#heizen-durch-umpolen)). Offene Punkte dazu in [open_questions](open_questions.md).
