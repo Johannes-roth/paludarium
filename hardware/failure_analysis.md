@@ -1,6 +1,13 @@
+---
+type: thema
+status: aktuell
+description: Jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz (vereinfachte FMEA), dazu gemeinsame Ursachen und Maßnahmen.
+updated: 2026-11-01
+decisions: [E100, E101, E102, E103, E104, E105, E106, E109, E110, E115]
+---
 # Ausfallanalyse
 
-*Stand: 1. November 2026. Umbau, Teil A ([15_review_protokoll](../archive/15_review_protokoll.md)): auf den Stand E108–E123 gebracht, die Funde aus dem zweiten Blick (AA-01 bis AA-18) eingetragen. Zwei I²C-Busse (E108), Strommessung an Nebler und Umwälzpumpe mit eigenen Zeilen für U13 und U14 (E109), Abschaltungen ohne den Nebler (E110), Watchdog-Zeiten (E111), Überstrom am Nebler (E115), Matrix ohne 3,3 V (E116), RTC DS3231 (E119), einadrige Steuerleitung (E122), Stiftleiste des INA219 (E123), neue Zeilen für bisher fehlende Teile. Noch nicht entschiedene Vorschläge stehen als „Vorschlag AA-…, offen“ in der Zeile. Davor 28.10.: Regel E104 ergänzt: Pflanzen zählen wie die Tiere, Nebler-Ausfälle werden in Schritt 3 neu bewertet ([15_review_protokoll](../archive/15_review_protokoll.md)). Davor: Neu angelegt: Schritt 2 des Technik-Reviews ([15_review_protokoll](../archive/15_review_protokoll.md)). Grundlage ist die [Verbindungstabelle](connection_table.md), Kennzeichen wie Q1 oder R20 beziehen sich auf sie. Maßnahmen daraus: E100–E105 ([decisions](../project/decisions.md)). Am selben Tag nach dem Review vereinfacht (E104): kein Notbetrieb, Selbsttest nur beim Start, feste Obergrenze statt Diagnose, flinke Sicherungen. Danach präzisiert: Obergrenze schaltet nicht ab, solange gekühlt wird, und sperrt den Nebler nie (E105), klemmendes Peltier über den Kühlkörperfühler (E106).*
+Grundlage ist die [Verbindungstabelle](connection_table.md), Kennzeichen wie Q1 oder R20 beziehen sich auf sie.
 
 Hier wird jedes Bauteil durchgegangen: Wie kann es ausfallen, was passiert dann im Becken, wer merkt es, und was schützt? Das ist eine vereinfachte **FMEA** (Fehlermöglichkeits- und Einflussanalyse, ein Standardverfahren der Technik). Ausfallarten, die für jedes Teil geprüft werden: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss. Aufgeführt sind die Ausfälle, die eine Folge haben.
 
