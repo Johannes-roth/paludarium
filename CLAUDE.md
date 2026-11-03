@@ -18,11 +18,7 @@ Konzept weitgehend fertig, Technik-Review abgeschlossen (Protokoll im Archiv: [`
 - **Entscheidungen:** [`project/decisions.md`](project/decisions.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
 - **Offene Fragen:** nur in [`project/open_questions.md`](project/open_questions.md).
 - **Review-Funde:** in [`project/open_questions.md`](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“. Ablauf und Checkliste des Technik-Reviews: [`project/review.md`](project/review.md). Protokolle abgeschlossener Reviews im Archiv ([`archive/`](archive/index.md), nur lesen, wenn danach gefragt wird).
-- **Pins, Leitungen, Bauteilwerte:** nur in [`hardware/connection_table.md`](hardware/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
-- **Aufbauplan und maschinenlesbare Netzliste:** [`hardware/assembly_plan/`](hardware/assembly_plan/README.md), erzeugt aus der Verbindungstabelle. Nach jeder Änderung an der Tabelle `python3 hardware/assembly_plan/build.py` laufen lassen und die erzeugten Dateien mit committen. Meldet das Skript Hinweise, sind das Unstimmigkeiten in der Tabelle.
-- **Was passiert, wenn ein Bauteil ausfällt:** [`hardware/failure_analysis.md`](hardware/failure_analysis.md).
-- **Was bestellt wird (Prio 1–4):** [`hardware/order_list.md`](hardware/order_list.md), erzeugt von Hand aus den Bauteillisten der Verbindungstabelle.
-- **Preismatrix (Module bei jedem Händler, Kleinteile seit Durchgang 3 nur bei DigiKey, wird in Durchgängen gefüllt):** [`hardware/price_matrix.md`](hardware/price_matrix.md). Arbeitsweise steht unten in der Datei. Prüfregeln für jede Zeile, Octopart-Exporte und Prüfskript in [`hardware/octopart/`](hardware/octopart/).
+- **Hardware:** Wer in `hardware/` arbeitet, liest zuerst [`hardware/CLAUDE.md`](hardware/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware/connection_table.md`](hardware/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
 - **Projektplan (Reihenfolge, Prioritäten):** [`project/project_plan.md`](project/project_plan.md).
 - **Quellen:** als Link im Abschnitt „Quellen“ der Datei, die sie nutzt. Datenblätter und Anleitungen liegen nicht im Repo (E129).
 
@@ -58,5 +54,4 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 - **Konzeptänderungen über einen eigenen Branch und Pull Request**, damit Kürzungen im Diff sichtbar sind. Nichts aus dem Konzept löschen, ohne es im PR zu nennen.
 - **Doku-Regeln aus `project/doc_rules.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in [decisions](project/decisions.md), offene Fragen nur in [open_questions](project/open_questions.md), jede Änderung mit einem Eintrag im Änderungsprotokoll [`log.md`](log.md) statt in Stand-Zeilen, Frontmatter pflegen (E127).
 - Wenn Code eine Entscheidung trifft, die im Konzept fehlt: im Konzept nachtragen oder als offene Frage in [open_questions](project/open_questions.md) eintragen.
-- **Bestellungen:** „vorhanden“ oder „liegt bei“ gilt erst, wenn der Nutzer nachgesehen hat. Vor jeder Bestellung den Abschnitt „Damit nichts fehlt“ in der Bestellliste durchgehen. Ein Teil kommt erst ins Konzept, wenn es bei mindestens zwei Händlern für Privatkunden lieferbar ist und nicht ausläuft.
 - **Keine Geheimnisse im Repo:** WLAN-Daten, Backend-Schlüssel, Matter-Pairing-Code gehören in eine `.env`-Datei oder eine andere Datei, die in `.gitignore` steht.

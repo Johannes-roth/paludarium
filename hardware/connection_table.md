@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Jede Leitung des Geräts im Zielbild mit der Pinzuordnung von ESP32, MCP23017 und ATtiny, allen Bauteilwerten und den Bauteillisten pro Baugruppe, dazu Stecker, Strombudget, Folgen für die Firmware und Prüfen beim Aufbau.
-updated: 2026-11-01
+updated: 2026-11-03
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Verbindungstabelle
@@ -600,7 +600,7 @@ Was die Schaltung von der Firmware verlangt. Die Regeln aus [control](../softwar
 - **Dosierpumpen:** Servo-Signal nur senden, solange der Pumpenschalter an ist (GPB4 bzw. GPB5 High, E108), und nur im Vorwärts- und Stoppbereich (≤ 1600 µs, [control](../software/firmware/control.md)).
 - **Reihenfolge (E114):** Lebenszeichen an den Watchdog (GPIO16) und Update über WLAN mit Rollback (E111) gehören zu den ersten Funktionen der Firmware. Bis dahin wird über USB geflasht, und dafür muss der ATtiny jedes Mal aus dem Sockel. Danach laufen Updates nur noch über WLAN, das Gehäuse bleibt zu. Nach **jedem** Neustart, nicht nur nach einem Update, muss die Firmware innerhalb von ca. 3 s wieder Lebenszeichen schicken (E111), sonst zählt der Neustart für die Sperre (E45). Regelschleife und Lebenszeichen deshalb vor WLAN und Matter starten.
 - **Konsole über USB:** GPIO43 ist Matrix R1. Die Ausgabe der Firmware läuft über das native USB (in ESP-IDF „USB Serial/JTAG“), nicht über UART0. Nur der Bootloader schreibt beim Start noch kurz auf GPIO43, das ist harmlos.
-- **Encoder (E120):** 32 Rasten bei 16 PPR, eine Raste ist ein halber Signalzyklus: Ein Bedienschritt sind **2 gezählte Flanken**, nicht 4 wie in [encoder](display_and_controls/encoder.md) (gilt dort für die VT652). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen.
+- **Encoder (E120):** 32 Rasten bei 16 PPR, eine Raste ist ein halber Signalzyklus: Ein Bedienschritt sind **2 gezählte Flanken**. In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen.
 - **Matrix:** OE erst freigeben, wenn der DMA-Strom läuft. Helligkeitssumme auf ca. 1 A deckeln ([led_matrix](display_and_controls/led_matrix.md)).
 - **Hauptschalter:** Q1 braucht nach der Freigabe ca. 3 ms bis „an“ und nach dem Wegnehmen ca. 45 ms bis „aus“ (B, E87). Lasten nach der Freigabe erst einschalten, wenn Q1 an ist.
 - **Selbsttest des Hauptschalters** bei jedem Start (von Hand auslösbar im Bauteiltest), in fünf Schritten über die Rückmeldung an GPB6 ([Ausfallanalyse](failure_analysis.md), MA3, E101). Schlägt ein Schritt fehl: Alarm, **der Betrieb läuft weiter** (E110). Eine fehlende Schutzschicht ist noch keine Gefahr, gesperrte Lasten wären es (Nebler, Heizer). Geht der Hauptschalter gar nicht an, laufen die Lasten ohnehin nicht.
