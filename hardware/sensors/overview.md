@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Was das Gerät misst, mit Verweisen auf die einzelnen Sensoren, und warum sie über I²C angebunden sind.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E34, E100, E108]
 ---
 # Sensorik

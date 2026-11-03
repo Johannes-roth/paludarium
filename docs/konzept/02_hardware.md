@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: "Randbedingungen für Gehäuse und Kabelführung: Bauform „Rucksack“, Durchführungen, Feuchte, Kondensat, Luftführung, Öffnungen, Aufbau auf Steckplatinen und Stecker."
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E67, E78, E79, E86, E99]
 ---
 # Gehäuse und Kabelführung (Hinweise)

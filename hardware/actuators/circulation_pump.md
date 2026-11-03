@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Umwälzpumpe JYC-D1022 (flintronic D1) als Ersatz für die DOOA-Pumpe mit Auswahl, Aufschriften, technischen Daten und Anschluss.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E76, E95, E99]
 ---
 # Umwälzpumpe: Ersatz für die DOOA-Pumpe

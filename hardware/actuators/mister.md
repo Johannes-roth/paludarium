@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Nebler DOOA Mistflow, was seine Anleitung fürs Konzept bedeutet und wie das Gerät ihn versorgt.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E73, E109]
 ---
 # Nebel: DOOA Mistflow

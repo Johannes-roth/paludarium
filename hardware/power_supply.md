@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Stromversorgung mit dem externen Netzteil, Strombedarf der 12-V-Schiene und Absicherung jedes Zweigs mit Werten, Bauform und Zusammenspiel mit dem Netzteil.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E30, E48, E49, E73, E80, E81, E87, E103, E112]
 ---
 # Stromversorgung

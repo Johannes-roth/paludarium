@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Bedienung am Gerät nach Calm Tech, Interaktionskonzept mit dem Encoder, Töne, Alarmstufen und Eskalation über alle Kanäle.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E14, E15, E16, E59, E60, E61, E62, E63, E64, E65, E66]
 ---
 # 04 · Bedienung und Alarme

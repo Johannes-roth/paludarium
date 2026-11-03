@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Warum es keine pH-Sonde im Gerät gibt und was das für das Handmessgerät und den Rest des Konzepts bedeutet.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E33]
 ---
 # pH-Wert

@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Vorhandene Hardware im Überblick, Aufbau des DOOA System Terra 30, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E7, E21, E78]
 ---
 # 12 · Vorhandene Hardware (DOOA)
