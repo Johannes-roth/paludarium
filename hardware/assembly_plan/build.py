@@ -32,6 +32,9 @@ TEMPLATE = HERE / "template.html"
 OUT_JSON = HERE / "connections.json"
 OUT_HTML = HERE / "assembly_plan.html"
 
+MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
+          "November", "Dezember"]
+
 # Kennzeichen, die im Plan als eigenes Bauteil erscheinen (Module, ICs, Schalter, Anschlüsse)
 NODE_REF = re.compile(r"\b(U|Q|M|F|X|LS|JP)([1-9]\d*)\b")
 # Alle Kennzeichen (auch Widerstände, Kondensatoren, Dioden)
@@ -130,8 +133,15 @@ def main():
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
     warnings = []
 
-    stand = re.search(r"^\*Stand: (\d+\. \w+ \d{4})", md, re.M)
-    stand = stand.group(1) if stand else ""
+    # Stand der Tabelle aus `updated` im Frontmatter, angezeigt wie „1. November 2026“
+    fm = re.match(r"^---\n(.*?)\n---\n", md, re.S)
+    upd = re.search(r"^updated:\s*(\d{4})-(\d{2})-(\d{2})\s*$", fm.group(1), re.M) if fm else None
+    if upd:
+        y, m, d = (int(x) for x in upd.groups())
+        stand = f"{d}. {MONATE[m - 1]} {y}"
+    else:
+        stand = ""
+        warnings.append("Verbindungstabelle: kein Datum in `updated` im Frontmatter, der Plan zeigt keinen Stand")
 
     tables = parse_table_md(md)
     groups = {}

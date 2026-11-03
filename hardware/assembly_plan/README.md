@@ -1,6 +1,11 @@
+---
+type: thema
+status: aktuell
+description: Interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt.
+updated: 2026-11-01
+decisions: [E86]
+---
 # Aufbauplan
-
-*Angelegt am 28. Oktober 2026. Stand: 1. November 2026 (Beispiel zu Q10 an E108 angepasst). Davor 31. Oktober 2026 (Markierung „nicht übers Steckbrett“, Kabel nach außen werden abgeleitet, Prio pro Kennzeichen).*
 
 Ein interaktiver Plan des ganzen Geräts zum Nachbauen: Die Bauteile sehen ungefähr so aus wie die echten Teile, jede Leitung aus der [Verbindungstabelle](../connection_table.md) ist eingezeichnet. Er wird **automatisch aus der Verbindungstabelle erzeugt** und enthält selbst keine eigenen Informationen über die Schaltung.
 
