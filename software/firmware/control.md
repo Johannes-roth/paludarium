@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Regelung von Kühlen, Heizen, ATO, CO2, Umwälzpumpe und Leitwert mit den Verriegelungen und Sicherheitsregeln, die immer gelten.
+updated: 2026-11-03
+decisions: [E30, E31, E33, E35, E58, E70, E71, E97, E105, E106]
+---
 # Regelung
 
 ## Sommer: Kühlen

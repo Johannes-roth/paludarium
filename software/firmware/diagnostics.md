@@ -1,3 +1,10 @@
+---
+type: thema
+status: aktuell
+description: Diagnosen nach dem Muster „Aktion → erwartete Wirkung → Zeitfenster“, kurzfristig auf dem Gerät und langfristig in der Cloud.
+updated: 2026-11-03
+decisions: [E10, E11, E32, E33, E55, E101, E102, E109, E110, E115]
+---
 # Diagnosen (virtuelle Sensorik)
 
 **Muster:** Aktion → erwartete Wirkung → Zeitfenster → Diagnose, wenn die Wirkung ausbleibt.

@@ -5,7 +5,7 @@ description: "Anbindung an Apple Home über Matter: Rolle von Apple Home, Modi s
 updated: 2026-11-02
 decisions: [E18, E19, E20, E21, E22, E50]
 ---
-# 05 · Apple Home und Matter
+# Apple Home und Matter
 
 ## Rolle von Apple Home
 

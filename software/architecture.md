@@ -5,7 +5,7 @@ description: Schichtenmodell (Gerät, Heimnetz, Cloud), Kommunikation von innen 
 updated: 2026-10-26
 decisions: [E1, E2, E3, E11]
 ---
-# 01 · Architektur
+# Architektur
 
 ## Drei Schichten mit abnehmender Wichtigkeit
 
