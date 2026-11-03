@@ -5,7 +5,7 @@ description: Vorhandene Hardware im Überblick, Aufbau des DOOA System Terra 30,
 updated: 2026-11-03
 decisions: [E7, E21, E78]
 ---
-# 12 · Vorhandene Hardware (DOOA)
+# Becken (DOOA System Terra 30)
 
 Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da ist, welche technischen Daten die Herstelleranleitungen nennen und was daraus fürs Konzept folgt. Bepflanzung und Tierhaltung gehören nicht hierher.
 
