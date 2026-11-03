@@ -15,7 +15,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 |---|---|---|
 | **Aktueller Stand** | Themendateien in `docs/konzept/` und `hardware/`, offene Fragen in [open_questions](open_questions.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in [decisions](decisions.md), im [Änderungsprotokoll](../log.md) und im Git-Verlauf |
 | **Entscheidungen** | nur [decisions](decisions.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“). In V-Einträgen heißt die gewählte Alternative „Stattdessen E…“. **07 ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
-| **Archiv** | nur [`docs/archiv/`](../docs/archiv/index.md) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
+| **Archiv** | nur [`archive/`](../archive/index.md) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
 
 **Für das Archiv gilt außerdem:**
 - **Nur lesen, wenn jemand ausdrücklich danach fragt.** Das Archiv ist keine Quelle für den aktuellen Stand. Widerspricht es einer Themendatei oder [decisions](decisions.md), gelten diese.
@@ -33,7 +33,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (E128), und einen Eintrag in der `index.md` des Ordners (in `docs/konzept/` bis zum Umzug die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md)).
 6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
 7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären.
-8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../docs/archiv/index.md).
+8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archive/index.md).
 9. **Unterlagen von außen** (Anleitungen, Datenblätter, Fotos) liegen nicht im Repo. Die Datei, die sie nutzt, nennt sie im Abschnitt „Quellen“ mit Link und hält die Werte fest, auf die wir uns verlassen (E129).
 
 **Übergang, bis Teil B des Umbaus fertig ist:** Dateien ohne Frontmatter behalten ihre alte Stand-Zeile, bis B5 sie umstellt. Seit B4a sind das nur noch Dateien in `hardware/`, in `docs/konzept/` hat keine Datei mehr eine Stand-Zeile (im Archiv können alte stehen bleiben, es wird nicht gepflegt). Sie wird nicht mehr verlängert. Bei der ersten Änderung kommt vorne „Änderungen ab Umbau B1 im Änderungsprotokoll“ dazu, die alte Kette dahinter beginnt mit „Davor“ und ihrem Datum. Bei jeder weiteren Änderung wird nur das Datum vorne angepasst. Die Änderung selbst steht im Änderungsprotokoll.
@@ -51,7 +51,7 @@ Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Z
 | Feld | Pflicht | Erlaubte Werte | Bedeutung |
 |---|---|---|---|
 | `type` | ja | `einstieg`, `thema`, `entscheidungen`, `offene-fragen`, `anforderungen`, `recherche`, `review` | Art der Datei, siehe unten |
-| `status` | ja | `aktuell`, `archiv` | `archiv` genau dann, wenn die Datei in `docs/archiv/` liegt |
+| `status` | ja | `aktuell`, `archiv` | `archiv` genau dann, wenn die Datei in `archive/` liegt |
 | `description` | ja | ein Satz | Was in der Datei steht. Wird wörtlich in die `index.md` des Ordners übernommen. Enthält der Satz einen Doppelpunkt, steht er in Anführungszeichen |
 | `updated` | ja | Datum als JJJJ-MM-TT | Letzte inhaltliche Änderung. Reine Link- oder Tippfehlerkorrekturen zählen nicht |
 | `decisions` | nein | Liste von E-Nummern, z. B. `[E43, E45]` | Die E-Nummern, die die Datei hauptsächlich beschreibt oder umsetzt, höchstens etwa zehn. Nicht jede Erwähnung. In [decisions](decisions.md) entfällt das Feld |
@@ -109,7 +109,7 @@ Wie das Projekt geführt wird: Entscheidungen, offene Fragen, Projektplan, Revie
 - [Regeln für die Doku](doc_rules.md) – Regeln für die Doku mit den drei Arten von Inhalt, …
 ```
 
-Die erste `index.md` ist die des [Archivs](../docs/archiv/index.md). Für `docs/konzept/` ersetzt sie in B6 die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md).
+Die erste `index.md` ist die des [Archivs](../archive/index.md). Für `docs/konzept/` ersetzt sie in B6 die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md).
 
 ### Änderungsprotokoll (`log.md`)
 

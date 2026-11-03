@@ -9,7 +9,7 @@ decisions: [E67, E68, E91, E117, E120]
 
 *Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
 
-Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [interaction_concept](../../ux_design/interaction_concept.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../../docs/archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [open_questions](../../project/open_questions.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
+Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [interaction_concept](../../ux_design/interaction_concept.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../../archive/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [open_questions](../../project/open_questions.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
 
 ## Gewählt: Elma E33-VT6C2-M45T (E120)
 
@@ -27,7 +27,7 @@ Bestellt ist die VT6C2 mit 32 Rasten (E68, E120).
 | 45 | Achstyp 45: Edelstahl, kurz, mit M2-Innengewinde |
 | T | Blisterverpackung |
 
-**Bezug:** bestellt bei RS, Bestellnummer 241-2358 (30.10.2026, E120). Andere Achsen der Serie mit ihrer Lieferbarkeit stehen im [Archiv](../../docs/archiv/17_encoder_achsen.md), sie gelten aber für die VT652 mit 16 Rasten.
+**Bezug:** bestellt bei RS, Bestellnummer 241-2358 (30.10.2026, E120). Andere Achsen der Serie mit ihrer Lieferbarkeit stehen im [Archiv](../../archive/17_encoder_achsen.md), sie gelten aber für die VT652 mit 16 Rasten.
 
 **Für den Breadboard-Aufbau** wird gleich der E33 verwendet, er ist mit der ersten Bestellung bestellt (E117). Er kommt dafür direkt auf sein Trägerplatinchen (siehe unten), weil Jumperkabel nicht zuverlässig auf die flachen Pins passen. Ein KY-040 (EC11-Encoder) bleibt eine Notlösung, falls der E33 nicht lieferbar ist. Die Firmware ist praktisch dieselbe. Unterschiede: meist 20 Rasten, Pull-ups oft schon auf dem Modul, keine Abdichtung. Beschriftung dort: CLK = A, DT = B, SW = Taster.
 

@@ -18,7 +18,7 @@ decisions: [E70]
 
 ## Gewählt: 2× DFRobot DS18B20
 
-Gewählt ist das DFRobot KIT0021: Edelstahlhülse 6 × 35 mm, ±0,5 °C (−10 bis +85 °C), 90 cm Kabel, Adapter mit Pull-up. Die angesehenen Kandidaten (Stand 18. Oktober 2026) stehen im [Archiv](../../docs/archiv/09_sensorik_recherche.md#temperatur).
+Gewählt ist das DFRobot KIT0021: Edelstahlhülse 6 × 35 mm, ±0,5 °C (−10 bis +85 °C), 90 cm Kabel, Adapter mit Pull-up. Die angesehenen Kandidaten (Stand 18. Oktober 2026) stehen im [Archiv](../../archive/09_sensorik_recherche.md#temperatur).
 
 ## Ergebnis
 

@@ -31,7 +31,7 @@ Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik steh
 - **Biofilm** auf dem Prisma: siehe [unten](#wartung-biofilm-auf-der-prismenspitze) (Plausibilitätsregel, monatlich abwischen).
 - **Spritzwasser und Kondensat** an der Spitze könnten „nass“ vortäuschen, vor allem beim Überfüllsensor über der Wasserlinie bei laufendem Nebler. Am Prototyp prüfen.
 
-Ein Ultraschallsensor für einen kontinuierlichen Pegel ist verworfen (V23), die Recherche dazu steht im [Archiv](../../docs/archiv/09_sensorik_recherche.md#verworfen-ultraschall-v23).
+Ein Ultraschallsensor für einen kontinuierlichen Pegel ist verworfen (V23), die Recherche dazu steht im [Archiv](../../archive/09_sensorik_recherche.md#verworfen-ultraschall-v23).
 
 ## Füllstand und ATO
 

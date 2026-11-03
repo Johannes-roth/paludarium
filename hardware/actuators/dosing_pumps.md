@@ -7,7 +7,7 @@ decisions: [E36, E42, E96, E108, E112]
 ---
 # ATO-Pumpe (Nachfüllen)
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../../docs/archiv/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [hardware/overview.md](../overview.md), die Sensoren stehen in [hardware/sensors/](../sensors/index.md). Der Heizer hat eine eigene Datei: [hardware/actuators/heating.md](heating.md).
+Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../../archive/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [hardware/overview.md](../overview.md), die Sensoren stehen in [hardware/sensors/](../sensors/index.md). Der Heizer hat eine eigene Datei: [hardware/actuators/heating.md](heating.md).
 
 ## Anforderung
 
@@ -31,7 +31,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile,
 - **Wirksamster Hebel: Entkopplung.** Pumpe nicht direkt auf Möbelholz schrauben, sondern auf Sorbothane oder Moosgummi oder in eine gedämmte Box. Der Unterschied ist meist größer als der zwischen den Motorkonzepten.
 - **Zweiter Hebel: langsam fahren.** Die langsamste Einstellung wählen, die die Menge in akzeptabler Zeit schafft.
 
-Der Vergleich zwischen DC-Getriebemotor und Schrittmotor und die angesehenen Pumpen (V24) stehen im [Archiv](../../docs/archiv/10_aktorik_recherche.md).
+Der Vergleich zwischen DC-Getriebemotor und Schrittmotor und die angesehenen Pumpen (V24) stehen im [Archiv](../../archive/10_aktorik_recherche.md).
 
 ## Entscheidung: DFRobot Gravity DFR0523 (E36)
 

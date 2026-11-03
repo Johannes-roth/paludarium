@@ -59,7 +59,7 @@ Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · lief
 
 Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../hardware/connection_table.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
 
-**Durchgang für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers): Protokoll im Archiv mit „[Funde aus Schritt 3](../docs/archiv/15_review_protokoll.md#funde-aus-schritt-3-28102026)“ und „[Grenzen dieses Durchgangs](../docs/archiv/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“, Entscheidungen E108–E112 in [decisions](decisions.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
+**Durchgang für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers): Protokoll im Archiv mit „[Funde aus Schritt 3](../archive/15_review_protokoll.md#funde-aus-schritt-3-28102026)“ und „[Grenzen dieses Durchgangs](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“, Entscheidungen E108–E112 in [decisions](decisions.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
 
 - [ ] **Masse und Rückströme:** Wird irgendwo eine Masse geschaltet? Wohin fließt der Strom, wenn ein Teil stromlos ist, aber noch Signalleitungen hat?
 - [ ] **Zustandswechsel:** Was passiert beim Einschalten, Booten, Absturz, Reset, Abschalten, Firmware-Update? Was tun die Pins in jeder dieser Phasen?
@@ -85,7 +85,7 @@ Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungsta
 
 Jemand, der nicht am Konzept mitgeschrieben hat, prüft Verbindungstabelle und Ausfallanalyse.
 
-**Durchgang mit Lücken:** Funde und Grenzen im Archiv in „[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../docs/archiv/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)“, Nachbesserungen in „[Review von PR #23](../docs/archiv/15_review_protokoll.md#review-von-pr-23-29102026)“. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: „[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../docs/archiv/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)“ im Archiv.
+**Durchgang mit Lücken:** Funde und Grenzen im Archiv in „[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../archive/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)“, Nachbesserungen in „[Review von PR #23](../archive/15_review_protokoll.md#review-von-pr-23-29102026)“. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: „[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../archive/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)“ im Archiv.
 
 ### Wann Schritte wiederholt werden
 
@@ -111,4 +111,4 @@ Die Checkliste für den Doku-Review steht in [project/doc_rules.md](doc_rules.md
 
 ## Protokolle und Funde
 
-Die Funde und Protokolle der Reviews vom 22.10. bis 01.11.2026 stehen im [Archiv](../docs/archiv/15_review_protokoll.md): Technik-Review Schritt 1 bis 4 mit den Grenzen jedes Durchgangs, die Reviews von PR #20 und #23, Bestellung und Schlusscheck, der zweite Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A und der README-Review. Was daraus noch offen ist, steht in [open_questions](open_questions.md), „Review“, neue Funde ebenfalls dort (Regel 8 in [doc_rules](doc_rules.md)).
+Die Funde und Protokolle der Reviews vom 22.10. bis 01.11.2026 stehen im [Archiv](../archive/15_review_protokoll.md): Technik-Review Schritt 1 bis 4 mit den Grenzen jedes Durchgangs, die Reviews von PR #20 und #23, Bestellung und Schlusscheck, der zweite Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A und der README-Review. Was daraus noch offen ist, steht in [open_questions](open_questions.md), „Review“, neue Funde ebenfalls dort (Regel 8 in [doc_rules](doc_rules.md)).
