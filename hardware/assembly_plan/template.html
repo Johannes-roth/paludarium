@@ -226,7 +226,7 @@ const LINES = Object.fromEntries(DATA.leitungen.map(l => [l.nr, l]));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => {
-    const href = /^https?:/.test(u) ? u : REPO + u.replace(/^(\.\.\/)+/, "").replace(/^(?!docs|hardware|project|getting_started)/, "hardware/");
+    const href = /^https?:/.test(u) ? u : REPO + u.replace(/^(\.\.\/)+/, "").replace(/^(?!docs|hardware|project|getting_started|software)/, "hardware/");
     return `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
   });
 

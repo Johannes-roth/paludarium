@@ -89,7 +89,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 | Alle 3–4 Monate | Schwingplatte des Mistflow tauschen |
 | Alle 2 Wochen (optional) | Aqua Clean AC (Aktivkohle + Aktivtonerde) oben in K2 tauschen |
 
-Übernommen in den Wartungsplan von [03](03_firmware_und_betrieb.md).
+Übernommen in den Wartungsplan von [operation](../../software/firmware/operation.md).
 
 ## Quellen
 

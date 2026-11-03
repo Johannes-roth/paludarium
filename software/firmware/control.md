@@ -29,7 +29,7 @@ Primär über den Heizer (1–2× Nissō Super Mini, E71, [heating](../../hardwa
 - **Servo-Signal nur im Vorwärts- und Stoppbereich** (≤ 1600 µs), Rückwärts ist in der Firmware gesperrt.
 
 ## CO2
-- **Rein zeitgesteuert:** Das Magnetventil öffnet und schließt nach dem Tagesplan (siehe Tagesrhythmus). Die Menge bestimmt das Nadelventil.
+- **Rein zeitgesteuert:** Das Magnetventil öffnet und schließt nach dem Tagesplan (siehe Tagesrhythmus in [operation](operation.md)). Die Menge bestimmt das Nadelventil.
 - **Keine Rückkopplung**, weil es im Gerät keinen pH-Sensor gibt (E33, siehe [ph](../../hardware/sensors/ph.md)). Ob die Dosierung passt, zeigt die wöchentliche Handmessung.
 
 ## Umwälzpumpe

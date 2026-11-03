@@ -9,7 +9,7 @@ decisions: [E31, E92]
 
 ## Entscheidung: der Klassiker, zwei optische Sensoren auf verschiedenen Höhen (E31)
 
-Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik stehen [unten](#anordnung-zwei-pegelpunkte-statt-zwei-gleicher-sensoren) und in [03](../../docs/konzept/03_firmware_und_betrieb.md). Bewährt, billig, digital, nichts zu kalibrieren. Alternativen, die eher experimentell sind, werden nicht weiter verfolgt.
+Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik stehen [unten](#anordnung-zwei-pegelpunkte-statt-zwei-gleicher-sensoren) und in [control](../../software/firmware/control.md). Bewährt, billig, digital, nichts zu kalibrieren. Alternativen, die eher experimentell sind, werden nicht weiter verfolgt.
 
 ## Gewählt: DFRobot SEN0205
 

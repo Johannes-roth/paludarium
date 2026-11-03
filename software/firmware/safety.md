@@ -34,7 +34,7 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 
 **Rückmeldung des CO2-Schalters (E102, E110):** Zeigt die Rückmeldung des CO2-Schalters außerhalb der CO2-Zeit „bestromt“, geht der Hauptschalter aus, mit ihm Nebler und Heizer. Das passiert auch bei harmlosen Ursachen (Ventilkabel ab, Spule offen, F6 ausgelöst), die Firmware kann sie nicht vom durchlegierten Schalter unterscheiden ([Verbindungstabelle](../../hardware/connection_table.md), G48).
 
-**Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile der Matrix dauerhaft hell leuchten. Für Tiere und Pflanzen ungefährlich, die Umwälzpumpe läuft weiter. Bedienhinweis in [04](04_bedienung_und_alarme.md).
+**Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile der Matrix dauerhaft hell leuchten. Für Tiere und Pflanzen ungefährlich, die Umwälzpumpe läuft weiter. Bedienhinweis in [04](../../docs/konzept/04_bedienung_und_alarme.md).
 
 ## Ausfallszenarien
 
@@ -54,7 +54,7 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 | CO2-Flasche leer | Pflanzen bekommen kein CO2, für Tiere ungefährlich | Fällt erst bei der wöchentlichen pH-Messung auf. Bessere Erkennung offen |
 | Lüfter fällt aus | Warme Seite des Peltier überhitzt | Tacho überwachen, Peltier abschalten |
 | Sensor defekt oder widersprüchlich | Falsche Regelung | Redundanz, Plausibilität, sicherer Zustand |
-| Wasser läuft aus dem Becken | Leeres Becken | Auffällig häufiges Nachfüllen (oben), ATO durch die Tankgröße begrenzt (E7). Kein verkabelter Sensor unter dem Becken (V58), optional ein Apple-Home-Sensor ([05](05_apple_home.md)) |
+| Wasser läuft aus dem Becken | Leeres Becken | Auffällig häufiges Nachfüllen ([diagnostics](diagnostics.md)), ATO durch die Tankgröße begrenzt (E7). Kein verkabelter Sensor unter dem Becken (V58), optional ein Apple-Home-Sensor ([apple_home](../apple_home.md)) |
 | I²C-Bus hängt | Ausgänge des MCP23017 frieren ein, Füllstand und Leck unlesbar | Hauptschalter aus, ATO und Dünger gesperrt, Reset über den Watchdog. Bleibt der Bus tot: Hauptschalter aus und Alarm, kein Notbetrieb (V68) ([Ausfallanalyse](../../hardware/failure_analysis.md), MA1). Am ersten Bus hängt nur der MCP23017, RTC, Lichtsensor, EZO-EC und Strommesser am zweiten (E100, E108) |
 | Wasser im Gerät (Schlauch abgesprungen, Kondensat, Brücke undicht) | Wasser an der Elektronik | Konstruktion des Rucksacks (E78). Leckagesensor im Rucksackboden (E79): **ATO- und Dünger-Pumpe stoppen, Alarm.** Der Nebler läuft weiter, die Alarmseite bietet „Nebler stoppen“, falls das Wasser vom Nebel kommt (E110). Heizer, Peltier und Umwälzpumpe laufen weiter, der Hauptschalter bleibt unberührt (V57). Der Alarm kommt auch in der Wartung durch (E124) |
 | Vorratstank undicht (Ventil, Klebestelle) | Osmosewasser oder Dünger läuft am Tankplatz aus | Tank fasst wenig (E7). Kein Leckagesensor am Tankplatz (V58) |

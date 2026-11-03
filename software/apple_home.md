@@ -13,7 +13,7 @@ decisions: [E18, E19, E20, E21, E22, E50]
 
 - Apple Home liefert nur, was die Web-App nicht kann: **Signale aus dem Apple-Ökosystem** (Schlafrhythmus, Aufwachen) und die **Verbindung zur Matter-Steckdose** der Lampe.
 - Bequeme Dinge wie „Tag starten“ darf es in Apple Home **zusätzlich** geben, aber nie nur dort. Alles, was in Apple Home geht, geht immer auch in der Web-App.
-- Messwerte und Bedienung gehören auf die eigene Plattform ([06](06_plattform.md)). Was zusätzlich in Apple Home sichtbar ist, ist Nice-to-have.
+- Messwerte und Bedienung gehören auf die eigene Plattform ([platform](platform.md)). Was zusätzlich in Apple Home sichtbar ist, ist Nice-to-have.
 - Die **Einrichtung** über Apple Home ist in Ordnung (siehe unten).
 
 **Hub:** Ein neues Apple TV (geplant) dient als Home-Hub. Automationen laufen darauf lokal, auch ohne Internet, solange WLAN und Apple TV laufen.
@@ -66,7 +66,7 @@ Gerät: Umgebungslichtsensor prüft, ob es wirklich hell ist
 ```
 
 - Die ganze Logik liegt auf dem Gerät (und den Einstellungen auf der Plattform). Apple Home führt nur zwei sehr einfache Automationen aus.
-- Kommt kein Aufwach-Signal, startet das Gerät zur Fallback-Uhrzeit mit dem Default (siehe [03](03_firmware_und_betrieb.md)).
+- Kommt kein Aufwach-Signal, startet das Gerät zur Fallback-Uhrzeit mit dem Default (siehe [operation](firmware/operation.md)).
 - Starten und Zurücksetzen gehen immer auch in der Web-App (E50).
 - „Beim Aufwachen“ ist eine **persönliche Automation in der Kurzbefehle-App** und läuft auf dem iPhone, nicht auf dem Apple TV.
 
@@ -90,4 +90,4 @@ Gilt für ein Gerät, das nur ein Nutzer hat. Am Gerät selbst gibt es dafür ke
 
 ## Früh am Prototyp testen
 
-Apple-Ökosysteme halten an solchen Stellen gern Überraschungen bereit. Die Prüfpunkte (Sensor als Auslöser, „Beim Aufwachen“ bei manuell beendetem Schlafmodus, Schalter „Tag beginnt“ als Zurücksetzen, Neukopplung nach USB-Reset) stehen gesammelt in [open_questions](../../project/open_questions.md).
+Apple-Ökosysteme halten an solchen Stellen gern Überraschungen bereit. Die Prüfpunkte (Sensor als Auslöser, „Beim Aufwachen“ bei manuell beendetem Schlafmodus, Schalter „Tag beginnt“ als Zurücksetzen, Neukopplung nach USB-Reset) stehen gesammelt in [open_questions](../project/open_questions.md).

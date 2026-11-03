@@ -24,7 +24,7 @@ Alles hier funktioniert ohne WLAN und ohne Internet.
 
 ### Was man am Gerät tun kann (E51)
 
-Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Zentrale ([06](06_plattform.md)). Was ohne Davorstehen sinnvoll ist, geht auch dort. **Nur am Gerät** gibt es, was nur Sinn ergibt, wenn man davorsteht und hinsieht: Watchdog-Sperre aufheben und Bauteiltest (E50).
+Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Zentrale ([platform](../../software/platform.md)). Was ohne Davorstehen sinnvoll ist, geht auch dort. **Nur am Gerät** gibt es, was nur Sinn ergibt, wenn man davorsteht und hinsieht: Watchdog-Sperre aufheben und Bauteiltest (E50).
 
 | Funktion | Hinweise | Wo im Interaktionskonzept |
 |---|---|---|
@@ -44,7 +44,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 - **Tagesstart** auslösen und zurücksetzen: Web-App, zusätzlich Apple Home (E18, E50).
 - **Grenzwerte und alle übrigen Einstellungen:** Web-App (E52).
 - **Neustart:** Den macht der Watchdog bei Problemen selbst. Sonst steht man davor und zieht den Stecker.
-- **Werksreset, Pairing-Modus, Kontoverknüpfung:** Einrichtung über Apple Home, Zurücksetzen per USB am Laptop (siehe „Einrichtung“ in [05](05_apple_home.md)).
+- **Werksreset, Pairing-Modus, Kontoverknüpfung:** Einrichtung über Apple Home, Zurücksetzen per USB am Laptop (siehe „Einrichtung“ in [apple_home](../../software/apple_home.md)).
 - **Licht kurz an, Fütterungspause:** Licht über Apple Home, fürs Füttern reicht der Wartungsmodus (V39).
 
 ### Drei Zustände der Anzeige

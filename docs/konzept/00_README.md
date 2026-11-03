@@ -10,14 +10,14 @@ updated: 2026-11-02
 |---|---|
 | [getting_started/overview.md](../../getting_started/overview.md) | Worum es geht, Leitprinzipien, das System auf einen Blick, wo das Projekt steht |
 | [getting_started/glossary.md](../../getting_started/glossary.md) | Die wichtigsten Fachbegriffe, kurz erklärt |
-| [01_architektur.md](01_architektur.md) | Schichtenmodell, Kommunikation, wo Daten liegen |
+| [software/architecture.md](../../software/architecture.md) | Schichtenmodell, Kommunikation, wo Daten liegen |
 | [02_hardware.md](02_hardware.md) | Gehäuse und Kabelführung (Hinweise) |
 | [hardware/overview.md](../../hardware/overview.md) | Grundsätze, Komponenten, Systemschema, Pin-Bilanz, passive Schutzmaßnahmen |
 | [hardware/power_supply.md](../../hardware/power_supply.md) | Netzteil, Strombedarf, Absicherung |
-| [03_firmware_und_betrieb.md](03_firmware_und_betrieb.md) | Regelung, Tagesrhythmus, Modi, Diagnosen, Sicherheit, Ausfallszenarien |
+| [software/firmware/](../../software/firmware/index.md) | Regelung, Tagesrhythmus, Modi, Diagnosen, Sicherheit, Ausfallszenarien |
 | [04_bedienung_und_alarme.md](04_bedienung_und_alarme.md) | Lokale Bedienung, Calm Tech, Alarmstufen, Eskalation |
-| [05_apple_home.md](05_apple_home.md) | Matter-Anbindung, Licht, Aufwach-Automation |
-| [06_plattform.md](06_plattform.md) | Backend, Web-App, Benachrichtigungen, Kosten |
+| [software/apple_home.md](../../software/apple_home.md) | Matter-Anbindung, Licht, Aufwach-Automation |
+| [software/platform.md](../../software/platform.md) | Backend, Web-App, Benachrichtigungen, Kosten |
 | [project/decisions.md](../../project/decisions.md) | **Was wir entschieden und was wir verworfen haben, mit Begründung** |
 | [project/open_questions.md](../../project/open_questions.md) | Offene Fragen, Prüfpunkte für den Prototyp, Ideen für später |
 | [hardware/sensors/](../../hardware/sensors/index.md) | Erkenntnisse und gewählte Modelle pro Sensor, warum es keine pH-Sonde gibt. Angesehene Modelle und das alte pH-Konzept im Archiv |
