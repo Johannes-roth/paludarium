@@ -7,7 +7,7 @@ decisions: [E36, E39, E40, E42, E96, E97, E98, E102, E106]
 ---
 # 10 · Aktorik
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../archiv/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [19_heizung.md](19_heizung.md).
+Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../archiv/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [02_hardware.md](02_hardware.md), die Sensoren stehen in [09_sensorik.md](09_sensorik.md). Der Heizer hat eine eigene Datei: [hardware/actuators/heating.md](../../hardware/actuators/heating.md).
 
 ## ATO-Pumpe (Nachfüllen)
 
@@ -57,7 +57,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
   - Die ATO-Pumpe ist eine **kritische Last** (Überschwemmung). Sie muss stromlos werden können, wenn Watchdog oder Firmware es verlangen, statt sich nur auf ein Stopp-Signal zu verlassen (Prinzip „sichere Zustände in Hardware“, E5).
   - **Plus statt Masse schalten:** Signal und Masse liegen am selben Stecker. Würde die Masse abgetrennt, flösse Strom über die Servo-Leitung in den ESP32 (V64).
 - Elko 1000 µF am Ausgang des Pumpen-Buck gegen Spannungseinbruch beim Anlauf.
-- Masse von Pumpe und ESP32 bleibt immer verbunden. Anschluss Gravity PH2.0-3P, Adapterkabel liegt bei. Leitungen und Werte in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe G.
+- Masse von Pumpe und ESP32 bleibt immer verbunden. Anschluss Gravity PH2.0-3P, Adapterkabel liegt bei. Leitungen und Werte in der [Verbindungstabelle](../../hardware/connection_table.md), Baugruppe G.
 - Keine Freilaufdiode nötig, der Treiber ist integriert.
 - **Firmware sendet nie Pulse im Rückwärtsbereich** (> 1600 µs) und begrenzt den Wert hart. Rückwärts würde Beckenwasser in den Vorratsbehälter pumpen.
 
@@ -277,7 +277,7 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
   2. **Genug Wasserströmung an den Metallrohren.** Sonst staut sich die Wärme in den Rohren, und sie können gefährlich heiß werden.
 - **Bedeutung für uns:** Die Gründe für das Streichen sind Zertifizierung und Kosten, nicht die Technik, und bei DYT hat das Heizen im Prototyp funktioniert. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die zwei Bedingungen von DYT sind Voraussetzung für Stufe 4. Wie sie umgesetzt werden, ist offen ([open_questions](../../project/open_questions.md)). Heute gibt es beim Peltier-Heizen keine Grenze außerhalb der Firmware, nur den Hauptschalter (V6). Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([03](03_firmware_und_betrieb.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([project_plan](../../project/project_plan.md)).
 
-**Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([19](19_heizung.md)).
+**Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([heating](../../hardware/actuators/heating.md)).
 
 ### Mechanik und Einbauort
 

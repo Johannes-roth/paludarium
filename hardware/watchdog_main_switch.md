@@ -5,7 +5,7 @@ description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem W
 updated: 2026-11-02
 decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
 ---
-# 14 · Watchdog und Hauptschalter
+# Watchdog und Hauptschalter
 
 ## Wozu
 
@@ -41,7 +41,7 @@ NICHT hinter dem Hauptschalter: F1 3 A → 5-V-Buck → ESP32, Watchdog, Sensori
 
 Jede kritische Last hat damit **zwei Schalter in Reihe**: den gemeinsamen Hauptschalter und ihren eigenen (ein D4184, bei den Dosierpumpen ein P-MOSFET, E96). Sie läuft nur, wenn beide eingeschaltet sind. Ein durchlegierter Schalter lässt sich so trotzdem abschalten.
 
-Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48). Eine Hauptsicherung gibt es nicht (E49). Werte, Bauform und Begründung: Abschnitt „Absicherung“ in [02](02_hardware.md).
+Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48). Eine Hauptsicherung gibt es nicht (E49). Werte, Bauform und Begründung: Abschnitt „Absicherung“ in [02](../docs/konzept/02_hardware.md).
 
 ## Hauptschalter: P-Kanal-MOSFET auf der Plus-Seite
 
@@ -49,21 +49,21 @@ Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48)
 
 Ein Schalter kann auf der Plus-Seite vor der Last sitzen (**high-side**) oder auf der Masse-Seite nach der Last (**low-side**). Die D4184 der einzelnen Lasten sind low-side, das bleibt so. Ausnahme sind die Dosierpumpen: Aus demselben Grund wie unten haben sie eigene High-side-Schalter (E96).
 
-Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [02](02_hardware.md)).
+Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [02](../docs/konzept/02_hardware.md)).
 
 ### Bauteile
 
 | Teil | Auswahl | Hinweise |
 |---|---|---|
 | Schalter | **Vishay SUP53P06-20-E3** (P-Kanal-MOSFET, TO-220, bedrahtet, 60 V, max. 19,5 mΩ bei −10 V und 25 mΩ bei −4,5 V am Gate, Gate ±20 V, Sperrschicht höchstens 150 °C) (E112) | Lieferbar. Beinchen im 2,54-mm-Raster: 1 Gate, 2 Drain (Fahne), 3 Source, am Teil bestätigen. Am Gate liegen im eingeschalteten Zustand ca. −10 V, bei der Überspannungsgrenze des Netzteils bis ca. −13 V, erlaubt sind ±20 V |
-| Kühlung | **Kein Kühlkörper bis Prio 4** (E112) | Bis ca. 5 A ca. 0,7 W Verlust, ca. 40 K über der Luft im Gehäuse. Ab Prio 6 (Heizer, Peltier, bis ca. 11 A) wären es über 3 W, das geht nur mit Kühlkörper oder einem anderen Typ: vor Prio 6 neu entscheiden ([open_questions](../../project/open_questions.md)). Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
+| Kühlung | **Kein Kühlkörper bis Prio 4** (E112) | Bis ca. 5 A ca. 0,7 W Verlust, ca. 40 K über der Luft im Gehäuse. Ab Prio 6 (Heizer, Peltier, bis ca. 11 A) wären es über 3 W, das geht nur mit Kühlkörper oder einem anderen Typ: vor Prio 6 neu entscheiden ([open_questions](../project/open_questions.md)). Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
 | Fail-safe | Pull-up-Widerstand vom Gate nach Source (+12 V), 10 kΩ (E87) | Ohne aktives Signal ist der Schalter **aus** |
 | UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, über 2,2 kΩ am Gate, je mit Basiswiderstand 10 kΩ und Pull-down an der Basis 100 kΩ (E82, E87) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein**. Mit dem Teiler aus 10 kΩ und 2,2 kΩ liegen dann ca. −9,8 V zwischen Gate und Source, dort gilt etwa der Datenblattwert bei −10 V (19,5 mΩ). Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Ein 2N7000 wäre dafür zu knapp (V61) |
 | Sanftes Einschalten | 220 nF zwischen Gate und Drain, 3,3 µF zwischen Gate und Source (E87) | Siehe unten |
 
-**Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Ob der SUP53P06-20-E3 dabei und beim Einschalten in einen Kurzschluss im sicheren Arbeitsbereich bleibt, ist nur abgeschätzt, nicht am Diagramm im Datenblatt geprüft (AA-04 in [15_review_protokoll](../archiv/15_review_protokoll.md), Test in [open_questions](../../project/open_questions.md)). Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](02_hardware.md)).
+**Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Ob der SUP53P06-20-E3 dabei und beim Einschalten in einen Kurzschluss im sicheren Arbeitsbereich bleibt, ist nur abgeschätzt, nicht am Diagramm im Datenblatt geprüft (AA-04 in [15_review_protokoll](../docs/archiv/15_review_protokoll.md), Test in [open_questions](../project/open_questions.md)). Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([02](../docs/konzept/02_hardware.md)).
 
-**Strom:** Bis Prio 4 höchstens ca. 5 A. Ab Prio 6 im Sommer üblich ca. 7–9 A (Peltier und Heizer laufen nie gleichzeitig), im ungünstigsten Fall ca. 11,2 A (Strombedarf in [02](02_hardware.md)). **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
+**Strom:** Bis Prio 4 höchstens ca. 5 A. Ab Prio 6 im Sommer üblich ca. 7–9 A (Peltier und Heizer laufen nie gleichzeitig), im ungünstigsten Fall ca. 11,2 A (Strombedarf in [02](../docs/konzept/02_hardware.md)). **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
 
 ### Sanftes Einschalten
 
@@ -74,11 +74,11 @@ Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen
 - **Folgen:** Einschalten ca. 3 ms nach der Freigabe, Ausschalten ca. 45 ms nach dem Wegnehmen der Freigabe. Beides ist für den Zweck egal. Beim Ausschalten ist der MOSFET ca. 8 ms im Übergang, die Wärme dabei ist gering.
 - **Puffer-Elko (1000 µF / 25 V)** auf der 12-V-Schiene **vor** dem Hauptschalter. Er liefert den Ladestrom, das Netzteil sieht ihn kaum.
 
-Werte und Leitungen in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Ob das Netzteil beim Einschalten mit allen Lasten ruhig bleibt, prüft der Prototyp ([open_questions](../../project/open_questions.md)).
+Werte und Leitungen in der [Verbindungstabelle](connection_table.md), Baugruppe B. Ob das Netzteil beim Einschalten mit allen Lasten ruhig bleibt, prüft der Prototyp ([open_questions](../project/open_questions.md)).
 
 ### Rückmeldung und Selbsttest (E101)
 
-Fällt einer der Schalter still aus (Q1 oder ein BC547 durchlegiert, der Pull-up am Gate offen), merkt es zunächst niemand. Jede Last hat dann nur noch einen Schalter, und erst der zweite Fehler wäre gefährlich. Deshalb meldet ein Spannungsteiler dem MCP23017, ob hinter dem Hauptschalter Spannung ist. Bei jedem Start prüft die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet. Von Hand lässt sich der Test im Bauteiltest auslösen (Neustart, dann Test). Ein regelmäßiger Test im Betrieb ginge nicht ohne Neustart, denn der Watchdog lässt sich nur abschalten, indem der ESP32 keine Lebenszeichen mehr schickt. Die fünf Schritte stehen in der [Ausfallanalyse](../../hardware/ausfallanalyse.md) (MA3). Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt.
+Fällt einer der Schalter still aus (Q1 oder ein BC547 durchlegiert, der Pull-up am Gate offen), merkt es zunächst niemand. Jede Last hat dann nur noch einen Schalter, und erst der zweite Fehler wäre gefährlich. Deshalb meldet ein Spannungsteiler dem MCP23017, ob hinter dem Hauptschalter Spannung ist. Bei jedem Start prüft die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet. Von Hand lässt sich der Test im Bauteiltest auslösen (Neustart, dann Test). Ein regelmäßiger Test im Betrieb ginge nicht ohne Neustart, denn der Watchdog lässt sich nur abschalten, indem der ESP32 keine Lebenszeichen mehr schickt. Die fünf Schritte stehen in der [Ausfallanalyse](failure_analysis.md) (MA3). Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt.
 
 ## Watchdog: ATtiny85
 
@@ -87,7 +87,7 @@ Ein kleiner Mikrocontroller (DIP-8, im **IC-Sockel**), der nur eine Aufgabe hat:
 | Aufgabe | Umsetzung |
 |---|---|
 | Lebenszeichen prüfen | Nur **Wechsel** am Eingang zählen. Ein festhängender Pin gilt nicht als „lebt“ |
-| Nach dem Start | Die Freigabe gibt er erst, wenn Lebenszeichen kommen (E101). Nach **jedem** Neustart muss das erste innerhalb von ca. 3 s da sein, sonst zählt der Neustart für die Sperre (E111). Regelschleife und Lebenszeichen starten deshalb vor WLAN und Matter ([Verbindungstabelle](../../hardware/verbindungstabelle.md), „Folgen für die Firmware“) |
+| Nach dem Start | Die Freigabe gibt er erst, wenn Lebenszeichen kommen (E101). Nach **jedem** Neustart muss das erste innerhalb von ca. 3 s da sein, sonst zählt der Neustart für die Sperre (E111). Regelschleife und Lebenszeichen starten deshalb vor WLAN und Matter ([Verbindungstabelle](connection_table.md), „Folgen für die Firmware“) |
 | Bei Ausbleiben | Nach ca. **3 s** ohne Lebenszeichen nimmt er **sofort** die Freigabe für den Hauptschalter weg. Den ESP32 startet er über **EN** erst nach ca. **30 s** ohne Lebenszeichen neu. Kommen die Lebenszeichen vorher wieder, gibt er wieder frei, ohne Neustart. Jeder Ausfall zählt für die Sperre (E111) |
 | Im Normalbetrieb | Das Lebenszeichen setzt **nie** aus, jede Pause ist ein Fehler. Die Firmware schreibt den Speicher in kleinen Stücken, Speicher und WLAN blockieren die Regelung nicht (E111) |
 | Neustart-Schleife verhindern | Eingriffe selbst zählen. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt (siehe unten). Die Sperre übersteht einen Stromausfall (E75) |
@@ -125,7 +125,7 @@ Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, 
 
 **Programmierung:** Mit dem vorhandenen **Arduino Uno** als Programmer („Arduino as ISP“, E85). Der Uno arbeitet mit 5 V, deshalb wird der ATtiny dafür **aus dem Sockel genommen** und auf einem Breadboard programmiert, nicht in der Schaltung. Die **6-polige ISP-Steckleiste** bleibt als Option für später. Im Betrieb ist kein Programmer angeschlossen.
 
-**Flashen des ESP32 über USB (E114):** Vorher den ATtiny stromlos aus dem Sockel ziehen und danach stromlos wieder einstecken. Sonst setzt er den ESP32 nach ca. 30 s zurück, der Flashvorgang bricht ab, und jeder Vorgang zählt für die Sperre. Ohne ATtiny ist das Gerät sicher, der Hauptschalter bleibt aus. Reihenfolge in der [Verbindungstabelle](../../hardware/verbindungstabelle.md), Baugruppe B. Updates über WLAN betrifft das nicht, deshalb kommen Lebenszeichen und WLAN-Update früh in die Firmware ([project_plan](../../project/project_plan.md)).
+**Flashen des ESP32 über USB (E114):** Vorher den ATtiny stromlos aus dem Sockel ziehen und danach stromlos wieder einstecken. Sonst setzt er den ESP32 nach ca. 30 s zurück, der Flashvorgang bricht ab, und jeder Vorgang zählt für die Sperre. Ohne ATtiny ist das Gerät sicher, der Hauptschalter bleibt aus. Reihenfolge in der [Verbindungstabelle](connection_table.md), Baugruppe B. Updates über WLAN betrifft das nicht, deshalb kommen Lebenszeichen und WLAN-Update früh in die Firmware ([project_plan](../project/project_plan.md)).
 
 **Grundsatz: Der Watchdog ist vom ESP32 aus nicht programmierbar.** Sonst könnte ein Fehler im ESP32 auch den Watchdog verändern. Außerdem könnte der ESP32 beim Booten den Reset-Pin des ATtiny festhalten und den Watchdog genau dann stilllegen, wenn er gebraucht wird.
 
@@ -135,7 +135,7 @@ Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, 
 
 | Wer | Wann öffnet er den Hauptschalter? |
 |---|---|
-| **ESP32** | Wenn er selbst merkt, dass etwas nicht stimmt, aber noch normal arbeitet. Kandidaten: Temperaturfühler widersprechen sich, I²C-Bus hängt (Ausgänge des MCP23017 eingefroren, Ablauf in der [Ausfallanalyse](../../hardware/ausfallanalyse.md), MA1), Wasserstand unplausibel, eine Rückmeldung passt nicht (E101, E102), das Wasser ist über der Obergrenze, während nicht gekühlt wird (E105), das Peltier läuft ungewollt (E106). Der ESP32 bleibt dabei wach, misst weiter und gibt Alarm. Den MCP23017 kann er nur über den Watchdog zurücksetzen, indem er absichtlich keine Lebenszeichen mehr schickt |
+| **ESP32** | Wenn er selbst merkt, dass etwas nicht stimmt, aber noch normal arbeitet. Kandidaten: Temperaturfühler widersprechen sich, I²C-Bus hängt (Ausgänge des MCP23017 eingefroren, Ablauf in der [Ausfallanalyse](failure_analysis.md), MA1), Wasserstand unplausibel, eine Rückmeldung passt nicht (E101, E102), das Wasser ist über der Obergrenze, während nicht gekühlt wird (E105), das Peltier läuft ungewollt (E106). Der ESP32 bleibt dabei wach, misst weiter und gibt Alarm. Den MCP23017 kann er nur über den Watchdog zurücksetzen, indem er absichtlich keine Lebenszeichen mehr schickt |
 | **Watchdog** | Wenn der ESP32 gar nicht mehr arbeitet (abgestürzt, hängt), nach ca. 3 s ohne Lebenszeichen (E111) |
 | **Netzteil** (indirekt) | Bei einem Kurzschluss, den die Zweigsicherung nicht schnell genug trennt (vor allem Peltier-Zweig): Das Netzteil schaltet kurz ab, der ESP32 startet neu, der Hauptschalter ist dabei aus |
 
@@ -170,9 +170,9 @@ Bleibt ein Kurzschluss hinter dem Hauptschalter bestehen (z. B. im Peltier-Zweig
 
 ## Offene Fragen und Tests
 
-Stehen gesammelt in [open_questions](../../project/open_questions.md) (Abschnitte „Watchdog und Hauptschalter“, „Firmware und Betrieb“ und „Früh am Prototyp testen“).
+Stehen gesammelt in [open_questions](../project/open_questions.md) (Abschnitte „Watchdog und Hauptschalter“, „Firmware und Betrieb“ und „Früh am Prototyp testen“).
 
-## Verworfene Bauteile (Details in [decisions](../../project/decisions.md))
+## Verworfene Bauteile (Details in [decisions](../project/decisions.md))
 
 - **DS1232** (Watchdog-IC, DIP): Keine längere Wartezeit nach dem Start. Der ESP32 müsste spätestens 500 ms nach dem Reset ein Lebenszeichen geben, sonst Neustart-Schleife (V29).
 - **MAX813L** (Watchdog-IC, DIP): Braucht bei 5 V mindestens 3,5 V als High-Signal, und ein offener Eingang schaltet den Watchdog ab (V29).

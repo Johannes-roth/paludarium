@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. \"extern\" = Gerät außerhalb, \"am_kabel\" = Modul im Plan, aber über ein Kabel angeschlossen: Zu beiden leitet build.py die Kabel nach außen ab. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware/verbindungstabelle.md.",
+  "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. \"extern\" = Gerät außerhalb, \"am_kabel\" = Modul im Plan, aber über ein Kabel angeschlossen: Zu beiden leitet build.py die Kabel nach außen ab. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware/connection_table.md.",
   "canvas": {
     "w": 2312,
     "h": 1728
@@ -232,7 +232,7 @@
       "prio": "1",
       "extern": true,
       "info": "RGB-Matrix über HUB75 (Flachbandkabel) und eigene 5-V-Zuleitung. Pin 1 am Panel mit „MARK“ markiert.",
-      "docs": "docs/konzept/13_led_matrix.md"
+      "docs": "hardware/display_and_controls/led_matrix.md"
     },
     "X6": {
       "type": "header",
@@ -252,7 +252,7 @@
       "prio": "2",
       "extern": true,
       "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Bestellt als E33-VT6C2-M45T mit 32 Rasten, eine Raste ist ein halber Signalzyklus (E120, Folgen für die Firmware in der Verbindungstabelle). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
-      "docs": "docs/konzept/17_encoder.md"
+      "docs": "hardware/display_and_controls/encoder.md"
     },
     "X24": {
       "type": "header",
@@ -554,7 +554,7 @@
       "prio": "6",
       "extern": true,
       "info": "Stufe 2 des Temperaturplans. Ein Gate für beide Heizer (E97).",
-      "docs": "docs/konzept/19_heizung.md"
+      "docs": "hardware/actuators/heating.md"
     },
     "U12": {
       "type": "pololu",

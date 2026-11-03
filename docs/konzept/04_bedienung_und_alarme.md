@@ -62,7 +62,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 
 **Keine eigene Status-LED** neben der Matrix, aus Designgründen (E12). **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und Piezo, und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
 
-**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../../project/open_questions.md)). Hält der ESP32 OE fest, kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [13](13_led_matrix.md)).
+**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../../project/open_questions.md)). Hält der ESP32 OE fest, kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [led_matrix](../../hardware/display_and_controls/led_matrix.md)).
 
 **Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile dauerhaft hell leuchten. Das ist bewusst akzeptiert. **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, das Gerät kurz vom Strom trennen, das Gehäuse öffnen, den Matrix-Stecker X5 abziehen und das Gerät wieder einstecken. Die Umwälzpumpe läuft dann weiter, die Matrix bleibt bis zur Reparatur dunkel.
 
@@ -72,7 +72,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 - Automatisches Dimmen über Umgebungslichtsensor (LED-Matrizen sind auf kleinster Stufe oft noch hell).
 - Nachtruhe: komplett aus, Aufwecken per Encoder.
 - **Eigene Zeichensprache:** Wenige eigene Icons (Tropfen, Thermometer, Nebelwolke, Welle) plus Zahlen statt Lauftext. **Dazu kurze Textlabels** für alles, was ein Druck auslöst (E61). Mit einer kleinen Pixelschrift passen etwa 10–12 Zeichen in eine Zeile, die Labels müssen also kurz bleiben.
-- **RGB** (E38): Houkem P1.25, 64 × 32 Pixel, sichtbare Fläche 80 × 40 mm. Details in [13](13_led_matrix.md).
+- **RGB** (E38): Houkem P1.25, 64 × 32 Pixel, sichtbare Fläche 80 × 40 mm. Details in [led_matrix](../../hardware/display_and_controls/led_matrix.md).
 
 ## Interaktionskonzept (E59–E66)
 
@@ -89,7 +89,7 @@ Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (
 
 - **Kein langer Druck.** Zurück geht über den Eintrag „Zurück“ am linken Anschlag oder durch Weggehen (E64). So kann ein Druck schon beim Herunterdrücken reagieren. Der lange Druck bleibt als Reserve unbelegt (V42).
 - Zeigt der Prototyp, dass Tasten fehlen (V43), bräuchten sie einen zweiten MCP23017. Am ersten ist kein Pin frei (E108).
-- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 Rasten (E120, Details in [17](17_encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Der Ton pro Raste (E66) kommt 32-mal pro Umdrehung.
+- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 Rasten (E120, Details in [encoder](../../hardware/display_and_controls/encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Der Ton pro Raste (E66) kommt 32-mal pro Umdrehung.
 
 ### Seiten: eine Sache pro Seite (E60)
 
@@ -251,7 +251,7 @@ Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Best�
 | **Tastverhältnis** (Software) | Leiser, aber der Ton wird dünner und schnarrender, weil die Obertöne relativ stärker werden. Grob gestuft, bei sehr kleinen Werten klickt es eher |
 | **Treiberspannung** (Hardware) | Leiser bei **gleichem Klang**. Deshalb zwei Spannungsstufen: niedrig für Bedienungstöne am Gerät, 12 V für Alarme |
 
-Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [02](02_hardware.md)). Die Teile dafür sind mitbestellt ([Bestellliste](../../hardware/bestellliste.md)).
+Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [02](02_hardware.md)). Die Teile dafür sind mitbestellt ([Bestellliste](../../hardware/order_list.md)).
 
 - **Bedienungstöne** (Navigationstöne nach E66, Bestätigungen) folgen der Nachtruhe und sind abschaltbar.
 - **Ausnahme: der Vorwarnton vor dem Ende der Wartung** (E56). Er ist sanft wie ein Bedienungston, kommt aber immer.

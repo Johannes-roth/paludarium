@@ -67,7 +67,7 @@ Die Werte von `type`:
 
 Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 
-Beispiel für eine Themendatei, nach dem Umzug `hardware/watchdog_main_switch.md` (die echten Werte stehen bis dahin in [14](../docs/konzept/14_watchdog_hauptschalter.md)):
+Beispiel für eine Themendatei, `hardware/watchdog_main_switch.md` (die echten Werte stehen in [watchdog_main_switch](../hardware/watchdog_main_switch.md)):
 
 ```yaml
 ---
@@ -84,7 +84,7 @@ Ein zweites Beispiel steht ganz oben in dieser Datei.
 
 ### `index.md` pro Ordner
 
-Jeder Ordner unter `docs/` und `hardware/` mit mehr als einer Markdown-Datei bekommt eine `index.md`. Sie zeigt, was im Ordner liegt, damit man nur öffnet, was man braucht. Ordner, die mit einer eigenen README beginnen (z. B. `hardware/aufbauplan/`), brauchen keine. Den Hauptordner erschließt die README.
+Jeder Ordner unter `docs/` und `hardware/` mit mehr als einer Markdown-Datei bekommt eine `index.md`. Sie zeigt, was im Ordner liegt, damit man nur öffnet, was man braucht. Ordner, die mit einer eigenen README beginnen (z. B. `hardware/assembly_plan/`), brauchen keine. Den Hauptordner erschließt die README.
 
 Was hineinkommt:
 - eine Überschrift und ein Satz zum Zweck des Ordners, im Archiv dazu die Regel „nur lesen, wenn danach gefragt wird“
