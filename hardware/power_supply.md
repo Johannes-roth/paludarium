@@ -58,7 +58,7 @@ Höchstwerte je Zweig, gemessen am 12-V-Eingang:
 | Sommer, üblich | Peltier, CO2, 5-V-Kreis mit Deckel, zeitweise Nebler | ca. 8,0 A, mit Nebler 10,2 A | ca. 7,0 / 9,2 A |
 | Winter, ungünstigster Fall | 2 Heizer, Nebler, CO2, beide Pumpen, 5-V-Kreis ohne Deckel | ca. 9,5 A | ca. 8,0 A |
 
-- **Heizer und Peltier laufen nie gleichzeitig** (Verriegelung, [03](../docs/konzept/03_firmware_und_betrieb.md)). Peltier-Heizen (Stufe 4) zieht so viel wie Kühlen.
+- **Heizer und Peltier laufen nie gleichzeitig** (Verriegelung, [control](../software/firmware/control.md)). Peltier-Heizen (Stufe 4) zieht so viel wie Kühlen.
 - **Das Netzteil reicht ohne Lastmanagement:** Auch der ungünstigste Fall bleibt unter dem Nennstrom von 15 A (ca. 2,3 A Reserve) und erst recht unter der Überlastgrenze von 105 % (15,75 A). Er ist zudem unwahrscheinlich, denn beide Dosierpumpen laufen selten zur selben Zeit wie eine Nebelsession.
 - **Hauptschalter (SUP53P06-20-E3, E112):** Bis Prio 4 fließen höchstens ca. 5 A, das sind ca. 0,7 W, ohne Kühlkörper ca. 40 K über der Gehäuseluft. Bei 11,2 A (ab Prio 6, warmes Bauteil ca. 30 mΩ) wären es ca. 3,7 W, das geht nur mit Kühlkörper. Vor Prio 6 neu entscheiden ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
 - **Die Kühlung kommt erst später, wird aber von Anfang an eingeplant:** Netzteil, Eingangsbuchse, Sicherungen (10-A-Platz) und Leitungen werden auf den vollen Ausbau ausgelegt.

@@ -587,12 +587,12 @@ Die Ströme der Zweige und die Szenarien stehen in [power_supply](power_supply.m
 
 ## Folgen für die Firmware
 
-Was die Schaltung von der Firmware verlangt. Die Regeln aus [03](../docs/konzept/03_firmware_und_betrieb.md) gelten zusätzlich.
+Was die Schaltung von der Firmware verlangt. Die Regeln aus [control](../software/firmware/control.md) gelten zusätzlich.
 
 - **MCP23017 nach jedem Start neu setzen.** Ein Software-Neustart des ESP32 (Absturz, Update) setzt den MCP23017 nicht zurück (C06), seine Ausgänge stehen dann noch auf dem alten Wert. Deshalb beim Start zuerst die Ausgangswerte schreiben (alle Lasten aus, Umwälzpumpe an), dann die Richtungen. Ausgänge: GPA0–GPA5, GPA7, GPB4, GPB5, GPB7, Startwert Low (GPA2 Low = Umwälzpumpe an). INTA wird nicht benutzt (C05), IOCON bleibt auf dem Grundwert. Interner Pull-up an GPB2 (Leck), außerdem an GPB0 und GPB1, solange die Füllstandssensoren mit R36/R37 noch nicht aufgebaut sind (Prio 4): Dann lesen sie „nass“, und die ATO pumpt nicht. **Kein interner Pull-up an GPB3** (B09), GPB6 (B20) und GPA6 (G48), dort sitzen Teiler oder Pull-downs.
 - **Fehlende Hardware abschalten:** Funktionen, deren Teile noch nicht aufgebaut sind (z. B. Leck und Füllstand vor Prio 4), in der Konfiguration ausschalten. Sonst meldet der Pull-up dauernd „nass“ bzw. ein Leck.
 - **Umgekehrte Logik:** GPA2 High = Umwälzpumpe **aus** (G15). Lüfter-PWM invertiert ausgeben, 25 kHz (G41).
-- **Dosierpumpen:** Servo-Signal nur senden, solange der Pumpenschalter an ist (GPB4 bzw. GPB5 High, E108), und nur im Vorwärts- und Stoppbereich (≤ 1600 µs, [03](../docs/konzept/03_firmware_und_betrieb.md)).
+- **Dosierpumpen:** Servo-Signal nur senden, solange der Pumpenschalter an ist (GPB4 bzw. GPB5 High, E108), und nur im Vorwärts- und Stoppbereich (≤ 1600 µs, [control](../software/firmware/control.md)).
 - **Reihenfolge (E114):** Lebenszeichen an den Watchdog (GPIO16) und Update über WLAN mit Rollback (E111) gehören zu den ersten Funktionen der Firmware. Bis dahin wird über USB geflasht, und dafür muss der ATtiny jedes Mal aus dem Sockel. Danach laufen Updates nur noch über WLAN, das Gehäuse bleibt zu. Nach **jedem** Neustart, nicht nur nach einem Update, muss die Firmware innerhalb von ca. 3 s wieder Lebenszeichen schicken (E111), sonst zählt der Neustart für die Sperre (E45). Regelschleife und Lebenszeichen deshalb vor WLAN und Matter starten.
 - **Konsole über USB:** GPIO43 ist Matrix R1. Die Ausgabe der Firmware läuft über das native USB (in ESP-IDF „USB Serial/JTAG“), nicht über UART0. Nur der Bootloader schreibt beim Start noch kurz auf GPIO43, das ist harmlos.
 - **Encoder (E120):** 32 Rasten bei 16 PPR, eine Raste ist ein halber Signalzyklus: Ein Bedienschritt sind **2 gezählte Flanken**, nicht 4 wie in [encoder](display_and_controls/encoder.md) (gilt dort für die VT652). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen.

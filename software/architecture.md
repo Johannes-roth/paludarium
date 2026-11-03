@@ -5,7 +5,7 @@ description: Schichtenmodell (Gerät, Heimnetz, Cloud), Kommunikation von innen 
 updated: 2026-10-26
 decisions: [E1, E2, E3, E11]
 ---
-# 01 · Architektur
+# Architektur
 
 ## Drei Schichten mit abnehmender Wichtigkeit
 
@@ -21,7 +21,7 @@ decisions: [E1, E2, E3, E11]
 
 Befehle von Apple Home oder der Plattform („Nebel an“, „Zieltemperatur 23 °C“) sind **Wünsche**. Das Gerät prüft sie gegen seine eigenen Grenzen und Sicherheitsregeln. Kein Fernbefehl kann zum Beispiel die Heizung bei niedrigem Wasserstand einschalten. Das schützt auch vor Bugs im eigenen Backend.
 
-Sicherheitsrelevante Aktoren (CO2-Ventil, ATO-Pumpe, Heizung) werden nach außen gar nicht einzeln freigegeben, sondern nur als **Modi und Absichten** (siehe [05_apple_home.md](05_apple_home.md)).
+Sicherheitsrelevante Aktoren (CO2-Ventil, ATO-Pumpe, Heizung) werden nach außen gar nicht einzeln freigegeben, sondern nur als **Modi und Absichten** (siehe [apple_home.md](apple_home.md)).
 
 ## Kommunikation Gerät ↔ Cloud: von innen nach außen
 
@@ -58,7 +58,7 @@ Bild dazu: Der Router ist ein Pförtner, der alles von drinnen nach draußen lä
 | Kurzfristig | Minuten bis Stunden | **Gerät** (muss offline gehen, braucht oft Sofortreaktion) | ATO-Timeout, Heizung wirkt nicht, Lüfter blockiert |
 | Langfristig | Tage bis Wochen | **Cloud** (braucht Historie, keine Sofortreaktion) | Verdunstungsmuster, Leitwerttrend, Verbrauchsprognosen, Verlauf der manuellen pH-Messungen |
 
-Details zu den Diagnosen: [03_firmware_und_betrieb.md](03_firmware_und_betrieb.md). Zum pH-Wert siehe [hardware/sensors/ph.md](../../hardware/sensors/ph.md).
+Details zu den Diagnosen: [software/firmware/diagnostics.md](firmware/diagnostics.md). Zum pH-Wert siehe [hardware/sensors/ph.md](../hardware/sensors/ph.md).
 
 ## Alarmierung über die Schichten hinweg
 
@@ -67,4 +67,4 @@ Details zu den Diagnosen: [03_firmware_und_betrieb.md](03_firmware_und_betrieb.m
 - Der **lokale Alarm am Gerät** ist die einzige Stufe, die immer funktioniert.
 - Einen **Stromausfall im Haus** kann das Gerät nicht selbst melden, denn Router und Gerät sind dann tot. Das kann nur ein **Wächter in der Cloud** erkennen: „Seit 15 Minuten nichts gehört → Alarm.“ Die Abwesenheit von Daten ist selbst ein Alarmsignal.
 
-Details: [04_bedienung_und_alarme.md](04_bedienung_und_alarme.md).
+Details: [04_bedienung_und_alarme.md](../docs/konzept/04_bedienung_und_alarme.md).

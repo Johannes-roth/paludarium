@@ -13,7 +13,7 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 
 - **Das Konzept (00–12, [led_matrix](../hardware/display_and_controls/led_matrix.md), [watchdog_main_switch](../hardware/watchdog_main_switch.md), [review](review.md), [encoder](../hardware/display_and_controls/encoder.md), [heating](../hardware/actuators/heating.md) und [working_with_claude](working_with_claude.md)) beschreibt das Zielbild.** Dieses Dokument legt nur die **Reihenfolge** fest.
 - **Was billig ist, wird gleich für den Endausbau ausgelegt:** Netzteil, Sicherungsplätze und Leitungen ([power_supply](../hardware/power_supply.md)). So muss später nichts neu verkabelt werden.
-- **Die Leitprinzipien gelten in jeder Stufe** ([overview](../getting_started/overview.md)). Sobald das Gerät eine Last schaltet, die den Tieren schaden kann, gelten dafür die sicheren Zustände und Verriegelungen aus [03](../docs/konzept/03_firmware_und_betrieb.md), auch wenn die Einstellungen noch im Code stehen.
+- **Die Leitprinzipien gelten in jeder Stufe** ([overview](../getting_started/overview.md)). Sobald das Gerät eine Last schaltet, die den Tieren schaden kann, gelten dafür die sicheren Zustände und Verriegelungen aus [control](../software/firmware/control.md) und [safety](../software/firmware/safety.md), auch wenn die Einstellungen noch im Code stehen.
 - **Teure Importe kommen spät:** Der Peltier-Kühler (Taiwan oder Singapur) und der Heizer (Japan oder USA) sind teuer in der Einfuhr. Heizen und Kühlen kommen deshalb zuletzt, nach eigenem Stufenplan (siehe unten).
 - Offene Fragen zum Plan stehen wie alle offenen Fragen in [open_questions](open_questions.md).
 - **Welche Leitung zu welcher Priorität gehört**, zeigt die Spalte „Prio“ der [Verbindungstabelle](../hardware/connection_table.md). Daraus entsteht die Bestellliste.
@@ -55,8 +55,8 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 |---|---|---|
 | 1 | Hardware zum Laufen bringen, Einstellungen direkt im Code | z. B. die CO2-Dauer vorerst als feste Werte im Code. **Zuerst** Lebenszeichen an den Watchdog und Update über WLAN (E114). Bis dahin vor jedem Flashen über USB den ATtiny stromlos ziehen ([watchdog_main_switch](../hardware/watchdog_main_switch.md)) |
 | 2 | Bedienung am Gerät (HMI) | Interaktionskonzept in [04](../docs/konzept/04_bedienung_und_alarme.md) |
-| 3 | Frontend funktional, dazu das Backend | Backend-Dienst noch offen ([06](../docs/konzept/06_plattform.md)) |
-| 4 | Anbindung an Apple Home | [05](../docs/konzept/05_apple_home.md) |
+| 3 | Frontend funktional, dazu das Backend | Backend-Dienst noch offen ([platform](../software/platform.md)) |
+| 4 | Anbindung an Apple Home | [apple_home](../software/apple_home.md) |
 | 5 | Design des Frontends | |
 
 ## Stufenplan Temperatur
@@ -79,7 +79,7 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 
 - 1 oder 2 Nissō Super Mini 20 W (oder baugleich MINEHO), je nach Ergebnis von Stufe 1. Am besten zwei bestellen, der zweite ist sonst der Ersatz.
 - **Setzt „Temperatur regeln“ voraus (Hardware-Prio 6):** Ohne Gerät würde der Nissō auf seine festen 26 °C heizen, das ist für die Caridina zu warm. Das Gerät schaltet ihn deshalb über D4184 und regelt auf ca. 22 °C.
-- Ab hier gelten die Verriegelungen aus [03](../docs/konzept/03_firmware_und_betrieb.md): Heizen nur bei Wasserstand „OK“, Sperre bei widersprüchlichen Fühlern, Einschaltdauer mitschreiben.
+- Ab hier gelten die Verriegelungen aus [control](../software/firmware/control.md): Heizen nur bei Wasserstand „OK“, Sperre bei widersprüchlichen Fühlern, Einschaltdauer mitschreiben.
 
 ### Stufe 3: Kühler umbauen und einsetzen
 

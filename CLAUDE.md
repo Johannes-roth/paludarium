@@ -32,7 +32,7 @@ Konzept weitgehend fertig, Technik-Review abgeschlossen (Protokoll im Archiv: [`
 - Externer Watchdog: ATtiny85, eigenes kleines Programm, **nicht** vom ESP32 aus programmierbar (E44, V31).
 - Hauptschalter Vishay SUP53P06-20-E3 (ohne Kühlkörper bis ca. 5 A, vor Prio 6 neu entscheiden) high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43, E112).
 - Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck, Elma E33 auf der Oberseite, bestellt als VT6C2 mit 32 Rasten (E38, E59–E68, E120, Details in [encoder](hardware/display_and_controls/encoder.md)).
-- Plattform: Backend-as-a-Service, Web-App (PWA) zuerst. **Welcher Backend-Dienst, ist noch offen** (06, [open_questions](project/open_questions.md)).
+- Plattform: Backend-as-a-Service, Web-App (PWA) zuerst. **Welcher Backend-Dienst, ist noch offen** ([platform](software/platform.md), [open_questions](project/open_questions.md)).
 - Frameworks und Build-Werkzeuge für Firmware, Backend und Web-App sind noch nicht festgelegt. Nicht stillschweigend festlegen, sondern vorschlagen und als Entscheidung in [decisions](project/decisions.md) eintragen lassen.
 
 ## Regeln, die nie gebrochen werden
@@ -45,7 +45,7 @@ Aus den Leitprinzipien in `getting_started/overview.md`:
 4. **Nach einem Fehler wird nichts nachgeholt** (E9).
 5. **Calm Tech:** dunkel und still ist der Normalzustand.
 
-Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`03_firmware_und_betrieb.md`](docs/konzept/03_firmware_und_betrieb.md) (Verriegelungen, Ausfallszenarien). Im Zweifel nachfragen statt annehmen.
+Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`software/firmware/control.md`](software/firmware/control.md) (Verriegelungen) und [`software/firmware/safety.md`](software/firmware/safety.md) (Ausfallszenarien). Im Zweifel nachfragen statt annehmen.
 
 ## Arbeitsweise
 

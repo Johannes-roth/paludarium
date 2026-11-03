@@ -5,11 +5,11 @@ description: "Plattform aus Backend und Web-App: was sie können muss, Backend-K
 updated: 2026-11-01
 decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55]
 ---
-# 06 · Plattform
+# Plattform
 
 ## Was die Plattform können muss
 
-Die Web-App ist im Alltag die **Zentrale** (E50). Alles, was man in Apple Home auslösen oder einstellen kann, geht auch hier. Vom Gerät geht hier alles, was ohne Davorstehen sinnvoll ist. **Nur am Gerät** gibt es, was man vor Ort sehen muss: Watchdog-Sperre aufheben (E53) und Bauteiltest ([04](04_bedienung_und_alarme.md)).
+Die Web-App ist im Alltag die **Zentrale** (E50). Alles, was man in Apple Home auslösen oder einstellen kann, geht auch hier. Vom Gerät geht hier alles, was ohne Davorstehen sinnvoll ist. **Nur am Gerät** gibt es, was man vor Ort sehen muss: Watchdog-Sperre aufheben (E53) und Bauteiltest ([04](../docs/konzept/04_bedienung_und_alarme.md)).
 
 **Daten und Auswertung**
 - **Messwerte speichern** und als Verlauf anzeigen.
@@ -50,7 +50,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 
 - **Kern:** ein einziges Backend, das möglichst auch die Web-App hostet.
 - **Kein separater MQTT-Broker:** Das Gerät spricht direkt mit dem Backend.
-- **Kein Pushover:** siehe [decisions](../../project/decisions.md).
+- **Kein Pushover:** siehe [decisions](../project/decisions.md).
 - **Wächter:** Standard ist eine zeitgesteuerte Funktion im eigenen Backend. Siehe unten.
 
 ## Backend: Kandidaten (Stand Oktober 2026)
@@ -63,7 +63,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 | Web-App-Hosting | Nicht enthalten → zusätzlicher Hoster nötig | **Enthalten** |
 | Sonstiges | Open Source, Umzug auf eigenen Server möglich. Sehr verbreitet bei KI-Coding-Werkzeugen | Ein Anbieter für Datenbank, Hosting, Funktionen und Push |
 
-**Noch offen**, die Frage steht in [open_questions](../../project/open_questions.md) („Plattform“). Fachlich passt Supabase besser zu Messreihen. Beim Prinzip „wenige Dienste“ hat Firebase einen Vorteil, weil Hosting und Push dabei sind. Preise und Limits vor der Entscheidung erneut prüfen.
+**Noch offen**, die Frage steht in [open_questions](../project/open_questions.md) („Plattform“). Fachlich passt Supabase besser zu Messreihen. Beim Prinzip „wenige Dienste“ hat Firebase einen Vorteil, weil Hosting und Push dabei sind. Preise und Limits vor der Entscheidung erneut prüfen.
 
 ### Worauf achten
 

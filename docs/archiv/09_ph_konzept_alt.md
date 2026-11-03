@@ -13,7 +13,7 @@ decisions: [E33]
 
 > ⚠️ **VERALTET seit 18. Oktober 2026** durch E33 (keine pH-Sonde im Gerät). Die Textstellen wurden aus den jeweiligen Dokumenten hierher verschoben, damit sie dort nicht stören. Sie gelten nicht mehr und stehen nur zur Nachvollziehbarkeit hier.
 
-**Aus [01_architektur.md](../konzept/01_architektur.md), Tabelle „Diagnosen“:**
+**Aus [01_architektur.md](../../software/architecture.md), Tabelle „Diagnosen“:**
 - Kurzfristig, Beispiele: „CO2-Flasche leer, ATO-Timeout, Heizung wirkt nicht“
 - Langfristig, Beispiele: „Verdunstungsmuster, Leitwerttrend, Elektrodendrift, Verbrauchsprognosen“
 
@@ -27,7 +27,7 @@ decisions: [E33]
 
 - Wartung Füllstandssensoren: „Die Spitze beim monatlichen pH-Check kurz mitwischen.“
 
-**Aus [03_firmware_und_betrieb.md](../konzept/03_firmware_und_betrieb.md):**
+**Aus [03_firmware_und_betrieb.md](../../software/firmware/diagnostics.md):**
 - Diagnosen kurzfristig:
 
   | Beobachtung | Mögliche Diagnose | Hinweis |
@@ -48,7 +48,7 @@ decisions: [E33]
 - Erinnerung, Beispiele: „Wasserwechsel fällig, Elektrode kalibrieren“
 - Warnung, Beispiele: „Becken wird zu warm, pH driftet, Vorrat wird knapp“
 
-**Aus [06_plattform.md](../konzept/06_plattform.md):**
+**Aus [06_plattform.md](../../software/platform.md):**
 - „Langzeit-Diagnosen (Verdunstung, Trends, Verbrauch, Elektrodendrift)“
 
 **Aus [08_offene_fragen_und_ideen.md](../../project/open_questions.md):**
@@ -57,7 +57,7 @@ decisions: [E33]
 
 ## Aus 09: Folgen für den Rest des Konzepts
 
-> Verschoben aus [09](../../hardware/sensors/ph.md), Abschnitt „pH-Wert“, im Umbau B4b1 (02.11.2026). Die Tabelle ist unverändert. Sie stellt das alte pH-Konzept dem Stand nach E33 gegenüber. Was heute gilt, steht in [03](../konzept/03_firmware_und_betrieb.md) und [09](../../hardware/sensors/ph.md). Die Zeile „Galvanische Trennung“ ist überholt: Das Leitwert-Board ist isoliert (E69).
+> Verschoben aus [09](../../hardware/sensors/ph.md), Abschnitt „pH-Wert“, im Umbau B4b1 (02.11.2026). Die Tabelle ist unverändert. Sie stellt das alte pH-Konzept dem Stand nach E33 gegenüber. Was heute gilt, steht in [03](../../software/firmware/index.md) und [09](../../hardware/sensors/ph.md). Die Zeile „Galvanische Trennung“ ist überholt: Das Leitwert-Board ist isoliert (E69).
 
 | Bereich | Vorher | Jetzt |
 |---|---|---|
