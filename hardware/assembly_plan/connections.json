@@ -1,7 +1,7 @@
 {
  "erzeugt": "2026-11-03",
  "quelle": "hardware/connection_table.md",
- "stand_tabelle": "1. November 2026",
+ "stand_tabelle": "3. November 2026",
  "baugruppen": {
   "A": "Versorgung und Absicherung",
   "B": "Hauptschalter und Watchdog",
