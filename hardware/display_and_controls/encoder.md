@@ -9,7 +9,7 @@ decisions: [E67, E68, E91, E117, E120]
 
 *Alle Werte aus dem Datenblatt Elma E33, Ausgabe 05|21, soweit nicht anders markiert.*
 
-Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [04](../../docs/konzept/04_bedienung_und_alarme.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../../docs/archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [open_questions](../../project/open_questions.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
+Der Encoder (Drehgeber) ist das einzige Bedienelement am Gerät: drehen mit Rasten, drücken als Taster. Wie er bedient wird, steht in [interaction_concept](../../ux_design/interaction_concept.md) (E59–E66). Er sitzt auf der Oberseite des Gehäuses (E67), Vorbilder siehe [16](../../docs/archiv/16_vorbilder_drehbedienung.md) im Archiv, die offene Frage zur Drehrichtung in [open_questions](../../project/open_questions.md). Hier steht, welches Bauteil es ist und wie es eingebaut und angeschlossen wird.
 
 ## Gewählt: Elma E33-VT6C2-M45T (E120)
 

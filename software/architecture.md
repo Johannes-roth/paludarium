@@ -67,4 +67,4 @@ Details zu den Diagnosen: [software/firmware/diagnostics.md](firmware/diagnostic
 - Der **lokale Alarm am Gerät** ist die einzige Stufe, die immer funktioniert.
 - Einen **Stromausfall im Haus** kann das Gerät nicht selbst melden, denn Router und Gerät sind dann tot. Das kann nur ein **Wächter in der Cloud** erkennen: „Seit 15 Minuten nichts gehört → Alarm.“ Die Abwesenheit von Daten ist selbst ein Alarmsignal.
 
-Details: [04_bedienung_und_alarme.md](../docs/konzept/04_bedienung_und_alarme.md).
+Details: [ux_design/alarms.md](../ux_design/alarms.md).

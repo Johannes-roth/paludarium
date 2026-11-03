@@ -9,7 +9,7 @@ decisions: [E59, E60, E61, E62, E64, E66, E67]
 
 *Stand: 26. Oktober 2026. Neu: Analyse von Nest-Thermostat, iPod, Apple Watch und Surface Dial mit Bezug zum Interaktionskonzept (E59–E66).*
 
-Diese Datei sammelt, was Geräte mit Drehbedienung vormachen, und prüft es gegen das Interaktionskonzept in [04](../konzept/04_bedienung_und_alarme.md). Hauptvorbild ist das **Nest-Thermostat**: ein drehbarer Ring, das ganze Gerät drückbar, keine Taste. Ergänzend: **iPod** (Klickrad), **Apple Watch** (Digital Crown, das Drehrädchen an der Seite) und **Microsofts Surface Dial** (ein Drehknopf, der nur dreht, klickt und hält).
+Diese Datei sammelt, was Geräte mit Drehbedienung vormachen, und prüft es gegen das Interaktionskonzept in [04](../../ux_design/interaction_concept.md). Hauptvorbild ist das **Nest-Thermostat**: ein drehbarer Ring, das ganze Gerät drückbar, keine Taste. Ergänzend: **iPod** (Klickrad), **Apple Watch** (Digital Crown, das Drehrädchen an der Seite) und **Microsofts Surface Dial** (ein Drehknopf, der nur dreht, klickt und hält).
 
 **Ergebnis in einem Satz:** Die Vorbilder bestätigen die Grundlinie von E59–E66 (ein Bedienelement, „Zurück“ als Eintrag, eine Sache pro Seite, Planung und Texteingabe aufs Handy). Neu und prüfenswert sind fünf Anregungen, gesammelt unter [Anregungen](#anregungen-für-das-konzept). Was davon übernommen wird, entscheidet sich in [08](../../project/open_questions.md).
 

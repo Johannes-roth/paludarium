@@ -9,7 +9,7 @@ decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55]
 
 ## Was die Plattform können muss
 
-Die Web-App ist im Alltag die **Zentrale** (E50). Alles, was man in Apple Home auslösen oder einstellen kann, geht auch hier. Vom Gerät geht hier alles, was ohne Davorstehen sinnvoll ist. **Nur am Gerät** gibt es, was man vor Ort sehen muss: Watchdog-Sperre aufheben (E53) und Bauteiltest ([04](../docs/konzept/04_bedienung_und_alarme.md)).
+Die Web-App ist im Alltag die **Zentrale** (E50). Alles, was man in Apple Home auslösen oder einstellen kann, geht auch hier. Vom Gerät geht hier alles, was ohne Davorstehen sinnvoll ist. **Nur am Gerät** gibt es, was man vor Ort sehen muss: Watchdog-Sperre aufheben (E53) und Bauteiltest ([device_use](../ux_design/device_use.md)).
 
 **Daten und Auswertung**
 - **Messwerte speichern** und als Verlauf anzeigen.
