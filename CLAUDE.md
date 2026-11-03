@@ -8,32 +8,11 @@ Steuergerät für ein Nano-Paludarium (DOOA System Terra 30) im Schlafzimmer. Es
 
 Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („Vibe-Coding“). Erklärungen kurz und verständlich halten, Fachbegriffe beim ersten Auftreten erklären. Sprache in Gesprächen: **Deutsch**, auch über englische Inhalte. Doku und Commits vorerst Deutsch, ab Teil C des Umbaus Englisch (E125).
 
-## Stand
-
-Konzept weitgehend fertig, Technik-Review abgeschlossen (Protokoll im Archiv: [`archive/15_review_protokoll.md`](archive/15_review_protokoll.md)). Ziel ist, schnell bestellen zu können (E107, Abschnitt „Weg zur Bestellung“ in [project_plan](project/project_plan.md)): Verbindungstabelle, Ausfallanalyse, Checkliste nach Fehlerklassen und zweiter Blick von außen sind erledigt (Schritte 1 bis 4, Schritte 3 und 4 mit Lücken, offen in [open_questions](project/open_questions.md), „Review“). Der zweite Blick auf die Ausfallanalyse ist am 31.10.2026 nachgeholt (Funde AA-01 bis AA-18 im Archiv, offene Vorschläge in [open_questions](project/open_questions.md)). Prio 1–4 ist **bestellt** (DigiKey, Amazon, Eckstein, RS; gemeldet am 31.10.2026, nach einem Schlusscheck, Protokoll im Archiv). Was bestellt wurde, was beim Auspacken zu prüfen ist und was aus der Werkstatt kommen soll, steht in [`hardware/order_list.md`](hardware/order_list.md) (Preise und Lager in der Preismatrix, `hardware/price_matrix.md`). Als Nächstes: Breadboard-Aufbau. Der Doku-Review ist in einen Umbau des Repos verlegt, in zwei Teilen: **Teil A** (Funde aus dem Review in den bestehenden Dateien abarbeiten) ist am 01.11.2026 erledigt, **Teil B** (neue Struktur, Archiv, kürzere Stand-Zeilen, alte Branches, Doku-Review mit der Checkliste) folgt vor dem ersten Code, danach Teil C (Übersetzung, E125) und Teil D (Vorbereitung auf den Code). Plan in [open_questions](project/open_questions.md), „Umbau des Repos“. Veraltetes in der Doku bis dahin nur in [open_questions](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“ notieren, nicht nebenbei aufräumen. Ebenfalls vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden ([open_questions](project/open_questions.md), „Review“). Noch kein Code im Repo. Umsetzung agil in Stufen (E72), Reihenfolge und Prioritäten in [`project/project_plan.md`](project/project_plan.md).
-
-## Wo was steht
-
-- **Einstieg ins Konzept:** [`getting_started/overview.md`](getting_started/overview.md): Leitprinzipien, Systemüberblick. Dateiliste in [`docs/konzept/00_README.md`](docs/konzept/00_README.md), Doku-Regeln in [`project/doc_rules.md`](project/doc_rules.md).
-- **Entscheidungen:** [`project/decisions.md`](project/decisions.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
-- **Offene Fragen:** nur in [`project/open_questions.md`](project/open_questions.md).
-- **Review-Funde:** in [`project/open_questions.md`](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“. Ablauf und Checkliste des Technik-Reviews: [`project/review.md`](project/review.md). Protokolle abgeschlossener Reviews im Archiv ([`archive/`](archive/index.md), nur lesen, wenn danach gefragt wird).
-- **Hardware:** Wer in `hardware/` arbeitet, liest zuerst [`hardware/CLAUDE.md`](hardware/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware/connection_table.md`](hardware/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
-- **Projektplan (Reihenfolge, Prioritäten):** [`project/project_plan.md`](project/project_plan.md).
-- **Quellen:** als Link im Abschnitt „Quellen“ der Datei, die sie nutzt. Datenblätter und Anleitungen liegen nicht im Repo (E129).
-
-## Technischer Rahmen (Kurzfassung, Details im Konzept)
-
-- Controller: ESP32-S3-DevKitC-1, vorerst Nachbau N16R8 (E118, kein Original lieferbar; Pinzuordnung wie N8R8, E108) mit MCP23017 als I/O-Erweiterung, zwei I²C-Busse (E4, E41, E108). Firmware muss selbst ein Matter-Gerät über WLAN sein (E22).
-- Externer Watchdog: ATtiny85, eigenes kleines Programm, **nicht** vom ESP32 aus programmierbar (E44, V31).
-- Hauptschalter Vishay SUP53P06-20-E3 (ohne Kühlkörper bis ca. 5 A, vor Prio 6 neu entscheiden) high-side, nur ein, wenn ESP32 **und** Watchdog zustimmen (E43, E112).
-- Anzeige: RGB-Matrix 64 × 32 (HUB75, Schieberegister-Zeilentreiber), Bedienung nur über einen Drehencoder mit Druck, Elma E33 auf der Oberseite, bestellt als VT6C2 mit 32 Rasten (E38, E59–E68, E120, Details in [encoder](hardware/display_and_controls/encoder.md)).
-- Plattform: Backend-as-a-Service, Web-App (PWA) zuerst. **Welcher Backend-Dienst, ist noch offen** ([platform](software/platform.md), [open_questions](project/open_questions.md)).
-- Frameworks und Build-Werkzeuge für Firmware, Backend und Web-App sind noch nicht festgelegt. Nicht stillschweigend festlegen, sondern vorschlagen und als Entscheidung in [decisions](project/decisions.md) eintragen lassen.
+Wo das Projekt steht und was als Nächstes kommt: [overview](getting_started/overview.md#wo-das-projekt-steht), „Wo das Projekt steht“, und [project_plan](project/project_plan.md).
 
 ## Regeln, die nie gebrochen werden
 
-Aus den Leitprinzipien in `getting_started/overview.md`:
+Aus den Leitprinzipien in [`getting_started/overview.md`](getting_started/overview.md#die-leitprinzipien):
 
 1. **Lebenswichtiges läuft lokal.** Nichts, was die Tiere schützt, darf von WLAN, Apple Home oder dem Backend abhängen.
 2. **Das Gerät hat das letzte Wort.** Befehle von außen sind Wünsche und werden gegen die eigenen Grenzen geprüft.
@@ -53,5 +32,23 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 - **Wie der Nutzer Aufgaben stellt**, steht in [`project/working_with_claude.md`](project/working_with_claude.md).
 - **Konzeptänderungen über einen eigenen Branch und Pull Request**, damit Kürzungen im Diff sichtbar sind. Nichts aus dem Konzept löschen, ohne es im PR zu nennen.
 - **Doku-Regeln aus `project/doc_rules.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in [decisions](project/decisions.md), offene Fragen nur in [open_questions](project/open_questions.md), jede Änderung mit einem Eintrag im Änderungsprotokoll [`log.md`](log.md) statt in Stand-Zeilen, Frontmatter pflegen (E127).
+- **Veraltetes nicht nebenbei aufräumen.** Was beim Arbeiten an Veraltetem oder an Verstößen gegen die Doku-Regeln auffällt, in [open_questions](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“ notieren (Regel 8 in [doc_rules](project/doc_rules.md)).
+- **Nichts stillschweigend festlegen.** Frameworks und Build-Werkzeuge für Firmware, Backend und Web-App sind noch nicht festgelegt. Nicht stillschweigend festlegen, sondern vorschlagen und als Entscheidung in [decisions](project/decisions.md) eintragen lassen.
 - Wenn Code eine Entscheidung trifft, die im Konzept fehlt: im Konzept nachtragen oder als offene Frage in [open_questions](project/open_questions.md) eintragen.
 - **Keine Geheimnisse im Repo:** WLAN-Daten, Backend-Schlüssel, Matter-Pairing-Code gehören in eine `.env`-Datei oder eine andere Datei, die in `.gitignore` steht.
+
+## Wo was steht
+
+Jeder Bereich hat eine `index.md` mit einem Satz zu jeder Datei. Dort zuerst nachsehen und nur öffnen, was gebraucht wird. Die [README](README.md) führt zu allen Bereichen.
+
+- **Einstieg ins Konzept:** [`getting_started/overview.md`](getting_started/overview.md): Leitprinzipien, Systemüberblick, wo das Projekt steht. Begriffe im [Glossar](getting_started/glossary.md), Doku-Regeln in [`project/doc_rules.md`](project/doc_rules.md).
+- **Entscheidungen:** [`project/decisions.md`](project/decisions.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
+- **Offene Fragen:** nur in [`project/open_questions.md`](project/open_questions.md).
+- **Review-Funde:** in [`project/open_questions.md`](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“. Ablauf und Checkliste des Technik-Reviews: [`project/review.md`](project/review.md). Protokolle abgeschlossener Reviews im Archiv ([`archive/`](archive/index.md), nur lesen, wenn danach gefragt wird).
+- **Projektplan (Reihenfolge, Prioritäten):** [`project/project_plan.md`](project/project_plan.md).
+- **Hardware:** Wer in `hardware/` arbeitet, liest zuerst [`hardware/CLAUDE.md`](hardware/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware/connection_table.md`](hardware/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
+- **Software (nur das Konzept):** [`software/`](software/index.md): Architektur, Firmware in [`software/firmware/`](software/firmware/index.md), Plattform, Apple Home. Der Code bekommt einen eigenen Hauptordner (E128).
+- **Bedienung und Alarme:** [`ux_design/`](ux_design/index.md). **Gehäuse, Vorratstanks, Becken:** [`industrial_design/`](industrial_design/index.md).
+- **Änderungsprotokoll:** [`log.md`](log.md), das Neueste oben.
+- **Archiv:** [`archive/`](archive/index.md): abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. **`archive/` nur lesen, wenn danach gefragt wird.**
+- **Quellen:** als Link im Abschnitt „Quellen“ der Datei, die sie nutzt. Datenblätter und Anleitungen liegen nicht im Repo (E129).

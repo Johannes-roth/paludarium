@@ -2,7 +2,7 @@
 type: einstieg
 status: aktuell
 description: Einstieg ins Projekt mit Zweck, Leitprinzipien, dem System auf einen Blick und dem Stand des Projekts.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E1, E2, E5, E6, E9, E14, E25, E58]
 ---
 # Smartes Nano-Paludarium – Projektübersicht
@@ -57,7 +57,7 @@ Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, s
 
 ## Wo das Projekt steht
 
-- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../hardware/order_list.md)). Das Interaktionskonzept am Gerät steht (E59–E66).
+- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../hardware/order_list.md)). Das Interaktionskonzept am Gerät steht (E59–E66). Noch kein Code im Repo.
 - **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [project_plan](../project/project_plan.md), Heizen und Kühlen kommen zuletzt.
 - **Technik-Review abgeschlossen** ([Protokoll im Archiv](../archive/15_review_protokoll.md)): [Verbindungstabelle](../hardware/connection_table.md), [Ausfallanalyse](../hardware/failure_analysis.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Teil A des Umbaus (Funde aus [15_review_protokoll](../archive/15_review_protokoll.md) in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
 - **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([project_plan](../project/project_plan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden, Teil B des Umbaus (Struktur) und Teil D (Vorbereitung auf den Code), dazwischen Teil C (Übersetzung ins Englische, E125). Plan in [open_questions](../project/open_questions.md), „Review“ und „Umbau des Repos“.
