@@ -15,7 +15,7 @@ updated: 2026-11-02
 | [hardware/overview.md](../../hardware/overview.md) | Grundsätze, Komponenten, Systemschema, Pin-Bilanz, passive Schutzmaßnahmen |
 | [hardware/power_supply.md](../../hardware/power_supply.md) | Netzteil, Strombedarf, Absicherung |
 | [software/firmware/](../../software/firmware/index.md) | Regelung, Tagesrhythmus, Modi, Diagnosen, Sicherheit, Ausfallszenarien |
-| [04_bedienung_und_alarme.md](04_bedienung_und_alarme.md) | Lokale Bedienung, Calm Tech, Alarmstufen, Eskalation |
+| [ux_design/](../../ux_design/index.md) | Lokale Bedienung, Calm Tech, Alarmstufen, Eskalation |
 | [software/apple_home.md](../../software/apple_home.md) | Matter-Anbindung, Licht, Aufwach-Automation |
 | [software/platform.md](../../software/platform.md) | Backend, Web-App, Benachrichtigungen, Kosten |
 | [project/decisions.md](../../project/decisions.md) | **Was wir entschieden und was wir verworfen haben, mit Begründung** |

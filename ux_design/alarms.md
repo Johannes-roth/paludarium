@@ -16,7 +16,7 @@ decisions: [E14, E15, E16, E27, E52, E124]
 | **Warnung** | Becken wird zu warm, Vorrat wird knapp, eingetragener pH-Wert außerhalb des gewohnten Bereichs | Status-Pixel gelb | Push, dann Eskalation |
 | **Alarm** | Temperatur kritisch, Leck | Status-Pixel rot | Push, schnelle Eskalation bis Piezo |
 
-**Grenzwerte** stellt man pro Messwert in der Web-App ein: die Stufen nach oben und unten, was als „schlimmer“ zählt und die Erinnerungszeiten. Sie sind frei einstellbar, ohne feste Schranken in der Firmware (E52). Das Gerät speichert eine Kopie, weil die Eskalation lokal läuft. Die konkreten Werte sind offen ([open_questions](../../project/open_questions.md)).
+**Grenzwerte** stellt man pro Messwert in der Web-App ein: die Stufen nach oben und unten, was als „schlimmer“ zählt und die Erinnerungszeiten. Sie sind frei einstellbar, ohne feste Schranken in der Firmware (E52). Das Gerät speichert eine Kopie, weil die Eskalation lokal läuft. Die konkreten Werte sind offen ([open_questions](../project/open_questions.md)).
 
 ## Eskalation: erst leise und persönlich, dann laut und für alle
 

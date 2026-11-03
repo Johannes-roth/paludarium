@@ -7,7 +7,7 @@ decisions: [E13, E38, E90, E108, E116]
 ---
 # LED-Matrix (Houkem P1.25 64×32)
 
-Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [04](../../docs/konzept/04_bedienung_und_alarme.md).
+Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [device_use](../../ux_design/device_use.md).
 
 **Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Hersteller-Mail]` = Mail des Herstellers an den Nutzer vom 29.10.2026 zur HUB75-Belegung, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026, nicht im Repo, das Modul liegt beim Nutzer), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = nach Ankunft am Modul klären.
 
@@ -166,7 +166,7 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 
 - Jede LED leuchtet nur 1/64 der Zeit. Die maximale Helligkeit ist daher moderat, für innen ausreichend. Im Schlafzimmer ist das eher ein Vorteil `[Einschätzung]`.
 - Entscheidend ist die **kleinste** Helligkeit: Über BCM-Tiefe und OE-Pulsbreite lässt sie sich sehr weit absenken. Mit 8 Bit und Gammakorrektur bleiben ganz unten aber nur wenige Stufen. Abhilfe: Grundhelligkeit über die OE-Pulsbreite absenken und die Bitebenen nur für Farbe nutzen, oder mehr Bitebenen. Im dunklen Schlafzimmer testen ([open_questions](../../project/open_questions.md)).
-- Farbe ergänzt die atmenden Status-Pixel und den Text, ersetzt sie aber nicht ([04](../../docs/konzept/04_bedienung_und_alarme.md)). Eine eigene Status-LED gibt es nicht (E12).
+- Farbe ergänzt die atmenden Status-Pixel und den Text, ersetzt sie aber nicht ([device_use](../../ux_design/device_use.md)). Eine eigene Status-LED gibt es nicht (E12).
 
 ## Einbau
 

@@ -54,7 +54,7 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 | Prio | Aufgabe | Hinweis |
 |---|---|---|
 | 1 | Hardware zum Laufen bringen, Einstellungen direkt im Code | z. B. die CO2-Dauer vorerst als feste Werte im Code. **Zuerst** Lebenszeichen an den Watchdog und Update über WLAN (E114). Bis dahin vor jedem Flashen über USB den ATtiny stromlos ziehen ([watchdog_main_switch](../hardware/watchdog_main_switch.md)) |
-| 2 | Bedienung am Gerät (HMI) | Interaktionskonzept in [04](../docs/konzept/04_bedienung_und_alarme.md) |
+| 2 | Bedienung am Gerät (HMI) | Interaktionskonzept in [interaction_concept](../ux_design/interaction_concept.md) |
 | 3 | Frontend funktional, dazu das Backend | Backend-Dienst noch offen ([platform](../software/platform.md)) |
 | 4 | Anbindung an Apple Home | [apple_home](../software/apple_home.md) |
 | 5 | Design des Frontends | |

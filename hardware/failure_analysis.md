@@ -187,7 +187,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 
 | Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
 |---|---|---|---|---|---|---|
-| FD01 | Matrix, Kabel, 74HCT245 | dunkel | keine lokale Anzeige | niemand (Gerät merkt es nicht) | Push und Piezo bleiben | akzeptiert ([04](../docs/konzept/04_bedienung_und_alarme.md)) |
+| FD01 | Matrix, Kabel, 74HCT245 | dunkel | keine lokale Anzeige | niemand (Gerät merkt es nicht) | Push und Piezo bleiben | akzeptiert ([device_use](../ux_design/device_use.md)) |
 | FD02 | Matrix | Zeile bleibt bei Absturz an | 64-fache Helligkeit auf einer Zeile | Watchdog: Freigabe nach ca. 3 s weg, Neustart erst nach ca. 30 s (E111, vorher „nach ca. 1 s“). Hängt der ESP32 mit OE aktiv auf Low, kann die Zeile also bis zu ca. 30 s leuchten. Die Watchdogs in ESP-IDF starten bei den meisten Hängern früher neu | Pull-up an OE (E90) | ok |
 | FD03 | Stromkabel der Matrix | Kurzschluss (Kondensat in der Brücke) | bisher: ganzer 5-V-Kreis bricht zusammen, ESP32, Watchdog und Umwälzpumpe aus | bisher Wächter | mit MA5: F8 trennt nur die Matrix | Lücke → MA5 |
 | FD04 | HUB75-Pin 8 ist GND | Pegelwandler treibt gegen Masse | – | – | Gemessen am 28.10.2026: Pin 8 ist GND. Die Leitung E und JP1 entfallen seit E108, Pin 8 liegt auch auf der Platine an GND (D15). Vorher: „JP1 erst nach Messung“ | ok |

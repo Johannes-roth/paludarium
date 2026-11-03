@@ -44,7 +44,7 @@ decisions: [E33]
 - Ausfallszenario „CO2-Ventil bleibt offen“, Schutz: „Gedrosselter Durchfluss, Hauptschalter, pH-Abfall als Indiz“
 - Regelmäßige Wartung: „Monatlich (beim pH-Check): Prismenspitzen der Füllstandssensoren kurz abwischen“ und „Nach Bedarf: Peristaltikpumpen kalibrieren, pH-Elektroden kalibrieren“
 
-**Aus [04_bedienung_und_alarme.md](../konzept/04_bedienung_und_alarme.md), Alarmstufen:**
+**Aus [04_bedienung_und_alarme.md](../../ux_design/alarms.md), Alarmstufen:**
 - Erinnerung, Beispiele: „Wasserwechsel fällig, Elektrode kalibrieren“
 - Warnung, Beispiele: „Becken wird zu warm, pH driftet, Vorrat wird knapp“
 

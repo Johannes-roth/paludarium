@@ -7,7 +7,7 @@ decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66]
 ---
 # Interaktionskonzept (E59–E66)
 
-Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (drehbarer Ring, das ganze Gerät drückbar, keine Taste, immer nur eine Sache auf dem Bildschirm), außerdem der iPod Classic, Spielkonsolen und das erste BMW iDrive. Die Analyse dieser Vorbilder (Nest, iPod, Apple Watch, Surface Dial) steht im Archiv ([16](../archiv/16_vorbilder_drehbedienung.md)), die daraus abgeleiteten Anregungen als offene Fragen in [open_questions](../../project/open_questions.md). Der Encoder sitzt auf der Oberseite des Gehäuses (E67).
+Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (drehbarer Ring, das ganze Gerät drückbar, keine Taste, immer nur eine Sache auf dem Bildschirm), außerdem der iPod Classic, Spielkonsolen und das erste BMW iDrive. Die Analyse dieser Vorbilder (Nest, iPod, Apple Watch, Surface Dial) steht im Archiv ([16](../docs/archiv/16_vorbilder_drehbedienung.md)), die daraus abgeleiteten Anregungen als offene Fragen in [open_questions](../project/open_questions.md). Der Encoder sitzt auf der Oberseite des Gehäuses (E67).
 
 ## Bedienelement (E59)
 
@@ -20,7 +20,7 @@ Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (
 
 - **Kein langer Druck.** Zurück geht über den Eintrag „Zurück“ am linken Anschlag oder durch Weggehen (E64). So kann ein Druck schon beim Herunterdrücken reagieren. Der lange Druck bleibt als Reserve unbelegt (V42).
 - Zeigt der Prototyp, dass Tasten fehlen (V43), bräuchten sie einen zweiten MCP23017. Am ersten ist kein Pin frei (E108).
-- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 Rasten (E120, Details in [encoder](../../hardware/display_and_controls/encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Der Ton pro Raste (E66) kommt 32-mal pro Umdrehung.
+- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 Rasten (E120, Details in [encoder](../hardware/display_and_controls/encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Der Ton pro Raste (E66) kommt 32-mal pro Umdrehung.
 
 ## Seiten: eine Sache pro Seite (E60)
 
@@ -47,7 +47,7 @@ Eine Statusseite „Luftfeuchte“ gibt es nicht, das Gerät hat keinen Feuchtes
 
 **Sonderseiten** erscheinen nur bei Bedarf, immer links und nach Wichtigkeit geordnet. Sie verschieben die Statusseiten, das Menü bleibt am Anschlag.
 
-**Paginierung:** Beim Drehen erscheint eine Zeile Punkte (wie beim iPhone) und blendet nach ein, zwei Sekunden wieder aus. Sonderseiten tragen ihre Farbe im Punkt (rot für Alarm, Wartungsfarbe für Wartung), das Menü bekommt eine eigene Form, z. B. einen kleinen Strich. Details offen ([open_questions](../../project/open_questions.md)).
+**Paginierung:** Beim Drehen erscheint eine Zeile Punkte (wie beim iPhone) und blendet nach ein, zwei Sekunden wieder aus. Sonderseiten tragen ihre Farbe im Punkt (rot für Alarm, Wartungsfarbe für Wartung), das Menü bekommt eine eigene Form, z. B. einen kleinen Strich. Details offen ([open_questions](../project/open_questions.md)).
 
 ## Fokus und Druck (E61)
 
@@ -108,7 +108,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 
 - Nach ein paar Sekunden ohne Eingabe kehrt das Gerät **nach Hause** zurück. Das erledigt die meisten Wege zurück: aufwecken, draufschauen, weggehen.
 - **Zuhause** ist normalerweise der dunkle Ruhezustand. **Während der Wartung ist es die Wartungsseite** mit dem Countdown, die Anzeige geht dann nicht in den Ruhezustand.
-- **Die laufende Wartung ist überall sichtbar**, auf jeder Seite und im Ruhezustand. Sie unterdrückt die passenden Alarme (E124), wer sie vergisst, verlässt sich auf eine Überwachung, die zum Teil gerade aus ist. Darstellung offen: Rahmen in der Wartungsfarbe, Statusleiste oder die atmenden Pixel in der Wartungsfarbe. Favorit ist Rahmen plus atmende Pixel ([open_questions](../../project/open_questions.md)).
+- **Die laufende Wartung ist überall sichtbar**, auf jeder Seite und im Ruhezustand. Sie unterdrückt die passenden Alarme (E124), wer sie vergisst, verlässt sich auf eine Überwachung, die zum Teil gerade aus ist. Darstellung offen: Rahmen in der Wartungsfarbe, Statusleiste oder die atmenden Pixel in der Wartungsfarbe. Favorit ist Rahmen plus atmende Pixel ([open_questions](../project/open_questions.md)).
 - Wer die Wartungsseite verlässt, um z. B. die Temperatur anzusehen, **beendet die Wartung nicht**.
 
 ## Wartung und Bauteiltest (E56, E65)
@@ -137,7 +137,7 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 
 - **Wer die Seite verlässt, schaltet das Bauteil aus.** So läuft höchstens das Bauteil der sichtbaren Seite, und nichts läuft roh weiter, das man nicht mehr sieht.
 - Der Bauteiltest endet spätestens mit dem Wartungsmodus.
-- Offen: Zeitablauf, solange ein Bauteil an ist (der Heizer braucht Minuten, bis sich die Temperatur bewegt), und ob ein Test zwei Bauteile gleichzeitig braucht ([open_questions](../../project/open_questions.md)).
+- Offen: Zeitablauf, solange ein Bauteil an ist (der Heizer braucht Minuten, bis sich die Temperatur bewegt), und ob ein Test zwei Bauteile gleichzeitig braucht ([open_questions](../project/open_questions.md)).
 
 ## Aktion stoppen (E57)
 
@@ -153,8 +153,8 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 - Ein anderer Ton am Anschlag, er ersetzt den fühlbaren Anschlag, den der Encoder nicht hat.
 - Ein Klick beim Auslösen eines Buttons.
 
-Sie zählen zu den Bedienungstönen (siehe unten). Ausgestaltung im Sounddesign ([open_questions](../../project/open_questions.md)).
+Sie zählen zu den Bedienungstönen (siehe [sound_design](sound_design.md)). Ausgestaltung im Sounddesign ([open_questions](../project/open_questions.md)).
 
 ## Offene Punkte
 
-Die offenen Fragen zum Interaktionskonzept stehen in [open_questions](../../project/open_questions.md) unter „Bedienung am Gerät“.
+Die offenen Fragen zum Interaktionskonzept stehen in [open_questions](../project/open_questions.md) unter „Bedienung am Gerät“.

@@ -43,7 +43,7 @@ Beim Einarbeiten des Interaktionskonzepts (E59–E66) aufgefallen:
 
 | Datei | Fund | Art |
 |---|---|---|
-| [03](../../software/firmware/operation.md), [04](../konzept/04_bedienung_und_alarme.md) | Laut 03 (Modi) stoppt die Wartung „Alarme“, also alle. Laut 04 (Quittieren) unterdrückt sie „die passenden Alarme“. Wichtig für die Frage, ob ein Leck-Alarm während Wartung und Bauteiltest durchkommt ([08](../../project/open_questions.md)). **Entschieden am 01.11.2026** (E124): nur die passenden, ein Leck und Fehler am Gerät kommen immer durch. 03 und 04 erledigt am 01.11.2026 (A4) | Widerspruch |
+| [03](../../software/firmware/operation.md), [04](../../ux_design/alarms.md) | Laut 03 (Modi) stoppt die Wartung „Alarme“, also alle. Laut 04 (Quittieren) unterdrückt sie „die passenden Alarme“. Wichtig für die Frage, ob ein Leck-Alarm während Wartung und Bauteiltest durchkommt ([08](../../project/open_questions.md)). **Entschieden am 01.11.2026** (E124): nur die passenden, ein Leck und Fehler am Gerät kommen immer durch. 03 und 04 erledigt am 01.11.2026 (A4) | Widerspruch |
 | [13](../../hardware/display_and_controls/led_matrix.md) | Abschnitt „Helligkeit und Calm Tech“: „Farbe ergänzt die Status-LED, ersetzt sie aber nicht“. Die Status-LED ist seit E12 (22.10.2026) entfallen. **Erledigt am 28.10.2026** | Veraltet |
 | [00](../konzept/00_README.md) | Zum Fund vom 22.10.: Die Frage „Tasten“ ist seit E59 entschieden (keine Tasten). **Erledigt am 26.10.2026** | Veraltet |
 
@@ -63,7 +63,7 @@ Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hä
 | [07](../../project/decisions.md), E105 | Die Obergrenze schaltete „egal warum“ den Hauptschalter ab. Ab Stufe 3 hängt der Kühler dahinter: An einem heißen Tag hätte sie genau ihn abgeschaltet. Ohne Kühler hätte bei einer Hitzewelle tagelang das Nachfüllen gestanden. Außerdem hätte sie den Nebler gesperrt, den die Pflanzen brauchen | Sicherer Zustand pro Last, Betriebsmodi gegen Hardware | Gelöst: nicht abschalten, solange gekühlt wird, nach einer Stunde wieder an, wenn das Zimmer die Ursache ist, Nebler nie gesperrt (E105) |
 | [08](../../project/open_questions.md), FG20 | Ein klemmender Peltier-Schalter kühlt das Wasser dauernd ab, die Obergrenze fängt das nicht | Sicherer Zustand pro Last | Gelöst: Kühlkörperfühler, Lüfter nach dem Nachlauf aus (E106) |
 | [12](../../hardware/actuators/circulation_pump.md) | Steht die Umwälzpumpe (Motor, Kabel, Sicherung), merkt es niemand | Sicherer Zustand pro Last | Gelöst: Strommessung (E109), am 28.10.2026 in Schritt 3 |
-| [04](../konzept/04_bedienung_und_alarme.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Entschieden am 01.11.2026: kein Wert, man schaut hin (E65 korrigiert). 04 erledigt am 01.11.2026 (A4), dort auch die Seite „Luftfeuchte“ aus dem Karussell entfernt (Nutzer) |
+| [04](../../ux_design/interaction_concept.md), E65 | Der Bauteiltest zeigt beim Nebler die „Luftfeuchte“ an. Einen Feuchtesensor gibt es im Gerät nicht | Widerspruch | Entschieden am 01.11.2026: kein Wert, man schaut hin (E65 korrigiert). 04 erledigt am 01.11.2026 (A4), dort auch die Seite „Luftfeuchte“ aus dem Karussell entfernt (Nutzer) |
 
 ### Neu zu bewerten nach der Ergänzung von E104 (28.10.2026)
 
@@ -320,7 +320,7 @@ Ein Claude-Durchgang ohne Kenntnis der bisherigen Gespräche prüft die [Verbind
 
 **Veraltetes in anderen Dateien (nur notiert, für den Umbau):**
 - [README](../../README.md): „Das Projekt steht kurz vor dem großen Review.“ Der Technik-Review ist seit 29.10.2026 abgeschlossen, als Nächstes wird bestellt (ergänzt im Review von PR #23). **Erledigt am 01.11.2026 (A4).**
-- [03](../../software/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“, und [04](../konzept/04_bedienung_und_alarme.md): E116 nachtragen (Matrix ohne 3,3 V, Bedienhinweis „Zeile steht hell: Gerät kurz vom Strom trennen, X5 abziehen, wieder einstecken, die Pumpe läuft weiter“). In der [Ausfallanalyse](../../hardware/failure_analysis.md) beim „3,3-V-Regler aus“ ergänzen. **Ausfallanalyse erledigt am 01.11.2026 (A3)**, 03 und 04 am 01.11.2026 (A4).
+- [03](../../software/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“, und [04](../../ux_design/device_use.md): E116 nachtragen (Matrix ohne 3,3 V, Bedienhinweis „Zeile steht hell: Gerät kurz vom Strom trennen, X5 abziehen, wieder einstecken, die Pumpe läuft weiter“). In der [Ausfallanalyse](../../hardware/failure_analysis.md) beim „3,3-V-Regler aus“ ergänzen. **Ausfallanalyse erledigt am 01.11.2026 (A3)**, 03 und 04 am 01.11.2026 (A4).
 - [08](../../project/open_questions.md), „Kurzschluss hinter dem Strommesser des Neblers“: entschieden (E115), abgehakt im Review von PR #23.
 - [14](../../hardware/watchdog_main_switch.md), [18](../../project/project_plan.md): auf E114 verweisen (ATtiny vor dem Flashen über USB ziehen, Lebenszeichen und WLAN-Update früh). **14 erledigt am 01.11.2026 (A2)**, 18 am 01.11.2026 (A4).
 - [07](../../project/decisions.md), E99: „JST PH am Adafruit 4965“, der Sensor hat eine Stiftleiste (S4-13). **Erledigt am 01.11.2026.**
@@ -395,7 +395,7 @@ Nur notiert, aufgeräumt wird beim Umbau des Repos (E107). Was eine E-Nummer ber
 | Datei | Fund | Art | Stand |
 |---|---|---|---|
 | [02](../../hardware/overview.md) | Bedienelemente: E33-VT652 mit 16 Rasten. Tongeber: Murata PKM22, dazu „87 dB bei ±1,5 V“ (DigiKey nennt 75 dB bei 1,5 V) | Veraltet (E120, E121) | Erledigt am 01.11.2026 (A2) |
-| [04](../konzept/04_bedienung_und_alarme.md) | „Elma E33 mit 16 Rasten“, „Gewählt ist der Murata PKM22EPPH4001-B0“ | Veraltet (E120, E121) | Erledigt am 01.11.2026 (A4) |
+| [04](../../ux_design/interaction_concept.md) | „Elma E33 mit 16 Rasten“, „Gewählt ist der Murata PKM22EPPH4001-B0“ | Veraltet (E120, E121) | Erledigt am 01.11.2026 (A4) |
 | [17](../../hardware/display_and_controls/encoder.md) | Auf die VT652 ausgelegt: Bestellschlüssel, „32 Rasten wären zu fein“, Firmware-Hinweis „4 Flanken pro Raste“ | Veraltet (E120). Für die Firmware gilt die Verbindungstabelle, „Folgen für die Firmware“ | Erledigt am 01.11.2026 (A2) |
 | [07](../../project/decisions.md), E41 | „Board seit E108: -N8R8“ ohne Hinweis auf E118 | Veraltet (E118) | Erledigt am 01.11.2026 |
 | [07](../../project/decisions.md), E49 | „ein Typ für alle sechs Plätze“, seit E103 sind es acht | Veraltet (E103) | Erledigt am 01.11.2026 |
@@ -454,7 +454,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | A1 | Entscheidungen in [07](../../project/decisions.md): neu E124 (Wartung und Alarme), E65 (Nebler im Bauteiltest), Nachträge in E8, E41, E49, E77, E89, E90, E99. Frage „Bauteiltest und Alarme“ in [08](../../project/open_questions.md) abgehakt | umgesetzt am 01.11.2026 (PR #33) |
 | A2 | Hardware-Konzept auf den Stand E108–E123: [02](../../hardware/overview.md), [09](../../hardware/sensors/index.md), [10](../../hardware/actuators/index.md), [12](../konzept/12_bestand_dooa.md), [13](../../hardware/display_and_controls/led_matrix.md), [14](../../hardware/watchdog_main_switch.md), [17](../../hardware/display_and_controls/encoder.md), dazu das CO2-Set in der [Bestellliste](../../hardware/order_list.md) | umgesetzt am 01.11.2026 (PR #34) |
 | A3 | [Ausfallanalyse](../../hardware/failure_analysis.md), dazu E94 in der Verbindungstabelle und das Beispiel im [Aufbauplan](../../hardware/assembly_plan/README.md) | umgesetzt am 01.11.2026 (PR #35) |
-| A4 | Betrieb, Bedienung, Einstieg: [03](../../software/firmware/index.md), [04](../konzept/04_bedienung_und_alarme.md), [05](../../software/apple_home.md), [06](../../software/platform.md), [01](../../software/architecture.md), [00](../konzept/00_README.md), README, [18](../../project/project_plan.md), [08](../../project/open_questions.md), CLAUDE.md. Neue Aufgaben aus Teil A in 08 eingetragen | umgesetzt am 01.11.2026 (PR #36) |
+| A4 | Betrieb, Bedienung, Einstieg: [03](../../software/firmware/index.md), [04](../../ux_design/index.md), [05](../../software/apple_home.md), [06](../../software/platform.md), [01](../../software/architecture.md), [00](../konzept/00_README.md), README, [18](../../project/project_plan.md), [08](../../project/open_questions.md), CLAUDE.md. Neue Aufgaben aus Teil A in 08 eingetragen | umgesetzt am 01.11.2026 (PR #36) |
 
 **Nicht in Teil A:** die offenen Firmware-Vorschläge aus dem zweiten Blick (AA-01, AA-03, AA-05, AA-07 bis AA-09, AA-11, AA-13, AA-15, AA-17). Das sind Entscheidungen, keine Korrekturen an der Doku, sie bekommen einen eigenen Durchgang vor dem ersten Code ([08](../../project/open_questions.md), „Review“). Ebenso die Messungen und Tests in 08, die Glossar-Frage zu 00 und die Datenblätter (Teil B).
 
@@ -463,7 +463,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | Datei | Fund | Art | Stand |
 |---|---|---|---|
 | [07](../../project/decisions.md), E89 | Begründung: „Werden nach dem Matrix-Test zwei Adressleitungen frei, sind es GPIO47 und GPIO48“. Seit E108 tragen beide Adressleitungen | Veraltet (E108) | Erledigt am 01.11.2026 (A1) |
-| [02](../../hardware/overview.md), [04](../konzept/04_bedienung_und_alarme.md) | „Pins für 1–2 Tasten bleiben am MCP23017 reserviert“. Seit E108 tragen sie die Pumpenschalter, Tasten bräuchten einen zweiten MCP23017 | Veraltet (E108) | 02 erledigt am 01.11.2026 (A2), 04 am 01.11.2026 (A4) |
+| [02](../../hardware/overview.md), [04](../../ux_design/interaction_concept.md) | „Pins für 1–2 Tasten bleiben am MCP23017 reserviert“. Seit E108 tragen sie die Pumpenschalter, Tasten bräuchten einen zweiten MCP23017 | Veraltet (E108) | 02 erledigt am 01.11.2026 (A2), 04 am 01.11.2026 (A4) |
 | [02](../../hardware/overview.md), [14](../../hardware/watchdog_main_switch.md) | Peltier in Grundsätzen, Komponenten und Schaubildern nur mit H-Brücke. In Stufe 3 schaltet ein D4184 (E97) | Ersetzte Teile | Erledigt am 01.11.2026 (A2) |
 | [02](../../hardware/overview.md), [14](../../hardware/watchdog_main_switch.md) | Die Strommesser U13 und U14 fehlten in Komponenten und Schaubildern | Veraltet (E109) | Erledigt am 01.11.2026 (A2) |
 | [02](../../hardware/overview.md) | Pegelwandler „14 für die Matrix, 2 frei“, seit E108 sind es 12 | Veraltet (E108) | Erledigt am 01.11.2026 (A2) |
@@ -479,7 +479,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | [03](../../software/firmware/diagnostics.md), Diagnosen | „Rückmeldung passt nicht → Hauptschalter aus“. Seit E110 läuft der Betrieb nach einem fehlgeschlagenen Selbsttest weiter, beim CO2 geht der Hauptschalter in der CO2-Zeit erst zu deren Ende aus | Veraltet (E110) | Erledigt am 01.11.2026 (A4) |
 | [03](../../software/firmware/safety.md) | Watchdog-Abschnitt und Ausfallszenario „Firmware hängt“ ohne die Zeiten aus E111. Strommessung fehlte bei den Diagnosen (E109, E115). Restrisiken E102 (CO2-Rückmeldung nachts) und E116 fehlten | Veraltet | Erledigt am 01.11.2026 (A4) |
 | [03](../../software/firmware/safety.md), Ausfallszenarien | „Flackernder Strom → Notbetrieb“. Einen Notbetrieb beschreibt das Konzept nirgends, beim toten I²C-Bus ist er verworfen (V68) | Unklar | Frage in [08](../../project/open_questions.md), „Firmware und Betrieb“. In 03 als offen markiert |
-| [04](../konzept/04_bedienung_und_alarme.md) | „Zu prüfen: Was zeigt die Matrix, wenn die Firmware hängt?“ stand in 04 statt in 08 | Offene Frage außerhalb von 08 | Erledigt am 01.11.2026 (A4): als Test in 08, in 04 ein Verweis |
+| [04](../../ux_design/device_use.md) | „Zu prüfen: Was zeigt die Matrix, wenn die Firmware hängt?“ stand in 04 statt in 08 | Offene Frage außerhalb von 08 | Erledigt am 01.11.2026 (A4): als Test in 08, in 04 ein Verweis |
 | [04](../../hardware/display_and_controls/buzzer.md) | Piezo „Scheibe ca. 20 mm“, der PUI hat 24 mm (E121) | Veraltet (E121) | Erledigt am 01.11.2026 (A4) |
 | [08](../../project/open_questions.md) | „Werte für den Watchdog“ nannte noch eine Schonfrist nach dem Start (E111). In der Liste der Vorschläge aus dem zweiten Blick fehlten AA-04 und AA-06. Der Test des Hauptschalters nannte zuerst den IPP120P04P4L-03 | Veraltet, Lücke | Erledigt am 01.11.2026 (A4) |
 | [00](../konzept/00_README.md), [18](../../project/project_plan.md), CLAUDE.md | „Als Nächstes: Weg zur Bestellung“ bzw. Umbau ohne Teil A und B. In 18 fehlte der Schritt „Vorschläge aus dem zweiten Blick entscheiden“ | Veraltet | Erledigt am 01.11.2026 (A4), in 18 als Schritt 7 |
