@@ -13,8 +13,8 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 
 | Art | Wo | Was hineingehört |
 |---|---|---|
-| **Aktueller Stand** | Themendateien in `docs/konzept/` und `hardware/`, offene Fragen in [open_questions](open_questions.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in [decisions](decisions.md), im [Änderungsprotokoll](../log.md) und im Git-Verlauf |
-| **Entscheidungen** | nur [decisions](decisions.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“). In V-Einträgen heißt die gewählte Alternative „Stattdessen E…“. **07 ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
+| **Aktueller Stand** | Themendateien in den Bereichen (`getting_started/`, `project/`, `hardware/`, `software/`, `ux_design/`, `industrial_design/`, E128), offene Fragen in [open_questions](open_questions.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in [decisions](decisions.md), im [Änderungsprotokoll](../log.md) und im Git-Verlauf |
+| **Entscheidungen** | nur [decisions](decisions.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“). In V-Einträgen heißt die gewählte Alternative „Stattdessen E…“. **decisions ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
 | **Archiv** | nur [`archive/`](../archive/index.md) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
 
 **Für das Archiv gilt außerdem:**
@@ -30,9 +30,9 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Prüfpunkte für den Prototyp ebenfalls. Themendateien verlinken dorthin.
 3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
 4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
-5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (E128), und einen Eintrag in der `index.md` des Ordners (in `docs/konzept/` bis zum Umzug die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md)).
+5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (E128), und einen Eintrag in der `index.md` des Ordners.
 6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
-7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären.
+7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären. Das [Glossar](../getting_started/glossary.md) sammelt die wichtigsten Begriffe zum Nachschlagen (ab Teil C Deutsch–Englisch, E125), ersetzt die Erklärung in der Datei aber nicht.
 8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archive/index.md).
 9. **Unterlagen von außen** (Anleitungen, Datenblätter, Fotos) liegen nicht im Repo. Die Datei, die sie nutzt, nennt sie im Abschnitt „Quellen“ mit Link und hält die Werte fest, auf die wir uns verlassen (E129).
 
@@ -44,7 +44,7 @@ Die Konventionen folgen dem Vorbild des **Open Knowledge Format** (OKF, Version 
 
 Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Zeilen `---`, in **YAML** (einer einfachen Schreibweise „Schlüssel: Wert“). GitHub zeigt ihn als kleine Tabelle über dem Text. Claude kann damit Dateien finden und einordnen, ohne sie ganz zu lesen.
 
-**Wo:** in jeder Markdown-Datei unter `docs/` und `hardware/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner. [00](../docs/konzept/00_README.md) hat es seit Umbau B1, das Archiv seit B2, [decisions](decisions.md) seit B3, die übrigen Dateien in `docs/konzept/` seit B4a. Die letzten Dateien in `hardware/` haben es seit Umbau B5a.
+**Wo:** in jeder Markdown-Datei in den Bereichen und in `archive/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner.
 
 | Feld | Pflicht | Erlaubte Werte | Bedeutung |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Z
 
 Die Werte von `type`:
 - `einstieg`: Einstieg und Überblick, z. B. [overview](../getting_started/overview.md) und [glossary](../getting_started/glossary.md).
-- `thema`: aktueller Stand eines Themas, z. B. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), diese Datei, Verbindungstabelle, Ausfallanalyse, Bestellliste und die Themendateien, die noch in `docs/konzept/` liegen.
+- `thema`: aktueller Stand eines Themas, z. B. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), diese Datei, Verbindungstabelle, Ausfallanalyse, Bestellliste und die übrigen Themendateien in den Bereichen.
 - `entscheidungen`: nur [decisions](decisions.md).
 - `offene-fragen`: nur [open_questions](open_questions.md).
 - `anforderungen`: Anforderungen an eine Komponente (ab Umbau Teil D).
@@ -82,7 +82,7 @@ Ein zweites Beispiel steht ganz oben in dieser Datei.
 
 ### `index.md` pro Ordner
 
-Jeder Ordner unter `docs/` und `hardware/` mit mehr als einer Markdown-Datei bekommt eine `index.md`. Sie zeigt, was im Ordner liegt, damit man nur öffnet, was man braucht. Ordner, die mit einer eigenen README beginnen (z. B. `hardware/assembly_plan/`), brauchen keine. Den Hauptordner erschließt die README.
+Jeder Bereich, jeder Ordner darin und `archive/` bekommt eine `index.md`, wenn er mehr als eine Markdown-Datei enthält. Sie zeigt, was im Ordner liegt, damit man nur öffnet, was man braucht. Ordner, die mit einer eigenen README beginnen (z. B. `hardware/assembly_plan/`), brauchen keine. Den Hauptordner erschließt die README.
 
 Was hineinkommt:
 - eine Überschrift und ein Satz zum Zweck des Ordners, im Archiv dazu die Regel „nur lesen, wenn danach gefragt wird“
@@ -106,8 +106,6 @@ Wie das Projekt geführt wird: Entscheidungen, offene Fragen, Projektplan, Revie
 
 - [Regeln für die Doku](doc_rules.md) – Regeln für die Doku mit den drei Arten von Inhalt, …
 ```
-
-Die erste `index.md` ist die des [Archivs](../archive/index.md). Für `docs/konzept/` ersetzt sie in B6 die Tabelle „Die Dokumente“ in [00](../docs/konzept/00_README.md).
 
 ### Änderungsprotokoll (`log.md`)
 

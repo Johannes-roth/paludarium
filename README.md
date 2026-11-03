@@ -8,10 +8,18 @@ Das Konzept steht, der Technik-Review ist abgeschlossen, und die Teile für die 
 
 | Ordner | Inhalt |
 |---|---|
-| [`docs/konzept/`](docs/konzept/00_README.md) | Das Konzept. **Einstieg: [`getting_started/overview.md`](getting_started/overview.md)** |
-| [`hardware/`](hardware/index.md) | [Verbindungstabelle](hardware/connection_table.md) (Pins, Leitungen, Bauteilwerte) und [Ausfallanalyse](hardware/failure_analysis.md), daraus erzeugt der interaktive [Aufbauplan](hardware/assembly_plan/README.md). Später Schaltplan und Gehäuse |
+| [`getting_started/`](getting_started/index.md) | Projektübersicht mit Leitprinzipien, dem System auf einen Blick und dem Stand, dazu die Begriffe. **Einstieg: [`getting_started/overview.md`](getting_started/overview.md)** |
+| [`project/`](project/index.md) | Entscheidungen, offene Fragen, Projektplan, Review, Regeln für die Doku und Arbeiten mit Claude |
+| [`hardware/`](hardware/index.md) | Bauteile, Stromversorgung, Watchdog und Hauptschalter, Bestellung. [Verbindungstabelle](hardware/connection_table.md) (Pins, Leitungen, Bauteilwerte) und [Ausfallanalyse](hardware/failure_analysis.md), daraus erzeugt der interaktive [Aufbauplan](hardware/assembly_plan/README.md). Später der Schaltplan |
+| [`software/`](software/index.md) | Was die Software tun soll, nur das Konzept: Architektur, Firmware, Plattform, Apple Home |
+| [`ux_design/`](ux_design/index.md) | Bedienung am Gerät, Interaktionskonzept, Sounddesign, Alarme |
+| [`industrial_design/`](industrial_design/index.md) | Gehäuse und Kabelführung, Vorratstanks, das Becken |
+| [`archive/`](archive/index.md) | Abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. Nur lesen, wenn danach gefragt wird |
+| [`log.md`](log.md) | Änderungsprotokoll: was sich wann geändert hat, das Neueste oben |
 
-Geplant, sobald die Umsetzung beginnt:
+Jeder Ordner hat eine `index.md` mit einem Satz zu jeder Datei.
+
+Geplant, sobald die Umsetzung beginnt: ein eigener Hauptordner für den Code (E128, Name in Teil D des Umbaus), darin:
 
 | Ordner | Inhalt |
 |---|---|
@@ -28,4 +36,4 @@ Geplant, sobald die Umsetzung beginnt:
 
 ## Für Claude
 
-Projektkontext und Arbeitsregeln für Claude Code stehen in [`CLAUDE.md`](CLAUDE.md).
+Projektkontext und Arbeitsregeln für Claude Code stehen in [`CLAUDE.md`](CLAUDE.md), für die Arbeit in `hardware/` zusätzlich in [`hardware/CLAUDE.md`](hardware/CLAUDE.md).
