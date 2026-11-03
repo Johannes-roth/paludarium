@@ -21,7 +21,7 @@ Beim Lesen aufgefallen, bewusst nicht nebenbei aufgeräumt:
 | [02](../hardware/power_supply.md) | Bei den Strom-Szenarien: „Beim Festlegen des Netzteils neu rechnen“, das Netzteil ist festgelegt. **Erledigt am 28.10.2026** | Veraltet |
 | [02](../hardware/sensors/water_level.md), [08](../project/open_questions.md) | Die Frage zur Rolle der ATO-Sensoren steht als ⚠️-Hinweis in 02 und noch einmal in 08. **Erledigt am 01.11.2026** (A2): in 02 nur noch ein Verweis auf 08 | Doppelt, offene Frage außerhalb von 08 |
 | [02](../hardware/sensors/water_level.md) | „Beim Kauf prüfen“ bei den Füllstandssensoren, obwohl der SEN0205 gewählt und beide Punkte (5 V, Spannungsteiler) erledigt sind. **Erledigt am 28.10.2026** (Spannungsteiler seitdem durch E92 ersetzt) | Veraltet |
-| [00](../docs/konzept/00_README.md) | Das Schichtenbild nennt „Status-LED“ und „Tasten“, beide sind seit E12 (22.10.2026) entfallen bzw. offen. **Erledigt am 26.10.2026** | Veraltet |
+| [00](../getting_started/overview.md#das-system-auf-einen-blick) | Das Schichtenbild nennt „Status-LED“ und „Tasten“, beide sind seit E12 (22.10.2026) entfallen bzw. offen. **Erledigt am 26.10.2026** | Veraltet |
 | [02](../hardware/power_supply.md) | Die Strom-Szenarien rechnen noch mit 2× 12-V-Peristaltik statt DFR0523. **Erledigt am 28.10.2026** | Veraltet |
 | [10](../hardware/actuators/co2.md) | Abschnitt CO2, „Elektrik“: „eigene 2-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F6). **Erledigt am 28.10.2026** | Veraltet |
 | [10](../hardware/actuators/cooling.md) | Abschnitt Kühlung, „Elektrik“: „10-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F2). **Erledigt am 28.10.2026** | Veraltet |
@@ -45,7 +45,7 @@ Beim Einarbeiten des Interaktionskonzepts (E59–E66) aufgefallen:
 |---|---|---|
 | [03](../software/firmware/operation.md), [04](../ux_design/alarms.md) | Laut 03 (Modi) stoppt die Wartung „Alarme“, also alle. Laut 04 (Quittieren) unterdrückt sie „die passenden Alarme“. Wichtig für die Frage, ob ein Leck-Alarm während Wartung und Bauteiltest durchkommt ([08](../project/open_questions.md)). **Entschieden am 01.11.2026** (E124): nur die passenden, ein Leck und Fehler am Gerät kommen immer durch. 03 und 04 erledigt am 01.11.2026 (A4) | Widerspruch |
 | [13](../hardware/display_and_controls/led_matrix.md) | Abschnitt „Helligkeit und Calm Tech“: „Farbe ergänzt die Status-LED, ersetzt sie aber nicht“. Die Status-LED ist seit E12 (22.10.2026) entfallen. **Erledigt am 28.10.2026** | Veraltet |
-| [00](../docs/konzept/00_README.md) | Zum Fund vom 22.10.: Die Frage „Tasten“ ist seit E59 entschieden (keine Tasten). **Erledigt am 26.10.2026** | Veraltet |
+| [00](../getting_started/overview.md#das-system-auf-einen-blick) | Zum Fund vom 22.10.: Die Frage „Tasten“ ist seit E59 entschieden (keine Tasten). **Erledigt am 26.10.2026** | Veraltet |
 
 ### Funde aus der Ausfallanalyse (28.10.2026)
 
@@ -454,7 +454,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | A1 | Entscheidungen in [07](../project/decisions.md): neu E124 (Wartung und Alarme), E65 (Nebler im Bauteiltest), Nachträge in E8, E41, E49, E77, E89, E90, E99. Frage „Bauteiltest und Alarme“ in [08](../project/open_questions.md) abgehakt | umgesetzt am 01.11.2026 (PR #33) |
 | A2 | Hardware-Konzept auf den Stand E108–E123: [02](../hardware/overview.md), [09](../hardware/sensors/index.md), [10](../hardware/actuators/index.md), [12](../industrial_design/aquarium.md), [13](../hardware/display_and_controls/led_matrix.md), [14](../hardware/watchdog_main_switch.md), [17](../hardware/display_and_controls/encoder.md), dazu das CO2-Set in der [Bestellliste](../hardware/order_list.md) | umgesetzt am 01.11.2026 (PR #34) |
 | A3 | [Ausfallanalyse](../hardware/failure_analysis.md), dazu E94 in der Verbindungstabelle und das Beispiel im [Aufbauplan](../hardware/assembly_plan/README.md) | umgesetzt am 01.11.2026 (PR #35) |
-| A4 | Betrieb, Bedienung, Einstieg: [03](../software/firmware/index.md), [04](../ux_design/index.md), [05](../software/apple_home.md), [06](../software/platform.md), [01](../software/architecture.md), [00](../docs/konzept/00_README.md), README, [18](../project/project_plan.md), [08](../project/open_questions.md), CLAUDE.md. Neue Aufgaben aus Teil A in 08 eingetragen | umgesetzt am 01.11.2026 (PR #36) |
+| A4 | Betrieb, Bedienung, Einstieg: [03](../software/firmware/index.md), [04](../ux_design/index.md), [05](../software/apple_home.md), [06](../software/platform.md), [01](../software/architecture.md), [00](../getting_started/overview.md), README, [18](../project/project_plan.md), [08](../project/open_questions.md), CLAUDE.md. Neue Aufgaben aus Teil A in 08 eingetragen | umgesetzt am 01.11.2026 (PR #36) |
 
 **Nicht in Teil A:** die offenen Firmware-Vorschläge aus dem zweiten Blick (AA-01, AA-03, AA-05, AA-07 bis AA-09, AA-11, AA-13, AA-15, AA-17). Das sind Entscheidungen, keine Korrekturen an der Doku, sie bekommen einen eigenen Durchgang vor dem ersten Code ([08](../project/open_questions.md), „Review“). Ebenso die Messungen und Tests in 08, die Glossar-Frage zu 00 und die Datenblätter (Teil B).
 
@@ -482,11 +482,11 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | [04](../ux_design/device_use.md) | „Zu prüfen: Was zeigt die Matrix, wenn die Firmware hängt?“ stand in 04 statt in 08 | Offene Frage außerhalb von 08 | Erledigt am 01.11.2026 (A4): als Test in 08, in 04 ein Verweis |
 | [04](../hardware/display_and_controls/buzzer.md) | Piezo „Scheibe ca. 20 mm“, der PUI hat 24 mm (E121) | Veraltet (E121) | Erledigt am 01.11.2026 (A4) |
 | [08](../project/open_questions.md) | „Werte für den Watchdog“ nannte noch eine Schonfrist nach dem Start (E111). In der Liste der Vorschläge aus dem zweiten Blick fehlten AA-04 und AA-06. Der Test des Hauptschalters nannte zuerst den IPP120P04P4L-03 | Veraltet, Lücke | Erledigt am 01.11.2026 (A4) |
-| [00](../docs/konzept/00_README.md), [18](../project/project_plan.md), CLAUDE.md | „Als Nächstes: Weg zur Bestellung“ bzw. Umbau ohne Teil A und B. In 18 fehlte der Schritt „Vorschläge aus dem zweiten Blick entscheiden“ | Veraltet | Erledigt am 01.11.2026 (A4), in 18 als Schritt 7 |
+| [00](../getting_started/overview.md#wo-das-projekt-steht), [18](../project/project_plan.md), CLAUDE.md | „Als Nächstes: Weg zur Bestellung“ bzw. Umbau ohne Teil A und B. In 18 fehlte der Schritt „Vorschläge aus dem zweiten Blick entscheiden“ | Veraltet | Erledigt am 01.11.2026 (A4), in 18 als Schritt 7 |
 
 ### README-Review (26.10.2026)
 
-Die Einleitung [00](../docs/konzept/00_README.md) einzeln durchgesehen.
+Die Einleitung [00](../getting_started/overview.md) einzeln durchgesehen.
 
 **Gleich erledigt:**
 
@@ -503,8 +503,8 @@ Die Einleitung [00](../docs/konzept/00_README.md) einzeln durchgesehen.
 
 | Datei | Fund | Art |
 |---|---|---|
-| [00](../docs/konzept/00_README.md), alle | **Umzug ins Git-Repo:** Das README wird zur Einleitung von `docs/konzept/`. Im Hauptordner braucht es ein eigenes kurzes Repo-README und eine `CLAUDE.md` (Projektkontext für Claude Code). Dateilinks prüfen, wenn sich Pfade ändern. Danach gilt das Repo als einziger Ort der Doku (Regel 1), die Kopien im claude.ai-Projekt werden entfernt oder nur noch aus dem Repo gespiegelt. **Erledigt** (geprüft am 01.11.2026, A4): Repo-README und `CLAUDE.md` gibt es, das claude.ai-Projekt hat keine eigenen Dokumente mehr und spiegelt das Repo | Umzug |
+| [00](../getting_started/overview.md), alle | **Umzug ins Git-Repo:** Das README wird zur Einleitung von `docs/konzept/`. Im Hauptordner braucht es ein eigenes kurzes Repo-README und eine `CLAUDE.md` (Projektkontext für Claude Code). Dateilinks prüfen, wenn sich Pfade ändern. Danach gilt das Repo als einziger Ort der Doku (Regel 1), die Kopien im claude.ai-Projekt werden entfernt oder nur noch aus dem Repo gespiegelt. **Erledigt** (geprüft am 01.11.2026, A4): Repo-README und `CLAUDE.md` gibt es, das claude.ai-Projekt hat keine eigenen Dokumente mehr und spiegelt das Repo | Umzug |
 | [05](../software/apple_home.md) | Der Matter-Pairing-Code soll „im Doku-Repo“ stehen. Gilt nur, solange das Repo privat ist. Pairing-Code und Zugangsdaten fürs Backend besser in einer `.env`-Datei, die per `.gitignore` nicht ins Repo kommt. **Erledigt am 01.11.2026 (A4)** | Sicherheit |
 | [06](../software/platform.md), [08](../project/open_questions.md) | Die Backend-Wahl steht in 06 als „Noch offen“. Prüfen, ob sie auch in 08 steht (Regel 2). **Erledigt am 01.11.2026 (A4):** steht in 08, 06 verweist dorthin | Offene Frage außerhalb von 08 |
 | [01](../software/architecture.md) | Kein Stand-Datum (Regel 6). **Erledigt am 01.11.2026 (A4)** | Fehlt |
-| [00](../docs/konzept/00_README.md) | Das Glossar „Begriffe“ erklärt die Begriffe am Ende statt beim ersten Auftreten (Regel 7). Klären, ob ein Glossar für die Übersicht als Ausnahme gelten soll oder ob Regel 7 ein Glossar ausdrücklich erlaubt. Für Teil B des Umbaus vorgemerkt | Regel |
+| [00](../getting_started/glossary.md) | Das Glossar „Begriffe“ erklärt die Begriffe am Ende statt beim ersten Auftreten (Regel 7). Klären, ob ein Glossar für die Übersicht als Ausnahme gelten soll oder ob Regel 7 ein Glossar ausdrücklich erlaubt. Für Teil B des Umbaus vorgemerkt | Regel |
