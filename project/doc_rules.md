@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
-updated: 2026-11-02
+updated: 2026-11-03
 decisions: [E47, E127, E128, E129]
 ---
 # Regeln für die Doku
@@ -36,8 +36,6 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archive/index.md).
 9. **Unterlagen von außen** (Anleitungen, Datenblätter, Fotos) liegen nicht im Repo. Die Datei, die sie nutzt, nennt sie im Abschnitt „Quellen“ mit Link und hält die Werte fest, auf die wir uns verlassen (E129).
 
-**Übergang, bis Teil B des Umbaus fertig ist:** Dateien ohne Frontmatter behalten ihre alte Stand-Zeile, bis B5 sie umstellt. Seit B4a sind das nur noch Dateien in `hardware/`, in `docs/konzept/` hat keine Datei mehr eine Stand-Zeile (im Archiv können alte stehen bleiben, es wird nicht gepflegt). Sie wird nicht mehr verlängert. Bei der ersten Änderung kommt vorne „Änderungen ab Umbau B1 im Änderungsprotokoll“ dazu, die alte Kette dahinter beginnt mit „Davor“ und ihrem Datum. Bei jeder weiteren Änderung wird nur das Datum vorne angepasst. Die Änderung selbst steht im Änderungsprotokoll.
-
 ## Konventionen
 
 Die Konventionen folgen dem Vorbild des **Open Knowledge Format** (OKF, Version 0.2, ein offenes Format von Google Cloud, das Wissen als Ordner mit Markdown-Dateien ablegt, die Menschen und KI gleichermaßen lesen). Übernommen sind drei Ideen: Frontmatter, `index.md` und `log.md`. Formal eingeführt ist OKF nicht (V79).
@@ -46,7 +44,7 @@ Die Konventionen folgen dem Vorbild des **Open Knowledge Format** (OKF, Version 
 
 Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Zeilen `---`, in **YAML** (einer einfachen Schreibweise „Schlüssel: Wert“). GitHub zeigt ihn als kleine Tabelle über dem Text. Claude kann damit Dateien finden und einordnen, ohne sie ganz zu lesen.
 
-**Wo:** in jeder Markdown-Datei unter `docs/` und `hardware/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner. [00](../docs/konzept/00_README.md) hat es seit Umbau B1, das Archiv seit B2, [decisions](decisions.md) seit B3, die übrigen Dateien in `docs/konzept/` seit B4a. Die Dateien in `hardware/` bekommen es in B5.
+**Wo:** in jeder Markdown-Datei unter `docs/` und `hardware/`. Ausgenommen sind `index.md`, `log.md`, alle `CLAUDE.md` und die README im Hauptordner. [00](../docs/konzept/00_README.md) hat es seit Umbau B1, das Archiv seit B2, [decisions](decisions.md) seit B3, die übrigen Dateien in `docs/konzept/` seit B4a. Die letzten Dateien in `hardware/` haben es seit Umbau B5a.
 
 | Feld | Pflicht | Erlaubte Werte | Bedeutung |
 |---|---|---|---|
@@ -141,7 +139,7 @@ Der Doku-Review prüft, ob die Regeln oben eingehalten werden. Die Checkliste w�
 - [ ] **Offene Fragen außerhalb von open_questions:** Jede offene Frage gehört nach [open_questions](open_questions.md), andere Dateien verlinken dorthin.
 - [ ] **Entscheidungen ohne Eintrag in [decisions](decisions.md):** Jede Entscheidung hat eine E-Nummer, jede Ablehnung eine V-Nummer. Ersetzte Entscheidungen sind als solche markiert.
 - [ ] **Tote Verweise:** Zeigen alle Links und Nummern (E, V, Dateien) auf etwas, das existiert und passt?
-- [ ] **Datum:** Ist `updated` im Frontmatter (bis Teil B fertig ist: die Stand-Zeile) bei geänderten Dateien aktuell?
+- [ ] **Datum:** Ist `updated` im Frontmatter bei geänderten Dateien aktuell?
 - [ ] **Verständlichkeit:** Kann jemand Neues jede Datei verstehen, ohne die Gespräche zu kennen? Werden Fachbegriffe beim ersten Auftreten erklärt?
 - [ ] **Geschichte im aktuellen Stand:** Stehen in Themendateien noch Sätze wie „vorher X, geändert am …“? Sie gehören ins Änderungsprotokoll oder weg.
 - [ ] **Frontmatter:** Hat jede Datei die Pflichtfelder mit erlaubten Werten? Passen `description` und `decisions` zum Inhalt?
