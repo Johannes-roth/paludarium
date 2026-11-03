@@ -13,7 +13,7 @@ Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile,
 
 | Größe | Wert |
 |---|---|
-| Wasserfläche | Vorderes Becken innen 29 × 20,5 cm ≈ **595 cm²** (gemessen). Dazu die Filterkammern, abzüglich allem, was durch die Oberfläche ragt (siehe [12](../../docs/konzept/12_bestand_dooa.md)) |
+| Wasserfläche | Vorderes Becken innen 29 × 20,5 cm ≈ **595 cm²** (gemessen). Dazu die Filterkammern, abzüglich allem, was durch die Oberfläche ragt (siehe [aquarium](../../industrial_design/aquarium.md)) |
 | Abstand der Füllstandssensoren | 3 mm = 0,3 cm |
 | **Volumen zwischen den Sensoren** | **ca. 180 ml** |
 | Verdunstung (**Annahme**, noch nicht gemessen) | ca. 2 l pro Woche ≈ 285 ml pro Tag |
@@ -86,4 +86,4 @@ Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen
 
 **1. Bedeutung der zwei Füllstandssensoren.** Die Recherche nutzt die Sensoren als **Start** (unten) und **Stopp** (oben, 3 mm höher), dazwischen 180 ml. Das Konzept (E31) nutzt Sensor 1 für Start *und* Stopp und Sensor 2 als **eigenen Überfüllschutz**. Beides geht nicht mit zwei Sensoren. Optionen in [open_questions](../../project/open_questions.md).
 
-**2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [12](../../docs/konzept/12_bestand_dooa.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.
+**2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [aquarium](../../industrial_design/aquarium.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.

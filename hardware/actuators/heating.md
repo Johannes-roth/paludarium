@@ -42,7 +42,7 @@ E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stuf
 **Sicherheitsauflagen:**
 1. **Betrieb nur unter Wasser.** In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist nicht belegt. Der Hersteller wirbt damit, dass sich Papier daran nicht entzündet. Das spricht für eine niedrige Oberflächentemperatur, ist aber kein Nachweis.
 2. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird. Die Temperaturfühler nicht direkt daneben ([temperature](../sensors/temperature.md)).
-3. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([12](../../docs/konzept/12_bestand_dooa.md)).
+3. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([aquarium](../../industrial_design/aquarium.md)).
 4. **Solltemperatur deutlich unter 23,5 °C**, sonst schaltet der eigene Thermostat ab (Toleranz ± 2,5 °C), siehe [control](../../software/firmware/control.md).
 5. **Grenze des eigenen Thermostats:** Im ungünstigsten Fall greift er erst bei 28,5 °C. Für die Caridina ist das schon gefährlich warm. Er ist eine Notbremse, kein Ersatz für die eigene Regelung.
 

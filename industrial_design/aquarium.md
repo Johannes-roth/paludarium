@@ -17,11 +17,11 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 |---|---|---|
 | Becken | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (B × T × H), Glas 5 mm `[Händler]`. Filter mit 3 Kammern hinter der Rückwand, Kaskade über 6 Wabi-Kusa-Matten |
 | Wasser | – | ca. 10 L gesamt `[Händler]`. ADA empfiehlt Heizer „für 10 L“ `[Hersteller]`. Vorderes Becken innen **29 × 20,5 × 12,5 cm**, befüllbar bis 2 mm unter die Kante `[gemessen]`. Brutto also höchstens ca. 7,3 L, abzüglich Bodengrund und Hardscape |
-| Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten ([Details](../../hardware/actuators/circulation_pump.md)) | DC 5 V, 1–3 W, Förderhöhe max. 120 cm, max. 150 L/h, IPX8 `[Typenschild]`. Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
+| Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten ([Details](../hardware/actuators/circulation_pump.md)) | DC 5 V, 1–3 W, Förderhöhe max. 120 cm, max. 150 L/h, IPX8 `[Typenschild]`. Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
 | Nebler | **DOOA Mistflow** | Ultraschall, 37 mm Ø × 25 mm `[Händler]`. Betrieb 1–35 °C `[Hersteller]`. Netzteil Fuyuan FY2401000: **24 V DC / 1 A**, Hohlstecker, Mitte Plus `[Typenschild]`. Anschluss 5,5 × 2,1 mm, Stecker am Nebler, Buchse am Netzteil (gemessen 27.10.2026) |
 | Licht | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1.200–1.500 lm, 7.500–8.500 K, 54 LEDs à 0,3 W, Lebensdauer > 30.000 h, Betrieb 0–35 °C `[Hersteller]`. Nur Touch-Ein/Aus, kein Dimmer. Netzteil Fuyuan FY2101200: **LED-Treiber 18–24 V / 0,8 A**, Ausgang 24 V DC / 0,8 A, Mitte Plus `[Typenschild]` |
 | Abdeckung | DOOA Glass Cover für Terra 30 | 28,2 × 9,5 cm `[Händler]`, deckt nur einen Streifen ab. Becken sonst oben offen |
-| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden** (vom Nutzer nachgesehen, 01.11.2026), Details in [co2](../../hardware/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]` |
+| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden** (vom Nutzer nachgesehen, 01.11.2026), Details in [co2](../hardware/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]` |
 
 ## Aufbau des System Terra 30
 
@@ -51,7 +51,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 - **Nicht verändern** `[Hersteller]`: Kein Bohren, kein Kleben am Glas. Sensoren, Schläuche und Heizer müssen geklemmt, gehängt oder in die Filterkammern gelegt werden. Für Schläuche gibt es die **Rohröffnung in der Seitenscheibe** (gedacht für CO2). Ob dort auch ATO- und Dünger-Schlauch mit durchpassen, ist offen.
 - **Kein Wasser über 40 °C, Heizer nicht direkt ans Glas** (Spannungsrisse) `[Hersteller]`. Gilt auch für den Heizer (E71): Er darf das Glas nicht berühren.
-- **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Die Elektronik sitzt im Rucksack neben dem Becken (E78), Spritzwasser ist deshalb eine Aufgabe für die Konstruktion („Gehäuse und Kabelführung“ in [02](02_hardware.md)).
+- **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Die Elektronik sitzt im Rucksack neben dem Becken (E78), Spritzwasser ist deshalb eine Aufgabe für die Konstruktion ([enclosure](enclosure.md)).
 - **Standfläche:** eben, verwindungssteif, mit Gummi- oder PU-Matte darunter. ADA rät von Möbeln wie Sideboards ab `[Hersteller]`. Betrifft auch die Bodenplatte der Vorratstanks.
 
 ### Wasserstand und Pumpe
@@ -63,15 +63,15 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
   - **Weniger** wird es durch alles, was durch die Oberfläche ragt (Steine, Äste, Landteil).
   - **Mehr** wird es durch die Filterkammern, die über die Schlitze mit dem vorderen Becken verbunden sind. Ihre Fläche ist noch nicht gemessen.
   - Grob: 1 mm Pegel ≈ 60 ml, 3 mm Sensorabstand ≈ 180 ml. Einmal mit Messbecher prüfen.
-- **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7): Bei 1 cm Abstand sind das ca. 0,6 L, also etwa 2 Tage Vorrat ([dosing_pumps](../../hardware/actuators/dosing_pumps.md), [11](11_vorratstanks.md)).
-- **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([water_level](../../hardware/sensors/water_level.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`.
+- **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7): Bei 1 cm Abstand sind das ca. 0,6 L, also etwa 2 Tage Vorrat ([dosing_pumps](../hardware/actuators/dosing_pumps.md), [refill_tanks](refill_tanks.md)).
+- **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([water_level](../hardware/sensors/water_level.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`.
 - **Pumpe beim Wasserwechsel aus** `[Hersteller]`. Passt zum Wartungsmodus.
-- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten in [circulation_pump](../../hardware/actuators/circulation_pump.md). Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zum Strombedarf in [power_supply](../../hardware/power_supply.md) und läuft am 5-V-Kreis des Geräts mit. Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
-- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [hardware/overview](../../hardware/overview.md)).
+- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten in [circulation_pump](../hardware/actuators/circulation_pump.md). Mit 5 V und höchstens 3 W (ca. 0,6 A) passt sie zum Strombedarf in [power_supply](../hardware/power_supply.md) und läuft am 5-V-Kreis des Geräts mit. Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
+- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [hardware/overview](../hardware/overview.md)).
 
 ### Licht: DOOA Sol Stand G
 
-- **Kein 230-V-Gerät im engeren Sinn:** Die Leuchte läuft über ein Steckernetzteil (100–240 V AC). An der Leuchte selbst kommt Gleichspannung an: 24 V DC, 0,8 A `[Typenschild]`. Das betrifft die Begründung von V8 (siehe [decisions](../../project/decisions.md)).
+- **Kein 230-V-Gerät im engeren Sinn:** Die Leuchte läuft über ein Steckernetzteil (100–240 V AC). An der Leuchte selbst kommt Gleichspannung an: 24 V DC, 0,8 A `[Typenschild]`. Das betrifft die Begründung von V8 (siehe [decisions](../project/decisions.md)).
 - **Das Netzteil ist ein LED-Treiber:** Aufschrift „18–24 V 0.8A LED Driver“. Das spricht für einen **Konstantstrom-Treiber**, der 0,8 A liefert und die Spannung im Bereich 18–24 V anpasst `[Einschätzung]`. Folgen:
   - Die Leuchte **nicht direkt an eine feste 24-V-Spannung** (z. B. unseren Boost) hängen. Ob die Leuchte selbst den Strom begrenzt, ist unbekannt. Ohne Begrenzung könnten die LEDs überlastet werden.
   - Würde das Gerät die Leuchte schalten, dann am besten **auf der 230-V-Seite des Treibers** (also weiter per Matter-Steckdose) oder zwischen Treiber und Leuchte. Bei Letzterem kann es beim Wiedereinschalten einen Stromstoß aus dem Ausgangskondensator des Treibers geben → vorher prüfen.
@@ -89,7 +89,7 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 | Alle 3–4 Monate | Schwingplatte des Mistflow tauschen |
 | Alle 2 Wochen (optional) | Aqua Clean AC (Aktivkohle + Aktivtonerde) oben in K2 tauschen |
 
-Übernommen in den Wartungsplan von [operation](../../software/firmware/operation.md).
+Übernommen in den Wartungsplan von [operation](../software/firmware/operation.md).
 
 ## Quellen
 
