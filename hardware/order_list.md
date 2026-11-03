@@ -2,8 +2,8 @@
 type: thema
 status: aktuell
 description: Was für Prio 1–4 bei welchem Händler bestellt ist, was schon vorhanden ist oder aus der Werkstatt kommt, was beim Auspacken zu prüfen ist und wie man prüft, dass nichts fehlt.
-updated: 2026-11-01
-decisions: [E107, E117, E118, E119, E120, E121]
+updated: 2026-11-03
+decisions: [E107, E117, E118, E119, E120, E121, E131]
 ---
 # Bestellliste Prio 1–4
 
@@ -198,7 +198,7 @@ Entstanden aus dem vergessenen HUB75-Kabel ([15_review_protokoll](../archive/15_
 2. **Jede Verbindung nach außen hat zwei Enden.** Für jedes Teil außerhalb der Platine und jedes Kabel im Aufbauplan (`assembly_plan/connections.json`, Liste „kabel“) steht in der Tabelle unten, woher Kabel und Gegenstecker kommen. Kommt ein Anschluss dazu, kommt auch eine Zeile dazu. Die Liste „kabel“ erzeugt `build.py` seit 31.10.2026 aus der Verbindungstabelle (jede Verbindung von einem Anschluss X… zu einem Teil außerhalb) und aus `layout.json`. Fehlt einem Anschluss aus dem Abschnitt „Stecker“ der Verbindungstabelle das Kabel, meldet das Skript einen Hinweis.
 3. **Zubehör, das nicht mitgeliefert wird:** Bei jedem Gerät mit Netz- oder Datenanschluss klären, was im Karton liegt (Netzteil: kein Kaltgerätekabel).
 4. **Werkzeug und Verbrauchsmaterial abfragen,** nicht als „falls nicht vorhanden“ stehen lassen.
-5. **Lieferbarkeit vor der Auswahl:** Bevor ein Teil ins Konzept kommt, Lebenszyklus („End of Life“, „Last Time Buy“) und Lager bei mindestens zwei Händlern für Privatkunden prüfen (E118, E119, E121).
+5. **Lieferbarkeit vor der Auswahl:** Bevor ein Teil ins Konzept kommt, Lebenszyklus („End of Life“, „Last Time Buy“) und Lager bei mindestens zwei Händlern für Privatkunden prüfen (E131).
 6. **Was der Aufbau-Schritt zusätzlich braucht:** Breadboard-Phase: HUB75-Adapter (selbst gebaut, Verbindungstabelle D), ATtiny programmieren mit dem Arduino Uno („Arduino as ISP“): Der Uno braucht dafür einen Elko zwischen RESET und GND, üblich sind 10 µF (aus der Werkstatt, oben).
 7. **Warenkorb gegen Liste:** Nach dem Hochladen die Zeilenzahl vergleichen. Fehlende Zeilen sind oft Teile, die nicht lieferbar sind. Am 30.10. fehlte aber auch eine Zeile, die auf Lager war (F3086-ND), deshalb immer zählen. Teile, die bei einem anderen Händler bestellt werden, stehen dort als eigene Zeile, nie als „hier oder dort“.
 8. **Teilenummern statt Namen** in Stücklisten (MKDS 3/2-5,08 findet Octopart nur als 1711725), jeden Export mit `octopart/pruefen.py` prüfen.

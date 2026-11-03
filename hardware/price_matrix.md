@@ -2,8 +2,8 @@
 type: thema
 status: aktuell
 description: Preise und Lager der Module bei jedem Händler und der Kleinteile bei DigiKey, mit Prüfergebnis pro Zelle und der Arbeitsweise, wie die Matrix gefüllt wird.
-updated: 2026-10-31
-decisions: [E118, E119, E120, E121]
+updated: 2026-11-03
+decisions: [E118, E119, E120, E121, E130]
 ---
 # Preismatrix: Module bei jedem Händler, Kleinteile bei DigiKey
 
@@ -18,7 +18,7 @@ Alle Zeilen der [Bestellliste](order_list.md), nur Preise für Privatkunden. Wir
 - **Prüfregel:** Jede Zeile hat eine Regel in [`octopart/typpruefung.csv`](octopart/typpruefung.csv), auch die Teile ohne Octopart-Angebot: was genau stimmen muss, plausible Preisspanne, bekannte Verwechslungen. Ein Shop-Eintrag bekommt ✓ nur, wenn er dagegen geprüft ist.
 - **S** = Shopseite direkt geöffnet. **O** = Octopart. Octopart liefert netto, hier mal 1,19 gerechnet. **N** = vom Nutzer im Shop geprüft (Suche, Lagerstand). „– · Suche o. Treffer · N“ heißt: Die Suche im Shop nach Teilenummer und Name hat nichts ergeben. Treffer aus Suchmaschinen zählen nicht.
 
-**Regel ab Durchgang 3 (Nutzer, 30.10.2026):** Bei mehreren Händlern verglichen werden nur noch die Module in der ersten Tabelle. Alles andere (ICs, Halbleiter, passive Bauteile, Sicherungen, Stecker) kommt von **einem** Händler: **DigiKey**, weil dort ohnehin bestellt wird (Netzteil, Sensoren und Module). Grund: Bei den zehn ICs und Halbleitern lagen DigiKey und Mouser in Durchgang 1 für die ganzen Mengen zusammen knapp 3 € auseinander, fast alles davon beim SUP53P06. Das ist weniger als ein zusätzlicher Versand. Was DigiKey nicht führt, nur in großen Mindestmengen verkauft oder was als Set billiger ist, geht zuerst zu einem Händler, bei dem ohnehin bestellt wird (Amazon, RS, Eckstein oder Botland), erst danach zu einem neuen. Jede gewählte Herstellernummer hat eine Prüfregel in [`octopart/typpruefung.csv`](octopart/typpruefung.csv). Mindestmenge und Lagerbestand meldet [`octopart/pruefen.py`](octopart/pruefen.py) beim Export.
+**Regel ab Durchgang 3 (E130):** Bei mehreren Händlern verglichen werden nur noch die Module in der ersten Tabelle. Alles andere (ICs, Halbleiter, passive Bauteile, Sicherungen, Stecker) kommt von **einem** Händler: **DigiKey**, weil dort ohnehin bestellt wird (Netzteil, Sensoren und Module). Was DigiKey nicht führt, nur in großen Mindestmengen verkauft oder was als Set billiger ist, geht zuerst zu einem Händler, bei dem ohnehin bestellt wird (Amazon, RS, Eckstein oder Botland), erst danach zu einem neuen. Jede gewählte Herstellernummer hat eine Prüfregel in [`octopart/typpruefung.csv`](octopart/typpruefung.csv). Mindestmenge und Lagerbestand meldet [`octopart/pruefen.py`](octopart/pruefen.py) beim Export.
 
 **Conrad:** Octopart zeigt die Preise von Conrad netto. Ob sie für Privatkunden auf conrad.de genauso gelten, beim ersten Shop-Durchgang an einem Teil gegenprüfen.
 
