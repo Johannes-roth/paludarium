@@ -179,10 +179,10 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 ## Beim Auspacken prüfen
 
 - [ ] **Board-Nachbau:** 44 Pins in der Reihenfolge des Originals (eines der Boards im Angebot hat 42 Pins in anderer Reihenfolge), Pin der RGB-LED, Lötbrücke zwischen USB und 5-V-Pin offen, Stellung der Antennen-Lötbrücke am Modul (auf „extern“: Antenne anschrauben, bevor das WLAN läuft), Flash und PSRAM beim ersten Anschließen. Alles in der Verbindungstabelle, Baugruppe C. Stimmt die Pinbelegung nicht, nicht verbauen.
-- [ ] **Mitgeliefertes:** Gravity-Kabel bei KIT0021 und SEN0205, Adapterkabel bei DFR0523, Stiftleisten bei den Pololu- und Adafruit-Modulen, Schraubklemmen beim INA219, Anschluss am Leckagesensor 4965 (laut Verbindungstabelle eine Stiftleiste, laut E99 JST PH). Fehlt etwas, vor dem Aufbau nachbestellen.
+- [ ] **Mitgeliefertes:** Gravity-Kabel bei KIT0021 und SEN0205, Adapterkabel bei DFR0523, Stiftleisten bei den Pololu- und Adafruit-Modulen, Schraubklemmen beim INA219, Anschluss am Leckagesensor 4965 (laut Adafruit eine 3-polige Stiftleiste, E99, Verbindungstabelle). Fehlt etwas, vor dem Aufbau nachbestellen.
 - [ ] **D4184 (8er-Pack):** zwei Chips mit Aufdruck „D4184“ und dem Logo von Alpha & Omega, kein Optokoppler. Die Produktfotos zeigen nicht unbedingt den gelieferten Stand. Jedes Modul messen und unter Last testen ([open_questions](../project/open_questions.md)). Was durchfällt, gegen ein Reservemodul tauschen. Das 16er-Pack geht zurück, nicht damit mischen.
 - [ ] **Sicherungen:** F7 und F8 flink (Littelfuse 217), alle anderen träge (213).
-- [ ] **Lochraster:** Lötstifte von Einspeiseklemme (MKDS 3) und Sicherungshaltern in ein Reststück stecken. Passen sie nicht, aufbohren.
+- [ ] **Lochraster:** Lötstifte von Einspeiseklemme (MKDS 3) und Sicherungshaltern in ein Reststück stecken. Passen sie nicht, aufbohren. Sitzen die Sicherungshalter ohne Gewalt, und wirken Kontakte und Haube solide?
 - [ ] **Encoder:** E33-VT6C2-M45T (Achse Typ 45).
 - [ ] **Piezo:** PUI AT-2440-TWT-R, Plus-Markierung am Gehäuse an R29 (Verbindungstabelle, E06).
 - [ ] **Flachbandkabel:** Pin 1 an beiden Enden durchmessen.
