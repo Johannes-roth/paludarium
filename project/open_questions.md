@@ -146,7 +146,6 @@ decisions: [E47, E127, E132, E134]
 
 ### Vorbereitung auf den Code (Teil D, siehe [project_plan](project_plan.md#teil-d-vorbereitung-auf-den-code))
 Entscheidungen für Teil D des Umbaus. Der Backend-Dienst steht oben unter „Plattform“.
-- [ ] **Hardware-Test vor Teil D:** Darf ein reiner Hardware-Test am Breadboard vor Teil D laufen, z. B. das Display mit einem Beispielprogramm der Bibliothek, das nicht ins Repo kommt? Dann muss das Breadboard nicht auf den Umbau warten.
 - [ ] **Ort der Anforderungen (D1):** Wo liegen die Anforderungen, eine Datei pro Komponente (E128, E133)? Kandidat: neben dem Konzept der Komponente in `software_design/`.
 - [ ] **Framework und Build-Werkzeug (D2)** für Firmware und Watchdog. Für Matter spricht viel für ESP-IDF mit esp-matter, zu prüfen.
 - [ ] **Web-Framework (D2)** für die Web-App.
