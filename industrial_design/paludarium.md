@@ -58,7 +58,7 @@ Umwälzpumpe, Nebler und CO2 haben eigene Dateien mit ihren Daten. Hier steht vo
 ### Wasserstand und Pumpe
 
 - **Der Wasserstand muss immer über der Pumpe liegen.** Er sinkt durch Verdunstung laufend, ADA verlangt regelmäßiges Nachfüllen. Trockenlauf beschädigt die Pumpe `[Hersteller]`. Genau das übernimmt unsere ATO.
-- **Der Mistflow will einen genauen Pegel:** Die Spitze seines Wassersensors soll ca. **1 cm** unter der Oberfläche liegen. Zu tief oder zu flach gibt weniger Nebel `[Hersteller]`. Die ATO hält also nicht nur die Pumpe nass, sondern auch die Nebelmenge konstant. Der Pegel der ATO sollte deshalb auf den Mistflow abgestimmt werden ([open_questions](../project/open_questions.md), „ATO-Pegel und Mistflow“).
+- **Der Mistflow will einen genauen Pegel:** Die Spitze seines Wassersensors soll ca. **1 cm** unter der Oberfläche liegen. Zu tief oder zu flach gibt weniger Nebel `[Hersteller]`. Die ATO hält also nicht nur die Pumpe nass, sondern auch die Nebelmenge konstant. Der Pegel der ATO sollte deshalb auf den Mistflow abgestimmt werden ([open_questions](../project/open_questions.md), „Arbeitspegel der ATO festlegen“).
 - **Wasserfläche:** Das vordere Becken ist innen 29 × 20,5 cm groß, also ca. **595 cm²** `[gemessen]`. Für das Volumen pro Millimeter Pegel zählt nur die Fläche auf Höhe des Wasserspiegels:
   - Bodengrund und Hardscape **unter Wasser** verdrängen Volumen, ändern daran aber nichts.
   - **Weniger** wird es durch alles, was durch die Oberfläche ragt (Steine, Äste, Landteil).

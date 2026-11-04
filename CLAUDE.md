@@ -26,7 +26,7 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 
 - **Vor größeren Änderungen einen kurzen Plan zeigen** und auf Zustimmung warten.
 - **Kleine Schritte, aber jeder Schritt ganz.** Eine Funktion oder ein Umbauschritt pro PR, damit der Nutzer jeden einzeln prüfen kann. Innerhalb eines Schritts selbstständig arbeiten, bis er fertig ist, statt nach jedem Teil zu fragen (E126).
-- **Jede Aufgabe hat eine Bedingung für „fertig“.** Nennt der Nutzer keine, zu Beginn eine prüfbare vorschlagen (z. B. Tests grün, `build.py` ohne Hinweise, Links funktionieren, Punkt in [open_questions](project/open_questions.md) abgehakt).
+- **Jede Aufgabe hat eine Bedingung für „fertig“.** Nennt der Nutzer keine, zu Beginn eine prüfbare vorschlagen (z. B. Tests grün, `build.py` ohne Hinweise, Links funktionieren, erledigter Punkt aus [open_questions](project/open_questions.md) gelöscht).
 - **Fertig heißt geprüft.** Erst prüfen, dann „fertig“ melden. Was sich nicht prüfen ließ, ausdrücklich nennen.
 - **Nicht zu früh aufhören.** Offene Punkte als Checkliste führen. Nicht mit einer Zusammenfassung oder einer Ankündigung des nächsten Schritts enden, solange noch etwas offen ist und keine Frage an den Nutzer den Weg blockiert.
 - **Wie der Nutzer Aufgaben stellt**, steht in [`project/working_with_claude.md`](project/working_with_claude.md).
