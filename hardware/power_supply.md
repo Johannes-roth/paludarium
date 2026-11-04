@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Stromversorgung mit dem externen Netzteil, Strombedarf der 12-V-Schiene und Absicherung jedes Zweigs mit Werten, Bauform und Zusammenspiel mit dem Netzteil.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E30, E48, E49, E73, E80, E81, E87, E103, E112]
 ---
 # Stromversorgung
@@ -31,8 +31,8 @@ Nicht nötig: Das GST220A12 trägt auch den ungünstigsten Fall (siehe „Stromb
 ### Zu beachten
 
 - **DC-Stecker und Buchse (E81):** Standardvariante **GST220A12-R7B**, 4-poliger Power-DIN-Stecker mit Verriegelung, Kabel 4 × 16 AWG (1 m), je zwei Adern pro Pol: Pin 1 und 4 Plus, Pin 2 und 3 Minus `[Datenblatt]`. Am Gerät die Einbaubuchse **Kycon KPJX-PM-4S** (7,5 A pro Kontakt, also 15 A pro Pol), von dort je Pol eine Ader 2,5 mm² zu den Schraubklemmen. Der Knubbel am Kabel vor dem Stecker ist ein Ferritkern gegen Funkstörungen und bleibt dran.
-- **Minus liegt auf Schutzleiter:** Laut Datenblatt ist −V mit dem Schutzleiter (FG) des Netzsteckers verbunden. Die Masse des ganzen Geräts ist damit geerdet. Im Technik-Review in der Verbindungstabelle berücksichtigen ([review](../project/review.md)).
-- **Verwechslungsschutz durch Beschriftung (E80):** CO2-Ventil, Nebler und Heizer enden alle in einem Hohlstecker, Mistflow und CO2-Ventil nachweislich im selben. Statt verschiedener Steckerformen werden Kabel und Anschlüsse am Gerät eindeutig beschriftet. Vertauscht würde z. B. das CO2-Ventil öffnen, sobald geheizt wird. Gleiches gilt für die Eingangsbuchse, falls sie ebenfalls ein Hohlstecker wird.
+- **Minus liegt auf Schutzleiter:** Laut Datenblatt ist −V mit dem Schutzleiter (FG) des Netzsteckers verbunden. Die Masse des ganzen Geräts ist damit geerdet, die [Verbindungstabelle](connection_table.md) führt das beim Netz `GND`.
+- **Verwechslungsschutz durch Beschriftung (E80):** CO2-Ventil, Nebler und Heizer enden alle in einem Hohlstecker, Mistflow und CO2-Ventil nachweislich im selben. Statt verschiedener Steckerformen werden Kabel und Anschlüsse am Gerät eindeutig beschriftet. Vertauscht würde z. B. das CO2-Ventil öffnen, sobald geheizt wird.
 - **Kabellänge kurz halten bzw. Querschnitt ausreichend wählen**, damit bei 10 A kein nennenswerter Spannungsabfall entsteht.
 - **Keine Hauptsicherung (E49):** Eingangsbuchse, Kabel bis zur Verteilung, Hauptschalter und Leiterbahnen bis zu den Zweigsicherungen werden deshalb für die Strombegrenzung des Netzteils ausgelegt, also für **20 A** (z. B. 2,5 mm², verlötet oder Schraubklemme, keine Stiftleiste). Die Sicherungen sitzen wie im Abschnitt „Absicherung“ beschrieben.
 - **Überlastverhalten:** Das GST220A12 schaltet bei 105–135 % Last und bei Kurzschluss in den **Hiccup-Modus**: Es schaltet kurz ab und versucht es dann erneut. Es liefert also höchstens ca. 16–20 A. Folgen siehe „Absicherung“.
@@ -50,7 +50,7 @@ Höchstwerte je Zweig, gemessen am 12-V-Eingang:
 | F3 · Heizer | 1–2× Nissō Super Mini 20 W (E71) | 1,7 / 3,3 A | 5 A |
 | F4 · Nebler | Mistflow 24 V / 1 A über Boost, mit Wandlerverlust ca. 27 W | 2,2 A | 4 A |
 | F5 · Pumpen-Buck | DFR0523: Motor 5 W bei 6 V, Treiber bis 1,8 A (Datenblatt). Pro Pumpe üblich ca. 0,5 A, höchstens 1,0 A | eine 1,0 A, beide 2,0 A | 3,15 A |
-| F6 · CO2-Ventil | geschätzt, nach Ankunft messen | 0,45 A | 2 A |
+| F6 · CO2-Ventil | geschätzt, gemessen wird mit der Prüfliste in [co2](actuators/co2.md) | 0,45 A | 2 A |
 
 | Szenario | Was läuft gleichzeitig | Strom am Netzteil | davon durch den Hauptschalter |
 |---|---|---|---|
@@ -63,7 +63,7 @@ Höchstwerte je Zweig, gemessen am 12-V-Eingang:
 - **Hauptschalter (SUP53P06-20-E3, E112):** Bis Prio 4 fließen höchstens ca. 5 A, das sind ca. 0,7 W, ohne Kühlkörper ca. 40 K über der Gehäuseluft. Bei 11,2 A (ab Prio 6, warmes Bauteil ca. 30 mΩ) wären es ca. 3,7 W, das geht nur mit Kühlkörper. Vor Prio 6 neu entscheiden ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
 - **Die Kühlung kommt erst später, wird aber von Anfang an eingeplant:** Netzteil, Eingangsbuchse, Sicherungen (10-A-Platz) und Leitungen werden auf den vollen Ausbau ausgelegt.
 - **Bestätigt durch die Typenschilder** ([aquarium](../industrial_design/aquarium.md)): Mistflow 24 V / höchstens 1 A, Umwälzpumpe 5 V / höchstens 3 W, AQ-75C 75 W. Den Mistflow muss man nicht nachmessen (E73).
-- **Zu messen:** Matrix bei vollem Weiß, typischer Anzeige und kleinster Helligkeit ([led_matrix](display_and_controls/led_matrix.md)), Spulenstrom des CO2-Ventils, Strom des Peltier nach Ankunft des AQ-75C.
+- **Gemessen wird mit den Prüflisten der Bauteile:** Strom der Matrix in [led_matrix](display_and_controls/led_matrix.md#prüfliste-am-modul), Spulenstrom des CO2-Ventils in [co2](actuators/co2.md#am-set-prüfen), Strom des Peltier in [cooling](actuators/cooling.md#plan).
 
 ## Absicherung
 
@@ -118,7 +118,7 @@ Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner 
 - **Raster:** Kein 5 × 20-Platinenhalter liegt exakt im 2,54-mm-Raster. Sie passen trotzdem, weil die Löcher etwas Spiel haben. Fotos von BLX-A-Haltern auf Lochraster ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) bestätigen das. Je kleiner die Abweichung, desto leichter sitzt der Halter.
 - **Halter (E49): ein Typ für alle acht Plätze, 5 × 20 Printmontage, Rastermaß 15 mm, 10 A, mit Haube.** Bestellt ist der **Würth WR-FSH 696106003002** mit Haube 696122003001 (laut Würth 20 A nach UL, 6,3 A nach VDE, [Bestellliste](order_list.md)). Ersatz: [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v) (10 Stück wenige Euro). 15 mm liegt nur ca. 0,24 mm neben 6 Löchern (15,24 mm), die geringste Abweichung aller gefundenen Halter.
   - **Alternative:** **BLX-A** (Rastermaß 22,3 mm, ca. 0,56 mm neben 9 Löchern), mit einrastender Kappe, auf Lochraster erprobt. Angaben zur Belastbarkeit widersprechen sich: Hersteller XFCN (über LCSC) 10 A, BC Robotics 6 A.
-  - **Zu 10 A:** Nach europäischer Norm gehen 5 × 20-Sicherungen nur bis 6,3 A, deshalb nennen Halter oft „10 A, VDE 6,3 A“. Die 10 A gelten nach UL. Für F2 (Peltier, ca. 6,5 A Dauerstrom) eine **10-A-Sicherung träge nach UL** (meist Keramik) nehmen und den Strom nach Ankunft des AQ-75C messen. Ist der Halter dort spürbar warm, auf einen Markenhalter mit 10 A wechseln (Kandidat Schurter OGN, Beinchen leicht biegen).
+  - **Zu 10 A:** Nach europäischer Norm gehen 5 × 20-Sicherungen nur bis 6,3 A, deshalb nennen Halter oft „10 A, VDE 6,3 A“. Die 10 A gelten nach UL. Für F2 (Peltier, ca. 6,5 A Dauerstrom) eine **10-A-Sicherung träge nach UL** (meist Keramik) nehmen. Ob der Halter dabei kühl bleibt, wird im Betrieb geprüft ([open_questions](../project/open_questions.md), „F2 im Betrieb prüfen“).
   - F2 wird erst gebraucht, wenn das Peltier kommt (vor dem Sommer).
 - Ein Satz Ersatzsicherungen in allen Werten liegt im oder am Gerät.
 
@@ -128,7 +128,7 @@ Das GST220A12 liefert höchstens ca. 16–20 A und schaltet dann kurz ab (siehe 
 
 - **Kleine Zweige (F3–F6, F1):** Bei einem Kurzschluss fließt ein Vielfaches des Nennwerts, die Sicherung brennt sofort durch. Der Rest läuft weiter.
 - **Peltier-Zweig (F2, 10 A):** Hier fließt nur das 1,5- bis 2-fache. Das Netzteil geht vermutlich in den Hiccup-Modus, bevor die Sicherung auslöst. Dann startet **das ganze Gerät** kurz neu, auch der 5-V-Kreis. Das ist harmlos, weil der Hauptschalter beim Neustart aus ist und sich das Netzteil erholt. Ein anderes Netzteil würde daran kaum etwas ändern.
-- **Firmware:** Gibt der ESP32 nach dem Neustart wieder frei, kommt ein dauerhafter Kurzschluss zurück, und es entsteht eine Schleife, die der Watchdog nicht zählt. Der ESP32 muss sie selbst erkennen und nach einigen Versuchen sperren (offener Punkt in [open_questions](../project/open_questions.md)).
+- **Firmware:** Gibt der ESP32 nach dem Neustart wieder frei, kommt ein dauerhafter Kurzschluss zurück, und es entsteht eine Schleife, die der Watchdog nicht zählt. Der ESP32 muss sie selbst erkennen und nach einigen Versuchen sperren (E48, Ablauf in [watchdog_main_switch](watchdog_main_switch.md#sonderfall-neustart-durch-kurzschluss), Test in [open_questions](../project/open_questions.md)).
 
 ### Sanftes Einschalten des Hauptschalters
 

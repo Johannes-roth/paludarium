@@ -2,12 +2,12 @@
 type: thema
 status: aktuell
 description: Kühlung und Peltier-Heizen mit dem umgebauten DYT AQ-75C mit Gerät, Kühlleistung, Plan, Elektrik, Heizen durch Umpolen, Mechanik und Einbauort.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E40, E97, E98, E106]
 ---
 # Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
 
-*Noch nicht bestellt, kommt erst vor dem Sommer. Phase 1 startet ohne Kühlung, Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
+*Noch nicht bestellt, kommt erst vor dem Sommer mit Prio 6 (Stufe 3 im [project_plan](../../project/project_plan.md)). Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
 
 ## Das Gerät
 
@@ -15,7 +15,7 @@ decisions: [E40, E97, E98, E106]
 |---|---|
 | Hersteller | Dun Yu Technology Co., Ltd. (**DYT**), Taiwan, dunyutech.com |
 | Modell | **AQ-75C** „Snap on! Aquarium Chiller“ `[Typenschild]` |
-| Japanischer Name | **KAKErU (カケル)**, vertrieben von Zensui (ゼンスイ株式会社), Japan. Dem Anschein nach dasselbe Gerät unter anderer Marke: ebenfalls 75 W, Peltier, Anhängegerät für kleine Becken, ähnliche Maße (22 × 10 × 22,5 cm, 1,3 kg) `[Zensui]`. Japanische Produktseite: zensui.co.jp/products/cooler/kakeru.html |
+| Japanischer Name | **KAKErU (カケル)**, vertrieben von Zensui (ゼンスイ株式会社), Japan. Dem Anschein nach dasselbe Gerät unter anderer Marke: ebenfalls 75 W, Peltier, Anhängegerät für kleine Becken, ähnliche Maße (22 × 10 × 22,5 cm, 1,3 kg) `[Zensui]`. Japanische Produktseite unter [Quellen](#quellen) |
 | Versorgung | **12 V DC, 75 W** `[Typenschild]`, also ca. 6,3 A |
 | Original-Netzteil | KSPOWER KS150DU-1201000, 12 V / 10 A, Hohlstecker Mitte Plus `[Typenschild]`. Wird nicht verwendet |
 | Prinzip | Hängt über die Beckenkante. Die Kaltseite des Peltier-Elements kühlt **4 Edelstahlrohre, die direkt ins Beckenwasser tauchen**. Kein Schlauch nach außen, keine zusätzliche Pumpe, das Wasser bleibt im Becken |
@@ -116,8 +116,14 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 
 ## Mechanik und Einbauort
 
-- **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([aquarium](../../industrial_design/aquarium.md)). Offen: Passen die vier Rohre daneben, oder müssen Schwämme gekürzt oder umsortiert werden? K2 ist auch ein möglicher Platz für die Füllstandssensoren (Einbauort in [water_level](../sensors/water_level.md)). Das wird eng. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
+- **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([aquarium](../../industrial_design/aquarium.md)). Ob die vier Rohre daneben passen oder Schwämme gekürzt oder umsortiert werden müssen, ist offen ([open_questions](../../project/open_questions.md), „Platz in Filterkammer 2“). K2 ist auch ein möglicher Platz für die Füllstandssensoren (Einbauort in [water_level](../sensors/water_level.md)). Das wird eng. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
 - **Temperaturfühler nicht direkt neben die Rohre** und nicht neben den Heizer, sonst messen sie die lokale Kälte oder Wärme statt der Beckentemperatur.
 - **Kondensat im Kühlbetrieb:** Der Rohrblock und die Rohre oberhalb der Wasserlinie sind kalt und beschlagen. Was an den Rohren herunterläuft, tropft ins Becken. Für den Rohrblock in der Brücke und die Elektronik darunter gibt es eine Rinne ([enclosure](../../industrial_design/enclosure.md)). Kaltseite isolieren (das Original hat dort eine schwarze Schaumstoffplatte).
 - **Das eigene Gehäuse ist ein Rucksack hinter dem Becken** (E78), die übrige Elektronik sitzt unter dem Kühlkörper. Folgen für Kondensat, Nebel aus K1 und Abluft stehen in [enclosure](../../industrial_design/enclosure.md).
 - **Halt am Becken:** Das Original klemmt sich über die Kante („Snap on“). Das passt zur Regel, das Becken nicht zu bohren oder zu bekleben. Die Klemmung im eigenen Gehäuse übernehmen. Gewicht und Hebel auf das 5-mm-Glas beachten.
+
+## Quellen
+
+- KAKErU bei Zensui, japanische Produktseite: zensui.co.jp/products/cooler/kakeru.html (Adresse aus der Recherche, nicht erneut geprüft). Daher stammen die Angaben mit `[Zensui]` und die Tabelle von Zensui unter „Kühlleistung“.
+- Datenblatt des AQ-75C, Shop-Hinweise von DYT und die Typenschilder von Gerät und Original-Netzteil: Herkunft nicht notiert. Die genutzten Werte stehen oben mit `[Typenschild]`, `[Shop-Hinweise DYT]` und unter „Angabe von DYT“.
+- Mails von DYT (26. und 28.10.2026) und Zensui (26.10.2026) an den Nutzer: liegen beim Nutzer. Der Inhalt steht oben unter „Laufzeit am Stück“ und „Heizen durch Umpolen“, gekennzeichnet mit `[DYT, Mail]` und `[Zensui, Mail]`.

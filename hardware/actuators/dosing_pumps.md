@@ -1,13 +1,13 @@
 ---
 type: thema
 status: aktuell
-description: ATO-Pumpe und Dünger-Pumpe DFRobot DFR0523 mit Anforderung, Lautstärke, Wahl, Umsetzung und den offenen Widersprüchen zur Recherche.
-updated: 2026-11-03
+description: ATO-Pumpe und Dünger-Pumpe DFRobot DFR0523 mit Anforderung, Lautstärke, Wahl und Umsetzung.
+updated: 2026-11-04
 decisions: [E36, E42, E96, E108, E112]
 ---
-# ATO-Pumpe (Nachfüllen)
+# Dosierpumpen: ATO und Dünger
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den Aktoren (Pumpen, Ventile, Nebler, Peltier): was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die angesehenen Pumpen stehen im [Archiv](../../archive/10_aktorik_recherche.md). Die kompakte Bauteilliste bleibt in [hardware/overview.md](../overview.md), die Sensoren stehen in [hardware/sensors/](../sensors/index.md). Der Heizer hat eine eigene Datei: [hardware/actuators/heating.md](heating.md).
+Wie das Gerät nachfüllt (ATO, *Auto Top Off*) und düngt: Beide Pumpen sind eine DFRobot DFR0523. Hier steht, was die Recherche dazu ergeben hat, welche Pumpe gewählt ist und wie sie eingebaut wird. Die angesehenen Pumpen stehen im [Archiv](../../archive/10_aktorik_recherche.md), die kompakte Bauteilliste in [hardware/overview](../overview.md), die Füllstandssensoren in [water_level](../sensors/water_level.md).
 
 ## Anforderung
 
@@ -63,12 +63,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 - Bei ca. 1150–1200 µs starten, mit dem beiliegenden Messzylinder ml/min ermitteln, die langsamste akzeptable Einstellung wählen.
 - Schlauchinhalt einrechnen: 1 m mit 3 mm Innendurchmesser ≈ 7 ml Nachlauf.
 
-**Steuerlogik** (aus der Recherche, ans Konzept angepasst)
-- **Entprellung über Zeit:** Auslösen erst nach 10–30 s durchgehendem Signal (gegen Wellen). Zusätzlich ein **Beruhigungsrohr** um die Sensoren.
-- **Plausibilität:** unterer Sensor trocken, oberer nass = Defekt → Pumpe sperren.
-- **Timeout** pro Füllvorgang ca. das Doppelte der Kalibrierzeit (ca. 8 min), danach **Fehlerzustand mit manuellem Reset** (am Gerät oder über die Plattform).
-- **Sperrzeit** von mindestens 15 Minuten zwischen zwei Füllvorgängen.
-- **Kein Nachfüllen in der Nachtruhe.** Statt fester Uhrzeit (22–8 Uhr per NTP, wie in der Recherche) gilt der Nachtruhe-Modus des Geräts, Zeit aus der RTC (E8, offline). 180 ml Puffer decken die Nacht ab.
+**Steuerlogik:** Entprellung, Plausibilität, Timeout mit Fehlerzustand, Sperrzeit und kein Nachfüllen in der Nachtruhe stehen in [control](../../software/firmware/control.md), „ATO (Nachfüllen)“. Die Recherche sah für die Nachtruhe feste Uhrzeiten vor (22–8 Uhr per NTP), das Gerät nutzt stattdessen seinen Nachtruhe-Modus mit der Zeit aus der RTC (E8, offline, [operation](../../software/firmware/operation.md)).
 
 **Mechanik**
 - Pumpe entkoppelt montieren (Moosgummi oder Sorbothane), Schläuche und Kabel nicht straff spannen.
@@ -82,8 +77,6 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([hardware/overview](../overview.md)). Der Schalter ist ein P-Kanal-MOSFET in der Plus-Leitung (E96).
 
-## Widersprüche zwischen Recherche und Konzept (offen)
+## Offen
 
-**1. Bedeutung der zwei Füllstandssensoren.** Die Recherche nutzt die Sensoren als **Start** (unten) und **Stopp** (oben, 3 mm höher), dazwischen 180 ml. Das Konzept (E31) nutzt Sensor 1 für Start *und* Stopp und Sensor 2 als **eigenen Überfüllschutz**. Beides geht nicht mit zwei Sensoren. Optionen in [open_questions](../../project/open_questions.md).
-
-**2. Größe des Vorratsbehälters.** Der passive Schutz „Vorrat kleiner als der freie Platz im Becken“ begrenzt den Behälter stark. Bei ca. 595 cm² Wasserfläche fasst jeder Zentimeter freie Höhe nur knapp 600 ml. Wie viel Platz frei bleibt, hängt vom Arbeitspegel ab: Das Becken lässt sich bis 2 mm unter die Kante füllen (siehe [aquarium](../../industrial_design/aquarium.md)). Liegt der Arbeitspegel 1 cm darunter, darf der RO-Tank nur ca. 0,6 l fassen, das reicht bei 285 ml pro Tag etwa 2 Tage. Ein größerer Kanister hebelt diese Schutzschicht aus.
+Welche Rolle die zwei Füllstandssensoren haben (die Recherche nutzt sie als Start und Stopp, E31 als Arbeitsniveau und Überfüllschutz) und wie groß der Vorratsbehälter sein darf, steht in [open_questions](../../project/open_questions.md) unter „ATO“.

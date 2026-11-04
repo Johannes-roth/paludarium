@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Heizung mit dem gewählten Heizer Nissō Super Mini 20 W, Einbau, Sicherheit, mitgeliefertem Netzteil und Wärmebedarf.
-updated: 2026-11-02
+updated: 2026-11-04
 decisions: [E7, E71, E97]
 ---
 # Heizung
@@ -50,7 +50,7 @@ E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stuf
 
 ## Mitgeliefertes Netzteil
 
-Laut Typenschild (vom Nutzer fotografiert), Vertrieb Marukan Nissō:
+Laut Typenschild (Screenshot aus einem YouTube-Review, siehe [Quellen](#quellen)), Vertrieb Marukan Nissō:
 
 | Eigenschaft | Wert |
 |---|---|
@@ -99,5 +99,6 @@ Die Marktübersicht der fertigen Heizer mit Kleinspannung und die angesehenen He
 
 - Nissō Super Mini 20 W: [Marukan](https://page.mkgr.jp/product/13294/), [Monotaro](https://www.monotaro.com/g/07048475/), [Aqua Tailors](https://aquatailors.jp/SHOP/443000122000.html)
 - [MINEHO 12 V / 20 W (Amazon USA)](https://www.amazon.com/MINEHO-Aquarium-Heater%EF%BC%9ALow-Covering-Ultrathin/dp/B08LKN39RS)
+- Typenschild des mitgelieferten Netzteils: Screenshot aus einem [Review der Nissō Super Mini von VIVA AQUA auf YouTube](https://www.youtube.com/watch?v=rvaSz9tEAZE) (09.11.2021, 10 W und 20 W). Die Werte stehen oben unter „Mitgeliefertes Netzteil“.
 
 Quellen zu den übrigen angesehenen Heizern und Heizelementen stehen im [Archiv](../../archive/19_heizung_recherche.md#quellen).

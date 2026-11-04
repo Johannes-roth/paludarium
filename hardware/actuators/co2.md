@@ -1,8 +1,8 @@
 ---
 type: thema
 status: aktuell
-description: CO2-Anlage (Mini-Einweg-Set mit 12-V-Magnetventil) mit Teilen, Gaskette, Elektrik, Steuerlogik, Kartuschen, Restmenge und Prüfung bei Ankunft.
-updated: 2026-11-03
+description: CO2-Anlage (Mini-Einweg-Set mit 12-V-Magnetventil) mit Teilen, Gaskette, Elektrik, Steuerlogik, Kartuschen, Restmenge und Prüfliste am Set.
+updated: 2026-11-04
 decisions: [E33, E39, E84, E94, E102, E110]
 ---
 # CO2-Anlage
@@ -75,11 +75,11 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 - **Idee:** Wägezelle (HX711) unter dem Standfuß. Liefert die Restmenge in Gramm statt eines Drucks, der bis kurz vor Schluss konstant bleibt. Bei 16 g Inhalt muss die Auflösung aber gut sein, und Schlauchzug verfälscht die Messung.
 - **Idee:** Optische Blasenzählung (IR-LED und Fototransistor am Blasenzähler). Ersetzt den Blasenzähler nicht, sondern automatisiert ihn. „Ventil offen, keine Blasen“ wäre die Diagnose „Kartusche leer“ (Muster E10).
 
-## Bei Ankunft prüfen
+## Am Set prüfen
 
 - [x] Hohlstecker: 5,5 × 2,1 mm (gemessen 27.10.2026, gleich wie beim Mistflow)
 - [ ] Polarität des beiliegenden Netzteils messen.
-- [ ] Spulenstrom messen, Erwärmung nach mehreren Stunden Dauerbetrieb.
+- [ ] Spulenstrom messen, Erwärmung nach mehreren Stunden Dauerbetrieb. Danach F6 ggf. von 2 auf 1 A senken ([power_supply](../power_supply.md), „Absicherung“).
 - [ ] Schlauchmaß der Schnellsteckanschlüsse (vermutlich 4/6 mm) und Anschluss des Rückschlagventils.
 - [ ] Liegt ein 5/8-UNF-Adapter bei?
 - [ ] Alle Verbindungen mit Seifenwasser auf Dichtigkeit prüfen.

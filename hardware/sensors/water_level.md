@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Füllstand mit zwei optischen Sensoren DFRobot SEN0205 auf zwei Pegelpunkten mit Prinzip, Anordnung, Einbauort und Wartung.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E31, E92]
 ---
 # Füllstand
@@ -19,7 +19,7 @@ Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik steh
 |---|---|---|
 | Prinzip | Optisch (Prisma, IR), keine beweglichen Teile | Passt zu „keine beweglichen Teile“ |
 | Versorgung | 5 V | Betrieb an 5 V |
-| Ausgang | Digital-Pegel: low < 0,1 V, high > 4,6 V (bei 5 V), bis 12 mA. **Im Wasser High, in Luft Low** | Nicht direkt an 3,3-V-Eingänge. Anpassung über Schottky-Diode und Pull-up, ein abgefallenes Kabel liest dann „nass“ (E92, [Verbindungstabelle](../connection_table.md)) |
+| Ausgang | Digital-Pegel: low < 0,1 V, high > 4,6 V (bei 5 V), bis 12 mA. **Im Wasser High, in Luft Low** | Nicht direkt an 3,3-V-Eingänge. Anpassung über Schottky-Diode und Pull-up am MCP23017, ein abgefallenes Kabel liest dann „nass“ (E92, [Verbindungstabelle](../connection_table.md)) |
 | Genauigkeit | ±0,5 mm Schaltpunkt | Mehr als genug |
 | Bauform | 28 × 28 mm, PC-Gehäuse, 45 cm Kabel, Wandlerboard dabei | Halterung selbst drucken |
 | Temperatur | −25 bis 105 °C | Unkritisch |
@@ -39,8 +39,6 @@ Ein Ultraschallsensor für einen kontinuierlichen Pegel ist verworfen (V23), die
 
 Kleine Kunststoff- oder Edelstahlkörper (etwa daumennagelgroß, mit M8/M12-Gewinde oder Klebehalter) mit transparenter Prismenspitze. Innen sitzen eine IR-LED und ein Fototransistor. Ist die Spitze in Luft, wird das Licht intern reflektiert; taucht sie ins Wasser, bricht es hinaus und das Signal kippt digital um.
 
-**Gewählt ist der SEN0205** (siehe Komponenten in [hardware/overview](../overview.md)): 5 V Versorgung, Ausgang im Wasser High. Er hängt über eine Schottky-Diode mit Pull-up am MCP23017, ein abgefallenes Kabel liest „nass“ (E92, [Verbindungstabelle](../connection_table.md)).
-
 ### Anordnung: zwei Pegelpunkte statt zwei gleicher Sensoren
 
 | Sensor | Höhe | Funktion |
@@ -52,7 +50,7 @@ Dazu kommen in Software eine **maximale Pumplaufzeit pro Nachfüllvorgang und pr
 
 **Offen:** welche Rolle die zwei Sensoren haben. Frage und Optionen stehen in [open_questions](../../project/open_questions.md) („Rolle der Füllstandssensoren klären“).
 
-**Aus der Pumpen-Recherche:** Die Sensoren sitzen in einem **Beruhigungsrohr** (gegen Wellen), Signale werden 10–30 s entprellt.
+Die Sensoren sitzen in einem **Beruhigungsrohr** (gegen Wellen, aus der Pumpen-Recherche). Die Firmware entprellt ihre Signale zusätzlich über die Zeit ([control](../../software/firmware/control.md)).
 
 **Einbauort:** Naheliegend sind die Filterkammern des Terra 30 (K2 oder K3). Unter dem Filterdeckel ist es dunkel (kein Fremdlicht) und ruhiger als im vorderen Becken. K1 meiden, dort spritzt der Mistflow. Der Pegel muss außerdem zum Mistflow passen: Dessen Sensor soll ca. 1 cm unter der Oberfläche liegen, und die Pumpe muss immer unter Wasser bleiben ([aquarium](../../industrial_design/aquarium.md)).
 

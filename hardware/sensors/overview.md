@@ -2,12 +2,12 @@
 type: thema
 status: aktuell
 description: Was das Gerät misst, mit Verweisen auf die einzelnen Sensoren, und warum sie über I²C angebunden sind.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E34, E100, E108]
 ---
 # Sensorik
 
-Hier stehen die Erkenntnisse aus den Recherchen zu den einzelnen Sensoren: was wir gelernt haben, welche Modelle gewählt sind und welche Entscheidungen daraus folgen. Die kompakte Bauteilliste bleibt in [hardware/overview.md](../overview.md), hier steht das **Warum** und die Details. Welche Modelle angesehen wurden, steht im [Archiv](../../archive/09_sensorik_recherche.md).
+Was das Gerät misst und wie die Sensoren angebunden sind. Was zu jedem Sensor gelernt wurde, welches Modell gewählt ist und warum, steht in seiner eigenen Datei (Spalte „Details“ unten), die kompakte Bauteilliste in [hardware/overview](../overview.md). Welche Modelle angesehen wurden, steht im [Archiv](../../archive/09_sensorik_recherche.md).
 
 ## Übersicht: Was das Gerät misst
 

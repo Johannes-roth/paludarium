@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem Watchdog (ATtiny85), wer wann abschaltet und was nach einem Neustart passiert.
-updated: 2026-11-02
+updated: 2026-11-04
 decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
 ---
 # Watchdog und Hauptschalter
@@ -170,15 +170,8 @@ Bleibt ein Kurzschluss hinter dem Hauptschalter bestehen (z. B. im Peltier-Zweig
 
 ## Offene Fragen und Tests
 
-Stehen gesammelt in [open_questions](../project/open_questions.md) (Abschnitte „Watchdog und Hauptschalter“, „Firmware und Betrieb“ und „Früh am Prototyp testen“).
+Stehen gesammelt in [open_questions](../project/open_questions.md): „Hauptschalter vor Prio 6“ unter „Gerät und Hardware“, die Vorschläge aus dem zweiten Blick unter „Review“ und die Abschnitte „Firmware und Betrieb“ und „Früh am Prototyp testen“.
 
-## Verworfene Bauteile (Details in [decisions](../project/decisions.md))
+## Verworfene Bauteile
 
-- **DS1232** (Watchdog-IC, DIP): Keine längere Wartezeit nach dem Start. Der ESP32 müsste spätestens 500 ms nach dem Reset ein Lebenszeichen geben, sonst Neustart-Schleife (V29).
-- **MAX813L** (Watchdog-IC, DIP): Braucht bei 5 V mindestens 3,5 V als High-Signal, und ein offener Eingang schaltet den Watchdog ab (V29).
-- **MAX6303** (Watchdog-IC, DIP): Lange Startphase nur über einen Umweg, bei dem sich der Watchdog bei offenem Eingang abschaltet. Für den Einstieg zu fehleranfällig (V29).
-- **D4184 als Hauptschalter:** Nur low-side (V30).
-- **Infineon BTS50085** („intelligenter“ High-side-Schalter, TO-220-7): Auslaufmodell, Beinchen im 1,27-mm-Raster. Moderne Nachfolger gibt es nur als SMD oder auf teuren Evaluation-Boards (ca. 100 €) (V30).
-- **IRF4905 mit Kühlkörper:** Bei ca. 10 A 2–3 W Wärme, braucht einen isoliert montierten Kühlkörper (V56).
-- **Infineon IPP120P04P4L-03:** abgekündigt (E77 ist durch E112 ersetzt). Weitere geprüfte Typen in E112 und V71.
-- **ATtiny vom ESP32 aus programmieren:** Watchdog wäre nicht mehr unabhängig (V31).
+Verworfen sind fertige Watchdog-ICs im DIP-Gehäuse wie DS1232, MAX813L und MAX6303 (V29), ein D4184 oder ein „intelligenter“ High-side-Schalter als Hauptschalter (V30), der IRF4905 mit Kühlkörper (V56), der abgekündigte IPP120P04P4L-03 und weitere geprüfte Typen (E112, V71) und das Programmieren des ATtiny vom ESP32 aus (V31). Die Gründe stehen in [decisions](../project/decisions.md).
