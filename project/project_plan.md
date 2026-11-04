@@ -21,16 +21,14 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 
 Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 
+**Erledigt sind die Schritte 1 bis 4:** der Technik-Review in vier Schritten, mit Lücken (Protokoll im [Archiv](../archive/15_review_protokoll.md), was er nicht oder nur grob geprüft hat, in [open_questions](open_questions.md), „Review“), und die Bestellung von Prio 1–4 am 31.10.2026 ([Bestellliste](../hardware_design/procurement/order_list.md)).
+
 | Schritt | Was | Stand |
 |---|---|---|
-| 1 | Technik-Review Schritt 1 und 2: Verbindungstabelle, Ausfallanalyse ([review](review.md)) | erledigt |
-| 2 | Technik-Review Schritt 3: Checkliste nach Fehlerklassen gegen die [Verbindungstabelle](../hardware_design/connection_table.md), **zuerst für Prio 1 und 2** | erledigt, für die ganze Tabelle, **mit Lücken** (siehe „Grenzen dieses Durchgangs“ im [Archiv](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)). Funde und „Review von PR #20“ im [Archiv](../archive/15_review_protokoll.md), Entscheidungen E108–E112 |
-| 3 | Technik-Review Schritt 4: zweiter Blick von außen (frischer Claude-Durchgang ohne Vorwissen). Besonders die Prüfklassen ansehen, die in Schritt 3 nach der Unterbrechung nicht wiederholt wurden ([Archiv](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026), „Grenzen dieses Durchgangs“) | erledigt, **mit Lücken**: Verbindungstabelle (Prio 1–4 gründlich, Prio 5 und 6 überflogen) und Bestellliste geprüft. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: kein Fund der Klasse „hoch“, Funde AA-01 bis AA-18, offene Vorschläge in [open_questions](open_questions.md). Funde S4-01 bis S4-14, „Review von PR #23“ und „Zweiter Blick auf die Ausfallanalyse“ im [Archiv](../archive/15_review_protokoll.md) |
-| 4 | Bestellliste aus der Spalte „Prio“ der Verbindungstabelle, dann bestellen | erledigt: [Bestellliste](../hardware_design/procurement/order_list.md) für Prio 1–4, Schlusscheck und Warenkörbe geprüft („Schlusscheck der Bestellliste“ im [Archiv](../archive/15_review_protokoll.md)). **Bestellt** (gemeldet am 31.10.2026). Was nicht bestellt wurde und aus der Werkstatt kommen soll, steht in der Bestellliste |
 | 5 | Breadboard nach den Prioritäten unten | **als Nächstes**, sobald die Teile da sind. Vorher die Abschnitte „Beim Auspacken prüfen“ und „Nicht bestellt, aus der Werkstatt“ der Bestellliste |
-| 6 | **Umbau des Repos** mit Doku-Review, vor dem ersten Code ([unten](#umbau-des-repos-e107)) | **Teil A erledigt** (PRs #33–#36): Funde aus dem [Review](../archive/15_review_protokoll.md) in den bestehenden Dateien abgearbeitet. **Offen:** Teil B (neue Struktur, Archiv, kürzere Stand-Zeilen, Doku-Review mit der Checkliste aus [doc_rules](doc_rules.md)), danach Teil C (Übersetzung ins Englische, E125). Plan mit allen Schritten [unten](#umbau-des-repos-e107) |
-| 7 | **Offene Vorschläge aus dem zweiten Blick entscheiden**, vor dem ersten Code, der Lasten schaltet (welche offen sind: [open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware_design/failure_analysis.md) nachziehen | offen, kann parallel zu Teil B laufen |
-| 8 | **Vorbereitung auf den Code** (Umbau, Teil D): Anforderungen sammeln, Grundentscheidungen (Frameworks, Backend, Tests), Repo für Claude Code einrichten, Gerüst zum Prüfen ([unten](#teil-d-vorbereitung-auf-den-code)) | offen, nach Teil B. Teil C muss dafür nicht ganz fertig sein |
+| 6 | **Umbau des Repos**, Teil A bis C ([unten](#umbau-des-repos-e107)) | **Teil A und B erledigt.** Offen: Teil C (Übersetzung ins Englische, E125) |
+| 7 | **Offene Vorschläge aus dem zweiten Blick entscheiden**, vor dem ersten Code, der Lasten schaltet (welche offen sind: [open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware_design/failure_analysis.md) nachziehen | offen, kann parallel zum Umbau laufen |
+| 8 | **Vorbereitung auf den Code**, Teil D des Umbaus ([unten](#teil-d-vorbereitung-auf-den-code)) | offen |
 
 - **Bestellt wird aus der Verbindungstabelle.** Sie ist der aktuelle Stand der Hardware. Veraltete Sätze in anderen Dateien ändern nichts an der Bestellung.
 

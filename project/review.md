@@ -13,7 +13,7 @@ Zwei Arten von Review:
 1. **Technik-Review:** Passen die Bauteile zusammen? Was passiert, wenn eines ausfällt?
 2. **Doku-Review:** Ist das Konzept widerspruchsfrei, aktuell und verständlich?
 
-Wann: Der **große Technik-Review** lief, als alle Hardware-Komponenten standen, in allen vier Schritten, aber mit Lücken. Was er nicht oder nur grob geprüft hat, steht in [open_questions](open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt. Der **Doku-Review** kommt bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review gehört zum Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, [project_plan](project_plan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
+Wann: Der **große Technik-Review** lief, als alle Hardware-Komponenten standen, in allen vier Schritten, aber mit Lücken. Was er nicht oder nur grob geprüft hat, steht in [open_questions](open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt. Der **Doku-Review** kommt bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review lief als B7 im Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, Einzelheiten in [log.md](../log.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
 
 ---
 
