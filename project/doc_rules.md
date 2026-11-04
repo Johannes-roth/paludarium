@@ -30,7 +30,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Prüfpunkte für den Prototyp ebenfalls. Themendateien verlinken dorthin. **Erledigtes wird dort gelöscht**, sobald sein Inhalt an seinem Ort steht: in [decisions](decisions.md), in der Themendatei oder im [Änderungsprotokoll](../log.md). Abgehakt stehen bleiben nur Teilschritte und Funde eines Schritts, der noch läuft, bis er fertig ist. Wer löscht, nennt im PR für jeden Punkt, wo sein Inhalt steht.
 3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
 4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
-5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (E128), und einen Eintrag in der `index.md` des Ordners.
+5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (klein geschrieben, Wörter mit Unterstrich verbunden, z. B. `order_list.md`, E128), und einen Eintrag in der `index.md` des Ordners.
 6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
 7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären. Das [Glossar](../getting_started/glossary.md) sammelt die wichtigsten Begriffe zum Nachschlagen (ab Teil C Deutsch–Englisch, E125), ersetzt die Erklärung in der Datei aber nicht.
 8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archive/index.md).
@@ -86,7 +86,7 @@ Jeder Bereich, jeder Ordner darin und `archive/` bekommt eine `index.md`, wenn e
 
 Was hineinkommt:
 - eine Überschrift und ein Satz zum Zweck des Ordners, im Archiv dazu die Regel „nur lesen, wenn danach gefragt wird“
-- Gruppen mit Zwischenüberschrift, darin pro Datei eine Zeile: Link mit Titel, Gedankenstrich, `description` aus dem Frontmatter
+- Gruppen mit Zwischenüberschrift, darin pro Datei eine Zeile: Link mit Titel, Gedankenstrich, `description` aus dem Frontmatter. Ausnahme: Eine `CLAUDE.md` steht nicht darin, sie hat kein Frontmatter und richtet sich an Claude. Erreichbar ist sie über die [README](../README.md), „Für Claude“.
 - Unterordner ebenso, mit Link auf ihre `index.md`
 - kein Frontmatter, kein Stand-Datum, keine Inhalte
 
