@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-11-03",
+ "erzeugt": "2026-11-04",
  "quelle": "hardware/connection_table.md",
- "stand_tabelle": "3. November 2026",
+ "stand_tabelle": "4. November 2026",
  "baugruppen": {
   "A": "Versorgung und Absicherung",
   "B": "Hauptschalter und Watchdog",
@@ -553,7 +553,7 @@
    "bauteil": "Hauptschalter",
    "wert": "Vishay SUP53P06-20-E3 (P-Kanal, 60 V, 19,5 mΩ bei −10 V, Gate ±20 V)",
    "bauform": "TO-220",
-   "hinweis": "E112, statt des abgekündigten IPP120P04P4L-03 (E77). Pin 1 Gate, 2 Drain (Fahne), 3 Source. **Ohne Kühlkörper bis ca. 5 A**, das reicht bis Prio 4 (höchstens ca. 4,7 A, ca. 40 K über der Gehäuseluft). Vor Prio 6 (bis 11,2 A) neu entscheiden ([open_questions](../project/open_questions.md))",
+   "hinweis": "E112. Pin 1 Gate, 2 Drain (Fahne), 3 Source. **Ohne Kühlkörper bis ca. 5 A**, das reicht bis Prio 4 (höchstens ca. 4,7 A, ca. 40 K über der Gehäuseluft). Vor Prio 6 (bis 11,2 A) neu entscheiden ([open_questions](../project/open_questions.md))",
    "prio": "2",
    "w": 64,
    "h": 96,
@@ -3248,7 +3248,7 @@
    "bauform": "0,25 W",
    "prio": "4",
    "prio_text": "4",
-   "hinweis": "Schritt 3 des Reviews, vorher 10 kΩ",
+   "hinweis": "Schritt 3 des Reviews, Wert begründet in G23",
    "group": "G",
    "ref": "R48"
   },
@@ -3259,7 +3259,7 @@
    "bauform": "0,25 W",
    "prio": "4",
    "prio_text": "4",
-   "hinweis": "Schritt 3 des Reviews, vorher 10 kΩ",
+   "hinweis": "Schritt 3 des Reviews, Wert begründet in G23",
    "group": "G",
    "ref": "R54"
   },
@@ -4659,7 +4659,7 @@
    "ausfuehrung": "–",
    "prio": "Reserve",
    "prio_text": "Reserve",
-   "bemerkung": "E108: wird nicht mehr benutzt, der ESP32 fragt den MCP23017 ab. INTA und INTB (Pin 19) offen lassen, es sind Ausgänge",
+   "bemerkung": "E108: unbenutzt, der ESP32 fragt den MCP23017 ab. INTA und INTB (Pin 19) offen lassen, es sind Ausgänge",
    "bauteile": [
     "U5"
    ],
@@ -5055,7 +5055,7 @@
    "group": "D",
    "von": "U7 A5 (Pin 6)",
    "nach": "GND",
-   "signal": "unbenutzter Eingang (früher E)",
+   "signal": "unbenutzter Eingang",
    "spannung": "–",
    "bezug": "–",
    "ausfuehrung": "verlötet",
@@ -5173,7 +5173,7 @@
    "ausfuehrung": "Flachbandkabel, Wannenstecker",
    "prio": "1",
    "prio_text": "1",
-   "bemerkung": "Pin 8 ist am Panel GND (gemessen 28.10.2026) und wird seit dem Review von PR #20 auch auf der Platine an GND gelegt, auf dem Breadboard am Adapter ebenso",
+   "bemerkung": "Pin 8 ist am Panel GND (gemessen 28.10.2026, E90) und liegt auf der Platine wie am Adapter des Breadboards an GND",
    "bauteile": [
     "GND",
     "X4"
@@ -6578,7 +6578,7 @@
    "ausfuehrung": "verlötet",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "E108 (vorher GPIO4). R46 (100 kΩ) Basis → GND: nach einem Reset des MCP23017 aus. Q10 Emitter an GND",
+   "bemerkung": "E108. R46 (100 kΩ) Basis → GND: nach einem Reset des MCP23017 aus. Q10 Emitter an GND",
    "bauteile": [
     "Q9",
     "U5"
@@ -6744,7 +6744,7 @@
    "ausfuehrung": "verlötet",
    "prio": "4",
    "prio_text": "4",
-   "bemerkung": "E108 (vorher GPIO5). R52 (100 kΩ) Basis → GND",
+   "bemerkung": "E108. R52 (100 kΩ) Basis → GND",
    "bauteile": [
     "Q11",
     "U5"
