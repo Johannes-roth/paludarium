@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Projektplan mit agilem Vorgehen, Weg zur Bestellung, Prioritäten für Hardware und Software und Stufenplan für die Temperatur.
-updated: 2026-11-02
+updated: 2026-11-04
 decisions: [E72, E97, E107, E114, E117]
 ---
 # Projektplan
@@ -11,7 +11,7 @@ decisions: [E72, E97, E107, E114, E117]
 
 Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand anfangen, sondern früh etwas Lauffähiges bauen und es Schritt für Schritt erweitern.
 
-- **Das Konzept ([getting_started](../getting_started/index.md), [project](index.md), [hardware](../hardware/index.md), [software](../software/index.md), [ux_design](../ux_design/index.md), [industrial_design](../industrial_design/index.md), [led_matrix](../hardware/display_and_controls/led_matrix.md), [watchdog_main_switch](../hardware/watchdog_main_switch.md), [review](review.md), [encoder](../hardware/display_and_controls/encoder.md), [heating](../hardware/actuators/heating.md) und [working_with_claude](working_with_claude.md)) beschreibt das Zielbild.** Dieses Dokument legt nur die **Reihenfolge** fest.
+- **Das Konzept ([getting_started](../getting_started/index.md), [project](index.md), [hardware](../hardware/index.md), [software](../software/index.md), [ux_design](../ux_design/index.md) und [industrial_design](../industrial_design/index.md)) beschreibt das Zielbild.** Dieses Dokument legt nur die **Reihenfolge** fest.
 - **Was billig ist, wird gleich für den Endausbau ausgelegt:** Netzteil, Sicherungsplätze und Leitungen ([power_supply](../hardware/power_supply.md)). So muss später nichts neu verkabelt werden.
 - **Die Leitprinzipien gelten in jeder Stufe** ([overview](../getting_started/overview.md)). Sobald das Gerät eine Last schaltet, die den Tieren schaden kann, gelten dafür die sicheren Zustände und Verriegelungen aus [control](../software/firmware/control.md) und [safety](../software/firmware/safety.md), auch wenn die Einstellungen noch im Code stehen.
 - **Teure Importe kommen spät:** Der Peltier-Kühler (Taiwan oder Singapur) und der Heizer (Japan oder USA) sind teuer in der Einfuhr. Heizen und Kühlen kommen deshalb zuletzt, nach eigenem Stufenplan (siehe unten).
@@ -29,12 +29,11 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 | 3 | Technik-Review Schritt 4: zweiter Blick von außen (frischer Claude-Durchgang ohne Vorwissen). Besonders die Prüfklassen ansehen, die in Schritt 3 nach der Unterbrechung nicht wiederholt wurden ([Archiv](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026), „Grenzen dieses Durchgangs“) | erledigt, **mit Lücken**: Verbindungstabelle (Prio 1–4 gründlich, Prio 5 und 6 überflogen) und Bestellliste geprüft. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: kein Fund der Klasse „hoch“, Funde AA-01 bis AA-18, offene Vorschläge in [open_questions](open_questions.md). Funde S4-01 bis S4-14, „Review von PR #23“ und „Zweiter Blick auf die Ausfallanalyse“ im [Archiv](../archive/15_review_protokoll.md) |
 | 4 | Bestellliste aus der Spalte „Prio“ der Verbindungstabelle, dann bestellen | erledigt: [Bestellliste](../hardware/order_list.md) für Prio 1–4, Schlusscheck und Warenkörbe geprüft („Schlusscheck der Bestellliste“ im [Archiv](../archive/15_review_protokoll.md)). **Bestellt** (gemeldet am 31.10.2026). Was nicht bestellt wurde und aus der Werkstatt kommen soll, steht in der Bestellliste |
 | 5 | Breadboard nach den Prioritäten unten | **als Nächstes**, sobald die Teile da sind. Vorher die Abschnitte „Beim Auspacken prüfen“ und „Nicht bestellt, aus der Werkstatt“ der Bestellliste |
-| 6 | **Umbau des Repos** mit Doku-Review, vor dem ersten Code ([open_questions](open_questions.md), „Umbau des Repos“) | **Teil A erledigt** (PRs #33–#36): Funde aus dem [Review](../archive/15_review_protokoll.md) in den bestehenden Dateien abgearbeitet. **Offen:** Teil B (neue Struktur, Archiv, kürzere Stand-Zeilen, alte Branches, Doku-Review mit der Checkliste aus [doc_rules](doc_rules.md)), danach Teil C (Übersetzung ins Englische, E125). Plan mit allen Schritten in [open_questions](open_questions.md), „Umbau des Repos“ |
-| 7 | **Vorschläge aus dem zweiten Blick entscheiden** (AA-01 bis AA-17), vor dem ersten Code, der Lasten schaltet ([open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware/failure_analysis.md) nachziehen | offen, kann parallel zu Teil B laufen |
+| 6 | **Umbau des Repos** mit Doku-Review, vor dem ersten Code ([open_questions](open_questions.md), „Umbau des Repos“) | **Teil A erledigt** (PRs #33–#36): Funde aus dem [Review](../archive/15_review_protokoll.md) in den bestehenden Dateien abgearbeitet. **Offen:** Teil B (neue Struktur, Archiv, kürzere Stand-Zeilen, Doku-Review mit der Checkliste aus [doc_rules](doc_rules.md)), danach Teil C (Übersetzung ins Englische, E125). Plan mit allen Schritten in [open_questions](open_questions.md), „Umbau des Repos“ |
+| 7 | **Offene Vorschläge aus dem zweiten Blick entscheiden**, vor dem ersten Code, der Lasten schaltet (welche offen sind: [open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware/failure_analysis.md) nachziehen | offen, kann parallel zu Teil B laufen |
 | 8 | **Vorbereitung auf den Code** (Umbau, Teil D): Anforderungen sammeln, Grundentscheidungen (Frameworks, Backend, Tests), Repo für Claude Code einrichten, Gerüst zum Prüfen ([open_questions](open_questions.md), „Umbau des Repos“) | offen, nach Teil B. Teil C muss dafür nicht ganz fertig sein |
 
 - **Bestellt wird aus der Verbindungstabelle.** Sie ist der aktuelle Stand der Hardware. Veraltete Sätze in anderen Dateien ändern nichts an der Bestellung.
-- **Der Doku-Review wartet bis zum Umbau.** Der Umbau schreibt die Doku ohnehin um, vorher aufzuräumen wäre doppelte Arbeit. Funde, die beim Prüfen auffallen, werden nur in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ notiert.
 
 ## Prioritäten
 
@@ -78,7 +77,7 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 ### Stufe 2: Nissō einbauen
 
 - 1 oder 2 Nissō Super Mini 20 W (oder baugleich MINEHO), je nach Ergebnis von Stufe 1. Am besten zwei bestellen, der zweite ist sonst der Ersatz.
-- **Setzt „Temperatur regeln“ voraus (Hardware-Prio 6):** Ohne Gerät würde der Nissō auf seine festen 26 °C heizen, das ist für die Caridina zu warm. Das Gerät schaltet ihn deshalb über D4184 und regelt auf ca. 22 °C.
+- **Setzt „Temperatur regeln“ voraus (Hardware-Prio 6):** Ohne Gerät würde der Nissō auf seine festen 26 °C heizen, das ist für die Caridina (die Garnelen im Becken) zu warm. Das Gerät schaltet ihn deshalb über D4184 und regelt auf ca. 22 °C.
 - Ab hier gelten die Verriegelungen aus [control](../software/firmware/control.md): Heizen nur bei Wasserstand „OK“, Sperre bei widersprüchlichen Fühlern, Einschaltdauer mitschreiben.
 
 ### Stufe 3: Kühler umbauen und einsetzen
@@ -95,6 +94,6 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 - **Vermutlich das riskanteste Thema im Projekt:**
   - Es gibt keine Herstellerfreigabe für den Heizbetrieb.
   - Der Kühlkörper kann beschlagen, direkt neben der Elektronik.
-  - Vor allem: **Das Peltier hat keinen eigenen Thermostat.** Bleibt es im Heizbetrieb hängen, bringt es mehr Wärme ins Wasser als die 75 W, die es aufnimmt, und nur Firmware und Hauptschalter halten es auf. Bei den Nissō greift zusätzlich ihr fester Thermostat (V6).
+  - Vor allem: **Das Peltier hat keinen eigenen Thermostat.** Bleibt es im Heizbetrieb hängen, bringt es mehr Wärme ins Wasser als die 75 W, die es aufnimmt, und nur Firmware und Hauptschalter halten es auf (V6). Bei den Nissō greift zusätzlich ihr fester Thermostat (E71).
   - Fallen die Nissō weg, fällt deshalb auch diese zweite Grenze weg. Das bei der Entscheidung nach Stufe 4 mit abwägen.
   - DYT nennt für einen Eigenumbau mit Heizen zwei Bedingungen: robuster Übertemperaturschutz und genug Strömung an den Rohren ([cooling](../hardware/actuators/cooling.md#heizen-durch-umpolen)). Offene Punkte dazu in [open_questions](open_questions.md).

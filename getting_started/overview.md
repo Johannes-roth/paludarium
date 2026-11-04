@@ -2,7 +2,7 @@
 type: einstieg
 status: aktuell
 description: Einstieg ins Projekt mit Zweck, Leitprinzipien, dem System auf einen Blick und dem Stand des Projekts.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E1, E2, E5, E6, E9, E14, E25, E58]
 ---
 # Smartes Nano-Paludarium – Projektübersicht
@@ -55,10 +55,12 @@ Diese Prinzipien stehen über allen Einzelentscheidungen. Wenn später eine neue
 
 Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, steuert man am Gerät selbst und das Licht schaltet nicht automatisch. Den Tieren passiert in keinem Fall etwas.
 
+Die Begriffe im Schaubild kurz erklärt: Der **ESP32** ist ein kleiner Mikrocontroller mit WLAN, das „Gehirn“ des Geräts. Die **RTC** (*Real-Time Clock*) ist eine Uhr mit eigener Batterie, sie läuft auch ohne Strom und Internet weiter. Der **Watchdog** ist ein kleiner Aufpasser-Chip: Meldet sich die Firmware nicht mehr, schaltet er die Lasten ab und startet neu. Der **Hauptschalter** ist ein elektronischer Schalter vor den kritischen Lasten, er ist nur an, wenn ESP32 und Watchdog zustimmen. Bedient wird das Gerät über einen **Encoder**, einen drückbaren Drehknopf mit Rasten, Töne kommen von einem **Piezo**, einem kleinen Tongeber. **Matter** ist ein offener Smart-Home-Standard, über den das Gerät mit Apple Home spricht. Der **Home-Hub**, hier ein Apple TV, führt die Apple-Home-Automationen zu Hause aus. Die **PWA** ist eine Webseite, die sich auf dem Home-Bildschirm wie eine App verhält. Beim **Heartbeat** meldet sich das Gerät regelmäßig beim Backend, bleibt die Meldung aus, schlägt der Wächter Alarm. Zum Nachschlagen stehen diese und weitere Begriffe im [Glossar](glossary.md).
+
 ## Wo das Projekt steht
 
 - **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../hardware/order_list.md)). Das Interaktionskonzept am Gerät steht (E59–E66). Noch kein Code im Repo.
 - **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [project_plan](../project/project_plan.md), Heizen und Kühlen kommen zuletzt.
-- **Technik-Review abgeschlossen** ([Protokoll im Archiv](../archive/15_review_protokoll.md)): [Verbindungstabelle](../hardware/connection_table.md), [Ausfallanalyse](../hardware/failure_analysis.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Teil A des Umbaus (Funde aus [15_review_protokoll](../archive/15_review_protokoll.md) in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
+- **Technik-Review durchgeführt, mit Lücken** ([Protokoll im Archiv](../archive/15_review_protokoll.md)): [Verbindungstabelle](../hardware/connection_table.md), [Ausfallanalyse](../hardware/failure_analysis.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Was er nicht oder nur grob geprüft hat, steht in [open_questions](../project/open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt. Teil A des Umbaus (Funde aus [15_review_protokoll](../archive/15_review_protokoll.md) in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
 - **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([project_plan](../project/project_plan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden, Teil B des Umbaus (Struktur) und Teil D (Vorbereitung auf den Code), dazwischen Teil C (Übersetzung ins Englische, E125). Plan in [open_questions](../project/open_questions.md), „Review“ und „Umbau des Repos“.
 - **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([platform](../software/platform.md)). Alle übrigen offenen Fragen stehen in [open_questions](../project/open_questions.md).

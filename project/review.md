@@ -2,7 +2,7 @@
 type: review
 status: aktuell
 description: Verfahren des Technik-Reviews in vier Schritten mit der Checkliste nach Fehlerklassen, wann Schritte wiederholt werden, und Verweis auf den Doku-Review.
-updated: 2026-11-02
+updated: 2026-11-04
 decisions: [E47, E107]
 ---
 # Review
@@ -14,7 +14,7 @@ Zwei Arten von Review:
 1. **Technik-Review:** Passen die Bauteile zusammen? Was passiert, wenn eines ausfällt?
 2. **Doku-Review:** Ist das Konzept widerspruchsfrei, aktuell und verständlich?
 
-Wann: Der **große Technik-Review** findet statt, wenn alle Hardware-Komponenten stehen. Der **Doku-Review** bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review gehört zum Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, [project_plan](project_plan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
+Wann: Der **große Technik-Review** lief, als alle Hardware-Komponenten standen, in allen vier Schritten, aber mit Lücken. Was er nicht oder nur grob geprüft hat, steht in [open_questions](open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt. Der **Doku-Review** kommt bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review gehört zum Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, [project_plan](project_plan.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
 
 ---
 
@@ -27,7 +27,7 @@ Viele Fehler entstehen an den **Schnittstellen zwischen Teilen**: Jedes Teil ist
 - Ein Hauptschalter auf der Masse-Seite hätte im Notfall Ströme über die Signalleitungen in den ESP32 geschickt ([watchdog_main_switch](../hardware/watchdog_main_switch.md)).
 - Das Systemschema zeigte den Sicherungsblock **vor** dem Hauptschalter. Dann hätte ein einzelner Schalter mehrere getrennt abgesicherte Zweige schalten müssen, was nicht geht ([power_supply](../hardware/power_supply.md), E48).
 - Die 10-A-Sicherung im Peltier-Zweig löst bei einem Kurzschluss vermutlich nicht aus, weil das Netzteil vorher selbst abschaltet. Erst das Datenblatt des Netzteils hat das gezeigt ([power_supply](../hardware/power_supply.md), E48).
-- Der Wartungsmodus sollte laut [operation](../software/firmware/operation.md) „alle Pumpen“ stoppen, die Umwälzpumpe hing laut [hardware/overview](../hardware/overview.md) aber ungeschaltet am 5-V-Kreis. Beim Wasserwechsel wäre sie trocken gelaufen (E58). Fiel erst auf, als Bedienkonzept und Hardware nebeneinander gelesen wurden.
+- Laut Bedienkonzept sollte der Wartungsmodus „alle Pumpen“ stoppen, laut Hardware hing die Umwälzpumpe aber ungeschaltet am 5-V-Kreis. Beim Wasserwechsel wäre sie trocken gelaufen (E58). Fiel erst auf, als Bedienkonzept und Hardware nebeneinander gelesen wurden.
 
 ### Schritt 1 · Schaltplan statt Bauteilliste
 
@@ -42,7 +42,7 @@ Die Spalte **Ausführung** legt pro Verbindung fest, wie sie auf den EPLZON-Plat
 
 ### Schritt 2 · Ausfallanalyse pro Bauteil (vereinfachte FMEA)
 
-Eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer merkt es?“ **„niemand“**, ist eine Lücke gefunden.
+Die FMEA (*Failure Mode and Effects Analysis*) geht für jedes Teil durch, wie es ausfallen kann und was dann passiert. Vereinfacht heißt hier: eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer merkt es?“ **„niemand“**, ist eine Lücke gefunden.
 
 **Nicht jede Lücke braucht neue Hardware (E104).** Neue Teile nur, wenn ohne sie ein Fehler die Tiere oder die Pflanzen gefährden kann (Pflanzen ohne Nebel gehen schnell ein), den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Das gilt für alle weiteren Schritte des Reviews.
 
@@ -79,7 +79,7 @@ Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungsta
 - [ ] **Unabhängigkeit der Schutzschichten:** Hängen zwei Schutzschichten heimlich vom selben Bauteil ab (gleiche Versorgung, gleicher Bus, gleiche Firmware)?
 - [ ] **Datenblatt der Versorgung:** Wie verhält sich das Netzteil bei Überlast und Kurzschluss? Passt das zu Sicherungen und Firmware?
 - [ ] **Ersetzte Teile:** Wurde ein Teil ersetzt (in [decisions](decisions.md) „Ersetzt durch“, „Geändert durch“), war ein anderes Teil vielleicht wegen des alten gewählt (Spannung, Strom, Pins, Platz). Passt es zum neuen noch?
-- [ ] **Lieferbarkeit:** Läuft ein Bauteil aus? Gibt es einen Ersatztyp? SMD vermeiden. Ist es einfach zu kaufen (E49)?
+- [ ] **Lieferbarkeit:** Läuft ein Bauteil aus? Gibt es einen Ersatztyp? SMD-Bauteile vermeiden (winzige Teile, die auf die Oberfläche der Platine gelötet werden, von Hand schwer zu löten). Ist es einfach zu kaufen (E49)?
 
 ### Schritt 4 · Zweiter Blick von außen
 
