@@ -39,15 +39,15 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 
 ## Wo was steht
 
-Jeder Bereich hat eine `index.md` mit einem Satz zu jeder Datei. Dort zuerst nachsehen und nur öffnen, was gebraucht wird. Die [README](README.md) führt zu allen Bereichen.
+Was in einer Datei steht, zeigt ihre `description` im Frontmatter. Zuerst die Beschreibungen ansehen (z. B. `grep -r '^description:' hardware_design/`) und nur öffnen, was gebraucht wird. Die [README](README.md) führt zu allen Bereichen.
 
 - **Einstieg ins Konzept:** [`project/overview.md`](project/overview.md): Leitprinzipien, Systemüberblick, wo das Projekt steht. Begriffe im [Glossar](project/glossary.md), Doku-Regeln in [`project/doc_rules.md`](project/doc_rules.md).
 - **Entscheidungen:** [`project/decisions.md`](project/decisions.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
 - **Offene Fragen:** nur in [`project/open_questions.md`](project/open_questions.md).
 - **Review-Funde:** in [`project/open_questions.md`](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“. Ablauf und Checkliste des Technik-Reviews: [`project/review.md`](project/review.md). Protokolle abgeschlossener Reviews im Archiv ([`archive/`](archive/), nur lesen, wenn danach gefragt wird).
 - **Projektplan (Reihenfolge, Prioritäten):** [`project/project_plan.md`](project/project_plan.md).
-- **Hardware:** Wer in `hardware_design/` arbeitet, liest zuerst [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
-- **Software (nur das Konzept):** [`software_design/`](software_design/): Architektur, Firmware in [`software_design/firmware/`](software_design/firmware/), Plattform, Apple Home. Der Code bekommt einen eigenen Hauptordner (E128).
+- **Hardware:** Wer in `hardware_design/` arbeitet, liest zuerst [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“. Der Einkauf (Bestellliste, Preismatrix, Octopart) liegt in [`hardware_design/procurement/`](hardware_design/procurement/).
+- **Software (nur das Konzept):** [`software_design/`](software_design/): Architektur, Firmware in [`software_design/firmware/`](software_design/firmware/), Plattform, Apple Home. Der Code kommt in den Hauptordner `src/` (E133).
 - **Bedienung und Alarme:** [`ux_design/`](ux_design/). **Gehäuse, Vorratstanks, Becken:** [`industrial_design/`](industrial_design/).
 - **Änderungsprotokoll:** [`log.md`](log.md), das Neueste oben.
 - **Archiv:** [`archive/`](archive/): abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. **`archive/` nur lesen, wenn danach gefragt wird.**
