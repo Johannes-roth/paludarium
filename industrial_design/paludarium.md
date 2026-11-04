@@ -19,7 +19,7 @@ Umwälzpumpe, Nebler und CO2 haben eigene Dateien mit ihren Daten. Hier steht vo
 | Becken | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (B × T × H), Glas 5 mm `[Händler]`. Filter mit 3 Kammern hinter der Rückwand, Kaskade über 6 Wabi-Kusa-Matten |
 | Wasser | – | ca. 10 L gesamt `[Händler]`. ADA empfiehlt Heizer „für 10 L“ `[Hersteller]`. Vorderes Becken innen **29 × 20,5 × 12,5 cm**, befüllbar bis 2 mm unter die Kante `[gemessen]`. Brutto also höchstens ca. 7,3 L, abzüglich Bodengrund und Hardscape |
 | Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten | Daten in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
-| Nebler | **DOOA Mistflow** | Daten und Versorgung in [mister](../hardware_design/actuators/mister.md) |
+| Nebler | **DOOA Mistflow** | Daten und Versorgung in [fogger](../hardware_design/actuators/fogger.md) |
 | Licht | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1.200–1.500 lm, 7.500–8.500 K, 54 LEDs à 0,3 W, Lebensdauer > 30.000 h, Betrieb 0–35 °C `[Hersteller]`. Nur Touch-Ein/Aus, kein Dimmer. Netzteil Fuyuan FY2101200: **LED-Treiber 18–24 V / 0,8 A**, Ausgang 24 V DC / 0,8 A, Mitte Plus `[Typenschild]` |
 | Abdeckung | DOOA Glass Cover für Terra 30 | 28,2 × 9,5 cm `[Händler]`, deckt nur einen Streifen ab. Becken sonst oben offen |
 | CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden**, Details in [co2](../hardware_design/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]`, gebraucht wird sie nicht (E78, unten) |

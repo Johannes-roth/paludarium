@@ -1612,7 +1612,7 @@
    "prio": "3",
    "extern": true,
    "info": "Behind the main switch (E46). The whole boost hangs on the switched ground NEB_GND.",
-   "docs": "hardware_design/actuators/mister.md",
+   "docs": "hardware_design/actuators/fogger.md",
    "id": "MIST",
    "w": 144,
    "h": 56,
@@ -6330,7 +6330,7 @@
    "ausfuehrung": "Wire 0.5 mm²",
    "prio": "3",
    "prio_text": "3",
-   "bemerkung": "Mistflow center plus ([fogger](actuators/mister.md))",
+   "bemerkung": "Mistflow center plus ([fogger](actuators/fogger.md))",
    "bauteile": [
     "U11",
     "X16"
