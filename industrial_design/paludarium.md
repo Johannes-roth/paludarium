@@ -13,14 +13,14 @@ Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da 
 
 ## Überblick
 
-Umwälzpumpe, Nebler und CO2 haben eigene Dateien. Hier steht von ihnen nur, was dort fehlt oder zum Becken gehört.
+Umwälzpumpe, Nebler und CO2 haben eigene Dateien mit ihren Daten. Hier steht von ihnen nur, was zum Becken gehört.
 
 | Teil | Modell | Wichtigste Daten |
 |---|---|---|
 | Becken | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (B × T × H), Glas 5 mm `[Händler]`. Filter mit 3 Kammern hinter der Rückwand, Kaskade über 6 Wabi-Kusa-Matten |
 | Wasser | – | ca. 10 L gesamt `[Händler]`. ADA empfiehlt Heizer „für 10 L“ `[Hersteller]`. Vorderes Becken innen **29 × 20,5 × 12,5 cm**, befüllbar bis 2 mm unter die Kante `[gemessen]`. Brutto also höchstens ca. 7,3 L, abzüglich Bodengrund und Hardscape |
 | Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten | Daten in [circulation_pump](../hardware/actuators/circulation_pump.md). Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
-| Nebler | **DOOA Mistflow** | Ultraschall, 37 mm Ø × 25 mm `[Händler]`. Betrieb 1–35 °C `[Hersteller]`. Original-Netzteil Fuyuan FY2401000 `[Typenschild]`, Anschluss 5,5 × 2,1 mm, Stecker am Nebler, Buchse am Netzteil (gemessen 27.10.2026). Versorgung in [mister](../hardware/actuators/mister.md) |
+| Nebler | **DOOA Mistflow** | Daten und Versorgung in [mister](../hardware/actuators/mister.md) |
 | Licht | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1.200–1.500 lm, 7.500–8.500 K, 54 LEDs à 0,3 W, Lebensdauer > 30.000 h, Betrieb 0–35 °C `[Hersteller]`. Nur Touch-Ein/Aus, kein Dimmer. Netzteil Fuyuan FY2101200: **LED-Treiber 18–24 V / 0,8 A**, Ausgang 24 V DC / 0,8 A, Mitte Plus `[Typenschild]` |
 | Abdeckung | DOOA Glass Cover für Terra 30 | 28,2 × 9,5 cm `[Händler]`, deckt nur einen Streifen ab. Becken sonst oben offen |
 | CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden**, Details in [co2](../hardware/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]`, gebraucht wird sie nicht (E78, unten) |
@@ -103,6 +103,5 @@ Herstelleranleitungen (ADA, Japanisch, Chinesisch und Englisch):
 Händlerseiten:
 - [Aquasabi – DOOA System TERRA](https://www.aquasabi.com/DOOA-System-TERRA) (Maße, Glas)
 - [Horizon Aquatics – DOOA System Terra 30](https://horizonaquatics.co.uk/products/dooa-system-terra-30) und [Nature Aquariums – System Terra 30](https://www.natureaquariums.com.au/products/dooa-system-terra-30-wout-usb-power-adaptor) (ca. 10 L, Pumpe 3 L/min)
-- [Aquasabi – DOOA Mistflow](https://www.aquasabi.com/DOOA-Mistflow) (Maße)
 - [Gensou – DOOA Glass Cover für System Terra 30](https://gensou.sg/?p=9855) (Maße der Abdeckung)
 - CO2 im Terra 30: [ADA – All about DOOA (PDF)](https://www.adana.co.jp/en/contents/support/pdf/all_about_dooa/all_about_dooa.pdf), [ADA – Enjoy DOOA vol.08](https://www.adana.co.jp/en/aquajournal/enjoy-dooa-vol-08/)
