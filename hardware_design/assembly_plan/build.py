@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Erzeugt den Aufbauplan aus der Verbindungstabelle.
+"""Generates the assembly plan from the connection table.
 
-Liest:
-  hardware_design/connection_table.md     Leitungen, Bauteile, Pinbelegungen (einzige Quelle)
-  project/project_plan.md          Namen der Hardware-Prioritäten
-  hardware_design/assembly_plan/layout.json  nur Darstellung (Position, Aussehen)
+Reads:
+  hardware_design/connection_table.md        connections, parts, pinouts (the only source)
+  project/project_plan.md                    names of the hardware priorities
+  hardware_design/assembly_plan/layout.json  display only (position, look)
 
-Schreibt:
-  hardware_design/assembly_plan/connections.json    maschinenlesbare Netzliste
-  hardware_design/assembly_plan/assembly_plan.html  interaktiver Plan (eine Datei, offline nutzbar)
+Writes:
+  hardware_design/assembly_plan/connections.json    machine-readable netlist
+  hardware_design/assembly_plan/assembly_plan.html  interactive plan (one file, works offline)
 
-Aufruf aus dem Repo-Wurzelverzeichnis:  python3 hardware_design/assembly_plan/build.py
-Mit --check endet das Skript mit Fehlercode 1, wenn es Hinweise gibt.
+Run from the root of the repository:  python3 hardware_design/assembly_plan/build.py
+With --check the script exits with error code 1 if there are warnings.
 """
 import json
 import time
@@ -32,12 +32,9 @@ TEMPLATE = HERE / "template.html"
 OUT_JSON = HERE / "connections.json"
 OUT_HTML = HERE / "assembly_plan.html"
 
-MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober",
-          "November", "Dezember"]
-
-# Kennzeichen, die im Plan als eigenes Bauteil erscheinen (Module, ICs, Schalter, Anschlüsse)
+# Designators that appear as a part of their own in the plan (modules, ICs, switches, connectors)
 NODE_REF = re.compile(r"\b(U|Q|M|F|X|LS|JP)([1-9]\d*)\b")
-# Alle Kennzeichen (auch Widerstände, Kondensatoren, Dioden)
+# All designators (also resistors, capacitors, diodes)
 ANY_REF = re.compile(r"\b(R|C|D|U|Q|M|F|X|LS|JP|W)([1-9]\d*)\b")
 RANGE = re.compile(r"\b([A-Z]{1,2})(\d+)\s*–\s*(?:\1)?(\d+)\b")
 
@@ -48,7 +45,7 @@ def cells(line):
 
 
 def expand_ranges(text):
-    """'F2–F6' -> 'F2, F3, F4, F5, F6' (nur Gedankenstrich, damit 'J1-3' unberührt bleibt)."""
+    """'F2–F6' -> 'F2, F3, F4, F5, F6' (en dash only, so that 'J1-3' stays as it is)."""
     def rep(m):
         p, a, b = m.group(1), int(m.group(2)), int(m.group(3))
         if b <= a or b - a > 30 or p not in ("R", "C", "D", "F", "Q", "U", "M", "X"):
@@ -63,7 +60,7 @@ def split_kennz(text):
 
 
 def parse_prio(text):
-    """Kleinste Zahl, sonst Option/Reserve."""
+    """Smallest number, otherwise Option/Spare."""
     nums = [int(n) for n in re.findall(r"\b([1-6])\b", text)]
     if nums:
         return str(min(nums))
@@ -75,30 +72,30 @@ def parse_prio(text):
 
 
 def prio_per_ref(refs, text):
-    """'R38, R39, R55, R56' mit Prio '2, 3, 6, 6': jedem Kennzeichen seinen Wert.
-    Passt die Anzahl nicht, gilt für alle die kleinste Zahl (parse_prio)."""
+    """'R38, R39, R55, R56' with prio '2, 3, 6, 6': each designator gets its own value.
+    If the counts do not match, the smallest number applies to all (parse_prio)."""
     vals = [v.strip() for v in text.split(",")]
     if len(refs) > 1 and len(vals) == len(refs) and all(parse_prio(v) for v in vals):
         return {r: parse_prio(v) for r, v in zip(refs, vals)}
     return {r: parse_prio(text) for r in refs}
 
 
-# Ab diesem Strom gehört eine Leitung nicht übers Steckbrett: Kontakte und
-# Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A (E86, project/open_questions.md).
+# From this current on, a connection does not belong on the breadboard: the contacts and
+# jumpers of a breadboard usually carry only approx. 1 A (E86, project/open_questions.md).
 STECKBRETT_A = 1.0
 CURRENT = re.compile(r"(\d+(?:\.\d+)?)\s?(mA|A)\b")
 
 
 def max_current(text):
-    """Größter Strom in einem Text in Ampere ('bis 1,8 A (Spitze 2,5 A)' -> 2.5), sonst None."""
+    """Highest current in a text in amperes ('up to 1.8 A (peak 2.5 A)' -> 2.5), otherwise None."""
     vals = [float(n) / (1000 if u == "mA" else 1) for n, u in CURRENT.findall(text)]
     return max(vals) if vals else None
 
 
 def parse_table_md(md):
-    """Liefert alle Tabellen mit Abschnitt, Überschrift und Zeilen."""
+    """Returns all tables with section, heading and rows."""
     tables = []
-    section = None  # (Buchstabe, Name)
+    section = None  # (letter, name)
     sub = None
     lines = md.splitlines()
     i = 0
@@ -133,15 +130,15 @@ def main():
     layout = json.loads(LAYOUT.read_text(encoding="utf-8"))
     warnings = []
 
-    # Stand der Tabelle aus `updated` im Frontmatter, angezeigt wie „1. November 2026“
+    # Date of the table from `updated` in the frontmatter, shown as DD.MM.YYYY (E136)
     fm = re.match(r"^---\n(.*?)\n---\n", md, re.S)
     upd = re.search(r"^updated:\s*(\d{4})-(\d{2})-(\d{2})\s*$", fm.group(1), re.M) if fm else None
     if upd:
         y, m, d = (int(x) for x in upd.groups())
-        stand = f"{d}. {MONATE[m - 1]} {y}"
+        stand = f"{d:02d}.{m:02d}.{y}"
     else:
         stand = ""
-        warnings.append("Verbindungstabelle: kein Datum in `updated` im Frontmatter, der Plan zeigt keinen Stand")
+        warnings.append("Connection table: no date in `updated` in the frontmatter, the plan shows no date")
 
     tables = parse_table_md(md)
     groups = {}
@@ -150,7 +147,7 @@ def main():
     esp_pins, mcp_pins, tiny_pins = {}, {}, {}
     esp_pin_rows, mcp_pin_rows, tiny_pin_rows = [], [], []
     nets = []
-    stecker = {}  # Abschnitt „Stecker“: Anschluss -> Zeile
+    stecker = {}  # section “Connectors”: connector -> row
 
     for t in tables:
         h = t["header"]
@@ -160,7 +157,7 @@ def main():
         if h[0] == "No.":
             for r in t["rows"]:
                 if len(r) < 9:
-                    warnings.append(f"Zeile mit zu wenigen Spalten: {r[0]}")
+                    warnings.append(f"Row with too few columns: {r[0]}")
                     continue
                 lines_out.append({
                     "nr": r[0], "group": sec[0] if sec else "",
@@ -179,7 +176,7 @@ def main():
                 prios = prio_per_ref(ks, r[4])
                 for k in ks:
                     if k in parts:
-                        warnings.append(f"Kennzeichen {k} steht zweimal in den Bauteillisten")
+                        warnings.append(f"Designator {k} appears twice in the parts lists")
                     parts[k] = dict(entry, ref=k, prio=prios[k])
         elif h[:4] == ["Pin", "Name", "Function", "No."]:
             for r in t["rows"]:
@@ -204,7 +201,7 @@ def main():
                 for k in split_kennz(r[0]):
                     stecker[k] = {"pole": r[1], "zu": r[2], "erstaufbau": r[3], "endausbau": r[4]}
 
-    # Prioritäten aus dem Projektplan
+    # Priorities from the project plan
     prio_names = {}
     try:
         plan = PLAN.read_text(encoding="utf-8")
@@ -212,9 +209,9 @@ def main():
         for m in re.finditer(r"^\| (\d) \| (.+?) \|", hw, re.M):
             prio_names[m.group(1)] = re.sub(r"<br>", " · ", m.group(2))
     except (IndexError, FileNotFoundError):
-        warnings.append("Prioritäten im Projektplan nicht gefunden")
+        warnings.append("Priorities not found in the project plan")
 
-    # ---- Bauteile des Plans ----
+    # ---- Parts of the plan ----
     nodes = {}
     for nid, n in layout["nodes"].items():
         p = parts.get(nid)
@@ -228,7 +225,7 @@ def main():
             node["hinweis"] = p["hinweis"]
             node["prio"] = p["prio"]
         elif not n.get("extern") and nid != "GND":
-            warnings.append(f"{nid} ist im Layout, fehlt aber in den Bauteillisten")
+            warnings.append(f"{nid} is in the layout but missing from the parts lists")
         node.setdefault("label", nid)
         node["w"], node["h"] = route.node_size(node)
         nodes[nid] = node
@@ -241,14 +238,14 @@ def main():
         return ref if ref in nodes else None
 
     def find_nodes(seg):
-        """Alle Bauteile in einem Textabschnitt, mit Position."""
+        """All parts in a text segment, with their position."""
         hits = []
         for m in NODE_REF.finditer(seg):
             nid = resolve_ref(m.group(0))
             if nid:
                 hits.append((m.start(), m.end(), nid, m.group(0)))
             elif m.group(0) not in parts:
-                warnings.append(f"Unbekanntes Kennzeichen {m.group(0)}")
+                warnings.append(f"Unknown designator {m.group(0)}")
         for rx, target in alias_res:
             for m in rx.finditer(seg):
                 nid = m.expand(target) if "\\" in target else target
@@ -258,9 +255,9 @@ def main():
         out = []
         for h in hits:
             if out and h[0] < out[-1][1]:
-                continue  # überlappt
+                continue  # overlaps
             out.append(h)
-        # gleiche Bauteile direkt hintereinander zusammenfassen ("ATtiny PB3")
+        # merge the same part directly in a row ("ATtiny PB3")
         merged = []
         for h in out:
             if merged and merged[-1][2] == h[2] and not seg[merged[-1][1]:h[0]].strip(" ,;"):
@@ -270,7 +267,7 @@ def main():
         return merged
 
     def pin_for(nid, token, tail):
-        """Pin eines Bauteils aus dem Text direkt danach."""
+        """Pin of a part from the text right after it."""
         if nid == "U4":
             m = re.search(r"GPIO\d+|J[13]-\d+", token + " " + tail)
             if m:
@@ -302,7 +299,7 @@ def main():
 
     def kind_of(line):
         sig, ausf, sp, bez = line["signal"], line["ausfuehrung"], line["spannung"], line["bezug"]
-        for _ in range(3):  # "wie F07" auflösen
+        for _ in range(3):  # resolve "same as F07"
             m = re.match(r"same as ([A-G]\d{2})", sig)
             if m and m.group(1) in by_nr:
                 sig = by_nr[m.group(1)]["signal"]
@@ -330,17 +327,17 @@ def main():
             "ausf_aufgeloest": ausf,
         }
 
-    # ---- Leitungen auflösen ----
+    # ---- Resolve the connections ----
     edges = {}
     for ln in lines_out:
         text = expand_ranges(ln["von"]) + " → " + expand_ranges(ln["nach"])
         segs = [s for s in text.split("→")]
-        resolved = []  # Liste von Abschnitten: [(nid, pin)]
+        resolved = []  # list of segments: [(nid, pin)]
         last = None
         for seg in segs:
             hits = find_nodes(seg)
             if not hits:
-                # Ausgangspin eines Bauteils im Abschnitt davor ("→ B1 (Pin 18)")
+                # output pin of a part in the segment before ("→ B1 (Pin 18)")
                 m = re.search(r"\((?:Pin )?(\d+)\)", seg)
                 if m and last and last[0] in ("U6", "U7"):
                     last[2] = m.group(1)
@@ -353,7 +350,7 @@ def main():
                 if same:
                     same[0][1] = same[0][1] or pin
                     continue
-                seg_nodes.append([nid, pin, None])  # id, Eingangspin, Ausgangspin
+                seg_nodes.append([nid, pin, None])  # id, input pin, output pin
             resolved.append(seg_nodes)
             last = seg_nodes[-1]
         ln["bauteile"] = sorted({e[0] for seg in resolved for e in seg})
@@ -388,16 +385,16 @@ def main():
                         e["lines"].append(ln["nr"])
                     ln["kanten"].append(f"{a[0]}–{b[0]}")
         if not ln["bauteile"]:
-            warnings.append(f"{ln['nr']}: kein Bauteil erkannt ({ln['von']} → {ln['nach']})")
+            warnings.append(f"{ln['nr']}: no part recognized ({ln['von']} → {ln['nach']})")
         if ln["kind"] != "signal" and re.search(r"wire|mm²", ausf_aufgeloest, re.I) and ln["strom"] is None:
-            warnings.append(f"{ln['nr']}: Leistungsleitung ohne Strom in „Signal / Strom“ "
-                            f"(nötig für die Markierung „nicht übers Steckbrett“)")
+            warnings.append(f"{ln['nr']}: power connection without a current in “Signal / current” "
+                            f"(needed for the mark “not via the breadboard”)")
 
-    # ---- Kabel nach außen ----
-    # 1. Abgeleitet: jede Verbindung von einem Anschluss X… zu einem Teil außerhalb der Platine
-    #    (im Layout "extern" oder "am_kabel").
-    # 2. Aus dem Layout: Kabel, die in der Tabelle keine eigene Leitung haben (z. B. X4 → Matrix),
-    #    und Beschriftungen.
+    # ---- External cables ----
+    # 1. Derived: every link from a connector X… to a part outside the main board
+    #    ("extern" or "am_kabel" in the layout).
+    # 2. From the layout: cables that have no connection of their own in the table (e.g. X4 → matrix),
+    #    and labels.
     edge_list = []
     for i, e in enumerate(edges.values()):
         e["id"] = f"e{i}"
@@ -428,13 +425,13 @@ def main():
         st = stecker.get(x)
         direkt = any(re.search(rf"\b{x}\b", by_nr[n]["von"] + " " + by_nr[n]["nach"]) for n in nrs)
         if st and direkt:
-            label = f"{st['zu']}, {st['pole']}-polig. Erstaufbau: {st['erstaufbau']}. Endausbau: {st['endausbau']}"
+            label = f"{st['zu']}, {st['pole']}-pin. Initial assembly: {st['erstaufbau']}. Final assembly: {st['endausbau']}"
         else:
             label = by_nr[nrs[0]]["ausfuehrung"]
         ps = [by_nr[n]["prio"] for n in nrs if by_nr[n]["prio"].isdigit()]
         cables.append({"from": x, "to": other, "label": label, "prio": min(ps) if ps else "",
                        "kind": "cable", "doppelt": True, "quelle": "tabelle", "leitungen": nrs})
-    # Strom eines Kabels: größter Strom an seinem Anschluss X…
+    # current of a cable: highest current at its connector X…
     for c in cables:
         x = c["from"] if is_conn(c["from"]) else c["to"]
         ss = [e["strom"] for e in edge_list if x in (e["a"], e["b"]) and e["strom"] is not None]
@@ -443,9 +440,9 @@ def main():
     have = {c["from"] for c in cables} | {c["to"] for c in cables}
     for x in stecker:
         if x not in have:
-            warnings.append(f"{x} steht im Abschnitt „Stecker“, hat im Plan aber kein Kabel nach außen")
+            warnings.append(f"{x} is in the section “Connectors” but has no external cable in the plan")
 
-    # ---- Eckige Leitungsführung ----
+    # ---- Orthogonal routing ----
     def is_supply(e):
         if e["kind"] != "power":
             return False
@@ -473,18 +470,18 @@ def main():
             c["weg_fahnen"] = r_flag.get(c["id"])
     unrouted = [e["id"] for e in routable if e["id"] not in r_all]
     if unrouted:
-        warnings.append(f"Für {len(unrouted)} Verbindungen fand sich kein eckiger Weg (Layout zu eng?)")
-    print(f"Leitungsführung: {time.time() - t0:.1f} s")
+        warnings.append(f"No orthogonal route found for {len(unrouted)} links (layout too tight?)")
+    print(f"Routing: {time.time() - t0:.1f} s")
 
-    # ---- Prüfungen ----
+    # ---- Checks ----
     nrs = [l["nr"] for l in lines_out]
     for nr in {n for n in nrs if nrs.count(n) > 1}:
-        warnings.append(f"Leitung {nr} steht mehrfach in der Tabelle")
+        warnings.append(f"Connection {nr} appears more than once in the table")
     known_nrs = set(nrs)
     for r in esp_pin_rows + mcp_pin_rows:
         for nr in re.findall(r"\b[A-G]\d{2}\b", r["nr"]):
             if nr not in known_nrs:
-                warnings.append(f"Pinbelegung {r['pin']} verweist auf {nr}, die Leitung gibt es nicht")
+                warnings.append(f"Pinout {r['pin']} refers to {nr}, but there is no such connection")
     all_text = "\n".join(l["von"] + " " + l["nach"] + " " + l["bemerkung"] + " " + l["signal"] for l in lines_out)
     all_text = expand_ranges(all_text)
     mentioned = {m.group(0) for m in ANY_REF.finditer(all_text)}
@@ -492,29 +489,29 @@ def main():
         if k == "_ohne" or k.startswith("W"):
             continue
         if k not in mentioned and k not in nodes:
-            warnings.append(f"{k} ({p['bauteil']}) steht in der Bauteilliste, aber in keiner Leitung")
+            warnings.append(f"{k} ({p['bauteil']}) is in the parts list but in no connection")
     for k in mentioned:
         if k not in parts and k not in nodes and not k.startswith("W"):
-            warnings.append(f"{k} kommt in einer Leitung vor, fehlt aber in den Bauteillisten")
-    # doppelt belegte Pins in den Pinlisten
+            warnings.append(f"{k} appears in a connection but is missing from the parts lists")
+    # pins used twice in the pinouts
     seen = {}
     for r in esp_pin_rows:
         for g in re.findall(r"GPIO\d+", r["name"]):
             if g in seen:
-                warnings.append(f"{g} steht zweimal in der Pinbelegung des ESP32")
+                warnings.append(f"{g} appears twice in the pinout of the ESP32")
             seen[g] = r["pin"]
-    # Bauteile im Layout ohne jede Verbindung
+    # parts in the layout without any link
     connected = {e["a"] for e in edges.values()} | {e["b"] for e in edges.values()} | \
                 {c["from"] for c in cables} | {c["to"] for c in cables}
     for nid in nodes:
         if nid not in connected:
-            warnings.append(f"{nid} ({nodes[nid]['label']}) hat im Plan keine Verbindung")
+            warnings.append(f"{nid} ({nodes[nid]['label']}) has no link in the plan")
 
-    # Kleinteile pro Bauteil
+    # small parts per part
     for nid, n in nodes.items():
         n["eigene"] = sorted([k for k, o in owners.items() if o == nid])
         n["leitungen"] = [l["nr"] for l in lines_out if nid in l["bauteile"]]
-        n["leitungen"] += [f"Kabel {c['from']}–{c['to']}" for c in cables if nid in (c["from"], c["to"])]
+        n["leitungen"] += [f"Cable {c['from']}–{c['to']}" for c in cables if nid in (c["from"], c["to"])]
         n["hochstrom"] = [l["nr"] for l in lines_out if nid in l["bauteile"] and l["hochstrom"]]
         if not n.get("prio"):
             ps = [l["prio"] for l in lines_out if nid in l["bauteile"] and l["prio"].isdigit()]
@@ -545,10 +542,10 @@ def main():
         "/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     OUT_HTML.write_text(html, encoding="utf-8")
 
-    print(f"{len(lines_out)} Leitungen, {len(nodes)} Bauteile im Plan, {len(edges)} Verbindungen, "
-          f"{len(parts)} Kennzeichen in den Bauteillisten")
+    print(f"{len(lines_out)} connections, {len(nodes)} parts in the plan, {len(edges)} links, "
+          f"{len(parts)} designators in the parts lists")
     if warnings:
-        print(f"{len(warnings)} Hinweise:")
+        print(f"{len(warnings)} warnings:")
         for w in warnings:
             print("  -", w)
     if check and warnings:

@@ -1,7 +1,7 @@
 {
  "erzeugt": "2026-11-04",
  "quelle": "hardware_design/connection_table.md",
- "stand_tabelle": "4. November 2026",
+ "stand_tabelle": "04.11.2026",
  "baugruppen": {
   "A": "Power supply and fusing",
   "B": "Main switch and watchdog",
@@ -93,21 +93,21 @@
    "y": 24,
    "w": 536,
    "h": 1680,
-   "label": "A · Versorgung und Absicherung"
+   "label": "A · Power supply and fusing"
   },
   "B": {
    "x": 584,
    "y": 24,
    "w": 536,
    "h": 392,
-   "label": "B · Hauptschalter und Watchdog"
+   "label": "B · Main switch and watchdog"
   },
   "C": {
    "x": 584,
    "y": 440,
    "w": 536,
    "h": 624,
-   "label": "C · ESP32 und MCP23017"
+   "label": "C · ESP32 and MCP23017"
   },
   "D": {
    "x": 1144,
@@ -121,21 +121,21 @@
    "y": 600,
    "w": 576,
    "h": 464,
-   "label": "E · Bedienung"
+   "label": "E · HMI"
   },
   "F": {
    "x": 1744,
    "y": 24,
    "w": 544,
    "h": 1040,
-   "label": "F · Sensoren"
+   "label": "F · Sensors"
   },
   "G": {
    "x": 584,
    "y": 1088,
    "w": 1704,
    "h": 608,
-   "label": "G · Lasten"
+   "label": "G · Loads"
   }
  },
  "raster": 8,
@@ -149,11 +149,11 @@
    "group": "A",
    "x": 48,
    "y": 72,
-   "label": "Netzteil",
+   "label": "Power supply",
    "sub": "Meanwell GST220A12, 12 V / 15 A",
    "prio": "1",
    "extern": true,
-   "info": "Externes Tischnetzteil hinter dem Schrank. Am Gerät kommt nur 12 V an (E29, E81).",
+   "info": "External desktop power supply behind the cabinet. Only 12 V arrive at the device (E29, E81).",
    "docs": "hardware_design/power_supply.md",
    "id": "PSU",
    "w": 160,
@@ -161,7 +161,7 @@
    "eigene": [],
    "leitungen": [
     "A01",
-    "Kabel X1–PSU"
+    "Cable X1–PSU"
    ],
    "hochstrom": [
     "A01"
@@ -172,7 +172,7 @@
    "group": "A",
    "x": 288,
    "y": 72,
-   "sub": "Netzteil-Buchse",
+   "sub": "Power supply socket",
    "id": "X1",
    "label": "Power supply panel-mount socket",
    "kennz": "X1",
@@ -188,7 +188,7 @@
     "A01",
     "A02",
     "A03",
-    "Kabel X1–PSU"
+    "Cable X1–PSU"
    ],
    "hochstrom": [
     "A01",
@@ -201,7 +201,7 @@
    "group": "A",
    "x": 432,
    "y": 72,
-   "sub": "Einspeisung + Sternpunkt",
+   "sub": "Power input + star point",
    "id": "X2",
    "label": "Power input terminal",
    "kennz": "X2",
@@ -482,10 +482,10 @@
    "group": "A",
    "x": 48,
    "y": 1560,
-   "label": "Masse (GND)",
-   "sub": "Sternpunkt an X2 Minus",
+   "label": "Ground (GND)",
+   "sub": "Star point at X2 minus",
    "prio": "1",
-   "info": "Alle Massen laufen sternförmig zur Minusklemme von X2 (E86). Leistungs- und Signalmasse getrennt bis zum Sternpunkt. Über das Netzteil mit dem Schutzleiter verbunden.",
+   "info": "All grounds run in a star to the minus terminal of X2 (E86). Power and signal ground are separate up to the star point. Connected to protective earth via the power supply.",
    "id": "GND",
    "w": 168,
    "h": 56,
@@ -546,7 +546,7 @@
    "group": "B",
    "x": 624,
    "y": 104,
-   "sub": "Hauptschalter (high-side)",
+   "sub": "Main switch (high side)",
    "id": "Q1",
    "label": "Main switch",
    "kennz": "Q1",
@@ -593,7 +593,7 @@
    "group": "B",
    "x": 808,
    "y": 120,
-   "sub": "3,3 V Watchdog",
+   "sub": "3.3 V watchdog",
    "id": "U3",
    "label": "Regulator watchdog",
    "kennz": "U3",
@@ -739,7 +739,7 @@
    "x": 960,
    "y": 576,
    "pins": 28,
-   "sub": "I/O-Erweiterung",
+   "sub": "I/O expander",
    "id": "U5",
    "label": "I/O expander",
    "kennz": "U5",
@@ -784,7 +784,7 @@
    "x": 1176,
    "y": 96,
    "pins": 20,
-   "sub": "Pegelwandler",
+   "sub": "Level shifter",
    "id": "U6",
    "label": "Level shifter",
    "kennz": "U6",
@@ -816,7 +816,7 @@
    "x": 1176,
    "y": 368,
    "pins": 20,
-   "sub": "Pegelwandler",
+   "sub": "Level shifter",
    "id": "U7",
    "label": "Level shifter",
    "kennz": "U7",
@@ -873,7 +873,7 @@
     "D13",
     "D14",
     "D15",
-    "Kabel X4–PANEL"
+    "Cable X4–PANEL"
    ],
    "hochstrom": []
   },
@@ -883,7 +883,7 @@
    "x": 1416,
    "y": 440,
    "poles": 2,
-   "sub": "Matrix-Strom",
+   "sub": "Matrix power",
    "id": "X5",
    "label": "Matrix power",
    "kennz": "X5",
@@ -897,7 +897,7 @@
    "eigene": [],
    "leitungen": [
     "D19",
-    "Kabel X5–PANEL"
+    "Cable X5–PANEL"
    ],
    "hochstrom": [
     "D19"
@@ -908,11 +908,11 @@
    "group": "D",
    "x": 1560,
    "y": 232,
-   "label": "LED-Matrix",
+   "label": "LED matrix",
    "sub": "Houkem P1.25 64×32",
    "prio": "1",
    "extern": true,
-   "info": "RGB-Matrix über HUB75 (Flachbandkabel) und eigene 5-V-Zuleitung. Pin 1 am Panel mit „MARK“ markiert.",
+   "info": "RGB matrix via HUB75 (ribbon cable) and its own 5 V supply line. Pin 1 on the panel is marked “MARK”.",
    "docs": "hardware_design/display_and_controls/led_matrix.md",
    "id": "PANEL",
    "w": 128,
@@ -920,8 +920,8 @@
    "eigene": [],
    "leitungen": [
     "D19",
-    "Kabel X4–PANEL",
-    "Kabel X5–PANEL"
+    "Cable X4–PANEL",
+    "Cable X5–PANEL"
    ],
    "hochstrom": [
     "D19"
@@ -950,7 +950,7 @@
     "E02",
     "E03",
     "E04",
-    "Kabel X6–ENC"
+    "Cable X6–ENC"
    ],
    "hochstrom": []
   },
@@ -959,11 +959,11 @@
    "group": "E",
    "x": 1408,
    "y": 648,
-   "label": "Drehencoder",
-   "sub": "Elma E33-VT6C2, 32 Rasten",
+   "label": "Rotary encoder",
+   "sub": "Elma E33-VT6C2, 32 detents",
    "prio": "2",
    "extern": true,
-   "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Bestellt als E33-VT6C2-M45T mit 32 Rasten, eine Raste ist ein halber Signalzyklus (E120, Folgen für die Firmware in der Verbindungstabelle). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
+   "info": "The only control: turn and press (E59–E68). Ordered as E33-VT6C2-M45T with 32 detents, one detent is half a signal cycle (E120, firmware implications in the connection table). On the breadboard too the Elma E33 on its breakout board, passive, without supply (E117). Only as a fallback a KY-040 on 3.3 V (E05).",
    "docs": "hardware_design/display_and_controls/encoder.md",
    "id": "ENC",
    "w": 80,
@@ -974,7 +974,7 @@
     "E03",
     "E04",
     "E05",
-    "Kabel X6–ENC"
+    "Cable X6–ENC"
    ],
    "hochstrom": []
   },
@@ -997,7 +997,7 @@
    "h": 32,
    "eigene": [],
    "leitungen": [
-    "Kabel X24–LS1"
+    "Cable X24–LS1"
    ],
    "hochstrom": []
   },
@@ -1006,7 +1006,7 @@
    "group": "E",
    "x": 1408,
    "y": 856,
-   "sub": "Piezo-Signalgeber",
+   "sub": "Piezo sounder",
    "id": "LS1",
    "label": "Piezo",
    "kennz": "LS1",
@@ -1029,7 +1029,7 @@
     "E09",
     "E10",
     "E11",
-    "Kabel X24–LS1"
+    "Cable X24–LS1"
    ],
    "hochstrom": []
   },
@@ -1054,7 +1054,7 @@
    "leitungen": [
     "F01",
     "F03",
-    "Kabel X7–T1"
+    "Cable X7–T1"
    ],
    "hochstrom": []
   },
@@ -1063,11 +1063,11 @@
    "group": "F",
    "x": 1992,
    "y": 72,
-   "label": "Temperaturfühler 1",
+   "label": "Temperature probe 1",
    "sub": "DS18B20 (KIT0021)",
    "prio": "4",
    "extern": true,
-   "info": "Wassertemperatur, eigener 1-Wire-Bus (E70).",
+   "info": "Water temperature, its own 1-Wire bus (E70).",
    "docs": "hardware_design/sensors/temperature.md",
    "id": "T1",
    "w": 144,
@@ -1075,7 +1075,7 @@
    "eigene": [],
    "leitungen": [
     "F01",
-    "Kabel X7–T1"
+    "Cable X7–T1"
    ],
    "hochstrom": []
   },
@@ -1101,8 +1101,8 @@
     "F02",
     "F03",
     "F09",
-    "Kabel X8–T2",
-    "Kabel X8–T3"
+    "Cable X8–T2",
+    "Cable X8–T3"
    ],
    "hochstrom": []
   },
@@ -1111,11 +1111,11 @@
    "group": "F",
    "x": 1992,
    "y": 176,
-   "label": "Temperaturfühler 2",
+   "label": "Temperature probe 2",
    "sub": "DS18B20 (KIT0021)",
    "prio": "4",
    "extern": true,
-   "info": "Zweiter Wasserfühler, eigener 1-Wire-Bus (E70).",
+   "info": "Second water probe, its own 1-Wire bus (E70).",
    "docs": "hardware_design/sensors/temperature.md",
    "id": "T2",
    "w": 144,
@@ -1123,7 +1123,7 @@
    "eigene": [],
    "leitungen": [
     "F02",
-    "Kabel X8–T2"
+    "Cable X8–T2"
    ],
    "hochstrom": []
   },
@@ -1132,11 +1132,11 @@
    "group": "F",
    "x": 1992,
    "y": 272,
-   "label": "Kühlkörperfühler",
+   "label": "Heat-sink sensor",
    "sub": "DS18B20",
    "prio": "6",
    "extern": true,
-   "info": "Am Kühlkörper des AQ-75C, parallel am Bus von Fühler 2. Ab Stufe 3.",
+   "info": "On the heat sink of the AQ-75C, in parallel on the bus of probe 2. From stage 3.",
    "docs": "hardware_design/overview.md",
    "id": "T3",
    "w": 144,
@@ -1144,7 +1144,7 @@
    "eigene": [],
    "leitungen": [
     "F09",
-    "Kabel X8–T3"
+    "Cable X8–T3"
    ],
    "hochstrom": []
   },
@@ -1181,7 +1181,7 @@
    "x": 1768,
    "y": 512,
    "poles": 4,
-   "sub": "Licht",
+   "sub": "Light",
    "id": "X10",
    "label": "Light sensor connector",
    "kennz": "X10",
@@ -1195,7 +1195,7 @@
    "eigene": [],
    "leitungen": [
     "F05",
-    "Kabel X10–U9"
+    "Cable X10–U9"
    ],
    "hochstrom": []
   },
@@ -1204,7 +1204,7 @@
    "group": "F",
    "x": 1992,
    "y": 496,
-   "sub": "Lichtsensor VEML7700",
+   "sub": "Light sensor VEML7700",
    "am_kabel": true,
    "color": "#1d1d1f",
    "id": "U9",
@@ -1222,7 +1222,7 @@
     "C07",
     "C08",
     "F05",
-    "Kabel X10–U9"
+    "Cable X10–U9"
    ],
    "hochstrom": []
   },
@@ -1232,7 +1232,7 @@
    "x": 1768,
    "y": 616,
    "poles": 4,
-   "sub": "Leitwert",
+   "sub": "Conductivity",
    "id": "X11",
    "label": "EZO connector",
    "kennz": "X11",
@@ -1246,7 +1246,7 @@
    "eigene": [],
    "leitungen": [
     "F06",
-    "Kabel X11–U10"
+    "Cable X11–U10"
    ],
    "hochstrom": []
   },
@@ -1255,7 +1255,7 @@
    "group": "F",
    "x": 1992,
    "y": 600,
-   "sub": "Leitwert EZO-EC",
+   "sub": "Conductivity EZO-EC",
    "am_kabel": true,
    "color": "#2b2b2b",
    "id": "U10",
@@ -1273,7 +1273,7 @@
     "C07",
     "C08",
     "F06",
-    "Kabel X11–U10"
+    "Cable X11–U10"
    ],
    "hochstrom": []
   },
@@ -1283,7 +1283,7 @@
    "x": 1768,
    "y": 720,
    "poles": 3,
-   "sub": "Füllstand 1",
+   "sub": "Level sensor 1",
    "id": "X12",
    "label": "Level sensor connector",
    "kennz": "X12",
@@ -1298,7 +1298,7 @@
    "leitungen": [
     "F07",
     "F10",
-    "Kabel X12–L1"
+    "Cable X12–L1"
    ],
    "hochstrom": []
   },
@@ -1307,11 +1307,11 @@
    "group": "F",
    "x": 1992,
    "y": 704,
-   "label": "Füllstand 1",
-   "sub": "SEN0205, Arbeitsniveau",
+   "label": "Level sensor 1",
+   "sub": "SEN0205, target level",
    "prio": "4",
    "extern": true,
-   "info": "Optischer Sensor. Kabelbruch liest „nass“: die ATO pumpt dann nicht (E92).",
+   "info": "Optical sensor. A broken wire reads “wet”: the ATO then does not pump (E92).",
    "docs": "hardware_design/sensors/water_level.md",
    "id": "L1",
    "w": 144,
@@ -1319,7 +1319,7 @@
    "eigene": [],
    "leitungen": [
     "F07",
-    "Kabel X12–L1"
+    "Cable X12–L1"
    ],
    "hochstrom": []
   },
@@ -1329,7 +1329,7 @@
    "x": 1768,
    "y": 824,
    "poles": 3,
-   "sub": "Füllstand 2",
+   "sub": "Level sensor 2",
    "id": "X13",
    "label": "Level sensor connector",
    "kennz": "X13",
@@ -1344,7 +1344,7 @@
    "leitungen": [
     "F08",
     "F11",
-    "Kabel X13–L2"
+    "Cable X13–L2"
    ],
    "hochstrom": []
   },
@@ -1353,11 +1353,11 @@
    "group": "F",
    "x": 1992,
    "y": 808,
-   "label": "Füllstand 2",
-   "sub": "SEN0205, Überfüllschutz",
+   "label": "Level sensor 2",
+   "sub": "SEN0205, overfill protection",
    "prio": "4",
    "extern": true,
-   "info": "Zweiter Pegelpunkt als Überfüllschutz. Kabelbruch = nass = Alarm (E92).",
+   "info": "Second level point as overfill protection. Broken wire = wet = alarm (E92).",
    "docs": "hardware_design/sensors/water_level.md",
    "id": "L2",
    "w": 144,
@@ -1365,7 +1365,7 @@
    "eigene": [],
    "leitungen": [
     "F08",
-    "Kabel X13–L2"
+    "Cable X13–L2"
    ],
    "hochstrom": []
   },
@@ -1375,7 +1375,7 @@
    "x": 1768,
    "y": 928,
    "poles": 3,
-   "sub": "Leck",
+   "sub": "Leak",
    "id": "X14",
    "label": "Leak connector",
    "kennz": "X14",
@@ -1390,7 +1390,7 @@
    "leitungen": [
     "F12",
     "F13",
-    "Kabel X14–LEAK"
+    "Cable X14–LEAK"
    ],
    "hochstrom": []
   },
@@ -1399,18 +1399,18 @@
    "group": "F",
    "x": 1992,
    "y": 912,
-   "label": "Leckagesensor",
+   "label": "Leak sensor",
    "sub": "Adafruit 4965",
    "prio": "4",
    "extern": true,
-   "info": "Am Rucksackboden. Kabelbruch = Leck-Alarm (E79).",
+   "info": "On the backpack bottom. Broken wire = leak alarm (E79).",
    "docs": "hardware_design/sensors/overview.md",
    "id": "LEAK",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X14–LEAK"
+    "Cable X14–LEAK"
    ],
    "hochstrom": []
   },
@@ -1446,7 +1446,7 @@
    "group": "G",
    "x": 1040,
    "y": 1160,
-   "sub": "„CO2“",
+   "sub": "“CO2”",
    "id": "X15",
    "label": "Output socket CO2, fogger",
    "kennz": "X15",
@@ -1463,7 +1463,7 @@
     "G04",
     "G06",
     "G48",
-    "Kabel X15–CO2V"
+    "Cable X15–CO2V"
    ],
    "hochstrom": []
   },
@@ -1472,18 +1472,18 @@
    "group": "G",
    "x": 1208,
    "y": 1144,
-   "label": "CO2-Magnetventil",
-   "sub": "12 V, Freilaufdiode D4",
+   "label": "CO2 solenoid valve",
+   "sub": "12 V, flyback diode D4",
    "prio": "2",
    "extern": true,
-   "info": "Erste Last, die den Tieren schaden kann. Sicherer Zustand: zu.",
+   "info": "First load that can harm the animals. Safe state: closed.",
    "docs": "hardware_design/actuators/co2.md",
    "id": "CO2V",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X15–CO2V"
+    "Cable X15–CO2V"
    ],
    "hochstrom": []
   },
@@ -1492,7 +1492,7 @@
    "group": "G",
    "x": 608,
    "y": 1280,
-   "sub": "Nebler",
+   "sub": "Fogger",
    "id": "M2",
    "label": "Switch fogger",
    "kennz": "M2",
@@ -1523,7 +1523,7 @@
    "group": "G",
    "x": 832,
    "y": 1152,
-   "sub": "Strom Nebler",
+   "sub": "Current fogger",
    "id": "U13",
    "label": "Current sensor fogger, circulation pump",
    "kennz": "U13",
@@ -1580,7 +1580,7 @@
    "group": "G",
    "x": 1040,
    "y": 1288,
-   "sub": "„NEBEL 24 V“",
+   "sub": "“NEBEL 24 V”",
    "id": "X16",
    "label": "Output socket CO2, fogger",
    "kennz": "X16",
@@ -1595,7 +1595,7 @@
    "leitungen": [
     "G12",
     "G13",
-    "Kabel X16–MIST"
+    "Cable X16–MIST"
    ],
    "hochstrom": [
     "G12",
@@ -1607,18 +1607,18 @@
    "group": "G",
    "x": 1208,
    "y": 1272,
-   "label": "Nebler",
+   "label": "Fogger",
    "sub": "DOOA Mistflow, 24 V",
    "prio": "3",
    "extern": true,
-   "info": "Hinter dem Hauptschalter (E46). Der ganze Boost hängt an der geschalteten Masse NEB_GND.",
+   "info": "Behind the main switch (E46). The whole boost hangs on the switched ground NEB_GND.",
    "docs": "hardware_design/actuators/mister.md",
    "id": "MIST",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X16–MIST"
+    "Cable X16–MIST"
    ],
    "hochstrom": []
   },
@@ -1627,7 +1627,7 @@
    "group": "G",
    "x": 608,
    "y": 1408,
-   "sub": "Umwälzpumpe",
+   "sub": "Circulation pump",
    "id": "M3",
    "label": "Switch circulation pump",
    "kennz": "M3",
@@ -1656,7 +1656,7 @@
    "group": "G",
    "x": 832,
    "y": 1408,
-   "sub": "Strom Pumpe",
+   "sub": "Current pump",
    "id": "U14",
    "label": "Current sensor fogger, circulation pump",
    "kennz": "U14",
@@ -1682,7 +1682,7 @@
    "x": 1040,
    "y": 1424,
    "poles": 2,
-   "sub": "Pumpe",
+   "sub": "Pump",
    "id": "X17",
    "label": "Circulation pump",
    "kennz": "X17",
@@ -1697,7 +1697,7 @@
    "leitungen": [
     "G17",
     "G18",
-    "Kabel X17–UWP"
+    "Cable X17–UWP"
    ],
    "hochstrom": []
   },
@@ -1706,18 +1706,18 @@
    "group": "G",
    "x": 1208,
    "y": 1408,
-   "label": "Umwälzpumpe",
-   "sub": "5 V, sicherer Zustand: an",
+   "label": "Circulation pump",
+   "sub": "5 V, safe state: on",
    "prio": "3",
    "extern": true,
-   "info": "Einzige Last, die ohne Signal läuft (E58, E95). Hängt vor dem Hauptschalter am 5-V-Kreis.",
+   "info": "The only load that runs without a signal (E58, E95). Hangs on the 5 V circuit before the main switch.",
    "docs": "hardware_design/actuators/circulation_pump.md",
    "id": "UWP",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X17–UWP"
+    "Cable X17–UWP"
    ],
    "hochstrom": []
   },
@@ -1726,7 +1726,7 @@
    "group": "G",
    "x": 608,
    "y": 1536,
-   "sub": "Heizer",
+   "sub": "Heater",
    "id": "M4",
    "label": "Switch heater",
    "kennz": "M4",
@@ -1755,7 +1755,7 @@
    "group": "G",
    "x": 952,
    "y": 1552,
-   "sub": "Heizer 1",
+   "sub": "Heater 1",
    "id": "X20",
    "label": "Output socket heater",
    "kennz": "X20",
@@ -1770,7 +1770,7 @@
    "leitungen": [
     "G34",
     "G35",
-    "Kabel X20–HEIZ"
+    "Cable X20–HEIZ"
    ],
    "hochstrom": [
     "G34",
@@ -1782,7 +1782,7 @@
    "group": "G",
    "x": 1080,
    "y": 1552,
-   "sub": "Heizer 2",
+   "sub": "Heater 2",
    "id": "X21",
    "label": "Output socket heater",
    "kennz": "X21",
@@ -1797,7 +1797,7 @@
    "leitungen": [
     "G34",
     "G35",
-    "Kabel X21–HEIZ"
+    "Cable X21–HEIZ"
    ],
    "hochstrom": [
     "G34",
@@ -1809,19 +1809,19 @@
    "group": "G",
    "x": 1208,
    "y": 1536,
-   "label": "Heizer",
+   "label": "Heater",
    "sub": "Nissō, 12 V",
    "prio": "6",
    "extern": true,
-   "info": "Stufe 2 des Temperaturplans. Ein Gate für beide Heizer (E97).",
+   "info": "Stage 2 of the temperature plan. One gate for both heaters (E97).",
    "docs": "hardware_design/actuators/heating.md",
    "id": "HEIZ",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X20–HEIZ",
-    "Kabel X21–HEIZ"
+    "Cable X20–HEIZ",
+    "Cable X21–HEIZ"
    ],
    "hochstrom": []
   },
@@ -1862,7 +1862,7 @@
    "group": "G",
    "x": 1664,
    "y": 1136,
-   "sub": "ATO-Schalter",
+   "sub": "ATO switch",
    "id": "Q9",
    "label": "Pump switch",
    "kennz": "Q9",
@@ -1909,7 +1909,7 @@
     "G23",
     "G25",
     "G26",
-    "Kabel X18–ATO"
+    "Cable X18–ATO"
    ],
    "hochstrom": [
     "G25",
@@ -1921,18 +1921,18 @@
    "group": "G",
    "x": 2056,
    "y": 1144,
-   "label": "ATO-Pumpe",
+   "label": "ATO pump",
    "sub": "DFR0523, 6 V",
    "prio": "4",
    "extern": true,
-   "info": "Nachfüllen mit Osmosewasser. Kritische Last (Überschwemmung). Servo-Signal nie im Rückwärtsbereich.",
+   "info": "Refills with RO water. Critical load (flooding). Servo signal never in the reverse range.",
    "docs": "hardware_design/actuators/dosing_pumps.md",
    "id": "ATO",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X18–ATO"
+    "Cable X18–ATO"
    ],
    "hochstrom": []
   },
@@ -1941,7 +1941,7 @@
    "group": "G",
    "x": 1664,
    "y": 1280,
-   "sub": "Dünger-Schalter",
+   "sub": "Fertilizer switch",
    "id": "Q11",
    "label": "Pump switch",
    "kennz": "Q11",
@@ -1972,7 +1972,7 @@
    "x": 1872,
    "y": 1312,
    "poles": 3,
-   "sub": "Dünger",
+   "sub": "Fertilizer",
    "id": "X19",
    "label": "Pump connector",
    "kennz": "X19",
@@ -1988,7 +1988,7 @@
     "G29",
     "G31",
     "G32",
-    "Kabel X19–DUENG"
+    "Cable X19–DUENG"
    ],
    "hochstrom": [
     "G31",
@@ -2000,18 +2000,18 @@
    "group": "G",
    "x": 2056,
    "y": 1288,
-   "label": "Dünger-Pumpe",
+   "label": "Fertilizer pump",
    "sub": "DFR0523, 6 V",
    "prio": "4",
    "extern": true,
-   "info": "Gleicher Pumpentyp wie ATO (E42), eigener Schalter (V67).",
+   "info": "Same pump type as ATO (E42), its own switch (V67).",
    "docs": "hardware_design/actuators/dosing_pumps.md",
    "id": "DUENG",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X19–DUENG"
+    "Cable X19–DUENG"
    ],
    "hochstrom": []
   },
@@ -2020,7 +2020,7 @@
    "group": "G",
    "x": 1440,
    "y": 1424,
-   "sub": "Peltier (Stufe 3)",
+   "sub": "Peltier (stage 3)",
    "id": "M5",
    "label": "Switch Peltier (stage 3)",
    "kennz": "M5",
@@ -2049,7 +2049,7 @@
    "group": "G",
    "x": 1440,
    "y": 1552,
-   "sub": "H-Brücke (Stufe 4)",
+   "sub": "H-bridge (stage 4)",
    "id": "M6",
    "label": "H-bridge (stage 4)",
    "kennz": "M6",
@@ -2093,7 +2093,7 @@
     "G38",
     "G43",
     "G45",
-    "Kabel X22–PELT"
+    "Cable X22–PELT"
    ],
    "hochstrom": [
     "G38",
@@ -2106,11 +2106,11 @@
    "group": "G",
    "x": 2056,
    "y": 1424,
-   "label": "Peltier-Kühler",
-   "sub": "DYT AQ-75C, umgebaut",
+   "label": "Peltier cooler",
+   "sub": "DYT AQ-75C, converted",
    "prio": "6",
    "extern": true,
-   "info": "Kühlt im Sommer. Stufe 3 über M5, Stufe 4 (heizen per Umpolen) über die H-Brücke M6 (E40).",
+   "info": "Cools in summer. Stage 3 via M5, stage 4 (heating by reversing the polarity) via the H-bridge M6 (E40).",
    "docs": "hardware_design/actuators/cooling.md",
    "id": "PELT",
    "w": 144,
@@ -2118,7 +2118,7 @@
    "eigene": [],
    "leitungen": [
     "G38",
-    "Kabel X22–PELT"
+    "Cable X22–PELT"
    ],
    "hochstrom": [
     "G38"
@@ -2130,7 +2130,7 @@
    "x": 1872,
    "y": 1584,
    "poles": 4,
-   "sub": "Lüfter",
+   "sub": "Fan",
    "id": "X23",
    "label": "Fan",
    "kennz": "X23",
@@ -2148,7 +2148,7 @@
     "G41",
     "G42",
     "G47",
-    "Kabel X23–FAN"
+    "Cable X23–FAN"
    ],
    "hochstrom": []
   },
@@ -2157,18 +2157,18 @@
    "group": "G",
    "x": 2056,
    "y": 1552,
-   "label": "Lüfter",
+   "label": "Fan",
    "sub": "Noctua, 12 V PWM",
    "prio": "6",
    "extern": true,
-   "info": "Kühlkörperlüfter des Peltier. Masse fest an GND, nie an PELT− (E98).",
+   "info": "Heat-sink fan of the Peltier. Ground permanently to GND, never to PELT− (E98).",
    "docs": "hardware_design/actuators/cooling.md",
    "id": "FAN",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Kabel X23–FAN"
+    "Cable X23–FAN"
    ],
    "hochstrom": []
   }
@@ -9257,11 +9257,11 @@
      1104
     ],
     [
-     712,
+     696,
      1104
     ],
     [
-     712,
+     696,
      1144
     ],
     [
@@ -11874,11 +11874,11 @@
     ],
     [
      1264,
-     592
+     632
     ],
     [
      1312,
-     592
+     632
     ],
     [
      1312,
@@ -11908,11 +11908,11 @@
     ],
     [
      1264,
-     592
+     632
     ],
     [
      1312,
-     592
+     632
     ],
     [
      1312,
@@ -13764,16 +13764,20 @@
      0
     ],
     [
-     1720,
+     1880,
      0
     ],
     [
-     1720,
-     96
+     1880,
+     72
     ],
     [
-     1768,
-     96
+     1832,
+     72
+    ],
+    [
+     1832,
+     80
     ]
    ]
   },
@@ -18941,7 +18945,7 @@
   {
    "from": "X4",
    "to": "PANEL",
-   "label": "Flachbandkabel 16-polig (W2)",
+   "label": "Ribbon cable 16-pin (W2)",
    "prio": "1",
    "kind": "cable",
    "doppelt": false,
@@ -18989,7 +18993,7 @@
   {
    "from": "X5",
    "to": "PANEL",
-   "label": "Matrix-Strom, JST-XH, AWG 22",
+   "label": "Matrix power, JST-XH, AWG 22",
    "prio": "1",
    "kind": "cable",
    "doppelt": true,
@@ -19000,7 +19004,7 @@
   {
    "from": "X24",
    "to": "LS1",
-   "label": "Piezo-Kabel",
+   "label": "Piezo cable",
    "prio": "2",
    "kind": "cable",
    "doppelt": false,
@@ -19032,7 +19036,7 @@
   {
    "from": "X14",
    "to": "LEAK",
-   "label": "Kabel zum Rucksackboden",
+   "label": "Cable to the backpack bottom",
    "prio": "4",
    "kind": "cable",
    "doppelt": false,
@@ -19064,7 +19068,7 @@
   {
    "from": "X15",
    "to": "CO2V",
-   "label": "Hohlstecker 5,5 × 2,1, Mitte Plus",
+   "label": "Barrel connector 5.5 × 2.1, center plus",
    "prio": "2",
    "kind": "cable",
    "doppelt": false,
@@ -19096,7 +19100,7 @@
   {
    "from": "X16",
    "to": "MIST",
-   "label": "Hohlstecker 5,5 × 2,1, Mitte Plus",
+   "label": "Barrel connector 5.5 × 2.1, center plus",
    "prio": "3",
    "kind": "cable",
    "doppelt": false,
@@ -19128,7 +19132,7 @@
   {
    "from": "X17",
    "to": "UWP",
-   "label": "JST-XH 2-polig",
+   "label": "JST-XH 2-pin",
    "prio": "3",
    "kind": "cable",
    "doppelt": false,
@@ -19160,7 +19164,7 @@
   {
    "from": "X18",
    "to": "ATO",
-   "label": "Adapterkabel der Pumpe (D, +, −)",
+   "label": "Adapter cable of the pump (D, +, −)",
    "prio": "4",
    "kind": "cable",
    "doppelt": false,
@@ -19192,7 +19196,7 @@
   {
    "from": "X19",
    "to": "DUENG",
-   "label": "Adapterkabel der Pumpe (D, +, −)",
+   "label": "Adapter cable of the pump (D, +, −)",
    "prio": "4",
    "kind": "cable",
    "doppelt": false,
@@ -19224,7 +19228,7 @@
   {
    "from": "X20",
    "to": "HEIZ",
-   "label": "Hohlstecker, Maß nach dem Nissō",
+   "label": "Barrel connector, size per the Nissō",
    "prio": "6",
    "kind": "cable",
    "doppelt": false,
@@ -19264,7 +19268,7 @@
   {
    "from": "X21",
    "to": "HEIZ",
-   "label": "Hohlstecker, Maß nach dem Nissō",
+   "label": "Barrel connector, size per the Nissō",
    "prio": "6",
    "kind": "cable",
    "doppelt": false,
@@ -19296,7 +19300,7 @@
   {
    "from": "X22",
    "to": "PELT",
-   "label": "1,5 mm², Thermoschalter des Originals in Reihe",
+   "label": "1.5 mm², thermal switch of the original in series",
    "prio": "6",
    "kind": "cable",
    "doppelt": true,
@@ -19307,7 +19311,7 @@
   {
    "from": "X23",
    "to": "FAN",
-   "label": "Lüfterstecker 4-polig",
+   "label": "Fan connector 4-pin",
    "prio": "6",
    "kind": "cable",
    "doppelt": false,
@@ -19353,7 +19357,7 @@
   {
    "from": "X6",
    "to": "ENC",
-   "label": "Encoder (breakout board), 4-polig. Erstaufbau: Pin header. Endausbau: JST-XH, also at the breakout board",
+   "label": "Encoder (breakout board), 4-pin. Initial assembly: Pin header. Final assembly: JST-XH, also at the breakout board",
    "prio": "2",
    "kind": "cable",
    "doppelt": true,
@@ -19369,7 +19373,7 @@
   {
    "from": "X7",
    "to": "T1",
-   "label": "Temperature probe (adapter KIT0021), 3-polig. Erstaufbau: Gravity cable on pin header. Endausbau: own cable PH2.0 → XH",
+   "label": "Temperature probe (adapter KIT0021), 3-pin. Initial assembly: Gravity cable on pin header. Final assembly: own cable PH2.0 → XH",
    "prio": "4",
    "kind": "cable",
    "doppelt": true,
@@ -19383,7 +19387,7 @@
   {
    "from": "X8",
    "to": "T2",
-   "label": "Temperature probe (adapter KIT0021), 3-polig. Erstaufbau: Gravity cable on pin header. Endausbau: own cable PH2.0 → XH",
+   "label": "Temperature probe (adapter KIT0021), 3-pin. Initial assembly: Gravity cable on pin header. Final assembly: own cable PH2.0 → XH",
    "prio": "4",
    "kind": "cable",
    "doppelt": true,
@@ -19411,7 +19415,7 @@
   {
    "from": "X10",
    "to": "U9",
-   "label": "Light sensor, 4-polig. Erstaufbau: Pin header. Endausbau: JST-XH",
+   "label": "Light sensor, 4-pin. Initial assembly: Pin header. Final assembly: JST-XH",
    "prio": "2",
    "kind": "cable",
    "doppelt": true,
@@ -19425,7 +19429,7 @@
   {
    "from": "X11",
    "to": "U10",
-   "label": "EZO-EC, 4-polig. Erstaufbau: Pin header. Endausbau: JST-XH, if the carrier board is connected via a cable",
+   "label": "EZO-EC, 4-pin. Initial assembly: Pin header. Final assembly: JST-XH, if the carrier board is connected via a cable",
    "prio": "5",
    "kind": "cable",
    "doppelt": true,
@@ -19439,7 +19443,7 @@
   {
    "from": "X12",
    "to": "L1",
-   "label": "Level sensor (adapter SEN0205), 3-polig. Erstaufbau: Gravity cable on pin header. Endausbau: own cable PH2.0 → XH",
+   "label": "Level sensor (adapter SEN0205), 3-pin. Initial assembly: Gravity cable on pin header. Final assembly: own cable PH2.0 → XH",
    "prio": "4",
    "kind": "cable",
    "doppelt": true,
@@ -19453,7 +19457,7 @@
   {
    "from": "X13",
    "to": "L2",
-   "label": "Level sensor (adapter SEN0205), 3-polig. Erstaufbau: Gravity cable on pin header. Endausbau: own cable PH2.0 → XH",
+   "label": "Level sensor (adapter SEN0205), 3-pin. Initial assembly: Gravity cable on pin header. Final assembly: own cable PH2.0 → XH",
    "prio": "4",
    "kind": "cable",
    "doppelt": true,

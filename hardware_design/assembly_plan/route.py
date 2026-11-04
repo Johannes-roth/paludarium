@@ -1,19 +1,19 @@
-"""Eckige Leitungsführung für den Aufbauplan.
+"""Orthogonal routing for the assembly plan.
 
-Ein einfacher Wegfinder (A*) auf einem 8-px-Raster:
-- Leitungen laufen nur waagerecht und senkrecht.
-- Bauteile und ihre Beschriftungen sind Hindernisse, Leitungen gehen außen herum.
-- Zwei Leitungen dürfen nicht auf derselben Spur liegen (hohe Kosten),
-  außer sie gehören zum selben Netz (z. B. derselbe Pin oder dieselbe 5-V-Verteilung).
-- Kreuzen ist erlaubt, kostet aber etwas, Knicke auch.
+A simple path finder (A*) on an 8 px grid:
+- Links run only horizontally and vertically.
+- Parts and their labels are obstacles, links go around them.
+- Two links must not lie on the same track (high cost),
+  unless they belong to the same net (e.g. the same pin or the same 5 V distribution).
+- Crossing is allowed but costs something, and so do bends.
 
-Geometrie (Größen, Pinpositionen) ist hier festgelegt und wird an die Seite
-weitergegeben, damit Zeichnung und Leitungsführung zusammenpassen.
+The geometry (sizes, pin positions) is defined here and passed on to the page,
+so that drawing and routing match.
 """
 import heapq
 import math
 
-G = 8                # Rastermaß in px
+G = 8                # grid pitch in px
 DIP_TOP, PITCH = 24, 16
 DEVKIT_TOP = 56
 
@@ -43,7 +43,7 @@ def node_size(n):
 
 
 def pin_pos(n, pin):
-    """Ankerpunkt eines Pins am Gehäuserand und Richtung nach außen."""
+    """Anchor point of a pin at the edge of the package and the direction outwards."""
     if not pin:
         return None
     if n["type"] == "devkit":
@@ -60,7 +60,7 @@ def pin_pos(n, pin):
 
 
 def obstacles(n):
-    """Rechtecke (x0, y0, x1, y1), die keine Leitung kreuzen darf."""
+    """Rectangles (x0, y0, x1, y1) that no link may cross."""
     x, y, w, h = n["x"], n["y"], n["w"], n["h"]
     side = 20 if n["type"] == "dip" else 6 if n["type"] == "devkit" else 0
     rects = [(x - side, y, x + w + side, y + h)]
@@ -71,7 +71,7 @@ def obstacles(n):
     return rects
 
 
-DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]  # rechts, unten, links, oben
+DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]  # right, down, left, up
 
 
 class Router:
@@ -79,7 +79,7 @@ class Router:
         self.nodes = nodes
         self.W, self.H = canvas_w // G + 1, canvas_h // G + 1
         self.blocked = bytearray(self.W * self.H)
-        self.owner = {}  # Zelle -> Bauteil, dem das Hindernis gehört
+        self.owner = {}  # cell -> part the obstacle belongs to
         rects = [r for n in nodes.values() for r in obstacles(n)] + list(extra)
         for (x0, y0, x1, y1) in rects:
             for gx in range(max(0, (x0 - 4) // G), min(self.W, (x1 + 4) // G + 1)):
@@ -87,11 +87,11 @@ class Router:
                     px, py = gx * G, gy * G
                     if x0 - 4 <= px <= x1 + 4 and y0 - 4 <= py <= y1 + 4:
                         self.blocked[gy * self.W + gx] = 1
-        self.used = {}  # Zelle -> Liste (Achse, Netz)
+        self.used = {}  # cell -> list (axis, net)
 
-    # ---- Endpunkte ----
+    # ---- End points ----
     def ends(self, nid, pin, other):
-        """Mögliche Startzellen: [(zelle, richtung, ankerpunkt)]."""
+        """Possible start cells: [(cell, direction, anchor point)]."""
         n = self.nodes[nid]
         pp = pin_pos(n, pin)
         if pp:
@@ -117,7 +117,7 @@ class Router:
             out += [((c, bot), 1, (c * G, y + h)) for c in cols]
         return [o for o in out if 0 <= o[0][0] < self.W and 0 <= o[0][1] < self.H]
 
-    # ---- Suche ----
+    # ---- Search ----
     def route(self, a, ap, b, bp, net):
         sa, sb = self.ends(a, ap, b), self.ends(b, bp, a)
         if not sa or not sb:
@@ -136,7 +136,7 @@ class Router:
         came = {}
         heap = []
         for c, d, anchor in sa:
-            # Leitungen, die nicht am Pin starten, bevorzugen die Seite zum Ziel hin
+            # links that do not start at a pin prefer the side facing the target
             st = (c[0], c[1], d)
             best[st] = 0
             came[st] = ("start", anchor)
@@ -184,7 +184,7 @@ class Router:
             st = prev
         cells.reverse()
         end_anchor = targets[(goal[0], goal[1])][1]
-        # Belegung eintragen (Achse 0 = waagerecht, 1 = senkrecht, 2 = Knick)
+        # record the use (axis 0 = horizontal, 1 = vertical, 2 = bend)
         for i, (x, y, d) in enumerate(cells):
             nxt = cells[i + 1][2] if i + 1 < len(cells) else d
             axis = d % 2 if nxt % 2 == d % 2 else 2
@@ -209,7 +209,7 @@ def simplify(pts):
 
 
 def route_all(nodes, edges, canvas, skip, zones=None):
-    """Führt alle Kanten außer denen in skip. Gibt {id: punkte} zurück."""
+    """Routes all links except those in skip. Returns {id: points}."""
     labels = [(z["x"] + 8, z["y"] + 6, z["x"] + 16 + len(z["label"]) * 10, z["y"] + 28) for z in (zones or {}).values()]
     r = Router(nodes, canvas["w"], canvas["h"], labels)
     ids = {}
@@ -227,7 +227,7 @@ def route_all(nodes, edges, canvas, skip, zones=None):
         a, b = nodes[e["a"]], nodes[e["b"]]
         dist = abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
         order.append((e["kind"] == "gnd", dist, e))
-    # Masse zuletzt: So liegen alle anderen Leitungen gleich, egal ob Masse gezeigt wird
+    # ground last: so all other links lie the same, whether ground is shown or not
     order.sort(key=lambda t: (t[0], t[1]))
     for _, _, e in order:
         net = bit("GND") if e["kind"] == "gnd" else 0
