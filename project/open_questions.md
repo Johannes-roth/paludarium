@@ -2,7 +2,7 @@
 type: offene-fragen
 status: aktuell
 description: Offene Fragen und Entscheidungen, Review-Funde, Plan für den Umbau des Repos, Prüfpunkte für den Prototyp und Ideen für später.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E107, E125, E127, E128, E129]
 ---
 # Offene Fragen und Ideen
@@ -330,7 +330,7 @@ Die Geschichte steht im Git-Verlauf und im Tag `stand-2026-10-26`. **Dateinamen 
   - [x] ~~**B7a · Entscheidungen.**~~ Erledigt 03.11.2026 (PR #56): Vermerke in [decisions](decisions.md) in beide Richtungen einheitlich („Ändert E…“, auch bei V-Einträgen), E44 und V31 mit Vermerk zu E85 und E111, V67, V71 und V72 mit „Stattdessen E…“, E47, E72, E120 und E128 nachgezogen, neu E130 und E131 (Regeln für Bestellungen). Die Form für V-Einträge in [doc_rules](doc_rules.md) präzisiert.
   - [ ] **B7b · Offene Fragen.** Erledigte Punkte löschen (Nutzer), dabei belegen, dass ihr Inhalt an anderer Stelle steht. Abschnitt „Umbau des Repos“ kürzen, veraltete Punkte nachziehen.
   - [ ] **B7c · Einstieg und `project/`.** README, [overview](../getting_started/overview.md), [project_plan](project_plan.md), [review](review.md), [working_with_claude](working_with_claude.md), [doc_rules](doc_rules.md).
-  - [ ] **B7d · `hardware/`, Themendateien.** Alle Prüf- und To-do-Listen kommen hierher nach open_questions, in den Dateien bleibt ein Link (Nutzer, 03.11.2026). In der [Preismatrix](../hardware/price_matrix.md) wird Veraltetes durchgestrichen, nicht gelöscht (Nutzer).
+  - [ ] **B7d · `hardware/`, Themendateien.** Prüflisten, die zu einem Bauteil gehören (Matrix, CO2-Set, Kühler, Board und Teile beim Auspacken), bleiben in dessen Datei bei ihrer Erklärung. Unten unter „Früh am Prototyp testen“ steht für jede genau eine Zeile mit Link, kein Prüfpunkt steht doppelt, Tests am ganzen Gerät stehen direkt hier. Regel 2 in [doc_rules](doc_rules.md) wird entsprechend präzisiert (Nutzer, 04.11.2026). In der [Preismatrix](../hardware/price_matrix.md) wird Veraltetes durchgestrichen, nicht gelöscht (Nutzer).
   - [ ] **B7e · `software/`, `ux_design/`, `industrial_design/`.**
   - [ ] **B7f · Verbindungstabelle.** Geschichte aus der [Verbindungstabelle](../hardware/connection_table.md), danach `build.py`. Die Geschichte in der [Ausfallanalyse](../hardware/failure_analysis.md) kommt erst beim Nachziehen nach den Vorschlägen aus dem zweiten Blick weg (oben unter „Review“), weil dieselben Zeilen dann ohnehin neu geschrieben werden.
   - [ ] **B7g · Abschluss.** Neue Fehlerarten in die Checkliste in [doc_rules](doc_rules.md), Stand von Teil B in [overview](../getting_started/overview.md) und [project_plan](project_plan.md), B7 und den Doku-Review unter „Review“ abhaken.

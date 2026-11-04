@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Was für Prio 1–4 bei welchem Händler bestellt ist, was schon vorhanden ist oder aus der Werkstatt kommt, was beim Auspacken zu prüfen ist und wie man prüft, dass nichts fehlt.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E107, E117, E118, E119, E120, E121, E131]
 ---
 # Bestellliste Prio 1–4
@@ -172,7 +172,7 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 - [x] DigiKey: Datei hochgeladen. F3086-ND fehlte danach und wurde von Hand ergänzt, Piezo getauscht (E121). 41 Zeilen.
 - [x] Amazon: wie in Abschnitt 2. Das JST-XH-Set hat keine vorgecrimpten Kabel (Abschnitt „Nicht bestellt“).
 - [x] D4184: Zuerst versehentlich ein 16er-Pack aus einem anderen Angebot bestellt, dann das geprüfte 8er-Pack (B0GXDLXPW4) nachbestellt (31.10.).
-- [ ] D4184-16er-Pack an Amazon zurückschicken.
+- [x] D4184-16er-Pack an Amazon zurückschicken (Nutzer, 04.11.2026: geht heute zurück).
 - [x] Eckstein: drei Wandler. Teillieferung nicht notiert.
 - [x] RS: E33-VT6C2-M45T statt VT652, vom Nutzer so gewollt (E120).
 
