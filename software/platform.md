@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: "Plattform aus Backend und Web-App: was sie können muss, Backend-Kandidaten, Wächter, App oder Web-App, Stufenplan und Kosten."
-updated: 2026-11-01
+updated: 2026-11-04
 decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55]
 ---
 # Plattform
@@ -50,7 +50,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 
 - **Kern:** ein einziges Backend, das möglichst auch die Web-App hostet.
 - **Kein separater MQTT-Broker:** Das Gerät spricht direkt mit dem Backend.
-- **Kein Pushover:** siehe [decisions](../project/decisions.md).
+- **Kein Pushover** (V13 in [decisions](../project/decisions.md)).
 - **Wächter:** Standard ist eine zeitgesteuerte Funktion im eigenen Backend. Siehe unten.
 
 ## Backend: Kandidaten (Stand Oktober 2026)
@@ -68,7 +68,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 ### Worauf achten
 
 - **Pausieren bei Inaktivität (Supabase Free):** Solange das Gerät Daten schickt, kein Problem. Aber bei einem langen Stromausfall im Urlaub würde das Backend schlafen gehen, und mit ihm der Wächter.
-- **Datenmenge:** Zehn Messwerte pro Minute ≈ gut 5 Mio. Zeilen pro Jahr, das füllt 500 MB in etwa einem Jahr. **Lösung: alte Daten verdichten** (letzte Wochen minütlich, danach 15-Minuten- oder Stundenmittel).
+- **Datenmenge:** Zehn Messwerte pro Minute ≈ gut 5 Mio. Zeilen pro Jahr, das füllt 500 MB in etwa einem Jahr. **Lösung: alte Daten verdichten** (letzte Wochen minütlich, danach 15-Minuten- oder Stundenmittel). Ab welchem Alter welche Auflösung gilt, ist offen ([open_questions](../project/open_questions.md), „Datenverdichtung“).
 
 ## Der Wächter
 
@@ -77,7 +77,7 @@ Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehle
 | **Intern (Standard):** zeitgesteuerte Funktion im eigenen Backend prüft „zuletzt gesehen“ | Kein zusätzlicher Dienst | Wächter und Backend können gemeinsam ausfallen (Bug, Pausieren, Ausfall) |
 | **Extern (Idealzustand):** Dienst wie Healthchecks.io, das Gerät pingt ihn zusätzlich an | Unabhängig vom eigenen Backend; Stromausfall-Alarm funktioniert auch bei Backend-Problemen | Weiterer Account, weitere Abhängigkeit |
 
-Abwägung: Wie viele Accounts und Abos ist die zusätzliche Unabhängigkeit wert? Beginnen mit intern, extern als optionaler Ausbau.
+Abwägung: Wie viele Accounts und Abos ist die zusätzliche Unabhängigkeit wert? Beginnen mit intern, extern als optionaler Ausbau (E26). Ob er extern ausgebaut wird und wie lange Stille bis zum Alarm gilt, ist offen ([open_questions](../project/open_questions.md), „Wächter“).
 
 ## App oder Web-App?
 

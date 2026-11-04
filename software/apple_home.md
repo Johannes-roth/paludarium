@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: "Anbindung an Apple Home über Matter: Rolle von Apple Home, Modi statt Bauteile, Aufwachen und Licht, Einrichtung."
-updated: 2026-11-02
+updated: 2026-11-04
 decisions: [E18, E19, E20, E21, E22, E50]
 ---
 # Apple Home und Matter
@@ -30,7 +30,7 @@ Nach außen werden **Absichten** freigegeben, keine Aktoren:
 
 | In Apple Home | Zweck |
 |---|---|
-| Schalter „Tag beginnt“ | Empfängt den Aufwach-Trigger vom iPhone. Von Hand einschalten = Tag starten, ausschalten = Tagesstart zurücksetzen (E18, ob das so geht, ist zu prüfen). Doppelt zur Web-App |
+| Schalter „Tag beginnt“ | Empfängt den Aufwach-Trigger vom iPhone. Von Hand einschalten = Tag starten, ausschalten = Tagesstart zurücksetzen (E18, ob Apple Home das zulässt, ist offen, siehe unten). Doppelt zur Web-App |
 | Sensor „Licht soll an sein“ | Steuert über eine Automation die Licht-Steckdose |
 | Schalter „Nachtruhe“ | Optional |
 | Schalter „Nebel erlaubt“ | Optional (Nice-to-have) |
@@ -42,7 +42,7 @@ Nach außen werden **Absichten** freigegeben, keine Aktoren:
 
 **Optional, nicht Teil des Geräts: Leckagesensor unter dem Becken.** Ein eigener Apple-Home-Sensor als zusätzliche Sicherheit, unabhängig vom ESP32 und vom Backend (V58). Kandidat: **IKEA KLIPPBOK** (Matter über Thread, kein IKEA-Hub nötig, eigener Signalton auch ohne Verbindung, ca. 7 €, zwei AAA-Batterien). Braucht einen Home-Hub mit Thread, z. B. Apple TV 4K mit 128 GB. Ein Test nennt gelegentliche Verbindungsabbrüche nach dem Koppeln.
 
-Welche Matter-Gerätetypen sich jeweils am besten eignen, muss am Prototyp getestet werden.
+Welche Matter-Gerätetypen sich jeweils am besten eignen, auch für den Schalter „Tag beginnt“, muss am Prototyp getestet werden ([open_questions](../project/open_questions.md), „Apple Home“).
 
 ## Ablauf: Aufwachen und Licht
 
@@ -85,7 +85,7 @@ Gilt für ein Gerät, das nur ein Nutzer hat. Am Gerät selbst gibt es dafür ke
 
 - **Matter über WLAN**, nicht Thread. Das Gerät braucht WLAN ohnehin für die Cloud.
 - **Firmware muss selbst ein Matter-Gerät sein** (z. B. über das Matter-SDK von Espressif). ESPHome fällt weg, weil kein Home Assistant vorhanden ist.
-- **Apple-TV-Kauf:** Das Modell mit Ethernet ist auch Thread Border Router (nützlich für spätere andere Geräte). Die günstigere Variante ohne Ethernet hat kein Thread. Für das Paludarium selbst egal. Vor dem Kauf aktuelle Modelle prüfen.
+- **Apple-TV-Kauf:** Das Modell mit Ethernet ist auch Thread Border Router (nützlich für spätere andere Geräte). Die günstigere Variante ohne Ethernet hat kein Thread. Für das Paludarium selbst egal. Vor dem Kauf aktuelle Modelle prüfen ([open_questions](../project/open_questions.md), „Apple-TV-Modell“).
 - **Zertifizierung:** Für den Eigengebrauch nicht nötig, Apple Home zeigt dann nur die Warnung „nicht zertifiziert“. Erst relevant, wenn das Gerät verkauft werden soll (Kosten für offizielle Matter-Zertifizierung).
 
 ## Früh am Prototyp testen

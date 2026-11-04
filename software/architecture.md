@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Schichtenmodell (Gerät, Heimnetz, Cloud), Kommunikation von innen nach außen, wo die Daten liegen und wo Diagnosen und Alarme laufen.
-updated: 2026-10-26
+updated: 2026-11-04
 decisions: [E1, E2, E3, E11]
 ---
 # Architektur
@@ -36,7 +36,7 @@ Bild dazu: Der Router ist ein Pförtner, der alles von drinnen nach draußen lä
 
 **Nebeneffekt:** Reißt die Verbindung ab und das Gerät meldet sich nicht zurück, weiß die Cloud, dass zuhause etwas nicht stimmt (Heartbeat).
 
-**Ohne separaten MQTT-Broker:** Das Gerät spricht direkt mit dem Backend (Prinzip „wenige Dienste“). Der genaue Mechanismus (HTTPS, WebSocket, Realtime-Funktion des Backends) ist ein Detail für die Umsetzung.
+**Ohne separaten MQTT-Broker:** Das Gerät spricht direkt mit dem Backend (Prinzip „wenige Dienste“). Der genaue Mechanismus (HTTPS, WebSocket, Realtime-Funktion des Backends) ist offen ([open_questions](../project/open_questions.md), „Kommunikationsweg Gerät ↔ Backend“).
 
 ## Wo die Daten liegen
 
@@ -45,7 +45,7 @@ Bild dazu: Der Router ist ein Pförtner, der alles von drinnen nach draußen lä
 | **Gerät** | Regelungs-Konfiguration (Grenzwerte, Default-Tagesbeginn, Lichtdauer), aktueller Zustand, Puffer der Messwerte der letzten Tage, Pumpen-Zähler (Restmengen) |
 | **Cloud** | Gesamte Historie, Ereignisprotokoll (automatisch + manuell, z. B. die wöchentliche pH-Messung), Kalender/Erinnerungen, Langzeit-Auswertungen |
 
-**Store and forward:** Ist die Verbindung weg, puffert das Gerät die Messwerte lokal und lädt sie später nach.
+**Store and forward:** Ist die Verbindung weg, puffert das Gerät die Messwerte lokal und lädt sie später nach. Wie viele Tage in welchem Speicher, ist offen ([open_questions](../project/open_questions.md), „Puffer auf dem Gerät“).
 
 **Daraus folgt:** Das Gerät braucht eine **eigene Uhr (RTC mit Batterie)**. Ohne sie hätten Offline-Daten keinen Zeitstempel, und Zeitpläne wie „nachts kein Nebel“ funktionierten ohne Netz nicht.
 
