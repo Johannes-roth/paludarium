@@ -3,7 +3,7 @@ type: thema
 status: aktuell
 description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
 updated: 2026-11-04
-decisions: [E47, E127, E128, E129]
+decisions: [E47, E127, E128, E129, E132, E134]
 ---
 # Regeln für die Doku
 
@@ -27,7 +27,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 ## Allgemeine Regeln
 
 1. **Jede Information hat genau einen Ort.** Andere Dateien verlinken dorthin, statt zu wiederholen. Einzige gewollte Wiederholung: Die `description` aus dem Frontmatter steht auch in der `index.md` des Ordners.
-2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Themendateien verlinken dorthin. **Prüfpunkte für den Prototyp:** Tests am ganzen Gerät stehen direkt in open_questions unter „Früh am Prototyp testen“. Eine Prüfliste, die zu einem Bauteil gehört (was beim Auspacken, beim Öffnen oder am Modul zu prüfen ist), steht bei seiner Erklärung in der Datei des Bauteils, für alle Teile einer Bestellung in der [Bestellliste](../hardware/order_list.md) unter „Beim Auspacken prüfen“. open_questions hat für jede solche Prüfliste genau eine Zeile mit Link. Kein Prüfpunkt steht an zwei Orten. **Erledigtes wird in open_questions gelöscht**, sobald sein Inhalt an seinem Ort steht: in [decisions](decisions.md), in der Themendatei oder im [Änderungsprotokoll](../log.md). Abgehakt stehen bleiben nur Teilschritte und Funde eines Schritts, der noch läuft, bis er fertig ist. Wer löscht, nennt im PR für jeden Punkt, wo sein Inhalt steht.
+2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Themendateien verlinken dorthin. **Prüfpunkte für den Prototyp:** Tests am ganzen Gerät stehen direkt in open_questions unter „Früh am Prototyp testen“. Eine Prüfliste, die zu einem Bauteil gehört (was beim Auspacken, beim Öffnen oder am Modul zu prüfen ist), steht bei seiner Erklärung in der Datei des Bauteils, für alle Teile einer Bestellung in der [Bestellliste](../hardware/order_list.md) unter „Beim Auspacken prüfen“. open_questions hat für jede solche Prüfliste genau eine Zeile mit Link. Kein Prüfpunkt steht an zwei Orten. **Erledigtes wird in open_questions sofort gelöscht**, sobald sein Inhalt an seinem Ort steht: in [decisions](decisions.md), in der Themendatei oder im [Änderungsprotokoll](../log.md), auch Teilschritte und Funde eines Schritts, der noch läuft (E132). Wer löscht, nennt im PR für jeden Punkt, wo sein Inhalt steht. Ab Teil D stehen Aufgaben als GitHub Issues, open_questions behält die offenen Entscheidungen (E134).
 3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
 4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
 5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (klein geschrieben, Wörter mit Unterstrich verbunden, z. B. `order_list.md`, E128), und einen Eintrag in der `index.md` des Ordners.
@@ -115,7 +115,7 @@ Format eines Eintrags:
 - Das Datum steht als Überschrift (`## JJJJ-MM-TT`), das Neueste oben, auch innerhalb eines Tages.
 - Ein Punkt pro PR, Änderungen ohne PR bekommen je einen eigenen Punkt.
 - Der Punkt beginnt mit einem fetten Wort: **Neu**, **Geändert**, **Entschieden**, **Archiviert** oder **Gelöscht**. Bei mehreren Arten das wichtigste.
-- Danach in Klammern die PR-Nummer, dann in höchstens drei Zeilen, was sich geändert hat, mit den betroffenen Dateien als Links (relativ zum Hauptordner) und den E- und V-Nummern. Einzelheiten stehen im PR.
+- Danach in Klammern die PR-Nummer, dann **ein Satz**, was sich geändert hat, mit den wichtigsten Dateien als Links (relativ zum Hauptordner) und den E- und V-Nummern (E132). Einzelheiten stehen im PR.
 - Einträge werden später nicht umgeschrieben, nur PR-Nummern und Links werden nachgetragen.
 
 Muster (Platzhalter in spitzen Klammern):
