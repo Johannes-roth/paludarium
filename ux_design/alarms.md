@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Alarmstufen, Eskalation über alle Kanäle, Quittieren und Fehlalarme, Alarmkanäle im Überblick, durchgespielte Fälle und Probealarm.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E14, E15, E16, E27, E52, E124]
 ---
 # Alarme
@@ -14,7 +14,7 @@ decisions: [E14, E15, E16, E27, E52, E124]
 | **Info** | Dosierung erledigt | Nur auf Abruf | Nur im Protokoll |
 | **Erinnerung** | Wasserwechsel fällig, wöchentliche pH-Messung fällig | Optional Hinweis auf der Matrix | Push |
 | **Warnung** | Becken wird zu warm, Vorrat wird knapp, eingetragener pH-Wert außerhalb des gewohnten Bereichs | Status-Pixel gelb | Push, dann Eskalation |
-| **Alarm** | Temperatur kritisch, Leck | Status-Pixel rot | Push, schnelle Eskalation bis Piezo |
+| **Alarm** | Temperatur kritisch, Leck | Status-Pixel rot | Push, schnelle Eskalation bis Piezo (der Tongeber im Gerät, [sound_design](sound_design.md)) |
 
 **Grenzwerte** stellt man pro Messwert in der Web-App ein: die Stufen nach oben und unten, was als „schlimmer“ zählt und die Erinnerungszeiten. Sie sind frei einstellbar, ohne feste Schranken in der Firmware (E52). Das Gerät speichert eine Kopie, weil die Eskalation lokal läuft. Die konkreten Werte sind offen ([open_questions](../project/open_questions.md)).
 

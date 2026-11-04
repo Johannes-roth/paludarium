@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: "Bedienung am Gerät nach Calm Tech: was man am Gerät tun kann, die drei Zustände der Anzeige, die Status-Pixel und die LED-Matrix."
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116]
 ---
 # Bedienung am Gerät
@@ -60,9 +60,9 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 - Da das Atmen von der Firmware erzeugt wird, bleibt es bei einem Absturz stehen. **Stillstand heißt „etwas stimmt nicht“.**
 - Farbe als Ampel: grün/neutral = ok, gelb = Warnung, rot = Alarm.
 
-**Keine eigene Status-LED** neben der Matrix, aus Designgründen (E12). **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und Piezo, und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
+**Keine eigene Status-LED** neben der Matrix, aus Designgründen (E12). **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und der Piezo (Tongeber, [sound_design](sound_design.md)), und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
 
-**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../project/open_questions.md)). Hält der ESP32 OE fest, kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [led_matrix](../hardware/display_and_controls/led_matrix.md)).
+**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../project/open_questions.md)). Hält der ESP32 OE fest (*Output Enable*, das Signal, das die LEDs der Matrix einschaltet), kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [led_matrix](../hardware/display_and_controls/led_matrix.md)).
 
 **Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile dauerhaft hell leuchten. Das ist bewusst akzeptiert. **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, das Gerät kurz vom Strom trennen, das Gehäuse öffnen, den Matrix-Stecker X5 abziehen und das Gerät wieder einstecken. Die Umwälzpumpe läuft dann weiter, die Matrix bleibt bis zur Reparatur dunkel.
 
