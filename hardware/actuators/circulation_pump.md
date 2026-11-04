@@ -2,16 +2,20 @@
 type: thema
 status: aktuell
 description: Umwälzpumpe JYC-D1022 (flintronic D1) als Ersatz für die DOOA-Pumpe mit Auswahl, Aufschriften, technischen Daten und Anschluss.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E76, E95, E99]
 ---
 # Umwälzpumpe: Ersatz für die DOOA-Pumpe
 
-*Nach Fotos von Verpackung und Pumpe ([E76](../../project/decisions.md)).*
+**Herkunft der Angaben:** nach Fotos von Verpackung und Pumpe ([E76](../../project/decisions.md)). `[Typenschild]` = Gravur auf der Pumpe, `[gemessen]` = selbst ausprobiert, `[Einschätzung]` = eigene Ableitung.
 
 Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung und Gerät nennen verschiedene Namen und Nummern, deshalb hier alles an einem Ort.
 
-**Auswahl:** Mehrere Pumpen wurden ausprobiert. Diese war die **leiseste** (wichtig im Schlafzimmer), und der **Durchfluss passt** für die Kaskade `[gemessen]`. Welche Pumpen sonst getestet wurden, ist nicht festgehalten.
+## Auswahl
+
+Mehrere Pumpen wurden ausprobiert. Diese war die **leiseste** (wichtig im Schlafzimmer), und der **Durchfluss passt** für die Kaskade `[gemessen]`. Welche Pumpen sonst getestet wurden, ist nicht festgehalten.
+
+## Aufschriften und technische Daten
 
 **Wie man sie wiederfindet:**
 
