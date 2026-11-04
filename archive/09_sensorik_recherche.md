@@ -2,12 +2,11 @@
 type: recherche
 status: archiv
 description: Angesehene Sensoren aus der Recherche zu 09 (pH-Sensoren vor E33, Ultraschall-Füllstand, EC-Sensoren mit dem Vergleich Atlas gegen DFRobot, Temperaturfühler), herausgelöst im Umbau B2.
-updated: 2026-11-02
 decisions: [E31, E33, E34, E35, E69, E70]
 ---
 # 09 · Sensorik: angesehene Sensoren (Recherche)
 
-> Herausgelöst aus [09](../hardware/sensors/index.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Was davon noch gilt (Erkenntnisse, gewählte Sensoren, die Ersatzlösung für das EC-Kit), steht weiter in 09. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [09](../hardware_design/sensors/) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Was davon noch gilt (Erkenntnisse, gewählte Sensoren, die Ersatzlösung für das EC-Kit), steht weiter in 09. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## pH-Wert
 
@@ -38,7 +37,7 @@ Reizvoll wäre ein **kontinuierlicher Pegel** statt zwei Schaltpunkten (Verdunst
 - **Pflanzen, Schwimmblätter, Wellen** an der Oberfläche stören das Echo.
 - **Preis:** Etwa das 15-Fache eines optischen Sensors.
 
-Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgänge: Die Pumpe dosiert über die Laufzeit, die nachgefüllte Menge ist also ungefähr bekannt (DC-Motor, zeitbasiert kalibriert, siehe [10](../hardware/actuators/dosing_pumps.md)). Zwischen Start- und Stopp-Sensor liegt außerdem ein festes Volumen (ca. 180 ml).
+Für Verdunstung und Leckerkennung reicht die Zahl und Dauer der Nachfüllvorgänge: Die Pumpe dosiert über die Laufzeit, die nachgefüllte Menge ist also ungefähr bekannt (DC-Motor, zeitbasiert kalibriert, siehe [10](../hardware_design/actuators/dosing_pumps.md)). Zwischen Start- und Stopp-Sensor liegt außerdem ein festes Volumen (ca. 180 ml).
 
 ## Leitwert (EC)
 

@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: "Interaktionskonzept mit dem Encoder: Bedienelement, Seiten im Karussell, Fokus und Druck, Vorauswahl, Alarme während der Bedienung, Zuhause, Wartung und Bauteiltest, Aktion stoppen und Töne."
-updated: 2026-11-04
 decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66]
 ---
 # Interaktionskonzept (E59–E66)
@@ -20,7 +19,7 @@ Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (
 
 - **Kein langer Druck.** Zurück geht über den Eintrag „Zurück“ am linken Anschlag oder durch Weggehen (E64). So kann ein Druck schon beim Herunterdrücken reagieren. Der lange Druck bleibt als Reserve unbelegt (V42).
 - Zeigt der Prototyp, dass Tasten fehlen (V43), bräuchten sie einen zweiten MCP23017. Am ersten ist kein Pin frei (E108).
-- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 Rasten (E120, Details in [encoder](../hardware/display_and_controls/encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Der Ton pro Raste (E66) kommt 32-mal pro Umdrehung.
+- Gewählt ist ein Elma E33 mit IP68 (E68), bestellt mit 32 Rasten (E120, Details in [encoder](../hardware_design/display_and_controls/encoder.md)). „Kräftig nach links“ braucht damit eine ganze Umdrehung, oder die Firmware rechnet um. Der Ton pro Raste (E66) kommt 32-mal pro Umdrehung.
 
 ## Seiten: eine Sache pro Seite (E60)
 

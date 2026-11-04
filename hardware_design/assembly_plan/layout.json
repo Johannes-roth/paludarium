@@ -1,0 +1,891 @@
+{
+  "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. \"extern\" = Gerät außerhalb, \"am_kabel\" = Modul im Plan, aber über ein Kabel angeschlossen: Zu beiden leitet build.py die Kabel nach außen ab. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware_design/connection_table.md.",
+  "canvas": {
+    "w": 2312,
+    "h": 1728
+  },
+  "zones": {
+    "A": {
+      "x": 24,
+      "y": 24,
+      "w": 536,
+      "h": 1680,
+      "label": "A · Versorgung und Absicherung"
+    },
+    "B": {
+      "x": 584,
+      "y": 24,
+      "w": 536,
+      "h": 392,
+      "label": "B · Hauptschalter und Watchdog"
+    },
+    "C": {
+      "x": 584,
+      "y": 440,
+      "w": 536,
+      "h": 624,
+      "label": "C · ESP32 und MCP23017"
+    },
+    "D": {
+      "x": 1144,
+      "y": 24,
+      "w": 576,
+      "h": 560,
+      "label": "D · Matrix"
+    },
+    "E": {
+      "x": 1144,
+      "y": 600,
+      "w": 576,
+      "h": 464,
+      "label": "E · Bedienung"
+    },
+    "F": {
+      "x": 1744,
+      "y": 24,
+      "w": 544,
+      "h": 1040,
+      "label": "F · Sensoren"
+    },
+    "G": {
+      "x": 584,
+      "y": 1088,
+      "w": 1704,
+      "h": 608,
+      "label": "G · Lasten"
+    }
+  },
+  "nodes": {
+    "PSU": {
+      "type": "psu",
+      "group": "A",
+      "x": 48,
+      "y": 72,
+      "label": "Netzteil",
+      "sub": "Meanwell GST220A12, 12 V / 15 A",
+      "prio": "1",
+      "extern": true,
+      "info": "Externes Tischnetzteil hinter dem Schrank. Am Gerät kommt nur 12 V an (E29, E81).",
+      "docs": "hardware_design/power_supply.md"
+    },
+    "X1": {
+      "type": "jack",
+      "group": "A",
+      "x": 288,
+      "y": 72,
+      "sub": "Netzteil-Buchse"
+    },
+    "X2": {
+      "type": "terminal",
+      "group": "A",
+      "x": 432,
+      "y": 72,
+      "sub": "Einspeisung + Sternpunkt"
+    },
+    "F1": {
+      "type": "fuse",
+      "group": "A",
+      "x": 48,
+      "y": 248
+    },
+    "U1": {
+      "type": "pololu",
+      "group": "A",
+      "x": 48,
+      "y": 336,
+      "sub": "Buck 12 → 5 V"
+    },
+    "F8": {
+      "type": "fuse",
+      "group": "A",
+      "x": 296,
+      "y": 352
+    },
+    "F7": {
+      "type": "fuse",
+      "group": "A",
+      "x": 296,
+      "y": 432
+    },
+    "F2": {
+      "type": "fuse",
+      "group": "A",
+      "x": 328,
+      "y": 936
+    },
+    "F3": {
+      "type": "fuse",
+      "group": "A",
+      "x": 328,
+      "y": 1024
+    },
+    "F4": {
+      "type": "fuse",
+      "group": "A",
+      "x": 328,
+      "y": 1120
+    },
+    "F5": {
+      "type": "fuse",
+      "group": "A",
+      "x": 328,
+      "y": 1208
+    },
+    "F6": {
+      "type": "fuse",
+      "group": "A",
+      "x": 328,
+      "y": 1296
+    },
+    "GND": {
+      "type": "gnd",
+      "group": "A",
+      "x": 48,
+      "y": 1560,
+      "label": "Masse (GND)",
+      "sub": "Sternpunkt an X2 Minus",
+      "prio": "1",
+      "info": "Alle Massen laufen sternförmig zur Minusklemme von X2 (E86). Leistungs- und Signalmasse getrennt bis zum Sternpunkt. Über das Netzteil mit dem Schutzleiter verbunden."
+    },
+    "Q1": {
+      "type": "to220",
+      "group": "B",
+      "x": 624,
+      "y": 104,
+      "sub": "Hauptschalter (high-side)"
+    },
+    "U3": {
+      "type": "to92",
+      "group": "B",
+      "x": 808,
+      "y": 120,
+      "sub": "3,3 V Watchdog"
+    },
+    "U2": {
+      "type": "dip",
+      "group": "B",
+      "x": 960,
+      "y": 112,
+      "pins": 8,
+      "sub": "Watchdog"
+    },
+    "X3": {
+      "type": "header",
+      "group": "B",
+      "x": 960,
+      "y": 328,
+      "poles": 6,
+      "sub": "ISP (Option)"
+    },
+    "U4": {
+      "type": "devkit",
+      "group": "C",
+      "x": 608,
+      "y": 544
+    },
+    "U5": {
+      "type": "dip",
+      "group": "C",
+      "x": 960,
+      "y": 576,
+      "pins": 28,
+      "sub": "I/O-Erweiterung"
+    },
+    "U6": {
+      "type": "dip",
+      "group": "D",
+      "x": 1176,
+      "y": 96,
+      "pins": 20,
+      "sub": "Pegelwandler"
+    },
+    "U7": {
+      "type": "dip",
+      "group": "D",
+      "x": 1176,
+      "y": 368,
+      "pins": 20,
+      "sub": "Pegelwandler"
+    },
+    "X4": {
+      "type": "boxheader",
+      "group": "D",
+      "x": 1416,
+      "y": 168,
+      "sub": "HUB75"
+    },
+    "X5": {
+      "type": "jst",
+      "group": "D",
+      "x": 1416,
+      "y": 440,
+      "poles": 2,
+      "sub": "Matrix-Strom"
+    },
+    "PANEL": {
+      "type": "panel",
+      "group": "D",
+      "x": 1560,
+      "y": 232,
+      "label": "LED-Matrix",
+      "sub": "Houkem P1.25 64×32",
+      "prio": "1",
+      "extern": true,
+      "info": "RGB-Matrix über HUB75 (Flachbandkabel) und eigene 5-V-Zuleitung. Pin 1 am Panel mit „MARK“ markiert.",
+      "docs": "hardware_design/display_and_controls/led_matrix.md"
+    },
+    "X6": {
+      "type": "header",
+      "group": "E",
+      "x": 1184,
+      "y": 664,
+      "poles": 4,
+      "sub": "Encoder"
+    },
+    "ENC": {
+      "type": "knob",
+      "group": "E",
+      "x": 1408,
+      "y": 648,
+      "label": "Drehencoder",
+      "sub": "Elma E33-VT6C2, 32 Rasten",
+      "prio": "2",
+      "extern": true,
+      "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Bestellt als E33-VT6C2-M45T mit 32 Rasten, eine Raste ist ein halber Signalzyklus (E120, Folgen für die Firmware in der Verbindungstabelle). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
+      "docs": "hardware_design/display_and_controls/encoder.md"
+    },
+    "X24": {
+      "type": "header",
+      "group": "E",
+      "x": 1184,
+      "y": 888,
+      "poles": 2,
+      "sub": "Piezo"
+    },
+    "LS1": {
+      "type": "piezo",
+      "group": "E",
+      "x": 1408,
+      "y": 856,
+      "sub": "Piezo-Signalgeber"
+    },
+    "X7": {
+      "type": "header",
+      "group": "F",
+      "x": 1768,
+      "y": 80,
+      "poles": 3,
+      "sub": "Temp. 1"
+    },
+    "T1": {
+      "type": "probe",
+      "group": "F",
+      "x": 1992,
+      "y": 72,
+      "label": "Temperaturfühler 1",
+      "sub": "DS18B20 (KIT0021)",
+      "prio": "4",
+      "extern": true,
+      "info": "Wassertemperatur, eigener 1-Wire-Bus (E70).",
+      "docs": "hardware_design/sensors/temperature.md"
+    },
+    "X8": {
+      "type": "header",
+      "group": "F",
+      "x": 1768,
+      "y": 184,
+      "poles": 3,
+      "sub": "Temp. 2"
+    },
+    "T2": {
+      "type": "probe",
+      "group": "F",
+      "x": 1992,
+      "y": 176,
+      "label": "Temperaturfühler 2",
+      "sub": "DS18B20 (KIT0021)",
+      "prio": "4",
+      "extern": true,
+      "info": "Zweiter Wasserfühler, eigener 1-Wire-Bus (E70).",
+      "docs": "hardware_design/sensors/temperature.md"
+    },
+    "T3": {
+      "type": "probe",
+      "group": "F",
+      "x": 1992,
+      "y": 272,
+      "label": "Kühlkörperfühler",
+      "sub": "DS18B20",
+      "prio": "6",
+      "extern": true,
+      "info": "Am Kühlkörper des AQ-75C, parallel am Bus von Fühler 2. Ab Stufe 3.",
+      "docs": "hardware_design/overview.md"
+    },
+    "U8": {
+      "type": "module",
+      "group": "F",
+      "x": 1768,
+      "y": 384,
+      "sub": "RTC DS3231",
+      "color": "#1f6fb2"
+    },
+    "X10": {
+      "type": "header",
+      "group": "F",
+      "x": 1768,
+      "y": 512,
+      "poles": 4,
+      "sub": "Licht"
+    },
+    "U9": {
+      "type": "module",
+      "group": "F",
+      "x": 1992,
+      "y": 496,
+      "sub": "Lichtsensor VEML7700",
+      "am_kabel": true,
+      "color": "#1d1d1f"
+    },
+    "X11": {
+      "type": "header",
+      "group": "F",
+      "x": 1768,
+      "y": 616,
+      "poles": 4,
+      "sub": "Leitwert"
+    },
+    "U10": {
+      "type": "module",
+      "group": "F",
+      "x": 1992,
+      "y": 600,
+      "sub": "Leitwert EZO-EC",
+      "am_kabel": true,
+      "color": "#2b2b2b"
+    },
+    "X12": {
+      "type": "header",
+      "group": "F",
+      "x": 1768,
+      "y": 720,
+      "poles": 3,
+      "sub": "Füllstand 1"
+    },
+    "L1": {
+      "type": "level",
+      "group": "F",
+      "x": 1992,
+      "y": 704,
+      "label": "Füllstand 1",
+      "sub": "SEN0205, Arbeitsniveau",
+      "prio": "4",
+      "extern": true,
+      "info": "Optischer Sensor. Kabelbruch liest „nass“: die ATO pumpt dann nicht (E92).",
+      "docs": "hardware_design/sensors/water_level.md"
+    },
+    "X13": {
+      "type": "header",
+      "group": "F",
+      "x": 1768,
+      "y": 824,
+      "poles": 3,
+      "sub": "Füllstand 2"
+    },
+    "L2": {
+      "type": "level",
+      "group": "F",
+      "x": 1992,
+      "y": 808,
+      "label": "Füllstand 2",
+      "sub": "SEN0205, Überfüllschutz",
+      "prio": "4",
+      "extern": true,
+      "info": "Zweiter Pegelpunkt als Überfüllschutz. Kabelbruch = nass = Alarm (E92).",
+      "docs": "hardware_design/sensors/water_level.md"
+    },
+    "X14": {
+      "type": "header",
+      "group": "F",
+      "x": 1768,
+      "y": 928,
+      "poles": 3,
+      "sub": "Leck"
+    },
+    "LEAK": {
+      "type": "leak",
+      "group": "F",
+      "x": 1992,
+      "y": 912,
+      "label": "Leckagesensor",
+      "sub": "Adafruit 4965",
+      "prio": "4",
+      "extern": true,
+      "info": "Am Rucksackboden. Kabelbruch = Leck-Alarm (E79).",
+      "docs": "hardware_design/sensors/overview.md"
+    },
+    "M1": {
+      "type": "d4184",
+      "group": "G",
+      "x": 608,
+      "y": 1152,
+      "sub": "CO2"
+    },
+    "X15": {
+      "type": "jack",
+      "group": "G",
+      "x": 1040,
+      "y": 1160,
+      "sub": "„CO2“"
+    },
+    "CO2V": {
+      "type": "valve",
+      "group": "G",
+      "x": 1208,
+      "y": 1144,
+      "label": "CO2-Magnetventil",
+      "sub": "12 V, Freilaufdiode D4",
+      "prio": "2",
+      "extern": true,
+      "info": "Erste Last, die den Tieren schaden kann. Sicherer Zustand: zu.",
+      "docs": "hardware_design/actuators/co2.md"
+    },
+    "M2": {
+      "type": "d4184",
+      "group": "G",
+      "x": 608,
+      "y": 1280,
+      "sub": "Nebler"
+    },
+    "U13": {
+      "type": "module",
+      "group": "G",
+      "x": 832,
+      "y": 1152,
+      "sub": "Strom Nebler"
+    },
+    "U11": {
+      "type": "pololu",
+      "group": "G",
+      "x": 832,
+      "y": 1280,
+      "sub": "Boost 12 → 24 V"
+    },
+    "X16": {
+      "type": "jack",
+      "group": "G",
+      "x": 1040,
+      "y": 1288,
+      "sub": "„NEBEL 24 V“"
+    },
+    "MIST": {
+      "type": "mist",
+      "group": "G",
+      "x": 1208,
+      "y": 1272,
+      "label": "Nebler",
+      "sub": "DOOA Mistflow, 24 V",
+      "prio": "3",
+      "extern": true,
+      "info": "Hinter dem Hauptschalter (E46). Der ganze Boost hängt an der geschalteten Masse NEB_GND.",
+      "docs": "hardware_design/actuators/mister.md"
+    },
+    "M3": {
+      "type": "d4184",
+      "group": "G",
+      "x": 608,
+      "y": 1408,
+      "sub": "Umwälzpumpe"
+    },
+    "U14": {
+      "type": "module",
+      "group": "G",
+      "x": 832,
+      "y": 1408,
+      "sub": "Strom Pumpe"
+    },
+    "X17": {
+      "type": "jst",
+      "group": "G",
+      "x": 1040,
+      "y": 1424,
+      "poles": 2,
+      "sub": "Pumpe"
+    },
+    "UWP": {
+      "type": "pump",
+      "group": "G",
+      "x": 1208,
+      "y": 1408,
+      "label": "Umwälzpumpe",
+      "sub": "5 V, sicherer Zustand: an",
+      "prio": "3",
+      "extern": true,
+      "info": "Einzige Last, die ohne Signal läuft (E58, E95). Hängt vor dem Hauptschalter am 5-V-Kreis.",
+      "docs": "hardware_design/actuators/circulation_pump.md"
+    },
+    "M4": {
+      "type": "d4184",
+      "group": "G",
+      "x": 608,
+      "y": 1536,
+      "sub": "Heizer"
+    },
+    "X20": {
+      "type": "jack",
+      "group": "G",
+      "x": 952,
+      "y": 1552,
+      "sub": "Heizer 1"
+    },
+    "X21": {
+      "type": "jack",
+      "group": "G",
+      "x": 1080,
+      "y": 1552,
+      "sub": "Heizer 2"
+    },
+    "HEIZ": {
+      "type": "heater",
+      "group": "G",
+      "x": 1208,
+      "y": 1536,
+      "label": "Heizer",
+      "sub": "Nissō, 12 V",
+      "prio": "6",
+      "extern": true,
+      "info": "Stufe 2 des Temperaturplans. Ein Gate für beide Heizer (E97).",
+      "docs": "hardware_design/actuators/heating.md"
+    },
+    "U12": {
+      "type": "pololu",
+      "group": "G",
+      "x": 1440,
+      "y": 1168,
+      "sub": "Buck 12 → 6 V"
+    },
+    "Q9": {
+      "type": "to220",
+      "group": "G",
+      "x": 1664,
+      "y": 1136,
+      "sub": "ATO-Schalter"
+    },
+    "X18": {
+      "type": "header",
+      "group": "G",
+      "x": 1872,
+      "y": 1168,
+      "poles": 3,
+      "sub": "ATO"
+    },
+    "ATO": {
+      "type": "pump",
+      "group": "G",
+      "x": 2056,
+      "y": 1144,
+      "label": "ATO-Pumpe",
+      "sub": "DFR0523, 6 V",
+      "prio": "4",
+      "extern": true,
+      "info": "Nachfüllen mit Osmosewasser. Kritische Last (Überschwemmung). Servo-Signal nie im Rückwärtsbereich.",
+      "docs": "hardware_design/actuators/dosing_pumps.md"
+    },
+    "Q11": {
+      "type": "to220",
+      "group": "G",
+      "x": 1664,
+      "y": 1280,
+      "sub": "Dünger-Schalter"
+    },
+    "X19": {
+      "type": "header",
+      "group": "G",
+      "x": 1872,
+      "y": 1312,
+      "poles": 3,
+      "sub": "Dünger"
+    },
+    "DUENG": {
+      "type": "pump",
+      "group": "G",
+      "x": 2056,
+      "y": 1288,
+      "label": "Dünger-Pumpe",
+      "sub": "DFR0523, 6 V",
+      "prio": "4",
+      "extern": true,
+      "info": "Gleicher Pumpentyp wie ATO (E42), eigener Schalter (V67).",
+      "docs": "hardware_design/actuators/dosing_pumps.md"
+    },
+    "M5": {
+      "type": "d4184",
+      "group": "G",
+      "x": 1440,
+      "y": 1424,
+      "sub": "Peltier (Stufe 3)"
+    },
+    "M6": {
+      "type": "bts7960",
+      "group": "G",
+      "x": 1440,
+      "y": 1552,
+      "sub": "H-Brücke (Stufe 4)"
+    },
+    "X22": {
+      "type": "terminal",
+      "group": "G",
+      "x": 1872,
+      "y": 1440,
+      "sub": "Peltier"
+    },
+    "PELT": {
+      "type": "peltier",
+      "group": "G",
+      "x": 2056,
+      "y": 1424,
+      "label": "Peltier-Kühler",
+      "sub": "DYT AQ-75C, umgebaut",
+      "prio": "6",
+      "extern": true,
+      "info": "Kühlt im Sommer. Stufe 3 über M5, Stufe 4 (heizen per Umpolen) über die H-Brücke M6 (E40).",
+      "docs": "hardware_design/actuators/cooling.md"
+    },
+    "X23": {
+      "type": "header",
+      "group": "G",
+      "x": 1872,
+      "y": 1584,
+      "poles": 4,
+      "sub": "Lüfter"
+    },
+    "FAN": {
+      "type": "fan",
+      "group": "G",
+      "x": 2056,
+      "y": 1552,
+      "label": "Lüfter",
+      "sub": "Noctua, 12 V PWM",
+      "prio": "6",
+      "extern": true,
+      "info": "Kühlkörperlüfter des Peltier. Masse fest an GND, nie an PELT− (E98).",
+      "docs": "hardware_design/actuators/cooling.md"
+    }
+  },
+  "owners": {
+    "Q2": "Q1",
+    "Q3": "Q1",
+    "Q4": "U2",
+    "Q5": "LS1",
+    "Q6": "LS1",
+    "Q7": "LS1",
+    "Q8": "M3",
+    "Q10": "Q9",
+    "Q12": "Q11",
+    "Q13": "X23",
+    "X9": "U8"
+  },
+  "aliases": [
+    [
+      "Netzteil",
+      "PSU"
+    ],
+    [
+      "ESP32|GPIO\\d+|J[13]-\\d+",
+      "U4"
+    ],
+    [
+      "MCP23017|GP[AB]\\d",
+      "U5"
+    ],
+    [
+      "ATtiny|\\bPB\\d",
+      "U2"
+    ],
+    [
+      "HUB75",
+      "X4"
+    ],
+    [
+      "Matrix POWER1",
+      "PANEL"
+    ],
+    [
+      "Encoder|KY-040",
+      "ENC"
+    ],
+    [
+      "\\bRTC\\b",
+      "U8"
+    ],
+    [
+      "Lichtsensor",
+      "U9"
+    ],
+    [
+      "EZO",
+      "U10"
+    ],
+    [
+      "Kühlkörperfühler",
+      "T3"
+    ],
+    [
+      "DS18B20 Nr\\. 1",
+      "T1"
+    ],
+    [
+      "DS18B20 Nr\\. 2",
+      "T2"
+    ],
+    [
+      "Bus 2",
+      "X8"
+    ],
+    [
+      "Füllstand 1",
+      "L1"
+    ],
+    [
+      "Füllstand 2",
+      "L2"
+    ],
+    [
+      "Leckagesensor",
+      "LEAK"
+    ],
+    [
+      "Peltier",
+      "PELT"
+    ],
+    [
+      "`\\+12V_IN`",
+      "X2"
+    ],
+    [
+      "`\\+12V_F1`",
+      "F1"
+    ],
+    [
+      "`\\+12V_SW`",
+      "Q1"
+    ],
+    [
+      "`\\+12V_F(\\d)`",
+      "F\\1"
+    ],
+    [
+      "`\\+5V`",
+      "U1"
+    ],
+    [
+      "`\\+3V3_WD`",
+      "U3"
+    ],
+    [
+      "`\\+3V3`",
+      "U4"
+    ],
+    [
+      "`\\+6V_P`",
+      "U12"
+    ],
+    [
+      "`\\+24V_NEB`",
+      "U11"
+    ],
+    [
+      "`CO2−`",
+      "M1"
+    ],
+    [
+      "\\bGND\\b|Leistungsmasse|Signalmasse|Sternpunkt",
+      "GND"
+    ]
+  ],
+  "net_pins": {
+    "`+3V3`": [
+      "U4",
+      "J1-1"
+    ]
+  },
+  "cables": [
+    {
+      "from": "X4",
+      "to": "PANEL",
+      "label": "Flachbandkabel 16-polig (W2)",
+      "prio": "1"
+    },
+    {
+      "from": "X5",
+      "to": "PANEL",
+      "label": "Matrix-Strom, JST-XH, AWG 22",
+      "prio": "1"
+    },
+    {
+      "from": "X24",
+      "to": "LS1",
+      "label": "Piezo-Kabel",
+      "prio": "2"
+    },
+    {
+      "from": "X14",
+      "to": "LEAK",
+      "label": "Kabel zum Rucksackboden",
+      "prio": "4"
+    },
+    {
+      "from": "X15",
+      "to": "CO2V",
+      "label": "Hohlstecker 5,5 × 2,1, Mitte Plus",
+      "prio": "2"
+    },
+    {
+      "from": "X16",
+      "to": "MIST",
+      "label": "Hohlstecker 5,5 × 2,1, Mitte Plus",
+      "prio": "3"
+    },
+    {
+      "from": "X17",
+      "to": "UWP",
+      "label": "JST-XH 2-polig",
+      "prio": "3"
+    },
+    {
+      "from": "X18",
+      "to": "ATO",
+      "label": "Adapterkabel der Pumpe (D, +, −)",
+      "prio": "4"
+    },
+    {
+      "from": "X19",
+      "to": "DUENG",
+      "label": "Adapterkabel der Pumpe (D, +, −)",
+      "prio": "4"
+    },
+    {
+      "from": "X20",
+      "to": "HEIZ",
+      "label": "Hohlstecker, Maß nach dem Nissō",
+      "prio": "6"
+    },
+    {
+      "from": "X21",
+      "to": "HEIZ",
+      "label": "Hohlstecker, Maß nach dem Nissō",
+      "prio": "6"
+    },
+    {
+      "from": "X22",
+      "to": "PELT",
+      "label": "1,5 mm², Thermoschalter des Originals in Reihe",
+      "prio": "6"
+    },
+    {
+      "from": "X23",
+      "to": "FAN",
+      "label": "Lüfterstecker 4-polig",
+      "prio": "6"
+    }
+  ]
+}

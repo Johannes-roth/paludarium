@@ -8,11 +8,11 @@ Steuergerät für ein Nano-Paludarium (DOOA System Terra 30) im Schlafzimmer. Es
 
 Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („Vibe-Coding“). Erklärungen kurz und verständlich halten, Fachbegriffe beim ersten Auftreten erklären. Sprache in Gesprächen: **Deutsch**, auch über englische Inhalte. Doku und Commits vorerst Deutsch, ab Teil C des Umbaus Englisch (E125).
 
-Wo das Projekt steht und was als Nächstes kommt: [overview](getting_started/overview.md#wo-das-projekt-steht), „Wo das Projekt steht“, und [project_plan](project/project_plan.md).
+Wo das Projekt steht und was als Nächstes kommt: [overview](project/overview.md#wo-das-projekt-steht), „Wo das Projekt steht“, und [project_plan](project/project_plan.md).
 
 ## Regeln, die nie gebrochen werden
 
-Aus den Leitprinzipien in [`getting_started/overview.md`](getting_started/overview.md#die-leitprinzipien):
+Aus den Leitprinzipien in [`project/overview.md`](project/overview.md#die-leitprinzipien):
 
 1. **Lebenswichtiges läuft lokal.** Nichts, was die Tiere schützt, darf von WLAN, Apple Home oder dem Backend abhängen.
 2. **Das Gerät hat das letzte Wort.** Befehle von außen sind Wünsche und werden gegen die eigenen Grenzen geprüft.
@@ -20,7 +20,7 @@ Aus den Leitprinzipien in [`getting_started/overview.md`](getting_started/overvi
 4. **Nach einem Fehler wird nichts nachgeholt** (E9).
 5. **Calm Tech:** dunkel und still ist der Normalzustand.
 
-Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`software/firmware/control.md`](software/firmware/control.md) (Verriegelungen) und [`software/firmware/safety.md`](software/firmware/safety.md) (Ausfallszenarien). Im Zweifel nachfragen statt annehmen.
+Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`software_design/firmware/control.md`](software_design/firmware/control.md) (Verriegelungen) und [`software_design/firmware/safety.md`](software_design/firmware/safety.md) (Ausfallszenarien). Im Zweifel nachfragen statt annehmen.
 
 ## Arbeitsweise
 
@@ -39,16 +39,16 @@ Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese 
 
 ## Wo was steht
 
-Jeder Bereich hat eine `index.md` mit einem Satz zu jeder Datei. Dort zuerst nachsehen und nur öffnen, was gebraucht wird. Die [README](README.md) führt zu allen Bereichen.
+Was in einer Datei steht, zeigt ihre `description` im Frontmatter. Zuerst die Beschreibungen ansehen (z. B. `grep -r '^description:' hardware_design/`) und nur öffnen, was gebraucht wird. Die [README](README.md) führt zu allen Bereichen.
 
-- **Einstieg ins Konzept:** [`getting_started/overview.md`](getting_started/overview.md): Leitprinzipien, Systemüberblick, wo das Projekt steht. Begriffe im [Glossar](getting_started/glossary.md), Doku-Regeln in [`project/doc_rules.md`](project/doc_rules.md).
+- **Einstieg ins Konzept:** [`project/overview.md`](project/overview.md): Leitprinzipien, Systemüberblick, wo das Projekt steht. Begriffe im [Glossar](project/glossary.md), Doku-Regeln in [`project/doc_rules.md`](project/doc_rules.md).
 - **Entscheidungen:** [`project/decisions.md`](project/decisions.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
 - **Offene Fragen:** nur in [`project/open_questions.md`](project/open_questions.md).
-- **Review-Funde:** in [`project/open_questions.md`](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“. Ablauf und Checkliste des Technik-Reviews: [`project/review.md`](project/review.md). Protokolle abgeschlossener Reviews im Archiv ([`archive/`](archive/index.md), nur lesen, wenn danach gefragt wird).
+- **Review-Funde:** in [`project/open_questions.md`](project/open_questions.md), „Review“, unter „Funde für den Doku-Review“. Ablauf und Checkliste des Technik-Reviews: [`project/review.md`](project/review.md). Protokolle abgeschlossener Reviews im Archiv ([`archive/`](archive/), nur lesen, wenn danach gefragt wird).
 - **Projektplan (Reihenfolge, Prioritäten):** [`project/project_plan.md`](project/project_plan.md).
-- **Hardware:** Wer in `hardware/` arbeitet, liest zuerst [`hardware/CLAUDE.md`](hardware/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware/connection_table.md`](hardware/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“.
-- **Software (nur das Konzept):** [`software/`](software/index.md): Architektur, Firmware in [`software/firmware/`](software/firmware/index.md), Plattform, Apple Home. Der Code bekommt einen eigenen Hauptordner (E128).
-- **Bedienung und Alarme:** [`ux_design/`](ux_design/index.md). **Gehäuse, Vorratstanks, Becken:** [`industrial_design/`](industrial_design/index.md).
+- **Hardware:** Wer in `hardware_design/` arbeitet, liest zuerst [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Folgen für die Firmware“. Der Einkauf (Bestellliste, Preismatrix, Octopart) liegt in [`hardware_design/procurement/`](hardware_design/procurement/).
+- **Software (nur das Konzept):** [`software_design/`](software_design/): Architektur, Firmware in [`software_design/firmware/`](software_design/firmware/), Plattform, Apple Home. Der Code kommt in den Hauptordner `src/` (E133).
+- **Bedienung und Alarme:** [`ux_design/`](ux_design/). **Gehäuse, Vorratstanks, Becken:** [`industrial_design/`](industrial_design/).
 - **Änderungsprotokoll:** [`log.md`](log.md), das Neueste oben.
-- **Archiv:** [`archive/`](archive/index.md): abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. **`archive/` nur lesen, wenn danach gefragt wird.**
+- **Archiv:** [`archive/`](archive/): abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. **`archive/` nur lesen, wenn danach gefragt wird.**
 - **Quellen:** als Link im Abschnitt „Quellen“ der Datei, die sie nutzt. Datenblätter und Anleitungen liegen nicht im Repo (E129).

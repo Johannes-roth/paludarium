@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Das Becken DOOA System Terra 30 und was schon daran hängt (Umwälzpumpe, Nebler, Licht, CO2) im Überblick, sein Aufbau, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
-updated: 2026-11-04
 decisions: [E7, E21, E78]
 ---
 # Becken (DOOA System Terra 30)
@@ -19,11 +18,11 @@ Umwälzpumpe, Nebler und CO2 haben eigene Dateien mit ihren Daten. Hier steht vo
 |---|---|---|
 | Becken | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (B × T × H), Glas 5 mm `[Händler]`. Filter mit 3 Kammern hinter der Rückwand, Kaskade über 6 Wabi-Kusa-Matten |
 | Wasser | – | ca. 10 L gesamt `[Händler]`. ADA empfiehlt Heizer „für 10 L“ `[Hersteller]`. Vorderes Becken innen **29 × 20,5 × 12,5 cm**, befüllbar bis 2 mm unter die Kante `[gemessen]`. Brutto also höchstens ca. 7,3 L, abzüglich Bodengrund und Hardscape |
-| Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten | Daten in [circulation_pump](../hardware/actuators/circulation_pump.md). Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
-| Nebler | **DOOA Mistflow** | Daten und Versorgung in [mister](../hardware/actuators/mister.md) |
+| Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten | Daten in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
+| Nebler | **DOOA Mistflow** | Daten und Versorgung in [mister](../hardware_design/actuators/mister.md) |
 | Licht | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1.200–1.500 lm, 7.500–8.500 K, 54 LEDs à 0,3 W, Lebensdauer > 30.000 h, Betrieb 0–35 °C `[Hersteller]`. Nur Touch-Ein/Aus, kein Dimmer. Netzteil Fuyuan FY2101200: **LED-Treiber 18–24 V / 0,8 A**, Ausgang 24 V DC / 0,8 A, Mitte Plus `[Typenschild]` |
 | Abdeckung | DOOA Glass Cover für Terra 30 | 28,2 × 9,5 cm `[Händler]`, deckt nur einen Streifen ab. Becken sonst oben offen |
-| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden**, Details in [co2](../hardware/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]`, gebraucht wird sie nicht (E78, unten) |
+| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden**, Details in [co2](../hardware_design/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]`, gebraucht wird sie nicht (E78, unten) |
 
 ## Aufbau des System Terra 30
 
@@ -66,10 +65,10 @@ Umwälzpumpe, Nebler und CO2 haben eigene Dateien mit ihren Daten. Hier steht vo
   - **Mehr** wird es durch die Filterkammern, die über die Schlitze mit dem vorderen Becken verbunden sind. Ihre Fläche ist noch nicht gemessen ([open_questions](../project/open_questions.md), „Fläche der Filterkammern“).
   - Grob: 1 mm Pegel ≈ 60 ml, 3 mm Sensorabstand ≈ 180 ml. Nachgemessen wird mit dem Messbecher ([open_questions](../project/open_questions.md#früh-am-prototyp-testen)).
 - **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7, [refill_tanks](refill_tanks.md)). Wie weit der Pegel unter der Kante liegt und wie groß der Tank damit wird, ist offen ([open_questions](../project/open_questions.md), „Arbeitspegel der ATO festlegen“ und „Vorratsbehälter vs. passiver Schutz“).
-- **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([water_level](../hardware/sensors/water_level.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`. Der Einbauort ist offen ([open_questions](../project/open_questions.md), „Einbauort in den Filterkammern“).
+- **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([water_level](../hardware_design/sensors/water_level.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`. Der Einbauort ist offen ([open_questions](../project/open_questions.md), „Einbauort in den Filterkammern“).
 - **Pumpe beim Wasserwechsel aus** `[Hersteller]`. Passt zum Wartungsmodus.
-- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten in [circulation_pump](../hardware/actuators/circulation_pump.md). Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
-- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [hardware/overview](../hardware/overview.md)).
+- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
+- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [hardware_design/overview](../hardware_design/overview.md)).
 
 ### Licht: DOOA Sol Stand G
 
@@ -91,7 +90,7 @@ Umwälzpumpe, Nebler und CO2 haben eigene Dateien mit ihren Daten. Hier steht vo
 | Alle 3–4 Monate | Schwingplatte des Mistflow tauschen |
 | Alle 2 Wochen (optional) | Aqua Clean AC (Aktivkohle + Aktivtonerde) oben in K2 tauschen |
 
-Übernommen in den Wartungsplan von [operation](../software/firmware/operation.md).
+Übernommen in den Wartungsplan von [operation](../software_design/firmware/operation.md).
 
 ## Quellen
 

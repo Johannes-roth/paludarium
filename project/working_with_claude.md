@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: "Wie der Nutzer Claude Aufgaben stellt: eine Aufgabe pro Chat, Vorlage mit Bedingung für „fertig“, Effort-Stufe und wo Claude arbeitet."
-updated: 2026-11-04
 decisions: [E126]
 ---
 # Arbeiten mit Claude

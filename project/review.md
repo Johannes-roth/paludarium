@@ -2,7 +2,6 @@
 type: review
 status: aktuell
 description: Verfahren des Technik-Reviews in vier Schritten mit der Checkliste nach Fehlerklassen, wann Schritte wiederholt werden, und Verweis auf den Doku-Review.
-updated: 2026-11-04
 decisions: [E47, E107]
 ---
 # Review
@@ -24,14 +23,14 @@ Wann: Der **große Technik-Review** lief, als alle Hardware-Komponenten standen,
 
 Viele Fehler entstehen an den **Schnittstellen zwischen Teilen**: Jedes Teil ist für sich richtig, nur zusammen passt es nicht. Beim Lesen einer Bauteilliste fallen sie nicht auf. Beispiele aus den Gesprächen vom 22. und 23.10.2026:
 
-- Ein Hauptschalter auf der Masse-Seite hätte im Notfall Ströme über die Signalleitungen in den ESP32 geschickt ([watchdog_main_switch](../hardware/watchdog_main_switch.md)).
-- Das Systemschema zeigte den Sicherungsblock **vor** dem Hauptschalter. Dann hätte ein einzelner Schalter mehrere getrennt abgesicherte Zweige schalten müssen, was nicht geht ([power_supply](../hardware/power_supply.md), E48).
-- Die 10-A-Sicherung im Peltier-Zweig löst bei einem Kurzschluss vermutlich nicht aus, weil das Netzteil vorher selbst abschaltet. Erst das Datenblatt des Netzteils hat das gezeigt ([power_supply](../hardware/power_supply.md), E48).
+- Ein Hauptschalter auf der Masse-Seite hätte im Notfall Ströme über die Signalleitungen in den ESP32 geschickt ([watchdog_main_switch](../hardware_design/watchdog_main_switch.md)).
+- Das Systemschema zeigte den Sicherungsblock **vor** dem Hauptschalter. Dann hätte ein einzelner Schalter mehrere getrennt abgesicherte Zweige schalten müssen, was nicht geht ([power_supply](../hardware_design/power_supply.md), E48).
+- Die 10-A-Sicherung im Peltier-Zweig löst bei einem Kurzschluss vermutlich nicht aus, weil das Netzteil vorher selbst abschaltet. Erst das Datenblatt des Netzteils hat das gezeigt ([power_supply](../hardware_design/power_supply.md), E48).
 - Laut Bedienkonzept sollte der Wartungsmodus „alle Pumpen“ stoppen, laut Hardware hing die Umwälzpumpe aber ungeschaltet am 5-V-Kreis. Beim Wasserwechsel wäre sie trocken gelaufen (E58). Fiel erst auf, als Bedienkonzept und Hardware nebeneinander gelesen wurden.
 
 ### Schritt 1 · Schaltplan statt Bauteilliste
 
-Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse bezogen. Zuerst als **Verbindungstabelle**, später als Schaltplan (KiCad, kostenlos). Das ist ohnehin der Schritt vor dem Breadboard. **Ergebnis:** [hardware/connection_table.md](../hardware/connection_table.md), mit einer zusätzlichen Spalte „Prio“ (Hardware-Priorität aus [project_plan](project_plan.md)).
+Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse bezogen. Zuerst als **Verbindungstabelle**, später als Schaltplan (KiCad, kostenlos). Das ist ohnehin der Schritt vor dem Breadboard. **Ergebnis:** [hardware_design/connection_table.md](../hardware_design/connection_table.md), mit einer zusätzlichen Spalte „Prio“ (Hardware-Priorität aus [project_plan](project_plan.md)).
 
 | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Bemerkung |
 |---|---|---|---|---|---|---|
@@ -53,11 +52,11 @@ Die FMEA (*Failure Mode and Effects Analysis*) geht für jedes Teil durch, wie e
 
 Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss.
 
-**Ergebnis:** [hardware/failure_analysis.md](../hardware/failure_analysis.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Entscheidungen daraus: E104, E105, V68, V69.
+**Ergebnis:** [hardware_design/failure_analysis.md](../hardware_design/failure_analysis.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Entscheidungen daraus: E104, E105, V68, V69.
 
 ### Schritt 3 · Checkliste nach Fehlerklassen
 
-Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../hardware/connection_table.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
+Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../hardware_design/connection_table.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
 
 **Durchgang für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers): Protokoll im Archiv mit „[Funde aus Schritt 3](../archive/15_review_protokoll.md#funde-aus-schritt-3-28102026)“ und „[Grenzen dieses Durchgangs](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“, Entscheidungen E108–E112 in [decisions](decisions.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
 
@@ -93,7 +92,7 @@ Frage des Nutzers vom 28.10.2026: Was ist zu tun, wenn später ein Teil dazukomm
 
 - **Gleichwertiger Ersatz** (gleiche Aufgabe, anderer Typ): Datenblätter vergleichen (Spannung, Strom, Pegel, Pins, Wärme), den Prüfpunkt „Ersetzte Teile“ durchgehen, die Verbindungstabelle anpassen und `build.py` laufen lassen.
 - **Neues Teil oder neue Funktion:** Schritte 1 bis 3 für den betroffenen Bereich, also Leitungen in der Verbindungstabelle, Zeilen in der Ausfallanalyse und die Checkliste. Schritt 4 nur, wenn die Änderung nach dem zweiten Blick kommt und eine Funktion dazukommt.
-- In beiden Fällen danach die [Bestellliste](../hardware/order_list.md) nachziehen.
+- In beiden Fällen danach die [Bestellliste](../hardware_design/procurement/order_list.md) nachziehen.
 
 ---
 

@@ -2,12 +2,11 @@
 type: recherche
 status: archiv
 description: Recherche zur ATO-Pumpe aus 10 (Vergleich DC-Getriebemotor gegen Schrittmotor und angesehene Pumpen), Grundlage für E36 und V24, herausgelöst im Umbau B2.
-updated: 2026-11-02
 decisions: [E36, E42]
 ---
 # 10 · Aktorik: Recherche zur ATO-Pumpe
 
-> Herausgelöst aus [10](../hardware/actuators/dosing_pumps.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Anforderung, Erkenntnisse zur Lautstärke und die gewählte Pumpe DFR0523 mit ihrer Ansteuerung stehen weiter in 10. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [10](../hardware_design/actuators/dosing_pumps.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Anforderung, Erkenntnisse zur Lautstärke und die gewählte Pumpe DFR0523 mit ihrer Ansteuerung stehen weiter in 10. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## ATO-Pumpe (Nachfüllen)
 

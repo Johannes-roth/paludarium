@@ -2,12 +2,11 @@
 type: thema
 status: aktuell
 description: Drop-in-Tanks für Osmosewasser und Dünger mit dem Tankventil einer Nespresso-Maschine, Eigenbau aus Acrylglas, Stückliste, Betrieb und Wartung.
-updated: 2026-11-04
 decisions: [E7, E37]
 ---
 # Vorratstanks
 
-Das Gerät braucht zwei Vorräte: **Osmosewasser (RO) für die ATO** und **Flüssigdünger** für die Dünger-Pumpe. Als Standort kommen der schmale Spalt hinter dem Becken und ein Platz unter dem Becken in Frage (E78), das ist offen ([open_questions](../project/open_questions.md)). Hier steht, wie die Tanks gebaut und angeschlossen werden. Die Pumpen stehen in [hardware/actuators/dosing_pumps.md](../hardware/actuators/dosing_pumps.md), der Füllstand im Becken in [hardware/sensors/water_level.md](../hardware/sensors/water_level.md).
+Das Gerät braucht zwei Vorräte: **Osmosewasser (RO) für die ATO** und **Flüssigdünger** für die Dünger-Pumpe. Als Standort kommen der schmale Spalt hinter dem Becken und ein Platz unter dem Becken in Frage (E78), das ist offen ([open_questions](../project/open_questions.md)). Hier steht, wie die Tanks gebaut und angeschlossen werden. Die Pumpen stehen in [hardware_design/actuators/dosing_pumps.md](../hardware_design/actuators/dosing_pumps.md), der Füllstand im Becken in [hardware_design/sensors/water_level.md](../hardware_design/sensors/water_level.md).
 
 ## Anforderungen
 

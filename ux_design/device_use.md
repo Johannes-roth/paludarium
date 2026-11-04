@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: "Bedienung am Gerät nach Calm Tech: was man am Gerät tun kann, die drei Zustände der Anzeige, die Status-Pixel und die LED-Matrix."
-updated: 2026-11-04
 decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116]
 ---
 # Bedienung am Gerät
@@ -24,7 +23,7 @@ Alles hier funktioniert ohne WLAN und ohne Internet.
 
 ### Was man am Gerät tun kann (E51)
 
-Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Zentrale ([platform](../software/platform.md)). Was ohne Davorstehen sinnvoll ist, geht auch dort. **Nur am Gerät** gibt es, was nur Sinn ergibt, wenn man davorsteht und hinsieht: Watchdog-Sperre aufheben und Bauteiltest (E50).
+Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Zentrale ([platform](../software_design/platform.md)). Was ohne Davorstehen sinnvoll ist, geht auch dort. **Nur am Gerät** gibt es, was nur Sinn ergibt, wenn man davorsteht und hinsieht: Watchdog-Sperre aufheben und Bauteiltest (E50).
 
 | Funktion | Hinweise | Wo im Interaktionskonzept |
 |---|---|---|
@@ -44,7 +43,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 - **Tagesstart** auslösen und zurücksetzen: Web-App, zusätzlich Apple Home (E18, E50).
 - **Grenzwerte und alle übrigen Einstellungen:** Web-App (E52).
 - **Neustart:** Den macht der Watchdog bei Problemen selbst. Sonst steht man davor und zieht den Stecker.
-- **Werksreset, Pairing-Modus, Kontoverknüpfung:** Einrichtung über Apple Home, Zurücksetzen per USB am Laptop (siehe „Einrichtung“ in [apple_home](../software/apple_home.md)).
+- **Werksreset, Pairing-Modus, Kontoverknüpfung:** Einrichtung über Apple Home, Zurücksetzen per USB am Laptop (siehe „Einrichtung“ in [apple_home](../software_design/apple_home.md)).
 - **Licht kurz an, Fütterungspause:** Licht über Apple Home, fürs Füttern reicht der Wartungsmodus (V39).
 
 ### Drei Zustände der Anzeige
@@ -62,7 +61,7 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 
 **Keine eigene Status-LED** neben der Matrix, aus Designgründen (E12). **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und der Piezo (Tongeber, [sound_design](sound_design.md)), und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
 
-**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../project/open_questions.md)). Hält der ESP32 OE fest (*Output Enable*, das Signal, das die LEDs der Matrix einschaltet), kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [led_matrix](../hardware/display_and_controls/led_matrix.md)).
+**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../project/open_questions.md)). Hält der ESP32 OE fest (*Output Enable*, das Signal, das die LEDs der Matrix einschaltet), kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [led_matrix](../hardware_design/display_and_controls/led_matrix.md)).
 
 **Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile dauerhaft hell leuchten. Das ist bewusst akzeptiert. **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, das Gerät kurz vom Strom trennen, das Gehäuse öffnen, den Matrix-Stecker X5 abziehen und das Gerät wieder einstecken. Die Umwälzpumpe läuft dann weiter, die Matrix bleibt bis zur Reparatur dunkel.
 
@@ -72,4 +71,4 @@ Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Ze
 - Automatisches Dimmen über Umgebungslichtsensor (LED-Matrizen sind auf kleinster Stufe oft noch hell).
 - Nachtruhe: komplett aus, Aufwecken per Encoder.
 - **Eigene Zeichensprache:** Wenige eigene Icons (Tropfen, Thermometer, Nebelwolke, Welle) plus Zahlen statt Lauftext. **Dazu kurze Textlabels** für alles, was ein Druck auslöst (E61). Mit einer kleinen Pixelschrift passen etwa 10–12 Zeichen in eine Zeile, die Labels müssen also kurz bleiben.
-- **RGB** (E38): Houkem P1.25, 64 × 32 Pixel, sichtbare Fläche 80 × 40 mm. Details in [led_matrix](../hardware/display_and_controls/led_matrix.md).
+- **RGB** (E38): Houkem P1.25, 64 × 32 Pixel, sichtbare Fläche 80 × 40 mm. Details in [led_matrix](../hardware_design/display_and_controls/led_matrix.md).
