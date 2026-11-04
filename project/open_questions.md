@@ -21,7 +21,7 @@ decisions: [E107, E125, E127, E128, E129]
 - [ ] **Leckagesensor auf Dauer:** Keine Vergoldung angegeben. Die Bahnen sind fast immer trocken und müssen trotzdem nach Jahren noch auslösen. Nach einem echten Leck tauschen?
 - [ ] **ATO-Grenzen:** maximale Laufzeit pro Nachfüllvorgang und pro Tag; nach wie vielen Tagen ohne Nachfüllen gewarnt wird.
 - [ ] **SMA-Steckverbindungen der EC-Sonde:** Wo sitzen sie (Sonde ↔ Verlängerung ↔ Carrier Board), damit sie trocken bleiben? Kabellänge der Mini-Sonde beim Auspacken prüfen (Quellen nennen 45 cm bzw. 1 m).
-- [ ] **Temperatur:** **2× DFRobot KIT0021 gewählt** (22.10.2026), siehe [temperature](../hardware/sensors/temperature.md). Noch offen:
+- [ ] **Temperatur** (2× DFRobot KIT0021, [temperature](../hardware/sensors/temperature.md)):
   - Ablauf des Offset-Abgleichs bei der Inbetriebnahme (Referenzthermometer?). Wie bei der Kalibrierung naheliegend geführt über die Web-App (E54), noch nicht entschieden.
 - [ ] **5-V-Budget:** Entschärft durch den 5,5-A-Buck (Pololu D36V50F5, 22.10.2026). Bleibt zu messen: Die RGB-Matrix zieht bei vollem Weiß geschätzt 1–2 A. Geplant: Strombegrenzung in der Firmware, echten Verbrauch nach Ankunft messen ([led_matrix](../hardware/display_and_controls/led_matrix.md)).
 - [ ] **H-Brücke BTS7960 an 3,3 V** (Stufe 4, E83): Fertige Module haben meist einen Eingangsbaustein für 5-V-Signale, der MCP23017 liefert 3,3 V. Erkennt das Modul sie sicher? Sonst anpassen, z. B. Versorgung des Eingangsbausteins auf 3,3 V, ein HCT-Puffer oder je ein BC547. Beim Kauf des Moduls klären.
@@ -42,7 +42,7 @@ decisions: [E107, E125, E127, E128, E129]
 - [ ] **Zeichen für „öffnet etwas“** (Anregung aus [16](../archive/16_vorbilder_drehbedienung.md), iPod): „›“ hinter Einträgen, die eine Unterseite öffnen, im Unterschied zu Buttons, die sofort auslösen (passt zu E61 und zur Frage „Menüeinträge mit ‚Starten‘“ unten).
 - [ ] **Wartung überall sichtbar machen** (E64): Rahmen in der Wartungsfarbe, Statusleiste oder atmende Pixel in der Wartungsfarbe? Favorit: Rahmen plus atmende Pixel. Eine Statusleiste kostet Höhe, ein Rahmen kann nur einen Zustand eindeutig zeigen.
 - [ ] **Alarmseite:** Was ist die zweite Option neben „Gesehen“? Kandidaten: „Wartung“ („ich kümmere mich drum“, passt zu V34) oder „Details“ (Verlauf des Werts, seit wann, wie schnell). Endgültiges Label für „Gesehen“ (Alternative „Ton aus“).
-- [ ] **Alarmkatalog anlegen (E113),** vor der Firmware für die Alarme: eine Zeile pro Alarm, eine Spalte pro Frage (was ist passiert, wie dringend, mögliche Gründe, was hat das Gerät getan, Optionen, was prüfen, zurück zum Normalbetrieb), dazu welche Alarme Folgen anderer sind und gebündelt werden. Quellen: [Ausfallanalyse](../hardware/failure_analysis.md) und „Folgen für die Firmware“ in der [Verbindungstabelle](../hardware/connection_table.md). Beantwortet pro Alarm auch die Frage nach dem zweiten Button (oben). Er kommt nach dem Umzug in `ux_design/alarms.md` (E128, „Zielstruktur für B4d“ unten). **Schon offen beim Leck:** Wie lange bleibt der Nebler nach „Nebler stoppen“ aus (E110)? Laufen ATO und Dünger von selbst wieder an, wenn der Sensor trocken ist?
+- [ ] **Alarmkatalog anlegen (E113),** vor der Firmware für die Alarme: eine Zeile pro Alarm, eine Spalte pro Frage (was ist passiert, wie dringend, mögliche Gründe, was hat das Gerät getan, Optionen, was prüfen, zurück zum Normalbetrieb), dazu welche Alarme Folgen anderer sind und gebündelt werden. Quellen: [Ausfallanalyse](../hardware/failure_analysis.md) und „Folgen für die Firmware“ in der [Verbindungstabelle](../hardware/connection_table.md). Beantwortet pro Alarm auch die Frage nach dem zweiten Button (oben). Er kommt in [alarms](../ux_design/alarms.md) (E113). **Schon offen beim Leck:** Wie lange bleibt der Nebler nach „Nebler stoppen“ aus (E110)? Laufen ATO und Dünger von selbst wieder an, wenn der Sensor trocken ist?
 - [ ] **Hinweis auf einen Alarm während der Bedienung** (E63): Die Paginierung ist nur beim Drehen sichtbar. Reicht dann der rote Punkt plus Ton, oder braucht es ein dauerhaftes Zeichen, solange man auf einer anderen Seite ist?
 - [ ] **Bleibt die Alarmseite fest, solange der Ton läuft?** Früher vorgeschlagen (Drehen wechselt die Seite nicht, damit „Gesehen“ immer sichtbar ist), vor E63. Passt das zu „nie wegreißen“, oder entfällt es?
 - [ ] **Menüeinträge mit „Starten“:** Ist jeder Eintrag (Nebel, Nachfüllen, Düngen, Wartung) eine Seite mit dem Button „Starten“? Hat „Starten“ beim Durchdrehen des Menüs den Fokus, startet ein versehentlicher Doppeldruck sofort eine Aktion. Alternative: Eintrag öffnet erst eine Unterseite.
@@ -136,7 +136,7 @@ decisions: [E107, E125, E127, E128, E129]
 - [ ] **Vorsichtig hochfahren** nach jedem Neustart: erst Sensoren lesen und prüfen, dann den Hauptschalter freigeben.
 - [ ] **Startablauf aus der Verbindungstabelle übernehmen** (Abschnitt „Folgen für die Firmware“): MCP23017 nach jedem Start neu setzen (ein Software-Neustart setzt ihn nicht zurück), umgekehrte Logik bei Umwälzpumpe und Lüfter, Servo-Signal nur bei eingeschaltetem Pumpenschalter, Konsole über natives USB.
 - [ ] **Neustarts protokollieren und eskalieren:** Jeder Watchdog-Neustart ein digitaler Hinweis, wiederholt ohne Reaktion ein Alarm, Sperre mit Alarm (E45). Wie erfährt der ESP32 nach dem Booten, dass der Neustart vom Watchdog kam? Der Grund erscheint auch auf der Info-Seite (E51).
-- [ ] **„Notbetrieb“ bei flackerndem Strom klären** (neu beim Umbau, Teil A, 01.11.2026): In [safety](../software/firmware/safety.md), „Ausfallszenarien“, steht bei flackerndem Strom „Boot-Schleifen erkennen → Notbetrieb“. Was das sein soll, steht nirgends. Für den toten I²C-Bus ist ein Notbetrieb verworfen (V68), und Neustart-Schleifen sperren nach N Versuchen (E45, E48). Ist hier dasselbe gemeint, also mitzählen und sperren? Oder eine eigene Regel, z. B. Peltier erst nach einer Weile stabiler Versorgung wieder an?
+- [ ] **„Notbetrieb“ bei flackerndem Strom klären:** In [safety](../software/firmware/safety.md), „Ausfallszenarien“, steht bei flackerndem Strom „Boot-Schleifen erkennen → Notbetrieb“. Was das sein soll, steht nirgends. Für den toten I²C-Bus ist ein Notbetrieb verworfen (V68), und Neustart-Schleifen sperren nach N Versuchen (E45, E48). Ist hier dasselbe gemeint, also mitzählen und sperren? Oder eine eigene Regel, z. B. Peltier erst nach einer Weile stabiler Versorgung wieder an?
 - [ ] **Neustart-Schleife durch Kurzschluss erkennen** (E48): Vor dem Freigeben vermerken „Freigabe läuft“ (seit E119 im Flash des ESP32, NVS, der Zusatzspeicher des DS3232 entfällt), nach einigen Sekunden stabilen Betriebs löschen. Steht der Vermerk beim Booten noch da und war der Grund ein Spannungseinbruch, mitzählen und nach N Versuchen sperren. Wie viele Sekunden, wie viele Versuche? Lasten nach der Freigabe nacheinander einschalten, um den Zweig zu benennen? Flash-Verschleiß beachten ([watchdog_main_switch](../hardware/watchdog_main_switch.md)).
 
 ### Plattform
@@ -151,7 +151,7 @@ decisions: [E107, E125, E127, E128, E129]
 - [ ] **Apple-TV-Modell:** aktuelle Modelle kurz vor dem Kauf prüfen (Ethernet/Thread-Variante empfohlen).
 
 ### Review (E47, siehe [review](review.md))
-- [ ] **Vorschläge aus dem zweiten Blick entscheiden**, dann E-Nummern in [decisions](decisions.md). Der zweite Blick auf die Ausfallanalyse (31.10.2026) fand keinen Fund der Klasse „hoch“ (Tiere oder Pflanzen gefährdet, ohne dass es jemand merkt), und keiner der Vorschläge braucht neue Teile (E104). Die Funde mit allen Einzelheiten stehen im [Archiv](../archive/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026), alles, was davon offen ist, steht hier. ~~Steuerkabel der D4184 einadrig (AA-02)~~ entschieden 01.11.2026 (E122). ~~Stiftleiste des INA219 (AA-14)~~ entschieden 01.11.2026: Hinweis statt Weglassen (E123). AA-18 (redaktionell) ist in Teil A erledigt, AA-10 und AA-12 brauchen nur einen Test (unten, „Zweiter Blick auf die Ausfallanalyse“).
+- [ ] **Vorschläge aus dem zweiten Blick entscheiden**, dann E-Nummern in [decisions](decisions.md). Der zweite Blick auf die Ausfallanalyse (31.10.2026) fand keinen Fund der Klasse „hoch“ (Tiere oder Pflanzen gefährdet, ohne dass es jemand merkt), und keiner der Vorschläge braucht neue Teile (E104). Die Funde mit allen Einzelheiten stehen im [Archiv](../archive/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026), alles, was davon offen ist, steht hier. AA-02 und AA-14 sind entschieden (E122, E123), AA-18 ist erledigt. AA-10 und AA-12 brauchen nur einen Test (unten, „Zweiter Blick auf die Ausfallanalyse“).
   - **Werkzeug für mehrere Vorschläge:** U13 (INA219 am Nebler) misst neben dem Strom auch die Busspannung an VIN−, also `+12V_SW` hinter F4, auch bei ausgeschaltetem Nebler. Ab Prio 3 hat die Firmware damit eine echte Spannungsmessung hinter dem Hauptschalter, nicht nur das Ja/Nein von GPB6. **Vor der Entscheidung am Datenblatt des INA219 prüfen**, die Angabe ist bisher aus dem Gedächtnis.
   - **Vor dem ersten Code, der Lasten schaltet:**
     - **Q1 leitet halb (AA-03, mittel).** Der Hauptschalter Q1 kann dauerhaft halb leiten (*linearer Betrieb*: Der Transistor wirkt wie ein Widerstand und wird heiß), wenn die Freigabe flackert (z. B. ein verschlissener ATtiny-Sockel, der vor jedem Programmieren umgesteckt wird, E114), wenn die Firmware irrtümlich PWM auf GPIO15 ausgibt oder wenn die Gate-Beschaltung falsch bestückt oder defekt ist (BC547 verdreht, R2 falsch, C3 kurz, R1 offen). Bei 2–5 A sind das 5–14 W, ohne Kühlkörper ist Q1 in Sekunden bis Minuten über 150 °C. Der Selbsttest (MA3) merkt es nicht, GPB6 zeigt trotzdem „an“. Vorschlag ab Prio 3: Busspannung von U13 unter ca. 10,5 V bei eingeschaltetem Hauptschalter → GPIO15 aus, alle Lastschalter einzeln aus, Alarm „Hauptschalter defekt“. Flackert GPB3 → GPIO15 aus. GPIO15 nur als einfacher Ausgang, nie PWM. Danach FB09 in der Ausfallanalyse neu bewerten.
@@ -168,15 +168,15 @@ decisions: [E107, E125, E127, E128, E129]
   - **Nach einem Test am Breadboard** (Tests unten unter „Zweiter Blick auf die Ausfallanalyse“):
     - **Lösen die kleinen Sicherungen vor dem Netzteil aus? (AA-01, mittel).** Das Netzteil liefert bei einem Kurzschluss nur ca. 16–20 A und geht dann in den *Hiccup* (abschalten, neu versuchen). Träge Sicherungen brauchen beim 4- bis 10-fachen Nennstrom ca. 10 ms bis 3 s (aus dem Gedächtnis). Geht das Netzteil zuerst aus, startet das Gerät neu, und nach N Versuchen sperrt E48 den Hauptschalter. Dann stehen wegen z. B. eines nassen CO2-Kabels auch Nebler, ATO und Heizer, bis jemand am Gerät freigibt (im Urlaub kritisch für die Pflanzen). Bisher nur für F2 (E48) und F4 (E115) betrachtet. Vorschlag nach dem Test „Netzteil allein gegen Sicherung“: F5/F6 flink (gleicher Halter) oder bewusst akzeptieren. Eine durchgebrannte F4 zeigt die Busspannung von U13 direkt.
     - **Wärme im Gehäuse (AA-16, niedrig).** Bis Prio 6 gibt es keinen Lüfter. Im Rucksack entstehen tagsüber grob 8–12 W (CO2-Spule ca. 5 W über die CO2-Zeit, Boost ca. 3 W in Nebelsessions, dazu U1, Q1, Shunt und ESP32). Ein Teil davon kann über die Rückwand ins Becken gehen und rückt im Sommer die Obergrenze von 27 °C (E105) näher. Vorschlag: nach der Messung „Gehäuseluft und Feuchte“ über ca. 45 °C Lüftungsschlitze vorsehen.
-  - **Danach die [Ausfallanalyse](../hardware/failure_analysis.md) nachziehen:** Seit dem Umbau, Teil A (01.11.2026) stehen die offenen Vorschläge dort als „Vorschlag AA-…, offen“ in den Zeilen (FA02, FB03, FB05, FB09, FB12, FB17, FB19–FB21, FC02, FC05, FC12, FF14, MA3 und die Abschnitte zum zweiten I²C-Bus, zu Wasser als Leiter und zu Wärme und Feuchte), bei jeder Entscheidung die Zeile und ihre Bewertung anpassen. Die Messungen dazu stehen unten unter „Zweiter Blick auf die Ausfallanalyse“.
+  - **Danach die [Ausfallanalyse](../hardware/failure_analysis.md) nachziehen:** Die offenen Vorschläge stehen dort als „Vorschlag AA-…, offen“ in den Zeilen (FA02, FB03, FB05, FB09, FB12, FB17, FB19–FB21, FC02, FC05, FC12, FF14, MA3 und die Abschnitte zum zweiten I²C-Bus, zu Wasser als Leiter und zu Wärme und Feuchte), bei jeder Entscheidung die Zeile und ihre Bewertung anpassen. Dabei auch die Sätze zur Geschichte entfernen („Vorher stand hier …“, „Bis E108 …“, „Vor E110 …“), sie stehen fast nur in diesen Zeilen (Umbau B7, Nutzer, 04.11.2026). Die Messungen dazu stehen unten unter „Zweiter Blick auf die Ausfallanalyse“.
 - [ ] **Was der Technik-Review nicht oder nur grob geprüft hat** (aus den „Grenzen“ der Durchgänge in Schritt 3, Schritt 4 und im zweiten Blick, Protokolle im [Archiv](../archive/15_review_protokoll.md)). Nichts davon hält das Breadboard auf, es wird aber vor dem jeweiligen Schritt nachgeholt:
   - **Prio 5 und 6** (EZO-EC, Heizer, Peltier, Lüfter, H-Brücke) sind in Schritt 4 und im zweiten Blick nur überflogen. Vor ihrer Bestellung Schritte 3 und 4 für ihre Leitungen nachholen ([review](review.md), „Wann Schritte wiederholt werden“).
   - **Nur qualitativ geprüft:** Störungen (keine Rechnung zu Leitungslängen und Takt), Feuchte und Kondensat, Wärme im geschlossenen Gehäuse. Die Geometrie des Rucksacks und die Kabelwege sind noch nicht bekannt. Mit dem Gehäuse noch einmal ansehen, die Messungen dazu stehen unten (AA-11, AA-16, AA-17).
   - **Verwechselbare Stecker** nur für HUB75, X1 und die XH-Anschlüsse geprüft.
   - **Aus dem Gedächtnis, nicht am Datenblatt geprüft:** Auslösezeiten träger Sicherungen (AA-01), Busspannung des INA219 an VIN− (AA-01, AA-03, AA-07, AA-15), Namen der ESP-IDF-Optionen (AA-09), Pinfolge des Adafruit 904 (Test zu AA-14 unten). **Nur abgeschätzt:** sicherer Arbeitsbereich von Q1 (AA-04) und das Verhalten des Netzteils bei Kurzschluss (AA-01), beides über Tests unten.
-  - **Datenblätter nicht oder nur über Händler gelesen:** Kycon KPJX-PM-4S (nur Händlerangaben, 7,5 A pro Kontakt), Pololu D36V50F5 (nennt keinen Kurzschlussstrom, siehe Test „Kurzschluss an einem Abgang nach außen“), Adafruit 4965 (das Datenblatt ist nur ein Bild), 74HCT245, ATtiny85 und BC547 (Werte aus Kenntnis), DFR0523 (Servo-Eingang), Adapter des KIT0021, INA219, BAT85, Phoenix MKDS, Sicherungshalter, die Seiten zu den D4184-Modulen, Pololu U3V50F24 (nur Händlerseiten). Mit der Bauteilliste aus B4 nachholen oder dort als ungeprüft kennzeichnen.
+  - **Datenblätter nicht oder nur über Händler gelesen:** Kycon KPJX-PM-4S (nur Händlerangaben, 7,5 A pro Kontakt), Pololu D36V50F5 (nennt keinen Kurzschlussstrom, siehe Test „Kurzschluss an einem Abgang nach außen“), Adafruit 4965 (das Datenblatt ist nur ein Bild), 74HCT245, ATtiny85 und BC547 (Werte aus Kenntnis), DFR0523 (Servo-Eingang), Adapter des KIT0021, INA219, BAT85, Phoenix MKDS, Sicherungshalter, die Seiten zu den D4184-Modulen, Pololu U3V50F24 (nur Händlerseiten). In der Themendatei des Bauteils nachholen (Abschnitt „Quellen“, E129) oder dort als ungeprüft kennzeichnen.
   - **Beim Schlusscheck der Bestellliste nicht geprüft:** die Angaben zum bestellten Sicherungshalter (RM 15, 20 A nach UL, 6,3 A nach VDE, passende Haube), das Raster des HUB75-Steckers am Panel, ob 2,5 mm² in die Lötkelche von X1 passt. Beim Auspacken und beim Aufbau prüfen.
-- [ ] **Doku-Review** beim Umbau des Repos (E107), inklusive der Funde im nächsten Punkt. Die bis zum Umbau B2 in [review](review.md) notierten Funde sind in Teil A abgearbeitet (01.11.2026, Protokoll im [Archiv](../archive/15_review_protokoll.md)). Offen ist ein vollständiger Durchgang mit der Checkliste aus [doc_rules](doc_rules.md) (Widersprüche, Veraltetes, Doppeltes, tote Verweise, Verständlichkeit), am besten in Teil B, wenn die Dateien neu geschnitten sind.
+- [ ] **Doku-Review** beim Umbau des Repos (E107), inklusive der Funde im nächsten Punkt: läuft als B7 (unten, „Umbau des Repos“).
 - [ ] **Funde für den Doku-Review** (Regel 8 in [doc_rules](doc_rules.md)): Was beim Arbeiten an Verstößen gegen die Doku-Regeln auffällt, kommt als Unterpunkt hierher und wird nicht nebenbei aufgeräumt. Abgearbeitet im Umbau-Schritt, zu dem der Fund gehört, sonst in B7. Funde, die eine Entscheidung brauchen, stehen als eigene offene Frage an ihrer Stelle in dieser Datei. Protokolle abgeschlossener Reviews kommen ins [Archiv](../archive/index.md). Bis zum Umbau B2 standen die Funde in [review](review.md).
   - [x] ~~[decisions](decisions.md), E87: Die Begründung rechnet noch mit den Datenblattwerten des IPP120P04P4L-03 (Widerstand bei −10 V, Gate bis −16 V). Q1 ist seit E112 ein SUP53P06-20-E3, die Entscheidung trägt dazu einen Vermerk. Mit dem Datenblatt prüfen, ob Gate-Spannung und Einschaltflanke (220 nF, 3,3 µF) zum neuen Typ passen, dann die Begründung nachziehen. Für B7, spätestens wenn der Hauptschalter vor Prio 6 neu entschieden wird.~~ Verschoben im Umbau B7a (PR #56): Das ist eine Prüfung am Datenblatt, keine Korrektur der Doku. Sie steht jetzt oben unter „Hauptschalter vor Prio 6“, der Vermerk von E87 verweist dorthin (Nutzer, 03.11.2026).
   - [ ] [led_matrix](../hardware/display_and_controls/led_matrix.md): Das Modul ist angekommen ([project_plan](project_plan.md)), die Datei spricht aber noch von „nach Ankunft“ (`[prüfen]`, „Nach Ankunft prüfen“, „Ob tatsächlich V1.1 geliefert wird, beim Auspacken bestätigen“). Die Prüfpunkte gehören außerdem nach open_questions (Regel 2). Gefunden im Umbau B4b1. Für B7.
@@ -184,10 +184,10 @@ decisions: [E107, E125, E127, E128, E129]
   - [ ] [glossary](../getting_started/glossary.md): Der erste Satz spricht von den Fachbegriffen „dieser Übersicht“, das Glossar ist seit B4d1 eine eigene Datei. Gefunden im Umbau B4d1. Für C1, dort wird das Glossar ohnehin erweitert.
   - [ ] [dosing_pumps](../hardware/actuators/dosing_pumps.md): Die Einleitung stammt aus der früheren Datei zur Aktorik und spricht über alle Aktoren („Pumpen, Ventile, Nebler, Peltier“), nennt die Bauteilliste, die Sensoren und den Heizer. In dieser Datei passt sie nicht mehr, die Übersicht übernimmt [`hardware/actuators/index.md`](../hardware/actuators/index.md). Gefunden im Umbau B4d2b. Für B7.
   - [ ] [mister](../hardware/actuators/mister.md), [circulation_pump](../hardware/actuators/circulation_pump.md): Sie nutzen die Kürzel `[Hersteller]`, `[Typenschild]`, `[gemessen]` und `[Einschätzung]`, erklärt sind diese nur in [aquarium](../industrial_design/aquarium.md) unter „Herkunft der Angaben“. Gefunden im Umbau B4d2b. Für B7.
-  - [ ] Alte Dateinummern nach dem Umzug: 02, 09, 10 und die anderen umgezogenen Dateien gibt es nicht mehr. Ihre Nummern stehen aber noch in der Spalte „Heute“ der Zielstruktur (in der Zeile Füllstand auch in der Spalte „Ziel“: „zusammen mit dem Teil aus 02“), in erledigten Schritten unter „Umbau des Repos“ (z. B. B4b2), im Beispiel in B4d, in der Begründung von [E128](decisions.md) („Sammeldateien wie 02, 09 und 10 …“) und in Beschreibungen im [Archiv-Index](../archive/index.md). Ebenso der alte Pfad des Archivs, `docs/archiv/`: im Codeblock der Zielstruktur, in ihrer Spalte „Heute“ und im Titel von B4d6. Außerdem kündigt B4 „drei Schritte“ an, es sind vier (B4a bis B4d). Nach B4d6 sind Zielstruktur und erledigte Schritte Geschichte, die in [log.md](../log.md) und im Git-Verlauf steht. Prüfen, was davon noch gebraucht wird, den Rest streichen. Die Begründung von E128 ohne Nummern formulieren. Seit B6 ist auch 00 gelöscht und mit ihm `docs/konzept/`. Beide stehen als Geschichte noch in erledigten Schritten (B1, B4a, B4d1, B4d5, B4d6, B6) und erledigten Funden unter „Review“, in der Spalte „Heute“, im Kopf von [log.md](../log.md) und in seinem Eintrag zu PR #42 (Text ohne Link) und im Archivtext ([15_review_protokoll](../archive/15_review_protokoll.md), „Umzug ins Git-Repo“). Gefunden im Umbau B4d2b, ergänzt im Umbau B6. Für B7. **Stand:** Die Begründung von E128 ist im Umbau B7a (PR #56) ohne Nummern formuliert. Archiv und log.md bleiben unverändert: Das Archiv wird nicht gepflegt, Einträge in log.md werden nicht umgeschrieben (Nutzer, 03.11.2026). Der Rest folgt in B7b.
+  - [x] ~~Alte Dateinummern nach dem Umzug: 02, 09, 10 und die anderen umgezogenen Dateien gibt es nicht mehr. Ihre Nummern stehen aber noch in der Spalte „Heute“ der Zielstruktur (in der Zeile Füllstand auch in der Spalte „Ziel“: „zusammen mit dem Teil aus 02“), in erledigten Schritten unter „Umbau des Repos“ (z. B. B4b2), im Beispiel in B4d, in der Begründung von [E128](decisions.md) („Sammeldateien wie 02, 09 und 10 …“) und in Beschreibungen im [Archiv-Index](../archive/index.md). Ebenso der alte Pfad des Archivs, `docs/archiv/`: im Codeblock der Zielstruktur, in ihrer Spalte „Heute“ und im Titel von B4d6. Außerdem kündigt B4 „drei Schritte“ an, es sind vier (B4a bis B4d). Nach B4d6 sind Zielstruktur und erledigte Schritte Geschichte, die in [log.md](../log.md) und im Git-Verlauf steht. Prüfen, was davon noch gebraucht wird, den Rest streichen. Die Begründung von E128 ohne Nummern formulieren. Seit B6 ist auch 00 gelöscht und mit ihm `docs/konzept/`. Beide stehen als Geschichte noch in erledigten Schritten (B1, B4a, B4d1, B4d5, B4d6, B6) und erledigten Funden unter „Review“, in der Spalte „Heute“, im Kopf von [log.md](../log.md) und in seinem Eintrag zu PR #42 (Text ohne Link) und im Archivtext ([15_review_protokoll](../archive/15_review_protokoll.md), „Umzug ins Git-Repo“). Gefunden im Umbau B4d2b, ergänzt im Umbau B6. Für B7.~~ Erledigt im Umbau B7a (PR #56, Begründung von E128) und B7b (PR #57): Zielstruktur, erledigte Schritte und erledigte Funde sind gelöscht (Nutzer), damit auch die Nummern und Pfade darin. Archiv und log.md bleiben unverändert: Das Archiv wird nicht gepflegt, Einträge in log.md werden nicht umgeschrieben (Nutzer, 03.11.2026).
   - [ ] [sound_design](../ux_design/sound_design.md), [alarms](../ux_design/alarms.md), [device_use](../ux_design/device_use.md): Der Tongeber wird in sound_design eingeführt mit „Im Rest des Dokuments heißt er der Einfachheit halber „Piezo““. Seit der Teilung stimmt „Rest des Dokuments“ nicht mehr, und alarms und device_use sagen „Piezo“, ohne ihn zu erklären (Regel 7). Gefunden im Umbau B4d4. Für B7.
   - [ ] [aquarium](../industrial_design/aquarium.md), „Überblick“: Die Datei heißt seit B4d5 „Becken (DOOA System Terra 30)“, der Überblick nennt aber auch Umwälzpumpe, Nebler, Licht und CO2 mit ihren Daten. Die Daten der Umwälzpumpe (z. B. 150 L/h, IPX8) stehen auch in [circulation_pump](../hardware/actuators/circulation_pump.md) (Regel 1). Prüfen, was im Überblick bleibt und was nur verlinkt wird, dazu die `description`. Gefunden im Umbau B4d5. Für B7.
-  - [ ] [decisions](decisions.md) E72, [project_plan](project_plan.md) „Vorgehen“ und B4 unten: Seit B4d5 nennen die Listen die Bereiche ([getting_started](../getting_started/index.md) bis [industrial_design](../industrial_design/index.md)) und danach einzelne Dateien, die darin liegen (z. B. [led_matrix](../hardware/display_and_controls/led_matrix.md), [review](review.md)). Die einzelnen Dateien sind doppelt und können weg. Gefunden im Umbau B4d5. Für B7. **Stand:** E72 erledigt im Umbau B7a (PR #56), [project_plan](project_plan.md) folgt in B7c, der Text von B4 in B7b.
+  - [ ] [decisions](decisions.md) E72, [project_plan](project_plan.md) „Vorgehen“ und B4 unten: Seit B4d5 nennen die Listen die Bereiche ([getting_started](../getting_started/index.md) bis [industrial_design](../industrial_design/index.md)) und danach einzelne Dateien, die darin liegen (z. B. [led_matrix](../hardware/display_and_controls/led_matrix.md), [review](review.md)). Die einzelnen Dateien sind doppelt und können weg. Gefunden im Umbau B4d5. Für B7. **Stand:** E72 erledigt im Umbau B7a (PR #56), der Text von B4 ist mit B7b (PR #57) gelöscht, [project_plan](project_plan.md) folgt in B7c.
   - [x] ~~[Preismatrix](../hardware/price_matrix.md) und [`hardware/CLAUDE.md`](../hardware/CLAUDE.md): Zwei Regeln für Bestellungen haben keine E-Nummer (Regel 3 in [doc_rules](doc_rules.md)): die „Regel ab Durchgang 3 (Nutzer, 30.10.2026)“ in der Preismatrix (Module bei mehreren Händlern vergleichen, Kleinteile nur bei einem) und in `hardware/CLAUDE.md` „Ein Teil kommt erst ins Konzept, wenn es bei mindestens zwei Händlern für Privatkunden lieferbar ist und nicht ausläuft“. Prüfen, ob sie als Entscheidung eingetragen werden. Gefunden im Umbau B5b. Für B7.~~ Erledigt im Umbau B7a (PR #56): eingetragen als E130 (Händler) und E131 (Lieferbarkeit) in [decisions](decisions.md). Preismatrix, `hardware/CLAUDE.md` und [Bestellliste](../hardware/order_list.md) nennen die Nummern, die Begründung der Händlerregel steht nur noch in E130 (Nutzer, 03.11.2026).
   - [x] ~~[decisions](decisions.md), E47: „Regeln für die Doku im README“ meint 00, die Regeln stehen heute in [doc_rules](doc_rules.md). Der Vermerk „Geändert durch E127“ deckt das ab, die Formulierung ist aber missverständlich, seit „README“ die Datei im Hauptordner ist. Gefunden im Umbau B6. Für B7.~~ Erledigt im Umbau B7a (PR #56): E47 nennt die damalige Einleitung des Konzepts (00) und doc_rules.
   - [ ] [project_plan](project_plan.md), Schritt 6: Er nennt Teil B mit „alte Branches“ als offen. Auf GitHub gibt es nur noch `main`, und unter „Umbau des Repos“ hat Teil B keinen Schritt dazu. Den Stand von Teil B dort nachziehen. Gefunden im Umbau B6. Für B7.
@@ -199,99 +199,20 @@ decisions: [E107, E125, E127, E128, E129]
 ### Umbau des Repos (E107)
 Nach der Bestellung, vor dem ersten Code. Das Repo ist organisch gewachsen und hat viele Zwecke gleichzeitig. Es soll für Menschen verständlich bleiben und für Claude Code effizient sein, ohne dass jedes Mal alles gelesen wird.
 
-Ursprünglich in zwei Teilen (Nutzer, 01.11.2026). Am 02.11.2026 um Teil C (Übersetzung, E125) und Teil D (Vorbereitung auf den Code) erweitert, Plan mit dem Nutzer besprochen. **Jeder Teil läuft in mehreren kleinen PRs nacheinander**, wie Teil A. Wer einen Schritt erledigt, hakt ihn hier ab und nennt die PR-Nummer.
-
+Vier Teile: A die Funde aus dem Technik-Review, B die neue Struktur, C die Übersetzung ins Englische (E125), D die Vorbereitung auf den Code. **Jeder Teil läuft in mehreren kleinen PRs nacheinander.** Wer einen Schritt erledigt, hakt ihn hier ab und nennt die PR-Nummer. Erledigt sind Teil A (PR #33 bis #36) und B1 bis B6 (PR #39 bis #55), Einzelheiten in [log.md](../log.md).
 
 #### Teil B: Struktur umbauen (auf Deutsch)
 
-Ziel: Jede Datei hat einen Zweck. Drei Arten von Inhalt werden getrennt:
-- **Aktueller Stand:** was gebaut wird und wie es funktioniert, ohne „vorher X, geändert am …“.
-- **Entscheidungen:** E- und V-Nummern in [decisions](decisions.md), das Warum. Kein Archiv, sie werden beim Coden gebraucht.
-- **Archiv:** abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Herleitungen. Wird nur gelesen, wenn jemand danach fragt.
-
-Die Geschichte steht im Git-Verlauf und im Tag `stand-2026-10-26`. **Dateinamen bleiben bis B4d, wie sie sind**, außer beim Verschieben ins Archiv. In B4d bekommt jede Datei ihren Ort in der neuen Struktur und gleich ihren englischen Namen (E128), damit alle Links nur einmal umgebogen werden.
+Ziel: Jede Datei hat einen Zweck, aktueller Stand, Entscheidungen und Archiv sind getrennt (E127, Regeln in [doc_rules](doc_rules.md)), die Dateien liegen in Bereichen mit englischen Namen (E128). Offen ist noch:
 
 - [ ] **B7 · Doku-Review.** Ein vollständiger Durchgang mit der Checkliste aus [doc_rules](doc_rules.md), auf der neuen Struktur: Widersprüche, Veraltetes, Doppeltes, tote Verweise, Verständlichkeit (siehe „Review“ oben). Am besten in einer frischen Sitzung ohne Vorwissen, wie der zweite Blick von außen. Erster Durchgang am 03.11.2026, die Fundliste mit Nummern (a1 bis g) und die Entscheidungen des Nutzers dazu (D1 bis D9) stehen in PR #56. In sieben Schritten (Nutzer, 03.11.2026):
   - [x] ~~**B7a · Entscheidungen.**~~ Erledigt 03.11.2026 (PR #56): Vermerke in [decisions](decisions.md) in beide Richtungen einheitlich („Ändert E…“, auch bei V-Einträgen), E44 und V31 mit Vermerk zu E85 und E111, V67, V71 und V72 mit „Stattdessen E…“, E47, E72, E120 und E128 nachgezogen, neu E130 und E131 (Regeln für Bestellungen). Die Form für V-Einträge in [doc_rules](doc_rules.md) präzisiert.
-  - [ ] **B7b · Offene Fragen.** Erledigte Punkte löschen (Nutzer), dabei belegen, dass ihr Inhalt an anderer Stelle steht. Abschnitt „Umbau des Repos“ kürzen, veraltete Punkte nachziehen.
+  - [x] ~~**B7b · Offene Fragen.**~~ Erledigt 04.11.2026 (PR #57): Erledigte Punkte gelöscht (Nutzer), ihr Inhalt steht in [decisions](decisions.md), in den Themendateien oder in [log.md](../log.md), Beleg für jeden im PR. Zwei offene Reste sind eigene Punkte geworden (Grenzwert für das klemmende Peltier, Ablauf der Kalibrierung). Zielstruktur für B4d gelöscht, Abschnitt „Umbau des Repos“ gekürzt, veraltete Punkte nachgezogen. In [doc_rules](doc_rules.md) steht jetzt, dass Erledigtes aus open_questions gelöscht wird.
   - [ ] **B7c · Einstieg und `project/`.** README, [overview](../getting_started/overview.md), [project_plan](project_plan.md), [review](review.md), [working_with_claude](working_with_claude.md), [doc_rules](doc_rules.md).
   - [ ] **B7d · `hardware/`, Themendateien.** Prüflisten, die zu einem Bauteil gehören (Matrix, CO2-Set, Kühler, Board und Teile beim Auspacken), bleiben in dessen Datei bei ihrer Erklärung. Unten unter „Früh am Prototyp testen“ steht für jede genau eine Zeile mit Link, kein Prüfpunkt steht doppelt, Tests am ganzen Gerät stehen direkt hier. Regel 2 in [doc_rules](doc_rules.md) wird entsprechend präzisiert (Nutzer, 04.11.2026). In der [Preismatrix](../hardware/price_matrix.md) wird Veraltetes durchgestrichen, nicht gelöscht (Nutzer).
   - [ ] **B7e · `software/`, `ux_design/`, `industrial_design/`.**
   - [ ] **B7f · Verbindungstabelle.** Geschichte aus der [Verbindungstabelle](../hardware/connection_table.md), danach `build.py`. Die Geschichte in der [Ausfallanalyse](../hardware/failure_analysis.md) kommt erst beim Nachziehen nach den Vorschlägen aus dem zweiten Blick weg (oben unter „Review“), weil dieselben Zeilen dann ohnehin neu geschrieben werden.
   - [ ] **B7g · Abschluss.** Neue Fehlerarten in die Checkliste in [doc_rules](doc_rules.md), Stand von Teil B in [overview](../getting_started/overview.md) und [project_plan](project_plan.md), B7 und den Doku-Review unter „Review“ abhaken.
-
-##### Zielstruktur für B4d (E128)
-
-Sechs Bereiche im Hauptordner, eine Datei pro Thema, englische Namen ohne Nummern. Der Code bekommt in Teil D einen eigenen Hauptordner (D3). Jeder Ordner bekommt seine `index.md`.
-
-```
-README.md, CLAUDE.md, log.md
-getting_started/      overview.md, glossary.md
-project/              decisions.md, open_questions.md, project_plan.md, review.md,
-                      doc_rules.md, working_with_claude.md
-hardware/             overview.md, power_supply.md, watchdog_main_switch.md,
-                      connection_table.md, failure_analysis.md, order_list.md, price_matrix.md
-  sensors/            overview.md, temperature.md, water_level.md, conductivity.md, ph.md
-  actuators/          dosing_pumps.md, co2.md, cooling.md, heating.md, mister.md, circulation_pump.md
-  display_and_controls/  led_matrix.md, encoder.md, buzzer.md
-  assembly_plan/      heute aufbauplan/
-  octopart/
-software/             architecture.md, platform.md, apple_home.md
-  firmware/           control.md, operation.md, diagnostics.md, safety.md
-ux_design/            device_use.md, interaction_concept.md, sound_design.md, alarms.md
-industrial_design/    enclosure.md, refill_tanks.md, aquarium.md
-archive/              heute docs/archiv/, Dateinamen bleiben
-```
-
-Woher der Inhalt kommt (Abschnitte mit ihren heutigen Überschriften; einleitende Absätze gehen mit dem ersten Abschnitt):
-
-| Heute | Was | Ziel |
-|---|---|---|
-| 00 | Worum es geht, Die Leitprinzipien, Das System auf einen Blick, Wo das Projekt steht | `getting_started/overview.md` |
-| 00 | Begriffe | `getting_started/glossary.md`, in C1 zum Glossar Deutsch–Englisch erweitert |
-| 00 | Regeln für die Doku, mit der Checkliste | `project/doc_rules.md` |
-| 00 | Die Dokumente | entfällt, ersetzt durch die `index.md` der Ordner |
-| 01 | ganz | `software/architecture.md` |
-| 02 | Grundsätze, Komponenten, Systemschema, Pin-Bilanz, Passive Schutzmaßnahmen | `hardware/overview.md` |
-| 02 | Netzteil, Absicherung | `hardware/power_supply.md` |
-| 02 | Füllstand und ATO | `hardware/sensors/water_level.md` |
-| 02 | Gehäuse und Kabelführung | `industrial_design/enclosure.md` |
-| 03 | Regelung, mit Verriegelungen und Sicherheitsregeln | `software/firmware/control.md` |
-| 03 | Tagesrhythmus, Modi, Regelmäßige Wartung | `software/firmware/operation.md` |
-| 03 | Diagnosen (virtuelle Sensorik) | `software/firmware/diagnostics.md` |
-| 03 | Sicherheit in drei Ebenen, Ausfallszenarien | `software/firmware/safety.md` |
-| 04 | Calm Tech, Lokale Bedienung am Gerät | `ux_design/device_use.md` |
-| 04 | Interaktionskonzept | `ux_design/interaction_concept.md` |
-| 04 | Tongeber und Sounddesign: Vergleich Piezo und Lautsprecher, Lautstärke, Plan mit 5 V und 12-V-Stufe (E85) | `hardware/display_and_controls/buzzer.md` |
-| 04 | Tongeber und Sounddesign: was fürs Sounddesign geht, welcher Ton wann kommt | `ux_design/sound_design.md` |
-| 04 | Alarmstufen, Eskalation, Alarmkanäle im Überblick, Durchgespielt, Probealarm | `ux_design/alarms.md`, später auch der Alarmkatalog (E113) |
-| 05 | ganz | `software/apple_home.md` |
-| 06 | ganz | `software/platform.md` |
-| 07 | ganz | `project/decisions.md` |
-| 08 | ganz | `project/open_questions.md` |
-| 09 | Übersicht, Schnittstelle | `hardware/sensors/overview.md` |
-| 09 | pH-Wert | `hardware/sensors/ph.md` |
-| 09 | Füllstand | `hardware/sensors/water_level.md`, zusammen mit dem Teil aus 02 |
-| 09 | Leitwert (EC) | `hardware/sensors/conductivity.md` |
-| 09 | Temperatur | `hardware/sensors/temperature.md` |
-| 10 | ATO-Pumpe, mit der Dünger-Pumpe | `hardware/actuators/dosing_pumps.md` |
-| 10 | CO2-Anlage | `hardware/actuators/co2.md` |
-| 10 | Kühlung und Peltier-Heizen | `hardware/actuators/cooling.md` |
-| 11 | ganz | `industrial_design/refill_tanks.md` |
-| 12 | Überblick, Aufbau des System Terra 30, aus „Was die Anleitungen für unser Konzept bedeuten“ die Teile Becken, Wasserstand und Pumpe, Licht, dazu Wartung laut Hersteller, Quellen | `industrial_design/aquarium.md` |
-| 12 | Nebel: DOOA Mistflow | `hardware/actuators/mister.md` |
-| 12 | Umwälzpumpe: Ersatz für die DOOA-Pumpe | `hardware/actuators/circulation_pump.md` |
-| 13 | ganz | `hardware/display_and_controls/led_matrix.md` |
-| 14 | ganz | `hardware/watchdog_main_switch.md` |
-| 15 | ganz | `project/review.md` |
-| 17 | ganz | `hardware/display_and_controls/encoder.md` |
-| 18 | ganz | `project/project_plan.md` |
-| 19 | ganz | `hardware/actuators/heating.md` |
-| 20 | ganz | `project/working_with_claude.md` |
-| `hardware/` | Verbindungstabelle, Ausfallanalyse, Bestellliste, Preismatrix | `hardware/connection_table.md`, `failure_analysis.md`, `order_list.md`, `price_matrix.md` |
-| `hardware/aufbauplan/` | ganz, Pfade in `build.py` angepasst | `hardware/assembly_plan/` |
-| `docs/archiv/` | ganz, Dateinamen bleiben | `archive/` |
-| `docs/quellen/` | entfällt (E129) | – |
 
 #### Teil C: Übersetzung ins Englische (E125)
 
@@ -384,7 +305,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] Drop-in-Tank: Klebestelle Flansch ⟷ Acryl über Wochen dicht? (Gefüllt stehen lassen, Küchenpapier darunter.)
 - [ ] Saugen DFR0523 und Dünger-Pumpe zuverlässig durch Bodenventil und Sieb an?
 - [ ] Hält die Pumpe im Stillstand dicht, auch wenn Heberwirkung anliegt?
-- [ ] Mistflow: Wie stark erwärmt eine Nebelsession das Wasser? (Die Strommessung entfällt, alles ist auf die vollen 1 A ausgelegt, E73.)
+- [ ] Mistflow: Wie stark erwärmt eine Nebelsession das Wasser?
 - [ ] JYC-D1022: Reicht die Förderung für eine halb gefüllte Kaskadenrinne (Voraussetzung für den Mistflow)?
 - [ ] Mistflow: Wie stark ändert sich die Nebelmenge über den Hub zwischen den Füllstandssensoren (ca. 3 mm)?
 - [ ] AQ-75C nach Ankunft: erst original betreiben (Kühlleistung, Lautstärke, Strom, **Laufzeit pro Kühlzyklus an einem warmen Tag** als Referenz), dann öffnen. Prüfliste in [cooling](../hardware/actuators/cooling.md).
@@ -396,11 +317,11 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] Watchdog: Neustart-Sperre nach N Eingriffen auslösen und am Encoder wieder aufheben.
 - [ ] Watchdog: Sperre auslösen, Stecker ziehen, wieder einstecken. Ist die Sperre noch da, und zeigt das Gerät sie an (E75)?
 - [ ] Watchdog: ESP32 neu starten oder MCP23017 im Reset halten. Bleibt die Sperre bestehen (kein versehentliches Freigabe-Muster)?
-- [ ] Bootzeit des ESP32 messen, normal und nach einem Firmware-Update, und mit der Schonfrist des Watchdogs vergleichen.
+- [ ] Bootzeit des ESP32 messen, normal und nach einem Firmware-Update: Kommt das erste Lebenszeichen sicher innerhalb der ca. 3 s (E111)?
 - [ ] Watchdog (E111): Lebenszeichen kurz aussetzen (unter 30 s). Ist die Freigabe sofort weg, kommt sie ohne Neustart wieder, und zählt der Zähler mit? Länger als 30 s: Startet der ESP32 neu?
 - [ ] Firmware-Update mit absichtlich hängender Testfirmware: Läuft nach ca. 30 s wieder die alte (Rollback, E111)?
 - [ ] Watchdog (E111): Während eines Firmware-Updates die längste Pause der Regelung messen (Abstand der Lebenszeichen). Sie muss deutlich unter den 3 s liegen, ab denen die Freigabe wegfällt. Sonst die Firmware ändern (Speicher in kleineren Stücken schreiben), nicht die Wartezeit.
-- [ ] Hauptschalter SUP53P06-20-E3 (E112, ohne Kühlkörper) im geschlossenen Gehäuse: Wie warm wird er? Bei Prio 4 mit allen Lasten messen (bis ca. 5 A, erwartet ca. 40 K über der Gehäuseluft). Für 8–10 A siehe „Hauptschalter vor Prio 6“. Dabei die Pinbelegung am Teil bestätigen (1 Gate, 2 Drain mit Fahne, 3 Source). Vorher stand hier der IPP120P04P4L-03 (E77, erwartet 20–30 K bei 8–10 A).
+- [ ] Hauptschalter SUP53P06-20-E3 (E112, ohne Kühlkörper) im geschlossenen Gehäuse: Wie warm wird er? Bei Prio 4 mit allen Lasten messen (bis ca. 5 A, erwartet ca. 40 K über der Gehäuseluft). Für 8–10 A siehe „Hauptschalter vor Prio 6“. Dabei die Pinbelegung am Teil bestätigen (1 Gate, 2 Drain mit Fahne, 3 Source).
 - [ ] Hauptschalter einschalten mit allen Lasten dran: Bleibt das Netzteil an, oder geht es wegen des Einschaltstroms kurz aus? Einschaltflanke danach einstellen.
 - [ ] Kurzschluss hinter dem Hauptschalter simulieren (z. B. mit einer kleinen Sicherung als Testlast): Startet das Gerät neu, erkennt die Firmware die Schleife und sperrt sie nach N Versuchen?
 
