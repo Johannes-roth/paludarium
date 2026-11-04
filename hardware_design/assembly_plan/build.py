@@ -69,8 +69,8 @@ def parse_prio(text):
         return str(min(nums))
     if "Option" in text:
         return "Option"
-    if "Reserve" in text:
-        return "Reserve"
+    if "Spare" in text:
+        return "Spare"
     return ""
 
 
@@ -86,12 +86,12 @@ def prio_per_ref(refs, text):
 # Ab diesem Strom gehört eine Leitung nicht übers Steckbrett: Kontakte und
 # Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A (E86, project/open_questions.md).
 STECKBRETT_A = 1.0
-CURRENT = re.compile(r"(\d+(?:,\d+)?)\s?(mA|A)\b")
+CURRENT = re.compile(r"(\d+(?:\.\d+)?)\s?(mA|A)\b")
 
 
 def max_current(text):
     """Größter Strom in einem Text in Ampere ('bis 1,8 A (Spitze 2,5 A)' -> 2.5), sonst None."""
-    vals = [float(n.replace(",", ".")) / (1000 if u == "mA" else 1) for n, u in CURRENT.findall(text)]
+    vals = [float(n) / (1000 if u == "mA" else 1) for n, u in CURRENT.findall(text)]
     return max(vals) if vals else None
 
 
@@ -157,7 +157,7 @@ def main():
         sec = t["section"]
         if sec and sec[0]:
             groups[sec[0]] = sec[1]
-        if h[0] == "Nr.":
+        if h[0] == "No.":
             for r in t["rows"]:
                 if len(r) < 9:
                     warnings.append(f"Zeile mit zu wenigen Spalten: {r[0]}")
@@ -168,7 +168,7 @@ def main():
                     "bezug": r[5], "ausfuehrung": r[6], "prio": parse_prio(r[7]),
                     "prio_text": r[7], "bemerkung": r[8],
                 })
-        elif h[0] == "Kennz.":
+        elif h[0] == "Ref.":
             for r in t["rows"]:
                 ks = split_kennz(r[0])
                 entry = {"kennz": r[0], "bauteil": r[1], "wert": r[2], "bauform": r[3],
@@ -181,25 +181,25 @@ def main():
                     if k in parts:
                         warnings.append(f"Kennzeichen {k} steht zweimal in den Bauteillisten")
                     parts[k] = dict(entry, ref=k, prio=prios[k])
-        elif h[:4] == ["Pin", "Name", "Belegung", "Nr."]:
+        elif h[:4] == ["Pin", "Name", "Function", "No."]:
             for r in t["rows"]:
                 esp_pin_rows.append({"pin": r[0], "name": r[1], "belegung": r[2], "nr": r[3], "prio": r[4]})
                 for g in re.findall(r"GPIO(\d+)", r[1]):
                     esp_pins[f"GPIO{g}"] = r[0].split(",")[0].strip()
-        elif h[:3] == ["Pin", "Name", "Richtung"]:
+        elif h[:3] == ["Pin", "Name", "Direction"]:
             for r in t["rows"]:
                 mcp_pin_rows.append({"pin": r[0], "name": r[1], "richtung": r[2], "belegung": r[3],
                                      "ruhe": r[4], "nr": r[5], "prio": r[6]})
                 mcp_pins[r[1]] = r[0]
-        elif h[:3] == ["Pin", "Name", "ISP-Funktion"]:
+        elif h[:3] == ["Pin", "Name", "ISP function"]:
             for r in t["rows"]:
                 tiny_pin_rows.append({"pin": r[0], "name": r[1], "isp": r[2], "belegung": r[3], "richtung": r[4]})
                 for pb in re.findall(r"PB\d", r[1]):
                     tiny_pins[pb] = r[0]
-        elif h[0] == "Netz":
+        elif h[0] == "Net":
             for r in t["rows"]:
                 nets.append({"netz": r[0], "was": r[1], "woher": r[2], "sicherung": r[3]})
-        elif h[:3] == ["Anschluss", "Pole", "Zu"]:
+        elif h[:3] == ["Connector", "Poles", "To"]:
             for r in t["rows"]:
                 for k in split_kennz(r[0]):
                     stecker[k] = {"pole": r[1], "zu": r[2], "erstaufbau": r[3], "endausbau": r[4]}
@@ -303,23 +303,23 @@ def main():
     def kind_of(line):
         sig, ausf, sp, bez = line["signal"], line["ausfuehrung"], line["spannung"], line["bezug"]
         for _ in range(3):  # "wie F07" auflösen
-            m = re.match(r"wie ([A-G]\d{2})", sig)
+            m = re.match(r"same as ([A-G]\d{2})", sig)
             if m and m.group(1) in by_nr:
                 sig = by_nr[m.group(1)]["signal"]
-            m = re.match(r"wie ([A-G]\d{2})", ausf)
+            m = re.match(r"same as ([A-G]\d{2})", ausf)
             if m and m.group(1) in by_nr:
                 ausf = by_nr[m.group(1)]["ausfuehrung"] + ausf[m.end():]
-        is_power = bool(re.search(r"mm²|Draht|Schraubklemme|Beinchen", ausf)) or bool(
-            re.search(r"^`\+|Versorgung|Puffer|Rückleiter|Logik|Strom(?! an)|\d+(,\d+)?\s?A\b", sig))
-        if re.search(r"Rückmeldung|Freigabe|Interrupt|Lebenszeichen|Gate-Steuerung|1-Wire", sig):
+        is_power = bool(re.search(r"mm²|wire|screw terminal|lead", ausf, re.I)) or bool(
+            re.search(r"^`\+|supply|buffer|return|logic|current(?! on)|\d+(\.\d+)?\s?A\b", sig, re.I))
+        if re.search(r"feedback|enable|interrupt|heartbeat|gate drive|1-Wire", sig, re.I):
             is_power = False
         volt = None
-        m = re.search(r"(\d+(?:,\d+)?) V", sp)
+        m = re.search(r"(\d+(?:\.\d+)?) V", sp)
         if m:
-            volt = float(m.group(1).replace(",", "."))
-        mm = re.search(r"(\d+(?:,\d+)?) mm²", ausf)
-        wire = float(mm.group(1).replace(",", ".")) if mm else None
-        switched = "geschaltet" in bez
+            volt = float(m.group(1))
+        mm = re.search(r"(\d+(?:\.\d+)?) mm²", ausf)
+        wire = float(mm.group(1)) if mm else None
+        switched = "switched" in bez
         strom = max_current(sig)
         return {
             "kind": ("switched" if switched else "power") if is_power or switched else "signal",
@@ -389,7 +389,7 @@ def main():
                     ln["kanten"].append(f"{a[0]}–{b[0]}")
         if not ln["bauteile"]:
             warnings.append(f"{ln['nr']}: kein Bauteil erkannt ({ln['von']} → {ln['nach']})")
-        if ln["kind"] != "signal" and re.search(r"Draht|mm²", ausf_aufgeloest) and ln["strom"] is None:
+        if ln["kind"] != "signal" and re.search(r"wire|mm²", ausf_aufgeloest, re.I) and ln["strom"] is None:
             warnings.append(f"{ln['nr']}: Leistungsleitung ohne Strom in „Signal / Strom“ "
                             f"(nötig für die Markierung „nicht übers Steckbrett“)")
 

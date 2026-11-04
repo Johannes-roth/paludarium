@@ -686,7 +686,7 @@
   },
   "aliases": [
     [
-      "Netzteil",
+      "Power supply",
       "PSU"
     ],
     [
@@ -706,7 +706,7 @@
       "X4"
     ],
     [
-      "Matrix POWER1",
+      "[Mm]atrix POWER1",
       "PANEL"
     ],
     [
@@ -718,7 +718,7 @@
       "U8"
     ],
     [
-      "Lichtsensor",
+      "[Ll]ight sensor",
       "U9"
     ],
     [
@@ -726,15 +726,15 @@
       "U10"
     ],
     [
-      "Kühlkörperfühler",
+      "[Hh]eat-sink sensor",
       "T3"
     ],
     [
-      "DS18B20 Nr\\. 1",
+      "DS18B20 no\\. 1",
       "T1"
     ],
     [
-      "DS18B20 Nr\\. 2",
+      "DS18B20 no\\. 2",
       "T2"
     ],
     [
@@ -742,15 +742,15 @@
       "X8"
     ],
     [
-      "Füllstand 1",
+      "[Ll]evel sensor 1",
       "L1"
     ],
     [
-      "Füllstand 2",
+      "[Ll]evel sensor 2",
       "L2"
     ],
     [
-      "Leckagesensor",
+      "[Ll]eak sensor",
       "LEAK"
     ],
     [
@@ -798,7 +798,7 @@
       "M1"
     ],
     [
-      "\\bGND\\b|Leistungsmasse|Signalmasse|Sternpunkt",
+      "\\bGND\\b|[Pp]ower ground|[Ss]ignal ground|[Ss]tar point",
       "GND"
     ]
   ],
