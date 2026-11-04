@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem Watchdog (ATtiny85), wer wann abschaltet und was nach einem Neustart passiert.
-updated: 2026-11-04
 decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
 ---
 # Watchdog und Hauptschalter
@@ -49,7 +48,7 @@ Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48)
 
 Ein Schalter kann auf der Plus-Seite vor der Last sitzen (**high-side**) oder auf der Masse-Seite nach der Last (**low-side**). Die D4184 der einzelnen Lasten sind low-side, das bleibt so. Ausnahme sind die Dosierpumpen: Aus demselben Grund wie unten haben sie eigene High-side-Schalter (E96).
 
-Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [hardware/overview](overview.md)).
+Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [hardware_design/overview](overview.md)).
 
 ### Bauteile
 

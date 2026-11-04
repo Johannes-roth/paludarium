@@ -2,19 +2,19 @@
 
 Ein smartes Nano-Paludarium: ein Steuergerät um ein DOOA System Terra 30, das Temperatur, Nachfüllen, CO2, Dünger und Nebel selbstständig regelt, mit eigener Web-App und Anbindung an Apple Home.
 
-Wo das Projekt steht und was als Nächstes kommt: [`getting_started/overview.md`](getting_started/overview.md#wo-das-projekt-steht), „Wo das Projekt steht“.
+Wo das Projekt steht und was als Nächstes kommt: [`project/overview.md`](project/overview.md#wo-das-projekt-steht), „Wo das Projekt steht“.
 
 ## Wo was liegt
 
 | Ordner | Inhalt |
 |---|---|
-| [`getting_started/`](getting_started/index.md) | Projektübersicht mit Leitprinzipien, dem System auf einen Blick und dem Stand, dazu die Begriffe. **Einstieg: [`getting_started/overview.md`](getting_started/overview.md)** |
-| [`project/`](project/index.md) | Entscheidungen, offene Fragen, Projektplan, Review, Regeln für die Doku und Arbeiten mit Claude |
-| [`hardware/`](hardware/index.md) | Bauteile, Stromversorgung, Watchdog und Hauptschalter, Bestellung. [Verbindungstabelle](hardware/connection_table.md) (Pins, Leitungen, Bauteilwerte) mit dem daraus erzeugten interaktiven [Aufbauplan](hardware/assembly_plan/README.md), [Ausfallanalyse](hardware/failure_analysis.md). Später der Schaltplan |
-| [`software/`](software/index.md) | Was die Software tun soll, nur das Konzept: Architektur, Firmware, Plattform, Apple Home |
-| [`ux_design/`](ux_design/index.md) | Bedienung am Gerät, Interaktionskonzept, Sounddesign, Alarme |
-| [`industrial_design/`](industrial_design/index.md) | Gehäuse und Kabelführung, Vorratstanks, das Becken |
-| [`archive/`](archive/index.md) | Abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. Nur lesen, wenn danach gefragt wird |
+| [`project/`](project/) | Projektübersicht mit Leitprinzipien, dem System auf einen Blick und dem Stand, dazu die Begriffe. **Einstieg: [`project/overview.md`](project/overview.md)** |
+| [`project/`](project/) | Entscheidungen, offene Fragen, Projektplan, Review, Regeln für die Doku und Arbeiten mit Claude |
+| [`hardware_design/`](hardware_design/) | Bauteile, Stromversorgung, Watchdog und Hauptschalter, Bestellung. [Verbindungstabelle](hardware_design/connection_table.md) (Pins, Leitungen, Bauteilwerte) mit dem daraus erzeugten interaktiven [Aufbauplan](hardware_design/assembly_plan/README.md), [Ausfallanalyse](hardware_design/failure_analysis.md). Später der Schaltplan |
+| [`software_design/`](software_design/) | Was die Software tun soll, nur das Konzept: Architektur, Firmware, Plattform, Apple Home |
+| [`ux_design/`](ux_design/) | Bedienung am Gerät, Interaktionskonzept, Sounddesign, Alarme |
+| [`industrial_design/`](industrial_design/) | Gehäuse und Kabelführung, Vorratstanks, das Becken |
+| [`archive/`](archive/) | Abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. Nur lesen, wenn danach gefragt wird |
 | [`log.md`](log.md) | Änderungsprotokoll: was sich wann geändert hat, das Neueste oben |
 
 Die Bereiche und `archive/` haben eine `index.md` mit einem Satz zu jeder Datei, von dort geht es in die Unterordner (welche Ordner eine bekommen: [doc_rules](project/doc_rules.md#indexmd-pro-ordner)).
@@ -36,4 +36,4 @@ Geplant, sobald die Umsetzung beginnt: ein eigener Hauptordner für den Code (E1
 
 ## Für Claude
 
-Projektkontext und Arbeitsregeln für Claude Code stehen in [`CLAUDE.md`](CLAUDE.md), für die Arbeit in `hardware/` zusätzlich in [`hardware/CLAUDE.md`](hardware/CLAUDE.md).
+Projektkontext und Arbeitsregeln für Claude Code stehen in [`CLAUDE.md`](CLAUDE.md), für die Arbeit in `hardware_design/` zusätzlich in [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md).

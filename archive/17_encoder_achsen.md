@@ -2,12 +2,11 @@
 type: recherche
 status: archiv
 description: Andere Achsen der Elma E33-VT652 (16 Rasten) mit Lieferbarkeit vom 26.10.2026, aus 17 herausgelöst im Umbau B4b1, bestellt ist die VT6C2 mit 32 Rasten.
-updated: 2026-11-02
 decisions: [E68, E120]
 ---
 # 17 · Encoder: andere Achsen der E33-VT652
 
-> Herausgelöst aus [17](../hardware/display_and_controls/encoder.md) im Umbau B4b1 (02.11.2026), der Text ist unverändert. Die Tabelle gilt für die VT652 mit 16 Rasten, die vor E120 geplant war. Bestellt ist die VT6C2 mit 32 Rasten. Gewähltes Modell, Bestellschlüssel und Einbau stehen weiter in 17. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [17](../hardware_design/display_and_controls/encoder.md) im Umbau B4b1 (02.11.2026), der Text ist unverändert. Die Tabelle gilt für die VT652 mit 16 Rasten, die vor E120 geplant war. Bestellt ist die VT6C2 mit 32 Rasten. Gewähltes Modell, Bestellschlüssel und Einbau stehen weiter in 17. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Andere Achsen der E33-VT652 (Stand 26.10.2026)
 

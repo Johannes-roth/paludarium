@@ -2,12 +2,11 @@
 type: thema
 status: aktuell
 description: Was für Prio 1–4 bei welchem Händler bestellt ist, was schon vorhanden ist oder aus der Werkstatt kommt, was beim Auspacken zu prüfen ist und wie man prüft, dass nichts fehlt.
-updated: 2026-11-04
 decisions: [E107, E117, E118, E119, E120, E121, E131]
 ---
 # Bestellliste Prio 1–4
 
-Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](connection_table.md). Preise: DigiKey brutto aus dem Octopart-Export vom 30.10.2026 (sechs Zeilen aus der Websuche), Eckstein brutto, RS netto und Amazon aus den Warenkörben des Nutzers. Preise und Lager je Händler stehen in der [Preismatrix](price_matrix.md).
+Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](../connection_table.md). Preise: DigiKey brutto aus dem Octopart-Export vom 30.10.2026 (sechs Zeilen aus der Websuche), Eckstein brutto, RS netto und Amazon aus den Warenkörben des Nutzers. Preise und Lager je Händler stehen in der [Preismatrix](price_matrix.md).
 
 ## Überblick
 
@@ -21,7 +20,7 @@ Die Kennzeichen (U4, Q1, …) verweisen auf die [Verbindungstabelle](connection_
 
 ## 1 · DigiKey
 
-Hochgeladen aus [`octopart/digikey_warenkorb.csv`](octopart/digikey_warenkorb.csv) (41 Zeilen: Menge, DigiKey-Nummer, Kennzeichen als Kundenreferenz). Im Warenkorb-Export des Nutzers vom 30.10. fehlte danach die Zeile F3086-ND (3,15 A träge), der Nutzer hat sie von Hand ergänzt. Alle anderen Zeilen waren auf Lager, außer dem Murata-Piezo: Er ist durch den PUI ersetzt (E121), die Datei ist angepasst.
+Hochgeladen aus [`octopart/digikey_cart.csv`](octopart/digikey_cart.csv) (41 Zeilen: Menge, DigiKey-Nummer, Kennzeichen als Kundenreferenz). Im Warenkorb-Export des Nutzers vom 30.10. fehlte danach die Zeile F3086-ND (3,15 A träge), der Nutzer hat sie von Hand ergänzt. Alle anderen Zeilen waren auf Lager, außer dem Murata-Piezo: Er ist durch den PUI ersetzt (E121), die Datei ist angepasst.
 
 | Kennz. | Teil | Typ | Menge | ca. | DigiKey-Nr. |
 |---|---|---|---|---|---|
@@ -108,9 +107,9 @@ Bestellt, Typen im Warenkorb geprüft (30.10.). Für Prio 1 wird nur U1 gebrauch
 
 Versand 14,95 € netto, Lieferung 04.11. (Warenkorb des Nutzers).
 
-**Encoder:** Geplant war die E33-VT652-M45T mit 16 Rasten (RS 241-2353). Im Warenkorb lag die VT6C2, der Nutzer hat sie bewusst behalten (E120): gleiche Pins und gleiche Beschaltung, nur doppelt so viele Rasten. Die Firmware zählt deshalb 2 statt 4 Flanken pro Schritt (Verbindungstabelle, „Folgen für die Firmware“). RS beschreibt die Achse anders als Farnell. Maßgeblich ist die Herstellernummer **M45T** (Achse Typ 45, [encoder](display_and_controls/encoder.md)). Das Netzteil kostet bei RS 122,36 € statt 75,65 € bei DigiKey (Nutzer, 30.10.) und bleibt deshalb bei DigiKey.
+**Encoder:** Geplant war die E33-VT652-M45T mit 16 Rasten (RS 241-2353). Im Warenkorb lag die VT6C2, der Nutzer hat sie bewusst behalten (E120): gleiche Pins und gleiche Beschaltung, nur doppelt so viele Rasten. Die Firmware zählt deshalb 2 statt 4 Flanken pro Schritt (Verbindungstabelle, „Folgen für die Firmware“). RS beschreibt die Achse anders als Farnell. Maßgeblich ist die Herstellernummer **M45T** (Achse Typ 45, [encoder](../display_and_controls/encoder.md)). Das Netzteil kostet bei RS 122,36 € statt 75,65 € bei DigiKey (Nutzer, 30.10.) und bleibt deshalb bei DigiKey.
 
-**Sicherungshalter:** Gefunden vom Nutzer, 30.10.2026. Erfüllt E49: 5 × 20 mm, zum Einlöten, Rastermaß 15 mm, laut Würth 20 A nach UL (E49 rechnet mit der UL-Angabe), mit Haube. Nicht die Variante **mit** Polarisationsstift (696105003002): Der Stift braucht ein zusätzliches Loch an fester Stelle, das im Lochraster womöglich nicht liegt. Nach VDE ist der Halter nur für 6,3 A zugelassen. Für Prio 1–4 reicht das (größte Sicherung 4 A), für F2 (Peltier, Prio 6) gilt die Prüfung aus [open_questions](../project/open_questions.md): wird der Halter im Betrieb warm, auf einen Halter mit 10 A wechseln.
+**Sicherungshalter:** Gefunden vom Nutzer, 30.10.2026. Erfüllt E49: 5 × 20 mm, zum Einlöten, Rastermaß 15 mm, laut Würth 20 A nach UL (E49 rechnet mit der UL-Angabe), mit Haube. Nicht die Variante **mit** Polarisationsstift (696105003002): Der Stift braucht ein zusätzliches Loch an fester Stelle, das im Lochraster womöglich nicht liegt. Nach VDE ist der Halter nur für 6,3 A zugelassen. Für Prio 1–4 reicht das (größte Sicherung 4 A), für F2 (Peltier, Prio 6) gilt die Prüfung aus [open_questions](../../project/open_questions.md): wird der Halter im Betrieb warm, auf einen Halter mit 10 A wechseln.
 
 Ersatz, falls nicht lieferbar: Wittko ([10 Stück, RM 15 mm, 10 A, mit Haube](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v)) oder Typ BLX-A (in E49 zugelassen, Rastermaß ca. 22,3 mm). Suchbegriffe: „Sicherungshalter 5x20 Print“, „PCB fuse holder 5x20mm cover“, dazu „RM 15“. Worauf achten: 5 × 20 mm, zum Einlöten, zwei Lötbeine im Abstand 15 mm, 10 A, mit Haube (bei Marken oft separat), Lötbeine dünn genug für das Lochraster.
 
@@ -120,8 +119,8 @@ Nur, was der Nutzer selbst nachgesehen hat (Datum in Klammern).
 
 - **LED-Matrix** Houkem P1.25 64 × 32 mit **Stromkabel** (28.10., offene Adern am anderen Ende), **ohne HUB75-Kabel** (30.10., bestellt).
 - **Kalibrierlösung** für den Leitwert (30.10.).
-- **CO2-Set** mit 12-V-Magnetventil (01.11., [co2](actuators/co2.md)).
-- **Ohne Datum, beim nächsten Nachsehen eintragen:** DOOA Mistflow und Umwälzpumpe JYC-D1022 ([paludarium](../industrial_design/paludarium.md)), Arduino Uno (Programmer für den ATtiny, E85).
+- **CO2-Set** mit 12-V-Magnetventil (01.11., [co2](../actuators/co2.md)).
+- **Ohne Datum, beim nächsten Nachsehen eintragen:** DOOA Mistflow und Umwälzpumpe JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)), Arduino Uno (Programmer für den ATtiny, E85).
 - **Werkzeug und Verbrauchsmaterial** (30.10.): Breadboard, Steckbrücken und Jumperkabel, **Dupont-Kabel, „jede Menge“** (Antwort auf die Frage nach Buchse–Buchse mit mindestens 30 cm, für X10 und X14), Lochrasterplatinen, Lötkolben und Lötzinn, Multimeter, Schrumpfschlauch, USB-C-Datenkabel, Aderendhülsen mit Crimpzange.
 - **Widerstände mit 0,25 W** (30.10.): Metallschicht-Sortiment Quadrios 201711P002 (20 Werte, vermutlich 20 Stück je Wert), Arduino-Starter-Kit (u. a. 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4,7 kΩ), dazu Widerstände in der Werkstatt:
 
@@ -146,7 +145,7 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 |---|---|---|
 | **Crimpzange für JST-XH** (für die Kontakte aus dem JTAREA-Set) **oder vorgecrimpte XH-Kabel AWG 22**, 2-, 3- und 4-polig | X5 (Matrix-Strom), später X17, X24 und die Umrüstung auf XH (E99). Die Zange für Aderendhülsen passt nicht | **Prio 1** |
 | Seitenschneider, Abisolierzange, Schlitzschraubendreher für die Klemmen, Feuerzeug oder Heißluft für den Schrumpfschlauch | Aufbau allgemein (bisher nicht abgefragt, Regel 4) | Prio 1 |
-| Bohrer ca. 1,5–2 mm oder Handreibahle | Halteklammern des E33 im Lochraster ([encoder](display_and_controls/encoder.md)), falls nötig auch für die Lötstifte von Einspeiseklemme und Sicherungshaltern | Prio 1–2 |
+| Bohrer ca. 1,5–2 mm oder Handreibahle | Halteklammern des E33 im Lochraster ([encoder](../display_and_controls/encoder.md)), falls nötig auch für die Lötstifte von Einspeiseklemme und Sicherungshaltern | Prio 1–2 |
 | Zweites Breadboard | Das DevKitC-1 lässt auf einem Standard-Breadboard nur auf einer Seite eine Lochreihe frei (aus dem Gedächtnis, nicht geprüft) | Prio 1 |
 | Widerstand 33 Ω | Nur bei Bildfehlern der Matrix (D12) | Prio 1, bei Bedarf |
 | Elko 10 µF, ab 16 V | Arduino Uno als ATtiny-Programmer („Arduino as ISP“), zwischen RESET und GND | Prio 2 |
@@ -159,11 +158,11 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 
 ## Später, nicht in dieser Bestellung
 
-- **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter, Litze 1,5 mm²). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [open_questions](../project/open_questions.md)).
+- **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter, Litze 1,5 mm²). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [open_questions](../../project/open_questions.md)).
 - **PH2.0-Kabel 3-polig** (6 Stück und Reserve) für den Endausbau von X7, X8, X12, X13, X18 und X19: PH2.0 an den DFRobot-Teilen, XH an der Platine (E99, Verbindungstabelle, Abschnitt „Stecker“). Für den Breadboard-Aufbau nicht nötig.
-- **Vorratstanks und Schlauch** ([refill_tanks](../industrial_design/refill_tanks.md)) für den Betrieb von ATO und Dünger. Für den Pumpentest auf dem Breadboard reicht ein Glas Wasser.
-- **Gehäuse und Befestigung:** Gehäuse, Abstandsbolzen, Schrauben, Kabelverschraubung für das Pumpenkabel (G18), Beschriftung der Buchsen (E80), Platz für die Antenne des Boards (E118). Noch nicht geplant. Mit dem Gehäuse klären: Hohlbuchsen im Metallgehäuse ([open_questions](../project/open_questions.md)).
-- **Original-Board** für das fertige Gerät, sobald lieferbar ([open_questions](../project/open_questions.md)).
+- **Vorratstanks und Schlauch** ([refill_tanks](../../industrial_design/refill_tanks.md)) für den Betrieb von ATO und Dünger. Für den Pumpentest auf dem Breadboard reicht ein Glas Wasser.
+- **Gehäuse und Befestigung:** Gehäuse, Abstandsbolzen, Schrauben, Kabelverschraubung für das Pumpenkabel (G18), Beschriftung der Buchsen (E80), Platz für die Antenne des Boards (E118). Noch nicht geplant. Mit dem Gehäuse klären: Hohlbuchsen im Metallgehäuse ([open_questions](../../project/open_questions.md)).
+- **Original-Board** für das fertige Gerät, sobald lieferbar ([open_questions](../../project/open_questions.md)).
 - **Bewusst nicht bestellt, weil nur Option:** KY-040 (Notlösung, falls der E33 fehlt, E117), Stiftleiste 2 × 3 für X3 (ISP, nicht bestückt, E85; notfalls aus zwei einreihigen Stücken).
 
 ## Bestellung (erledigt, gemeldet am 31.10.2026)
@@ -180,7 +179,7 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 
 - [ ] **Board-Nachbau:** 44 Pins in der Reihenfolge des Originals (eines der Boards im Angebot hat 42 Pins in anderer Reihenfolge), Pin der RGB-LED, Lötbrücke zwischen USB und 5-V-Pin offen, Stellung der Antennen-Lötbrücke am Modul (auf „extern“: Antenne anschrauben, bevor das WLAN läuft), Flash und PSRAM beim ersten Anschließen. Alles in der Verbindungstabelle, Baugruppe C. Stimmt die Pinbelegung nicht, nicht verbauen.
 - [ ] **Mitgeliefertes:** Gravity-Kabel bei KIT0021 und SEN0205, Adapterkabel bei DFR0523, Stiftleisten bei den Pololu- und Adafruit-Modulen, Schraubklemmen beim INA219, Anschluss am Leckagesensor 4965 (laut Adafruit eine 3-polige Stiftleiste, E99, Verbindungstabelle). Fehlt etwas, vor dem Aufbau nachbestellen.
-- [ ] **D4184 (8er-Pack):** zwei Chips mit Aufdruck „D4184“ und dem Logo von Alpha & Omega, kein Optokoppler. Die Produktfotos zeigen nicht unbedingt den gelieferten Stand. Jedes Modul messen und unter Last testen ([open_questions](../project/open_questions.md)). Was durchfällt, gegen ein Reservemodul tauschen. Das 16er-Pack geht zurück, nicht damit mischen.
+- [ ] **D4184 (8er-Pack):** zwei Chips mit Aufdruck „D4184“ und dem Logo von Alpha & Omega, kein Optokoppler. Die Produktfotos zeigen nicht unbedingt den gelieferten Stand. Jedes Modul messen und unter Last testen ([open_questions](../../project/open_questions.md)). Was durchfällt, gegen ein Reservemodul tauschen. Das 16er-Pack geht zurück, nicht damit mischen.
 - [ ] **Sicherungen:** F7 und F8 flink (Littelfuse 217), alle anderen träge (213).
 - [ ] **Lochraster:** Lötstifte von Einspeiseklemme (MKDS 3) und Sicherungshaltern in ein Reststück stecken. Passen sie nicht, aufbohren. Sitzen die Sicherungshalter ohne Gewalt, und wirken Kontakte und Haube solide?
 - [ ] **Encoder:** E33-VT6C2-M45T (Achse Typ 45).
@@ -192,7 +191,7 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 
 ## Damit nichts fehlt
 
-Entstanden aus dem vergessenen HUB75-Kabel ([15_review_protokoll](../archive/15_review_protokoll.md), „Funde aus der Bestellung“), ergänzt nach dem Schlusscheck („Schlusscheck der Bestellliste“). Vor jeder Bestellung und nach jeder Änderung an dieser Liste durchgehen:
+Entstanden aus dem vergessenen HUB75-Kabel ([15_review_protokoll](../../archive/15_review_protokoll.md), „Funde aus der Bestellung“), ergänzt nach dem Schlusscheck („Schlusscheck der Bestellliste“). Vor jeder Bestellung und nach jeder Änderung an dieser Liste durchgehen:
 
 1. **„Vorhanden“ nur nach Nachsehen.** Ein Teil steht unter „Schon vorhanden“ nur, wenn der Nutzer es gesehen hat, mit Datum. „Liegt meist bei“ zählt nicht.
 2. **Jede Verbindung nach außen hat zwei Enden.** Für jedes Teil außerhalb der Platine und jedes Kabel im Aufbauplan (`assembly_plan/connections.json`, Liste „kabel“) steht in der Tabelle unten, woher Kabel und Gegenstecker kommen. Kommt ein Anschluss dazu, kommt auch eine Zeile dazu. Die Liste „kabel“ erzeugt `build.py` seit 31.10.2026 aus der Verbindungstabelle (jede Verbindung von einem Anschluss X… zu einem Teil außerhalb) und aus `layout.json`. Fehlt einem Anschluss aus dem Abschnitt „Stecker“ der Verbindungstabelle das Kabel, meldet das Skript einen Hinweis.
@@ -201,8 +200,8 @@ Entstanden aus dem vergessenen HUB75-Kabel ([15_review_protokoll](../archive/15_
 5. **Lieferbarkeit vor der Auswahl:** Bevor ein Teil ins Konzept kommt, Lebenszyklus („End of Life“, „Last Time Buy“) und Lager bei mindestens zwei Händlern für Privatkunden prüfen (E131).
 6. **Was der Aufbau-Schritt zusätzlich braucht:** Breadboard-Phase: HUB75-Adapter (selbst gebaut, Verbindungstabelle D), ATtiny programmieren mit dem Arduino Uno („Arduino as ISP“): Der Uno braucht dafür einen Elko zwischen RESET und GND, üblich sind 10 µF (aus der Werkstatt, oben).
 7. **Warenkorb gegen Liste:** Nach dem Hochladen die Zeilenzahl vergleichen. Fehlende Zeilen sind oft Teile, die nicht lieferbar sind. Am 30.10. fehlte aber auch eine Zeile, die auf Lager war (F3086-ND), deshalb immer zählen. Teile, die bei einem anderen Händler bestellt werden, stehen dort als eigene Zeile, nie als „hier oder dort“.
-8. **Teilenummern statt Namen** in Stücklisten (MKDS 3/2-5,08 findet Octopart nur als 1711725), jeden Export mit `octopart/pruefen.py` prüfen.
-9. **Jedes Teil mit konkretem Angebot.** Steht nur ein Gattungsname in der Liste (z. B. „D4184-Modul“), vor der Bestellung ein Angebot auswählen, den Link eintragen und Fotos und Beschreibung gegen die Prüfregel in [`octopart/typpruefung.csv`](octopart/typpruefung.csv) prüfen. Unter einem Gattungsnamen verkaufen Händler oft mehrere Bauformen.
+8. **Teilenummern statt Namen** in Stücklisten (MKDS 3/2-5,08 findet Octopart nur als 1711725), jeden Export mit `octopart/check_exports.py` prüfen.
+9. **Jedes Teil mit konkretem Angebot.** Steht nur ein Gattungsname in der Liste (z. B. „D4184-Modul“), vor der Bestellung ein Angebot auswählen, den Link eintragen und Fotos und Beschreibung gegen die Prüfregel in [`octopart/type_checks.csv`](octopart/type_checks.csv) prüfen. Unter einem Gattungsnamen verkaufen Händler oft mehrere Bauformen.
 10. **Sets und Varianten am Foto prüfen,** bevor sie in den Warenkorb kommen: Was liegt bei, welche Variante? Am 30.10. hatte das JST-XH-Set keine Kabel, das Angebot für das Board zeigte zwei verschiedene Boards, beim D4184 landete ein anderes Angebot als das geprüfte im Warenkorb (nachbestellt, zurückgeschickt), und im RS-Warenkorb lag die Encoder-Variante mit 32 Rasten.
 
 ### Kabel und Gegenstecker nach außen (Stand 31.10.2026)
@@ -221,7 +220,7 @@ Entstanden aus dem vergessenen HUB75-Kabel ([15_review_protokoll](../archive/15_
 | X10 → Lichtsensor | Dupont-Kabel Buchse–Buchse, 4 Adern (vorhanden; 40 cm für das Gehäuse, auf dem Breadboard reicht kürzer) |
 | X12, X13 → Füllstand | Gravity-Kabel aus SEN0205 (beim Auspacken prüfen). Endausbau: PH2.0-Kabel (später) |
 | X14 → Leckagesensor | Dupont-Kabel Buchse–Buchse, 3 Adern (vorhanden) |
-| X15 → CO2-Ventil | Hohlstecker am Ventilkabel (laut [co2](actuators/co2.md) am 27.10. gemessen, Set vorhanden seit 01.11.) |
+| X15 → CO2-Ventil | Hohlstecker am Ventilkabel (laut [co2](../actuators/co2.md) am 27.10. gemessen, Set vorhanden seit 01.11.) |
 | X16 → Nebler | Hohlstecker am Mistflow (vorhanden) |
 | X17 → Umwälzpumpe | Pumpenkabel (vorhanden, USB-Stecker wird abgeschnitten, E95), JST-XH wie X5 |
 | X18, X19 → Dosierpumpen | Adapterkabel aus DFR0523 (beim Auspacken prüfen). Endausbau: PH2.0-Kabel (später) |

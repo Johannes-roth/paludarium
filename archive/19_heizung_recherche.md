@@ -2,12 +2,11 @@
 type: recherche
 status: archiv
 description: Recherche zum Heizer aus 19 (Marktübersicht fertiger Heizer mit Kleinspannung, angesehene Heizelemente für einen Selbstbau mit der Rechnung zum Heizkabel), Grundlage für E71, V51 und V52, herausgelöst im Umbau B2.
-updated: 2026-11-02
 decisions: [E71]
 ---
 # 19 · Heizung: Marktübersicht und Selbstbau-Recherche
 
-> Herausgelöst aus [19](../hardware/actuators/heating.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Der gewählte Heizer, die Anforderung, der Wärmebedarf und die Rückfalloption mit USB-Heizern stehen weiter in 19. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [19](../hardware_design/actuators/heating.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Der gewählte Heizer, die Anforderung, der Wärmebedarf und die Rückfalloption mit USB-Heizern stehen weiter in 19. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Fertige Heizer mit Kleinspannung
 

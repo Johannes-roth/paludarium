@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
-updated: 2026-11-04
 decisions: [E47, E127, E128, E129, E132, E134]
 ---
 # Regeln für die Doku
@@ -13,9 +12,9 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 
 | Art | Wo | Was hineingehört |
 |---|---|---|
-| **Aktueller Stand** | Themendateien in den Bereichen (`getting_started/`, `project/`, `hardware/`, `software/`, `ux_design/`, `industrial_design/`, E128), offene Fragen in [open_questions](open_questions.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in [decisions](decisions.md), im [Änderungsprotokoll](../log.md) und im Git-Verlauf |
+| **Aktueller Stand** | Themendateien in den Bereichen (`project/`, `hardware_design/`, `software_design/`, `ux_design/`, `industrial_design/`, E128), offene Fragen in [open_questions](open_questions.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in [decisions](decisions.md), im [Änderungsprotokoll](../log.md) und im Git-Verlauf |
 | **Entscheidungen** | nur [decisions](decisions.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung, auch ein V-Eintrag, bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“ bzw. „Ändert V…“). Gibt es zu einem V-Eintrag eine gewählte Alternative, nennt er sie am Ende mit „Stattdessen E…“. **decisions ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
-| **Archiv** | nur [`archive/`](../archive/index.md) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
+| **Archiv** | nur [`archive/`](../archive/) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
 
 **Für das Archiv gilt außerdem:**
 - **Nur lesen, wenn jemand ausdrücklich danach fragt.** Das Archiv ist keine Quelle für den aktuellen Stand. Widerspricht es einer Themendatei oder [decisions](decisions.md), gelten diese.
@@ -27,13 +26,13 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 ## Allgemeine Regeln
 
 1. **Jede Information hat genau einen Ort.** Andere Dateien verlinken dorthin, statt zu wiederholen. Einzige gewollte Wiederholung: Die `description` aus dem Frontmatter steht auch in der `index.md` des Ordners.
-2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Themendateien verlinken dorthin. **Prüfpunkte für den Prototyp:** Tests am ganzen Gerät stehen direkt in open_questions unter „Früh am Prototyp testen“. Eine Prüfliste, die zu einem Bauteil gehört (was beim Auspacken, beim Öffnen oder am Modul zu prüfen ist), steht bei seiner Erklärung in der Datei des Bauteils, für alle Teile einer Bestellung in der [Bestellliste](../hardware/order_list.md) unter „Beim Auspacken prüfen“. open_questions hat für jede solche Prüfliste genau eine Zeile mit Link. Kein Prüfpunkt steht an zwei Orten. **Erledigtes wird in open_questions sofort gelöscht**, sobald sein Inhalt an seinem Ort steht: in [decisions](decisions.md), in der Themendatei oder im [Änderungsprotokoll](../log.md), auch Teilschritte und Funde eines Schritts, der noch läuft (E132). Wer löscht, nennt im PR für jeden Punkt, wo sein Inhalt steht. Ab Teil D stehen Aufgaben als GitHub Issues, open_questions behält die offenen Entscheidungen (E134).
+2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Themendateien verlinken dorthin. **Prüfpunkte für den Prototyp:** Tests am ganzen Gerät stehen direkt in open_questions unter „Früh am Prototyp testen“. Eine Prüfliste, die zu einem Bauteil gehört (was beim Auspacken, beim Öffnen oder am Modul zu prüfen ist), steht bei seiner Erklärung in der Datei des Bauteils, für alle Teile einer Bestellung in der [Bestellliste](../hardware_design/procurement/order_list.md) unter „Beim Auspacken prüfen“. open_questions hat für jede solche Prüfliste genau eine Zeile mit Link. Kein Prüfpunkt steht an zwei Orten. **Erledigtes wird in open_questions sofort gelöscht**, sobald sein Inhalt an seinem Ort steht: in [decisions](decisions.md), in der Themendatei oder im [Änderungsprotokoll](../log.md), auch Teilschritte und Funde eines Schritts, der noch läuft (E132). Wer löscht, nennt im PR für jeden Punkt, wo sein Inhalt steht. Ab Teil D stehen Aufgaben als GitHub Issues, open_questions behält die offenen Entscheidungen (E134).
 3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
 4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
 5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (klein geschrieben, Wörter mit Unterstrich verbunden, z. B. `order_list.md`, E128), und einen Eintrag in der `index.md` des Ordners.
 6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../log.md), und in den geänderten Dateien wird `updated` im Frontmatter angepasst. Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
-7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären. Das [Glossar](../getting_started/glossary.md) sammelt die wichtigsten Begriffe zum Nachschlagen (ab Teil C Deutsch–Englisch, E125), ersetzt die Erklärung in der Datei aber nicht.
-8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archive/index.md).
+7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären. Das [Glossar](glossary.md) sammelt die wichtigsten Begriffe zum Nachschlagen (ab Teil C Deutsch–Englisch, E125), ersetzt die Erklärung in der Datei aber nicht.
+8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archive/).
 9. **Unterlagen von außen** (Anleitungen, Datenblätter, Fotos) liegen nicht im Repo. Die Datei, die sie nutzt, nennt sie im Abschnitt „Quellen“ mit Link und hält die Werte fest, auf die wir uns verlassen (E129).
 
 ## Konventionen
@@ -55,7 +54,7 @@ Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Z
 | `decisions` | nein | Liste von E-Nummern, z. B. `[E43, E45]` | Die E-Nummern, die die Datei hauptsächlich beschreibt oder umsetzt, höchstens etwa zehn. Nicht jede Erwähnung. In [decisions](decisions.md) entfällt das Feld |
 
 Die Werte von `type`:
-- `einstieg`: Einstieg und Überblick, z. B. [overview](../getting_started/overview.md) und [glossary](../getting_started/glossary.md).
+- `einstieg`: Einstieg und Überblick, z. B. [overview](overview.md) und [glossary](glossary.md).
 - `thema`: aktueller Stand eines Themas, z. B. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), diese Datei, Verbindungstabelle, Ausfallanalyse, Bestellliste und die übrigen Themendateien in den Bereichen.
 - `entscheidungen`: nur [decisions](decisions.md).
 - `offene-fragen`: nur [open_questions](open_questions.md).
@@ -65,7 +64,7 @@ Die Werte von `type`:
 
 Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 
-Beispiel für eine Themendatei, `hardware/watchdog_main_switch.md` (die echten Werte stehen in [watchdog_main_switch](../hardware/watchdog_main_switch.md)):
+Beispiel für eine Themendatei, `hardware_design/watchdog_main_switch.md` (die echten Werte stehen in [watchdog_main_switch](../hardware_design/watchdog_main_switch.md)):
 
 ```yaml
 ---
@@ -82,7 +81,7 @@ Ein zweites Beispiel steht ganz oben in dieser Datei.
 
 ### `index.md` pro Ordner
 
-Jeder Bereich, jeder Ordner darin und `archive/` bekommt eine `index.md`, wenn er mehr als eine Markdown-Datei enthält. Sie zeigt, was im Ordner liegt, damit man nur öffnet, was man braucht. Ordner, die mit einer eigenen README beginnen (z. B. `hardware/assembly_plan/`), brauchen keine. Den Hauptordner erschließt die README.
+Jeder Bereich, jeder Ordner darin und `archive/` bekommt eine `index.md`, wenn er mehr als eine Markdown-Datei enthält. Sie zeigt, was im Ordner liegt, damit man nur öffnet, was man braucht. Ordner, die mit einer eigenen README beginnen (z. B. `hardware_design/assembly_plan/`), brauchen keine. Den Hauptordner erschließt die README.
 
 Was hineinkommt:
 - eine Überschrift und ein Satz zum Zweck des Ordners, im Archiv dazu die Regel „nur lesen, wenn danach gefragt wird“
@@ -123,7 +122,7 @@ Muster (Platzhalter in spitzen Klammern):
 ```markdown
 ## <JJJJ-MM-TT>
 
-- **Entschieden** (PR #<Nummer>): <Worum es geht> (E<Nummer>) in [decisions](project/decisions.md), Folgen in [power_supply](hardware/power_supply.md), offene Punkte in [open_questions](project/open_questions.md).
+- **Entschieden** (PR #<Nummer>): <Worum es geht> (E<Nummer>) in [decisions](project/decisions.md), Folgen in [power_supply](hardware_design/power_supply.md), offene Punkte in [open_questions](project/open_questions.md).
 - **Geändert** (PR #<Nummer>): …
 ```
 

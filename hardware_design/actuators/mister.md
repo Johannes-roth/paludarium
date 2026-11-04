@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Nebler DOOA Mistflow mit seinen Daten, was seine Anleitung fürs Konzept bedeutet und wie das Gerät ihn versorgt.
-updated: 2026-11-04
 decisions: [E73, E109]
 ---
 # Nebel: DOOA Mistflow
@@ -27,7 +26,7 @@ Ultraschall, 37 mm Ø × 25 mm `[Händler]`. Betrieb 1–35 °C `[Hersteller]`. 
 
 ## Versorgung
 
-Das Original-Netzteil Fuyuan FY2401000 liefert **24 V DC, max. 1 A** (Hohlstecker, Mitte Plus) `[Typenschild]`. Anschluss 5,5 × 2,1 mm, Stecker am Nebler, Buchse am Netzteil (gemessen 27.10.2026). Das passt zum Konzept in [hardware/overview](../overview.md): Boost-Wandler 12 → 24 V (Pololu U3V50F24, ca. 2 A, E73), eingangsseitig per D4184 geschaltet, gerechnet mit ca. 27 W inklusive Wandlerverlust. Der Mistflow kann also direkt vom Gerät versorgt werden, sein eigenes Netzteil entfällt. Die 1 A sind die Grenze des Netzteils, der echte Verbrauch ist vermutlich kleiner. Messen ist nicht nötig, weil alles auf die vollen 1 A ausgelegt ist. Im Betrieb misst das Gerät den Strom in der Zuleitung ohnehin (U13, E109), damit ein stehender Nebler auffällt.
+Das Original-Netzteil Fuyuan FY2401000 liefert **24 V DC, max. 1 A** (Hohlstecker, Mitte Plus) `[Typenschild]`. Anschluss 5,5 × 2,1 mm, Stecker am Nebler, Buchse am Netzteil (gemessen 27.10.2026). Das passt zum Konzept in [hardware_design/overview](../overview.md): Boost-Wandler 12 → 24 V (Pololu U3V50F24, ca. 2 A, E73), eingangsseitig per D4184 geschaltet, gerechnet mit ca. 27 W inklusive Wandlerverlust. Der Mistflow kann also direkt vom Gerät versorgt werden, sein eigenes Netzteil entfällt. Die 1 A sind die Grenze des Netzteils, der echte Verbrauch ist vermutlich kleiner. Messen ist nicht nötig, weil alles auf die vollen 1 A ausgelegt ist. Im Betrieb misst das Gerät den Strom in der Zuleitung ohnehin (U13, E109), damit ein stehender Nebler auffällt.
 
 ## Quellen
 

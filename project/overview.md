@@ -2,7 +2,6 @@
 type: einstieg
 status: aktuell
 description: Einstieg ins Projekt mit Zweck, Leitprinzipien, dem System auf einen Blick und dem Stand des Projekts.
-updated: 2026-11-04
 decisions: [E1, E2, E5, E6, E9, E14, E25, E58]
 ---
 # Smartes Nano-Paludarium – Projektübersicht
@@ -59,8 +58,8 @@ Die Begriffe im Schaubild kurz erklärt: Der **ESP32** ist ein kleiner Mikrocont
 
 ## Wo das Projekt steht
 
-- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../hardware/order_list.md)). Das Interaktionskonzept am Gerät steht (E59–E66). Noch kein Code im Repo.
+- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../hardware_design/procurement/order_list.md)). Das Interaktionskonzept am Gerät steht (E59–E66). Noch kein Code im Repo.
 - **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [project_plan](../project/project_plan.md), Heizen und Kühlen kommen zuletzt.
-- **Technik-Review durchgeführt, mit Lücken** ([Protokoll im Archiv](../archive/15_review_protokoll.md)): [Verbindungstabelle](../hardware/connection_table.md), [Ausfallanalyse](../hardware/failure_analysis.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Was er nicht oder nur grob geprüft hat, steht in [open_questions](../project/open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt. Teil A des Umbaus (Funde aus [15_review_protokoll](../archive/15_review_protokoll.md) in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
+- **Technik-Review durchgeführt, mit Lücken** ([Protokoll im Archiv](../archive/15_review_protokoll.md)): [Verbindungstabelle](../hardware_design/connection_table.md), [Ausfallanalyse](../hardware_design/failure_analysis.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Was er nicht oder nur grob geprüft hat, steht in [open_questions](../project/open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt. Teil A des Umbaus (Funde aus [15_review_protokoll](../archive/15_review_protokoll.md) in den Dateien abarbeiten) ist am 01.11.2026 erledigt.
 - **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([project_plan](../project/project_plan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden, Teil B des Umbaus (Struktur) und Teil D (Vorbereitung auf den Code), dazwischen Teil C (Übersetzung ins Englische, E125). Plan in [open_questions](../project/open_questions.md), „Review“ und „Umbau des Repos“.
-- **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([platform](../software/platform.md)). Alle übrigen offenen Fragen stehen in [open_questions](../project/open_questions.md).
+- **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([platform](../software_design/platform.md)). Alle übrigen offenen Fragen stehen in [open_questions](../project/open_questions.md).

@@ -1,12 +1,12 @@
-"""Prüft Octopart-Exporte gegen typpruefung.csv: richtiges Teil, Gehäuse, Preis, Menge, Lager.
+"""Prüft Octopart-Exporte gegen type_checks.csv: richtiges Teil, Gehäuse, Preis, Menge, Lager.
 
-Aufruf aus dem Hauptverzeichnis: python3 hardware/octopart/pruefen.py hardware/octopart/export_*.csv
+Aufruf aus dem Hauptverzeichnis: python3 hardware_design/procurement/octopart/check_exports.py hardware_design/procurement/octopart/export_*.csv
 """
 import csv, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).parent
 norm = lambda s: re.sub(r"[^A-Z0-9]", "", (s or "").upper())
-regeln = {norm(r["MPN"]): r for r in csv.DictReader(open(HERE / "typpruefung.csv", encoding="utf-8"), delimiter=";") if r["MPN"]}
+regeln = {norm(r["MPN"]): r for r in csv.DictReader(open(HERE / "type_checks.csv", encoding="utf-8"), delimiter=";") if r["MPN"]}
 
 def pruefe(z):
     r = regeln.get(norm(z["Hersteller-Teilenummer"]))

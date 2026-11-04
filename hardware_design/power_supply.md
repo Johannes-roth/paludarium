@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Stromversorgung mit dem externen Netzteil, Strombedarf der 12-V-Schiene und Absicherung jedes Zweigs mit Werten, Bauform und Zusammenspiel mit dem Netzteil.
-updated: 2026-11-04
 decisions: [E30, E48, E49, E73, E80, E81, E87, E103, E112]
 ---
 # Stromversorgung
@@ -58,7 +57,7 @@ Höchstwerte je Zweig, gemessen am 12-V-Eingang:
 | Sommer, üblich | Peltier, CO2, 5-V-Kreis mit Deckel, zeitweise Nebler | ca. 8,0 A, mit Nebler 10,2 A | ca. 7,0 / 9,2 A |
 | Winter, ungünstigster Fall | 2 Heizer, Nebler, CO2, beide Pumpen, 5-V-Kreis ohne Deckel | ca. 9,5 A | ca. 8,0 A |
 
-- **Heizer und Peltier laufen nie gleichzeitig** (Verriegelung, [control](../software/firmware/control.md)). Peltier-Heizen (Stufe 4) zieht so viel wie Kühlen.
+- **Heizer und Peltier laufen nie gleichzeitig** (Verriegelung, [control](../software_design/firmware/control.md)). Peltier-Heizen (Stufe 4) zieht so viel wie Kühlen.
 - **Das Netzteil reicht ohne Lastmanagement:** Auch der ungünstigste Fall bleibt unter dem Nennstrom von 15 A (ca. 2,3 A Reserve) und erst recht unter der Überlastgrenze von 105 % (15,75 A). Er ist zudem unwahrscheinlich, denn beide Dosierpumpen laufen selten zur selben Zeit wie eine Nebelsession.
 - **Hauptschalter (SUP53P06-20-E3, E112):** Bis Prio 4 fließen höchstens ca. 5 A, das sind ca. 0,7 W, ohne Kühlkörper ca. 40 K über der Gehäuseluft. Bei 11,2 A (ab Prio 6, warmes Bauteil ca. 30 mΩ) wären es ca. 3,7 W, das geht nur mit Kühlkörper. Vor Prio 6 neu entscheiden ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
 - **Die Kühlung kommt erst später, wird aber von Anfang an eingeplant:** Netzteil, Eingangsbuchse, Sicherungen (10-A-Platz) und Leitungen werden auf den vollen Ausbau ausgelegt.
@@ -116,7 +115,7 @@ Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner 
 - **Träge** Varianten (Aufdruck „T“), weil Wandler, Boost und Motoren beim Einschalten kurz mehr Strom ziehen. Eine flinke Sicherung würde dabei grundlos auslösen.
 - **Platinenhalter zum Einlöten, mit Schutzkappe**, damit nichts blank liegt. Die Sicherung selbst lässt sich ohne Werkzeug tauschen.
 - **Raster:** Kein 5 × 20-Platinenhalter liegt exakt im 2,54-mm-Raster. Sie passen trotzdem, weil die Löcher etwas Spiel haben. Fotos von BLX-A-Haltern auf Lochraster ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) bestätigen das. Je kleiner die Abweichung, desto leichter sitzt der Halter.
-- **Halter (E49): ein Typ für alle acht Plätze, 5 × 20 Printmontage, Rastermaß 15 mm, 10 A, mit Haube.** Bestellt ist der **Würth WR-FSH 696106003002** mit Haube 696122003001 (laut Würth 20 A nach UL, 6,3 A nach VDE, [Bestellliste](order_list.md)). Ersatz: [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v) (10 Stück wenige Euro). 15 mm liegt nur ca. 0,24 mm neben 6 Löchern (15,24 mm), die geringste Abweichung aller gefundenen Halter.
+- **Halter (E49): ein Typ für alle acht Plätze, 5 × 20 Printmontage, Rastermaß 15 mm, 10 A, mit Haube.** Bestellt ist der **Würth WR-FSH 696106003002** mit Haube 696122003001 (laut Würth 20 A nach UL, 6,3 A nach VDE, [Bestellliste](procurement/order_list.md)). Ersatz: [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v) (10 Stück wenige Euro). 15 mm liegt nur ca. 0,24 mm neben 6 Löchern (15,24 mm), die geringste Abweichung aller gefundenen Halter.
   - **Alternative:** **BLX-A** (Rastermaß 22,3 mm, ca. 0,56 mm neben 9 Löchern), mit einrastender Kappe, auf Lochraster erprobt. Angaben zur Belastbarkeit widersprechen sich: Hersteller XFCN (über LCSC) 10 A, BC Robotics 6 A.
   - **Zu 10 A:** Nach europäischer Norm gehen 5 × 20-Sicherungen nur bis 6,3 A, deshalb nennen Halter oft „10 A, VDE 6,3 A“. Die 10 A gelten nach UL. Für F2 (Peltier, ca. 6,5 A Dauerstrom) eine **10-A-Sicherung träge nach UL** (meist Keramik) nehmen. Ob der Halter dabei kühl bleibt, wird im Betrieb geprüft ([open_questions](../project/open_questions.md), „F2 im Betrieb prüfen“).
   - F2 wird erst gebraucht, wenn das Peltier kommt (vor dem Sommer).

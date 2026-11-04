@@ -2,12 +2,11 @@
 type: thema
 status: aktuell
 description: ATO-Pumpe und Dünger-Pumpe DFRobot DFR0523 mit Anforderung, Lautstärke, Wahl und Umsetzung.
-updated: 2026-11-04
 decisions: [E36, E42, E96, E108, E112]
 ---
 # Dosierpumpen: ATO und Dünger
 
-Wie das Gerät nachfüllt (ATO, *Auto Top Off*) und düngt: Beide Pumpen sind eine DFRobot DFR0523. Hier steht, was die Recherche dazu ergeben hat, welche Pumpe gewählt ist und wie sie eingebaut wird. Die angesehenen Pumpen stehen im [Archiv](../../archive/10_aktorik_recherche.md), die kompakte Bauteilliste in [hardware/overview](../overview.md), die Füllstandssensoren in [water_level](../sensors/water_level.md).
+Wie das Gerät nachfüllt (ATO, *Auto Top Off*) und düngt: Beide Pumpen sind eine DFRobot DFR0523. Hier steht, was die Recherche dazu ergeben hat, welche Pumpe gewählt ist und wie sie eingebaut wird. Die angesehenen Pumpen stehen im [Archiv](../../archive/10_aktorik_recherche.md), die kompakte Bauteilliste in [hardware_design/overview](../overview.md), die Füllstandssensoren in [water_level](../sensors/water_level.md).
 
 ## Anforderung
 
@@ -20,7 +19,7 @@ Wie das Gerät nachfüllt (ATO, *Auto Top Off*) und düngt: Beide Pumpen sind ei
 | Daraus | ca. 1–3 Füllvorgänge pro Tag, unter 10 Minuten Laufzeit pro Tag |
 
 - Für das Volumen pro Millimeter Pegel zählt nur die **Wasserfläche** auf Höhe der Sensoren. Bodengrund und Hardscape unter Wasser verdrängen zwar Volumen, ändern daran aber nichts. Weniger wird es nur durch Steine, Äste oder Landteil, die durch die Oberfläche ragen. Mehr wird es durch die Filterkammern, die mit dem vorderen Becken verbunden sind. **Vor Inbetriebnahme einmal von Hand mit Messbecher prüfen.**
-- Die Verdunstung von 2 l pro Woche entspricht knapp 5 mm Pegel pro Tag. Das ist eher hoch angesetzt (Nebler, offenes Becken). Im Betrieb messen, die Plattform lernt den echten Wert ohnehin (siehe [diagnostics](../../software/firmware/diagnostics.md)).
+- Die Verdunstung von 2 l pro Woche entspricht knapp 5 mm Pegel pro Tag. Das ist eher hoch angesetzt (Nebler, offenes Becken). Im Betrieb messen, die Plattform lernt den echten Wert ohnehin (siehe [diagnostics](../../software_design/firmware/diagnostics.md)).
 - Weitere Anforderungen: Steuerung über den ESP32 (kein Fertiggerät), möglichst leise (Schlafzimmer), möglichst kompakt.
 
 ## Erkenntnis: Lautstärke
@@ -44,7 +43,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 5. **Drei Rollen, geringe Pulsation:** konstruktiv günstig für ruhigen Lauf (Video-Eindruck, mit Vorbehalt).
 6. **Preis-Leistung:** ein Drittel der Schrittmotor-Variante bei deutlich weniger Integrationsaufwand.
 
-**Bewusst in Kauf genommen:** Die Fördermenge ist nicht zählbar. Dosiert wird zeitbasiert, die Füllstandssensoren bleiben die maßgebliche Referenz. Der Restmengen-Zähler (siehe [diagnostics](../../software/firmware/diagnostics.md)) wird dadurch ungenauer. Optional absicherbar durch eine **Wägezelle (HX711) unter dem Vorratsbehälter**, die gleichzeitig vor einem leeren Kanister warnt.
+**Bewusst in Kauf genommen:** Die Fördermenge ist nicht zählbar. Dosiert wird zeitbasiert, die Füllstandssensoren bleiben die maßgebliche Referenz. Der Restmengen-Zähler (siehe [diagnostics](../../software_design/firmware/diagnostics.md)) wird dadurch ungenauer. Optional absicherbar durch eine **Wägezelle (HX711) unter dem Vorratsbehälter**, die gleichzeitig vor einem leeren Kanister warnt.
 
 ## Umsetzung im Konzept
 
@@ -63,7 +62,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 - Bei ca. 1150–1200 µs starten, mit dem beiliegenden Messzylinder ml/min ermitteln, die langsamste akzeptable Einstellung wählen.
 - Schlauchinhalt einrechnen: 1 m mit 3 mm Innendurchmesser ≈ 7 ml Nachlauf.
 
-**Steuerlogik:** Entprellung, Plausibilität, Timeout mit Fehlerzustand, Sperrzeit und kein Nachfüllen in der Nachtruhe stehen in [control](../../software/firmware/control.md), „ATO (Nachfüllen)“. Die Recherche sah für die Nachtruhe feste Uhrzeiten vor (22–8 Uhr per NTP), das Gerät nutzt stattdessen seinen Nachtruhe-Modus mit der Zeit aus der RTC (E8, offline, [operation](../../software/firmware/operation.md)).
+**Steuerlogik:** Entprellung, Plausibilität, Timeout mit Fehlerzustand, Sperrzeit und kein Nachfüllen in der Nachtruhe stehen in [control](../../software_design/firmware/control.md), „ATO (Nachfüllen)“. Die Recherche sah für die Nachtruhe feste Uhrzeiten vor (22–8 Uhr per NTP), das Gerät nutzt stattdessen seinen Nachtruhe-Modus mit der Zeit aus der RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
 
 **Mechanik**
 - Pumpe entkoppelt montieren (Moosgummi oder Sorbothane), Schläuche und Kabel nicht straff spannen.
@@ -75,7 +74,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 
 ## Dünger-Pumpe: ebenfalls DFR0523 (E42)
 
-Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([hardware/overview](../overview.md)). Der Schalter ist ein P-Kanal-MOSFET in der Plus-Leitung (E96).
+Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([hardware_design/overview](../overview.md)). Der Schalter ist ein P-Kanal-MOSFET in der Plus-Leitung (E96).
 
 ## Offen
 

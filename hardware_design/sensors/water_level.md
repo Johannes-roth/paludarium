@@ -2,14 +2,13 @@
 type: thema
 status: aktuell
 description: Füllstand mit zwei optischen Sensoren DFRobot SEN0205 auf zwei Pegelpunkten mit Prinzip, Anordnung, Einbauort und Wartung.
-updated: 2026-11-04
 decisions: [E31, E92]
 ---
 # Füllstand
 
 ## Entscheidung: der Klassiker, zwei optische Sensoren auf verschiedenen Höhen (E31)
 
-Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik stehen [unten](#anordnung-zwei-pegelpunkte-statt-zwei-gleicher-sensoren) und in [control](../../software/firmware/control.md). Bewährt, billig, digital, nichts zu kalibrieren. Alternativen, die eher experimentell sind, werden nicht weiter verfolgt.
+Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik stehen [unten](#anordnung-zwei-pegelpunkte-statt-zwei-gleicher-sensoren) und in [control](../../software_design/firmware/control.md). Bewährt, billig, digital, nichts zu kalibrieren. Alternativen, die eher experimentell sind, werden nicht weiter verfolgt.
 
 ## Gewählt: DFRobot SEN0205
 
@@ -50,7 +49,7 @@ Dazu kommen in Software eine **maximale Pumplaufzeit pro Nachfüllvorgang und pr
 
 **Offen:** welche Rolle die zwei Sensoren haben. Frage und Optionen stehen in [open_questions](../../project/open_questions.md) („Rolle der Füllstandssensoren klären“).
 
-Die Sensoren sitzen in einem **Beruhigungsrohr** (gegen Wellen, aus der Pumpen-Recherche). Die Firmware entprellt ihre Signale zusätzlich über die Zeit ([control](../../software/firmware/control.md)).
+Die Sensoren sitzen in einem **Beruhigungsrohr** (gegen Wellen, aus der Pumpen-Recherche). Die Firmware entprellt ihre Signale zusätzlich über die Zeit ([control](../../software_design/firmware/control.md)).
 
 **Einbauort:** Naheliegend sind die Filterkammern des Terra 30 (K2 oder K3). Unter dem Filterdeckel ist es dunkel (kein Fremdlicht) und ruhiger als im vorderen Becken. K1 meiden, dort spritzt der Mistflow. Der Pegel muss außerdem zum Mistflow passen: Dessen Sensor soll ca. 1 cm unter der Oberfläche liegen, und die Pumpe muss immer unter Wasser bleiben ([paludarium](../../industrial_design/paludarium.md)).
 

@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt.
-updated: 2026-11-04
 decisions: [E86]
 ---
 # Aufbauplan
@@ -23,7 +22,7 @@ Ein interaktiver Plan des ganzen Geräts zum Nachbauen: Die Bauteile sehen ungef
 ## So bleibt der Plan aktuell
 
 1. Leitungen, Pins und Bauteilwerte **nur in der Verbindungstabelle** ändern.
-2. Aus dem Hauptverzeichnis des Repos: `python3 hardware/assembly_plan/build.py`
+2. Aus dem Hauptverzeichnis des Repos: `python3 hardware_design/assembly_plan/build.py`
 3. Kommt ein neues Bauteil dazu, das im Bild erscheinen soll (Modul, IC, Anschluss X…), bekommt es in `layout.json` einen Platz. Widerstände, Kondensatoren und Dioden brauchen keinen: Sie erscheinen als Kleinteile beim Bauteil, an dessen Leitung sie stehen.
 
 Das Skript meldet **Hinweise**, wenn die Tabelle nicht in sich stimmt: Leitungen ohne erkanntes Bauteil, Kennzeichen, die in einer Leitung vorkommen, aber in keiner Bauteilliste stehen (und umgekehrt), doppelte Leitungsnummern, Verweise in den Pinbelegungen auf Leitungen, die es nicht gibt, doppelt belegte ESP32-Pins, Bauteile ohne Verbindung, Leistungsleitungen (Draht) ohne Strom in „Signal / Strom“ und Anschlüsse aus dem Abschnitt „Stecker“ ohne Kabel nach außen. Die Hinweise stehen auch oben rechts im Plan. Mit `--check` endet das Skript mit Fehlercode 1, sobald es Hinweise gibt.

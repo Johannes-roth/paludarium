@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Kühlung und Peltier-Heizen mit dem umgebauten DYT AQ-75C mit Gerät, Kühlleistung, Plan, Elektrik, Heizen durch Umpolen, Mechanik und Einbauort.
-updated: 2026-11-04
 decisions: [E40, E97, E98, E106]
 ---
 # Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
@@ -110,7 +109,7 @@ Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre war
 - **DYT, zweite Mail (28.10.2026):** In der frühen Entwicklung hat DYT eine **Steuerplatine gebaut, die erfolgreich kühlen und heizen konnte**. In Serie ging sie nie. Änderungen am Original genehmigt DYT grundsätzlich nicht. Für einen Eigenumbau mit Heizen nennt DYT **zwei Bedingungen**:
   1. **Ein robuster Übertemperaturschutz.**
   2. **Genug Wasserströmung an den Metallrohren.** Sonst staut sich die Wärme in den Rohren, und sie können gefährlich heiß werden.
-- **Bedeutung für uns:** Die Gründe für das Streichen sind Zertifizierung und Kosten, nicht die Technik, und bei DYT hat das Heizen im Prototyp funktioniert. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die zwei Bedingungen von DYT sind Voraussetzung für Stufe 4. Wie sie umgesetzt werden, ist offen ([open_questions](../../project/open_questions.md)). Heute gibt es beim Peltier-Heizen keine Grenze außerhalb der Firmware, nur den Hauptschalter (V6). Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([control](../../software/firmware/control.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([project_plan](../../project/project_plan.md)).
+- **Bedeutung für uns:** Die Gründe für das Streichen sind Zertifizierung und Kosten, nicht die Technik, und bei DYT hat das Heizen im Prototyp funktioniert. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die zwei Bedingungen von DYT sind Voraussetzung für Stufe 4. Wie sie umgesetzt werden, ist offen ([open_questions](../../project/open_questions.md)). Heute gibt es beim Peltier-Heizen keine Grenze außerhalb der Firmware, nur den Hauptschalter (V6). Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([control](../../software_design/firmware/control.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([project_plan](../../project/project_plan.md)).
 
 **Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([heating](heating.md)).
 

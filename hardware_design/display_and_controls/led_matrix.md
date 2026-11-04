@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: RGB-Matrix Houkem P1.25 64 × 32 mit Daten, HUB75-Belegung, Ansteuerung, Pegel, Stromversorgung, sicherem Zustand und Prüfliste am Modul.
-updated: 2026-11-04
 decisions: [E13, E38, E90, E108, E116]
 ---
 # LED-Matrix (Houkem P1.25 64×32)

@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: "Plattform aus Backend und Web-App: was sie können muss, Backend-Kandidaten, Wächter, App oder Web-App, Stufenplan und Kosten."
-updated: 2026-11-04
 decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55]
 ---
 # Plattform

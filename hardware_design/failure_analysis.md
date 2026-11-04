@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz (vereinfachte FMEA), dazu gemeinsame Ursachen und Maßnahmen.
-updated: 2026-11-01
 decisions: [E100, E101, E102, E103, E104, E105, E106, E109, E110, E115]
 ---
 # Ausfallanalyse
@@ -15,9 +14,9 @@ Hier wird jedes Bauteil durchgegangen: Wie kann es ausfallen, was passiert dann 
 
 **Regel für Maßnahmen (E104):** Neue Hardware nur, wenn ohne sie ein Fehler die Tiere oder die Pflanzen gefährden kann (Pflanzen ohne Nebel gehen schnell ein), den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Jedes zusätzliche Teil und jede zusätzliche Firmware-Logik ist selbst eine Fehlerquelle.
 
-**Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([safety](../software/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“) · **Lücke → MA…** = Maßnahme unten · **Vorschlag AA-…, offen** = Fund aus dem zweiten Blick auf diese Datei (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), noch nicht entschieden ([open_questions](../project/open_questions.md), „Review“). Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
+**Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([safety](../software_design/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“) · **Lücke → MA…** = Maßnahme unten · **Vorschlag AA-…, offen** = Fund aus dem zweiten Blick auf diese Datei (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), noch nicht entschieden ([open_questions](../project/open_questions.md), „Review“). Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
 
-Die Szenarien für das ganze System (Stromausfall, WLAN weg, Wasserwechsel) stehen in [safety](../software/firmware/safety.md), „Ausfallszenarien“. Diese Datei geht eine Ebene tiefer, Bauteil für Bauteil.
+Die Szenarien für das ganze System (Stromausfall, WLAN weg, Wasserwechsel) stehen in [safety](../software_design/firmware/safety.md), „Ausfallszenarien“. Diese Datei geht eine Ebene tiefer, Bauteil für Bauteil.
 
 ---
 
@@ -79,7 +78,7 @@ Fehler, die mehrere Schutzschichten auf einmal treffen ([review](../project/revi
 
 | Ursache | Was ausfällt | Folge | Bewertung |
 |---|---|---|---|
-| Netzteil aus | alles | Keine Regelung, Umwälzpumpe steht. Das Wasser puffert die Temperatur über Stunden. Der Wächter in der Cloud bemerkt das verstummte Gerät | akzeptiert ([safety](../software/firmware/safety.md)) |
+| Netzteil aus | alles | Keine Regelung, Umwälzpumpe steht. Das Wasser puffert die Temperatur über Stunden. Der Wächter in der Cloud bemerkt das verstummte Gerät | akzeptiert ([safety](../software_design/firmware/safety.md)) |
 | 5-V-Buck U1 aus oder F1 durch | ESP32, Watchdog, Matrix, Sensoren, Umwälzpumpe | Hauptschalter aus (kein Signal von ESP32 und Watchdog), alle Lasten aus. Umwälzpumpe steht. Wächter | akzeptiert |
 | 5-V-Buck U1 reicht 12 V durch | alles am 5-V-Kreis bekommt 12 V | ESP32-Board, Pegelwandler, Matrix, Füllstandssensoren und Umwälzpumpe werden vermutlich zerstört. Der Watchdog überlebt (Regler bis 13,2 V, V54), ohne Lebenszeichen bleibt der Hauptschalter aus. Selten | akzeptiert (E104, eine Schutzdiode würde kaum helfen) |
 | 3,3-V-Regler des DevKitC aus | ESP32, MCP23017, alle 3,3-V-Sensoren | Hauptschalter aus, MCP-Ausgänge hochohmig. **Die Umwälzpumpe läuft weiter** (Pull-up auf 5 V, E95). Watchdog zählt Eingriffe und sperrt. Wächter. **Die Matrix kann mit einer Zeile dauerhaft hell leuchten** (R20 hält OE ohne 3,3 V nicht mehr hoch, FD05), im Gerät bleibt das stumm | ok für Tiere und Pflanzen. Matrix akzeptiert mit Bedienhinweis (E116) |
@@ -107,7 +106,7 @@ Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt (Progr
 
 ### Firmware
 
-Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nur, ob sie lebt, nicht, ob sie richtig regelt. Das ist bewusst akzeptiert ([safety](../software/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“). Die Maßnahmen dieser Analyse verschieben aber einige Fehler von „niemand merkt es“ zu „die Firmware kann es prüfen“: Rückmeldungen (MA3, MA4), Zurücklesen (MA6) und Strommessung (MA10).
+Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nur, ob sie lebt, nicht, ob sie richtig regelt. Das ist bewusst akzeptiert ([safety](../software_design/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“). Die Maßnahmen dieser Analyse verschieben aber einige Fehler von „niemand merkt es“ zu „die Firmware kann es prüfen“: Rückmeldungen (MA3, MA4), Zurücklesen (MA6) und Strommessung (MA10).
 
 ### Nässe an Kabeln nach außen
 
@@ -135,7 +134,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | FA01 | Netzteil | liefert nichts | wie Stromausfall | Wächter (Cloud) | Wasser puffert, Netzteil ohne Werkzeug tauschbar | akzeptiert |
 | FA02 | Netzteil | Hiccup bei Kurzschluss (Peltier-Zweig, harter Kurzschluss hinter U13, womöglich auch die kleinen Zweige, siehe AA-01) | Gerät startet immer wieder neu. Nach N Versuchen bleibt der Hauptschalter gesperrt, dann stehen auch Nebler, ATO und Heizer, bis jemand am Gerät freigibt | Firmware (Vermerk „Freigabe läuft“, E48) | Hauptschalter beim Neustart aus, Sperre nach N Versuchen | ok. Ob F3–F6 vor dem Netzteil auslösen, ist nicht belegt (träge Sicherungen brauchen beim 4- bis 10-fachen Nennstrom ca. 10 ms bis 3 s): Vorschlag AA-01, offen, erst ein Test am Netzteil allein, dann F5/F6 flink oder bewusst akzeptieren |
 | FA03 | Netzteil | Spannung zu hoch | Heizer heizt stärker (Leistung steigt mit dem Quadrat), Lüfter dreht schneller. Die Wandler vertragen es | niemand | eigener Thermostat des Heizers, Temperaturregelung | akzeptiert. Geprüft ([Verbindungstabelle](connection_table.md), A01): Das Netzteil schaltet zwischen 12,6 und 16,2 V ab, Q1 und die übrigen 12-V-Teile vertragen das |
-| FA04 | X1, Stecker | Wackelkontakt | Neustarts | Firmware (Neustarts zählen, [safety](../software/firmware/safety.md)) | verriegelter Stecker (E81) | ok |
+| FA04 | X1, Stecker | Wackelkontakt | Neustarts | Firmware (Neustarts zählen, [safety](../software_design/firmware/safety.md)) | verriegelter Stecker (E81) | ok |
 | FA05 | X2 und andere Schraubklemmen im 20-A-Pfad | lockere Schraube, Übergangswiderstand | Klemme wird heiß, im schlimmsten Fall schmilzt die Isolierung | niemand | Klemme für 24 A, Litze mit Aderendhülsen, beim Aufbau fest anziehen und nach einigen Tagen nachziehen | akzeptiert (Bauhinweis MA11) |
 | FA06 | C1 Puffer-Elko | gealtert (weniger Kapazität) | Einschalten des Hauptschalters bringt das Netzteil kurz zum Abschalten | Firmware (wie FA02) | Sperre nach N Versuchen | ok |
 | FA07 | C1 Puffer-Elko | Kurzschluss | Netzteil im Hiccup, Gerät tot | Wächter | – | akzeptiert (selten) |
@@ -178,7 +177,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 |---|---|---|---|---|---|---|
 | FC01 | ESP32 | Firmware hängt | Ausgänge bleiben stehen, die PWM-Hardware läuft weiter (eine Dosierpumpe mit Servo-Signal liefe weiter) | Watchdog: Freigabe nach ca. 3 s weg, Neustart nach ca. 30 s (E111, vorher „nach ca. 1 s“) | Hauptschalter aus, dann Neustart (E43, E45, E111) | ok |
 | FC02 | ESP32 | stürzt beim Einschalten einer Last immer wieder ab | Schleife | Der Watchdog zählt nur, wenn ca. 3 s lang kein Lebenszeichen kommt. Ein Absturz mit sofortigem Neustart (*Panic*) ist schneller wieder da, dann zählt nur die Firmware selbst | Sperre nach N Eingriffen (E45) | Lücke, mittel. Vorschlag AA-09, offen: bei Panic anhalten statt neu starten, dann übernimmt der Watchdog (Freigabe nach 3 s weg, Neustart nach 30 s, Zählung nach E45). Vorher stand hier „ok“ |
-| FC03 | ESP32 | startet sich selbst schnell neu (Software-Neustart, kürzer als die Wartezeit des Watchdogs) | Lasten gehen bei jedem Start kurz aus | Firmware (Neustarts zählen) | Pins nach dem Neustart hochohmig | ok ([safety](../software/firmware/safety.md), „Boot-Schleifen erkennen“) |
+| FC03 | ESP32 | startet sich selbst schnell neu (Software-Neustart, kürzer als die Wartezeit des Watchdogs) | Lasten gehen bei jedem Start kurz aus | Firmware (Neustarts zählen) | Pins nach dem Neustart hochohmig | ok ([safety](../software_design/firmware/safety.md), „Boot-Schleifen erkennen“) |
 | FC04 | ESP32 | Pin klemmt auf High (z. B. Heizer GPIO21) | Heizer heizt dauernd | Firmware (Obergrenze, MA8) | Hauptschalter, Thermostat im Heizer | ok mit MA8 |
 | FC05 | ESP32 | WLAN-Last bricht die Versorgung ein (*Brownout*) | Neustart | Ein schneller Neustart nach einem Brownout dauert womöglich keine 3 s, dann sieht ihn der Watchdog nicht (AA-09). Die Firmware erkennt ihn am Reset-Grund | eigener Regler des Watchdogs (E74) | Lücke, mittel. Vorschlag AA-09, offen: Brownouts früh beim Start zählen. Vorher stand hier „Watchdog zählt, ok“ |
 | FC06 | MCP23017 | erster I²C-Bus hängt | siehe „Gemeinsame Ursachen“ | Firmware | MA1, MA2 | Lücke → MA1 (MA2 umgesetzt) |
@@ -216,7 +215,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
 |---|---|---|---|---|---|---|
 | FF01 | DS18B20 (einer) | falscher Wert, 85 °C, −127 °C, Kabel ab | – | Firmware (Widerspruch, ungültige Werte, E70) | Heizen gesperrt | ok |
-| FF02 | DS18B20 (beide) | rutschen zusammen aus dem Wasser | Fühler messen Luft (Raum kälter als Wasser), Heizer heizt bis zu seinem Thermostat (bis 28,5 °C) | niemand | getrennte Montage (E70), Thermostat im Heizer | akzeptiert ([safety](../software/firmware/safety.md)) |
+| FF02 | DS18B20 (beide) | rutschen zusammen aus dem Wasser | Fühler messen Luft (Raum kälter als Wasser), Heizer heizt bis zu seinem Thermostat (bis 28,5 °C) | niemand | getrennte Montage (E70), Thermostat im Heizer | akzeptiert ([safety](../software_design/firmware/safety.md)) |
 | FF03 | DS18B20 | Kurzschluss im Kabel | Bus des Fühlers tot, mit MA5 nur dieser Fühler | Firmware (FF01) | eigener Pin pro Fühler (E70), 47 Ω in der Versorgung (MA5) | ok |
 | FF04 | Kühlkörperfühler | fällt aus | Lüfterregelung blind | Firmware (ungültiger Wert) | Peltier aus | ok |
 | FF05 | Füllstand 1 | meldet dauernd nass (Biofilm, Kabelbruch, IR-LED defekt) | kein Nachfüllen, Pegel sinkt | Firmware („X Tage kein Nachfüllen“, E32) | Mistflow schaltet bei Trockenlauf selbst ab | ok |
@@ -236,7 +235,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
 |---|---|---|---|---|---|---|
 | FG01 | M1 (CO2-Schalter) | durchlegiert | Ventil dauernd offen, auch nachts: **CO2-Überdosis** | bisher niemand (keine pH-Sonde, E33), mit MA4 die Firmware | konservatives Nadelventil (E7), mit MA4 Hauptschalter aus | Lücke → MA4 |
-| FG02 | CO2-Ventil | klemmt mechanisch offen | wie FG01 | niemand (elektrisch sieht alles richtig aus) | Nadelventil | akzeptiert ([safety](../software/firmware/safety.md)) |
+| FG02 | CO2-Ventil | klemmt mechanisch offen | wie FG01 | niemand (elektrisch sieht alles richtig aus) | Nadelventil | akzeptiert ([safety](../software_design/firmware/safety.md)) |
 | FG03 | CO2-Ventil, Kabel | Kabel ab, Spule offen | kein CO2. Weil die Rückmeldung dann „bestromt“ zeigt, schaltet sie nachts den Hauptschalter ab, mit ihm Nebler und Heizer (G48) | mit MA4 die Firmware (CO2− liegt dann auf Low) | – | ok mit MA4, nächtliche Abschaltung bewusst akzeptiert (E102, E104) |
 | FG04 | CO2-Ventil | Spule kurz | F6 löst aus, die Rückmeldung zeigt dann „bestromt“, nachts Hauptschalter aus (G48) | Firmware (MA4) | F6 | ok, nächtliche Abschaltung bewusst akzeptiert (E102). Ob F6 vor dem Netzteil auslöst: FA02 |
 | FG05 | D4 Freilaufdiode | verpolt eingebaut | beim Öffnen Kurzschluss über D4, F6 löst aus | Firmware (MA4, wie FG04), Mensch (CO2 geht nie) | F6 | ok (Bauhinweis) |
@@ -287,11 +286,11 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | **MA5** | Eigene flinke Sicherungen für Umwälzpumpe (F7) und Matrix (F8), 47 Ω in der Versorgung jedes Sensors mit Kabel nach außen | Hardware | E103 |
 | **MA6** | Ausgänge des MCP23017 zurücklesen (Pinzustand gegen Sollwert) und seine Konfiguration prüfen, bei jedem Durchlauf. Abweichung: Hauptschalter aus, Alarm | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
 | **MA7** | Uhrzeit gilt nur mit gültigem Merker im DS3231 (Oszillator lief durch, seit E119, vorher DS3232) oder mit Zeit aus dem Netz. Ohne gültige Uhrzeit startet der Tag nur auf ein echtes Signal, nie über die Fallback-Uhrzeit | Firmware | Verbindungstabelle, „Folgen für die Firmware“ |
-| **MA8** | Obergrenze: Wasser über 27 °C → Heizer und CO2 gesperrt, Alarm. Hauptschalter aus, **außer es wird gerade gekühlt**. Kühlt das Wasser mit ausgeschaltetem Hauptschalter in einer Stunde nicht ab, liegt es am Zimmer: Hauptschalter wieder an, bis das Wasser unter 26 °C war, damit Nachfüllen und Nebler weiterlaufen. **Der Nebler wird nie gesperrt.** Deckt einen durchlegierten Heizer- oder Nebler-Schalter ab (wiederkehrender Alarm), ohne Fehlalarm, wenn das Wasser im Sommer mit dem Zimmer wärmer wird (E105) | Firmware | [control](../software/firmware/control.md), Verriegelungen |
+| **MA8** | Obergrenze: Wasser über 27 °C → Heizer und CO2 gesperrt, Alarm. Hauptschalter aus, **außer es wird gerade gekühlt**. Kühlt das Wasser mit ausgeschaltetem Hauptschalter in einer Stunde nicht ab, liegt es am Zimmer: Hauptschalter wieder an, bis das Wasser unter 26 °C war, damit Nachfüllen und Nebler weiterlaufen. **Der Nebler wird nie gesperrt.** Deckt einen durchlegierten Heizer- oder Nebler-Schalter ab (wiederkehrender Alarm), ohne Fehlalarm, wenn das Wasser im Sommer mit dem Zimmer wärmer wird (E105) | Firmware | [control](../software_design/firmware/control.md), Verriegelungen |
 | **MA9** | Watchdog nur beim Start prüfen (MA3), von Hand im Bauteiltest. Ein Ausfall zwischen zwei Starts ist akzeptiert | entschieden | E101 |
 | **MA10** | Stillstand von Nebler und Umwälzpumpe erkennen: Strommesser U13 (Nebler, hinter F4) und U14 (Umwälzpumpe, hinter F7) am zweiten I²C-Bus. Die Firmware lernt den üblichen Strom und meldet zu wenig, zu viel und Strom bei ausgeschalteter Last | Hardware + Firmware, umgesetzt (vorher eine Idee nur für die Umwälzpumpe) | E109, Verbindungstabelle G07, G14 |
 | **MA11** | Bauhinweise: Litze in Schraubklemmen mit Aderendhülsen, Klemmen im 20-A-Pfad nach einigen Tagen nachziehen, Sicherungswert neben jeden Halter schreiben, Polung der Elkos und der Freilaufdiode prüfen | Aufbau | Verbindungstabelle, Baugruppe A |
-| **MA12** | Klemmendes Peltier: Ist es aus, steht nach dem Nachlauf auch der Lüfter. Wird der Kühlkörper trotzdem heiß (über ca. 50 °C), läuft es ungewollt: Hauptschalter aus, Alarm. Im Heizbetrieb (Stufe 4) entsprechend, wenn er deutlich kälter als der Raum wird (E106) | Firmware, ab Stufe 3 | [control](../software/firmware/control.md), Verriegelungen |
+| **MA12** | Klemmendes Peltier: Ist es aus, steht nach dem Nachlauf auch der Lüfter. Wird der Kühlkörper trotzdem heiß (über ca. 50 °C), läuft es ungewollt: Hauptschalter aus, Alarm. Im Heizbetrieb (Stufe 4) entsprechend, wenn er deutlich kälter als der Raum wird (E106) | Firmware, ab Stufe 3 | [control](../software_design/firmware/control.md), Verriegelungen |
 | **MA13** | Überstrom am Nebler: Misst U13 länger als ca. 5 s mehr als ca. 3 A oder einen Wert am Anschlag des Messbereichs, Nebler aus und Alarm, wieder ein nur über die Alarmseite | Firmware | E115, Verbindungstabelle „Folgen für die Firmware“ |
 | **MA14** | Steuerleitung der D4184 einadrig (nur TRIG), die GND-Klemme des Steuereingangs nicht mit der Signalmasse verbinden | Aufbau | E122, Verbindungstabelle Baugruppe G |
 | **MA15** | INA219-Module: ganze Stiftleiste einlöten, auf Lötbrücken achten, vor dem ersten Einschalten den Durchgang VIN+/VIN− gegen SDA, SCL und VCC messen | Aufbau | E123 |

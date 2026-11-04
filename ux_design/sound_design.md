@@ -2,12 +2,11 @@
 type: thema
 status: aktuell
 description: "Was der Piezo fürs Sounddesign kann und welcher Ton wann kommt: Bedienungstöne, Vorwarnton der Wartung und Alarmton."
-updated: 2026-11-04
 decisions: [E12, E56, E66]
 ---
 # Tongeber und Sounddesign
 
-Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Bestätigungstöne, Vorwarnung, Alarm). Es ist ein passiver **Piezo**: ein Plättchen, das unter Wechselspannung schwingt und so Töne erzeugt (Hardware in [buzzer](../hardware/display_and_controls/buzzer.md)). In den Dateien zur Bedienung heißt er kurz „Piezo“.
+Ein Tongeber für Notfälle und als Sounddesign-Aufgabe (Navigationstöne, Bestätigungstöne, Vorwarnung, Alarm). Es ist ein passiver **Piezo**: ein Plättchen, das unter Wechselspannung schwingt und so Töne erzeugt (Hardware in [buzzer](../hardware_design/display_and_controls/buzzer.md)). In den Dateien zur Bedienung heißt er kurz „Piezo“.
 
 **Was mit dem Piezo fürs Sounddesign geht:** Töne beliebiger Höhe, Melodien, Glissandi (gleitende Tonhöhe), Rhythmen, Triller, Pausen. Lautstärke über das Tastverhältnis. Am besten klingen Töne zwischen ca. 2 und 5 kHz, darunter wird er leiser. Ein- und Ausblenden geht nur grob. Das Sounddesign lebt also eher von Tonfolgen und Rhythmus als von Klangfarbe.
 

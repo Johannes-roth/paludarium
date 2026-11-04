@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Schichtenmodell (Gerät, Heimnetz, Cloud), Kommunikation von innen nach außen, wo die Daten liegen und wo Diagnosen und Alarme laufen.
-updated: 2026-11-04
 decisions: [E1, E2, E3, E11]
 ---
 # Architektur
@@ -58,7 +57,7 @@ Bild dazu: Der Router ist ein Pförtner, der alles von drinnen nach draußen lä
 | Kurzfristig | Minuten bis Stunden | **Gerät** (muss offline gehen, braucht oft Sofortreaktion) | ATO-Timeout, Heizung wirkt nicht, Lüfter blockiert |
 | Langfristig | Tage bis Wochen | **Cloud** (braucht Historie, keine Sofortreaktion) | Verdunstungsmuster, Leitwerttrend, Verbrauchsprognosen, Verlauf der manuellen pH-Messungen |
 
-Details zu den Diagnosen: [software/firmware/diagnostics.md](firmware/diagnostics.md). Zum pH-Wert siehe [hardware/sensors/ph.md](../hardware/sensors/ph.md).
+Details zu den Diagnosen: [software_design/firmware/diagnostics.md](firmware/diagnostics.md). Zum pH-Wert siehe [hardware_design/sensors/ph.md](../hardware_design/sensors/ph.md).
 
 ## Alarmierung über die Schichten hinweg
 

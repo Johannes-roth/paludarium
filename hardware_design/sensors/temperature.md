@@ -2,7 +2,6 @@
 type: thema
 status: aktuell
 description: Wassertemperatur mit zwei DS18B20 (DFRobot KIT0021), die Erkenntnisse zu Genauigkeit und Abgleich und die Montage.
-updated: 2026-11-03
 decisions: [E70]
 ---
 # Temperatur
@@ -13,7 +12,7 @@ decisions: [E70]
 - **Der eigentliche Haken:** Die Sicherheitsregel sperrt das Heizen, wenn sich die Fühler um mehr als ca. 1 °C widersprechen. Zwei DS18B20, die je ±0,5 °C danebenliegen, dürfen sich laut Datenblatt aber um bis zu 1,0 °C unterscheiden. Das gäbe Fehlauslösungen. **Lösung:** einmaliger **Offset-Abgleich bei der Inbetriebnahme** (alle Fühler zusammen in dasselbe Wasser, Abweichungen als Korrektur speichern). Danach liegen sie typischerweise wenige Hundertstel auseinander.
 - **PT1000 ist bei 22 °C kaum genauer.** Klasse B nach IEC 60751 heißt ±(0,3 + 0,005 · T) °C, bei 22 °C also etwa ±0,41 °C. Die ±0,3 °C von Atlas gelten bei 0 °C. Dazu braucht ein PT1000 eine analoge Auswertung und einen ADC-Kanal.
 - **Gemeinsamer 1-Wire-Bus ist ein gemeinsamer Fehlerpunkt:** Hängen beide DS18B20 am selben GPIO, legt ein Kurzschluss oder ein defekter Fühler den Bus lahm und damit beide Werte. Abhilfe: jeder DS18B20 an einem **eigenen GPIO**.
-- **Nur ein Messprinzip, gemeinsame Fehler abfangen (E70):** Beide Fühler sind DS18B20 an derselben Versorgung. Nach einem Spannungseinbruch meldet ein DS18B20 genau 85,0 °C (Startwert seines Registers), bei Lesefehlern −127 °C, im ungünstigen Fall beide gleichzeitig. Dann wären sie sich einig, und die Regelung hielte ein normales Becken für zu heiß und würde eventuell kühlen. Deshalb verwirft die Firmware genau diese Werte und jede Messung mit falscher Prüfsumme (CRC) ([control](../../software/firmware/control.md)). Gegen gemeinsames Herausrutschen hilft die getrennte Montage (siehe Ergebnis).
+- **Nur ein Messprinzip, gemeinsame Fehler abfangen (E70):** Beide Fühler sind DS18B20 an derselben Versorgung. Nach einem Spannungseinbruch meldet ein DS18B20 genau 85,0 °C (Startwert seines Registers), bei Lesefehlern −127 °C, im ungünstigen Fall beide gleichzeitig. Dann wären sie sich einig, und die Regelung hielte ein normales Becken für zu heiß und würde eventuell kühlen. Deshalb verwirft die Firmware genau diese Werte und jede Messung mit falscher Prüfsumme (CRC) ([control](../../software_design/firmware/control.md)). Gegen gemeinsames Herausrutschen hilft die getrennte Montage (siehe Ergebnis).
 - **Gefälschte DS18B20** sind bei Billigsonden verbreitet und teils ungenauer. Bei bekannten Händlern kaufen.
 
 ## Gewählt: 2× DFRobot DS18B20

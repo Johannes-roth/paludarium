@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. \"extern\" = Gerät außerhalb, \"am_kabel\" = Modul im Plan, aber über ein Kabel angeschlossen: Zu beiden leitet build.py die Kabel nach außen ab. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware/connection_table.md.",
+  "_hinweis": "Nur Darstellung: Position, Aussehen und Zuordnung der Bauteile im Aufbauplan. \"extern\" = Gerät außerhalb, \"am_kabel\" = Modul im Plan, aber über ein Kabel angeschlossen: Zu beiden leitet build.py die Kabel nach außen ab. Leitungen, Pins und Bauteilwerte stehen ausschließlich in hardware_design/connection_table.md.",
   "canvas": {
     "w": 2312,
     "h": 1728
@@ -66,7 +66,7 @@
       "prio": "1",
       "extern": true,
       "info": "Externes Tischnetzteil hinter dem Schrank. Am Gerät kommt nur 12 V an (E29, E81).",
-      "docs": "hardware/power_supply.md"
+      "docs": "hardware_design/power_supply.md"
     },
     "X1": {
       "type": "jack",
@@ -232,7 +232,7 @@
       "prio": "1",
       "extern": true,
       "info": "RGB-Matrix über HUB75 (Flachbandkabel) und eigene 5-V-Zuleitung. Pin 1 am Panel mit „MARK“ markiert.",
-      "docs": "hardware/display_and_controls/led_matrix.md"
+      "docs": "hardware_design/display_and_controls/led_matrix.md"
     },
     "X6": {
       "type": "header",
@@ -252,7 +252,7 @@
       "prio": "2",
       "extern": true,
       "info": "Einziges Bedienelement: drehen und drücken (E59–E68). Bestellt als E33-VT6C2-M45T mit 32 Rasten, eine Raste ist ein halber Signalzyklus (E120, Folgen für die Firmware in der Verbindungstabelle). Auch auf dem Breadboard der Elma E33 auf seinem Trägerplatinchen, passiv, ohne Versorgung (E117). Nur als Notlösung ein KY-040 an 3,3 V (E05).",
-      "docs": "hardware/display_and_controls/encoder.md"
+      "docs": "hardware_design/display_and_controls/encoder.md"
     },
     "X24": {
       "type": "header",
@@ -287,7 +287,7 @@
       "prio": "4",
       "extern": true,
       "info": "Wassertemperatur, eigener 1-Wire-Bus (E70).",
-      "docs": "hardware/sensors/temperature.md"
+      "docs": "hardware_design/sensors/temperature.md"
     },
     "X8": {
       "type": "header",
@@ -307,7 +307,7 @@
       "prio": "4",
       "extern": true,
       "info": "Zweiter Wasserfühler, eigener 1-Wire-Bus (E70).",
-      "docs": "hardware/sensors/temperature.md"
+      "docs": "hardware_design/sensors/temperature.md"
     },
     "T3": {
       "type": "probe",
@@ -319,7 +319,7 @@
       "prio": "6",
       "extern": true,
       "info": "Am Kühlkörper des AQ-75C, parallel am Bus von Fühler 2. Ab Stufe 3.",
-      "docs": "hardware/overview.md"
+      "docs": "hardware_design/overview.md"
     },
     "U8": {
       "type": "module",
@@ -381,7 +381,7 @@
       "prio": "4",
       "extern": true,
       "info": "Optischer Sensor. Kabelbruch liest „nass“: die ATO pumpt dann nicht (E92).",
-      "docs": "hardware/sensors/water_level.md"
+      "docs": "hardware_design/sensors/water_level.md"
     },
     "X13": {
       "type": "header",
@@ -401,7 +401,7 @@
       "prio": "4",
       "extern": true,
       "info": "Zweiter Pegelpunkt als Überfüllschutz. Kabelbruch = nass = Alarm (E92).",
-      "docs": "hardware/sensors/water_level.md"
+      "docs": "hardware_design/sensors/water_level.md"
     },
     "X14": {
       "type": "header",
@@ -421,7 +421,7 @@
       "prio": "4",
       "extern": true,
       "info": "Am Rucksackboden. Kabelbruch = Leck-Alarm (E79).",
-      "docs": "hardware/sensors/overview.md"
+      "docs": "hardware_design/sensors/overview.md"
     },
     "M1": {
       "type": "d4184",
@@ -447,7 +447,7 @@
       "prio": "2",
       "extern": true,
       "info": "Erste Last, die den Tieren schaden kann. Sicherer Zustand: zu.",
-      "docs": "hardware/actuators/co2.md"
+      "docs": "hardware_design/actuators/co2.md"
     },
     "M2": {
       "type": "d4184",
@@ -487,7 +487,7 @@
       "prio": "3",
       "extern": true,
       "info": "Hinter dem Hauptschalter (E46). Der ganze Boost hängt an der geschalteten Masse NEB_GND.",
-      "docs": "hardware/actuators/mister.md"
+      "docs": "hardware_design/actuators/mister.md"
     },
     "M3": {
       "type": "d4184",
@@ -521,7 +521,7 @@
       "prio": "3",
       "extern": true,
       "info": "Einzige Last, die ohne Signal läuft (E58, E95). Hängt vor dem Hauptschalter am 5-V-Kreis.",
-      "docs": "hardware/actuators/circulation_pump.md"
+      "docs": "hardware_design/actuators/circulation_pump.md"
     },
     "M4": {
       "type": "d4184",
@@ -554,7 +554,7 @@
       "prio": "6",
       "extern": true,
       "info": "Stufe 2 des Temperaturplans. Ein Gate für beide Heizer (E97).",
-      "docs": "hardware/actuators/heating.md"
+      "docs": "hardware_design/actuators/heating.md"
     },
     "U12": {
       "type": "pololu",
@@ -588,7 +588,7 @@
       "prio": "4",
       "extern": true,
       "info": "Nachfüllen mit Osmosewasser. Kritische Last (Überschwemmung). Servo-Signal nie im Rückwärtsbereich.",
-      "docs": "hardware/actuators/dosing_pumps.md"
+      "docs": "hardware_design/actuators/dosing_pumps.md"
     },
     "Q11": {
       "type": "to220",
@@ -615,7 +615,7 @@
       "prio": "4",
       "extern": true,
       "info": "Gleicher Pumpentyp wie ATO (E42), eigener Schalter (V67).",
-      "docs": "hardware/actuators/dosing_pumps.md"
+      "docs": "hardware_design/actuators/dosing_pumps.md"
     },
     "M5": {
       "type": "d4184",
@@ -648,7 +648,7 @@
       "prio": "6",
       "extern": true,
       "info": "Kühlt im Sommer. Stufe 3 über M5, Stufe 4 (heizen per Umpolen) über die H-Brücke M6 (E40).",
-      "docs": "hardware/actuators/cooling.md"
+      "docs": "hardware_design/actuators/cooling.md"
     },
     "X23": {
       "type": "header",
@@ -668,7 +668,7 @@
       "prio": "6",
       "extern": true,
       "info": "Kühlkörperlüfter des Peltier. Masse fest an GND, nie an PELT− (E98).",
-      "docs": "hardware/actuators/cooling.md"
+      "docs": "hardware_design/actuators/cooling.md"
     }
   },
   "owners": {
