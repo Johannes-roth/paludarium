@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: "Wie der Nutzer Claude Aufgaben stellt: eine Aufgabe pro Chat, Vorlage mit Bedingung für „fertig“, Effort-Stufe und wo Claude arbeitet."
-updated: 2026-11-02
+updated: 2026-11-04
 decisions: [E126]
 ---
 # Arbeiten mit Claude
@@ -36,8 +36,6 @@ Branch claude/..., ein PR.]
 Fertig ist die Aufgabe, wenn: [prüfbare Liste, z. B. PR offen, Tests grün,
 build.py ohne Hinweise, alle Links funktionieren, Punkt in open_questions abgehakt.]
 ```
-
-Ein vollständiges Beispiel ist der Prompt für Schritt B1 des Umbaus (Gespräch vom 02.11.2026): Ziel, zu lesende Dateien, fünf nummerierte Teilaufgaben, was nicht dazugehört, und eine Liste, wann B1 fertig ist.
 
 **Gute Bedingungen für „fertig“** kann man nachprüfen: „Tests laufen grün“, „`build.py` meldet keine Hinweise“, „jede Anforderung hat ein Prüfkriterium“. Schlecht sind Bedingungen wie „sieht gut aus“ oder „ist ordentlich“.
 
