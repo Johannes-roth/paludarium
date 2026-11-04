@@ -1,15 +1,15 @@
 ---
 type: thema
 status: aktuell
-description: RGB-Matrix Houkem P1.25 64 × 32 mit Daten, HUB75-Belegung, Ansteuerung, Pegel, Stromversorgung, sicherem Zustand und Prüfliste nach Ankunft.
-updated: 2026-11-02
+description: RGB-Matrix Houkem P1.25 64 × 32 mit Daten, HUB75-Belegung, Ansteuerung, Pegel, Stromversorgung, sicherem Zustand und Prüfliste am Modul.
+updated: 2026-11-04
 decisions: [E13, E38, E90, E108, E116]
 ---
 # LED-Matrix (Houkem P1.25 64×32)
 
 Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul bekannt ist, was davon noch unsicher ist und was es für Ansteuerung, Stromversorgung und Gehäuse bedeutet. Wann die Matrix leuchtet und was sie zeigt, steht in [device_use](../../ux_design/device_use.md).
 
-**Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Hersteller-Mail]` = Mail des Herstellers an den Nutzer vom 29.10.2026 zur HUB75-Belegung, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026, nicht im Repo, das Modul liegt beim Nutzer), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = nach Ankunft am Modul klären.
+**Herkunft der Angaben:** `[Hersteller]` = Produktseite bzw. Auskunft des Herstellers, `[Hersteller-Mail]` = Mail des Herstellers an den Nutzer vom 29.10.2026 zur HUB75-Belegung, `[Foto V1.1]` = Foto der Rückseite der aktuellen Revision (erhalten 22.10.2026, nicht im Repo, das Modul liegt beim Nutzer), `[Foto V1.0]` = früheres Foto der alten Revision, `[Datenblatt DP5125D]` = Datenblatt des Treiber-ICs DP5125D (Depuw, Rev 1.2, 2023), `[Datenblatt RT5960]` = Datenblatt des Zeilentreibers (Raffar), `[Rechnung]` = Angabe auf der Rechnung, `[Einschätzung]` = eigene Ableitung, `[prüfen]` = am Modul klären (Prüfliste unten).
 
 ## Das Modul
 
@@ -35,7 +35,7 @@ Die lokale Anzeige wird eine RGB-Matrix (E38). Hier steht, was über das Modul b
 
 **Fehler auf der Produktseite**, damit sie später nicht verwirren: „80 × 90 × 9 mm“ ist falsch (richtig 80 × 60). „Pixels: 1 mm“ meint die LED-Gehäusegröße (1010), nicht den Pixelabstand (1,25 mm).
 
-**Alte Revision V1.0** (Datumscode 2024-12-06) `[Foto V1.0]`: eigene 9-Pin-Schnittstelle mit einer einzigen seriellen Datenleitung (SDI · C · B · A · OE · LAT · CLK · − · +5V), fest verlötetes Stromkabel, Treiber DP5125D. Für uns nicht mehr relevant, nur falls irgendwo noch alte Unterlagen auftauchen. Ob tatsächlich V1.1 geliefert wird, beim Auspacken bestätigen `[prüfen]`.
+**Alte Revision V1.0** (Datumscode 2024-12-06) `[Foto V1.0]`: eigene 9-Pin-Schnittstelle mit einer einzigen seriellen Datenleitung (SDI · C · B · A · OE · LAT · CLK · − · +5V), fest verlötetes Stromkabel, Treiber DP5125D. Für uns nicht mehr relevant, nur falls irgendwo noch alte Unterlagen auftauchen. Geliefert ist V1.1 (Prüfliste unten).
 
 ## Aufbau: wie das Bild entsteht
 
@@ -123,7 +123,7 @@ ESP32-HUB75-MatrixPanel-DMA unterstützt laut README bereits Schieberegister-Zei
 
 ### Reverse Engineering am Modul
 
-Durch die Chip-Identifikation ist das meiste geklärt. Vom Hersteller kommt nichts mehr (29.10.2026), alles Offene klären wir selbst. Offen bleibt:
+Durch die Chip-Identifikation ist das meiste geklärt. Offen bleibt:
 
 1. **Signalzuordnung:** Welcher HUB75-Pin geht auf DIN, LCK und BK der Zeilentreiber (siehe oben)? Oder stimmt die Hersteller-Mail, und A–D sind eine Binäradresse, die der DP2450 übersetzt („Widerspruch bei A–D“)?
 2. **Pixel-Zuordnung:** Welche Pixel hängen an R1/G1/B1, welche an R2/G2/B2, und in welcher Reihenfolge? Laut Mail gehört R1/G1/B1 zur oberen und R2/G2/B2 zur unteren Hälfte `[Hersteller-Mail]`. Ob „oben“ die lange oder die kurze Seite meint, mit Testmustern kartieren.
@@ -156,7 +156,7 @@ Dazu kommt der Eigenverbrauch der Treiber. Beim DP5125D wird der LED-Strom über
 
 - **Strombegrenzung in der Firmware:** Summe der Helligkeit aller Pixel deckeln, sodass die Matrix nie mehr als z. B. 1 A ziehen kann, egal was angezeigt wird.
 - Versorgung der Matrix direkt vom Buck über die POWER1-Buchse, nicht über das ESP32-Board. Der 220-µF-Elko auf der Platine fängt einen Teil der Scan-Stromspitzen ab.
-- Echten Verbrauch nach Ankunft messen (volles Weiß, typische Anzeige, kleinste Helligkeit).
+- Echten Verbrauch messen ([Prüfliste unten](#prüfliste-am-modul)).
 
 ## Sicherer Zustand bei Absturz
 
@@ -174,15 +174,16 @@ Bleibt die Ausgabe stehen (Absturz, Reset), kann eine einzelne Zeile dauerhaft a
 - Auf der Rückseite stehen die beiden Wannenstecker und die Strombuchse hervor. Platz für Flachbandkabel bzw. Stecker einplanen.
 - Strom über die POWER1-Buchse, also steckbar. Das mitgelieferte Kabel hat am Panel den passenden Stecker und am anderen Ende offene Adern (Nutzer, 28.10.2026). An die Adern kommt ein JST-XH-Stecker (E99), auf die Platine die Buchse X5 ([Verbindungstabelle](../connection_table.md), D19).
 
-## Nach Ankunft prüfen
+## Prüfliste am Modul
 
-- [ ] Ist es wirklich V1.1 mit HUB75? Aufdrucke von Treiber- und Zeilenchips bestätigen.
+- [x] V1.1 mit HUB75: Aufdruck P1.25-64x32-V1.1 auf der Rückseite (Nutzer, 04.11.2026).
+- [ ] Aufdrucke von Treiber- und Zeilenchips bestätigen.
 - [ ] HUB75-Signalzuordnung mit dem Durchgangsprüfer kartieren (vor allem A–D → DIN/LCK/BK der RT5960). Oder Binäradresse laut Hersteller-Mail? Siehe „Widerspruch bei A–D“.
 - [x] **Vor dem ersten Anschluss:** HUB75-Pin 8 gegen GND messen. Ist er GND, bleibt der Jumper JP1 für E offen (E90). Ergebnis (28.10.2026): Pin 8 ist GND, JP1 bleibt offen. Gemessen mit einem Arduino Leonardo (Eingang mit Pull-up, Panel stromlos, Pin 4 an GND). Gegenprobe: Pin 7 (ein Signal) zeigt HIGH, Pin 8 wieder LOW.
 - [ ] Welche Adressleitungen werden gebraucht? E entfällt (Pin 8 ist GND, 28.10.2026). Drei Leitungen liegen auf GPIO47, 48 und 2 (E108), am Breadboard frei zuzuordnen. Werden alle vier gebraucht, D auf GPIO38 ([Verbindungstabelle](../connection_table.md), D10).
 - [ ] DP2450: Ein- und Ausgänge zuordnen, Aufdruck nach weiteren Hinweisen absuchen.
 - [ ] Erst mit ESP32-HUB75-MatrixPanel-DMA probieren, bevor ein eigenes Protokoll geschrieben wird.
-- [ ] R-EXT ablesen, Stromaufnahme messen (volles Weiß, typische Anzeige).
+- [ ] R-EXT ablesen, Stromaufnahme messen (volles Weiß, typische Anzeige, kleinste Helligkeit).
 - [ ] Pixel-Zuordnung und Richtung der Zeilenkette mit Testmustern kartieren.
 - [ ] Pegelwandler (74HCT245) einbauen und Bild auf sporadische Fehler prüfen.
 - [ ] Kleinste Helligkeit im dunklen Schlafzimmer: angenehm oder noch zu hell?
