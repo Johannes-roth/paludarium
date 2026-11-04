@@ -2,6 +2,10 @@
 
 Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste oben, ein Satz pro PR. Regeln in [doc_rules](project/doc_rules.md) (E127, E132), Begründungen in [decisions](project/decisions.md), Einzelheiten im PR und im Git-Verlauf. Einträge vor dem 26.10.2026 stammen aus der Zeit vor dem Repo und lassen sich im Git-Verlauf nicht prüfen.
 
+## 2026-11-05
+
+- **Changed** (PR #66, restructuring C1): The [glossary](project/glossary.md) is German–English, the [connection table](hardware_design/connection_table.md) and the [assembly plan](hardware_design/assembly_plan/README.md) are English with its terms and unchanged connections, pins and values, `mister.md` is now [fogger](hardware_design/actuators/fogger.md), and decided: frontmatter values switch at the start of C2, `log.md` is English from now on and identifiers follow in C5 (E136).
+
 ## 2026-11-04
 
 - **Geändert** (PR #65, Umbau B7g3): Teil B ist abgeschlossen: Der Plan für den Umbau steht jetzt in [project_plan](project/project_plan.md) (E132), seine offenen Entscheidungen für Teil D in [open_questions](project/open_questions.md) unter „Vorbereitung auf den Code“ (E134), erledigte Punkte und Funde sind gelöscht, die Checkliste in [doc_rules](project/doc_rules.md) hat neue Fehlerarten aus B7, und [overview](project/overview.md) führt Teil A und B als abgeschlossen, dazu entschieden: Hardware-Tests am Breadboard dürfen schon vor Teil D laufen (E135).

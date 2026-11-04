@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Projektplan mit agilem Vorgehen, Weg zur Bestellung, Plan für den Umbau des Repos, Prioritäten für Hardware und Software und Stufenplan für die Temperatur.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136]
 ---
 # Projektplan
 
@@ -26,7 +26,7 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 | Schritt | Was | Stand |
 |---|---|---|
 | 5 | Breadboard nach den Prioritäten unten | **als Nächstes**, sobald die Teile da sind. Vorher die Abschnitte „Beim Auspacken prüfen“ und „Nicht bestellt, aus der Werkstatt“ der Bestellliste. Hardware-Tests dürfen schon vor Teil D laufen (E135) |
-| 6 | **Umbau des Repos**, Teil A bis C ([unten](#umbau-des-repos-e107)) | **Teil A und B erledigt.** Offen: Teil C (Übersetzung ins Englische, E125) |
+| 6 | **Umbau des Repos**, Teil A bis C ([unten](#umbau-des-repos-e107)) | **Teil A, Teil B und C1 erledigt.** Offen: der Rest von Teil C (Übersetzung ins Englische, E125) |
 | 7 | **Offene Vorschläge aus dem zweiten Blick entscheiden**, vor dem ersten Code, der Lasten schaltet (welche offen sind: [open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware_design/failure_analysis.md) nachziehen | offen, kann parallel zum Umbau laufen |
 | 8 | **Vorbereitung auf den Code**, Teil D des Umbaus ([unten](#teil-d-vorbereitung-auf-den-code)) | offen |
 
@@ -38,17 +38,17 @@ Nach der Bestellung, vor dem ersten Code. Das Repo ist organisch gewachsen und h
 
 Vier Teile: A die Funde aus dem Technik-Review, B die neue Struktur, C die Übersetzung ins Englische (E125), D die Vorbereitung auf den Code. **Jeder Teil läuft in mehreren kleinen PRs nacheinander.** Ein erledigter Schritt wird hier gelöscht, seine PR-Nummer kommt in die Zeile „Erledigt“. Was er geändert hat, steht in [log.md](../log.md). Entscheidungen, die ein Schritt braucht, stehen in [open_questions](open_questions.md) (E134).
 
-**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), und Teil B, neue Struktur und Doku-Review (PR #39 bis #65).
+**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), Teil B, neue Struktur und Doku-Review (PR #39 bis #65), und aus Teil C der Schritt C1, Glossar, Verbindungstabelle und Aufbauplan (PR #66).
 
 ### Teil C: Übersetzung ins Englische (E125)
 
-Der aktuelle Stand wird übersetzt, das Archiv bleibt deutsch. Ab Teil C werden die Dateien auf Englisch gepflegt.
-- **C1 · Glossar, Verbindungstabelle und Aufbauplan zuerst.** Glossar Deutsch–Englisch für alle Fachbegriffe (z. B. Hauptschalter, Lebenszeichen, Umwälzpumpe), damit Gespräche auf Deutsch eindeutig zu den englischen Texten passen. Dann die Verbindungstabelle und die Texte im Aufbauplan (`template.html`, `build.py`). Den Aufbauplan will der Nutzer bei Fragen zum Aufbau weitergeben können.
-- **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128).
+Der aktuelle Stand wird übersetzt, das Archiv bleibt deutsch. Ab Teil C werden die Dateien auf Englisch gepflegt. Die Begriffe stehen im [Glossar](glossary.md), Schreibweise und Sprache von `log.md` in E136. Übersetzt wird Zeile für Zeile, damit GitHub in der Ansicht „Split“ Deutsch und Englisch nebeneinander zeigt. Jeder Commit, der nur übersetzt, kommt in `.git-blame-ignore-revs` im Hauptordner, damit `git blame` ihn überspringt.
+- **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128). Zuerst, in einem eigenen Schritt, die Werte von `type` und `status` in allen Dateien auf einmal umstellen, nach der Zuordnung im Glossar (E136). Beim Übersetzen nachziehen: die Verweise der [Verbindungstabelle](../hardware_design/connection_table.md) auf deutsche Abschnitte anderer Dateien („Absicherung“ und „Strombedarf“ in [power_supply](../hardware_design/power_supply.md), „Früh am Prototyp testen“ in [open_questions](open_questions.md)). `build.py` liest aus diesem Plan die Überschrift „### Hardware“ und die Namen der Prioritäten, danach den Aufbauplan neu erzeugen.
 - **C3 · Entscheidungen** ([decisions](decisions.md)). E- und V-Nummern bleiben gleich.
 - **C4 · Rest und Einstieg.** Ausfallanalyse, Bestellliste, README, CLAUDE.md. CLAUDE.md bekommt die Sprachregel aus E125.
+- **C5 · Bezeichner** (Nutzer, 04.11.2026, E136). Was noch deutsche Wörter oder Kürzel trägt, an das Glossar anpassen: die Schlüssel in `connections.json` und `layout.json`, die Namen in `build.py`, `template.html` und `route.py` (z. B. `leitungen`, `extern`, `STECKBRETT_A`), die Kürzel der Bauteile im Layout (`UWP`, `HEIZ`, `DUENG`) und die Netznamen (`+24V_NEB`, `NEB_GND`, `HEIZ−`, `UWP−`). Die Netznamen stehen auch in [decisions](decisions.md), deshalb nach C3. Ob die Aufschriften an den Buchsen („NEBEL 24 V“, „HEIZER“, E80) englisch werden, ist eine eigene Entscheidung.
 
-Teil C muss nicht ganz fertig sein, bevor Teil D beginnt. C1 sollte zuerst kommen.
+Teil C muss nicht ganz fertig sein, bevor Teil D beginnt.
 
 ### Teil D: Vorbereitung auf den Code
 

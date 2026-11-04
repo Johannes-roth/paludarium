@@ -7,7 +7,7 @@ description: German–English glossary of the technical terms with a short expla
 
 Conversations with Claude are in German, the repository is in English (E125). This glossary maps the German terms to the English ones used in the files, so that a German term in a conversation points to exactly one English term. Every file still explains a term the first time it uses it (rule 7 in [doc_rules](doc_rules.md)), the glossary is for looking terms up.
 
-Sorted by topic, within a topic alphabetically by the German term. American spelling, decimal point (3.3 V), dates as DD.MM.YYYY (E136).
+Sorted by topic, within a topic alphabetically by the German term. American spelling, decimal point (3.3 V), dates in the text as DD.MM.YYYY (E136).
 
 ## Device and functions
 
