@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Jede Leitung des Geräts im Zielbild mit der Pinzuordnung von ESP32, MCP23017 und ATtiny, allen Bauteilwerten und den Bauteillisten pro Baugruppe, dazu Stecker, Strombudget, Folgen für die Firmware und Prüfen beim Aufbau.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Verbindungstabelle
@@ -285,7 +285,7 @@ Adresse 0x20 (A0–A2 an GND). Nach einem Reset sind alle Pins Eingänge und hoc
 | 7 | GPB6 | Eingang | Rückmeldung Hauptschalter: `+12V_SW` über Teiler, High = an | R64 → Low | B20 | 2 |
 | 8 | GPB7 | nur Ausgang | Sperre aufheben → ATtiny PB0 | R15 → nichts | B11 | 2 |
 
-**Bilanz:** 15 von 16 belegt, mit der Piezo-Option 16. Die beiden für Tasten reservierten Pins (E59) tragen seit E108 die Pumpenschalter. Kommen später doch Tasten: zweiter MCP23017 an denselben Bus (0x21). Die früher freien Pins tragen die Rückmeldungen aus der Ausfallanalyse (E101, E102). Port B hat damit auch Ausgänge (GPB4, GPB5, GPB7).
+**Bilanz:** 15 von 16 belegt, mit der Piezo-Option 16. Die Pumpenschalter liegen auf GPB4 und GPB5 (E108), die Rückmeldungen aus der Ausfallanalyse auf GPA6 und GPB6 (E101, E102). Für Tasten ist kein Pin frei (E59). Kommen später doch Tasten: zweiter MCP23017 an denselben Bus (0x21). Port B hat damit auch Ausgänge (GPB4, GPB5, GPB7).
 
 ### Leitungen C
 
@@ -336,7 +336,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [led_matrix](display_and_controls/l
 | D08 | ESP32 GPIO48 | U7 A2 (3) → B2 (17) → HUB75 Pin 10 | B | 3,3 V → 5 V | GND | wie D01 | 1 | E108. Ohne Puls beim Start |
 | D09 | ESP32 GPIO2 | U7 A3 (4) → B3 (16) → HUB75 Pin 11 | C | 3,3 V → 5 V | GND | wie D01 | 1 | E108. Kurzer Low-Puls beim Start, bei dunkler Matrix harmlos |
 | D10 | ESP32 GPIO38 | U7 A4 (5) → B4 (15) → HUB75 Pin 12 | D | 3,3 V → 5 V | GND | wie D01 | Option | Nur falls der Matrix-Test vier Adressleitungen zeigt (E108). GPIO38 steuert auch die RGB-LED des Boards, sie blinkt dann zufällig bunt. Die LED mit schwarzem Klebeband abdecken, am Board nichts auftrennen (Nutzer, 29.10.2026). Ob D gebraucht wird, zeigt der Display-Test (Prio 1). Wird D nicht gebraucht: U7 A4 an GND wie A7 und A8 |
-| D11 | U7 A5 (Pin 6) | GND | unbenutzter Eingang (früher E) | – | – | verlötet | 1 | E entfällt: HUB75-Pin 8 ist GND (E90). Ausgang B5 bleibt frei |
+| D11 | U7 A5 (Pin 6) | GND | unbenutzter Eingang | – | – | verlötet | 1 | E entfällt: HUB75-Pin 8 ist GND (E90). Ausgang B5 bleibt frei |
 | D12 | ESP32 GPIO42 | U6 A7 (8) → B7 (12) → HUB75 Pin 13 | CLK (Takt) | 3,3 V → 5 V | GND | wie D01 | 1 | Schnellste Leitung. Bei Bildfehlern 33 Ω in Reihe am Ausgang ergänzen |
 | D13 | ESP32 GPIO41 | U6 A8 (9) → B8 (11) → HUB75 Pin 14 | LAT (Übernahme) | 3,3 V → 5 V | GND | wie D01 | 1 | |
 | D14 | ESP32 GPIO40 | U7 A6 (7) → B6 (13) → HUB75 Pin 15 | OE (Low = Matrix leuchtet) | 3,3 V → 5 V | GND | wie D01 | 1 | R20 (10 kΩ) von U7 Pin 7 nach `+3V3`: ohne Signal dunkel. **Bauhinweis:** Das DevKitC nur stromlos stecken oder ziehen. Fehlen die 3,3 V, während die 5 V anliegen, hält R20 OE nicht mehr hoch, und eine Zeile kann mit den zuletzt geladenen Daten statisch leuchten. Ebenso, wenn der 3,3-V-Regler des DevKitC ausfällt: R20 hängt dann an einer Leitung nahe 0 V und zieht OE sogar nach unten. Für Tiere und Pflanzen ungefährlich, das Panel kann bei längerem Leuchten Schaden nehmen (1/64-Scan). Bewusst akzeptiert (E116). **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, Gerät kurz vom Strom trennen, Gehäuse öffnen, X5 abziehen, Gerät wieder einstecken. So läuft die Umwälzpumpe weiter (E95), die Matrix bleibt bis zur Reparatur dunkel |
@@ -364,7 +364,7 @@ HUB75 über zwei Pegelwandler 74HCT245 (E38, [led_matrix](display_and_controls/l
 
 **Encoder (E91, [encoder](display_and_controls/encoder.md)):** Werte wie in [encoder](display_and_controls/encoder.md), jetzt bestätigt. Pull-up 10 kΩ nahe am Kabeleingang, dann 10 kΩ in Reihe und 10 nF nach GND direkt am ESP32 (Zeitkonstante 0,1 ms). Auch auf dem Breadboard kommt gleich der E33 auf seinem Trägerplatinchen zum Einsatz (E117). Bestellt ist die Variante VT6C2 mit 32 Rasten bei 16 PPR (E120): gleiche Pins und gleiche Beschaltung, nur ist eine Raste ein halber Signalzyklus (Folgen für die Firmware). Nur als Notlösung, falls er nicht lieferbar ist, ein KY-040-Modul (+ an `+3V3`, nicht an 5 V, E05): Es hat eigene 10-kΩ-Pull-ups an CLK und DT, parallel zu R21/R22 ergibt das 5 kΩ, das schadet nicht.
 
-**Piezo (E91, E85):** Q5 schaltet den Piezo gegen Masse. Weil ein Piezo elektrisch ein Kondensator ist, entlädt R30 ihn in jeder Pause, sonst bliebe er geladen und würde leise. R29 sitzt **in der Plus-Leitung zum Piezo** (Schritt 3 des Reviews): Er begrenzt den Ladestrom beim Einschalten und zugleich den Strom, wenn das Piezo-Kabel einen Kurzschluss nach GND hat, auf ca. 50 mA. Vorher saß er auf der Minus-Seite, und ein solcher Kurzschluss hätte den 5-V-Kreis über D1 lahmgelegt, wie vor E103 bei den anderen Abgängen. D1 sitzt immer im 5-V-Pfad. In der 5-V-Variante kostet er nur 0,3 V, für die 12-V-Option ist er dann schon da. Die **12-V-Option** schaltet über Q6 die 12 V **hinter F1** dazu (vor dem Hauptschalter, also auch bei offenem Hauptschalter laut). R31 und R29 zusammen begrenzen den Strom bei einem Kurzschluss im Piezo-Kabel auf ca. 60 mA, damit F1 und damit der ganze 5-V-Kreis nicht betroffen sind. Beide deshalb mit 0,6 W. Der bestellte Piezo PUI Audio AT-2440-TWT-R (E121) hat 21 nF ± 30 %: R29 lädt ihn in höchstens ca. 3 µs, R30 entlädt ihn in einer halben Periode bei 4 kHz (125 µs) zu über 98 %. Die Werte bleiben.
+**Piezo (E91, E85):** Q5 schaltet den Piezo gegen Masse. Weil ein Piezo elektrisch ein Kondensator ist, entlädt R30 ihn in jeder Pause, sonst bliebe er geladen und würde leise. R29 sitzt **in der Plus-Leitung zum Piezo** (Schritt 3 des Reviews): Er begrenzt den Ladestrom beim Einschalten und zugleich den Strom, wenn das Piezo-Kabel einen Kurzschluss nach GND hat, auf ca. 50 mA. Auf der Minus-Seite würde ein solcher Kurzschluss an R29 vorbei den 5-V-Kreis über D1 lahmlegen. D1 sitzt immer im 5-V-Pfad. In der 5-V-Variante kostet er nur 0,3 V, für die 12-V-Option ist er dann schon da. Die **12-V-Option** schaltet über Q6 die 12 V **hinter F1** dazu (vor dem Hauptschalter, also auch bei offenem Hauptschalter laut). R31 und R29 zusammen begrenzen den Strom bei einem Kurzschluss im Piezo-Kabel auf ca. 60 mA, damit F1 und damit der ganze 5-V-Kreis nicht betroffen sind. Beide deshalb mit 0,6 W. Der bestellte Piezo PUI Audio AT-2440-TWT-R (E121) hat 21 nF ± 30 %: R29 lädt ihn in höchstens ca. 3 µs, R30 entlädt ihn in einer halben Periode bei 4 kHz (125 µs) zu über 98 %. Die Werte bleiben.
 
 | Nr. | Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Prio | Bemerkung |
 |---|---|---|---|---|---|---|---|---|
@@ -485,13 +485,13 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | G18 | X17 Minus | M3 OUT− | `UWP−`, geschaltet, bis 0,6 A | 5 V | geschaltet | Draht 0,5 mm² | 3 | E95: USB-Stecker der Pumpe abschneiden, Kabel durch die Kabelverschraubung, dann JST-XH-Stecker anlöten (vorgecrimptes Kabel, E99). Polarität vorher messen und markieren. Der Kunststoffstecker kann den Schalter nicht überbrücken, ein Metallgehäuse hätte es gekonnt |
 | G19 | M3 VIN− | GND am 5-V-Buck | Rückleiter, bis 0,6 A | – | – | Draht 0,5 mm² | 3 | |
 | G20 | F5 Ausgang | U12 VIN; U12 GND an Leistungsmasse; U12 VOUT an `+6V_P` | Pumpen-Buck, 12-V-seitig bis 2 A | 12 V → 6 V | GND | Draht 0,75 mm², beide VOUT-Pins | 4 | C14 (1000 µF / 16 V) an `+6V_P` gegen Einbrüche beim Anlauf ([dosing_pumps](actuators/dosing_pumps.md)). Masse fest verbunden |
-| G21 | MCP23017 GPB4 | Q10 Basis über R45 (10 kΩ) | ATO-Pumpe Strom an, High = an | 3,3 V | GND | verlötet | 4 | E108 (vorher GPIO4). R46 (100 kΩ) Basis → GND: nach einem Reset des MCP23017 aus. Q10 Emitter an GND |
+| G21 | MCP23017 GPB4 | Q10 Basis über R45 (10 kΩ) | ATO-Pumpe Strom an, High = an | 3,3 V | GND | verlötet | 4 | E108. R46 (100 kΩ) Basis → GND: nach einem Reset des MCP23017 aus. Q10 Emitter an GND |
 | G22 | Q10 Kollektor | R44 (1 kΩ) → Q9 Gate | Gate-Steuerung | 6 V | `+6V_P` | verlötet | 4 | R43 (10 kΩ) Q9 Gate–Source: ohne Signal aus |
 | G23 | ESP32 GPIO6 | R47 (1 kΩ) → X18 Pin D | Servo-Signal ATO | 3,3 V | GND | Stiftleiste 3-polig (D, +, −), Adapterkabel der Pumpe | 4 | R48 (100 kΩ) X18-D → GND. 100 statt 10 kΩ: Mit R47 zusammen kommen so 3,27 V statt 3,0 V an. Erkennt die Pumpe 3,3 V sicher? Prüfen ([open_questions](../project/open_questions.md)) |
 | G24 | `+6V_P` | Q9 Source (Pin 3) | Versorgung ATO-Pumpe, bis 1,8 A (Spitze 2,5 A) | 6 V | GND | Draht 0,5 mm² | 4 | |
 | G25 | Q9 Drain (Pin 2) | X18 Pin + | ATO-Pumpe, bis 1,8 A (Spitze 2,5 A) | 6 V | GND | Draht 0,5 mm² | 4 | Fahne von Q9 liegt an Drain, nichts berühren lassen |
 | G26 | X18 Pin − | U12 GND (Leistungsmasse) | Masse der Pumpe, **fest**, Rückstrom bis 1,8 A (Anlauf 2,5 A) | – | – | Draht 0,75 mm² vom Lötpunkt der Stiftleiste X18 direkt an U12 GND | 4 | Nicht über die Signalmasse der Platine: Der Motorstrom ist getaktet und würde I²C und Fühler stören (E86, Schritt 4). Die Servo-Leitung bezieht sich auf dieselbe Masse |
-| G27 | MCP23017 GPB5 | Q12 Basis über R51 (10 kΩ) | Dünger-Pumpe Strom an, High = an | 3,3 V | GND | verlötet | 4 | E108 (vorher GPIO5). R52 (100 kΩ) Basis → GND |
+| G27 | MCP23017 GPB5 | Q12 Basis über R51 (10 kΩ) | Dünger-Pumpe Strom an, High = an | 3,3 V | GND | verlötet | 4 | E108. R52 (100 kΩ) Basis → GND |
 | G28 | Q12 Kollektor | R50 (1 kΩ) → Q11 Gate | Gate-Steuerung | 6 V | `+6V_P` | verlötet | 4 | R49 (10 kΩ) Q11 Gate–Source |
 | G29 | ESP32 GPIO7 | R53 (1 kΩ) → X19 Pin D | Servo-Signal Dünger | 3,3 V | GND | wie G23 | 4 | R54 (100 kΩ) X19-D → GND |
 | G30 | `+6V_P` | Q11 Source | Versorgung Dünger-Pumpe, bis 1,8 A | 6 V | GND | Draht 0,5 mm² | 4 | |
@@ -545,7 +545,7 @@ Jede Last hinter dem Hauptschalter hat **zwei Schalter in Reihe**: Q1 und ihren 
 | R45, R51 | Basiswiderstand | 10 kΩ | 0,25 W | 4 | |
 | R46, R52 | Basis-Pull-down | 100 kΩ | 0,25 W | 4 | |
 | R47, R53 | Reihenwiderstand Servo | 1 kΩ | 0,25 W | 4 | |
-| R48, R54 | Pull-down Servo | 100 kΩ | 0,25 W | 4 | Schritt 3 des Reviews, vorher 10 kΩ |
+| R48, R54 | Pull-down Servo | 100 kΩ | 0,25 W | 4 | Schritt 3 des Reviews, Wert begründet in G23 |
 | X18, X19 | Pumpenanschluss | Stiftleiste 1 × 3 | THT | 4 | für das mitgelieferte Adapterkabel |
 | X22 | Peltier | Schraubklemme 2-polig, 5,08 mm | THT | 6 | 1,5 mm² |
 | X23 | Lüfter | Lüfter-Stiftleiste 4-polig mit Führung (PC-Standard, 2,54 mm) | THT | 6 | E98 |
@@ -617,7 +617,7 @@ Was die Schaltung von der Firmware verlangt. Die Regeln aus [control](../softwar
 
 ## Prüfen beim Aufbau
 
-Die Prüfpunkte zu dieser Tabelle stehen in [open_questions](../project/open_questions.md), Abschnitt „Früh am Prototyp testen“, die der Matrix in [led_matrix](display_and_controls/led_matrix.md). Die wichtigsten vor dem ersten Einschalten: Variante, Pinbelegung und Revision des DevKitC (N16R8 ohne „V“, beim Nachbau 44 Pins in der richtigen Reihenfolge, Lage der RGB-LED, Lötbrücke USB–5 V offen, siehe Baugruppe C), ~~HUB75-Pin 8 gegen GND~~ (erledigt 28.10.2026: GND), Widerstand TRIG–GND an jedem D4184-Modul, Pinbelegung jedes BC547 (C-B-E), Adresse der beiden INA219 (U14 auf 0x41 umlöten), EZO-EC auf I²C umgestellt (F06). Zum Programmieren über USB das Netzteil einstecken (A09).
+Die Prüfpunkte zu dieser Tabelle stehen in [open_questions](../project/open_questions.md), Abschnitt „Früh am Prototyp testen“, die der Matrix in [led_matrix](display_and_controls/led_matrix.md). Die wichtigsten vor dem ersten Einschalten: Variante, Pinbelegung und Revision des DevKitC (N16R8 ohne „V“, beim Nachbau 44 Pins in der richtigen Reihenfolge, Lage der RGB-LED, Lötbrücke USB–5 V offen, siehe Baugruppe C), Widerstand TRIG–GND an jedem D4184-Modul, Pinbelegung jedes BC547 (C-B-E), Adresse der beiden INA219 (U14 auf 0x41 umlöten), EZO-EC auf I²C umgestellt (F06). Zum Programmieren über USB das Netzteil einstecken (A09).
 
 ## Quellen
 
