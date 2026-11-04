@@ -53,7 +53,7 @@ Teil C muss nicht ganz fertig sein, bevor Teil D beginnt. C1 sollte zuerst komme
 ### Teil D: Vorbereitung auf den Code
 
 Alles, was hier neu entsteht, ist gleich englisch (E125).
-- **D1 · Anforderungen sammeln,** eine Datei pro Komponente: Firmware, Watchdog, Backend, Web-App, Apple Home. Wo sie liegen, ist offen ([open_questions](open_questions.md), „Ort der Anforderungen“). Bisher stehen die Anforderungen verstreut: in [platform](../software_design/platform.md) („Was die Plattform können muss“), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in den E-Nummern, in „Folgen für die Firmware“ der Verbindungstabelle und in den AA-Vorschlägen. Jede Anforderung bekommt:
+- **D1 · Anforderungen sammeln,** eine Datei pro Komponente: Firmware, Watchdog, Backend, Web-App, Apple Home. Wo sie liegen, ist offen ([open_questions](open_questions.md), „Ort der Anforderungen“). Bisher stehen die Anforderungen verstreut: in [platform](../software_design/platform.md) („Was die Plattform können muss“), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in den E-Nummern, in „Firmware implications“ der Verbindungstabelle und in den AA-Vorschlägen. Jede Anforderung bekommt:
   - eine ID
   - einen Muss-Satz
   - einen Link zur E-Nummer

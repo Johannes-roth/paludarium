@@ -86,7 +86,7 @@ Ein kleiner Mikrocontroller (DIP-8, im **IC-Sockel**), der nur eine Aufgabe hat:
 | Aufgabe | Umsetzung |
 |---|---|
 | Lebenszeichen prüfen | Nur **Wechsel** am Eingang zählen. Ein festhängender Pin gilt nicht als „lebt“ |
-| Nach dem Start | Die Freigabe gibt er erst, wenn Lebenszeichen kommen (E101). Nach **jedem** Neustart muss das erste innerhalb von ca. 3 s da sein, sonst zählt der Neustart für die Sperre (E111). Regelschleife und Lebenszeichen starten deshalb vor WLAN und Matter ([Verbindungstabelle](connection_table.md), „Folgen für die Firmware“) |
+| Nach dem Start | Die Freigabe gibt er erst, wenn Lebenszeichen kommen (E101). Nach **jedem** Neustart muss das erste innerhalb von ca. 3 s da sein, sonst zählt der Neustart für die Sperre (E111). Regelschleife und Lebenszeichen starten deshalb vor WLAN und Matter ([Verbindungstabelle](connection_table.md), „Firmware implications“) |
 | Bei Ausbleiben | Nach ca. **3 s** ohne Lebenszeichen nimmt er **sofort** die Freigabe für den Hauptschalter weg. Den ESP32 startet er über **EN** erst nach ca. **30 s** ohne Lebenszeichen neu. Kommen die Lebenszeichen vorher wieder, gibt er wieder frei, ohne Neustart. Jeder Ausfall zählt für die Sperre (E111) |
 | Im Normalbetrieb | Das Lebenszeichen setzt **nie** aus, jede Pause ist ein Fehler. Die Firmware schreibt den Speicher in kleinen Stücken, Speicher und WLAN blockieren die Regelung nicht (E111) |
 | Neustart-Schleife verhindern | Eingriffe selbst zählen. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt (siehe unten). Die Sperre übersteht einen Stromausfall (E75) |

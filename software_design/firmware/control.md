@@ -48,4 +48,4 @@ Nur Messung, keine Regelung hängt daran (E35). Die Firmware schickt dem EZO-EC 
 
 Diese Schutzregeln gelten immer. Sie sind keine Alarmgrenzen und lassen sich in der Web-App nicht verstellen. Die Alarmgrenzen dagegen sind dort frei einstellbar (E52).
 
-**Was die Schaltung von der Firmware verlangt** (umgekehrte Logik bei Umwälzpumpe und Lüfter, Neuaufsetzen des MCP23017 nach jedem Start, Servo-Signal nur bei eingeschaltetem Pumpenschalter): Abschnitt „Folgen für die Firmware“ in der [Verbindungstabelle](../../hardware_design/connection_table.md).
+**Was die Schaltung von der Firmware verlangt** (umgekehrte Logik bei Umwälzpumpe und Lüfter, Neuaufsetzen des MCP23017 nach jedem Start, Servo-Signal nur bei eingeschaltetem Pumpenschalter): Abschnitt „Firmware implications“ in der [Verbindungstabelle](../../hardware_design/connection_table.md).
