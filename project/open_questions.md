@@ -1,8 +1,8 @@
 ---
 type: offene-fragen
 status: aktuell
-description: Offene Fragen und Entscheidungen, Review-Funde, Plan für den Umbau des Repos, Prüfpunkte für den Prototyp und Ideen für später.
-decisions: [E107, E125, E127, E128, E129]
+description: Offene Fragen und Entscheidungen, Review-Funde, Prüfpunkte für den Prototyp und Ideen für später.
+decisions: [E47, E127, E132, E134]
 ---
 # Offene Fragen und Ideen
 
@@ -147,6 +147,14 @@ decisions: [E107, E125, E127, E128, E129]
 - [ ] **Welche Matter-Gerätetypen** für „Tag beginnt“, „Licht soll an sein“ und die optionalen Modi? Für „Tag beginnt“ wäre ein Schalter elegant, bei dem **Ausschalten den Tagesstart zurücksetzt** (E18).
 - [ ] **Apple-TV-Modell:** aktuelle Modelle kurz vor dem Kauf prüfen (Ethernet/Thread-Variante empfohlen).
 
+### Vorbereitung auf den Code (Teil D, siehe [project_plan](project_plan.md#teil-d-vorbereitung-auf-den-code))
+Entscheidungen für Teil D des Umbaus. Der Backend-Dienst steht oben unter „Plattform“.
+- [ ] **Hardware-Test vor Teil D:** Darf ein reiner Hardware-Test am Breadboard vor Teil D laufen, z. B. das Display mit einem Beispielprogramm der Bibliothek, das nicht ins Repo kommt? Dann muss das Breadboard nicht auf den Umbau warten.
+- [ ] **Ort der Anforderungen (D1):** Wo liegen die Anforderungen, eine Datei pro Komponente (E128, E133)? Kandidat: neben dem Konzept der Komponente in `software_design/`.
+- [ ] **Framework und Build-Werkzeug (D2)** für Firmware und Watchdog. Für Matter spricht viel für ESP-IDF mit esp-matter, zu prüfen.
+- [ ] **Web-Framework (D2)** für die Web-App.
+- [ ] **Wie getestet wird (D2).** Das Gerüst dafür baut D4.
+
 ### Review (E47, siehe [review](review.md))
 - [ ] **Vorschläge aus dem zweiten Blick entscheiden**, dann E-Nummern in [decisions](decisions.md). Der zweite Blick auf die Ausfallanalyse (31.10.2026) fand keinen Fund der Klasse „hoch“ (Tiere oder Pflanzen gefährdet, ohne dass es jemand merkt), und keiner der Vorschläge braucht neue Teile (E104). Die Funde mit allen Einzelheiten stehen im [Archiv](../archive/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026), alles, was davon offen ist, steht hier. AA-02 und AA-14 sind entschieden (E122, E123), AA-18 ist erledigt. AA-10 und AA-12 brauchen nur einen Test (unten, „Zweiter Blick auf die Ausfallanalyse“).
   - **Werkzeug für mehrere Vorschläge:** U13 (INA219 am Nebler) misst neben dem Strom auch die Busspannung an VIN−, also `+12V_SW` hinter F4, auch bei ausgeschaltetem Nebler. Ab Prio 3 hat die Firmware damit eine echte Spannungsmessung hinter dem Hauptschalter, nicht nur das Ja/Nein von GPB6. **Vor der Entscheidung am Datenblatt des INA219 prüfen**, die Angabe ist bisher aus dem Gedächtnis.
@@ -179,59 +187,7 @@ decisions: [E107, E125, E127, E128, E129]
   - [ ] [open_questions](open_questions.md), „Watchdog und Hauptschalter“: Die Überschrift steht seit Umbau B7b ohne Punkte. Löschen oder für neue Fragen stehen lassen? Gefunden im Umbau B7d. Für B7g.
   - [ ] [dosing_pumps](../hardware_design/actuators/dosing_pumps.md), „Anforderung“: Die Erklärung der Wasserfläche (595 cm², was unter Wasser und was durch die Oberfläche zählt, die Filterkammern, mit dem Messbecher prüfen) steht fast gleich auch in [paludarium](../industrial_design/paludarium.md) unter „Wasserstand und Pumpe“ (Regel 1). Ihr Ort ist aquarium, dosing_pumps kann die Werte nennen und dorthin verlinken. Gefunden im Umbau B7e. Für B7g.
   - [ ] [open_questions](open_questions.md), „Vorhandene Hardware“: „Arbeitspegel der ATO festlegen“ endet mit dem Pegel für den Mistflow (ca. 1 cm Wasser über seinem Sensor), „ATO-Pegel und Mistflow“ sagt dasselbe noch einmal. Zusammenlegen. Gefunden im Umbau B7e. Für B7g.
-  - [ ] [open_questions](open_questions.md), D3: Der Hauptordner für den Code heißt dort noch „Name hier festlegen“, E133 hat `src/` festgelegt. Gefunden im Umbau B7g2. Für B7g3.
   - [ ] [`CLAUDE.md`](../CLAUDE.md), „Arbeitsweise“ („Punkt in open_questions abgehakt“), und die Einleitung von „Umbau des Repos“ unten („hakt ihn hier ab und nennt die PR-Nummer“): Seit E132 wird Erledigtes gelöscht, nicht abgehakt. Gefunden im Umbau B7g2. Für B7g3.
-
-### Umbau des Repos (E107)
-Nach der Bestellung, vor dem ersten Code. Das Repo ist organisch gewachsen und hat viele Zwecke gleichzeitig. Es soll für Menschen verständlich bleiben und für Claude Code effizient sein, ohne dass jedes Mal alles gelesen wird.
-
-Vier Teile: A die Funde aus dem Technik-Review, B die neue Struktur, C die Übersetzung ins Englische (E125), D die Vorbereitung auf den Code. **Jeder Teil läuft in mehreren kleinen PRs nacheinander.** Wer einen Schritt erledigt, hakt ihn hier ab und nennt die PR-Nummer. Erledigt sind Teil A (PR #33 bis #36) und B1 bis B6 (PR #39 bis #55), Einzelheiten in [log.md](../log.md).
-
-#### Teil B: Struktur umbauen (auf Deutsch)
-
-Ziel: Jede Datei hat einen Zweck, aktueller Stand, Entscheidungen und Archiv sind getrennt (E127, Regeln in [doc_rules](doc_rules.md)), die Dateien liegen in Bereichen mit englischen Namen (E128). Offen ist noch:
-
-- [ ] **B7 · Doku-Review.** Ein vollständiger Durchgang mit der Checkliste aus [doc_rules](doc_rules.md), auf der neuen Struktur: Widersprüche, Veraltetes, Doppeltes, tote Verweise, Verständlichkeit (siehe „Review“ oben). Am besten in einer frischen Sitzung ohne Vorwissen, wie der zweite Blick von außen. Erster Durchgang am 03.11.2026, die Fundliste mit Nummern (a1 bis g) und die Entscheidungen des Nutzers dazu (D1 bis D9) stehen in PR #56. In sieben Schritten (Nutzer, 03.11.2026):
-  - [ ] **B7g3 · Abschluss.** Den Plan für den Umbau (dieser Abschnitt) nach [project_plan](project_plan.md) verschieben (E132), dort die erledigten Schritte unter „Weg zur Bestellung“ auf eine Zeile mit Link kürzen. Erledigte Funde unter „Review“ löschen, die offenen Funde für B7g abarbeiten. Neue Fehlerarten in die Checkliste in [doc_rules](doc_rules.md), Stand von Teil B in [overview](overview.md), B7 und den Doku-Review unter „Review“ löschen.
-
-#### Teil C: Übersetzung ins Englische (E125)
-
-Nach Teil B. Der aktuelle Stand wird übersetzt, das Archiv bleibt deutsch. Ab Teil C werden die Dateien auf Englisch gepflegt.
-- [ ] **C1 · Glossar, Verbindungstabelle und Aufbauplan zuerst.** Glossar Deutsch–Englisch für alle Fachbegriffe (z. B. Hauptschalter, Lebenszeichen, Umwälzpumpe), damit Gespräche auf Deutsch eindeutig zu den englischen Texten passen. Dann die Verbindungstabelle und die Texte im Aufbauplan (`template.html`, `build.py`). Den Aufbauplan will der Nutzer bei Fragen zum Aufbau weitergeben können.
-- [ ] **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128).
-- [ ] **C3 · Entscheidungen** ([decisions](decisions.md)). E- und V-Nummern bleiben gleich.
-- [ ] **C4 · Rest und Einstieg.** Ausfallanalyse, Bestellliste, README, CLAUDE.md. CLAUDE.md bekommt die Sprachregel aus E125.
-
-Teil C muss nicht ganz fertig sein, bevor Teil D beginnt. C1 sollte zuerst kommen.
-
-#### Teil D: Vorbereitung auf den Code
-
-Alles, was hier neu entsteht, ist gleich englisch (E125).
-- [ ] **D1 · Anforderungen sammeln.** Ort in der Struktur nach E128 hier festlegen (z. B. neben dem Konzept der Komponente in `software_design/`), eine Datei pro Komponente: Firmware, Watchdog, Backend, Web-App, Apple Home. Bisher stehen die Anforderungen verstreut: in [platform](../software_design/platform.md) („Was die Plattform können muss“), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in den E-Nummern, in „Folgen für die Firmware“ der Verbindungstabelle und in den AA-Vorschlägen. Jede Anforderung bekommt:
-  - eine ID
-  - einen Muss-Satz
-  - einen Link zur E-Nummer
-  - ein prüfbares Kriterium „gilt als erfüllt, wenn …“
-  - eine Stufe aus [project_plan](project_plan.md)
-
-  Die Sicherheitsanforderungen kommen zuerst, abgeleitet aus den Leitprinzipien und der Ausfallanalyse. Offene Werte (Grenzwerte, Zeiten) verweisen hierher in open_questions.
-- [ ] **D2 · Grundentscheidungen** als Vorschlag mit E-Nummer in [decisions](decisions.md):
-  - Framework und Build-Werkzeug der Firmware (für Matter spricht viel für ESP-IDF mit esp-matter, zu prüfen) und des Watchdogs
-  - Backend-Dienst (siehe „Plattform“ oben)
-  - Web-Framework
-  - wie getestet wird
-- [ ] **D3 · Repo für Claude Code einrichten:**
-  - ein eigener Hauptordner für den Code, nicht unter `software_design/` (E128, V83, Name hier festlegen), darin `firmware/`, `watchdog/`, `backend/`, `web/`, `shared/`, jeweils mit eigener `CLAUDE.md` (Befehle für Bauen, Testen, Flashen, Link auf das Konzept unter `software_design/`)
-  - path-scoped Rules unter `.claude/rules/`, z. B. die Sicherheitsregeln für alles unter `firmware/` und `watchdog/`
-  - ein Hook, der nach jeder Änderung an der Verbindungstabelle `build.py` ausführt
-  - wenige eigene Skills, z. B. „Entscheidung eintragen“ und „Sicherheitsprüfung gegen die Leitprinzipien“
-  - ein Review-Subagent ohne Vorwissen, der den „zweiten Blick von außen“ zur Routine macht
-- [ ] **D4 · Gerüst zum Prüfen:**
-  - Logik (Regelung, Alarmstufen, Zustandsautomaten) getrennt von der Hardware, mit Unit-Tests auf dem Rechner
-  - ein festes Format für die Ausgaben auf der seriellen Konsole, damit Claude sie am Breadboard lesen kann
-  - CI auf GitHub, die bei jedem PR baut und testet
-  - die Nachrichtenformate in `shared/` als Schema, bevor Gerät, Backend und Web-App sie einzeln erfinden
-- [ ] **Offen:** Darf ein reiner Hardware-Test am Breadboard vor Teil D laufen, z. B. das Display mit einem Beispielprogramm der Bibliothek, das nicht ins Repo kommt? Dann muss das Breadboard nicht auf den Umbau warten.
 
 ## Früh am Prototyp testen
 

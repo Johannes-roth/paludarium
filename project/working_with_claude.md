@@ -21,7 +21,7 @@ Claude arbeitet am besten, wenn die **ganze Aufgabe** auf einmal kommt, mit eine
 ```
 Ziel: [Was am Ende anders sein soll und warum.]
 
-Lies zuerst: [Dateien und Abschnitte, z. B. „open_questions, Umbau des Repos“, E-Nummern.]
+Lies zuerst: [Dateien und Abschnitte, z. B. „project_plan, Umbau des Repos“, E-Nummern.]
 
 Aufgabe:
 1. [...]
