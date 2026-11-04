@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E47, E127, E128, E129]
 ---
 # Regeln für die Doku
@@ -27,7 +27,7 @@ Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bl
 ## Allgemeine Regeln
 
 1. **Jede Information hat genau einen Ort.** Andere Dateien verlinken dorthin, statt zu wiederholen. Einzige gewollte Wiederholung: Die `description` aus dem Frontmatter steht auch in der `index.md` des Ordners.
-2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Prüfpunkte für den Prototyp ebenfalls. Themendateien verlinken dorthin.
+2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Prüfpunkte für den Prototyp ebenfalls. Themendateien verlinken dorthin. **Erledigtes wird dort gelöscht**, sobald sein Inhalt an seinem Ort steht: in [decisions](decisions.md), in der Themendatei oder im [Änderungsprotokoll](../log.md). Abgehakt stehen bleiben nur Teilschritte und Funde eines Schritts, der noch läuft, bis er fertig ist. Wer löscht, nennt im PR für jeden Punkt, wo sein Inhalt steht.
 3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
 4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
 5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (E128), und einen Eintrag in der `index.md` des Ordners.
