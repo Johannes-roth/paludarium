@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Tagesrhythmus ab dem Aufwachen, die Modi Nachtruhe, Wartung, Bauteiltest und Aktion mit ihren Regeln und die regelmäßige Wartung.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E9, E17, E18, E19, E39, E50, E55, E56, E57, E124]
 ---
 # Betrieb
@@ -42,10 +42,14 @@ Begründung: Eine Verschiebung um ein paar Stunden ist für die meisten Bewohner
 |---|---|
 | Wöchentlich | pH mit dem externen Messgerät messen und auf der Plattform eintragen |
 | Monatlich (bei einer der pH-Messungen) | Prismenspitzen der Füllstandssensoren kurz abwischen |
-| Regelmäßig | Obersten Filterschwamm in Kammer 2 (Grobfilter) in Beckenwasser auswaschen; Kaskadenrinne mit Bürste reinigen, bevor der Fluss leidet ([aquarium](../../industrial_design/aquarium.md)) |
+| Regelmäßig | Obersten Filterschwamm in Kammer 2 (Grobfilter) in Beckenwasser auswaschen; Kaskadenrinne mit Bürste reinigen, bevor der Fluss leidet ([paludarium](../../industrial_design/paludarium.md)) |
 | Alle 3–4 Monate | Schwingplatte des Mistflow tauschen (im Wartungsmodus) |
 | Alle paar Monate (beim Auffüllen der Tanks) | Sieb der Tankbasis reinigen, Dünger kristallisiert leicht aus (siehe [refill_tanks](../../industrial_design/refill_tanks.md)) |
 | Jährlich | BPT-Schlauch im Kopf der ATO-Pumpe sichtprüfen, bei Abflachung tauschen. Vorher den Tank abheben |
 | Nach Bedarf | Peristaltikpumpen kalibrieren (ml/min mit Messzylinder) und Leitwertsonde kalibrieren, beides geführt in der Web-App (E54). pH-Handmessgerät kalibrieren (Kalibrierwerte eintragen) |
 
 Das Gerät kann an diese Aufgaben über die Plattform erinnern. Was erledigt ist, trägst du auf dem Handy ein (E55). Einen Probealarm gibt es nur auf Knopfdruck in der Web-App (E27).
+
+## Offene Punkte
+
+Offene Werte und Fragen zum Betrieb stehen in [open_questions](../../project/open_questions.md) unter „Firmware und Betrieb“: Fallback-Uhrzeit, Lichtdauer und Nebelfenster, Dauer von Wartung und Aktionen, welche Aktionen ins Menü kommen und ob die Wartung einen Neustart übersteht.

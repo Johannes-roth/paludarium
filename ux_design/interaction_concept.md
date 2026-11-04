@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: "Interaktionskonzept mit dem Encoder: Bedienelement, Seiten im Karussell, Fokus und Druck, Vorauswahl, Alarme während der Bedienung, Zuhause, Wartung und Bauteiltest, Aktion stoppen und Töne."
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66]
 ---
 # Interaktionskonzept (E59–E66)
@@ -24,7 +24,7 @@ Vorbilder waren Geräte ohne Maus und Touch: vor allem das **Nest-Thermostat** (
 
 ## Seiten: eine Sache pro Seite (E60)
 
-Es gibt kein Dashboard und möglichst keine Listen, sondern immer **eine Sache pro Seite**. Die Seiten liegen in Reihen nebeneinander, höchstens zwei Ebenen tief (die Info liegt vorerst eine Ebene tiefer, offen).
+Es gibt kein Dashboard und möglichst keine Listen, sondern immer **eine Sache pro Seite**. Die Seiten liegen in Reihen nebeneinander, höchstens zwei Ebenen tief (die Info liegt vorerst eine Ebene tiefer, offen in [open_questions](../project/open_questions.md), „Info“).
 
 ```
 Ebene 0  Ruhe (dunkel, atmende Pixel) · in der Wartung: Wartungsseite
@@ -66,8 +66,8 @@ Die Paginierung zählt nur Seiten, die Buttons sind Zwischenstationen.
 
 | Seite (erscheint nur bei Bedarf) | Buttons |
 |---|---|
-| Alarm oder Warnung | „Gesehen“, zweite Option offen |
-| Heizung gesperrt (Watchdog) | „Freigeben“ |
+| Alarm oder Warnung | „Gesehen“, zweite Option offen ([open_questions](../project/open_questions.md), „Alarmseite“) |
+| Watchdog-Sperre | „Freigeben“ |
 | Nachfüllen gestoppt (Timeout) | „Freigeben“ |
 | Wartung aktiv, mit Countdown | „+30 min“, „Beenden“, „Test“ |
 | Aktion läuft, mit Restzeit | „Stoppen“ |
@@ -90,7 +90,7 @@ Im Bedienfluss ist die Aufmerksamkeit schon da, dann spart die Vorauswahl einen 
 
 **Die erste Eingabe im Dunkeln weckt nur.** Sie blättert nicht und löst nichts aus, man sieht zuerst die wichtigste Seite. Ein Druck genau während des Ausblendens zählt noch als „wach“, sonst wirkt das Gerät, als hätte es ihn verschluckt.
 
-**Preis:** Quittieren ist kein einzelner Druck, sondern drehen und drücken. Im Prototyp prüfen, ob das im Halbschlaf gut geht.
+**Preis:** Quittieren ist kein einzelner Druck, sondern drehen und drücken. Ob das im Halbschlaf gut geht, prüft der Prototyp ([open_questions](../project/open_questions.md#früh-am-prototyp-testen)).
 
 ## Alarme während der Bedienung: nie wegreißen (E63)
 
@@ -134,7 +134,6 @@ Warum das geht: **Am Gerät zählen nie Sekunden.** Alles, was schnell gehen mus
 | Nebler, Dünger-Pumpe, CO2-Ventil, Umwälzpumpe | Kein passender Sensor, man schaut hin (Nebler: E65) |
 
 - **Ein Leck und Fehler am Gerät** werden auch im Bauteiltest gemeldet (E124).
-
 - **Wer die Seite verlässt, schaltet das Bauteil aus.** So läuft höchstens das Bauteil der sichtbaren Seite, und nichts läuft roh weiter, das man nicht mehr sieht.
 - Der Bauteiltest endet spätestens mit dem Wartungsmodus.
 - Offen: Zeitablauf, solange ein Bauteil an ist (der Heizer braucht Minuten, bis sich die Temperatur bewegt), und ob ein Test zwei Bauteile gleichzeitig braucht ([open_questions](../project/open_questions.md)).

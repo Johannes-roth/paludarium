@@ -402,7 +402,7 @@ Nur notiert, aufgeräumt wird beim Umbau des Repos (E107). Was eine E-Nummer ber
 | [07](../project/decisions.md), E90 | Breadboard noch mit Adafruit 2104. Der selbstgebaute Adapter (30.10.) steht nur in der Verbindungstabelle, ohne E-Nummer | Entscheidung ohne E-Nummer | Erledigt am 01.11.2026 (Nachtrag in E90) |
 | [07](../project/decisions.md), E99 | „JST PH am Adafruit 4965“, laut Verbindungstabelle (Schritt 4) eine Stiftleiste | Widerspruch | Korrigiert am 01.11.2026 (Stiftleiste laut Adafruit), beim Auspacken bestätigen |
 | [08](../project/open_questions.md), „Konkretes S3-Modul“ | nennt -N8R8 als letzten Stand | Veraltet (E118) | Erledigt am 01.11.2026 (A4) |
-| [12](../industrial_design/aquarium.md) | CO2 „noch nicht gekauft“, laut [10](../hardware/actuators/co2.md) war der Stecker am 27.10. schon gemessen | Widerspruch | Erledigt am 01.11.2026 (A2): Set vorhanden, vom Nutzer nachgesehen. Auch in 10 und der Bestellliste |
+| [12](../industrial_design/paludarium.md) | CO2 „noch nicht gekauft“, laut [10](../hardware/actuators/co2.md) war der Stecker am 27.10. schon gemessen | Widerspruch | Erledigt am 01.11.2026 (A2): Set vorhanden, vom Nutzer nachgesehen. Auch in 10 und der Bestellliste |
 
 ### Zweiter Blick auf die Ausfallanalyse (31.10.2026)
 
@@ -452,7 +452,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | PR | Inhalt | Stand |
 |---|---|---|
 | A1 | Entscheidungen in [07](../project/decisions.md): neu E124 (Wartung und Alarme), E65 (Nebler im Bauteiltest), Nachträge in E8, E41, E49, E77, E89, E90, E99. Frage „Bauteiltest und Alarme“ in [08](../project/open_questions.md) abgehakt | umgesetzt am 01.11.2026 (PR #33) |
-| A2 | Hardware-Konzept auf den Stand E108–E123: [02](../hardware/overview.md), [09](../hardware/sensors/index.md), [10](../hardware/actuators/index.md), [12](../industrial_design/aquarium.md), [13](../hardware/display_and_controls/led_matrix.md), [14](../hardware/watchdog_main_switch.md), [17](../hardware/display_and_controls/encoder.md), dazu das CO2-Set in der [Bestellliste](../hardware/order_list.md) | umgesetzt am 01.11.2026 (PR #34) |
+| A2 | Hardware-Konzept auf den Stand E108–E123: [02](../hardware/overview.md), [09](../hardware/sensors/index.md), [10](../hardware/actuators/index.md), [12](../industrial_design/paludarium.md), [13](../hardware/display_and_controls/led_matrix.md), [14](../hardware/watchdog_main_switch.md), [17](../hardware/display_and_controls/encoder.md), dazu das CO2-Set in der [Bestellliste](../hardware/order_list.md) | umgesetzt am 01.11.2026 (PR #34) |
 | A3 | [Ausfallanalyse](../hardware/failure_analysis.md), dazu E94 in der Verbindungstabelle und das Beispiel im [Aufbauplan](../hardware/assembly_plan/README.md) | umgesetzt am 01.11.2026 (PR #35) |
 | A4 | Betrieb, Bedienung, Einstieg: [03](../software/firmware/index.md), [04](../ux_design/index.md), [05](../software/apple_home.md), [06](../software/platform.md), [01](../software/architecture.md), [00](../getting_started/overview.md), README, [18](../project/project_plan.md), [08](../project/open_questions.md), CLAUDE.md. Neue Aufgaben aus Teil A in 08 eingetragen | umgesetzt am 01.11.2026 (PR #36) |
 

@@ -188,7 +188,7 @@ Zu aufwendig: zwei Firmwares schreiben, testen, pflegen. Kann später nachgerüs
 ### V8 · Licht direkt am Gerät (12-V-Kanal)
 Wäre technisch am robustesten (Gerät besitzt den Lichtrhythmus, offline, Sonnenaufgang möglich). Verworfen, weil die **vorhandene Leuchte einen Schuko-Stecker hat**. 230 V gehört aus Sicherheitsgründen nicht ins Gerät.
 
-> **Neues Argument (19.10.2026):** Die Sol Stand G läuft über einen LED-Treiber (18–24 V, 0,8 A, vermutlich Konstantstrom), an der Leuchte selbst kommt Gleichspannung an ([aquarium](../industrial_design/aquarium.md)). Das Gerät könnte also zwischen Treiber und Leuchte schalten, ohne Netzspannung. Direkt aus dem 24-V-Boost versorgen sollte es die Leuchte aber nicht, weil der Treiber den Strom begrenzt. Dagegen spricht weiterhin, dass sie keinen Dimmer hat und die Matter-Lösung schon steht. Offen, siehe [open_questions](open_questions.md).
+> **Neues Argument (19.10.2026):** Die Sol Stand G läuft über einen LED-Treiber (18–24 V, 0,8 A, vermutlich Konstantstrom), an der Leuchte selbst kommt Gleichspannung an ([paludarium](../industrial_design/paludarium.md)). Das Gerät könnte also zwischen Treiber und Leuchte schalten, ohne Netzspannung. Direkt aus dem 24-V-Boost versorgen sollte es die Leuchte aber nicht, weil der Treiber den Strom begrenzt. Dagegen spricht weiterhin, dass sie keinen Dimmer hat und die Matter-Lösung schon steht. Offen, siehe [open_questions](open_questions.md).
 
 ### V9 · Gerät steuert die Steckdose direkt (Matter-Bindings)
 Von Matter grundsätzlich vorgesehen, aber soweit bekannt in Apple Home nicht einrichtbar.

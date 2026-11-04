@@ -13,7 +13,7 @@ Ein vollautomatisiertes Nano-Paludarium (Wasser- und Landteil) im Schlafzimmer. 
 
 Motivation: Auf dem Markt gibt es nur Einzellösungen (ATO hier, Dosierpumpe da), die nichts voneinander wissen. Dieses Gerät kennt alles gleichzeitig. Außerdem ist es ein Lernprojekt: Vibe-Coding, Hardware, 3D-Druck.
 
-Das Gerät wird um ein vorhandenes Becken gebaut: **DOOA System Terra 30** (30 × 30 × 40 cm, ca. 10 L, Filter hinter der Rückwand) mit Mistflow-Nebler und Sol-Stand-G-Leuchte. Details in [industrial_design/aquarium.md](../industrial_design/aquarium.md).
+Das Gerät wird um ein vorhandenes Becken gebaut: **DOOA System Terra 30** (30 × 30 × 40 cm, ca. 10 L, Filter hinter der Rückwand) mit Mistflow-Nebler und Sol-Stand-G-Leuchte. Details in [industrial_design/paludarium.md](../industrial_design/paludarium.md).
 
 ## Die Leitprinzipien
 

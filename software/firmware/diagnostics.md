@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Diagnosen nach dem Muster „Aktion → erwartete Wirkung → Zeitfenster“, kurzfristig auf dem Gerät und langfristig in der Cloud.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E10, E11, E32, E33, E55, E101, E102, E109, E110, E115]
 ---
 # Diagnosen (virtuelle Sensorik)
@@ -28,6 +28,8 @@ Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist d
 | Strom von Nebler oder Umwälzpumpe passt nicht (U13, U14) | Last steht (Sicherung, Wandler, Kabel, Gerät), Motor blockiert, Schalter klemmt | Alarm (E109). Überstrom am Nebler länger als ca. 5 s: Nebler aus (E115) |
 
 **CO2:** Ohne pH-Sensor im Gerät gibt es keine Kurzzeit-Diagnose für das CO2 („Flasche leer“, „Ventil undicht“). Ersatz ist offen, siehe [open_questions](../../project/open_questions.md). Die pH-Diagnosen des verworfenen pH-Konzepts stehen im [Archiv](../../archive/09_ph_konzept_alt.md).
+
+Offen sind die Zeitfenster der Diagnosen und nach wie vielen Tagen ohne Nachfüllen gewarnt wird ([open_questions](../../project/open_questions.md), „Zeitfenster der Diagnosen“ und „ATO-Grenzen“).
 
 ## Langfristig, in der Cloud
 

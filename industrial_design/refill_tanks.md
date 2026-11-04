@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Drop-in-Tanks für Osmosewasser und Dünger mit dem Tankventil einer Nespresso-Maschine, Eigenbau aus Acrylglas, Stückliste, Betrieb und Wartung.
-updated: 2026-11-02
+updated: 2026-11-04
 decisions: [E7, E37]
 ---
 # Vorratstanks
@@ -63,7 +63,7 @@ Für RO-Wasser und Dünger wird alles doppelt gebraucht. Bezugsquelle der Nespre
 
 1. **Spenderteil vorbereiten.** Aus dem Boden des Nespresso-Tanks eine rechteckige Platte (z. B. 5 × 5 cm) mit dem Ventil in der Mitte aussägen. Nicht direkt am Ventil schneiden, der Rand dient als Flansch. Kanten plan schleifen.
 2. **Acryl-Korpus bauen.** Wände und Boden zuschneiden, in den Boden ein passendes Fenster für den Flansch sägen. Die Acrylteile **nur mit Acrifix** verkleben. Das ist ein Kaltschweißmittel: Die Kanten verschmelzen und werden dicht und klar.
-3. **Flansch einkleben.** Hier treffen zwei verschiedene Kunststoffe aufeinander (Nespresso-Tank vermutlich SAN oder ABS, prüfen; dazu Acryl). Acrifix greift dabei nicht zuverlässig. Deshalb **2K-Acrylatkleber**, Spalt vollständig auffüllen und aushärten lassen. Die Stelle muss den Druck beim Aufsetzen auf den Dorn aushalten.
+3. **Flansch einkleben.** Hier treffen zwei verschiedene Kunststoffe aufeinander (Nespresso-Tank vermutlich SAN oder ABS, offen in [open_questions](../project/open_questions.md); dazu Acryl). Acrifix greift dabei nicht zuverlässig. Deshalb **2K-Acrylatkleber**, Spalt vollständig auffüllen und aushärten lassen. Die Stelle muss den Druck beim Aufsetzen auf den Dorn aushalten.
 4. **Führung montieren.** Zwei U-Profile senkrecht an der Rückwand oder am Unterschrank. Der Tank läuft darin wie ein Schlitten und trifft den Dorn gerade und mittig. Ohne Führung kann er verkanten, undicht werden oder den Dorn abknicken.
 
 ## Betrieb und Sicherheit
@@ -73,9 +73,9 @@ Für RO-Wasser und Dünger wird alles doppelt gebraucht. Bezugsquelle der Nespre
 - **Die Pumpe ist das zweite Ventil.** Zwischen Basis und Pumpe steht immer Flüssigkeit. Abgedichtet wird diese Strecke nur von der Peristaltikpumpe, deren Rollen den Schlauch im Stillstand abquetschen. Das gilt für die DFR0523 (ATO) genauso wie für die Dünger-Pumpe. Folgen:
   - Vor einem Schlauchwechsel im Pumpenkopf **zuerst den Tank abheben**. Dann läuft nur der Schlauchinhalt aus.
   - Prüfen, dass die Pumpe im Stillstand sicher klemmt (siehe Prototyp-Tests in [open_questions](../project/open_questions.md)).
-- **Heberwirkung:** Steht der Tankboden höher als der Schlauchauslass im Becken, will die Flüssigkeit von selbst fließen. Steht er tiefer und taucht der Auslass ins Wasser, will Beckenwasser zurück in den Tank. In beiden Fällen hält nur die Pumpe dagegen. Naheliegende Abhilfe: **Auslass oberhalb der Wasserlinie** enden lassen, dann kann nichts zurücklaufen. Offen.
+- **Heberwirkung:** Steht der Tankboden höher als der Schlauchauslass im Becken, will die Flüssigkeit von selbst fließen. Steht er tiefer und taucht der Auslass ins Wasser, will Beckenwasser zurück in den Tank. In beiden Fällen hält nur die Pumpe dagegen. Naheliegende Abhilfe: **Auslass oberhalb der Wasserlinie** enden lassen, dann kann nichts zurücklaufen. Offen ([open_questions](../project/open_questions.md), „Heberwirkung“).
 - **Neue Leckstelle am Tankplatz.** Basis, Dichtung und Klebestelle sind Stellen, an denen es tropfen kann, und die Pumpe dichtet nur die Strecke hinter der Basis ab. Ein Leckagesensor am Tankplatz ist trotzdem nicht vorgesehen, weil der Tank wenig fasst (E7, V58).
-- **Größe des RO-Tanks:** Es gilt die Grenze aus E7. Das vordere Becken hat ca. 595 cm² Wasserfläche (gemessen), 1 cm freie Höhe fasst also knapp 600 ml. Rand gibt es kaum, befüllbar ist bis 2 mm unter die Kante. Der freie Platz entsteht nur dadurch, dass der Arbeitspegel tiefer liegt: Bei 1 cm Abstand darf der RO-Tank ca. 0,6 l fassen, das reicht etwa 2 Tage (siehe [dosing_pumps](../hardware/actuators/dosing_pumps.md), [aquarium](aquarium.md)). Der Eigenbau hat den Vorteil, dass sich das Volumen genau darauf abstimmen lässt.
+- **Größe des RO-Tanks:** Es gilt die Grenze aus E7. Der freie Platz im Becken entsteht nur dadurch, dass der Arbeitspegel der ATO unter der Kante liegt ([paludarium](paludarium.md), „Wenig Rand“). Wie groß der Tank damit werden darf, ist offen ([open_questions](../project/open_questions.md), „Vorratsbehälter vs. passiver Schutz“). Der Eigenbau hat den Vorteil, dass sich das Volumen genau darauf abstimmen lässt.
 
 ## Wartung
 
@@ -84,28 +84,14 @@ Für RO-Wasser und Dünger wird alles doppelt gebraucht. Bezugsquelle der Nespre
 | Alle paar Monate, beim Auffüllen | Sieb der Basis mit warmem Wasser und kleiner Bürste reinigen. Flüssigdünger kristallisiert leicht aus, und Biofilm setzt sich fest |
 | Bei Bedarf | Tank innen reinigen. Transparentes Acryl lässt Licht durch. Wachsen Algen oder Biofilm, Tank von außen abkleben und einen schmalen Sichtstreifen für den Füllstand lassen |
 
-## Ideen fürs Zusammenspiel mit dem Gerät
+## Restmenge und Tankwechsel
 
-- **Wägezelle unter der Bodenplatte** (HX711): Weil der Tank immer am selben Platz auf der Basis steht, lässt sich die Restmenge direkt wiegen. Das macht den zeitbasierten Zähler der DFR0523 genauer und erkennt nebenbei „Tank abgehoben“ und „Tank aufgefüllt“, ohne Knopfdruck (siehe Wägezellen-Frage in [open_questions](../project/open_questions.md)).
-- **Einfacher Kontakt „Tank sitzt“** als günstigere Variante, nur für Anwesenheit.
+Eine **Wägezelle unter der Bodenplatte** (HX711) könnte die Restmenge direkt wiegen, weil der Tank immer am selben Platz auf der Basis steht. Das würde den zeitbasierten Zähler der DFR0523 genauer machen. Ob sie sich lohnt, ist offen ([open_questions](../project/open_questions.md), „Wägezelle (HX711) unter dem Vorrat“). Einen Tankwechsel erkennt das Gerät nicht, auch nicht über einen Kontakt „Tank sitzt“: Er wird in der Web-App eingetragen (E55, V38).
 
 ## Verworfen
 
-Ausführlich in [project/decisions.md](../project/decisions.md) (V25, V26).
-
-| Idee | Warum nicht |
-|---|---|
-| Industrielle Schnellkupplungen (z. B. CPC) | Entriegelungstaste hinter dem Becken nicht erreichbar. Beidseitig absperrende Modelle haben starke Federn, die einen leeren, leichten Tank aus der Halterung drücken |
-| Blind-Mate-Kupplungen (Server, Labor) | Teuer (ab ca. 80 €), brauchen eine sehr genaue senkrechte Führung und werden beim kleinsten Verkanten undicht |
-| Kleben mit Aquariensilikon | Geht mit Acryl und SAN keine Bindung ein, löst sich unter Scherlast (Aufsetzen auf den Dorn) wie eine Haut ab |
+Verworfen sind industrielle Schnellkupplungen und Blind-Mate-Kupplungen (V25) und das Kleben mit Aquariensilikon (V26), die Gründe stehen in [decisions](../project/decisions.md).
 
 ## Offen
 
-Gesammelt in [project/open_questions.md](../project/open_questions.md):
-- Maße des Spalts hinter dem Becken, daraus Querschnitt und Höhe der Tanks.
-- Material des Krups-Tankbodens, damit der Kleber passt.
-- Übergang vom Stutzen der Basis (4/6-mm-Schlauch) auf die Anschlüsse der Pumpen.
-- Heberwirkung und Auslass über der Wasserlinie.
-- Standort: hinter oder unter dem Becken (E78).
-- Ein oder zwei Dünger-Tanks (z. B. Eisen und NPK getrennt)?
-- Verträgt die Basis (Dichtung, Sieb) Flüssigdünger dauerhaft?
+Die offenen Fragen zu den Tanks (Maße und Standort, Material des Tankbodens, Schlauchübergang, Heberwirkung, Zahl der Dünger-Tanks, Verträglichkeit mit Dünger) stehen in [open_questions](../project/open_questions.md) unter „Vorratstanks“.

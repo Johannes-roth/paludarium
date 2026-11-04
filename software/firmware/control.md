@@ -20,7 +20,7 @@ Primär über den Heizer (1–2× Nissō Super Mini, E71, [heating](../../hardwa
 
 **Offen:** welche Rolle die zwei Sensoren haben. Frage und Optionen stehen in [open_questions](../../project/open_questions.md) („Rolle der Füllstandssensoren klären“).
 
-**Aus der Pumpen-Recherche** ([dosing_pumps](../../hardware/actuators/dosing_pumps.md)):
+**Weitere Regeln** (aus der Recherche zur Pumpe, Pumpe und Ansteuerung in [dosing_pumps](../../hardware/actuators/dosing_pumps.md)):
 - **Entprellung:** Ein Sensor gilt erst nach 10–30 s durchgehend gleichem Signal als umgeschaltet (Wellen).
 - **Timeout pro Vorgang** ca. das Doppelte der kalibrierten Füllzeit (ca. 8 min). Danach **Fehlerzustand, der manuell freigegeben werden muss** (am Encoder oder in der Web-App, E53), statt nur einer Warnung.
 - **Sperrzeit** von mindestens 15 Minuten zwischen zwei Füllvorgängen.
