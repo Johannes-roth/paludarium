@@ -21,7 +21,7 @@ Claude arbeitet am besten, wenn die **ganze Aufgabe** auf einmal kommt, mit eine
 ```
 Ziel: [Was am Ende anders sein soll und warum.]
 
-Lies zuerst: [Dateien und Abschnitte, z. B. „open_questions, Umbau des Repos“, E-Nummern.]
+Lies zuerst: [Dateien und Abschnitte, z. B. „project_plan, Umbau des Repos“, E-Nummern.]
 
 Aufgabe:
 1. [...]
@@ -33,7 +33,7 @@ Arbeitsweise: [z. B. „Erst einen kurzen Plan zeigen und auf Zustimmung warten.
 Branch claude/..., ein PR.]
 
 Fertig ist die Aufgabe, wenn: [prüfbare Liste, z. B. PR offen, Tests grün,
-build.py ohne Hinweise, alle Links funktionieren, Punkt in open_questions abgehakt.]
+build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_questions gelöscht.]
 ```
 
 **Gute Bedingungen für „fertig“** kann man nachprüfen: „Tests laufen grün“, „`build.py` meldet keine Hinweise“, „jede Anforderung hat ein Prüfkriterium“. Schlecht sind Bedingungen wie „sieht gut aus“ oder „ist ordentlich“.

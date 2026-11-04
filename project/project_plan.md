@@ -1,8 +1,8 @@
 ---
 type: thema
 status: aktuell
-description: Projektplan mit agilem Vorgehen, Weg zur Bestellung, Prioritäten für Hardware und Software und Stufenplan für die Temperatur.
-decisions: [E72, E97, E107, E114, E117]
+description: Projektplan mit agilem Vorgehen, Weg zur Bestellung, Plan für den Umbau des Repos, Prioritäten für Hardware und Software und Stufenplan für die Temperatur.
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135]
 ---
 # Projektplan
 
@@ -21,18 +21,59 @@ Das Projekt wird **agil** umgesetzt (E72): nicht mit dem perfekten Endzustand an
 
 Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 
+**Erledigt sind die Schritte 1 bis 4:** der Technik-Review in vier Schritten, mit Lücken (Protokoll im [Archiv](../archive/15_review_protokoll.md), was er nicht oder nur grob geprüft hat, in [open_questions](open_questions.md), „Review“), und die Bestellung von Prio 1–4 am 31.10.2026 ([Bestellliste](../hardware_design/procurement/order_list.md)).
+
 | Schritt | Was | Stand |
 |---|---|---|
-| 1 | Technik-Review Schritt 1 und 2: Verbindungstabelle, Ausfallanalyse ([review](review.md)) | erledigt |
-| 2 | Technik-Review Schritt 3: Checkliste nach Fehlerklassen gegen die [Verbindungstabelle](../hardware_design/connection_table.md), **zuerst für Prio 1 und 2** | erledigt, für die ganze Tabelle, **mit Lücken** (siehe „Grenzen dieses Durchgangs“ im [Archiv](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)). Funde und „Review von PR #20“ im [Archiv](../archive/15_review_protokoll.md), Entscheidungen E108–E112 |
-| 3 | Technik-Review Schritt 4: zweiter Blick von außen (frischer Claude-Durchgang ohne Vorwissen). Besonders die Prüfklassen ansehen, die in Schritt 3 nach der Unterbrechung nicht wiederholt wurden ([Archiv](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026), „Grenzen dieses Durchgangs“) | erledigt, **mit Lücken**: Verbindungstabelle (Prio 1–4 gründlich, Prio 5 und 6 überflogen) und Bestellliste geprüft. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: kein Fund der Klasse „hoch“, Funde AA-01 bis AA-18, offene Vorschläge in [open_questions](open_questions.md). Funde S4-01 bis S4-14, „Review von PR #23“ und „Zweiter Blick auf die Ausfallanalyse“ im [Archiv](../archive/15_review_protokoll.md) |
-| 4 | Bestellliste aus der Spalte „Prio“ der Verbindungstabelle, dann bestellen | erledigt: [Bestellliste](../hardware_design/procurement/order_list.md) für Prio 1–4, Schlusscheck und Warenkörbe geprüft („Schlusscheck der Bestellliste“ im [Archiv](../archive/15_review_protokoll.md)). **Bestellt** (gemeldet am 31.10.2026). Was nicht bestellt wurde und aus der Werkstatt kommen soll, steht in der Bestellliste |
-| 5 | Breadboard nach den Prioritäten unten | **als Nächstes**, sobald die Teile da sind. Vorher die Abschnitte „Beim Auspacken prüfen“ und „Nicht bestellt, aus der Werkstatt“ der Bestellliste |
-| 6 | **Umbau des Repos** mit Doku-Review, vor dem ersten Code ([open_questions](open_questions.md), „Umbau des Repos“) | **Teil A erledigt** (PRs #33–#36): Funde aus dem [Review](../archive/15_review_protokoll.md) in den bestehenden Dateien abgearbeitet. **Offen:** Teil B (neue Struktur, Archiv, kürzere Stand-Zeilen, Doku-Review mit der Checkliste aus [doc_rules](doc_rules.md)), danach Teil C (Übersetzung ins Englische, E125). Plan mit allen Schritten in [open_questions](open_questions.md), „Umbau des Repos“ |
-| 7 | **Offene Vorschläge aus dem zweiten Blick entscheiden**, vor dem ersten Code, der Lasten schaltet (welche offen sind: [open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware_design/failure_analysis.md) nachziehen | offen, kann parallel zu Teil B laufen |
-| 8 | **Vorbereitung auf den Code** (Umbau, Teil D): Anforderungen sammeln, Grundentscheidungen (Frameworks, Backend, Tests), Repo für Claude Code einrichten, Gerüst zum Prüfen ([open_questions](open_questions.md), „Umbau des Repos“) | offen, nach Teil B. Teil C muss dafür nicht ganz fertig sein |
+| 5 | Breadboard nach den Prioritäten unten | **als Nächstes**, sobald die Teile da sind. Vorher die Abschnitte „Beim Auspacken prüfen“ und „Nicht bestellt, aus der Werkstatt“ der Bestellliste. Hardware-Tests dürfen schon vor Teil D laufen (E135) |
+| 6 | **Umbau des Repos**, Teil A bis C ([unten](#umbau-des-repos-e107)) | **Teil A und B erledigt.** Offen: Teil C (Übersetzung ins Englische, E125) |
+| 7 | **Offene Vorschläge aus dem zweiten Blick entscheiden**, vor dem ersten Code, der Lasten schaltet (welche offen sind: [open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware_design/failure_analysis.md) nachziehen | offen, kann parallel zum Umbau laufen |
+| 8 | **Vorbereitung auf den Code**, Teil D des Umbaus ([unten](#teil-d-vorbereitung-auf-den-code)) | offen |
 
 - **Bestellt wird aus der Verbindungstabelle.** Sie ist der aktuelle Stand der Hardware. Veraltete Sätze in anderen Dateien ändern nichts an der Bestellung.
+
+## Umbau des Repos (E107)
+
+Nach der Bestellung, vor dem ersten Code. Das Repo ist organisch gewachsen und hat viele Zwecke gleichzeitig. Es soll für Menschen verständlich bleiben und für Claude Code effizient sein, ohne dass jedes Mal alles gelesen wird.
+
+Vier Teile: A die Funde aus dem Technik-Review, B die neue Struktur, C die Übersetzung ins Englische (E125), D die Vorbereitung auf den Code. **Jeder Teil läuft in mehreren kleinen PRs nacheinander.** Ein erledigter Schritt wird hier gelöscht, seine PR-Nummer kommt in die Zeile „Erledigt“. Was er geändert hat, steht in [log.md](../log.md). Entscheidungen, die ein Schritt braucht, stehen in [open_questions](open_questions.md) (E134).
+
+**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), und Teil B, neue Struktur und Doku-Review (PR #39 bis #65).
+
+### Teil C: Übersetzung ins Englische (E125)
+
+Der aktuelle Stand wird übersetzt, das Archiv bleibt deutsch. Ab Teil C werden die Dateien auf Englisch gepflegt.
+- **C1 · Glossar, Verbindungstabelle und Aufbauplan zuerst.** Glossar Deutsch–Englisch für alle Fachbegriffe (z. B. Hauptschalter, Lebenszeichen, Umwälzpumpe), damit Gespräche auf Deutsch eindeutig zu den englischen Texten passen. Dann die Verbindungstabelle und die Texte im Aufbauplan (`template.html`, `build.py`). Den Aufbauplan will der Nutzer bei Fragen zum Aufbau weitergeben können.
+- **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128).
+- **C3 · Entscheidungen** ([decisions](decisions.md)). E- und V-Nummern bleiben gleich.
+- **C4 · Rest und Einstieg.** Ausfallanalyse, Bestellliste, README, CLAUDE.md. CLAUDE.md bekommt die Sprachregel aus E125.
+
+Teil C muss nicht ganz fertig sein, bevor Teil D beginnt. C1 sollte zuerst kommen.
+
+### Teil D: Vorbereitung auf den Code
+
+Alles, was hier neu entsteht, ist gleich englisch (E125).
+- **D1 · Anforderungen sammeln,** eine Datei pro Komponente: Firmware, Watchdog, Backend, Web-App, Apple Home. Wo sie liegen, ist offen ([open_questions](open_questions.md), „Ort der Anforderungen“). Bisher stehen die Anforderungen verstreut: in [platform](../software_design/platform.md) („Was die Plattform können muss“), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in den E-Nummern, in „Folgen für die Firmware“ der Verbindungstabelle und in den AA-Vorschlägen. Jede Anforderung bekommt:
+  - eine ID
+  - einen Muss-Satz
+  - einen Link zur E-Nummer
+  - ein prüfbares Kriterium „gilt als erfüllt, wenn …“
+  - eine Stufe aus diesem Plan
+
+  Die Sicherheitsanforderungen kommen zuerst, abgeleitet aus den Leitprinzipien und der Ausfallanalyse. Offene Werte (Grenzwerte, Zeiten) verweisen auf ihren Punkt in [open_questions](open_questions.md).
+- **D2 · Grundentscheidungen** als Vorschlag mit E-Nummer in [decisions](decisions.md): Framework und Build-Werkzeug für Firmware und Watchdog, Backend-Dienst, Web-Framework, wie getestet wird. Die Fragen stehen in [open_questions](open_questions.md) unter „Vorbereitung auf den Code“, der Backend-Dienst unter „Plattform“.
+- **D3 · Repo für Claude Code einrichten:**
+  - der Hauptordner `src/` für den Code (E133), darin `firmware/`, `watchdog/`, `backend/`, `web/`, `shared/`, jeweils mit eigener `CLAUDE.md` (Befehle für Bauen, Testen, Flashen, Link auf das Konzept unter `software_design/`)
+  - path-scoped Rules unter `.claude/rules/`, z. B. die Sicherheitsregeln für alles unter `src/firmware/` und `src/watchdog/`
+  - ein Hook, der nach jeder Änderung an der Verbindungstabelle `build.py` ausführt
+  - wenige eigene Skills, z. B. „Entscheidung eintragen“ und „Sicherheitsprüfung gegen die Leitprinzipien“
+  - ein Review-Subagent ohne Vorwissen, der den „zweiten Blick von außen“ zur Routine macht
+  - **Aufgaben als GitHub Issues** (E134): Labels für die Bereiche und Milestones für die Prioritäten und Stufen anlegen. Die Aufgaben aus [open_questions](open_questions.md) werden Issues, ebenso die Prüflisten der Bauteile, auf die dort „Früh am Prototyp testen“ verweist. Ergebnisse kommen danach in die Datei des Themas, open_questions behält die offenen Entscheidungen.
+- **D4 · Gerüst zum Prüfen:**
+  - Logik (Regelung, Alarmstufen, Zustandsautomaten) getrennt von der Hardware, mit Unit-Tests auf dem Rechner
+  - ein festes Format für die Ausgaben auf der seriellen Konsole, damit Claude sie am Breadboard lesen kann
+  - CI auf GitHub, die bei jedem PR baut und testet
+  - die Nachrichtenformate in `shared/` als Schema, bevor Gerät, Backend und Web-App sie einzeln erfinden
 
 ## Prioritäten
 

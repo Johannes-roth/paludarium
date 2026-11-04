@@ -107,12 +107,18 @@ Muster (Platzhalter in spitzen Klammern):
 Der Doku-Review prüft, ob die Regeln oben eingehalten werden. Die Checkliste wächst mit: Fällt eine neue Art von Fehler auf, kommt sie hier dazu.
 
 - [ ] **Widersprüche:** Sagen zwei Dateien zum selben Thema etwas anderes?
-- [ ] **Veraltetes:** Stehen Aussagen drin, die durch spätere Entscheidungen überholt sind? („wird noch gewählt“ bei gewählten Teilen, Kaufhinweise nach dem Kauf, Rechnungen mit alten Annahmen)
-- [ ] **Doppeltes:** Steht dieselbe Information an mehreren Orten, statt zu verlinken?
+- [ ] **Veraltetes:** Stehen Aussagen drin, die durch spätere Entscheidungen überholt sind? („wird noch gewählt“ bei gewählten Teilen, Kaufhinweise nach dem Kauf, Rechnungen mit alten Annahmen, Zeitbezüge wie „nach Ankunft“, „Phase 1“ oder „nach dem Umzug“, wenn es so weit ist)
+- [ ] **Doppeltes:** Steht dieselbe Information an mehreren Orten, statt zu verlinken? (z. B. die Begründung eines V-Eintrags noch einmal in der Themendatei, dieselben Messpunkte in mehreren Dateien, die Daten eines Geräts auch in der Datei des Beckens)
 - [ ] **Offene Fragen außerhalb von open_questions:** Jede offene Frage gehört nach [open_questions](open_questions.md), andere Dateien verlinken dorthin.
-- [ ] **Entscheidungen ohne Eintrag in [decisions](decisions.md):** Jede Entscheidung hat eine E-Nummer, jede Ablehnung eine V-Nummer. Ersetzte Entscheidungen sind als solche markiert.
+- [ ] **Erledigtes in open_questions:** Steht dort noch etwas Erledigtes, z. B. abgehakt, durchgestrichen, schon gekauft oder entschieden (Regel 2)?
+- [ ] **Entscheidungen ohne Eintrag in [decisions](decisions.md):** Jede Entscheidung hat eine E-Nummer, jede Ablehnung eine V-Nummer, auch Arbeitsregeln in einer `CLAUDE.md` oder einer Themendatei (z. B. Regeln für Bestellungen). Ersetzte Entscheidungen sind als solche markiert, und zwar in beide Richtungen: „Geändert durch E…“ bzw. „Ersetzt durch E…“ bei der älteren, „Ändert E…“ bei der neueren (Form oben unter „Drei Arten von Inhalt“).
 - [ ] **Tote Verweise:** Zeigen alle Links und Nummern (E, V, Dateien) auf etwas, das existiert und passt?
+- [ ] **Verweise in Worten:** Gibt es den Abschnitt oder Punkt, den ein Verweis mit seinem Namen nennt (z. B. der Abschnitt „ATO“ in [open_questions](open_questions.md) oder „siehe oben“), und steht dort, was der Verweis verspricht? Ein Link-Skript prüft nur Ziele und Anker.
+- [ ] **Nach Teilen, Verschieben oder Löschen:** Passen Überschrift und Einleitung noch zur Datei, und stimmen Bezüge wie „im Rest des Dokuments“, „oben“ oder „unten“? Erklärt jede Datei ihre Kürzel selbst? Bleibt keine Überschrift ohne Inhalt stehen?
 - [ ] **Datum:** Ist `updated` in der Verbindungstabelle aktuell, und hat keine andere Datei ein `updated`?
+- [ ] **Aussagen über das Repo:** Stimmen Sätze über Ordner, Dateien, Skripte und die Arbeitsweise (was es gibt, was woraus erzeugt wird, wie Erledigtes behandelt wird) mit dem Repo und den Regeln überein, auch in den `CLAUDE.md` und den Vorlagen in [working_with_claude](working_with_claude.md)?
+- [ ] **Quellen:** Nennt jede Datei, die sich auf Unterlagen von außen stützt, sie im Abschnitt „Quellen“ (Regel 9), und stimmen Herkunftsangaben wie „vom Nutzer fotografiert“ oder „gemessen“?
+- [ ] **Dateinamen:** Folgen die Namen Regel 5 (englisch, snake_case, ohne Nummer), auch bei Skripten und Tabellen?
 - [ ] **Verständlichkeit:** Kann jemand Neues jede Datei verstehen, ohne die Gespräche zu kennen? Werden Fachbegriffe beim ersten Auftreten erklärt?
 - [ ] **Geschichte im aktuellen Stand:** Stehen in Themendateien noch Sätze wie „vorher X, geändert am …“? Sie gehören ins Änderungsprotokoll oder weg.
 - [ ] **Frontmatter:** Hat jede Datei die Pflichtfelder mit erlaubten Werten? Passen `description` und `decisions` zum Inhalt?

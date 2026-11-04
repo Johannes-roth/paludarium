@@ -12,13 +12,12 @@ Wie das Gerät nachfüllt (ATO, *Auto Top Off*) und düngt: Beide Pumpen sind ei
 
 | Größe | Wert |
 |---|---|
-| Wasserfläche | Vorderes Becken innen 29 × 20,5 cm ≈ **595 cm²** (gemessen). Dazu die Filterkammern, abzüglich allem, was durch die Oberfläche ragt (siehe [paludarium](../../industrial_design/paludarium.md)) |
+| Wasserfläche | ca. **595 cm²** im vorderen Becken, dazu die Filterkammern. Was mitzählt, steht in [paludarium](../../industrial_design/paludarium.md#wasserstand-und-pumpe), „Wasserfläche“ |
 | Abstand der Füllstandssensoren | 3 mm = 0,3 cm |
 | **Volumen zwischen den Sensoren** | **ca. 180 ml** |
 | Verdunstung (**Annahme**, noch nicht gemessen) | ca. 2 l pro Woche ≈ 285 ml pro Tag |
 | Daraus | ca. 1–3 Füllvorgänge pro Tag, unter 10 Minuten Laufzeit pro Tag |
 
-- Für das Volumen pro Millimeter Pegel zählt nur die **Wasserfläche** auf Höhe der Sensoren. Bodengrund und Hardscape unter Wasser verdrängen zwar Volumen, ändern daran aber nichts. Weniger wird es nur durch Steine, Äste oder Landteil, die durch die Oberfläche ragen. Mehr wird es durch die Filterkammern, die mit dem vorderen Becken verbunden sind. **Vor Inbetriebnahme einmal von Hand mit Messbecher prüfen.**
 - Die Verdunstung von 2 l pro Woche entspricht knapp 5 mm Pegel pro Tag. Das ist eher hoch angesetzt (Nebler, offenes Becken). Im Betrieb messen, die Plattform lernt den echten Wert ohnehin (siehe [diagnostics](../../software_design/firmware/diagnostics.md)).
 - Weitere Anforderungen: Steuerung über den ESP32 (kein Fertiggerät), möglichst leise (Schlafzimmer), möglichst kompakt.
 
