@@ -75,7 +75,7 @@ Für RO-Wasser und Dünger wird alles doppelt gebraucht. Bezugsquelle der Nespre
   - Prüfen, dass die Pumpe im Stillstand sicher klemmt (siehe Prototyp-Tests in [open_questions](../project/open_questions.md)).
 - **Heberwirkung:** Steht der Tankboden höher als der Schlauchauslass im Becken, will die Flüssigkeit von selbst fließen. Steht er tiefer und taucht der Auslass ins Wasser, will Beckenwasser zurück in den Tank. In beiden Fällen hält nur die Pumpe dagegen. Naheliegende Abhilfe: **Auslass oberhalb der Wasserlinie** enden lassen, dann kann nichts zurücklaufen. Offen ([open_questions](../project/open_questions.md), „Heberwirkung“).
 - **Neue Leckstelle am Tankplatz.** Basis, Dichtung und Klebestelle sind Stellen, an denen es tropfen kann, und die Pumpe dichtet nur die Strecke hinter der Basis ab. Ein Leckagesensor am Tankplatz ist trotzdem nicht vorgesehen, weil der Tank wenig fasst (E7, V58).
-- **Größe des RO-Tanks:** Es gilt die Grenze aus E7. Der freie Platz im Becken entsteht nur dadurch, dass der Arbeitspegel der ATO unter der Kante liegt ([aquarium](aquarium.md), „Wenig Rand“). Wie groß der Tank damit werden darf, ist offen ([open_questions](../project/open_questions.md), „Vorratsbehälter vs. passiver Schutz“). Der Eigenbau hat den Vorteil, dass sich das Volumen genau darauf abstimmen lässt.
+- **Größe des RO-Tanks:** Es gilt die Grenze aus E7. Der freie Platz im Becken entsteht nur dadurch, dass der Arbeitspegel der ATO unter der Kante liegt ([paludarium](paludarium.md), „Wenig Rand“). Wie groß der Tank damit werden darf, ist offen ([open_questions](../project/open_questions.md), „Vorratsbehälter vs. passiver Schutz“). Der Eigenbau hat den Vorteil, dass sich das Volumen genau darauf abstimmen lässt.
 
 ## Wartung
 

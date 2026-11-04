@@ -52,7 +52,7 @@ Dazu kommen in Software eine **maximale Pumplaufzeit pro Nachfüllvorgang und pr
 
 Die Sensoren sitzen in einem **Beruhigungsrohr** (gegen Wellen, aus der Pumpen-Recherche). Die Firmware entprellt ihre Signale zusätzlich über die Zeit ([control](../../software/firmware/control.md)).
 
-**Einbauort:** Naheliegend sind die Filterkammern des Terra 30 (K2 oder K3). Unter dem Filterdeckel ist es dunkel (kein Fremdlicht) und ruhiger als im vorderen Becken. K1 meiden, dort spritzt der Mistflow. Der Pegel muss außerdem zum Mistflow passen: Dessen Sensor soll ca. 1 cm unter der Oberfläche liegen, und die Pumpe muss immer unter Wasser bleiben ([aquarium](../../industrial_design/aquarium.md)).
+**Einbauort:** Naheliegend sind die Filterkammern des Terra 30 (K2 oder K3). Unter dem Filterdeckel ist es dunkel (kein Fremdlicht) und ruhiger als im vorderen Becken. K1 meiden, dort spritzt der Mistflow. Der Pegel muss außerdem zum Mistflow passen: Dessen Sensor soll ca. 1 cm unter der Oberfläche liegen, und die Pumpe muss immer unter Wasser bleiben ([paludarium](../../industrial_design/paludarium.md)).
 
 ### Wartung: Biofilm auf der Prismenspitze
 

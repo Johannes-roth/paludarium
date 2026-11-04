@@ -62,7 +62,7 @@ Höchstwerte je Zweig, gemessen am 12-V-Eingang:
 - **Das Netzteil reicht ohne Lastmanagement:** Auch der ungünstigste Fall bleibt unter dem Nennstrom von 15 A (ca. 2,3 A Reserve) und erst recht unter der Überlastgrenze von 105 % (15,75 A). Er ist zudem unwahrscheinlich, denn beide Dosierpumpen laufen selten zur selben Zeit wie eine Nebelsession.
 - **Hauptschalter (SUP53P06-20-E3, E112):** Bis Prio 4 fließen höchstens ca. 5 A, das sind ca. 0,7 W, ohne Kühlkörper ca. 40 K über der Gehäuseluft. Bei 11,2 A (ab Prio 6, warmes Bauteil ca. 30 mΩ) wären es ca. 3,7 W, das geht nur mit Kühlkörper. Vor Prio 6 neu entscheiden ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
 - **Die Kühlung kommt erst später, wird aber von Anfang an eingeplant:** Netzteil, Eingangsbuchse, Sicherungen (10-A-Platz) und Leitungen werden auf den vollen Ausbau ausgelegt.
-- **Bestätigt durch die Typenschilder** ([aquarium](../industrial_design/aquarium.md)): Mistflow 24 V / höchstens 1 A, Umwälzpumpe 5 V / höchstens 3 W, AQ-75C 75 W. Den Mistflow muss man nicht nachmessen (E73).
+- **Bestätigt durch die Typenschilder** ([paludarium](../industrial_design/paludarium.md)): Mistflow 24 V / höchstens 1 A, Umwälzpumpe 5 V / höchstens 3 W, AQ-75C 75 W. Den Mistflow muss man nicht nachmessen (E73).
 - **Gemessen wird mit den Prüflisten der Bauteile:** Strom der Matrix in [led_matrix](display_and_controls/led_matrix.md#prüfliste-am-modul), Spulenstrom des CO2-Ventils in [co2](actuators/co2.md#am-set-prüfen), Strom des Peltier in [cooling](actuators/cooling.md#plan).
 
 ## Absicherung

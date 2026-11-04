@@ -9,4 +9,4 @@ Gestaltung und Bau der physischen Teile: Gehäuse und Kabelführung, Vorratstank
 
 ## Vorhanden
 
-- [Becken (DOOA System Terra 30)](aquarium.md) – Das Becken DOOA System Terra 30 und was schon daran hängt (Umwälzpumpe, Nebler, Licht, CO2) im Überblick, sein Aufbau, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
+- [Becken (DOOA System Terra 30)](paludarium.md) – Das Becken DOOA System Terra 30 und was schon daran hängt (Umwälzpumpe, Nebler, Licht, CO2) im Überblick, sein Aufbau, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
