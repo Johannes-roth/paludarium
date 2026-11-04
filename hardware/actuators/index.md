@@ -14,5 +14,5 @@ Was das Gerät schaltet: Pumpen, CO2, Kühlung, Heizung und Nebler.
 
 ## CO2 und Nebel
 
-- [CO2-Anlage](co2.md) – CO2-Anlage (Mini-Einweg-Set mit 12-V-Magnetventil) mit Teilen, Gaskette, Elektrik, Steuerlogik, Kartuschen, Restmenge und Prüfung bei Ankunft.
+- [CO2-Anlage](co2.md) – CO2-Anlage (Mini-Einweg-Set mit 12-V-Magnetventil) mit Teilen, Gaskette, Elektrik, Steuerlogik, Kartuschen, Restmenge und Prüfliste am Set.
 - [Nebel: DOOA Mistflow](mister.md) – Nebler DOOA Mistflow, was seine Anleitung fürs Konzept bedeutet und wie das Gerät ihn versorgt.
