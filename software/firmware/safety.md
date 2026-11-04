@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Sicherheit in drei Ebenen mit externem Watchdog und bewusst akzeptiertem Restrisiko, dazu die Ausfallszenarien für das ganze System.
-updated: 2026-11-03
+updated: 2026-11-04
 decisions: [E6, E7, E9, E33, E45, E58, E71, E79, E110, E111]
 ---
 # Sicherheit
@@ -26,7 +26,7 @@ Prinzip Totmannschaltung (wie das Pedal beim Lokführer): Der ESP32 gibt einem k
 
 ### Bewusst akzeptiertes Restrisiko
 
-Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fängt Ebene 2 nicht ab. Für ATO und CO2 greift die Physik (Ebene 3). **Für Überhitzung durch Wasser gibt es nur eine grobe Barriere außerhalb der Firmware:** den festen Thermostat im Heizer (26 °C ± 2,5 °C, greift im ungünstigsten Fall erst bei 28,5 °C, E71). Beim Peltier-Heizen gibt es keine. Ein Bimetall-Thermoschalter wurde bewusst verworfen (V6 in [decisions](../../project/decisions.md)). Beide Temperaturfühler werden von derselben Firmware gelesen. Folge: Die Heizlogik muss sauber und gut getestet sein. Ein zweiter Mikrocontroller (Stufe B) kann später nachgerüstet werden.
+Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fängt Ebene 2 nicht ab. Für ATO und CO2 greift die Physik (Ebene 3). **Für Überhitzung durch Wasser gibt es nur eine grobe Barriere außerhalb der Firmware:** den festen Thermostat im Heizer (26 °C ± 2,5 °C, greift im ungünstigsten Fall erst bei 28,5 °C, E71). Beim Peltier-Heizen gibt es keine, ein Schutz dafür ist offen ([open_questions](../../project/open_questions.md), „Peltier-Heizen: Übertemperaturschutz und Strömung“). Ein Bimetall-Thermoschalter wurde bewusst verworfen (V6 in [decisions](../../project/decisions.md)). Beide Temperaturfühler werden von derselben Firmware gelesen. Folge: Die Heizlogik muss sauber und gut getestet sein. Ein zweiter Mikrocontroller kann später nachgerüstet werden (Idee in [open_questions](../../project/open_questions.md#ideen-für-später)).
 
 **CO2-Überdosierung (E33):** Sie erkennt das Gerät nicht selbst, weil es keinen pH-Sensor hat. Dagegen schützen nur das konservativ eingestellte Nadelventil (Ebene 3) und der Hauptschalter bei hängender Firmware (Ebene 2).
 
@@ -51,7 +51,7 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 | Wasserwechsel, Pegel absichtlich niedrig | Umwälzpumpe könnte trocken laufen | Wartungsmodus stoppt sie (E58), Vorwarnung vor dem Ende (E56) |
 | Netzteil fällt aus | Wie Stromausfall | Netzteil extern und ohne Werkzeug tauschbar; Cloud-Wächter alarmiert |
 | **CO2-Ventil bleibt offen** | **Lebensgefahr für Tiere** | Gedrosselter Durchfluss, Hauptschalter. Das Gerät erkennt es nicht, weil es keinen pH-Sensor hat (E33, [ph](../../hardware/sensors/ph.md)) |
-| CO2-Flasche leer | Pflanzen bekommen kein CO2, für Tiere ungefährlich | Fällt erst bei der wöchentlichen pH-Messung auf. Bessere Erkennung offen |
+| CO2-Flasche leer | Pflanzen bekommen kein CO2, für Tiere ungefährlich | Fällt erst bei der wöchentlichen pH-Messung auf. Bessere Erkennung offen ([open_questions](../../project/open_questions.md), „CO2-Überwachung ohne pH-Sonde“) |
 | Lüfter fällt aus | Warme Seite des Peltier überhitzt | Tacho überwachen, Peltier abschalten |
 | Sensor defekt oder widersprüchlich | Falsche Regelung | Redundanz, Plausibilität, sicherer Zustand |
 | Wasser läuft aus dem Becken | Leeres Becken | Auffällig häufiges Nachfüllen ([diagnostics](diagnostics.md)), ATO durch die Tankgröße begrenzt (E7). Kein verkabelter Sensor unter dem Becken (V58), optional ein Apple-Home-Sensor ([apple_home](../apple_home.md)) |
@@ -59,7 +59,7 @@ Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fän
 | Wasser im Gerät (Schlauch abgesprungen, Kondensat, Brücke undicht) | Wasser an der Elektronik | Konstruktion des Rucksacks (E78). Leckagesensor im Rucksackboden (E79): **ATO- und Dünger-Pumpe stoppen, Alarm.** Der Nebler läuft weiter, die Alarmseite bietet „Nebler stoppen“, falls das Wasser vom Nebel kommt (E110). Heizer, Peltier und Umwälzpumpe laufen weiter, der Hauptschalter bleibt unberührt (V57). Der Alarm kommt auch in der Wartung durch (E124) |
 | Vorratstank undicht (Ventil, Klebestelle) | Osmosewasser oder Dünger läuft am Tankplatz aus | Tank fasst wenig (E7). Kein Leckagesensor am Tankplatz (V58) |
 | WLAN oder Internet weg | Kein Logging, keine Push-Nachrichten | Gerät arbeitet weiter, puffert, eskaliert lokal |
-| Backend ausgefallen | Kein Logging, keine Erinnerungen | Gerät arbeitet weiter; Eskalation mangels Reaktion bis zum Piezo |
+| Backend ausgefallen | Kein Logging, keine Erinnerungen | Gerät arbeitet weiter; Eskalation mangels Reaktion bis zum Piezo (Tongeber im Gerät, [sound_design](../../ux_design/sound_design.md)) |
 | Apple TV ausgefallen | Licht schaltet nicht, kein Aufwach-Signal | Tagesbeginn per Fallback-Uhrzeit oder von Hand in der Web-App; Diagnose „Licht soll an, aber dunkel“ |
 | Mensch vergisst etwas | Z. B. Wartungsmodus bleibt an | Alles Manuelle hat eine Ablaufzeit |
 
