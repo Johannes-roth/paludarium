@@ -13,6 +13,7 @@ Wo das Projekt steht und was als Nächstes kommt: [`project/overview.md`](projec
 | [`software_design/`](software_design/) | Was die Software tun soll, nur das Konzept: Architektur, Firmware, Plattform, Apple Home |
 | [`ux_design/`](ux_design/) | Bedienung am Gerät, Interaktionskonzept, Sounddesign, Alarme |
 | [`industrial_design/`](industrial_design/) | Gehäuse und Kabelführung, Vorratstanks, das Becken |
+| [`tools/`](tools/README.md) | Prüfskripte für das Repo, zuerst für die Übersetzung in Teil C: Zeilenvergleich, Begriffe aus dem Glossar, deutsche Reste, Links, Netzliste (E137) |
 | [`archive/`](archive/) | Abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. Nur lesen, wenn danach gefragt wird |
 | [`log.md`](log.md) | Änderungsprotokoll: was sich wann geändert hat, das Neueste oben |
 

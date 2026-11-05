@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Projektplan mit agilem Vorgehen, Weg zur Bestellung, Plan für den Umbau des Repos, Prioritäten für Hardware und Software und Stufenplan für die Temperatur.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136, E137]
 ---
 # Projektplan
 
@@ -38,15 +38,26 @@ Nach der Bestellung, vor dem ersten Code. Das Repo ist organisch gewachsen und h
 
 Vier Teile: A die Funde aus dem Technik-Review, B die neue Struktur, C die Übersetzung ins Englische (E125), D die Vorbereitung auf den Code. **Jeder Teil läuft in mehreren kleinen PRs nacheinander.** Ein erledigter Schritt wird hier gelöscht, seine PR-Nummer kommt in die Zeile „Erledigt“. Was er geändert hat, steht in [log.md](../log.md). Entscheidungen, die ein Schritt braucht, stehen in [open_questions](open_questions.md) (E134).
 
-**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), Teil B, neue Struktur und Doku-Review (PR #39 bis #65), und aus Teil C der Schritt C1, Glossar, Verbindungstabelle und Aufbauplan (PR #66).
+**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), Teil B, neue Struktur und Doku-Review (PR #39 bis #65), aus Teil C der Schritt C1, Glossar, Verbindungstabelle und Aufbauplan (PR #66), und die Vorbereitung für den Rest von Teil C: Prüfskripte und Vorlagen (PR #67).
 
 ### Teil C: Übersetzung ins Englische (E125)
 
 Der aktuelle Stand wird übersetzt, das Archiv bleibt deutsch. Ab Teil C werden die Dateien auf Englisch gepflegt. Die Begriffe stehen im [Glossar](glossary.md), Schreibweise und Sprache von `log.md` in E136. Übersetzt wird Zeile für Zeile, damit GitHub in der Ansicht „Split“ Deutsch und Englisch nebeneinander zeigt. Jeder Commit, der nur übersetzt, kommt in `.git-blame-ignore-revs` im Hauptordner, damit `git blame` ihn überspringt.
-- **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128). Zuerst, in einem eigenen Schritt, die Werte von `type` und `status` in allen Dateien auf einmal umstellen, nach der Zuordnung im Glossar (E136). Beim Übersetzen nachziehen: die Verweise der [Verbindungstabelle](../hardware_design/connection_table.md) auf deutsche Abschnitte anderer Dateien („Absicherung“ und „Strombedarf“ in [power_supply](../hardware_design/power_supply.md), „Früh am Prototyp testen“ in [open_questions](open_questions.md)). `build.py` liest aus diesem Plan unter „Prioritäten“ die Tabelle „Hardware“ mit den Namen der Prioritäten: Überschrift und Tabelle beim Übersetzen so lassen, dass `build.py` sie findet, danach den Aufbauplan neu erzeugen.
-- **C3 · Entscheidungen** ([decisions](decisions.md)). E- und V-Nummern bleiben gleich.
-- **C4 · Rest und Einstieg.** Ausfallanalyse, Bestellliste, README, CLAUDE.md. CLAUDE.md bekommt die Sprachregel aus E125.
-- **C5 · Bezeichner** (Nutzer, 04.11.2026, E136). Was noch deutsche Wörter oder Kürzel trägt, an das Glossar anpassen: die Schlüssel in `connections.json` und `layout.json`, die Namen in `build.py`, `template.html` und `route.py` (z. B. `leitungen`, `extern`, `STECKBRETT_A`), die Kürzel der Bauteile im Layout (`UWP`, `HEIZ`, `DUENG`) und die Netznamen (`+24V_NEB`, `NEB_GND`, `HEIZ−`, `UWP−`). Die Netznamen stehen auch in [decisions](decisions.md), deshalb nach C3. Ob die Aufschriften an den Buchsen („NEBEL 24 V“, „HEIZER“, E80) englisch werden, ist eine eigene Entscheidung.
+Jeder Schritt ist ein eigener PR und läuft mit der Vorlage „Übersetzungsschritt“ in [working_with_claude](working_with_claude.md#vorlagen-für-teil-c-übersetzung). Vor dem Merge kommt ein Review in einem frischen Chat mit der Vorlage „Review eines Übersetzungsschritts“. Die Prüfskripte liegen in [`tools/`](../tools/README.md) (E137). In Klammern steht das Modell für den Schritt (E137): **Sonnet** für Übersetzungen ohne Sicherheitsbezug, **Opus** für Begründungen, Sicherheit und Code. Das Review läuft immer mit Opus.
+- **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128).
+  - **C2a · Frontmatter-Werte** (Sonnet): die Werte von `type` und `status` in allen Dateien auf einmal umstellen, nach der Zuordnung im Glossar (E136). Sonst nichts.
+  - **C2b · [`ux_design/`](../ux_design/) und [`industrial_design/`](../industrial_design/)** (Sonnet, ca. 7.000 Wörter). Der Probelauf für die Vorlagen: Findet das Review hier viel, die Vorlagen nachschärfen, bevor es weitergeht. Davor klären: Sprache der Oberfläche ([open_questions](open_questions.md), „Sprache der Oberfläche“).
+  - **C2c · [`software_design/`](../software_design/)** (Sonnet, ca. 6.000 Wörter).
+  - **C2d · `hardware_design/`, Teil 1** (Sonnet, ca. 12.000 Wörter): [overview](../hardware_design/overview.md), [power_supply](../hardware_design/power_supply.md), [watchdog_main_switch](../hardware_design/watchdog_main_switch.md), [`sensors/`](../hardware_design/sensors/). Danach die Verweise der [Verbindungstabelle](../hardware_design/connection_table.md) auf „Absicherung“ und „Strombedarf“ in power_supply nachziehen.
+  - **C2e · `hardware_design/`, Teil 2** (Sonnet, ca. 11.000 Wörter): [`actuators/`](../hardware_design/actuators/), [`display_and_controls/`](../hardware_design/display_and_controls/).
+  - **C2f · `project/`, Teil 1** (Sonnet, ca. 7.000 Wörter): [overview](overview.md), [doc_rules](doc_rules.md), [review](review.md), [working_with_claude](working_with_claude.md) und dieser Plan. `build.py` liest aus diesem Plan unter „Prioritäten“ die Tabelle „Hardware“ mit den Namen der Prioritäten: Überschrift und Tabelle so übersetzen, dass `build.py` sie findet, danach den Aufbauplan neu erzeugen. Die Vorlagen in working_with_claude bleiben deutsch (E137).
+  - **C2g · [open_questions](open_questions.md)** (Sonnet, ca. 8.000 Wörter). Danach den Verweis der Verbindungstabelle auf „Früh am Prototyp testen“ nachziehen.
+- **C3 · Entscheidungen** ([decisions](decisions.md), Opus). E- und V-Nummern bleiben gleich. In drei PRs: **C3a** E1–E100 (ca. 10.000 Wörter), **C3b** E101 bis zur letzten E-Nummer (ca. 8.000 Wörter), **C3c** die V-Nummern (ca. 7.000 Wörter).
+- **C4 · Rest und Einstieg.**
+  - **C4a · [Ausfallanalyse](../hardware_design/failure_analysis.md)** (Opus, ca. 8.000 Wörter).
+  - **C4b · [`procurement/`](../hardware_design/procurement/)** (Sonnet, ca. 7.000 Wörter): Bestellliste, Preismatrix, dazu Texte und Spalten in `octopart/`, soweit `check_exports.py` sie nicht liest.
+  - **C4c · Einstieg** (Opus): [README](../README.md), [`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), Überschrift und Einleitung von [`log.md`](../log.md) (E136). CLAUDE.md bekommt die Sprachregel aus E125. Die CLAUDE.md steuert jede Sitzung, deshalb Opus und ein besonders genaues Review.
+- **C5 · Bezeichner** (Opus, Nutzer, 04.11.2026, E136). Was noch deutsche Wörter oder Kürzel trägt, an das Glossar anpassen: die Schlüssel in `connections.json` und `layout.json`, die Namen in `build.py`, `template.html` und `route.py` (z. B. `leitungen`, `extern`, `STECKBRETT_A`), die Kürzel der Bauteile im Layout (`UWP`, `HEIZ`, `DUENG`) und die Netznamen (`+24V_NEB`, `NEB_GND`, `HEIZ−`, `UWP−`). Die Netznamen stehen auch in [decisions](decisions.md), deshalb nach C3. Ob die Aufschriften an den Buchsen („NEBEL 24 V“, „HEIZER“, E80) englisch werden, ist eine eigene Entscheidung.
 
 Teil C muss nicht ganz fertig sein, bevor Teil D beginnt.
 
