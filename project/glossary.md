@@ -57,13 +57,17 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | German | English | Meaning |
 |---|---|---|
 | Absturz | crash | |
+| Ausfallanalyse, Ausfallszenario | failure analysis, failure scenario | The [failure analysis](../hardware_design/failure_analysis.md) goes through the device part by part. The failure scenarios for the whole system are in [safety](../software_design/firmware/safety.md) |
 | Bauteiltest | component test | Test of single parts, started by hand in maintenance |
 | durchlegiert | shorted | A transistor that has failed as a permanent short and always conducts |
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
+| Einschaltdauer | on-time | How long a load is on. Logged for the heater: on-time × heating power = heat loss of the tank ([control](../software_design/firmware/control.md)) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
 | freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
+| gesperrt (eine Funktion) | disabled | The firmware does not let a function run, e.g. heating while the temperature probes disagree. The opposite, a function that may run, is “enabled” (“heater enabled only if …”). Not the lockout of the main switch by the watchdog, that stays “locked out” (Sperre) |
 | Hauptschalter | main switch | Electronic switch (P-channel MOSFET Q1, high side) in front of the critical loads. On only if ESP32 and watchdog both enable it |
+| Inbetriebnahme | commissioning | First start-up of the device at the tank |
 | Kabelbruch | broken wire | |
 | Lebenszeichen | heartbeat | Pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running |
 | Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
@@ -71,13 +75,18 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Neustart, Software-Neustart | restart, software restart | A software restart (crash, update) does not pull EN low, a restart by the watchdog does |
 | Notbetrieb | degraded mode | Running on with reduced functions after a fault. The device has none (V68) |
 | Notlösung | fallback | Alternative that is used only if the planned part or pin does not work |
+| Offset-Abgleich | offset calibration | One-time comparison of all temperature probes at commissioning, so that their tolerance does not trip the safety rule in normal operation (E70) |
 | Pflichtlesungen | mandatory readings | Readings a loop cycle must complete before it may send a heartbeat |
 | Regelschleife, Durchlauf | control loop, loop cycle | The repeating main loop of the firmware and one pass through it |
+| Restrisiko | residual risk | Risk that is deliberately accepted ([safety](../software_design/firmware/safety.md)) |
 | Rückmeldung | feedback | Signal that reports back what really happened, e.g. the voltage behind the main switch at GPB6 |
 | Selbsttest | self-test | Check of the main switch in five steps at every start (MA3 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | sicherer Zustand | safe state | The state a load takes without an active signal |
 | Sperre, sperren, Sperre aufheben | lockout, lock out, clear the lockout | After N watchdog interventions the watchdog keeps the main switch off until the user clears the lockout on the device (E45, E75) |
+| Sperrzeit (ATO) | wait time | Minimum time between two refill operations. Not a lockout |
+| Stromausfall | power outage | |
 | Update über WLAN | OTA update (over Wi-Fi) | Firmware update without a cable, with rollback to the old firmware if the new one hangs |
+| Verriegelung, verriegelt | interlock, interlocked | Rule in the firmware that keeps two functions from running together or a function from running in an unsafe state ([control](../software_design/firmware/control.md)) |
 | Wartung | maintenance | Mode for working on the tank, e.g. changing the CO2 cylinder |
 
 ## Interface and alarms
