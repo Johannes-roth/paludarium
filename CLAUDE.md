@@ -20,7 +20,7 @@ Aus den Leitprinzipien in [`project/overview.md`](project/overview.md#die-leitpr
 4. **Nach einem Fehler wird nichts nachgeholt** (E9).
 5. **Calm Tech:** dunkel und still ist der Normalzustand.
 
-Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`software_design/firmware/control.md`](software_design/firmware/control.md) (Verriegelungen) und [`software_design/firmware/safety.md`](software_design/firmware/safety.md) (Ausfallszenarien). Im Zweifel nachfragen statt annehmen.
+Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`software_design/firmware/control.md`](software_design/firmware/control.md) („Interlocks and safety rules“) und [`software_design/firmware/safety.md`](software_design/firmware/safety.md) („Failure scenarios“). Im Zweifel nachfragen statt annehmen.
 
 ## Arbeitsweise
 
