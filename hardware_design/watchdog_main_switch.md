@@ -1,176 +1,176 @@
 ---
 type: topic
 status: current
-description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem Watchdog (ATtiny85), wer wann abschaltet und was nach einem Neustart passiert.
+description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
 decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
 ---
-# Watchdog und Hauptschalter
+# Watchdog and main switch
 
-## Wozu
+## What for
 
-Die Firmware kann hängen, abstürzen oder fehlerhaft sein, und ein MOSFET kann durchlegieren (dauerhaft leiten). Für beide Fälle gibt es eine Barriere außerhalb der Firmware (Leitprinzip 3):
+The firmware can hang, crash or be faulty, and a MOSFET can fail shorted (conduct permanently). For both cases there is a barrier outside the firmware (guiding principle 3):
 
-- Der **Hauptschalter** sitzt vor allen kritischen Lasten. Öffnet er, ist alles Gefährliche auf einmal stromlos.
-- Der **Watchdog** ist eine Totmannschaltung. Bleibt das Lebenszeichen des ESP32 aus, öffnet er den Hauptschalter und startet den ESP32 neu.
+- The **main switch** sits in front of all critical loads. If it opens, everything dangerous is without power at once.
+- The **watchdog** is a dead man's switch. If the heartbeat of the ESP32 stops coming, it opens the main switch and restarts the ESP32.
 
-## Aufbau
+## Structure
 
 ```
-     ESP32 ──── Lebenszeichen (Puls) ──────────────────────►┐
-     ESP32 ◄─── Reset (EN), über BC547 ─────────────────────┤
-  MCP23017 ──── Sperre aufheben (festes Muster) ───────────►├── Watchdog ATtiny85
-  MCP23017 ◄─── Rückmeldung: gibt der Watchdog frei? ───────┤   (eigener 3,3-V-Regler)
+     ESP32 ──── Heartbeat (pulse) ─────────────────────────►┐
+     ESP32 ◄─── Reset (EN), via BC547 ──────────────────────┤
+  MCP23017 ──── Clear the lockout (fixed pattern) ─────────►├── Watchdog ATtiny85
+  MCP23017 ◄─── Feedback: does the watchdog enable? ────────┤   (own 3.3 V regulator)
      │                                                      │
-     │ Freigabe (GPIO des ESP32)                   Freigabe │
+     │ Enable (GPIO of the ESP32)                    Enable │
      ▼                                                      ▼
-[BC547 Nr. 1] ──────────── in Reihe ──────────── [BC547 Nr. 2]
-                                       │ ziehen das Gate nach unten = EIN
+[BC547 no. 1] ──────────── in series ─────────── [BC547 no. 2]
+                                       │ pull the gate low = ON
                                        ▼
-12-V-Schiene (20 A) ──► Hauptschalter SUP53P06-20-E3 (P-Kanal, high-side, Pull-up am Gate = AUS)
+12 V rail (20 A) ──► Main switch SUP53P06-20-E3 (P-channel, high side, pull-up at the gate = OFF)
                                        │
-                                       ├─► F2 10 A → D4184 (Stufe 3) bzw. H-Brücke BTS7960 (ab Stufe 4) → Peltier
-                                       ├─► F6 2 A  → D4184 → CO2-Ventil
-                                       ├─► F5 3 A  → Pumpen-Buck → P-MOSFET → ATO / Dünger
-                                       ├─► F3 5 A  → D4184 → Heizer
-                                       └─► F4 4 A  → U13 (Strommessung) → D4184 → Boost 24 V → Nebler
+                                       ├─► F2 10 A → D4184 (stage 3) or H-bridge BTS7960 (from stage 4) → Peltier
+                                       ├─► F6 2 A  → D4184 → CO2 valve
+                                       ├─► F5 3 A  → pump buck → P-MOSFET → ATO / fertilizer
+                                       ├─► F3 5 A  → D4184 → heater
+                                       └─► F4 4 A  → U13 (current measurement) → D4184 → boost 24 V → fogger
 
-NICHT hinter dem Hauptschalter: F1 3 A → 5-V-Buck → ESP32, Watchdog, Sensorik, Matrix (immer an),
-                                               Umwälzpumpe über F7, U14 (Strommessung) und D4184 (Grundzustand an, in der Wartung aus, E58)
+NOT behind the main switch: F1 3 A → 5 V buck → ESP32, watchdog, sensors, matrix (always on),
+                                                circulation pump via F7, U14 (current measurement) and D4184 (default state on, off in maintenance, E58)
 ```
 
-Jede kritische Last hat damit **zwei Schalter in Reihe**: den gemeinsamen Hauptschalter und ihren eigenen (ein D4184, bei den Dosierpumpen ein P-MOSFET, E96). Sie läuft nur, wenn beide eingeschaltet sind. Ein durchlegierter Schalter lässt sich so trotzdem abschalten.
+Every critical load thus has **two switches in series**: the common main switch and its own (a D4184, for the dosing pumps a P-MOSFET, E96). It runs only if both are switched on. A shorted switch can thus still be switched off.
 
-Die Zweigsicherungen F2–F6 sitzen **hinter** dem Hauptschalter, F1 davor (E48). Eine Hauptsicherung gibt es nicht (E49). Werte, Bauform und Begründung: Abschnitt „Absicherung“ in [power_supply](power_supply.md).
+The branch fuses F2–F6 sit **behind** the main switch, F1 in front of it (E48). There is no main fuse (E49). Values, form factor and reasons: section “Fusing” in [power_supply](power_supply.md).
 
-## Hauptschalter: P-Kanal-MOSFET auf der Plus-Seite
+## Main switch: P-channel MOSFET on the positive side
 
-### Warum high-side
+### Why high side
 
-Ein Schalter kann auf der Plus-Seite vor der Last sitzen (**high-side**) oder auf der Masse-Seite nach der Last (**low-side**). Die D4184 der einzelnen Lasten sind low-side, das bleibt so. Ausnahme sind die Dosierpumpen: Aus demselben Grund wie unten haben sie eigene High-side-Schalter (E96).
+A switch can sit on the positive side in front of the load (**high side**) or on the ground side after the load (**low side**). The D4184 of the individual loads are low side, and that stays so. The exception are the dosing pumps: for the same reason as below they have their own high-side switches (E96).
 
-Für den Hauptschalter geht low-side nicht: Er würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen. Diese Teile haben Signalleitungen zum ESP32 (Steuerleitungen der H-Brücke, Servo-Signal der DFR0523). Der Strom würde sich dann einen Rückweg über diese Signalleitungen suchen, und das ausgerechnet im Notfall. High-side trennt das Plus, die gemeinsame Masse bleibt erhalten („Alle Massen sind verbunden“, [hardware_design/overview](overview.md)).
+For the main switch, low side does not work: it would cut off the ground of the H-bridge, pump buck and pumps. These parts have signal lines to the ESP32 (control lines of the H-bridge, servo signal of the DFR0523). The current would then look for a return path via these signal lines, and that of all times in an emergency. High side disconnects the positive line, the common ground is kept (“All grounds are connected”, [hardware_design/overview](overview.md)).
 
-### Bauteile
+### Parts
 
-| Teil | Auswahl | Hinweise |
+| Part | Choice | Notes |
 |---|---|---|
-| Schalter | **Vishay SUP53P06-20-E3** (P-Kanal-MOSFET, TO-220, bedrahtet, 60 V, max. 19,5 mΩ bei −10 V und 25 mΩ bei −4,5 V am Gate, Gate ±20 V, Sperrschicht höchstens 150 °C) (E112) | Lieferbar. Beinchen im 2,54-mm-Raster: 1 Gate, 2 Drain (Fahne), 3 Source, am Teil bestätigen. Am Gate liegen im eingeschalteten Zustand ca. −10 V, bei der Überspannungsgrenze des Netzteils bis ca. −13 V, erlaubt sind ±20 V |
-| Kühlung | **Kein Kühlkörper bis Prio 4** (E112) | Bis ca. 5 A ca. 0,7 W Verlust, ca. 40 K über der Luft im Gehäuse. Ab Prio 6 (Heizer, Peltier, bis ca. 11 A) wären es über 3 W, das geht nur mit Kühlkörper oder einem anderen Typ: vor Prio 6 neu entscheiden ([open_questions](../project/open_questions.md)). Die Metallfahne mit dem Loch gehört zum Gehäuse des Bauteils und liegt am geschalteten 12-V-Ausgang: Sie darf nichts Leitendes berühren |
-| Fail-safe | Pull-up-Widerstand vom Gate nach Source (+12 V), 10 kΩ (E87) | Ohne aktives Signal ist der Schalter **aus** |
-| UND-Verknüpfung | **2× BC547** (NPN-Bipolartransistor, TO-92) in Reihe zwischen Gate und Masse, über 2,2 kΩ am Gate, je mit Basiswiderstand 10 kΩ und Pull-down an der Basis 100 kΩ (E82, E87) | Einer vom ESP32 gesteuert, einer vom Watchdog. Nur wenn beide leiten, wird das Gate nach unten gezogen und der Schalter ist **ein**. Mit dem Teiler aus 10 kΩ und 2,2 kΩ liegen dann ca. −9,8 V zwischen Gate und Source, dort gilt etwa der Datenblattwert bei −10 V (19,5 mΩ). Ein Bipolartransistor schaltet über einen kleinen Strom in die Basis und leitet schon ab ca. 0,7 V, an 3,3 V also sicher. Ein 2N7000 wäre dafür zu knapp (V61) |
-| Sanftes Einschalten | 220 nF zwischen Gate und Drain, 3,3 µF zwischen Gate und Source (E87) | Siehe unten |
+| Switch | **Vishay SUP53P06-20-E3** (P-channel MOSFET, TO-220, through-hole, 60 V, max. 19.5 mΩ at −10 V and 25 mΩ at −4.5 V at the gate, gate ±20 V, junction at most 150 °C) (E112) | Available. Leads on the 2.54 mm pitch: 1 gate, 2 drain (tab), 3 source, confirm on the part. When switched on, approx. −10 V are at the gate, at the overvoltage limit of the power supply up to approx. −13 V, ±20 V are allowed |
+| Cooling | **No heat sink up to Prio 4** (E112) | Up to approx. 5 A approx. 0.7 W loss, approx. 40 K above the air in the enclosure. From Prio 6 (heater, Peltier, up to approx. 11 A) it would be over 3 W, which only works with a heat sink or another type: decide again before Prio 6 ([open_questions](../project/open_questions.md)). The metal tab with the hole belongs to the package of the part and is at the switched 12 V output: it must not touch anything conductive |
+| Fail-safe | Pull-up resistor from gate to source (+12 V), 10 kΩ (E87) | Without an active signal the switch is **off** |
+| AND logic | **2× BC547** (NPN bipolar transistor, TO-92) in series between gate and ground, via 2.2 kΩ at the gate, each with base resistor 10 kΩ and pull-down at the base 100 kΩ (E82, E87) | One controlled by the ESP32, one by the watchdog. Only if both conduct is the gate pulled low and the switch **on**. With the divider of 10 kΩ and 2.2 kΩ there are then approx. −9.8 V between gate and source, where roughly the datasheet value at −10 V applies (19.5 mΩ). A bipolar transistor switches via a small current into the base and conducts from approx. 0.7 V, so reliably at 3.3 V. A 2N7000 would be too marginal for this (V61) |
+| Soft start | 220 nF between gate and drain, 3.3 µF between gate and source (E87) | See below |
 
-**Kurzschlussschutz:** Den übernehmen die Sicherungen. Das Stück zwischen Eingangsbuchse und Zweigsicherungen, also auch der Hauptschalter selbst, hat keine eigene Sicherung (E49). Es ist durch die Strombegrenzung des Netzteils geschützt (Hiccup-Modus, höchstens ca. 16–20 A) und wird deshalb für **20 A** ausgelegt. Im Hiccup-Modus des Netzteils fließt der Strom ohnehin nur stoßweise. Ob der SUP53P06-20-E3 dabei und beim Einschalten in einen Kurzschluss im sicheren Arbeitsbereich bleibt, ist nur abgeschätzt, nicht am Diagramm im Datenblatt geprüft (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), Test in [open_questions](../project/open_questions.md)). Auch die Anschlüsse des Hauptschalters entsprechend ausführen: verlötet oder Schraubklemme, keine Stiftleiste ([power_supply](power_supply.md)).
+**Short-circuit protection:** The fuses take care of that. The stretch between the input socket and the branch fuses, so also the main switch itself, has no fuse of its own (E49). It is protected by the current limiting of the power supply (hiccup mode, at most approx. 16–20 A) and is therefore rated for **20 A**. In the hiccup mode of the power supply the current flows only in bursts anyway. Whether the SUP53P06-20-E3 stays within its safe operating area here and when switching on into a short circuit is only estimated, not checked against the diagram in the datasheet (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), test in [open_questions](../project/open_questions.md)). Make the terminals of the main switch accordingly too: soldered or screw terminal, no pin header ([power_supply](power_supply.md)).
 
-**Strom:** Bis Prio 4 höchstens ca. 5 A. Ab Prio 6 im Sommer üblich ca. 7–9 A (Peltier und Heizer laufen nie gleichzeitig), im ungünstigsten Fall ca. 11,2 A (Strombedarf in [power_supply](power_supply.md)). **Nicht über Buchsenleisten führen** (die sind meist nur für 3 A ausgelegt), sondern verlöten oder Schraubklemmen verwenden.
+**Current:** Up to Prio 4 at most approx. 5 A. From Prio 6 in summer usually approx. 7–9 A (Peltier and heater never run at the same time), in the worst case approx. 11.2 A (current demand in [power_supply](power_supply.md)). **Do not route over socket headers** (they are usually rated for only 3 A), but solder or use screw terminals.
 
-### Sanftes Einschalten
+### Soft start
 
-Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der Hauptschalter schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf. Das Netzteil könnte das für einen Kurzschluss halten und kurz abschalten, dann startet das ganze Gerät neu. Deshalb wird die Einschaltflanke verlangsamt (E87):
+Behind the main switch hang the input capacitors of the H-bridge, pump buck and boost. If the main switch turns on abruptly, they charge with a strong current surge. The power supply could take that for a short circuit and switch off briefly, then the whole device restarts. That is why the switch-on edge is slowed down (E87):
 
-- **Kondensator zwischen Gate und Drain (220 nF).** Das eigentliche Umschalten passiert, während das Gate auf einer festen Spannung verharrt (Miller-Plateau), und dauert ohne Hilfe nur Mikrosekunden. Ein Kondensator nur zwischen Gate und Source würde daran nichts ändern. Der Kondensator zum Drain bremst genau diesen Schritt: Die Ausgangsspannung steigt mit ca. 16 V pro ms, die Kondensatoren dahinter laden sich in knapp 1 ms.
-- **Kondensator zwischen Gate und Source (3,3 µF).** Wird das laufende Netzteil eingesteckt, springt die Source auf 12 V. Ohne diesen Kondensator würde der erste das Gate festhalten, und der Hauptschalter würde einige Millisekunden leiten. Mit ihm bleiben weniger als 1 V zwischen Gate und Source, der Schalter bleibt aus.
-- **Folgen:** Einschalten ca. 3 ms nach der Freigabe, Ausschalten ca. 45 ms nach dem Wegnehmen der Freigabe. Beides ist für den Zweck egal. Beim Ausschalten ist der MOSFET ca. 8 ms im Übergang, die Wärme dabei ist gering.
-- **Puffer-Elko (1000 µF / 25 V)** auf der 12-V-Schiene **vor** dem Hauptschalter. Er liefert den Ladestrom, das Netzteil sieht ihn kaum.
+- **Capacitor between gate and drain (220 nF).** The actual switching happens while the gate stays at a fixed voltage (Miller plateau), and without help takes only microseconds. A capacitor only between gate and source would change nothing about that. The capacitor to the drain slows down exactly this step: the output voltage rises at approx. 16 V per ms, the capacitors behind it charge in just under 1 ms.
+- **Capacitor between gate and source (3.3 µF).** If the running power supply is plugged in, the source jumps to 12 V. Without this capacitor, the first one would hold the gate where it is, and the main switch would conduct for a few milliseconds. With it, less than 1 V remains between gate and source, and the switch stays off.
+- **Consequences:** Switching on approx. 3 ms after the enable, switching off approx. 45 ms after the enable is removed. Both do not matter for the purpose. When switching off, the MOSFET is in transition for approx. 8 ms, the heat from that is small.
+- **Bulk capacitor (1000 µF / 25 V)** on the 12 V rail **in front of** the main switch. It supplies the charging current, the power supply hardly sees it.
 
-Werte und Leitungen in der [Verbindungstabelle](connection_table.md), Baugruppe B. Ob das Netzteil beim Einschalten mit allen Lasten ruhig bleibt, prüft der Prototyp ([open_questions](../project/open_questions.md)).
+Values and connections in the [connection table](connection_table.md), group B. Whether the power supply stays calm when switching on with all loads is checked on the prototype ([open_questions](../project/open_questions.md)).
 
-### Rückmeldung und Selbsttest (E101)
+### Feedback and self-test (E101)
 
-Fällt einer der Schalter still aus (Q1 oder ein BC547 durchlegiert, der Pull-up am Gate offen), merkt es zunächst niemand. Jede Last hat dann nur noch einen Schalter, und erst der zweite Fehler wäre gefährlich. Deshalb meldet ein Spannungsteiler dem MCP23017, ob hinter dem Hauptschalter Spannung ist. Bei jedem Start prüft die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet. Von Hand lässt sich der Test im Bauteiltest auslösen (Neustart, dann Test). Ein regelmäßiger Test im Betrieb ginge nicht ohne Neustart, denn der Watchdog lässt sich nur abschalten, indem der ESP32 keine Lebenszeichen mehr schickt. Die fünf Schritte stehen in der [Ausfallanalyse](failure_analysis.md) (MA3). Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt.
+If one of the switches fails silently (Q1 or a BC547 shorted, the pull-up at the gate open), at first nobody notices. Every load then has only one switch left, and only the second fault would be dangerous. That is why a voltage divider reports to the MCP23017 whether there is voltage behind the main switch. At every start the firmware checks each switching stage individually before it switches on loads. The test can be triggered by hand in the component test (restart, then test). A regular test during operation would not work without a restart, because the watchdog can only be switched off by the ESP32 no longer sending heartbeats. The five steps are in the [failure analysis](failure_analysis.md) (MA3). Precondition: the watchdog enables only once it receives heartbeats.
 
 ## Watchdog: ATtiny85
 
-Ein kleiner Mikrocontroller (DIP-8, im **IC-Sockel**), der nur eine Aufgabe hat: aufpassen.
+A small microcontroller (DIP-8, in an **IC socket**) that has only one task: watching.
 
-| Aufgabe | Umsetzung |
+| Task | Implementation |
 |---|---|
-| Lebenszeichen prüfen | Nur **Wechsel** am Eingang zählen. Ein festhängender Pin gilt nicht als „lebt“ |
-| Nach dem Start | Die Freigabe gibt er erst, wenn Lebenszeichen kommen (E101). Nach **jedem** Neustart muss das erste innerhalb von ca. 3 s da sein, sonst zählt der Neustart für die Sperre (E111). Regelschleife und Lebenszeichen starten deshalb vor WLAN und Matter ([Verbindungstabelle](connection_table.md), „Firmware implications“) |
-| Bei Ausbleiben | Nach ca. **3 s** ohne Lebenszeichen nimmt er **sofort** die Freigabe für den Hauptschalter weg. Den ESP32 startet er über **EN** erst nach ca. **30 s** ohne Lebenszeichen neu. Kommen die Lebenszeichen vorher wieder, gibt er wieder frei, ohne Neustart. Jeder Ausfall zählt für die Sperre (E111) |
-| Im Normalbetrieb | Das Lebenszeichen setzt **nie** aus, jede Pause ist ein Fehler. Die Firmware schreibt den Speicher in kleinen Stücken, Speicher und WLAN blockieren die Regelung nicht (E111) |
-| Neustart-Schleife verhindern | Eingriffe selbst zählen. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt (siehe unten). Die Sperre übersteht einen Stromausfall (E75) |
-| Pegel | Läuft an 3,3 V aus einem eigenen Regler (E74) und versteht den ESP32 direkt |
+| Check the heartbeat | Count only **changes** at the input. A stuck pin does not count as “alive” |
+| After the start | It gives the enable only once heartbeats arrive (E101). After **every** restart the first one must be there within approx. 3 s, otherwise the restart counts toward the lockout (E111). Control loop and heartbeat therefore start before Wi-Fi and Matter ([connection table](connection_table.md), “Firmware implications”) |
+| When it stops coming | After approx. **3 s** without a heartbeat it **immediately** removes the enable for the main switch. It restarts the ESP32 via **EN** only after approx. **30 s** without a heartbeat. If the heartbeats come back before that, it enables again, without a restart. Every outage counts toward the lockout (E111) |
+| In normal operation | The heartbeat **never** pauses, every pause is a fault. The firmware writes the memory in small pieces, memory and Wi-Fi do not block the control (E111) |
+| Prevent a restart loop | Count the interventions itself. After N interventions within a period the main switch stays locked out (see below). The lockout survives a power outage (E75) |
+| Level | Runs at 3.3 V from its own regulator (E74) and understands the ESP32 directly |
 
-### Versorgung (E74)
+### Supply (E74)
 
-Der ATtiny bekommt einen **eigenen kleinen 3,3-V-Regler**: **MCP1702-3302E/TO** (TO-92, bedrahtet, 250 mA, Eingang 2,7–13,2 V), mit je einem Kondensator am Ein- und Ausgang. Gespeist wird er aus dem immer laufenden 5-V-Kreis. Der ATtiny selbst braucht nur wenige Milliampere.
+The ATtiny gets its **own small 3.3 V regulator**: **MCP1702-3302E/TO** (TO-92, through-hole, 250 mA, input 2.7–13.2 V), with one capacitor each at input and output. It is fed from the always-running 5 V circuit. The ATtiny itself needs only a few milliamperes.
 
-**Warum nicht der 3,3-V-Regler auf dem DevKitC**, an dem der ESP32 hängt: Bricht der ESP32 seine eigene Versorgung ein (z. B. eine Brownout-Schleife beim Start des WLAN), würde der ATtiny jedes Mal mit neu starten und seinen Eingriffszähler vergessen. Genau die Schleife, die E45 verhindern soll, würde nie gezählt. Mit eigenem Regler läuft er weiter, sieht das ausbleibende Lebenszeichen und sperrt nach N Eingriffen. Die Eingangsgrenze von 13,2 V ist ein Puffer, falls ein defekter 5-V-Buck die 12 V durchreicht (V54).
+**Why not the 3.3 V regulator on the DevKitC** that the ESP32 hangs on: if the ESP32 makes its own supply dip (e.g. a brownout loop when Wi-Fi starts), the ATtiny would restart along with it every time and forget its intervention counter. Exactly the loop that E45 is meant to prevent would never be counted. With its own regulator it keeps running, sees the missing heartbeat and locks out after N interventions. The input limit of 13.2 V is a buffer in case a defective 5 V buck passes the 12 V through (V54).
 
-### Fällt seine Versorgung aus, ist der Hauptschalter aus
+### If its supply fails, the main switch is off
 
-Das hängt nicht am Regler, sondern an vier Details der Schaltung (E74):
+That does not depend on the regulator, but on four details of the circuit (E74):
 
-| Detail | Wozu |
+| Detail | What for |
 |---|---|
-| **Pull-down an der Basis von BC547 Nr. 2** | Ein stromloser ATtiny gibt nichts aus, sein Pin ist offen. Der Pull-down (Widerstand nach Masse) zieht die Basis auf 0 V, der BC547 sperrt, der Pull-up am Hauptschalter schaltet aus |
-| **Widerstand in jeder Leitung zum ATtiny** (Größenordnung 10 kΩ) | Jeder Eingang hat innen Schutzdioden zur Versorgung. Ohne Widerstand könnte ein High-Pegel vom ESP32 oder MCP23017 den stromlosen ATtiny darüber halb versorgen („Rückwärts-Speisung“), und er liefe unkontrolliert an |
-| **Reset des ESP32 (EN) über einen BC547** (E82) | Der ATtiny kann EN damit nur aktiv nach unten ziehen. Direkt verbunden würde ein stromloser ATtiny EN über seine Schutzdiode auf ca. 0,6 V ziehen, und der ESP32 hinge dauerhaft im Reset: Lasten aus, aber auch kein Alarm und keine Anzeige |
-| **Brown-out-Erkennung (BOD) auf 2,7 V** | Eine Einstellung im ATtiny (Fuse), die einmal beim Programmieren gesetzt wird, kein Code. Fällt die Spannung unter 2,7 V, hält er sich selbst im Reset. Im Reset sind alle Pins offen, und der Pull-down greift. Deckt auch „Versorgung wackelt“ ab, nicht nur „ganz weg“ |
+| **Pull-down at the base of BC547 no. 2** | An unpowered ATtiny outputs nothing, its pin is open. The pull-down (resistor to ground) pulls the base to 0 V, the BC547 turns off, the pull-up at the main switch switches it off |
+| **Resistor in every line to the ATtiny** (order of 10 kΩ) | Every input has internal protection diodes to the supply. Without a resistor, a High level from the ESP32 or MCP23017 could half power the unpowered ATtiny through them (“back-feeding”), and it would start up uncontrolled |
+| **Reset of the ESP32 (EN) via a BC547** (E82) | With it, the ATtiny can only actively pull EN low. Connected directly, an unpowered ATtiny would pull EN to approx. 0.6 V via its protection diode, and the ESP32 would hang in reset permanently: loads off, but also no alarm and no display |
+| **Brown-out detection (BOD) at 2.7 V** | A setting in the ATtiny (fuse), set once during programming, no code. If the voltage falls below 2.7 V, it holds itself in reset. In reset all pins are open, and the pull-down takes effect. Also covers “supply is shaky”, not just “gone completely” |
 
-### Verbindungen zum ESP32 (E74, E75)
+### Connections to the ESP32 (E74, E75)
 
-| Richtung | Leitung | Was passiert |
+| Direction | Line | What happens |
 |---|---|---|
-| ESP32 → Watchdog | **Lebenszeichen** (GPIO des ESP32) | Pulse aus der Regelschleife, siehe oben |
-| Watchdog → ESP32 | **Reset (EN)** über BC547 | Neustart des ESP32 nach einem Eingriff |
-| Watchdog → ESP32 | **Rückmeldung:** Die Freigabe-Leitung des ATtiny wird über einen Eingang am MCP23017 mitgelesen, abgegriffen **vor** dem Basiswiderstand von BC547 Nr. 2 (an der Basis selbst liegen beim Einschalten nur ca. 0,7 V, E82) | Läuft der ESP32, schickt seit einigen Sekunden Lebenszeichen, und der Watchdog gibt trotzdem nicht frei, ist er **gesperrt** oder **stromlos bzw. fehlt**. Das Gerät zeigt beides als Sperre an (Sperrseite, Web-App, E53). In beiden Fällen muss jemand hinsehen |
-| ESP32 → Watchdog | **Sperre aufheben:** Ausgang am MCP23017 zu einem Eingang am ATtiny, mit Pull-down | Der ATtiny hebt die Sperre nur bei einem **festen Muster** auf (Größenordnung: 3 s durchgehend an). Ein abstürzender ESP32 oder ein MCP23017 im Reset (alle Pins offen) erzeugt es nicht. Ausgelöst vom Button „Freigeben“ am Encoder (E53). Gibt der Watchdog danach immer noch nicht frei, ist er stromlos oder defekt, und das Gerät sagt das |
+| ESP32 → watchdog | **Heartbeat** (GPIO of the ESP32) | Pulses from the control loop, see above |
+| Watchdog → ESP32 | **Reset (EN)** via BC547 | Restart of the ESP32 after an intervention |
+| Watchdog → ESP32 | **Feedback:** The enable line of the ATtiny is also read via an input at the MCP23017, tapped **before** the base resistor of BC547 no. 2 (at the base itself there are only approx. 0.7 V when switched on, E82) | If the ESP32 is running, has been sending heartbeats for a few seconds, and the watchdog still does not enable, it is **locked out** or **unpowered or missing**. The device shows both as a lockout (lockout page, web app, E53). In both cases someone has to take a look |
+| ESP32 → watchdog | **Clear the lockout:** output at the MCP23017 to an input at the ATtiny, with pull-down | The ATtiny clears the lockout only on a **fixed pattern** (order of magnitude: 3 s continuously on). A crashing ESP32 or an MCP23017 in reset (all pins open) does not produce it. Triggered by the button “Re-enable” at the encoder (E53). If the watchdog still does not enable after that, it is unpowered or defective, and the device says so |
 
-Damit sind 4 der 5 freien Pins des ATtiny belegt. Der sechste Pin bleibt Reset, sonst ließe er sich nicht mehr über die ISP-Steckleiste programmieren. **Belegung (E88):** PB3 Freigabe, PB4 Reset des ESP32, PB2 Lebenszeichen, PB0 Sperre aufheben, PB1 frei. Die beiden Ausgänge liegen auf Pins, die die ISP nicht benutzt. Jeder Eingang des ATtiny hat einen Pull-down (100 kΩ), damit ein ESP32 im Reset sauber Low liefert und keine Störungen als Lebenszeichen zählen.
+This uses 4 of the 5 free pins of the ATtiny. The sixth pin stays reset, otherwise it could no longer be programmed via the ISP header. **Assignment (E88):** PB3 enable, PB4 reset of the ESP32, PB2 heartbeat, PB0 clear the lockout, PB1 free. The two outputs are on pins that the ISP does not use. Every input of the ATtiny has a pull-down (100 kΩ), so that an ESP32 in reset cleanly delivers Low and no interference counts as a heartbeat.
 
-**Sperre dauerhaft gespeichert (E75):** Der ATtiny legt die Sperre im **EEPROM** ab, einem kleinen Speicher, der ohne Strom erhalten bleibt. Ein Stromausfall hebt sie nicht auf, nur „Freigeben“ am Gerät. Geschrieben wird nur beim Sperren und Freigeben, das schont den Speicher. Der Zähler der Eingriffe darf bei einem Stromausfall verloren gehen.
+**Lockout stored permanently (E75):** The ATtiny stores the lockout in **EEPROM**, a small memory that is kept without power. A power outage does not clear it, only “Re-enable” on the device. It writes only when locking out and when clearing, which spares the memory. The counter of interventions may be lost in a power outage.
 
-**Programmierung:** Mit dem vorhandenen **Arduino Uno** als Programmer („Arduino as ISP“, E85). Der Uno arbeitet mit 5 V, deshalb wird der ATtiny dafür **aus dem Sockel genommen** und auf einem Breadboard programmiert, nicht in der Schaltung. Die **6-polige ISP-Steckleiste** bleibt als Option für später. Im Betrieb ist kein Programmer angeschlossen.
+**Programming:** With the **Arduino Uno** on hand as the programmer (“Arduino as ISP”, E85). The Uno works at 5 V, which is why the ATtiny is **taken out of the socket** for this and programmed on a breadboard, not in the circuit. The **6-pin ISP header** stays as an option for later. In operation no programmer is connected.
 
-**Flashen des ESP32 über USB (E114):** Vorher den ATtiny stromlos aus dem Sockel ziehen und danach stromlos wieder einstecken. Sonst setzt er den ESP32 nach ca. 30 s zurück, der Flashvorgang bricht ab, und jeder Vorgang zählt für die Sperre. Ohne ATtiny ist das Gerät sicher, der Hauptschalter bleibt aus. Reihenfolge in der [Verbindungstabelle](connection_table.md), Baugruppe B. Updates über WLAN betrifft das nicht, deshalb kommen Lebenszeichen und WLAN-Update früh in die Firmware ([project_plan](../project/project_plan.md)).
+**Flashing the ESP32 over USB (E114):** Before that, pull the ATtiny out of the socket with the power off and plug it back in afterwards with the power off. Otherwise it resets the ESP32 after approx. 30 s, the flashing aborts, and every attempt counts toward the lockout. Without the ATtiny the device is safe, the main switch stays off. Order in the [connection table](connection_table.md), group B. OTA updates over Wi-Fi are not affected, which is why heartbeat and OTA update come early in the firmware ([project_plan](../project/project_plan.md)).
 
-**Grundsatz: Der Watchdog ist vom ESP32 aus nicht programmierbar.** Sonst könnte ein Fehler im ESP32 auch den Watchdog verändern. Außerdem könnte der ESP32 beim Booten den Reset-Pin des ATtiny festhalten und den Watchdog genau dann stilllegen, wenn er gebraucht wird.
+**Principle: the watchdog cannot be programmed from the ESP32.** Otherwise a fault in the ESP32 could also change the watchdog. In addition, the ESP32 could hold the reset pin of the ATtiny while booting and put the watchdog out of action exactly when it is needed.
 
-**Abgrenzung zu V7** (zweiter Mikrocontroller als Aufpasser, verworfen): Der ATtiny hat keine eigenen Sensoren und keine eigenen Grenzwerte. Er prüft nur, ob der ESP32 lebt. Sein Programm ist wenige Dutzend Zeilen lang und ändert sich praktisch nie.
+**Difference from V7** (second microcontroller as supervisor, rejected): The ATtiny has no sensors of its own and no limits of its own. It only checks whether the ESP32 is alive. Its program is a few dozen lines long and practically never changes.
 
-## Wer schaltet ab
+## Who switches off
 
-| Wer | Wann öffnet er den Hauptschalter? |
+| Who | When does it open the main switch? |
 |---|---|
-| **ESP32** | Wenn er selbst merkt, dass etwas nicht stimmt, aber noch normal arbeitet. Kandidaten: Temperaturfühler widersprechen sich, I²C-Bus hängt (Ausgänge des MCP23017 eingefroren, Ablauf in der [Ausfallanalyse](failure_analysis.md), MA1), Wasserstand unplausibel, eine Rückmeldung passt nicht (E101, E102), das Wasser ist über der Obergrenze, während nicht gekühlt wird (E105), das Peltier läuft ungewollt (E106). Der ESP32 bleibt dabei wach, misst weiter und gibt Alarm. Den MCP23017 kann er nur über den Watchdog zurücksetzen, indem er absichtlich keine Lebenszeichen mehr schickt |
-| **Watchdog** | Wenn der ESP32 gar nicht mehr arbeitet (abgestürzt, hängt), nach ca. 3 s ohne Lebenszeichen (E111) |
-| **Netzteil** (indirekt) | Bei einem Kurzschluss, den die Zweigsicherung nicht schnell genug trennt (vor allem Peltier-Zweig): Das Netzteil schaltet kurz ab, der ESP32 startet neu, der Hauptschalter ist dabei aus |
+| **ESP32** | When it notices itself that something is wrong, but still works normally. Candidates: temperature probes disagree, I²C bus hangs (outputs of the MCP23017 frozen, procedure in the [failure analysis](failure_analysis.md), MA1), water level implausible, a feedback does not match (E101, E102), the water is above the upper limit while no cooling is running (E105), the Peltier runs unintentionally (E106). The ESP32 stays awake, keeps measuring and raises an alarm. It can reset the MCP23017 only via the watchdog, by deliberately no longer sending heartbeats |
+| **Watchdog** | When the ESP32 no longer works at all (crashed, hangs), after approx. 3 s without a heartbeat (E111) |
+| **Power supply** (indirectly) | On a short circuit that the branch fuse does not disconnect fast enough (above all the Peltier branch): the power supply switches off briefly, the ESP32 restarts, the main switch is off meanwhile |
 
-Einer von beiden genügt zum Abschalten. Zum Einschalten müssen ESP32 und Watchdog zustimmen.
+One of the two is enough to switch off. To switch on, ESP32 and watchdog must agree.
 
-## Verhalten nach einem Neustart (E45)
+## Behavior after a restart (E45)
 
-1. ESP32 hängt, Lebenszeichen bleibt aus.
-2. Nach ca. 3 s nimmt der Watchdog die Freigabe weg, alles Kritische ist aus. Der Ausfall zählt (E111).
-3. Kommen die Lebenszeichen innerhalb von ca. 30 s wieder, gibt er wieder frei, ohne Neustart. Sonst startet er den ESP32 über EN neu, damit auch den MCP23017.
-4. ESP32 bootet, schickt nach spätestens ca. 3 s Lebenszeichen, liest die Sensoren, prüft sie (Selbsttest, E101) und gibt erst dann den Hauptschalter frei.
+1. The ESP32 hangs, the heartbeat stops coming.
+2. After approx. 3 s the watchdog removes the enable, everything critical is off. The outage counts (E111).
+3. If the heartbeats come back within approx. 30 s, it enables again, without a restart. Otherwise it restarts the ESP32 via EN, and with it the MCP23017.
+4. The ESP32 boots, sends heartbeats after at most approx. 3 s, reads the sensors, checks them (self-test, E101) and only then enables the main switch.
 
-Der späte Neustart verträgt sich mit dem Rollback nach Updates: Eine neue Firmware wird erst verworfen, wenn sie wirklich hängt (E111).
+The late restart goes well with the rollback after updates: a new firmware is discarded only when it really hangs (E111).
 
-**Regel:** Nach einem Eingriff wird automatisch wieder freigegeben, aber nur begrenzt oft. Nach N Eingriffen in einem Zeitraum bleibt der Hauptschalter gesperrt, bis ein Mensch freigibt, auch über einen Stromausfall hinweg (E75).
+**Rule:** After an intervention the enable is given again automatically, but only a limited number of times. After N interventions within a period the main switch stays locked out until a person clears the lockout, also across a power outage (E75).
 
-**Eskalation:**
-- Jeder Eingriff des Watchdogs, auch ohne Neustart (E111), ist ein **digitaler Hinweis** (App, Protokoll).
-- Wiederholt er sich ohne Reaktion, wird daraus ein **Alarm**.
-- Nach N Eingriffen: Sperre und Alarm.
+**Escalation:**
+- Every watchdog intervention, also without a restart (E111), is a **digital notice** (app, log).
+- If it repeats without a reaction, it becomes an **alarm**.
+- After N interventions: lockout and alarm.
 
-**Warum nicht immer automatisch?** Ein Fehler, der den ESP32 z. B. bei jedem Einschalten der Heizung abstürzen lässt, würde sonst eine Schleife erzeugen: alle paar Minuten Heizung an, Absturz, aus, Neustart.
-**Warum nicht nie automatisch?** Ein einziger Ausrutscher im Urlaub würde das Becken sonst tagelang ohne Heizung lassen.
+**Why not always automatic?** A fault that makes the ESP32 crash e.g. every time the heating switches on would otherwise create a loop: every few minutes heating on, crash, off, restart.
+**Why not never automatic?** A single slip during a vacation would otherwise leave the tank without heating for days.
 
-### Sonderfall: Neustart durch Kurzschluss
+### Special case: restart caused by a short circuit
 
-Bleibt ein Kurzschluss hinter dem Hauptschalter bestehen (z. B. im Peltier-Zweig, dessen 10-A-Sicherung vor dem Netzteil nicht auslöst), entsteht eine ähnliche Schleife: Freigabe, Kurzschluss, Netzteil schaltet ab, ESP32 startet neu, Freigabe. Der Watchdog zählt das nicht, weil er den Neustart nicht ausgelöst hat. Der ESP32 muss es selbst erkennen (E48):
+If a short circuit behind the main switch persists (e.g. in the Peltier branch, whose 10 A fuse does not blow before the power supply cuts out), a similar loop arises: enable, short circuit, power supply switches off, ESP32 restarts, enable. The watchdog does not count this, because it did not trigger the restart. The ESP32 has to detect it itself (E48):
 
-- Vor dem Freigeben im Flash vermerken „Freigabe läuft“, nach einigen Sekunden stabilen Betriebs wieder löschen.
-- Steht der Vermerk beim Booten noch da und war der Grund ein Spannungseinbruch, war es vermutlich ein Kurzschluss. Mitzählen und nach N Versuchen sperren, mit Alarm, wie bei E45.
-- Optional die Lasten nach der Freigabe nacheinander einschalten, dann lässt sich der betroffene Zweig benennen.
+- Before enabling, note “enable in progress” in flash, and delete it again after a few seconds of stable operation.
+- If the note is still there at boot and the reason was a voltage dip, it was probably a short circuit. Count along and lock out after N attempts, with an alarm, as with E45.
+- Optionally switch the loads on one after the other after the enable, then the affected branch can be named.
 
-## Offene Fragen und Tests
+## Open questions and tests
 
-Stehen gesammelt in [open_questions](../project/open_questions.md): „Hauptschalter vor Prio 6“ unter „Gerät und Hardware“, die Vorschläge aus dem zweiten Blick unter „Review“ und die Abschnitte „Firmware und Betrieb“ und „Früh am Prototyp testen“.
+Collected in [open_questions](../project/open_questions.md): “Hauptschalter vor Prio 6” under “Gerät und Hardware”, the proposals from the second look under “Review” and the sections “Firmware und Betrieb” and “Früh am Prototyp testen”.
 
-## Verworfene Bauteile
+## Rejected parts
 
-Verworfen sind fertige Watchdog-ICs im DIP-Gehäuse wie DS1232, MAX813L und MAX6303 (V29), ein D4184 oder ein „intelligenter“ High-side-Schalter als Hauptschalter (V30), der IRF4905 mit Kühlkörper (V56), der abgekündigte IPP120P04P4L-03 und weitere geprüfte Typen (E112, V71) und das Programmieren des ATtiny vom ESP32 aus (V31). Die Gründe stehen in [decisions](../project/decisions.md).
+Rejected are ready-made watchdog ICs in a DIP package such as DS1232, MAX813L and MAX6303 (V29), a D4184 or an “intelligent” high-side switch as the main switch (V30), the IRF4905 with heat sink (V56), the discontinued IPP120P04P4L-03 and other types checked (E112, V71), and programming the ATtiny from the ESP32 (V31). The reasons are in [decisions](../project/decisions.md).
