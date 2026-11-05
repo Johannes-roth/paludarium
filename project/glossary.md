@@ -95,11 +95,13 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Probealarm | test alarm | Alarm that the web app sends through all channels (E27) |
 | Push-Nachricht | push notification | |
 | quittieren | acknowledge | Confirm an alarm with the button “Seen”. Stops sound and escalation, not the cause (E16) |
+| Ruhezustand (Anzeige „Ruhe“) | idle state | The dark state of the display in which only a few pixels breathe. “Ruhe” is the first of the three states of the display: idle (E64) |
 | Sonderseite, Statusseite | special page, status page | Special pages appear only when needed (alarm, lockout, ATO error, maintenance, running action). Status pages show a measured value (E60) |
 | Status-Pixel | status pixels | A few pixels of the matrix that show the traffic light colors (E12) |
 | Tongeber | sounder | The piezo in the device |
 | Vorauswahl | preselection | The first real entry of a screen already has the focus (E62) |
 | Vorwarnung, Vorwarnton | advance warning, advance-warning tone | Warning before a maintenance session ends (E56) |
+| Zuhause (Zustand der Anzeige) | home | The page the device returns to after a few seconds without input: the idle state, during maintenance the maintenance page (E64) |
 
 ## Tank and enclosure
 
@@ -110,8 +112,9 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Heizbetrieb, Kühlbetrieb | heating mode, cooling mode | The two directions of the Peltier element: heating the water (stage 4) or cooling it |
 | Kaskadenrinne, Rinne | cascade gutter, gutter | Cascade gutter: gutter above the rear wall of the Terra 30, the water runs from it over the mats. Gutter: any open channel that leads drops away |
 | Schwingplatte | vibration plate | Plate of the Mistflow that makes the fog. The manufacturer calls it “vibration plate” |
+| Steckdose, Smart-Steckdose | outlet, smart outlet | Wall outlet. The smart one is switched over Matter and powers the aquarium lamp (E21) |
 | Tropfschlaufe | drip loop | Cable or hose hung down in a loop, so that water drips off at the lowest point and does not run on |
-| Vorratstank | refill tank | Tank for RO water or fertilizer, built as a drop-in tank (E37) |
+| Vorrat, Vorratstank | stock, refill tank | Stock: the amount of RO water or fertilizer that is kept ready (not “supply”, that is Versorgung). Refill tank: the tank for it, built as a drop-in tank (E37). Where “tank” alone could mean the paludarium (Becken), write “refill tank” |
 
 ## Plan and stages
 
@@ -209,6 +212,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Rastermaß | pitch | |
 | Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |
 | Schrumpfschlauch | heat-shrink tubing | |
+| Steckplatine | plug-in board | The EPLZON board (2.54 mm perfboard) that modules are plugged into with pin headers and socket headers (E49) |
 | Stiftleiste | pin header | |
 | vorgecrimpt | pre-crimped | |
 | Wannenstecker | box header | |
