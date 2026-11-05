@@ -24,7 +24,7 @@ Diese Datei ist für Claude. Der Nutzer startet einen Schritt aus Teil C im [pro
 
 ### 1. Vorbereiten
 
-- **Voraussetzung:** Die Schritte vor diesem im project_plan sind gemerged, und es ist kein PR für einen anderen Schritt aus Teil C offen. Wenn nicht, zuerst nachfragen.
+- **Voraussetzung:** Die Schritte vor diesem im project_plan sind gemerged, ebenso PRs mit Entscheidungen, die der Schritt braucht, und es ist kein PR für einen anderen Schritt aus Teil C offen. Wenn nicht, zuerst nachfragen.
 - Zusätzlich lesen:
   - in [doc_rules](doc_rules.md) Regel 2 und „Frontmatter“
   - in [open_questions](open_questions.md) unter „Review“ die Funde für den Schritt
@@ -61,8 +61,8 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
   - Netznamen und alles in `Backticks`
   - Link-Ziele
   - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
-  - Aufschriften am Gerät (E80)
-- **Texte, die Gerät oder App anzeigen sollen** (Buttons, Menüs, Meldungen in Anführungszeichen): werden übersetzt, denn die Oberfläche ist englisch (E138).
+  - Aufschriften an den Buchsen (E80), sie ändern sich erst in C5
+- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
 - **Frontmatter:** Die `description` wird mit übersetzt, die Werte von `type` und `status` nicht (das macht C2a).
 - **Sicherheitsaussagen genau so stark lassen wie im Original:** muss, nie, nur, sofort, höchstens, mindestens, erst wenn. Nicht verändern:
   - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
@@ -97,7 +97,8 @@ Jeder Fund wird behoben oder im PR mit Grund erklärt. Die Zusammenfassung des S
 - PR-Beschreibung auf Deutsch, mit diesen Abschnitten:
   - „Gelöscht und wo der Inhalt steht“ (Regel 2 in doc_rules)
   - „Nicht wörtlich übersetzt“: Stelle, Original, Übersetzung, Grund
-  - „Deutsch gelassen“: Texte in Anführungszeichen und Verweise
+  - „Deutsch gelassen“: Verweise und Aufschriften an den Buchsen
+  - „Texte der Oberfläche“
   - „Neue Begriffe im Glossar“
   - „Funde“
   - „Ergebnis der Prüfung“
@@ -153,6 +154,7 @@ Achte besonders auf:
 ### 4. Die Listen im PR nachprüfen
 
 - **„Nicht wörtlich übersetzt“:** Ist jede Abweichung richtig begründet?
+- **„Texte der Oberfläche“:** Fehlt ein Text? Ist jedes Label kurz genug für die Matrix (etwa 10–12 Zeichen pro Zeile, [device_use](../ux_design/device_use.md))?
 - **Funde:** Stimmt jeder Fund, und steht er schon so auf `main`?
 - **Glossar:** Sind neue Begriffe eindeutig und stoßen sie nicht mit bestehenden zusammen?
 
