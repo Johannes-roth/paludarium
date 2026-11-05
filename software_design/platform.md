@@ -1,110 +1,110 @@
 ---
 type: topic
 status: current
-description: "Plattform aus Backend und Web-App: was sie können muss, Backend-Kandidaten, Wächter, App oder Web-App, Stufenplan und Kosten."
+description: "Platform of backend and web app: what it must be able to do, backend candidates, alive-signal monitor, app or web app, phased plan and costs."
 decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55]
 ---
-# Plattform
+# Platform
 
-## Was die Plattform können muss
+## What the platform must be able to do
 
-Die Web-App ist im Alltag die **Zentrale** (E50). Alles, was man in Apple Home auslösen oder einstellen kann, geht auch hier. Vom Gerät geht hier alles, was ohne Davorstehen sinnvoll ist. **Nur am Gerät** gibt es, was man vor Ort sehen muss: Watchdog-Sperre aufheben (E53) und Bauteiltest ([device_use](../ux_design/device_use.md)).
+In daily use the web app is the **control center** (E50). Everything that can be triggered or set in Apple Home also works here. From the device, everything that makes sense without standing in front of it is possible here. **Only on the device** is what you have to see on site: clearing the watchdog lockout (E53) and the component test ([device_use](../ux_design/device_use.md)).
 
-**Daten und Auswertung**
-- **Messwerte speichern** und als Verlauf anzeigen.
-- **Ein Ereignisprotokoll auf einer Zeitachse:** automatische Ereignisse vom Gerät (Diagnosen, Alarme, Ausfälle, Wartungsmodus) und manuelle Einträge (wöchentliche pH-Messung, Tropfentests wie KH, Kalibrierwerte des pH-Handmessgeräts, Düngung, Wasserwechsel, Tank aufgefüllt, Sensoren gereinigt). Genau das kann keine Einzellösung.
-- **Einträge nach dem Wartungsmodus:** Beim Beenden kommt eine Push-Nachricht, man trägt ein, was gemacht wurde. Einen Tankwechsel ohne Wartungsmodus trägt man hier ebenfalls ein (E55).
-- **Erinnerungen:** teils nach Kalender (z. B. wöchentliche pH-Messung), teils nach Bedarf (z. B. Leitwerttrend → Wasserwechsel bald fällig).
-- **Langzeit-Diagnosen** (Verdunstung, Trends, Verbrauch, Verlauf der manuellen pH-Messungen, optional CO2-Gehalt aus pH und KH).
+**Data and analysis**
+- **Store measured values** and display them over time.
+- **An event log on a timeline:** automatic events from the device (diagnostics, alarms, failures, maintenance mode) and manual entries (weekly pH measurement, drop tests such as KH, calibration values of the handheld pH meter, fertilizing, water change, reservoir refilled, sensors cleaned). No stand-alone solution can do exactly that.
+- **Entries after maintenance mode:** When it ends, a push notification arrives, you enter what was done. A reservoir change without maintenance mode is also entered here (E55).
+- **Reminders:** partly by calendar (e.g. weekly pH measurement), partly as needed (e.g. conductivity trend → water change due soon).
+- **Long-term diagnostics** (evaporation, trends, consumption, course of the manual pH measurements, optionally CO2 content from pH and KH).
 
-**Einstellungen, die ans Gerät gehen** (das Gerät speichert eine Kopie)
-- Fallback-Uhrzeit für den Tagesbeginn, Lichtdauer.
-- **Grenzwerte pro Messwert:** Stufen (Info, Warnung, Alarm) nach oben und unten, was als „schlimmer“ zählt (z. B. +1 °C) und die Erinnerungszeiten nach dem Quittieren. Frei einstellbar, ohne feste Schranken in der Firmware (E16, E52).
+**Settings that go to the device** (the device stores a copy)
+- Fallback time for the day start, light duration.
+- **Limits per measured value:** levels (Info, Warning, Alarm) upward and downward, what counts as “worse” (e.g. +1 °C) and the reminder times after acknowledging. Freely adjustable, without fixed bounds in the firmware (E16, E52).
 
-**Bedienen und Auslösen**
-- **Tagesstart** auslösen und zurücksetzen (E18).
-- **Aktionen** wie am Gerät (z. B. Nebel, nachfüllen, düngen) und eine **laufende Aktion stoppen**, auch eine automatische Nebelsession (E57).
-- **Wartungsmodus** starten, **verlängern** und beenden (E56).
-- **Geführte Kalibrierung** von Pumpen und Leitwertsonde. Schaltet automatisch den Wartungsmodus ein, das Gerät führt nur aus (E54). Für den Leitwert zeigt die Web-App den aktuellen Messwert live. Die Kalibrierung speichert das EZO-Board selbst, das Gerät schickt nur die Kalibrierbefehle (E69).
-- **ATO-Fehler freigeben** (E53).
-- **Watchdog-Sperre anzeigen:** dass gesperrt ist, warum, und dass man am Encoder freigeben muss (E53).
-- **Probealarm** per Button: Testalarm über alle Kanäle, danach die Anzeige, welcher Kanal funktioniert hat (E27).
+**Operating and triggering**
+- Trigger and reset the **day start** (E18).
+- **Actions** as on the device (e.g. fog, refill, fertilize) and **stopping a running action**, also an automatic fog session (E57).
+- Start, **extend** and end **maintenance mode** (E56).
+- **Guided calibration** of pumps and conductivity probe. Switches maintenance mode on automatically, the device only carries it out (E54). For conductivity the web app shows the current measured value live. The EZO board stores the calibration itself, the device only sends the calibration commands (E69).
+- **Clear an ATO error** (E53).
+- **Show the watchdog lockout:** that it is locked out, why, and that it has to be cleared at the encoder (E53).
+- **Test alarm** via a button: test alarm through all channels, then showing which channel worked (E27).
 
-**Im Hintergrund**
-- **Wächter** (Heartbeat): Alarm, wenn sich das Gerät nicht mehr meldet.
-- **Push-Nachrichten** an iPhone und iPad, mit Reaktionsmöglichkeit („Gesehen“), die an das Gerät zurückgeht.
-- Zugriff von **iPhone und iPad**, auch von unterwegs.
+**In the background**
+- **Alive-signal monitor** (alive signal): alarm if the device stops reporting.
+- **Push notifications** to iPhone and iPad, with a way to react (“Seen”) that goes back to the device.
+- Access from **iPhone and iPad**, also on the go.
 
-## Ja, es braucht einen Server
+## Yes, a server is needed
 
-Fast alles oben muss passieren, während das iPhone in der Tasche liegt: Daten annehmen, Erinnerungen auslösen, Heartbeat überwachen, Push verschicken (Push geht immer vom Server über Apple an das Gerät).
+Almost everything above has to happen while the iPhone is in the pocket: accepting data, triggering reminders, monitoring the alive signal, sending push (push always goes from the server through Apple to the end device).
 
-**Die App ist nur das Fenster, der Server ist das Gehirn.** Deshalb: **Backend zuerst und sauber**, alle Logik dort, nicht im Frontend.
+**The app is only the window, the server is the brain.** Therefore: **backend first and done properly**, all logic there, not in the frontend.
 
-Den Server muss man nicht selbst betreiben. Ein **Backend-as-a-Service** liefert Datenbank, Login und kleine Funktionen fertig, ohne Betriebssystem-Pflege, und eignet sich gut fürs Vibe-Coding.
+You do not have to run the server yourself. A **backend-as-a-service** provides database, login and small functions ready-made, without operating system maintenance, and is well suited to vibe coding.
 
-## Leitprinzip: so wenige Dienste wie möglich
+## Guiding principle: as few services as possible
 
-Jeder zusätzliche Account, jedes Abo, jede geänderte Preisstufe ist eine Fehlerquelle.
+Every additional account, every subscription, every changed pricing tier is a source of error.
 
-- **Kern:** ein einziges Backend, das möglichst auch die Web-App hostet.
-- **Kein separater MQTT-Broker:** Das Gerät spricht direkt mit dem Backend.
-- **Kein Pushover** (V13 in [decisions](../project/decisions.md)).
-- **Wächter:** Standard ist eine zeitgesteuerte Funktion im eigenen Backend. Siehe unten.
+- **Core:** a single backend that, if possible, also hosts the web app.
+- **No separate MQTT broker:** The device talks directly to the backend.
+- **No Pushover** (V13 in [decisions](../project/decisions.md)).
+- **Alive-signal monitor:** The default is a scheduled function in our own backend. See below.
 
-## Backend: Kandidaten (Stand Oktober 2026)
+## Backend: candidates (as of October 2026)
 
 | | Supabase | Firebase |
 |---|---|---|
-| Datenbank | SQL (Postgres), gut für Messreihen und Diagramme | Dokumentdatenbank, Abrechnung pro Lese-/Schreibvorgang |
-| Kostenlose Stufe | 2 Projekte, 500 MB Datenbank. **Pausiert nach 7 Tagen Inaktivität** | Spark-Plan mit festen Tageslimits |
-| Bezahlt | Pro ab ca. 25 $/Monat, ohne Pausieren | Blaze, nutzungsbasiert |
-| Web-App-Hosting | Nicht enthalten → zusätzlicher Hoster nötig | **Enthalten** |
-| Sonstiges | Open Source, Umzug auf eigenen Server möglich. Sehr verbreitet bei KI-Coding-Werkzeugen | Ein Anbieter für Datenbank, Hosting, Funktionen und Push |
+| Database | SQL (Postgres), good for measurement series and charts | Document database, billing per read/write operation |
+| Free tier | 2 projects, 500 MB database. **Pauses after 7 days of inactivity** | Spark plan with fixed daily limits |
+| Paid | Pro from approx. $25/month, without pausing | Blaze, usage-based |
+| Web app hosting | Not included → additional host needed | **Included** |
+| Other | Open source, migration to your own server possible. Very common with AI coding tools | One provider for database, hosting, functions and push |
 
-**Noch offen**, die Frage steht in [open_questions](../project/open_questions.md) („Plattform“). Fachlich passt Supabase besser zu Messreihen. Beim Prinzip „wenige Dienste“ hat Firebase einen Vorteil, weil Hosting und Push dabei sind. Preise und Limits vor der Entscheidung erneut prüfen.
+**Still open**, the question is in [open_questions](../project/open_questions.md) („Plattform“). Technically, Supabase fits measurement series better. On the principle “few services”, Firebase has an advantage because hosting and push are included. Check prices and limits again before deciding.
 
-### Worauf achten
+### What to watch out for
 
-- **Pausieren bei Inaktivität (Supabase Free):** Solange das Gerät Daten schickt, kein Problem. Aber bei einem langen Stromausfall im Urlaub würde das Backend schlafen gehen, und mit ihm der Wächter.
-- **Datenmenge:** Zehn Messwerte pro Minute ≈ gut 5 Mio. Zeilen pro Jahr, das füllt 500 MB in etwa einem Jahr. **Lösung: alte Daten verdichten** (letzte Wochen minütlich, danach 15-Minuten- oder Stundenmittel). Ab welchem Alter welche Auflösung gilt, ist offen ([open_questions](../project/open_questions.md), „Datenverdichtung“).
+- **Pausing on inactivity (Supabase Free):** As long as the device sends data, no problem. But in a long power outage during a vacation the backend would go to sleep, and with it the alive-signal monitor.
+- **Data volume:** Ten measured values per minute ≈ just over 5 million rows per year, which fills 500 MB in about a year. **Solution: condense old data** (last weeks per minute, after that 15-minute or hourly averages). From which age which resolution applies is open ([open_questions](../project/open_questions.md), „Datenverdichtung“).
 
-## Der Wächter
+## The alive-signal monitor
 
-| Variante | Vorteil | Nachteil |
+| Variant | Advantage | Disadvantage |
 |---|---|---|
-| **Intern (Standard):** zeitgesteuerte Funktion im eigenen Backend prüft „zuletzt gesehen“ | Kein zusätzlicher Dienst | Wächter und Backend können gemeinsam ausfallen (Bug, Pausieren, Ausfall) |
-| **Extern (Idealzustand):** Dienst wie Healthchecks.io, das Gerät pingt ihn zusätzlich an | Unabhängig vom eigenen Backend; Stromausfall-Alarm funktioniert auch bei Backend-Problemen | Weiterer Account, weitere Abhängigkeit |
+| **Internal (default):** scheduled function in our own backend checks “last seen” | No additional service | Alive-signal monitor and backend can fail together (bug, pausing, outage) |
+| **External (ideal state):** service like Healthchecks.io, the device additionally pings it | Independent of our own backend; power outage alarm also works with backend problems | Another account, another dependency |
 
-Abwägung: Wie viele Accounts und Abos ist die zusätzliche Unabhängigkeit wert? Beginnen mit intern, extern als optionaler Ausbau (E26). Ob er extern ausgebaut wird und wie lange Stille bis zum Alarm gilt, ist offen ([open_questions](../project/open_questions.md), „Wächter“).
+Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). Whether it is extended to external and how long the period of silence is until the alarm is open ([open_questions](../project/open_questions.md), „Wächter“).
 
-## App oder Web-App?
+## App or web app?
 
-| | Web-App (PWA) auf dem Home-Bildschirm | Native iOS-App |
+| | Web app (PWA) on the home screen | Native iOS app |
 |---|---|---|
-| Plattformen | Ein Code für iPhone, iPad, jeden Browser | iPhone und iPad |
-| Verteilung | Kein App Store, keine Gebühr | Apple-Entwicklermitgliedschaft ca. 99 €/Jahr (sonst laufen selbst installierte Apps nach Tagen ab und es gibt keine Push) |
-| Push | Ja, aber **nur wenn zum Home-Bildschirm hinzugefügt** | Ja |
-| Aktionsknöpfe in der Mitteilung (Gesehen, Erledigt) | Laut aktuellen Übersichten **nein** bei Safari, nur in der App | Ja |
-| Zeitkritische Mitteilungen | Nein | Ja |
-| Widgets, Live-Aktivität (z. B. Wartungs-Countdown) | Nein | Ja |
-| Kurzbefehle-Integration | Eingeschränkt | Ja (auch für die Aufwach-Automation) |
-| Kritische Hinweise (durchbrechen Stumm/Fokus) | Nein | Nur mit Apple-Genehmigung, für Hobbyprojekte unrealistisch |
+| Platforms | One codebase for iPhone, iPad, any browser | iPhone and iPad |
+| Distribution | No App Store, no fee | Apple developer membership approx. €99/year (otherwise self-installed apps expire after days and there is no push) |
+| Push | Yes, but **only if added to the home screen** | Yes |
+| Action buttons in the notification (Seen, Done) | According to current overviews **no** in Safari, only in the app | Yes |
+| Time-sensitive notifications | No | Yes |
+| Widgets, Live Activity (e.g. maintenance countdown) | No | Yes |
+| Shortcuts integration | Limited | Yes (also for the wake-up automation) |
+| Critical alerts (break through silent mode/Focus) | No | Only with Apple approval, unrealistic for hobby projects |
 
-## Stufenplan
+## Phased plan
 
-1. **Backend zuerst.** Es ist das eigentliche Produkt.
-2. **Web-App als erstes Fenster.** Schnell gebaut und geändert, läuft auf iPhone und iPad sofort.
-3. **Native App später**, wenn klar ist, was im Alltag wirklich gebraucht wird. Das Backend bleibt, also kein Neuanfang, nur ein schöneres Fenster.
+1. **Backend first.** It is the actual product.
+2. **Web app as the first window.** Quick to build and change, runs on iPhone and iPad right away.
+3. **Native app later**, when it is clear what is really needed in daily use. The backend stays, so no fresh start, only a nicer window.
 
-## Kosten (grobe Ersteinschätzung, Stand Oktober 2026)
+## Costs (rough initial estimate, as of October 2026)
 
-| Posten | Kosten |
+| Item | Cost |
 |---|---|
-| Backend (kostenlose Stufe) | 0 € |
-| Web-App-Hosting | 0 € (bei Firebase enthalten, sonst kostenlose Stufe eines Hosters) |
-| Apple TV | Einmalig (Hardware) |
-| Native App (später) | ca. 99 €/Jahr |
-| Backend Pro (falls nötig) | ca. 25 $/Monat (Supabase) bzw. nutzungsbasiert (Firebase) |
+| Backend (free tier) | €0 |
+| Web app hosting | €0 (included with Firebase, otherwise free tier of a host) |
+| Apple TV | One-time (hardware) |
+| Native app (later) | approx. €99/year |
+| Backend Pro (if needed) | approx. $25/month (Supabase) or usage-based (Firebase) |
 
-**Realistischer Start: 0 € im Monat.** Für ein einzelnes Becken bleibt das vermutlich lange so.
+**Realistic start: €0 per month.** For a single tank this probably stays so for a long time.
