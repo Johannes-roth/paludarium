@@ -26,7 +26,7 @@ Target level + overfill protection, plus run-time limits. Arrangement and logic 
 | Price | $6.90 | Two pieces plus a spare cost almost nothing |
 
 **Keep in mind:**
-- **Ambient light:** The manufacturer warns against bright light and direct sun. The tank lamp shines directly onto the water → mount the sensors shaded, e.g. in the filter chamber or behind the rear wall. Test on the prototype with the light on and off.
+- **Stray light:** The manufacturer warns against bright light and direct sun. The tank lamp shines directly onto the water → mount the sensors shaded, e.g. in the filter chamber or behind the rear wall. Test on the prototype with the light on and off.
 - **Biofilm** on the prism: see [below](#maintenance-biofilm-on-the-prism-tip) (plausibility rule, wipe monthly).
 - **Splash water and condensation** on the tip could fake “wet”, above all at the overfill sensor above the waterline while the fogger runs. Check on the prototype.
 
@@ -51,7 +51,7 @@ On top of that come in software a **maximum pump run time per refill operation a
 
 The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time ([control](../../software_design/firmware/control.md)).
 
-**Mounting location:** The obvious choice are the filter chambers of the Terra 30 (K2 or K3). Under the filter lid it is dark (no ambient light) and calmer than in the front tank. Avoid K1, the Mistflow splashes there. The level must also suit the Mistflow: its sensor should be approx. 1 cm below the surface, and the pump must always stay under water ([paludarium](../../industrial_design/paludarium.md)).
+**Mounting location:** The obvious choice are the filter chambers of the Terra 30 (K2 or K3). Under the filter lid it is dark (no stray light) and calmer than in the front tank. Avoid K1, the Mistflow splashes there. The level must also suit the Mistflow: its sensor should be approx. 1 cm below the surface, and the pump must always stay under water ([paludarium](../../industrial_design/paludarium.md)).
 
 ### Maintenance: biofilm on the prism tip
 
