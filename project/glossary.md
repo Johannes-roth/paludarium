@@ -114,7 +114,19 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Schwingplatte | vibration plate | Plate of the Mistflow that makes the fog. The manufacturer calls it “vibration plate” |
 | Steckdose, Smart-Steckdose | outlet, smart outlet | Wall outlet. The smart one is switched over Matter and powers the aquarium lamp (E21) |
 | Tropfschlaufe | drip loop | Cable or hose hung down in a loop, so that water drips off at the lowest point and does not run on |
-| Vorrat, Vorratstank | stock, refill tank | Stock: the amount of RO water or fertilizer that is kept ready (not “supply”, that is Versorgung). Refill tank: the tank for it, built as a drop-in tank (E37). Where “tank” alone could mean the paludarium (Becken), write “refill tank” |
+| Vorrat, Vorratstank | stock, reservoir | Stock: the amount of RO water or fertilizer that is kept ready (not “supply”, that is Versorgung). Reservoir: the tank that holds it, built as a drop-in reservoir (E37). Always “reservoir” for these tanks, never just “tank”, because tank is the paludarium (Becken) |
+
+## Source tags
+
+The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text, translated in the files in the order of part C.
+
+| German | English | Meaning |
+|---|---|---|
+| `[Einschätzung]` | `[estimate]` | Own derivation |
+| `[gemessen]` | `[measured]` | Measured or tried out ourselves |
+| `[Händler]` | `[retailer]` | Retailer page |
+| `[Hersteller]` | `[manufacturer]` | Manual from the manufacturer, or manufacturer data at retailers |
+| `[Typenschild]` | `[nameplate]` | Read off the device itself |
 
 ## Plan and stages
 
