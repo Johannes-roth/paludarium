@@ -24,6 +24,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Dosierpumpe | dosing pump | Peristaltic pump (DFR0523), used for ATO and fertilizer |
 | Drehencoder, Encoder | rotary encoder, encoder | Knob with detents that can also be pressed, the only control on the device |
 | Dünger-Pumpe | fertilizer pump | Dosing pump for liquid fertilizer |
+| EC-Sonde, pH-Sonde, Handmessgerät (Sonde allein: probe) | EC probe, pH probe, handheld meter | Probe: the part of a sensor that sits in the water. Handheld meter: the external pH meter for the weekly measurement (E33) |
 | ESP32 | ESP32 | Small, low-cost microcontroller with Wi-Fi, the "brain" of the device |
 | Fremdlicht | stray light | Light from outside that disturbs an optical sensor, e.g. the tank lamp at the level sensors. Not the ambient light that the light sensor measures (Umgebungslicht) |
 | Füllstand, Füllstandssensor | water level, level sensor | Optical sensor (SEN0205) that reports wet or dry at its height. Level sensor 1 sits at the target level, level sensor 2 higher as overfill protection |
@@ -45,7 +46,6 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | RTC | RTC (*real-time clock*) | Clock with its own battery, keeps running without power and internet |
 | Rucksack, Rucksackboden | backpack, backpack bottom | The enclosure of the device that hangs beside the tank. The leak sensor lies on its bottom |
 | Schicht (Architektur) | layer | One of the three layers of the [architecture](../software_design/architecture.md): device, home network, cloud. Not the safety layers (Ebene der Sicherheit) |
-| Sonde, Handmessgerät | probe, handheld meter | Probe: the part of a sensor that sits in the water (EC, pH). Handheld meter: the external pH meter for the weekly measurement (E33) |
 | Strommesser | current sensor | INA219 module that measures the current of the fogger and the circulation pump |
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
@@ -185,6 +185,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Bauform | form factor | Physical shape of a part: TO-220, radial, module, THT, … |
 | Baugruppe | group | One of the groups A–G of the [connection table](../hardware_design/connection_table.md) |
 | Bauteil, Bauteilliste, Bauteilwert | part, parts list, part value | |
+| Bauteilgehäuse (Gehäuse eines Bauteils) | package, housing | Package of a chip or transistor (TO-220, DIP-8), housing of a sensor or the piezo. The enclosure of the device is “enclosure” (Gehäuse) |
 | Bilanz (der Pins) | pin budget | How many pins are used and how many are free |
 | Bootmodus, Strapping-Pin | boot mode, strapping pin | The level of a strapping pin of the ESP32 at start selects the boot mode |
 | Buck, Boost, Wandler, Regler | buck converter, boost converter, converter, regulator | Buck steps a voltage down, boost steps it up, both switching. A regulator here is linear |
@@ -192,7 +193,6 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
 | Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
-| Gehäuse (eines Bauteils) | package, housing | Package of a chip or transistor (TO-220, DIP-8), housing of a sensor or the piezo. The enclosure of the device is “enclosure” (Gehäuse) |
 | geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
 | H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
 | Hiccup-Modus | hiccup mode | The power supply switches off briefly on overload or short circuit and then tries again |
@@ -256,6 +256,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Lochraster | perfboard | |
 | Lötbrücke | solder jumper | |
 | Lötpunkt, Lötstift | solder pad, solder pin | |
+| mechanische Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
 | Pfostenbuchse | IDC socket | |
 | Platine | main board | The perfboard that carries all parts. The ESP32 sits on its own board, the DevKitC |
 | -polig (z. B. 4-polig) | -pin (e.g. 4-pin) | Number of contacts of a connector or pin header |
@@ -264,7 +265,6 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Schrumpfschlauch | heat-shrink tubing | |
 | Steckplatine | plug-in board | The EPLZON board (2.54 mm perfboard) that modules are plugged into with pin headers and socket headers (E49) |
 | Stiftleiste | pin header | |
-| Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
 | vorgecrimpt | pre-crimped | |
 | Wannenstecker | box header | |
 
