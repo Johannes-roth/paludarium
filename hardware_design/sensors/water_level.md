@@ -1,60 +1,60 @@
 ---
 type: topic
 status: current
-description: Füllstand mit zwei optischen Sensoren DFRobot SEN0205 auf zwei Pegelpunkten mit Prinzip, Anordnung, Einbauort und Wartung.
+description: Water level with two optical sensors DFRobot SEN0205 at two level points, with principle, arrangement, mounting location and maintenance.
 decisions: [E31, E92]
 ---
-# Füllstand
+# Water level
 
-## Entscheidung: der Klassiker, zwei optische Sensoren auf verschiedenen Höhen (E31)
+## Decision: the classic, two optical sensors at different heights (E31)
 
-Arbeitsniveau + Überfüllschutz, dazu Laufzeitgrenzen. Anordnung und Logik stehen [unten](#anordnung-zwei-pegelpunkte-statt-zwei-gleicher-sensoren) und in [control](../../software_design/firmware/control.md). Bewährt, billig, digital, nichts zu kalibrieren. Alternativen, die eher experimentell sind, werden nicht weiter verfolgt.
+Target level + overfill protection, plus run-time limits. Arrangement and logic are [below](#arrangement-two-level-points-instead-of-two-identical-sensors) and in [control](../../software_design/firmware/control.md). Proven, cheap, digital, nothing to calibrate. Alternatives that are rather experimental are not pursued further.
 
-## Gewählt: DFRobot SEN0205
+## Chosen: DFRobot SEN0205
 
-[Gravity: Photoelectric High Accuracy Liquid Level Sensor (SEN0205, Typ FS-IR02)](https://www.dfrobot.com/product-1470.html), Stand 18. Oktober 2026:
+[Gravity: Photoelectric High Accuracy Liquid Level Sensor (SEN0205, type FS-IR02)](https://www.dfrobot.com/product-1470.html), as of 18 October 2026:
 
-| Eigenschaft | Wert | Bedeutung für uns |
+| Property | Value | Meaning for us |
 |---|---|---|
-| Prinzip | Optisch (Prisma, IR), keine beweglichen Teile | Passt zu „keine beweglichen Teile“ |
-| Versorgung | 5 V | Betrieb an 5 V |
-| Ausgang | Digital-Pegel: low < 0,1 V, high > 4,6 V (bei 5 V), bis 12 mA. **Im Wasser High, in Luft Low** | Nicht direkt an 3,3-V-Eingänge. Anpassung über Schottky-Diode und Pull-up am MCP23017, ein abgefallenes Kabel liest dann „nass“ (E92, [Verbindungstabelle](../connection_table.md)) |
-| Genauigkeit | ±0,5 mm Schaltpunkt | Mehr als genug |
-| Bauform | 28 × 28 mm, PC-Gehäuse, 45 cm Kabel, Wandlerboard dabei | Halterung selbst drucken |
-| Temperatur | −25 bis 105 °C | Unkritisch |
-| Lebensdauer | Laut Hersteller 50.000 h | Rund 5,7 Jahre Dauerbetrieb |
-| Preis | 6,90 $ | Zwei Stück plus Ersatz kosten fast nichts |
+| Principle | Optical (prism, IR), no moving parts | Fits “no moving parts” |
+| Supply | 5 V | Operation at 5 V |
+| Output | Digital level: low < 0.1 V, high > 4.6 V (at 5 V), up to 12 mA. **High in water, Low in air** | Not directly to 3.3 V inputs. Adapted via Schottky diode and pull-up at the MCP23017, a cable that has come off then reads “wet” (E92, [connection table](../connection_table.md)) |
+| Accuracy | ±0.5 mm switching point | More than enough |
+| Form factor | 28 × 28 mm, PC housing, 45 cm cable, converter board included | Print the holder ourselves |
+| Temperature | −25 to 105 °C | Not critical |
+| Service life | According to the manufacturer 50,000 h | About 5.7 years of continuous operation |
+| Price | $6.90 | Two pieces plus a spare cost almost nothing |
 
-**Zu beachten:**
-- **Fremdlicht:** Der Hersteller warnt vor hellem Licht und direkter Sonne. Die Beckenleuchte strahlt direkt aufs Wasser → Sensoren beschattet montieren, z. B. in der Filterkammer oder hinter der Rückwand. Am Prototyp mit Licht an und aus testen.
-- **Biofilm** auf dem Prisma: siehe [unten](#wartung-biofilm-auf-der-prismenspitze) (Plausibilitätsregel, monatlich abwischen).
-- **Spritzwasser und Kondensat** an der Spitze könnten „nass“ vortäuschen, vor allem beim Überfüllsensor über der Wasserlinie bei laufendem Nebler. Am Prototyp prüfen.
+**Keep in mind:**
+- **Ambient light:** The manufacturer warns against bright light and direct sun. The tank lamp shines directly onto the water → mount the sensors shaded, e.g. in the filter chamber or behind the rear wall. Test on the prototype with the light on and off.
+- **Biofilm** on the prism: see [below](#maintenance-biofilm-on-the-prism-tip) (plausibility rule, wipe monthly).
+- **Splash water and condensation** on the tip could fake “wet”, above all at the overfill sensor above the waterline while the fogger runs. Check on the prototype.
 
-Ein Ultraschallsensor für einen kontinuierlichen Pegel ist verworfen (V23), die Recherche dazu steht im [Archiv](../../archive/09_sensorik_recherche.md#verworfen-ultraschall-v23).
+An ultrasonic sensor for a continuous level is rejected (V23), the research on it is in the [archive](../../archive/09_sensorik_recherche.md#verworfen-ultraschall-v23).
 
-## Füllstand und ATO
+## Water level and ATO
 
-### Prinzip der optischen Sensoren
+### Principle of the optical sensors
 
-Kleine Kunststoff- oder Edelstahlkörper (etwa daumennagelgroß, mit M8/M12-Gewinde oder Klebehalter) mit transparenter Prismenspitze. Innen sitzen eine IR-LED und ein Fototransistor. Ist die Spitze in Luft, wird das Licht intern reflektiert; taucht sie ins Wasser, bricht es hinaus und das Signal kippt digital um.
+Small plastic or stainless steel bodies (about the size of a thumbnail, with M8/M12 thread or adhesive holder) with a transparent prism tip. Inside sit an IR LED and a phototransistor. If the tip is in air, the light is reflected internally; if it dips into water, the light refracts out and the signal flips digitally.
 
-### Anordnung: zwei Pegelpunkte statt zwei gleicher Sensoren
+### Arrangement: two level points instead of two identical sensors
 
-| Sensor | Höhe | Funktion |
+| Sensor | Height | Function |
 |---|---|---|
-| **Sensor 1** | Arbeitsniveau | Meldet „Wasser gesunken“ → Peristaltikpumpe läuft, bis der Sensor wieder nass ist |
-| **Sensor 2** | Etwas höher | **Überfüllschutz.** Wird er jemals nass, ist etwas schiefgelaufen → Pumpe hart aus, Alarm |
+| **Sensor 1** | Target level | Reports “water has dropped” → peristaltic pump runs until the sensor is wet again |
+| **Sensor 2** | Somewhat higher | **Overfill protection.** If it ever gets wet, something has gone wrong → pump hard off, alarm |
 
-Dazu kommen in Software eine **maximale Pumplaufzeit pro Nachfüllvorgang und pro Tag** und physikalisch der **begrenzte Vorratsbehälter**. Für die sicherheitskritische Richtung (Überfüllen) gibt es damit vier unabhängige Schichten: Arbeitssensor, Überfüllsensor, Laufzeitwächter, Vorratsvolumen.
+On top of that come in software a **maximum pump run time per refill operation and per day** and physically the **limited reservoir**. For the safety-critical direction (overfilling) there are thus four independent layers of protection: target-level sensor, overfill sensor, run-time monitor, reservoir volume.
 
-**Offen:** welche Rolle die zwei Sensoren haben. Frage und Optionen stehen in [open_questions](../../project/open_questions.md) („Rolle der Füllstandssensoren klären“).
+**Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) (“Rolle der Füllstandssensoren klären”).
 
-Die Sensoren sitzen in einem **Beruhigungsrohr** (gegen Wellen, aus der Pumpen-Recherche). Die Firmware entprellt ihre Signale zusätzlich über die Zeit ([control](../../software_design/firmware/control.md)).
+The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time ([control](../../software_design/firmware/control.md)).
 
-**Einbauort:** Naheliegend sind die Filterkammern des Terra 30 (K2 oder K3). Unter dem Filterdeckel ist es dunkel (kein Fremdlicht) und ruhiger als im vorderen Becken. K1 meiden, dort spritzt der Mistflow. Der Pegel muss außerdem zum Mistflow passen: Dessen Sensor soll ca. 1 cm unter der Oberfläche liegen, und die Pumpe muss immer unter Wasser bleiben ([paludarium](../../industrial_design/paludarium.md)).
+**Mounting location:** The obvious choice are the filter chambers of the Terra 30 (K2 or K3). Under the filter lid it is dark (no ambient light) and calmer than in the front tank. Avoid K1, the Mistflow splashes there. The level must also suit the Mistflow: its sensor should be approx. 1 cm below the surface, and the pump must always stay under water ([paludarium](../../industrial_design/paludarium.md)).
 
-### Wartung: Biofilm auf der Prismenspitze
+### Maintenance: biofilm on the prism tip
 
-Algen oder Biofilm können irgendwann „dauerhaft nass“ vortäuschen. Dann füllt das System nie nach und der Pegel sinkt unbemerkt. Gegenmittel:
-- Die Spitze einmal im Monat bei der wöchentlichen pH-Messung kurz mitwischen.
-- Plausibilitätsregel in Software: **„Seit X Tagen kein einziger Nachfüllvorgang → Warnung“**. Bei einem offenen Becken mit Nebler ist „keine Verdunstung“ physikalisch unmöglich.
+Algae or biofilm can at some point fake “permanently wet”. Then the system never refills and the level drops unnoticed. Countermeasures:
+- Briefly wipe the tip once a month along with the weekly pH measurement.
+- Plausibility rule in software: **“No single refill operation for X days → warning”**. In an open tank with a fogger, “no evaporation” is physically impossible.

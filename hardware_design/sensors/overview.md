@@ -1,30 +1,30 @@
 ---
 type: topic
 status: current
-description: Was das Gerät misst, mit Verweisen auf die einzelnen Sensoren, und warum sie über I²C angebunden sind.
+description: What the device measures, with references to the individual sensors, and why they are connected over I²C.
 decisions: [E34, E100, E108]
 ---
-# Sensorik
+# Sensors
 
-Was das Gerät misst und wie die Sensoren angebunden sind. Was zu jedem Sensor gelernt wurde, welches Modell gewählt ist und warum, steht in seiner eigenen Datei (Spalte „Details“ unten), die kompakte Bauteilliste in [hardware_design/overview](../overview.md). Welche Modelle angesehen wurden, steht im [Archiv](../../archive/09_sensorik_recherche.md).
+What the device measures and how the sensors are connected. What was learned about each sensor, which model is chosen and why, is in its own file (column “Details” below), the compact parts list in [hardware_design/overview](../overview.md). Which models were looked at is in the [archive](../../archive/09_sensorik_recherche.md).
 
-## Übersicht: Was das Gerät misst
+## Overview: what the device measures
 
-| Messgröße | Im Gerät? | Wie | Details |
+| Quantity | In the device? | How | Details |
 |---|---|---|---|
-| Wassertemperatur | Ja, 2× (E70) | DS18B20 wasserdicht, je eigener GPIO, DFRobot KIT0021 | [temperature](temperature.md) |
-| Leitwert (EC) | Ja, **1×** (E35) | Atlas Mini Conductivity K 1.0 Kit (E69), I²C, galvanisch getrennt | [conductivity](conductivity.md) |
-| Füllstand | Ja, 2 Pegelpunkte | 2× optischer Sensor DFRobot SEN0205 | [water_level](water_level.md) |
-| Leckage | Ja, 1× (E79) | Adafruit 4965 im Boden des Rucksacks | [hardware_design/overview](../overview.md) |
-| Umgebungslicht | Ja | VEML7700, Modul Adafruit 4162 (E93) | [hardware_design/overview](../overview.md) |
-| Lüfterdrehzahl | Ja | Tacho-Signal des Noctua | [hardware_design/overview](../overview.md) |
-| Kühlkörpertemperatur | Ja (ab Stufe 3) | DS18B20 am Kühlkörper, am 1-Wire-Bus von Nr. 2 | [hardware_design/overview](../overview.md) |
-| Strom von Nebler und Umwälzpumpe | Ja, 2× (E109) | INA219-Module (Adafruit 904) in den Zuleitungen, U13 und U14 | [hardware_design/overview](../overview.md) |
-| **pH** | **Nein** | **Wöchentlich manuell mit externem Messgerät**, Wert als Eintrag auf der Plattform | [ph](ph.md) |
+| Water temperature | Yes, 2× (E70) | DS18B20 waterproof, each on its own GPIO, DFRobot KIT0021 | [temperature](temperature.md) |
+| Conductivity (EC) | Yes, **1×** (E35) | Atlas Mini Conductivity K 1.0 Kit (E69), I²C, galvanically isolated | [conductivity](conductivity.md) |
+| Water level | Yes, 2 level points | 2× optical sensor DFRobot SEN0205 | [water_level](water_level.md) |
+| Leak | Yes, 1× (E79) | Adafruit 4965 in the bottom of the backpack | [hardware_design/overview](../overview.md) |
+| Ambient light | Yes | VEML7700, module Adafruit 4162 (E93) | [hardware_design/overview](../overview.md) |
+| Fan speed | Yes | Tach signal of the Noctua | [hardware_design/overview](../overview.md) |
+| Heat-sink temperature | Yes (from stage 3) | DS18B20 on the heat sink, on the 1-Wire bus of no. 2 | [hardware_design/overview](../overview.md) |
+| Current of fogger and circulation pump | Yes, 2× (E109) | INA219 modules (Adafruit 904) in the supply lines, U13 and U14 | [hardware_design/overview](../overview.md) |
+| **pH** | **No** | **Weekly by hand with an external meter**, value as an entry on the platform | [ph](ph.md) |
 
-## Schnittstelle: I²C statt Modbus/RS485 (E34)
+## Interface: I²C instead of Modbus/RS485 (E34)
 
-- **RS485 mit Modbus-RTU** ist für Industrie, Landwirtschaft und lange Kabelwege gedacht. Sensoren dieser Klasse brauchen typischerweise eine eigene Versorgung (z. B. 10–30 V beim DFRobot SEN0708) und einen RS485-Transceiver am Controller. Am Nano-Becken mit Kabelwegen von wenigen Zentimetern bringt das nichts.
-- **I²C** geht direkt an den ESP32, mehrere Sensoren teilen sich zwei Leitungen, und gängige Sensorboards (z. B. Atlas Scientific EZO) unterstützen es.
-- **Zwei I²C-Busse (E108):** Am ersten hängt nur der MCP23017 mit den Sicherheitssignalen (Füllstand, Leck, Watchdog, Lastschalter). Am zweiten hängen RTC, Lichtsensor, EZO-EC und die beiden Strommesser. Ein hängendes Modul am zweiten Bus kann so die Sicherheitssignale nicht blockieren (E100). Adressen am zweiten Bus: Lichtsensor 0x10, Strommesser 0x40 und 0x41, EZO-EC 0x64, RTC 0x68 ([Verbindungstabelle](../connection_table.md), C04).
-- **Analoge Ausgänge** meiden: Der ADC des ESP32 ist ungenau (siehe V2 in [decisions](../../project/decisions.md)). Wenn ein Sensor nur analog kann, dann nur mit externem ADC.
+- **RS485 with Modbus RTU** is meant for industry, agriculture and long cable runs. Sensors of this class typically need their own supply (e.g. 10–30 V for the DFRobot SEN0708) and an RS485 transceiver at the controller. At a nano tank with cable runs of a few centimeters this brings nothing.
+- **I²C** goes directly to the ESP32, several sensors share two lines, and common sensor boards (e.g. Atlas Scientific EZO) support it.
+- **Two I²C buses (E108):** The first carries only the MCP23017 with the safety signals (water level, leak, watchdog, load switches). The second carries the RTC, light sensor, EZO-EC and the two current sensors. A hanging module on the second bus thus cannot block the safety signals (E100). Addresses on the second bus: light sensor 0x10, current sensors 0x40 and 0x41, EZO-EC 0x64, RTC 0x68 ([connection table](../connection_table.md), C04).
+- **Avoid analog outputs:** The ADC of the ESP32 is inaccurate (see V2 in [decisions](../../project/decisions.md)). If a sensor can only do analog, then only with an external ADC.

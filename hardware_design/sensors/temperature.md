@@ -1,31 +1,31 @@
 ---
 type: topic
 status: current
-description: Wassertemperatur mit zwei DS18B20 (DFRobot KIT0021), die Erkenntnisse zu Genauigkeit und Abgleich und die Montage.
+description: Water temperature with two DS18B20 (DFRobot KIT0021), the findings on accuracy and calibration, and the mounting.
 decisions: [E70]
 ---
-# Temperatur
+# Temperature
 
-## Erkenntnisse
+## Findings
 
-- **±0,5 °C beim DS18B20 klingt schlecht, ist aber unkritisch.** Es ist die *Worst-Case*-Toleranz des Chips über den Bereich −10 bis +85 °C. Für die Tiere ist es egal, ob das Becken 22,0 oder 22,4 °C hat. Wichtig sind **Stabilität und Wiederholbarkeit**, und die sind gut. Auflösung: 0,0625 °C bei 12 bit.
-- **Der eigentliche Haken:** Die Sicherheitsregel sperrt das Heizen, wenn sich die Fühler um mehr als ca. 1 °C widersprechen. Zwei DS18B20, die je ±0,5 °C danebenliegen, dürfen sich laut Datenblatt aber um bis zu 1,0 °C unterscheiden. Das gäbe Fehlauslösungen. **Lösung:** einmaliger **Offset-Abgleich bei der Inbetriebnahme** (alle Fühler zusammen in dasselbe Wasser, Abweichungen als Korrektur speichern). Danach liegen sie typischerweise wenige Hundertstel auseinander.
-- **PT1000 ist bei 22 °C kaum genauer.** Klasse B nach IEC 60751 heißt ±(0,3 + 0,005 · T) °C, bei 22 °C also etwa ±0,41 °C. Die ±0,3 °C von Atlas gelten bei 0 °C. Dazu braucht ein PT1000 eine analoge Auswertung und einen ADC-Kanal.
-- **Gemeinsamer 1-Wire-Bus ist ein gemeinsamer Fehlerpunkt:** Hängen beide DS18B20 am selben GPIO, legt ein Kurzschluss oder ein defekter Fühler den Bus lahm und damit beide Werte. Abhilfe: jeder DS18B20 an einem **eigenen GPIO**.
-- **Nur ein Messprinzip, gemeinsame Fehler abfangen (E70):** Beide Fühler sind DS18B20 an derselben Versorgung. Nach einem Spannungseinbruch meldet ein DS18B20 genau 85,0 °C (Startwert seines Registers), bei Lesefehlern −127 °C, im ungünstigen Fall beide gleichzeitig. Dann wären sie sich einig, und die Regelung hielte ein normales Becken für zu heiß und würde eventuell kühlen. Deshalb verwirft die Firmware genau diese Werte und jede Messung mit falscher Prüfsumme (CRC) ([control](../../software_design/firmware/control.md)). Gegen gemeinsames Herausrutschen hilft die getrennte Montage (siehe Ergebnis).
-- **Gefälschte DS18B20** sind bei Billigsonden verbreitet und teils ungenauer. Bei bekannten Händlern kaufen.
+- **±0.5 °C for the DS18B20 sounds bad, but is not critical.** It is the *worst-case* tolerance of the chip over the range −10 to +85 °C. For the animals it does not matter whether the tank is at 22.0 or 22.4 °C. What matters is **stability and repeatability**, and those are good. Resolution: 0.0625 °C at 12 bit.
+- **The real catch:** The safety rule disables heating if the probes disagree by more than approx. 1 °C. Two DS18B20 that are each off by ±0.5 °C may, according to the datasheet, differ by up to 1.0 °C. That would cause false trips. **Solution:** a one-time **offset calibration at commissioning** (all probes together in the same water, store the deviations as corrections). After that they are typically a few hundredths apart.
+- **PT1000 is hardly more accurate at 22 °C.** Class B to IEC 60751 means ±(0.3 + 0.005 · T) °C, so at 22 °C about ±0.41 °C. The ±0.3 °C from Atlas apply at 0 °C. On top of that, a PT1000 needs analog evaluation and an ADC channel.
+- **A shared 1-Wire bus is a shared point of failure:** If both DS18B20 hang on the same GPIO, a short circuit or a defective probe brings the bus down and with it both values. Remedy: each DS18B20 on its **own GPIO**.
+- **Only one measuring principle, catch common faults (E70):** Both probes are DS18B20 on the same supply. After a voltage dip a DS18B20 reports exactly 85.0 °C (start value of its register), on read errors −127 °C, in the unfavorable case both at the same time. Then they would agree, and the control would take a normal tank for too hot and might cool. That is why the firmware discards exactly these values and every reading with a wrong checksum (CRC) ([control](../../software_design/firmware/control.md)). Against both slipping out together, separate mounting helps (see Result).
+- **Fake DS18B20** are common in cheap probes and partly less accurate. Buy from known retailers.
 
-## Gewählt: 2× DFRobot DS18B20
+## Chosen: 2× DFRobot DS18B20
 
-Gewählt ist das DFRobot KIT0021: Edelstahlhülse 6 × 35 mm, ±0,5 °C (−10 bis +85 °C), 90 cm Kabel, Adapter mit Pull-up. Die angesehenen Kandidaten (Stand 18. Oktober 2026) stehen im [Archiv](../../archive/09_sensorik_recherche.md#temperatur).
+Chosen is the DFRobot KIT0021: stainless steel sleeve 6 × 35 mm, ±0.5 °C (−10 to +85 °C), 90 cm cable, adapter with pull-up. The candidates looked at (as of 18 October 2026) are in the [archive](../../archive/09_sensorik_recherche.md#temperatur).
 
-## Ergebnis
+## Result
 
-| Fühler | Prinzip | Anschluss | Rolle |
+| Probe | Principle | Interface | Role |
 |---|---|---|---|
-| DS18B20 Nr. 1 | Digital, 1-Wire | Eigener GPIO | Regelung, Temperaturkompensation EC |
-| DS18B20 Nr. 2 | Digital, 1-Wire | Eigener GPIO | Redundanz |
+| DS18B20 no. 1 | Digital, 1-Wire | Own GPIO | Control, temperature compensation EC |
+| DS18B20 no. 2 | Digital, 1-Wire | Own GPIO | Redundancy |
 
-Kein dritter Wert, keine 2-aus-3-Logik: Bei Widerspruch oder Ausfall wird das Heizen gesperrt (E70, V50).
+No third value, no 2-out-of-3 logic: on disagreement or failure, heating is disabled (E70, V50).
 
-**Montage:** Beide Fühler an **verschiedenen Stellen**, beide sicher unter dem niedrigsten Wasserstand (unter dem ATO-Startpunkt). Sonst messen sie gemeinsam Luft, wenn sie zusammen herausrutschen. Nicht direkt neben die Rohre oder den Heizer ([cooling](../actuators/cooling.md)). Konkrete Orte und der Vergleich mit einem Referenzthermometer vor dem Einbau: [open_questions](../../project/open_questions.md).
+**Mounting:** Both probes at **different places**, both safely below the lowest water level (below the ATO start point). Otherwise they measure air together if they slip out together. Not directly next to the pipes or the heater ([cooling](../actuators/cooling.md)). Concrete places and the comparison with a reference thermometer before installation: [open_questions](../../project/open_questions.md).

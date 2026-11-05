@@ -1,60 +1,60 @@
 ---
 type: topic
 status: current
-description: Warum es keine pH-Sonde im Gerät gibt und was das für das Handmessgerät und den Rest des Konzepts bedeutet.
+description: Why there is no pH probe in the device and what that means for the handheld meter and the rest of the concept.
 decisions: [E33]
 ---
-# pH-Wert
+# pH value
 
-## Erkenntnis: Die pH-Elektrode ist ein Verschleißteil
+## Finding: the pH electrode is a wear part
 
-Eine pH-Elektrode wird **sicher kaputtgehen**. Die Qualität entscheidet nur, wie oft man kalibrieren muss und wann sie ersetzt werden muss.
+A pH electrode **will certainly fail**. The quality only decides how often you have to calibrate and when it has to be replaced.
 
-**Warum sie altert:** Eine pH-Elektrode besteht aus zwei Halbzellen, der Messelektrode (dünne Glasmembran) und der Referenzelektrode (meist Silber/Silberchlorid in KCl-Elektrolyt, mit einem Diaphragma zum Wasser hin). Gemessen wird die Spannung zwischen beiden. Die Glasmembran wird mit der Zeit träger, der eigentliche Schwachpunkt ist aber fast immer die **Referenzseite**: Das Diaphragma verstopft durch Biofilm, Proteine oder Ausfällungen, und der Elektrolyt verdünnt sich oder wird verunreinigt. In nährstoffreichem, biologisch aktivem Aquarienwasser ist genau das das Hauptproblem.
+**Why it ages:** A pH electrode consists of two half cells, the measuring electrode (thin glass membrane) and the reference electrode (usually silver/silver chloride in KCl electrolyte, with a diaphragm toward the water). What is measured is the voltage between the two. The glass membrane gets slower over time, but the real weak point is almost always the **reference side**: the diaphragm clogs with biofilm, proteins or precipitates, and the electrolyte gets diluted or contaminated. In nutrient-rich, biologically active aquarium water exactly this is the main problem.
 
-**Was Kalibrieren leistet:** Es korrigiert den **Offset** (Spannung bei pH 7, ideal 0 mV) und die **Steilheit** (theoretisch 59,16 mV pro pH-Einheit bei 25 °C). Es korrigiert **nicht**: träge Ansprechzeit, verrauschte Werte, Nichtlinearität an den Skalenenden und vor allem nichts in der Zeit *zwischen* zwei Kalibrierungen.
+**What calibration achieves:** It corrects the **offset** (voltage at pH 7, ideally 0 mV) and the **slope** (theoretically 59.16 mV per pH unit at 25 °C). It does **not** correct: slow response time, noisy values, nonlinearity at the ends of the scale and above all nothing in the time *between* two calibrations.
 
-**Gesundheitszustand ablesen:** Offset und Steilheit aus der Kalibrierung *sind* der Zustand der Elektrode.
+**Reading the state of health:** Offset and slope from the calibration *are* the state of the electrode.
 
-| Steilheit | Zustand |
+| Slope | State |
 |---|---|
-| 95–102 % | Neu / gesund |
-| 85–95 % | Brauchbar, öfter kalibrieren |
-| < 85 % | Ersatz beschaffen |
-| < 80 % | Unbrauchbar |
+| 95–102 % | New / healthy |
+| 85–95 % | Usable, calibrate more often |
+| < 85 % | Get a replacement |
+| < 80 % | Unusable |
 
-Ein Offset über ±30 mV bei pH 7 deutet auf ein Problem der Referenz hin, selbst wenn die Steilheit noch gut ist.
+An offset above ±30 mV at pH 7 points to a problem of the reference, even if the slope is still good.
 
-**Bauarten unterscheiden sich:**
-- **Einfach- vs. Doppelkammer-Referenz** (single/double junction): Doppelkammer ist deutlich robuster gegen Vergiftung durch Sulfide und Proteine, im Aquarium ein echter Vorteil.
-- **Diaphragma:** Keramik ist Standard, verstopft aber am ehesten. PTFE oder offene Diaphragmen sind unempfindlicher gegen Schmutz, teils aber driftanfälliger.
-- **Gelgefüllt vs. nachfüllbar:** Gel ist wartungsfrei, aber Verschleißteil im Wortsinn. Nachfüllbare halten länger, brauchen frisches KCl und aufrechte Einbaulage.
-- **ISFET/Feststoff:** Ohne Glasmembran, robust, trocken lagerbar, driften aber trotzdem über die Referenz und sind teurer.
+**Types differ:**
+- **Single vs. double junction reference** (single/double junction): double junction is clearly more robust against poisoning by sulfides and proteins, a real advantage in an aquarium.
+- **Diaphragm:** Ceramic is standard, but clogs most easily. PTFE or open diaphragms are less sensitive to dirt, but partly more prone to drift.
+- **Gel-filled vs. refillable:** Gel is maintenance-free, but a wear part in the literal sense. Refillable ones last longer, need fresh KCl and an upright mounting position.
+- **ISFET/solid state:** Without a glass membrane, robust, can be stored dry, but still drift via the reference and are more expensive.
 
-**Realistische Lebensdauer im Aquarium:** gelgefüllte Standardelektrode 6–12 Monate, ordentliche Industriesonde mit Doppelkammer-Referenz eher 18–24 Monate. DFRobot gibt für seine Industriesonde im Dauerbetrieb mehr als ein halbes Jahr an, je nach Wasserqualität.
+**Realistic service life in an aquarium:** gel-filled standard electrode 6–12 months, a decent industrial probe with double junction reference rather 18–24 months. DFRobot states more than half a year for its industrial probe in continuous operation, depending on water quality.
 
-## Konsequenz: keine pH-Sonde im Gerät (E33)
+## Consequence: no pH probe in the device (E33)
 
-**pH wird einmal pro Woche manuell mit einem externen Messgerät gemessen.** Der Wert wird als manueller Eintrag auf der Plattform erfasst.
+**pH is measured once a week by hand with an external meter.** The value is recorded as a manual entry on the platform.
 
-Begründung:
-- Eine Dauersonde ist teuer (Kits ca. 65–175 $, im Konzept sogar doppelt plus Isolatorboards) und muss alle 6–24 Monate ersetzt werden.
-- Man kann sich trotzdem nicht auf sie verlassen: Um unbemerkte Drift zu erkennen, müsste man ohnehin regelmäßig von Hand gegenprüfen. Dann kann die Handmessung auch gleich die Messung sein.
-- Weniger Bauteile im Wasser, keine galvanische Trennung pH ⟷ Leitwert, weniger Kalibrieraufwand.
-- Passt zu „Reasonable bleiben“: Der pH-Wert ändert sich in einem eingefahrenen Becken langsam.
+Reasons:
+- A permanent probe is expensive (kits approx. $65–175, in the concept even double plus isolator boards) and has to be replaced every 6–24 months.
+- You still cannot rely on it: to detect unnoticed drift, you would have to cross-check regularly by hand anyway. Then the manual measurement can just as well be the measurement.
+- Fewer parts in the water, no galvanic isolation pH ⟷ conductivity, less calibration effort.
+- Fits “Reasonable bleiben”: the pH value changes slowly in an established tank.
 
-## Was die Erkenntnisse für das Handmessgerät bedeuten
+## What the findings mean for the handheld meter
 
-Das Handmessgerät hat dieselbe Art Elektrode und altert genauso. Deshalb:
-- **Kalibrierwerte mitschreiben** (Steilheit und Offset mit Datum, sofern das Gerät sie anzeigt), z. B. als Eintrag auf der Plattform. Elektroden sterben nicht plötzlich, man sieht die Verschlechterung Monate im Voraus.
-- **Gelegentlicher Einpunkt-Check** mit pH-7-Puffer: nicht kalibrieren, nur ablesen.
-- **Unabhängige Gegenprobe:** Mit einem KH-Tropfentest lässt sich aus pH und KH der CO2-Gehalt berechnen. Das kann die Plattform übernehmen und ergibt gleichzeitig eine Plausibilitätsprüfung.
-- Beim Kauf auf **Doppelkammer-Referenz** und eine **tauschbare Elektrode** achten.
+The handheld meter has the same kind of electrode and ages just the same. Therefore:
+- **Write down the calibration values** (slope and offset with date, if the meter shows them), e.g. as an entry on the platform. Electrodes do not die suddenly, you see the deterioration months in advance.
+- **Occasional one-point check** with pH 7 buffer: do not calibrate, only read.
+- **Independent cross-check:** With a KH drop test, the CO2 content can be calculated from pH and KH. The platform can do that, and it gives a plausibility check at the same time.
+- When buying, look for a **double junction reference** and a **replaceable electrode**.
 
-## Folgen für den Rest des Konzepts
+## Consequences for the rest of the concept
 
-Ohne pH-Sonde ist das CO2 rein zeitgesteuert, und das Gerät hat keine eigenen CO2-Diagnosen. Was das für Dosierung, Diagnosen, Ausfälle und Wartung heißt, steht in [firmware](../../software_design/firmware/) und [co2](../actuators/co2.md). Die Gegenüberstellung mit dem verworfenen pH-Konzept steht im [Archiv](../../archive/09_ph_konzept_alt.md#aus-09-folgen-für-den-rest-des-konzepts).
+Without a pH probe, CO2 is purely time-controlled, and the device has no CO2 diagnostics of its own. What that means for dosing, diagnostics, failures and maintenance is in [firmware](../../software_design/firmware/) and [co2](../actuators/co2.md). The comparison with the rejected pH concept is in the [archive](../../archive/09_ph_konzept_alt.md#aus-09-folgen-für-den-rest-des-konzepts).
 
-**Bewusst akzeptiert:** Das Gerät merkt nicht selbst, wenn die CO2-Flasche leer ist oder zu viel CO2 ins Wasser geht. Eine leere Flasche ist für die Tiere ungefährlich. Gegen Überdosierung schützt die passive Drossel (Ebene 3). Deshalb ist die konservative Einstellung des Nadelventils besonders wichtig.
+**Deliberately accepted:** The device does not notice by itself when the CO2 cylinder is empty or too much CO2 goes into the water. An empty cylinder is harmless for the animals. Against overdosing, the passive restriction protects (safety layer 3). That is why the conservative setting of the needle valve is especially important.
 
-Die angesehenen pH-Sensoren stehen im [Archiv](../../archive/09_sensorik_recherche.md#angesehene-ph-sensoren), das verworfene pH-Konzept mit den Textstellen, die dafür aus den anderen Dateien verschoben wurden, ebenfalls ([altes pH-Konzept](../../archive/09_ph_konzept_alt.md)).
+The pH sensors looked at are in the [archive](../../archive/09_sensorik_recherche.md#angesehene-ph-sensoren), and so is the rejected pH concept with the passages that were moved there from the other files for it ([old pH concept](../../archive/09_ph_konzept_alt.md)).
