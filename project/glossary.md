@@ -107,10 +107,15 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 
 | German | English | Meaning |
 |---|---|---|
-| Durchflussregler | flow regulator | Part of the Terra 30 that sets the flow of the cascade |
+| Auslass (des Terra 30) | outflow point | Where outflow pipe A ends at the top, above the cascade spillway. Name as in the ADA manual |
+| Durchflussregler | flow rate controller | Part of the Terra 30 between outflow pipes B and A that sets the flow of the cascade (low, medium, high). Name as in the ADA manual |
 | Filterkammer | filter chamber | One of the three chambers K1–K3 of the filter behind the rear wall of the tank |
 | Heizbetrieb, Kühlbetrieb | heating mode, cooling mode | The two directions of the Peltier element: heating the water (stage 4) or cooling it |
-| Kaskadenrinne, Rinne | cascade gutter, gutter | Cascade gutter: gutter above the rear wall of the Terra 30, the water runs from it over the mats. Gutter: any open channel that leads drops away |
+| Kaskadenrinne | cascade spillway | Channel above the rear wall of the Terra 30, the water runs from it over the mats. Name as in the ADA manual |
+| Rinne | gutter | Any other open channel that leads drops away, e.g. the condensation gutter under the heat sink |
+| Rohr A, Rohr B, Rohr C, Bogen | outflow pipe A, B, C, elbow | The pipes of the Terra 30 from the pump (C) to the outflow point (A). Outflow pipe A is the elbow. Names as in the ADA manual |
+| Rückschlagloch | backflow preventing hole | Hole of 2 mm in the elbow (outflow pipe A). Name as in the ADA manual, which does not say what it is for |
+| Schlitze (in der Filterwand) | inflow slits | Slits at the bottom of the filter wall, through which the water flows from the front tank into the filter chambers. Name as in the ADA manual. The slots in the backpack bottom stay “slots” |
 | Schwingplatte | vibration plate | Plate of the Mistflow that makes the fog. The manufacturer calls it “vibration plate” |
 | Steckdose, Smart-Steckdose | outlet, smart outlet | Wall outlet. The smart one is switched over Matter and powers the aquarium lamp (E21) |
 | Tropfschlaufe | drip loop | Cable or hose hung down in a loop, so that water drips off at the lowest point and does not run on |
