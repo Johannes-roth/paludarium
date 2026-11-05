@@ -1,92 +1,92 @@
 ---
 type: topic
 status: current
-description: "Anbindung an Apple Home über Matter: Rolle von Apple Home, Modi statt Bauteile, Aufwachen und Licht, Einrichtung."
+description: "Connection to Apple Home over Matter: role of Apple Home, modes instead of parts, waking up and light, setup."
 decisions: [E18, E19, E20, E21, E22, E50]
 ---
-# Apple Home und Matter
+# Apple Home and Matter
 
-## Rolle von Apple Home
+## Role of Apple Home
 
-**Im Alltag ist die Web-App die Zentrale, Apple Home nur Zusatz (E50).**
+**In daily use the web app is the control center, Apple Home only an extra (E50).**
 
-- Apple Home liefert nur, was die Web-App nicht kann: **Signale aus dem Apple-Ökosystem** (Schlafrhythmus, Aufwachen) und die **Verbindung zur Matter-Steckdose** der Lampe.
-- Bequeme Dinge wie „Tag starten“ darf es in Apple Home **zusätzlich** geben, aber nie nur dort. Alles, was in Apple Home geht, geht immer auch in der Web-App.
-- Messwerte und Bedienung gehören auf die eigene Plattform ([platform](platform.md)). Was zusätzlich in Apple Home sichtbar ist, ist Nice-to-have.
-- Die **Einrichtung** über Apple Home ist in Ordnung (siehe unten).
+- Apple Home provides only what the web app cannot do: **signals from the Apple ecosystem** (sleep rhythm, waking up) and the **connection to the Matter outlet** of the lamp.
+- Convenient things like “Start day” may exist in Apple Home **in addition**, but never only there. Everything that works in Apple Home also always works in the web app.
+- Measured values and operation belong on our own platform ([platform](platform.md)). What is additionally visible in Apple Home is nice-to-have.
+- **Setup** via Apple Home is fine (see below).
 
-**Hub:** Ein neues Apple TV (geplant) dient als Home-Hub. Automationen laufen darauf lokal, auch ohne Internet, solange WLAN und Apple TV laufen.
+**Hub:** A new Apple TV (planned) serves as the home hub. Automations run on it locally, even without internet, as long as Wi-Fi and Apple TV are running.
 
-## Was Apple Home versteht
+## What Apple Home understands
 
-Apple Home kennt nur eine feste Liste von Standard-Gerätetypen (Lampen, Steckdosen, Schalter, Thermostate, verschiedene Sensoren). Eigene Gerätetypen gibt es nicht, und selbst offizielle Matter-Typen werden nicht immer angenommen (bekanntes Beispiel: Matter-Wasserventil wird abgelehnt).
+Apple Home knows only a fixed list of standard device types (lamps, outlets, switches, thermostats, various sensors). Custom device types do not exist, and even official Matter types are not always accepted (known example: Matter water valve is rejected).
 
-→ Das Gerät tritt als **Sammlung von Standardbausteinen** auf. pH, Leitwert, Füllstände und Diagnosen lassen sich nicht darstellen und gehören auf die Plattform.
+→ The device appears as a **collection of standard building blocks**. pH, conductivity, water levels and diagnostics cannot be displayed and belong on the platform.
 
-## Modi statt Bauteile
+## Modes instead of parts
 
-Nach außen werden **Absichten** freigegeben, keine Aktoren:
+**Intentions** are exposed to the outside, not actuators:
 
-| In Apple Home | Zweck |
+| In Apple Home | Purpose |
 |---|---|
-| Schalter „Tag beginnt“ | Empfängt den Aufwach-Trigger vom iPhone. Von Hand einschalten = Tag starten, ausschalten = Tagesstart zurücksetzen (E18, ob Apple Home das zulässt, ist offen, siehe unten). Doppelt zur Web-App |
-| Sensor „Licht soll an sein“ | Steuert über eine Automation die Licht-Steckdose |
-| Schalter „Nachtruhe“ | Optional |
-| Schalter „Nebel erlaubt“ | Optional (Nice-to-have) |
-| Schalter „Wartung“ | Optional |
-| Temperatursensor | Optional (Nice-to-have) |
-| Leckage-/Alarmsensor | Optional, zusätzlicher Benachrichtigungsweg unabhängig vom eigenen Backend |
+| Switch “Day starts” | Receives the wake-up trigger from the iPhone. Switch on by hand = start the day, switch off = reset the day start (E18, whether Apple Home allows that is open, see below). Duplicate of the web app |
+| Sensor “Light should be on” | Controls the light outlet via an automation |
+| Switch “Quiet hours” | Optional |
+| Switch “Fog allowed” | Optional (Nice-to-have) |
+| Switch “Maintenance” | Optional |
+| Temperature sensor | Optional (Nice-to-have) |
+| Leak sensor/alarm sensor | Optional, additional notification path independent of our own backend |
 
-**CO2-Ventil, ATO-Pumpe und Heizung tauchen in Apple Home nicht auf.** Passt zum Prinzip „das Gerät hat das letzte Wort“.
+**CO2 valve, ATO pump and heating do not appear in Apple Home.** Fits the principle “the device has the last word”.
 
-**Optional, nicht Teil des Geräts: Leckagesensor unter dem Becken.** Ein eigener Apple-Home-Sensor als zusätzliche Sicherheit, unabhängig vom ESP32 und vom Backend (V58). Kandidat: **IKEA KLIPPBOK** (Matter über Thread, kein IKEA-Hub nötig, eigener Signalton auch ohne Verbindung, ca. 7 €, zwei AAA-Batterien). Braucht einen Home-Hub mit Thread, z. B. Apple TV 4K mit 128 GB. Ein Test nennt gelegentliche Verbindungsabbrüche nach dem Koppeln.
+**Optional, not part of the device: leak sensor under the tank.** A separate Apple Home sensor as additional safety, independent of the ESP32 and the backend (V58). Candidate: **IKEA KLIPPBOK** (Matter over Thread, no IKEA hub needed, its own signal tone even without a connection, approx. €7, two AAA batteries). Needs a home hub with Thread, e.g. Apple TV 4K with 128 GB. One test reports occasional dropped connections after pairing.
 
-Welche Matter-Gerätetypen sich jeweils am besten eignen, auch für den Schalter „Tag beginnt“, muss am Prototyp getestet werden ([open_questions](../project/open_questions.md), „Apple Home“).
+Which Matter device types suit each case best, also for the switch “Day starts”, has to be tested on the prototype ([open_questions](../project/open_questions.md), „Apple Home“).
 
-## Ablauf: Aufwachen und Licht
+## Sequence: waking up and light
 
-**Das Gerät ist das Gehirn, Apple Home ist nur das Relais.**
+**The device is the brain, Apple Home is only the relay.**
 
 ```
-iPhone: Schlafmodus endet / Wecker
-   │  Kurzbefehle-Automation „Beim Aufwachen“
+iPhone: sleep mode ends / alarm clock
+   │  Shortcuts automation “Waking Up”
    ▼
-Apple Home: setzt Schalter „Tag beginnt“ am Gerät
+Apple Home: sets switch “Day starts” on the device
    ▼
-Gerät: berechnet den Tag (Licht, CO2, Nebel)
-   │  setzt Sensor „Licht soll an sein“ = aktiv
+Device: calculates the day (light, CO2, fog)
+   │  sets sensor “Light should be on” = active
    ▼
-Apple Home: Automation „Sensor aktiv → Steckdose an“
+Apple Home: automation “Sensor active → outlet on”
    ▼
-Matter-Steckdose: Beckenleuchte an
-   │  … nach 8 Stunden: Sensor inaktiv → Steckdose aus
+Matter outlet: tank lamp on
+   │  … after 8 hours: sensor inactive → outlet off
    ▼
-Gerät: Umgebungslichtsensor prüft, ob es wirklich hell ist
+Device: ambient light sensor checks whether it is really bright
 ```
 
-- Die ganze Logik liegt auf dem Gerät (und den Einstellungen auf der Plattform). Apple Home führt nur zwei sehr einfache Automationen aus.
-- Kommt kein Aufwach-Signal, startet das Gerät zur Fallback-Uhrzeit mit dem Default (siehe [operation](firmware/operation.md)).
-- Starten und Zurücksetzen gehen immer auch in der Web-App (E50).
-- „Beim Aufwachen“ ist eine **persönliche Automation in der Kurzbefehle-App** und läuft auf dem iPhone, nicht auf dem Apple TV.
+- All the logic is on the device (and the settings on the platform). Apple Home runs only two very simple automations.
+- If no wake-up signal arrives, the device starts at the fallback time with the default (see [operation](firmware/operation.md)).
+- Starting and resetting also always work in the web app (E50).
+- “Waking Up” is a **personal automation in the Shortcuts app** and runs on the iPhone, not on the Apple TV.
 
-**Schwachstelle:** Fällt das Apple TV aus, schaltet das Licht nicht. Für einige Stunden keine Gefahr. Das Gerät merkt es über die Diagnose „Licht soll an, aber dunkel“ und warnt.
+**Weak point:** If the Apple TV fails, the light does not switch. No danger for a few hours. The device notices it through the diagnosis “Light should be on, but dark” and warns.
 
-## Einrichtung
+## Setup
 
-Gilt für ein Gerät, das nur ein Nutzer hat. Am Gerät selbst gibt es dafür keine Funktionen (V36).
+Applies to a device that has only one user. There are no functions for it on the device itself (V36).
 
-- **Koppeln:** Ein noch nicht gekoppeltes Matter-Gerät öffnet das Pairing nach dem Start von selbst. Man scannt den Code mit der Home-App. Dabei übergibt Apple Home per Bluetooth auch die WLAN-Zugangsdaten. Der Code steht auf einem Aufkleber unter dem Gerät und in einer `.env`-Datei, die per `.gitignore` nicht ins Repo kommt. Im Repo selbst steht er nicht, auch nicht, solange es privat ist.
-- **Zugang zum Backend:** Wird beim Flashen fest in die Firmware eingetragen. Der Schlüssel kommt dabei aus der `.env`-Datei, nicht aus dem Code im Repo. Damit gehört das Gerät automatisch zum eigenen Konto, ein Verknüpfungscode ist nicht nötig.
-- **WLAN-Wechsel** (neuer Router, neues Passwort): Apple Home ändert die WLAN-Daten nicht nachträglich. Deshalb den Speicher des ESP32 per USB am Laptop löschen und neu koppeln. Passiert alle paar Jahre.
-- **Werksreset:** genauso, per USB am Laptop.
+- **Pairing:** A Matter device that is not yet paired opens pairing by itself after start-up. You scan the code with the Home app. In doing so, Apple Home also hands over the Wi-Fi credentials via Bluetooth. The code is on a sticker under the device and in a `.env` file that does not go into the repo because of `.gitignore`. It is not in the repo itself, not even as long as it is private.
+- **Access to the backend:** Is entered permanently into the firmware when flashing. The key comes from the `.env` file in the process, not from the code in the repo. This way the device automatically belongs to our own account, a linking code is not needed.
+- **Changing Wi-Fi** (new router, new password): Apple Home does not change the Wi-Fi data afterwards. Therefore erase the memory of the ESP32 over USB on the laptop and pair again. Happens every few years.
+- **Factory reset:** the same way, over USB on the laptop.
 
-## Technische Rahmenbedingungen
+## Technical constraints
 
-- **Matter über WLAN**, nicht Thread. Das Gerät braucht WLAN ohnehin für die Cloud.
-- **Firmware muss selbst ein Matter-Gerät sein** (z. B. über das Matter-SDK von Espressif). ESPHome fällt weg, weil kein Home Assistant vorhanden ist.
-- **Apple-TV-Kauf:** Das Modell mit Ethernet ist auch Thread Border Router (nützlich für spätere andere Geräte). Die günstigere Variante ohne Ethernet hat kein Thread. Für das Paludarium selbst egal. Vor dem Kauf aktuelle Modelle prüfen ([open_questions](../project/open_questions.md), „Apple-TV-Modell“).
-- **Zertifizierung:** Für den Eigengebrauch nicht nötig, Apple Home zeigt dann nur die Warnung „nicht zertifiziert“. Erst relevant, wenn das Gerät verkauft werden soll (Kosten für offizielle Matter-Zertifizierung).
+- **Matter over Wi-Fi**, not Thread. The device needs Wi-Fi anyway for the cloud.
+- **The firmware itself must be a Matter device** (e.g. via the Matter SDK from Espressif). ESPHome is ruled out, because there is no Home Assistant.
+- **Apple TV purchase:** The model with Ethernet is also a Thread border router (useful for other devices later). The cheaper variant without Ethernet has no Thread. Does not matter for the paludarium itself. Check current models before buying ([open_questions](../project/open_questions.md), „Apple-TV-Modell“).
+- **Certification:** Not needed for personal use, Apple Home then only shows the warning “not certified”. Only becomes relevant when the device is to be sold (cost of official Matter certification).
 
-## Früh am Prototyp testen
+## Test early on the prototype
 
-Apple-Ökosysteme halten an solchen Stellen gern Überraschungen bereit. Die Prüfpunkte (Sensor als Auslöser, „Beim Aufwachen“ bei manuell beendetem Schlafmodus, Schalter „Tag beginnt“ als Zurücksetzen, Neukopplung nach USB-Reset) stehen gesammelt in [open_questions](../project/open_questions.md).
+Apple ecosystems like to hold surprises at such points. The points to check (sensor as trigger, “Waking Up” with sleep mode ended manually, switch “Day starts” as reset, re-pairing after USB reset) are collected in [open_questions](../project/open_questions.md).
