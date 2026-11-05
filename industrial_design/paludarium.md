@@ -1,106 +1,106 @@
 ---
 type: topic
 status: current
-description: Das Becken DOOA System Terra 30 und was schon daran hängt (Umwälzpumpe, Nebler, Licht, CO2) im Überblick, sein Aufbau, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
+description: The DOOA System Terra 30 tank and what is already attached to it (circulation pump, fogger, light, CO2) at a glance, its structure, what the manuals mean for tank, water level and light, and maintenance according to the manufacturer.
 decisions: [E7, E21, E78]
 ---
-# Becken (DOOA System Terra 30)
+# Tank (DOOA System Terra 30)
 
-Das Gerät wird um ein bestehendes Becken herumgebaut. Hier steht, was schon da ist, welche technischen Daten die Herstelleranleitungen nennen und was daraus fürs Konzept folgt. Bepflanzung und Tierhaltung gehören nicht hierher.
+The device is built around an existing tank. Here is what is already there, which technical data the manufacturer manuals give and what follows from it for the concept. Planting and animal keeping do not belong here.
 
-**Herkunft der Angaben:** `[Hersteller]` = Anleitung von ADA bzw. Herstellerangaben bei Händlern (siehe [Quellen](#quellen)), `[Typenschild]` = abgelesen am eigenen Gerät (19.10.2026), `[gemessen]` = selbst nachgemessen oder ausprobiert (19.10.2026), `[Händler]` = Händlerseite, `[Einschätzung]` = eigene Ableitung.
+**Source of the data:** `[Hersteller]` = manual from ADA or manufacturer data at retailers (see [Sources](#sources)), `[Typenschild]` = read off our own device (19.10.2026), `[gemessen]` = measured or tried out ourselves (19.10.2026), `[Händler]` = retailer page, `[Einschätzung]` = own derivation.
 
-## Überblick
+## Overview
 
-Umwälzpumpe, Nebler und CO2 haben eigene Dateien mit ihren Daten. Hier steht von ihnen nur, was zum Becken gehört.
+Circulation pump, fogger and CO2 have files of their own with their data. Here only what belongs to the tank is given about them.
 
-| Teil | Modell | Wichtigste Daten |
+| Part | Model | Key data |
 |---|---|---|
-| Becken | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (B × T × H), Glas 5 mm `[Händler]`. Filter mit 3 Kammern hinter der Rückwand, Kaskade über 6 Wabi-Kusa-Matten |
-| Wasser | – | ca. 10 L gesamt `[Händler]`. ADA empfiehlt Heizer „für 10 L“ `[Hersteller]`. Vorderes Becken innen **29 × 20,5 × 12,5 cm**, befüllbar bis 2 mm unter die Kante `[gemessen]`. Brutto also höchstens ca. 7,3 L, abzüglich Bodengrund und Hardscape |
-| Umwälzpumpe | **Jiayaocheng JYC-D1022**, im Handel „**flintronic D1**“ (Amazon). Ersetzt die DOOA-Pumpe, weil die leiseste von mehreren getesteten | Daten in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Hängt am Rohr C des Terra 30, Durchflussregler bleibt |
-| Nebler | **DOOA Mistflow** | Daten und Versorgung in [fogger](../hardware_design/actuators/fogger.md) |
-| Licht | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1.200–1.500 lm, 7.500–8.500 K, 54 LEDs à 0,3 W, Lebensdauer > 30.000 h, Betrieb 0–35 °C `[Hersteller]`. Nur Touch-Ein/Aus, kein Dimmer. Netzteil Fuyuan FY2101200: **LED-Treiber 18–24 V / 0,8 A**, Ausgang 24 V DC / 0,8 A, Mitte Plus `[Typenschild]` |
-| Abdeckung | DOOA Glass Cover für Terra 30 | 28,2 × 9,5 cm `[Händler]`, deckt nur einen Streifen ab. Becken sonst oben offen |
-| CO2 | Mini-Einweg-Set mit 12-V-Magnetventil, **vorhanden**, Details in [co2](../hardware_design/actuators/co2.md) | Becken hat eine Rohröffnung in der Seitenscheibe für CO2 `[Hersteller]`, gebraucht wird sie nicht (E78, unten) |
+| Tank | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (W × D × H), glass 5 mm `[Händler]`. Filter with 3 chambers behind the rear wall, cascade over 6 Wabi-Kusa mats |
+| Water | – | approx. 10 L in total `[Händler]`. ADA recommends heaters “for 10 L” `[Hersteller]`. Front tank inside **29 × 20.5 × 12.5 cm**, can be filled up to 2 mm below the rim `[gemessen]`. Gross thus at most approx. 7.3 L, minus substrate and hardscape |
+| Circulation pump | **Jiayaocheng JYC-D1022**, sold as “**flintronic D1**” (Amazon). Replaces the DOOA pump because it is the quietest of several tested ones | Data in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Is attached to pipe C of the Terra 30, flow regulator stays |
+| Fogger | **DOOA Mistflow** | Data and supply in [fogger](../hardware_design/actuators/fogger.md) |
+| Light | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1,200–1,500 lm, 7,500–8,500 K, 54 LEDs at 0.3 W each, lifetime > 30,000 h, operation 0–35 °C `[Hersteller]`. Touch on/off only, no dimmer. Power supply Fuyuan FY2101200: **LED driver 18–24 V / 0.8 A**, output 24 V DC / 0.8 A, center positive `[Typenschild]` |
+| Cover | DOOA Glass Cover for Terra 30 | 28.2 × 9.5 cm `[Händler]`, covers only a strip. Tank otherwise open at the top |
+| CO2 | Mini disposable set with 12 V solenoid valve, **on hand**, details in [co2](../hardware_design/actuators/co2.md) | Tank has a pipe opening in the side pane for CO2 `[Hersteller]`, it is not needed (E78, below) |
 
-## Aufbau des System Terra 30
+## Structure of the System Terra 30
 
 ```
-                 Kaskadenrinne (oben über der Rückwand)
-                   ▲ Auslass                │ Wasser + periodisch Nebel
+                 Cascade gutter (at the top above the rear wall)
+                   ▲ Outlet                 │ Water + periodically fog
                    │                        ▼
-  ┌─ Filter hinter ─┐            Rückwand: 6 Wabi-Kusa-Matten
-  │ der Rückwand    │                       │
-  │ K1: 2 Schwämme  │                       ▼
-  │     + Mistflow  │            vorderes Becken (Wasser, Bodengrund,
-  │ K2: 3 Schwämme  │            Landteil)
-  │ K3: Pumpe       │                       │
+  ┌─ Filter behind ─┐            Rear wall: 6 Wabi-Kusa mats
+  │ the rear wall   │                       │
+  │ K1: 2 sponges   │                       ▼
+  │     + Mistflow  │            Front tank (water, substrate,
+  │ K2: 3 sponges   │            land section)
+  │ K3: Pump        │                       │
   └────────▲────────┘                       │
-           └──── Schlitze unten in der ◄────┘
-                 Filterwand
+           └──── Slots at the bottom of ◄───┘
+                 the filter wall
 ```
 
-- **Wasserweg:** Durch Schlitze unten in der Filterwand in die Filterkammern. Pumpe in Kammer 3 → Rohr C → Rohr B → Durchflussregler → Rohr A (Bogen, mit 2-mm-Rückschlagloch) → Auslass oben → Kaskadenrinne → über die Matten nach unten ins vordere Becken `[Hersteller]`.
-- **Kammern:** K1 zwei Schwämme stehend (unterhalb des Auslasses) plus Mistflow obendrauf. K2 drei Schwämme liegend, der oberste ist der Grobfilter. K3 Pumpe auf Pumpenständer `[Hersteller]`. Oben deckt ein Filterdeckel alle Kammern ab.
-- **Heizer** gehören laut ADA in den freien Platz unten in K1 oder K2 `[Hersteller]`.
-- **Durchflussregler:** Bei Stufe „niedrig“ tritt am Regler etwas Wasser aus. Das ist gewollt und bleibt im Filter `[Hersteller]`.
+- **Water path:** Through slots at the bottom of the filter wall into the filter chambers. Pump in chamber 3 → pipe C → pipe B → flow regulator → pipe A (arch, with 2 mm non-return hole) → outlet at the top → cascade gutter → over the mats down into the front tank `[Hersteller]`.
+- **Chambers:** K1 two sponges standing (below the outlet) plus Mistflow on top. K2 three sponges lying, the top one is the coarse filter. K3 pump on pump stand `[Hersteller]`. On top a filter lid covers all chambers.
+- **Heaters** belong, according to ADA, in the free space at the bottom of K1 or K2 `[Hersteller]`.
+- **Flow regulator:** At the setting “low” some water emerges at the regulator. That is intended and stays in the filter `[Hersteller]`.
 
-## Was die Anleitungen für unser Konzept bedeuten
+## What the manuals mean for our concept
 
-### Becken
+### Tank
 
-- **Nicht verändern** `[Hersteller]`: Kein Bohren, kein Kleben am Glas. Sensoren, Schläuche und Heizer müssen geklemmt, gehängt oder in die Filterkammern gelegt werden. Alles, was ins Becken geht, läuft gebündelt durch die Brücke des Rucksacks von oben ins Wasser (E78, [enclosure](enclosure.md)). Die **Rohröffnung in der Seitenscheibe** (gedacht für CO2) wird dafür nicht gebraucht.
-- **Kein Wasser über 40 °C, Heizer nicht direkt ans Glas** (Spannungsrisse) `[Hersteller]`. Gilt auch für den Heizer (E71): Er darf das Glas nicht berühren.
-- **Nicht neben Elektrogeräte stellen**, weil Spritzwasser einen Stromschlag auslösen kann `[Hersteller]`. Die Elektronik sitzt im Rucksack neben dem Becken (E78), Spritzwasser ist deshalb eine Aufgabe für die Konstruktion ([enclosure](enclosure.md)).
-- **Standfläche:** eben, verwindungssteif, mit Gummi- oder PU-Matte darunter. ADA rät von Möbeln wie Sideboards ab `[Hersteller]`. Betrifft auch die Bodenplatte der Vorratstanks.
+- **Do not modify** `[Hersteller]`: No drilling, no gluing on the glass. Sensors, hoses and heaters must be clamped, hung or placed in the filter chambers. Everything that goes into the tank runs bundled through the bridge of the backpack from above into the water (E78, [enclosure](enclosure.md)). The **pipe opening in the side pane** (intended for CO2) is not needed for this.
+- **No water above 40 °C, heater not directly on the glass** (stress cracks) `[Hersteller]`. Also applies to the heater (E71): It must not touch the glass.
+- **Do not place next to electrical devices**, because splashing water can cause an electric shock `[Hersteller]`. The electronics sit in the backpack next to the tank (E78), so splashing water is a design task ([enclosure](enclosure.md)).
+- **Stand surface:** level, torsion-resistant, with a rubber or PU mat underneath. ADA advises against furniture such as sideboards `[Hersteller]`. Also concerns the base plate of the refill tanks.
 
-### Wasserstand und Pumpe
+### Water level and pump
 
-- **Der Wasserstand muss immer über der Pumpe liegen.** Er sinkt durch Verdunstung laufend, ADA verlangt regelmäßiges Nachfüllen. Trockenlauf beschädigt die Pumpe `[Hersteller]`. Genau das übernimmt unsere ATO.
-- **Der Mistflow will einen genauen Pegel:** Die Spitze seines Wassersensors soll ca. **1 cm** unter der Oberfläche liegen. Zu tief oder zu flach gibt weniger Nebel `[Hersteller]`. Die ATO hält also nicht nur die Pumpe nass, sondern auch die Nebelmenge konstant. Der Pegel der ATO sollte deshalb auf den Mistflow abgestimmt werden ([open_questions](../project/open_questions.md), „Arbeitspegel der ATO festlegen“).
-- **Wasserfläche:** Das vordere Becken ist innen 29 × 20,5 cm groß, also ca. **595 cm²** `[gemessen]`. Für das Volumen pro Millimeter Pegel zählt nur die Fläche auf Höhe des Wasserspiegels:
-  - Bodengrund und Hardscape **unter Wasser** verdrängen Volumen, ändern daran aber nichts.
-  - **Weniger** wird es durch alles, was durch die Oberfläche ragt (Steine, Äste, Landteil).
-  - **Mehr** wird es durch die Filterkammern, die über die Schlitze mit dem vorderen Becken verbunden sind. Ihre Fläche ist noch nicht gemessen ([open_questions](../project/open_questions.md), „Fläche der Filterkammern“).
-  - Grob: 1 mm Pegel ≈ 60 ml, 3 mm Sensorabstand ≈ 180 ml. Nachgemessen wird mit dem Messbecher ([open_questions](../project/open_questions.md#früh-am-prototyp-testen)).
-- **Wenig Rand:** Befüllbar ist bis 2 mm unter die Kante `[gemessen]`. Der Arbeitspegel der ATO muss deshalb bewusst darunter gelegt werden, und der Überfüllsensor muss unter dieser Grenze sitzen. Der Abstand zwischen Arbeitspegel und Grenze bestimmt auch die zulässige Größe des RO-Tanks (passiver Schutz, E7, [refill_tanks](refill_tanks.md)). Wie weit der Pegel unter der Kante liegt und wie groß der Tank damit wird, ist offen ([open_questions](../project/open_questions.md), „Arbeitspegel der ATO festlegen“ und „Vorratsbehälter vs. passiver Schutz“).
-- **Platz für die Füllstandssensoren:** Die Filterkammern liegen unter dem Filterdeckel im Dunkeln. Das löst das Fremdlicht-Problem der optischen Sensoren ([water_level](../hardware_design/sensors/water_level.md)) und ersetzt vermutlich das Beruhigungsrohr. K1 ist wegen des Mistflow-Spritzwassers ungünstig, eher K2 oder K3 `[Einschätzung]`. Der Einbauort ist offen ([open_questions](../project/open_questions.md), „Einbauort in den Filterkammern“).
-- **Pumpe beim Wasserwechsel aus** `[Hersteller]`. Passt zum Wartungsmodus.
-- **Umwälzpumpe:** Die Original-DOOA-Pumpe ist durch eine leisere **JYC-D1022** (Handelsname flintronic D1) ersetzt, Einzelheiten in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Ihren Strom misst U14 (E109): Steht der Motor, fällt es auf. Mit max. 150 L/h liegt sie etwas unter der Originalpumpe (ca. 3 L/min = 180 L/h `[Händler]`). Die Kaskade wird weiter über den Durchflussregler eingestellt.
-- **Netzteil der Pumpe:** Steckdose möglichst höher als das Becken. Sonst Tropfschlaufe, damit kein Wasser am Kabel in die Steckdose läuft `[Hersteller]`. Entfällt bei uns, die Pumpe hängt am 5-V-Kreis des Geräts (E58, [hardware_design/overview](../hardware_design/overview.md)).
+- **The water level must always be above the pump.** It drops continuously through evaporation, ADA requires regular topping up. Dry running damages the pump `[Hersteller]`. This is exactly what our ATO takes over.
+- **The Mistflow wants an exact level:** The tip of its water sensor should lie approx. **1 cm** below the surface. Too deep or too shallow gives less fog `[Hersteller]`. So the ATO keeps not only the pump wet but also the amount of fog constant. The level of the ATO should therefore be matched to the Mistflow ([open_questions](../project/open_questions.md), “Arbeitspegel der ATO festlegen”).
+- **Water surface:** The front tank measures 29 × 20.5 cm inside, i.e. approx. **595 cm²** `[gemessen]`. For the volume per millimeter of level only the area at the height of the water surface counts:
+  - Substrate and hardscape **under water** displace volume, but do not change this.
+  - It becomes **less** through everything that sticks out through the surface (stones, branches, land section).
+  - It becomes **more** through the filter chambers, which are connected to the front tank via the slots. Their area has not been measured yet ([open_questions](../project/open_questions.md), “Fläche der Filterkammern”).
+  - Roughly: 1 mm level ≈ 60 ml, 3 mm sensor distance ≈ 180 ml. Re-measuring is done with a measuring cup ([open_questions](../project/open_questions.md#früh-am-prototyp-testen)).
+- **Little margin:** It can be filled up to 2 mm below the rim `[gemessen]`. The target level of the ATO must therefore be set deliberately below it, and the overfill sensor must sit below this limit. The distance between target level and limit also determines the permissible size of the RO tank (passive protection, E7, [refill_tanks](refill_tanks.md)). How far the level lies below the rim and how large the tank becomes as a result is open ([open_questions](../project/open_questions.md), “Arbeitspegel der ATO festlegen” and “Vorratsbehälter vs. passiver Schutz”).
+- **Space for the level sensors:** The filter chambers lie in the dark under the filter lid. That solves the stray-light problem of the optical sensors ([water_level](../hardware_design/sensors/water_level.md)) and presumably replaces the stilling tube. K1 is unfavorable because of the Mistflow splash water, rather K2 or K3 `[Einschätzung]`. The installation location is open ([open_questions](../project/open_questions.md), “Einbauort in den Filterkammern”).
+- **Pump off during water change** `[Hersteller]`. Fits with maintenance mode.
+- **Circulation pump:** The original DOOA pump is replaced by a quieter **JYC-D1022** (trade name flintronic D1), details in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Its current is measured by U14 (E109): If the motor stands still, it is noticed. With max. 150 L/h it is slightly below the original pump (approx. 3 L/min = 180 L/h `[Händler]`). The cascade is still adjusted via the flow regulator.
+- **Power supply of the pump:** Outlet preferably higher than the tank. Otherwise a drip loop, so that no water runs along the cable into the outlet `[Hersteller]`. Does not apply to us, the pump is on the 5 V circuit of the device (E58, [hardware_design/overview](../hardware_design/overview.md)).
 
-### Licht: DOOA Sol Stand G
+### Light: DOOA Sol Stand G
 
-- **Kein 230-V-Gerät im engeren Sinn:** Die Leuchte läuft über ein Steckernetzteil (100–240 V AC). An der Leuchte selbst kommt Gleichspannung an: 24 V DC, 0,8 A `[Typenschild]`. Das betrifft die Begründung von V8 (siehe [decisions](../project/decisions.md)).
-- **Das Netzteil ist ein LED-Treiber:** Aufschrift „18–24 V 0.8A LED Driver“. Das spricht für einen **Konstantstrom-Treiber**, der 0,8 A liefert und die Spannung im Bereich 18–24 V anpasst `[Einschätzung]`. Folgen:
-  - Die Leuchte **nicht direkt an eine feste 24-V-Spannung** (z. B. unseren Boost) hängen. Ob die Leuchte selbst den Strom begrenzt, ist unbekannt. Ohne Begrenzung könnten die LEDs überlastet werden.
-  - Würde das Gerät die Leuchte schalten, dann am besten **auf der 230-V-Seite des Treibers** (also weiter per Matter-Steckdose) oder zwischen Treiber und Leuchte. Bei Letzterem kann es beim Wiedereinschalten einen Stromstoß aus dem Ausgangskondensator des Treibers geben → vorher prüfen ([open_questions](../project/open_questions.md), „Licht doch am Gerät (V8)?“).
-- **Nur Touchschalter, kein Dimmer.** ADA empfiehlt als Zeitschaltuhr den NA Control Timer II `[Hersteller]`. **Getestet:** Die Leuchte geht von selbst an, wenn die Smart-Steckdose einschaltet `[gemessen]`. Die Lösung mit Matter-Steckdose (E21) funktioniert damit.
-- **Mechanik:** Edelstahlstab neben dem Becken, Leuchte gleitet daran auf und ab, ein Stopper fixiert die Höhe. Schwenken nur begrenzt, sonst kippt der Stand. Ein optionaler Halter für 5-mm-Glas verhindert das `[Hersteller]`. Kompatibel mit System Aqua 30, System Terra 30 und Neo Glass Air `[Hersteller]`.
-- **Helligkeit** lässt sich nur über die Höhe ändern. Leuchtfläche ca. 35 × 8,5 cm.
-- **Lichtsensor-Diagnose:** Unser Umgebungslichtsensor prüft, ob das Licht wirklich an ist. Da die Leuchte keinen Dimmer hat, ist „an“ oder „aus“ eindeutig.
+- **Not a 230 V device in the narrow sense:** The lamp runs via a plug-in power supply (100–240 V AC). At the lamp itself direct voltage arrives: 24 V DC, 0.8 A `[Typenschild]`. This affects the reasoning of V8 (see [decisions](../project/decisions.md)).
+- **The power supply is an LED driver:** Label “18–24 V 0.8A LED Driver”. That points to a **constant-current driver** that delivers 0.8 A and adapts the voltage in the range 18–24 V `[Einschätzung]`. Consequences:
+  - Do **not connect the lamp directly to a fixed 24 V voltage** (e.g. our boost converter). Whether the lamp itself limits the current is unknown. Without limiting, the LEDs could be overloaded.
+  - If the device were to switch the lamp, then preferably **on the 230 V side of the driver** (i.e. still via Matter outlet) or between driver and lamp. In the latter case a current surge from the output capacitor of the driver can occur when switching back on → check beforehand ([open_questions](../project/open_questions.md), “Licht doch am Gerät (V8)?”).
+- **Touch switch only, no dimmer.** ADA recommends the NA Control Timer II as a timer `[Hersteller]`. **Tested:** The lamp turns on by itself when the smart outlet switches on `[gemessen]`. The solution with Matter outlet (E21) thus works.
+- **Mechanics:** Stainless steel rod next to the tank, the lamp slides up and down on it, a stopper fixes the height. Swiveling only to a limited extent, otherwise the stand tips over. An optional holder for 5 mm glass prevents that `[Hersteller]`. Compatible with System Aqua 30, System Terra 30 and Neo Glass Air `[Hersteller]`.
+- **Brightness** can only be changed via the height. Luminous area approx. 35 × 8.5 cm.
+- **Light sensor diagnostics:** Our ambient light sensor checks whether the light is really on. Since the lamp has no dimmer, “on” or “off” is unambiguous.
 
-## Wartung laut Hersteller
+## Maintenance according to the manufacturer
 
-| Intervall | Aufgabe |
+| Interval | Task |
 |---|---|
-| Regelmäßig | Obersten Schwamm in K2 (Grobfilter) in Beckenwasser auswaschen, nicht in Leitungswasser |
-| Bei Bedarf | Kaskadenrinne mit Bürste von Schmutz und Algen befreien, bevor der Fluss leidet |
-| Alle 3–4 Monate | Schwingplatte des Mistflow tauschen |
-| Alle 2 Wochen (optional) | Aqua Clean AC (Aktivkohle + Aktivtonerde) oben in K2 tauschen |
+| Regularly | Rinse the top sponge in K2 (coarse filter) in tank water, not in tap water |
+| As needed | Clean the cascade gutter of dirt and algae with a brush before the flow suffers |
+| Every 3–4 months | Replace the vibration plate of the Mistflow |
+| Every 2 weeks (optional) | Replace Aqua Clean AC (activated carbon + activated alumina) at the top in K2 |
 
-Übernommen in den Wartungsplan von [operation](../software_design/firmware/operation.md).
+Adopted into the maintenance plan of [operation](../software_design/firmware/operation.md).
 
-## Quellen
+## Sources
 
-Herstelleranleitungen (ADA, Japanisch, Chinesisch und Englisch):
-- [System Terra 30 (PDF)](https://www.adana.co.jp/wp-content/uploads/sites/2/2018/04/DOOA_SYSTEM-TERRA30_S.pdf) (Filterkammern, 10 L, Netzteil der Pumpe)
-- [Mistflow (PDF)](https://www.adana.co.jp/wp-content/uploads/sites/3/2018/10/DOOA_MISTFLOW_S_WEB-2.pdf), verlinkt von der [Produktseite bei DOOA](https://dooa.jp/en/products/2018/10/mistflow/)
-- Sol Stand G: Die Leuchte ist ausgelaufen, eine Anleitung von ADA ist nicht mehr zu finden. Die technischen Daten stehen gleichlautend bei Händlern, z. B. [Gensou – DOOA Sol Stand G](https://gensou.sg/cabinets-stands/ada-dooa-sol-stand-g-c-plug/)
+Manufacturer manuals (ADA, Japanese, Chinese and English):
+- [System Terra 30 (PDF)](https://www.adana.co.jp/wp-content/uploads/sites/2/2018/04/DOOA_SYSTEM-TERRA30_S.pdf) (filter chambers, 10 L, power supply of the pump)
+- [Mistflow (PDF)](https://www.adana.co.jp/wp-content/uploads/sites/3/2018/10/DOOA_MISTFLOW_S_WEB-2.pdf), linked from the [product page at DOOA](https://dooa.jp/en/products/2018/10/mistflow/)
+- Sol Stand G: The lamp has been discontinued, a manual from ADA can no longer be found. The technical data are given identically at retailers, e.g. [Gensou – DOOA Sol Stand G](https://gensou.sg/cabinets-stands/ada-dooa-sol-stand-g-c-plug/)
 
-Händlerseiten:
-- [Aquasabi – DOOA System TERRA](https://www.aquasabi.com/DOOA-System-TERRA) (Maße, Glas)
-- [Horizon Aquatics – DOOA System Terra 30](https://horizonaquatics.co.uk/products/dooa-system-terra-30) und [Nature Aquariums – System Terra 30](https://www.natureaquariums.com.au/products/dooa-system-terra-30-wout-usb-power-adaptor) (ca. 10 L, Pumpe 3 L/min)
-- [Gensou – DOOA Glass Cover für System Terra 30](https://gensou.sg/?p=9855) (Maße der Abdeckung)
-- CO2 im Terra 30: [ADA – All about DOOA (PDF)](https://www.adana.co.jp/en/contents/support/pdf/all_about_dooa/all_about_dooa.pdf), [ADA – Enjoy DOOA vol.08](https://www.adana.co.jp/en/aquajournal/enjoy-dooa-vol-08/)
+Retailer pages:
+- [Aquasabi – DOOA System TERRA](https://www.aquasabi.com/DOOA-System-TERRA) (dimensions, glass)
+- [Horizon Aquatics – DOOA System Terra 30](https://horizonaquatics.co.uk/products/dooa-system-terra-30) and [Nature Aquariums – System Terra 30](https://www.natureaquariums.com.au/products/dooa-system-terra-30-wout-usb-power-adaptor) (approx. 10 L, pump 3 L/min)
+- [Gensou – DOOA Glass Cover for System Terra 30](https://gensou.sg/?p=9855) (dimensions of the cover)
+- CO2 in the Terra 30: [ADA – All about DOOA (PDF)](https://www.adana.co.jp/en/contents/support/pdf/all_about_dooa/all_about_dooa.pdf), [ADA – Enjoy DOOA vol.08](https://www.adana.co.jp/en/aquajournal/enjoy-dooa-vol-08/)
