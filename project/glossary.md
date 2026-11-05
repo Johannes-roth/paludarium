@@ -62,7 +62,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
-| freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm |
+| freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
 | Hauptschalter | main switch | Electronic switch (P-channel MOSFET Q1, high side) in front of the critical loads. On only if ESP32 and watchdog both enable it |
 | Kabelbruch | broken wire | |
 | Lebenszeichen | heartbeat | Pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running |
@@ -79,6 +79,67 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Sperre, sperren, Sperre aufheben | lockout, lock out, clear the lockout | After N watchdog interventions the watchdog keeps the main switch off until the user clears the lockout on the device (E45, E75) |
 | Update über WLAN | OTA update (over Wi-Fi) | Firmware update without a cable, with rollback to the old firmware if the new one hangs |
 | Wartung | maintenance | Mode for working on the tank, e.g. changing the CO2 cylinder |
+
+## Interface and alarms
+
+| German | English | Meaning |
+|---|---|---|
+| Alarmstufe | alarm level | One of the four levels of an alarm: Info, Reminder, Warning, Alarm. Not the *stage* of the temperature plan (Stufe) |
+| Anschlag (am Ende einer Reihe) | end stop | Where a row of pages ends. The device marks it with its own sound and a short bounce of the page, because the encoder has no stop you can feel (E60, E66) |
+| Bedienungstöne | interaction sounds | Navigation sounds and confirmations. They follow the quiet hours and can be switched off (E66) |
+| Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
+| Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |
+| Karussell | carousel | The row of status pages and special pages, level 1 of the [interaction concept](../ux_design/interaction_concept.md) |
+| Nachtruhe | quiet hours | Time in which the display is off and only real emergencies make a sound |
+| Paginierung | pagination | Row of dots that shows the pages while the encoder turns |
+| Probealarm | test alarm | Alarm that the web app sends through all channels (E27) |
+| Push-Nachricht | push notification | |
+| quittieren | acknowledge | Confirm an alarm with the button “Seen”. Stops sound and escalation, not the cause (E16) |
+| Ruhezustand (Anzeige „Ruhe“) | idle state | The dark state of the display in which only a few pixels breathe. “Ruhe” is the first of the three states of the display: idle (E64) |
+| Sonderseite, Statusseite | special page, status page | Special pages appear only when needed (alarm, lockout, ATO error, maintenance, running action). Status pages show a measured value (E60) |
+| Status-Pixel | status pixels | A few pixels of the matrix that show the traffic light colors (E12) |
+| Taste | physical button | A key you can press on a device. The device has none (E59), only the encoder. “Button” alone is a button on the matrix or in the web app |
+| Tongeber | sounder | The piezo in the device |
+| Vorauswahl | preselection | The first real entry of a screen already has the focus (E62) |
+| Vorwarnung, Vorwarnton | advance warning, advance-warning tone | Warning before a maintenance session ends (E56) |
+| Zuhause (Zustand der Anzeige) | home | The page the device returns to after a few seconds without input: the idle state, during maintenance the maintenance page (E64) |
+
+## Tank and enclosure
+
+| German | English | Meaning |
+|---|---|---|
+| Auslass (des Terra 30) | outflow point | Where outflow pipe A ends at the top, above the cascade spillway. Name as in the ADA manual |
+| Durchflussregler | flow rate controller | Part of the Terra 30 between outflow pipes B and A that sets the flow of the cascade (low, medium, high). Name as in the ADA manual |
+| Filterkammer | filter chamber | One of the three chambers K1–K3 of the filter behind the rear wall of the tank |
+| Heizbetrieb, Kühlbetrieb | heating mode, cooling mode | The two directions of the Peltier element: heating the water (stage 4) or cooling it |
+| Kaskadenrinne | cascade spillway | Channel above the rear wall of the Terra 30, the water runs from it over the mats. Name as in the ADA manual |
+| Rinne | gutter | Any other open channel that leads drops away, e.g. the condensation gutter under the heat sink |
+| Rohr A, Rohr B, Rohr C, Bogen | outflow pipe A, B, C, elbow | The pipes of the Terra 30 from the pump (C) to the outflow point (A). Outflow pipe A is the elbow. Names as in the ADA manual |
+| Rückschlagloch | backflow preventing hole | Hole of 2 mm in the elbow (outflow pipe A). Name as in the ADA manual, which does not say what it is for |
+| Schlitze (in der Filterwand) | inflow slits | Slits at the bottom of the filter wall, through which the water flows from the front tank into the filter chambers. Name as in the ADA manual. The slots in the backpack bottom stay “slots” |
+| Schwingplatte | vibration plate | Plate of the Mistflow that makes the fog. The manufacturer calls it “vibration plate” |
+| Steckdose, Smart-Steckdose | outlet, smart outlet | Wall outlet. The smart one is switched over Matter and powers the aquarium lamp (E21) |
+| Tropfschlaufe | drip loop | Cable or hose hung down in a loop, so that water drips off at the lowest point and does not run on |
+| Vorrat, Vorratstank | stock, reservoir | Stock: the amount of RO water or fertilizer that is kept ready (not “supply”, that is Versorgung). Reservoir: the tank that holds it, built as a drop-in reservoir (E37). Always “reservoir” for these tanks, never just “tank”, because tank is the paludarium (Becken) |
+
+## Source tags
+
+The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text, translated in the files in the order of part C. Names, part numbers, revisions and dates in a tag stay as they are, e.g. `[Zensui, Mail 26.10.2026]` → `[Zensui, email 26.10.2026]`.
+
+| German | English | Meaning |
+|---|---|---|
+| `[am Teil prüfen]` | `[check on the part]` | Still to be checked on the part itself |
+| `[Datenblatt]`, `[Datenblatt …]` | `[datasheet]`, `[datasheet …]` | Datasheet, if needed with the part it belongs to |
+| `[Einschätzung]` | `[estimate]` | Own derivation |
+| `[Foto …]` | `[photo …]` | Photo, e.g. of a board revision |
+| `[gemessen]` | `[measured]` | Measured or tried out ourselves |
+| `[Händler]` | `[retailer]` | Retailer page |
+| `[Hersteller]` | `[manufacturer]` | Manual from the manufacturer, or manufacturer data at retailers |
+| `[Hersteller-Mail]`, `[… Mail]` | `[manufacturer email]`, `[… email]` | Email to the user from the manufacturer or the named sender |
+| `[prüfen]` | `[check]` | Still to be checked |
+| `[Rechnung]` | `[invoice]` | Stated on the invoice |
+| `[Shop-Hinweise DYT]` | `[DYT shop notes]` | Notes in the DYT shop |
+| `[Typenschild]` | `[nameplate]` | Read off the device itself |
 
 ## Plan and stages
 
@@ -176,6 +237,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Rastermaß | pitch | |
 | Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |
 | Schrumpfschlauch | heat-shrink tubing | |
+| Steckplatine | plug-in board | The EPLZON board (2.54 mm perfboard) that modules are plugged into with pin headers and socket headers (E49) |
 | Stiftleiste | pin header | |
 | vorgecrimpt | pre-crimped | |
 | Wannenstecker | box header | |

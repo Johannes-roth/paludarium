@@ -1,74 +1,74 @@
 ---
 type: topic
 status: current
-description: "Bedienung am Gerät nach Calm Tech: was man am Gerät tun kann, die drei Zustände der Anzeige, die Status-Pixel und die LED-Matrix."
+description: "Operation on the device following Calm Tech: what you can do on the device, the three states of the display, the status pixels and the LED matrix."
 decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116]
 ---
-# Bedienung am Gerät
+# Operation on the device
 
-## Calm Tech als übergeordnetes Designprinzip
+## Calm Tech as the overriding design principle
 
-Gilt für das ganze System, nicht nur für Alarme:
+Applies to the whole system, not just alarms:
 
-- Technik fordert **so wenig Aufmerksamkeit wie möglich**.
-- Sie informiert über die **Peripherie** (eine LED aus dem Augenwinkel) statt über das Zentrum (Ton, Bildschirm).
-- Sie wird **erst lauter, wenn es wirklich nötig ist**.
-- Sie bleibt auch bei Ausfällen verständlich.
+- Technology demands **as little attention as possible**.
+- It informs through the **periphery** (an LED at the corner of the eye) instead of the center (sound, screen).
+- It becomes **louder only when really necessary**.
+- It stays understandable even during failures.
 
-Das Gerät steht im Schlafzimmer: **Dunkel und still ist der Normalzustand.**
+The device stands in the bedroom: **Dark and quiet is the normal state.**
 
-## Lokale Bedienung am Gerät
+## Local operation on the device
 
-Alles hier funktioniert ohne WLAN und ohne Internet.
+Everything here works without Wi-Fi and without internet.
 
-### Was man am Gerät tun kann (E51)
+### What you can do on the device (E51)
 
-Am Gerät gibt es nur, was man vor Ort braucht. Die Web-App ist im Alltag die Zentrale ([platform](../software_design/platform.md)). Was ohne Davorstehen sinnvoll ist, geht auch dort. **Nur am Gerät** gibt es, was nur Sinn ergibt, wenn man davorsteht und hinsieht: Watchdog-Sperre aufheben und Bauteiltest (E50).
+On the device there is only what you need on site. In daily use the web app is the control center ([platform](../software_design/platform.md)). What makes sense without standing in front of the device can also be done there. **Only on the device** is what only makes sense when you stand in front of it and look: clearing the watchdog lockout and the component test (E50).
 
-| Funktion | Hinweise | Wo im Interaktionskonzept |
+| Function | Notes | Where in the interaction concept |
 |---|---|---|
-| **Status auf einen Blick** | Ampel, Sensorwerte, was gerade läuft | Statusseiten im Karussell |
-| **Info-Seite** | WLAN-, Cloud- und Matter-Status, Firmware-Version, Uptime, Grund für den letzten Neustart (Watchdog, Spannungseinbruch, Absturz), Fehlercode zum Notieren beim Debuggen | Menü → Info |
-| **Alarme und Fehler ablesen und quittieren** | Quittieren heißt „bekannt, solange es nicht schlimmer wird“ (siehe [alarms](alarms.md)) | Alarmseite, Button „Gesehen“ (E63) |
-| **Aktionen** | Mit eingebauter Logik und Schutz, z. B. Nebel für einige Minuten, jetzt nachfüllen (läuft bis zum Sensor, mit Laufzeitgrenze), jetzt düngen (eine Dosis). **Eine laufende Aktion lässt sich stoppen**, auch eine automatische Nebelsession (E57) | Starten im Menü, Stoppen auf der Aktionsseite |
-| **Wartungsmodus** an und aus | Mit Ablaufzeit (E17). 2 Minuten vor dem Ende Vorwarnung, verlängern oder beenden (E56). Beim Beenden kommt eine Push-Nachricht, auf dem Handy trägt man ein, was gemacht wurde (E55) | Starten im Menü, alles Weitere auf der Wartungsseite |
-| **Bauteiltest** | Einzelne Bauteile roh ein und aus. **Nur im Wartungsmodus**, endet mit ihm. **Nur am Gerät** (E50): Ein Bauteil roh einzuschalten, ohne zu sehen, was passiert, ergibt keinen Sinn | Wartungsseite → Test (E65) |
-| **Watchdog-Sperre aufheben** | **Nur am Gerät** (E53). Wer eine Sicherheitssperre aufhebt, soll davorstehen und sehen, ob etwas qualmt, tropft oder riecht | Sperrseite, Button „Freigeben“ |
-| **ATO-Fehler freigeben** | Am Gerät und in der Web-App (E53). Ein Timeout bedeutet meist Tank leer oder Sensor verschmutzt, das lässt sich auch aus der Ferne freigeben | Fehlerseite, Button „Freigeben“ |
+| **Status at a glance** | Traffic light, sensor values, what is running right now | Status pages in the carousel |
+| **Info page** | Wi-Fi, cloud and Matter status, firmware version, uptime, reason for the last restart (watchdog, voltage dip, crash), error code to write down when debugging | Menu → Info |
+| **Read and acknowledge alarms and errors** | Acknowledging means “known, as long as it does not get worse” (see [alarms](alarms.md)) | Alarm page, button “Seen” (E63) |
+| **Actions** | With built-in logic and protection, e.g. fog for a few minutes, refill now (runs until the sensor, with runtime limit), fertilize now (one dose). **A running action can be stopped**, also an automatic fog session (E57) | Start in the menu, stop on the action page |
+| **Maintenance mode** on and off | With an expiry time (E17). Advance warning 2 minutes before the end, extend or end (E56). When it ends, a push notification arrives, on the phone you enter what was done (E55) | Start in the menu, everything else on the maintenance page |
+| **Component test** | Single parts raw on and off. **Only in maintenance mode**, ends with it. **Only on the device** (E50): Switching a part on raw without seeing what happens makes no sense | Maintenance page → Test (E65) |
+| **Clear the watchdog lockout** | **Only on the device** (E53). Whoever clears a safety lockout should stand in front of it and see whether something smokes, drips or smells | Lockout page, button “Re-enable” |
+| **Clear an ATO error** | On the device and in the web app (E53). A timeout usually means reservoir empty or sensor dirty, this can also be cleared remotely | Error page, button “Re-enable” |
 
-**Bewusst nicht am Gerät** (V36, V39):
-- **Kalibrierung** von Pumpen und Leitwertsonde: geführt in der Web-App, das Gerät führt nur aus (E54).
-- **Einträge** wie Tank aufgefüllt, Sensoren gereinigt, Wasserwechsel: auf dem Handy (E55).
-- **Probealarm:** Button in der Web-App (E27).
-- **Tagesstart** auslösen und zurücksetzen: Web-App, zusätzlich Apple Home (E18, E50).
-- **Grenzwerte und alle übrigen Einstellungen:** Web-App (E52).
-- **Neustart:** Den macht der Watchdog bei Problemen selbst. Sonst steht man davor und zieht den Stecker.
-- **Werksreset, Pairing-Modus, Kontoverknüpfung:** Einrichtung über Apple Home, Zurücksetzen per USB am Laptop (siehe „Einrichtung“ in [apple_home](../software_design/apple_home.md)).
-- **Licht kurz an, Fütterungspause:** Licht über Apple Home, fürs Füttern reicht der Wartungsmodus (V39).
+**Deliberately not on the device** (V36, V39):
+- **Calibration** of pumps and conductivity probe: guided in the web app, the device only carries it out (E54).
+- **Entries** such as reservoir filled, sensors cleaned, water change: on the phone (E55).
+- **Test alarm:** button in the web app (E27).
+- Trigger and reset the **day start**: web app, additionally Apple Home (E18, E50).
+- **Limits and all other settings:** web app (E52).
+- **Restart:** The watchdog does that itself when there are problems. Otherwise you stand in front of it and pull the plug.
+- **Factory reset, pairing mode, account linking:** Setup via Apple Home, reset via USB on the laptop (see “Einrichtung” in [apple_home](../software_design/apple_home.md)).
+- **Light on briefly, feeding pause:** Light via Apple Home, for feeding maintenance mode is enough (V39).
 
-### Drei Zustände der Anzeige
+### Three states of the display
 
-1. **Ruhe** (99 % der Zeit): Alles ist dunkel, nur ein paar Pixel der Matrix atmen schwach. Während der Wartung ist stattdessen die Wartungsseite an (E64).
-2. **Blick im Vorbeigehen:** Die Status-Pixel zeigen die Ampel. Ein kurzer Dreh weckt die Matrix und zeigt die wichtigste Seite, ohne etwas zu bewegen oder auszulösen (E62).
-3. **Bedienen:** Durch Seiten blättern, Aktionen auslösen (z. B. Nebel), Wartung starten.
+1. **Idle** (99 % of the time): Everything is dark, only a few pixels of the matrix breathe faintly. During maintenance the maintenance page is on instead (E64).
+2. **A glance in passing:** The status pixels show the traffic light. A short turn wakes the matrix and shows the most important page, without moving or triggering anything (E62).
+3. **Operating:** Browse through pages, trigger actions (e.g. fog), start maintenance.
 
-### Status-Pixel: dunkel darf nicht mehrdeutig sein
+### Status pixels: dark must not be ambiguous
 
-„Alles dunkel“ könnte auch „Gerät tot“ heißen. Deshalb:
-- **Ein paar Pixel der Matrix atmen ganz schwach** (wie früher die LED bei MacBooks). Atmen heißt „ich lebe“.
-- Da das Atmen von der Firmware erzeugt wird, bleibt es bei einem Absturz stehen. **Stillstand heißt „etwas stimmt nicht“.**
-- Farbe als Ampel: grün/neutral = ok, gelb = Warnung, rot = Alarm.
+“Everything dark” could also mean “device dead”. Therefore:
+- **A few pixels of the matrix breathe very faintly** (like the LED on MacBooks used to). Breathing means “I am alive”.
+- Since the breathing is produced by the firmware, it stops at a crash. **Standstill means “something is not right”.**
+- Color as traffic light: green/neutral = ok, yellow = warning, red = alarm.
 
-**Keine eigene Status-LED** neben der Matrix, aus Designgründen (E12). **Bewusst in Kauf genommen:** Fällt die Matrix selbst aus (Panel, Kabel, Treiber), zeigt das Gerät lokal gar nichts mehr an und merkt es auch nicht. Dann bleiben Push und der Piezo (Tongeber, [sound_design](sound_design.md)), und der Wächter in der Cloud bemerkt, wenn das ganze Gerät verstummt. Zum Debuggen bei offenem Gehäuse genügt die RGB-LED auf dem ESP32-Board.
+**No separate status LED** next to the matrix, for design reasons (E12). **Deliberately accepted:** If the matrix itself fails (panel, cable, driver), the device shows nothing at all locally any more and does not notice it either. Then push and the piezo (sounder, [sound_design](sound_design.md)) remain, and the alive-signal monitor in the cloud notices when the whole device goes silent. For debugging with the enclosure open, the RGB LED on the ESP32 board is enough.
 
-**Matrix bei hängender Firmware:** Was sie dann zeigt (eingefrorenes Bild oder eine stehende Zeile), prüft der Prototyp ([open_questions](../project/open_questions.md)). Hält der ESP32 OE fest (*Output Enable*, das Signal, das die LEDs der Matrix einschaltet), kann eine Zeile bis zum Neustart durch den Watchdog nach ca. 30 s hell leuchten (E111, [led_matrix](../hardware_design/display_and_controls/led_matrix.md)).
+**Matrix when the firmware hangs:** What it then shows (frozen image or a stuck row) is checked by the prototype ([open_questions](../project/open_questions.md)). If the ESP32 holds OE (*Output Enable*, the signal that turns on the LEDs of the matrix), one row can light up brightly until the restart by the watchdog after approx. 30 s (E111, [led_matrix](../hardware_design/display_and_controls/led_matrix.md)).
 
-**Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile dauerhaft hell leuchten. Das ist bewusst akzeptiert. **Bedienhinweis:** Steht eine Zeile hell und bewegt sich nichts, das Gerät kurz vom Strom trennen, das Gehäuse öffnen, den Matrix-Stecker X5 abziehen und das Gerät wieder einstecken. Die Umwälzpumpe läuft dann weiter, die Matrix bleibt bis zur Reparatur dunkel.
+**Matrix without 3.3 V (E116):** If the 3.3 V regulator of the DevKitC fails or the DevKitC is pulled while powered, one row can light up permanently. This is deliberately accepted. **Operating note:** If one row is bright and nothing moves, briefly disconnect the device from power, open the enclosure, pull the matrix connector X5 and plug the device in again. The circulation pump then keeps running, the matrix stays dark until the repair.
 
-### LED-Matrix
+### LED matrix
 
-- **Leuchtet nur, wenn es etwas zu melden gibt oder wenn der Encoder benutzt wird.** Ausnahme: Während der Wartung bleibt die Wartungsseite an (E64).
-- Automatisches Dimmen über Umgebungslichtsensor (LED-Matrizen sind auf kleinster Stufe oft noch hell).
-- Nachtruhe: komplett aus, Aufwecken per Encoder.
-- **Eigene Zeichensprache:** Wenige eigene Icons (Tropfen, Thermometer, Nebelwolke, Welle) plus Zahlen statt Lauftext. **Dazu kurze Textlabels** für alles, was ein Druck auslöst (E61). Mit einer kleinen Pixelschrift passen etwa 10–12 Zeichen in eine Zeile, die Labels müssen also kurz bleiben.
-- **RGB** (E38): Houkem P1.25, 64 × 32 Pixel, sichtbare Fläche 80 × 40 mm. Details in [led_matrix](../hardware_design/display_and_controls/led_matrix.md).
+- **Lights up only when there is something to report or when the encoder is used.** Exception: During maintenance the maintenance page stays on (E64).
+- Automatic dimming via ambient light sensor (LED matrices are often still bright at the lowest level).
+- Quiet hours: completely off, wake up via encoder.
+- **Own symbol language:** Few own icons (drop, thermometer, fog cloud, wave) plus numbers instead of scrolling text. **In addition short text labels** for everything a press triggers (E61). With a small pixel font about 10–12 characters fit in a line, so the labels must stay short.
+- **RGB** (E38): Houkem P1.25, 64 × 32 pixels, visible area 80 × 40 mm. Details in [led_matrix](../hardware_design/display_and_controls/led_matrix.md).

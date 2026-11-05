@@ -10,7 +10,7 @@ decisions: [E73, E109]
 
 ## Daten
 
-Ultraschall, 37 mm Ø × 25 mm `[Händler]`. Betrieb 1–35 °C `[Hersteller]`. Wo er im Becken sitzt, steht in [paludarium](../../industrial_design/paludarium.md) unter „Aufbau des System Terra 30“.
+Ultraschall, 37 mm Ø × 25 mm `[Händler]`. Betrieb 1–35 °C `[Hersteller]`. Wo er im Becken sitzt, steht in [paludarium](../../industrial_design/paludarium.md) unter „Structure of the System Terra 30“.
 
 ## Aus der Anleitung
 

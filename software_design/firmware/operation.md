@@ -43,7 +43,7 @@ Begründung: Eine Verschiebung um ein paar Stunden ist für die meisten Bewohner
 | Monatlich (bei einer der pH-Messungen) | Prismenspitzen der Füllstandssensoren kurz abwischen |
 | Regelmäßig | Obersten Filterschwamm in Kammer 2 (Grobfilter) in Beckenwasser auswaschen; Kaskadenrinne mit Bürste reinigen, bevor der Fluss leidet ([paludarium](../../industrial_design/paludarium.md)) |
 | Alle 3–4 Monate | Schwingplatte des Mistflow tauschen (im Wartungsmodus) |
-| Alle paar Monate (beim Auffüllen der Tanks) | Sieb der Tankbasis reinigen, Dünger kristallisiert leicht aus (siehe [refill_tanks](../../industrial_design/refill_tanks.md)) |
+| Alle paar Monate (beim Auffüllen der Tanks) | Sieb der Tankbasis reinigen, Dünger kristallisiert leicht aus (siehe [reservoirs](../../industrial_design/reservoirs.md)) |
 | Jährlich | BPT-Schlauch im Kopf der ATO-Pumpe sichtprüfen, bei Abflachung tauschen. Vorher den Tank abheben |
 | Nach Bedarf | Peristaltikpumpen kalibrieren (ml/min mit Messzylinder) und Leitwertsonde kalibrieren, beides geführt in der Web-App (E54). pH-Handmessgerät kalibrieren (Kalibrierwerte eintragen) |
 

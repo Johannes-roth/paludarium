@@ -26,7 +26,7 @@ Ziel: Hardware-Prüfung abschließen und Teile bestellen, ohne Umwege (E107).
 | Schritt | Was | Stand |
 |---|---|---|
 | 5 | Breadboard nach den Prioritäten unten | **als Nächstes**, sobald die Teile da sind. Vorher die Abschnitte „Beim Auspacken prüfen“ und „Nicht bestellt, aus der Werkstatt“ der Bestellliste. Hardware-Tests dürfen schon vor Teil D laufen (E135) |
-| 6 | **Umbau des Repos**, Teil A bis C ([unten](#umbau-des-repos-e107)) | **Teil A, Teil B, C1 und C2a erledigt.** Offen: der Rest von Teil C (Übersetzung ins Englische, E125) |
+| 6 | **Umbau des Repos**, Teil A bis C ([unten](#umbau-des-repos-e107)) | **Teil A, Teil B, C1, C2a und C2b erledigt.** Offen: der Rest von Teil C (Übersetzung ins Englische, E125) |
 | 7 | **Offene Vorschläge aus dem zweiten Blick entscheiden**, vor dem ersten Code, der Lasten schaltet (welche offen sind: [open_questions](open_questions.md), „Review“). Danach die [Ausfallanalyse](../hardware_design/failure_analysis.md) nachziehen | offen, kann parallel zum Umbau laufen |
 | 8 | **Vorbereitung auf den Code**, Teil D des Umbaus ([unten](#teil-d-vorbereitung-auf-den-code)) | offen |
 
@@ -38,14 +38,13 @@ Nach der Bestellung, vor dem ersten Code. Das Repo ist organisch gewachsen und h
 
 Vier Teile: A die Funde aus dem Technik-Review, B die neue Struktur, C die Übersetzung ins Englische (E125), D die Vorbereitung auf den Code. **Jeder Teil läuft in mehreren kleinen PRs nacheinander.** Ein erledigter Schritt wird hier gelöscht, seine PR-Nummer kommt in die Zeile „Erledigt“. Was er geändert hat, steht in [log.md](../log.md). Entscheidungen, die ein Schritt braucht, stehen in [open_questions](open_questions.md) (E134).
 
-**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), Teil B, neue Struktur und Doku-Review (PR #39 bis #65), aus Teil C der Schritt C1, Glossar, Verbindungstabelle und Aufbauplan (PR #66), die Vorbereitung für den Rest von Teil C: Prüfskripte, Ablauf und Vorlagen (PR #67, #68), und der Schritt C2a, Frontmatter-Werte (PR #69).
+**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), Teil B, neue Struktur und Doku-Review (PR #39 bis #65), aus Teil C der Schritt C1, Glossar, Verbindungstabelle und Aufbauplan (PR #66), die Vorbereitung für den Rest von Teil C: Prüfskripte, Ablauf und Vorlagen (PR #67, #68), der Schritt C2a, Frontmatter-Werte (PR #69), und der Schritt C2b, `ux_design/` und `industrial_design/` (PR #71).
 
 ### Teil C: Übersetzung ins Englische (E125)
 
 Der aktuelle Stand wird übersetzt, das Archiv bleibt deutsch. Ab Teil C werden die Dateien auf Englisch gepflegt. Die Begriffe stehen im [Glossar](glossary.md), Schreibweise und Sprache von `log.md` in E136. Übersetzt wird Zeile für Zeile, damit GitHub in der Ansicht „Split“ Deutsch und Englisch nebeneinander zeigt. Jeder Commit, der nur übersetzt, kommt in `.git-blame-ignore-revs` im Hauptordner, damit `git blame` ihn überspringt.
 Jeder Schritt ist ein eigener PR und läuft nach dem Ablauf in [translation_steps](translation_steps.md). Vor dem Merge kommt ein Review in einem frischen Chat. Beides startet der Nutzer mit einer Zeile aus [working_with_claude](working_with_claude.md#vorlagen-für-teil-c-übersetzung). Die Prüfskripte liegen in [`tools/`](../tools/README.md) (E137). In Klammern steht das Modell für den Schritt (E137): **Sonnet** für Übersetzungen ohne Sicherheitsbezug, **Opus** für Begründungen, Sicherheit und Code. Das Review läuft immer mit Opus.
 - **C2 · Konzept.** Die Themendateien. Ihre englischen Namen haben sie schon seit B4d (E128).
-  - **C2b · [`ux_design/`](../ux_design/) und [`industrial_design/`](../industrial_design/)** (Sonnet, ca. 7.000 Wörter). Der Probelauf für den Ablauf: Findet das Review hier viel, [translation_steps](translation_steps.md) nachschärfen, bevor es weitergeht.
   - **C2c · [`software_design/`](../software_design/)** (Sonnet, ca. 6.000 Wörter).
   - **C2d · `hardware_design/`, Teil 1** (Sonnet, ca. 12.000 Wörter): [overview](../hardware_design/overview.md), [power_supply](../hardware_design/power_supply.md), [watchdog_main_switch](../hardware_design/watchdog_main_switch.md), [`sensors/`](../hardware_design/sensors/). Danach die Verweise der [Verbindungstabelle](../hardware_design/connection_table.md) auf „Absicherung“ und „Strombedarf“ in power_supply nachziehen.
   - **C2e · `hardware_design/`, Teil 2** (Sonnet, ca. 11.000 Wörter): [`actuators/`](../hardware_design/actuators/), [`display_and_controls/`](../hardware_design/display_and_controls/).
@@ -94,7 +93,7 @@ Alles, was hier neu entsteht, ist gleich englisch (E125).
 | 1 | Display testen | Lieferung aus China ist angekommen. Prüfliste in [led_matrix](../hardware_design/display_and_controls/led_matrix.md) |
 | 2 | Drehencoder → einfache Bedienung am Gerät (MVP)<br>CO2-Steuerung | Encoder: gleich der Elma E33 auf seinem Trägerplatinchen, auch auf dem Breadboard (E117, [encoder](../hardware_design/display_and_controls/encoder.md))<br>CO2: Magnetventil über D4184 ([co2](../hardware_design/actuators/co2.md)). **Das Ventil ist die erste Last, die den Tieren schaden kann:** Hauptschalter, Watchdog, MCP23017, RTC und die Sicherungshalter gehören deshalb schon zu Prio 2 |
 | 3 | Vorhandene Hardware integrieren: Umwälzpumpe und Nebler | [circulation_pump](../hardware_design/actuators/circulation_pump.md), [fogger](../hardware_design/actuators/fogger.md) |
-| 4 | Füllstand und Dosieranlage (ATO, Dünger)<br>Temperatur messen | Füllstand und Dosierung: [water_level](../hardware_design/sensors/water_level.md), [dosing_pumps](../hardware_design/actuators/dosing_pumps.md), [refill_tanks](../industrial_design/refill_tanks.md)<br>Temperatur: 2× DS18B20 ([temperature](../hardware_design/sensors/temperature.md)), nur messen und anzeigen, noch nicht regeln |
+| 4 | Füllstand und Dosieranlage (ATO, Dünger)<br>Temperatur messen | Füllstand und Dosierung: [water_level](../hardware_design/sensors/water_level.md), [dosing_pumps](../hardware_design/actuators/dosing_pumps.md), [reservoirs](../industrial_design/reservoirs.md)<br>Temperatur: 2× DS18B20 ([temperature](../hardware_design/sensors/temperature.md)), nur messen und anzeigen, noch nicht regeln |
 | 5 | Leitwert messen | Atlas EZO-EC ([conductivity](../hardware_design/sensors/conductivity.md)) |
 | 6 | Temperatur regeln | Nach dem Stufenplan unten |
 
