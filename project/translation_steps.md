@@ -38,12 +38,14 @@ Diese Datei ist für Claude. Der Nutzer startet einen Schritt aus Teil C im [pro
 
 Nur die Dateien, die der project_plan beim Schritt nennt. In anderen Dateien nur:
 - Links und Verweise auf Abschnitte, deren Überschrift sich ändert
+- Links auf eine Datei, die der Schritt umbenennt (siehe unten)
 - was der project_plan beim Schritt ausdrücklich nennt
 
 Nicht tun:
 - inhaltlich etwas ändern, kürzen, ergänzen oder verbessern
 - andere Dateien übersetzen oder das Archiv anfassen
-- Dateinamen, Bezeichner, Netznamen oder Schlüssel ändern (C5)
+- Bezeichner, Netznamen oder Schlüssel ändern (C5)
+- Dateinamen ändern. Ausnahme: Passt ein Dateiname nicht mehr zum englischen Begriff aus dem Glossar (in C2b `refill_tanks.md` zu „reservoir“), im PR fragen. Sagt der Nutzer ja: `git mv` als eigener Commit, alle Links im Repo nachziehen (in alten Einträgen von `log.md` nur das Link-Ziel), bei `check_all.py` `NEU=ALT` angeben
 - in decisions mehr ändern als Verweise auf geänderte Abschnittsnamen
 - die Prüfskripte ändern, damit ein Fund verschwindet
 
@@ -52,7 +54,8 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
 ### 3. Regeln für die Übersetzung
 
 - **Zeile für Zeile:** Jede deutsche Zeile wird genau eine englische Zeile. Überschriften bleiben Überschriften, Tabellen behalten die Zahl der Zellen, Listen bleiben Listen, Fettes bleibt fett.
-- **Nur die Begriffe aus dem Glossar,** für einen deutschen Begriff immer derselbe englische. Fehlt ein Fachbegriff: im Glossar ergänzen (eigener Commit) und im PR nennen. Scheint ein Begriff im Glossar falsch oder mehrdeutig: nicht still ändern, im PR fragen.
+- **Nur die Begriffe aus dem Glossar,** für einen deutschen Begriff immer derselbe englische. Fehlt ein Fachbegriff: im Glossar ergänzen (eigener Commit) und im PR nennen. Das gilt auch für eine Wortwahl aus „Nicht wörtlich übersetzt“, die in anderen Dateien wiederkommt (in C2b „Taste“ → „physical button“): Sie gehört ins Glossar, nicht nur in den PR. Scheint ein Begriff im Glossar falsch oder mehrdeutig: nicht still ändern, im PR fragen.
+- **Teile eines Herstellers** (z. B. die Teile des Terra 30): Namen wie in der englischen Anleitung des Herstellers, wenn es eine gibt (in C2b vom Nutzer so entschieden, z. B. „cascade spillway“, „flow rate controller“). Die Anleitung liegt nicht im Repo (E129), der Link steht unter „Quellen“. Ist sie nicht zu finden, die Wahl im PR nennen.
 - **Schreibweise:** amerikanisches Englisch, Dezimalpunkt. Daten im Text TT.MM.JJJJ, `updated` und Überschriften in `log.md` JJJJ-MM-TT (E136).
 - **Unverändert bleiben:**
   - Zahlen und Einheiten
@@ -62,10 +65,11 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
   - Link-Ziele
   - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
   - Aufschriften an den Buchsen (E80), sie ändern sich erst in C5
-- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
+- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Jedes Label danach im ganzen Repo suchen (außer `archive/`) und alle Stellen in noch deutschen Dateien in einem Fund in open_questions nennen, mit dem Schritt, in dem die Datei drankommt. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
 - **Frontmatter:** Die `description` wird mit übersetzt, die Werte von `type` und `status` nicht (das macht C2a).
 - **Sicherheitsaussagen genau so stark lassen wie im Original:** muss, nie, nur, sofort, höchstens, mindestens, erst wenn. Nicht verändern:
   - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
+  - Richtungen: weiter, zurück, über, unter, steigt, fällt (in C2b fehlte einmal „weiter“: „entfernt sich weiter“ wurde „moves away“)
   - High/Low, an/aus, offen/zu
   - sichere Zustände
 
@@ -73,6 +77,7 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
 - **Mehrdeutige Wörter** nach dem Sinn übersetzen und im PR einzeln nennen. Beispiel aus C1: „gesperrt“ hieß dort „not enabled“, nicht „locked out“.
 - **Fehler im Original** wörtlich übersetzen, nicht korrigieren. Als Fund in [open_questions](open_questions.md) unter „Funde für den Doku-Review“ notieren und im PR nennen.
 - **Ändert sich eine Überschrift:** alle Links mit diesem Anker im ganzen Repo nachziehen, ebenso Verweise in Worten. In noch deutschen Dateien bleibt der Satz deutsch, nur der Abschnittsname wird englisch.
+- **Diagramme** (Text in Codeblöcken): Nach dem Übersetzen prüfen, dass Klammern, Pfeile und Beschriftungen noch unter dem stehen, worauf sie zeigen. `check_lines.py` prüft nur die Zahl der Zeilen.
 - **Liest ein Skript Text aus der Datei** (z. B. `build.py` die Tabelle „Hardware“ im project_plan): so übersetzen, dass das Skript ihn weiter findet.
 
 ### 4. Commits
@@ -143,20 +148,21 @@ python3 tools/side_by_side.py --base origin/main <Dateien des Schritts> --contex
 Achte besonders auf:
 - **Sicherheitsaussagen:**
   - muss/nie/nur/sofort/erst wenn
-  - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
+  - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte, Richtungen
   - High/Low, an/aus, offen/zu, sichere Zustände
 - **Begriffe:** genau der aus dem Glossar, überall derselbe, keine falschen Freunde. Zum Beispiel ist „eventuell“ nicht „eventually“, „Netzteil“ ist „power supply“, „Versorgung“ ist „supply“.
 - Sätze, die gut klingen, aber etwas anderes sagen als das Original
 - **Ausgelassenes:** Halbsätze, Klammern, Beispiele, Einschränkungen
 - deutsche Reste und Texte der Oberfläche
 - **Verweise** auf Abschnitte anderer Dateien: Stimmen Name und Anker?
+- **Diagramme:** Stehen Klammern, Pfeile und Beschriftungen wie im Original?
 
 ### 4. Die Listen im PR nachprüfen
 
 - **„Nicht wörtlich übersetzt“:** Ist jede Abweichung richtig begründet?
-- **„Texte der Oberfläche“:** Fehlt ein Text? Ist jedes Label kurz genug für die Matrix (etwa 10–12 Zeichen pro Zeile, [device_use](../ux_design/device_use.md))?
+- **„Texte der Oberfläche“:** Fehlt ein Text? Nennt der Fund alle Stellen in noch deutschen Dateien? Ist jedes Label kurz genug für die Matrix (etwa 10–12 Zeichen pro Zeile, [device_use](../ux_design/device_use.md))?
 - **Funde:** Stimmt jeder Fund, und steht er schon so auf `main`?
-- **Glossar:** Sind neue Begriffe eindeutig und stoßen sie nicht mit bestehenden zusammen?
+- **Glossar:** Sind neue Begriffe eindeutig und stoßen sie nicht mit bestehenden zusammen? Steht jede Wortwahl, die wiederkommt, im Glossar?
 
 ### 5. Ergebnis im Chat, auf Deutsch
 
