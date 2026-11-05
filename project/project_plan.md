@@ -38,7 +38,7 @@ Nach der Bestellung, vor dem ersten Code. Das Repo ist organisch gewachsen und h
 
 Vier Teile: A die Funde aus dem Technik-Review, B die neue Struktur, C die Übersetzung ins Englische (E125), D die Vorbereitung auf den Code. **Jeder Teil läuft in mehreren kleinen PRs nacheinander.** Ein erledigter Schritt wird hier gelöscht, seine PR-Nummer kommt in die Zeile „Erledigt“. Was er geändert hat, steht in [log.md](../log.md). Entscheidungen, die ein Schritt braucht, stehen in [open_questions](open_questions.md) (E134).
 
-**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), Teil B, neue Struktur und Doku-Review (PR #39 bis #65), aus Teil C der Schritt C1, Glossar, Verbindungstabelle und Aufbauplan (PR #66), der Schritt C2a, Frontmatter-Werte (PR #69), und die Vorbereitung für den Rest von Teil C: Prüfskripte, Ablauf und Vorlagen (PR #67, #68).
+**Erledigt:** Teil A, Funde aus dem Technik-Review (PR #33 bis #36), Teil B, neue Struktur und Doku-Review (PR #39 bis #65), aus Teil C der Schritt C1, Glossar, Verbindungstabelle und Aufbauplan (PR #66), die Vorbereitung für den Rest von Teil C: Prüfskripte, Ablauf und Vorlagen (PR #67, #68), und der Schritt C2a, Frontmatter-Werte (PR #69).
 
 ### Teil C: Übersetzung ins Englische (E125)
 
