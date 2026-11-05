@@ -62,12 +62,12 @@ Every additional account, every subscription, every changed pricing tier is a so
 | Web app hosting | Not included → additional host needed | **Included** |
 | Other | Open source, migration to your own server possible. Very common with AI coding tools | One provider for database, hosting, functions and push |
 
-**Still open**, the question is in [open_questions](../project/open_questions.md) („Plattform“). Technically, Supabase fits measurement series better. On the principle “few services”, Firebase has an advantage because hosting and push are included. Check prices and limits again before deciding.
+**Still open**, the question is in [open_questions](../project/open_questions.md) (“Plattform”). Technically, Supabase fits measurement series better. On the principle “few services”, Firebase has an advantage because hosting and push are included. Check prices and limits again before deciding.
 
 ### What to watch out for
 
 - **Pausing on inactivity (Supabase Free):** As long as the device sends data, no problem. But in a long power outage during a vacation the backend would go to sleep, and with it the alive-signal monitor.
-- **Data volume:** Ten measured values per minute ≈ just over 5 million rows per year, which fills 500 MB in about a year. **Solution: condense old data** (last weeks per minute, after that 15-minute or hourly averages). From which age which resolution applies is open ([open_questions](../project/open_questions.md), „Datenverdichtung“).
+- **Data volume:** Ten measured values per minute ≈ just over 5 million rows per year, which fills 500 MB in about a year. **Solution: condense old data** (last weeks per minute, after that 15-minute or hourly averages). From which age which resolution applies is open ([open_questions](../project/open_questions.md), “Datenverdichtung”).
 
 ## The alive-signal monitor
 
@@ -76,7 +76,7 @@ Every additional account, every subscription, every changed pricing tier is a so
 | **Internal (default):** scheduled function in our own backend checks “last seen” | No additional service | Alive-signal monitor and backend can fail together (bug, pausing, outage) |
 | **External (ideal state):** service like Healthchecks.io, the device additionally pings it | Independent of our own backend; power outage alarm also works with backend problems | Another account, another dependency |
 
-Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). Whether it is extended to external and how long the period of silence is until the alarm is open ([open_questions](../project/open_questions.md), „Wächter“).
+Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). Whether it is extended to external, and how long the silence may last before the alarm, is open ([open_questions](../project/open_questions.md), “Wächter”).
 
 ## App or web app?
 

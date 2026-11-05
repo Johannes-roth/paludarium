@@ -16,7 +16,7 @@ decisions: [E6, E7, E9, E33, E45, E58, E71, E79, E110, E111]
 
 ### The external watchdog
 
-Dead man's switch principle (like the pedal of a train driver): The ESP32 regularly gives a small external chip a pulse. If the pulse is missing for approx. 3 s, the chip no longer enables the main switch, after approx. 30 s it restarts the ESP32. In normal operation the pulse never stops (E111, details in [watchdog_main_switch](../../hardware_design/watchdog_main_switch.md)).
+Dead man's switch principle (like the pedal of a train driver): The ESP32 regularly gives a small external chip a pulse. If the pulse is missing for approx. 3 s, the chip no longer enables the main switch, after approx. 30 s it restarts the ESP32. In normal operation the pulse never pauses (E111, details in [watchdog_main_switch](../../hardware_design/watchdog_main_switch.md)).
 
 - **Why external?** The internal watchdog sits in the same chip and can be affected as well in a strange state (voltage dip, hanging in boot). In addition it only restarts and does not switch off any loads. The external one keeps the loads off also during restart and boot loop.
 - **Important:** Do **not send the pulse blindly by timer**, but only after a clean loop cycle of the main loop (sensors read, plausibility checked, actuators set). Otherwise the firmware is “alive” for the watchdog although the control hangs.
@@ -25,13 +25,13 @@ Dead man's switch principle (like the pedal of a train driver): The ESP32 regula
 
 ### Deliberately accepted residual risk
 
-A firmware that runs, sends heartbeats and still controls wrongly is not caught by safety layer 2. For ATO and CO2 the physics takes effect (safety layer 3). **For overheating via the water there is only one coarse barrier outside the firmware:** the fixed built-in heater thermostat (26 °C ± 2.5 °C, in the worst case takes effect only at 28.5 °C, E71). For Peltier heating there is none, a protection for it is open ([open_questions](../../project/open_questions.md), „Peltier-Heizen: Übertemperaturschutz und Strömung“). A bimetal thermal switch was deliberately rejected (V6 in [decisions](../../project/decisions.md)). Both temperature probes are read by the same firmware. Consequence: The heating logic must be clean and well tested. A second microcontroller can be retrofitted later (idea in [open_questions](../../project/open_questions.md#ideen-für-später)).
+A firmware that runs, sends heartbeats and still controls wrongly is not caught by safety layer 2. For ATO and CO2 the physics takes effect (safety layer 3). **For overheating via the water there is only one coarse barrier outside the firmware:** the fixed built-in heater thermostat (26 °C ± 2.5 °C, in the worst case takes effect only at 28.5 °C, E71). For Peltier heating there is none, a protection for it is open ([open_questions](../../project/open_questions.md), “Peltier-Heizen: Übertemperaturschutz und Strömung”). A bimetal thermal switch was deliberately rejected (V6 in [decisions](../../project/decisions.md)). Both temperature probes are read by the same firmware. Consequence: The heating logic must be clean and well tested. A second microcontroller can be retrofitted later (idea in [open_questions](../../project/open_questions.md#ideen-für-später)).
 
-**CO2 overdose (E33):** The device does not detect it itself, because it has no pH sensor. Only the conservatively set needle valve (safety layer 3) and the main switch with hanging firmware (safety layer 2) protect against it.
+**CO2 overdose (E33):** The device does not detect it itself, because it has no pH sensor. Only the conservatively set needle valve (safety layer 3) and the main switch if the firmware hangs (safety layer 2) protect against it.
 
 **Circulation pump after a restart (E58):** If the firmware hangs in the middle of a water change, the circulation pump starts up after the restart, because its safe state is “on”. Whether maintenance survives a restart is open ([open_questions](../../project/open_questions.md)).
 
-**Feedback of the CO2 switch (E102, E110):** If the feedback of the CO2 switch shows “powered” outside the CO2 period, the main switch goes off, and with it fogger and heater. This also happens with harmless causes (valve cable off, coil open, F6 blown), the firmware cannot tell them apart from the shorted switch ([connection table](../../hardware_design/connection_table.md), G48).
+**Feedback of the CO2 switch (E102, E110):** If the feedback of the CO2 switch shows “powered” outside the CO2 time, the main switch goes off, and with it fogger and heater. This also happens with harmless causes (valve cable off, coil open, F6 blown), the firmware cannot tell them apart from the shorted switch ([connection table](../../hardware_design/connection_table.md), G48).
 
 **Matrix without 3.3 V (E116):** If the 3.3 V regulator of the DevKitC fails or the DevKitC is pulled out while powered, one row of the matrix can light up brightly permanently. Harmless for animals and plants, the circulation pump keeps running. Operating note in [device_use](../../ux_design/device_use.md).
 
@@ -39,7 +39,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 
 | Scenario | What happens | Protection |
 |---|---|---|
-| Short power outage | Everything stops. The water buffers the temperature for hours | Clean restart, **make up for nothing**, note the duration via RTC and report it. Alive-signal monitor in the cloud raises an alarm |
+| Short power outage | Everything stops. The water buffers the temperature for hours | Clean restart, **do not make up anything**, note the duration via RTC and report it. Alive-signal monitor in the cloud raises an alarm |
 | Flickering power | Constant restarts, stress for the Peltier | Detect boot loops → degraded mode. What “degraded mode” means here is open ([open_questions](../../project/open_questions.md)) |
 | Firmware hangs | Control stands still | External watchdog: loads off after approx. 3 s, restart after approx. 30 s (E111); the breathing pixels of the matrix stop moving. The circulation pump keeps running (E58) |
 | Faulty update | Device no longer starts | Two firmware partitions with automatic rollback |
@@ -50,7 +50,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it (E58), advance warning before the end (E56) |
 | Power supply fails | Like a power outage | Power supply external and replaceable without tools; alive-signal monitor in the cloud raises an alarm |
 | **CO2 valve stays open** | **Danger to life for animals** | Throttled flow, main switch. The device does not detect it, because it has no pH sensor (E33, [ph](../../hardware_design/sensors/ph.md)) |
-| CO2 cylinder empty | Plants get no CO2, harmless for animals | Noticed only at the weekly pH measurement. Better detection open ([open_questions](../../project/open_questions.md), „CO2-Überwachung ohne pH-Sonde“) |
+| CO2 cylinder empty | Plants get no CO2, harmless for animals | Noticed only at the weekly pH measurement. Better detection open ([open_questions](../../project/open_questions.md), “CO2-Überwachung ohne pH-Sonde”) |
 | Fan fails | Warm side of the Peltier overheats | Monitor the tach, switch off the Peltier |
 | Sensor faulty or contradictory | Wrong control | Redundancy, plausibility, safe state |
 | Water runs out of the tank | Empty tank | Conspicuously frequent refilling ([diagnostics](diagnostics.md)), ATO limited by the size of the reservoir (E7). No wired sensor under the tank (V58), optionally an Apple Home sensor ([apple_home](../apple_home.md)) |

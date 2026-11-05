@@ -18,7 +18,7 @@ decisions: [E1, E2, E3, E11]
 
 ## The device has the last word
 
-Commands from Apple Home or the platform (“fog on”, “target temperature 23 °C”) are **wishes**. The device checks them against its own limits and safety rules. No remote command can, for example, switch the heating on at a low water level. This also protects against bugs in our own backend.
+Commands from Apple Home or the platform (“fog on”, “target temperature 23 °C”) are **requests**. The device checks them against its own limits and safety rules. No remote command can, for example, switch the heating on at a low water level. This also protects against bugs in our own backend.
 
 Safety-relevant actuators (CO2 valve, ATO pump, heating) are not exposed individually to the outside at all, but only as **modes and intentions** (see [apple_home.md](apple_home.md)).
 
@@ -35,7 +35,7 @@ Picture it like this: The router is a doorman who lets everything out from the i
 
 **Side effect:** If the connection breaks and the device does not report back, the cloud knows that something is wrong at home (alive signal).
 
-**Without a separate MQTT broker:** The device talks directly to the backend (principle “few services”). The exact mechanism (HTTPS, WebSocket, realtime function of the backend) is open ([open_questions](../project/open_questions.md), „Kommunikationsweg Gerät ↔ Backend“).
+**Without a separate MQTT broker:** The device talks directly to the backend (principle “few services”). The exact mechanism (HTTPS, WebSocket, realtime function of the backend) is open ([open_questions](../project/open_questions.md), “Kommunikationsweg Gerät ↔ Backend”).
 
 ## Where the data lives
 
@@ -44,11 +44,11 @@ Picture it like this: The router is a doorman who lets everything out from the i
 | **Device** | Control configuration (limits, default day start, light duration), current state, buffer of the measured values of the last days, pump counters (remaining amounts) |
 | **Cloud** | Entire history, event log (automatic + manual, e.g. the weekly pH measurement), calendar/reminders, long-term analyses |
 
-**Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. How many days in which memory is open ([open_questions](../project/open_questions.md), „Puffer auf dem Gerät“).
+**Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. How many days in which memory is open ([open_questions](../project/open_questions.md), “Puffer auf dem Gerät”).
 
 **It follows that:** The device needs **its own clock (RTC with battery)**. Without it, offline data would have no timestamp, and schedules like “no fog at night” would not work without a network.
 
-**Configuration:** Settings are edited on the platform, checked by the device and stored there. The device always works with its local copy.
+**Configuration:** Settings are edited on the platform, checked by the device and stored on it. The device always works with its local copy.
 
 ## Diagnostics: where which analysis runs
 

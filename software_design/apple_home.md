@@ -29,7 +29,7 @@ Apple Home knows only a fixed list of standard device types (lamps, outlets, swi
 
 | In Apple Home | Purpose |
 |---|---|
-| Switch “Day starts” | Receives the wake-up trigger from the iPhone. Switch on by hand = start the day, switch off = reset the day start (E18, whether Apple Home allows that is open, see below). Duplicate of the web app |
+| Switch “Day starts” | Receives the wake-up trigger from the iPhone. Switch on by hand = start the day, switch off = reset the day start (E18, whether Apple Home allows that is open, see below). Also in the web app |
 | Sensor “Light should be on” | Controls the light outlet via an automation |
 | Switch “Quiet hours” | Optional |
 | Switch “Fog allowed” | Optional (Nice-to-have) |
@@ -41,7 +41,7 @@ Apple Home knows only a fixed list of standard device types (lamps, outlets, swi
 
 **Optional, not part of the device: leak sensor under the tank.** A separate Apple Home sensor as additional safety, independent of the ESP32 and the backend (V58). Candidate: **IKEA KLIPPBOK** (Matter over Thread, no IKEA hub needed, its own signal tone even without a connection, approx. €7, two AAA batteries). Needs a home hub with Thread, e.g. Apple TV 4K with 128 GB. One test reports occasional dropped connections after pairing.
 
-Which Matter device types suit each case best, also for the switch “Day starts”, has to be tested on the prototype ([open_questions](../project/open_questions.md), „Apple Home“).
+Which Matter device types suit each case best, also for the switch “Day starts”, has to be tested on the prototype ([open_questions](../project/open_questions.md), “Apple Home”).
 
 ## Sequence: waking up and light
 
@@ -84,7 +84,7 @@ Applies to a device that has only one user. There are no functions for it on the
 
 - **Matter over Wi-Fi**, not Thread. The device needs Wi-Fi anyway for the cloud.
 - **The firmware itself must be a Matter device** (e.g. via the Matter SDK from Espressif). ESPHome is ruled out, because there is no Home Assistant.
-- **Apple TV purchase:** The model with Ethernet is also a Thread border router (useful for other devices later). The cheaper variant without Ethernet has no Thread. Does not matter for the paludarium itself. Check current models before buying ([open_questions](../project/open_questions.md), „Apple-TV-Modell“).
+- **Apple TV purchase:** The model with Ethernet is also a Thread border router (useful for other devices later). The cheaper variant without Ethernet has no Thread. Does not matter for the paludarium itself. Check current models before buying ([open_questions](../project/open_questions.md), “Apple-TV-Modell”).
 - **Certification:** Not needed for personal use, Apple Home then only shows the warning “not certified”. Only becomes relevant when the device is to be sold (cost of official Matter certification).
 
 ## Test early on the prototype
