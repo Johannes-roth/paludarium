@@ -62,7 +62,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
-| freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm |
+| freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
 | Hauptschalter | main switch | Electronic switch (P-channel MOSFET Q1, high side) in front of the critical loads. On only if ESP32 and watchdog both enable it |
 | Kabelbruch | broken wire | |
 | Lebenszeichen | heartbeat | Pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running |
@@ -98,6 +98,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Ruhezustand (Anzeige „Ruhe“) | idle state | The dark state of the display in which only a few pixels breathe. “Ruhe” is the first of the three states of the display: idle (E64) |
 | Sonderseite, Statusseite | special page, status page | Special pages appear only when needed (alarm, lockout, ATO error, maintenance, running action). Status pages show a measured value (E60) |
 | Status-Pixel | status pixels | A few pixels of the matrix that show the traffic light colors (E12) |
+| Taste | physical button | A key you can press on a device. The device has none (E59), only the encoder. “Button” alone is a button on the matrix or in the web app |
 | Tongeber | sounder | The piezo in the device |
 | Vorauswahl | preselection | The first real entry of a screen already has the focus (E62) |
 | Vorwarnung, Vorwarnton | advance warning, advance-warning tone | Warning before a maintenance session ends (E56) |
@@ -123,14 +124,21 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 
 ## Source tags
 
-The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text, translated in the files in the order of part C.
+The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text, translated in the files in the order of part C. Names, part numbers, revisions and dates in a tag stay as they are, e.g. `[Zensui, Mail 26.10.2026]` → `[Zensui, email 26.10.2026]`.
 
 | German | English | Meaning |
 |---|---|---|
+| `[am Teil prüfen]` | `[check on the part]` | Still to be checked on the part itself |
+| `[Datenblatt]`, `[Datenblatt …]` | `[datasheet]`, `[datasheet …]` | Datasheet, if needed with the part it belongs to |
 | `[Einschätzung]` | `[estimate]` | Own derivation |
+| `[Foto …]` | `[photo …]` | Photo, e.g. of a board revision |
 | `[gemessen]` | `[measured]` | Measured or tried out ourselves |
 | `[Händler]` | `[retailer]` | Retailer page |
 | `[Hersteller]` | `[manufacturer]` | Manual from the manufacturer, or manufacturer data at retailers |
+| `[Hersteller-Mail]`, `[… Mail]` | `[manufacturer email]`, `[… email]` | Email to the user from the manufacturer or the named sender |
+| `[prüfen]` | `[check]` | Still to be checked |
+| `[Rechnung]` | `[invoice]` | Stated on the invoice |
+| `[Shop-Hinweise DYT]` | `[DYT shop notes]` | Notes in the DYT shop |
 | `[Typenschild]` | `[nameplate]` | Read off the device itself |
 
 ## Plan and stages
