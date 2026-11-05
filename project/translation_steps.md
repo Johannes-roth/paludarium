@@ -38,6 +38,7 @@ Diese Datei ist für Claude. Der Nutzer startet einen Schritt aus Teil C im [pro
 
 Nur die Dateien, die der project_plan beim Schritt nennt. In anderen Dateien nur:
 - Links und Verweise auf Abschnitte, deren Überschrift sich ändert
+- Zitate aus den übersetzten Dateien, die dort jetzt englisch lauten (in C2c „Boot-Schleifen erkennen“ in der Ausfallanalyse)
 - Links auf eine Datei, die der Schritt umbenennt (siehe unten)
 - was der project_plan beim Schritt ausdrücklich nennt
 
@@ -56,7 +57,7 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
 - **Zeile für Zeile:** Jede deutsche Zeile wird genau eine englische Zeile. Überschriften bleiben Überschriften, Tabellen behalten die Zahl der Zellen, Listen bleiben Listen, Fettes bleibt fett.
 - **Nur die Begriffe aus dem Glossar,** für einen deutschen Begriff immer derselbe englische. Fehlt ein Fachbegriff: im Glossar ergänzen (eigener Commit) und im PR nennen. Das gilt auch für eine Wortwahl aus „Nicht wörtlich übersetzt“, die in anderen Dateien wiederkommt (in C2b „Taste“ → „physical button“): Sie gehört ins Glossar, nicht nur in den PR. Scheint ein Begriff im Glossar falsch oder mehrdeutig: nicht still ändern, im PR fragen.
 - **Teile eines Herstellers** (z. B. die Teile des Terra 30): Namen wie in der englischen Anleitung des Herstellers, wenn es eine gibt (in C2b vom Nutzer so entschieden, z. B. „cascade spillway“, „flow rate controller“). Die Anleitung liegt nicht im Repo (E129), der Link steht unter „Quellen“. Ist sie nicht zu finden, die Wahl im PR nennen.
-- **Schreibweise:** amerikanisches Englisch, Dezimalpunkt. Daten im Text TT.MM.JJJJ, `updated` und Überschriften in `log.md` JJJJ-MM-TT (E136).
+- **Schreibweise:** amerikanisches Englisch, Dezimalpunkt. Daten im Text TT.MM.JJJJ, `updated` und Überschriften in `log.md` JJJJ-MM-TT (E136). Währungszeichen vor der Zahl (€99, $25), die Zahl bleibt.
 - **Unverändert bleiben:**
   - Zahlen und Einheiten
   - Kennzeichen (R12, GPIO15, X5)
@@ -65,18 +66,20 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
   - Link-Ziele
   - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
   - Aufschriften an den Buchsen (E80), sie ändern sich erst in C5
-- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Jedes Label danach im ganzen Repo suchen (außer `archive/`) und alle Stellen in noch deutschen Dateien in einem Fund in open_questions nennen, mit dem Schritt, in dem die Datei drankommt. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
+- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Jedes Label danach im ganzen Repo suchen (außer `archive/`), auch ohne Anführungszeichen (in C2c fehlte „Erledigt“ aus einer Aufzählung „(Gesehen, Erledigt, …)“), und alle Stellen in noch deutschen Dateien in einem Fund in open_questions nennen, mit dem Schritt, in dem die Datei drankommt. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
 - **Frontmatter:** Die `description` wird mit übersetzt, die Werte von `type` und `status` nicht (das macht C2a).
 - **Sicherheitsaussagen genau so stark lassen wie im Original:** muss, nie, nur, sofort, höchstens, mindestens, erst wenn. Nicht verändern:
   - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
   - Richtungen: weiter, zurück, über, unter, steigt, fällt (in C2b fehlte einmal „weiter“: „entfernt sich weiter“ wurde „moves away“)
+  - Unterbrechungen: aussetzen, Pause, durchgehend (in C2c wurde „setzt nie aus“ zuerst „never stops“, das lässt kurze Pausen zu, richtig ist „never pauses“)
   - High/Low, an/aus, offen/zu
   - sichere Zustände
 
   Nichts abschwächen, nichts verschärfen.
 - **Mehrdeutige Wörter** nach dem Sinn übersetzen und im PR einzeln nennen. Beispiel aus C1: „gesperrt“ hieß dort „not enabled“, nicht „locked out“.
 - **Fehler im Original** wörtlich übersetzen, nicht korrigieren. Als Fund in [open_questions](open_questions.md) unter „Funde für den Doku-Review“ notieren und im PR nennen.
-- **Ändert sich eine Überschrift:** alle Links mit diesem Anker im ganzen Repo nachziehen, ebenso Verweise in Worten. In noch deutschen Dateien bleibt der Satz deutsch, nur der Abschnittsname wird englisch.
+- **Ändert sich eine Überschrift:** alle Links mit diesem Anker im ganzen Repo nachziehen, ebenso Verweise in Worten. In noch deutschen Dateien bleibt der Satz deutsch, nur der Abschnittsname wird englisch. Ebenso Zitate des alten Wortlauts (siehe 2. Umfang).
+- **Verweise auf Abschnitte noch deutscher Dateien:** Der Abschnittsname bleibt deutsch und steht in englischen Anführungszeichen, z. B. “Alarmseite” (wie in C2b und C2c). Im PR unter „Deutsch gelassen“ nennen.
 - **Diagramme** (Text in Codeblöcken): Nach dem Übersetzen prüfen, dass Klammern, Pfeile und Beschriftungen noch unter dem stehen, worauf sie zeigen. `check_lines.py` prüft nur die Zahl der Zeilen.
 - **Liest ein Skript Text aus der Datei** (z. B. `build.py` die Tabelle „Hardware“ im project_plan): so übersetzen, dass das Skript ihn weiter findet.
 
@@ -97,7 +100,7 @@ Jeder Fund wird behoben oder im PR mit Grund erklärt. Die Zusammenfassung des S
 ### 6. Abschluss
 
 - erledigte Funde in open_questions löschen
-- den Schritt im project_plan löschen und unter „Erledigt“ eintragen
+- den Schritt im project_plan löschen und unter „Erledigt“ eintragen, ebenso in der Zeile „Umbau des Repos“ der Tabelle der Prioritäten oben
 - ein englischer Satz in `log.md` (E136)
 - PR-Beschreibung auf Deutsch, mit diesen Abschnitten:
   - „Gelöscht und wo der Inhalt steht“ (Regel 2 in doc_rules)
