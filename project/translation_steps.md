@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: "Ablauf für Claude bei jedem Übersetzungsschritt aus Teil C und beim Review danach: Regeln, Prüfung, Inhalt des PR, Bedingung für „fertig“."
-decisions: [E125, E136, E137]
+decisions: [E125, E136, E137, E138]
 ---
 # Übersetzungsschritte in Teil C
 
@@ -14,7 +14,7 @@ Diese Datei ist für Claude. Der Nutzer startet einen Schritt aus Teil C im [pro
 - Den Token niemals in Dateien, Commits oder PR-Texte schreiben und nicht im Chat wiederholen.
 - GitHub per REST-API ansprechen. GraphQL ist in den Sitzungen gesperrt, `gh pr …`-Befehle gehen deshalb oft nicht, `gh api repos/…` schon.
 - Lesen:
-  - in [decisions](decisions.md) E125, E136 und E137
+  - in [decisions](decisions.md) E125, E136, E137 und E138
   - das [Glossar](glossary.md) ganz
   - den Schritt im [project_plan](project_plan.md#teil-c-übersetzung-ins-englische-e125), mit der Liste seiner Dateien und den Hinweisen dazu
   - [`tools/README.md`](../tools/README.md)
@@ -27,7 +27,7 @@ Diese Datei ist für Claude. Der Nutzer startet einen Schritt aus Teil C im [pro
 - **Voraussetzung:** Die Schritte vor diesem im project_plan sind gemerged, und es ist kein PR für einen anderen Schritt aus Teil C offen. Wenn nicht, zuerst nachfragen.
 - Zusätzlich lesen:
   - in [doc_rules](doc_rules.md) Regel 2 und „Frontmatter“
-  - in [open_questions](open_questions.md) unter „Review“ die Funde für den Schritt, dazu „Sprache der Oberfläche“
+  - in [open_questions](open_questions.md) unter „Review“ die Funde für den Schritt
 - Branch `claude/<schritt>-<kurzbeschreibung>`, z. B. `claude/c2b-ux-industrial`, nie direkt auf `main`.
 - Früh einen Draft-PR öffnen:
   - Titel: `[Claude] Umbau <Schritt>: …`
@@ -62,7 +62,7 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
   - Link-Ziele
   - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
   - Aufschriften am Gerät (E80)
-- **Texte, die Gerät oder App anzeigen sollen** (Buttons, Menüs, Meldungen in Anführungszeichen): so, wie es [open_questions](open_questions.md) unter „Sprache der Oberfläche“ sagt. Ist die Frage noch offen: deutsch lassen und im PR auflisten.
+- **Texte, die Gerät oder App anzeigen sollen** (Buttons, Menüs, Meldungen in Anführungszeichen): werden übersetzt, denn die Oberfläche ist englisch (E138).
 - **Frontmatter:** Die `description` wird mit übersetzt, die Werte von `type` und `status` nicht (das macht C2a).
 - **Sicherheitsaussagen genau so stark lassen wie im Original:** muss, nie, nur, sofort, höchstens, mindestens, erst wenn. Nicht verändern:
   - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
