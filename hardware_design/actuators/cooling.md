@@ -89,7 +89,7 @@ Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerun
 
 ## Elektrik
 
-- **BTS7960** an der 12-V-Schiene hinter dem Hauptschalter, eigene Sicherung (Wert unter „Absicherung“ in [power_supply](../power_supply.md)), Leitungen für mindestens 7 A dauernd. 75 W laut Typenschild passen zu den 6,5 A für Peltier und Lüfter im Strombedarf ([power_supply](../power_supply.md)). **In Stufe 3** schaltet statt der H-Brücke ein D4184 das Peltier, sein Gate sitzt am selben Pin des MCP23017, der später RPWM der H-Brücke wird (E97).
+- **BTS7960** an der 12-V-Schiene hinter dem Hauptschalter, eigene Sicherung (Wert unter „Fusing“ in [power_supply](../power_supply.md)), Leitungen für mindestens 7 A dauernd. 75 W laut Typenschild passen zu den 6,5 A für Peltier und Lüfter im Strombedarf ([power_supply](../power_supply.md)). **In Stufe 3** schaltet statt der H-Brücke ein D4184 das Peltier, sein Gate sitzt am selben Pin des MCP23017, der später RPWM der H-Brücke wird (E97).
 - **Lüfter:** 12 V aus demselben Zweig, Masse fest an GND, nie am Schalter des Peltier. PWM über einen Transistor, weil der Lüfter seinen PWM-Eingang intern auf bis zu 5 V hochzieht (E98).
 - **Peltier nur Ein/Aus mit Hysterese, nicht per PWM dimmen** (V20). Schnelle Thermozyklen verschleißen das Element.
 - **Vor jedem Richtungswechsel eine Pause** von einigen Minuten. Abruptes Umpolen kehrt das Temperaturgefälle schlagartig um und belastet die Lötstellen im Element.

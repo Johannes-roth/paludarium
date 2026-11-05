@@ -35,7 +35,7 @@ Kartusche ─► Druckminderer (Manometer: Flaschendruck) ─► Nadelventil ─
 
 ## Elektrik
 
-- Zweig wie in [power_supply](../power_supply.md): 12-V-Schiene → Hauptschalter → eigene Sicherung (Wert unter „Absicherung“ in [power_supply](../power_supply.md)) → **D4184** → Magnetventil. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5, E94).
+- Zweig wie in [power_supply](../power_supply.md): 12-V-Schiene → Hauptschalter → eigene Sicherung (Wert unter „Fusing“ in [power_supply](../power_supply.md)) → **D4184** → Magnetventil. Das Gate hat einen Pull-down, das Ventil ist also bei Boot, Absturz und Reset zu (E5, E94).
 - **Rückmeldung (E102):** Ein Spannungsteiler am geschalteten Minuspol zeigt dem MCP23017, ob das Ventil wirklich stromlos ist. So fällt ein durchlegierter Schalter auf, bevor er nachts CO2 einleitet. Was dann passiert, steht in E102 und E110.
 - **Ventilkabel nicht abschneiden.** Am Gehäuse eine passende Einbaubuchse vorsehen, dann bleibt das Ventil tauschbar und lässt sich mit dem beiliegenden Netzteil auch einzeln testen.
 - **Verwechslungsschutz:** durch Beschriftung von Kabeln und Anschlüssen (E80). Der Mistflow hat denselben Hohlstecker wie das Ventil.
@@ -78,7 +78,7 @@ Grundlage: Tropica-Tabelle für 10 L, umgerechnet auf 16 g (16 / 95 = 0,168) und
 
 - [x] Hohlstecker: 5,5 × 2,1 mm (gemessen 27.10.2026, gleich wie beim Mistflow)
 - [ ] Polarität des beiliegenden Netzteils messen.
-- [ ] Spulenstrom messen, Erwärmung nach mehreren Stunden Dauerbetrieb. Danach F6 ggf. von 2 auf 1 A senken ([power_supply](../power_supply.md), „Absicherung“).
+- [ ] Spulenstrom messen, Erwärmung nach mehreren Stunden Dauerbetrieb. Danach F6 ggf. von 2 auf 1 A senken ([power_supply](../power_supply.md), „Fusing“).
 - [ ] Schlauchmaß der Schnellsteckanschlüsse (vermutlich 4/6 mm) und Anschluss des Rückschlagventils.
 - [ ] Liegt ein 5/8-UNF-Adapter bei?
 - [ ] Alle Verbindungen mit Seifenwasser auf Dichtigkeit prüfen.
