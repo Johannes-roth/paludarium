@@ -1,14 +1,14 @@
 ---
 type: topic
 status: current
-description: Safety in three layers with an external watchdog and deliberately accepted residual risk, plus the failure scenarios for the whole system.
+description: Three safety layers with an external watchdog and deliberately accepted residual risk, plus the failure scenarios for the whole system.
 decisions: [E6, E7, E9, E33, E45, E58, E71, E79, E110, E111]
 ---
 # Safety
 
-## Safety in three layers
+## Three safety layers
 
-| Layer | What | Protects against |
+| Safety layer | What | Protects against |
 |---|---|---|
 | **1 · Software** | Interlocks, plausibility, run-time limits, redundancy | Faulty sensors, wrong values |
 | **2 · Independent supervisor** | External watchdog + main switch in series in front of the critical loads | Firmware hangs, boot loop, shorted MOSFET |
@@ -25,9 +25,9 @@ Dead man's switch principle (like the pedal of a train driver): The ESP32 regula
 
 ### Deliberately accepted residual risk
 
-A firmware that runs, sends heartbeats and still controls wrongly is not caught by layer 2. For ATO and CO2 the physics takes effect (layer 3). **For overheating via the water there is only one coarse barrier outside the firmware:** the fixed built-in heater thermostat (26 °C ± 2.5 °C, in the worst case takes effect only at 28.5 °C, E71). For Peltier heating there is none, a protection for it is open ([open_questions](../../project/open_questions.md), „Peltier-Heizen: Übertemperaturschutz und Strömung“). A bimetal thermal switch was deliberately rejected (V6 in [decisions](../../project/decisions.md)). Both temperature probes are read by the same firmware. Consequence: The heating logic must be clean and well tested. A second microcontroller can be retrofitted later (idea in [open_questions](../../project/open_questions.md#ideen-für-später)).
+A firmware that runs, sends heartbeats and still controls wrongly is not caught by safety layer 2. For ATO and CO2 the physics takes effect (safety layer 3). **For overheating via the water there is only one coarse barrier outside the firmware:** the fixed built-in heater thermostat (26 °C ± 2.5 °C, in the worst case takes effect only at 28.5 °C, E71). For Peltier heating there is none, a protection for it is open ([open_questions](../../project/open_questions.md), „Peltier-Heizen: Übertemperaturschutz und Strömung“). A bimetal thermal switch was deliberately rejected (V6 in [decisions](../../project/decisions.md)). Both temperature probes are read by the same firmware. Consequence: The heating logic must be clean and well tested. A second microcontroller can be retrofitted later (idea in [open_questions](../../project/open_questions.md#ideen-für-später)).
 
-**CO2 overdose (E33):** The device does not detect it itself, because it has no pH sensor. Only the conservatively set needle valve (layer 3) and the main switch with hanging firmware (layer 2) protect against it.
+**CO2 overdose (E33):** The device does not detect it itself, because it has no pH sensor. Only the conservatively set needle valve (safety layer 3) and the main switch with hanging firmware (safety layer 2) protect against it.
 
 **Circulation pump after a restart (E58):** If the firmware hangs in the middle of a water change, the circulation pump starts up after the restart, because its safe state is “on”. Whether maintenance survives a restart is open ([open_questions](../../project/open_questions.md)).
 
@@ -59,7 +59,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Reservoir leaking (valve, glued joint) | RO water or fertilizer leaks out at the reservoir location | The reservoir holds little (E7). No leak sensor at the reservoir location (V58) |
 | Wi-Fi or internet gone | No logging, no push notifications | Device keeps working, buffers, escalates locally |
 | Backend down | No logging, no reminders | Device keeps working; escalation for lack of response up to the piezo (sounder in the device, [sound_design](../../ux_design/sound_design.md)) |
-| Apple TV down | Light does not switch, no wake-up signal | Day start via the fallback time or by hand in the web app; diagnosis “light should be on, but dark” |
+| Apple TV down | Light does not switch, no wake-up signal | Day start via the fallback time or by hand in the web app; diagnosis “Light should be on, but dark” |
 | Human forgets something | E.g. maintenance mode stays on | Everything manual has an expiry time |
 
 Gone through part by part in the [failure analysis](../../hardware_design/failure_analysis.md).
