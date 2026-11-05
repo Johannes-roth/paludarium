@@ -160,7 +160,7 @@ Laut Nutzer (31.10.2026) müssten diese Kleinigkeiten in der Werkstatt sein. Noc
 
 - **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, Kühlkörperfühler, Heizer, Peltier, Lüfter, Litze 1,5 mm²). Vor Prio 6 den Hauptschalter neu entscheiden (E112, [open_questions](../../project/open_questions.md)).
 - **PH2.0-Kabel 3-polig** (6 Stück und Reserve) für den Endausbau von X7, X8, X12, X13, X18 und X19: PH2.0 an den DFRobot-Teilen, XH an der Platine (E99, Verbindungstabelle, Abschnitt „Connectors“). Für den Breadboard-Aufbau nicht nötig.
-- **Vorratstanks und Schlauch** ([refill_tanks](../../industrial_design/refill_tanks.md)) für den Betrieb von ATO und Dünger. Für den Pumpentest auf dem Breadboard reicht ein Glas Wasser.
+- **Vorratstanks und Schlauch** ([reservoirs](../../industrial_design/reservoirs.md)) für den Betrieb von ATO und Dünger. Für den Pumpentest auf dem Breadboard reicht ein Glas Wasser.
 - **Gehäuse und Befestigung:** Gehäuse, Abstandsbolzen, Schrauben, Kabelverschraubung für das Pumpenkabel (G18), Beschriftung der Buchsen (E80), Platz für die Antenne des Boards (E118). Noch nicht geplant. Mit dem Gehäuse klären: Hohlbuchsen im Metallgehäuse ([open_questions](../../project/open_questions.md)).
 - **Original-Board** für das fertige Gerät, sobald lieferbar ([open_questions](../../project/open_questions.md)).
 - **Bewusst nicht bestellt, weil nur Option:** KY-040 (Notlösung, falls der E33 fehlt, E117), Stiftleiste 2 × 3 für X3 (ISP, nicht bestückt, E85; notfalls aus zwei einreihigen Stücken).
