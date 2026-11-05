@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Was das Gerät misst, mit Verweisen auf die einzelnen Sensoren, und warum sie über I²C angebunden sind.
 decisions: [E34, E100, E108]
 ---

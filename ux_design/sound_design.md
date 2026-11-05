@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: "Was der Piezo fürs Sounddesign kann und welcher Ton wann kommt: Bedienungstöne, Vorwarnton der Wartung und Alarmton."
 decisions: [E12, E56, E66]
 ---

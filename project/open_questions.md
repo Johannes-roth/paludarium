@@ -1,6 +1,6 @@
 ---
-type: offene-fragen
-status: aktuell
+type: open-questions
+status: current
 description: Offene Fragen und Entscheidungen, Review-Funde, Prüfpunkte für den Prototyp und Ideen für später.
 decisions: [E47, E127, E132, E134]
 ---
@@ -181,6 +181,10 @@ Entscheidungen für Teil D des Umbaus. Der Backend-Dienst steht oben unter „Pl
 - [ ] **Funde für den Doku-Review** (Regel 8 in [doc_rules](doc_rules.md)): Was beim Arbeiten an Verstößen gegen die Doku-Regeln auffällt, kommt als Unterpunkt hierher und wird nicht nebenbei aufgeräumt. Abgearbeitet im Schritt, zu dem der Fund gehört (z. B. C5 im [project_plan](project_plan.md#teil-c-übersetzung-ins-englische-e125)), sonst beim nächsten Doku-Review ([review](review.md)). Funde, die eine Entscheidung brauchen, stehen als eigene offene Frage an ihrer Stelle in dieser Datei. Protokolle abgeschlossener Reviews kommen ins [Archiv](../archive/).
   - [ ] `hardware_design/assembly_plan/layout.json`: Die Namen der Baugruppen stehen unter `zones` ein zweites Mal, obwohl `build.py` sie aus den Überschriften der [Verbindungstabelle](../hardware_design/connection_table.md) liest (Regel 1). Gefunden im Umbau C1. Für C5, dort werden `layout.json` und `build.py` ohnehin bearbeitet.
   - [ ] [Verbindungstabelle](../hardware_design/connection_table.md), Absatz „Dosing pumps high side (E96)“: Er nennt für die Servo-Leitung 10 kΩ nach GND, die Tabelle hat 100 kΩ (R48, R54, begründet in G23). Gefunden im Umbau C1, beim nächsten Doku-Review.
+  - [ ] [doc_rules](doc_rules.md), Abschnitte „Drei Arten von Inhalt“ und „Frontmatter“: Die Tabelle der erlaubten Werte, die Liste der Werte von `type`, das Beispiel und der Verweis auf `status: archiv` nennen noch die deutschen Werte, und ein Satz sagt, die Werte seien noch deutsch. Seit C2a tragen alle Dateien die englischen Werte aus dem [Glossar](glossary.md), der Punkt „erlaubte Werte“ in der Checkliste würde sonst falsche Funde liefern. Gefunden im Umbau C2a. Für C2f, dort wird doc_rules übersetzt: Werte und Beispiel auf die englischen umstellen, den Satz streichen.
+  - [ ] Aussagen, die noch sagen, die Werte würden erst in C2 umgestellt: [translation_steps](translation_steps.md), „3. Regeln für die Übersetzung“, Punkt „Frontmatter“ („das macht C2a“); [Glossar](glossary.md), Abschnitt „Frontmatter and log.md“ („until then the German values stay“); Kommentare in [`check_german.py`](../tools/check_german.py) und [`check_lines.py`](../tools/check_lines.py) („they change in C2a“). Gefunden im Umbau C2a. translation_steps in C2f, Glossar und Skript-Kommentare beim nächsten Doku-Review.
+  - [ ] Sätze, nach denen das Archiv ganz deutsch bleibt: [doc_rules](doc_rules.md), „Drei Arten von Inhalt“ („Archivierte Dateien werden nicht mehr gepflegt, nur Links werden repariert. Sie bleiben deutsch“), und der [project_plan](project_plan.md#teil-c-übersetzung-ins-englische-e125), Einleitung von Teil C („das Archiv bleibt deutsch“). Seit C2a tragen auch die Dateien in `archive/` die englischen Werte von `type` und `status` (E136). Gefunden im Review von C2a. Für C2f, dort werden beide Dateien übersetzt: ergänzen „außer den Werten von `type` und `status` im Frontmatter (E136)“.
+  - [ ] [`archive/09_ph_konzept_alt.md`](../archive/09_ph_konzept_alt.md) hat `type: topic`, ist aber ein veraltetes Konzept. `topic` heißt laut [doc_rules](doc_rules.md) „aktueller Stand eines Themas“, `research` (Herleitungen) passt besser. Stand schon vor C2a so (`thema`), C2a hat nur eins zu eins umgestellt. Gefunden im Review von C2a, beim nächsten Doku-Review.
 
 ## Früh am Prototyp testen
 

@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Was für Prio 1–4 bei welchem Händler bestellt ist, was schon vorhanden ist oder aus der Werkstatt kommt, was beim Auspacken zu prüfen ist und wie man prüft, dass nichts fehlt.
 decisions: [E107, E117, E118, E119, E120, E121, E131]
 ---

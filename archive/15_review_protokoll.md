@@ -1,6 +1,6 @@
 ---
 type: review
-status: archiv
+status: archive
 description: Protokoll der Reviews vom 22.10. bis 01.11.2026 mit allen Funden und Grenzen aus dem Technik-Review (Schritt 1 bis 4), den Reviews der PRs 20 und 23, Bestellung und Schlusscheck, dem zweiten Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A und dem README-Review.
 decisions: [E104, E107, E108, E109, E110, E111, E112, E114, E115, E116]
 ---

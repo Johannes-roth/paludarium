@@ -1,6 +1,6 @@
 ---
-type: recherche
-status: archiv
+type: research
+status: archive
 description: Vorbilder für die Drehbedienung (Nest-Thermostat, iPod, Apple Watch, Surface Dial), abgeglichen mit dem Interaktionskonzept E59–E67, mit fünf Anregungen, die als offene Fragen in 08 stehen.
 decisions: [E59, E60, E61, E62, E64, E66, E67]
 ---

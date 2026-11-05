@@ -1,6 +1,6 @@
 ---
-type: recherche
-status: archiv
+type: research
+status: archive
 description: Recherche zum Heizer aus 19 (Marktübersicht fertiger Heizer mit Kleinspannung, angesehene Heizelemente für einen Selbstbau mit der Rechnung zum Heizkabel), Grundlage für E71, V51 und V52, herausgelöst im Umbau B2.
 decisions: [E71]
 ---

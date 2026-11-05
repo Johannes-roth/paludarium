@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: "Interaktionskonzept mit dem Encoder: Bedienelement, Seiten im Karussell, Fokus und Druck, Vorauswahl, Alarme während der Bedienung, Zuhause, Wartung und Bauteiltest, Aktion stoppen und Töne."
 decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66]
 ---
