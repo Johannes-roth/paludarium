@@ -306,9 +306,10 @@ def main():
             m = re.match(r"same as ([A-G]\d{2})", ausf)
             if m and m.group(1) in by_nr:
                 ausf = by_nr[m.group(1)]["ausfuehrung"] + ausf[m.end():]
-        is_power = bool(re.search(r"mm²|wire|screw terminal|lead", ausf, re.I)) or bool(
-            re.search(r"^`\+|supply|buffer|return|logic|current(?! on)|\d+(\.\d+)?\s?A\b", sig, re.I))
-        if re.search(r"feedback|enable|interrupt|heartbeat|gate drive|1-Wire", sig, re.I):
+        # whole words only, so that e.g. "leading" or "supplying" in a remark do not count
+        is_power = bool(re.search(r"mm²|\bwires?\b|\bscrew terminals?\b|\bleads?\b", ausf, re.I)) or bool(
+            re.search(r"^`\+|\bsupply\b|\bbuffer\b|\breturn\b|\blogic\b|\bcurrents?\b(?! on)|\d+(\.\d+)?\s?A\b", sig, re.I))
+        if re.search(r"\bfeedback\b|\benable\b|\binterrupt\b|\bheartbeat\b|\bgate drive\b|\b1-Wire\b", sig, re.I):
             is_power = False
         volt = None
         m = re.search(r"(\d+(?:\.\d+)?) V", sp)
@@ -386,7 +387,7 @@ def main():
                     ln["kanten"].append(f"{a[0]}–{b[0]}")
         if not ln["bauteile"]:
             warnings.append(f"{ln['nr']}: no part recognized ({ln['von']} → {ln['nach']})")
-        if ln["kind"] != "signal" and re.search(r"wire|mm²", ausf_aufgeloest, re.I) and ln["strom"] is None:
+        if ln["kind"] != "signal" and re.search(r"\bwires?\b|mm²", ausf_aufgeloest, re.I) and ln["strom"] is None:
             warnings.append(f"{ln['nr']}: power connection without a current in “Signal / current” "
                             f"(needed for the mark “not via the breadboard”)")
 
