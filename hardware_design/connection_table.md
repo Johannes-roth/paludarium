@@ -50,7 +50,7 @@ A *net* is everything that is electrically connected and therefore gets one comm
 
 ---
 
-## A · Power supply and fusing
+## A · Supply and fusing
 
 From the power supply to the fuses. Everything before the branch fuses F2–F6 is rated for 20 A (E49). Order and values of the fuses: “Absicherung” in [power_supply](power_supply.md) (E48).
 

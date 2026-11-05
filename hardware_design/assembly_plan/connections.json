@@ -3,7 +3,7 @@
  "quelle": "hardware_design/connection_table.md",
  "stand_tabelle": "04.11.2026",
  "baugruppen": {
-  "A": "Power supply and fusing",
+  "A": "Supply and fusing",
   "B": "Main switch and watchdog",
   "C": "ESP32 and MCP23017",
   "D": "Matrix",
@@ -93,7 +93,7 @@
    "y": 24,
    "w": 536,
    "h": 1680,
-   "label": "A · Power supply and fusing"
+   "label": "A · Supply and fusing"
   },
   "B": {
    "x": 584,
@@ -11839,16 +11839,20 @@
      0
     ],
     [
-     24,
+     256,
      0
     ],
     [
-     24,
-     1568
+     256,
+     1552
     ],
     [
-     48,
-     1568
+     208,
+     1552
+    ],
+    [
+     208,
+     1560
     ]
    ]
   },
@@ -12322,15 +12326,15 @@
    ],
    "weg_fahnen": [
     [
-     48,
+     216,
      1568
     ],
     [
-     24,
+     264,
      1568
     ],
     [
-     24,
+     264,
      0
     ],
     [
@@ -13752,15 +13756,15 @@
    ],
    "weg_fahnen": [
     [
-     48,
+     216,
      1568
     ],
     [
-     24,
+     264,
      1568
     ],
     [
-     24,
+     264,
      0
     ],
     [
@@ -13828,15 +13832,15 @@
    ],
    "weg_fahnen": [
     [
-     48,
+     216,
      1568
     ],
     [
-     24,
+     264,
      1568
     ],
     [
-     24,
+     264,
      0
     ],
     [

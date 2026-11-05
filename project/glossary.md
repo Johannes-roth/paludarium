@@ -99,6 +99,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 |---|---|---|
 | Abblockkondensator | decoupling capacitor | 100 nF directly at the supply pins of a chip |
 | Abschalter (Q8) | cut-off | Transistor that switches the circulation pump off. Without a signal the pump runs |
+| Absicherung | fusing | The fuses of a circuit, their values and their order, e.g. group A “Supply and fusing” |
 | Ansteuerung | driver | Small transistor that drives a bigger switch |
 | Basiswiderstand, Reihenwiderstand, Entladewiderstand, Schutzwiderstand | base resistor, series resistor, discharge resistor, protection resistor | |
 | Bauform | form factor | Physical shape of a part: TO-220, radial, module, THT, … |
@@ -109,6 +110,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Buck, Boost, Wandler, Regler | buck converter, boost converter, converter, regulator | Buck steps a voltage down, boost steps it up, both switching. A regulator here is linear |
 | Elko, Puffer-Elko | electrolytic capacitor, bulk capacitor | A bulk capacitor supplies current peaks (C1, C2, C14) |
 | Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
+| Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
 | geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
 | H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
@@ -138,6 +140,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Strombegrenzung | current limiting (resistor) | |
 | Strombudget | current budget | |
 | Teiler | voltage divider | |
+| Versorgung, Versorgungsleitung | supply, supply line | Voltage that powers a part or a circuit, e.g. the 5 V supply, and the connection that carries it. Not the power supply (PSU), that is the Netzteil |
 | Verteilung | distribution | Point where a supply branches, e.g. the `+5V` distribution |
 
 ## Wiring and connectors
@@ -150,6 +153,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Bauhinweis, Bedienhinweis | build note, operating note | |
 | Beinchen | lead | Wire leg of a part |
 | Breadboard, Steckbrett | breadboard | Its contacts and jumpers usually carry only approx. 1 A |
+| Buchse, Stecker | socket, plug | The two halves of a plug connection. A socket in the enclosure wall is a panel-mount socket |
 | Buchsenleiste | socket header | |
 | Draht, Litze | wire, stranded wire | |
 | Drahtbrücke, Steckbrücke | jumper wire, jumper | |
@@ -168,6 +172,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Lötpunkt, Lötstift | solder pad, solder pin | |
 | Pfostenbuchse | IDC socket | |
 | Platine | main board | The perfboard that carries all parts. The ESP32 sits on its own board, the DevKitC |
+| -polig (z. B. 4-polig) | -pin (e.g. 4-pin) | Number of contacts of a connector or pin header |
 | Rastermaß | pitch | |
 | Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |
 | Schrumpfschlauch | heat-shrink tubing | |
