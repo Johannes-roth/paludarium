@@ -31,6 +31,14 @@ python3 tools/check_all.py --base origin/main FILE [FILE ...]
 
 Shared code is in [`common.py`](common.py).
 
+## For the review
+
+```
+python3 tools/side_by_side.py --base origin/main FILE [FILE ...] [--context 2]
+```
+
+[`side_by_side.py`](side_by_side.py) prints every changed line with the German original above it, so that a review can read the translation line by line. It checks nothing.
+
 ## Reading the results
 
 - **Every finding is either fixed or explained in the PR.** Some findings are correct translations, e.g. a part number that keeps its comma (“MKDS 3/2-5,08”), or a German word with two meanings (“Leitung” is *connection* for a row of the connection table, but *line* in compounds such as “signal line”). Such a finding goes into the PR with the reason. Do not change the scripts to make a finding go away.
