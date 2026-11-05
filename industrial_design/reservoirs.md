@@ -23,7 +23,7 @@ The device needs two stocks: **reverse osmosis (RO) water for the ATO** and **li
 Nespresso capsule machines solve exactly this problem: The water tank is taken off, filled and put back on, drip-free and without touching the valve. The parts are matched to each other from the factory and are cheap as spare parts.
 
 How it works:
-- In the **tank bottom** sits a valve that is closed by itself.
+- In the **tank bottom** sits a self-closing valve.
 - The **base** (“valve opener”) is permanently mounted. It has a spike, a lip seal and a strainer.
 - **Placing on:** The spike pushes the tank valve open, the lip seal seals the transition. The liquid flows through the strainer into the hose to the pump.
 - **Lifting off:** The valve closes again before the tank leaves the seal.

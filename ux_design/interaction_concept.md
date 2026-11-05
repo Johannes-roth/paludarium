@@ -6,7 +6,7 @@ decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66]
 ---
 # Interaction concept (E59–E66)
 
-The models were devices without mouse and touch: above all the **Nest thermostat** (rotatable ring, the whole device can be pressed, no button, always only one thing on the screen), also the iPod Classic, game consoles and the first BMW iDrive. The analysis of these models (Nest, iPod, Apple Watch, Surface Dial) is in the archive ([16](../archive/16_vorbilder_drehbedienung.md)), the suggestions derived from it as open questions in [open_questions](../project/open_questions.md). The encoder sits on the top of the enclosure (E67).
+The models were devices without mouse and touch: above all the **Nest thermostat** (rotatable ring, the whole device can be pressed, no physical button, always only one thing on the screen), also the iPod Classic, game consoles and the first BMW iDrive. The analysis of these models (Nest, iPod, Apple Watch, Surface Dial) is in the archive ([16](../archive/16_vorbilder_drehbedienung.md)), the suggestions derived from it as open questions in [open_questions](../project/open_questions.md). The encoder sits on the top of the enclosure (E67).
 
 ## Control element (E59)
 
@@ -30,7 +30,7 @@ Level 0  Idle (dark, breathing pixels) · during maintenance: maintenance page
 
 Level 1  Carousel
          |◀ [Alarm/Warning] [Lockout] [ATO error] [Maintenance] [Action running] · Temperature · Conductivity · … · Menu ▶|
-            └──────────────── appear only when needed ────────────────┘                                always at the far right
+            └─────────────────── appear only when needed ────────────────────┘                                     always at the far right
 
 Level 2  Menu           |◀ Back · Fog · Refill · Fertilize · Start maintenance · Info ▶|
          Component test |◀ Back · Heater · Peltier · Fogger · ATO pump · Fertilizer · CO2 · Circulation pump ▶|   (via “Test” on the maintenance page)
@@ -75,7 +75,7 @@ The menu therefore never changes: Fog, Refill, Fertilize, Start maintenance, Inf
 
 ## Preselection only after your own input (E62)
 
-**If a screen is the direct result of your input, its first real entry has the focus. Everything that appears by itself or that you only walk up to comes without a selection.**
+**If a screen is the direct result of your input, its first real entry has the focus. Everything that appears by itself or that you are just walking up to comes without a selection.**
 
 | Situation | Who triggered it? | Preselection |
 |---|---|---|
@@ -85,7 +85,7 @@ The menu therefore never changes: Fog, Refill, Fertilize, Start maintenance, Inf
 | Automatic fog session starts | The device | No |
 | Menu, component test or info opened | You | Yes, the first real entry. “Back” is to its left, but never has the focus |
 
-In the operating flow the attention is already there, then the preselection saves a step. Whoever only walks up, possibly in panic or half asleep, should not trigger anything with one press that they have not read yet.
+In the operating flow the attention is already there, then the preselection saves a step. Whoever is just walking up, possibly in panic or half asleep, should not trigger anything with one press that they have not read yet.
 
 **The first input in the dark only wakes.** It does not turn pages and triggers nothing, you first see the most important page. A press exactly during the fade-out still counts as “awake”, otherwise the device seems to have swallowed it.
 

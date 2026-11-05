@@ -42,10 +42,10 @@ In both cases the device itself speaks up at some point.
 
 ### Acknowledging means “known, as long as it does not get worse” (E16)
 
-Some conditions cannot be fixed right away, e.g. in high summer the tank is 2 °C too warm for a whole day. Then the alarm should not come back every half hour. Therefore:
+Some conditions cannot be fixed right away, e.g. in high summer the tank is 2 °C too warm for a day. Then the alarm should not come back every half hour. Therefore:
 
 - Acknowledging confirms: “I have seen it.” After that the alarm is quiet **until the situation gets worse** or the value is normal again. The cause is of course not fixed by this, and the alarm page stays up for that long (E63).
-- **“Worse” has a fixed definition**, otherwise the alarm would go off again at every tenth of a degree: The next level is reached (warning becomes alarm), or the value moves away by a fixed amount, e.g. 1 °C. Then a new escalation starts immediately, which can be acknowledged again.
+- **“Worse” has a fixed definition**, otherwise the alarm would go off again at every tenth of a degree: The next level is reached (warning becomes alarm), or the value moves further away by a fixed amount, e.g. 1 °C. Then a new escalation starts immediately, which can be acknowledged again.
 - **Reminders only rarely and depending on severity:** For a warning at most one reminder the next morning, if it is still the case then. For an alarm after a few hours.
 - An alarm ends only when the measured value is safely back in the normal range (with hysteresis).
 - **There is no separate mute** (V34). Whoever takes care of a problem stands at the tank and turns maintenance mode on. It suppresses the matching alarms, with an expiry time. A leak and faults of the device come through anyway (E124).
