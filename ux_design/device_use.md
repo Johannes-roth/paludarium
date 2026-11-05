@@ -43,7 +43,7 @@ On the device there is only what you need on site. In daily use the web app is t
 - Trigger and reset the **day start**: web app, additionally Apple Home (E18, E50).
 - **Limits and all other settings:** web app (E52).
 - **Restart:** The watchdog does that itself when there are problems. Otherwise you stand in front of it and pull the plug.
-- **Factory reset, pairing mode, account linking:** Setup via Apple Home, reset via USB on the laptop (see “Einrichtung” in [apple_home](../software_design/apple_home.md)).
+- **Factory reset, pairing mode, account linking:** Setup via Apple Home, reset via USB on the laptop (see “Setup” in [apple_home](../software_design/apple_home.md)).
 - **Light on briefly, feeding pause:** Light via Apple Home, for feeding maintenance mode is enough (V39).
 
 ### Three states of the display

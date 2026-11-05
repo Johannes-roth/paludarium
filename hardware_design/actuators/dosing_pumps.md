@@ -61,7 +61,7 @@ Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab 
 - Bei ca. 1150–1200 µs starten, mit dem beiliegenden Messzylinder ml/min ermitteln, die langsamste akzeptable Einstellung wählen.
 - Schlauchinhalt einrechnen: 1 m mit 3 mm Innendurchmesser ≈ 7 ml Nachlauf.
 
-**Steuerlogik:** Entprellung, Plausibilität, Timeout mit Fehlerzustand, Sperrzeit und kein Nachfüllen in der Nachtruhe stehen in [control](../../software_design/firmware/control.md), „ATO (Nachfüllen)“. Die Recherche sah für die Nachtruhe feste Uhrzeiten vor (22–8 Uhr per NTP), das Gerät nutzt stattdessen seinen Nachtruhe-Modus mit der Zeit aus der RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
+**Steuerlogik:** Entprellung, Plausibilität, Timeout mit Fehlerzustand, Sperrzeit und kein Nachfüllen in der Nachtruhe stehen in [control](../../software_design/firmware/control.md), „ATO (refilling)“. Die Recherche sah für die Nachtruhe feste Uhrzeiten vor (22–8 Uhr per NTP), das Gerät nutzt stattdessen seinen Nachtruhe-Modus mit der Zeit aus der RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
 
 **Mechanik**
 - Pumpe entkoppelt montieren (Moosgummi oder Sorbothane), Schläuche und Kabel nicht straff spannen.

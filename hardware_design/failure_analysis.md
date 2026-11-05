@@ -14,9 +14,9 @@ Hier wird jedes Bauteil durchgegangen: Wie kann es ausfallen, was passiert dann 
 
 **Regel für Maßnahmen (E104):** Neue Hardware nur, wenn ohne sie ein Fehler die Tiere oder die Pflanzen gefährden kann (Pflanzen ohne Nebel gehen schnell ein), den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Jedes zusätzliche Teil und jede zusätzliche Firmware-Logik ist selbst eine Fehlerquelle.
 
-**Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([safety](../software_design/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“) · **Lücke → MA…** = Maßnahme unten · **Vorschlag AA-…, offen** = Fund aus dem zweiten Blick auf diese Datei (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), noch nicht entschieden ([open_questions](../project/open_questions.md), „Review“). Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
+**Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([safety](../software_design/firmware/safety.md), „Deliberately accepted residual risk“) · **Lücke → MA…** = Maßnahme unten · **Vorschlag AA-…, offen** = Fund aus dem zweiten Blick auf diese Datei (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), noch nicht entschieden ([open_questions](../project/open_questions.md), „Review“). Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
 
-Die Szenarien für das ganze System (Stromausfall, WLAN weg, Wasserwechsel) stehen in [safety](../software_design/firmware/safety.md), „Ausfallszenarien“. Diese Datei geht eine Ebene tiefer, Bauteil für Bauteil.
+Die Szenarien für das ganze System (Stromausfall, WLAN weg, Wasserwechsel) stehen in [safety](../software_design/firmware/safety.md), „Failure scenarios“. Diese Datei geht eine Ebene tiefer, Bauteil für Bauteil.
 
 ---
 
@@ -106,7 +106,7 @@ Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt (Progr
 
 ### Firmware
 
-Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nur, ob sie lebt, nicht, ob sie richtig regelt. Das ist bewusst akzeptiert ([safety](../software_design/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“). Die Maßnahmen dieser Analyse verschieben aber einige Fehler von „niemand merkt es“ zu „die Firmware kann es prüfen“: Rückmeldungen (MA3, MA4), Zurücklesen (MA6) und Strommessung (MA10).
+Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nur, ob sie lebt, nicht, ob sie richtig regelt. Das ist bewusst akzeptiert ([safety](../software_design/firmware/safety.md), „Deliberately accepted residual risk“). Die Maßnahmen dieser Analyse verschieben aber einige Fehler von „niemand merkt es“ zu „die Firmware kann es prüfen“: Rückmeldungen (MA3, MA4), Zurücklesen (MA6) und Strommessung (MA10).
 
 ### Nässe an Kabeln nach außen
 
@@ -177,7 +177,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 |---|---|---|---|---|---|---|
 | FC01 | ESP32 | Firmware hängt | Ausgänge bleiben stehen, die PWM-Hardware läuft weiter (eine Dosierpumpe mit Servo-Signal liefe weiter) | Watchdog: Freigabe nach ca. 3 s weg, Neustart nach ca. 30 s (E111, vorher „nach ca. 1 s“) | Hauptschalter aus, dann Neustart (E43, E45, E111) | ok |
 | FC02 | ESP32 | stürzt beim Einschalten einer Last immer wieder ab | Schleife | Der Watchdog zählt nur, wenn ca. 3 s lang kein Lebenszeichen kommt. Ein Absturz mit sofortigem Neustart (*Panic*) ist schneller wieder da, dann zählt nur die Firmware selbst | Sperre nach N Eingriffen (E45) | Lücke, mittel. Vorschlag AA-09, offen: bei Panic anhalten statt neu starten, dann übernimmt der Watchdog (Freigabe nach 3 s weg, Neustart nach 30 s, Zählung nach E45). Vorher stand hier „ok“ |
-| FC03 | ESP32 | startet sich selbst schnell neu (Software-Neustart, kürzer als die Wartezeit des Watchdogs) | Lasten gehen bei jedem Start kurz aus | Firmware (Neustarts zählen) | Pins nach dem Neustart hochohmig | ok ([safety](../software_design/firmware/safety.md), „Boot-Schleifen erkennen“) |
+| FC03 | ESP32 | startet sich selbst schnell neu (Software-Neustart, kürzer als die Wartezeit des Watchdogs) | Lasten gehen bei jedem Start kurz aus | Firmware (Neustarts zählen) | Pins nach dem Neustart hochohmig | ok ([safety](../software_design/firmware/safety.md), „Detect boot loops“) |
 | FC04 | ESP32 | Pin klemmt auf High (z. B. Heizer GPIO21) | Heizer heizt dauernd | Firmware (Obergrenze, MA8) | Hauptschalter, Thermostat im Heizer | ok mit MA8 |
 | FC05 | ESP32 | WLAN-Last bricht die Versorgung ein (*Brownout*) | Neustart | Ein schneller Neustart nach einem Brownout dauert womöglich keine 3 s, dann sieht ihn der Watchdog nicht (AA-09). Die Firmware erkennt ihn am Reset-Grund | eigener Regler des Watchdogs (E74) | Lücke, mittel. Vorschlag AA-09, offen: Brownouts früh beim Start zählen. Vorher stand hier „Watchdog zählt, ok“ |
 | FC06 | MCP23017 | erster I²C-Bus hängt | siehe „Gemeinsame Ursachen“ | Firmware | MA1, MA2 | Lücke → MA1 (MA2 umgesetzt) |

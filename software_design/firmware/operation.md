@@ -1,54 +1,54 @@
 ---
 type: topic
 status: current
-description: Tagesrhythmus ab dem Aufwachen, die Modi Nachtruhe, Wartung, Bauteiltest und Aktion mit ihren Regeln und die regelmäßige Wartung.
+description: Daily rhythm from waking up, the modes quiet hours, maintenance, component test and action with their rules, and regular maintenance.
 decisions: [E9, E17, E18, E19, E39, E50, E55, E56, E57, E124]
 ---
-# Betrieb
+# Operation
 
-## Tagesrhythmus
+## Daily rhythm
 
-Der Tag des Beckens beginnt, wenn du aufstehst (E18).
+The day of the tank begins when you get up (E18).
 
-- **Ein einziges Ereignis von außen:** „Der Tag beginnt jetzt“. Es kommt vom iPhone-Aufwach-Trigger über Apple Home oder wird von Hand ausgelöst, in der Web-App oder zusätzlich in Apple Home (E50).
-- **Das Gerät berechnet alles andere selbst:** Licht an, Licht aus nach z. B. 8 Stunden, CO2-Zeiten, Nebelfenster.
-- **Feste Tagesdauer**, nur der Startpunkt wandert.
-- **Kein Zeitfenster** für den Start (V37). Stattdessen lässt sich der **Tagesstart zurücksetzen**, in der Web-App und zusätzlich in Apple Home. Beispiel: Der Tag wurde um 5 Uhr versehentlich gestartet. Nach dem Zurücksetzen wartet das Gerät wieder auf das Aufwach-Signal oder die Fallback-Uhrzeit.
-- **Fallback:** Kommt bis zur Fallback-Uhrzeit kein Signal (du bist weg, iPhone aus, WLAN kaputt), startet das Gerät mit dem **Default von der Plattform**. Läuft komplett offline dank RTC.
+- **A single event from outside:** “The day starts now”. It comes from the iPhone wake-up trigger via Apple Home or is triggered by hand, in the web app or additionally in Apple Home (E50).
+- **The device calculates everything else itself:** light on, light off after e.g. 8 hours, CO2 times, fog window.
+- **Fixed day duration**, only the starting point shifts.
+- **No time window** for the start (V37). Instead the **day start can be reset**, in the web app and additionally in Apple Home. Example: The day was started by mistake at 5 a.m. After the reset the device waits again for the wake-up signal or the fallback time.
+- **Fallback:** If no signal arrives by the fallback time (you are away, iPhone off, Wi-Fi broken), the device starts with the **default from the platform**. Runs completely offline thanks to the RTC.
 
-Begründung: Eine Verschiebung um ein paar Stunden ist für die meisten Bewohner eines Paludariums unproblematisch. Je weniger Signale von außen nötig sind, desto weniger kann schiefgehen.
+Rationale: A shift of a few hours is unproblematic for most inhabitants of a paludarium. The fewer signals from outside are needed, the less can go wrong.
 
-**CO2** startet mit dem Tagesbeginn ohne Vorlauf und endet ca. 1 h vor Licht aus (E39).
+**CO2** starts with the day start without lead time and ends approx. 1 h before light off (E39).
 
-## Modi
+## Modes
 
-| Modus | Was er tut | Ende |
+| Mode | What it does | End |
 |---|---|---|
-| **Nachtruhe** | Kein Nebel, kein Nachfüllen (ATO), Matrix aus, Bedienungstöne aus, nicht dringende Warnungen warten bis zum Aufwachen | Tagesbeginn |
-| **Wartung** | Stoppt alle Pumpen **einschließlich der Umwälzpumpe** (E58), Heizung und Nebler, z. B. für Wasserwechsel. Sie unterdrückt **nur die passenden Alarme**, also die der Funktionen, die sie stoppt oder die man bei ihr absichtlich stört. Ein Leck und Fehler am Gerät selbst kommen immer durch, auch im Bauteiltest (E124). Der Mistflow muss stromlos sein, bevor man ihn aus dem Wasser nimmt ([fogger](../../hardware_design/actuators/fogger.md)). Startet auch automatisch mit einer Kalibrierung aus der Web-App (E54). Die Matrix bleibt an, die laufende Wartung ist auf jeder Seite sichtbar (E64) | **Automatisch nach z. B. 30 Minuten**, damit man es nicht vergessen kann. 2 Minuten vorher Vorwarnung, verlängern oder beenden auf der Wartungsseite (E56, Bedienung in [interaction_concept](../../ux_design/interaction_concept.md)) |
-| **Bauteiltest** | Einzelne Bauteile roh ein und aus, nur innerhalb des Wartungsmodus und nur am Gerät (E50, E51). Eine Seite pro Bauteil, es läuft höchstens das Bauteil der sichtbaren Seite (E65) | Bauteil aus, sobald man seine Seite verlässt. Spätestens mit dem Wartungsmodus |
-| **Aktion** (z. B. Nebel für einige Minuten, jetzt nachfüllen, jetzt düngen) | Übersteuert den Automatikbetrieb, mit denselben Schutzregeln wie die Automatik (Laufzeitgrenzen, Sensoren) | **Zeitlich bzw. mengenmäßig begrenzt**, danach zurück zur Automatik. Vorzeitig stoppbar (E57) |
+| **Quiet hours** | No fog, no refilling (ATO), matrix off, interaction sounds off, non-urgent warnings wait until wake-up | Day start |
+| **Maintenance** | Stops all pumps **including the circulation pump** (E58), heating and fogger, e.g. for a water change. It suppresses **only the matching alarms**, that is those of the functions it stops or that you deliberately disturb during it. A leak and faults of the device itself always come through, also in the component test (E124). The Mistflow must be unpowered before you take it out of the water ([fogger](../../hardware_design/actuators/fogger.md)). Also starts automatically with a calibration from the web app (E54). The matrix stays on, the running maintenance is visible on every page (E64) | **Automatically after e.g. 30 minutes**, so that you cannot forget it. Advance warning 2 minutes before, extend or end on the maintenance page (E56, operation in [interaction_concept](../../ux_design/interaction_concept.md)) |
+| **Component test** | Single parts raw on and off, only within maintenance mode and only on the device (E50, E51). One page per part, at most the part of the visible page runs (E65) | Part off as soon as you leave its page. At the latest together with maintenance mode |
+| **Action** (e.g. fog for a few minutes, refill now, fertilize now) | Overrides automatic operation, with the same protection rules as the automatic operation (run-time limits, sensors) | **Limited in time or by amount**, then back to automatic. Can be stopped early (E57) |
 
-**Regeln:**
-- Alles Manuelle hat eine Ablaufzeit.
-- **Stoppen statt warten:** Eine laufende Aktion lässt sich vorzeitig stoppen, ebenso eine laufende automatische Nebelsession. Diese eine Session entfällt, die nächste kommt normal. Heizen, Kühlen, ATO und CO2 lassen sich so nicht stoppen, dafür gibt es den Wartungsmodus. Abgebrochene Mengen werden nicht nachgeholt (E9, E57).
-- Jede lokale Änderung wird sofort an Apple Home und die Plattform gemeldet. Alle Touchpoints zeigen immer denselben Zustand.
-- **Ereignisse landen im Protokoll:** Beim Beenden des Wartungsmodus kommt eine Push-Nachricht, und in der Web-App trägst du ein, was gemacht wurde (Wasserwechsel, Sensoren gereinigt, Tank aufgefüllt usw.). Die Einträge setzen die passenden Erinnerungen und Zähler zurück. Einen Tankwechsel ohne Wartungsmodus trägst du in der Web-App ein. Das Gerät erkennt ihn nicht (E55).
+**Rules:**
+- Everything manual has an expiry time.
+- **Stop instead of waiting:** A running action can be stopped early, and so can a running automatic fog session. This one session is dropped, the next one comes as usual. Heating, cooling, ATO and CO2 cannot be stopped this way, for that there is maintenance mode. Aborted amounts are not made up (E9, E57).
+- Every local change is reported immediately to Apple Home and the platform. All touchpoints always show the same state.
+- **Events end up in the log:** When maintenance mode ends, a push notification arrives, and in the web app you enter what was done (water change, sensors cleaned, reservoir refilled etc.). The entries reset the matching reminders and counters. You enter a reservoir change without maintenance mode in the web app. The device does not detect it (E55).
 
-## Regelmäßige Wartung
+## Regular maintenance
 
-| Intervall | Aufgabe |
+| Interval | Task |
 |---|---|
-| Wöchentlich | pH mit dem externen Messgerät messen und auf der Plattform eintragen |
-| Monatlich (bei einer der pH-Messungen) | Prismenspitzen der Füllstandssensoren kurz abwischen |
-| Regelmäßig | Obersten Filterschwamm in Kammer 2 (Grobfilter) in Beckenwasser auswaschen; Kaskadenrinne mit Bürste reinigen, bevor der Fluss leidet ([paludarium](../../industrial_design/paludarium.md)) |
-| Alle 3–4 Monate | Schwingplatte des Mistflow tauschen (im Wartungsmodus) |
-| Alle paar Monate (beim Auffüllen der Tanks) | Sieb der Tankbasis reinigen, Dünger kristallisiert leicht aus (siehe [reservoirs](../../industrial_design/reservoirs.md)) |
-| Jährlich | BPT-Schlauch im Kopf der ATO-Pumpe sichtprüfen, bei Abflachung tauschen. Vorher den Tank abheben |
-| Nach Bedarf | Peristaltikpumpen kalibrieren (ml/min mit Messzylinder) und Leitwertsonde kalibrieren, beides geführt in der Web-App (E54). pH-Handmessgerät kalibrieren (Kalibrierwerte eintragen) |
+| Weekly | Measure pH with the external meter and enter it on the platform |
+| Monthly (at one of the pH measurements) | Briefly wipe the prism tips of the level sensors |
+| Regularly | Rinse the top filter sponge in chamber 2 (coarse filter) in tank water; clean the cascade spillway with a brush before the flow suffers ([paludarium](../../industrial_design/paludarium.md)) |
+| Every 3–4 months | Replace the vibration plate of the Mistflow (in maintenance mode) |
+| Every few months (when refilling the reservoirs) | Clean the strainer of the reservoir base, fertilizer crystallizes easily (see [reservoirs](../../industrial_design/reservoirs.md)) |
+| Yearly | Visually inspect the BPT hose in the head of the ATO pump, replace it if flattened. Lift off the reservoir beforehand |
+| As needed | Calibrate peristaltic pumps (ml/min with a graduated cylinder) and calibrate conductivity probe, both guided in the web app (E54). Calibrate handheld pH meter (enter calibration values) |
 
-Das Gerät kann an diese Aufgaben über die Plattform erinnern. Was erledigt ist, trägst du auf dem Handy ein (E55). Einen Probealarm gibt es nur auf Knopfdruck in der Web-App (E27).
+The device can remind you of these tasks via the platform. What is done, you enter on the phone (E55). A test alarm exists only on a button press in the web app (E27).
 
-## Offene Punkte
+## Open points
 
-Offene Werte und Fragen zum Betrieb stehen in [open_questions](../../project/open_questions.md) unter „Firmware und Betrieb“: Fallback-Uhrzeit, Lichtdauer und Nebelfenster, Dauer von Wartung und Aktionen, welche Aktionen ins Menü kommen und ob die Wartung einen Neustart übersteht.
+Open values and questions about operation are in [open_questions](../../project/open_questions.md) under “Firmware und Betrieb”: fallback time, light duration and fog window, duration of maintenance and actions, which actions go into the menu and whether maintenance survives a restart.

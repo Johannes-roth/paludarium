@@ -1,69 +1,69 @@
 ---
 type: topic
 status: current
-description: Schichtenmodell (Gerät, Heimnetz, Cloud), Kommunikation von innen nach außen, wo die Daten liegen und wo Diagnosen und Alarme laufen.
+description: Layer model (device, home network, cloud), communication from the inside out, where the data lives and where diagnostics and alarms run.
 decisions: [E1, E2, E3, E11]
 ---
-# Architektur
+# Architecture
 
-## Drei Schichten mit abnehmender Wichtigkeit
+## Three layers of decreasing importance
 
-| Schicht | Aufgabe | Darf abhängen von |
+| Layer | Task | May depend on |
 |---|---|---|
-| **1 · Gerät** | Regelung (Temperatur, ATO, CO2, Dünger, Nebel), Sicherheitsregeln, Kurzzeit-Diagnosen, lokale Bedienung, lokaler Alarm, Tagesrhythmus | **Nichts.** Kein WLAN, kein Internet, keine Uhrzeit aus dem Netz |
-| **2 · Heimnetz** | Apple TV als Home-Hub, Matter-Kommunikation, Automationen (Aufwachen, Licht) | WLAN, Apple TV. Kein Internet nötig, Matter läuft lokal |
-| **3 · Cloud-Plattform** | Langzeit-Historie, Ereignisprotokoll, manuelle Einträge, Erinnerungen, Langzeit-Diagnosen, Push, Wächter, Zugriff von unterwegs | Internet, Backend-Dienst |
+| **1 · Device** | Control (temperature, ATO, CO2, fertilizer, fog), safety rules, short-term diagnostics, local operation, local alarm, daily rhythm | **Nothing.** No Wi-Fi, no internet, no time from the network |
+| **2 · Home network** | Apple TV as home hub, Matter communication, automations (wake-up, light) | Wi-Fi, Apple TV. No internet needed, Matter runs locally |
+| **3 · Cloud platform** | Long-term history, event log, manual entries, reminders, long-term diagnostics, push, alive-signal monitor, access on the go | Internet, backend service |
 
-**Leitgedanke:** Jede Schicht bringt Komfort dazu, keine ist überlebenswichtig.
+**Guiding idea:** Each layer adds convenience, none is vital to survival.
 
-## Das Gerät hat das letzte Wort
+## The device has the last word
 
-Befehle von Apple Home oder der Plattform („Nebel an“, „Zieltemperatur 23 °C“) sind **Wünsche**. Das Gerät prüft sie gegen seine eigenen Grenzen und Sicherheitsregeln. Kein Fernbefehl kann zum Beispiel die Heizung bei niedrigem Wasserstand einschalten. Das schützt auch vor Bugs im eigenen Backend.
+Commands from Apple Home or the platform (“fog on”, “target temperature 23 °C”) are **requests**. The device checks them against its own limits and safety rules. No remote command can, for example, switch the heating on at a low water level. This also protects against bugs in our own backend.
 
-Sicherheitsrelevante Aktoren (CO2-Ventil, ATO-Pumpe, Heizung) werden nach außen gar nicht einzeln freigegeben, sondern nur als **Modi und Absichten** (siehe [apple_home.md](apple_home.md)).
+Safety-relevant actuators (CO2 valve, ATO pump, heating) are not exposed individually to the outside at all, but only as **modes and intentions** (see [apple_home.md](apple_home.md)).
 
-## Kommunikation Gerät ↔ Cloud: von innen nach außen
+## Communication device ↔ cloud: from the inside out
 
-Das Gerät baut beim Start selbst eine Verbindung zum Backend auf und hält sie offen. Über diese Leitung laufen beide Richtungen: Messwerte nach oben, Befehle nach unten.
+At start-up the device itself sets up a connection to the backend and keeps it open. Both directions run over this connection: measured values up, commands down.
 
-**Warum nicht andersherum (Cloud ruft Gerät an)?**
-- Das bräuchte eine Portweiterleitung am Router. Dann wäre das Gerät aus dem ganzen Internet erreichbar und ein mögliches Einfallstor ins Heimnetz.
-- Bei vielen deutschen Anschlüssen (DS-Lite, keine eigene öffentliche IPv4) geht es gar nicht.
-- Für ein Produkt wäre Router-Konfiguration beim Kunden unzumutbar.
+**Why not the other way around (cloud calls the device)?**
+- That would need a port forward on the router. Then the device would be reachable from the whole internet and a possible entry point into the home network.
+- With many German internet connections (DS-Lite, no public IPv4 address of their own) it is not possible at all.
+- For a product, configuring the router at the customer would be unreasonable.
 
-Bild dazu: Der Router ist ein Pförtner, der alles von drinnen nach draußen lässt, aber Unaufgefordertes von draußen abweist. Ein Telefonat, das das Gerät selbst beginnt und nicht auflegt, kommt durch.
+Picture it like this: The router is a doorman who lets everything out from the inside, but turns away anything unsolicited from the outside. A phone call that the device starts itself and does not hang up gets through.
 
-**Nebeneffekt:** Reißt die Verbindung ab und das Gerät meldet sich nicht zurück, weiß die Cloud, dass zuhause etwas nicht stimmt (Heartbeat).
+**Side effect:** If the connection breaks and the device does not report back, the cloud knows that something is wrong at home (alive signal).
 
-**Ohne separaten MQTT-Broker:** Das Gerät spricht direkt mit dem Backend (Prinzip „wenige Dienste“). Der genaue Mechanismus (HTTPS, WebSocket, Realtime-Funktion des Backends) ist offen ([open_questions](../project/open_questions.md), „Kommunikationsweg Gerät ↔ Backend“).
+**Without a separate MQTT broker:** The device talks directly to the backend (principle “few services”). The exact mechanism (HTTPS, WebSocket, realtime function of the backend) is open ([open_questions](../project/open_questions.md), “Kommunikationsweg Gerät ↔ Backend”).
 
-## Wo die Daten liegen
+## Where the data lives
 
-| Ort | Daten |
+| Place | Data |
 |---|---|
-| **Gerät** | Regelungs-Konfiguration (Grenzwerte, Default-Tagesbeginn, Lichtdauer), aktueller Zustand, Puffer der Messwerte der letzten Tage, Pumpen-Zähler (Restmengen) |
-| **Cloud** | Gesamte Historie, Ereignisprotokoll (automatisch + manuell, z. B. die wöchentliche pH-Messung), Kalender/Erinnerungen, Langzeit-Auswertungen |
+| **Device** | Control configuration (limits, default day start, light duration), current state, buffer of the measured values of the last days, pump counters (remaining amounts) |
+| **Cloud** | Entire history, event log (automatic + manual, e.g. the weekly pH measurement), calendar/reminders, long-term analyses |
 
-**Store and forward:** Ist die Verbindung weg, puffert das Gerät die Messwerte lokal und lädt sie später nach. Wie viele Tage in welchem Speicher, ist offen ([open_questions](../project/open_questions.md), „Puffer auf dem Gerät“).
+**Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. How many days in which memory is open ([open_questions](../project/open_questions.md), “Puffer auf dem Gerät”).
 
-**Daraus folgt:** Das Gerät braucht eine **eigene Uhr (RTC mit Batterie)**. Ohne sie hätten Offline-Daten keinen Zeitstempel, und Zeitpläne wie „nachts kein Nebel“ funktionierten ohne Netz nicht.
+**It follows that:** The device needs **its own clock (RTC with battery)**. Without it, offline data would have no timestamp, and schedules like “no fog at night” would not work without a network.
 
-**Konfiguration:** Einstellungen werden auf der Plattform bearbeitet, vom Gerät geprüft und dort gespeichert. Das Gerät arbeitet immer mit seiner lokalen Kopie.
+**Configuration:** Settings are edited on the platform, checked by the device and stored on it. The device always works with its local copy.
 
-## Diagnosen: wo welche Auswertung läuft
+## Diagnostics: where which analysis runs
 
-| Art | Zeitraum | Ort | Beispiele |
+| Kind | Period | Place | Examples |
 |---|---|---|---|
-| Kurzfristig | Minuten bis Stunden | **Gerät** (muss offline gehen, braucht oft Sofortreaktion) | ATO-Timeout, Heizung wirkt nicht, Lüfter blockiert |
-| Langfristig | Tage bis Wochen | **Cloud** (braucht Historie, keine Sofortreaktion) | Verdunstungsmuster, Leitwerttrend, Verbrauchsprognosen, Verlauf der manuellen pH-Messungen |
+| Short-term | Minutes to hours | **Device** (must work offline, often needs an immediate reaction) | ATO timeout, heating has no effect, fan blocked |
+| Long-term | Days to weeks | **Cloud** (needs history, no immediate reaction) | Evaporation patterns, conductivity trend, consumption forecasts, course of the manual pH measurements |
 
-Details zu den Diagnosen: [software_design/firmware/diagnostics.md](firmware/diagnostics.md). Zum pH-Wert siehe [hardware_design/sensors/ph.md](../hardware_design/sensors/ph.md).
+Details on diagnostics: [software_design/firmware/diagnostics.md](firmware/diagnostics.md). For the pH value see [hardware_design/sensors/ph.md](../hardware_design/sensors/ph.md).
 
-## Alarmierung über die Schichten hinweg
+## Alarming across the layers
 
-**Wichtigste Erkenntnis:** Jede Push-Nachricht auf ein iPhone läuft über Apples Server. Ohne Internet gibt es grundsätzlich keine Push-Nachricht, egal ob App, Web-App oder Apple Home. Daraus folgt:
+**Most important insight:** Every push notification to an iPhone goes through Apple’s servers. Without internet there is in principle no push notification, whether app, web app or Apple Home. It follows that:
 
-- Der **lokale Alarm am Gerät** ist die einzige Stufe, die immer funktioniert.
-- Einen **Stromausfall im Haus** kann das Gerät nicht selbst melden, denn Router und Gerät sind dann tot. Das kann nur ein **Wächter in der Cloud** erkennen: „Seit 15 Minuten nichts gehört → Alarm.“ Die Abwesenheit von Daten ist selbst ein Alarmsignal.
+- The **local alarm on the device** is the only tier that always works.
+- A **power outage in the house** cannot be reported by the device itself, because router and device are dead then. Only an **alive-signal monitor in the cloud** can detect that: “Nothing heard for 15 minutes → alarm.” The absence of data is itself an alarm signal.
 
 Details: [ux_design/alarms.md](../ux_design/alarms.md).
