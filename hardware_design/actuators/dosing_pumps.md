@@ -12,7 +12,7 @@ Wie das Gerät nachfüllt (ATO, *Auto Top Off*) und düngt: Beide Pumpen sind ei
 
 | Größe | Wert |
 |---|---|
-| Wasserfläche | ca. **595 cm²** im vorderen Becken, dazu die Filterkammern. Was mitzählt, steht in [paludarium](../../industrial_design/paludarium.md#wasserstand-und-pumpe), „Wasserfläche“ |
+| Wasserfläche | ca. **595 cm²** im vorderen Becken, dazu die Filterkammern. Was mitzählt, steht in [paludarium](../../industrial_design/paludarium.md#water-level-and-pump), „Water surface“ |
 | Abstand der Füllstandssensoren | 3 mm = 0,3 cm |
 | **Volumen zwischen den Sensoren** | **ca. 180 ml** |
 | Verdunstung (**Annahme**, noch nicht gemessen) | ca. 2 l pro Woche ≈ 285 ml pro Tag |
