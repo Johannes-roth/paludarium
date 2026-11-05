@@ -1,67 +1,67 @@
 ---
 type: topic
 status: current
-description: Sicherheit in drei Ebenen mit externem Watchdog und bewusst akzeptiertem Restrisiko, dazu die Ausfallszenarien für das ganze System.
+description: Safety in three layers with an external watchdog and deliberately accepted residual risk, plus the failure scenarios for the whole system.
 decisions: [E6, E7, E9, E33, E45, E58, E71, E79, E110, E111]
 ---
-# Sicherheit
+# Safety
 
-## Sicherheit in drei Ebenen
+## Safety in three layers
 
-| Ebene | Was | Schützt vor |
+| Layer | What | Protects against |
 |---|---|---|
-| **1 · Software** | Verriegelungen, Plausibilität, Laufzeitgrenzen, Redundanz | Defekte Sensoren, falsche Werte |
-| **2 · Unabhängiger Aufpasser** | Externer Watchdog + Hauptschalter in Reihe vor den kritischen Lasten | Firmware hängt, Boot-Schleife, durchlegierter MOSFET |
-| **3 · Passive Physik** | Fester Thermostat im Heizer (E71), begrenzter ATO-Vorrat, gedrosseltes CO2 | Fehler, die Software und Elektronik gemeinsam nicht abfangen |
+| **1 · Software** | Interlocks, plausibility, run-time limits, redundancy | Faulty sensors, wrong values |
+| **2 · Independent supervisor** | External watchdog + main switch in series in front of the critical loads | Firmware hangs, boot loop, shorted MOSFET |
+| **3 · Passive physics** | Fixed built-in heater thermostat (E71), limited ATO stock, throttled CO2 | Faults that software and electronics together do not catch |
 
-### Der externe Watchdog
+### The external watchdog
 
-Prinzip Totmannschaltung (wie das Pedal beim Lokführer): Der ESP32 gibt einem kleinen externen Chip regelmäßig einen Impuls. Bleibt er ca. 3 s aus, gibt der Chip den Hauptschalter nicht mehr frei, nach ca. 30 s startet er den ESP32 neu. Im Normalbetrieb setzt der Impuls nie aus (E111, Details in [watchdog_main_switch](../../hardware_design/watchdog_main_switch.md)).
+Dead man's switch principle (like the pedal of a train driver): The ESP32 regularly gives a small external chip a pulse. If the pulse is missing for approx. 3 s, the chip no longer enables the main switch, after approx. 30 s it restarts the ESP32. In normal operation the pulse never stops (E111, details in [watchdog_main_switch](../../hardware_design/watchdog_main_switch.md)).
 
-- **Warum extern?** Der interne Watchdog sitzt im selben Chip und kann bei einem seltsamen Zustand (Spannungseinbruch, Hängen im Boot) mit betroffen sein. Außerdem startet er nur neu und schaltet keine Lasten ab. Der externe hält die Lasten auch während Neustart und Boot-Schleife aus.
-- **Wichtig:** Den Impuls **nicht blind per Timer** senden, sondern erst nach einem sauberen Durchlauf der Hauptschleife (Sensoren gelesen, Plausibilität geprüft, Aktoren gesetzt). Sonst „lebt“ die Firmware für den Watchdog, obwohl die Regelung hängt.
-- **Fail-safe:** Fällt der Aufpasser selbst aus, sind die Lasten aus.
-- **Sperre:** Nach zu vielen Eingriffen bleibt der Hauptschalter gesperrt, bis man ihn **am Gerät** freigibt (E45, E53), auch über einen Stromausfall hinweg. Der ESP32 liest mit, ob der Watchdog freigibt, und zeigt die Sperre an (E75).
+- **Why external?** The internal watchdog sits in the same chip and can be affected as well in a strange state (voltage dip, hanging in boot). In addition it only restarts and does not switch off any loads. The external one keeps the loads off also during restart and boot loop.
+- **Important:** Do **not send the pulse blindly by timer**, but only after a clean loop cycle of the main loop (sensors read, plausibility checked, actuators set). Otherwise the firmware is “alive” for the watchdog although the control hangs.
+- **Fail-safe:** If the supervisor itself fails, the loads are off.
+- **Lockout:** After too many interventions the main switch stays locked out until you clear it **on the device** (E45, E53), also across a power outage. The ESP32 reads along whether the watchdog gives its enable, and shows the lockout (E75).
 
-### Bewusst akzeptiertes Restrisiko
+### Deliberately accepted residual risk
 
-Eine Firmware, die läuft, Lebenszeichen sendet und trotzdem falsch regelt, fängt Ebene 2 nicht ab. Für ATO und CO2 greift die Physik (Ebene 3). **Für Überhitzung durch Wasser gibt es nur eine grobe Barriere außerhalb der Firmware:** den festen Thermostat im Heizer (26 °C ± 2,5 °C, greift im ungünstigsten Fall erst bei 28,5 °C, E71). Beim Peltier-Heizen gibt es keine, ein Schutz dafür ist offen ([open_questions](../../project/open_questions.md), „Peltier-Heizen: Übertemperaturschutz und Strömung“). Ein Bimetall-Thermoschalter wurde bewusst verworfen (V6 in [decisions](../../project/decisions.md)). Beide Temperaturfühler werden von derselben Firmware gelesen. Folge: Die Heizlogik muss sauber und gut getestet sein. Ein zweiter Mikrocontroller kann später nachgerüstet werden (Idee in [open_questions](../../project/open_questions.md#ideen-für-später)).
+A firmware that runs, sends heartbeats and still controls wrongly is not caught by layer 2. For ATO and CO2 the physics takes effect (layer 3). **For overheating via the water there is only one coarse barrier outside the firmware:** the fixed built-in heater thermostat (26 °C ± 2.5 °C, in the worst case takes effect only at 28.5 °C, E71). For Peltier heating there is none, a protection for it is open ([open_questions](../../project/open_questions.md), „Peltier-Heizen: Übertemperaturschutz und Strömung“). A bimetal thermal switch was deliberately rejected (V6 in [decisions](../../project/decisions.md)). Both temperature probes are read by the same firmware. Consequence: The heating logic must be clean and well tested. A second microcontroller can be retrofitted later (idea in [open_questions](../../project/open_questions.md#ideen-für-später)).
 
-**CO2-Überdosierung (E33):** Sie erkennt das Gerät nicht selbst, weil es keinen pH-Sensor hat. Dagegen schützen nur das konservativ eingestellte Nadelventil (Ebene 3) und der Hauptschalter bei hängender Firmware (Ebene 2).
+**CO2 overdose (E33):** The device does not detect it itself, because it has no pH sensor. Only the conservatively set needle valve (layer 3) and the main switch with hanging firmware (layer 2) protect against it.
 
-**Umwälzpumpe nach einem Neustart (E58):** Hängt die Firmware mitten im Wasserwechsel, läuft die Umwälzpumpe nach dem Neustart an, weil ihr sicherer Zustand „an“ ist. Ob die Wartung einen Neustart übersteht, ist offen ([open_questions](../../project/open_questions.md)).
+**Circulation pump after a restart (E58):** If the firmware hangs in the middle of a water change, the circulation pump starts up after the restart, because its safe state is “on”. Whether maintenance survives a restart is open ([open_questions](../../project/open_questions.md)).
 
-**Rückmeldung des CO2-Schalters (E102, E110):** Zeigt die Rückmeldung des CO2-Schalters außerhalb der CO2-Zeit „bestromt“, geht der Hauptschalter aus, mit ihm Nebler und Heizer. Das passiert auch bei harmlosen Ursachen (Ventilkabel ab, Spule offen, F6 ausgelöst), die Firmware kann sie nicht vom durchlegierten Schalter unterscheiden ([Verbindungstabelle](../../hardware_design/connection_table.md), G48).
+**Feedback of the CO2 switch (E102, E110):** If the feedback of the CO2 switch shows “powered” outside the CO2 period, the main switch goes off, and with it fogger and heater. This also happens with harmless causes (valve cable off, coil open, F6 blown), the firmware cannot tell them apart from the shorted switch ([connection table](../../hardware_design/connection_table.md), G48).
 
-**Matrix ohne 3,3 V (E116):** Fällt der 3,3-V-Regler des DevKitC aus oder wird das DevKitC unter Strom gezogen, kann eine Zeile der Matrix dauerhaft hell leuchten. Für Tiere und Pflanzen ungefährlich, die Umwälzpumpe läuft weiter. Bedienhinweis in [device_use](../../ux_design/device_use.md).
+**Matrix without 3.3 V (E116):** If the 3.3 V regulator of the DevKitC fails or the DevKitC is pulled out while powered, one row of the matrix can light up brightly permanently. Harmless for animals and plants, the circulation pump keeps running. Operating note in [device_use](../../ux_design/device_use.md).
 
-## Ausfallszenarien
+## Failure scenarios
 
-| Szenario | Was passiert | Schutz |
+| Scenario | What happens | Protection |
 |---|---|---|
-| Kurzer Stromausfall | Alles steht. Das Wasser puffert die Temperatur für Stunden | Sauberer Neustart, **nichts nachholen**, Dauer per RTC notieren und melden. Cloud-Wächter alarmiert |
-| Flackernder Strom | Ständige Neustarts, Stress für das Peltier | Boot-Schleifen erkennen → Notbetrieb. Was „Notbetrieb“ hier heißt, ist offen ([open_questions](../../project/open_questions.md)) |
-| Firmware hängt | Regelung steht still | Externer Watchdog: Lasten nach ca. 3 s aus, Neustart nach ca. 30 s (E111); die atmenden Pixel der Matrix bleiben stehen. Die Umwälzpumpe läuft weiter (E58) |
-| Fehlerhaftes Update | Gerät startet nicht mehr | Zwei Firmware-Partitionen mit automatischem Zurückrollen |
-| Heizung bleibt an | Überhitzung | Hauptschalter, fester Thermostat im Heizer (spätestens ca. 28,5 °C, E71). Beim Peltier-Heizen nur der Hauptschalter |
-| **ATO-Pumpe bleibt an** | **Überschwemmung** | Überfüllsensor, Laufzeitgrenze, Hauptschalter, Vorratsbehälter kleiner als freier Platz im Becken |
-| ATO-Sensor verschmutzt | Pumpe füllt nie nach, Pegel sinkt unbemerkt | Plausibilität „X Tage kein Nachfüllen“, monatliches Reinigen |
-| Pegel sinkt trotzdem weit ab | Mistflow schaltet ab (eigener Trockenlaufschutz), danach läuft die Umwälzpumpe trocken und wird beschädigt | ATO-Diagnosen; Heizer ist über „Wasserstand OK“ gesperrt |
-| Wasserwechsel, Pegel absichtlich niedrig | Umwälzpumpe könnte trocken laufen | Wartungsmodus stoppt sie (E58), Vorwarnung vor dem Ende (E56) |
-| Netzteil fällt aus | Wie Stromausfall | Netzteil extern und ohne Werkzeug tauschbar; Cloud-Wächter alarmiert |
-| **CO2-Ventil bleibt offen** | **Lebensgefahr für Tiere** | Gedrosselter Durchfluss, Hauptschalter. Das Gerät erkennt es nicht, weil es keinen pH-Sensor hat (E33, [ph](../../hardware_design/sensors/ph.md)) |
-| CO2-Flasche leer | Pflanzen bekommen kein CO2, für Tiere ungefährlich | Fällt erst bei der wöchentlichen pH-Messung auf. Bessere Erkennung offen ([open_questions](../../project/open_questions.md), „CO2-Überwachung ohne pH-Sonde“) |
-| Lüfter fällt aus | Warme Seite des Peltier überhitzt | Tacho überwachen, Peltier abschalten |
-| Sensor defekt oder widersprüchlich | Falsche Regelung | Redundanz, Plausibilität, sicherer Zustand |
-| Wasser läuft aus dem Becken | Leeres Becken | Auffällig häufiges Nachfüllen ([diagnostics](diagnostics.md)), ATO durch die Tankgröße begrenzt (E7). Kein verkabelter Sensor unter dem Becken (V58), optional ein Apple-Home-Sensor ([apple_home](../apple_home.md)) |
-| I²C-Bus hängt | Ausgänge des MCP23017 frieren ein, Füllstand und Leck unlesbar | Hauptschalter aus, ATO und Dünger gesperrt, Reset über den Watchdog. Bleibt der Bus tot: Hauptschalter aus und Alarm, kein Notbetrieb (V68) ([Ausfallanalyse](../../hardware_design/failure_analysis.md), MA1). Am ersten Bus hängt nur der MCP23017, RTC, Lichtsensor, EZO-EC und Strommesser am zweiten (E100, E108) |
-| Wasser im Gerät (Schlauch abgesprungen, Kondensat, Brücke undicht) | Wasser an der Elektronik | Konstruktion des Rucksacks (E78). Leckagesensor im Rucksackboden (E79): **ATO- und Dünger-Pumpe stoppen, Alarm.** Der Nebler läuft weiter, die Alarmseite bietet „Nebler stoppen“, falls das Wasser vom Nebel kommt (E110). Heizer, Peltier und Umwälzpumpe laufen weiter, der Hauptschalter bleibt unberührt (V57). Der Alarm kommt auch in der Wartung durch (E124) |
-| Vorratstank undicht (Ventil, Klebestelle) | Osmosewasser oder Dünger läuft am Tankplatz aus | Tank fasst wenig (E7). Kein Leckagesensor am Tankplatz (V58) |
-| WLAN oder Internet weg | Kein Logging, keine Push-Nachrichten | Gerät arbeitet weiter, puffert, eskaliert lokal |
-| Backend ausgefallen | Kein Logging, keine Erinnerungen | Gerät arbeitet weiter; Eskalation mangels Reaktion bis zum Piezo (Tongeber im Gerät, [sound_design](../../ux_design/sound_design.md)) |
-| Apple TV ausgefallen | Licht schaltet nicht, kein Aufwach-Signal | Tagesbeginn per Fallback-Uhrzeit oder von Hand in der Web-App; Diagnose „Licht soll an, aber dunkel“ |
-| Mensch vergisst etwas | Z. B. Wartungsmodus bleibt an | Alles Manuelle hat eine Ablaufzeit |
+| Short power outage | Everything stops. The water buffers the temperature for hours | Clean restart, **make up for nothing**, note the duration via RTC and report it. Alive-signal monitor in the cloud raises an alarm |
+| Flickering power | Constant restarts, stress for the Peltier | Detect boot loops → degraded mode. What “degraded mode” means here is open ([open_questions](../../project/open_questions.md)) |
+| Firmware hangs | Control stands still | External watchdog: loads off after approx. 3 s, restart after approx. 30 s (E111); the breathing pixels of the matrix stop moving. The circulation pump keeps running (E58) |
+| Faulty update | Device no longer starts | Two firmware partitions with automatic rollback |
+| Heating stays on | Overheating | Main switch, fixed built-in heater thermostat (at the latest at approx. 28.5 °C, E71). For Peltier heating only the main switch |
+| **ATO pump stays on** | **Flooding** | Overfill sensor, run-time limit, main switch, reservoir smaller than the free space in the tank |
+| ATO sensor dirty | Pump never refills, water level drops unnoticed | Plausibility “X days without refilling”, monthly cleaning |
+| Water level still drops far | Mistflow switches off (own dry-run protection), after that the circulation pump runs dry and is damaged | ATO diagnostics; heater is disabled via “water level OK” |
+| Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it (E58), advance warning before the end (E56) |
+| Power supply fails | Like a power outage | Power supply external and replaceable without tools; alive-signal monitor in the cloud raises an alarm |
+| **CO2 valve stays open** | **Danger to life for animals** | Throttled flow, main switch. The device does not detect it, because it has no pH sensor (E33, [ph](../../hardware_design/sensors/ph.md)) |
+| CO2 cylinder empty | Plants get no CO2, harmless for animals | Noticed only at the weekly pH measurement. Better detection open ([open_questions](../../project/open_questions.md), „CO2-Überwachung ohne pH-Sonde“) |
+| Fan fails | Warm side of the Peltier overheats | Monitor the tach, switch off the Peltier |
+| Sensor faulty or contradictory | Wrong control | Redundancy, plausibility, safe state |
+| Water runs out of the tank | Empty tank | Conspicuously frequent refilling ([diagnostics](diagnostics.md)), ATO limited by the size of the reservoir (E7). No wired sensor under the tank (V58), optionally an Apple Home sensor ([apple_home](../apple_home.md)) |
+| I²C bus hangs | Outputs of the MCP23017 freeze, water level and leak unreadable | Main switch off, ATO and fertilizer disabled, reset via the watchdog. If the bus stays dead: main switch off and alarm, no degraded mode (V68) ([failure analysis](../../hardware_design/failure_analysis.md), MA1). Only the MCP23017 is on the first bus, RTC, light sensor, EZO-EC and current sensor are on the second (E100, E108) |
+| Water in the device (hose came off, condensation, bridge leaking) | Water on the electronics | Design of the backpack (E78). Leak sensor in the backpack bottom (E79): **Stop ATO and fertilizer pump, alarm.** The fogger keeps running, the alarm page offers “Stop fogger” in case the water comes from the fog (E110). Heater, Peltier and circulation pump keep running, the main switch stays untouched (V57). The alarm also comes through during maintenance (E124) |
+| Reservoir leaking (valve, glued joint) | RO water or fertilizer leaks out at the reservoir location | The reservoir holds little (E7). No leak sensor at the reservoir location (V58) |
+| Wi-Fi or internet gone | No logging, no push notifications | Device keeps working, buffers, escalates locally |
+| Backend down | No logging, no reminders | Device keeps working; escalation for lack of response up to the piezo (sounder in the device, [sound_design](../../ux_design/sound_design.md)) |
+| Apple TV down | Light does not switch, no wake-up signal | Day start via the fallback time or by hand in the web app; diagnosis “light should be on, but dark” |
+| Human forgets something | E.g. maintenance mode stays on | Everything manual has an expiry time |
 
-Bauteil für Bauteil durchgegangen in der [Ausfallanalyse](../../hardware_design/failure_analysis.md).
+Gone through part by part in the [failure analysis](../../hardware_design/failure_analysis.md).
 
-**Nach jedem Fehler:** Definierter Zustand, auf die Uhr schauen, Ausfallzeit notieren und melden, dann normal weiter. Keine verpassten Aktionen nachholen (z. B. nicht drei Düngerdosierungen auf einmal).
+**After every fault:** Defined state, look at the clock, note the downtime and report it, then continue normally. Do not make up missed actions (e.g. not three fertilizer doses at once).
