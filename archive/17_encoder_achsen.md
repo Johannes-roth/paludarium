@@ -1,6 +1,6 @@
 ---
-type: recherche
-status: archiv
+type: research
+status: archive
 description: Andere Achsen der Elma E33-VT652 (16 Rasten) mit Lieferbarkeit vom 26.10.2026, aus 17 herausgelöst im Umbau B4b1, bestellt ist die VT6C2 mit 32 Rasten.
 decisions: [E68, E120]
 ---

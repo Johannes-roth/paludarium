@@ -1,6 +1,6 @@
 ---
-type: einstieg
-status: aktuell
+type: overview
+status: current
 description: German–English glossary of the technical terms with a short explanation each, plus the English values for frontmatter and log.md and the German abbreviations that identifiers still use.
 ---
 # Glossary

@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Warum es keine pH-Sonde im Gerät gibt und was das für das Handmessgerät und den Rest des Konzepts bedeutet.
 decisions: [E33]
 ---

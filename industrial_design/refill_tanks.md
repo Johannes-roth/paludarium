@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Drop-in-Tanks für Osmosewasser und Dünger mit dem Tankventil einer Nespresso-Maschine, Eigenbau aus Acrylglas, Stückliste, Betrieb und Wartung.
 decisions: [E7, E37]
 ---

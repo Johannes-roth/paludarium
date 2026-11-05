@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: "Ablauf für Claude bei jedem Übersetzungsschritt aus Teil C und beim Review danach: Regeln, Prüfung, Inhalt des PR, Bedingung für „fertig“."
 decisions: [E125, E136, E137]
 ---

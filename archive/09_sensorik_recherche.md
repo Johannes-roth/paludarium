@@ -1,6 +1,6 @@
 ---
-type: recherche
-status: archiv
+type: research
+status: archive
 description: Angesehene Sensoren aus der Recherche zu 09 (pH-Sensoren vor E33, Ultraschall-Füllstand, EC-Sensoren mit dem Vergleich Atlas gegen DFRobot, Temperaturfühler), herausgelöst im Umbau B2.
 decisions: [E31, E33, E34, E35, E69, E70]
 ---

@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: ATO-Pumpe und Dünger-Pumpe DFRobot DFR0523 mit Anforderung, Lautstärke, Wahl und Umsetzung.
 decisions: [E36, E42, E96, E108, E112]
 ---

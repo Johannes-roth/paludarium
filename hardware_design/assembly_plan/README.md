@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Interactive plan with all parts and connections and a machine-readable netlist, both generated automatically from the connection table.
 decisions: [E86]
 ---

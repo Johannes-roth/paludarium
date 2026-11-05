@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Alarmstufen, Eskalation über alle Kanäle, Quittieren und Fehlalarme, Alarmkanäle im Überblick, durchgespielte Fälle und Probealarm.
 decisions: [E14, E15, E16, E27, E52, E124]
 ---

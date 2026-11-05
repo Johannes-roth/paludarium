@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Sicherheit in drei Ebenen mit externem Watchdog und bewusst akzeptiertem Restrisiko, dazu die Ausfallszenarien für das ganze System.
 decisions: [E6, E7, E9, E33, E45, E58, E71, E79, E110, E111]
 ---

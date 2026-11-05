@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: CO2-Anlage (Mini-Einweg-Set mit 12-V-Magnetventil) mit Teilen, Gaskette, Elektrik, Steuerlogik, Kartuschen, Restmenge und Prüfliste am Set.
 decisions: [E33, E39, E84, E94, E102, E110]
 ---

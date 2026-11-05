@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, dem Überblick ohne index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
 decisions: [E47, E127, E128, E129, E132, E133, E134, E136]
 ---

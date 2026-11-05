@@ -1,6 +1,6 @@
 ---
-type: recherche
-status: archiv
+type: research
+status: archive
 description: Recherche zur ATO-Pumpe aus 10 (Vergleich DC-Getriebemotor gegen Schrittmotor und angesehene Pumpen), Grundlage für E36 und V24, herausgelöst im Umbau B2.
 decisions: [E36, E42]
 ---

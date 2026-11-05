@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Check scripts for the translation steps of part C, what each one checks, how to run them and how to read the results.
 decisions: [E125, E136, E137]
 ---

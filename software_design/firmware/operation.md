@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Tagesrhythmus ab dem Aufwachen, die Modi Nachtruhe, Wartung, Bauteiltest und Aktion mit ihren Regeln und die regelmäßige Wartung.
 decisions: [E9, E17, E18, E19, E39, E50, E55, E56, E57, E124]
 ---

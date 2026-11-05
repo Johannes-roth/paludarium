@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Nebler DOOA Mistflow mit seinen Daten, was seine Anleitung fürs Konzept bedeutet und wie das Gerät ihn versorgt.
 decisions: [E73, E109]
 ---

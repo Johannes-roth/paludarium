@@ -1,6 +1,6 @@
 ---
-type: offene-fragen
-status: aktuell
+type: open-questions
+status: current
 description: Offene Fragen und Entscheidungen, Review-Funde, Prüfpunkte für den Prototyp und Ideen für später.
 decisions: [E47, E127, E132, E134]
 ---

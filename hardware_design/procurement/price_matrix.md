@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Preise und Lager der Module bei jedem Händler und der Kleinteile bei DigiKey, mit Prüfergebnis pro Zelle und der Arbeitsweise, wie die Matrix gefüllt wird.
 decisions: [E118, E119, E120, E121, E130]
 ---
