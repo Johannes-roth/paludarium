@@ -1,41 +1,41 @@
 ---
 type: topic
 status: current
-description: Diagnosen nach dem Muster „Aktion → erwartete Wirkung → Zeitfenster“, kurzfristig auf dem Gerät und langfristig in der Cloud.
+description: "Diagnostics following the pattern “action → expected effect → time window”, short-term on the device and long-term in the cloud."
 decisions: [E10, E11, E32, E33, E55, E101, E102, E109, E110, E115]
 ---
-# Diagnosen (virtuelle Sensorik)
+# Diagnostics (virtual sensing)
 
-**Muster:** Aktion → erwartete Wirkung → Zeitfenster → Diagnose, wenn die Wirkung ausbleibt.
+**Pattern:** action → expected effect → time window → diagnosis if the effect fails to appear.
 
-Das Gerät misst nicht nur, es versteht, was seine Messungen bedeuten. Das ist der stärkste Unterschied zu Einzellösungen.
+The device does not just measure, it understands what its measurements mean. That is the strongest difference from stand-alone solutions.
 
-## Kurzfristig, auf dem Gerät
+## Short-term, on the device
 
-| Beobachtung | Mögliche Diagnose | Hinweis |
+| Observation | Possible diagnosis | Note |
 |---|---|---|
-| ATO läuft, Arbeitssensor wird nicht wieder nass | A) Vorrat leer · B) Sensor, Pumpe oder Schlauch defekt | Nach Laufzeitgrenze stoppen. Mit geschätzter Restmenge kombinieren: Sagt der Zähler „noch 400 ml“, eher Sensor, Pumpe oder Schlauch |
-| Überfüllsensor wird nass | Arbeitssensor defekt oder Pumpe läuft trotz Abschaltung | Pumpe hart aus, Alarm |
-| Seit X Tagen kein einziger Nachfüllvorgang | Biofilm auf der Prismenspitze täuscht „nass“ vor | Bei offenem Becken mit Nebler ist keine Verdunstung unmöglich → Warnung, Sensor reinigen |
-| Heizung läuft, Temperatur steigt nicht | Heizer defekt oder nicht mehr im Wasser · eigener Thermostat des Heizers hat abgeschaltet (Solltemperatur zu nah an 23,5 °C) · Heizleistung reicht nicht (Raum sehr kalt) | |
-| Peltier kühlt lange ohne Ziel zu erreichen | Raum zu heiß für die Kühlleistung, Kühlkörper verstaubt | |
-| Lüfterdrehzahl passt nicht zum PWM | Lager alt, etwas blockiert | Bei Ausfall: Peltier abschalten |
-| Temperatur steigt während jeder Nebelsession | Normal: Der Mistflow gibt Wärme ans Wasser ab | Kein Fehler, aber bei der Kühlleistung im Sommer einplanen ([fogger](../../hardware_design/actuators/fogger.md)) |
-| Licht soll an sein, Lichtsensor sieht dunkel | Steckdose oder Apple-Home-Automation hat nicht geschaltet | |
-| Messwert ändert sich unmöglich schnell | Sensorfehler | Plausibilitätsprüfung |
-| Rückmeldung passt nicht zum Sollzustand (Hauptschalter, CO2-Schalter) | Schalter durchlegiert oder unterbrochen, Ventilkabel ab | Hauptschalter: Alarm, der Betrieb läuft weiter (E101, E110). CO2-Schalter: Alarm, CO2 bleibt aus, Hauptschalter aus, in der CO2-Zeit erst zu deren Ende (E102, E110) |
-| Strom von Nebler oder Umwälzpumpe passt nicht (U13, U14) | Last steht (Sicherung, Wandler, Kabel, Gerät), Motor blockiert, Schalter klemmt | Alarm (E109). Überstrom am Nebler länger als ca. 5 s: Nebler aus (E115) |
+| ATO runs, target-level sensor does not get wet again | A) Stock empty · B) Sensor, pump or hose faulty | Stop after the run-time limit. Combine with the estimated remaining amount: If the counter says “400 ml left”, more likely the sensor, pump or hose |
+| Overfill sensor gets wet | Target-level sensor faulty or pump runs despite being switched off | Pump hard off, alarm |
+| Not a single refill operation for X days | Biofilm on the prism tip fakes “wet” | With an open tank and fogger, zero evaporation is impossible → warning, clean sensor |
+| Heating runs, temperature does not rise | Heater faulty or no longer in the water · built-in heater thermostat has switched off (target temperature too close to 23.5 °C) · heating power is not enough (room very cold) | |
+| Peltier cools for a long time without reaching the target | Room too hot for the cooling capacity, heat sink dusty | |
+| Fan speed does not match the PWM | Old bearing, something blocked | On failure: switch off the Peltier |
+| Temperature rises during every fog session | Normal: The Mistflow gives off heat to the water | Not a fault, but factor it into the cooling capacity in summer ([fogger](../../hardware_design/actuators/fogger.md)) |
+| Light should be on, light sensor sees dark | Outlet or Apple Home automation did not switch | |
+| Measured value changes impossibly fast | Sensor fault | Plausibility check |
+| Feedback does not match the target state (main switch, CO2 switch) | Switch shorted or interrupted, valve cable detached | Main switch: alarm, operation continues (E101, E110). CO2 switch: alarm, CO2 stays off, main switch off, during the CO2 time not until its end (E102, E110) |
+| Current of fogger or circulation pump does not match (U13, U14) | Load stopped (fuse, converter, cable, appliance), motor blocked, switch stuck | Alarm (E109). Overcurrent at the fogger for longer than approx. 5 s: fogger off (E115) |
 
-**CO2:** Ohne pH-Sensor im Gerät gibt es keine Kurzzeit-Diagnose für das CO2 („Flasche leer“, „Ventil undicht“). Ersatz ist offen, siehe [open_questions](../../project/open_questions.md). Die pH-Diagnosen des verworfenen pH-Konzepts stehen im [Archiv](../../archive/09_ph_konzept_alt.md).
+**CO2:** Without a pH sensor in the device there is no short-term diagnosis for CO2 (“cylinder empty”, “valve leaking”). A replacement is open, see [open_questions](../../project/open_questions.md). The pH diagnostics of the discarded pH concept are in the [archive](../../archive/09_ph_konzept_alt.md).
 
-Offen sind die Zeitfenster der Diagnosen und nach wie vielen Tagen ohne Nachfüllen gewarnt wird ([open_questions](../../project/open_questions.md), „Zeitfenster der Diagnosen“ und „ATO-Grenzen“).
+The time windows of the diagnostics and after how many days without refilling a warning is issued are open ([open_questions](../../project/open_questions.md), „Zeitfenster der Diagnosen“ and „ATO-Grenzen“).
 
-## Langfristig, in der Cloud
+## Long-term, in the cloud
 
-| Beobachtung | Mögliche Diagnose | Hinweis |
+| Observation | Possible diagnosis | Note |
 |---|---|---|
-| Wasserstand sinkt deutlich öfter als normal | Ansaugrohr verstopft (Pumpe saugt Filterkammer leer) **oder Leck** | Braucht eine gelernte „normale“ Verdunstung pro Tag, schwankt mit Jahreszeit. Leck ist die gefährlichere Erklärung → warnen statt still weiterfüllen |
-| Peristaltik-Zähler | Vorrat (Osmosewasser, Dünger) wird knapp | Hinweis, bevor er leer ist. Schläuche nutzen sich ab → gelegentlich kalibrieren. Die ATO-Pumpe (DC-Motor) zählt nur zeitbasiert, also ungenauer. Wurde das Auffüllen nicht eingetragen, kommt der Hinweis zu früh (E55). Optional genauer per Wägezelle unter dem Vorrat |
-| Leitwert steigt langsam über Wochen | Wasserwechsel fällig | Erinnerung nach Bedarf statt nach festem Kalender |
-| Wöchentliche pH-Handmessung weicht vom gewohnten Bereich ab | CO2-Flasche leer, CO2-Menge verändert oder KH verändert | Langsamer Indikator aus manuellen Einträgen. Mit KH-Tropfentest lässt sich der CO2-Gehalt berechnen |
-| Kalibrierwerte des pH-Handmessgeräts verschlechtern sich | Elektrode des Handmessgeräts bald tauschen | Nur wenn Steilheit und Offset eingetragen werden (siehe [ph](../../hardware_design/sensors/ph.md)) |
+| Water level drops significantly more often than normal | Intake pipe clogged (pump sucks the filter chamber empty) **or leak** | Needs a learned “normal” evaporation per day, varies with the season. Leak is the more dangerous explanation → warn instead of silently continuing to refill |
+| Peristaltic pump counter | Stock (RO water, fertilizer) is running low | Notice before it is empty. Hoses wear out → calibrate occasionally. The ATO pump (DC motor) counts only by time, so less accurate. If the refilling was not entered, the notice comes too early (E55). Optionally more accurate with a load cell under the stock |
+| Conductivity rises slowly over weeks | Water change due | Reminder as needed instead of a fixed calendar |
+| Weekly manual pH measurement deviates from the usual range | CO2 cylinder empty, CO2 amount changed or KH changed | Slow indicator from manual entries. With a KH drop test the CO2 content can be calculated |
+| Calibration values of the handheld pH meter get worse | Replace the electrode of the handheld meter soon | Only if slope and offset are entered (see [ph](../../hardware_design/sensors/ph.md)) |
