@@ -80,6 +80,39 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Update über WLAN | OTA update (over Wi-Fi) | Firmware update without a cable, with rollback to the old firmware if the new one hangs |
 | Wartung | maintenance | Mode for working on the tank, e.g. changing the CO2 cylinder |
 
+## Interface and alarms
+
+| German | English | Meaning |
+|---|---|---|
+| Alarmstufe | alarm level | One of the four levels of an alarm: Info, Reminder, Warning, Alarm. Not the *stage* of the temperature plan (Stufe) |
+| Anschlag (am Ende einer Reihe) | end stop | Where a row of pages ends. The device marks it with its own sound and a short bounce of the page, because the encoder has no stop you can feel (E60, E66) |
+| Bedienungstöne | interaction sounds | Navigation sounds and confirmations. They follow the quiet hours and can be switched off (E66) |
+| Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
+| Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |
+| Karussell | carousel | The row of status pages and special pages, level 1 of the [interaction concept](../ux_design/interaction_concept.md) |
+| Nachtruhe | quiet hours | Time in which the display is off and only real emergencies make a sound |
+| Paginierung | pagination | Row of dots that shows the pages while the encoder turns |
+| Probealarm | test alarm | Alarm that the web app sends through all channels (E27) |
+| Push-Nachricht | push notification | |
+| quittieren | acknowledge | Confirm an alarm with the button “Seen”. Stops sound and escalation, not the cause (E16) |
+| Sonderseite, Statusseite | special page, status page | Special pages appear only when needed (alarm, lockout, ATO error, maintenance, running action). Status pages show a measured value (E60) |
+| Status-Pixel | status pixels | A few pixels of the matrix that show the traffic light colors (E12) |
+| Tongeber | sounder | The piezo in the device |
+| Vorauswahl | preselection | The first real entry of a screen already has the focus (E62) |
+| Vorwarnung, Vorwarnton | advance warning, advance-warning tone | Warning before a maintenance session ends (E56) |
+
+## Tank and enclosure
+
+| German | English | Meaning |
+|---|---|---|
+| Durchflussregler | flow regulator | Part of the Terra 30 that sets the flow of the cascade |
+| Filterkammer | filter chamber | One of the three chambers K1–K3 of the filter behind the rear wall of the tank |
+| Heizbetrieb, Kühlbetrieb | heating mode, cooling mode | The two directions of the Peltier element: heating the water (stage 4) or cooling it |
+| Kaskadenrinne, Rinne | cascade gutter, gutter | Cascade gutter: gutter above the rear wall of the Terra 30, the water runs from it over the mats. Gutter: any open channel that leads drops away |
+| Schwingplatte | vibration plate | Plate of the Mistflow that makes the fog. The manufacturer calls it “vibration plate” |
+| Tropfschlaufe | drip loop | Cable or hose hung down in a loop, so that water drips off at the lowest point and does not run on |
+| Vorratstank | refill tank | Tank for RO water or fertilizer, built as a drop-in tank (E37) |
+
 ## Plan and stages
 
 | German | English | Meaning |
