@@ -148,6 +148,6 @@ Signale sind **aktiv low**: geschlossener Kontakt = 0 V.
 ### Hinweise für die Firmware
 
 - Drehung über den Hardware-Zähler **PCNT** des ESP32-S3 auswerten, mit dessen Glitch-Filter gegen Prellen.
-- 16 PPR bei 32 Rasten: **eine Raste = ein halber Quadraturzyklus = 2 Flanken** (E120). Ein Schritt der Bedienung sind also 2 gezählte Flanken (bei Vierfach-Auswertung). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen. Maßgeblich ist die [Verbindungstabelle](../connection_table.md), „Folgen für die Firmware“.
+- 16 PPR bei 32 Rasten: **eine Raste = ein halber Quadraturzyklus = 2 Flanken** (E120). Ein Schritt der Bedienung sind also 2 gezählte Flanken (bei Vierfach-Auswertung). In Ruhe stehen A und B abwechselnd beide offen und beide geschlossen. Maßgeblich ist die [Verbindungstabelle](../connection_table.md), „Firmware implications“.
 - A vor B = im Uhrzeigersinn (von oben gesehen). Welche Drehrichtung „weiter“ bedeutet, ist noch offen ([open_questions](../../project/open_questions.md), E67), deshalb in der Firmware umschaltbar halten.
 - Taster: Auslösen bei der fallenden Flanke (Herunterdrücken), nicht beim Loslassen (E59).

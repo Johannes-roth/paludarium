@@ -1,24 +1,234 @@
 ---
 type: einstieg
 status: aktuell
-description: Die wichtigsten Fachbegriffe aus der Übersicht, kurz erklärt.
+description: German–English glossary of the technical terms with a short explanation each, plus the English values for frontmatter and log.md and the German abbreviations that identifiers still use.
 ---
-# Begriffe
+# Glossary
 
-Die wichtigsten Fachbegriffe dieser Übersicht, kurz erklärt:
+Conversations with Claude are in German, the repository is in English (E125). This glossary maps the German terms to the English ones used in the files, so that a German term in a conversation points to exactly one English term. Every file still explains a term the first time it uses it (rule 7 in [doc_rules](doc_rules.md)), the glossary is for looking terms up.
 
-| Begriff | Bedeutung |
-|---|---|
-| ATO | *Auto Top-Off:* füllt verdunstetes Wasser automatisch aus einem Vorratstank nach |
-| ESP32 | Kleiner, günstiger Mikrocontroller mit WLAN, das „Gehirn“ des Geräts |
-| RTC | *Real-Time Clock:* Uhr mit eigener Batterie, läuft auch ohne Strom und Internet weiter |
-| Matter | Offener Smart-Home-Standard, über den das Gerät mit Apple Home spricht |
-| Home-Hub | Gerät, das Apple-Home-Automationen zu Hause ausführt, hier ein Apple TV |
-| Watchdog | Kleiner Aufpasser-Chip: Meldet sich die Firmware nicht mehr, schaltet er die Lasten ab und startet neu |
-| Hauptschalter | Elektronischer Schalter vor den kritischen Lasten, nur an, wenn ESP32 und Watchdog zustimmen |
-| Thermostat im Heizer | Der Heizer schaltet sich bei ca. 26 °C selbst ab, ganz ohne unsere Software. Eine grobe zweite Grenze gegen zu warmes Wasser |
-| Encoder | Drehknopf mit Rasten, hier auch drückbar, das einzige Bedienelement am Gerät |
-| Piezo | Kleiner Tongeber für Bedienungstöne und Alarme |
-| Backend | Server-Teil der Plattform: Datenbank, Logik, Push-Nachrichten |
-| Web-App (PWA) | Webseite, die sich auf dem Home-Bildschirm wie eine App verhält |
-| Heartbeat / Wächter | Das Gerät meldet sich regelmäßig; bleibt die Meldung aus, schlägt der Wächter im Backend Alarm |
+Sorted by topic, within a topic alphabetically by the German term. American spelling, decimal point (3.3 V), dates in the text as DD.MM.YYYY (E136).
+
+## Device and functions
+
+| German | English | Meaning |
+|---|---|---|
+| Alarmkatalog | alarm catalog | List of all alarms, one row per alarm, with the seven questions every alarm answers (E113) |
+| Alarmseite | alarm page | Page that shows an alarm and offers the actions for it |
+| Arbeitsniveau, Arbeitssensor | target level, target-level sensor | The water level the ATO keeps. Level sensor 1 sits at this height: if it reads dry, the ATO pump refills until it reads wet again |
+| ATO | ATO (*auto top-off*) | Refills evaporated water automatically from a reservoir |
+| Backend | backend | Server part of the platform: database, logic, push notifications |
+| Becken | tank | The paludarium, a DOOA System Terra 30 |
+| Brücke | bridge | Top part of the backpack over the tank rim, carries matrix and encoder. Everything that goes into the water runs through it (E78) |
+| CO2-Magnetventil | CO2 solenoid valve | Valve at the CO2 cylinder, opened by the device. Safe state: closed |
+| Dosierpumpe | dosing pump | Peristaltic pump (DFR0523), used for ATO and fertilizer |
+| Drehencoder, Encoder | rotary encoder, encoder | Knob with detents that can also be pressed, the only control on the device |
+| Dünger-Pumpe | fertilizer pump | Dosing pump for liquid fertilizer |
+| ESP32 | ESP32 | Small, low-cost microcontroller with Wi-Fi, the "brain" of the device |
+| Füllstand, Füllstandssensor | water level, level sensor | Optical sensor (SEN0205) that reports wet or dry at its height. Level sensor 1 sits at the target level, level sensor 2 higher as overfill protection |
+| Heizer | heater | Aquarium heater (Nissō) switched by the device |
+| Home-Hub | home hub | Device that runs Apple Home automations at home, here an Apple TV |
+| Kühlkörperfühler | heat-sink sensor | DS18B20 on the heat sink of the Peltier cooler |
+| Leckagesensor | leak sensor | Sensor on the backpack bottom that reports water |
+| Leitwert | conductivity | Electrical conductivity of the water, measured by the EZO-EC |
+| Lichtsensor | light sensor | VEML7700 at the bridge behind the enclosure wall, measures the light in the room |
+| Lüfter, Tacho, Nachlauf | fan, tach, run-on | Fan on the heat sink of the Peltier cooler. Tach: its speed signal, pulses per revolution. Run-on: the fan keeps running for a while after the Peltier switches off |
+| Matrix, Panel | LED matrix, panel | The 64 × 32 RGB LED display, connected over HUB75 |
+| Matter | Matter | Open smart-home standard the device uses to talk to Apple Home |
+| Nebler, Nebel | fogger, fog | DOOA Mistflow, makes fog for the plants (24 V) |
+| Peltier-Kühler | Peltier cooler | Converted DYT AQ-75C, cools the water with a Peltier element |
+| Piezo | piezo | Small passive sounder for interaction sounds and alarms |
+| Raste | detent | One click position of the encoder |
+| RTC | RTC (*real-time clock*) | Clock with its own battery, keeps running without power and internet |
+| Rucksack, Rucksackboden | backpack, backpack bottom | The enclosure of the device that hangs beside the tank. The leak sensor lies on its bottom |
+| Strommesser | current sensor | INA219 module that measures the current of the fogger and the circulation pump |
+| Taster (am Encoder) | push button | The press function of the encoder |
+| Temperaturfühler | temperature probe | DS18B20 in the water |
+| Thermostat im Heizer | built-in heater thermostat | The heater switches itself off at approx. 26 °C, without our software. A coarse second limit against water that is too warm |
+| Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder |
+| Überfüllschutz | overfill protection | Level sensor 2, mounted above the target level. Trips only if the target-level sensor fails |
+| Umwälzpumpe | circulation pump | Pump that moves the water through the tank. The only load whose safe state is "on" (E5, E58) |
+| Watchdog | watchdog | Small supervisor chip (ATtiny85): if the firmware stops sending its heartbeat, it switches the loads off and restarts the ESP32 |
+| Web-App (PWA) | web app (PWA) | Website that behaves like an app on the home screen |
+| Zeilentreiber, Adressleitung | row driver, address line | Chip on the panel that selects the row being lit. The address lines tell it which row |
+
+## Safety and operation
+
+| German | English | Meaning |
+|---|---|---|
+| Absturz | crash | |
+| Bauteiltest | component test | Test of single parts, started by hand in maintenance |
+| durchlegiert | shorted | A transistor that has failed as a permanent short and always conducts |
+| Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
+| Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
+| Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
+| freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm |
+| Hauptschalter | main switch | Electronic switch (P-channel MOSFET Q1, high side) in front of the critical loads. On only if ESP32 and watchdog both enable it |
+| Kabelbruch | broken wire | |
+| Lebenszeichen | heartbeat | Pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running |
+| Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
+| nass, trocken | wet, dry | What a level or leak sensor reports |
+| Neustart, Software-Neustart | restart, software restart | A software restart (crash, update) does not pull EN low, a restart by the watchdog does |
+| Notbetrieb | degraded mode | Running on with reduced functions after a fault. The device has none (V68) |
+| Notlösung | fallback | Alternative that is used only if the planned part or pin does not work |
+| Pflichtlesungen | mandatory readings | Readings a loop cycle must complete before it may send a heartbeat |
+| Regelschleife, Durchlauf | control loop, loop cycle | The repeating main loop of the firmware and one pass through it |
+| Rückmeldung | feedback | Signal that reports back what really happened, e.g. the voltage behind the main switch at GPB6 |
+| Selbsttest | self-test | Check of the main switch in five steps at every start (MA3 in the [failure analysis](../hardware_design/failure_analysis.md)) |
+| sicherer Zustand | safe state | The state a load takes without an active signal |
+| Sperre, sperren, Sperre aufheben | lockout, lock out, clear the lockout | After N watchdog interventions the watchdog keeps the main switch off until the user clears the lockout on the device (E45, E75) |
+| Update über WLAN | OTA update (over Wi-Fi) | Firmware update without a cable, with rollback to the old firmware if the new one hangs |
+| Wartung | maintenance | Mode for working on the tank, e.g. changing the CO2 cylinder |
+
+## Plan and stages
+
+| German | English | Meaning |
+|---|---|---|
+| Endausbau | final assembly | The permanent build: cables that leave the main board get JST-XH connectors (E99) |
+| Erstaufbau | initial assembly | The first build with the supplied cables on pin headers |
+| Nachbau | clone | Board by another maker built like the original, here the ESP32-S3-DevKitC-1 (E118) |
+| Option (Spalte Prio) | Option | Prepared, fitted only if needed |
+| Prio | priority, short "Prio" | Hardware priority 1–6 from the [project plan](project_plan.md), the order of building |
+| Reserve (Spalte Prio) | Spare | Kept free |
+| Stufe | stage | Stage 1–4 of the temperature plan in the [project plan](project_plan.md) |
+| Zielbild | target design | The device as finally intended, including the later stages |
+
+## Circuit and parts
+
+| German | English | Meaning |
+|---|---|---|
+| Abblockkondensator | decoupling capacitor | 100 nF directly at the supply pins of a chip |
+| Abschalter (Q8) | cut-off | Transistor that switches the circulation pump off. Without a signal the pump runs |
+| Absicherung | fusing | The fuses of a circuit, their values and their order, e.g. group A “Supply and fusing” |
+| Ansteuerung | driver | Small transistor that drives a bigger switch |
+| Basiswiderstand, Reihenwiderstand, Entladewiderstand, Schutzwiderstand | base resistor, series resistor, discharge resistor, protection resistor | |
+| Bauform | form factor | Physical shape of a part: TO-220, radial, module, THT, … |
+| Baugruppe | group | One of the groups A–G of the [connection table](../hardware_design/connection_table.md) |
+| Bauteil, Bauteilliste, Bauteilwert | part, parts list, part value | |
+| Bilanz (der Pins) | pin budget | How many pins are used and how many are free |
+| Bootmodus, Strapping-Pin | boot mode, strapping pin | The level of a strapping pin of the ESP32 at start selects the boot mode |
+| Buck, Boost, Wandler, Regler | buck converter, boost converter, converter, regulator | Buck steps a voltage down, boost steps it up, both switching. A regulator here is linear |
+| Elko, Puffer-Elko | electrolytic capacitor, bulk capacitor | A bulk capacitor supplies current peaks (C1, C2, C14) |
+| Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
+| Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
+| Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
+| geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
+| H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
+| High-side, low-side | high side, low side | High side switches the positive line, low side the ground line |
+| Kennzeichen | reference designator (Ref.) | R3, Q1, U4, … |
+| Kleinsignaltransistor | small-signal transistor | BC547, BC557 |
+| Kleinteile | small parts | Resistors, capacitors, diodes. The assembly plan shows them with the part they belong to |
+| Kühlkörper | heat sink | |
+| Kurzschluss, Überstrom | short circuit, overcurrent | |
+| Ladestrom, Anlaufstrom | charging current, inrush current | |
+| Last, Lastzweig, Zweigsicherung | load, load branch, branch fuse | Each load branch behind the main switch has its own fuse (F2–F6) |
+| Leistungspfad | power path | Connection that carries more than approx. 1 A, made as soldered wire (E86) |
+| Leitung | connection | One row of the connection table, e.g. A03. Compounds keep the usual English: signal line, address line, ground wire |
+| Masse, Leistungsmasse, Signalmasse, Sternpunkt | ground (GND), power ground, signal ground, star point | Power and signal ground run separately to the star point at X2 (E86) |
+| Netz | net | Everything that is electrically connected, with one name, e.g. `+5V` |
+| Netzteil | power supply (PSU) | |
+| Pegelwandler | level shifter | 74HCT245: turns the 3.3 V signals of the ESP32 into 5 V for the matrix |
+| Pinbelegung, Pinzuordnung | pinout, pin assignment | |
+| Pull-up, Pull-down | pull-up, pull-down | Resistor that pulls a line to the supply or to ground when no active signal drives it |
+| Querschnitt | cross-section | Of a wire, in mm² |
+| Rückleiter | return | Wire that carries the current of a load back to ground |
+| Rückwärts-Speisung | back-feeding | A powered line supplies an unpowered chip through its inputs |
+| sanftes Einschalten | soft start | The main switch turns on slowly so that the capacitors behind it charge gently (E87) |
+| Schalter (D4184-Modul), Pumpenschalter | switch, pump switch | |
+| Schutzleiter | protective earth (PE) | |
+| Sicherungshalter, Haube | fuse holder, cover | |
+| Strombegrenzung | current limiting (resistor) | |
+| Strombudget | current budget | |
+| Teiler | voltage divider | |
+| Versorgung, Versorgungsleitung | supply, supply line | Voltage that powers a part or a circuit, e.g. the 5 V supply, and the connection that carries it. Not the power supply (PSU), that is the Netzteil |
+| Verteilung | distribution | Point where a supply branches, e.g. the `+5V` distribution |
+
+## Wiring and connectors
+
+| German | English | Meaning |
+|---|---|---|
+| Ader | core | Single conductor of a cable |
+| Aderendhülse | ferrule | |
+| Anschluss (X…), Steckverbinder | connector | |
+| Bauhinweis, Bedienhinweis | build note, operating note | |
+| Beinchen | lead | Wire leg of a part |
+| Breadboard, Steckbrett | breadboard | Its contacts and jumpers usually carry only approx. 1 A |
+| Buchse, Stecker | socket, plug | The two halves of a plug connection. A socket in the enclosure wall is a panel-mount socket |
+| Buchsenleiste | socket header | |
+| Draht, Litze | wire, stranded wire | |
+| Drahtbrücke, Steckbrücke | jumper wire, jumper | |
+| Einbaubuchse | panel-mount socket | |
+| Fahne | tab | Metal tab of a TO-220 package, connected to the drain |
+| Flachbandkabel | ribbon cable | |
+| Gegenstecker | mating connector | |
+| Gehäuse, Gehäusewand | enclosure, enclosure wall | |
+| Hohlstecker | DC barrel connector | |
+| IC-Sockel, Präzisionssockel | IC socket, machined-pin socket | |
+| Kabel nach außen | external cable | Cable from a connector X… to a part outside the main board |
+| Kabelverschraubung | cable gland | |
+| Kupferbahnen | copper traces | |
+| Lochraster | perfboard | |
+| Lötbrücke | solder jumper | |
+| Lötpunkt, Lötstift | solder pad, solder pin | |
+| Pfostenbuchse | IDC socket | |
+| Platine | main board | The perfboard that carries all parts. The ESP32 sits on its own board, the DevKitC |
+| -polig (z. B. 4-polig) | -pin (e.g. 4-pin) | Number of contacts of a connector or pin header |
+| Rastermaß | pitch | |
+| Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |
+| Schrumpfschlauch | heat-shrink tubing | |
+| Stiftleiste | pin header | |
+| vorgecrimpt | pre-crimped | |
+| Wannenstecker | box header | |
+
+## Connection table and assembly plan
+
+| German | English | Meaning |
+|---|---|---|
+| Aufbauplan | assembly plan | Interactive plan generated from the connection table ([assembly_plan](../hardware_design/assembly_plan/README.md)) |
+| Ausführung (Spalte) | Wiring (column) | How a connection is made: pin header, screw terminal, wire with its cross-section, soldered |
+| Bedienung (Baugruppe E) | HMI (*human–machine interface*) | Encoder and piezo |
+| Bemerkung (Spalte) | Remarks (column) | |
+| Bezug (Spalte) | Relative to (column) | Which ground the voltage refers to: GND, switched negative or a supply |
+| Detailfeld | detail panel | Panel on the right of the assembly plan with the details of a part or link |
+| eckig, geschwungen | orthogonal, curved | The two ways the assembly plan draws its links |
+| Folgen für die Firmware | Firmware implications | Section of the connection table: what the circuit requires from the firmware |
+| Hinweise (von `build.py`) | warnings | Inconsistencies in the connection table found by `build.py`. With `--check` the script then exits with an error |
+| Netzliste | netlist | `connections.json`, the machine-readable list of parts and connections |
+| Prüfen beim Aufbau | Checks during assembly | Section of the connection table |
+| Schild (im Aufbauplan) | badge | Small sign on a part instead of a drawn supply link |
+| Verbindung (im Aufbauplan) | link | Line drawn between two parts, can combine several connections |
+| Verbindungstabelle | connection table | The only place for pins, connections and part values |
+
+## Frontmatter and log.md
+
+The keys of the frontmatter are English already. Its values switch to English in all files at once at the start of C2 (E136), until then the German values stay. `log.md` is written in English from C1 on (E136).
+
+| German | English | Where |
+|---|---|---|
+| einstieg | overview | `type` |
+| thema | topic | `type` |
+| entscheidungen | decisions | `type` |
+| offene-fragen | open-questions | `type` |
+| anforderungen | requirements | `type` |
+| recherche | research | `type` |
+| review | review | `type` |
+| aktuell | current | `status` |
+| archiv | archive | `status` |
+| Neu | New | first word of a log.md entry |
+| Geändert | Changed | first word of a log.md entry |
+| Entschieden | Decided | first word of a log.md entry |
+| Archiviert | Archived | first word of a log.md entry |
+| Gelöscht | Deleted | first word of a log.md entry |
+
+## German abbreviations in identifiers
+
+Some identifiers still use German words or abbreviations. They are renamed in C5 of the [project plan](project_plan.md#teil-c-übersetzung-ins-englische-e125), until then they stay as they are:
+
+| Identifier | German | English |
+|---|---|---|
+| `+24V_NEB`, `NEB_GND` | Nebler | fogger |
+| `HEIZ−`, layout part `HEIZ` | Heizer | heater |
+| `UWP−`, layout part `UWP` | Umwälzpumpe | circulation pump |
+| layout part `DUENG` | Dünger | fertilizer |
+| labels on the jacks „NEBEL 24 V“, „HEIZER“ (E80) | Nebel, Heizer | fog, heater |
+| keys in `connections.json` and `layout.json`, names in `build.py` and `template.html` (e.g. `leitungen`, `bauteile`, `extern`, `am_kabel`) | | |

@@ -1,53 +1,53 @@
 ---
 type: thema
 status: aktuell
-description: Interaktiver Plan mit allen Bauteilen und Leitungen und eine maschinenlesbare Netzliste, beides automatisch aus der Verbindungstabelle erzeugt.
+description: Interactive plan with all parts and connections and a machine-readable netlist, both generated automatically from the connection table.
 decisions: [E86]
 ---
-# Aufbauplan
+# Assembly plan
 
-Ein interaktiver Plan des ganzen Geräts zum Nachbauen: Die Bauteile sehen ungefähr so aus wie die echten Teile, jede Leitung aus der [Verbindungstabelle](../connection_table.md) ist eingezeichnet. Er wird **automatisch aus der Verbindungstabelle erzeugt** und enthält selbst keine eigenen Informationen über die Schaltung.
+An interactive plan of the whole device for building it: the parts look roughly like the real ones, every connection from the [connection table](../connection_table.md) is drawn in. It is **generated automatically from the connection table** and holds no information about the circuit of its own.
 
-## Dateien
+## Files
 
-| Datei | Was | Von Hand bearbeiten? |
+| File | What | Edit by hand? |
 |---|---|---|
-| [`assembly_plan.html`](assembly_plan.html) | Der Plan. Eine einzige Datei, läuft offline im Browser | nein, wird erzeugt |
-| [`connections.json`](connections.json) | Maschinenlesbare Netzliste: Bauteile, Leitungen, Verbindungen mit Pins, Prüfhinweise. Grundlage für den späteren KiCad-Schaltplan und die Bestellliste | nein, wird erzeugt |
-| [`build.py`](build.py) | Liest die Verbindungstabelle und erzeugt die beiden Dateien oben | ja |
-| [`layout.json`](layout.json) | Nur Darstellung: wo ein Bauteil im Bild steht, wie es aussieht, welche Kleinteile zu welchem Bauteil gezeichnet werden, welche Teile außerhalb der Platine sitzen („extern“, „am_kabel“), Kabel ohne eigene Leitung in der Tabelle (z. B. X4 → Matrix) | ja |
-| [`template.html`](template.html) | Aussehen und Bedienung des Plans | ja |
-| [`route.py`](route.py) | Eckige Leitungsführung und Größe der Bauteile im Bild | ja |
+| [`assembly_plan.html`](assembly_plan.html) | The plan. One single file, works offline in the browser | no, generated |
+| [`connections.json`](connections.json) | Machine-readable netlist: parts, connections, links with pins, check notes. Basis for the later KiCad schematic and the order list | no, generated |
+| [`build.py`](build.py) | Reads the connection table and generates the two files above | yes |
+| [`layout.json`](layout.json) | Display only: where a part sits in the picture, what it looks like, which small parts are drawn with which part, which parts sit outside the main board (“extern”, “am_kabel”), cables without a connection of their own in the table (e.g. X4 → matrix) | yes |
+| [`template.html`](template.html) | Look and controls of the plan | yes |
+| [`route.py`](route.py) | Orthogonal routing and size of the parts in the picture | yes |
 
-## So bleibt der Plan aktuell
+## How the plan stays current
 
-1. Leitungen, Pins und Bauteilwerte **nur in der Verbindungstabelle** ändern.
-2. Aus dem Hauptverzeichnis des Repos: `python3 hardware_design/assembly_plan/build.py`
-3. Kommt ein neues Bauteil dazu, das im Bild erscheinen soll (Modul, IC, Anschluss X…), bekommt es in `layout.json` einen Platz. Widerstände, Kondensatoren und Dioden brauchen keinen: Sie erscheinen als Kleinteile beim Bauteil, an dessen Leitung sie stehen.
+1. Change connections, pins and part values **only in the connection table**.
+2. From the root of the repository: `python3 hardware_design/assembly_plan/build.py`
+3. If a new part is added that should appear in the picture (module, IC, connector X…), it gets a place in `layout.json`. Resistors, capacitors and diodes need none: they appear as small parts with the part on whose connection they sit.
 
-Das Skript meldet **Hinweise**, wenn die Tabelle nicht in sich stimmt: Leitungen ohne erkanntes Bauteil, Kennzeichen, die in einer Leitung vorkommen, aber in keiner Bauteilliste stehen (und umgekehrt), doppelte Leitungsnummern, Verweise in den Pinbelegungen auf Leitungen, die es nicht gibt, doppelt belegte ESP32-Pins, Bauteile ohne Verbindung, Leistungsleitungen (Draht) ohne Strom in „Signal / Strom“ und Anschlüsse aus dem Abschnitt „Stecker“ ohne Kabel nach außen. Die Hinweise stehen auch oben rechts im Plan. Mit `--check` endet das Skript mit Fehlercode 1, sobald es Hinweise gibt.
+The script reports **warnings** when the table is not consistent: connections without a recognized part, designators that appear in a connection but in no parts list (and the other way round), duplicate connection numbers, references in the pinouts to connections that do not exist, ESP32 pins used twice, parts without a link, power connections (wire) without a current in “Signal / current” and connectors from the section “Connectors” without an external cable. The warnings also appear at the top right of the plan. With `--check` the script exits with error code 1 as soon as there are warnings.
 
-## Wie das Skript die Tabelle liest
+## How the script reads the table
 
-- **Bauteile** erkennt es an ihren Kennzeichen (U, Q, M, F, X, LS, JP) und an festen Namen aus `layout.json` → `aliases`, z. B. „ESP32 GPIO15“ → U4, Pin J1-8 oder „`+5V`“ → U1 (der 5-V-Wandler).
-- **Netze** wie `+5V` oder `+12V_SW` werden als Leitung von dem Bauteil gezeichnet, das sie erzeugt (U1, Q1 …). Masse ist ein eigener Knoten, gezeigt als ⏚-Zeichen oder als Leitung (siehe „Darstellungen“).
-- **Kleine Transistoren** (BC547 usw.) werden dem Bauteil zugeordnet, das sie schalten (`owners` in `layout.json`), z. B. Q10 → Q9. Die Leitung „MCP23017 GPB4 → Q10“ (G21) erscheint deshalb als MCP23017 → ATO-Schalter.
-- **Pins** werden für ESP32, MCP23017, ATtiny85 und die 74HCT245 aufgelöst und im Bild am richtigen Beinchen angeschlossen.
-- **Art der Leitung:** Versorgung oder Signal ergibt sich aus den Spalten „Signal / Strom“ und „Ausführung“, die Farbe aus der Spannung, die Dicke aus dem Drahtquerschnitt. „geschaltet“ in der Spalte „Bezug“ wird gestrichelt gezeichnet.
-- **Strom und „nicht übers Steckbrett“:** Der größte Strom in „Signal / Strom“ gilt für die Leitung („bis 1,8 A (Spitze 2,5 A)“ → 2,5 A, „wie G26“ wird aufgelöst). Ab 1 A (`STECKBRETT_A` in `build.py`) bekommt sie einen orangen Rand, ebenso ein Kabel nach außen mit so viel Strom an seinem Anschluss und das Masse-Zeichen eines Bauteils. Kontakte und Steckbrücken eines Steckbretts vertragen meist nur ca. 1 A, solche Leitungen werden auch auf dem Breadboard direkt verdrahtet (E86). Leitungen innerhalb eines Bauteils (z. B. A08, die 5-V-Hauptleitung am Ausgang von U1) haben keinen Strich im Bild, das Detailfeld des Bauteils nennt sie.
-- **Kabel nach außen** (Liste „kabel“ in `connections.json`): jede Verbindung von einem Anschluss X… zu einem Teil, das im Layout „extern“ (Gerät außerhalb) oder „am_kabel“ (Modul an einem Kabel, z. B. der Lichtsensor) ist, dazu die Kabel aus `layout.json`. Die Beschriftung kommt aus dem Abschnitt „Stecker“ der Tabelle oder aus der Spalte „Ausführung“. Die Bestellliste prüft gegen diese Liste (Regel 2).
-- **Prio der Kleinteile:** Stehen in einer Zeile der Bauteilliste mehrere Kennzeichen und gleich viele Prio-Werte („R38, R39, R55, R56“ mit „2, 3, 6, 6“), bekommt jedes seinen Wert, sonst alle den kleinsten.
+- **Parts** it recognizes by their designators (U, Q, M, F, X, LS, JP) and by fixed names from `layout.json` → `aliases`, e.g. “ESP32 GPIO15” → U4, pin J1-8 or “`+5V`” → U1 (the 5 V converter).
+- **Nets** such as `+5V` or `+12V_SW` are drawn as a link from the part that generates them (U1, Q1 …). Ground is a node of its own, shown as a ⏚ sign or as a link (see “Views”).
+- **Small transistors** (BC547 etc.) are assigned to the part they switch (`owners` in `layout.json`), e.g. Q10 → Q9. The connection “MCP23017 GPB4 → Q10” (G21) therefore appears as MCP23017 → ATO switch.
+- **Pins** are resolved for ESP32, MCP23017, ATtiny85 and the 74HCT245 and connected to the right leg in the picture.
+- **Kind of connection:** supply or signal follows from the columns “Signal / current” and “Wiring”, the color from the voltage, the thickness from the wire cross-section. “switched” in the column “Relative to” is drawn dashed.
+- **Current and “not via the breadboard”:** The highest current in “Signal / current” applies to the connection (“up to 1.8 A (peak 2.5 A)” → 2.5 A, “same as G26” is resolved). From 1 A (`STECKBRETT_A` in `build.py`) it gets an orange border, and so do an external cable with that much current at its connector and the ground sign of a part. The contacts and jumpers of a breadboard usually carry only approx. 1 A, such connections are wired directly on the breadboard too (E86). Connections inside a part (e.g. A08, the main 5 V line at the output of U1) have no line in the picture, the detail panel of the part lists them.
+- **External cables** (list “kabel” in `connections.json`): every link from a connector X… to a part that is “extern” (device outside) or “am_kabel” (module on a cable, e.g. the light sensor) in the layout, plus the cables from `layout.json`. The label comes from the section “Connectors” of the table or from the column “Wiring”. The order list checks against this list (rule 2).
+- **Prio of the small parts:** If a row of the parts list has several designators and the same number of prio values (“R38, R39, R55, R56” with “2, 3, 6, 6”), each gets its own value, otherwise all get the smallest.
 
-## Darstellungen
+## Views
 
-- **Eckig** (Standard): Ein Wegfinder legt jede Leitung waagerecht und senkrecht auf ein 8-px-Raster, um Bauteile und Beschriftungen herum. Zwei Leitungen liegen nie auf derselben Spur, außer sie gehören zum selben Netz (gleicher Pin, z. B. der I²C-Bus, oder dieselbe Verteilung, z. B. 5 V vom Wandler U1). Kreuzungen sind erlaubt, werden aber vermieden. Die Wege berechnet `build.py` (dauert etwa eine halbe Minute) und speichert sie in `connections.json`.
-- **Geschwungen:** direkte Bögen von Bauteil zu Bauteil, kompakter, aber unübersichtlicher.
-- **Masse** erscheint als ⏚-Zeichen am Bauteil, wie in Schaltplänen üblich. Der Schalter „Masse als Leitung“ zeigt stattdessen jedes Massekabel bis zum Sternpunkt. Masseleitungen werden zuletzt verlegt, deshalb liegen alle anderen Leitungen in beiden Fällen gleich.
-- **„ab 1 A markieren“:** schaltet den orangen Rand für Leitungen ab ca. 1 A ein und aus (Standard: ein).
-- **„5 V / 3,3 V als Schild“:** blendet die Versorgungsleitungen vom 5-V-Wandler und vom 3,3-V-Pin des ESP32 aus und zeigt stattdessen ein Schild am Bauteil. Für diese Ansicht sind die Wege getrennt berechnet, damit die übrigen Leitungen den frei gewordenen Platz nutzen.
+- **Orthogonal** (default): a path finder lays every link horizontally and vertically on an 8 px grid, around parts and labels. Two links never lie on the same track, unless they belong to the same net (same pin, e.g. the I²C bus, or the same distribution, e.g. 5 V from the converter U1). Crossings are allowed but avoided. `build.py` computes the routes (takes about half a minute) and stores them in `connections.json`.
+- **Curved:** direct arcs from part to part, more compact but harder to follow.
+- **Ground** appears as a ⏚ sign on the part, as usual in schematics. The switch “Ground as link” instead shows every ground wire up to the star point. Ground links are routed last, so all other links lie the same in both cases.
+- **“mark from 1 A”:** switches the orange border for connections from approx. 1 A on and off (default: on).
+- **“5 V / 3.3 V as badge”:** hides the supply links from the 5 V converter and from the 3.3 V pin of the ESP32 and shows a badge on the part instead. For this view the routes are computed separately, so that the other links use the space that is freed.
 
-## Grenzen
+## Limits
 
-- Der Plan zeigt, **was womit verbunden ist**, nicht, wo die Teile auf der Platine sitzen. Die Anordnung folgt den Baugruppen der Tabelle.
-- Pull-ups, Pull-downs und Kondensatoren sind nicht einzeln gezeichnet. Sie stehen im Detailfeld des Bauteils unter „Kleinteile“ und in den Bemerkungen der Leitung. Für diese Ebene kommt der Schaltplan in KiCad.
-- Leitungen mit gemischtem Inhalt (z. B. F04: Versorgung und I²C in einem Stecker) werden als eine Leitung gezeichnet.
+- The plan shows **what is connected to what**, not where the parts sit on the main board. The arrangement follows the groups of the table.
+- Pull-ups, pull-downs and capacitors are not drawn one by one. They are in the detail panel of the part under “Small parts here” and in the remarks of the connection. For this level the schematic in KiCad will come.
+- Connections with mixed content (e.g. F04: supply and I²C in one connector) are drawn as one link.

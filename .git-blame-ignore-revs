@@ -1,0 +1,8 @@
+# Commits that only translate (part C of the restructuring, E125).
+# git blame and the blame view on GitHub skip them and show the commit before.
+# Locally: git config blame.ignoreRevsFile .git-blame-ignore-revs
+
+# C1 (PR #66): glossary, connection table, assembly plan
+5287ac8702293071d4cf60bb025f25a937098628
+f0980c60d4eaa4bbc574071dda699fc70c2ecc66
+ef36518f58034ba500f83c073aefdee1346ee906

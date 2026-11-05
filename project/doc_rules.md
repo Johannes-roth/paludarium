@@ -2,7 +2,7 @@
 type: thema
 status: aktuell
 description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, dem Überblick ohne index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
-decisions: [E47, E127, E128, E129, E132, E133, E134]
+decisions: [E47, E127, E128, E129, E132, E133, E134, E136]
 ---
 # Regeln für die Doku
 
@@ -62,7 +62,7 @@ Die Werte von `type`:
 - `recherche`: Marktübersichten, Vorbilder, Herleitungen, meist im Archiv.
 - `review`: Verfahren und Protokolle von Reviews, z. B. [review](review.md) (Verfahren) und sein Protokoll im Archiv.
 
-Die Schlüssel sind englisch wie bei OKF, die Werte deutsch. In Teil C werden die Werte über das Glossar mit übersetzt (E125). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
+Die Schlüssel sind englisch wie bei OKF, die Werte noch deutsch. Zu Beginn von C2 werden die Werte in allen Dateien auf einmal übersetzt, nach der Zuordnung im [Glossar](glossary.md) (E136). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
 
 Beispiel für eine Themendatei, `hardware_design/watchdog_main_switch.md` (die echten Werte stehen in [watchdog_main_switch](../hardware_design/watchdog_main_switch.md)):
 
@@ -89,7 +89,7 @@ Es gibt **eine** `log.md` für die ganze Doku und die Hardware-Unterlagen, im Ha
 Format eines Eintrags:
 - Das Datum steht als Überschrift (`## JJJJ-MM-TT`), das Neueste oben, auch innerhalb eines Tages.
 - Ein Punkt pro PR, Änderungen ohne PR bekommen je einen eigenen Punkt.
-- Der Punkt beginnt mit einem fetten Wort: **Neu**, **Geändert**, **Entschieden**, **Archiviert** oder **Gelöscht**. Bei mehreren Arten das wichtigste.
+- Der Punkt beginnt mit einem fetten Wort: **New**, **Changed**, **Decided**, **Archived** oder **Deleted**. Bei mehreren Arten das wichtigste. Einträge sind ab Umbau C1 englisch, ältere bleiben deutsch und beginnen mit **Neu**, **Geändert**, **Entschieden**, **Archiviert** oder **Gelöscht** (E136).
 - Danach in Klammern die PR-Nummer, dann **ein Satz**, was sich geändert hat, mit den wichtigsten Dateien als Links (relativ zum Hauptordner) und den E- und V-Nummern (E132). Einzelheiten stehen im PR.
 - Einträge werden später nicht umgeschrieben, nur PR-Nummern und Links werden nachgetragen.
 
@@ -98,8 +98,8 @@ Muster (Platzhalter in spitzen Klammern):
 ```markdown
 ## <JJJJ-MM-TT>
 
-- **Entschieden** (PR #<Nummer>): <Worum es geht> (E<Nummer>) in [decisions](project/decisions.md), Folgen in [power_supply](hardware_design/power_supply.md), offene Punkte in [open_questions](project/open_questions.md).
-- **Geändert** (PR #<Nummer>): …
+- **Decided** (PR #<number>): <what it is about> (E<number>) in [decisions](project/decisions.md), consequences in [power_supply](hardware_design/power_supply.md), open points in [open_questions](project/open_questions.md).
+- **Changed** (PR #<number>): …
 ```
 
 ## Checkliste für den Doku-Review
