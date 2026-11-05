@@ -33,8 +33,8 @@ On the device there is only what you need on site. In daily use the web app is t
 | **Actions** | With built-in logic and protection, e.g. fog for a few minutes, refill now (runs until the sensor, with runtime limit), fertilize now (one dose). **A running action can be stopped**, also an automatic fog session (E57) | Start in the menu, stop on the action page |
 | **Maintenance mode** on and off | With an expiry time (E17). Advance warning 2 minutes before the end, extend or end (E56). When it ends, a push notification arrives, on the phone you enter what was done (E55) | Start in the menu, everything else on the maintenance page |
 | **Component test** | Single parts raw on and off. **Only in maintenance mode**, ends with it. **Only on the device** (E50): Switching a part on raw without seeing what happens makes no sense | Maintenance page → Test (E65) |
-| **Clear the watchdog lockout** | **Only on the device** (E53). Whoever clears a safety lockout should stand in front of it and see whether something smokes, drips or smells | Lockout page, button “Clear” |
-| **Clear an ATO error** | On the device and in the web app (E53). A timeout usually means reservoir empty or sensor dirty, this can also be cleared remotely | Error page, button “Clear” |
+| **Clear the watchdog lockout** | **Only on the device** (E53). Whoever clears a safety lockout should stand in front of it and see whether something smokes, drips or smells | Lockout page, button “Re-enable” |
+| **Clear an ATO error** | On the device and in the web app (E53). A timeout usually means reservoir empty or sensor dirty, this can also be cleared remotely | Error page, button “Re-enable” |
 
 **Deliberately not on the device** (V36, V39):
 - **Calibration** of pumps and conductivity probe: guided in the web app, the device only carries it out (E54).

@@ -66,8 +66,8 @@ The pagination counts only pages, the buttons are intermediate stations.
 | Page (appears only when needed) | Buttons |
 |---|---|
 | Alarm or warning | “Seen”, second option open ([open_questions](../project/open_questions.md), “Alarmseite”) |
-| Watchdog lockout | “Clear” |
-| Refill stopped (timeout) | “Clear” |
+| Watchdog lockout | “Re-enable” |
+| Refill stopped (timeout) | “Re-enable” |
 | Maintenance active, with countdown | “+30 min”, “End”, “Test” |
 | Action running, with remaining time | “Stop” |
 
