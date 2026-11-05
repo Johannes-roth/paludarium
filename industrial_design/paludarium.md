@@ -18,7 +18,7 @@ Circulation pump, fogger and CO2 have files of their own with their data. Here o
 |---|---|---|
 | Tank | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (W × D × H), glass 5 mm `[retailer]`. Filter with 3 chambers behind the rear wall, cascade over 6 Wabi-Kusa mats |
 | Water | – | approx. 10 L in total `[retailer]`. ADA recommends heaters “for 10 L” `[manufacturer]`. Front tank inside **29 × 20.5 × 12.5 cm**, can be filled up to 2 mm below the rim `[measured]`. Gross thus at most approx. 7.3 L, minus substrate and hardscape |
-| Circulation pump | **Jiayaocheng JYC-D1022**, sold as “**flintronic D1**” (Amazon). Replaces the DOOA pump because it is the quietest of several tested ones | Data in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Is attached to pipe C of the Terra 30, flow regulator stays |
+| Circulation pump | **Jiayaocheng JYC-D1022**, sold as “**flintronic D1**” (Amazon). Replaces the DOOA pump because it is the quietest of several tested ones | Data in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Is attached to outflow pipe C of the Terra 30, flow rate controller stays |
 | Fogger | **DOOA Mistflow** | Data and supply in [fogger](../hardware_design/actuators/fogger.md) |
 | Light | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1,200–1,500 lm, 7,500–8,500 K, 54 LEDs at 0.3 W each, lifetime > 30,000 h, operation 0–35 °C `[manufacturer]`. Touch on/off only, no dimmer. Power supply Fuyuan FY2101200: **LED driver 18–24 V / 0.8 A**, output 24 V DC / 0.8 A, center positive `[nameplate]` |
 | Cover | DOOA Glass Cover for Terra 30 | 28.2 × 9.5 cm `[retailer]`, covers only a strip. Tank otherwise open at the top |
@@ -27,8 +27,8 @@ Circulation pump, fogger and CO2 have files of their own with their data. Here o
 ## Structure of the System Terra 30
 
 ```
-                 Cascade gutter (at the top above the rear wall)
-                   ▲ Outlet                 │ Water + periodically fog
+                 Cascade spillway (at the top above the rear wall)
+                   ▲ Outflow point          │ Water + periodically fog
                    │                        ▼
   ┌─ Filter behind ─┐            Rear wall: 6 Wabi-Kusa mats
   │ the rear wall   │                       │
@@ -37,14 +37,14 @@ Circulation pump, fogger and CO2 have files of their own with their data. Here o
   │ K2: 3 sponges   │            land section)
   │ K3: Pump        │                       │
   └────────▲────────┘                       │
-           └──── Slots at the bottom of ◄───┘
-                 the filter wall
+           └──── Inflow slits at the ◄──────┘
+                 bottom of the filter wall
 ```
 
-- **Water path:** Through slots at the bottom of the filter wall into the filter chambers. Pump in chamber 3 → pipe C → pipe B → flow regulator → pipe A (arch, with 2 mm non-return hole) → outlet at the top → cascade gutter → over the mats down into the front tank `[manufacturer]`.
-- **Chambers:** K1 two sponges standing (below the outlet) plus Mistflow on top. K2 three sponges lying, the top one is the coarse filter. K3 pump on pump stand `[manufacturer]`. On top a filter lid covers all chambers.
+- **Water path:** Through the inflow slits at the bottom of the filter wall into the filter chambers. Pump in chamber 3 → outflow pipe C → outflow pipe B → flow rate controller → outflow pipe A (elbow, with 2 mm backflow preventing hole) → outflow point at the top → cascade spillway → over the mats down into the front tank `[manufacturer]`.
+- **Chambers:** K1 two sponges standing (below the outflow point) plus Mistflow on top. K2 three sponges lying, the top one is the coarse filter. K3 pump on pump stand `[manufacturer]`. On top a filter lid covers all chambers.
 - **Heaters** belong, according to ADA, in the free space at the bottom of K1 or K2 `[manufacturer]`.
-- **Flow regulator:** At the setting “low” some water emerges at the regulator. That is intended and stays in the filter `[manufacturer]`.
+- **Flow rate controller:** At the setting “low” some water emerges at the controller. That is intended and stays in the filter `[manufacturer]`.
 
 ## What the manuals mean for our concept
 
@@ -62,12 +62,12 @@ Circulation pump, fogger and CO2 have files of their own with their data. Here o
 - **Water surface:** The front tank measures 29 × 20.5 cm inside, i.e. approx. **595 cm²** `[measured]`. For the volume per millimeter of level only the area at the height of the water surface counts:
   - Substrate and hardscape **under water** displace volume, but do not change this.
   - It becomes **less** through everything that sticks out through the surface (stones, branches, land section).
-  - It becomes **more** through the filter chambers, which are connected to the front tank via the slots. Their area has not been measured yet ([open_questions](../project/open_questions.md), “Fläche der Filterkammern”).
+  - It becomes **more** through the filter chambers, which are connected to the front tank via the inflow slits. Their area has not been measured yet ([open_questions](../project/open_questions.md), “Fläche der Filterkammern”).
   - Roughly: 1 mm level ≈ 60 ml, 3 mm sensor distance ≈ 180 ml. Re-measuring is done with a measuring cup ([open_questions](../project/open_questions.md#früh-am-prototyp-testen)).
 - **Little margin:** It can be filled up to 2 mm below the rim `[measured]`. The target level of the ATO must therefore be set deliberately below it, and the overfill sensor must sit below this limit. The distance between target level and limit also determines the permissible size of the RO reservoir (passive protection, E7, [refill_tanks](refill_tanks.md)). How far the level lies below the rim and how large the reservoir becomes as a result is open ([open_questions](../project/open_questions.md), “Arbeitspegel der ATO festlegen” and “Vorratsbehälter vs. passiver Schutz”).
 - **Space for the level sensors:** The filter chambers lie in the dark under the filter lid. That solves the stray-light problem of the optical sensors ([water_level](../hardware_design/sensors/water_level.md)) and presumably replaces the stilling tube. K1 is unfavorable because of the Mistflow splash water, rather K2 or K3 `[estimate]`. The installation location is open ([open_questions](../project/open_questions.md), “Einbauort in den Filterkammern”).
 - **Pump off during water change** `[manufacturer]`. Fits with maintenance mode.
-- **Circulation pump:** The original DOOA pump is replaced by a quieter **JYC-D1022** (trade name flintronic D1), details in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Its current is measured by U14 (E109): If the motor stands still, it is noticed. With max. 150 L/h it is slightly below the original pump (approx. 3 L/min = 180 L/h `[retailer]`). The cascade is still adjusted via the flow regulator.
+- **Circulation pump:** The original DOOA pump is replaced by a quieter **JYC-D1022** (trade name flintronic D1), details in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Its current is measured by U14 (E109): If the motor stands still, it is noticed. With max. 150 L/h it is slightly below the original pump (approx. 3 L/min = 180 L/h `[retailer]`). The cascade is still adjusted via the flow rate controller.
 - **Power supply of the pump:** Outlet preferably higher than the tank. Otherwise a drip loop, so that no water runs along the cable into the outlet `[manufacturer]`. Does not apply to us, the pump is on the 5 V circuit of the device (E58, [hardware_design/overview](../hardware_design/overview.md)).
 
 ### Light: DOOA Sol Stand G
@@ -86,7 +86,7 @@ Circulation pump, fogger and CO2 have files of their own with their data. Here o
 | Interval | Task |
 |---|---|
 | Regularly | Rinse the top sponge in K2 (coarse filter) in tank water, not in tap water |
-| As needed | Clean the cascade gutter of dirt and algae with a brush before the flow suffers |
+| As needed | Clean the cascade spillway of dirt and algae with a brush before the flow suffers |
 | Every 3–4 months | Replace the vibration plate of the Mistflow |
 | Every 2 weeks (optional) | Replace Aqua Clean AC (activated carbon + activated alumina) at the top in K2 |
 
