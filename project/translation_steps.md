@@ -1,0 +1,175 @@
+---
+type: thema
+status: aktuell
+description: "Ablauf für Claude bei jedem Übersetzungsschritt aus Teil C und beim Review danach: Regeln, Prüfung, Inhalt des PR, Bedingung für „fertig“."
+decisions: [E125, E136, E137]
+---
+# Übersetzungsschritte in Teil C
+
+Diese Datei ist für Claude. Der Nutzer startet einen Schritt aus Teil C im [project_plan](project_plan.md#teil-c-übersetzung-ins-englische-e125) mit einer Zeile aus [working_with_claude](working_with_claude.md#vorlagen-für-teil-c-übersetzung), z. B. „Übersetzungsschritt C2b“ oder „Review C2b“. Hier steht, was Claude dann tut (E137). „Der Schritt“ ist im Folgenden der Schritt, den der Nutzer nennt.
+
+## Für beide
+
+- Repo in der Sandbox klonen, `CLAUDE.md` lesen, `main` fetchen.
+- Den Token niemals in Dateien, Commits oder PR-Texte schreiben und nicht im Chat wiederholen.
+- GitHub per REST-API ansprechen. GraphQL ist in den Sitzungen gesperrt, `gh pr …`-Befehle gehen deshalb oft nicht, `gh api repos/…` schon.
+- Lesen:
+  - in [decisions](decisions.md) E125, E136 und E137
+  - das [Glossar](glossary.md) ganz
+  - den Schritt im [project_plan](project_plan.md#teil-c-übersetzung-ins-englische-e125), mit der Liste seiner Dateien und den Hinweisen dazu
+  - [`tools/README.md`](../tools/README.md)
+  - `hardware_design/CLAUDE.md`, wenn der Schritt Dateien dort hat
+
+## Übersetzungsschritt
+
+### 1. Vorbereiten
+
+- **Voraussetzung:** Die Schritte vor diesem im project_plan sind gemerged, und es ist kein PR für einen anderen Schritt aus Teil C offen. Wenn nicht, zuerst nachfragen.
+- Zusätzlich lesen:
+  - in [doc_rules](doc_rules.md) Regel 2 und „Frontmatter“
+  - in [open_questions](open_questions.md) unter „Review“ die Funde für den Schritt, dazu „Sprache der Oberfläche“
+- Branch `claude/<schritt>-<kurzbeschreibung>`, z. B. `claude/c2b-ux-industrial`, nie direkt auf `main`.
+- Früh einen Draft-PR öffnen:
+  - Titel: `[Claude] Umbau <Schritt>: …`
+  - Beschreibung: Checkliste der Arbeitsschritte, oben „Weiter mit Schritt N“
+- Jeden Arbeitsschritt als eigenen Commit sofort pushen und im PR abhaken.
+
+### 2. Umfang
+
+Nur die Dateien, die der project_plan beim Schritt nennt. In anderen Dateien nur:
+- Links und Verweise auf Abschnitte, deren Überschrift sich ändert
+- was der project_plan beim Schritt ausdrücklich nennt
+
+Nicht tun:
+- inhaltlich etwas ändern, kürzen, ergänzen oder verbessern
+- andere Dateien übersetzen oder das Archiv anfassen
+- Dateinamen, Bezeichner, Netznamen oder Schlüssel ändern (C5)
+- in decisions mehr ändern als Verweise auf geänderte Abschnittsnamen
+- die Prüfskripte ändern, damit ein Fund verschwindet
+
+Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unklare Stellen), das im Chat sagen, bevor du weitermachst.
+
+### 3. Regeln für die Übersetzung
+
+- **Zeile für Zeile:** Jede deutsche Zeile wird genau eine englische Zeile. Überschriften bleiben Überschriften, Tabellen behalten die Zahl der Zellen, Listen bleiben Listen, Fettes bleibt fett.
+- **Nur die Begriffe aus dem Glossar,** für einen deutschen Begriff immer derselbe englische. Fehlt ein Fachbegriff: im Glossar ergänzen (eigener Commit) und im PR nennen. Scheint ein Begriff im Glossar falsch oder mehrdeutig: nicht still ändern, im PR fragen.
+- **Schreibweise:** amerikanisches Englisch, Dezimalpunkt. Daten im Text TT.MM.JJJJ, `updated` und Überschriften in `log.md` JJJJ-MM-TT (E136).
+- **Unverändert bleiben:**
+  - Zahlen und Einheiten
+  - Kennzeichen (R12, GPIO15, X5)
+  - E- und V-Nummern
+  - Netznamen und alles in `Backticks`
+  - Link-Ziele
+  - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
+  - Aufschriften am Gerät (E80)
+- **Texte, die Gerät oder App anzeigen sollen** (Buttons, Menüs, Meldungen in Anführungszeichen): so, wie es [open_questions](open_questions.md) unter „Sprache der Oberfläche“ sagt. Ist die Frage noch offen: deutsch lassen und im PR auflisten.
+- **Frontmatter:** Die `description` wird mit übersetzt, die Werte von `type` und `status` nicht (das macht C2a).
+- **Sicherheitsaussagen genau so stark lassen wie im Original:** muss, nie, nur, sofort, höchstens, mindestens, erst wenn. Nicht verändern:
+  - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
+  - High/Low, an/aus, offen/zu
+  - sichere Zustände
+
+  Nichts abschwächen, nichts verschärfen.
+- **Mehrdeutige Wörter** nach dem Sinn übersetzen und im PR einzeln nennen. Beispiel aus C1: „gesperrt“ hieß dort „not enabled“, nicht „locked out“.
+- **Fehler im Original** wörtlich übersetzen, nicht korrigieren. Als Fund in [open_questions](open_questions.md) unter „Funde für den Doku-Review“ notieren und im PR nennen.
+- **Ändert sich eine Überschrift:** alle Links mit diesem Anker im ganzen Repo nachziehen, ebenso Verweise in Worten. In noch deutschen Dateien bleibt der Satz deutsch, nur der Abschnittsname wird englisch.
+- **Liest ein Skript Text aus der Datei** (z. B. `build.py` die Tabelle „Hardware“ im project_plan): so übersetzen, dass das Skript ihn weiter findet.
+
+### 4. Commits
+
+- englisch
+- reine Übersetzung getrennt von allem anderen (Glossar, Links, Funde, Plan)
+- jeden Commit, der nur übersetzt, in `.git-blame-ignore-revs` eintragen
+
+### 5. Prüfen, bevor du „fertig“ meldest
+
+```
+python3 tools/check_all.py --base origin/main <alle Dateien des Schritts>
+```
+
+Jeder Fund wird behoben oder im PR mit Grund erklärt. Die Zusammenfassung des Skripts kommt in den PR.
+
+### 6. Abschluss
+
+- erledigte Funde in open_questions löschen
+- den Schritt im project_plan löschen und unter „Erledigt“ eintragen
+- ein englischer Satz in `log.md` (E136)
+- PR-Beschreibung auf Deutsch, mit diesen Abschnitten:
+  - „Gelöscht und wo der Inhalt steht“ (Regel 2 in doc_rules)
+  - „Nicht wörtlich übersetzt“: Stelle, Original, Übersetzung, Grund
+  - „Deutsch gelassen“: Texte in Anführungszeichen und Verweise
+  - „Neue Begriffe im Glossar“
+  - „Funde“
+  - „Ergebnis der Prüfung“
+  - „Nicht geprüft“
+- Der PR bleibt ein Draft. Gemergt wird nach dem Review.
+
+### Fertig ist der Schritt, wenn
+
+- jede Datei, die der project_plan beim Schritt nennt, übersetzt ist
+- `tools/check_all.py` für diese Dateien gelaufen ist und jeder Fund behoben oder im PR erklärt ist
+- die PR-Beschreibung alle Abschnitte aus 6. hat
+- project_plan, open_questions, `log.md` und `.git-blame-ignore-revs` nachgezogen sind
+
+Am Ende im Chat: was der Nutzer im Diff besonders ansehen soll, mit den Textstellen auf Deutsch und Englisch.
+
+## Review
+
+Immer in einem frischen Chat, ohne Vorwissen. Du kennst den PR nicht und sollst ihn nicht gut finden müssen: Such Fehler. Nichts ändern, nichts pushen, nichts mergen, bis der Nutzer es verlangt.
+
+### 1. Vorbereiten
+
+- Den offenen PR finden, dessen Titel den Schritt nennt (`gh api repos/Johannes-roth/paludarium/pulls`). Gibt es keinen oder mehrere: nachfragen.
+- Den Branch des PR auschecken.
+- Zusätzlich lesen:
+  - den Abschnitt „Übersetzungsschritt“ oben: Das waren die Regeln für den PR
+  - die PR-Beschreibung
+- Den Schritt im project_plan auf `main` lesen, nicht auf dem Branch, denn dort ist er schon gelöscht.
+
+### 2. Prüfungen selbst wiederholen, den Ergebnissen im PR nicht trauen
+
+- `python3 tools/check_all.py --base origin/main <Dateien des Schritts>`
+- Ist jeder Fund behoben oder im PR erklärt, und stimmt die Erklärung?
+- **Umfang:** `git diff --stat origin/main...HEAD`. Hat sich etwas außerhalb des Schritts geändert, das die Regeln oben nicht erlauben?
+- Enthält ein Commit aus `.git-blame-ignore-revs` mehr als Übersetzung?
+
+### 3. Jede geänderte Zeile Deutsch gegen Englisch lesen
+
+```
+python3 tools/side_by_side.py --base origin/main <Dateien des Schritts> --context 1
+```
+
+Achte besonders auf:
+- **Sicherheitsaussagen:**
+  - muss/nie/nur/sofort/erst wenn
+  - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
+  - High/Low, an/aus, offen/zu, sichere Zustände
+- **Begriffe:** genau der aus dem Glossar, überall derselbe, keine falschen Freunde. Zum Beispiel ist „eventuell“ nicht „eventually“, „Netzteil“ ist „power supply“, „Versorgung“ ist „supply“.
+- Sätze, die gut klingen, aber etwas anderes sagen als das Original
+- **Ausgelassenes:** Halbsätze, Klammern, Beispiele, Einschränkungen
+- deutsche Reste und Texte der Oberfläche
+- **Verweise** auf Abschnitte anderer Dateien: Stimmen Name und Anker?
+
+### 4. Die Listen im PR nachprüfen
+
+- **„Nicht wörtlich übersetzt“:** Ist jede Abweichung richtig begründet?
+- **Funde:** Stimmt jeder Fund, und steht er schon so auf `main`?
+- **Glossar:** Sind neue Begriffe eindeutig und stoßen sie nicht mit bestehenden zusammen?
+
+### 5. Ergebnis im Chat, auf Deutsch
+
+- Urteil: mergen ja oder nein
+- eine Tabelle: jede Bedingung aus „Fertig ist der Schritt, wenn“ und das Ergebnis
+- jeder Fund mit Datei, Zeile, Deutsch, Englisch, warum falsch und Vorschlag. Sortiert nach:
+  - a) muss vor dem Merge behoben werden
+  - b) sollte behoben werden
+  - c) kann als Fund in open_questions
+- was du nicht prüfen konntest
+- ob diese Datei etwas klarer sagen sollte, damit der Fehler beim nächsten Schritt nicht wieder passiert
+
+Sagt der Nutzer danach „einarbeiten“, arbeitest du die Funde in den PR ein:
+- auf dem Branch des PR
+- `tools/check_all.py` noch einmal laufen lassen
+- die PR-Beschreibung um „Nach dem Review ergänzt“ erweitern
+
+Zum Mergen erinnern: „Create a merge commit“, nicht „Squash“, sonst stimmen die Hashes in `.git-blame-ignore-revs` nicht.
