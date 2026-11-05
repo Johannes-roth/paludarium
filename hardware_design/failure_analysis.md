@@ -14,9 +14,9 @@ Hier wird jedes Bauteil durchgegangen: Wie kann es ausfallen, was passiert dann 
 
 **Regel für Maßnahmen (E104):** Neue Hardware nur, wenn ohne sie ein Fehler die Tiere oder die Pflanzen gefährden kann (Pflanzen ohne Nebel gehen schnell ein), den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Jedes zusätzliche Teil und jede zusätzliche Firmware-Logik ist selbst eine Fehlerquelle.
 
-**Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([safety](../software_design/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“) · **Lücke → MA…** = Maßnahme unten · **Vorschlag AA-…, offen** = Fund aus dem zweiten Blick auf diese Datei (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), noch nicht entschieden ([open_questions](../project/open_questions.md), „Review“). Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
+**Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([safety](../software_design/firmware/safety.md), „Deliberately accepted residual risk“) · **Lücke → MA…** = Maßnahme unten · **Vorschlag AA-…, offen** = Fund aus dem zweiten Blick auf diese Datei (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), noch nicht entschieden ([open_questions](../project/open_questions.md), „Review“). Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
 
-Die Szenarien für das ganze System (Stromausfall, WLAN weg, Wasserwechsel) stehen in [safety](../software_design/firmware/safety.md), „Ausfallszenarien“. Diese Datei geht eine Ebene tiefer, Bauteil für Bauteil.
+Die Szenarien für das ganze System (Stromausfall, WLAN weg, Wasserwechsel) stehen in [safety](../software_design/firmware/safety.md), „Failure scenarios“. Diese Datei geht eine Ebene tiefer, Bauteil für Bauteil.
 
 ---
 
@@ -106,7 +106,7 @@ Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt (Progr
 
 ### Firmware
 
-Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nur, ob sie lebt, nicht, ob sie richtig regelt. Das ist bewusst akzeptiert ([safety](../software_design/firmware/safety.md), „Bewusst akzeptiertes Restrisiko“). Die Maßnahmen dieser Analyse verschieben aber einige Fehler von „niemand merkt es“ zu „die Firmware kann es prüfen“: Rückmeldungen (MA3, MA4), Zurücklesen (MA6) und Strommessung (MA10).
+Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nur, ob sie lebt, nicht, ob sie richtig regelt. Das ist bewusst akzeptiert ([safety](../software_design/firmware/safety.md), „Deliberately accepted residual risk“). Die Maßnahmen dieser Analyse verschieben aber einige Fehler von „niemand merkt es“ zu „die Firmware kann es prüfen“: Rückmeldungen (MA3, MA4), Zurücklesen (MA6) und Strommessung (MA10).
 
 ### Nässe an Kabeln nach außen
 
