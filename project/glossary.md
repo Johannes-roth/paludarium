@@ -52,6 +52,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Umwälzpumpe | circulation pump | Pump that moves the water through the tank. The only load whose safe state is "on" (E5, E58) |
 | Watchdog | watchdog | Small supervisor chip (ATtiny85): if the firmware stops sending its heartbeat, it switches the loads off and restarts the ESP32 |
 | Web-App (PWA) | web app (PWA) | Website that behaves like an app on the home screen |
+| Wunsch (Befehl von außen) | request | A command from Apple Home or the platform, e.g. “fog on”. The device checks it against its own limits and may refuse it ([architecture](../software_design/architecture.md), E2) |
 | Zeilentreiber, Adressleitung | row driver, address line | Chip on the panel that selects the row being lit. The address lines tell it which row |
 
 ## Safety and operation
