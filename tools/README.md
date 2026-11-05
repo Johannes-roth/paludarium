@@ -6,7 +6,7 @@ decisions: [E125, E136, E137]
 ---
 # Check scripts
 
-Scripts that check a translation step of part C (E125) before it is called done. They find what a reader easily misses: a lost number, a changed designator, a dead link, a term that does not match the [glossary](../project/glossary.md), German left over. **They do not check whether a sentence means the same as the original.** That is the job of the review ([working_with_claude](../project/working_with_claude.md)).
+Scripts that check a translation step of part C (E125) before it is called done. They find what a reader easily misses: a lost number, a changed designator, a dead link, a term that does not match the [glossary](../project/glossary.md), German left over. **They do not check whether a sentence means the same as the original.** That is the job of the review. When to run which script in a translation step and its review is in [translation_steps](../project/translation_steps.md).
 
 All scripts need only Python 3 and git. Run them from the root of the repository, on the branch of the translation, with `main` fetched (`git fetch origin main`).
 

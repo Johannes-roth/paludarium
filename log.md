@@ -4,6 +4,7 @@ Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste
 
 ## 2026-11-05
 
+- **Changed** (PR #68, preparing C2): The rules for a translation step and its review are now in [translation_steps](project/translation_steps.md), and [working_with_claude](project/working_with_claude.md) only has the two lines that start them, in which only the step is filled in (E137).
 - **New** (PR #67, preparing C2): Check scripts for the translation steps in [`tools/`](tools/README.md), templates for a translation step and its review in [working_with_claude](project/working_with_claude.md), part C split into smaller steps with the model for each in [project_plan](project/project_plan.md) (E137), and a new open question on the language of the user interface in [open_questions](project/open_questions.md).
 - **Changed** (PR #66, restructuring C1): The [glossary](project/glossary.md) is German–English, the [connection table](hardware_design/connection_table.md) and the [assembly plan](hardware_design/assembly_plan/README.md) are English with its terms and unchanged connections, pins and values, `mister.md` is now [fogger](hardware_design/actuators/fogger.md), and decided: frontmatter values switch at the start of C2, `log.md` is English from now on and identifiers follow in C5 (E136).
 
