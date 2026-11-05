@@ -25,6 +25,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Drehencoder, Encoder | rotary encoder, encoder | Knob with detents that can also be pressed, the only control on the device |
 | Dünger-Pumpe | fertilizer pump | Dosing pump for liquid fertilizer |
 | ESP32 | ESP32 | Small, low-cost microcontroller with Wi-Fi, the "brain" of the device |
+| Fremdlicht | stray light | Light from outside that disturbs an optical sensor, e.g. the tank lamp at the level sensors. Not the ambient light that the light sensor measures (Umgebungslicht) |
 | Füllstand, Füllstandssensor | water level, level sensor | Optical sensor (SEN0205) that reports wet or dry at its height. Level sensor 1 sits at the target level, level sensor 2 higher as overfill protection |
 | Gerät hat das letzte Wort | the device has the last word | Guiding principle 2 in the [overview](overview.md): commands from outside are requests that the device checks against its own limits |
 | Heizer | heater | Aquarium heater (Nissō) switched by the device |
@@ -37,18 +38,21 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Matrix, Panel | LED matrix, panel | The 64 × 32 RGB LED display, connected over HUB75 |
 | Matter | Matter | Open smart-home standard the device uses to talk to Apple Home |
 | Nebler, Nebel | fogger, fog | DOOA Mistflow, makes fog for the plants (24 V) |
+| Pegelpunkt | level point | Height at which a level sensor switches. The ATO has two: target level and overfill protection |
 | Peltier-Kühler | Peltier cooler | Converted DYT AQ-75C, cools the water with a Peltier element |
 | Piezo | piezo | Small passive sounder for interaction sounds and alarms |
 | Raste | detent | One click position of the encoder |
 | RTC | RTC (*real-time clock*) | Clock with its own battery, keeps running without power and internet |
 | Rucksack, Rucksackboden | backpack, backpack bottom | The enclosure of the device that hangs beside the tank. The leak sensor lies on its bottom |
 | Schicht (Architektur) | layer | One of the three layers of the [architecture](../software_design/architecture.md): device, home network, cloud. Not the safety layers (Ebene der Sicherheit) |
+| Sonde, Handmessgerät | probe, handheld meter | Probe: the part of a sensor that sits in the water (EC, pH). Handheld meter: the external pH meter for the weekly measurement (E33) |
 | Strommesser | current sensor | INA219 module that measures the current of the fogger and the circulation pump |
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
 | Thermostat im Heizer | built-in heater thermostat | The heater switches itself off at approx. 26 °C, without our software. A coarse second limit against water that is too warm |
 | Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder |
 | Überfüllschutz | overfill protection | Level sensor 2, mounted above the target level. Trips only if the target-level sensor fails |
+| Umgebungslicht | ambient light | The light in the room, measured by the light sensor |
 | Umwälzpumpe | circulation pump | Pump that moves the water through the tank. The only load whose safe state is "on" (E5, E58) |
 | Watchdog | watchdog | Small supervisor chip (ATtiny85): if the firmware stops sending its heartbeat, it switches the loads off and restarts the ESP32 |
 | Web-App (PWA) | web app (PWA) | Website that behaves like an app on the home screen |
@@ -188,8 +192,10 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
 | Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
+| Gehäuse (eines Bauteils) | package, housing | Package of a chip or transistor (TO-220, DIP-8), housing of a sensor or the piezo. The enclosure of the device is “enclosure” (Gehäuse) |
 | geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
 | H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
+| Hiccup-Modus | hiccup mode | The power supply switches off briefly on overload or short circuit and then tries again |
 | High-side, low-side | high side, low side | High side switches the positive line, low side the ground line |
 | Kennzeichen | reference designator (Ref.) | R3, Q1, U4, … |
 | Kleinsignaltransistor | small-signal transistor | BC547, BC557 |
@@ -198,10 +204,12 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Kurzschluss, Überstrom | short circuit, overcurrent | |
 | Ladestrom, Anlaufstrom | charging current, inrush current | |
 | Last, Lastzweig, Zweigsicherung | load, load branch, branch fuse | Each load branch behind the main switch has its own fuse (F2–F6) |
+| Lastmanagement | load management | Firmware rule that keeps loads from running together so that the power supply is not overloaded. Not needed with the GST220A12 (E30) |
 | Leistungspfad | power path | Connection that carries more than approx. 1 A, made as soldered wire (E86) |
 | Leitung | connection | One row of the connection table, e.g. A03. Compounds keep the usual English: signal line, address line, ground wire |
 | Masse, Leistungsmasse, Signalmasse, Sternpunkt | ground (GND), power ground, signal ground, star point | Power and signal ground run separately to the star point at X2 (E86) |
 | Netz | net | Everything that is electrically connected, with one name, e.g. `+5V` |
+| Netzspannung, Netzstecker | mains voltage, mains plug | The 230 V from the wall outlet. Not a net (Netz) |
 | Netzteil | power supply (PSU) | |
 | Pegelwandler | level shifter | 74HCT245: turns the 3.3 V signals of the ESP32 into 5 V for the matrix |
 | Pinbelegung, Pinzuordnung | pinout, pin assignment | |
@@ -211,8 +219,10 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Rückwärts-Speisung | back-feeding | A powered line supplies an unpowered chip through its inputs |
 | sanftes Einschalten | soft start | The main switch turns on slowly so that the capacitors behind it charge gently (E87) |
 | Schalter (D4184-Modul), Pumpenschalter | switch, pump switch | |
+| Schiene (12-V-Schiene) | rail (12 V rail) | The 12 V from the power supply that all branches are fed from |
 | Schutzleiter | protective earth (PE) | |
 | Sicherungshalter, Haube | fuse holder, cover | |
+| Strombedarf | current demand | Current that a load or branch draws, e.g. the section “Current demand” in [power_supply](../hardware_design/power_supply.md) |
 | Strombegrenzung | current limiting (resistor) | |
 | Strombudget | current budget | |
 | Teiler | voltage divider | |
@@ -254,6 +264,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Schrumpfschlauch | heat-shrink tubing | |
 | Steckplatine | plug-in board | The EPLZON board (2.54 mm perfboard) that modules are plugged into with pin headers and socket headers (E49) |
 | Stiftleiste | pin header | |
+| Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
 | vorgecrimpt | pre-crimped | |
 | Wannenstecker | box header | |
 
