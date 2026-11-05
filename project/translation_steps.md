@@ -58,7 +58,7 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
   - Zahlen und Einheiten
   - Kennzeichen (R12, GPIO15, X5)
   - E- und V-Nummern
-  - Netznamen und alles in `Backticks`
+  - Netznamen und alles in `Backticks`, außer den Herkunftskennzeichen am Ende einer Aussage (`[Hersteller]`, `[gemessen]` usw.): Sie werden übersetzt, die Wörter stehen im [Glossar](glossary.md#source-tags). `check_lines.py` meldet sie als Fund „code“, das gehört in den PR
   - Link-Ziele
   - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
   - Aufschriften an den Buchsen (E80), sie ändern sich erst in C5
