@@ -49,6 +49,7 @@ Was in einer Datei steht, zeigt ihre `description` im Frontmatter. Zuerst die Be
 - **Hardware:** Wer in `hardware_design/` arbeitet, liest zuerst [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Firmware implications“. Der Einkauf (Bestellliste, Preismatrix, Octopart) liegt in [`hardware_design/procurement/`](hardware_design/procurement/).
 - **Software (nur das Konzept):** [`software_design/`](software_design/): Architektur, Firmware in [`software_design/firmware/`](software_design/firmware/), Plattform, Apple Home. Der Code kommt in den Hauptordner `src/` (E133).
 - **Bedienung und Alarme:** [`ux_design/`](ux_design/). **Gehäuse, Vorratstanks, Becken:** [`industrial_design/`](industrial_design/).
+- **Prüfskripte:** [`tools/`](tools/README.md), z. B. `python3 tools/check_all.py` für jeden Übersetzungsschritt aus Teil C (E137).
 - **Änderungsprotokoll:** [`log.md`](log.md), das Neueste oben.
 - **Archiv:** [`archive/`](archive/): abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. **`archive/` nur lesen, wenn danach gefragt wird.**
 - **Quellen:** als Link im Abschnitt „Quellen“ der Datei, die sie nutzt. Datenblätter und Anleitungen liegen nicht im Repo (E129).
