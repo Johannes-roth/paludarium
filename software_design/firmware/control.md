@@ -1,51 +1,51 @@
 ---
 type: topic
 status: current
-description: Regelung von Kühlen, Heizen, ATO, CO2, Umwälzpumpe und Leitwert mit den Verriegelungen und Sicherheitsregeln, die immer gelten.
+description: Control of cooling, heating, ATO, CO2, circulation pump and conductivity with the interlocks and safety rules that always apply.
 decisions: [E30, E31, E33, E35, E58, E70, E71, E97, E105, E106]
 ---
-# Regelung
+# Control
 
-## Sommer: Kühlen
-In Stufe 3 schaltet ein D4184 das Peltier ein und aus (E97), ab Stufe 4 die H-Brücke in Richtung „Kühlen“ ([project_plan](../../project/project_plan.md)). Zweipunktregelung mit Hysterese (z. B. ein bei 22,5 °C, aus bei 21,5 °C). Die Lüfterdrehzahl folgt per PWM der Kühlkörpertemperatur. Das Peltier wird **nur ein- und ausgeschaltet, nicht per PWM gedimmt**: Schnelle Thermozyklen sind der Hauptverschleißmechanismus von Peltier-Elementen, wenige lange Zyklen schonen es.
+## Summer: cooling
+In stage 3 a D4184 switches the Peltier on and off (E97), from stage 4 the H-bridge in the direction “cooling” ([project_plan](../../project/project_plan.md)). On/off control with hysteresis (e.g. on at 22.5 °C, off at 21.5 °C). The fan speed follows the heat-sink temperature via PWM. The Peltier is **only switched on and off, not dimmed via PWM**: Fast thermal cycles are the main wear mechanism of Peltier elements, few long cycles spare it.
 
-## Winter: Heizen
-Primär über den Heizer (1–2× Nissō Super Mini, E71, [heating](../../hardware_design/actuators/heating.md)), gleiche Hysterese-Logik. Der Heizer hat einen eigenen festen Thermostat (26 °C ± 2,5 °C). Die Solltemperatur bleibt deshalb **deutlich unter 23,5 °C**, sonst schaltet er sich selbst ab, und die Diagnose „Heizung wirkt nicht“ meldet einen Fehler, den es nicht gibt. **Die Einschaltdauer wird mitgeschrieben:** Sie misst nebenbei den echten Wärmebedarf (Einschaltdauer × Heizleistung = Wärmeverlust des Beckens) und zeigt, ob ein zweiter Heizer nötig ist ([project_plan](../../project/project_plan.md), Stufenplan Temperatur). Peltier-Heizen als Backup (ab Stufe 4): H-Brücke in Richtung „Heizen“, Noctua auf Minimaldrehzahl. Beim Wechsel der Stromrichtung gilt eine **Totzeit von ca. 5 Minuten stromlos**, damit sich das Temperaturgefälle im Element abbaut. Das vermeidet mechanischen Stress auf die internen Lötstellen.
+## Winter: heating
+Primarily via the heater (1–2× Nissō Super Mini, E71, [heating](../../hardware_design/actuators/heating.md)), same hysteresis logic. The heater has its own fixed thermostat (26 °C ± 2.5 °C). The target temperature therefore stays **well below 23.5 °C**, otherwise it switches itself off, and the diagnosis “heating has no effect” reports a fault that does not exist. **The on-time is logged:** On the side it measures the real heat demand (on-time × heating power = heat loss of the tank) and shows whether a second heater is needed ([project_plan](../../project/project_plan.md), Stufenplan Temperatur). Peltier heating as backup (from stage 4): H-bridge in the direction “heating”, Noctua at minimum speed. When the current direction changes, a **dead time of approx. 5 minutes without power** applies, so that the temperature gradient in the element can level out. This avoids mechanical stress on the internal solder joints.
 
-## ATO (Nachfüllen)
-- Sensor 1 (Arbeitsniveau) trocken → Peristaltikpumpe läuft, bis Sensor 1 wieder nass ist.
-- Sensor 2 (Überfüllschutz) nass → Pumpe hart aus, Alarm.
-- Maximale Pumplaufzeit **pro Nachfüllvorgang** und **pro Tag**. Wird eine Grenze erreicht, stoppt die Pumpe und es gibt eine Warnung.
+## ATO (refilling)
+- Sensor 1 (target level) dry → peristaltic pump runs until sensor 1 is wet again.
+- Sensor 2 (overfill protection) wet → pump hard off, alarm.
+- Maximum pump run time **per refill operation** and **per day**. If a limit is reached, the pump stops and a warning is issued.
 
-**Offen:** welche Rolle die zwei Sensoren haben. Frage und Optionen stehen in [open_questions](../../project/open_questions.md) („Rolle der Füllstandssensoren klären“).
+**Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) („Rolle der Füllstandssensoren klären“).
 
-**Weitere Regeln** (aus der Recherche zur Pumpe, Pumpe und Ansteuerung in [dosing_pumps](../../hardware_design/actuators/dosing_pumps.md)):
-- **Entprellung:** Ein Sensor gilt erst nach 10–30 s durchgehend gleichem Signal als umgeschaltet (Wellen).
-- **Timeout pro Vorgang** ca. das Doppelte der kalibrierten Füllzeit (ca. 8 min). Danach **Fehlerzustand, der manuell freigegeben werden muss** (am Encoder oder in der Web-App, E53), statt nur einer Warnung.
-- **Sperrzeit** von mindestens 15 Minuten zwischen zwei Füllvorgängen.
-- **Kein Nachfüllen in der Nachtruhe** (Pumpengeräusch im Schlafzimmer). Der Puffer zwischen den Sensoren deckt die Nacht ab.
-- **Plausibilität:** unterer Sensor trocken, oberer nass → Defekt, Pumpe sperren.
-- **Servo-Signal nur im Vorwärts- und Stoppbereich** (≤ 1600 µs), Rückwärts ist in der Firmware gesperrt.
+**Further rules** (from the research on the pump, pump and driver in [dosing_pumps](../../hardware_design/actuators/dosing_pumps.md)):
+- **Debouncing:** A sensor counts as switched only after 10–30 s of a continuously identical signal (waves).
+- **Timeout per operation** approx. twice the calibrated fill time (approx. 8 min). After that an **error state that must be cleared manually** (at the encoder or in the web app, E53), instead of just a warning.
+- **Wait time** of at least 15 minutes between two fill operations.
+- **No refilling during quiet hours** (pump noise in the bedroom). The buffer between the sensors covers the night.
+- **Plausibility:** lower sensor dry, upper wet → defect, disable the pump.
+- **Servo signal only in the forward and stop range** (≤ 1600 µs), reverse is disabled in the firmware.
 
 ## CO2
-- **Rein zeitgesteuert:** Das Magnetventil öffnet und schließt nach dem Tagesplan (siehe Tagesrhythmus in [operation](operation.md)). Die Menge bestimmt das Nadelventil.
-- **Keine Rückkopplung**, weil es im Gerät keinen pH-Sensor gibt (E33, siehe [ph](../../hardware_design/sensors/ph.md)). Ob die Dosierung passt, zeigt die wöchentliche Handmessung.
+- **Purely time-controlled:** The solenoid valve opens and closes according to the daily schedule (see daily rhythm in [operation](operation.md)). The needle valve sets the amount.
+- **No feedback loop**, because there is no pH sensor in the device (E33, see [ph](../../hardware_design/sensors/ph.md)). Whether the dosing is right is shown by the weekly manual measurement.
 
-## Umwälzpumpe
-Läuft immer, außer im Wartungsmodus. Ihr sicherer Zustand ist „an“: Ohne aktives Signal der Firmware läuft sie, abgeschaltet wird sie nur aktiv (E58, Hardware in [hardware_design/overview](../../hardware_design/overview.md)).
+## Circulation pump
+Always runs, except in maintenance mode. Its safe state is “on”: Without an active signal from the firmware it runs, it is switched off only actively (E58, hardware in [hardware_design/overview](../../hardware_design/overview.md)).
 
-## Leitwert
-Nur Messung, keine Regelung hängt daran (E35). Die Firmware schickt dem EZO-EC regelmäßig die Temperatur von DS18B20 Nr. 1, bei dessen Ausfall von Nr. 2, zur Temperaturkompensation (E69, E70). Fallen beide aus, wird der Leitwert als „unsicher“ markiert.
+## Conductivity
+Measurement only, no control depends on it (E35). The firmware regularly sends the EZO-EC the temperature of DS18B20 no. 1, if that one fails the temperature of no. 2, for temperature compensation (E69, E70). If both fail, the conductivity is marked as “uncertain”.
 
-## Verriegelungen und Sicherheitsregeln
-- Heizen wird gesperrt, wenn sich die Temperatursensoren um mehr als ca. 1 °C widersprechen oder einer ausfällt. Voraussetzung: einmaliger **Offset-Abgleich** aller Fühler bei der Inbetriebnahme, sonst lösen die ±0,5 °C Toleranz des DS18B20 die Regel schon im Normalbetrieb aus (siehe [temperature](../../hardware_design/sensors/temperature.md)). Es gibt nur zwei Fühler, keine 2-aus-3-Logik (E70).
-- Ein DS18B20-Wert von genau 85,0 °C (Startwert nach Spannungseinbruch) oder −127 °C (Lesefehler) sowie jede Messung mit falscher Prüfsumme (CRC) gilt als ungültig und wird wie ein ausgefallener Fühler behandelt (E70).
-- Peltier-Heizen und Heizer sind gegeneinander verriegelt.
-- **Verriegelung Nebler ⟷ Peltier: nur Reserve** (E30). Das Netzteil GST220A12 braucht sie nicht ([power_supply](../../hardware_design/power_supply.md), „Strombedarf“). Bleibt in der Firmware als Option: Während einer Nebelsession pausiert das Peltier. Dank der Trägheit des Wassers bewegt sich die Temperatur in den wenigen Minuten nur um Zehntelgrade.
-- **Obergrenze der Wassertemperatur** (E105): Über 27 °C sind Heizer und CO2 gesperrt, Alarm. Der Hauptschalter geht aus, außer es wird gerade gekühlt. Wird das Wasser damit in einer Stunde nicht kühler, liegt es am Zimmer: Der Hauptschalter darf wieder an und bleibt an, bis das Wasser unter 26 °C war. Der Heizer bleibt bis unter 26 °C gesperrt. **Der Nebler wird nie gesperrt**, er ist nur aus, solange der Hauptschalter aus ist. Fängt einen durchlegierten Heizer- oder Nebler-Schalter ab ([Ausfallanalyse](../../hardware_design/failure_analysis.md), MA8).
-- **Klemmendes Peltier** (E106, ab Stufe 3): Ist das Peltier aus, steht nach dem Nachlauf auch der Lüfter. Wird der Kühlkörper trotzdem heiß (über ca. 50 °C), läuft das Peltier ungewollt: Hauptschalter aus, Alarm.
-- Heizer nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist offen ([open_questions](../../project/open_questions.md)).
+## Interlocks and safety rules
+- Heating is disabled if the temperature sensors disagree by more than approx. 1 °C or one of them fails. Prerequisite: a one-time **offset calibration** of all probes at commissioning, otherwise the ±0.5 °C tolerance of the DS18B20 triggers the rule already in normal operation (see [temperature](../../hardware_design/sensors/temperature.md)). There are only two probes, no 2-out-of-3 logic (E70).
+- A DS18B20 value of exactly 85.0 °C (start-up value after a voltage dip) or −127 °C (read error), as well as every measurement with a wrong checksum (CRC), counts as invalid and is treated like a failed probe (E70).
+- Peltier heating and heater are interlocked against each other.
+- **Fogger ⟷ Peltier interlock: only in reserve** (E30). The power supply GST220A12 does not need it ([power_supply](../../hardware_design/power_supply.md), „Strombedarf“). Stays in the firmware as an option: During a fog session the Peltier pauses. Thanks to the inertia of the water, the temperature moves only by tenths of a degree in those few minutes.
+- **Upper limit of the water temperature** (E105): Above 27 °C heater and CO2 are disabled, alarm. The main switch goes off, unless cooling is running at that moment. If the water does not get cooler within one hour with that, the cause is the room: The main switch may turn on again and stays on until the water has been below 26 °C. The heater stays disabled until below 26 °C. **The fogger is never disabled**, it is only off while the main switch is off. Catches a shorted heater or fogger switch ([failure analysis](../../hardware_design/failure_analysis.md), MA8).
+- **Stuck Peltier** (E106, from stage 3): If the Peltier is off, the fan also stands still after the run-on. If the heat sink still gets hot (above approx. 50 °C), the Peltier is running unintentionally: main switch off, alarm.
+- Heater enabled only if the water level reports “OK”. Whether the heater itself has dry-run protection is open ([open_questions](../../project/open_questions.md)).
 
-Diese Schutzregeln gelten immer. Sie sind keine Alarmgrenzen und lassen sich in der Web-App nicht verstellen. Die Alarmgrenzen dagegen sind dort frei einstellbar (E52).
+These protection rules always apply. They are not alarm limits and cannot be changed in the web app. The alarm limits, by contrast, are freely adjustable there (E52).
 
-**Was die Schaltung von der Firmware verlangt** (umgekehrte Logik bei Umwälzpumpe und Lüfter, Neuaufsetzen des MCP23017 nach jedem Start, Servo-Signal nur bei eingeschaltetem Pumpenschalter): Abschnitt „Firmware implications“ in der [Verbindungstabelle](../../hardware_design/connection_table.md).
+**What the circuit requires from the firmware** (inverted logic for circulation pump and fan, re-initializing the MCP23017 after every start, servo signal only with the pump switch on): section “Firmware implications” in the [connection table](../../hardware_design/connection_table.md).
