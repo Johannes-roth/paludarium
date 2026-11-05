@@ -26,6 +26,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Dünger-Pumpe | fertilizer pump | Dosing pump for liquid fertilizer |
 | ESP32 | ESP32 | Small, low-cost microcontroller with Wi-Fi, the "brain" of the device |
 | Füllstand, Füllstandssensor | water level, level sensor | Optical sensor (SEN0205) that reports wet or dry at its height. Level sensor 1 sits at the target level, level sensor 2 higher as overfill protection |
+| Gerät hat das letzte Wort | the device has the last word | Guiding principle 2 in the [overview](overview.md): commands from outside are requests that the device checks against its own limits |
 | Heizer | heater | Aquarium heater (Nissō) switched by the device |
 | Home-Hub | home hub | Device that runs Apple Home automations at home, here an Apple TV |
 | Kühlkörperfühler | heat-sink sensor | DS18B20 on the heat sink of the Peltier cooler |
@@ -41,6 +42,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Raste | detent | One click position of the encoder |
 | RTC | RTC (*real-time clock*) | Clock with its own battery, keeps running without power and internet |
 | Rucksack, Rucksackboden | backpack, backpack bottom | The enclosure of the device that hangs beside the tank. The leak sensor lies on its bottom |
+| Schicht (Architektur) | layer | One of the three layers of the [architecture](../software_design/architecture.md): device, home network, cloud. Not the safety layers (Ebene der Sicherheit) |
 | Strommesser | current sensor | INA219 module that measures the current of the fogger and the circulation pump |
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
@@ -60,8 +62,10 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Ausfallanalyse, Ausfallszenario | failure analysis, failure scenario | The [failure analysis](../hardware_design/failure_analysis.md) goes through the device part by part. The failure scenarios for the whole system are in [safety](../software_design/firmware/safety.md) |
 | Bauteiltest | component test | Test of single parts, started by hand in maintenance |
 | durchlegiert | shorted | A transistor that has failed as a permanent short and always conducts |
+| Ebene der Sicherheit | safety layer | One of the three safety layers in [safety](../software_design/firmware/safety.md): software, independent supervisor, passive physics. Always “safety layer”, so that “layer 2” is not confused with the layers of the architecture (Schicht) |
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Einschaltdauer | on-time | How long a load is on. Logged for the heater: on-time × heating power = heat loss of the tank ([control](../software_design/firmware/control.md)) |
+| Entprellung | debouncing | A sensor counts as switched only after its signal has stayed the same for a while, e.g. the level sensors against waves ([control](../software_design/firmware/control.md)) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
 | freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
@@ -85,6 +89,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Sperre, sperren, Sperre aufheben | lockout, lock out, clear the lockout | After N watchdog interventions the watchdog keeps the main switch off until the user clears the lockout on the device (E45, E75) |
 | Sperrzeit (ATO) | wait time | Minimum time between two refill operations. Not a lockout |
 | Stromausfall | power outage | |
+| Totmannschaltung | dead man's switch | Principle of the watchdog: without a regular sign of life, the loads go off |
 | Update über WLAN | OTA update (over Wi-Fi) | Firmware update without a cable, with rollback to the old firmware if the new one hangs |
 | Verriegelung, verriegelt | interlock, interlocked | Rule in the firmware that keeps two functions from running together or a function from running in an unsafe state ([control](../software_design/firmware/control.md)) |
 | Wartung | maintenance | Mode for working on the tank, e.g. changing the CO2 cylinder |
