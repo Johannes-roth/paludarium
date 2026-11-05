@@ -1,96 +1,96 @@
 ---
 type: topic
 status: current
-description: Drop-in-Tanks für Osmosewasser und Dünger mit dem Tankventil einer Nespresso-Maschine, Eigenbau aus Acrylglas, Stückliste, Betrieb und Wartung.
+description: Drop-in tanks for reverse osmosis water and fertilizer with the tank valve of a Nespresso machine, home-built from acrylic glass, parts list, operation and maintenance.
 decisions: [E7, E37]
 ---
-# Vorratstanks
+# Refill tanks
 
-Das Gerät braucht zwei Vorräte: **Osmosewasser (RO) für die ATO** und **Flüssigdünger** für die Dünger-Pumpe. Als Standort kommen der schmale Spalt hinter dem Becken und ein Platz unter dem Becken in Frage (E78), das ist offen ([open_questions](../project/open_questions.md)). Hier steht, wie die Tanks gebaut und angeschlossen werden. Die Pumpen stehen in [hardware_design/actuators/dosing_pumps.md](../hardware_design/actuators/dosing_pumps.md), der Füllstand im Becken in [hardware_design/sensors/water_level.md](../hardware_design/sensors/water_level.md).
+The device needs two stocks: **reverse osmosis (RO) water for the ATO** and **liquid fertilizer** for the fertilizer pump. The narrow gap behind the tank and a place under the tank are possible locations (E78), this is open ([open_questions](../project/open_questions.md)). Here is how the refill tanks are built and connected. The pumps are in [hardware_design/actuators/dosing_pumps.md](../hardware_design/actuators/dosing_pumps.md), the water level in the tank in [hardware_design/sensors/water_level.md](../hardware_design/sensors/water_level.md).
 
-## Anforderungen
+## Requirements
 
-| Anforderung | Warum |
+| Requirement | Why |
 |---|---|
-| Schlank und maßgefertigt | Der Spalt hinter dem Becken ist schmal |
-| **Drop-in:** blind nach oben herausheben, auffüllen, wieder absenken | Hinter dem Becken sieht man nichts und kommt kaum mit der Hand hin |
-| Schlauchanschluss am Boden, **ohne Ventil oder Verriegelung zu bedienen** | Ein Knopf oder Hebel hinter dem Becken ist nicht erreichbar |
-| Schließt beim Anheben **tropffrei** | Kein Wasser und kein Dünger auf Möbeln oder in der Nähe von Kabeln |
-| RO-Tank nicht größer als der freie Platz im Becken | Passiver Überfüllschutz (E7): Selbst eine dauerhaft laufende Pumpe kann das Becken nicht überlaufen lassen |
+| Slim and custom-made | The gap behind the tank is narrow |
+| **Drop-in:** lift out blind upward, fill, lower again | Behind the tank you cannot see anything and can hardly reach with your hand |
+| Hose connection at the bottom, **without operating a valve or latch** | A button or lever behind the tank is out of reach |
+| Closes **drip-free** when lifted | No water and no fertilizer on furniture or near cables |
+| RO tank not larger than the free space in the tank | Passive overfill protection (E7): Even a permanently running pump cannot make the tank overflow |
 
-## Prinzip: das Tankventil einer Nespresso-Maschine
+## Principle: the tank valve of a Nespresso machine
 
-Nespresso-Kapselmaschinen lösen genau dieses Problem: Der Wassertank wird abgenommen, aufgefüllt und wieder aufgesetzt, und zwar tropffrei und ohne Handgriff am Ventil. Die Teile sind ab Werk aufeinander abgestimmt und als Ersatzteile günstig zu haben.
+Nespresso capsule machines solve exactly this problem: The water tank is taken off, filled and put back on, drip-free and without touching the valve. The parts are matched to each other from the factory and are cheap as spare parts.
 
-So funktioniert es:
-- Im **Tankboden** sitzt ein Ventil, das von selbst geschlossen ist.
-- Die **Basis** („Ventilöffner“) ist fest montiert. Sie hat einen Dorn, eine Lippendichtung und ein Sieb.
-- **Aufsetzen:** Der Dorn drückt das Tankventil auf, die Lippendichtung dichtet den Übergang ab. Die Flüssigkeit fließt durch das Sieb in den Schlauch zur Pumpe.
-- **Abheben:** Das Ventil schließt wieder, bevor der Tank die Dichtung verlässt.
+How it works:
+- In the **tank bottom** sits a valve that is closed by itself.
+- The **base** (“valve opener”) is permanently mounted. It has a spike, a lip seal and a strainer.
+- **Placing on:** The spike pushes the tank valve open, the lip seal seals the transition. The liquid flows through the strainer into the hose to the pump.
+- **Lifting off:** The valve closes again before the tank leaves the seal.
 
-Damit braucht es weder Kupplung noch Verriegelung (Verworfenes siehe [unten](#verworfen)).
+That means neither a coupling nor a latch is needed (for rejected options see [below](#rejected)).
 
 ```
-        ┌─────────────┐  ← Deckel mit Belüftungsloch (1–2 mm)
+        ┌─────────────┐  ← Lid with vent hole (1–2 mm)
         │             │
-        │  Acrylglas- │  ← Korpus, maßgefertigt, mit Acrifix verschweißt
-        │  Tank       │
-   ║    │             │    ║  ← U-Profile als Führung (Schlitten)
+        │  Acrylic    │  ← Body, custom-made, welded with Acrifix
+        │  glass tank │
+   ║    │             │    ║  ← U-profiles as guide (sled)
    ║    └───┬─────┬───┘    ║
-   ║        │Flansch│      ║  ← ausgesägter Nespresso-Tankboden mit Ventil,
-   ║        └──┬──┘        ║     mit 2K-Acrylatkleber eingesetzt
- ══╩═══════[Basis]═════════╩══  ← Ventilöffner (Dorn, Lippendichtung, Sieb),
-               │                   auf die Bodenplatte geschraubt
-               └── Schlauch 4/6 mm ──► Peristaltikpumpe ──► Becken
+   ║        │Flange │      ║  ← sawn-out Nespresso tank bottom with valve,
+   ║        └──┬──┘        ║     inserted with 2K acrylate adhesive
+ ══╩═══════[Base]══════════╩══  ← Valve opener (spike, lip seal, strainer),
+               │                   screwed onto the base plate
+               └── Hose 4/6 mm ──► Peristaltic pump ──► Tank
 ```
 
-## Stückliste (pro Tank)
+## Parts list (per tank)
 
-Für RO-Wasser und Dünger wird alles doppelt gebraucht. Bezugsquelle der Nespresso-Teile: Juraprofi.
+For RO water and fertilizer everything is needed twice. Source for the Nespresso parts: Juraprofi.
 
-| Teil | Funktion |
+| Part | Function |
 |---|---|
-| **Ventilöffner für Krups XN761510** ([Juraprofi, Art. 19782](https://www.juraprofi.de/Nespresso-Ersatzteile/Krups/Gehaeuse-und-Wassertank/Ventiloeffner-fuer-Krups-XN761510-Nespressomaschine::19782.html)) | Basis. Wird auf die Bodenplatte hinter dem Becken geschraubt. Enthält Dorn, Lippendichtung und Sieb. Der Stutzen nach unten geht direkt in den Schlauch zur Pumpe |
-| **Wassertank komplett für Krups Nespresso Citiz** ([Juraprofi, Art. 19677](https://www.juraprofi.de/Nespresso-Ersatzteile/Krups/Gehaeuse-und-Wassertank/Wassertank-komplett-fuer-Krups-Nespresso-Citiz::19677.html)) | „Organspender“: Gekauft wird er nur für seinen Boden, in dem das Ventil ab Werk dicht eingepasst ist |
-| Acrylglas-Platten (PMMA) | Seitenwände, Boden, Deckel des eigenen Tanks |
-| Acrifix 116 oder 192 | Acryl mit Acryl verkleben |
-| 2K-Acrylatkleber (z. B. UHU Plus Acrylit, Stabilit Express) | Nespresso-Boden mit Acryl verkleben |
-| 2 U-Profile (Alu oder Kunststoff) | Senkrechte Führung |
-| Kabelbinder | Schlauch auf dem Stutzen sichern |
+| **Valve opener for Krups XN761510** ([Juraprofi, item 19782](https://www.juraprofi.de/Nespresso-Ersatzteile/Krups/Gehaeuse-und-Wassertank/Ventiloeffner-fuer-Krups-XN761510-Nespressomaschine::19782.html)) | Base. Screwed onto the base plate behind the tank. Contains spike, lip seal and strainer. The spigot pointing down goes directly into the hose to the pump |
+| **Complete water tank for Krups Nespresso Citiz** ([Juraprofi, item 19677](https://www.juraprofi.de/Nespresso-Ersatzteile/Krups/Gehaeuse-und-Wassertank/Wassertank-komplett-fuer-Krups-Nespresso-Citiz::19677.html)) | “Organ donor”: Bought only for its bottom, in which the valve is fitted tightly from the factory |
+| Acrylic glass sheets (PMMA) | Side walls, bottom, lid of the custom tank |
+| Acrifix 116 or 192 | Glue acrylic to acrylic |
+| 2K acrylate adhesive (e.g. UHU Plus Acrylit, Stabilit Express) | Glue the Nespresso bottom to acrylic |
+| 2 U-profiles (aluminum or plastic) | Vertical guide |
+| Cable ties | Secure the hose on the spigot |
 
-## Bau
+## Build
 
-1. **Spenderteil vorbereiten.** Aus dem Boden des Nespresso-Tanks eine rechteckige Platte (z. B. 5 × 5 cm) mit dem Ventil in der Mitte aussägen. Nicht direkt am Ventil schneiden, der Rand dient als Flansch. Kanten plan schleifen.
-2. **Acryl-Korpus bauen.** Wände und Boden zuschneiden, in den Boden ein passendes Fenster für den Flansch sägen. Die Acrylteile **nur mit Acrifix** verkleben. Das ist ein Kaltschweißmittel: Die Kanten verschmelzen und werden dicht und klar.
-3. **Flansch einkleben.** Hier treffen zwei verschiedene Kunststoffe aufeinander (Nespresso-Tank vermutlich SAN oder ABS, offen in [open_questions](../project/open_questions.md); dazu Acryl). Acrifix greift dabei nicht zuverlässig. Deshalb **2K-Acrylatkleber**, Spalt vollständig auffüllen und aushärten lassen. Die Stelle muss den Druck beim Aufsetzen auf den Dorn aushalten.
-4. **Führung montieren.** Zwei U-Profile senkrecht an der Rückwand oder am Unterschrank. Der Tank läuft darin wie ein Schlitten und trifft den Dorn gerade und mittig. Ohne Führung kann er verkanten, undicht werden oder den Dorn abknicken.
+1. **Prepare the donor part.** Saw a rectangular plate (e.g. 5 × 5 cm) with the valve in the middle out of the bottom of the Nespresso tank. Do not cut directly at the valve, the edge serves as a flange. Sand the edges flat.
+2. **Build the acrylic body.** Cut walls and bottom to size, saw a suitable window for the flange into the bottom. Glue the acrylic parts **only with Acrifix**. That is a cold-welding agent: The edges fuse and become tight and clear.
+3. **Glue in the flange.** Here two different plastics meet (Nespresso tank presumably SAN or ABS, open in [open_questions](../project/open_questions.md); plus acrylic). Acrifix does not work reliably here. Therefore **2K acrylate adhesive**, fill the gap completely and let it cure. The joint must withstand the pressure when placing on the spike.
+4. **Mount the guide.** Two U-profiles vertically on the back wall or on the base cabinet. The tank runs in them like a sled and meets the spike straight and centered. Without a guide it can tilt, leak or bend the spike.
 
-## Betrieb und Sicherheit
+## Operation and safety
 
-- **Belüftung:** Der Deckel braucht ein kleines Loch (1–2 mm). Sonst entsteht beim Absaugen Unterdruck, die Förderung stoppt oder der Tank verformt sich.
-- **Schlauch sichern:** Den Schlauch auf dem Stutzen der Basis mit einem Kabelbinder festziehen.
-- **Die Pumpe ist das zweite Ventil.** Zwischen Basis und Pumpe steht immer Flüssigkeit. Abgedichtet wird diese Strecke nur von der Peristaltikpumpe, deren Rollen den Schlauch im Stillstand abquetschen. Das gilt für die DFR0523 (ATO) genauso wie für die Dünger-Pumpe. Folgen:
-  - Vor einem Schlauchwechsel im Pumpenkopf **zuerst den Tank abheben**. Dann läuft nur der Schlauchinhalt aus.
-  - Prüfen, dass die Pumpe im Stillstand sicher klemmt (siehe Prototyp-Tests in [open_questions](../project/open_questions.md)).
-- **Heberwirkung:** Steht der Tankboden höher als der Schlauchauslass im Becken, will die Flüssigkeit von selbst fließen. Steht er tiefer und taucht der Auslass ins Wasser, will Beckenwasser zurück in den Tank. In beiden Fällen hält nur die Pumpe dagegen. Naheliegende Abhilfe: **Auslass oberhalb der Wasserlinie** enden lassen, dann kann nichts zurücklaufen. Offen ([open_questions](../project/open_questions.md), „Heberwirkung“).
-- **Neue Leckstelle am Tankplatz.** Basis, Dichtung und Klebestelle sind Stellen, an denen es tropfen kann, und die Pumpe dichtet nur die Strecke hinter der Basis ab. Ein Leckagesensor am Tankplatz ist trotzdem nicht vorgesehen, weil der Tank wenig fasst (E7, V58).
-- **Größe des RO-Tanks:** Es gilt die Grenze aus E7. Der freie Platz im Becken entsteht nur dadurch, dass der Arbeitspegel der ATO unter der Kante liegt ([paludarium](paludarium.md), „Wenig Rand“). Wie groß der Tank damit werden darf, ist offen ([open_questions](../project/open_questions.md), „Vorratsbehälter vs. passiver Schutz“). Der Eigenbau hat den Vorteil, dass sich das Volumen genau darauf abstimmen lässt.
+- **Venting:** The lid needs a small hole (1–2 mm). Otherwise a vacuum develops during suction, delivery stops or the tank deforms.
+- **Secure the hose:** Tighten the hose on the spigot of the base with a cable tie.
+- **The pump is the second valve.** Between base and pump there is always liquid. This section is sealed only by the peristaltic pump, whose rollers pinch the hose shut at standstill. This applies to the DFR0523 (ATO) as well as to the fertilizer pump. Consequences:
+  - Before changing a hose in the pump head, **lift off the tank first**. Then only the hose contents run out.
+  - Check that the pump clamps reliably at standstill (see prototype tests in [open_questions](../project/open_questions.md)).
+- **Siphon effect:** If the bottom of the refill tank is higher than the hose outlet in the tank, the liquid wants to flow by itself. If it is lower and the outlet dips into the water, water from the tank wants to flow back into the refill tank. In both cases only the pump holds against it. Obvious remedy: End the **outlet above the waterline**, then nothing can flow back. Open ([open_questions](../project/open_questions.md), “Heberwirkung”).
+- **New leak point at the refill tank location.** Base, seal and glue joint are places where it can drip, and the pump seals only the section behind the base. A leak sensor at the refill tank location is nevertheless not planned, because the refill tank holds little (E7, V58).
+- **Size of the RO tank:** The limit from E7 applies. The free space in the tank exists only because the target level of the ATO lies below the rim ([paludarium](paludarium.md), “Little margin”). How large the RO tank may become as a result is open ([open_questions](../project/open_questions.md), “Vorratsbehälter vs. passiver Schutz”). The custom build has the advantage that the volume can be matched exactly to this.
 
-## Wartung
+## Maintenance
 
-| Intervall | Aufgabe |
+| Interval | Task |
 |---|---|
-| Alle paar Monate, beim Auffüllen | Sieb der Basis mit warmem Wasser und kleiner Bürste reinigen. Flüssigdünger kristallisiert leicht aus, und Biofilm setzt sich fest |
-| Bei Bedarf | Tank innen reinigen. Transparentes Acryl lässt Licht durch. Wachsen Algen oder Biofilm, Tank von außen abkleben und einen schmalen Sichtstreifen für den Füllstand lassen |
+| Every few months, when filling | Clean the strainer of the base with warm water and a small brush. Liquid fertilizer crystallizes easily, and biofilm settles |
+| As needed | Clean the tank inside. Transparent acrylic lets light through. If algae or biofilm grow, mask the tank from the outside and leave a narrow viewing strip for the fill level |
 
-## Restmenge und Tankwechsel
+## Remaining amount and tank change
 
-Eine **Wägezelle unter der Bodenplatte** (HX711) könnte die Restmenge direkt wiegen, weil der Tank immer am selben Platz auf der Basis steht. Das würde den zeitbasierten Zähler der DFR0523 genauer machen. Ob sie sich lohnt, ist offen ([open_questions](../project/open_questions.md), „Wägezelle (HX711) unter dem Vorrat“). Einen Tankwechsel erkennt das Gerät nicht, auch nicht über einen Kontakt „Tank sitzt“: Er wird in der Web-App eingetragen (E55, V38).
+A **load cell under the base plate** (HX711) could weigh the remaining amount directly, because the tank always stands at the same place on the base. That would make the time-based counter of the DFR0523 more accurate. Whether it is worth it is open ([open_questions](../project/open_questions.md), “Wägezelle (HX711) unter dem Vorrat”). A tank change is not detected by the device, not even via a contact “tank seated”: It is entered in the web app (E55, V38).
 
-## Verworfen
+## Rejected
 
-Verworfen sind industrielle Schnellkupplungen und Blind-Mate-Kupplungen (V25) und das Kleben mit Aquariensilikon (V26), die Gründe stehen in [decisions](../project/decisions.md).
+Rejected are industrial quick couplings and blind-mate couplings (V25) and gluing with aquarium silicone (V26), the reasons are in [decisions](../project/decisions.md).
 
-## Offen
+## Open
 
-Die offenen Fragen zu den Tanks (Maße und Standort, Material des Tankbodens, Schlauchübergang, Heberwirkung, Zahl der Dünger-Tanks, Verträglichkeit mit Dünger) stehen in [open_questions](../project/open_questions.md) unter „Vorratstanks“.
+The open questions on the tanks (dimensions and location, material of the tank bottom, hose transition, siphon effect, number of fertilizer tanks, compatibility with fertilizer) are in [open_questions](../project/open_questions.md) under “Vorratstanks”.
