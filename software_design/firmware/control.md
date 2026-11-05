@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Regelung von Kühlen, Heizen, ATO, CO2, Umwälzpumpe und Leitwert mit den Verriegelungen und Sicherheitsregeln, die immer gelten.
 decisions: [E30, E31, E33, E35, E58, E70, E71, E97, E105, E106]
 ---

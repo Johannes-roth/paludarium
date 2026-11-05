@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz (vereinfachte FMEA), dazu gemeinsame Ursachen und Maßnahmen.
 decisions: [E100, E101, E102, E103, E104, E105, E106, E109, E110, E115]
 ---

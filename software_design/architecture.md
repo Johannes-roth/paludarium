@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Schichtenmodell (Gerät, Heimnetz, Cloud), Kommunikation von innen nach außen, wo die Daten liegen und wo Diagnosen und Alarme laufen.
 decisions: [E1, E2, E3, E11]
 ---

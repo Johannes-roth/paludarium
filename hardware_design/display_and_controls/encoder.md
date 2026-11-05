@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Encoder Elma E33-VT6C2-M45T mit Datenblattwerten, Einbau ins Gehäuse und Anschluss.
 decisions: [E67, E68, E91, E117, E120]
 ---

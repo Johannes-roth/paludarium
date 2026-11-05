@@ -1,6 +1,6 @@
 ---
-type: einstieg
-status: aktuell
+type: overview
+status: current
 description: Einstieg ins Projekt mit Zweck, Leitprinzipien, dem System auf einen Blick und dem Stand des Projekts.
 decisions: [E1, E2, E5, E6, E9, E14, E25, E58]
 ---

@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Füllstand mit zwei optischen Sensoren DFRobot SEN0205 auf zwei Pegelpunkten mit Prinzip, Anordnung, Einbauort und Wartung.
 decisions: [E31, E92]
 ---

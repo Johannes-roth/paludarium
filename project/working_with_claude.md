@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: "Wie der Nutzer Claude Aufgaben stellt: eine Aufgabe pro Chat, Vorlage mit Bedingung für „fertig“, die zwei Zeilen für Übersetzungsschritt und Review in Teil C, Effort-Stufe und wo Claude arbeitet."
 decisions: [E126, E137]
 ---

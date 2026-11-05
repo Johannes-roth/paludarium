@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Tongeber Piezo PUI Audio AT-2440-TWT-R mit dem Vergleich zum Lautsprecher, der Lautstärke und dem Plan mit 5 V und optionaler 12-V-Stufe.
 decisions: [E12, E85, E121]
 ---

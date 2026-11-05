@@ -1,6 +1,6 @@
 ---
-type: entscheidungen
-status: aktuell
+type: decisions
+status: current
 description: Was entschieden (E-Nummern) und was verworfen wurde (V-Nummern), jeweils mit Begründung, ersetzte und geänderte Entscheidungen mit Vermerk.
 ---
 # Entscheidungen

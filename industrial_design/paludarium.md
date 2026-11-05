@@ -1,6 +1,6 @@
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Das Becken DOOA System Terra 30 und was schon daran hängt (Umwälzpumpe, Nebler, Licht, CO2) im Überblick, sein Aufbau, was die Anleitungen für Becken, Wasserstand und Licht bedeuten, und Wartung laut Hersteller.
 decisions: [E7, E21, E78]
 ---

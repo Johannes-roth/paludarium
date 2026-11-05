@@ -1,6 +1,6 @@
 ---
 type: review
-status: aktuell
+status: current
 description: Verfahren des Technik-Reviews in vier Schritten mit der Checkliste nach Fehlerklassen, wann Schritte wiederholt werden, und Verweis auf den Doku-Review.
 decisions: [E47, E107]
 ---
