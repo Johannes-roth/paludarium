@@ -93,6 +93,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Regelschleife, Durchlauf | control loop, loop cycle | The repeating main loop of the firmware and one pass through it |
 | Restrisiko | residual risk | Risk that is deliberately accepted ([safety](../software_design/firmware/safety.md)) |
 | Rückmeldung | feedback | Signal that reports back what really happened, e.g. the voltage behind the main switch at GPB6 |
+| Schutzschicht | layer of protection | A protective measure on top of the others, e.g. the main switch as a second switch in front of every load (E110, E113). Not one of the three safety layers (Ebene der Sicherheit) |
 | Selbsttest | self-test | Check of the main switch in five steps at every start (MA3 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | sicherer Arbeitsbereich | safe operating area (SOA) | The limits of current, voltage and time that a transistor withstands while switching (AA-04) |
 | sicherer Zustand | safe state | The state a load takes without an active signal |
@@ -237,6 +238,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 
 | German | English | Meaning |
 |---|---|---|
+| Bezug (Bezugsquelle) | source | Where a part is bought, e.g. “Source DigiKey (668-1103-ND)” (E118–E121). Not the column “Relative to” (Bezug) |
 | Endausbau | final assembly | The permanent build: cables that leave the main board get JST-XH connectors (E99) |
 | Erstaufbau | initial assembly | The first build with the supplied cables on pin headers |
 | Nachbau | clone | Board by another maker built like the original, here the ESP32-S3-DevKitC-1 (E118) |
