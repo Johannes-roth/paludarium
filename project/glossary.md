@@ -32,8 +32,10 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Füllstand, Füllstandssensor | water level, level sensor | Optical sensor (SEN0205) that reports wet or dry at its height. Level sensor 1 sits at the target level, level sensor 2 higher as overfill protection |
 | Gerät hat das letzte Wort | the device has the last word | Guiding principle 2 in the [overview](overview.md): commands from outside are requests that the device checks against its own limits |
 | Heizer | heater | Aquarium heater (Nissō) switched by the device |
+| Heizpatrone, Tauchhülse | heating cartridge, immersion sleeve | Self-built heater from a 12 V heating cartridge in a stainless steel tube closed at one end, rejected (V51) |
 | Home-Hub | home hub | Device that runs Apple Home automations at home, here an Apple TV |
 | Kühlkörperfühler | heat-sink sensor | DS18B20 on the heat sink of the Peltier cooler |
+| Laufzeitgrenze, Laufzeitwächter | run-time limit, run-time monitor | How long the ATO pump may run per refill operation and per day, and the firmware rule that watches it (E31) |
 | Leckagesensor | leak sensor | Sensor on the backpack bottom that reports water |
 | Leitwert | conductivity | Electrical conductivity of the water, measured by the EZO-EC |
 | Lichtsensor | light sensor | VEML7700 at the bridge behind the enclosure wall, measures the light in the room |
@@ -54,6 +56,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Thermostat im Heizer | built-in heater thermostat | The heater switches itself off at approx. 26 °C, without our software. A coarse second limit against water that is too warm |
 | Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder |
 | Überfüllschutz | overfill protection | Level sensor 2, mounted above the target level. Trips only if the target-level sensor fails |
+| Überfüllsensor | overfill sensor | Level sensor 2, the sensor of the overfill protection ([water_level](../hardware_design/sensors/water_level.md)) |
 | Umgebungslicht | ambient light | The light in the room, measured by the light sensor |
 | Umwälzpumpe | circulation pump | Pump that moves the water through the tank. The only load whose safe state is "on" (E5, E58) |
 | Watchdog | watchdog | Small supervisor chip (ATtiny85): if the firmware stops sending its heartbeat, it switches the loads off and restarts the ESP32 |
@@ -142,7 +145,9 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Alarm beenden | End alarm | Rejected label for acknowledging (E63) |
 | Alarm/Warnung | Alarm/Warning | Special page of an alarm or warning |
 | ATO-Fehler | ATO error | Special page after an ATO timeout |
+| ATO-Fehler freigeben | Clear ATO error | Rejected menu entry (V45) |
 | ATO-Pumpe | ATO pump | Page of the component test |
+| Bauteiltest | Component test | Rejected menu entry (V45). The component test opens with “Test” on the maintenance page (E65) |
 | Beenden | End | Button on the maintenance page (E56) |
 | Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
 | CO2 | CO2 | Page of the component test |
@@ -151,6 +156,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Dünger | Fertilizer | Page of the component test |
 | Erledigt | Done | Button in a notification |
 | Firmware und Uptime | Firmware and uptime | Entry of the info menu |
+| Flasche leer | Cylinder empty | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
 | Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
 | Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
@@ -158,10 +164,12 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
 | Info | Info | Menu entry |
+| kritische Hinweise | Critical Alerts | Apple's own name of the notifications that break through Focus modes, not a text of ours (V13) |
 | Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
 | Leck GPB2 | Leak GPB2 | Example of an unclear label on the device (E113) |
 | Leitwert | Conductivity | Status page |
 | Letzter Neustart | Last restart | Entry of the info menu |
+| Licht kurz an | Light on briefly | Rejected function on the device (V39) |
 | Licht soll an sein | Light should be on | Sensor in Apple Home |
 | Licht soll an, aber dunkel | Light should be on, but dark | Diagnosis |
 | Luftfeuchte | Humidity | Only an example of a status page, the device has no humidity sensor |
@@ -177,10 +185,12 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Rückmeldung defekt | Feedback faulty | Proposed alarm (AA-07) |
 | Selbsttest unvollständig | Self-test incomplete | Proposed notice (AA-05) |
 | Sperre | Lockout | Special page of the watchdog lockout |
+| Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |
 | Stoppen | Stop | Button on the page of a running action (E57) |
 | Tag beginnt | Day starts | Switch in Apple Home |
 | Tag starten | Start day | Example of a convenience function in Apple Home, also in the web app ([apple_home](../software_design/apple_home.md)) |
+| Tank aufgefüllt? | Reservoir refilled? | Rejected question after a reservoir change (V38) |
 | Tank sitzt | reservoir seated | Rejected contact at the reservoir, see [reservoirs](../industrial_design/reservoirs.md) |
 | Temp. hoch | Temp. high | Example of an alarm title |
 | Temperatur | Temperature | Status page |
@@ -189,6 +199,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Ton aus | Sound off | Alternative label for “Seen” |
 | Umwälzpumpe | Circulation pump | Page of the component test |
 | unsicher | uncertain | Mark of a conductivity value that is not reliable ([control](../software_design/firmware/control.md)) |
+| Ventil undicht | Valve leaking | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Verbindungen | Connections | Entry of the info menu |
 | Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
 | Wartung starten | Start maintenance | Menu entry and button in a push notification |
@@ -212,6 +223,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Schlitze (in der Filterwand) | inflow slits | Slits at the bottom of the filter wall, through which the water flows from the front tank into the filter chambers. Name as in the ADA manual. The slots in the backpack bottom stay “slots” |
 | Schwingplatte | vibration plate | Plate of the Mistflow that makes the fog. The manufacturer calls it “vibration plate” |
 | Steckdose, Smart-Steckdose | outlet, smart outlet | Wall outlet. The smart one is switched over Matter and powers the aquarium lamp (E21) |
+| Tankplatz | reservoir location | Where the reservoirs stand behind the tank (V58) |
 | Tropfschlaufe | drip loop | Cable or hose hung down in a loop, so that water drips off at the lowest point and does not run on |
 | Vorrat, Vorratstank | stock, reservoir | Stock: the amount of RO water or fertilizer that is kept ready (not “supply”, that is Versorgung). Reservoir: the tank that holds it, built as a drop-in reservoir (E37). Always “reservoir” for these tanks, never just “tank”, because tank is the paludarium (Becken) |
 
@@ -333,6 +345,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Strombudget | current budget | |
 | Stromversorgung | power supply, supply | Power supply: the whole topic, as in [power_supply](../hardware_design/power_supply.md). Supply: how a single part is powered, e.g. the section “Supply” in [led_matrix](../hardware_design/display_and_controls/led_matrix.md). The device itself is the PSU (Netzteil) |
 | Teiler | voltage divider | |
+| Thermosicherung | thermal fuse | Fuse that opens for good above a set temperature. Planned on the heating cartridge, replaced by the built-in heater thermostat (E7, E71) |
 | Übersprechen | crosstalk | A signal couples over onto a neighboring line, e.g. on the perfboard (AA-08) |
 | Versorgung, Versorgungsleitung | supply, supply line | Voltage that powers a part or a circuit, e.g. the 5 V supply, and the connection that carries it. Not the power supply (PSU), that is the Netzteil |
 | Verteilung | distribution | Point where a supply branches, e.g. the `+5V` distribution |
