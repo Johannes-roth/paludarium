@@ -1,5 +1,5 @@
 {
- "erzeugt": "2026-11-05",
+ "erzeugt": "2026-11-06",
  "quelle": "hardware_design/connection_table.md",
  "stand_tabelle": "04.11.2026",
  "baugruppen": {
@@ -12,12 +12,12 @@
   "G": "Loads"
  },
  "prioritaeten": {
-  "1": "Display testen",
-  "2": "Drehencoder → einfache Bedienung am Gerät (MVP) · CO2-Steuerung",
-  "3": "Vorhandene Hardware integrieren: Umwälzpumpe und Nebler",
-  "4": "Füllstand und Dosieranlage (ATO, Dünger) · Temperatur messen",
-  "5": "Leitwert messen",
-  "6": "Temperatur regeln"
+  "1": "Test the display",
+  "2": "Rotary encoder → simple operation on the device (MVP) · CO2 control",
+  "3": "Integrate existing hardware: circulation pump and fogger",
+  "4": "Water level and dosing system (ATO, fertilizer) · Measure the temperature",
+  "5": "Measure conductivity",
+  "6": "Control the temperature"
  },
  "netze": [
   {

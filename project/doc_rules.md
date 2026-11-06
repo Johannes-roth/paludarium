@@ -1,127 +1,127 @@
 ---
 type: topic
 status: current
-description: Regeln für die Doku mit den drei Arten von Inhalt, allgemeinen Regeln, Frontmatter, dem Überblick ohne index.md, Änderungsprotokoll und der Checkliste für den Doku-Review.
+description: Rules for the documentation with the three kinds of content, general rules, frontmatter, the overview without index.md, change log and the checklist for the documentation review.
 decisions: [E47, E127, E128, E129, E132, E133, E134, E136]
 ---
-# Regeln für die Doku
+# Rules for the documentation
 
-Das Konzept wächst organisch über viele Gespräche. Damit es übersichtlich bleibt und niemand (auch Claude nicht) jedes Mal alles lesen muss, gelten diese Regeln (E47, E127).
+The concept grows organically over many conversations. So that it stays clear and nobody (not even Claude) has to read everything every time, these rules apply (E47, E127).
 
-## Drei Arten von Inhalt
+## Three kinds of content
 
-| Art | Wo | Was hineingehört |
+| Kind | Where | What belongs there |
 |---|---|---|
-| **Aktueller Stand** | Themendateien in den Bereichen (`project/`, `hardware_design/`, `software_design/`, `ux_design/`, `industrial_design/`, E128, E133), offene Fragen in [open_questions](open_questions.md) | Was gebaut wird und wie es funktioniert, so wie es heute gilt. Keine Sätze wie „vorher X, geändert am …“: Wie es dazu kam, steht in [decisions](decisions.md), im [Änderungsprotokoll](../log.md) und im Git-Verlauf |
-| **Entscheidungen** | nur [decisions](decisions.md) | E-Nummern für Entscheidungen, V-Nummern für Verworfenes, jeweils mit Begründung. Eine ersetzte oder geänderte Entscheidung, auch ein V-Eintrag, bleibt stehen und bekommt am Anfang fett „Ersetzt durch E….“ bzw. „Geändert durch E…:“, dahinter in wenigen Worten, was jetzt gilt. Die neuere nennt die ältere („Ändert E…“ bzw. „Ändert V…“). Gibt es zu einem V-Eintrag eine gewählte Alternative, nennt er sie am Ende mit „Stattdessen E…“. **decisions ist kein Archiv:** Die Entscheidungen werden beim Coden gebraucht |
-| **Archiv** | nur [`archive/`](../archive/) | Abgeschlossenes, das nur noch als Herleitung nützt: abgeschlossene Reviews, Vorbilder, Marktübersichten, einmalige Rechnungen, veraltete Konzepte |
+| **Current state** | Topic files in the areas (`project/`, `hardware_design/`, `software_design/`, `ux_design/`, `industrial_design/`, E128, E133), open questions in [open_questions](open_questions.md) | What is being built and how it works, as it applies today. No sentences like “before X, changed on …”: How it came about is in [decisions](decisions.md), in the [change log](../log.md) and in the git history |
+| **Decisions** | only [decisions](decisions.md) | E numbers for decisions, V numbers for rejected ones, each with a reason. A replaced or changed decision, also a V entry, stays and gets at the beginning in bold “Ersetzt durch E….” or “Geändert durch E…:”, followed in a few words by what applies now. The newer one names the older one (“Ändert E…” or “Ändert V…”). If a V entry has a chosen alternative, it names it at the end with “Stattdessen E…”. **decisions is not an archive:** The decisions are needed when coding |
+| **Archive** | only [`archive/`](../archive/) | Completed material that is only useful as a derivation: completed reviews, models, market overviews, one-off calculations, outdated concepts |
 
-**Für das Archiv gilt außerdem:**
-- **Nur lesen, wenn jemand ausdrücklich danach fragt.** Das Archiv ist keine Quelle für den aktuellen Stand. Widerspricht es einer Themendatei oder [decisions](decisions.md), gelten diese.
-- Archivierte Dateien werden nicht mehr gepflegt, nur Links werden repariert. Sie bleiben deutsch (E125).
-- Wo im aktuellen Stand etwas ins Archiv wandert, bleibt dort ein Satz mit Link ins Archiv.
-- Offene Fragen aus einer archivierten Datei stehen vorher in [open_questions](open_questions.md).
-- Wer archiviert, verschiebt: Die Datei behält ihren Namen und bekommt `status: archiv` (siehe „Frontmatter“). Im PR wird jede verschobene Stelle genannt.
+**The following also applies to the archive:**
+- **Only read it when someone explicitly asks for it.** The archive is not a source for the current state. If it contradicts a topic file or [decisions](decisions.md), those apply.
+- Archived files are no longer maintained, only links are repaired. They stay German (E125), except the values of `type` and `status` in the frontmatter (E136).
+- Where something in the current state moves to the archive, one sentence with a link to the archive stays there.
+- Open questions from an archived file are already in [open_questions](open_questions.md) beforehand.
+- Whoever archives, moves: The file keeps its name and gets `status: archive` (see “Frontmatter”). Every moved passage is named in the PR.
 
-## Allgemeine Regeln
+## General rules
 
-1. **Jede Information hat genau einen Ort.** Andere Dateien verlinken dorthin, statt zu wiederholen.
-2. **Offene Fragen stehen nur in [open_questions](open_questions.md)**, Themendateien verlinken dorthin. **Prüfpunkte für den Prototyp:** Tests am ganzen Gerät stehen direkt in open_questions unter „Früh am Prototyp testen“. Eine Prüfliste, die zu einem Bauteil gehört (was beim Auspacken, beim Öffnen oder am Modul zu prüfen ist), steht bei seiner Erklärung in der Datei des Bauteils, für alle Teile einer Bestellung in der [Bestellliste](../hardware_design/procurement/order_list.md) unter „Beim Auspacken prüfen“. open_questions hat für jede solche Prüfliste genau eine Zeile mit Link. Kein Prüfpunkt steht an zwei Orten. **Erledigtes wird in open_questions sofort gelöscht**, sobald sein Inhalt an seinem Ort steht: in [decisions](decisions.md), in der Themendatei oder im [Änderungsprotokoll](../log.md), auch Teilschritte und Funde eines Schritts, der noch läuft (E132). Wer löscht, nennt im PR für jeden Punkt, wo sein Inhalt steht. Ab Teil D stehen Aufgaben als GitHub Issues, open_questions behält die offenen Entscheidungen (E134).
-3. **Entscheidungen stehen in [decisions](decisions.md)** mit E-Nummer, Ablehnungen mit V-Nummer und Begründung. Themendateien beschreiben den aktuellen Stand und nennen die Nummern.
-4. **Überholtes wird gelöscht, ins Archiv verschoben oder klar als „verworfen“ markiert**, nicht stehen gelassen. Gelöscht wird, was nichts mehr erklärt (es bleibt im Git-Verlauf). Ins Archiv kommt, was als Herleitung noch nützt. Die Begründung steht in [decisions](decisions.md).
-5. **Wird eine Themendatei zu lang oder ein Thema groß**, bekommt es eine eigene Datei im passenden Bereich, mit einem englischen Namen ohne Nummer in snake_case (klein geschrieben, Wörter mit Unterstrich verbunden, z. B. `order_list.md`, E128), und Frontmatter mit einer `description` (siehe „Frontmatter“).
-6. **Jede inhaltliche Änderung** bekommt einen Eintrag im [Änderungsprotokoll](../log.md). Wann sich eine Datei geändert hat, zeigt Git (`git log -1 -- <Datei>`). Ein Datum im Frontmatter (`updated`) hat nur die [Verbindungstabelle](../hardware_design/connection_table.md), weil `build.py` es als Stand in den Aufbauplan schreibt (E132). Lange Stand-Zeilen oben in den Dateien gibt es nicht mehr.
-7. **Fachbegriffe** beim ersten Auftreten in einer Datei kurz erklären. Das [Glossar](glossary.md) sammelt die wichtigsten Begriffe zum Nachschlagen (ab Teil C Deutsch–Englisch, E125), ersetzt die Erklärung in der Datei aber nicht.
-8. Funde, die gegen diese Regeln verstoßen, werden in [open_questions](open_questions.md), „Review“, unter „Funde für den Doku-Review“ gesammelt und beim Doku-Review abgearbeitet. Protokolle abgeschlossener Reviews liegen im [Archiv](../archive/).
-9. **Unterlagen von außen** (Anleitungen, Datenblätter, Fotos) liegen nicht im Repo. Die Datei, die sie nutzt, nennt sie im Abschnitt „Quellen“ mit Link und hält die Werte fest, auf die wir uns verlassen (E129).
+1. **Every piece of information has exactly one place.** Other files link there instead of repeating it.
+2. **Open questions are only in [open_questions](open_questions.md)**, topic files link there. **Checks for the prototype:** Tests of the whole device are directly in open_questions under “Früh am Prototyp testen”. A checklist that belongs to a part (what to check when unpacking, when opening or on the module) is next to its explanation in the file of the part, for all parts of an order in the [order list](../hardware_design/procurement/order_list.md) under “Beim Auspacken prüfen”. open_questions has exactly one line with a link for each such checklist. No check item is in two places. **Done items are deleted in open_questions immediately**, as soon as their content is in its place: in [decisions](decisions.md), in the topic file or in the [change log](../log.md), also partial steps and findings of a step that is still running (E132). Whoever deletes names in the PR for each item where its content is. From part D on, tasks are GitHub issues, open_questions keeps the open decisions (E134).
+3. **Decisions are in [decisions](decisions.md)** with an E number, rejections with a V number and a reason. Topic files describe the current state and name the numbers.
+4. **Outdated material is deleted, moved to the archive or clearly marked as “rejected”**, not left standing. What explains nothing any more is deleted (it stays in the git history). What is still useful as a derivation goes to the archive. The reason is in [decisions](decisions.md).
+5. **If a topic file gets too long or a topic gets big**, it gets its own file in the matching area, with an English name without a number in snake_case (lowercase, words joined with an underscore, e.g. `order_list.md`, E128), and frontmatter with a `description` (see “Frontmatter”).
+6. **Every change to the content** gets an entry in the [change log](../log.md). Git shows when a file changed (`git log -1 -- <file>`). Only the [connection table](../hardware_design/connection_table.md) has a date in the frontmatter (`updated`), because `build.py` writes it into the assembly plan as the “as of” date (E132). Long status lines at the top of the files no longer exist.
+7. **Technical terms** are explained briefly the first time they appear in a file. The [glossary](glossary.md) collects the most important terms for looking up (from part C on German–English, E125), but does not replace the explanation in the file.
+8. Findings that violate these rules are collected in [open_questions](open_questions.md), “Review”, under “Funde für den Doku-Review” and worked off in the documentation review. Reports of completed reviews are in the [archive](../archive/).
+9. **Material from outside** (manuals, datasheets, photos) is not in the repo. The file that uses it names it in the section “Sources” with a link and records the values we rely on (E129).
 
-## Konventionen
+## Conventions
 
-Die Konventionen folgen dem Vorbild des **Open Knowledge Format** (OKF, Version 0.2, ein offenes Format von Google Cloud, das Wissen als Ordner mit Markdown-Dateien ablegt, die Menschen und KI gleichermaßen lesen). Übernommen sind zwei Ideen: Frontmatter und `log.md`. Formal eingeführt ist OKF nicht (V79), auf die `index.md` pro Ordner verzichtet das Repo (E132).
+The conventions follow the model of the **Open Knowledge Format** (OKF, version 0.2, an open format from Google Cloud that stores knowledge as a folder of Markdown files that humans and AI read alike). Two ideas are adopted: frontmatter and `log.md`. OKF is not formally introduced (V79), the repo does without an `index.md` per folder (E132).
 
 ### Frontmatter
 
-Das **Frontmatter** ist ein kurzer Block ganz oben in der Datei, zwischen zwei Zeilen `---`, in **YAML** (einer einfachen Schreibweise „Schlüssel: Wert“). GitHub zeigt ihn als kleine Tabelle über dem Text. Claude kann damit Dateien finden und einordnen, ohne sie ganz zu lesen.
+The **frontmatter** is a short block at the very top of the file, between two lines `---`, in **YAML** (a simple notation “key: value”). GitHub shows it as a small table above the text. With it Claude can find and classify files without reading them completely.
 
-**Wo:** in jeder Markdown-Datei in den Bereichen und in `archive/`. Ausgenommen sind `log.md`, alle `CLAUDE.md` und die README im Hauptordner.
+**Where:** in every Markdown file in the areas and in `archive/`. Excluded are `log.md`, all `CLAUDE.md` and the README in the root folder.
 
-| Feld | Pflicht | Erlaubte Werte | Bedeutung |
+| Field | Required | Allowed values | Meaning |
 |---|---|---|---|
-| `type` | ja | `einstieg`, `thema`, `entscheidungen`, `offene-fragen`, `anforderungen`, `recherche`, `review` | Art der Datei, siehe unten |
-| `status` | ja | `aktuell`, `archiv` | `archiv` genau dann, wenn die Datei in `archive/` liegt |
-| `description` | ja | ein Satz | Was in der Datei steht, damit man ohne Öffnen entscheiden kann, ob man sie braucht (siehe „Überblick ohne `index.md`“). Enthält der Satz einen Doppelpunkt, steht er in Anführungszeichen |
-| `updated` | nur in der [Verbindungstabelle](../hardware_design/connection_table.md) | Datum als JJJJ-MM-TT | Letzte inhaltliche Änderung der Tabelle, `build.py` zeigt es als Stand im Aufbauplan. Reine Link- oder Tippfehlerkorrekturen zählen nicht. Andere Dateien haben kein `updated`, ihr Datum zeigt Git (E132) |
-| `decisions` | nein | Liste von E-Nummern, z. B. `[E43, E45]` | Die E-Nummern, die die Datei hauptsächlich beschreibt oder umsetzt, höchstens etwa zehn. Nicht jede Erwähnung. In [decisions](decisions.md) entfällt das Feld |
+| `type` | yes | `overview`, `topic`, `decisions`, `open-questions`, `requirements`, `research`, `review` | Kind of file, see below |
+| `status` | yes | `current`, `archive` | `archive` exactly when the file is in `archive/` |
+| `description` | yes | one sentence | What is in the file, so that one can decide without opening it whether one needs it (see “Overview without `index.md`”). If the sentence contains a colon, it is in quotation marks |
+| `updated` | only in the [connection table](../hardware_design/connection_table.md) | date as YYYY-MM-DD | Last change to the content of the table, `build.py` shows it as the “as of” date in the assembly plan. Pure link or typo corrections do not count. Other files have no `updated`, their date is shown by Git (E132) |
+| `decisions` | no | list of E numbers, e.g. `[E43, E45]` | The E numbers that the file mainly describes or implements, at most about ten. Not every mention. In [decisions](decisions.md) the field is omitted |
 
-Die Werte von `type`:
-- `einstieg`: Einstieg und Überblick, z. B. [overview](overview.md) und [glossary](glossary.md).
-- `thema`: aktueller Stand eines Themas, z. B. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), diese Datei, Verbindungstabelle, Ausfallanalyse, Bestellliste und die übrigen Themendateien in den Bereichen.
-- `entscheidungen`: nur [decisions](decisions.md).
-- `offene-fragen`: nur [open_questions](open_questions.md).
-- `anforderungen`: Anforderungen an eine Komponente (ab Umbau Teil D).
-- `recherche`: Marktübersichten, Vorbilder, Herleitungen, meist im Archiv.
-- `review`: Verfahren und Protokolle von Reviews, z. B. [review](review.md) (Verfahren) und sein Protokoll im Archiv.
+The values of `type`:
+- `overview`: introduction and overview, e.g. [overview](overview.md) and [glossary](glossary.md).
+- `topic`: current state of a topic, e.g. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), this file, connection table, failure analysis, order list and the other topic files in the areas.
+- `decisions`: only [decisions](decisions.md).
+- `open-questions`: only [open_questions](open_questions.md).
+- `requirements`: requirements for a component (from restructuring part D on).
+- `research`: market overviews, models, derivations, mostly in the archive.
+- `review`: procedure and reports of reviews, e.g. [review](review.md) (procedure) and its report in the archive.
 
-Die Schlüssel sind englisch wie bei OKF, die Werte noch deutsch. Zu Beginn von C2 werden die Werte in allen Dateien auf einmal übersetzt, nach der Zuordnung im [Glossar](glossary.md) (E136). Neue Felder oder Werte nur mit Eintrag in [decisions](decisions.md). Kein `title` (er steht in der Überschrift, Regel 1) und keine `tags`.
+The keys are English as in OKF. New fields or values only with an entry in [decisions](decisions.md). No `title` (it is in the heading, rule 1) and no `tags`.
 
-Beispiel für eine Themendatei, `hardware_design/watchdog_main_switch.md` (die echten Werte stehen in [watchdog_main_switch](../hardware_design/watchdog_main_switch.md)):
+Example of a topic file, `hardware_design/watchdog_main_switch.md` (the real values are in [watchdog_main_switch](../hardware_design/watchdog_main_switch.md)):
 
 ```yaml
 ---
-type: thema
-status: aktuell
-description: Sicherheitsabschaltung mit Hauptschalter (high-side) und externem Watchdog (ATtiny85), wer wann abschaltet und was nach einem Neustart passiert.
+type: topic
+status: current
+description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
 decisions: [E43, E45, E74, E75, E101, E111, E112]
 ---
-# Watchdog und Hauptschalter
+# Watchdog and main switch
 ```
 
-Ein zweites Beispiel steht ganz oben in dieser Datei.
+A second example is at the very top of this file.
 
-### Überblick ohne `index.md`
+### Overview without `index.md`
 
-Eine `index.md` pro Ordner gibt es nicht (E132). Was in einer Datei steht, zeigt ihre `description` im Frontmatter. Die [README](../README.md) ist die Landkarte für Menschen: Sie nennt jeden Bereich mit einem Satz und die Einstiegsdateien. Claude holt die Übersicht über einen Ordner mit einem Befehl, z. B. `grep -r '^description:' hardware_design/`, und öffnet dann nur, was gebraucht wird. Wer einen Bereich anlegt, umbenennt oder verschiebt, passt die README im selben PR an.
+There is no `index.md` per folder (E132). What is in a file is shown by its `description` in the frontmatter. The [README](../README.md) is the map for humans: It names every area with one sentence and the entry files. Claude gets the overview of a folder with one command, e.g. `grep -r '^description:' hardware_design/`, and then opens only what is needed. Whoever creates, renames or moves an area adjusts the README in the same PR.
 
-### Änderungsprotokoll (`log.md`)
+### Change log (`log.md`)
 
-Es gibt **eine** `log.md` für die ganze Doku und die Hardware-Unterlagen, im Hauptordner: [`log.md`](../log.md). Sie ersetzt die langen Stand-Zeilen. Eine pro Ordner wäre doppelt, weil die meisten Änderungen mehrere Ordner berühren (V80). Code-Ordner aus Teil D können eine eigene bekommen, wenn sie sie brauchen.
+There is **one** `log.md` for the whole documentation and the hardware documents, in the root folder: [`log.md`](../log.md). It replaces the long status lines. One per folder would be duplicated, because most changes touch several folders (V80). Code folders from part D can get their own if they need one.
 
-Format eines Eintrags:
-- Das Datum steht als Überschrift (`## JJJJ-MM-TT`), das Neueste oben, auch innerhalb eines Tages.
-- Ein Punkt pro PR, Änderungen ohne PR bekommen je einen eigenen Punkt.
-- Der Punkt beginnt mit einem fetten Wort: **New**, **Changed**, **Decided**, **Archived** oder **Deleted**. Bei mehreren Arten das wichtigste. Einträge sind ab Umbau C1 englisch, ältere bleiben deutsch und beginnen mit **Neu**, **Geändert**, **Entschieden**, **Archiviert** oder **Gelöscht** (E136).
-- Danach in Klammern die PR-Nummer, dann **ein Satz**, was sich geändert hat, mit den wichtigsten Dateien als Links (relativ zum Hauptordner) und den E- und V-Nummern (E132). Einzelheiten stehen im PR.
-- Einträge werden später nicht umgeschrieben, nur PR-Nummern und Links werden nachgetragen.
+Format of an entry:
+- The date is the heading (`## YYYY-MM-DD`), newest on top, also within a day.
+- One item per PR, changes without a PR get one item each.
+- The item begins with a bold word: **New**, **Changed**, **Decided**, **Archived** or **Deleted**. For several kinds the most important one. Entries are English from restructuring C1 on, older ones stay German and begin with **Neu**, **Geändert**, **Entschieden**, **Archiviert** or **Gelöscht** (E136).
+- Then in brackets the PR number, then **one sentence** on what changed, with the most important files as links (relative to the root folder) and the E and V numbers (E132). Details are in the PR.
+- Entries are not rewritten later, only PR numbers and links are added.
 
-Muster (Platzhalter in spitzen Klammern):
+Pattern (placeholders in angle brackets):
 
 ```markdown
-## <JJJJ-MM-TT>
+## <YYYY-MM-DD>
 
 - **Decided** (PR #<number>): <what it is about> (E<number>) in [decisions](project/decisions.md), consequences in [power_supply](hardware_design/power_supply.md), open points in [open_questions](project/open_questions.md).
 - **Changed** (PR #<number>): …
 ```
 
-## Checkliste für den Doku-Review
+## Checklist for the documentation review
 
-Der Doku-Review prüft, ob die Regeln oben eingehalten werden. Die Checkliste wächst mit: Fällt eine neue Art von Fehler auf, kommt sie hier dazu.
+The documentation review checks whether the rules above are followed. The checklist grows with it: If a new kind of error is noticed, it is added here.
 
-- [ ] **Widersprüche:** Sagen zwei Dateien zum selben Thema etwas anderes?
-- [ ] **Veraltetes:** Stehen Aussagen drin, die durch spätere Entscheidungen überholt sind? („wird noch gewählt“ bei gewählten Teilen, Kaufhinweise nach dem Kauf, Rechnungen mit alten Annahmen, Zeitbezüge wie „nach Ankunft“, „Phase 1“ oder „nach dem Umzug“, wenn es so weit ist)
-- [ ] **Doppeltes:** Steht dieselbe Information an mehreren Orten, statt zu verlinken? (z. B. die Begründung eines V-Eintrags noch einmal in der Themendatei, dieselben Messpunkte in mehreren Dateien, die Daten eines Geräts auch in der Datei des Beckens)
-- [ ] **Offene Fragen außerhalb von open_questions:** Jede offene Frage gehört nach [open_questions](open_questions.md), andere Dateien verlinken dorthin.
-- [ ] **Erledigtes in open_questions:** Steht dort noch etwas Erledigtes, z. B. abgehakt, durchgestrichen, schon gekauft oder entschieden (Regel 2)?
-- [ ] **Entscheidungen ohne Eintrag in [decisions](decisions.md):** Jede Entscheidung hat eine E-Nummer, jede Ablehnung eine V-Nummer, auch Arbeitsregeln in einer `CLAUDE.md` oder einer Themendatei (z. B. Regeln für Bestellungen). Ersetzte Entscheidungen sind als solche markiert, und zwar in beide Richtungen: „Geändert durch E…“ bzw. „Ersetzt durch E…“ bei der älteren, „Ändert E…“ bei der neueren (Form oben unter „Drei Arten von Inhalt“).
-- [ ] **Tote Verweise:** Zeigen alle Links und Nummern (E, V, Dateien) auf etwas, das existiert und passt?
-- [ ] **Verweise in Worten:** Gibt es den Abschnitt oder Punkt, den ein Verweis mit seinem Namen nennt (z. B. der Abschnitt „ATO“ in [open_questions](open_questions.md) oder „siehe oben“), und steht dort, was der Verweis verspricht? Ein Link-Skript prüft nur Ziele und Anker.
-- [ ] **Nach Teilen, Verschieben oder Löschen:** Passen Überschrift und Einleitung noch zur Datei, und stimmen Bezüge wie „im Rest des Dokuments“, „oben“ oder „unten“? Erklärt jede Datei ihre Kürzel selbst? Bleibt keine Überschrift ohne Inhalt stehen?
-- [ ] **Datum:** Ist `updated` in der Verbindungstabelle aktuell, und hat keine andere Datei ein `updated`?
-- [ ] **Aussagen über das Repo:** Stimmen Sätze über Ordner, Dateien, Skripte und die Arbeitsweise (was es gibt, was woraus erzeugt wird, wie Erledigtes behandelt wird) mit dem Repo und den Regeln überein, auch in den `CLAUDE.md` und den Vorlagen in [working_with_claude](working_with_claude.md)?
-- [ ] **Quellen:** Nennt jede Datei, die sich auf Unterlagen von außen stützt, sie im Abschnitt „Quellen“ (Regel 9), und stimmen Herkunftsangaben wie „vom Nutzer fotografiert“ oder „gemessen“?
-- [ ] **Dateinamen:** Folgen die Namen Regel 5 (englisch, snake_case, ohne Nummer), auch bei Skripten und Tabellen?
-- [ ] **Verständlichkeit:** Kann jemand Neues jede Datei verstehen, ohne die Gespräche zu kennen? Werden Fachbegriffe beim ersten Auftreten erklärt?
-- [ ] **Geschichte im aktuellen Stand:** Stehen in Themendateien noch Sätze wie „vorher X, geändert am …“? Sie gehören ins Änderungsprotokoll oder weg.
-- [ ] **Frontmatter:** Hat jede Datei die Pflichtfelder mit erlaubten Werten? Passen `description` und `decisions` zum Inhalt?
-- [ ] **README:** Führt die README zu jedem Bereich, und passt ihr Satz zu jedem Bereich noch zum Inhalt? Gibt es keine `index.md`?
-- [ ] **Änderungsprotokoll:** Hat jede Änderung seit Umbau B1 einen Eintrag in [`log.md`](../log.md)?
-- [ ] **Archiv:** Verweist der aktuelle Stand nur mit einem Satz und Link ins Archiv? Stützt sich keine Themendatei auf das Archiv als Quelle?
+- [ ] **Contradictions:** Do two files say something different on the same topic?
+- [ ] **Outdated material:** Are there statements that have been overtaken by later decisions? (“still to be chosen” for parts that are chosen, purchase notes after the purchase, calculations with old assumptions, time references such as “after arrival”, “phase 1” or “after the move” once that point is reached)
+- [ ] **Duplicates:** Is the same information in several places instead of linking? (e.g. the reason of a V entry once more in the topic file, the same measuring points in several files, the data of a device also in the file of the tank)
+- [ ] **Open questions outside open_questions:** Every open question belongs in [open_questions](open_questions.md), other files link there.
+- [ ] **Done items in open_questions:** Is anything done still there, e.g. ticked off, struck through, already bought or decided (rule 2)?
+- [ ] **Decisions without an entry in [decisions](decisions.md):** Every decision has an E number, every rejection a V number, also working rules in a `CLAUDE.md` or a topic file (e.g. rules for orders). Replaced decisions are marked as such, in both directions: “Geändert durch E…” or “Ersetzt durch E…” at the older one, “Ändert E…” at the newer one (form above under “Three kinds of content”).
+- [ ] **Dead references:** Do all links and numbers (E, V, files) point to something that exists and fits?
+- [ ] **References in words:** Is there the section or item that a reference names (e.g. the section “ATO” in [open_questions](open_questions.md) or “see above”), and does it say what the reference promises? A link script only checks targets and anchors.
+- [ ] **After splitting, moving or deleting:** Do the heading and introduction still fit the file, and are references such as “in the rest of the document”, “above” or “below” still correct? Does every file explain its abbreviations itself? Is no heading left without content?
+- [ ] **Date:** Is `updated` in the connection table current, and does no other file have an `updated`?
+- [ ] **Statements about the repo:** Do sentences about folders, files, scripts and the way of working (what exists, what is generated from what, how done items are treated) agree with the repo and the rules, also in the `CLAUDE.md` files and the templates in [working_with_claude](working_with_claude.md)?
+- [ ] **Sources:** Does every file that relies on material from outside name it in the section “Sources” (rule 9), and are origin statements such as “photographed by the user” or “measured” correct?
+- [ ] **File names:** Do the names follow rule 5 (English, snake_case, without a number), also for scripts and tables?
+- [ ] **Comprehensibility:** Can someone new understand every file without knowing the conversations? Are technical terms explained the first time they appear?
+- [ ] **History in the current state:** Do topic files still contain sentences like “before X, changed on …”? They belong in the change log or must go.
+- [ ] **Frontmatter:** Does every file have the required fields with allowed values? Do `description` and `decisions` fit the content?
+- [ ] **README:** Does the README lead to every area, and does its sentence for every area still fit the content? Is there no `index.md`?
+- [ ] **Change log:** Does every change since restructuring B1 have an entry in [`log.md`](../log.md)?
+- [ ] **Archive:** Does the current state only refer to the archive with one sentence and a link? Does no topic file rely on the archive as a source?

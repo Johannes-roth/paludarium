@@ -1,192 +1,192 @@
 ---
 type: topic
 status: current
-description: "Ablauf für Claude bei jedem Übersetzungsschritt aus Teil C und beim Review danach: Regeln, Prüfung, Inhalt des PR, Bedingung für „fertig“."
+description: "Procedure for Claude in every translation step of part C and in the review afterwards: rules, checks, content of the PR, condition for “done”."
 decisions: [E125, E136, E137, E138]
 ---
-# Übersetzungsschritte in Teil C
+# Translation steps in part C
 
-Diese Datei ist für Claude. Der Nutzer startet einen Schritt aus Teil C im [project_plan](project_plan.md#teil-c-übersetzung-ins-englische-e125) mit einer Zeile aus [working_with_claude](working_with_claude.md#vorlagen-für-teil-c-übersetzung), z. B. „Übersetzungsschritt C2b“ oder „Review C2b“. Hier steht, was Claude dann tut (E137). „Der Schritt“ ist im Folgenden der Schritt, den der Nutzer nennt.
+This file is for Claude. The user starts a step of part C in the [project_plan](project_plan.md#part-c-translation-into-english-e125) with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation), e.g. “Übersetzungsschritt C2b” or “Review C2b”. This file says what Claude then does (E137). In the following, “the step” is the step that the user names.
 
-## Für beide
+## For both
 
-- Repo in der Sandbox klonen, `CLAUDE.md` lesen, `main` fetchen.
-- Den Token niemals in Dateien, Commits oder PR-Texte schreiben und nicht im Chat wiederholen.
-- GitHub per REST-API ansprechen. GraphQL ist in den Sitzungen gesperrt, `gh pr …`-Befehle gehen deshalb oft nicht, `gh api repos/…` schon.
-- Lesen:
-  - in [decisions](decisions.md) E125, E136, E137 und E138
-  - das [Glossar](glossary.md) ganz
-  - den Schritt im [project_plan](project_plan.md#teil-c-übersetzung-ins-englische-e125), mit der Liste seiner Dateien und den Hinweisen dazu
+- Clone the repo in the sandbox, read `CLAUDE.md`, fetch `main`.
+- Never write the token into files, commits or PR texts, and do not repeat it in the chat.
+- Talk to GitHub via the REST API. GraphQL is blocked in the sessions, so `gh pr …` commands often do not work, `gh api repos/…` does.
+- Read:
+  - in [decisions](decisions.md) E125, E136, E137 and E138
+  - the [glossary](glossary.md) completely
+  - the step in the [project_plan](project_plan.md#part-c-translation-into-english-e125), with the list of its files and the notes on it
   - [`tools/README.md`](../tools/README.md)
-  - `hardware_design/CLAUDE.md`, wenn der Schritt Dateien dort hat
+  - `hardware_design/CLAUDE.md`, if the step has files there
 
-## Übersetzungsschritt
+## Translation step
 
-### 1. Vorbereiten
+### 1. Prepare
 
-- **Voraussetzung:** Die Schritte vor diesem im project_plan sind gemerged, ebenso PRs mit Entscheidungen, die der Schritt braucht, und es ist kein PR für einen anderen Schritt aus Teil C offen. Wenn nicht, zuerst nachfragen.
-- Zusätzlich lesen:
-  - in [doc_rules](doc_rules.md) Regel 2 und „Frontmatter“
-  - in [open_questions](open_questions.md) unter „Review“ die Funde für den Schritt
-- Branch `claude/<schritt>-<kurzbeschreibung>`, z. B. `claude/c2b-ux-industrial`, nie direkt auf `main`.
-- Früh einen Draft-PR öffnen:
-  - Titel: `[Claude] Umbau <Schritt>: …`
-  - Beschreibung: Checkliste der Arbeitsschritte, oben „Weiter mit Schritt N“
-- Jeden Arbeitsschritt als eigenen Commit sofort pushen und im PR abhaken.
+- **Precondition:** The steps before this one in the project_plan are merged, as are PRs with decisions that the step needs, and no PR for another step of part C is open. If not, ask first.
+- Also read:
+  - in [doc_rules](doc_rules.md) rule 2 and “Frontmatter”
+  - in [open_questions](open_questions.md) under “Review” the findings for the step
+- Branch `claude/<step>-<short-description>`, e.g. `claude/c2b-ux-industrial`, never directly on `main`.
+- Open a draft PR early:
+  - Title: `[Claude] Umbau <Schritt>: …`
+  - Description: checklist of the work steps, at the top “Weiter mit Schritt N”
+- Push every work step as its own commit right away and tick it off in the PR.
 
-### 2. Umfang
+### 2. Scope
 
-Nur die Dateien, die der project_plan beim Schritt nennt. In anderen Dateien nur:
-- Links und Verweise auf Abschnitte, deren Überschrift sich ändert
-- Zitate aus den übersetzten Dateien, die dort jetzt englisch lauten (in C2c „Boot-Schleifen erkennen“ in der Ausfallanalyse)
-- Links auf eine Datei, die der Schritt umbenennt (siehe unten)
-- was der project_plan beim Schritt ausdrücklich nennt
+Only the files that the project_plan names for the step. In other files only:
+- links and references to sections whose heading changes
+- quotes from the translated files that now read in English there (in C2c “Boot-Schleifen erkennen” in the failure analysis)
+- links to a file that the step renames (see below)
+- what the project_plan explicitly names for the step
 
-Nicht tun:
-- inhaltlich etwas ändern, kürzen, ergänzen oder verbessern
-- andere Dateien übersetzen oder das Archiv anfassen
-- Bezeichner, Netznamen oder Schlüssel ändern (C5)
-- Dateinamen ändern. Ausnahme: Passt ein Dateiname nicht mehr zum englischen Begriff aus dem Glossar (in C2b `refill_tanks.md` zu „reservoir“), im PR fragen. Sagt der Nutzer ja: `git mv` als eigener Commit, alle Links im Repo nachziehen (in alten Einträgen von `log.md` nur das Link-Ziel), bei `check_all.py` `NEU=ALT` angeben
-- in decisions mehr ändern als Verweise auf geänderte Abschnittsnamen
-- die Prüfskripte ändern, damit ein Fund verschwindet
-- **neue Funde in open_questions anlegen** (Ausnahme zu Regel 8 in [doc_rules](doc_rules.md)): Was beim Übersetzen auffällt, im Schritt beheben, wenn es klein ist und in den Umfang passt, sonst nur im PR unter „Funde“ nennen. Bestehende Funde für den Schritt abarbeiten und löschen, die Liste wird nicht länger
+Do not:
+- change anything in the content, shorten, add or improve
+- translate other files or touch the archive
+- change identifiers, net names or keys (C5)
+- change file names. Exception: If a file name no longer fits the English term from the glossary (in C2b `refill_tanks.md` for “reservoir”), ask in the PR. If the user says yes: `git mv` as its own commit, update all links in the repo (in old entries of `log.md` only the link target), give `NEWPATH=OLDPATH` to `check_all.py`
+- change more in decisions than references to changed section names
+- change the check scripts to make a finding go away
+- **open new findings in open_questions** (exception to rule 8 in [doc_rules](doc_rules.md)): What you notice while translating, fix in the step if it is small and fits the scope, otherwise only name it in the PR under “Funde”. Work off the existing findings for the step and delete them, the list does not get longer
 
-Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unklare Stellen), das im Chat sagen, bevor du weitermachst.
+If a file seems too difficult for the step (many safety statements, unclear passages), say so in the chat before you carry on.
 
-### 3. Regeln für die Übersetzung
+### 3. Rules for the translation
 
-- **Zeile für Zeile:** Jede deutsche Zeile wird genau eine englische Zeile. Überschriften bleiben Überschriften, Tabellen behalten die Zahl der Zellen, Listen bleiben Listen, Fettes bleibt fett.
-- **Nur die Begriffe aus dem Glossar,** für einen deutschen Begriff immer derselbe englische. Fehlt ein Fachbegriff: im Glossar ergänzen (eigener Commit) und im PR nennen. Das gilt auch für eine Wortwahl aus „Nicht wörtlich übersetzt“, die in anderen Dateien wiederkommt (in C2b „Taste“ → „physical button“): Sie gehört ins Glossar, nicht nur in den PR. Scheint ein Begriff im Glossar falsch oder mehrdeutig: nicht still ändern, im PR fragen.
-- **„Leitung“ hat drei Übersetzungen** (Glossar): Eine Zeile der Verbindungstabelle ist *connection*, auch in „Leitungen und Werte in der [Verbindungstabelle]“. Ein Kabel oder Draht ist *wiring* oder *wire*, z. B. „Leitungen für mindestens 7 A“. Zusammensetzungen bleiben übliches Englisch: *signal line*, *address line*, *positive line*. In C2e stand zuerst zweimal „Wiring in the connection table“.
-- **Teile eines Herstellers** (z. B. die Teile des Terra 30): Namen wie in der englischen Anleitung des Herstellers, wenn es eine gibt (in C2b vom Nutzer so entschieden, z. B. „cascade spillway“, „flow rate controller“). Die Anleitung liegt nicht im Repo (E129), der Link steht unter „Quellen“. Ist sie nicht zu finden, die Wahl im PR nennen.
-- **Schreibweise:** amerikanisches Englisch, Dezimalpunkt. Daten im Text TT.MM.JJJJ, `updated` und Überschriften in `log.md` JJJJ-MM-TT (E136). Währungszeichen vor der Zahl (€99, $25), die Zahl bleibt.
-- **Unverändert bleiben:**
-  - Zahlen und Einheiten
-  - Kennzeichen (R12, GPIO15, X5)
-  - E- und V-Nummern
-  - Netznamen und alles in `Backticks`, außer den Herkunftskennzeichen am Ende einer Aussage (`[Hersteller]`, `[gemessen]` usw.): Sie werden übersetzt, die Wörter stehen im [Glossar](glossary.md#source-tags). `check_lines.py` meldet sie als Fund „code“, das gehört in den PR
-  - Link-Ziele
-  - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
-  - Aufschriften an den Buchsen (E80), sie ändern sich erst in C5
-- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Jedes Label danach im ganzen Repo suchen (außer `archive/`), auch ohne Anführungszeichen (in C2c fehlte „Erledigt“ aus einer Aufzählung „(Gesehen, Erledigt, …)“), Jedes Label kommt ins Glossar (wie „freigeben“ → “Re-enable”). Stellen in noch deutschen Dateien nur im PR nennen, kein Fund in open_questions: Der Schritt, in dem die Datei drankommt, findet das Label im Glossar. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
-- **Frontmatter:** Die `description` wird mit übersetzt, die Werte von `type` und `status` nicht (das macht C2a).
-- **Sicherheitsaussagen genau so stark lassen wie im Original:** muss, nie, nur, sofort, höchstens, mindestens, erst wenn. Nicht verändern:
-  - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
-  - Richtungen: weiter, zurück, über, unter, steigt, fällt (in C2b fehlte einmal „weiter“: „entfernt sich weiter“ wurde „moves away“)
-  - Unterbrechungen: aussetzen, Pause, durchgehend (in C2c wurde „setzt nie aus“ zuerst „never stops“, das lässt kurze Pausen zu, richtig ist „never pauses“)
-  - High/Low, an/aus, offen/zu
-  - sichere Zustände
+- **Line by line:** Every German line becomes exactly one English line. Headings stay headings, tables keep the number of cells, lists stay lists, bold stays bold.
+- **Only the terms from the glossary,** for a German term always the same English one. If a technical term is missing: add it to the glossary (own commit) and name it in the PR. This also applies to a word choice from “Nicht wörtlich übersetzt” that comes back in other files (in C2b “Taste” → “physical button”): It belongs in the glossary, not only in the PR. If a term in the glossary seems wrong or ambiguous: do not change it silently, ask in the PR.
+- **“Leitung” has three translations** (glossary): A row of the connection table is *connection*, also in “Leitungen und Werte in der [Verbindungstabelle]”. A cable or wire is *wiring* or *wire*, e.g. “Leitungen für mindestens 7 A”. Compounds keep the usual English: *signal line*, *address line*, *positive line*. In C2e “Wiring in the connection table” was there twice at first.
+- **Parts from a manufacturer** (e.g. the parts of the Terra 30): names as in the manufacturer's English manual, if there is one (decided like this by the user in C2b, e.g. “cascade spillway”, “flow rate controller”). The manual is not in the repo (E129), the link is under “Sources”. If it cannot be found, name the choice in the PR.
+- **Spelling:** American English, decimal point. Dates in the text DD.MM.YYYY, `updated` and headings in `log.md` YYYY-MM-DD (E136). Currency sign before the number (€99, $25), the number stays.
+- **Stay unchanged:**
+  - numbers and units
+  - designators (R12, GPIO15, X5)
+  - E and V numbers
+  - net names and everything in `backticks`, except the source tags at the end of a statement (`[Hersteller]`, `[gemessen]` etc.): They are translated, the words are in the [glossary](glossary.md#source-tags). `check_lines.py` reports them as finding “code”, that goes into the PR
+  - link targets
+  - part numbers from manufacturers, also with a comma (e.g. “MKDS 3/2-5,08”)
+  - labels on the sockets (E80), they only change in C5
+- **Interface texts** (buttons, menus, messages on the matrix and in the web app, names in Apple Home, mostly in quotation marks): translate them, the interface is English (E138). List each one in the PR under “Texte der Oberfläche”: German, English, number of characters. Then search for every label in the whole repo (except `archive/`), also without quotation marks (in C2c “Erledigt” was missing from a list “(Gesehen, Erledigt, …)”). Every label goes into the glossary (like “freigeben” → “Re-enable”). Name places in files that are still German only in the PR, no finding in open_questions: The step in which the file comes up finds the label in the glossary. Not meant are names of sections of other files (references).
+- **Frontmatter:** The `description` is translated too, the values of `type` and `status` are English since C2a and stay as they are (E136).
+- **Keep safety statements exactly as strong as in the original:** muss (must), nie (never), nur (only), sofort (immediately), höchstens (at most), mindestens (at least), erst wenn (only when). Do not change:
+  - negations, conditions, sequences, limits
+  - directions: weiter (further), zurück (back), über (above), unter (below), steigt (rises), fällt (falls) (in C2b “weiter” was missing once: “entfernt sich weiter” became “moves away”)
+  - interruptions: aussetzen (to pause), Pause (pause), durchgehend (continuously) (in C2c “setzt nie aus” first became “never stops”, which allows short pauses, correct is “never pauses”)
+  - High/Low, an/aus (on/off), offen/zu (open/closed)
+  - safe states
 
-  Nichts abschwächen, nichts verschärfen.
-- **Mehrdeutige Wörter** nach dem Sinn übersetzen und im PR einzeln nennen. Beispiel aus C1: „gesperrt“ hieß dort „not enabled“, nicht „locked out“.
-- **Fehler im Original** wörtlich übersetzen, nicht korrigieren. Im PR unter „Funde“ nennen, nicht in open_questions.
-- **Ändert sich eine Überschrift:** alle Links mit diesem Anker im ganzen Repo nachziehen, ebenso Verweise in Worten. Diese auch ohne Anführungszeichen suchen: jeden alten Abschnittsnamen in Zeilen mit einem Link auf die Datei (in C2d fehlten zuerst „Siehe Pin-Bilanz in [overview]“ und „im Strombedarf ([power_supply])“). Auch kurze, allgemeine Namen wie „Elektrik“ oder „Plan“ suchen, sie gehen leicht unter (in C2e fehlte zuerst „Elektrik“ im project_plan). In noch deutschen Dateien bleibt der Satz deutsch, nur der Abschnittsname wird englisch. Ebenso Zitate des alten Wortlauts (siehe 2. Umfang).
-- **Verweise auf Abschnitte noch deutscher Dateien:** Der Abschnittsname bleibt deutsch und steht in englischen Anführungszeichen, z. B. “Alarmseite” (wie in C2b und C2c). Im PR unter „Deutsch gelassen“ nennen.
-- **Diagramme** (Text in Codeblöcken): Nach dem Übersetzen prüfen, dass Klammern, Pfeile und Beschriftungen noch unter dem stehen, worauf sie zeigen. `check_lines.py` prüft nur die Zahl der Zeilen.
-- **Liest ein Skript Text aus der Datei** (z. B. `build.py` die Tabelle „Hardware“ im project_plan): so übersetzen, dass das Skript ihn weiter findet.
+  Weaken nothing, tighten nothing.
+- **Ambiguous words** are translated by their meaning and named one by one in the PR. Example from C1: “gesperrt” meant “not enabled” there, not “locked out”.
+- **Errors in the original** are translated literally, not corrected. Name them in the PR under “Funde”, not in open_questions.
+- **If a heading changes:** update all links with this anchor in the whole repo, as well as references in words. Search for these also without quotation marks: every old section name in lines with a link to the file (in C2d “Siehe Pin-Bilanz in [overview]” and “im Strombedarf ([power_supply])” were missing at first). Also search for short, general names such as “Elektrik” or “Plan”, they are easily missed (in C2e “Elektrik” in the project_plan was missing at first). In files that are still German, the sentence stays German, only the section name becomes English. The same applies to quotes of the old wording (see 2. Scope).
+- **References to sections of files that are still German:** The section name stays German and is in English quotation marks, e.g. “Alarmseite” (as in C2b and C2c). Name them in the PR under “Deutsch gelassen”.
+- **Diagrams** (text in code blocks): After translating, check that brackets, arrows and labels are still under what they point to. `check_lines.py` only checks the number of lines.
+- **If a script reads text from the file** (e.g. `build.py` the table “Hardware” in the project_plan): translate it so that the script still finds it.
 
 ### 4. Commits
 
-- englisch
-- reine Übersetzung getrennt von allem anderen (Glossar, Links, Funde, Plan)
-- jeden Commit, der nur übersetzt, in `.git-blame-ignore-revs` eintragen
+- in English
+- pure translation separate from everything else (glossary, links, findings, plan)
+- enter every commit that only translates in `.git-blame-ignore-revs`
 
-### 5. Prüfen, bevor du „fertig“ meldest
+### 5. Check before you report “done”
 
 ```
-python3 tools/check_all.py --base origin/main <alle Dateien des Schritts>
+python3 tools/check_all.py --base origin/main <all files of the step>
 ```
 
-Jeder Fund wird behoben oder im PR mit Grund erklärt. Die Zusammenfassung des Skripts kommt in den PR.
+Every finding is fixed or explained in the PR with a reason. The summary of the script goes into the PR.
 
-Zeigt der PR denselben Stand wie der Branch? `gh api repos/Johannes-roth/paludarium/pulls/<N> --jq .head.sha` muss gleich `git rev-parse origin/<branch>` sein. In C2d blieb der PR nach Serverfehlern beim Pushen auf dem vorletzten Commit stehen. Wenn nicht gleich: PR schließen und wieder öffnen.
+Does the PR show the same state as the branch? `gh api repos/Johannes-roth/paludarium/pulls/<N> --jq .head.sha` must be equal to `git rev-parse origin/<branch>`. In C2d the PR stayed on the second-to-last commit after server errors during pushing. If not equal: close the PR and open it again.
 
-### 6. Abschluss
+### 6. Wrap-up
 
-- erledigte Funde in open_questions löschen
-- den Schritt im project_plan löschen und unter „Erledigt“ eintragen, ebenso in der Zeile „Umbau des Repos“ der Tabelle der Prioritäten oben
-- ein englischer Satz in `log.md` (E136)
-- PR-Beschreibung auf Deutsch, mit diesen Abschnitten:
-  - „Gelöscht und wo der Inhalt steht“ (Regel 2 in doc_rules)
-  - „Nicht wörtlich übersetzt“: Stelle, Original, Übersetzung, Grund
-  - „Deutsch gelassen“: Verweise und Aufschriften an den Buchsen
-  - „Texte der Oberfläche“
-  - „Neue Begriffe im Glossar“
-  - „Funde“
-  - „Ergebnis der Prüfung“
-  - „Nicht geprüft“
-- Der PR bleibt ein Draft. Gemergt wird nach dem Review.
+- delete done findings in open_questions
+- delete the step in the project_plan and enter it under “Done”, also in the row “Restructuring of the repo” of the table in “Path to the order”
+- one English sentence in `log.md` (E136)
+- PR description in German, with these sections:
+  - “Gelöscht und wo der Inhalt steht” (rule 2 in doc_rules)
+  - “Nicht wörtlich übersetzt”: place, original, translation, reason
+  - “Deutsch gelassen”: references and labels on the sockets
+  - “Texte der Oberfläche”
+  - “Neue Begriffe im Glossar”
+  - “Funde”
+  - “Ergebnis der Prüfung”
+  - “Nicht geprüft”
+- The PR stays a draft. It is merged after the review.
 
-### Fertig ist der Schritt, wenn
+### The step is done when
 
-- jede Datei, die der project_plan beim Schritt nennt, übersetzt ist
-- `tools/check_all.py` für diese Dateien gelaufen ist und jeder Fund behoben oder im PR erklärt ist
-- die PR-Beschreibung alle Abschnitte aus 6. hat
-- project_plan, open_questions, `log.md` und `.git-blame-ignore-revs` nachgezogen sind, ohne neue Funde in open_questions
-- der PR denselben Stand zeigt wie der Branch
+- every file that the project_plan names for the step is translated
+- `tools/check_all.py` has run for these files and every finding is fixed or explained in the PR
+- the PR description has all sections from 6.
+- project_plan, open_questions, `log.md` and `.git-blame-ignore-revs` are updated, without new findings in open_questions
+- the PR shows the same state as the branch
 
-Am Ende im Chat: was der Nutzer im Diff besonders ansehen soll, mit den Textstellen auf Deutsch und Englisch.
+At the end in the chat: what the user should look at especially in the diff, with the passages in German and English.
 
 ## Review
 
-Immer in einem frischen Chat, ohne Vorwissen. Du kennst den PR nicht und sollst ihn nicht gut finden müssen: Such Fehler. Nichts ändern, nichts pushen, nichts mergen, bis der Nutzer es verlangt.
+Always in a fresh chat, without prior knowledge. You do not know the PR and do not have to like it: Look for errors. Change nothing, push nothing, merge nothing until the user asks for it.
 
-### 1. Vorbereiten
+### 1. Prepare
 
-- Den offenen PR finden, dessen Titel den Schritt nennt (`gh api repos/Johannes-roth/paludarium/pulls`). Gibt es keinen oder mehrere: nachfragen.
-- Den Branch des PR auschecken. Zeigt der PR denselben Stand wie der Branch (siehe 5. Prüfen)? Wenn nicht, ist das ein Fund a).
-- Zusätzlich lesen:
-  - den Abschnitt „Übersetzungsschritt“ oben: Das waren die Regeln für den PR
-  - die PR-Beschreibung
-- Den Schritt im project_plan auf `main` lesen, nicht auf dem Branch, denn dort ist er schon gelöscht.
+- Find the open PR whose title names the step (`gh api repos/Johannes-roth/paludarium/pulls`). If there is none or there are several: ask.
+- Check out the branch of the PR. Does the PR show the same state as the branch (see 5. Check)? If not, that is a finding a).
+- Also read:
+  - the section “Translation step” above: Those were the rules for the PR
+  - the PR description
+- Read the step in the project_plan on `main`, not on the branch, because it is already deleted there.
 
-### 2. Prüfungen selbst wiederholen, den Ergebnissen im PR nicht trauen
+### 2. Repeat the checks yourself, do not trust the results in the PR
 
-- `python3 tools/check_all.py --base origin/main <Dateien des Schritts>`
-- Ist jeder Fund behoben oder im PR erklärt, und stimmt die Erklärung?
-- **Umfang:** `git diff --stat origin/main...HEAD`. Hat sich etwas außerhalb des Schritts geändert, das die Regeln oben nicht erlauben?
-- Enthält ein Commit aus `.git-blame-ignore-revs` mehr als Übersetzung?
+- `python3 tools/check_all.py --base origin/main <files of the step>`
+- Is every finding fixed or explained in the PR, and is the explanation right?
+- **Scope:** `git diff --stat origin/main...HEAD`. Has something changed outside the step that the rules above do not allow?
+- Does a commit from `.git-blame-ignore-revs` contain more than translation?
 
-### 3. Jede geänderte Zeile Deutsch gegen Englisch lesen
+### 3. Read every changed line, German against English
 
 ```
-python3 tools/side_by_side.py --base origin/main <Dateien des Schritts> --context 1
+python3 tools/side_by_side.py --base origin/main <files of the step> --context 1
 ```
 
-Achte besonders auf:
-- **Sicherheitsaussagen:**
-  - muss/nie/nur/sofort/erst wenn
-  - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte, Richtungen
-  - High/Low, an/aus, offen/zu, sichere Zustände
-- **Begriffe:** genau der aus dem Glossar, überall derselbe, keine falschen Freunde. Zum Beispiel ist „eventuell“ nicht „eventually“, „Netzteil“ ist „power supply“, „Versorgung“ ist „supply“.
-- Sätze, die gut klingen, aber etwas anderes sagen als das Original
-- **Ausgelassenes:** Halbsätze, Klammern, Beispiele, Einschränkungen
-- deutsche Reste und Texte der Oberfläche
-- **Verweise** auf Abschnitte anderer Dateien: Stimmen Name und Anker?
-- **Diagramme:** Stehen Klammern, Pfeile und Beschriftungen wie im Original?
+Pay special attention to:
+- **Safety statements:**
+  - muss/nie/nur/sofort/erst wenn (must/never/only/immediately/only when)
+  - negations, conditions, sequences, limits, directions
+  - High/Low, an/aus (on/off), offen/zu (open/closed), safe states
+- **Terms:** exactly the one from the glossary, the same everywhere, no false friends. For example, “eventuell” is not “eventually”, “Netzteil” is “power supply”, “Versorgung” is “supply”.
+- sentences that sound good but say something different from the original
+- **Omissions:** half-sentences, brackets, examples, restrictions
+- German left over and interface texts
+- **References** to sections of other files: Do name and anchor match?
+- **Diagrams:** Are brackets, arrows and labels as in the original?
 
-### 4. Die Listen im PR nachprüfen
+### 4. Check the lists in the PR
 
-- **„Nicht wörtlich übersetzt“:** Ist jede Abweichung richtig begründet?
-- **„Texte der Oberfläche“:** Fehlt ein Text? Nennt der Fund alle Stellen in noch deutschen Dateien? Ist jedes Label kurz genug für die Matrix (etwa 10–12 Zeichen pro Zeile, [device_use](../ux_design/device_use.md))?
-- **Funde:** Stimmt jeder Fund? Ist in open_questions kein neuer Fund dazugekommen?
-- **Glossar:** Sind neue Begriffe eindeutig und stoßen sie nicht mit bestehenden zusammen? Steht jede Wortwahl, die wiederkommt, im Glossar?
+- **“Nicht wörtlich übersetzt”:** Is every deviation justified correctly?
+- **“Texte der Oberfläche”:** Is a text missing? Does the finding name all places in files that are still German? Is every label short enough for the matrix (about 10–12 characters per line, [device_use](../ux_design/device_use.md))?
+- **Findings:** Is every finding right? Has no new finding been added in open_questions?
+- **Glossary:** Are new terms unambiguous, and do they not clash with existing ones? Is every word choice that comes back in the glossary?
 
-### 5. Ergebnis im Chat, auf Deutsch
+### 5. Result in the chat, in German
 
-- Urteil: mergen ja oder nein
-- eine Tabelle: jede Bedingung aus „Fertig ist der Schritt, wenn“ und das Ergebnis
-- jeder Fund mit Datei, Zeile, Deutsch, Englisch, warum falsch und Vorschlag. Sortiert nach:
-  - a) muss vor dem Merge behoben werden
-  - b) sollte behoben werden
-  - c) kann bleiben (nur nennen, kein Fund in open_questions)
-- was du nicht prüfen konntest
-- ob diese Datei etwas klarer sagen sollte, damit der Fehler beim nächsten Schritt nicht wieder passiert
+- Verdict: merge yes or no
+- a table: every condition from “The step is done when” and the result
+- every finding with file, line, German, English, why it is wrong and a suggestion. Sorted by:
+  - a) must be fixed before the merge
+  - b) should be fixed
+  - c) can stay (only name it, no finding in open_questions)
+- what you could not check
+- whether this file should say something more clearly, so that the error does not happen again in the next step
 
-Sagt der Nutzer danach „einarbeiten“, arbeitest du die Funde in den PR ein:
-- auf dem Branch des PR
-- alle Funde a) bis c), soweit sie in den Umfang passen. Nichts in open_questions eintragen
-- `tools/check_all.py` noch einmal laufen lassen
-- die PR-Beschreibung um „Nach dem Review ergänzt“ erweitern
+If the user then says “einarbeiten”, you work the findings into the PR:
+- on the branch of the PR
+- all findings a) to c), as far as they fit the scope. Enter nothing in open_questions
+- run `tools/check_all.py` again
+- extend the PR description with “Nach dem Review ergänzt”
 
-Zum Mergen erinnern: „Create a merge commit“, nicht „Squash“, sonst stimmen die Hashes in `.git-blame-ignore-revs` nicht.
+Remind the user how to merge: “Create a merge commit”, not “Squash”, otherwise the hashes in `.git-blame-ignore-revs` do not match.

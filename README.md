@@ -2,7 +2,7 @@
 
 Ein smartes Nano-Paludarium: ein Steuergerät um ein DOOA System Terra 30, das Temperatur, Nachfüllen, CO2, Dünger und Nebel selbstständig regelt, mit eigener Web-App und Anbindung an Apple Home.
 
-Wo das Projekt steht und was als Nächstes kommt: [`project/overview.md`](project/overview.md#wo-das-projekt-steht), „Wo das Projekt steht“.
+Wo das Projekt steht und was als Nächstes kommt: [`project/overview.md`](project/overview.md#where-the-project-stands), „Where the project stands“.
 
 ## Wo was liegt
 
@@ -17,7 +17,7 @@ Wo das Projekt steht und was als Nächstes kommt: [`project/overview.md`](projec
 | [`archive/`](archive/) | Abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. Nur lesen, wenn danach gefragt wird |
 | [`log.md`](log.md) | Änderungsprotokoll: was sich wann geändert hat, das Neueste oben |
 
-Was in einer Datei steht, zeigt die `description` oben in der Datei (Frontmatter, auf GitHub als kleine Tabelle über dem Text). Eine `index.md` pro Ordner gibt es nicht ([doc_rules](project/doc_rules.md#überblick-ohne-indexmd), E132).
+Was in einer Datei steht, zeigt die `description` oben in der Datei (Frontmatter, auf GitHub als kleine Tabelle über dem Text). Eine `index.md` pro Ordner gibt es nicht ([doc_rules](project/doc_rules.md#overview-without-indexmd), E132).
 
 Die Ordner auf `_design` beschreiben den Entwurf: was gebaut wird und warum. Geplant, sobald die Umsetzung beginnt: der Code im Hauptordner `src/` (E133), darin:
 

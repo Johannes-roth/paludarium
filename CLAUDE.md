@@ -8,11 +8,11 @@ Steuergerät für ein Nano-Paludarium (DOOA System Terra 30) im Schlafzimmer. Es
 
 Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („Vibe-Coding“). Erklärungen kurz und verständlich halten, Fachbegriffe beim ersten Auftreten erklären. Sprache in Gesprächen: **Deutsch**, auch über englische Inhalte. Doku und Commits vorerst Deutsch, ab Teil C des Umbaus Englisch (E125).
 
-Wo das Projekt steht und was als Nächstes kommt: [overview](project/overview.md#wo-das-projekt-steht), „Wo das Projekt steht“, und [project_plan](project/project_plan.md).
+Wo das Projekt steht und was als Nächstes kommt: [overview](project/overview.md#where-the-project-stands), „Where the project stands“, und [project_plan](project/project_plan.md).
 
 ## Regeln, die nie gebrochen werden
 
-Aus den Leitprinzipien in [`project/overview.md`](project/overview.md#die-leitprinzipien):
+Aus den Leitprinzipien in [`project/overview.md`](project/overview.md#the-guiding-principles):
 
 1. **Lebenswichtiges läuft lokal.** Nichts, was die Tiere schützt, darf von WLAN, Apple Home oder dem Backend abhängen.
 2. **Das Gerät hat das letzte Wort.** Befehle von außen sind Wünsche und werden gegen die eigenen Grenzen geprüft.

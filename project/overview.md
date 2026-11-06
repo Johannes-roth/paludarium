@@ -1,66 +1,66 @@
 ---
 type: overview
 status: current
-description: Einstieg ins Projekt mit Zweck, Leitprinzipien, dem System auf einen Blick und dem Stand des Projekts.
+description: Introduction to the project with its purpose, guiding principles, the system at a glance and the state of the project.
 decisions: [E1, E2, E5, E6, E9, E14, E25, E58]
 ---
-# Smartes Nano-Paludarium – Projektübersicht
+# Smart Nano Paludarium – Project Overview
 
-## Worum es geht
+## What this is about
 
-Ein vollautomatisiertes Nano-Paludarium (Wasser- und Landteil) im Schlafzimmer. Es hält die Wassertemperatur bei ca. 22 °C, füllt verdunstetes Wasser nach (ATO), dosiert CO2 und Dünger und erzeugt Nebel. Es soll **allein zuverlässig funktionieren** und gleichzeitig ein **vernetztes Smart Device** sein: mit eigener Plattform für Logging, Protokoll und Erinnerungen und mit Anbindung an Apple Home.
+A fully automated nano paludarium (water and land part) in the bedroom. It keeps the water temperature at approx. 22 °C, refills evaporated water (ATO), doses CO2 and fertilizer and makes fog. It should **work reliably on its own** and at the same time be a **connected smart device**: with its own platform for logging, event log and reminders and with a connection to Apple Home.
 
-Motivation: Auf dem Markt gibt es nur Einzellösungen (ATO hier, Dosierpumpe da), die nichts voneinander wissen. Dieses Gerät kennt alles gleichzeitig. Außerdem ist es ein Lernprojekt: Vibe-Coding, Hardware, 3D-Druck.
+Motivation: The market only has stand-alone solutions (an ATO here, a dosing pump there) that know nothing about each other. This device knows everything at the same time. It is also a learning project: vibe coding, hardware, 3D printing.
 
-Das Gerät wird um ein vorhandenes Becken gebaut: **DOOA System Terra 30** (30 × 30 × 40 cm, ca. 10 L, Filter hinter der Rückwand) mit Mistflow-Nebler und Sol-Stand-G-Leuchte. Details in [industrial_design/paludarium.md](../industrial_design/paludarium.md).
+The device is built around an existing tank: **DOOA System Terra 30** (30 × 30 × 40 cm, approx. 10 L, filter behind the rear wall) with Mistflow fogger and Sol Stand G lamp. Details in [industrial_design/paludarium.md](../industrial_design/paludarium.md).
 
-## Die Leitprinzipien
+## The guiding principles
 
-Diese Prinzipien stehen über allen Einzelentscheidungen. Wenn später eine neue Frage auftaucht, sollte die Antwort zu ihnen passen.
+These principles stand above all individual decisions. If a new question comes up later, the answer should fit them.
 
-1. **Die Tiere hängen von nichts ab außer dem Gerät.** Alles Lebenswichtige läuft lokal. WLAN, Apple Home und Cloud bringen nur Komfort (*graceful degradation*).
-2. **Das Gerät hat immer das letzte Wort.** Apple Home und Plattform äußern Wünsche, das Gerät prüft sie gegen seine eigenen Grenzen.
-3. **Sichere Zustände werden in Hardware festgelegt**, nicht in Software. Für die gefährlichsten Fehler gibt es eine Barriere außerhalb der Firmware. Sicher heißt meist „aus“, bei der Umwälzpumpe als Lebenserhaltung aber „an“ (E5, E58).
-4. **Nach einem Fehler wird nichts nachgeholt.** Neustart in einen definierten Zustand, dann normal weiter.
-5. **Calm Tech.** Dunkel und still ist der Normalzustand. Das System wird nur so laut, wie es die Lage erfordert, und eskaliert schrittweise.
-6. **So wenige Dienste wie möglich.** Jeder Account, jedes Abo und jeder Fremddienst ist eine zusätzliche Fehlerquelle.
-7. **Reasonable bleiben.** Die realistischen Fehler abfangen, kein Atomkraftwerk bauen.
+1. **The animals depend on nothing but the device.** Everything vital runs locally. Wi-Fi, Apple Home and the cloud only bring convenience (*graceful degradation*).
+2. **The device always has the last word.** Apple Home and the platform make requests, the device checks them against its own limits.
+3. **Safe states are set in hardware**, not in software. For the most dangerous faults there is a barrier outside the firmware. Safe usually means “off”, but for the circulation pump, as life support, it means “on” (E5, E58).
+4. **After a fault, nothing is made up.** Restart into a defined state, then carry on normally.
+5. **Calm Tech.** Dark and quiet is the normal state. The system only gets as loud as the situation requires, and escalates step by step.
+6. **As few services as possible.** Every account, every subscription and every third-party service is an additional source of error.
+7. **Stay reasonable.** Catch the realistic faults, do not build a nuclear power plant.
 
-## Das System auf einen Blick
+## The system at a glance
 
 ```
 ┌──────────────────────────────────────────────────────────────┐
-│ SCHICHT 3 · CLOUD-PLATTFORM (Komfort, Gedächtnis)            │
-│ Backend: Messwert-Historie, Ereignisprotokoll, Erinnerungen, │
-│ Einstellungen, Wächter (Heartbeat), Push-Nachrichten         │
-│ Web-App (PWA) auf iPhone & iPad                              │
+│ LAYER 3 · CLOUD PLATFORM (convenience, memory)               │
+│ Backend: measurement history, event log, reminders, settings,│
+│ alive-signal monitor (alive signal), push notifications      │
+│ Web app (PWA) on iPhone & iPad                               │
 └───────────────▲──────────────────────────────────────────────┘
-                │ Gerät baut Verbindung von innen nach außen auf
+                │ Device establishes the connection from inside to outside
 ┌───────────────┴──────────────────────────────────────────────┐
-│ SCHICHT 2 · HEIMNETZ (Koordination, lokal)                   │
-│ Apple TV als Home-Hub · Matter über WLAN                     │
-│ iPhone-Aufwach-Automation · Matter-Steckdose (Beckenlicht)   │
+│ LAYER 2 · HOME NETWORK (coordination, local)                 │
+│ Apple TV as home hub · Matter over Wi-Fi                     │
+│ iPhone wake-up automation · Matter outlet (tank lamp)        │
 └───────────────▲──────────────────────────────────────────────┘
                 │ Matter
 ┌───────────────┴──────────────────────────────────────────────┐
-│ SCHICHT 1 · GERÄT (Leben, autark)                            │
-│ ESP32 · Regelung · Sicherheitsregeln · Diagnosen · RTC       │
-│ LED-Matrix, Encoder mit Druckfunktion, Piezo                 │
-│ Externer Watchdog + Hauptschalter · Thermostat im Heizer     │
+│ LAYER 1 · DEVICE (life, self-sufficient)                     │
+│ ESP32 · control · safety rules · diagnostics · RTC           │
+│ LED matrix, encoder with press function, piezo               │
+│ External watchdog + main switch · built-in heater thermostat │
 └───────────────▲──────────────────────────────────────────────┘
                 │ 12 V
-        Externes Tischnetzteil (hinter dem Schrank)
+        External desktop power supply (behind the cabinet)
 ```
 
-Fällt Schicht 3 aus, fehlen Statistik und Erinnerungen. Fällt Schicht 2 aus, steuert man am Gerät selbst und das Licht schaltet nicht automatisch. Den Tieren passiert in keinem Fall etwas.
+If layer 3 fails, statistics and reminders are missing. If layer 2 fails, you control things on the device itself and the light does not switch automatically. In no case does anything happen to the animals.
 
-Die Begriffe im Schaubild kurz erklärt: Der **ESP32** ist ein kleiner Mikrocontroller mit WLAN, das „Gehirn“ des Geräts. Die **RTC** (*Real-Time Clock*) ist eine Uhr mit eigener Batterie, sie läuft auch ohne Strom und Internet weiter. Der **Watchdog** ist ein kleiner Aufpasser-Chip: Meldet sich die Firmware nicht mehr, schaltet er die Lasten ab und startet neu. Der **Hauptschalter** ist ein elektronischer Schalter vor den kritischen Lasten, er ist nur an, wenn ESP32 und Watchdog zustimmen. Bedient wird das Gerät über einen **Encoder**, einen drückbaren Drehknopf mit Rasten, Töne kommen von einem **Piezo**, einem kleinen Tongeber. **Matter** ist ein offener Smart-Home-Standard, über den das Gerät mit Apple Home spricht. Der **Home-Hub**, hier ein Apple TV, führt die Apple-Home-Automationen zu Hause aus. Die **PWA** ist eine Webseite, die sich auf dem Home-Bildschirm wie eine App verhält. Beim **Heartbeat** meldet sich das Gerät regelmäßig beim Backend, bleibt die Meldung aus, schlägt der Wächter Alarm. Zum Nachschlagen stehen diese und weitere Begriffe im [Glossar](glossary.md).
+The terms in the diagram, briefly explained: The **ESP32** is a small microcontroller with Wi-Fi, the “brain” of the device. The **RTC** (*Real-Time Clock*) is a clock with its own battery, it also keeps running without power and internet. The **watchdog** is a small supervisor chip: If the firmware no longer reports in, it switches the loads off and restarts. The **main switch** is an electronic switch in front of the critical loads, it is only on when the ESP32 and the watchdog agree. The device is operated with an **encoder**, a pressable rotary knob with detents, sounds come from a **piezo**, a small sounder. **Matter** is an open smart-home standard that the device uses to talk to Apple Home. The **home hub**, here an Apple TV, runs the Apple Home automations at home. The **PWA** is a website that behaves like an app on the home screen. With the **alive signal** the device reports to the backend at regular intervals, if the report is missing, the alive-signal monitor raises an alarm. For looking things up, these and further terms are in the [glossary](glossary.md).
 
-## Wo das Projekt steht
+## Where the project stands
 
-- **Konzept:** Die Hardware-Komponenten sind gewählt, die Teile für Prio 1–4 sind bestellt (31.10.2026, [Bestellliste](../hardware_design/procurement/order_list.md)). Das Interaktionskonzept am Gerät steht (E59–E66). Noch kein Code im Repo.
-- **Vorgehen:** agil in Stufen (E72). Reihenfolge und Prioritäten stehen in [project_plan](../project/project_plan.md), Heizen und Kühlen kommen zuletzt.
-- **Technik-Review durchgeführt, mit Lücken** ([Protokoll im Archiv](../archive/15_review_protokoll.md)): [Verbindungstabelle](../hardware_design/connection_table.md), [Ausfallanalyse](../hardware_design/failure_analysis.md), Checkliste nach Fehlerklassen und zweiter Blick von außen. Was er nicht oder nur grob geprüft hat, steht in [open_questions](../project/open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt.
-- **Umbau des Repos:** Teil A (Funde aus dem Technik-Review), Teil B (neue Struktur und Doku-Review) und aus Teil C der Schritt C1 (Glossar, Verbindungstabelle und Aufbauplan auf Englisch) sind abgeschlossen, Einzelheiten in [log.md](../log.md). Offen sind der Rest von Teil C (Übersetzung ins Englische, E125) und Teil D (Vorbereitung auf den Code), Plan in [project_plan](../project/project_plan.md#umbau-des-repos-e107), „Umbau des Repos“.
-- **Als Nächstes:** Aufbau auf dem Breadboard, beginnend mit dem Display ([project_plan](../project/project_plan.md)). Vor dem ersten Code: die offenen Vorschläge aus dem zweiten Blick entscheiden ([open_questions](../project/open_questions.md), „Review“), dann Teil D des Umbaus, der Rest von Teil C kann parallel laufen.
-- **Größte offene Entscheidung für die Umsetzung:** der Backend-Dienst ([platform](../software_design/platform.md)). Alle übrigen offenen Fragen stehen in [open_questions](../project/open_questions.md).
+- **Concept:** The hardware components are chosen, the parts for Prio 1–4 are ordered (31.10.2026, [order list](../hardware_design/procurement/order_list.md)). The interaction concept on the device is in place (E59–E66). No code in the repo yet.
+- **Approach:** agile, in stages (E72). Order and priorities are in [project_plan](../project/project_plan.md), heating and cooling come last.
+- **Technical review done, with gaps** ([report in the archive](../archive/15_review_protokoll.md)): [connection table](../hardware_design/connection_table.md), [failure analysis](../hardware_design/failure_analysis.md), checklist by error classes and a second look from outside. What it did not check or only roughly checked is in [open_questions](../project/open_questions.md), “Review”, and is caught up on before the respective step.
+- **Restructuring of the repo:** Part A (findings from the technical review), part B (new structure and documentation review) and, from part C, the steps C1 to C2f (glossary, connection table, assembly plan, frontmatter values and most topic files in English) are complete, details in [log.md](../log.md). Still open are the rest of part C (translation into English, E125) and part D (preparation for the code), plan in [project_plan](../project/project_plan.md#restructuring-of-the-repo-e107), “Restructuring of the repo”.
+- **Next:** Build on the breadboard, starting with the display ([project_plan](../project/project_plan.md)). Before the first code: decide the open proposals from the second look ([open_questions](../project/open_questions.md), “Review”), then part D of the restructuring, the rest of part C can run in parallel.
+- **Biggest open decision for the implementation:** the backend service ([platform](../software_design/platform.md)). All other open questions are in [open_questions](../project/open_questions.md).

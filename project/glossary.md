@@ -65,6 +65,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 |---|---|---|
 | Absturz | crash | |
 | Ausfallanalyse, Ausfallszenario | failure analysis, failure scenario | The [failure analysis](../hardware_design/failure_analysis.md) goes through the device part by part. The failure scenarios for the whole system are in [safety](../software_design/firmware/safety.md) |
+| Ausfallart | failure mode | One way a part can fail: stays off, stays on, gives wrong values, hangs, loses its supply, loose or broken cable, short circuit. The failure analysis goes through them for each part (FMEA, [review](review.md)) |
 | Bauteiltest | component test | Test of single parts, started by hand in maintenance |
 | durchlegiert | shorted | A transistor that has failed as a permanent short and always conducts |
 | Ebene der Sicherheit | safety layer | One of the three safety layers in [safety](../software_design/firmware/safety.md): software, independent supervisor, passive physics. Always “safety layer”, so that “layer 2” is not confused with the layers of the architecture (Schicht) |
@@ -172,6 +173,27 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Reserve (Spalte Prio) | Spare | Kept free |
 | Stufe | stage | Stage 1–4 of the temperature plan in the [project plan](project_plan.md) |
 | Zielbild | target design | The device as finally intended, including the later stages |
+
+## Documentation and process
+
+| German | English | Meaning |
+|---|---|---|
+| Änderungsprotokoll | change log | [`log.md`](../log.md): what changed when, newest first, one sentence per PR (E127, E132) |
+| Bedingung für „fertig“ | condition for “done” | A condition that can be checked and says when a task is finished, e.g. “tests pass” (E126, [working_with_claude](working_with_claude.md)) |
+| Doku-Review | documentation review | Review of whether the concept is free of contradictions, current and understandable ([doc_rules](doc_rules.md), [review](review.md)). Not the technical review (Technik-Review) |
+| Durchgang (eines Reviews) | pass | One run of a review step over its material, e.g. the pass of step 3 over the whole connection table. Not a loop cycle (Durchlauf) |
+| Fehlerklasse | error class | One kind of error that the checklist of the technical review goes through for every connection, e.g. ground and return currents ([review](review.md)) |
+| Fund (aus einem Review oder einer Prüfung) | finding | Something a review or a check script found. Open ones are collected in [open_questions](open_questions.md), “Review” |
+| Leitprinzipien | guiding principles | The seven principles in the [overview](overview.md) that stand above all single decisions |
+| Prüfskript | check script | Script in [`tools/`](../tools/README.md) that checks a translation step before it is called done (E137) |
+| Stufenplan (Temperatur) | temperature stage plan | The four stages of heating and cooling in the [project plan](project_plan.md), see Stufe |
+| Technik-Review | technical review | Review of whether the parts fit together and what happens when one fails ([review](review.md), E107). Not the documentation review (Doku-Review) |
+| Themendatei | topic file | File that describes the current state of one topic (`type: topic`) |
+| Übersetzungsschritt | translation step | One of the steps C2a, C2b, … of part C, run by [translation_steps](translation_steps.md) (E137) |
+| Umbau (des Repos) | restructuring | The restructuring of the repo in parts A to D ([project plan](project_plan.md), E107). “Umbau” in the title of a PR stays German |
+| Vorlage | template | Text that the user copies into a chat to start a task ([working_with_claude](working_with_claude.md)) |
+| Wunsch des Nutzers | user's wish | Note on where a decision comes from: the user asked for it. Not a request from outside (Wunsch, Befehl von außen) |
+| zweiter Blick (von außen) | second look (from outside) | Step 4 of the technical review: someone who did not write the concept checks it, in a fresh chat ([review](review.md)) |
 
 ## Circuit and parts
 
@@ -284,6 +306,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Hinweise (von `build.py`) | warnings | Inconsistencies in the connection table found by `build.py`. With `--check` the script then exits with an error |
 | Netzliste | netlist | `connections.json`, the machine-readable list of parts and connections |
 | Prüfen beim Aufbau | Checks during assembly | Section of the connection table |
+| Schaltplan | schematic | Drawing of the circuit, later in KiCad. Until then the connection table takes its place ([review](review.md)) |
 | Schild (im Aufbauplan) | badge | Small sign on a part instead of a drawn supply link |
 | Verbindung (im Aufbauplan) | link | Line drawn between two parts, can combine several connections |
 | Verbindungstabelle | connection table | The only place for pins, connections and part values |
@@ -311,7 +334,7 @@ The keys of the frontmatter are English already. Its values switch to English in
 
 ## German abbreviations in identifiers
 
-Some identifiers still use German words or abbreviations. They are renamed in C5 of the [project plan](project_plan.md#teil-c-übersetzung-ins-englische-e125), until then they stay as they are:
+Some identifiers still use German words or abbreviations. They are renamed in C5 of the [project plan](project_plan.md#part-c-translation-into-english-e125), until then they stay as they are:
 
 | Identifier | German | English |
 |---|---|---|
@@ -319,5 +342,5 @@ Some identifiers still use German words or abbreviations. They are renamed in C5
 | `HEIZ−`, layout part `HEIZ` | Heizer | heater |
 | `UWP−`, layout part `UWP` | Umwälzpumpe | circulation pump |
 | layout part `DUENG` | Dünger | fertilizer |
-| labels on the jacks „NEBEL 24 V“, „HEIZER“ (E80) | Nebel, Heizer | fog, heater |
+| labels on the sockets „NEBEL 24 V“, „HEIZER“ (E80) | Nebel, Heizer | fog, heater |
 | keys in `connections.json` and `layout.json`, names in `build.py` and `template.html` (e.g. `leitungen`, `bauteile`, `extern`, `am_kabel`) | | |

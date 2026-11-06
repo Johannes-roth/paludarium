@@ -1,113 +1,113 @@
 ---
 type: review
 status: current
-description: Verfahren des Technik-Reviews in vier Schritten mit der Checkliste nach Fehlerklassen, wann Schritte wiederholt werden, und Verweis auf den Doku-Review.
+description: Procedure of the technical review in four steps with the checklist by error classes, when steps are repeated, and a reference to the documentation review.
 decisions: [E47, E107]
 ---
 # Review
 
-*Die Checklisten wachsen mit: Jedes Mal, wenn eine neue Art von Fehler auffällt, kommt sie dazu.*
+*The checklists grow with it: Every time a new kind of error is noticed, it is added.*
 
-Zwei Arten von Review:
+Two kinds of review:
 
-1. **Technik-Review:** Passen die Bauteile zusammen? Was passiert, wenn eines ausfällt?
-2. **Doku-Review:** Ist das Konzept widerspruchsfrei, aktuell und verständlich?
+1. **Technical review:** Do the parts fit together? What happens if one of them fails?
+2. **Documentation review:** Is the concept free of contradictions, current and understandable?
 
-Wann: Der **große Technik-Review** lief, als alle Hardware-Komponenten standen, in allen vier Schritten, aber mit Lücken. Was er nicht oder nur grob geprüft hat, steht in [open_questions](open_questions.md), „Review“, und wird vor dem jeweiligen Schritt nachgeholt. Der **Doku-Review** kommt bei jedem Meilenstein (z. B. Hardware vollständig, vor dem Breadboard, vor dem Gehäuse). Der erste vollständige Doku-Review lief als B7 im Umbau des Repos, nach der Bestellung und vor dem ersten Code (E107, Einzelheiten in [log.md](../log.md)). Beide am besten mit frischem Blick, also von jemandem ohne Vorwissen aus den Gesprächen: ein separater Claude-Durchgang und, wo möglich, Menschen mit Erfahrung (z. B. das Forum mikrocontroller.net).
+When: The **big technical review** ran when all hardware components were settled, in all four steps, but with gaps. What it did not check or only roughly checked is in [open_questions](open_questions.md), “Review”, and is caught up on before the respective step. The **documentation review** comes at every milestone (e.g. hardware complete, before the breadboard, before the enclosure). The first complete documentation review ran as B7 in the restructuring of the repo, after the order and before the first code (E107, details in [log.md](../log.md)). Both are best done with a fresh eye, that is by someone without prior knowledge from the conversations: a separate Claude pass and, where possible, people with experience (e.g. the forum mikrocontroller.net).
 
 ---
 
-## Teil 1 · Technik-Review
+## Part 1 · Technical review
 
-### Warum
+### Why
 
-Viele Fehler entstehen an den **Schnittstellen zwischen Teilen**: Jedes Teil ist für sich richtig, nur zusammen passt es nicht. Beim Lesen einer Bauteilliste fallen sie nicht auf. Beispiele aus den Gesprächen vom 22. und 23.10.2026:
+Many errors arise at the **interfaces between parts**: Every part is correct on its own, only together they do not fit. When reading a parts list, they go unnoticed. Examples from the conversations of 22 and 23.10.2026:
 
-- Ein Hauptschalter auf der Masse-Seite hätte im Notfall Ströme über die Signalleitungen in den ESP32 geschickt ([watchdog_main_switch](../hardware_design/watchdog_main_switch.md)).
-- Das Systemschema zeigte den Sicherungsblock **vor** dem Hauptschalter. Dann hätte ein einzelner Schalter mehrere getrennt abgesicherte Zweige schalten müssen, was nicht geht ([power_supply](../hardware_design/power_supply.md), E48).
-- Die 10-A-Sicherung im Peltier-Zweig löst bei einem Kurzschluss vermutlich nicht aus, weil das Netzteil vorher selbst abschaltet. Erst das Datenblatt des Netzteils hat das gezeigt ([power_supply](../hardware_design/power_supply.md), E48).
-- Laut Bedienkonzept sollte der Wartungsmodus „alle Pumpen“ stoppen, laut Hardware hing die Umwälzpumpe aber ungeschaltet am 5-V-Kreis. Beim Wasserwechsel wäre sie trocken gelaufen (E58). Fiel erst auf, als Bedienkonzept und Hardware nebeneinander gelesen wurden.
+- A main switch on the ground side would have sent currents through the signal lines into the ESP32 in an emergency ([watchdog_main_switch](../hardware_design/watchdog_main_switch.md)).
+- The system diagram showed the fuse block **in front of** the main switch. Then a single switch would have had to switch several separately fused branches, which does not work ([power_supply](../hardware_design/power_supply.md), E48).
+- The 10 A fuse in the Peltier branch probably does not blow in a short circuit, because the power supply switches itself off first. Only the datasheet of the power supply showed that ([power_supply](../hardware_design/power_supply.md), E48).
+- According to the operating concept, maintenance mode was to stop “all pumps”, but according to the hardware the circulation pump was connected to the 5 V circuit without a switch. During a water change it would have run dry (E58). This was only noticed when the operating concept and the hardware were read side by side.
 
-### Schritt 1 · Schaltplan statt Bauteilliste
+### Step 1 · Schematic instead of parts list
 
-Jede Leitung wird gezeichnet: woher, wohin, welche Spannung, auf welche Masse bezogen. Zuerst als **Verbindungstabelle**, später als Schaltplan (KiCad, kostenlos). Das ist ohnehin der Schritt vor dem Breadboard. **Ergebnis:** [hardware_design/connection_table.md](../hardware_design/connection_table.md), mit einer zusätzlichen Spalte „Prio“ (Hardware-Priorität aus [project_plan](project_plan.md)).
+Every connection is drawn: from where, to where, which voltage, relative to which ground. First as a **connection table**, later as a schematic (KiCad, free). That is the step before the breadboard anyway. **Result:** [hardware_design/connection_table.md](../hardware_design/connection_table.md), with an additional column “Prio” (hardware priority from the [project_plan](project_plan.md)).
 
-| Von | Nach | Signal / Strom | Spannung | Bezug | Ausführung | Bemerkung |
+| From | To | Signal / current | Voltage | Relative to | Wiring | Remarks |
 |---|---|---|---|---|---|---|
-| *Beispiel:* ESP32 GPIOx | BC547 Nr. 1, Basis (über 10 kΩ) | Freigabe Hauptschalter | 3,3 V | GND | Stiftleiste | Pull-down an der Basis |
-| *Beispiel:* Hauptschalter | F2 (10 A) | 12 V, bis 10 A | 12 V | GND | Schraubklemme 5,08 mm | Leitung 1,5 mm² |
+| *Example:* ESP32 GPIOx | BC547 no. 1, base (via 10 kΩ) | Enable main switch | 3.3 V | GND | Pin header | Pull-down at the base |
+| *Example:* Main switch | F2 (10 A) | 12 V, up to 10 A | 12 V | GND | Screw terminal 5.08 mm | Wire 1.5 mm² |
 
-Die Spalte **Ausführung** legt pro Verbindung fest, wie sie auf den EPLZON-Platinen umgesetzt wird: Stiftleiste (Signale, unter ca. 3 A), Schraubklemme 5,08 mm (Leistungspfade) oder verlötet (E49, [enclosure](../industrial_design/enclosure.md)).
+The column **Wiring** sets for each connection how it is made on the EPLZON boards: pin header (signals, below approx. 3 A), screw terminal 5.08 mm (power paths) or soldered (E49, [enclosure](../industrial_design/enclosure.md)).
 
-### Schritt 2 · Ausfallanalyse pro Bauteil (vereinfachte FMEA)
+### Step 2 · Failure analysis per part (simplified FMEA)
 
-Die FMEA (*Failure Mode and Effects Analysis*) geht für jedes Teil durch, wie es ausfallen kann und was dann passiert. Vereinfacht heißt hier: eine Zeile pro Bauteil. Steht bei einer gefährlichen Folge in der Spalte „Wer merkt es?“ **„niemand“**, ist eine Lücke gefunden.
+The FMEA (*Failure Mode and Effects Analysis*) goes through, for every part, how it can fail and what happens then. Simplified here means: one row per part. If, for a dangerous consequence, the column “Who notices?” says **“nobody”**, a gap has been found.
 
-**Nicht jede Lücke braucht neue Hardware (E104).** Neue Teile nur, wenn ohne sie ein Fehler die Tiere oder die Pflanzen gefährden kann (Pflanzen ohne Nebel gehen schnell ein), den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Das gilt für alle weiteren Schritte des Reviews.
+**Not every gap needs new hardware (E104).** New parts only if, without them, a fault that nobody notices can endanger the animals or the plants (plants without fog die quickly), and if a few simple parts are enough. Otherwise a simple rule in the firmware or a deliberately accepted residual risk. This applies to all further steps of the review.
 
-| Bauteil | Wie kann es ausfallen? | Was passiert im Becken? | Wer merkt es? | Was schützt? |
+| Part | How can it fail? | What happens in the tank? | Who notices? | What protects? |
 |---|---|---|---|---|
-| *Beispiel:* D4184 Heizer | Legiert durch (leitet dauerhaft) | Heizt ohne Ende | Firmware (Temperatur steigt) | Hauptschalter, fester Thermostat im Heizer (grob, bis ca. 28,5 °C) |
-| *Beispiel:* Peltier-Zweig | Kurzschluss | Ganzes Gerät startet neu, Netzteil schaltet kurz ab | Firmware (Neustart nach Freigabe, E48) | Hauptschalter beim Neustart aus, Sperre nach N Versuchen |
+| *Example:* D4184 heater | Shorted (conducts permanently) | Heats without stopping | Firmware (temperature rises) | Main switch, fixed built-in heater thermostat (coarse, up to approx. 28.5 °C) |
+| *Example:* Peltier branch | Short circuit | The whole device restarts, the power supply switches off briefly | Firmware (restart after enable, E48) | Main switch off at the restart, lockout after N attempts |
 
-Ausfallarten, die man für jedes Teil durchgeht: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss.
+Failure modes to go through for every part: stays off · stays on · gives wrong values · hangs · supply missing · cable disconnected or loose contact · short circuit.
 
-**Ergebnis:** [hardware_design/failure_analysis.md](../hardware_design/failure_analysis.md), mit einer Spalte „Bewertung“ und einem Abschnitt „Gemeinsame Ursachen“. Entscheidungen daraus: E104, E105, V68, V69.
+**Result:** [hardware_design/failure_analysis.md](../hardware_design/failure_analysis.md), with a column “Bewertung” and a section “Gemeinsame Ursachen”. Decisions from it: E104, E105, V68, V69.
 
-### Schritt 3 · Checkliste nach Fehlerklassen
+### Step 3 · Checklist by error classes
 
-Für jede Verbindung und jeden Betriebszustand. Grundlage ist die [Verbindungstabelle](../hardware_design/connection_table.md), **zuerst die Leitungen und Teile mit Prio 1 und 2**, denn die werden zuerst bestellt (E107).
+For every connection and every operating state. The basis is the [connection table](../hardware_design/connection_table.md), **first the connections and parts with Prio 1 and 2**, because they are ordered first (E107).
 
-**Durchgang für die ganze Tabelle, mit Lücken** (alle Prio, Wunsch des Nutzers): Protokoll im Archiv mit „[Funde aus Schritt 3](../archive/15_review_protokoll.md#funde-aus-schritt-3-28102026)“ und „[Grenzen dieses Durchgangs](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)“, Entscheidungen E108–E112 in [decisions](decisions.md). Die Kästchen bleiben leer, die Liste gilt für jeden weiteren Durchgang.
+**Pass over the whole table, with gaps** (all priorities, user's wish): report in the archive under “[Funde aus Schritt 3](../archive/15_review_protokoll.md#funde-aus-schritt-3-28102026)” and “[Grenzen dieses Durchgangs](../archive/15_review_protokoll.md#grenzen-dieses-durchgangs-ehrliche-einordnung-28102026)”, decisions E108–E112 in [decisions](decisions.md). The boxes stay empty, the list applies to every further pass.
 
-- [ ] **Masse und Rückströme:** Wird irgendwo eine Masse geschaltet? Wohin fließt der Strom, wenn ein Teil stromlos ist, aber noch Signalleitungen hat?
-- [ ] **Zustandswechsel:** Was passiert beim Einschalten, Booten, Absturz, Reset, Abschalten, Firmware-Update? Was tun die Pins in jeder dieser Phasen?
-- [ ] **Sicherer Zustand pro Last:** Ist „aus“ wirklich für jede Last der sichere Zustand? Lebenserhaltung (z. B. Umwälzpumpe, E58) kann die Ausnahme sein.
-- [ ] **Betriebsmodi gegen Hardware:** Kann die Hardware alles, was ein Modus verspricht (z. B. „Wartung stoppt alle Pumpen“)? Hat jede Last, die ein Modus schalten soll, einen Schalter?
-- [ ] **Spannungspegel:** 3,3 V gegen 5 V gegen 12 V. Erkennt jeder Eingang den Pegel sicher? Verträgt jeder Eingang die höchste Spannung, die anliegen kann?
-- [ ] **Offene Eingänge:** Was passiert, wenn ein Eingang offen hängt (Pin hochohmig, Kabel ab)? Ist der Zustand dann sicher?
-- [ ] **Einschaltströme und Spannungseinbrüche:** Motoren, Kondensatoren, Peltier. Kann ein Anlaufstrom den ESP32 zurücksetzen? Kann der Ladestrom der Kondensatoren hinter einem Schalter das Netzteil abschalten lassen (sanftes Einschalten, E48)?
-- [ ] **Strombelastbarkeit:** Stecker, Buchsenleisten (meist nur 3 A), Leitungen, Leiterbahnen, Sicherungshalter (manche nur 6,3 A). Alles **vor** den Zweigsicherungen muss den Höchststrom des Netzteils aushalten (20 A, E49).
-- [ ] **Reihenfolge von Schaltern und Sicherungen:** Sitzt jede Sicherung so, dass sie wirklich nur ihren Zweig schützt? Kann ein gemeinsamer Schalter dahinter überhaupt noch getrennte Zweige schalten?
-- [ ] **Auslösen der Sicherungen:** Fließt bei einem Kurzschluss genug Strom, damit die Sicherung auslöst, bevor das Netzteil selbst abschaltet (Hiccup-Modus)? Was passiert sonst mit dem Rest des Geräts?
-- [ ] **Neustart-Schleifen:** Kann ein Fehler das Gerät immer wieder neu starten lassen, ohne dass jemand mitzählt (Watchdog, Kurzschluss, Absturz beim Einschalten einer Last)?
-- [ ] **Wärme:** Was wird warm? Ist Luft da? Kühlkörper nötig?
-- [ ] **Feuchte, Nebel, Kondensat:** Wo kann Wasser hin? Läuft Kondensat von der Elektronik weg?
-- [ ] **Verwechselbare Stecker:** Kann man etwas falsch herum oder an die falsche Buchse stecken?
-- [ ] **Störungen:** Motoren, Ultraschall, WLAN, PWM neben empfindlichen Sensorleitungen?
-- [ ] **Unabhängigkeit der Schutzschichten:** Hängen zwei Schutzschichten heimlich vom selben Bauteil ab (gleiche Versorgung, gleicher Bus, gleiche Firmware)?
-- [ ] **Datenblatt der Versorgung:** Wie verhält sich das Netzteil bei Überlast und Kurzschluss? Passt das zu Sicherungen und Firmware?
-- [ ] **Ersetzte Teile:** Wurde ein Teil ersetzt (in [decisions](decisions.md) „Ersetzt durch“, „Geändert durch“), war ein anderes Teil vielleicht wegen des alten gewählt (Spannung, Strom, Pins, Platz). Passt es zum neuen noch?
-- [ ] **Lieferbarkeit:** Läuft ein Bauteil aus? Gibt es einen Ersatztyp? SMD-Bauteile vermeiden (winzige Teile, die auf die Oberfläche der Platine gelötet werden, von Hand schwer zu löten). Ist es einfach zu kaufen (E49)?
+- [ ] **Ground and return currents:** Is a ground switched anywhere? Where does the current flow when a part is unpowered but still has signal lines?
+- [ ] **State changes:** What happens at power-on, boot, crash, reset, power-off, firmware update? What do the pins do in each of these phases?
+- [ ] **Safe state per load:** Is “off” really the safe state for every load? Life support (e.g. the circulation pump, E58) can be the exception.
+- [ ] **Operating modes against hardware:** Can the hardware do everything a mode promises (e.g. “maintenance stops all pumps”)? Does every load that a mode is meant to switch have a switch?
+- [ ] **Voltage levels:** 3.3 V against 5 V against 12 V. Does every input recognize the level reliably? Does every input tolerate the highest voltage that can be present?
+- [ ] **Open inputs:** What happens if an input is left open (pin high-impedance, cable disconnected)? Is the state safe then?
+- [ ] **Inrush currents and voltage dips:** motors, capacitors, Peltier. Can an inrush current reset the ESP32? Can the charging current of the capacitors behind a switch make the power supply switch off (soft start, E48)?
+- [ ] **Current rating:** plugs, socket headers (mostly only 3 A), wiring, copper traces, fuse holders (some only 6.3 A). Everything **in front of** the branch fuses must withstand the maximum current of the power supply (20 A, E49).
+- [ ] **Order of switches and fuses:** Does every fuse sit so that it really protects only its branch? Can a common switch behind it still switch separate branches at all?
+- [ ] **Blowing of the fuses:** Does enough current flow in a short circuit for the fuse to blow before the power supply switches itself off (hiccup mode)? What happens to the rest of the device otherwise?
+- [ ] **Restart loops:** Can a fault make the device restart again and again without anyone counting (watchdog, short circuit, crash when a load is switched on)?
+- [ ] **Heat:** What gets warm? Is there air? Is a heat sink needed?
+- [ ] **Humidity, fog, condensation:** Where can water go? Does condensation run away from the electronics?
+- [ ] **Plugs that can be mixed up:** Can something be plugged in the wrong way round or into the wrong socket?
+- [ ] **Interference:** motors, ultrasound, Wi-Fi, PWM next to sensitive sensor lines?
+- [ ] **Independence of the safety layers:** Do two safety layers secretly depend on the same part (same supply, same bus, same firmware)?
+- [ ] **Datasheet of the supply:** How does the power supply behave on overload and short circuit? Does that fit the fuses and the firmware?
+- [ ] **Replaced parts:** If a part was replaced (in [decisions](decisions.md) “Ersetzt durch”, “Geändert durch”), another part may have been chosen because of the old one (voltage, current, pins, space). Does it still fit the new one?
+- [ ] **Availability:** Is a part being discontinued? Is there a replacement type? Avoid SMD parts (tiny parts that are soldered onto the surface of the board, hard to solder by hand). Is it easy to buy (E49)?
 
-### Schritt 4 · Zweiter Blick von außen
+### Step 4 · Second look from outside
 
-Jemand, der nicht am Konzept mitgeschrieben hat, prüft Verbindungstabelle und Ausfallanalyse.
+Someone who did not help write the concept checks the connection table and the failure analysis.
 
-**Durchgang mit Lücken:** Funde und Grenzen im Archiv in „[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../archive/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)“, Nachbesserungen in „[Review von PR #23](../archive/15_review_protokoll.md#review-von-pr-23-29102026)“. Die Ausfallanalyse hat ein eigener zweiter Blick geprüft: „[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../archive/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)“ im Archiv.
+**Pass with gaps:** findings and limits in the archive in “[Schritt 4 · Zweiter Blick von außen (29.10.2026)](../archive/15_review_protokoll.md#schritt-4--zweiter-blick-von-außen-29102026)”, improvements in “[Review von PR #23](../archive/15_review_protokoll.md#review-von-pr-23-29102026)”. The failure analysis was checked by a second look of its own: “[Zweiter Blick auf die Ausfallanalyse (31.10.2026)](../archive/15_review_protokoll.md#zweiter-blick-auf-die-ausfallanalyse-31102026)” in the archive.
 
-### Wann Schritte wiederholt werden
+### When steps are repeated
 
-Frage des Nutzers vom 28.10.2026: Was ist zu tun, wenn später ein Teil dazukommt oder ersetzt wird?
+Question from the user of 28.10.2026: What has to be done if a part is added or replaced later?
 
-- **Gleichwertiger Ersatz** (gleiche Aufgabe, anderer Typ): Datenblätter vergleichen (Spannung, Strom, Pegel, Pins, Wärme), den Prüfpunkt „Ersetzte Teile“ durchgehen, die Verbindungstabelle anpassen und `build.py` laufen lassen.
-- **Neues Teil oder neue Funktion:** Schritte 1 bis 3 für den betroffenen Bereich, also Leitungen in der Verbindungstabelle, Zeilen in der Ausfallanalyse und die Checkliste. Schritt 4 nur, wenn die Änderung nach dem zweiten Blick kommt und eine Funktion dazukommt.
-- In beiden Fällen danach die [Bestellliste](../hardware_design/procurement/order_list.md) nachziehen.
-
----
-
-## Teil 2 · Doku-Review
-
-### Regeln
-
-Die Regeln für die Doku stehen in [project/doc_rules.md](doc_rules.md). Der Review prüft, ob sie eingehalten werden.
-
-### Checkliste
-
-Die Checkliste für den Doku-Review steht in [project/doc_rules.md](doc_rules.md), direkt neben den Regeln, die sie prüft (E127).
+- **Equivalent replacement** (same task, different type): compare the datasheets (voltage, current, levels, pins, heat), go through the check item “Replaced parts”, adjust the connection table and run `build.py`.
+- **New part or new function:** steps 1 to 3 for the affected area, that is connections in the connection table, rows in the failure analysis and the checklist. Step 4 only if the change comes after the second look and a function is added.
+- In both cases, update the [order list](../hardware_design/procurement/order_list.md) afterwards.
 
 ---
 
-## Protokolle und Funde
+## Part 2 · Documentation review
 
-Die Funde und Protokolle der Reviews vom 22.10. bis 01.11.2026 stehen im [Archiv](../archive/15_review_protokoll.md): Technik-Review Schritt 1 bis 4 mit den Grenzen jedes Durchgangs, die Reviews von PR #20 und #23, Bestellung und Schlusscheck, der zweite Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A und der README-Review. Was daraus noch offen ist, steht in [open_questions](open_questions.md), „Review“, neue Funde ebenfalls dort (Regel 8 in [doc_rules](doc_rules.md)).
+### Rules
+
+The rules for the documentation are in [project/doc_rules.md](doc_rules.md). The review checks whether they are followed.
+
+### Checklist
+
+The checklist for the documentation review is in [project/doc_rules.md](doc_rules.md), right next to the rules it checks (E127).
+
+---
+
+## Reports and findings
+
+The findings and reports of the reviews from 22.10. to 01.11.2026 are in the [archive](../archive/15_review_protokoll.md): technical review steps 1 to 4 with the limits of each pass, the reviews of PR #20 and #23, order and final check, the second look at the failure analysis (AA-01 to AA-18), restructuring part A and the README review. What is still open from them is in [open_questions](open_questions.md), “Review”, new findings go there too (rule 8 in [doc_rules](doc_rules.md)).
