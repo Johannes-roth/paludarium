@@ -262,6 +262,24 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Stufe | stage | Stage 1–4 of the temperature plan in the [project plan](project_plan.md) |
 | Zielbild | target design | The device as finally intended, including the later stages |
 
+## Procurement
+
+Terms of the [order list](../hardware_design/procurement/order_list.md) and the [price matrix](../hardware_design/procurement/price_matrix.md).
+
+| German | English | Meaning |
+|---|---|---|
+| Angebot (eines Händlers) | listing, offer | Listing: the page of a product at a retailer, e.g. on Amazon. Offer: what Octopart finds for a part at one retailer (“no offer” in the price matrix) |
+| brutto, netto | gross, net | Price with or without VAT. Octopart shows net prices |
+| Durchgang (der Preismatrix) | pass | One round of filling the price matrix, e.g. pass 3 (E130). Not a loop cycle (Durchlauf) |
+| Händler | retailer | Shop the parts are bought from, e.g. DigiKey, Amazon, RS |
+| Lager (beim Händler), auf Lager | stock, in stock | How many pieces a retailer has available. Not the stock of RO water or fertilizer (Vorrat) |
+| Mindestmenge | minimum quantity | Smallest quantity a retailer sells of a part |
+| Privatkunde | private customer | Customer without a business. A part needs retailers that sell to private customers (E131) |
+| Prüfregel | check rule | Row in [`type_checks.csv`](../hardware_design/procurement/octopart/type_checks.csv): what must match for a part, plausible price range, known mix-ups |
+| Stückliste (für Octopart) | parts list | [`parts_list.csv`](../hardware_design/procurement/octopart/parts_list.csv), uploaded to the BOM tool of Octopart |
+| vorhanden | on hand | A part counts as on hand only once the user has seen it, with a date (order list, rule 1 in “So that nothing is missing”) |
+| Warenkorb | cart (shopping cart) | Shopping cart at a retailer |
+
 ## Documentation and process
 
 | German | English | Meaning |
@@ -309,6 +327,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Elko, Puffer-Elko | electrolytic capacitor, bulk capacitor | A bulk capacitor supplies current peaks (C1, C2, C14) |
 | Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
 | Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
+| Folie, Keramik (Kondensator) | film, ceramic | Kind of capacitor, e.g. “220 nF / 100 V, film” |
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
 | Fuse (ATtiny) | fuse | Setting in the ATtiny that is written once when programming, e.g. the brown-out detection at 2.7 V (E74). Not a fuse in a holder (Feinsicherung) |
 | geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
@@ -318,6 +337,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Kennzeichen | reference designator (Ref.) | R3, Q1, U4, … |
 | Kleinsignaltransistor | small-signal transistor | BC547, BC557 |
 | Kleinteile | small parts | Resistors, capacitors, diodes. The assembly plan shows them with the part they belong to |
+| Knopfzelle | coin cell | Battery of the RTC (CR1220) |
 | Kriechstrom | leakage current | Small current through a film of moisture or dirt on the board, e.g. between neighboring terminals (AA-17) |
 | Kühlkörper | heat sink | |
 | Kurzschluss, Überstrom | short circuit, overcurrent | |
@@ -364,28 +384,32 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Breadboard, Steckbrett | breadboard | Its contacts and jumpers usually carry only approx. 1 A |
 | Buchse, Stecker | socket, plug | The two halves of a plug connection. A socket in the enclosure wall is a panel-mount socket |
 | Buchsenleiste | socket header | |
+| Crimpkontakt, Crimpzange | crimp contact, crimping tool | |
 | Draht, Litze | wire, stranded wire | |
 | Drahtbrücke, Steckbrücke | jumper wire, jumper | |
 | Einbaubuchse | panel-mount socket | |
 | Fahne | tab | Metal tab of a TO-220 package, connected to the drain |
+| Fahrzeugleitung | automotive wire | Stranded wire for vehicles (FLRY-B), here for the 2.5 mm² power paths |
 | Flachbandkabel | ribbon cable | |
 | Gegenstecker | mating connector | |
 | Gehäuse, Gehäusewand | enclosure, enclosure wall | |
 | Hohlbuchse | DC barrel socket | Panel-mount socket for a DC barrel connector, e.g. X15, X16 |
 | Hohlstecker | DC barrel connector | |
-| IC-Sockel, Präzisionssockel | IC socket, machined-pin socket | |
+| IC-Sockel, Präzisionssockel, gedrehte Kontakte | IC socket, machined-pin socket, turned contacts | |
 | Kabel nach außen | external cable | Cable from a connector X… to a part outside the main board |
 | Kabelverschraubung | cable gland | |
+| Kaltgerätekabel | IEC power cord | Mains cable with an IEC C13 plug from the wall outlet to the power supply |
 | Kupferbahnen | copper traces | |
 | Lochraster | perfboard | |
 | Lötbrücke | solder jumper, solder bridge | Solder jumper: made on purpose, e.g. between USB and 5 V pin of the DevKitC (E118). Solder bridge: unwanted short between neighboring pads (E123) |
+| Lötfahne | solder lug | Metal tab of a socket to which a wire is soldered, e.g. at the DC barrel sockets |
 | Lötpunkt, Lötstift | solder pad, solder pin | |
 | Lötstelle, kalte Lötstelle | solder joint, cold solder joint | The soldered connection itself, e.g. one that breaks or does not wet properly |
 | mechanische Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
 | Pfostenbuchse | IDC socket | |
 | Platine | main board | The perfboard that carries all parts. The ESP32 sits on its own board, the DevKitC |
 | -polig (z. B. 4-polig) | -pin (e.g. 4-pin) | Number of contacts of a connector or pin header |
-| Rastermaß | pitch | |
+| Rastermaß (RM) | pitch | |
 | Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |
 | Schrumpfschlauch | heat-shrink tubing | |
 | Steckplatine | plug-in board | The EPLZON board (2.54 mm perfboard) that modules are plugged into with pin headers and socket headers (E49) |
