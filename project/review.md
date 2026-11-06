@@ -77,7 +77,7 @@ For every connection and every operating state. The basis is the [connection tab
 - [ ] **Interference:** motors, ultrasound, Wi-Fi, PWM next to sensitive sensor lines?
 - [ ] **Independence of the safety layers:** Do two safety layers secretly depend on the same part (same supply, same bus, same firmware)?
 - [ ] **Datasheet of the supply:** How does the power supply behave on overload and short circuit? Does that fit the fuses and the firmware?
-- [ ] **Replaced parts:** If a part was replaced (in [decisions](decisions.md) “Ersetzt durch”, “Geändert durch”), another part may have been chosen because of the old one (voltage, current, pins, space). Does it still fit the new one?
+- [ ] **Replaced parts:** If a part was replaced (in [decisions](decisions.md) “Replaced by”, “Changed by”), another part may have been chosen because of the old one (voltage, current, pins, space). Does it still fit the new one?
 - [ ] **Availability:** Is a part being discontinued? Is there a replacement type? Avoid SMD parts (tiny parts that are soldered onto the surface of the board, hard to solder by hand). Is it easy to buy (E49)?
 
 ### Step 4 · Second look from outside
