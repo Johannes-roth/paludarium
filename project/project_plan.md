@@ -131,7 +131,7 @@ Alles, was hier neu entsteht, ist gleich englisch (E125).
 - Den AQ-75C nach dem Umbauplan in [cooling](../hardware_design/actuators/cooling.md#plan) umbauen: vorher einmal original als Referenz betreiben, Original-Steuerung raus, Noctua-Lüfter rein, Kälteblock und Kühlkörper ins eigene Gehäuse.
 - **Noch ohne H-Brücke, also nur Kühlen.** Das Peltier wird in einer Richtung ein- und ausgeschaltet, über ein D4184 an F2 (E97). Ob 3,3 V am Gate reichen, ist offen ([open_questions](open_questions.md)).
 - Der Kühler kühlt im Sommer, die Nissō heizen im Winter. Beide arbeiten im Wechsel und nie gleichzeitig.
-- Lüfterregelung, Kühlkörperfühler und Tacho-Überwachung gehören schon zu dieser Stufe ([cooling](../hardware_design/actuators/cooling.md), „Elektrik“).
+- Lüfterregelung, Kühlkörperfühler und Tacho-Überwachung gehören schon zu dieser Stufe ([cooling](../hardware_design/actuators/cooling.md), „Electrics“).
 
 ### Stufe 4: Heizen per Umpolen (optional)
 
