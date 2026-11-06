@@ -1,7 +1,7 @@
 {
  "erzeugt": "2026-11-06",
  "quelle": "hardware_design/connection_table.md",
- "stand_tabelle": "04.11.2026",
+ "stand_tabelle": "06.11.2026",
  "baugruppen": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -680,7 +680,7 @@
    "label": "Controller",
    "kennz": "U4",
    "bauteil": "Controller",
-   "wert": "ESP32-S3-DevKitC-1 **N16R8, clone** (for now, E118, no original available), bought with antenna connector, antenna selected by solder jumper",
+   "wert": "ESP32-S3-DevKitC-1 **N16R8, clone** (for now, E118, no original available), bought with antenna connector, antenna selected by a 0 Ω resistor",
    "bauform": "Module",
    "hinweis": "E118, pin assignment as in E108. No variant with “V”. Checks when unpacking above in group C",
    "prio": "1",
