@@ -60,7 +60,7 @@ If a file seems too difficult for the step (many safety statements, unclear pass
 ### 3. Rules for the translation
 
 - **Line by line:** Every German line becomes exactly one English line. Headings stay headings, tables keep the number of cells, lists stay lists, bold stays bold.
-- **Only the terms from the glossary,** for a German term always the same English one. If a technical term is missing: add it to the glossary (own commit) and name it in the PR. This also applies to a word choice from “Nicht wörtlich übersetzt” that comes back in other files (in C2b “Taste” → “physical button”): It belongs in the glossary, not only in the PR. If a term in the glossary seems wrong or ambiguous: do not change it silently, ask in the PR.
+- **Only the terms from the glossary,** for a German term always the same English one. If a technical term is missing: add it to the glossary (own commit) and name it in the PR. This also applies to a word choice from “Nicht wörtlich übersetzt” that comes back in other files (in C2b “Taste” → “physical button”): It belongs in the glossary, not only in the PR. If a term in the glossary seems wrong or ambiguous: do not change it silently, ask in the PR. When a term goes into the glossary, search the whole repo (except `archive/`) for other English forms of it and align them as an unambiguous finding (in C3c “run-time limit” went into the glossary, while device_use and interaction_concept still wrote “runtime limit”).
 - **“Leitung” has three translations** (glossary): A row of the connection table is *connection*, also in “Leitungen und Werte in der [Verbindungstabelle]”. A cable or wire is *wiring* or *wire*, e.g. “Leitungen für mindestens 7 A”. Compounds keep the usual English: *signal line*, *address line*, *positive line*. In C2e “Wiring in the connection table” was there twice at first.
 - **Parts from a manufacturer** (e.g. the parts of the Terra 30): names as in the manufacturer's English manual, if there is one (decided like this by the user in C2b, e.g. “cascade spillway”, “flow rate controller”). The manual is not in the repo (E129), the link is under “Sources”. If it cannot be found, name the choice in the PR.
 - **Spelling:** American English, decimal point. Dates in the text DD.MM.YYYY, `updated` and headings in `log.md` YYYY-MM-DD (E136). Currency sign before the number (€99, $25), the number stays.
@@ -81,8 +81,9 @@ If a file seems too difficult for the step (many safety statements, unclear pass
   - High/Low, an/aus (on/off), offen/zu (open/closed)
   - safe states
 
-  Weaken nothing, tighten nothing.
+  Weaken nothing, tighten nothing. Do not pick a word only so that a check script stays silent: A correct translation that a script reports is explained in the PR (in C3c “Unkritisch” became “Harmless”, which says more, instead of “Not critical”, whose negation `check_safety_words.py` counts).
 - **Ambiguous words** are translated by their meaning and named one by one in the PR. Example from C1: “gesperrt” meant “not enabled” there, not “locked out”.
+- **Fixed English phrases:** Check that the English words do not form a phrase with a meaning of its own. In C3c “keine längere Wartezeit” first became “no longer delay”, which reads as “no delay any more” (correct: “no long delay”), and “Für den Einstieg” became “for a start”, which means “first of all” (correct: “for a beginner”).
 - **Errors in the original** are translated literally in the translation commit, so that the diff shows the translation only. Then as for every finding (see 2. Scope): unambiguous ones are fixed in their own commit, the others become a finding in open_questions.
 - **If a heading changes:** update all links with this anchor in the whole repo, as well as references in words. Search for these also without quotation marks: every old section name in lines with a link to the file (in C2d “Siehe Pin-Bilanz in [overview]” and “im Strombedarf ([power_supply])” were missing at first). Also search for short, general names such as “Elektrik” or “Plan”, they are easily missed (in C2e “Elektrik” in the project_plan was missing at first). In files that are still German, the sentence stays German, only the section name becomes English. The same applies to quotes of the old wording (see 2. Scope).
 - **References to sections of files that are still German:** The section name stays German and is in English quotation marks, e.g. “Alarmseite” (as in C2b and C2c). Name them in the PR under “Deutsch gelassen”.
@@ -163,8 +164,8 @@ Pay special attention to:
   - muss/nie/nur/sofort/erst wenn (must/never/only/immediately/only when)
   - negations, conditions, sequences, limits, directions
   - High/Low, an/aus (on/off), offen/zu (open/closed), safe states
-- **Terms:** exactly the one from the glossary, the same everywhere, no false friends. For example, “eventuell” is not “eventually”, “Netzteil” is “power supply”, “Versorgung” is “supply”.
-- sentences that sound good but say something different from the original
+- **Terms:** exactly the one from the glossary, the same everywhere, also outside the step for a term that is new in the glossary, no false friends. For example, “eventuell” is not “eventually”, “Netzteil” is “power supply”, “Versorgung” is “supply”.
+- sentences that sound good but say something different from the original, also English phrases with a meaning of their own (“for a start”, “no longer delay”) and words that were chosen only so that a check script stays silent
 - **Omissions:** half-sentences, brackets, examples, restrictions
 - German left over and interface texts
 - **References** to sections of other files: Do name and anchor match?
