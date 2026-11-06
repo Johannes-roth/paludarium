@@ -50,7 +50,7 @@ F8;Fuse 5 × 20, 2.5 A fast-acting (F);021702.5MXP;exakt;Littelfuse;;;0.2;1.5;pi
 X4;Box header 2 × 8, straight, 2.54 mm;61201621621;exakt;;;;0.1;1.5;piece;61201621721 (right-angle), 61201021621 (2 × 5). Manufacturer deliberately empty: Octopart writes Würth with and without ü
 X4;Alternative: box header 2 × 8, straight;302-S161;exakt;On Shore;;;0.1;1.5;piece;302-R161 (right-angle)
 X5, X17, X24;JST-XH set with pre-crimped cables;;gleichwertig;;XH|2,5 mm;PH|2,0 mm|Dupont;5;25;set;JST-PH (2.0 mm) or Dupont (2.54 mm) instead of XH (2.5 mm), set without 2-pin plugs
-X15, X16;DC barrel socket 5.5 × 2.1 panel mount, plastic housing;721A;exakt;Switchcraft;;;0.8;8;piece;722A and 712A (2.0 or 2.5 mm pin), L721A (longer sleeve, also suitable). Threaded sleeve and nut are made of metal, see price matrix
+X15, X16;DC barrel socket 5.5 × 2.1 panel mount, plastic housing;721A;exakt;Switchcraft;;;0.8;8;piece;722A and 712A (2.0 and 2.5 mm pin respectively), L721A (longer sleeve, also suitable). Threaded sleeve and nut are made of metal, see price matrix
 X3, X6 …, X24, U4, X9;Set of pin and socket headers 2.54 mm (straight, right-angle, socket);;gleichwertig;;2,54;2,0 mm|1,27;4;20;set;pitch 2.0 mm or 1.27 mm, set only with pin headers without socket headers
 U2;IC socket 8-pin, turned contacts;110-43-308-41-001000;exakt;Mill-Max;;;0.3;2.5;piece;110-43-308-41-105000 (other terminals), 110-44-308-41-001000 (tin-plated, also suitable)
 U6, U7;IC socket 20-pin, turned contacts (tin-plated);110-44-320-41-001000;exakt;Mill-Max;;;0.3;2.5;piece;110-44-620-… (wide, 15.24 mm). 110-43-320 (gold-plated) rejected: €3.55 net per piece
