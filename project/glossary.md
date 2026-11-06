@@ -22,6 +22,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Beruhigungsrohr | stilling tube | Tube around the level sensors that keeps waves away from them ([water_level](../hardware_design/sensors/water_level.md)) |
 | Brücke | bridge | Top part of the backpack over the tank rim, carries matrix and encoder. Everything that goes into the water runs through it (E78) |
 | CO2-Magnetventil | CO2 solenoid valve | Valve at the CO2 cylinder, opened by the device. Safe state: closed |
+| CO2-Zeit | CO2 time | The period of the day in which CO2 should run and the valve is open. Outside it the valve stays closed (E102, E110) |
 | Dosierpumpe | dosing pump | Peristaltic pump (DFR0523), used for ATO and fertilizer |
 | Drehencoder, Encoder | rotary encoder, encoder | Knob with detents that can also be pressed, the only control on the device |
 | Dünger-Pumpe | fertilizer pump | Dosing pump for liquid fertilizer |
@@ -157,6 +158,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
 | Info | Info | Menu entry |
 | Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
+| Leck GPB2 | Leak GPB2 | Example of an unclear label on the device (E113) |
 | Leitwert | Conductivity | Status page |
 | Letzter Neustart | Last restart | Entry of the info menu |
 | Licht soll an sein | Light should be on | Sensor in Apple Home |
@@ -168,6 +170,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Nebel | Fog | Menu entry |
 | Nebel erlaubt | Fog allowed | Switch in Apple Home |
 | Nebler | Fogger | Page of the component test |
+| Nebler steht | Fogger stopped | Example of an alarm from the current measurement (E113) |
 | Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110) |
 | Peltier | Peltier | Page of the component test |
 | Rückmeldung defekt | Feedback faulty | Proposed alarm (AA-07) |
@@ -181,12 +184,14 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Temp. hoch | Temp. high | Example of an alarm title |
 | Temperatur | Temperature | Status page |
 | Test | Test | Button on the maintenance page that opens the component test (E65) |
+| Tiere sicher | Animals safe | Example of how the device shows the urgency of an alarm (E113) |
 | Ton aus | Sound off | Alternative label for “Seen” |
 | Umwälzpumpe | Circulation pump | Page of the component test |
 | unsicher | uncertain | Mark of a conductivity value that is not reliable ([control](../software_design/firmware/control.md)) |
 | Verbindungen | Connections | Entry of the info menu |
 | Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
 | Wartung starten | Start maintenance | Menu entry and button in a push notification |
+| Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
 
@@ -270,17 +275,21 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | German | English | Meaning |
 |---|---|---|
 | Abblockkondensator | decoupling capacitor | 100 nF directly at the supply pins of a chip |
+| Abgang (nach außen) | outgoing external connection | Supply that leaves the main board to a part outside, e.g. a sensor in the water. Each one has its own fuse or resistor (E103) |
 | Abschalter (Q8) | cut-off | Transistor that switches the circulation pump off. Without a signal the pump runs |
 | Absicherung | fusing | The fuses of a circuit, their values and their order, e.g. group A “Supply and fusing” |
+| Anschlag (des Messbereichs) | top end (of the measuring range) | Highest value a measurement can show, e.g. approx. 3.2 A at the INA219 (E115). Not the end stop of a row of pages (Anschlag) |
 | Ansteuerung | driver, drive | Driver: small transistor that drives a bigger switch. Drive: how a part is controlled as a whole, e.g. the section “Drive” in [led_matrix](../hardware_design/display_and_controls/led_matrix.md) |
 | Basiswiderstand, Reihenwiderstand, Entladewiderstand, Schutzwiderstand | base resistor, series resistor, discharge resistor, protection resistor | |
 | Bauform | form factor | Physical shape of a part: TO-220, radial, module, THT, … The two kinds of D4184 modules that are sold under the same name are two “designs” (E94) |
 | Baugruppe | group | One of the groups A–G of the [connection table](../hardware_design/connection_table.md) |
 | Bauteil, Bauteilliste, Bauteilwert | part, parts list, part value | |
 | Bauteilgehäuse (Gehäuse eines Bauteils) | package, housing | Package of a chip or transistor (TO-220, DIP-8), housing of a sensor or the piezo. The enclosure of the device is “enclosure” (Gehäuse) |
+| bestromt, stromlos | energized, unpowered | Whether current flows through a coil, e.g. the CO2 valve: energized = open, unpowered = closed (E102) |
 | Bilanz (der Pins) | pin budget | How many pins are used and how many are free |
 | Bootmodus, Strapping-Pin | boot mode, strapping pin | The level of a strapping pin of the ESP32 at start selects the boot mode |
 | Buck, Boost, Wandler, Regler | buck converter, boost converter, converter, regulator | Buck steps a voltage down, boost steps it up, both switching. A regulator here is linear |
+| Durchgang (Messung), Durchgangsprüfung | continuity, continuity check | Measuring with a multimeter whether two points are connected, e.g. VIN+ against SDA before the first start (E123). Not the pass of a review (Durchgang) |
 | Elko, Puffer-Elko | electrolytic capacitor, bulk capacitor | A bulk capacitor supplies current peaks (C1, C2, C14) |
 | Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
 | Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
@@ -352,7 +361,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Kabelverschraubung | cable gland | |
 | Kupferbahnen | copper traces | |
 | Lochraster | perfboard | |
-| Lötbrücke | solder jumper | |
+| Lötbrücke | solder jumper, solder bridge | Solder jumper: made on purpose, e.g. between USB and 5 V pin of the DevKitC (E118). Solder bridge: unwanted short between neighboring pads (E123) |
 | Lötpunkt, Lötstift | solder pad, solder pin | |
 | mechanische Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
 | Pfostenbuchse | IDC socket | |
