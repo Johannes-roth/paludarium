@@ -50,7 +50,7 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Running action with a dark matrix:** Does the matrix stay dark, or does it show the remaining time dimmed? In the second case the extra wake-up turn when stopping is dropped.
 - [ ] **Order of the special pages** among each other (suggestion: alarm, lockout, ATO error, maintenance, action).
 - [ ] **Pagination:** shape (dots, dash for the menu), colors of the special pages, duration of fading in and out.
-- [ ] **Pixel font and labels:** Choose a font that manages about 10–12 characters per line. Check all button labels against it.
+- [ ] **Pixel font and labels:** Choose a font that manages about 10–12 characters per line. Check all button labels against it. All labels are in the [glossary](glossary.md), “Interface texts”. Longer than 12 characters, so two lines: “Start maintenance” (17), “Firmware and uptime” (19), “Circulation pump” (16), “Action running” (14). “Alarm/Warning” (13) has no space to break at (from PR #71, found on 06.11.2026).
 - [ ] **Timeout:** How many seconds until the return home?
 - [ ] **Click prototype in the browser:** mouse wheel as encoder (detents, middle click as press), 64 × 32 view. That way the structure can be tested before the matrix is here.
 
