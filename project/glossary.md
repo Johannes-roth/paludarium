@@ -173,6 +173,20 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Stufe | stage | Stage 1–4 of the temperature plan in the [project plan](project_plan.md) |
 | Zielbild | target design | The device as finally intended, including the later stages |
 
+## Documentation and process
+
+| German | English | Meaning |
+|---|---|---|
+| Änderungsprotokoll | change log | [`log.md`](../log.md): what changed when, newest first, one sentence per PR (E127, E132) |
+| Doku-Review | documentation review | Review of whether the concept is free of contradictions, current and understandable ([doc_rules](doc_rules.md), [review](review.md)). Not the technical review (Technik-Review) |
+| Fund (aus einem Review oder einer Prüfung) | finding | Something a review or a check script found. Open ones are collected in [open_questions](open_questions.md), “Review” |
+| Leitprinzipien | guiding principles | The seven principles in the [overview](overview.md) that stand above all single decisions |
+| Stufenplan (Temperatur) | temperature stage plan | The four stages of heating and cooling in the [project plan](project_plan.md), see Stufe |
+| Technik-Review | technical review | Review of whether the parts fit together and what happens when one fails ([review](review.md), E107). Not the documentation review (Doku-Review) |
+| Themendatei | topic file | File that describes the current state of one topic (`type: topic`) |
+| Übersetzungsschritt | translation step | One of the steps C2a, C2b, … of part C, run by [translation_steps](translation_steps.md) (E137) |
+| Umbau (des Repos) | restructuring | The restructuring of the repo in parts A to D ([project plan](project_plan.md), E107). “Umbau” in the title of a PR stays German |
+
 ## Circuit and parts
 
 | German | English | Meaning |
