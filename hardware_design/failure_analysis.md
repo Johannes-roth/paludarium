@@ -210,25 +210,25 @@ Through the tank water all parts in the water are conductively connected: temper
 | FE04 | Piezo | silent | no local alarm | nobody | push, matrix. Test alarm in the web app (E27) shows it | accepted |
 | FE05 | Piezo cable | short circuit | Piezo silent like FE04. R29 limits the current to approx. 50 mA, with the 12 V option to approx. 60 mA, the 5 V circuit stays unaffected | nobody | R29 in the positive line ([connection table](connection_table.md), E06–E09) | accepted (like FE04) |
 
-## F · Sensoren
+## F · Sensors
 
-| Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
+| No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
-| FF01 | DS18B20 (einer) | falscher Wert, 85 °C, −127 °C, Kabel ab | – | Firmware (Widerspruch, ungültige Werte, E70) | Heizen gesperrt | ok |
-| FF02 | DS18B20 (beide) | rutschen zusammen aus dem Wasser | Fühler messen Luft (Raum kälter als Wasser), Heizer heizt bis zu seinem Thermostat (bis 28,5 °C) | niemand | getrennte Montage (E70), Thermostat im Heizer | akzeptiert ([safety](../software_design/firmware/safety.md)) |
-| FF03 | DS18B20 | Kurzschluss im Kabel | Bus des Fühlers tot, mit MA5 nur dieser Fühler | Firmware (FF01) | eigener Pin pro Fühler (E70), 47 Ω in der Versorgung (MA5) | ok |
-| FF04 | Kühlkörperfühler | fällt aus | Lüfterregelung blind | Firmware (ungültiger Wert) | Peltier aus | ok |
-| FF05 | Füllstand 1 | meldet dauernd nass (Biofilm, Kabelbruch, IR-LED defekt) | kein Nachfüllen, Pegel sinkt | Firmware („X Tage kein Nachfüllen“, E32) | Mistflow schaltet bei Trockenlauf selbst ab | ok |
-| FF06 | Füllstand 1 | meldet dauernd trocken (Elektronik defekt) | Pumpe läuft | Firmware (Überfüllsensor, Plausibilität, Zeitüberschreitung) | Laufzeitgrenze, Vorratsvolumen (E7) | ok |
-| FF07 | Füllstand 2 | meldet dauernd trocken | Überfüllschutz fehlt still | niemand | Arbeitssensor, Laufzeitgrenze, Vorratsvolumen | akzeptiert (zweiter Fehler nötig) |
-| FF08 | Füllstand | Kurzschluss im Kabel | bisher 5-V-Kreis zusammengebrochen, mit MA5 nur dieser Sensor (liest dann trocken oder nass) | Firmware (Plausibilität) | 47 Ω in der Versorgung (MA5) | ok mit MA5 |
-| FF09 | Leckagesensor | meldet nass ohne Leck (Kondensat) | ATO und Dünger stehen. Der Nebler läuft seit E110 weiter, die Alarmseite bietet „Nebler stoppen“, falls das Wasser doch vom Nebel kommt | Firmware, Alarm | – | akzeptiert (E79, E110). Vorher standen hier auch die Nebler still |
-| FF10 | Leckagesensor | ohne Versorgung, stumm | Leck wird nicht gemeldet | niemand | Schlitze im Rucksackboden, Bauteiltest mit nassem Finger | akzeptiert (E79) |
-| FF11 | RTC | Knopfzelle leer, Quarz stand | nach einem Neustart falsche Uhrzeit, Tagesbeginn über die Fallback-Uhrzeit zur falschen Zeit, CO2 nachts möglich | bisher niemand | mit MA7: Merker für einen Oszillator-Stopp im DS3231 (seit E119, vorher DS3232, gleiche Funktion), Uhrzeit nur mit gültigem Merker oder Zeit aus dem Netz | Lücke → MA7 |
-| FF12 | EZO-EC | falscher Wert | Wasserwechsel-Erinnerung falsch | Plausibilität | nicht sicherheitskritisch (E35) | akzeptiert |
-| FF13 | Lichtsensor | falscher Wert, Kabel kurz | Matrix falsch gedimmt. Bei Kurzschluss der Datenleitungen hängt seit E108 nur der zweite I²C-Bus (FC12), nicht mehr der des MCP23017 | Firmware | MA2, 47 Ω in der Versorgung (MA5) | ok (FC12) |
-| FF14 | Füllstand | nur die Versorgung fehlt (47 Ω offen, VCC-Ader ab) | Was der Ausgang dann tut, ist unklar. Liest Sensor 2 „trocken“, fehlt der Überfüllschutz still | niemand | Arbeitssensor, Laufzeitgrenze, Vorratsvolumen | offen, Test (AA-13): nur VCC abziehen und GPB0/GPB1 lesen ([open_questions](../project/open_questions.md)). Vorschlag: interne Pull-ups an GPB0/GPB1 eingeschaltet lassen |
-| FF15 | Leckagesensor | erkennt einen Tropfen nicht: Der Ausgang kommt nass womöglich nicht über 2,64 V, die Schaltschwelle des MCP23017 (S4-09) | ein kleines Leck bleibt unbemerkt | niemand | Messkriterien in F12 (trocken unter 0,66 V, nass über 2,64 V an GPB2), Tropfen-Test ([open_questions](../project/open_questions.md)) | offen, Messung. Was bei Nichterfüllen geschieht, nach der Messung entscheiden (E104) |
+| FF01 | DS18B20 (one) | wrong value, 85 °C, −127 °C, cable disconnected | – | firmware (disagreement, invalid values, E70) | heating disabled | ok |
+| FF02 | DS18B20 (both) | slip out of the water together | Probes measure air (room colder than water), heater heats up to its thermostat (up to 28.5 °C) | nobody | separate mounting (E70), built-in heater thermostat | accepted ([safety](../software_design/firmware/safety.md)) |
+| FF03 | DS18B20 | short circuit in the cable | bus of the probe dead, with MA5 only this probe | firmware (FF01) | own pin per probe (E70), 47 Ω in the supply (MA5) | ok |
+| FF04 | Heat-sink sensor | fails | fan control blind | firmware (invalid value) | Peltier off | ok |
+| FF05 | Level sensor 1 | reports wet all the time (biofilm, broken wire, IR LED faulty) | no refilling, level falls | firmware (“X days without refilling”, E32) | Mistflow switches itself off when running dry | ok |
+| FF06 | Level sensor 1 | reports dry all the time (electronics faulty) | pump runs | firmware (overfill sensor, plausibility, timeout) | run-time limit, reservoir volume (E7) | ok |
+| FF07 | Level sensor 2 | reports dry all the time | overfill protection silently missing | nobody | target-level sensor, run-time limit, reservoir volume | accepted (second fault needed) |
+| FF08 | Level sensor | short circuit in the cable | so far the 5 V circuit collapsed, with MA5 only this sensor (then reads dry or wet) | firmware (plausibility) | 47 Ω in the supply (MA5) | ok with MA5 |
+| FF09 | Leak sensor | reports wet without a leak (condensation) | ATO and fertilizer stop. Since E110 the fogger keeps running, the alarm page offers “Stop fogger” in case the water does come from the fog | firmware, alarm | – | accepted (E79, E110). Before, the fogger stopped here as well |
+| FF10 | Leak sensor | without supply, silent | leak is not reported | nobody | slots in the backpack bottom, component test with a wet finger | accepted (E79) |
+| FF11 | RTC | coin cell empty, crystal stopped | after a restart wrong time, day start via the fallback time at the wrong time, CO2 possible at night | so far nobody | with MA7: flag for an oscillator stop in the DS3231 (since E119, before DS3232, same function), time only with a valid flag or time from the network | Gap → MA7 |
+| FF12 | EZO-EC | wrong value | water change reminder wrong | plausibility | not safety-critical (E35) | accepted |
+| FF13 | Light sensor | wrong value, cable shorted | Matrix dimmed wrongly. On a short circuit of the data lines, since E108 only the second I²C bus hangs (FC12), no longer that of the MCP23017 | firmware | MA2, 47 Ω in the supply (MA5) | ok (FC12) |
+| FF14 | Level sensor | only the supply is missing (47 Ω open, VCC core disconnected) | What the output does then is unclear. If sensor 2 reads “dry”, the overfill protection is silently missing | nobody | target-level sensor, run-time limit, reservoir volume | open, test (AA-13): disconnect only VCC and read GPB0/GPB1 ([open_questions](../project/open_questions.md)). Proposal: leave the internal pull-ups at GPB0/GPB1 switched on |
+| FF15 | Leak sensor | does not detect a drop: when wet, the output may not get above 2.64 V, the switching threshold of the MCP23017 (S4-09) | a small leak stays unnoticed | nobody | measuring criteria in F12 (dry below 0.66 V, wet above 2.64 V at GPB2), drop test ([open_questions](../project/open_questions.md)) | open, measurement. What happens if this is not met, decide after the measurement (E104) |
 
 ## G · Lasten
 
