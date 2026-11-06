@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-07
+
+- **Changed** (PR #87, restructuring C4c): The [README](README.md), [`CLAUDE.md`](CLAUDE.md), [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md) and the heading and introduction of this change log are English with the terms of the [glossary](project/glossary.md), which got “control unit” for Steuergerät, `CLAUDE.md` now states the language rule of E125 (content of the repo in English, conversations, PR descriptions and archive German), the references to its section “Way of working” are updated in [decisions](project/decisions.md), [translation_steps](project/translation_steps.md) and [working_with_claude](project/working_with_claude.md), and as findings the README names translation_steps and the [overview](project/overview.md) counts the steps of part C up to C4c.
+
 ## 2026-11-06
 
 - **Changed** (PR #86, restructuring C4b): The [order list](hardware_design/procurement/order_list.md), the [price matrix](hardware_design/procurement/price_matrix.md) and in [`octopart/`](hardware_design/procurement/octopart/) the texts and columns that `check_exports.py` does not read are English with the terms of the [glossary](project/glossary.md), which got a section “Procurement” and new terms for parts and wiring, and the references to the renamed sections of the order list are updated in [decisions](project/decisions.md), [project_plan](project/project_plan.md), [doc_rules](project/doc_rules.md), [open_questions](project/open_questions.md), [enclosure](industrial_design/enclosure.md), [conductivity](hardware_design/sensors/conductivity.md) and [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md), and after the review “unterminated wires” is aligned in [led_matrix](hardware_design/display_and_controls/led_matrix.md) and the [connection table](hardware_design/connection_table.md).
