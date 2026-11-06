@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Procedure for Claude in every translation step of part C and in the review afterwards: rules, checks, content of the PR, condition for “done”."
-decisions: [E125, E136, E137, E138]
+decisions: [E125, E136, E137, E138, E139]
 ---
 # Translation steps in part C
 
@@ -101,7 +101,7 @@ If a file seems too difficult for the step (many safety statements, unclear pass
 python3 tools/check_all.py --base origin/main <all files of the step>
 ```
 
-Every finding is fixed or explained in the PR with a reason. The summary of the script goes into the PR.
+Every finding is fixed or explained in the PR with a reason. The summary of the script goes into the PR. Read every line that `check_safety_words` reports German against English: Is a must, never, only or a negation lost or added? Steps without a review rely on this (E139).
 
 Does the PR show the same state as the branch? `gh api repos/Johannes-roth/paludarium/pulls/<N> --jq .head.sha` must be equal to `git rev-parse origin/<branch>`. In C2d the PR stayed on the second-to-last commit after server errors during pushing. If not equal: close the PR and open it again.
 
@@ -119,7 +119,7 @@ Does the PR show the same state as the branch? `gh api repos/Johannes-roth/palud
   - “Funde”
   - “Ergebnis der Prüfung”
   - “Nicht geprüft”
-- The PR stays a draft. It is merged after the review.
+- The PR stays a draft. If the project_plan names a review for the step (C4a, C4c, E139), it is merged after the review, otherwise the user merges it after reading the PR.
 
 ### The step is done when
 

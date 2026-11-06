@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136, E137]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136, E137, E139]
 ---
 # Project plan
 
@@ -43,14 +43,14 @@ Four parts: A the findings from the technical review, B the new structure, C the
 ### Part C: Translation into English (E125)
 
 The current state is translated, the archive stays German, except the values of `type` and `status` in the frontmatter (E136). From part C on, the files are maintained in English. The terms are in the [glossary](glossary.md), spelling and language of `log.md` in E136. Translation is line by line, so that GitHub shows German and English side by side in the “Split” view. Every commit that only translates goes into `.git-blame-ignore-revs` in the root folder, so that `git blame` skips it.
-Each step is its own PR and runs according to the procedure in [translation_steps](translation_steps.md). Before the merge comes a review in a fresh chat. The user starts both with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation). The check scripts are in [`tools/`](../tools/README.md) (E137). In brackets is the model for the step (E137): **Sonnet** for translations without a safety aspect, **Opus** for reasons, safety and code. The review always runs with Opus.
+Each step is its own PR and runs according to the procedure in [translation_steps](translation_steps.md). For C4a and C4c a review in a fresh chat comes before the merge (E139). The user starts both with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation). The check scripts are in [`tools/`](../tools/README.md) (E137). Every further step runs with Opus (E139). The steps without a review use `check_safety_words.py` instead, which `check_all.py` runs.
 - **C3 · Decisions** ([decisions](decisions.md), Opus). E and V numbers stay the same. In three PRs, C3a is done, still open: **C3b** E101 up to the last E number (approx. 8,000 words), **C3c** the V numbers (approx. 7,000 words). With C3c, the quoted notes in [doc_rules](doc_rules.md) (“Three kinds of content” and the checklist) and in [review](review.md) (“Replaced parts”) switch to the English ones from the [glossary](glossary.md) (Replaced by, Changed by, Changes, Instead).
-- **Reviews still open:** C2f (PR #77) and C2g (PR #78) were merged without a review in a fresh chat. Catch up on them, when is up to the user. The review then reads the merged diff of the PR instead of an open PR.
 - **C4 · Rest and entry points.**
-  - **C4a · [Failure analysis](../hardware_design/failure_analysis.md)** (Opus, approx. 8,000 words).
-  - **C4b · [`procurement/`](../hardware_design/procurement/)** (Sonnet, approx. 7,000 words): order list, price matrix, plus texts and columns in `octopart/` as far as `check_exports.py` does not read them.
-  - **C4c · Entry points** (Opus): [README](../README.md), [`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), heading and introduction of [`log.md`](../log.md) (E136). CLAUDE.md gets the language rule from E125. The CLAUDE.md steers every session, hence Opus and an especially careful review.
+  - **C4a · [Failure analysis](../hardware_design/failure_analysis.md)** (Opus, review, approx. 8,000 words).
+  - **C4b · [`procurement/`](../hardware_design/procurement/)** (Opus, approx. 7,000 words): order list, price matrix, plus texts and columns in `octopart/` as far as `check_exports.py` does not read them.
+  - **C4c · Entry points** (Opus, review): [README](../README.md), [`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), heading and introduction of [`log.md`](../log.md) (E136). CLAUDE.md gets the language rule from E125. The CLAUDE.md steers every session, hence Opus and an especially careful review.
 - **C5 · Identifiers** (Opus, user, 04.11.2026, E136). Whatever still carries German words or abbreviations is adapted to the glossary: the keys in `connections.json` and `layout.json`, the names in `build.py`, `template.html` and `route.py` (e.g. `leitungen`, `extern`, `STECKBRETT_A`), the abbreviations of the parts in the layout (`UWP`, `HEIZ`, `DUENG`) and the net names (`+24V_NEB`, `NEB_GND`, `HEIZ−`, `UWP−`). The net names are also in [decisions](decisions.md), hence after C3. Plus the labels on the sockets (“NEBEL 24 V”, “HEIZER”, E80), they become English (E138).
+- **Documentation review** after C5, before part D (E139): the open findings in [open_questions](open_questions.md), “Findings for the documentation review”, and the checklist in [doc_rules](doc_rules.md). D1 collects the requirements from all files, so outdated content has to be gone before that.
 
 Part C does not have to be completely finished before part D begins.
 
