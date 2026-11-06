@@ -33,7 +33,7 @@ Gaps found where, without a measure, nobody would have noticed a dangerous fault
 | **Wet cable at a 5 V outgoing external connection** (circulation pump, matrix, sensors) | A short circuit in the cable brings down the whole 5 V circuit, including ESP32 and alarm. The 12 V branches have their own fuses, the 5 V outgoing connections do not | MA5 own fuses and resistors (E103) |
 | **Wrong time of day** (coin cell empty, crystal stopped) | The day starts at the wrong time via the fallback time, CO2 can run at night | MA7 no day start via an invalid time (firmware) |
 | **Watchdog hangs with the enable on** (ATtiny) | Like a shorted main switch: silent until the ESP32 hangs once | MA3 (self-test at every start), in between accepted (MA9) |
-| **Heater or fogger switch shorted** | The water gets warmer until the built-in heater thermostat steps in (in the worst case 28.5 °C), or the fogger runs all the time | MA8 upper limit (E105) |
+| **Heater or fogger switch shorted** | The water gets warmer until the built-in heater thermostat steps in (in the worst case 28.5 °C), or, with the fogger switch, without limit | MA8 upper limit (E105) |
 | **Peltier switch shorted** (from stage 3) | The water cools all the time, in winter possibly below room temperature | MA12 heat-sink sensor (E106) |
 | **Fogger or circulation pump stopped** (fuse, converter, cable, switch, the device itself; since E104 the plants count) | Without fog the plants die within half a day to a whole day, without circulation animals and filter suffer. Before, nobody noticed it | MA10 current measurement (E109) |
 | **Overload at the fogger** (approx. 3.2 to 5 A, or the output of the boost converter collapses) | F4 takes long to blow or does not blow at all, the shunt of U13 gets hot | MA13 switch off the fogger (E115) |
@@ -41,7 +41,7 @@ Gaps found where, without a measure, nobody would have noticed a dangerous fault
 
 A less dangerous gap that stays open: A leak sensor without supply stays silent (component test, E79). The circulation pump has been monitored since E109 (MA10, before that an idea for later).
 
-**Not yet decided** are the proposals from the second look (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)): AA-01 (do the small fuses blow before the power supply?), AA-03 (Q1 half on), AA-05 (self-test incomplete after a software restart), AA-07 to AA-09 (feedback as a diagnosis, heartbeat from interference, fast crash loops), AA-11 (second bus), AA-13 (water level without supply), AA-15 (water as a conductor), AA-17 (moisture on the main board). None of them endangers animals or plants without anyone noticing, none needs new parts. Decision before the first code ([open_questions](../project/open_questions.md), “Review”). The rows below name them.
+**Not yet decided** are the proposals from the second look (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)): AA-01 (do the small fuses blow before the power supply?), AA-03 (Q1 half on), AA-05 (self-test incomplete after a software restart), AA-07 to AA-09 (feedback as a diagnosis, heartbeat from interference, fast crash loops), AA-11 (second bus), AA-13 (level sensor without supply), AA-15 (water as a conductor), AA-17 (moisture on the main board). None of them endangers animals or plants without anyone noticing, none needs new parts. Decision before the first code ([open_questions](../project/open_questions.md), “Review”). The rows below name them.
 
 ---
 
@@ -57,7 +57,7 @@ Faults that hit several safety layers at once ([review](../project/review.md), �
 
 **What happens if the first bus hangs:**
 - The outputs of the MCP23017 stay at their last value. An open CO2 valve stays open, a running fogger keeps running.
-- The device is blind to water level and leak. Since E108 the switches of the dosing pumps freeze as well. A pump can still run only if the ESP32 sends its servo signal.
+- The device is blind to water level and leak. Since E108 the switches of the dosing pumps freeze as well. Even so, a pump can run only if the ESP32 sends its servo signal.
 - The ESP32 cannot reset the MCP23017 directly: its reset is connected to EN, and only the watchdog pulls EN.
 - The watchdog notices nothing as long as the ESP32 sends heartbeats.
 
@@ -136,7 +136,7 @@ Through the tank water all parts in the water are conductively connected: temper
 | FA03 | Power supply | voltage too high | Heater heats harder (power rises with the square), fan spins faster. The converters tolerate it | nobody | built-in heater thermostat, temperature control | accepted. Checked ([connection table](connection_table.md), A01): The power supply switches off between 12.6 and 16.2 V, Q1 and the other 12 V parts tolerate that |
 | FA04 | X1, plug | loose contact | restarts | firmware (counting restarts, [safety](../software_design/firmware/safety.md)) | locking plug (E81) | ok |
 | FA05 | X2 and other screw terminals in the 20 A path | loose screw, contact resistance | Terminal gets hot, in the worst case the insulation melts | nobody | terminal for 24 A, stranded wire with ferrules, tighten firmly during assembly and retighten after a few days | accepted (build note MA11) |
-| FA06 | C1 bulk capacitor | aged (less capacitance) | Switching on the main switch briefly makes the power supply shut down | firmware (like FA02) | lockout after N attempts | ok |
+| FA06 | C1 bulk capacitor | aged (less capacitance) | Switching on the main switch makes the power supply shut down briefly | firmware (like FA02) | lockout after N attempts | ok |
 | FA07 | C1 bulk capacitor | short circuit | power supply in hiccup, device dead | alive-signal monitor | – | accepted (rare) |
 | FA08 | F2–F6 | blows | a load branch is missing | firmware, depending on the branch: Peltier (fan tach stopped, does not cool), heater (“Heating has no effect”), pumps (ATO timeout), fogger (U13 measures no current, E109), CO2 (the feedback shows “energized”, MA4, G48) | The rest keeps running. With F6 the CO2 feedback switches the main switch off at night, and with it fogger and heater (E102, deliberately accepted) | ok. Whether the fuse blows before the power supply: FA02 |
 | FA09 | Fuses | wrong value fitted (too large) | fire protection of the branch is missing | nobody | write the value next to every holder (MA11) | accepted (build note) |
@@ -159,7 +159,7 @@ Through the tank water all parts in the water are conductively connected: temper
 | FB09 | C3 | short circuit | Gate connected to the drain: Q1 settles at a drain-source voltage near the threshold, is half on and gets hot (FB19). It can no longer be switched off via GPIO15 | so far nobody: GPB6 shows “on”, the self-test sees nothing wrong, and since E110 operation continues anyway | switch of every load | Gap, Proposal AA-03, open. Film capacitor, more likely fails open. Before the second look this said “ok with MA3” |
 | FB10 | C4 (gate–source) | short circuit | Q1 never turns on | firmware (MA3) | – | ok |
 | FB11 | ATtiny | unpowered, missing, regulator U3 off | main switch off | firmware (feedback GPB3, E75) | pull-down R6, BOD (E74) | ok |
-| FB12 | ATtiny | hangs with the enable on | watchdog protection silently missing | at the next start the firmware (MA3, step 2, after a software restart the step is missing, AA-05), in between nobody | ESP32 switches off itself as long as it is alive | ok with MA3 at every start, in between accepted (MA9) |
+| FB12 | ATtiny | hangs with the enable on | watchdog protection silently missing | at the next start the firmware (MA3, step 2, after a software restart the step is missing, AA-05), in between nobody | the ESP32 itself switches off as long as it is alive | ok with MA3 at every start, in between accepted (MA9) |
 | FB13 | ATtiny | hangs with the enable off | main switch off | firmware (GPB3), shows lockout | – | ok |
 | FB14 | Heartbeat line (R12) | disconnected | Watchdog resets again and again, then lockout | firmware, alarm | lockout (E45) | ok |
 | FB15 | Feedback (R7) | disconnected | Device wrongly shows lockout | a person | – | accepted (safe) |
@@ -176,7 +176,7 @@ Through the tank water all parts in the water are conductively connected: temper
 | No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
 | FC01 | ESP32 | firmware hangs | Outputs freeze, the PWM hardware keeps running (a dosing pump with a servo signal would keep running) | watchdog: enable gone after approx. 3 s, restart after approx. 30 s (E111, before “after approx. 1 s”) | main switch off, then restart (E43, E45, E111) | ok |
-| FC02 | ESP32 | crashes again and again when a load is switched on | loop | The watchdog counts only if no heartbeat comes for approx. 3 s. A crash with an immediate restart (*panic*) is back faster, then only the firmware itself counts | lockout after N interventions (E45) | Gap, medium. Proposal AA-09, open: on a panic halt instead of restarting, then the watchdog takes over (enable gone after 3 s, restart after 30 s, counting according to E45). Before, this said “ok” |
+| FC02 | ESP32 | crashes again and again when a load is switched on | loop | The watchdog counts only if no heartbeat comes for approx. 3 s. A crash with an immediate restart (*panic*) is back faster, then only the firmware itself counts them | lockout after N interventions (E45) | Gap, medium. Proposal AA-09, open: on a panic halt instead of restarting, then the watchdog takes over (enable gone after 3 s, restart after 30 s, counting according to E45). Before, this said “ok” |
 | FC03 | ESP32 | restarts itself quickly (software restart, shorter than the waiting time of the watchdog) | loads go off briefly at every start | firmware (counting restarts) | pins high-impedance after the restart | ok ([safety](../software_design/firmware/safety.md), “Detect boot loops”) |
 | FC04 | ESP32 | pin stuck at High (e.g. heater GPIO21) | heater heats all the time | firmware (upper limit, MA8) | main switch, built-in heater thermostat | ok with MA8 |
 | FC05 | ESP32 | Wi-Fi load makes the supply dip (*brownout*) | restart | A fast restart after a brownout may not even take 3 s, then the watchdog does not see it (AA-09). The firmware detects it from the reset reason | own regulator of the watchdog (E74) | Gap, medium. Proposal AA-09, open: count brownouts early at start. Before, this said “Watchdog counts, ok” |
@@ -206,7 +206,7 @@ Through the tank water all parts in the water are conductively connected: temper
 |---|---|---|---|---|---|---|
 | FE01 | Encoder | bounces, reports turns without being operated | focus jumps | a person | A press triggers only the labeled button that has the focus (E61), risky functions only in maintenance (E51) | accepted |
 | FE02 | Encoder push button | stuck pressed | a single press is detected (edge) | a person | | accepted |
-| FE03 | Encoder cable | short circuit | line reports pressed or turned | a person | cable without supply | accepted |
+| FE03 | Encoder cable | short circuit | signal line reports pressed or turned | a person | cable without supply | accepted |
 | FE04 | Piezo | silent | no local alarm | nobody | push, matrix. Test alarm in the web app (E27) shows it | accepted |
 | FE05 | Piezo cable | short circuit | Piezo silent like FE04. R29 limits the current to approx. 50 mA, with the 12 V option to approx. 60 mA, the 5 V circuit stays unaffected | nobody | R29 in the positive line ([connection table](connection_table.md), E06–E09) | accepted (like FE04) |
 
@@ -282,7 +282,7 @@ Through the tank water all parts in the water are conductively connected: temper
 | **MA1** | Procedure on I²C errors: main switch off, disable ATO and fertilizer, free the bus, if need be reset via the watchdog. If the bus stays dead: main switch off and alarm, no degraded mode | Firmware | connection table, “Firmware implications” |
 | **MA2** | Second I²C bus for RTC, light sensor, EZO-EC and the current sensors, fixed on GPIO4/5. On the first bus only the MCP23017 | Hardware, implemented (the plan was: as soon as two pins are free after the matrix test) | E100, E108 |
 | **MA3** | Feedback of the main switch (divider to GPB6) and self-test in five steps at every start, by hand in the component test. If a step fails: alarm, operation continues (E110). Incomplete after a software restart (Proposal AA-05, open) | Hardware + firmware | E101, E110, connection table B20 |
-| **MA4** | Feedback of the CO2 switch (divider from `CO2−` to GPA6): With the main switch on, GPA6 must be High as long as the valve should be closed, and Low as long as it is open. **The check always runs**, also with the CO2 function switched off and in maintenance, the valve cable stays plugged in during a cylinder change (E102). If it does not match: alarm, CO2 stays off until the user re-enables it. If it shows “energized” although the valve should be closed: main switch off, within the time in which CO2 is supposed to run anyway only at the end of that time (E110). Before, the check applied only with the CO2 function switched on, otherwise there was only a notice | Hardware + firmware | E102, E110, connection table G48 |
+| **MA4** | Feedback of the CO2 switch (divider from `CO2−` to GPA6): With the main switch on, GPA6 must be High as long as the valve should be closed, and Low as long as it is open. **The check always runs**, also with the CO2 function switched off and in maintenance, the valve cable stays plugged in during a cylinder change (E102). If it does not match: alarm, CO2 stays off until the user re-enables it. If it shows “energized” although the valve should be closed: main switch off; during the time in which CO2 is supposed to run anyway, only at the end of that time (E110). Before, the check applied only with the CO2 function switched on, otherwise there was only a notice | Hardware + firmware | E102, E110, connection table G48 |
 | **MA5** | Own fast-acting fuses for circulation pump (F7) and matrix (F8), 47 Ω in the supply of every sensor with an external cable | Hardware | E103 |
 | **MA6** | Read back the outputs of the MCP23017 (pin state against target value) and check its configuration, in every loop cycle. Deviation: main switch off, alarm | Firmware | connection table, “Firmware implications” |
 | **MA7** | The time of day is valid only with a valid flag in the DS3231 (oscillator kept running, since E119, before DS3232) or with time from the network. Without a valid time of day the day starts only on a real signal, never via the fallback time | Firmware | connection table, “Firmware implications” |
@@ -298,7 +298,7 @@ Through the tank water all parts in the water are conductively connected: temper
 
 After the measures, no dangerous consequence is left with “nobody”, except for the deliberately accepted cases: both temperature probes out of the water at the same time (FF02), CO2 valve mechanically open (FG02), watchdog fails between two starts (FB12), 5 V converter passes 12 V through (FA10). The circulation pump (FG09) has been monitored since E109.
 
-**Still open, with a proposal from the second look** (none of them “high”, [15_review_protokoll](../archive/15_review_protokoll.md)): Q1 half on (FB09, FB19, AA-03), fast crash and brownout loops (FC02, FC05, AA-09), heartbeat from interference (FB21, AA-08), water level without supply (FF14, AA-13), leak sensor does not detect a drop (FF15, S4-09), water as a conductor (AA-15), small fuses and hiccup (FA02, AA-01).
+**Still open, with a proposal from the second look** (none of them “high”, [15_review_protokoll](../archive/15_review_protokoll.md)): Q1 half on (FB09, FB19, AA-03), fast crash and brownout loops (FC02, FC05, AA-09), heartbeat from interference (FB21, AA-08), level sensor without supply (FF14, AA-13), leak sensor does not detect a drop (FF15, S4-09), water as a conductor (AA-15), small fuses and hiccup (FA02, AA-01).
 
 ## Next steps
 
