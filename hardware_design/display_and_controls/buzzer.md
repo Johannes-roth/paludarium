@@ -1,26 +1,26 @@
 ---
 type: topic
 status: current
-description: Tongeber Piezo PUI Audio AT-2440-TWT-R mit dem Vergleich zum Lautsprecher, der Lautstärke und dem Plan mit 5 V und optionaler 12-V-Stufe.
+description: Sounder, piezo PUI Audio AT-2440-TWT-R, with the comparison to a loudspeaker, the volume and the plan with 5 V and an optional 12 V stage.
 decisions: [E12, E85, E121]
 ---
-# Tongeber
+# Sounder
 
-**Piezo, kein Lautsprecher** (E12): bestellt ist der PUI Audio AT-2440-TWT-R (E121, [hardware_design/overview](../overview.md)). Zur Einordnung der Vergleich:
+**Piezo, not a loudspeaker** (E12): ordered is the PUI Audio AT-2440-TWT-R (E121, [hardware_design/overview](../overview.md)). For context, the comparison:
 
-| | Passiver Piezo + Transistor | Kleiner Lautsprecher + I²S-Verstärker (z. B. MAX98357A) |
+| | Passive piezo + transistor | Small loudspeaker + I²S amplifier (e.g. MAX98357A) |
 |---|---|---|
-| Klang | Nur Töne, hell und etwas schrill. Am lautesten nahe seiner Resonanzfrequenz (meist 2–4 kHz), tiefe Töne kaum hörbar | Echte Klänge: weiche Töne mit Ein- und Ausblenden, Akkorde, kurze Samples, Synthese in der Firmware |
-| Lautstärke | Sehr laut bei wenig Strom, gut für Alarme | Ausreichend laut (bis ca. 3 W), in Stufen regelbar |
-| Robustheit | Unverwüstlich, unempfindlich gegen Feuchte | Membran braucht Schutz vor Feuchte und eine kleine Resonanzkammer im Gehäuse |
-| Pins | 1 (PWM) | 3 (I²S), dazu Abschaltung des Verstärkers, damit er nachts nicht rauscht |
-| Platz | Scheibe ca. 24 mm (PUI) | Lautsprecher ca. 20–30 mm plus Verstärkerplatine (ca. 18 × 18 mm) |
+| Sound | Only tones, bright and somewhat shrill. Loudest near its resonant frequency (usually 2–4 kHz), low tones barely audible | Real sounds: soft tones with fade-in and fade-out, chords, short samples, synthesis in the firmware |
+| Volume | Very loud at low current, good for alarms | Loud enough (up to approx. 3 W), adjustable in steps |
+| Robustness | Indestructible, insensitive to moisture | Diaphragm needs protection from moisture and a small resonance chamber in the enclosure |
+| Pins | 1 (PWM) | 3 (I²S), plus a cut-off for the amplifier so that it does not hiss at night |
+| Space | Disc approx. 24 mm (PUI) | Loudspeaker approx. 20–30 mm plus amplifier board (approx. 18 × 18 mm) |
 
-**Lautstärke:** Die Angabe aus dem Datenblatt (mindestens 80 dBA bei 3 Vp-p, E121) gilt in 10 cm Abstand. In 1 m Abstand sind es schon rund 20 dB weniger, durch die Gehäusewand noch etwas weniger. Leiser machen lässt er sich auf zwei Wegen:
+**Volume:** The datasheet figure (at least 80 dBA at 3 Vp-p, E121) applies at a distance of 10 cm. At 1 m distance it is already around 20 dB less, through the enclosure wall a bit less still. It can be made quieter in two ways:
 
-| Weg | Wirkung auf den Klang |
+| Way | Effect on the sound |
 |---|---|
-| **Tastverhältnis** (Software) | Leiser, aber der Ton wird dünner und schnarrender, weil die Obertöne relativ stärker werden. Grob gestuft, bei sehr kleinen Werten klickt es eher |
-| **Treiberspannung** (Hardware) | Leiser bei **gleichem Klang**. Deshalb zwei Spannungsstufen: niedrig für Bedienungstöne am Gerät, 12 V für Alarme |
+| **Duty cycle** (software) | Quieter, but the tone becomes thinner and more rasping, because the overtones become relatively stronger. Coarsely stepped, at very small values it tends to click instead |
+| **Drive voltage** (hardware) | Quieter with **the same sound**. Hence two voltage stages: low for interaction sounds on the device, 12 V for alarms |
 
-Plan (E85): **zunächst nur 5 V.** Der Alarm läuft mit vollem Tastverhältnis (sauberster Klang), Bedienungstöne werden über das Tastverhältnis leiser. Erst im Gehäuse testen: Ist der Alarm zu leise oder klingt er schlecht, kommt die **12-V-Stufe** dazu (Bedienungstöne mit 5 V, Alarme mit 12 V, Umschaltung über einen reservierten Pin am MCP23017, [hardware_design/overview](../overview.md)). Die Teile dafür sind mitbestellt ([Bestellliste](../procurement/order_list.md)).
+Plan (E85): **at first only 5 V.** The alarm runs at full duty cycle (cleanest sound), interaction sounds get quieter via the duty cycle. Test in the enclosure first: if the alarm is too quiet or sounds bad, the **12 V stage** is added (interaction sounds at 5 V, alarms at 12 V, switched via a pin reserved at the MCP23017, [hardware_design/overview](../overview.md)). The parts for it are ordered as well ([order list](../procurement/order_list.md)).
