@@ -1,15 +1,15 @@
-# CLAUDE.md für `hardware_design/`
+# CLAUDE.md for `hardware_design/`
 
-Projektkontext für Claude in `hardware_design/`. Claude Code lädt diese Datei, wenn es hier arbeitet, die [CLAUDE.md im Hauptordner](../CLAUDE.md) gilt weiter.
+Project context for Claude in `hardware_design/`. Claude Code loads this file when it works here, the [CLAUDE.md in the root folder](../CLAUDE.md) still applies.
 
-## Wo was steht
+## Where to find what
 
-- **Pins, Leitungen, Bauteilwerte:** nur in [`connection_table.md`](connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Firmware implications“.
-- **Aufbauplan und maschinenlesbare Netzliste:** [`assembly_plan/`](assembly_plan/README.md), erzeugt aus der Verbindungstabelle. Nach jeder Änderung an der Tabelle `python3 hardware_design/assembly_plan/build.py` laufen lassen und die erzeugten Dateien mit committen. Meldet das Skript Hinweise, sind das Unstimmigkeiten in der Tabelle.
-- **Was passiert, wenn ein Bauteil ausfällt:** [`failure_analysis.md`](failure_analysis.md).
-- **Was bestellt wird (Prio 1–4):** [`procurement/order_list.md`](procurement/order_list.md), erzeugt von Hand aus den Bauteillisten der Verbindungstabelle.
-- **Preismatrix (Module bei jedem Händler, Kleinteile seit Durchgang 3 nur bei DigiKey (E130), wird in Durchgängen gefüllt):** [`procurement/price_matrix.md`](procurement/price_matrix.md). Arbeitsweise steht unten in der Datei. Prüfregeln für jede Zeile, Octopart-Exporte und Prüfskript in [`procurement/octopart/`](procurement/octopart/).
+- **Pins, connections, part values:** only in [`connection_table.md`](connection_table.md). Whoever writes firmware reads the section “Firmware implications” there.
+- **Assembly plan and machine-readable netlist:** [`assembly_plan/`](assembly_plan/README.md), generated from the connection table. After every change to the table run `python3 hardware_design/assembly_plan/build.py` and commit the generated files along with it. If the script reports warnings, these are inconsistencies in the table.
+- **What happens when a part fails:** [`failure_analysis.md`](failure_analysis.md).
+- **What is ordered (Prio 1–4):** [`procurement/order_list.md`](procurement/order_list.md), compiled by hand from the parts lists of the connection table.
+- **Price matrix (modules at every retailer, small parts only at DigiKey since pass 3 (E130), filled in passes):** [`procurement/price_matrix.md`](procurement/price_matrix.md). How it is filled is at the bottom of the file. Check rules for every row, Octopart exports and check script in [`procurement/octopart/`](procurement/octopart/).
 
-## Arbeitsweise
+## Way of working
 
-- **Bestellungen:** „on hand“ oder „included“ gilt erst, wenn der Nutzer nachgesehen hat. Vor jeder Bestellung den Abschnitt „So that nothing is missing“ in der Bestellliste durchgehen. Ein Teil kommt erst ins Konzept, wenn es bei mindestens zwei Händlern für Privatkunden lieferbar ist und nicht ausläuft (E131).
+- **Orders:** “on hand” or “included” counts only once the user has checked. Before every order go through the section “So that nothing is missing” in the order list. A part comes into the concept only when it is available at at least two retailers for private customers and is not being phased out (E131).
