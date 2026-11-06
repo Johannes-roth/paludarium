@@ -4,7 +4,7 @@ Project context for Claude. Read at the start of every session.
 
 ## The project
 
-Controller for a nano paludarium (DOOA System Terra 30) in the bedroom. It controls temperature, refilling (ATO), CO2, fertilizer and fog, has its own platform (backend + web app) and a connection to Apple Home over Matter. Shrimp live in the tank: errors in the control can kill animals.
+Control unit for a nano paludarium (DOOA System Terra 30) in the bedroom. It controls temperature, refilling (ATO), CO2, fertilizer and fog, has its own platform (backend + web app) and a connection to Apple Home over Matter. Shrimp live in the tank: errors in the control can kill animals.
 
 The user is a beginner at programming and builds the project with Claude (“vibe coding”). Keep explanations short and easy to understand, explain technical terms the first time they appear. Language in conversations: **German**, also about English content. Content of the repo in **English**: documentation, code, comments and commit messages, with the terms from the [glossary](project/glossary.md). PR descriptions and the archive stay German (E125).
 

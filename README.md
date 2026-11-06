@@ -1,6 +1,6 @@
 # Paludarium
 
-A smart nano paludarium: a controller around a DOOA System Terra 30 that controls temperature, refilling, CO2, fertilizer and fog on its own, with its own web app and a connection to Apple Home.
+A smart nano paludarium: a control unit around a DOOA System Terra 30 that controls temperature, refilling, CO2, fertilizer and fog on its own, with its own web app and a connection to Apple Home.
 
 Where the project stands and what comes next: [`project/overview.md`](project/overview.md#where-the-project-stands), “Where the project stands”.
 
