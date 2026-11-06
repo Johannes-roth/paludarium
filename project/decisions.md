@@ -151,475 +151,475 @@ This is what was decided and above all **against what** and **why**. Before a qu
 | E138 | **Interface and labels in English** (user, 05.11.2026). This applies to the texts on the matrix and in the web app, the names in Apple Home and the labels on the sockets (E80). There is no switch to German. The documentation translates these texts along with it, the labels come up in C5 ([project_plan](project_plan.md#part-c-translation-into-english-e125)). Builds on E125 | Everything in one language like documentation and code (E125), and in a publication everyone understands it (user) |
 | E139 | **Model and review in part C** (user, 06.11.2026; which steps keep a review proposed by Claude, confirmed by the user). Every further step of part C runs with Claude Opus, not Sonnet. A **review in a fresh chat** only for **C4a** (failure analysis) and **C4c** (`CLAUDE.md` and the other entry points). For all other steps, [`check_safety_words.py`](../tools/README.md) in `check_all.py` counts the words of safety statements line by line (must, never, only, immediately, at most, at least, negations), and the step reads every reported line German against English. C2f, C2g and C3a, merged without a review, were checked this way afterwards (PR #80). **Documentation review after C5, before part D:** Outdated content that is not unambiguous is collected in [open_questions](open_questions.md) until then. Changes E137 | Tokens are scarce (user), and a review in a fresh chat costs about as much as the step itself. A review is there for meaning, above all for safety statements. The script finds the lines where a must, never, only or a negation got lost, which is the most dangerous kind of error, at a fraction of the cost (in C3a it found “erst” translated as “only” in E62). C4a is almost only safety, `CLAUDE.md` steers every session, there the second look stays. The documentation review comes before D1, because D1 collects the requirements from all files and would take outdated statements along |
 
-## Verworfen und warum
+## Rejected and why
 
-### V1 · Raspberry Pi als Controller
-- Vollwertiges Linux = mehr, was schiefgehen kann (Updates, volle Platte, hängende Prozesse).
-- **SD-Karte kann bei Stromausfall korrumpieren**, genau das abzusichernde Szenario.
-- Boot dauert 20–60 Sekunden statt unter einer Sekunde; Pins in der Zeit undefiniert, Regelung steht.
-- Linux nicht echtzeitfähig.
-- Verbraucht mehr Strom als ein ESP32.
-- Seine Stärken (Rechenleistung, großes Display, Server) werden nicht gebraucht.
+### V1 · Raspberry Pi as controller
+- Full Linux = more that can go wrong (updates, full disk, hanging processes).
+- **SD card can get corrupted in a power outage**, exactly the scenario to be protected against.
+- Boot takes 20–60 seconds instead of under one second; pins undefined during that time, control stops.
+- Linux not real-time capable.
+- Uses more power than an ESP32.
+- Its strengths (computing power, large display, server) are not needed.
 
-### V2 · Die Kritikpunkte am ESP32 (geprüft, kein Ausschlussgrund)
-| Kritik | Bewertung |
+### V2 · The criticisms of the ESP32 (checked, no reason to exclude it)
+| Criticism | Assessment |
 |---|---|
-| Pins flackern beim Booten | **Stimmt.** Lösung: sichere Pins, Pull-downs. Gilt für jeden Controller |
-| Analoge Messung ungenau | Stimmt, aber irrelevant: Alle Sensoren liefern digitale Werte |
-| Hoher Stromverbrauch | Nur bei Batteriebetrieb relevant |
-| PWM software-emuliert | **Falsch.** Der ESP32 hat Hardware-PWM. Stammt vermutlich vom ESP8266 |
+| Pins flicker while booting | **True.** Solution: safe pins, pull-downs. Applies to every controller |
+| Analog measurement inaccurate | True, but irrelevant: All sensors deliver digital values |
+| High power consumption | Only relevant for battery operation |
+| PWM emulated in software | **Wrong.** The ESP32 has hardware PWM. Probably stems from the ESP8266 |
 
 ### V3 · ESPHome + Home Assistant
-Kein Home-Assistant-Server vorhanden, und Apple Home spricht Matter, nicht ESPHome. Die Firmware muss selbst ein Matter-Gerät sein. Damit ist auch das klassische ESP32-DevKit nicht mehr erste Wahl.
+No Home Assistant server available, and Apple Home speaks Matter, not ESPHome. The firmware must itself be a Matter device. So the classic ESP32-DevKit is no longer the first choice either.
 
-### V4 · Raspberry Pi als Heimserver für die Plattform
-- **Kann den Stromausfall-Alarm nicht leisten:** fällt beim selben Stromausfall aus wie das Becken.
-- **Zugriff von unterwegs** bräuchte wieder Portweiterleitung oder einen Tunnel-Dienst.
-- Zusätzliches Bauteil, das ausfallen kann; für ein Produkt nicht voraussetzbar.
-- *Mischform (Heimserver + Cloud-Wächter) wäre möglich, aber mehr Komplexität.*
+### V4 · Raspberry Pi as home server for the platform
+- **Cannot provide the power outage alarm:** fails in the same power outage as the tank.
+- **Access on the go** would again need port forwarding or a tunnel service.
+- Additional part that can fail; cannot be presupposed for a product.
+- *Hybrid (home server + alive-signal monitor in the cloud) would be possible, but more complexity.*
 
-### V5 · Portweiterleitung / Cloud ruft das Gerät an
-Gerät wäre aus dem ganzen Internet erreichbar; bei DS-Lite-Anschlüssen unmöglich; für ein Produkt unzumutbar.
+### V5 · Port forwarding / cloud calls the device
+Device would be reachable from the whole internet; impossible with DS-Lite connections; unreasonable for a product.
 
-### V6 · Bimetall-Thermoschalter
-**Geändert durch E71:** Der fertige Heizer hat einen eigenen Thermostat, das Restrisiko ist kleiner.
-Nicht nötig: Es gibt zwei dedizierte Temperaturfühler.
-**Bewusst akzeptiertes Restrisiko:** Alle Fühler werden von derselben Firmware gelesen. Gegen einen Logikfehler, der trotz korrekter Messwerte weiterheizt, gab es keine Barriere außerhalb der Firmware. Die frühere Thermosicherung an der Heizpatrone schützte nur vor Trockenlauf.
-**Seit E71 (27.10.2026):** Der fertige Heizer hat einen eigenen festen Thermostat (26 °C ± 2,5 °C). Das ist eine grobe Barriere außerhalb der Firmware, im ungünstigsten Fall greift sie aber erst bei 28,5 °C. Das Restrisiko ist kleiner, aber nicht weg. **Für das Peltier-Heizen gilt es unverändert:** Dort gibt es keine eigene Grenze, nur den Hauptschalter.
+### V6 · Bimetal thermal switch
+**Changed by E71:** The ready-made heater has a thermostat of its own, the residual risk is smaller.
+Not needed: There are two dedicated temperature probes.
+**Deliberately accepted residual risk:** All probes are read by the same firmware. Against a logic error that keeps heating despite correct readings, there was no barrier outside the firmware. The earlier thermal fuse on the heating cartridge protected only against running dry.
+**Since E71 (27.10.2026):** The ready-made heater has a fixed thermostat of its own (26 °C ± 2.5 °C). That is a coarse barrier outside the firmware, but in the worst case it takes effect only at 28.5 °C. The residual risk is smaller, but not gone. **For Peltier heating it applies unchanged:** There is no limit of its own there, only the main switch.
 
-### V7 · Zweiter Mikrocontroller als unabhängiger Aufpasser
-Zu aufwendig: zwei Firmwares schreiben, testen, pflegen. Kann später nachgerüstet werden, wenn die eigene Firmware nicht geheuer ist.
+### V7 · Second microcontroller as an independent supervisor
+Too much effort: writing, testing and maintaining two firmwares. Can be added later if our own firmware does not feel trustworthy.
 
-> **Abgrenzung (22.10.2026):** Der ATtiny85 als Watchdog (E44) ist kein solcher Aufpasser. Er hat keine eigenen Sensoren und keine eigenen Grenzwerte, sondern prüft nur, ob der ESP32 lebt.
+> **Distinction (22.10.2026):** The ATtiny85 as watchdog (E44) is not such a supervisor. It has no sensors of its own and no limits of its own, it only checks whether the ESP32 is alive.
 
-### V8 · Licht direkt am Gerät (12-V-Kanal)
-Wäre technisch am robustesten (Gerät besitzt den Lichtrhythmus, offline, Sonnenaufgang möglich). Verworfen, weil die **vorhandene Leuchte einen Schuko-Stecker hat**. 230 V gehört aus Sicherheitsgründen nicht ins Gerät.
+### V8 · Light directly on the device (12 V channel)
+Would technically be the most robust (device owns the light rhythm, offline, sunrise possible). Rejected because the **existing lamp has a Schuko plug**. For safety reasons 230 V does not belong in the device.
 
-> **Neues Argument (19.10.2026):** Die Sol Stand G läuft über einen LED-Treiber (18–24 V, 0,8 A, vermutlich Konstantstrom), an der Leuchte selbst kommt Gleichspannung an ([paludarium](../industrial_design/paludarium.md)). Das Gerät könnte also zwischen Treiber und Leuchte schalten, ohne Netzspannung. Direkt aus dem 24-V-Boost versorgen sollte es die Leuchte aber nicht, weil der Treiber den Strom begrenzt. Dagegen spricht weiterhin, dass sie keinen Dimmer hat und die Matter-Lösung schon steht. Offen, siehe [open_questions](open_questions.md).
+> **New argument (19.10.2026):** The Sol Stand G runs on an LED driver (18–24 V, 0.8 A, probably constant current), the lamp itself receives DC voltage ([paludarium](../industrial_design/paludarium.md)). So the device could switch between driver and lamp, without mains voltage. But it should not power the lamp directly from the 24 V boost, because the driver limits the current. What still speaks against it is that the lamp has no dimmer and the Matter solution is already in place. Open, see [open_questions](open_questions.md).
 
-### V9 · Gerät steuert die Steckdose direkt (Matter-Bindings)
-Von Matter grundsätzlich vorgesehen, aber soweit bekannt in Apple Home nicht einrichtbar.
+### V9 · Device controls the outlet directly (Matter bindings)
+Provided for by Matter in principle, but as far as known it cannot be set up in Apple Home.
 
-### V10 · Thread statt WLAN
-Kein Vorteil, das Gerät braucht WLAN ohnehin für die Cloud.
+### V10 · Thread instead of Wi-Fi
+No advantage, the device needs Wi-Fi for the cloud anyway.
 
-### V11 · Starrer, täglich gleicher Tagesrhythmus
-Idee: „Dein Rhythmus darf den der Tiere einschränken, aber nicht verschieben.“ Stattdessen folgt der Tagesbeginn dem Aufwachen (E18): Ein paar Stunden Verschiebung sind für Pflanzen und Tiere unproblematisch.
+### V11 · Rigid daily rhythm, the same every day
+Idea: “Your rhythm may restrict that of the animals, but not shift it.” Instead the start of the day follows waking up (E18): A shift of a few hours is unproblematic for plants and animals.
 
-### V12 · Native iOS-App als Erstes
-Mehr Aufwand, 99 €/Jahr, langsamere Iteration. Kommt später auf dasselbe Backend.
+### V12 · Native iOS app first
+More effort, €99/year, slower iteration. Comes later, on the same backend.
 
-### V13 · Pushover (Notfall-Push mit „kritischen Hinweisen“)
-- Fokus-Modi werden selten genutzt.
-- Oft ist jemand zuhause, der den Piezo hört.
-- Im Paludarium gibt es selten Situationen, in denen man **sofort** reagieren muss.
-- Ein Dienst weniger.
+### V13 · Pushover (emergency push with “Critical Alerts”)
+- Focus modes are rarely used.
+- Often someone is at home who hears the piezo.
+- In the paludarium there are rarely situations in which one must react **immediately**.
+- One service less.
 
-**Folge:** Push hängt nur noch am eigenen Backend. Fällt es aus, greift die lokale Eskalation (E15).
+**Consequence:** Push now depends only on our own backend. If it fails, the local escalation takes effect (E15).
 
-### V14 · Separater MQTT-Broker (z. B. HiveMQ)
-Ein Dienst mehr. Das Gerät spricht direkt mit dem Backend.
+### V14 · Separate MQTT broker (e.g. HiveMQ)
+One more service. The device talks directly to the backend.
 
-### V15 · Sofort piepen bei Warnungen
-Stattdessen Eskalation (E15). Ein Summer um 3 Uhr wegen 22,8 °C wäre unerträglich und würde irgendwann abgeklemmt.
+### V15 · Beeping immediately on warnings
+Instead escalation (E15). A buzzer at 3 a.m. because of 22.8 °C would be unbearable and would be disconnected at some point.
 
-### V16 · Offenes Einbaunetzteil (Meanwell LRS-200-12)
-Größtes Bauteil im Gerät, blanke 230-V-Schraubklemmen, müsste berührungssicher eingebaut werden (noch mehr Platz). Die Qualität bietet die GST-Serie genauso.
+### V16 · Open-frame power supply (Meanwell LRS-200-12)
+Biggest part in the device, bare 230 V screw terminals, would have to be installed touch-safe (even more space). The GST series offers the same quality.
 
-### V17 · Netzteile unter 160 W
-Das Peltier allein zieht 6,5 A. Ein dauerhaft an der Grenze laufendes Netzteil wird heiß und altert schnell.
+### V17 · Power supplies below 160 W
+The Peltier alone draws 6.5 A. A power supply that runs permanently at its limit gets hot and ages quickly.
 
-### V18 · Zwei redundante Füllstandssensoren auf gleicher Höhe
-Messen dasselbe und schützen nicht gegen Überfüllen. Stattdessen zwei Pegelpunkte plus Laufzeitwächter (E31).
+### V18 · Two redundant level sensors at the same height
+They measure the same thing and do not protect against overfilling. Instead two level points plus a run-time monitor (E31).
 
-### V19 · Kommerzielles ATO-Gerät
-Weiß nichts vom Rest des Systems. Die Funktion (Pegelsensoren, Laufzeitgrenze) wird mit denselben Bauteilen selbst gebaut, mit selbst bestimmten Grenzen.
+### V19 · Commercial ATO unit
+Knows nothing about the rest of the system. The function (level sensors, run-time limit) is built ourselves with the same parts, with limits we set ourselves.
 
-### V20 · Weitere verworfene Bauweisen
-**Geändert durch E71:** Fertige 12-V-Heizer gibt es doch, einer ist gewählt.
-- **Mechanische Relais:** Klackern, Kontaktverschleiß.
-- **Mechanischer Schwimmer für ATO:** bewegliches Teil; stattdessen optische Sensoren.
-- **Peltier per PWM dimmen:** schnelle Thermozyklen verschleißen das Element.
-- ~~**Fertige 12-V-Aquaristikheizer:** gibt es nicht.~~ **Korrigiert 27.10.2026:** Es gibt sie doch, z. B. Nissō Super Mini 20 W und MINEHO, jetzt gewählt (E71). Weiter gilt: 230-V-Heizer sind nicht auf 12 V umbaubar.
+### V20 · Further rejected designs
+**Changed by E71:** Ready-made 12 V heaters do exist after all, one is chosen.
+- **Mechanical relays:** clicking, contact wear.
+- **Mechanical float for ATO:** moving part; instead optical sensors.
+- **Dimming the Peltier by PWM:** fast thermal cycles wear out the element.
+- ~~**Ready-made 12 V aquarium heaters:** do not exist.~~ **Corrected 27.10.2026:** They do exist after all, e.g. Nissō Super Mini 20 W and MINEHO, now chosen (E71). Still applies: 230 V heaters cannot be converted to 12 V.
 
-### V21 · pH-Dauermessung im Becken (verworfen am 18.10.2026)
-Ursprünglich geplant: 2× pH-Sonde mit Isolatorboards, pH als Rückmeldung für CO2 und Basis für Diagnosen.
-- Die Elektrode ist ein **Verschleißteil**: Gel-Standardsonden halten im Aquarium 6–12 Monate, gute Industriesonden 18–24. Vor allem die Referenzseite verstopft in biologisch aktivem Wasser.
-- Kalibrieren korrigiert Offset und Steilheit, aber nichts zwischen zwei Kalibrierungen. **Unbemerkte Drift** bliebe möglich, man müsste ohnehin regelmäßig von Hand prüfen.
-- Teuer: Kits ca. 65–175 $, doppelt ausgeführt plus Isolatoren, dazu regelmäßiger Ersatz.
-- **Preis der Entscheidung:** Keine Kurzzeit-Diagnose fürs CO2 mehr („Flasche leer“, „Ventil undicht“), keine Erkennung einer CO2-Überdosis über den pH-Abfall. Gegen Überdosis bleibt das Nadelventil.
+### V21 · Continuous pH measurement in the tank (rejected on 18.10.2026)
+Originally planned: 2× pH probe with isolator boards, pH as feedback for CO2 and basis for diagnoses.
+- The electrode is a **wear part**: standard gel probes last 6–12 months in an aquarium, good industrial probes 18–24. Above all the reference side clogs in biologically active water.
+- Calibration corrects offset and slope, but nothing between two calibrations. **Unnoticed drift** would remain possible, one would have to check by hand regularly anyway.
+- Expensive: kits approx. $65–175, doubled plus isolators, plus regular replacement.
+- **Price of the decision:** No more short-term diagnosis for CO2 (“Cylinder empty”, “Valve leaking”), no detection of a CO2 overdose via the pH drop. Against an overdose the needle valve remains.
 
-Stattdessen E33. Recherche: [hardware_design/sensors/ph.md](../hardware_design/sensors/ph.md), angesehene Modelle und das alte Konzept im Archiv: [09_sensorik_recherche.md](../archive/09_sensorik_recherche.md#angesehene-ph-sensoren), [09_ph_konzept_alt.md](../archive/09_ph_konzept_alt.md).
+Instead E33. Research: [hardware_design/sensors/ph.md](../hardware_design/sensors/ph.md), models looked at and the old concept in the archive: [09_sensorik_recherche.md](../archive/09_sensorik_recherche.md#angesehene-ph-sensoren), [09_ph_konzept_alt.md](../archive/09_ph_konzept_alt.md).
 
-### V22 · Modbus/RS485-Sensoren
-Für Landwirtschaft, Industrie und lange Kabelwege gebaut. Brauchen eigene Versorgung (oft 10–30 V), einen RS485-Transceiver und sind meist größer. Stattdessen I²C (E34).
+### V22 · Modbus/RS485 sensors
+Built for agriculture, industry and long cable runs. Need a supply of their own (often 10–30 V), an RS485 transceiver and are mostly bigger. Instead I²C (E34).
 
-### V23 · Ultraschall-Füllstandssensor (z. B. DFRobot URM14)
-Hätte einen kontinuierlichen Pegel geliefert statt zwei Schaltpunkten. Verworfen:
-- RS485/Modbus und 7–15 V Versorgung (widerspricht E34).
-- Mindestabstand 10 cm zur Wasseroberfläche, im Nano-Becken kaum unterzubringen.
-- Nebel und Kondensat vom Nebler machen Ultraschall unzuverlässig; Pflanzen und Wellen stören das Echo.
-- Etwa 15-mal so teuer wie ein optischer Sensor.
-- Zu experimentell. Der Klassiker mit zwei optischen Sensoren (E31) ist bewährt.
+### V23 · Ultrasonic level sensor (e.g. DFRobot URM14)
+Would have delivered a continuous water level instead of two switching points. Rejected:
+- RS485/Modbus and 7–15 V supply (contradicts E34).
+- Minimum distance of 10 cm to the water surface, hardly fits in a nano tank.
+- Fog and condensation from the fogger make ultrasound unreliable; plants and waves disturb the echo.
+- About 15 times as expensive as an optical sensor.
+- Too experimental. The classic with two optical sensors (E31) is proven.
 
-Verdunstung und Leck lassen sich auch aus den Nachfüllvorgängen ableiten, da die Pumpe die Menge ungefähr kennt (zeitbasiert kalibriert, siehe E36). Details: [Archiv](../archive/09_sensorik_recherche.md#verworfen-ultraschall-v23).
+Evaporation and leaks can also be derived from the refill operations, since the pump roughly knows the amount (calibrated by time, see E36). Details: [archive](../archive/09_sensorik_recherche.md#verworfen-ultraschall-v23).
 
-### V24 · Schrittmotor-Peristaltik und fertige Dosierpumpen für ATO
-- **Kamoer KCM oder KFS-ST mit TMC2209** (ca. 60–70 €): Menge in Schritten zählbar, aber Treiberboard, Vref-Einstellung, 12 oder 24 V, deutlich mehr Integrationsaufwand und rund das Dreifache des Preises. Auch Schrittmotoren sind nicht automatisch leise (Rastmoment, Chopper-Pfeifen).
-- **Funduino 12 V** (ca. 16 €): Silikonschlauch mit kürzerer Standzeit, PWM brummt oft, keine Feinregelung. Allenfalls fürs Prototyping.
-- **Fertige Dosierpumpen** (Kamoer X1, D-D P1-STP): eigene App, nicht vom ESP32 auslösbar.
+### V24 · Stepper-motor peristaltic pumps and ready-made dosing pumps for ATO
+- **Kamoer KCM or KFS-ST with TMC2209** (approx. €60–70): amount countable in steps, but driver board, Vref setting, 12 or 24 V, much more integration effort and around three times the price. Stepper motors are not automatically quiet either (detent torque, chopper whine).
+- **Funduino 12 V** (approx. €16): silicone tube with a shorter service life, PWM often hums, no fine control. If anything, for prototyping.
+- **Ready-made dosing pumps** (Kamoer X1, D-D P1-STP): app of their own, cannot be triggered by the ESP32.
 
-Stattdessen E36. Details: [Archiv](../archive/10_aktorik_recherche.md).
+Instead E36. Details: [archive](../archive/10_aktorik_recherche.md).
 
-### V25 · Schnellkupplungen für die Vorratstanks
-- **Industrielle Schnellkupplungen (z. B. CPC):** Haben eine Entriegelungstaste, die hinter dem Becken nicht erreichbar ist. Beidseitig absperrende Modelle haben starke Federn, die einen leeren, leichten Tank aus der Halterung drücken würden.
-- **Blind-Mate-Kupplungen (Server, Labor):** Teuer (ab ca. 80 €) und brauchen eine sehr genaue senkrechte Führung. Beim kleinsten Verkanten werden sie undicht.
+### V25 · Quick couplings for the reservoirs
+- **Industrial quick couplings (e.g. CPC):** Have a release button that cannot be reached behind the tank. Double-shutoff models have strong springs that would push an empty, light reservoir out of its holder.
+- **Blind-mate couplings (servers, labs):** Expensive (from approx. €80) and need a very precise vertical guide. At the slightest tilt they start to leak.
 
-Stattdessen E37. Details: [reservoirs](../industrial_design/reservoirs.md).
+Instead E37. Details: [reservoirs](../industrial_design/reservoirs.md).
 
-### V26 · Tankteile mit Aquariensilikon kleben
-Silikon geht mit technischen Kunststoffen (Acryl, SAN) keine Bindung ein. Unter Scherlast, etwa beim Aufsetzen des Tanks auf den Dorn, lässt es sich wie eine Haut abziehen und wird undicht. Stattdessen Acrifix für Acryl ⟷ Acryl und 2K-Acrylatkleber für den Übergang zum Nespresso-Teil (siehe [reservoirs](../industrial_design/reservoirs.md)).
+### V26 · Gluing reservoir parts with aquarium silicone
+Silicone does not bond with engineering plastics (acrylic, SAN). Under shear load, for example when setting the reservoir onto the spike, it can be peeled off like a skin and starts to leak. Instead Acrifix for acrylic ⟷ acrylic and 2K acrylate adhesive for the transition to the Nespresso part (see [reservoirs](../industrial_design/reservoirs.md)).
 
-### V27 · ESP32-C6 als Controller (verworfen am 22.10.2026)
-Seine Vorteile gegenüber dem S3 nützen diesem Gerät nicht:
-- **Thread/Zigbee-Funk (802.15.4):** Matter läuft über WLAN (E22, V10).
-- **WLAN 6 und geringerer Stromverbrauch:** Vorteile für Batteriegeräte. Das Gerät hängt am Netzteil.
-- Etwas neuer und ein, zwei Euro günstiger.
+### V27 · ESP32-C6 as controller (rejected on 22.10.2026)
+Its advantages over the S3 are of no use to this device:
+- **Thread/Zigbee radio (802.15.4):** Matter runs over Wi-Fi (E22, V10).
+- **Wi-Fi 6 and lower power consumption:** advantages for battery devices. The device hangs on the power supply.
+- Somewhat newer and one or two euros cheaper.
 
-Dagegen spricht:
-- **Nur ein Kern** (160 MHz): WLAN, Matter, Regelung und Matrix-Ausgabe teilen sich die CPU.
-- **Weniger GPIOs** (ca. 30 statt ca. 45). Matrix, Bedienung, getrennte Temperaturfühler und viele MOSFET-Gates auf sicheren Pins würden eng.
-- **Kein PSRAM**, wenig Reserve neben dem speicherhungrigen Matter-Stack.
-- Parallele DMA-Ausgabe (PARLIO) vorhanden, aber kaum Beispiele für LED-Matrizen.
+Against it:
+- **Only one core** (160 MHz): Wi-Fi, Matter, control and matrix output share the CPU.
+- **Fewer GPIOs** (approx. 30 instead of approx. 45). Matrix, HMI, separate temperature probes and many MOSFET gates on safe pins would get tight.
+- **No PSRAM**, little headroom next to the memory-hungry Matter stack.
+- Parallel DMA output (PARLIO) available, but hardly any examples for LED matrices.
 
-Stattdessen E4 (ESP32-S3).
+Instead E4 (ESP32-S3).
 
-### V28 · Eigenbau-Kühlung mit nacktem Peltier-Element auf CPU-Tower-Kühler (verworfen am 22.10.2026)
-Ursprünglich geplant: Peltier 75 W auf einem großen CPU-Tower-Kühler mit Noctua-Lüfter. Verworfen, weil die Kaltseite die Wärme erst aus dem Wasser holen müsste: Wasserblock mit Schlauch und Pumpe oder ein selbst gebauter Tauchfinger. Der AQ-75C löst genau das mit fertigen Edelstahlrohren im Becken. H-Brücke, Noctua und die Steuerung über den ESP32 bleiben gleich.
+### V28 · DIY cooling with a bare Peltier element on a CPU tower cooler (rejected on 22.10.2026)
+Originally planned: Peltier 75 W on a large CPU tower cooler with a Noctua fan. Rejected because the cold side would first have to get the heat out of the water: a water block with hose and pump or a self-built immersion finger. The AQ-75C solves exactly that with ready-made stainless steel pipes in the tank. H-bridge, Noctua and control via the ESP32 stay the same.
 
-Stattdessen E40. Details: [cooling](../hardware_design/actuators/cooling.md).
+Instead E40. Details: [cooling](../hardware_design/actuators/cooling.md).
 
-### V29 · Fertige Watchdog-ICs im DIP-Gehäuse (verworfen am 22.10.2026)
-- **DS1232:** Bedrahtet, aktiv, versteht 3,3 V, zählt nur Flanken, lässt sich nicht abschalten. Aber: **keine längere Wartezeit nach dem Start.** Die Uhr läuft los, sobald der Reset endet, mindestens 500 ms, typisch 1,2 s. Braucht der ESP32 länger bis zum ersten Lebenszeichen (z. B. nach einem Firmware-Update), entsteht eine Neustart-Schleife.
-- **MAX813L:** Braucht bei 5 V mindestens 3,5 V als High-Signal (ESP32 liefert 3,3 V). Ein offener Eingang schaltet den Watchdog ab.
-- **MAX6303 (MAX6301–6304):** Läuft an 3,3 V, Zeiten über Kondensator einstellbar, ein Pin verlängert die Zeit um das 500-Fache. Eine lange Startphase ginge nur über diesen Umweg, und in genau diesem Modus schaltet sich der Watchdog bei offenem Eingang ab, also während der ESP32 bootet. Für den Einstieg zu fehleranfällig, Lieferstatus nicht sicher bestätigt.
-- **SMD-Typen mit eingebauter Startverzögerung** (z. B. MAX6369-Familie, TPS3431, TPS3435): kein SMD gewünscht.
+### V29 · Ready-made watchdog ICs in a DIP package (rejected on 22.10.2026)
+- **DS1232:** Through-hole, active, understands 3.3 V, counts only edges, cannot be disabled. But: **no longer delay after start-up.** The timer starts as soon as the reset ends, at least 500 ms, typically 1.2 s. If the ESP32 takes longer until the first heartbeat (e.g. after a firmware update), a restart loop arises.
+- **MAX813L:** At 5 V it needs at least 3.5 V as a High signal (ESP32 delivers 3.3 V). An open input disables the watchdog.
+- **MAX6303 (MAX6301–6304):** Runs on 3.3 V, times adjustable via a capacitor, one pin extends the time 500-fold. A long start-up phase would only be possible via this detour, and in exactly this mode the watchdog disables itself with an open input, that is while the ESP32 boots. Too error-prone for a start, availability not reliably confirmed.
+- **SMD types with a built-in start-up delay** (e.g. MAX6369 family, TPS3431, TPS3435): no SMD wanted.
 
-Stattdessen E44 (ATtiny85).
+Instead E44 (ATtiny85).
 
-### V30 · Andere Hauptschalter (verworfen am 22.10.2026)
-- **D4184 als Hauptschalter:** Schaltet nur auf der Masse-Seite (low-side). Würde die Masse von H-Brücke, Pumpen-Buck und Pumpen abtrennen, Rückströme über die Signalleitungen in den ESP32.
-- **Infineon BTS50085** („intelligenter“ High-side-Schalter, TO-220-7, ca. 7 €): Schutzfunktionen und Strommessung eingebaut, aber **Auslaufmodell**, Beinchen im 1,27-mm-Raster (passen nicht in 2,54-mm-Buchsenleisten), Eingang braucht trotzdem einen Zusatztransistor.
-- **Moderne PROFET-Schalter (z. B. BTS7002-1EPP):** Nur als SMD. Als fertiges Evaluation-Board ca. 100 €.
+### V30 · Other main switches (rejected on 22.10.2026)
+- **D4184 as main switch:** Switches only on the ground side (low side). Would disconnect the ground of H-bridge, pump buck and pumps, return currents through the signal lines into the ESP32.
+- **Infineon BTS50085** (“intelligent” high-side switch, TO-220-7, approx. €7): protective functions and current measurement built in, but **being discontinued**, leads at 1.27 mm pitch (do not fit 2.54 mm socket headers), the input still needs an additional transistor.
+- **Modern PROFET switches (e.g. BTS7002-1EPP):** Only as SMD. As a ready-made evaluation board approx. €100.
 
-Stattdessen E43 (Typ seit E77: IPP120P04P4L-03, seit E112: SUP53P06-20-E3).
+Instead E43 (type since E77: IPP120P04P4L-03, since E112: SUP53P06-20-E3).
 
-### V31 · ATtiny vom ESP32 aus programmieren (verworfen am 22.10.2026)
-**Geändert durch E85:** Programmiert wird außerhalb der Schaltung am Arduino Uno, die ISP-Steckleiste ist nur eine Option.
-Technisch möglich (4 Leitungen). Verworfen:
-- Der Watchdog wäre nicht mehr unabhängig: Ein Fehler im ESP32 könnte auch den Watchdog verändern.
-- Eine der Leitungen ist der Reset-Pin des ATtiny. Hält der ESP32 sie beim Booten oder Abstürzen fest, steht der Watchdog still, genau wenn er gebraucht wird.
-- Vier Pins, die laut Pin-Bilanz nicht übrig sind.
+### V31 · Programming the ATtiny from the ESP32 (rejected on 22.10.2026)
+**Changed by E85:** Programming is done outside the circuit on the Arduino Uno, the ISP header is only an option.
+Technically possible (4 lines). Rejected:
+- The watchdog would no longer be independent: An error in the ESP32 could also change the watchdog.
+- One of the lines is the reset pin of the ATtiny. If the ESP32 holds it while booting or crashing, the watchdog stands still, exactly when it is needed.
+- Four pins that, according to the pin budget, are not left over.
 
-Stattdessen: eigene ISP-Steckleiste, einmalige Programmierung mit einem USB-Programmer (E44).
+Instead: an ISP header of its own, one-time programming with a USB programmer (E44).
 
-### V32 · Kfz-Flachsicherungen und Hauptsicherung (verworfen am 22.10.2026)
-- **Kfz-Flachsicherungshalter (6–8 Plätze), ursprünglicher Plan:** Passt optisch und vom Aufbau nicht zu den Steckplatinen, zu groß über dem Filter.
-- **Mini-Flachsicherungen in Platinenhaltern** (z. B. Keystone 3568, Littelfuse 0153): Optisch am liebsten, aber ob die Beinchen ins Lochraster passen, war nicht zu bestätigen, und es fand sich kein einziges Beispiel auf Lochraster.
-- **TR5/TE5-Kleinstsicherungen:** Passen exakt ins Raster (5,08 mm), träge aber nur bis 6,3 A. Gefallen nicht.
-- **Hauptsicherung F0 (15 A):** Löst bei diesem Netzteil praktisch nie aus, weil es bei Kurzschluss vorher selbst abschaltet (Hiccup-Modus). In 5 × 20 mm kaum erhältlich. Stattdessen Leitungen vor den Zweigsicherungen für 20 A.
+### V32 · Automotive blade fuses and main fuse (rejected on 22.10.2026)
+- **Automotive blade fuse holder (6–8 slots), original plan:** Does not fit the plug-in boards visually or in its build, too big above the filter.
+- **Mini blade fuses in PCB holders** (e.g. Keystone 3568, Littelfuse 0153): Visually the favorite, but whether the leads fit into the perfboard could not be confirmed, and not a single example on perfboard was found.
+- **TR5/TE5 subminiature fuses:** Fit the grid exactly (5.08 mm), but time-delay only up to 6.3 A. Not liked.
+- **Main fuse F0 (15 A):** Practically never blows with this power supply, because in a short circuit it switches off by itself first (hiccup mode). Hardly available in 5 × 20 mm. Instead wiring in front of the branch fuses for 20 A.
 
-Stattdessen E48 und E49.
+Instead E48 and E49.
 
-### V33 · Automatischer monatlicher Probealarm (verworfen am 23.10.2026)
-Bisher E27: Das Gerät schickt jeden Monat von selbst einen Probealarm durch alle Kanäle. Verworfen, weil ein Alarm, der einfach so losgeht, Stress macht und nach Atomkraftwerk-Regeln klingt (widerspricht Calm Tech und „Stay reasonable“). Stattdessen den manuellen Button in der Web-App (E27).
+### V33 · Automatic monthly test alarm (rejected on 23.10.2026)
+Previously E27: Every month the device sends a test alarm through all channels by itself. Rejected because an alarm that just goes off causes stress and sounds like nuclear power plant rules (contradicts Calm Tech and “Stay reasonable”). Instead the manual button in the web app (E27).
 
-### V34 · Eigenes Stummschalten und kurzer Snooze (verworfen am 23.10.2026)
-- **Kurzer Snooze** (bisher E16: nach dem Quittieren meldet sich der Alarm nach einer Wartezeit wieder): Passt nicht zu Zuständen, die sich nicht sofort beheben lassen, z. B. ein im Hochsommer einen Tag lang 2 °C zu warmes Becken. Ein Alarm alle halbe Stunde hilft dann niemandem.
-- **Stummschalten als zweite, längere Ruhe:** Überflüssig. Wer sich um ein Problem kümmert, schaltet ohnehin den Wartungsmodus ein.
+### V34 · Separate muting and a short snooze (rejected on 23.10.2026)
+- **Short snooze** (previously E16: after acknowledging, the alarm comes back after a waiting period): Does not fit states that cannot be fixed immediately, e.g. a tank that is 2 °C too warm for a day in high summer. An alarm every half hour then helps nobody.
+- **Muting as a second, longer quiet:** Unnecessary. Whoever takes care of a problem switches on maintenance mode anyway.
 
-Stattdessen E16 („bekannt, solange es nicht schlimmer wird“).
+Instead E16 (“known, as long as it does not get worse”).
 
-### V35 · Feste Grenzen in der Firmware, die man in der Web-App nicht verstellen kann (verworfen am 23.10.2026)
-Gedacht als Schutz davor, im Sommer genervt die Warnung so hoch zu stellen, dass der Alarm für die Garnelen faktisch aus ist. Verworfen: Das Gerät ist für den eigenen Gebrauch, bevormundende Software ist eine unnötige Verkomplizierung. Stattdessen E52.
+### V35 · Fixed limits in the firmware that cannot be adjusted in the web app (rejected on 23.10.2026)
+Meant as protection against setting the warning so high in summer, out of annoyance, that the alarm for the shrimp is effectively off. Rejected: The device is for our own use, patronizing software is an unnecessary complication. Instead E52.
 
-### V36 · Weitere Funktionen am Gerät (verworfen am 23.10.2026)
-| Funktion | Warum nicht am Gerät | Stattdessen |
+### V36 · Further functions on the device (rejected on 23.10.2026)
+| Function | Why not on the device | Instead |
 |---|---|---|
-| Kalibrierung (Pumpen, Leitwert) | Zahleneingabe per Encoder fummelig, Ablauf auf 64 × 32 Pixeln kaum erklärbar | Web-App (E54) |
-| Wartungsaufgaben abhaken, Tank aufgefüllt bestätigen | Am Gerät zu kompliziert | Push nach dem Wartungsmodus, Eintrag auf dem Handy (E55) |
-| Probealarm auslösen | Selten gebraucht | Button in der Web-App (E27) |
-| Tagesstart auslösen | Apple Home und Web-App decken es ab, die Fallback-Uhrzeit fängt Ausfälle auf | Web-App, zusätzlich Apple Home (E18, E50) |
-| Stummschalten | Überflüssig | Quittieren (E16), Wartungsmodus |
-| Neustart (am Gerät und in der Web-App) | Bei Problemen startet der Watchdog selbst neu. Merkt man selbst etwas, steht man davor und zieht den Stecker. Aus der Ferne bliebe nur der seltene Fall „komisch, aber online“ | Watchdog, Stecker |
-| Werksreset | Führt zwangsläufig zur Neueinrichtung, die nicht am Gerät gestaltet wird. Bei einem Gerät für einen Nutzer kaum gebraucht | Speicher per USB am Laptop löschen ([apple_home](../software_design/apple_home.md)) |
-| Pairing-Modus starten | Ein ungekoppeltes Matter-Gerät öffnet das Pairing nach dem Start von selbst. Danach fast nur beim WLAN-Wechsel nötig | Code auf Aufkleber, Neukopplung nach USB-Reset ([apple_home](../software_design/apple_home.md)) |
-| Gerät mit dem Konto verknüpfen | Bei einem Nutzer überflüssig | Zugangsdaten fürs Backend beim Flashen fest eintragen ([apple_home](../software_design/apple_home.md)) |
+| Calibration (pumps, conductivity) | Entering numbers with the encoder is fiddly, the procedure can hardly be explained on 64 × 32 pixels | Web app (E54) |
+| Ticking off maintenance tasks, confirming a refilled reservoir | Too complicated on the device | Push after maintenance mode, entry on the phone (E55) |
+| Triggering a test alarm | Rarely needed | Button in the web app (E27) |
+| Triggering the start of the day | Apple Home and the web app cover it, the fallback time catches outages | Web app, additionally Apple Home (E18, E50) |
+| Muting | Unnecessary | Acknowledging (E16), maintenance mode |
+| Restart (on the device and in the web app) | With problems, the watchdog restarts by itself. Whoever notices something is standing in front of it and pulls the plug. Remotely, only the rare case “strange, but online” would remain | Watchdog, plug |
+| Factory reset | Inevitably leads to setting it up again, which is not designed on the device. Hardly needed for a device for one user | Erase the memory over USB on the laptop ([apple_home](../software_design/apple_home.md)) |
+| Starting pairing mode | An unpaired Matter device opens pairing by itself after start-up. After that needed almost only when the Wi-Fi changes | Code on a sticker, pairing again after a USB reset ([apple_home](../software_design/apple_home.md)) |
+| Linking the device to the account | Unnecessary with one user | Enter the credentials for the backend permanently when flashing ([apple_home](../software_design/apple_home.md)) |
 
-### V37 · Zeitfenster für den Tagesbeginn (verworfen am 23.10.2026)
-Bisher Teil von E18: Der Tag darf nur in einem Fenster beginnen (z. B. 6–11 Uhr), Ausreißer werden ignoriert. Verworfen, weil das Fenster eine weitere Einstellung wäre, die man verstehen und pflegen muss. Stattdessen das Zurücksetzen des Tagesstarts (E18).
+### V37 · Time window for the start of the day (rejected on 23.10.2026)
+Previously part of E18: The day may only start within a window (e.g. 6–11 a.m.), outliers are ignored. Rejected because the window would be one more setting that one has to understand and maintain. Instead resetting the start of the day (E18).
 
-### V38 · Tankwechsel erkennen (verworfen am 23.10.2026)
-Die Drop-in-Tanks (E37) lassen sich im laufenden Betrieb tauschen, ohne Wartungsmodus. Ein kleiner Schalter oder Magnetkontakt in der Aufnahme hätte das erkannt und nachgefragt „Tank aufgefüllt?“. Verworfen: Ein Bauteil mehr, das Eintragen in der Web-App reicht (E55). Die Wägezelle als Option für einen genaueren Restmengen-Zähler bleibt davon unberührt ([open_questions](open_questions.md)).
+### V38 · Detecting a reservoir change (rejected on 23.10.2026)
+The drop-in reservoirs (E37) can be swapped during operation, without maintenance mode. A small switch or magnetic contact in the holder would have detected this and asked “Reservoir refilled?”. Rejected: One more part, entering it in the web app is enough (E55). The load cell as an option for a more precise counter of the remaining amount remains unaffected by this ([open_questions](open_questions.md)).
 
-### V39 · „Licht kurz an“ und Fütterungspause am Gerät (verworfen am 23.10.2026)
-| Funktion | Warum nicht am Gerät |
+### V39 · “Light on briefly” and feeding pause on the device (rejected on 23.10.2026)
+| Function | Why not on the device |
 |---|---|
-| Licht kurz an (z. B. nachts die Garnelen ansehen) | Das Licht hängt an der Matter-Steckdose und lässt sich über Apple Home schalten. Käme nur ans Gerät, falls das Licht doch direkt gesteuert wird (V8) |
-| Fütterungspause (Umwälzung kurz aus) | Seit E58 technisch möglich, aber für die paar Minuten beim Füttern reicht der Wartungsmodus. Ein eigener Menüpunkt würde den Encoder nur voller machen |
+| Light on briefly (e.g. looking at the shrimp at night) | The light hangs on the Matter outlet and can be switched via Apple Home. Would only come onto the device if the light is controlled directly after all (V8) |
+| Feeding pause (circulation off briefly) | Technically possible since E58, but for the few minutes of feeding maintenance mode is enough. A menu entry of its own would only make the encoder fuller |
 
-### V40 · Umwälzpumpe ungeschaltet oder wie die übrigen Lasten (verworfen am 23.10.2026)
-- **Ungeschaltet wie bisher:** Die Wartung kann sie nicht stoppen, beim Wasserwechsel läuft sie trocken.
-- **Beim Wasserwechsel von Hand abstecken:** Dafür müsste man jedes Mal das Gehäuse öffnen.
-- **Pull-down und hinter dem Hauptschalter, wie Heizung, ATO und Nebler:** Die Umwälzung stünde bei jedem Absturz, jedem Neustart und bei einer Watchdog-Sperre still, im Urlaub womöglich tagelang. Für Lebenserhaltung ist „an“ der sichere Zustand.
-- **Direkt an einem ESP32-Pin:** Ginge technisch, kostet aber einen der zwei freien Pins ohne Gewinn.
+### V40 · Circulation pump unswitched or like the other loads (rejected on 23.10.2026)
+- **Unswitched as before:** Maintenance cannot stop it, during a water change it runs dry.
+- **Unplugging it by hand for a water change:** For that one would have to open the enclosure every time.
+- **Pull-down and behind the main switch, like heating, ATO and fogger:** The circulation would stand still at every crash, every restart and during a watchdog lockout, on vacation possibly for days. For life support, “on” is the safe state.
+- **Directly on an ESP32 pin:** Would work technically, but costs one of the two free pins without any gain.
 
-Stattdessen E58.
+Instead E58.
 
-### V41 · Popups und Vorauswahl der „üblichen“ Option (verworfen am 24.10.2026)
-Bisher E56 und E57: Ein Popup mit genau zwei Optionen öffnet sich von selbst oder per Druck, die Option, die man „fast immer will“, ist vorausgewählt („+30 min“ bzw. „Stoppen“), damit ein Druck ohne Hinsehen reicht. Verworfen:
-- Auf 64 × 32 Pixeln versteht man ein Popup nicht als Overlay, vom Darunterliegenden bleibt nichts sichtbar.
-- Die Option „nichts ändern“ („Weiterlaufen“, „Abbrechen“) ist nur ein Ausgang aus dem modalen Popup. Ohne Popup ist „nichts tun“ einfach weiterdrehen oder weggehen.
-- Eine Vorauswahl auf Bildschirmen, die von selbst erscheinen, löst mit einem unbedachten Druck etwas aus, das man noch nicht gelesen hat.
-- Auch die Zwischenidee „die sichere Option immer zuerst“ wurde verworfen: In Listen hätte sie „Zurück“ vorausgewählt.
+### V41 · Popups and preselection of the “usual” option (rejected on 24.10.2026)
+Previously E56 and E57: A popup with exactly two options opens by itself or on a press, the option that one “almost always wants” is preselected (“+30 min” or “Stop”), so that one press without looking is enough. Rejected:
+- On 64 × 32 pixels a popup is not understood as an overlay, nothing of what lies underneath stays visible.
+- The option “change nothing” (“Keep running”, “Cancel”) is only a way out of the modal popup. Without a popup, “do nothing” is simply to keep turning or walk away.
+- A preselection on screens that appear by themselves triggers, with one careless press, something one has not read yet.
+- The intermediate idea “the safe option always first” was rejected too: In lists it would have preselected “Back”.
 
-Stattdessen E61 und E62.
+Instead E61 and E62.
 
-### V42 · Langer Druck (verworfen am 24.10.2026, bleibt Reserve)
-- **Als „Zurück“** (bisher E12 und [interaction_concept](../ux_design/interaction_concept.md)): Für jeden einzelnen Schritt zurück lange zu drücken ist nervig.
-- **Als Notausgang nach Hause** (wie die Home-Taste einer Konsole): Bei höchstens zwei Ebenen kaum nötig, und die Geste ist unsichtbar. Außerdem müsste jeder kurze Druck bis zum Loslassen warten, weil das Gerät erst dann weiß, dass er nicht lang war.
+### V42 · Long press (rejected on 24.10.2026, kept in reserve)
+- **As “Back”** (previously E12 and [interaction_concept](../ux_design/interaction_concept.md)): Pressing long for every single step back is annoying.
+- **As an emergency exit to home** (like the physical home button of a game console): Hardly needed with at most two levels, and the gesture is invisible. Besides, every short press would have to wait until it is released, because only then does the device know that it was not long.
 
-Stattdessen E59 und E64. Fehlt der Notausgang im Prototyp, lässt er sich nachrüsten.
+Instead E59 and E64. If the emergency exit is missing in the prototype, it can be added later.
 
-### V43 · Hardware-Tasten neben dem Encoder (vorerst verworfen am 24.10.2026)
-**Geändert durch E108:** Die reservierten Pins tragen jetzt die Pumpenschalter, Tasten bräuchten einen zweiten MCP23017.
-Angesehen: iPod Classic (eigene „Menu“-Taste als Zurück), Konsolen (feste Zurück- und Home-Taste), spätere iDrive-Generationen (Tasten rund um den Knopf). Diese Geräte haben deutlich tiefere oder breitere Menüs. Hier gibt es höchstens zwei Ebenen. Tasten passen nicht ins Design, und eine flache Taste neben dem Knopf findet man im Dunkeln nicht oder erwischt die falsche. Ebenfalls erwogen und nicht weiter verfolgt: eine versenkte Taste an der Rückseite nur für „Sperre aufheben“.
+### V43 · Physical buttons next to the encoder (rejected for now on 24.10.2026)
+**Changed by E108:** The reserved pins now carry the pump switches, physical buttons would need a second MCP23017.
+Looked at: iPod Classic (its own “Menu” button as back), game consoles (fixed back and home buttons), later iDrive generations (buttons around the knob). These devices have much deeper or wider menus. Here there are at most two levels. Physical buttons do not fit the design, and a flat button next to the knob cannot be found in the dark, or one hits the wrong one. Also considered and not pursued further: a recessed button on the back only for “Clear lockout”.
 
-Stattdessen E59. Die Pins bleiben reserviert (E12).
+Instead E59. The pins stay reserved (E12).
 
-### V44 · Karussell im Kreis (verworfen am 24.10.2026)
-Nach der letzten Seite käme wieder die erste. Ohne Hinsehen weiß man dann nie, wo man ist, und kann keine Rasten zählen. Stattdessen Anschläge (E60).
+### V44 · Carousel in a loop (rejected on 24.10.2026)
+After the last page the first one would come again. Without looking, one then never knows where one is and cannot count detents. Instead end stops (E60).
 
-### V45 · Freigaben und Bauteiltest als Menüpunkte (verworfen am 24.10.2026)
-Bisher in [interaction_concept](../ux_design/interaction_concept.md): „Sperre aufheben“, „ATO-Fehler freigeben“ und „Bauteiltest“ als Einträge im Menü. Sie gibt es nur in bestimmten Lagen, also würden sie auftauchen und verschwinden und dabei die übrigen Einträge verschieben. Stattdessen Funktionen an ihrem Objekt (E61).
+### V45 · Re-enabling and component test as menu entries (rejected on 24.10.2026)
+Previously in [interaction_concept](../ux_design/interaction_concept.md): “Clear lockout”, “Clear ATO error” and “Component test” as entries in the menu. They exist only in certain situations, so they would appear and disappear and shift the other entries while doing so. Instead functions at their object (E61).
 
-### V46 · Bei einem Alarm zur Alarmseite springen oder sie darüberlegen (verworfen am 24.10.2026)
-Erwogen, damit man bei einem Alarm während der Bedienung sofort sieht, was los ist. Verworfen: Ein Sprung ohne Zustimmung verwirrt, und ein Overlay ist auf der kleinen Matrix nicht als solches erkennbar. Die Unterbrechung bringt nichts, weil am Gerät nie Sekunden zählen. Stattdessen E63.
+### V46 · Jumping to the alarm page on an alarm or laying it on top (rejected on 24.10.2026)
+Considered so that one immediately sees what is going on when an alarm comes during operation. Rejected: A jump without consent confuses, and an overlay cannot be recognized as such on the small matrix. The interruption brings nothing, because seconds never count at the device. Instead E63.
 
-### V47 · Optische Encoder, z. B. Grayhill 62SG (verworfen am 26.10.2026)
-Angesehen: Grayhill 62SG15-M9S-040C und 62SG11-L9S-040C (24 bzw. 32 Rasten, Taster 1050 g).
-- **Aktiv:** braucht 5 V und bis zu 30 mA dauerhaft für eine Leuchtdiode im Inneren. Ein Bauteil mehr, das elektronisch ausfallen kann, die Lichtausbeute lässt über die Lebensdauer nach.
-- **Schutzklasse unklar:** Mouser listet IP67, das Datenblatt nennt nur einen Feuchtetest (96 h bei 90–95 % und 40 °C).
-- **Unpraktischer Anschluss:** Flachkabel im 1,27-mm-Raster statt 2,54 mm, Zollachse (6,32 mm = ¼″).
-- **Teurer.** Andere Grayhill-Serien mit Taster kosten bei Mouser ca. 50–130 $.
-- Der Hauptvorteil optischer Encoder (kein Kontaktverschleiß, kein Prellen) zählt hier nicht: Bei ein paar Dutzend Rasten am Tag hält ein mechanischer Encoder jahrzehntelang, Prellen löst die Firmware.
+### V47 · Optical encoders, e.g. Grayhill 62SG (rejected on 26.10.2026)
+Looked at: Grayhill 62SG15-M9S-040C and 62SG11-L9S-040C (24 and 32 detents respectively, push button 1050 g).
+- **Active:** needs 5 V and up to 30 mA permanently for an LED inside. One more part that can fail electronically, and the light output decreases over the lifetime.
+- **Protection rating unclear:** Mouser lists IP67, the datasheet only names a humidity test (96 h at 90–95 % and 40 °C).
+- **Impractical connector:** ribbon cable at 1.27 mm pitch instead of 2.54 mm, inch shaft (6.32 mm = ¼″).
+- **More expensive.** Other Grayhill series with push button cost approx. $50–130 at Mouser.
+- The main advantage of optical encoders (no contact wear, no bouncing) does not count here: With a few dozen detents a day a mechanical encoder lasts for decades, the firmware deals with bouncing.
 
-Stattdessen E68.
+Instead E68.
 
-### V48 · Günstige Encoder ohne Abdichtung (verworfen am 26.10.2026)
-**Geändert durch E117:** Auch auf dem Breadboard kommt der E33, ein günstiges Modul nur als Notlösung.
-Erwogen: Encoder der Bauart EC11 mit Taster (z. B. Bourns PEC11, Alps EC11/EC12) für 2–3 €, geschützt durch das Gehäuse (Knopf überlappt einen Kragen, Labyrinth gegen Nebel).
-- **Keine Garantie:** Meist nur IP40. Nebel kriecht überall hin, die Kontakte sind meist nicht vergoldet und können über Monate oxidieren. Dann zählt der Encoder unzuverlässig, Rasten gehen verloren oder doppeln sich. Genau das stört bei der Bedienung über Rastenzählen (E60).
-- **Rasten passen schlechter:** meist 20, 24 oder 30 Rasten, 16 Rasten bei 16 PPR sind selten.
+### V48 · Low-cost encoders without sealing (rejected on 26.10.2026)
+**Changed by E117:** The E33 is used on the breadboard too, a low-cost module only as a fallback.
+Considered: encoders of the EC11 type with push button (e.g. Bourns PEC11, Alps EC11/EC12) for €2–3, protected by the enclosure (knob overlaps a collar, labyrinth against fog).
+- **No guarantee:** Mostly only IP40. Fog creeps everywhere, the contacts are mostly not gold-plated and can oxidize over months. Then the encoder counts unreliably, detents get lost or doubled. Exactly that disturbs operation by counting detents (E60).
+- **Detents fit worse:** mostly 20, 24 or 30 detents, 16 detents at 16 PPR are rare.
 
-Ebenfalls angesehen: **Bourns 3315** (abgedichtet, ab ca. 3 €), hat aber keinen Taster und nur eine 3,18-mm-Achse. **Elma E37**: Doppelencoder mit zwei Knöpfen ineinander, nicht gebraucht.
+Also looked at: **Bourns 3315** (sealed, from approx. €3), but has no push button and only a 3.18 mm shaft. **Elma E37**: dual encoder with two nested knobs, not needed.
 
-Stattdessen E68. Für den Breadboard-Aufbau bleibt ein günstiges Modul sinnvoll.
+Instead E68. For the breadboard build a low-cost module still makes sense.
 
-### V49 · DFRobot SEN0451 als Leitwertsensor (verworfen am 26.10.2026)
-War bis dahin Favorit: Industriesonde K=1 für Dauerbetrieb, PT1000 integriert.
-- **Teurer:** inkl. MwSt. SEN0451 203,13 € (DigiKey DE) + ADS1115-Modul DFR0553 ca. 16 € + Analog-Isolator DFR0504 ca. 22 € = **ca. 241 €**, mit Isolator auch fürs PT1000 ca. 263 €. Das Atlas-Kit kostet ca. 200 €.
-- **Analoger Ausgang** (0–3 V), braucht einen externen ADC. Atlas liefert fertige Werte über I²C und erfüllt E34 direkt.
-- **Galvanische Trennung selbst lösen:** Der Isolator DFR0504 braucht 5,0 ± 0,1 V, sonst wird das Ergebnis ungenau. Der Pololu D36V50F5 liefert 5 V ±4 % (4,8–5,2 V) mit ca. 100–150 mV Schwankung, am selben Kreis hängen Matrix, Umwälzpumpe und ESP32. Lösbar (Kalibrieren unter realer Spannung, Mitteln, eigener Linearregler), aber zusätzlicher Aufwand.
-- **Mehr Stationen im Signalweg** (Wandlerboard → Isolator → ADC). Umrechnung und Kalibrierwerte müsste die Firmware selbst übernehmen.
-- Das einzige echte Plus, das PT1000 als dritter Temperaturwert, wird nicht mehr gebraucht (E70). Es bleibt das einheitliche Gravity-Steckersystem, und das rechtfertigt den Rest nicht.
+### V49 · DFRobot SEN0451 as conductivity sensor (rejected on 26.10.2026)
+Was the favorite until then: industrial probe K=1 for continuous operation, PT1000 integrated.
+- **More expensive:** incl. VAT SEN0451 €203.13 (DigiKey DE) + ADS1115 module DFR0553 approx. €16 + analog isolator DFR0504 approx. €22 = **approx. €241**, with an isolator for the PT1000 too approx. €263. The Atlas kit costs approx. €200.
+- **Analog output** (0–3 V), needs an external ADC. Atlas delivers finished values over I²C and meets E34 directly.
+- **Solving galvanic isolation ourselves:** The isolator DFR0504 needs 5.0 ± 0.1 V, otherwise the result becomes inaccurate. The Pololu D36V50F5 delivers 5 V ±4 % (4.8–5.2 V) with approx. 100–150 mV of fluctuation, and matrix, circulation pump and ESP32 hang on the same circuit. Solvable (calibrating under the real voltage, averaging, a linear regulator of its own), but extra effort.
+- **More stations in the signal path** (converter board → isolator → ADC). The firmware would have to take care of conversion and calibration values itself.
+- The only real plus, the PT1000 as a third temperature value, is no longer needed (E70). What remains is the uniform Gravity connector system, and that does not justify the rest.
 
-Stattdessen E69.
+Instead E69.
 
-### V50 · Dritter Temperaturwert und 2-aus-3-Logik (verworfen am 26.10.2026)
-Mit dem SEN0451 wäre dessen PT1000 ein dritter Wert mit eigenem Messprinzip gewesen. Offen war, ob die Heizlogik dann 2-aus-3 entscheidet (ein Ausreißer wird überstimmt). Das PT1000 entfällt mit V49. Als Ersatz erwogen:
-- **Dritter DS18B20:** gleiches Messprinzip, gleiche Schwächen, dazu ein weiterer GPIO (Pin-Bilanz knapp) oder ein geteilter Bus.
-- **Atlas-PT1000-Kit** (EZO-RTD + Fühler, 61,95 €): löst das Prinzip-Problem, kostet aber und bringt nichts ohne 2-aus-3-Logik.
+### V50 · Third temperature value and 2-out-of-3 logic (rejected on 26.10.2026)
+With the SEN0451, its PT1000 would have been a third value with a measuring principle of its own. It was open whether the heating logic would then decide 2 out of 3 (an outlier is outvoted). The PT1000 is dropped with V49. Considered as a replacement:
+- **Third DS18B20:** same measuring principle, same weaknesses, plus another GPIO (pin budget tight) or a shared bus.
+- **Atlas PT1000 kit** (EZO-RTD + probe, €61.95): solves the problem of the principle, but costs money and brings nothing without 2-out-of-3 logic.
 
-Ein dritter Wert ist für ein Gerät dieser Größe nicht nötig. Stattdessen E70.
+A third value is not needed for a device of this size. Instead E70.
 
-### V51 · Selbst gebaute Heizpatrone in einer Tauchhülse (verworfen am 27.10.2026)
-Bisher geplant: eine 12-V/30-W-Heizpatrone (6 mm, Ersatzteil für 3D-Drucker) in einem einseitig verschlossenen Edelstahlröhrchen, mit Wärmeleitpaste und oben einer Kabelverschraubung oder Epoxid als Abschluss, dazu eine Thermosicherung an der Hülse.
-- **Leckagerisiko:** Die Abdichtung wäre selbst gebaut. Dringt Wasser in die Hülse, liegt Spannung im Wasser oder die Patrone korrodiert unbemerkt.
-- **Regel seit 27.10.2026:** Was nicht aus der Aquaristik kommt, muss vom Hersteller für Dauerbetrieb unter Wasser gemacht sein. Keine eigene Hülse.
-- Gesucht und nicht gefunden: kleine 12-V-Elemente, die dafür gemacht sind. Industriepatronen gibt es mit IP67, das heißt aber nur kurzzeitiges Untertauchen. Weitere angesehene Bereiche im [Archiv](../archive/19_heizung_recherche.md#selbstbau-angesehene-heizelemente).
+### V51 · Self-built heating cartridge in an immersion sleeve (rejected on 27.10.2026)
+Previously planned: a 12 V/30 W heating cartridge (6 mm, spare part for 3D printers) in a stainless steel tube closed at one end, with thermal paste and a cable gland or epoxy as the seal at the top, plus a thermal fuse on the sleeve.
+- **Leak risk:** The sealing would be self-built. If water gets into the sleeve, there is voltage in the water or the cartridge corrodes unnoticed.
+- **Rule since 27.10.2026:** Whatever does not come from the aquarium trade must be made by the manufacturer for continuous operation under water. No sleeve of our own.
+- Searched for and not found: small 12 V elements that are made for this. Industrial cartridges exist with IP67, but that only means brief immersion. Further areas looked at in the [archive](../archive/19_heizung_recherche.md#selbstbau-angesehene-heizelemente).
 
-Stattdessen E71.
+Instead E71.
 
-### V52 · Silikon-Heizkabel im Durchgang (verworfen am 27.10.2026)
-Aquaristik-Bodenheizkabel (z. B. Dennerle Eco-Line ThermoTronic, 12 V; JBL ProTemp b III) sind für Dauerbetrieb unter Wasser gemacht und werden nie gefährlich heiß, weil sich die Leistung auf mehrere Meter verteilt.
-- **Passt nicht:** Für 20 W sind es ca. 4,9 m Heizleiter. Aufgewickelt oder in Lagen gelegt passt das rechnerisch gerade so in den Durchgang (200 × 75 × 60 mm), aber nur dicht gepackt ([Archiv](../archive/19_heizung_recherche.md#selbstbau-angesehene-heizelemente)).
-- Dicht gepackt **verstopft es den Durchgang**, durch den das Wasser von K1 nach K2 fließt, und lässt sich **nicht durch den Schacht** einführen.
-- Für 30–40 W wäre es doppelt so viel Kabel. Beim JBL ist außerdem unklar, ob die aktuelle Version 12 V oder 24 V hat. Mit 24 V käme an unseren 12 V nur ein Viertel der Leistung an.
+### V52 · Silicone heating cable in the passage (rejected on 27.10.2026)
+Aquarium substrate heating cables (e.g. Dennerle Eco-Line ThermoTronic, 12 V; JBL ProTemp b III) are made for continuous operation under water and never get dangerously hot, because the power is spread over several meters.
+- **Does not fit:** For 20 W it is approx. 4.9 m of heating conductor. Coiled or laid in layers, by calculation it just about fits into the passage (200 × 75 × 60 mm), but only densely packed ([archive](../archive/19_heizung_recherche.md#selbstbau-angesehene-heizelemente)).
+- Densely packed, **it blocks the passage** through which the water flows from K1 to K2, and it cannot be inserted **through the shaft**.
+- For 30–40 W it would be twice as much cable. With the JBL it is also unclear whether the current version has 12 V or 24 V. With 24 V, only a quarter of the power would arrive at our 12 V.
 
-### V53 · Andere 24-V-Wandler für den Nebler (verworfen am 27.10.2026)
-Geprüft als Alternativen zum Pololu U3V50F24:
-- **Mean Well SD-50A-24** (9,2–18 V → 24 V / 2,1 A, galvanisch getrennt, geschlossenes Gehäuse): Die Trennung hätte die geschaltete Masse erspart, das Gehäuse ist aber viel zu groß fürs Gerät.
-- **Isolierte Module im 2 × 1-Zoll-Format** (z. B. TRACO TEN 40-1215, 24 V / 1,67 A): ebenfalls galvanisch getrennt, aber etwa doppelt so viel Fläche und doppelt so teuer (ca. 67 $). Die Masse-Frage bleibt trotzdem, weil sie alle D4184-Lasten betrifft (CO2-Ventil, Heizer), nicht nur den Nebler.
-- **Billige Boost-Module** (z. B. XL6009, MT3608): günstiger, aber mit Trimmpoti, das sich verstellen kann, und schwankender Qualität. Für ein Gerät, das jahrelang am Becken läuft, keine Ersparnis wert.
+### V53 · Other 24 V converters for the fogger (rejected on 27.10.2026)
+Checked as alternatives to the Pololu U3V50F24:
+- **Mean Well SD-50A-24** (9.2–18 V → 24 V / 2.1 A, galvanically isolated, closed housing): The isolation would have saved the switched negative, but the housing is far too big for the device.
+- **Isolated modules in the 2 × 1 inch format** (e.g. TRACO TEN 40-1215, 24 V / 1.67 A): galvanically isolated too, but about twice the area and twice as expensive (approx. $67). The ground question remains anyway, because it concerns all D4184 loads (CO2 valve, heater), not only the fogger.
+- **Cheap boost modules** (e.g. XL6009, MT3608): cheaper, but with a trimmer pot that can get misadjusted, and of varying quality. For a device that runs at the tank for years, not worth the saving.
 
-Stattdessen E73.
+Instead E73.
 
-### V54 · ATtiny am Regler des DevKitC oder an 5 V (verworfen am 27.10.2026)
-- **Am 3,3-V-Regler des DevKitC** (zusammen mit dem ESP32): kein zusätzliches Bauteil, und fallen beide gemeinsam aus, ist der Hauptschalter trotzdem aus. Aber: Bricht der ESP32 seine eigene Versorgung ein (z. B. Brownout-Schleife beim Start des WLAN), startet der ATtiny jedes Mal mit neu und vergisst seinen Eingriffszähler. Genau diese Schleife soll er zählen (E45).
-- **Direkt an 5 V:** Dann braucht der ATtiny mindestens 3,0 V als High-Signal, die 3,3 V des ESP32 wären knapp. Außerdem lägen an seinen Ausgängen 5 V, die der ESP32 nicht verträgt.
+### V54 · ATtiny on the regulator of the DevKitC or on 5 V (rejected on 27.10.2026)
+- **On the 3.3 V regulator of the DevKitC** (together with the ESP32): no additional part, and if both fail together, the main switch is off anyway. But: If the ESP32 pulls its own supply down (e.g. a brownout loop when Wi-Fi starts), the ATtiny restarts along with it every time and forgets its intervention counter. It is exactly this loop that it is supposed to count (E45).
+- **Directly on 5 V:** Then the ATtiny needs at least 3.0 V as a High signal, the 3.3 V of the ESP32 would be tight. Besides, its outputs would carry 5 V, which the ESP32 does not tolerate.
 
-Stattdessen E74.
+Instead E74.
 
-### V55 · Watchdog-Sperre nur im Arbeitsspeicher (verworfen am 27.10.2026)
-- Bequem, weil Stecker ziehen die Sperre aufhebt. Aber dann hebt sie auch ein kurzer Stromausfall in der Nacht auf, ohne dass jemand hingesehen hat. Bei einem echten Defekt (z. B. nasses Heizerkabel) würde das Teil dann erneut eingeschaltet, und der Alarm in der App könnte verschwinden, weil das Gerät nach dem Neustart erst „alles gut“ meldet.
-- Der Nachteil der dauerhaften Sperre ist klein: Wer selbst den Stecker zieht, steht ohnehin davor und drückt „Freigeben“.
+### V55 · Watchdog lockout only in RAM (rejected on 27.10.2026)
+- Convenient, because pulling the plug clears the lockout. But then a short power outage in the night clears it too, without anyone having looked. With a real defect (e.g. a wet heater cable) the part would then be switched on again, and the alarm in the app could disappear, because after the restart the device first reports “all good”.
+- The drawback of the permanent lockout is small: Whoever pulls the plug themselves is standing in front of it anyway and presses “Re-enable”.
 
-Stattdessen E75.
+Instead E75.
 
-### V56 · IRF4905 mit Kühlkörper als Hauptschalter (verworfen am 27.10.2026)
-- Ursprüngliche Wahl aus E43: Standardtyp, sehr gut lieferbar, mehr Reserve am Gate (±20 V) und bei der Spannung (55 V).
-- Aber: max. 20 mΩ, warm eher 30 mΩ. Bei ca. 10 A sind das 2–3 W Wärme, ohne Kühlkörper würde er viel zu heiß. Der Kühlkörper braucht Platz und muss isoliert oder sicher freigestellt werden, weil die Metallfahne am geschalteten 12-V-Ausgang liegt (ungesichertes Stück, E49).
+### V56 · IRF4905 with heat sink as main switch (rejected on 27.10.2026)
+- Original choice from E43: standard type, very readily available, more margin at the gate (±20 V) and in voltage (55 V).
+- But: max. 20 mΩ, warm rather 30 mΩ. At approx. 10 A that is 2–3 W of heat, without a heat sink it would get far too hot. The heat sink needs space and must be insulated or kept safely clear, because the metal tab is at the switched 12 V output (unfused section, E49).
 
-Stattdessen E77.
+Instead E77.
 
-### V57 · Leckagesensor öffnet den Hauptschalter (verworfen am 27.10.2026)
-- Naheliegend, weil der Hauptschalter alles Gefährliche auf einmal abschaltet ([watchdog_main_switch](../hardware_design/watchdog_main_switch.md)).
-- Aber: Ein Fehlalarm würde auch Heizer und Peltier abschalten. Im Urlaub im Winter oder Hochsommer ist das über Stunden gefährlich für die Tiere.
-- Der Gewinn ist klein: Harte Kurzschlüsse durch Wasser fangen Sicherungen und Netzteil ab (E48, E49). Läuft Wasser auf den 5-V-Teil oder den ESP32, hilft der Hauptschalter nicht, weil dieser Teil vor ihm liegt.
-- Der Hauptschalter bleibt für die Fälle aus [watchdog_main_switch](../hardware_design/watchdog_main_switch.md): Firmware hängt, Fühler widersprechen sich, Kurzschluss-Schleife.
+### V57 · Leak sensor opens the main switch (rejected on 27.10.2026)
+- Obvious, because the main switch switches off everything dangerous at once ([watchdog_main_switch](../hardware_design/watchdog_main_switch.md)).
+- But: A false alarm would also switch off heater and Peltier. On vacation in winter or high summer that is dangerous for the animals over hours.
+- The gain is small: Hard short circuits from water are caught by the fuses and the power supply (E48, E49). If water runs onto the 5 V section or the ESP32, the main switch does not help, because this section lies in front of it.
+- The main switch remains for the cases from [watchdog_main_switch](../hardware_design/watchdog_main_switch.md): firmware hangs, probes disagree, short-circuit loop.
 
-Stattdessen E79.
+Instead E79.
 
-### V58 · Verkabelte Leckagesensoren unter dem Becken und am Tankplatz (verworfen am 27.10.2026)
-- **Unter dem Becken** (bisheriger Plan): Bei einem Beckenleck kann das Gerät nichts abstellen, es gibt kein Ventil. Die ATO ist durch die Tankgröße begrenzt (E7), auffällig häufiges Nachfüllen erkennt die Firmware ohnehin ([diagnostics](../software_design/firmware/diagnostics.md)). Bleibt nur der Alarm, und den liefert ein eigener Apple-Home-Sensor unabhängig vom ESP32 (optional, [apple_home](../software_design/apple_home.md)).
-- **Am Tankplatz** (zweiter Eingang am MCP23017): Die Tanks fassen wenig (E7). Die Pumpe dichtet zwar nur die Strecke hinter der Basis ab, ein Leck an Basis oder Klebestelle setzt aber höchstens einen Tankinhalt frei.
+### V58 · Wired leak sensors under the tank and at the reservoir location (rejected on 27.10.2026)
+- **Under the tank** (previous plan): With a leak in the tank the device cannot shut anything off, there is no valve. The ATO is limited by the size of the reservoir (E7), conspicuously frequent refilling is detected by the firmware anyway ([diagnostics](../software_design/firmware/diagnostics.md)). Only the alarm remains, and that is delivered by a separate Apple Home sensor independent of the ESP32 (optional, [apple_home](../software_design/apple_home.md)).
+- **At the reservoir location** (second input on the MCP23017): The reservoirs hold little (E7). The pump seals only the section behind the base, but a leak at the base or a glued joint releases at most the contents of one reservoir.
 
-Stattdessen E79.
+Instead E79.
 
-### V59 · Weißes Netzteilkabel (verworfen am 27.10.2026)
-Wunsch: ein weißes Stoffkabel wie an der Leuchte statt des schwarzen Meanwell-Kabels mit Ferritkern.
-- **Netzteil mit wählbarem DC-Kabel oder in Weiß:** Für 12 V / 15 A nicht gefunden. Meanwell bietet andere Stecker nur ab Mindestmenge.
-- **Meanwell-Kabel kürzen**, Übergang hinter dem Schrank, weißes Kabel fest ins Gerät: beschädigt das Netzteil.
-- **Weiße Verlängerung:** Kupplung Kycon KPJX-CM-4S hinter dem Schrank, Stoffkabel 3 × 1,5 mm², am Gerät fest eingeführt oder weißer Anderson Powerpole (1327G7, 30 A). Machbar, aber eine weitere Steckstelle und viel Aufwand nur für die Optik.
+### V59 · White power supply cable (rejected on 27.10.2026)
+Wish: a white fabric cable like the one on the lamp instead of the black Meanwell cable with a ferrite core.
+- **Power supply with a selectable DC cable or in white:** Not found for 12 V / 15 A. Meanwell offers other plugs only from a minimum quantity.
+- **Shortening the Meanwell cable**, transition behind the cabinet, white cable fixed into the device: damages the power supply.
+- **White extension:** coupler Kycon KPJX-CM-4S behind the cabinet, fabric cable 3 × 1.5 mm², fixed into the device or a white Anderson Powerpole (1327G7, 30 A). Feasible, but one more plug connection and a lot of effort only for the looks.
 
-Stattdessen E81.
+Instead E81.
 
-### V60 · Hohlstecker als Netzteileingang (verworfen am 27.10.2026)
-- **Strom:** Hohlstecker 5,5 mm halten meist ca. 5 A, die stärksten ca. 8–10 A. Das Gerät zieht im Betrieb bis ca. 11 A, im Fehlerfall liefert das Netzteil bis 20 A. Überlastete Federkontakte werden heiß und mit der Zeit schlechter. Zwei parallel helfen nicht, der Strom teilt sich ungleich auf.
-- **Verwechslung:** Er passt in die Ausgangsbuchsen 5,5 × 2,1 mm von Nebler und CO2-Ventil und würde dort rückwärts in einen Lastzweig speisen. E80 (Beschriftung) gilt für Verbraucher, nicht für den Eingang.
+### V60 · DC barrel connector as power supply input (rejected on 27.10.2026)
+- **Current:** 5.5 mm DC barrel connectors mostly withstand approx. 5 A, the strongest approx. 8–10 A. The device draws up to approx. 11 A in operation, in a fault the power supply delivers up to 20 A. Overloaded spring contacts get hot and worse over time. Two in parallel do not help, the current splits unevenly.
+- **Mix-up:** It fits into the 5.5 × 2.1 mm output sockets of fogger and CO2 valve and would feed backwards into a load branch there. E80 (labeling) applies to loads, not to the input.
 
-### V61 · 2N7000 als kleiner Schalttransistor (verworfen am 27.10.2026)
-Schaltschwelle laut Datenblatt 0,8–3 V, je nach Exemplar. An den 3,3 V von ESP32 und ATtiny ist das knapp. Sicher ausschalten würde er immer, aber im ungünstigsten Fall ließe sich der Hauptschalter nicht einschalten, und Heizung und CO2 blieben aus. Ein MOSFET mit garantiert niedriger Schwelle wäre meist SMD.
+### V61 · 2N7000 as small switching transistor (rejected on 27.10.2026)
+Switching threshold 0.8–3 V according to the datasheet, depending on the specimen. At the 3.3 V of ESP32 and ATtiny that is tight. It would always switch off reliably, but in the worst case the main switch could not be switched on, and heating and CO2 would stay off. A MOSFET with a guaranteed low threshold would mostly be SMD.
 
-Stattdessen E82.
+Instead E82.
 
-### V62 · Spannungsteiler am Ausgang der Füllstandssensoren (verworfen am 28.10.2026)
-Bis dahin der Plan ([water_level](../hardware_design/sensors/water_level.md)): je ein Spannungsteiler von 5 V auf 3,3 V. Aber der Teiler zieht den Eingang nach GND. Fällt das Kabel ab, liest das Gerät „trocken“. Am Arbeitssensor heißt das: Die Pumpe läuft, bis die Laufzeitgrenze greift. Am Überfüllsensor heißt es: Er bleibt stumm. Beides ist die gefährliche Richtung.
+### V62 · Voltage divider at the output of the level sensors (rejected on 28.10.2026)
+Until then the plan ([water_level](../hardware_design/sensors/water_level.md)): one voltage divider each from 5 V to 3.3 V. But the divider pulls the input to GND. If the cable comes off, the device reads “dry”. At the target-level sensor that means: The pump runs until the run-time limit takes effect. At the overfill sensor it means: It stays silent. Both are the dangerous direction.
 
-Stattdessen E92.
+Instead E92.
 
-### V63 · Pull-up der Umwälzpumpe auf 3,3 V direkt am Pin des MCP23017 (verworfen am 28.10.2026)
-- Bisher E58 und E83. Fällt der 3,3-V-Regler des DevKitC aus, hat der Pull-up keine Spannung mehr, und die Pumpe steht still. E83 nahm das Gegenteil an.
-- Hat das D4184-Modul einen eigenen Pull-down, bildet er mit dem Pull-up einen Teiler, am Gate kämen nur ca. 3 V an.
+### V63 · Pull-up of the circulation pump to 3.3 V directly at the pin of the MCP23017 (rejected on 28.10.2026)
+- Previously E58 and E83. If the 3.3 V regulator of the DevKitC fails, the pull-up has no voltage any more, and the pump stands still. E83 assumed the opposite.
+- If the D4184 module has a pull-down of its own, it forms a divider with the pull-up, only approx. 3 V would arrive at the gate.
 
-Stattdessen E95.
+Instead E95.
 
-### V64 · D4184 auf der Masse-Seite der Dosierpumpen (verworfen am 28.10.2026)
-Bisher E42. Die DFR0523 haben eine Signalleitung zum ESP32. Wird ihre Masse abgetrennt, fließt der Strom über die Servo-Leitung zurück, aus demselben Grund, aus dem der Hauptschalter high-side ist (E43, V30). Auch ein D4184 am Eingang des Pumpen-Buck hätte nicht geholfen: Ein- und Ausgangsmasse des Buck sind dieselbe.
+### V64 · D4184 on the ground side of the dosing pumps (rejected on 28.10.2026)
+Previously E42. The DFR0523 have a signal line to the ESP32. If their ground is disconnected, the current flows back through the servo line, for the same reason for which the main switch is high side (E43, V30). A D4184 at the input of the pump buck would not have helped either: input and output ground of the buck are the same.
 
-Stattdessen E96.
+Instead E96.
 
-### V65 · Eigenes D4184 und eigener Pin für jeden Heizer (verworfen am 28.10.2026)
-**Geändert durch E108:** GPIO47/48 tragen Adressleitungen, für ein zweites Heizer-Gate ist kein Pin mehr frei.
-Einzeln testbar, Leistung stufenweise. Aber die ESP32-Pins sind voll (E89), und für die Sicherheit bringt es nichts, weil der Hauptschalter in Reihe liegt. Bleibt Option, falls nach dem Matrix-Test GPIO47/48 frei werden.
+### V65 · A D4184 and a pin of its own for each heater (rejected on 28.10.2026)
+**Changed by E108:** GPIO47/48 carry address lines, there is no pin left free for a second heater gate.
+Testable individually, power in steps. But the ESP32 pins are full (E89), and for safety it brings nothing, because the main switch is in series. Remains an option in case GPIO47/48 become free after the matrix test.
 
-Stattdessen E97.
+Instead E97.
 
-### V66 · Schraubklemme oder Hohlstecker für Umwälzpumpe und Matrix-Strom (verworfen am 28.10.2026)
-- **Schraubklemme** (bisher E95, Verbindungstabelle X5, X17): funktioniert, aber zum Abziehen braucht man jedes Mal Werkzeug.
-- **Hohlstecker 5,5 × 2,1 mm wie CO2 und Nebler** (passt zu E80, keine neue Steckerart): Steckt man die 5-V-Pumpe versehentlich in eine 12-V- oder 24-V-Buchse, ist sie kaputt, und die Umwälzung steht.
-- **USB-A-Einbaubuchse** (Original-Stecker bleibt dran): nicht weiter verfolgt, weil die Pumpe umgebaut werden darf und JST-XH ohnehin der Standard für abgehende Kabel wird.
+### V66 · Screw terminal or DC barrel connector for circulation pump and matrix power (rejected on 28.10.2026)
+- **Screw terminal** (previously E95, connection table X5, X17): works, but unplugging needs a tool every time.
+- **DC barrel connector 5.5 × 2.1 mm like CO2 and fogger** (fits E80, no new kind of connector): If one plugs the 5 V pump into a 12 V or 24 V socket by mistake, it is broken, and the circulation stands still.
+- **USB-A panel-mount socket** (original plug stays on): not pursued further, because the pump may be modified and JST-XH becomes the standard for outgoing cables anyway.
 
-Stattdessen E99.
+Instead E99.
 
-### V67 · Pumpen-Buck über seinen EN-Eingang schalten statt je ein P-MOSFET (verworfen am 28.10.2026)
-**Geändert durch E108:** GPIO4/5 tragen jetzt den zweiten I²C-Bus, die Pumpenschalter hängen an GPB4/GPB5 des MCP23017.
-Vorschlag des Nutzers vom 28.10.2026: Den EN-Eingang des D36V50F6 nutzen. 4,7 kΩ von EN nach GND, 1 kΩ in Reihe von GPIO4, High = Wandler an. Geprüft:
-- **Elektrisch geht es.** Laut Pololu gilt auch beim D36V50F6: unter 1,2 V schläft der Wandler, über 1,35 V läuft er, EN hat 100 kΩ nach VIN. Mit 4,7 kΩ liegen ohne Signal 0,51–0,57 V an (Netzteil 11,4–12,6 V), mit GPIO High ca. 2,8 V. Einen High-Zustand beim Start gibt es nicht, GPIO4 hat nur einen Low-Puls. Die Masse bleibt fest verbunden, das Problem aus V64 wäre gelöst.
-- **E6 bliebe erfüllt:** Jede Pumpe hätte weiter zwei Schalter in Reihe (Hauptschalter und Wandler), dazu das Servo-Signal.
-- **Nachlauf:** C14 hält nach dem Abschalten 1–3 s lang Spannung, weil die Treiber kaum Strom ziehen. Die gespeicherte Energie (ca. 18 mJ) reicht für wenige Millisekunden Motorlauf, also Mikroliter. Unkritisch, wenn die Firmware zuerst das Servo auf Stopp setzt.
-- **Der Haken:** Beide Pumpen hätten immer gleichzeitig Strom. Liefe der Treiber der Dünger-Pumpe defekt von selbst, würde er bei **jedem Nachfüllen** mitlaufen, mehrere Minuten am Tag statt einiger Sekunden. Es gibt keinen Sensor für die Düngermenge, niemand würde es merken, und eine Dünger-Überdosis ist für Garnelen gefährlich. Mit je einem Schalter läuft ein defekter Treiber nur in seinem eigenen Dosierfenster.
-- Die Ersparnis ist klein (ca. 5 € Teile), und den frei werdenden GPIO5 braucht im Moment nichts.
+### V67 · Switching the pump buck via its EN input instead of one P-MOSFET each (rejected on 28.10.2026)
+**Changed by E108:** GPIO4/5 now carry the second I²C bus, the pump switches hang on GPB4/GPB5 of the MCP23017.
+Proposal by the user of 28.10.2026: Use the EN input of the D36V50F6. 4.7 kΩ from EN to GND, 1 kΩ in series from GPIO4, High = converter on. Checked:
+- **Electrically it works.** According to Pololu, this also applies to the D36V50F6: below 1.2 V the converter sleeps, above 1.35 V it runs, EN has 100 kΩ to VIN. With 4.7 kΩ there are 0.51–0.57 V without a signal (power supply 11.4–12.6 V), with GPIO High approx. 2.8 V. There is no High state at start-up, GPIO4 has only a Low pulse. The ground stays firmly connected, the problem from V64 would be solved.
+- **E6 would still be met:** Each pump would still have two switches in series (main switch and converter), plus the servo signal.
+- **Run-on:** C14 holds voltage for 1–3 s after switch-off, because the drivers hardly draw current. The stored energy (approx. 18 mJ) is enough for a few milliseconds of motor run, so microliters. Harmless if the firmware first sets the servo to stop.
+- **The catch:** Both pumps would always have power at the same time. If the driver of the fertilizer pump ran by itself because of a defect, it would run along at **every refill**, several minutes a day instead of a few seconds. There is no sensor for the amount of fertilizer, nobody would notice it, and a fertilizer overdose is dangerous for shrimp. With one switch each, a defective driver runs only in its own dosing window.
+- The saving is small (approx. €5 in parts), and at the moment nothing needs the GPIO5 that becomes free.
 
-Falls die Lösung später doch gebraucht wird: 2,2 kΩ statt 4,7 kΩ nach GND. Das gibt mehr Abstand zur Schaltschwelle, falls der interne Pull-up kleiner ausfällt als 100 kΩ, bei GPIO High liegen dann noch ca. 2,3 V an.
+If the solution is needed later after all: 2.2 kΩ instead of 4.7 kΩ to GND. That gives more margin to the switching threshold in case the internal pull-up turns out smaller than 100 kΩ, with GPIO High there are then still approx. 2.3 V.
 
-Stattdessen E96.
+Instead E96.
 
-### V68 · Notbetrieb bei totem I²C-Bus (verworfen am 28.10.2026)
-**Geändert durch E110:** neu bewertet am 28.10.2026, bleibt verworfen.
-Geplant war: Hängt der I²C-Bus dauerhaft, darf der Hauptschalter für den Heizer wieder an, wenn das Wasser zu kalt wird. Verworfen, weil dann ohne lesbaren Füllstand geheizt würde (Heizen nur bei Wasserstand „OK“) und ein defekter MCP23017 einen Ausgang festhalten könnte, der mit dem Hauptschalter wieder Strom bekäme. Ohne Notbetrieb kühlt das Wasser bis zur Reaktion des Nutzers langsam auf Raumtemperatur ab (im Winter ca. 18 °C), das übersteht der Besatz einige Tage. Weniger Firmware (E104).
+### V68 · Degraded mode with a dead I²C bus (rejected on 28.10.2026)
+**Changed by E110:** reassessed on 28.10.2026, stays rejected.
+The plan was: If the I²C bus hangs permanently, the main switch may come on again for the heater when the water gets too cold. Rejected, because then heating would happen without a readable water level (heating only at water level “OK”) and a defective MCP23017 could hold an output that would get power again with the main switch. Without degraded mode the water slowly cools down to room temperature until the user reacts (in winter approx. 18 °C), the livestock survives that for a few days. Less firmware (E104).
 
-**Neu bewertet am 28.10.2026, bleibt verworfen** (Schritt 3 des Reviews, E104 mit Pflanzen): Ohne Hauptschalter steht auch der Nebler, und die Pflanzen halten nur einen halben bis ganzen Tag durch. Ein Notbetrieb hilft dem Nebler aber nicht: Sein Schalter hängt am MCP23017, und seit E108 hängt am ersten Bus nur noch der MCP23017. Ist der Bus tot, ist der MCP23017 oder seine Leitung defekt, dann lässt sich der Nebler ohnehin nicht schalten, und der Ausgang des CO2-Ventils kann offen festhängen. Der Ausfall bleibt nicht unbemerkt: Alarm sofort, auch nachts. Bewusst akzeptiertes Restrisiko.
+**Reassessed on 28.10.2026, stays rejected** (step 3 of the review, E104 with plants): Without the main switch the fogger stands still too, and the plants last only half a day to a whole day. But a degraded mode does not help the fogger: Its switch hangs on the MCP23017, and since E108 only the MCP23017 hangs on the first bus. If the bus is dead, if the MCP23017 or its line is defective, then the fogger cannot be switched anyway, and the output of the CO2 valve can be stuck open. The failure does not go unnoticed: alarm immediately, also at night. Deliberately accepted residual risk.
 
-### V69 · Schutzdiode am 5-V-Kreis gegen einen defekten Wandler (verworfen am 28.10.2026)
-Eine TVS-Diode (z. B. P6KE6V8A) sollte begrenzen, falls der 5-V-Wandler 12 V durchreicht. Sie begrenzt aber erst bei ca. 10 V und schützt die 5-V-Teile damit kaum. Der Fehler ist selten, das Gerät schaltet dabei alle Lasten ab (Hauptschalter aus). Bewusst akzeptiertes Restrisiko (E104).
+### V69 · Protection diode on the 5 V circuit against a defective converter (rejected on 28.10.2026)
+A TVS diode (e.g. P6KE6V8A) was to clamp in case the 5 V converter passes 12 V through. But it clamps only at approx. 10 V and so hardly protects the 5 V parts. The fault is rare, and when it happens the device switches all loads off (main switch off). Deliberately accepted residual risk (E104).
 
-### V70 · ESP32-S3-DevKitC-1-N8R2 als Nachbau oder aus China (verworfen am 28.10.2026)
-**Geändert durch E118:** Weil kein Original lieferbar ist, wird vorerst doch ein Nachbau verwendet (N16R8).
-Das bisher gewählte Board (E41) ist in Deutschland und der EU kaum noch als Original zu bekommen. Angebote kommen meist als Nachbau oder direkt aus China. Wunsch des Nutzers: ein Original, das überall erhältlich ist. Das reine Modul ESP32-S3-WROOM-1-N8R2 ist kein Ersatz, es braucht eine Trägerplatine mit USB, Spannungsregler und Stiftleisten. Stattdessen E108.
+### V70 · ESP32-S3-DevKitC-1-N8R2 as a clone or from China (rejected on 28.10.2026)
+**Changed by E118:** Because no original is available, a clone is used for now after all (N16R8).
+The board chosen so far (E41) can hardly be obtained as an original in Germany and the EU any more. Offers mostly come as clones or directly from China. User's wish: an original that is available everywhere. The bare module ESP32-S3-WROOM-1-N8R2 is no replacement, it needs a carrier board with USB, voltage regulator and pin headers. Instead E108.
 
-### V71 · IXYS IXTP140P05T oder IXTP120P065T als Schalt-MOSFET (verworfen am 28.10.2026)
-Sehr niedriger Widerstand (ca. 9–10 mΩ) und lieferbar, aber kein Logic Level: Für die Pumpenschalter mit ca. −5,5 V am Gate (E96) ungeeignet, es gäbe zwei Typen statt einem. Das Gate verträgt nur ±15 V, bei bis zu −13 V am Gate des Hauptschalters (Überspannungsgrenze des Netzteils) bliebe wenig Reserve. Bei 11 A bräuchten auch sie einen Kühlkörper. Teurer (ca. 8–9 €). Stattdessen E112.
+### V71 · IXYS IXTP140P05T or IXTP120P065T as switching MOSFET (rejected on 28.10.2026)
+Very low resistance (approx. 9–10 mΩ) and available, but no logic level: unsuitable for the pump switches with approx. −5.5 V at the gate (E96), there would be two types instead of one. The gate tolerates only ±15 V, with up to −13 V at the gate of the main switch (overvoltage limit of the power supply) little margin would remain. At 11 A they would need a heat sink too. More expensive (approx. €8–9). Instead E112.
 
-### V72 · Board mit 16 MB Flash, ESP32-S3-DevKitC-1-N16R8 (verworfen am 29.10.2026)
-**Geändert durch E118:** Das N16R8 wird jetzt doch verwendet, vorerst als Nachbau.
-In Schritt 3 als Ersatz für das N8R2 gewählt, mit dem N8R8 als gleichwertig (E108). Im Review von PR #20 verworfen: Espressifs Bestelltabelle für das DevKitC-1 führt ohne „V“ nur das N8R8. Was als „DevKitC-1 N16R8“ verkauft wird, sind meist Nachbauten. Bei ihnen können 5-V-Pin, RGB-LED, 3,3-V-Regler und Reset-Beschaltung abweichen, teils über Lötbrücken, und die Verbindungstabelle ist gegen keinen davon geprüft (V70). Mouser listet zwar ein Espressif-N16R8 als neu, es fehlt aber in Espressifs Doku und war am 29.10.2026 nicht lieferbar. Mehr Flash bringt dem Projekt nichts: Er lohnt sich für Sprache, große Bildschirme, KI-Modelle oder eine Web-App auf dem Gerät. Matter mit Updates passt mit Reserve in 8 MB, Animationen für die 64 × 32-Matrix brauchen wenig Platz, live berechnete fast keinen. Für flüssige Animationen zählt das PSRAM, und das ist bei beiden gleich (Gespräch mit dem Nutzer, 29.10.2026). Stattdessen E108 (N8R8). **Nachtrag 30.10.2026:** Espressif führt das DevKitC-1-N16R8 inzwischen auf der eigenen Seite zum Board (Bezug Mouser). Weil kein Original lieferbar ist, wird vorerst ein Nachbau N16R8 verwendet, mit Prüfpunkten beim Auspacken (E118).
+### V72 · Board with 16 MB flash, ESP32-S3-DevKitC-1-N16R8 (rejected on 29.10.2026)
+**Changed by E118:** The N16R8 is now used after all, for now as a clone.
+Chosen in step 3 as a replacement for the N8R2, with the N8R8 as equivalent (E108). Rejected in the review of PR #20: Espressif's ordering table for the DevKitC-1 lists, without “V”, only the N8R8. What is sold as “DevKitC-1 N16R8” is mostly clones. With them, 5 V pin, RGB LED, 3.3 V regulator and reset circuit can differ, partly via solder jumpers, and the connection table is checked against none of them (V70). Mouser does list an Espressif N16R8 as new, but it is missing from Espressif's documentation and was not available on 29.10.2026. More flash brings the project nothing: It pays off for speech, large screens, AI models or a web app on the device. Matter with updates fits into 8 MB with headroom, animations for the 64 × 32 matrix need little space, ones calculated live almost none. For smooth animations the PSRAM counts, and that is the same on both (conversation with the user, 29.10.2026). Instead E108 (N8R8). **Addendum 30.10.2026:** Espressif now lists the DevKitC-1-N16R8 on its own page for the board (source Mouser). Because no original is available, a clone N16R8 is used for now, with check items when unpacking (E118).
 
-### V73 · Steckbrücke in der Reset-Leitung des Watchdogs (verworfen am 29.10.2026)
-Offen hätte sie den Neustart durch den Watchdog (B13) zum Flashen abgeschaltet. Ein Teil mehr, und wird sie nach dem Flashen offen vergessen, fehlt im Betrieb der Neustart, ohne dass der Selbsttest es bemerkt. Stattdessen E114.
+### V73 · Jumper in the reset line of the watchdog (rejected on 29.10.2026)
+Open, it would have disabled the restart by the watchdog (B13) for flashing. One more part, and if it is forgotten open after flashing, the restart is missing in operation without the self-test noticing it. Instead E114.
 
-### V74 · Watchdog wartet nach dem Einschalten auf das erste Lebenszeichen (verworfen am 29.10.2026)
-Hilft nur, solange seit dem Einschalten noch nie ein Lebenszeichen kam, nicht beim Flashen eines laufenden Geräts. Hängt die Firmware gleich nach einem Stromausfall, setzt sie niemand zurück. Das Programm des ATtiny würde komplizierter. Stattdessen E114.
+### V74 · Watchdog waits for the first heartbeat after power-on (rejected on 29.10.2026)
+Helps only as long as a heartbeat has never come since power-on, not when flashing a running device. If the firmware hangs right after a power outage, nobody resets it. The program of the ATtiny would get more complicated. Instead E114.
 
-### V75 · F4 flink statt träge gegen Überlast hinter U13 (verworfen am 29.10.2026)
-Hilft nicht: Bei 5 A, dem 1,25-Fachen von 4 A, löst auch eine flinke Sicherung lange nicht aus, und ob der Boost-Wandler mit flinker Sicherung sauber anläuft, wäre offen. Stattdessen E115.
+### V75 · F4 fast-acting instead of time-delay against overload behind U13 (rejected on 29.10.2026)
+Does not help: At 5 A, 1.25 times 4 A, even a fast-acting fuse does not blow for a long time, and whether the boost converter starts up cleanly with a fast-acting fuse would be open. Instead E115.
 
-### V76 · Strommesser mit kräftigerem Shunt für den Nebler (verworfen am 29.10.2026)
-Anderes Modul, teurer, die Suche verzögert die Bestellung, und gegen den harten Kurzschluss hilft schon der Hiccup des Netzteils mit E48. Stattdessen E115.
+### V76 · Current sensor with a stronger shunt for the fogger (rejected on 29.10.2026)
+A different module, more expensive, the search delays the order, and against the hard short circuit the hiccup mode of the power supply with E48 already helps. Instead E115.
 
-### V77 · Inverter für OE der Matrix (74HCT14) (verworfen am 29.10.2026)
-Ein Gatter zwischen GPIO40 und dem Pegelwandler, Pull-down statt R20, hätte die Matrix auch ohne 3,3 V und bei gezogenem DevKitC dunkel gehalten. Ein Chip mehr, und die Firmware müsste OE umgekehrt ausgeben, beim ersten Display-Test womöglich anders als im Endausbau. Für einen seltenen Ausfall ohne Gefahr für die Tiere nicht gewollt (Nutzer). Stattdessen E116.
+### V77 · Inverter for OE of the matrix (74HCT14) (rejected on 29.10.2026)
+A gate between GPIO40 and the level shifter, pull-down instead of R20, would have kept the matrix dark even without 3.3 V and with the DevKitC pulled out. One more chip, and the firmware would have to output OE inverted, at the first display test possibly differently than in the final assembly. Not wanted for a rare failure without danger for the animals (user). Instead E116.
 
-### V78 · Zweite Stufe zu E115: Hauptschalter aus, wenn der Überstrom nach dem Abschalten bleibt (verworfen am 29.10.2026)
-Im Review von PR #23 vorgeschlagen für den Fall, dass M2 den Strom nicht trennt: M2 durchlegiert, oder die Masse des Boost berührt die normale Masse (G10). Das sind zwei unabhängige Fehler zur selben Zeit, und ein Überstrom von 3–5 A beschädigt M2 nicht. Ein klemmender M2 fällt außerdem vorher auf: In der nächsten Pause des Neblers meldet E109 Strom bei ausgeschalteter Last. Nach E104 nicht gewollt (Nutzer). Stattdessen E115 ohne zweite Stufe.
+### V78 · Second stage for E115: main switch off if the overcurrent remains after switch-off (rejected on 29.10.2026)
+Proposed in the review of PR #23 for the case that M2 does not cut the current: M2 shorted, or the ground of the boost touches the normal ground (G10). Those are two independent faults at the same time, and an overcurrent of 3–5 A does not damage M2. A stuck M2 is also noticed beforehand: In the next pause of the fogger, E109 reports current with the load switched off. Not wanted according to E104 (user). Instead E115 without a second stage.
 
-### V79 · Open Knowledge Format formal einführen (verworfen am 02.11.2026)
-OKF (Google Cloud, v0.2) hätte bedeutet: die Spezifikation als Regel, `okf_version` in der obersten `index.md`, die Pflicht- und Zusatzfelder nach Vorgabe und eine Prüfung mit fremden Werkzeugen. Das Repo ist aber kein Wissenskatalog für fremde Werkzeuge, sondern die Doku eines Geräts. Die Spezifikation ist jung und kann sich noch ändern. Was nützt (Frontmatter, `index.md`, `log.md`), geht auch ohne formale Konformität, und Formalien kosten Pflege. Die Struktur ist so nah an OKF, dass es sich später nachholen ließe. Stattdessen E127.
+### V79 · Introducing the Open Knowledge Format formally (rejected on 02.11.2026)
+OKF (Google Cloud, v0.2) would have meant: the specification as a rule, `okf_version` in the top `index.md`, the required and optional fields as specified, and a check with third-party tools. But the repo is not a knowledge catalog for third-party tools, it is the documentation of a device. The specification is young and can still change. What is useful (frontmatter, `index.md`, `log.md`) also works without formal conformance, and formalities cost maintenance. The structure is so close to OKF that it could be caught up on later. Instead E127.
 
-### V80 · Eine `log.md` pro Ordner (verworfen am 02.11.2026)
-OKF erlaubt eine `log.md` auf jeder Ebene. Hier berühren aber die meisten Änderungen mehrere Ordner, z. B. decisions und [open_questions](open_questions.md) in `project/` und die Verbindungstabelle in `hardware_design/` im selben PR. Mit einer `log.md` pro Ordner stünde dieselbe Änderung mehrfach da (gegen Regel 1 in [doc_rules](doc_rules.md)) oder wäre auf mehrere Dateien verteilt. Mit einer gemeinsamen Datei im Hauptordner gibt es einen Eintrag pro PR an einem Ort. Code-Ordner aus Teil D können eine eigene bekommen, wenn sie sie brauchen. Stattdessen E127.
+### V80 · One `log.md` per folder (rejected on 02.11.2026)
+OKF allows a `log.md` on every level. Here, however, most changes touch several folders, e.g. decisions and [open_questions](open_questions.md) in `project/` and the connection table in `hardware_design/` in the same PR. With one `log.md` per folder, the same change would be there several times (against rule 1 in [doc_rules](doc_rules.md)) or would be spread over several files. With one shared file in the root folder there is one entry per PR in one place. Code folders from part D can get their own if they need one. Instead E127.
 
-### V81 · Nummern in den Dateinamen behalten (verworfen am 02.11.2026)
-Die Nummern zeigen, in welcher Reihenfolge die Dateien entstanden sind, nicht wohin sie gehören. Mit Ordnern nach Bereichen ordnet schon der Pfad, und eine neue Datei bekäme nur die nächste freie Nummer. Für kurze Verweise im Gespräch genügen die E- und V-Nummern (Nutzer). Stattdessen E128.
+### V81 · Keeping the numbers in the file names (rejected on 02.11.2026)
+The numbers show in which order the files were created, not where they belong. With folders by areas the path already sorts, and a new file would only get the next free number. For short references in conversation the E and V numbers are enough (user). Instead E128.
 
-### V82 · Bereiche unter `docs/` (verworfen am 02.11.2026)
-Unter `docs/` gäbe es neben dem Ordner `hardware/` im Hauptordner, in dem Verbindungstabelle und Aufbauplan liegen, einen zweiten Ordner für die Hardware. Beides in einem Ordner ist eindeutiger. Stattdessen E128.
+### V82 · Areas under `docs/` (rejected on 02.11.2026)
+Under `docs/` there would be, next to the folder `hardware/` in the root folder in which connection table and assembly plan are, a second folder for the hardware. Both in one folder is more unambiguous. Instead E128.
 
-### V83 · Code unter `software/` neben seinem Konzept (verworfen am 02.11.2026)
-Von Claude vorgeschlagen, damit jede Komponente Konzept und Code in einem Ordner hat. Der Nutzer will beides getrennt: `software/` beschreibt, was die Software tun soll, der Code lebt in einem eigenen Hauptordner. Die `CLAUDE.md` eines Code-Ordners kann auf ihr Konzept verlinken (D3 in [open_questions](open_questions.md)). Stattdessen E128.
+### V83 · Code under `software/` next to its concept (rejected on 02.11.2026)
+Proposed by Claude, so that every component has concept and code in one folder. The user wants both separate: `software/` describes what the software should do, the code lives in a root folder of its own. The `CLAUDE.md` of a code folder can link to its concept (D3 in [open_questions](open_questions.md)). Instead E128.
 
-### V84 · Eigene Bauteilliste mit Links zu den Datenblättern (verworfen am 02.11.2026)
-Von Claude vorgeschlagen, als Ersatz für die PDFs: eine Liste mit Link zum Datenblatt und den Werten, auf die wir uns verlassen. Bestellliste, Preismatrix, Verbindungstabelle und die Themendateien nennen die Bauteile schon, die Werte stehen in den Themendateien. Eine weitere Liste würde das doppelt halten (Regel 1 in [doc_rules](doc_rules.md), Nutzer). Stattdessen E129.
+### V84 · A parts list of our own with links to the datasheets (rejected on 02.11.2026)
+Proposed by Claude, as a replacement for the PDFs: a list with a link to the datasheet and the values we rely on. Order list, price matrix, connection table and the topic files already name the parts, the values are in the topic files. Another list would keep this twice (rule 1 in [doc_rules](doc_rules.md), user). Instead E129.
 
-### V85 · Ordnernamen mit `_planning` (verworfen am 04.11.2026)
-Vom Nutzer vorgeschlagen, damit Konzept und Code nicht verwechselt werden: `hardware_planning/`, `software_planning/`. „Planning“ klingt nach einem vorläufigen Plan und lässt sich mit dem [Projektplan](project_plan.md) verwechseln. Verbindungstabelle und Aufbauplan sind aber der Entwurf der Hardware, kein Plan. Stattdessen E133.
+### V85 · Folder names with `_planning` (rejected on 04.11.2026)
+Proposed by the user, so that concept and code are not confused: `hardware_planning/`, `software_planning/`. “Planning” sounds like a provisional plan and can be confused with the [project plan](project_plan.md). But connection table and assembly plan are the design of the hardware, not a plan. Instead E133.
 
-### V86 · Eigene Datei für die Prüfpunkte am Prototyp (verworfen am 04.11.2026)
-Von Claude vorgeschlagen, um open_questions zu kürzen. Der Nutzer braucht sie vorerst nicht, ab Teil D werden die Prüfpunkte Issues (E134).
+### V86 · A file of its own for the check items on the prototype (rejected on 04.11.2026)
+Proposed by Claude to shorten open_questions. The user does not need it for now, from part D on the check items become issues (E134).
 
-### V87 · Aufgaben in einer Datei `todo.md` statt in Issues (verworfen am 04.11.2026)
-Hätte die Aufgaben im Repo gehalten, ohne Rechte am Token. Erledigtes müsste aber weiter von Hand gelöscht werden, und Issues sind fürs Coden gemacht (Nutzer). Stattdessen E134.
+### V87 · Tasks in a file `todo.md` instead of in issues (rejected on 04.11.2026)
+Would have kept the tasks in the repo, without permissions on the token. But done items would still have to be deleted by hand, and issues are made for coding (user). Instead E134.
 
-### Nicht weiter verfolgt
-Google Workspace und Squarespace-Domain spielen für das Projekt keine Rolle.
+### Not pursued further
+Google Workspace and a Squarespace domain play no role for the project.
