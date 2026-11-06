@@ -1,4 +1,4 @@
-Menge,Hersteller-Teilenummer,Hersteller,Kennzeichen,Part Match,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
+Menge,Hersteller-Teilenummer,Manufacturer,Ref.,Part Match,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
 2,ESP32-S3-DevKitC-1-N8R8,Espressif,U4,Exact,DigiKey,1965-ESP32-S3-DEVKITC-1-N8R8-ND,50,13.17,2,26.34
 4,SUP53P06-20-E3,Vishay,"Q1, Q9, Q11",Exact,RC Electronics,SUP53P06-20-E3,20651,1.78,4,7.14
 1,KPJX-PM-4S,Kycon,X1,Exact,DigiKey,2092-KPJX-PM-4S-ND,21114,2.15,1,2.15
