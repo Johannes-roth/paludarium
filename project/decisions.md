@@ -300,9 +300,9 @@ Originally planned: Peltier 75 W on a large CPU tower cooler with a Noctua fan. 
 Instead E40. Details: [cooling](../hardware_design/actuators/cooling.md).
 
 ### V29 · Ready-made watchdog ICs in a DIP package (rejected on 22.10.2026)
-- **DS1232:** Through-hole, active, understands 3.3 V, counts only edges, cannot be disabled. But: **no longer delay after start-up.** The timer starts as soon as the reset ends, at least 500 ms, typically 1.2 s. If the ESP32 takes longer until the first heartbeat (e.g. after a firmware update), a restart loop arises.
+- **DS1232:** Through-hole, active, understands 3.3 V, counts only edges, cannot be disabled. But: **no long delay after start-up.** The timer starts as soon as the reset ends, at least 500 ms, typically 1.2 s. If the ESP32 takes longer until the first heartbeat (e.g. after a firmware update), a restart loop arises.
 - **MAX813L:** At 5 V it needs at least 3.5 V as a High signal (ESP32 delivers 3.3 V). An open input disables the watchdog.
-- **MAX6303 (MAX6301–6304):** Runs on 3.3 V, times adjustable via a capacitor, one pin extends the time 500-fold. A long start-up phase would only be possible via this detour, and in exactly this mode the watchdog disables itself with an open input, that is while the ESP32 boots. Too error-prone for a start, availability not reliably confirmed.
+- **MAX6303 (MAX6301–6304):** Runs on 3.3 V, times adjustable via a capacitor, one pin extends the time 500-fold. A long start-up phase would only be possible via this detour, and in exactly this mode the watchdog disables itself with an open input, that is while the ESP32 boots. Too error-prone for a beginner, availability not reliably confirmed.
 - **SMD types with a built-in start-up delay** (e.g. MAX6369 family, TPS3431, TPS3435): no SMD wanted.
 
 Instead E44 (ATtiny85).
@@ -351,7 +351,7 @@ Meant as protection against setting the warning so high in summer, out of annoya
 | Triggering a test alarm | Rarely needed | Button in the web app (E27) |
 | Triggering the start of the day | Apple Home and the web app cover it, the fallback time catches outages | Web app, additionally Apple Home (E18, E50) |
 | Muting | Unnecessary | Acknowledging (E16), maintenance mode |
-| Restart (on the device and in the web app) | With problems, the watchdog restarts by itself. Whoever notices something is standing in front of it and pulls the plug. Remotely, only the rare case “strange, but online” would remain | Watchdog, plug |
+| Restart (on the device and in the web app) | With problems, the watchdog restarts the device by itself. Whoever notices something is standing in front of it and pulls the plug. Remotely, only the rare case “strange, but online” would remain | Watchdog, plug |
 | Factory reset | Inevitably leads to setting it up again, which is not designed on the device. Hardly needed for a device for one user | Erase the memory over USB on the laptop ([apple_home](../software_design/apple_home.md)) |
 | Starting pairing mode | An unpaired Matter device opens pairing by itself after start-up. After that needed almost only when the Wi-Fi changes | Code on a sticker, pairing again after a USB reset ([apple_home](../software_design/apple_home.md)) |
 | Linking the device to the account | Unnecessary with one user | Enter the credentials for the backend permanently when flashing ([apple_home](../software_design/apple_home.md)) |
@@ -404,7 +404,7 @@ After the last page the first one would come again. Without looking, one then ne
 Previously in [interaction_concept](../ux_design/interaction_concept.md): “Clear lockout”, “Clear ATO error” and “Component test” as entries in the menu. They exist only in certain situations, so they would appear and disappear and shift the other entries while doing so. Instead functions at their object (E61).
 
 ### V46 · Jumping to the alarm page on an alarm or laying it on top (rejected on 24.10.2026)
-Considered so that one immediately sees what is going on when an alarm comes during operation. Rejected: A jump without consent confuses, and an overlay cannot be recognized as such on the small matrix. The interruption brings nothing, because seconds never count at the device. Instead E63.
+Considered so that one immediately sees what is going on when an alarm comes while one is operating the device. Rejected: A jump without consent confuses, and an overlay cannot be recognized as such on the small matrix. The interruption brings nothing, because seconds never count at the device. Instead E63.
 
 ### V47 · Optical encoders, e.g. Grayhill 62SG (rejected on 26.10.2026)
 Looked at: Grayhill 62SG15-M9S-040C and 62SG11-L9S-040C (24 and 32 detents respectively, push button 1050 g).
@@ -459,7 +459,7 @@ Aquarium substrate heating cables (e.g. Dennerle Eco-Line ThermoTronic, 12 V; JB
 
 ### V53 · Other 24 V converters for the fogger (rejected on 27.10.2026)
 Checked as alternatives to the Pololu U3V50F24:
-- **Mean Well SD-50A-24** (9.2–18 V → 24 V / 2.1 A, galvanically isolated, closed housing): The isolation would have saved the switched negative, but the housing is far too big for the device.
+- **Mean Well SD-50A-24** (9.2–18 V → 24 V / 2.1 A, galvanically isolated, closed housing): The isolation would have made the switched negative unnecessary, but the housing is far too big for the device.
 - **Isolated modules in the 2 × 1 inch format** (e.g. TRACO TEN 40-1215, 24 V / 1.67 A): galvanically isolated too, but about twice the area and twice as expensive (approx. $67). The ground question remains anyway, because it concerns all D4184 loads (CO2 valve, heater), not only the fogger.
 - **Cheap boost modules** (e.g. XL6009, MT3608): cheaper, but with a trimmer pot that can get misadjusted, and of varying quality. For a device that runs at the tank for years, not worth the saving.
 
@@ -560,7 +560,7 @@ Instead E96.
 **Changed by E110:** reassessed on 28.10.2026, stays rejected.
 The plan was: If the I²C bus hangs permanently, the main switch may come on again for the heater when the water gets too cold. Rejected, because then heating would happen without a readable water level (heating only at water level “OK”) and a defective MCP23017 could hold an output that would get power again with the main switch. Without degraded mode the water slowly cools down to room temperature until the user reacts (in winter approx. 18 °C), the livestock survives that for a few days. Less firmware (E104).
 
-**Reassessed on 28.10.2026, stays rejected** (step 3 of the review, E104 with plants): Without the main switch the fogger stands still too, and the plants last only half a day to a whole day. But a degraded mode does not help the fogger: Its switch hangs on the MCP23017, and since E108 only the MCP23017 hangs on the first bus. If the bus is dead, if the MCP23017 or its line is defective, then the fogger cannot be switched anyway, and the output of the CO2 valve can be stuck open. The failure does not go unnoticed: alarm immediately, also at night. Deliberately accepted residual risk.
+**Reassessed on 28.10.2026, stays rejected** (step 3 of the review, E104 with plants): Without the main switch the fogger stands still too, and the plants last only half a day to a whole day. But a degraded mode does not help the fogger: Its switch is connected to the MCP23017, and since E108 only the MCP23017 is connected to the first bus. If the bus is dead, the MCP23017 or its line is defective, so the fogger cannot be switched anyway, and the output of the CO2 valve can be stuck open. The failure does not go unnoticed: alarm immediately, also at night. Deliberately accepted residual risk.
 
 ### V69 · Protection diode on the 5 V circuit against a defective converter (rejected on 28.10.2026)
 A TVS diode (e.g. P6KE6V8A) was to clamp in case the 5 V converter passes 12 V through. But it clamps only at approx. 10 V and so hardly protects the 5 V parts. The fault is rare, and when it happens the device switches all loads off (main switch off). Deliberately accepted residual risk (E104).
