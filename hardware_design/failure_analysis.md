@@ -47,7 +47,7 @@ Weniger gefährliche Lücke, die offen bleibt: Ein Leckagesensor ohne Versorgung
 
 ## Gemeinsame Ursachen
 
-Fehler, die mehrere Schutzschichten auf einmal treffen ([review](../project/review.md), „Unabhängigkeit der Schutzschichten“).
+Fehler, die mehrere Schutzschichten auf einmal treffen ([review](../project/review.md), „Independence of the safety layers“).
 
 ### I²C-Busse (zwei seit E108)
 
