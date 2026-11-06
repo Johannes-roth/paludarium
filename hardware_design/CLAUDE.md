@@ -12,4 +12,4 @@ Projektkontext für Claude in `hardware_design/`. Claude Code lädt diese Datei,
 
 ## Arbeitsweise
 
-- **Bestellungen:** „vorhanden“ oder „liegt bei“ gilt erst, wenn der Nutzer nachgesehen hat. Vor jeder Bestellung den Abschnitt „Damit nichts fehlt“ in der Bestellliste durchgehen. Ein Teil kommt erst ins Konzept, wenn es bei mindestens zwei Händlern für Privatkunden lieferbar ist und nicht ausläuft (E131).
+- **Bestellungen:** „on hand“ oder „included“ gilt erst, wenn der Nutzer nachgesehen hat. Vor jeder Bestellung den Abschnitt „So that nothing is missing“ in der Bestellliste durchgehen. Ein Teil kommt erst ins Konzept, wenn es bei mindestens zwei Händlern für Privatkunden lieferbar ist und nicht ausläuft (E131).

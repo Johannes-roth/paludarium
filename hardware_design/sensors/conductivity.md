@@ -31,7 +31,7 @@ decisions: [E35, E69]
 | Interface | I²C, default address 0x64 (check during assembly), alternatively UART | Finished value, no conversion in the firmware (E34). On the second I²C bus (E108), no address conflict with the other modules there. **Ships in UART mode** and is switched to I²C once before it is connected to the bus ([connection table](../connection_table.md), F06) |
 | Supply | **3.3 V** | The I²C levels of the EZO board follow its supply, and the ESP32 does not tolerate 5 V on its pins |
 | Galvanic isolation | Through the isolated carrier board | Protects against interference via the common ground (see Findings) |
-| Calibration | Stored by the EZO board itself. Two points close to our own range, e.g. 1413 µS/cm and optionally 447 µS/cm | Guided in the web app (E54). A calibration solution is on hand ([order list](../procurement/order_list.md), “Schon vorhanden”) |
+| Calibration | Stored by the EZO board itself. Two points close to our own range, e.g. 1413 µS/cm and optionally 447 µS/cm | Guided in the web app (E54). A calibration solution is on hand ([order list](../procurement/order_list.md), “Already on hand”) |
 | Price | approx. €200 at sensorsandprobes.com (Netherlands) | Whether VAT is included, check at checkout |
 
 **Fallback,** if the Atlas kit is no longer available: SEN0451 + ADS1115 module DFR0553 + analog isolator DFR0504 (prices and note on the 5.0 V supply of the isolator in V49). The PT1000 of the probe does not have to be used then.

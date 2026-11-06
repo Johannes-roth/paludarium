@@ -25,7 +25,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 
 | Step | What | Status |
 |---|---|---|
-| 5 | Breadboard following the priorities below | **next**, as soon as the parts are here. Before that, the sections “Beim Auspacken prüfen” and “Nicht bestellt, aus der Werkstatt” of the order list. Hardware tests may already run before part D (E135) |
+| 5 | Breadboard following the priorities below | **next**, as soon as the parts are here. Before that, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
 | 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e, C2f, C2g, C3a, C3b, C3c and C4a done.** Open: the rest of part C (translation into English, E125) |
 | 7 | **Decide the open proposals from the second look**, before the first code that switches loads (which ones are open: [open_questions](open_questions.md), “Review”). Then update the [failure analysis](../hardware_design/failure_analysis.md) | open, can run in parallel with the restructuring |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
