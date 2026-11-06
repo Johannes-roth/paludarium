@@ -18,7 +18,7 @@ The concept grows organically over many conversations. So that it stays clear an
 
 **The following also applies to the archive:**
 - **Only read it when someone explicitly asks for it.** The archive is not a source for the current state. If it contradicts a topic file or [decisions](decisions.md), those apply.
-- Archived files are no longer maintained, only links are repaired. They stay German (E125).
+- Archived files are no longer maintained, only links are repaired. They stay German (E125), except the values of `type` and `status` in the frontmatter (E136).
 - Where something in the current state moves to the archive, one sentence with a link to the archive stays there.
 - Open questions from an archived file are already in [open_questions](open_questions.md) beforehand.
 - Whoever archives, moves: The file keeps its name and gets `status: archive` (see “Frontmatter”). Every moved passage is named in the PR.
