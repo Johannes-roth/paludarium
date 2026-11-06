@@ -2,6 +2,10 @@
 
 Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste oben, ein Satz pro PR. Regeln in [doc_rules](project/doc_rules.md) (E127, E132), Begründungen in [decisions](project/decisions.md), Einzelheiten im PR und im Git-Verlauf. Einträge vor dem 26.10.2026 stammen aus der Zeit vor dem Repo und lassen sich im Git-Verlauf nicht prüfen.
 
+## 2026-11-06
+
+- **Changed** (PR #75, review of C2d): [translation_steps](project/translation_steps.md) no longer opens new findings in [open_questions](project/open_questions.md), small issues are fixed in the step and the rest is named in the PR only, interface labels go into the [glossary](project/glossary.md), word references to renamed sections are searched without quotes too, and the PR must show the same commit as its branch.
+
 ## 2026-11-05
 
 - **Changed** (PR #75, restructuring C2d): [overview](hardware_design/overview.md), [power_supply](hardware_design/power_supply.md), [watchdog_main_switch](hardware_design/watchdog_main_switch.md) and the five files in [`sensors/`](hardware_design/sensors/overview.md) are English with the terms of the [glossary](project/glossary.md), which got new terms for the power supply, the sensors and the packages of parts, and the references to the renamed sections “Fusing” and “Current demand” of power_supply are updated in the [connection table](hardware_design/connection_table.md), [control](software_design/firmware/control.md), [decisions](project/decisions.md), [co2](hardware_design/actuators/co2.md), [cooling](hardware_design/actuators/cooling.md) and [open_questions](project/open_questions.md).
