@@ -50,6 +50,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | RTC | RTC (*real-time clock*) | Clock with its own battery, keeps running without power and internet |
 | Rucksack, Rucksackboden | backpack, backpack bottom | The enclosure of the device that hangs beside the tank. The leak sensor lies on its bottom |
 | Schicht (Architektur) | layer | One of the three layers of the [architecture](../software_design/architecture.md): device, home network, cloud. Not the safety layers (Ebene der Sicherheit) |
+| Steuergerät | control unit | The whole device that controls the tank: main board with ESP32, watchdog and switches in the backpack. Not the ESP32 alone, the microcontroller that [decisions](decisions.md) calls “controller” (E4) |
 | Strommesser | current sensor | INA219 module that measures the current of the fogger and the circulation pump |
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
