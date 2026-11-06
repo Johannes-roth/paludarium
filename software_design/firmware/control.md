@@ -17,7 +17,7 @@ Primarily via the heater (1–2× Nissō Super Mini, E71, [heating](../../hardwa
 - Sensor 2 (overfill protection) wet → pump hard off, alarm.
 - Maximum pump run time **per refill operation** and **per day**. If a limit is reached, the pump stops and a warning is issued.
 
-**Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) (“Rolle der Füllstandssensoren klären”).
+**Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) (“Clarify the role of the level sensors”).
 
 **Further rules** (from the research on the pump, pump and driver in [dosing_pumps](../../hardware_design/actuators/dosing_pumps.md)):
 - **Debouncing:** A sensor counts as switched only after 10–30 s of a continuously identical signal (waves).

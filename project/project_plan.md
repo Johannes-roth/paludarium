@@ -58,7 +58,7 @@ Part C does not have to be completely finished before part D begins.
 ### Part D: Preparation for the code
 
 Everything that is newly created here is in English right away (E125).
-- **D1 · Collect requirements,** one file per component: firmware, watchdog, backend, web app, Apple Home. Where they go is open ([open_questions](open_questions.md), “Ort der Anforderungen”). So far the requirements are scattered: in [platform](../software_design/platform.md) (“What the platform must be able to do”), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in the E numbers, in “Firmware implications” of the connection table and in the AA proposals. Every requirement gets:
+- **D1 · Collect requirements,** one file per component: firmware, watchdog, backend, web app, Apple Home. Where they go is open ([open_questions](open_questions.md), “Location of the requirements”). So far the requirements are scattered: in [platform](../software_design/platform.md) (“What the platform must be able to do”), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in the E numbers, in “Firmware implications” of the connection table and in the AA proposals. Every requirement gets:
   - an ID
   - a “must” sentence
   - a link to the E number
@@ -66,14 +66,14 @@ Everything that is newly created here is in English right away (E125).
   - a stage from this plan
 
   The safety requirements come first, derived from the guiding principles and the failure analysis. Open values (limits, times) refer to their item in [open_questions](open_questions.md).
-- **D2 · Basic decisions** as a proposal with an E number in [decisions](decisions.md): framework and build tool for firmware and watchdog, backend service, web framework, how testing is done. The questions are in [open_questions](open_questions.md) under “Vorbereitung auf den Code”, the backend service under “Plattform”.
+- **D2 · Basic decisions** as a proposal with an E number in [decisions](decisions.md): framework and build tool for firmware and watchdog, backend service, web framework, how testing is done. The questions are in [open_questions](open_questions.md) under “Preparation for the code”, the backend service under “Platform”.
 - **D3 · Set up the repo for Claude Code:**
   - the top-level folder `src/` for the code (E133), in it `firmware/`, `watchdog/`, `backend/`, `web/`, `shared/`, each with its own `CLAUDE.md` (commands for building, testing, flashing, link to the concept under `software_design/`)
   - path-scoped rules under `.claude/rules/`, e.g. the safety rules for everything under `src/firmware/` and `src/watchdog/`
   - a hook that runs `build.py` after every change to the connection table
   - a few skills of our own, e.g. “Record a decision” and “Safety check against the guiding principles”
   - a review subagent without prior knowledge that makes the “second look from outside” a routine
-  - **Tasks as GitHub issues** (E134): create labels for the areas and milestones for the priorities and stages. The tasks from [open_questions](open_questions.md) become issues, as do the checklists of the parts that “Früh am Prototyp testen” refers to there. Results then go into the file of the topic, open_questions keeps the open decisions.
+  - **Tasks as GitHub issues** (E134): create labels for the areas and milestones for the priorities and stages. The tasks from [open_questions](open_questions.md) become issues, as do the checklists of the parts that “Test early on the prototype” refers to there. Results then go into the file of the topic, open_questions keeps the open decisions.
 - **D4 · Scaffolding for checks:**
   - logic (control, alarm levels, state machines) separate from the hardware, with unit tests on the computer
   - a fixed format for the output on the serial console, so that Claude can read it at the breadboard

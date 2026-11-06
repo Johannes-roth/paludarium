@@ -72,9 +72,9 @@ For RO water and fertilizer everything is needed twice. Source for the Nespresso
 - **The pump is the second valve.** Between base and pump there is always liquid. This section is sealed only by the peristaltic pump, whose rollers pinch the hose shut at standstill. This applies to the DFR0523 (ATO) as well as to the fertilizer pump. Consequences:
   - Before changing a hose in the pump head, **lift off the reservoir first**. Then only the hose contents run out.
   - Check that the pump clamps reliably at standstill (see prototype tests in [open_questions](../project/open_questions.md)).
-- **Siphon effect:** If the bottom of the reservoir is higher than the hose outlet in the tank, the liquid wants to flow by itself. If it is lower and the outlet dips into the water, water from the tank wants to flow back into the reservoir. In both cases only the pump holds against it. Obvious remedy: End the **outlet above the waterline**, then nothing can flow back. Open ([open_questions](../project/open_questions.md), “Heberwirkung”).
+- **Siphon effect:** If the bottom of the reservoir is higher than the hose outlet in the tank, the liquid wants to flow by itself. If it is lower and the outlet dips into the water, water from the tank wants to flow back into the reservoir. In both cases only the pump holds against it. Obvious remedy: End the **outlet above the waterline**, then nothing can flow back. Open ([open_questions](../project/open_questions.md), “Siphon effect”).
 - **New leak point at the reservoir location.** Base, seal and glue joint are places where it can drip, and the pump seals only the section behind the base. A leak sensor at the reservoir location is nevertheless not planned, because the reservoir holds little (E7, V58).
-- **Size of the RO reservoir:** The limit from E7 applies. The free space in the tank exists only because the target level of the ATO lies below the rim ([paludarium](paludarium.md), “Little margin”). How large the RO reservoir may become as a result is open ([open_questions](../project/open_questions.md), “Vorratsbehälter vs. passiver Schutz”). The custom build has the advantage that the volume can be matched exactly to this.
+- **Size of the RO reservoir:** The limit from E7 applies. The free space in the tank exists only because the target level of the ATO lies below the rim ([paludarium](paludarium.md), “Little margin”). How large the RO reservoir may become as a result is open ([open_questions](../project/open_questions.md), “Reservoir vs. passive protection”). The custom build has the advantage that the volume can be matched exactly to this.
 
 ## Maintenance
 
@@ -85,7 +85,7 @@ For RO water and fertilizer everything is needed twice. Source for the Nespresso
 
 ## Remaining amount and reservoir change
 
-A **load cell under the base plate** (HX711) could weigh the remaining amount directly, because the reservoir always stands at the same place on the base. That would make the time-based counter of the DFR0523 more accurate. Whether it is worth it is open ([open_questions](../project/open_questions.md), “Wägezelle (HX711) unter dem Vorrat”). A reservoir change is not detected by the device, not even via a contact “reservoir seated”: It is entered in the web app (E55, V38).
+A **load cell under the base plate** (HX711) could weigh the remaining amount directly, because the reservoir always stands at the same place on the base. That would make the time-based counter of the DFR0523 more accurate. Whether it is worth it is open ([open_questions](../project/open_questions.md), “Load cell (HX711) under the stock”). A reservoir change is not detected by the device, not even via a contact “reservoir seated”: It is entered in the web app (E55, V38).
 
 ## Rejected
 
@@ -93,4 +93,4 @@ Rejected are industrial quick couplings and blind-mate couplings (V25) and gluin
 
 ## Open
 
-The open questions on the reservoirs (dimensions and location, material of the reservoir bottom, hose transition, siphon effect, number of fertilizer reservoirs, compatibility with fertilizer) are in [open_questions](../project/open_questions.md) under “Vorratstanks”.
+The open questions on the reservoirs (dimensions and location, material of the reservoir bottom, hose transition, siphon effect, number of fertilizer reservoirs, compatibility with fertilizer) are in [open_questions](../project/open_questions.md) under “Reservoirs”.

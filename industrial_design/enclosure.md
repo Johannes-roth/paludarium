@@ -6,7 +6,7 @@ decisions: [E67, E78, E79, E86, E99]
 ---
 # Enclosure and cable routing (notes)
 
-The enclosure is designed iteratively. Only the constraints to be observed in the design are listed here. Open questions about the enclosure (material and DC barrel sockets, boards, knob, light sensor behind the diffuser, sound opening, SMA plug) are in [open_questions](../project/open_questions.md) under “Gerät und Hardware”, the air routing in the backpack under “Kühlung”.
+The enclosure is designed iteratively. Only the constraints to be observed in the design are listed here. Open questions about the enclosure (material and DC barrel sockets, boards, knob, light sensor behind the diffuser, sound opening, SMA plug) are in [open_questions](../project/open_questions.md) under “Device and hardware”, the air routing in the backpack under “Cooling”.
 
 - **“Backpack” form factor (E78):** An enclosure at the back of the tank modeled on the AQ-75C, hardly visible from the front. From top to bottom: **bridge** over the tank rim with matrix and encoder, **heat sink** with fan, below it boards and CO2 system, **at the very bottom the pumps**. The pipes of the AQ-75C hang from the bridge into filter chamber 2 ([cooling](../hardware_design/actuators/cooling.md)).
 - **Bridge as a lead-through:** Pipes, sensor cables, hoses and fogger cables go bundled from above into the water. What runs down them drips into the tank. The underside of the bridge, however, lies directly above the water surface in the fog: Seal every opening there with a cable gland or grommet.

@@ -47,7 +47,7 @@ Small plastic or stainless steel bodies (about the size of a thumbnail, with M8/
 
 On top of that come in software a **maximum pump run time per refill operation and per day** and physically the **limited reservoir**. For the safety-critical direction (overfilling) there are thus four independent layers of protection: target-level sensor, overfill sensor, run-time monitor, reservoir volume.
 
-**Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) (“Rolle der Füllstandssensoren klären”).
+**Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) (“Clarify the role of the level sensors”).
 
 The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time ([control](../../software_design/firmware/control.md)).
 

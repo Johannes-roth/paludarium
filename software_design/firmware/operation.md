@@ -51,4 +51,4 @@ The device can remind you of these tasks via the platform. What is done, you ent
 
 ## Open points
 
-Open values and questions about operation are in [open_questions](../../project/open_questions.md) under “Firmware und Betrieb”: fallback time, light duration and fog window, duration of maintenance and actions, which actions go into the menu and whether maintenance survives a restart.
+Open values and questions about operation are in [open_questions](../../project/open_questions.md) under “Firmware and operation”: fallback time, light duration and fog window, duration of maintenance and actions, which actions go into the menu and whether maintenance survives a restart.

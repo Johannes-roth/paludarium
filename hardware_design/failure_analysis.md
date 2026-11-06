@@ -118,7 +118,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 
 Über das Beckenwasser sind alle Teile im Wasser leitend verbunden: Temperaturfühler, Füllstandssensoren, Umwälzpumpe, Mistflow (Wassersensor und Schwingplatte), Heizer, später die EC-Sonde. Hat eines davon eine Verbindung zu GND, überbrückt es geschaltete Massen (z. B. die der Umwälzpumpe), und Gleichstrom durchs Wasser löst mit der Zeit Metall aus Hülsen und Kontakten. Darauf reagieren Garnelen empfindlich. Der Fehler ist still.
 
-**Was schützt:** die Regel in den Netzen der [Verbindungstabelle](connection_table.md) und die Messung Teil für Teil vor dem Einbau ([open_questions](../project/open_questions.md), „Wasser als Leiter“). **Vorschlag AA-15, offen:** Bei ausgeschaltetem Nebler liegt `NEB_GND` auf ca. 12 V. Fließt Strom übers Wasser nach GND, läuft er durch U13. Eine Schwelle von wenigen mA für „Strom bei ausgeschalteter Last“ (E109) würde so einen Leckpfad am Mistflow erkennen, bei der Umwälzpumpe in der Wartung über U14.
+**Was schützt:** die Regel in den Netzen der [Verbindungstabelle](connection_table.md) und die Messung Teil für Teil vor dem Einbau ([open_questions](../project/open_questions.md), „Water as a conductor“). **Vorschlag AA-15, offen:** Bei ausgeschaltetem Nebler liegt `NEB_GND` auf ca. 12 V. Fließt Strom übers Wasser nach GND, läuft er durch U13. Eine Schwelle von wenigen mA für „Strom bei ausgeschalteter Last“ (E109) würde so einen Leckpfad am Mistflow erkennen, bei der Umwälzpumpe in der Wartung über U14.
 
 ### Wärme und Feuchte im Gehäuse (AA-16, AA-17)
 
