@@ -50,7 +50,7 @@ The FMEA (*Failure Mode and Effects Analysis*) goes through, for every part, how
 | *Example:* D4184 heater | Shorted (conducts permanently) | Heats without stopping | Firmware (temperature rises) | Main switch, fixed built-in heater thermostat (coarse, up to approx. 28.5 °C) |
 | *Example:* Peltier branch | Short circuit | The whole device restarts, the power supply switches off briefly | Firmware (restart after enable, E48) | Main switch off at the restart, lockout after N attempts |
 
-Failure modes to go through for every part: stays off · stays on · gives wrong values · hangs · supply missing · cable disconnected or loose contact · short circuit.
+Failure modes to go through for every part: stays off · stays on · gives wrong values · hangs · loses its supply · cable disconnected or loose contact · short circuit.
 
 **Result:** [hardware_design/failure_analysis.md](../hardware_design/failure_analysis.md), with a column “Rating” and a section “Common causes”. Decisions from it: E104, E105, V68, V69.
 
