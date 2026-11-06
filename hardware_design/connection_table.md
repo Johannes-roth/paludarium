@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, plus connectors, current budget, firmware implications and checks during assembly.
-updated: 2026-11-04
+updated: 2026-11-06
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Connection table
@@ -304,7 +304,7 @@ Address 0x20 (A0–A2 to GND). After a reset all pins are inputs and high-impeda
 
 | Ref. | Part | Value / type | Form factor | Prio | Note |
 |---|---|---|---|---|---|
-| U4 | Controller | ESP32-S3-DevKitC-1 **N16R8, clone** (for now, E118, no original available), bought with antenna connector, antenna selected by solder jumper | Module | 1 | E118, pin assignment as in E108. No variant with “V”. Checks when unpacking above in group C |
+| U4 | Controller | ESP32-S3-DevKitC-1 **N16R8, clone** (for now, E118, no original available), bought with antenna connector, antenna selected by a 0 Ω resistor | Module | 1 | E118, pin assignment as in E108. No variant with “V”. Checks when unpacking above in group C |
 | – | Socket header | 1 × 22, 2.54 mm (2×) | THT | 1 | ESP32 plugged in, replaceable |
 | U5 | I/O expander | MCP23017-E/SP | DIP-28 (narrow, 7.62 mm) in socket | 2 | E83 |
 | – | IC socket | 28-pin, narrow | DIP | 2 | |
