@@ -80,7 +80,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Hauptschalter | main switch | Electronic switch (P-channel MOSFET Q1, high side) in front of the critical loads. On only if ESP32 and watchdog both enable it |
 | Inbetriebnahme | commissioning | First start-up of the device at the tank |
 | Kabelbruch | broken wire | |
-| Lebenszeichen | heartbeat | Pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running |
+| Lebenszeichen | heartbeat, sign of life | Heartbeat: pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running. Sign of life: the few breathing pixels on the matrix (E12), not a signal to the watchdog |
 | linearer Betrieb | linear mode | A MOSFET that is only half on acts like a resistor and gets hot, e.g. the main switch with a flickering enable (AA-03) |
 | Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
 | nass, trocken | wet, dry | What a level or leak sensor reports |
@@ -133,6 +133,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 
 | German | English | Where |
 |---|---|---|
+| Beenden | End | Button on the maintenance page (E56) |
 | Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
 | Details | Details | Candidate for the second option on the alarm page |
 | Düngen | Fertilize | Menu entry |
@@ -150,6 +151,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Rückmeldung defekt | Feedback faulty | Proposed alarm (AA-07) |
 | Selbsttest unvollständig | Self-test incomplete | Proposed notice (AA-05) |
 | Starten | Start | Button on a menu entry, open whether it exists |
+| Stoppen | Stop | Button on the page of a running action (E57) |
 | Tag beginnt | Day starts | Switch in Apple Home |
 | Ton aus | Sound off | Alternative label for “Seen” |
 | Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
@@ -217,8 +219,10 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Bedingung für „fertig“ | condition for “done” | A condition that can be checked and says when a task is finished, e.g. “tests pass” (E126, [working_with_claude](working_with_claude.md)) |
 | Doku-Review | documentation review | Review of whether the concept is free of contradictions, current and understandable ([doc_rules](doc_rules.md), [review](review.md)). Not the technical review (Technik-Review) |
 | Durchgang (eines Reviews) | pass | One run of a review step over its material, e.g. the pass of step 3 over the whole connection table. Not a loop cycle (Durchlauf) |
+| Ersetzt durch, Geändert durch, Ändert, Stattdessen | Replaced by, Changed by, Changes, Instead | Notes in [decisions](decisions.md): “Replaced by E…” or “Changed by E…:” in bold at the beginning of the older decision, “Changes E…” in the newer one, “Instead E…” at the end of a V entry with a chosen alternative ([doc_rules](doc_rules.md)) |
 | Fehlerklasse | error class | One kind of error that the checklist of the technical review goes through for every connection, e.g. ground and return currents ([review](review.md)) |
 | Fund (aus einem Review oder einer Prüfung) | finding | Something a review or a check script found. Open ones are collected in [open_questions](open_questions.md), “Review” |
+| Kurzbegründung | short reason | Third column of the table in [decisions](decisions.md) |
 | Leitprinzipien | guiding principles | The seven principles in the [overview](overview.md) that stand above all single decisions |
 | Prüfskript | check script | Script in [`tools/`](../tools/README.md) that checks a translation step before it is called done (E137) |
 | Stufenplan (Temperatur) | temperature stage plan | The four stages of heating and cooling in the [project plan](project_plan.md), see Stufe |
@@ -226,6 +230,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Themendatei | topic file | File that describes the current state of one topic (`type: topic`) |
 | Übersetzungsschritt | translation step | One of the steps C2a, C2b, … of part C, run by [translation_steps](translation_steps.md) (E137) |
 | Umbau (des Repos) | restructuring | The restructuring of the repo in parts A to D ([project plan](project_plan.md), E107). “Umbau” in the title of a PR stays German |
+| von Claude gewählt, von Claude vorgeschlagen | chosen by Claude, proposed by Claude | Notes on where a decision comes from, followed by “Bestätigung im PR” (confirmation in the PR) or “vom Nutzer bestätigt” (confirmed by the user). See user's wish |
 | Vorlage | template | Text that the user copies into a chat to start a task ([working_with_claude](working_with_claude.md)) |
 | Wunsch des Nutzers | user's wish | Note on where a decision comes from: the user asked for it. Not a request from outside (Wunsch, Befehl von außen) |
 | zweiter Blick (von außen) | second look (from outside) | Step 4 of the technical review: someone who did not write the concept checks it, in a fresh chat ([review](review.md)) |
@@ -250,6 +255,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
 | Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
+| Fuse (ATtiny) | fuse | Setting in the ATtiny that is written once when programming, e.g. the brown-out detection at 2.7 V (E74). Not a fuse in a holder (Feinsicherung) |
 | geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
 | H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
 | Hiccup-Modus | hiccup mode | The power supply switches off briefly on overload or short circuit and then tries again |
