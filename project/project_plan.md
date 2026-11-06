@@ -26,7 +26,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | Step | What | Status |
 |---|---|---|
 | 5 | Breadboard following the priorities below | **next**, as soon as the parts are here. Before that, the sections “Beim Auspacken prüfen” and “Nicht bestellt, aus der Werkstatt” of the order list. Hardware tests may already run before part D (E135) |
-| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e and C2f done.** Open: the rest of part C (translation into English, E125) |
+| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e, C2f and C2g done.** Open: the rest of part C (translation into English, E125) |
 | 7 | **Decide the open proposals from the second look**, before the first code that switches loads (which ones are open: [open_questions](open_questions.md), “Review”). Then update the [failure analysis](../hardware_design/failure_analysis.md) | open, can run in parallel with the restructuring |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
@@ -38,14 +38,12 @@ After the order, before the first code. The repo has grown organically and serve
 
 Four parts: A the findings from the technical review, B the new structure, C the translation into English (E125), D the preparation for the code. **Each part runs in several small PRs one after the other.** A completed step is deleted here, its PR number goes into the line “Done”. What it changed is in [log.md](../log.md). Decisions that a step needs are in [open_questions](open_questions.md) (E134).
 
-**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), from part C the step C1, glossary, connection table and assembly plan (PR #66), the preparation for the rest of part C: check scripts, procedure and templates (PR #67, #68), the step C2a, frontmatter values (PR #69), the step C2b, `ux_design/` and `industrial_design/` (PR #71), the step C2c, `software_design/` (PR #73), and the step C2d, `hardware_design/`, part 1 (PR #75), and the step C2e, `hardware_design/`, part 2 (PR #76), and the step C2f, `project/`, part 1 (PR #77).
+**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), from part C the step C1, glossary, connection table and assembly plan (PR #66), the preparation for the rest of part C: check scripts, procedure and templates (PR #67, #68), the step C2a, frontmatter values (PR #69), the step C2b, `ux_design/` and `industrial_design/` (PR #71), the step C2c, `software_design/` (PR #73), and the step C2d, `hardware_design/`, part 1 (PR #75), and the step C2e, `hardware_design/`, part 2 (PR #76), and the step C2f, `project/`, part 1 (PR #77), and the step C2g, open_questions (PR #78).
 
 ### Part C: Translation into English (E125)
 
 The current state is translated, the archive stays German, except the values of `type` and `status` in the frontmatter (E136). From part C on, the files are maintained in English. The terms are in the [glossary](glossary.md), spelling and language of `log.md` in E136. Translation is line by line, so that GitHub shows German and English side by side in the “Split” view. Every commit that only translates goes into `.git-blame-ignore-revs` in the root folder, so that `git blame` skips it.
 Each step is its own PR and runs according to the procedure in [translation_steps](translation_steps.md). Before the merge comes a review in a fresh chat. The user starts both with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation). The check scripts are in [`tools/`](../tools/README.md) (E137). In brackets is the model for the step (E137): **Sonnet** for translations without a safety aspect, **Opus** for reasons, safety and code. The review always runs with Opus.
-- **C2 · Concept.** The topic files. They have had their English names since B4d (E128).
-  - **C2g · [open_questions](open_questions.md)** (Sonnet, approx. 8,000 words). Afterwards, update the reference of the connection table to “Früh am Prototyp testen”.
 - **C3 · Decisions** ([decisions](decisions.md), Opus). E and V numbers stay the same. In three PRs: **C3a** E1–E100 (approx. 10,000 words), **C3b** E101 up to the last E number (approx. 8,000 words), **C3c** the V numbers (approx. 7,000 words).
 - **C4 · Rest and entry points.**
   - **C4a · [Failure analysis](../hardware_design/failure_analysis.md)** (Opus, approx. 8,000 words).
