@@ -69,7 +69,7 @@ If a file seems too difficult for the step (many safety statements, unclear pass
   - part numbers from manufacturers, also with a comma (e.g. “MKDS 3/2-5,08”)
   - labels on the sockets (E80), they only change in C5
 - **Interface texts** (buttons, menus, messages on the matrix and in the web app, names in Apple Home, mostly in quotation marks): translate them, the interface is English (E138). List each one in the PR under “Texte der Oberfläche”: German, English, number of characters. Then search for every label in the whole repo (except `archive/`), also without quotation marks (in C2c “Erledigt” was missing from a list “(Gesehen, Erledigt, …)”). Every label goes into the glossary (like “freigeben” → “Re-enable”). Name places in files that are still German only in the PR, no finding in open_questions: The step in which the file comes up finds the label in the glossary. Not meant are names of sections of other files (references).
-- **Frontmatter:** The `description` is translated too, the values of `type` and `status` are not (C2a does that).
+- **Frontmatter:** The `description` is translated too, the values of `type` and `status` are English since C2a and stay as they are (E136).
 - **Keep safety statements exactly as strong as in the original:** muss (must), nie (never), nur (only), sofort (immediately), höchstens (at most), mindestens (at least), erst wenn (only when). Do not change:
   - negations, conditions, sequences, limits
   - directions: weiter (further), zurück (back), über (above), unter (below), steigt (rises), fällt (falls) (in C2b “weiter” was missing once: “entfernt sich weiter” became “moves away”)
@@ -104,7 +104,7 @@ Does the PR show the same state as the branch? `gh api repos/Johannes-roth/palud
 ### 6. Wrap-up
 
 - delete done findings in open_questions
-- delete the step in the project_plan and enter it under “Done”, also in the row “Restructuring of the repo” of the table of priorities at the top
+- delete the step in the project_plan and enter it under “Done”, also in the row “Restructuring of the repo” of the table in “Path to the order”
 - one English sentence in `log.md` (E136)
 - PR description in German, with these sections:
   - “Gelöscht und wo der Inhalt steht” (rule 2 in doc_rules)
