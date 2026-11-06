@@ -607,7 +607,7 @@ The numbers show in which order the files were created, not where they belong. W
 Under `docs/` there would be, next to the folder `hardware/` in the root folder in which connection table and assembly plan are, a second folder for the hardware. Both in one folder is more unambiguous. Instead E128.
 
 ### V83 · Code under `software/` next to its concept (rejected on 02.11.2026)
-Proposed by Claude, so that every component has concept and code in one folder. The user wants both separate: `software/` describes what the software should do, the code lives in a root folder of its own. The `CLAUDE.md` of a code folder can link to its concept (D3 in [open_questions](open_questions.md)). Instead E128.
+Proposed by Claude, so that every component has concept and code in one folder. The user wants both separate: `software/` describes what the software should do, the code lives in a root folder of its own. The `CLAUDE.md` of a code folder can link to its concept (D3 in the [project_plan](project_plan.md#part-d-preparation-for-the-code)). Instead E128.
 
 ### V84 · A parts list of our own with links to the datasheets (rejected on 02.11.2026)
 Proposed by Claude, as a replacement for the PDFs: a list with a link to the datasheet and the values we rely on. Order list, price matrix, connection table and the topic files already name the parts, the values are in the topic files. Another list would keep this twice (rule 1 in [doc_rules](doc_rules.md), user). Instead E129.
