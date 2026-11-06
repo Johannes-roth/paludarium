@@ -144,32 +144,32 @@ Through the tank water all parts in the water are conductively connected: temper
 | FA11 | Power paths as wire | solder joint breaks | branch fails or loose contact | like FA08 | | ok |
 | FA12 | C2 (electrolytic capacitor of the 5 V circuit) | open or short circuit | open: more interference on 5 V. Short circuit: 5 V circuit collapses like FA10 | open: firmware (restarts, display glitches). Short circuit: alive-signal monitor | – | accepted (rare) |
 
-## B · Hauptschalter und Watchdog
+## B · Main switch and watchdog
 
-| Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
+| No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
-| FB01 | Q1 Hauptschalter | durchlegiert | zunächst nichts, die zweite Schicht fehlt still | bisher niemand, mit MA3 die Firmware beim Start (nicht in jeder Wartung, MA9) | Schalter jeder Last | Lücke → MA3 |
-| FB02 | Q1 | leitet nicht | Heizer, CO2, Nebler, Pumpen, Peltier aus | Firmware (Rückmeldung MA3, Diagnosen) | – | ok |
-| FB03 | Q1 | Metallfahne berührt GND | Kurzschluss hinter Q1 bei jeder Freigabe | Firmware (FA02) | Sperre nach N Versuchen | ok. Q1 schaltet dabei jedes Mal in einen Kurzschluss ein. Ob das im sicheren Arbeitsbereich bleibt, ist nur abgeschätzt (AA-04): N der Schleife klein halten (2–3), Test in [open_questions](../project/open_questions.md) |
-| FB04 | Q2 (ESP32-Seite) | durchlegiert | Der ESP32 kann den Hauptschalter **nicht mehr selbst** abschalten, z. B. bei einem I²C-Fehler (MA1) | bisher niemand, mit MA3 die Firmware | Watchdog | Lücke → MA3 |
-| FB05 | Q3 (Watchdog-Seite) | durchlegiert | Watchdog kann nicht mehr abschalten | bisher niemand, mit MA3 die Firmware, aber nur bei einem Start, bei dem der Watchdog noch nicht freigibt (AA-05) | ESP32 | Lücke → MA3. Vorschlag AA-05, offen |
-| FB06 | Q2, Q3 | offen | Hauptschalter geht nie an | Firmware (MA3) | – | ok |
-| FB07 | R1 Pull-up am Gate | offen (z. B. kalte Lötstelle) | Nach dem Abschalten bleibt das Gate geladen, Q1 bleibt an | bisher niemand, mit MA3 Schritt 5 die Firmware | Schalter jeder Last | Lücke → MA3 |
-| FB08 | C3 (Gate–Drain) | offen | kein sanftes Einschalten, wie FA06 | Firmware | Puffer-Elko C1 | ok |
-| FB09 | C3 | Kurzschluss | Gate hängt am Drain: Q1 regelt sich auf eine Drain-Source-Spannung nahe der Schwelle ein, leitet halb und wird heiß (FB19). Über GPIO15 lässt er sich nicht mehr abschalten | bisher niemand: GPB6 zeigt „an“, der Selbsttest sieht nichts Falsches, und seit E110 läuft der Betrieb ohnehin weiter | Schalter jeder Last | Lücke, Vorschlag AA-03, offen. Folienkondensator, fällt eher offen aus. Vor dem zweiten Blick stand hier „ok mit MA3“ |
-| FB10 | C4 (Gate–Source) | Kurzschluss | Q1 geht nie an | Firmware (MA3) | – | ok |
-| FB11 | ATtiny | stromlos, fehlt, Regler U3 aus | Hauptschalter aus | Firmware (Rückmeldung GPB3, E75) | Pull-down R6, BOD (E74) | ok |
-| FB12 | ATtiny | hängt mit Freigabe an | Watchdog-Schutz fehlt still | beim nächsten Start die Firmware (MA3, Schritt 2, nach einem Software-Neustart fehlt der Schritt, AA-05), dazwischen niemand | ESP32 schaltet selbst ab, solange er lebt | ok mit MA3 bei jedem Start, dazwischen akzeptiert (MA9) |
-| FB13 | ATtiny | hängt mit Freigabe aus | Hauptschalter aus | Firmware (GPB3), zeigt Sperre | – | ok |
-| FB14 | Lebenszeichen-Leitung (R12) | ab | Watchdog setzt immer wieder neu, dann Sperre | Firmware, Alarm | Sperre (E45) | ok |
-| FB15 | Rückmeldung (R7) | ab | Gerät zeigt fälschlich Sperre | Mensch | – | akzeptiert (sicher) |
-| FB16 | Q4 (Reset) | durchlegiert | ESP32 dauernd im Reset: Lasten aus, aber keine Anzeige, kein Alarm vom Gerät | Wächter | Hauptschalter aus | akzeptiert |
-| FB17 | Q4 | offen | Watchdog kann den ESP32 nicht neu starten, schaltet aber ab | Wächter (Gerät hängt) | Hauptschalter aus | akzeptiert. Der Selbsttest (MA3) prüft nur `+12V_SW`, nicht den Reset über Q4 (vorher stand hier „prüfbar mit MA3“). Vorschlag AA-06, offen: im Bauteiltest einen Vermerk in den Flash schreiben, die Lebenszeichen länger als 30 s anhalten und nach dem Neustart nachsehen |
-| FB18 | U3 (MCP1702) | reicht 5 V durch | ATtiny läuft an 5 V weiter, verträgt es | niemand | – | akzeptiert (harmlos) |
-| FB19 | Q1 | **leitet halb** (*linearer Betrieb*: wirkt wie ein Widerstand). Ursachen: Freigabe flackert (z. B. verschlissener ATtiny-Sockel, E114), PWM auf GPIO15 durch einen Firmware-Fehler, Bestückungsfehler (BC547 verdreht, R2 falsch), C3 kurz (FB09), R1 offen | bei 2–5 A 5–14 W in Q1, ohne Kühlkörper in Sekunden bis Minuten über 150 °C | bisher niemand: GPB6 zeigt trotzdem „an“ | Schalter jeder Last | Lücke, mittel. Vorschlag AA-03, offen: Busspannung von U13 unter ca. 10,5 V bei eingeschaltetem Hauptschalter → GPIO15 aus, alle Lastschalter aus, Alarm „Hauptschalter defekt“. GPB3 flackert → GPIO15 aus. GPIO15 nur als einfacher Ausgang, nie PWM |
-| FB20 | Rückmeldeteiler R63/R64, C16 (GPB6) | R63 offen oder C16 kurz | GPB6 liest immer Low, der Selbsttest meldet „Hauptschalter geht nicht an“ | Firmware (MA3), Alarm | – | ok, solange GPB6 nur Diagnose ist und keine Einschaltbedingung. Vorschlag AA-07, offen: widerspricht GPB6 der Busspannung von U13, Alarm „Rückmeldung defekt“, die Lasten laufen weiter |
-| FB21 | Lebenszeichen (B10, PB2) | Störungen erzeugen Flanken, obwohl die CPU hängt: DMA der Matrix und PWM des Piezos (GPIO17, neben GPIO16) laufen weiter, Übersprechen auf dem Lochraster. Oder GPIO15/16 schwingen, weil die Firmware den RTC-Takt auf „externer Quarz“ stellt | Der Watchdog hält einen hängenden ESP32 für lebendig | niemand | – | Lücke, niedrig. Vorschlag AA-08, offen: ATtiny zählt nur Pulse mit plausibler Länge und plausiblem Abstand, RTC-Takt intern, GPIO16 nicht parallel zu Matrix- und Piezo-Leitungen führen |
-| FB22 | C4 (Gate–Source) | offen | Beim Einstecken des laufenden Netzteils leitet Q1 einige Millisekunden, die Lasten zucken kurz | niemand | Schalter jeder Last | akzeptiert (harmlos) |
+| FB01 | Q1 main switch | shorted | at first nothing, the second layer of protection is silently missing | so far nobody, with MA3 the firmware at start (not in every maintenance, MA9) | switch of every load | Gap → MA3 |
+| FB02 | Q1 | does not conduct | heater, CO2, fogger, pumps, Peltier off | firmware (feedback MA3, diagnoses) | – | ok |
+| FB03 | Q1 | metal tab touches GND | short circuit behind Q1 at every enable | firmware (FA02) | lockout after N attempts | ok. Q1 switches on into a short circuit every time. Whether that stays within the safe operating area is only estimated (AA-04): keep N of the loop small (2–3), test in [open_questions](../project/open_questions.md) |
+| FB04 | Q2 (ESP32 side) | shorted | The ESP32 **itself can no longer** switch off the main switch, e.g. on an I²C error (MA1) | so far nobody, with MA3 the firmware | watchdog | Gap → MA3 |
+| FB05 | Q3 (watchdog side) | shorted | Watchdog can no longer switch off | so far nobody, with MA3 the firmware, but only at a start at which the watchdog does not enable yet (AA-05) | ESP32 | Gap → MA3. Proposal AA-05, open |
+| FB06 | Q2, Q3 | open | Main switch never turns on | firmware (MA3) | – | ok |
+| FB07 | R1 pull-up at the gate | open (e.g. cold solder joint) | After switching off the gate stays charged, Q1 stays on | so far nobody, with MA3 step 5 the firmware | switch of every load | Gap → MA3 |
+| FB08 | C3 (gate–drain) | open | no soft start, like FA06 | firmware | bulk capacitor C1 | ok |
+| FB09 | C3 | short circuit | Gate connected to the drain: Q1 settles at a drain-source voltage near the threshold, is half on and gets hot (FB19). It can no longer be switched off via GPIO15 | so far nobody: GPB6 shows “on”, the self-test sees nothing wrong, and since E110 operation continues anyway | switch of every load | Gap, Proposal AA-03, open. Film capacitor, more likely fails open. Before the second look this said “ok with MA3” |
+| FB10 | C4 (gate–source) | short circuit | Q1 never turns on | firmware (MA3) | – | ok |
+| FB11 | ATtiny | unpowered, missing, regulator U3 off | main switch off | firmware (feedback GPB3, E75) | pull-down R6, BOD (E74) | ok |
+| FB12 | ATtiny | hangs with the enable on | watchdog protection silently missing | at the next start the firmware (MA3, step 2, after a software restart the step is missing, AA-05), in between nobody | ESP32 switches off itself as long as it is alive | ok with MA3 at every start, in between accepted (MA9) |
+| FB13 | ATtiny | hangs with the enable off | main switch off | firmware (GPB3), shows lockout | – | ok |
+| FB14 | Heartbeat line (R12) | disconnected | Watchdog resets again and again, then lockout | firmware, alarm | lockout (E45) | ok |
+| FB15 | Feedback (R7) | disconnected | Device wrongly shows lockout | a person | – | accepted (safe) |
+| FB16 | Q4 (reset) | shorted | ESP32 permanently in reset: loads off, but no display, no alarm from the device | alive-signal monitor | main switch off | accepted |
+| FB17 | Q4 | open | Watchdog cannot restart the ESP32, but does switch off | alive-signal monitor (device hangs) | main switch off | accepted. The self-test (MA3) checks only `+12V_SW`, not the reset via Q4 (before, this said “testable with MA3”). Proposal AA-06, open: in the component test write a note to flash, hold back the heartbeats for longer than 30 s and check after the restart |
+| FB18 | U3 (MCP1702) | passes 5 V through | ATtiny keeps running at 5 V, tolerates it | nobody | – | accepted (harmless) |
+| FB19 | Q1 | **half on** (*linear mode*: acts like a resistor). Causes: enable flickers (e.g. worn ATtiny socket, E114), PWM on GPIO15 through a firmware error, assembly error (BC547 turned around, R2 wrong), C3 shorted (FB09), R1 open | at 2–5 A 5–14 W in Q1, without a heat sink above 150 °C within seconds to minutes | so far nobody: GPB6 still shows “on” | switch of every load | Gap, medium. Proposal AA-03, open: bus voltage of U13 below approx. 10.5 V with the main switch on → GPIO15 off, all load switches off, alarm “Main switch faulty”. GPB3 flickers → GPIO15 off. GPIO15 only as a simple output, never PWM |
+| FB20 | Feedback divider R63/R64, C16 (GPB6) | R63 open or C16 shorted | GPB6 always reads Low, the self-test reports “Main switch does not turn on” | firmware (MA3), alarm | – | ok, as long as GPB6 is only a diagnosis and not a condition for switching on. Proposal AA-07, open: if GPB6 contradicts the bus voltage of U13, alarm “Feedback faulty”, the loads keep running |
+| FB21 | Heartbeat (B10, PB2) | interference creates edges although the CPU hangs: DMA of the matrix and PWM of the piezo (GPIO17, next to GPIO16) keep running, crosstalk on the perfboard. Or GPIO15/16 oscillate, because the firmware sets the RTC clock to “external crystal” | The watchdog takes a hanging ESP32 for alive | nobody | – | Gap, low. Proposal AA-08, open: ATtiny counts only pulses with plausible length and plausible spacing, RTC clock internal, do not run GPIO16 parallel to matrix and piezo lines |
+| FB22 | C4 (gate–source) | open | When the power supply is plugged in while already running, Q1 conducts for a few milliseconds, the loads twitch briefly | nobody | switch of every load | accepted (harmless) |
 
 ## C · ESP32 und MCP23017
 
