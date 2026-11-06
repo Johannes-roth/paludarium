@@ -47,7 +47,7 @@ HUB75 IN ──► 2× DP2450 (buffer)
                ├─► B1/B2 ─► UB1/UB2 ┘
                │
                └─► Row signals ─► UH1 → UH2 → UH3 → UH4   (4 × 16 = 64 rows,
-                                  DOUT → DIN chained)     a “1” travels through)
+                                 (DOUT → DIN chained)      a “1” travels through)
 ```
 
 - **Columns:** each of the six HUB75 data lines feeds exactly one 16-bit driver. So only **16 clock pulses** are needed per scan step, then all 32 RGB pixels of a row are loaded `[estimate]`. Which pixels belong to R1 and which to R2 (e.g. left and right half of the short side) still needs to be mapped.
