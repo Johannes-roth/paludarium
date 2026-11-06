@@ -180,7 +180,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Abblockkondensator | decoupling capacitor | 100 nF directly at the supply pins of a chip |
 | Abschalter (Q8) | cut-off | Transistor that switches the circulation pump off. Without a signal the pump runs |
 | Absicherung | fusing | The fuses of a circuit, their values and their order, e.g. group A “Supply and fusing” |
-| Ansteuerung | driver | Small transistor that drives a bigger switch |
+| Ansteuerung | driver, drive | Driver: small transistor that drives a bigger switch. Drive: how a part is controlled as a whole, e.g. the section “Drive” in [led_matrix](../hardware_design/display_and_controls/led_matrix.md) |
 | Basiswiderstand, Reihenwiderstand, Entladewiderstand, Schutzwiderstand | base resistor, series resistor, discharge resistor, protection resistor | |
 | Bauform | form factor | Physical shape of a part: TO-220, radial, module, THT, … |
 | Baugruppe | group | One of the groups A–G of the [connection table](../hardware_design/connection_table.md) |
@@ -225,6 +225,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Strombedarf | current demand | Current that a load or branch draws, e.g. the section “Current demand” in [power_supply](../hardware_design/power_supply.md) |
 | Strombegrenzung | current limiting (resistor) | |
 | Strombudget | current budget | |
+| Stromversorgung | power supply, supply | Power supply: the whole topic, as in [power_supply](../hardware_design/power_supply.md). Supply: how a single part is powered, e.g. the section “Supply” in [led_matrix](../hardware_design/display_and_controls/led_matrix.md). The device itself is the PSU (Netzteil) |
 | Teiler | voltage divider | |
 | Versorgung, Versorgungsleitung | supply, supply line | Voltage that powers a part or a circuit, e.g. the 5 V supply, and the connection that carries it. Not the power supply (PSU), that is the Netzteil |
 | Verteilung | distribution | Point where a supply branches, e.g. the `+5V` distribution |

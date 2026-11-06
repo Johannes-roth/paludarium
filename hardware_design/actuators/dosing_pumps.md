@@ -1,80 +1,80 @@
 ---
 type: topic
 status: current
-description: ATO-Pumpe und Dünger-Pumpe DFRobot DFR0523 mit Anforderung, Lautstärke, Wahl und Umsetzung.
+description: ATO pump and fertilizer pump DFRobot DFR0523, with the requirement, volume, choice and implementation.
 decisions: [E36, E42, E96, E108, E112]
 ---
-# Dosierpumpen: ATO und Dünger
+# Dosing pumps: ATO and fertilizer
 
-Wie das Gerät nachfüllt (ATO, *Auto Top Off*) und düngt: Beide Pumpen sind eine DFRobot DFR0523. Hier steht, was die Recherche dazu ergeben hat, welche Pumpe gewählt ist und wie sie eingebaut wird. Die angesehenen Pumpen stehen im [Archiv](../../archive/10_aktorik_recherche.md), die kompakte Bauteilliste in [hardware_design/overview](../overview.md), die Füllstandssensoren in [water_level](../sensors/water_level.md).
+How the device refills (ATO, *auto top-off*) and fertilizes: both pumps are a DFRobot DFR0523. This is what the research found, which pump was chosen and how it is installed. The pumps that were reviewed are in the [archive](../../archive/10_aktorik_recherche.md), the compact parts list in [hardware_design/overview](../overview.md), the level sensors in [water_level](../sensors/water_level.md).
 
-## Anforderung
+## Requirement
 
-| Größe | Wert |
+| Quantity | Value |
 |---|---|
-| Wasserfläche | ca. **595 cm²** im vorderen Becken, dazu die Filterkammern. Was mitzählt, steht in [paludarium](../../industrial_design/paludarium.md#water-level-and-pump), „Water surface“ |
-| Abstand der Füllstandssensoren | 3 mm = 0,3 cm |
-| **Volumen zwischen den Sensoren** | **ca. 180 ml** |
-| Verdunstung (**Annahme**, noch nicht gemessen) | ca. 2 l pro Woche ≈ 285 ml pro Tag |
-| Daraus | ca. 1–3 Füllvorgänge pro Tag, unter 10 Minuten Laufzeit pro Tag |
+| Water surface | approx. **595 cm²** in the front tank, plus the filter chambers. What counts is in [paludarium](../../industrial_design/paludarium.md#water-level-and-pump), “Water surface” |
+| Distance between the level sensors | 3 mm = 0.3 cm |
+| **Volume between the sensors** | **approx. 180 ml** |
+| Evaporation (**assumption**, not yet measured) | approx. 2 l per week ≈ 285 ml per day |
+| From that | approx. 1–3 refill operations per day, under 10 minutes running time per day |
 
-- Die Verdunstung von 2 l pro Woche entspricht knapp 5 mm Pegel pro Tag. Das ist eher hoch angesetzt (Nebler, offenes Becken). Im Betrieb messen, die Plattform lernt den echten Wert ohnehin (siehe [diagnostics](../../software_design/firmware/diagnostics.md)).
-- Weitere Anforderungen: Steuerung über den ESP32 (kein Fertiggerät), möglichst leise (Schlafzimmer), möglichst kompakt.
+- Evaporation of 2 l per week corresponds to just under 5 mm of water level per day. That is set rather high (fogger, open tank). Measure it in operation, the platform learns the real value anyway (see [diagnostics](../../software_design/firmware/diagnostics.md)).
+- Further requirements: control via the ESP32 (no ready-made device), as quiet as possible (bedroom), as compact as possible.
 
-## Erkenntnis: Lautstärke
+## Finding: volume
 
-- **Herstellerangaben sind nicht vergleichbar.** Messabstand, Drehzahl und Untergrund werden nicht angegeben. Beispiel: Whadda Mini „< 40 dB“, Kamoer KPCS200 „≤ 60 dB“. Das wäre rechnerisch Faktor 100 in der Schallleistung, ist aber sehr wahrscheinlich ein Artefakt der Messverfahren.
-- **Schrittmotoren sind nicht automatisch leise.** Rastgeräusche, Resonanzen und je nach Treiber Chopper-Pfeifen (A4988 deutlich schlechter als TMC2209).
-- **Die lauteste Quelle ist oft gar nicht der Motor,** sondern das Quetschen und Aufspringen des Schlauchs. Bei drei Rollen und 40 U/min ergibt das ein niederfrequentes Klacken, das kein Motorwechsel beseitigt.
-- **Wirksamster Hebel: Entkopplung.** Pumpe nicht direkt auf Möbelholz schrauben, sondern auf Sorbothane oder Moosgummi oder in eine gedämmte Box. Der Unterschied ist meist größer als der zwischen den Motorkonzepten.
-- **Zweiter Hebel: langsam fahren.** Die langsamste Einstellung wählen, die die Menge in akzeptabler Zeit schafft.
+- **Manufacturer figures are not comparable.** Measurement distance, speed and surface are not stated. Example: Whadda Mini “< 40 dB”, Kamoer KPCS200 “≤ 60 dB”. Mathematically that would be a factor of 100 in sound power, but is very likely an artifact of the measurement methods.
+- **Stepper motors are not automatically quiet.** Detent noise, resonances and, depending on the driver, chopper whine (A4988 markedly worse than TMC2209).
+- **The loudest source is often not the motor at all,** but the tube being squeezed and springing back. With three rollers and 40 rpm that gives a low-frequency clacking that no motor change removes.
+- **Most effective lever: decoupling.** Do not screw the pump directly onto furniture wood, but onto Sorbothane or foam rubber, or into a damped box. The difference is usually bigger than the one between the motor concepts.
+- **Second lever: run slowly.** Choose the slowest setting that delivers the amount in an acceptable time.
 
-Der Vergleich zwischen DC-Getriebemotor und Schrittmotor und die angesehenen Pumpen (V24) stehen im [Archiv](../../archive/10_aktorik_recherche.md).
+The comparison between DC gear motor and stepper motor, and the pumps that were reviewed (V24), are in the [archive](../../archive/10_aktorik_recherche.md).
 
-## Entscheidung: DFRobot Gravity DFR0523 (E36)
+## Decision: DFRobot Gravity DFR0523 (E36)
 
-Vermutlich eine Kamoer NKP mit aufgesetzter Steuerplatine. Hörprobe: [Video ab ca. 8:50](https://youtu.be/UEL9NR2Z5BY?si=3E7uF7G9SHNlNVuG&t=534).
+Probably a Kamoer NKP with a control board added on top. Listen: [video from approx. 8:50](https://youtu.be/UEL9NR2Z5BY?si=3E7uF7G9SHNlNVuG&t=534).
 
-1. **Einfachste Ansteuerung.** Der Treiber sitzt auf der Pumpe. Protokoll wie ein Servo: 50 Hz, 500–1400 µs vorwärts (500 µs = maximal), 1400–1600 µs Stopp, 1600–2500 µs rückwärts. Ein GPIO plus `ESP32Servo`, kein Treiberboard, kein Vref, keine Verpolungsfalle.
-2. **Passende Fördermenge.** Mindestens 45 ml/min, also ca. 4 Minuten für 180 ml. Schnell genug, ohne Überschwing-Risiko.
-3. **Stufenlos regelbar.** Der wichtigste Lärm-Hebel (langsam fahren) bleibt verfügbar, obwohl es ein DC-Motor ist.
-4. **BPT-Schlauch ab Werk** (Bio-Pharmaceutical Tubing). Deutlich ermüdungsfester als Silikon (Herstellerangaben andernorts: 1000 h statt 200 h). Bei ca. 50 h Laufzeit pro Jahr praktisch kein limitierender Faktor. Außerdem gasdichter als Silikon → weniger Algen im stehenden Vorratswasser.
-5. **Drei Rollen, geringe Pulsation:** konstruktiv günstig für ruhigen Lauf (Video-Eindruck, mit Vorbehalt).
-6. **Preis-Leistung:** ein Drittel der Schrittmotor-Variante bei deutlich weniger Integrationsaufwand.
+1. **Simplest drive.** The driver sits on the pump. Protocol like a servo: 50 Hz, 500–1400 µs forward (500 µs = maximum), 1400–1600 µs stop, 1600–2500 µs reverse. One GPIO plus `ESP32Servo`, no driver board, no Vref, no reverse-polarity trap.
+2. **Matching flow rate.** At least 45 ml/min, so approx. 4 minutes for 180 ml. Fast enough, without overshoot risk.
+3. **Continuously adjustable.** The most important noise lever (running slowly) stays available, even though it is a DC motor.
+4. **BPT tubing from the factory** (Bio-Pharmaceutical Tubing). Markedly more fatigue-resistant than silicone (manufacturer figures elsewhere: 1000 h instead of 200 h). At approx. 50 h running time per year, practically not a limiting factor. Also more gas-tight than silicone → less algae in the standing reservoir water.
+5. **Three rollers, low pulsation:** favorable by design for quiet running (impression from the video, with reservation).
+6. **Value for money:** a third of the stepper-motor variant's price, with markedly less integration effort.
 
-**Bewusst in Kauf genommen:** Die Fördermenge ist nicht zählbar. Dosiert wird zeitbasiert, die Füllstandssensoren bleiben die maßgebliche Referenz. Der Restmengen-Zähler (siehe [diagnostics](../../software_design/firmware/diagnostics.md)) wird dadurch ungenauer. Optional absicherbar durch eine **Wägezelle (HX711) unter dem Vorratsbehälter**, die gleichzeitig vor einem leeren Kanister warnt.
+**Deliberately accepted:** the flow is not countable. Dosing is time-based, the level sensors remain the authoritative reference. This makes the remaining-amount counter (see [diagnostics](../../software_design/firmware/diagnostics.md)) less accurate. Can optionally be backed up with a **load cell (HX711) under the reservoir**, which also warns of an empty canister.
 
-## Umsetzung im Konzept
+## Implementation in the concept
 
-**Elektrik**
-- Versorgung 5–6 V, mindestens 2 A (Pumpe ca. 5 W). Treiber: 1,8 A Dauer, 2,5 A Spitze, < 1 mA Ruhestrom.
-- **Eigener Buck-Wandler 12 → 6 V für beide Pumpen (Pololu D36V50F6), hinter dem Hauptschalter.** Jede Pumpe hat zusätzlich einen eigenen Schalter in der **Plus-Leitung** (P-Kanal-MOSFET SUP53P06-20-E3, E96, E112). Den Schalter steuert der MCP23017, das Servo-Signal kommt direkt vom ESP32 (E108). Eine Pumpe läuft also nur, wenn beide Signale stimmen. Gründe:
-  - Am 5-V-Buck hängen schon ESP32, Sensorik, Umwälzpumpe und Matrix. 1,8 A dauernd und 2,5 A Spitze passen da nicht mehr dazu.
-  - Die ATO-Pumpe ist eine **kritische Last** (Überschwemmung). Sie muss stromlos werden können, wenn Watchdog oder Firmware es verlangen, statt sich nur auf ein Stopp-Signal zu verlassen (Prinzip „sichere Zustände in Hardware“, E5).
-  - **Plus statt Masse schalten:** Signal und Masse liegen am selben Stecker. Würde die Masse abgetrennt, flösse Strom über die Servo-Leitung in den ESP32 (V64).
-- Elko 1000 µF am Ausgang des Pumpen-Buck gegen Spannungseinbruch beim Anlauf.
-- Masse von Pumpe und ESP32 bleibt immer verbunden. Anschluss Gravity PH2.0-3P, Adapterkabel liegt bei. Leitungen und Werte in der [Verbindungstabelle](../connection_table.md), Baugruppe G.
-- Keine Freilaufdiode nötig, der Treiber ist integriert.
-- **Firmware sendet nie Pulse im Rückwärtsbereich** (> 1600 µs) und begrenzt den Wert hart. Rückwärts würde Beckenwasser in den Vorratsbehälter pumpen.
+**Electrics**
+- Supply 5–6 V, at least 2 A (pump approx. 5 W). Driver: 1.8 A continuous, 2.5 A peak, < 1 mA quiescent current.
+- **Its own buck converter 12 → 6 V for both pumps (Pololu D36V50F6), behind the main switch.** Each pump additionally has its own switch in the **positive line** (P-channel MOSFET SUP53P06-20-E3, E96, E112). The switch is driven by the MCP23017, the servo signal comes directly from the ESP32 (E108). So a pump runs only if both signals are right. Reasons:
+  - The 5 V buck already carries the ESP32, sensors, circulation pump and matrix. 1.8 A continuous and 2.5 A peak no longer fit in there.
+  - The ATO pump is a **critical load** (flooding). It must be able to become unpowered when the watchdog or the firmware demands it, instead of relying only on a stop signal (the principle “safe states in hardware”, E5).
+  - **Switch the positive line, not ground:** signal and ground sit on the same plug. If the ground were disconnected, current would flow into the ESP32 via the servo line (V64).
+- Electrolytic capacitor 1000 µF at the output of the pump buck against voltage dips at start-up.
+- Ground of the pump and the ESP32 stays permanently connected. Connector Gravity PH2.0-3P, an adapter cable is included. Connections and values in the [connection table](../connection_table.md), group G.
+- No flyback diode needed, the driver is integrated.
+- **The firmware never sends pulses in the reverse range** (> 1600 µs) and hard-limits the value. Reverse would pump tank water into the reservoir.
 
-**Kalibrierung**
-- Bei ca. 1150–1200 µs starten, mit dem beiliegenden Messzylinder ml/min ermitteln, die langsamste akzeptable Einstellung wählen.
-- Schlauchinhalt einrechnen: 1 m mit 3 mm Innendurchmesser ≈ 7 ml Nachlauf.
+**Calibration**
+- Start at approx. 1150–1200 µs, determine ml/min with the included measuring cylinder, choose the slowest acceptable setting.
+- Factor in the tube content: 1 m with 3 mm inner diameter ≈ 7 ml of overrun.
 
-**Steuerlogik:** Entprellung, Plausibilität, Timeout mit Fehlerzustand, Sperrzeit und kein Nachfüllen in der Nachtruhe stehen in [control](../../software_design/firmware/control.md), „ATO (refilling)“. Die Recherche sah für die Nachtruhe feste Uhrzeiten vor (22–8 Uhr per NTP), das Gerät nutzt stattdessen seinen Nachtruhe-Modus mit der Zeit aus der RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
+**Control logic:** debouncing, plausibility, a timeout with an error state, the wait time and no refilling during the quiet hours are in [control](../../software_design/firmware/control.md), “ATO (refilling)”. The research assumed fixed clock times for the quiet hours (22–8 via NTP), the device instead uses its quiet-hours mode with the time from the RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
 
-**Mechanik**
-- Pumpe entkoppelt montieren (Moosgummi oder Sorbothane), Schläuche und Kabel nicht straff spannen.
-- Einhausung möglich, da die Einschaltdauer minimal ist und keine Kühlung nötig ist.
+**Mechanics**
+- Mount the pump decoupled (foam rubber or Sorbothane), do not pull tubes and cables taut.
+- Enclosing it is possible, since the on-time is minimal and no cooling is needed.
 
-**Wartung**
-- BPT-Schlauch im Pumpenkopf jährlich sichtprüfen. Bei dauerhafter Abflachung oder nachlassender Fördermenge tauschen. Ersatz auf Vorrat halten.
-- Der mitgelieferte Silikonschlauch ist für Zu- und Ableitung gedacht, nicht als Ersatz für den Pumpenkopf.
+**Maintenance**
+- Visually inspect the BPT tube in the pump head yearly. Replace on permanent flattening or declining flow. Keep a replacement in stock.
+- The supplied silicone tube is meant for the inlet and outlet lines, not as a replacement for the pump head.
 
-## Dünger-Pumpe: ebenfalls DFR0523 (E42)
+## Fertilizer pump: also a DFR0523 (E42)
 
-Ein Pumpentyp, ein Ersatzschlauch, dieselbe Ansteuerung. Für die kleinen Mengen (wenige ml) wird sie bei langsamer Drehzahl kalibriert. Beide Pumpen hängen an einem gemeinsamen Buck, jede mit eigenem Schalter, damit jede einzeln stromlos werden kann ([hardware_design/overview](../overview.md)). Der Schalter ist ein P-Kanal-MOSFET in der Plus-Leitung (E96).
+One pump type, one spare tube, the same drive. For the small amounts (a few ml) it is calibrated at a slow speed. Both pumps hang on a shared buck, each with its own switch, so that each can become unpowered individually ([hardware_design/overview](../overview.md)). The switch is a P-channel MOSFET in the positive line (E96).
 
-## Offen
+## Open
 
-Welche Rolle die zwei Füllstandssensoren haben (die Recherche nutzt sie als Start und Stopp, E31 als Arbeitsniveau und Überfüllschutz) und wie groß der Vorratsbehälter sein darf, steht in [open_questions](../../project/open_questions.md) unter „ATO“.
+Which role the two level sensors have (the research uses them as start and stop, E31 as target level and overfill protection) and how big the reservoir may be is in [open_questions](../../project/open_questions.md) under “ATO”.

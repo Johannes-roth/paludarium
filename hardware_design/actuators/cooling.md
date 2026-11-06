@@ -1,49 +1,49 @@
 ---
 type: topic
 status: current
-description: Kühlung und Peltier-Heizen mit dem umgebauten DYT AQ-75C mit Gerät, Kühlleistung, Plan, Elektrik, Heizen durch Umpolen, Mechanik und Einbauort.
+description: Cooling and Peltier heating with the converted DYT AQ-75C, with the device, cooling capacity, plan, electrics, heating by reversing the polarity, mechanics and installation location.
 decisions: [E40, E97, E98, E106]
 ---
-# Kühlung und Peltier-Heizen: DYT AQ-75C (umgebaut)
+# Cooling and Peltier heating: DYT AQ-75C (converted)
 
-*Noch nicht bestellt, kommt erst vor dem Sommer mit Prio 6 (Stufe 3 im [project_plan](../../project/project_plan.md)). Netzteil, Sicherung, Leitungen und Gehäuse werden aber von Anfang an dafür ausgelegt.*
+*Not ordered yet, comes only before summer with Prio 6 (stage 3 in the [project_plan](../../project/project_plan.md)). The power supply, fuse, wiring and enclosure are designed for it from the start, though.*
 
-## Das Gerät
+## The device
 
-| Eigenschaft | Wert |
+| Property | Value |
 |---|---|
-| Hersteller | Dun Yu Technology Co., Ltd. (**DYT**), Taiwan, dunyutech.com |
-| Modell | **AQ-75C** „Snap on! Aquarium Chiller“ `[Typenschild]` |
-| Japanischer Name | **KAKErU (カケル)**, vertrieben von Zensui (ゼンスイ株式会社), Japan. Dem Anschein nach dasselbe Gerät unter anderer Marke: ebenfalls 75 W, Peltier, Anhängegerät für kleine Becken, ähnliche Maße (22 × 10 × 22,5 cm, 1,3 kg) `[Zensui]`. Japanische Produktseite unter [Quellen](#quellen) |
-| Versorgung | **12 V DC, 75 W** `[Typenschild]`, also ca. 6,3 A |
-| Original-Netzteil | KSPOWER KS150DU-1201000, 12 V / 10 A, Hohlstecker Mitte Plus `[Typenschild]`. Wird nicht verwendet |
-| Prinzip | Hängt über die Beckenkante. Die Kaltseite des Peltier-Elements kühlt **4 Edelstahlrohre, die direkt ins Beckenwasser tauchen**. Kein Schlauch nach außen, keine zusätzliche Pumpe, das Wasser bleibt im Becken |
-| Warmseite | Rippenkühlkörper mit Lüfter (ca. 120 mm, hinter Gitter mit Staubfilter), Lüftungsschlitze an den Seiten |
-| Bedienung original | 7-Segment-Anzeige, 3 Tasten (Solltemperatur), Buchse für einen Temperaturfühler im Becken |
-| Anschlüsse | Hohlstecker 12 V DC, darüber eine kleinere Rundbuchse für den Fühler |
-| Einsatzbereich | Laut Hersteller für Becken unter 30 L, Süß- und Salzwasser |
-| Laufzeit | Auslegungsregel: Kühler soll **innerhalb von 2 Stunden** abschalten, ideal im Sommer innerhalb 1 Stunde. Keine Schutzabschaltung `[Zensui, Mail]`. Details unter Kühlleistung |
-| Heizfunktion | **Keine.** Nur Kühlen, eine Heizversion ist nicht geplant `[DYT, Mail]` `[Zensui, Mail]`. Details unter „Heizen durch Umpolen“ |
-| Kontakt | DYT: Michael Wang, michael_wang@dunyutech.com, antwortet auf Englisch. Zensui: Kontaktformular auf zensui.co.jp, Kategorie „その他“, antwortet auf Japanisch. Beide haben am 26.10.2026 geantwortet, DYT ein zweites Mal am 28.10.2026 |
-| Bezug | Singapur ca. 156 €, Taiwan ca. 130 € (Stand 08/2026, plus Versand, Zoll, Einfuhrumsatzsteuer). Die Taiwan-Version wird mit 110-V-Netzteil geliefert. **Das ist für uns egal**, weil wir es ohnehin nicht nutzen. Einen Vertrieb in der EU gibt es nicht: DYT hat in mehreren Ländern Vertriebspartner, mit EU-Ländern aber noch keine Verträge und arbeitet daran `[DYT, Mail 28.10.2026]` |
+| Manufacturer | Dun Yu Technology Co., Ltd. (**DYT**), Taiwan, dunyutech.com |
+| Model | **AQ-75C** “Snap on! Aquarium Chiller” `[nameplate]` |
+| Japanese name | **KAKErU (カケル)**, sold by Zensui (ゼンスイ株式会社), Japan. Apparently the same device under a different brand: also 75 W, Peltier, hang-on unit for small tanks, similar dimensions (22 × 10 × 22.5 cm, 1.3 kg) `[Zensui]`. Japanese product page under [Sources](#sources) |
+| Supply | **12 V DC, 75 W** `[nameplate]`, so approx. 6.3 A |
+| Original power supply | KSPOWER KS150DU-1201000, 12 V / 10 A, DC barrel connector center plus `[nameplate]`. Not used |
+| Principle | Hangs over the tank rim. The cold side of the Peltier element cools **4 stainless steel pipes that dip directly into the tank water**. No hose to the outside, no extra pump, the water stays in the tank |
+| Warm side | Finned heat sink with a fan (approx. 120 mm, behind a grille with a dust filter), ventilation slits on the sides |
+| Original controls | 7-segment display, 3 physical buttons (target temperature), socket for a temperature probe in the tank |
+| Connections | 12 V DC barrel connector, above it a smaller round socket for the probe |
+| Application range | According to the manufacturer for tanks under 30 L, fresh and salt water |
+| Running time | Design rule: the cooler should switch off **within 2 hours**, ideally within 1 hour in summer. No protective cut-off `[Zensui, email]`. Details under Cooling capacity |
+| Heating function | **None.** Cooling only, a heating version is not planned `[DYT, email]` `[Zensui, email]`. Details under “Heating by reversing the polarity” |
+| Contact | DYT: Michael Wang, michael_wang@dunyutech.com, replies in English. Zensui: contact form at zensui.co.jp, category “その他”, replies in Japanese. Both replied on 26.10.2026, DYT a second time on 28.10.2026 |
+| Source | Singapore approx. €156, Taiwan approx. €130 (as of 08/2026, plus shipping, customs, import VAT). The Taiwan version ships with a 110 V power supply. **That does not matter to us**, since we do not use it anyway. There is no distribution in the EU: DYT has distribution partners in several countries, but no contracts yet with EU countries, and is working on it `[DYT, email 28.10.2026]` |
 
-## Kühlleistung
+## Cooling capacity
 
-*Zwei Herstellerangaben zum selben Gerät, keine eigenen Messungen. Die Absenkung ist immer relativ zur Raumtemperatur zu verstehen: Das Gerät kühlt nicht auf eine feste Temperatur, sondern um eine Differenz, die von Wassermenge und Raumtemperatur abhängt `[Shop-Hinweise DYT]`.*
+*Two manufacturer figures for the same device, no own measurements. The drop is always to be understood relative to room temperature: the device does not cool to a fixed temperature, but by a difference that depends on the amount of water and the room temperature `[DYT shop notes]`.*
 
-**Angabe von DYT (Datenblatt, AQ-75C)**
+**Figure from DYT (datasheet, AQ-75C)**
 
-| Wassermenge | Absenkung |
+| Water amount | Drop |
 |---|---|
 | 10 L | 8 °C |
 | 20 L | 6 °C |
 | 30 L | 4 °C |
 
-Bezugsbedingungen (Raumtemperatur, Abdeckung, Umwälzung) sind im Datenblatt nicht angegeben. Das Datenblatt nennt 30 L als Obergrenze für das 75-W-Modell.
+Reference conditions (room temperature, cover, circulation) are not stated in the datasheet. The datasheet names 30 L as the upper limit for the 75 W model.
 
-**Angabe von Zensui (KAKErU)**: höchste erreichbare Wassertemperatur, jeweils mit Abdeckung. In Klammern die daraus berechnete Absenkung.
+**Figure from Zensui (KAKErU)**: highest reachable water temperature, each with a cover. In parentheses the drop calculated from it.
 
-| Raumtemperatur | Becken (B × T × H) | Mit Tauchpumpe oder Innenfilter | Mit Außenfilter (1 L Inhalt) |
+| Room temperature | Tank (W × D × H) | With submersible pump or internal filter | With external filter (1 L content) |
 |---|---|---|---|
 | 30 °C | 30 × 18 × 24 cm | 22 °C (−8 °C) | 24 °C (−6 °C) |
 | 30 °C | 30 × 30 × 30 cm | 23 °C (−7 °C) | 25 °C (−5 °C) |
@@ -52,77 +52,77 @@ Bezugsbedingungen (Raumtemperatur, Abdeckung, Umwälzung) sind im Datenblatt nic
 | 35 °C | 30 × 30 × 30 cm | 28 °C (−7 °C) | 30 °C (−5 °C) |
 | 35 °C | 45 × 30 × 30 cm | 29 °C (−6 °C) | 31 °C (−4 °C) |
 
-- Zensui nennt die Werte **Richtwerte, keine Garantie.** Einbausituation und gleichzeitig laufende Geräte können die Leistung verändern. Ab 45 cm Beckenbreite empfiehlt Zensui stärkere Kühler (Serien ZC, ZR, ZTK).
-- **Die beiden Quellen passen nicht ganz zusammen.** Ein Becken 45 × 30 × 30 cm fasst nominal ca. 40 L. Zensui gibt dafür 6 °C Absenkung an, DYT nennt bei 30 L nur 4 °C. Für die Planung gelten die vorsichtigeren DYT-Werte.
-- **Das eigene Becken** hat ca. 7–8 L reales Wasservolumen (siehe [co2](co2.md)) und liegt damit unter der kleinsten Tabellenzeile (10 L: 8 °C). Dass es dort mindestens so gut kühlt, ist nur eine Extrapolation. Deshalb die Referenzmessung vor dem Umbau (siehe Plan, Schritt 1).
-- Laut DYT sinkt die Leistung, wenn hinter dem Lüfter etwas die Luft blockiert oder die Rohre weniger tief eintauchen. Beides ist beim eigenen Gehäuse zu beachten.
+- Zensui calls the values **guidelines, not a guarantee.** The installation situation and other devices running at the same time can change the performance. From 45 cm tank width, Zensui recommends stronger coolers (ZC, ZR, ZTK series).
+- **The two sources do not quite match.** A tank of 45 × 30 × 30 cm nominally holds approx. 40 L. Zensui states a 6 °C drop for that, DYT names only 4 °C at 30 L. The more cautious DYT values apply for the planning.
+- **Our own tank** has approx. 7–8 L of real water volume (see [co2](co2.md)) and so lies below the smallest table row (10 L: 8 °C). That it cools at least as well there is only an extrapolation. Hence the reference measurement before the conversion (see Plan, step 1).
+- According to DYT, the performance drops if something blocks the air behind the fan or the pipes dip in less deep. Both need to be kept in mind for our own enclosure.
 
-**Laufzeit am Stück** `[Zensui, Mail 26.10.2026]`
+**Continuous running time** `[Zensui, email 26.10.2026]`
 
-- Die Produktseite verlangt, die Solltemperatur so zu wählen, dass der Kühler nicht länger als 2 Stunden ohne Pause läuft. Laut Mail gilt das **für alle Zensui-Kühler**, nicht nur für das KAKErU, also auch für Kompressorgeräte.
-- **Grund:** Ab 2 Stunden Laufzeit wird die Belastung für das Gerät groß.
-- **Es ist eine Auslegungsregel, keine Abschaltung.** Eine Schutzvorrichtung gibt es nicht, das Gerät läuft weiter. Gemeint ist: Den Kühler so wählen, dass er das Wasser in höchstens 2 Stunden auf die Solltemperatur bringt.
-- **Ideal:** Im Sommer kühlt er innerhalb 1 Stunde herunter und schaltet ab.
-- Im DYT-Material und in den Shop-Hinweisen steht diese Regel nicht.
-- **Für das eigene Becken** (7–8 L, unter der kleinsten Tabellenzeile) ist die Regel vermutlich leicht einzuhalten. Bei der Referenzmessung (Plan, Schritt 1) die Laufzeit pro Kühlzyklus an einem warmen Tag mitschreiben.
-- Was die eigene Firmware damit macht, ist offen ([open_questions](../../project/open_questions.md)).
+- The product page requires choosing the target temperature so that the cooler does not run longer than 2 hours without a pause. According to the email, that applies **to all Zensui coolers**, not just the KAKErU, so also to compressor units.
+- **Reason:** from 2 hours of running time, the strain on the device becomes high.
+- **It is a design rule, not a cut-off.** There is no protective device, the unit keeps running. What is meant: choose the cooler so that it brings the water to the target temperature within at most 2 hours.
+- **Ideally:** in summer it cools down within 1 hour and switches off.
+- This rule is not in the DYT material or in the shop notes.
+- **For our own tank** (7–8 L, below the smallest table row) the rule is probably easy to meet. During the reference measurement (Plan, step 1), note down the running time per cooling cycle on a warm day.
+- What our own firmware does with that is open ([open_questions](../../project/open_questions.md)).
 
 ## Plan
 
-1. **Vor dem Zerlegen einmal original betreiben:** Am Becken laufen lassen und als Referenz festhalten, wie weit es unter Raumtemperatur kühlt, wie laut es ist und wie viel Strom es zieht.
-2. **Original-Steuerung ausbauen** (Platine mit Anzeige, Tasten und Fühlereingang). Die Anzeige und der Fühler entfallen, das übernehmen Matrix und DS18B20.
-3. **Peltier-Element direkt an die BTS7960-H-Brücke**: Kühlen und Heizen durch Umpolen. Laut Stufenplan kommt die H-Brücke erst in Stufe 4. In Stufe 3 läuft das umgebaute Gerät zunächst nur als Kühler ([project_plan](../../project/project_plan.md)).
-4. **Lüfter gegen einen Noctua tauschen** (bei 120 mm: NF-A12x25 PWM), per PWM vom ESP32 geregelt, Drehzahl (Tacho) überwacht.
-5. **Kälteblock mit Rohren, Peltier und Kühlkörper in ein eigenes Gehäuse** einbauen, zusammen mit der restlichen Elektronik.
+1. **Before disassembling it, run it once in original condition:** let it run at the tank and record as a reference how far below room temperature it cools, how loud it is and how much current it draws.
+2. **Remove the original controller** (board with display, physical buttons and probe input). The display and the probe are dropped, the matrix and the DS18B20 take over.
+3. **Peltier element directly on the BTS7960 H-bridge**: cooling and heating by reversing the polarity. According to the stage plan, the H-bridge comes only in stage 4. In stage 3 the converted device at first runs only as a cooler ([project_plan](../../project/project_plan.md)).
+4. **Replace the fan with a Noctua** (at 120 mm: NF-A12x25 PWM), controlled via PWM from the ESP32, speed (tach) monitored.
+5. **Install the cold block with pipes, Peltier element and heat sink in our own enclosure,** together with the rest of the electronics.
 
-Reverse Engineering ist im eigentlichen Sinn nicht nötig: Die Original-Steuerung wird ersetzt, nicht nachgebaut. Herausfinden müssen wir nur, was an Peltier, Lüfter und eventuellen Schutzbauteilen hängt.
+Reverse engineering is not needed in the strict sense: the original controller is replaced, not rebuilt. We only need to find out what is connected to the Peltier element, the fan and any protective components.
 
-## Beim Öffnen herausfinden
+## To find out when opening
 
-- [ ] **Peltier-Element:** Laut DYT eine **Sonderanfertigung des Lieferanten**, kein Standardtyp, Leistung ca. 75 W `[DYT, Mail 28.10.2026]`. Ein Datenblatt ist also nicht zu erwarten. Selbst feststellen: ein oder zwei Elemente, Aufdruck auf der Kante (falls vorhanden), Strom bei 12 V im Betrieb, Innenwiderstand.
-- [ ] **Wie die Original-Steuerung schaltet:** Relais oder MOSFET, nur Ein/Aus oder PWM. Am besten vor dem Zerlegen im Betrieb messen (Spannung am Peltier, Strom).
-- [x] **Begrenzt die Original-Steuerung die Laufzeit?** Nein. Laut Zensui gibt es keine Schutzvorrichtung, das Gerät läuft durch (Mail 26.10.2026).
-- [ ] **Lüfter:** Größe und Tiefe, Anschluss (2-, 3- oder 4-polig), Spannung. Passt ein NF-A12x25 (120 × 25 mm) in den Rahmen?
-- [ ] **Weitere Sensoren oder Schutzbauteile:** Thermoschalter am Kühlkörper, NTC am Kälteblock? **Einen vorhandenen Thermoschalter behalten** und in Serie schalten.
-- [ ] **Aufbau der Kaltseite:** Wie ist das Peltier zwischen Kühlkörper und Rohrblock geklemmt? Wärmeleitpaste, Isolierung, Abdichtung gegen Kondensat.
-- [ ] **Wie tief tauchen die Rohre ein,** und wie viel davon muss unter Wasser sein?
+- [ ] **Peltier element:** according to DYT a **custom part from the supplier**, not a standard type, power approx. 75 W `[DYT, email 28.10.2026]`. So a datasheet is not to be expected. Determine ourselves: one or two elements, imprint on the edge (if present), current at 12 V in operation, internal resistance.
+- [ ] **How the original controller switches:** relay or MOSFET, only on/off or PWM. Best measured in operation before disassembling it (voltage at the Peltier element, current).
+- [x] **Does the original controller limit the running time?** No. According to Zensui there is no protective device, the unit keeps running (email 26.10.2026).
+- [ ] **Fan:** size and depth, connector (2-, 3- or 4-pin), voltage. Does an NF-A12x25 (120 × 25 mm) fit the frame?
+- [ ] **Other sensors or protective components:** thermal switch at the heat sink, NTC at the cold block? **Keep any thermal switch that is present** and wire it in series.
+- [ ] **Structure of the cold side:** how is the Peltier element clamped between the heat sink and the pipe block? Thermal paste, insulation, sealing against condensation.
+- [ ] **How deep do the pipes dip in,** and how much of them must be under water?
 
-## Elektrik
+## Electrics
 
-- **BTS7960** an der 12-V-Schiene hinter dem Hauptschalter, eigene Sicherung (Wert unter „Fusing“ in [power_supply](../power_supply.md)), Leitungen für mindestens 7 A dauernd. 75 W laut Typenschild passen zu den 6,5 A für Peltier und Lüfter im Abschnitt „Current demand“ ([power_supply](../power_supply.md)). **In Stufe 3** schaltet statt der H-Brücke ein D4184 das Peltier, sein Gate sitzt am selben Pin des MCP23017, der später RPWM der H-Brücke wird (E97).
-- **Lüfter:** 12 V aus demselben Zweig, Masse fest an GND, nie am Schalter des Peltier. PWM über einen Transistor, weil der Lüfter seinen PWM-Eingang intern auf bis zu 5 V hochzieht (E98).
-- **Peltier nur Ein/Aus mit Hysterese, nicht per PWM dimmen** (V20). Schnelle Thermozyklen verschleißen das Element.
-- **Vor jedem Richtungswechsel eine Pause** von einigen Minuten. Abruptes Umpolen kehrt das Temperaturgefälle schlagartig um und belastet die Lötstellen im Element.
-- **Laufzeit am Stück:** Die Original-Steuerung begrenzt sie nicht, die 2 Stunden sind eine Auslegungsregel (siehe Kühlleistung). Ob die eigene Firmware die Laufzeit überwacht, warnt oder pausiert, ist offen ([open_questions](../../project/open_questions.md)).
-- **Lüfter läuft, solange das Peltier an ist**, in beiden Richtungen, und läuft danach kurz nach. Regelgröße ist die Kühlkörpertemperatur. **Nach dem Nachlauf bleibt er aus**, auch wenn der Kühlkörper warm ist: Nur so verrät ein heißer Kühlkörper ein Peltier, das ungewollt läuft (E106).
-- **Kühlkörperfühler:** ein DS18B20 am Kühlkörper. Liefert die Regelgröße für den Lüfter und schaltet bei Übertemperatur ab (z. B. Lüfter ausgefallen). Soll das Peltier aus sein und wird der Kühlkörper trotzdem heiß, klemmt sein Schalter: Dann schaltet die Firmware den Hauptschalter ab (E106). Erkennt im Heizbetrieb außerdem einen zu kalten Kühlkörper (Kondensat, siehe unten).
-- **Diagnose:** Peltier an, Tacho meldet Stillstand → sofort aus. Peltier an, Wassertemperatur bewegt sich nicht in der erwarteten Richtung → Warnung (Muster E10).
+- **BTS7960** on the 12 V rail behind the main switch, its own fuse (value under “Fusing” in [power_supply](../power_supply.md)), wiring for at least 7 A continuous. 75 W per the nameplate matches the 6.5 A for the Peltier element and the fan in the section “Current demand” ([power_supply](../power_supply.md)). **In stage 3**, a D4184 switches the Peltier element instead of the H-bridge, its gate sits on the same pin of the MCP23017 that later becomes RPWM of the H-bridge (E97).
+- **Fan:** 12 V from the same branch, ground permanently to GND, never to the Peltier switch. PWM via a transistor, because the fan internally pulls its PWM input up to as much as 5 V (E98).
+- **Peltier element only on/off with hysteresis, not dimmed via PWM** (V20). Fast thermal cycles wear out the element.
+- **A pause before every direction change,** of a few minutes. Abrupt reversal suddenly flips the temperature gradient and stresses the solder joints in the element.
+- **Continuous running time:** the original controller does not limit it, the 2 hours are a design rule (see Cooling capacity). Whether our own firmware monitors, warns about or pauses the running time is open ([open_questions](../../project/open_questions.md)).
+- **The fan runs as long as the Peltier element is on,** in both directions, and runs on briefly after that. The controlled variable is the heat-sink temperature. **After the run-on it stays off,** even if the heat sink is warm: only this way does a hot heat sink reveal a Peltier element that is running unintentionally (E106).
+- **Heat-sink sensor:** a DS18B20 at the heat sink. Supplies the controlled variable for the fan and cuts off on overtemperature (e.g. fan failed). If the Peltier element should be off and the heat sink gets hot anyway, its switch is stuck: then the firmware switches off the main switch (E106). In heating mode it also detects a heat sink that is too cold (condensation, see below).
+- **Diagnosis:** Peltier element on, tach reports standstill → off immediately. Peltier element on, water temperature does not move in the expected direction → warning (pattern E10).
 
-## Heizen durch Umpolen
+## Heating by reversing the polarity
 
-Elektrisch kann jedes Peltier-Element umgepolt werden. Dann werden die Rohre warm und der Kühlkörper kalt. Bei kleiner Temperaturdifferenz (Raum ca. 18 °C, Becken 22 °C) pumpt es mehr Wärme ins Wasser, als es elektrisch aufnimmt.
+Electrically, any Peltier element can be reversed in polarity. Then the pipes get warm and the heat sink gets cold. At a small temperature difference (room approx. 18 °C, tank 22 °C) it pumps more heat into the water than it draws electrically.
 
-**Was die Hersteller sagen** (Mails vom 26.10.2026):
+**What the manufacturers say** (emails from 26.10.2026):
 
-- **DYT:** In der frühen Entwicklung war der Chiller als **kombiniertes Kühl- und Heizgerät** geplant. Daher stammt die technische Zeichnung auf dem DYT-Instagram mit zwei Anzeige-LEDs „COOLING“ und „HEATING“, laut DYT eine der allerersten Entwurfsskizzen. Verkauft wird nur die Kühlversion mit einer LED. **Gründe für das Streichen:** Die Sicherheitszertifizierung ist von Land zu Land unterschiedlich, und die Heizfunktion hätte Mehrkosten verursacht, obwohl es günstige Heizstäbe gibt.
-- **Zensui:** Das KAKErU ist ein reines Kühlgerät. Eine Version mit Kühlen und Heizen ist nicht beschlossen.
-- **DYT, zweite Mail (28.10.2026):** In der frühen Entwicklung hat DYT eine **Steuerplatine gebaut, die erfolgreich kühlen und heizen konnte**. In Serie ging sie nie. Änderungen am Original genehmigt DYT grundsätzlich nicht. Für einen Eigenumbau mit Heizen nennt DYT **zwei Bedingungen**:
-  1. **Ein robuster Übertemperaturschutz.**
-  2. **Genug Wasserströmung an den Metallrohren.** Sonst staut sich die Wärme in den Rohren, und sie können gefährlich heiß werden.
-- **Bedeutung für uns:** Die Gründe für das Streichen sind Zertifizierung und Kosten, nicht die Technik, und bei DYT hat das Heizen im Prototyp funktioniert. Das spricht nicht gegen das Heizen per Umpolen. Eine Freigabe des Herstellers gibt es aber nicht, der Heizbetrieb läuft auf eigene Verantwortung. Die zwei Bedingungen von DYT sind Voraussetzung für Stufe 4. Wie sie umgesetzt werden, ist offen ([open_questions](../../project/open_questions.md)). Heute gibt es beim Peltier-Heizen keine Grenze außerhalb der Firmware, nur den Hauptschalter (V6). Die Rolle: Der Heizer (E71) ist der primäre Winterheizer, Peltier-Heizen der Backup-Pfad ([control](../../software_design/firmware/control.md)). Ob Peltier-Heizen den Heizer später ganz ersetzt, klärt Stufe 4 des Stufenplans ([project_plan](../../project/project_plan.md)).
+- **DYT:** in early development the chiller was planned as a **combined cooling and heating unit**. That is where the technical drawing on DYT's Instagram comes from, with two indicator LEDs “COOLING” and “HEATING”, according to DYT one of the very first design sketches. Only the cooling version with one LED is sold. **Reasons for dropping it:** safety certification differs from country to country, and the heating function would have caused extra cost, even though inexpensive heating elements exist.
+- **Zensui:** the KAKErU is a cooling-only unit. A version with cooling and heating has not been decided on.
+- **DYT, second email (28.10.2026):** in early development DYT **built a control board that could successfully cool and heat**. It never went into production. DYT does not approve changes to the original as a matter of principle. For a DIY conversion with heating, DYT names **two conditions**:
+  1. **A robust overtemperature protection.**
+  2. **Enough water flow at the metal pipes.** Otherwise heat builds up in the pipes, and they can become dangerously hot.
+- **What this means for us:** the reasons for dropping it are certification and cost, not the technology, and at DYT the heating worked in the prototype. That does not speak against heating by reversing the polarity. There is no manufacturer approval, though; heating mode runs at our own risk. DYT's two conditions are a prerequisite for stage 4. How they are implemented is open ([open_questions](../../project/open_questions.md)). Today there is no limit for Peltier heating outside the firmware, only the main switch (V6). The role: the heater (E71) is the primary winter heater, Peltier heating the backup path ([control](../../software_design/firmware/control.md)). Whether Peltier heating later replaces the heater entirely is decided by stage 4 of the stage plan ([project_plan](../../project/project_plan.md)).
 
-**Zu prüfen:** Der Kühlkörper zieht im Heizbetrieb Wärme aus der Raumluft und wird dabei kälter als der Raum. Fällt er unter den Taupunkt, kondensiert Wasser an den Rippen, direkt neben der Elektronik. Bei den kleinen Leistungen im Winter vermutlich unkritisch, aber messen. Gegenmittel: Heizen per Peltier nur, solange der Kühlkörperfühler über einem Mindestwert bleibt. Sonst übernimmt der Heizer, der ohnehin der primäre Winterheizer ist ([heating](heating.md)).
+**To check:** in heating mode the heat sink draws heat from the room air and gets colder than the room while doing so. If it drops below the dew point, water condenses on the fins, right next to the electronics. Probably not critical at the small outputs in winter, but measure it. Countermeasure: heat via the Peltier element only as long as the heat-sink sensor stays above a minimum value. Otherwise the heater takes over, which is the primary winter heater anyway ([heating](heating.md)).
 
-## Mechanik und Einbauort
+## Mechanics and installation location
 
-- **Rohre in Filterkammer 2.** Dort liegen laut Hersteller drei Schwämme, der oberste ist der Grobfilter ([paludarium](../../industrial_design/paludarium.md)). Ob die vier Rohre daneben passen oder Schwämme gekürzt oder umsortiert werden müssen, ist offen ([open_questions](../../project/open_questions.md), „Platz in Filterkammer 2“). K2 ist auch ein möglicher Platz für die Füllstandssensoren (Einbauort in [water_level](../sensors/water_level.md)). Das wird eng. Der Heizer sitzt im Durchgang zwischen K1 und K2 (E71).
-- **Temperaturfühler nicht direkt neben die Rohre** und nicht neben den Heizer, sonst messen sie die lokale Kälte oder Wärme statt der Beckentemperatur.
-- **Kondensat im Kühlbetrieb:** Der Rohrblock und die Rohre oberhalb der Wasserlinie sind kalt und beschlagen. Was an den Rohren herunterläuft, tropft ins Becken. Für den Rohrblock in der Brücke und die Elektronik darunter gibt es eine Rinne ([enclosure](../../industrial_design/enclosure.md)). Kaltseite isolieren (das Original hat dort eine schwarze Schaumstoffplatte).
-- **Das eigene Gehäuse ist ein Rucksack hinter dem Becken** (E78), die übrige Elektronik sitzt unter dem Kühlkörper. Folgen für Kondensat, Nebel aus K1 und Abluft stehen in [enclosure](../../industrial_design/enclosure.md).
-- **Halt am Becken:** Das Original klemmt sich über die Kante („Snap on“). Das passt zur Regel, das Becken nicht zu bohren oder zu bekleben. Die Klemmung im eigenen Gehäuse übernehmen. Gewicht und Hebel auf das 5-mm-Glas beachten.
+- **Pipes in filter chamber 2.** According to the manufacturer, three sponges sit there, the top one is the coarse filter ([paludarium](../../industrial_design/paludarium.md)). Whether the four pipes fit alongside them, or sponges need to be shortened or rearranged, is open ([open_questions](../../project/open_questions.md), “Platz in Filterkammer 2”). K2 is also a possible spot for the level sensors (installation location in [water_level](../sensors/water_level.md)). It will be tight. The heater sits in the passage between K1 and K2 (E71).
+- **Do not put the temperature probes directly next to the pipes** and not next to the heater, otherwise they measure the local cold or heat instead of the tank temperature.
+- **Condensation in cooling mode:** the pipe block and the pipes above the waterline are cold and fog up. What runs down the pipes drips into the tank. For the pipe block in the bridge and the electronics underneath there is a gutter ([enclosure](../../industrial_design/enclosure.md)). Insulate the cold side (the original has a black foam plate there).
+- **Our own enclosure is a backpack behind the tank** (E78), the rest of the electronics sits under the heat sink. Consequences for condensation, fog from K1 and exhaust air are in [enclosure](../../industrial_design/enclosure.md).
+- **Hold on the tank:** the original clamps over the rim (“Snap on”). That fits the rule of not drilling into or gluing onto the tank. Take over the clamping in our own enclosure. Keep in mind the weight and leverage on the 5 mm glass.
 
-## Quellen
+## Sources
 
-- KAKErU bei Zensui, japanische Produktseite: zensui.co.jp/products/cooler/kakeru.html (Adresse aus der Recherche, nicht erneut geprüft). Daher stammen die Angaben mit `[Zensui]` und die Tabelle von Zensui unter „Kühlleistung“.
-- Datenblatt des AQ-75C, Shop-Hinweise von DYT und die Typenschilder von Gerät und Original-Netzteil: Herkunft nicht notiert. Die genutzten Werte stehen oben mit `[Typenschild]`, `[Shop-Hinweise DYT]` und unter „Angabe von DYT“.
-- Mails von DYT (26. und 28.10.2026) und Zensui (26.10.2026) an den Nutzer: liegen beim Nutzer. Der Inhalt steht oben unter „Laufzeit am Stück“ und „Heizen durch Umpolen“, gekennzeichnet mit `[DYT, Mail]` und `[Zensui, Mail]`.
+- KAKErU at Zensui, Japanese product page: zensui.co.jp/products/cooler/kakeru.html (address from the research, not checked again). The figures tagged `[Zensui]` and the table from Zensui under “Cooling capacity” come from there.
+- Datasheet of the AQ-75C, shop notes from DYT and the nameplates of the device and the original power supply: source not recorded. The values used are above tagged `[nameplate]`, `[DYT shop notes]` and under “Figure from DYT”.
+- Emails from DYT (26 and 28.10.2026) and Zensui (26.10.2026) to the user: kept by the user. The content is above under “Continuous running time” and “Heating by reversing the polarity”, tagged with `[DYT, email]` and `[Zensui, email]`.

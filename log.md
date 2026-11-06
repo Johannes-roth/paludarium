@@ -4,6 +4,8 @@ Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste
 
 ## 2026-11-06
 
+- **Changed** (PR #76, review of C2e): [translation_steps](project/translation_steps.md) now spells out the three translations of “Leitung” (connection, wiring, line) and asks to search short section names such as “Elektrik” too, and the [glossary](project/glossary.md) gives “Ansteuerung” as drive and “Stromversorgung” as power supply or supply.
+- **Changed** (PR #76, restructuring C2e): The nine files in [`actuators/`](hardware_design/actuators/circulation_pump.md) ([circulation_pump](hardware_design/actuators/circulation_pump.md), [fogger](hardware_design/actuators/fogger.md), [co2](hardware_design/actuators/co2.md), [cooling](hardware_design/actuators/cooling.md), [dosing_pumps](hardware_design/actuators/dosing_pumps.md), [heating](hardware_design/actuators/heating.md)) and [`display_and_controls/`](hardware_design/display_and_controls/buzzer.md) ([buzzer](hardware_design/display_and_controls/buzzer.md), [encoder](hardware_design/display_and_controls/encoder.md), [led_matrix](hardware_design/display_and_controls/led_matrix.md)) are English with the terms of the [glossary](project/glossary.md), the source tags in backticks are translated, and the references to the renamed sections of co2, cooling and led_matrix are updated in [power_supply](hardware_design/power_supply.md), [heating](hardware_design/actuators/heating.md), [project_plan](project/project_plan.md) and [open_questions](project/open_questions.md).
 - **Changed** (PR #75, review of C2d): [translation_steps](project/translation_steps.md) no longer opens new findings in [open_questions](project/open_questions.md), small issues are fixed in the step and the rest is named in the PR only, interface labels go into the [glossary](project/glossary.md), word references to renamed sections are searched without quotes too, and the PR must show the same commit as its branch.
 
 ## 2026-11-05
@@ -122,7 +124,7 @@ Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste
 
 ## 2026-10-22
 
-- **Entschieden** (ohne PR, vor dem Repo im claude.ai-Projekt): Ergebnis des Gesprächs vom 22.10.2026 in [watchdog_main_switch](hardware_design/watchdog_main_switch.md), Entscheidungen E43–E46, E48 und E49 in [decisions](project/decisions.md). [power_supply](hardware_design/power_supply.md): Absicherung (E48, E49). [review](project/review.md) angelegt. [co2](hardware_design/actuators/co2.md): CO2-Set bestellt, noch nicht angekommen; [Kühlleistung](hardware_design/actuators/cooling.md#kühlleistung) aus zwei Herstellerangaben eingetragen. [led_matrix](hardware_design/display_and_controls/led_matrix.md): Modul bestellt, noch nicht angekommen.
+- **Entschieden** (ohne PR, vor dem Repo im claude.ai-Projekt): Ergebnis des Gesprächs vom 22.10.2026 in [watchdog_main_switch](hardware_design/watchdog_main_switch.md), Entscheidungen E43–E46, E48 und E49 in [decisions](project/decisions.md). [power_supply](hardware_design/power_supply.md): Absicherung (E48, E49). [review](project/review.md) angelegt. [co2](hardware_design/actuators/co2.md): CO2-Set bestellt, noch nicht angekommen; [Kühlleistung](hardware_design/actuators/cooling.md#cooling-capacity) aus zwei Herstellerangaben eingetragen. [led_matrix](hardware_design/display_and_controls/led_matrix.md): Modul bestellt, noch nicht angekommen.
 
 ## 2026-10-19
 

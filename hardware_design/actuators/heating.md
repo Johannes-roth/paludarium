@@ -1,103 +1,103 @@
 ---
 type: topic
 status: current
-description: Heizung mit dem gewählten Heizer Nissō Super Mini 20 W, Einbau, Sicherheit, mitgeliefertem Netzteil und Wärmebedarf.
+description: Heating with the chosen heater Nissō Super Mini 20 W, installation, safety, the supplied power supply and heat demand.
 decisions: [E7, E71, E97]
 ---
-# Heizung
+# Heating
 
-Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../../archive/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [hardware_design/overview](../overview.md) (Gesamtsystem) und [power_supply](../power_supply.md), die Regelung und Verriegelungen in [control](../../software_design/firmware/control.md), das Heizen per Peltier in [cooling](cooling.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
+This is where everything about the heater is: the chosen model, installation, safety and heat demand. The market overview and the research on a DIY build are in the [archive](../../archive/19_heizung_recherche.md). **Elsewhere are:** current, fuse F3 and pins in [hardware_design/overview](../overview.md) (whole system) and [power_supply](../power_supply.md), the control and interlocks in [control](../../software_design/firmware/control.md), heating via the Peltier element in [cooling](cooling.md#heating-by-reversing-the-polarity), the order of implementation in the stage plan in [project_plan](../../project/project_plan.md). Heating and cooling stay in separate files.
 
-## Gewählter Heizer
+## Chosen heater
 
-E71. Noch nicht bestellt: Die Temperatur kommt laut Projektplan zuletzt, in Stufen ([project_plan](../../project/project_plan.md)).
+E71. Not ordered yet: temperature comes last according to the project plan, in stages ([project_plan](../../project/project_plan.md)).
 
-**Ziel:** 1–2× **Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, Modell NHA-110) oder das offenbar baugleiche Modell von **MINEHO** (ebenfalls 12 V / 20 W, gleiche Werbeaussagen; dass es dasselbe Gerät ist, ist eine Vermutung). Ein fertiger Aquarienheizer, der direkt mit 12 V läuft.
+**Target:** 1–2× **Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, model NHA-110) or the apparently identical model from **MINEHO** (also 12 V / 20 W, the same marketing claims; that it is the same device is an assumption). A ready-made aquarium heater that runs directly on 12 V.
 
-| Eigenschaft | Wert |
+| Property | Value |
 |---|---|
-| Spannung | **12 V DC** |
-| Leistung | 20 W, also ca. 1,7 A |
-| Thermostat | **fest 26 °C ± 2,5 °C**, nicht einstellbar, keine Anzeige |
-| Ausgelegt für | bis ca. 8 L (Hersteller) |
-| Maße | 130 × 40 × 16 mm (laut Angebot; die Herstellerseite nennt 25 × 16 × 130 mm) |
-| Material | Keramik-Heizelement, Gehäuse aus ABS |
-| Bezug | Nissō nur in Japan (z. B. Monotaro, Rakuten, ca. 4.000 ¥), MINEHO nur in den USA (eBay, ca. 25 $). Dazu Versand und 19 % Einfuhrumsatzsteuer |
-| Anschluss | 12-V-Hohlstecker Mitte Plus, Maß offen (siehe „Mitgeliefertes Netzteil“) |
-| Nicht belegt | Trockenlaufschutz, Kabellänge |
+| Voltage | **12 V DC** |
+| Power | 20 W, so approx. 1.7 A |
+| Thermostat | **fixed 26 °C ± 2.5 °C**, not adjustable, no display |
+| Designed for | up to approx. 8 L (manufacturer) |
+| Dimensions | 130 × 40 × 16 mm (per the listing; the manufacturer page states 25 × 16 × 130 mm) |
+| Material | Ceramic heating element, housing made of ABS |
+| Source | Nissō only in Japan (e.g. Monotaro, Rakuten, approx. ¥4,000), MINEHO only in the USA (eBay, approx. $25). Plus shipping and 19% import VAT |
+| Connector | 12 V DC barrel connector, center plus, size open (see “Supplied power supply”) |
+| Not confirmed | Dry-run protection, cable length |
 
-**Einbauort:** im Durchgang unten zwischen Filterkammer 1 und 2, gemessen **200 × 75 × 60 mm**. Zwei Heizer passen übereinander (2 × 16 mm). Durch diesen Durchgang fließt das Wasser von K1 nach K2, er darf also nicht zugestellt werden. Der Heizer muss von oben durch den Schacht eingeführt werden, dessen Maße noch offen sind ([open_questions](../../project/open_questions.md)).
+**Installation location:** in the passage at the bottom between filter chambers 1 and 2, measured **200 × 75 × 60 mm**. Two heaters fit stacked (2 × 16 mm). Water flows through this passage from K1 to K2, so it must not be blocked. The heater has to be inserted from above through the shaft, whose dimensions are still open ([open_questions](../../project/open_questions.md)).
 
-**Elektrisch:** eigenes D4184-Modul, 5-A-Sicherung (F3), gleiche Hysterese-Logik wie beim Peltier. Zwei Heizer ziehen zusammen 3,3 A. Beide hängen an **einem gemeinsamen D4184** mit je einer eigenen Ausgangsbuchse (E97). Leitungen in der [Verbindungstabelle](../connection_table.md), Baugruppe G.
+**Electrically:** its own D4184 module, 5 A fuse (F3), the same hysteresis logic as the Peltier element. Two heaters draw 3.3 A together. Both hang on **one shared D4184** with a separate output socket for each heater (E97). Connections in the [connection table](../connection_table.md), group G.
 
-**Warum ein Fertigheizer** (E71):
-- **Keine selbst gebaute Abdichtung.** Eine Tauchhülse mit Epoxid oder Kabelverschraubung ist ein Leckagerisiko (V51).
-- **Eigener Thermostat als grobe zweite Grenze** gegen zu warmes Wasser, unabhängig von unserer Firmware. Die Solltemperatur von ca. 22 °C liegt darunter, er stört die Regelung also nicht.
-- **Fester Wert:** Wir schalten den Heizer ständig ein und aus. Ein einstellbarer Heizer müsste sich den Sollwert ohne Strom merken, beim festen Wert gibt es nichts zu vergessen.
-- **Keine Anzeige** (Calm Tech), flach, passt in den Durchgang.
+**Why a ready-made heater** (E71):
+- **No self-built sealing.** A dip sleeve with epoxy or a cable gland is a leak risk (V51).
+- **Its own thermostat as a coarse second limit** against water that is too warm, independent of our firmware. The target temperature of approx. 22 °C is below it, so it does not interfere with the control.
+- **Fixed value:** we switch the heater on and off constantly. An adjustable heater would have to remember its setpoint without power, with the fixed value there is nothing to forget.
+- **No display** (Calm Tech), flat, fits in the passage.
 
-**Rollen:** Der Heizer ist der primäre Winterheizer (lautlos, der Lüfter muss nicht laufen). Peltier-Heizen bleibt Backup-Pfad. In welcher Reihenfolge das eingebaut wird und ob Peltier-Heizen den Heizer später ersetzt, regelt der Stufenplan ([project_plan](../../project/project_plan.md)).
+**Roles:** the heater is the primary winter heater (silent, the fan does not need to run). Peltier heating stays the backup path. In what order this gets built in, and whether Peltier heating later replaces the heater, is decided by the stage plan ([project_plan](../../project/project_plan.md)).
 
-**Sicherheitsauflagen:**
-1. **Betrieb nur unter Wasser.** In Software gekoppelt: Heizung nur frei, wenn der Wasserstand „OK“ meldet. Ob der Heizer selbst einen Trockenlaufschutz hat, ist nicht belegt. Der Hersteller wirbt damit, dass sich Papier daran nicht entzündet. Das spricht für eine niedrige Oberflächentemperatur, ist aber kein Nachweis.
-2. **Position in der Strömung** der Umwälzpumpe, damit die Wärme verteilt wird. Die Temperaturfühler nicht direkt daneben ([temperature](../sensors/temperature.md)).
-3. **Kein Kontakt zum Glas.** Laut Hersteller des Beckens können punktuelle Hitze und schnelle Temperaturwechsel das Glas springen lassen ([paludarium](../../industrial_design/paludarium.md)).
-4. **Solltemperatur deutlich unter 23,5 °C**, sonst schaltet der eigene Thermostat ab (Toleranz ± 2,5 °C), siehe [control](../../software_design/firmware/control.md).
-5. **Grenze des eigenen Thermostats:** Im ungünstigsten Fall greift er erst bei 28,5 °C. Für die Caridina ist das schon gefährlich warm. Er ist eine Notbremse, kein Ersatz für die eigene Regelung.
+**Safety requirements:**
+1. **Operation only under water.** Coupled in software: heating enabled only if the water level reports “OK”. Whether the heater itself has dry-run protection is not confirmed. The manufacturer advertises that paper does not ignite on it. That suggests a low surface temperature, but is not proof.
+2. **Position in the flow** of the circulation pump, so that the heat is distributed. The temperature probes not directly next to it ([temperature](../sensors/temperature.md)).
+3. **No contact with the glass.** According to the tank's manufacturer, localized heat and rapid temperature changes can crack the glass ([paludarium](../../industrial_design/paludarium.md)).
+4. **Target temperature well below 23.5 °C**, otherwise the heater's own thermostat switches off (tolerance ± 2.5 °C), see [control](../../software_design/firmware/control.md).
+5. **Limit of the thermostat itself:** in the worst case it only kicks in at 28.5 °C. For the Caridina that is already dangerously warm. It is an emergency brake, not a substitute for our own control.
 
-**Wie viel Leistung?** Grob geschätzt braucht das Becken dauerhaft ca. 10–13 W, die Spanne reicht von 8 bis 25 W (Rechnung [unten](#wärmebedarf-abschätzung)). Ein Heizer reicht vermutlich, zwei bringen Reserve für Wasserwechsel und kalte Nächte. Das klärt Stufe 1 des Stufenplans.
+**How much power?** Roughly estimated, the tank continuously needs approx. 10–13 W, the range runs from 8 to 25 W (calculation [below](#heat-demand-estimate)). One heater is probably enough, two give a reserve for water changes and cold nights. Stage 1 of the stage plan settles that.
 
-## Mitgeliefertes Netzteil
+## Supplied power supply
 
-Laut Typenschild (Screenshot aus einem YouTube-Review, siehe [Quellen](#quellen)), Vertrieb Marukan Nissō:
+According to the nameplate (screenshot from a YouTube review, see [Sources](#sources)), distributed by Marukan Nissō:
 
-| Eigenschaft | Wert |
+| Property | Value |
 |---|---|
-| Modell | XY-1202000-P (Xing Yuan Electronics) |
-| Eingang | 100–240 V, 50/60 Hz, 0,6 A |
-| Ausgang | **12 V DC, 2,0 A**, Hohlstecker **Mitte Plus** |
-| Sonstiges | Prüfzeichen PSE (Japan) und TÜV SÜD, IP20, bis 40 °C Umgebung, Netzstecker Typ A (Japan/USA) |
+| Model | XY-1202000-P (Xing Yuan Electronics) |
+| Input | 100–240 V, 50/60 Hz, 0.6 A |
+| Output | **12 V DC, 2.0 A**, barrel connector **center plus** |
+| Other | Certification marks PSE (Japan) and TÜV SÜD, IP20, up to 40 °C ambient, mains plug type A (Japan/USA) |
 
-**Was das bedeutet:**
-- **Bestätigt 12 V Gleichspannung.** Das Gerät versorgt den Heizer direkt, das Netzteil wird nicht verwendet (wie beim Mistflow und beim AQ-75C).
-- **2 A ist die Belastbarkeit des Netzteils, nicht der Verbrauch des Heizers.** 20 W bei 12 V sind ca. 1,7 A, das Netzteil hat also rund 20 % Reserve. Vermutlich auch für einen kurzen Einschaltstrom, falls das Keramikelement kalt etwas mehr zieht. An F3 (5 A, träge) ändert das nichts, auch nicht mit zwei Heizern.
-- **Hohlstecker Mitte Plus:** Das Maß (5,5 × 2,1 oder 5,5 × 2,5 mm) ist noch offen ([open_questions](../../project/open_questions.md)). Wie beim CO2-Ventil endet der Heizer also in einem 12-V-Hohlstecker. **Verwechslungsschutz durch Beschriftung (E80):** Vertauscht würde das CO2-Ventil öffnen, sobald geheizt wird, auch nachts, und der Heizer liefe nach dem CO2-Zeitplan ([power_supply](../power_supply.md)).
-- **100–240 V:** Mit einem Reiseadapter für Typ A läuft das Netzteil auch in Deutschland. Damit lässt sich ein Heizer nach der Ankunft vorab allein testen, z. B. in einem Eimer mit Thermometer, wo sein Thermostat wirklich abschaltet. Das Netzteil (IP20) dabei vom Wasser fernhalten. Am Becken mit Garnelen ist das kein Dauerbetrieb: Allein heizt der Heizer auf seine 26 °C.
+**What this means:**
+- **Confirms 12 V DC.** The device powers the heater directly, the power supply is not used (as with the Mistflow and the AQ-75C).
+- **2 A is the power supply's rating, not the heater's consumption.** 20 W at 12 V is approx. 1.7 A, so the power supply has around 20% reserve. Probably also for a brief inrush current, in case the ceramic element draws a bit more when cold. That does not change anything about F3 (5 A, time-delay), not even with two heaters.
+- **Barrel connector center plus:** the size (5.5 × 2.1 or 5.5 × 2.5 mm) is still open ([open_questions](../../project/open_questions.md)). So, like the CO2 valve, the heater ends in a 12 V barrel connector. **Protection against mix-ups through labeling (E80):** if swapped, the CO2 valve would open whenever heating happens, also at night, and the heater would run on the CO2 schedule ([power_supply](../power_supply.md)).
+- **100–240 V:** with a travel adapter for type A, the power supply also works in Germany. This lets a heater be tested on its own right after arrival, e.g. in a bucket with a thermometer, to see where its thermostat really switches off. Keep the power supply (IP20) away from the water while doing so. At the tank with shrimp this is not continuous operation: on its own the heater heats up to its 26 °C.
 
-## Anforderung
+## Requirement
 
-- **12 V** (unser Netzteil), zusammen ca. 20–40 W.
-- **Passt in den Durchgang** zwischen Filterkammer 1 und 2 (gemessen 200 × 75 × 60 mm) und lässt sich von oben durch den Schacht einführen.
-- **Für Dauerbetrieb unter Wasser gemacht.** Keine selbst gebaute Hülse oder Abdichtung (V51).
-- **Nur garnelenverträgliche Materialien im Wasser:** Edelstahl (316 besser als 304), Glas, Silikon, PTFE, Kunststoffe für Aquarien. **Kein Kupfer, Messing oder Nickel.**
+- **12 V** (our power supply), together approx. 20–40 W.
+- **Fits in the passage** between filter chambers 1 and 2 (measured 200 × 75 × 60 mm) and can be inserted from above through the shaft.
+- **Made for continuous operation under water.** No self-built sleeve or sealing (V51).
+- **Only shrimp-safe materials in the water:** stainless steel (316 better than 304), glass, silicone, PTFE, plastics for aquariums. **No copper, brass or nickel.**
 
-## Wärmebedarf (Abschätzung)
+## Heat demand (estimate)
 
-Grobe Abschätzung für Wasser 22 °C bei ca. 18 °C Raumtemperatur (4 °C Unterschied):
+Rough estimate for water at 22 °C with approx. 18 °C room temperature (4 °C difference):
 
-| Posten | Rechnung | Ergebnis |
+| Item | Calculation | Result |
 |---|---|---|
-| Verlust über Glas und nasse Außenflächen | ca. 0,15 m² × ca. 8 W pro m² und Grad × 4 °C | ca. 5 W |
-| **Verdunstung** | Annahme 285 ml pro Tag ([dosing_pumps](dosing_pumps.md), noch nicht gemessen). Jedes verdunstete Gramm nimmt ca. 2,45 kJ mit | ca. 8 W |
-| Abwärme der Umwälzpumpe | 1–3 W landen im Wasser | ca. −2 W |
-| **Bedarf im Dauerbetrieb** | | **ca. 10–13 W**, realistische Spanne 8–25 W |
+| Loss through glass and wet outer surfaces | approx. 0.15 m² × approx. 8 W per m² and degree × 4 °C | approx. 5 W |
+| **Evaporation** | Assumption 285 ml per day ([dosing_pumps](dosing_pumps.md), not yet measured). Each evaporated gram takes approx. 2.45 kJ with it | approx. 8 W |
+| Waste heat of the circulation pump | 1–3 W end up in the water | approx. −2 W |
+| **Demand in continuous operation** | | **approx. 10–13 W**, realistic range 8–25 W |
 
-- **Verdunstung ist der größte Posten.** Die Kaskade über die nassen Matten und der Nebler treiben sie hoch. Ein geschlossenes Würfelbecken mit 8 L verliert deutlich weniger.
-- **Das gleicht sich aus:** Der Nissō ist für 26 °C gebaut, seine Angabe „bis ca. 8 L“ gilt vermutlich für 8–10 °C über Raumtemperatur. Wir brauchen nur ca. 4 °C, und der Wärmeverlust wächst ungefähr mit diesem Unterschied. Ein Heizer mit 20 W hat damit grob die doppelte Reserve.
-- **Knapp wird es nach dem Wasserwechsel:** 2,5 L Leitungswasser mit 15 °C bringen ein Defizit von ca. 73 kJ. Mit einem Heizer bleiben nach Abzug der Verluste ca. 8 W übrig, das Aufholen dauert etwa 2,5 Stunden. Mit zwei Heizern etwa 45 Minuten.
-- **Und in kalten Nächten:** Bei 15 °C im Raum (z. B. Fenster offen) steigt der Bedarf auf ca. 18–20 W. Ein Heizer läuft dann an der Grenze.
-- **Messen statt rechnen:** Stufe 1 des Stufenplans ([project_plan](../../project/project_plan.md)) prüft die Leistung mit einem günstigen 20-W-Heizer. Später schreibt die Firmware die Einschaltdauer mit ([control](../../software_design/firmware/control.md)): Läuft ein 20-W-Heizer die Hälfte der Zeit, verliert das Becken 10 W.
+- **Evaporation is the biggest item.** The cascade over the wet mats and the fogger drive it up. A closed cube tank with 8 L loses markedly less.
+- **That balances out:** the Nissō is built for 26 °C, its figure “up to approx. 8 L” probably applies to 8–10 °C above room temperature. We only need approx. 4 °C, and the heat loss grows roughly with this difference. A 20 W heater therefore has roughly double the reserve.
+- **It gets tight after a water change:** 2.5 L of tap water at 15 °C bring a deficit of approx. 73 kJ. With one heater, approx. 8 W remain after subtracting the losses, catching up takes about 2.5 hours. With two heaters, about 45 minutes.
+- **And on cold nights:** at 15 °C in the room (e.g. window open) the demand rises to approx. 18–20 W. One heater then runs at its limit.
+- **Measure instead of calculate:** stage 1 of the stage plan ([project_plan](../../project/project_plan.md)) checks the performance with an inexpensive 20 W heater. Later the firmware logs the on-time ([control](../../software_design/firmware/control.md)): if a 20 W heater runs half the time, the tank loses 10 W.
 
-## Fertige Heizer mit Kleinspannung
+## Ready-made low-voltage heaters
 
-Die Marktübersicht der fertigen Heizer mit Kleinspannung und die angesehenen Heizelemente für einen Selbstbau (V51, V52, mit der Rechnung zum Heizkabel im Durchgang) stehen im [Archiv](../../archive/19_heizung_recherche.md). Was davon für den aktuellen Stand gilt:
+The market overview of ready-made low-voltage heaters and the heating elements reviewed for a DIY build (V51, V52, with the calculation for a heating cable in the passage) are in the [archive](../../archive/19_heizung_recherche.md). What applies to the current state from that:
 
-- **USB-Heizer als Rückfalloption:** zwei à 10 W an einem eigenen 5-V-Wandler **hinter** dem Hauptschalter. Nicht am vorhandenen 5-V-Kreis: Der liegt vor dem Hauptschalter und ist durch die Matrix schon belastet.
+- **USB heater as a fallback option:** two at 10 W each on their own 5 V converter **behind** the main switch. Not on the existing 5 V circuit: that sits before the main switch and is already loaded by the matrix.
 
-## Quellen
+## Sources
 
 - Nissō Super Mini 20 W: [Marukan](https://page.mkgr.jp/product/13294/), [Monotaro](https://www.monotaro.com/g/07048475/), [Aqua Tailors](https://aquatailors.jp/SHOP/443000122000.html)
 - [MINEHO 12 V / 20 W (Amazon USA)](https://www.amazon.com/MINEHO-Aquarium-Heater%EF%BC%9ALow-Covering-Ultrathin/dp/B08LKN39RS)
-- Typenschild des mitgelieferten Netzteils: Screenshot aus einem [Review der Nissō Super Mini von VIVA AQUA auf YouTube](https://www.youtube.com/watch?v=rvaSz9tEAZE) (09.11.2021, 10 W und 20 W). Die Werte stehen oben unter „Mitgeliefertes Netzteil“.
+- Nameplate of the supplied power supply: screenshot from a [review of the Nissō Super Mini by VIVA AQUA on YouTube](https://www.youtube.com/watch?v=rvaSz9tEAZE) (09.11.2021, 10 W and 20 W). The values are above under “Supplied power supply”.
 
-Quellen zu den übrigen angesehenen Heizern und Heizelementen stehen im [Archiv](../../archive/19_heizung_recherche.md#quellen).
+Sources for the other heaters and heating elements reviewed are in the [archive](../../archive/19_heizung_recherche.md#quellen).
