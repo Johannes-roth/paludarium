@@ -14,7 +14,7 @@ Ultrasonic, 37 mm Ø × 25 mm `[retailer]`. Operation 1–35 °C `[manufacturer]
 
 ## From the manual
 
-- **Own dry-run protection:** If the water sensor reads dry, the Mistflow switches itself off `[manufacturer]`. An additional protective layer independent of the device.
+- **Own dry-run protection:** If the water sensor reads dry, the Mistflow switches itself off `[manufacturer]`. An additional layer of protection independent of the device.
 - **Only switch on once it is under water.** Switch off before taking it out `[manufacturer]`. → Maintenance mode must cut power to the fogger.
 - **Generates heat** and cools itself via the tank water. Can raise the water temperature `[manufacturer]`. → Additional heat load in summer, and also a reason for a temperature rise during fog sessions. Only partly fits the fogger ⟷ Peltier interlock: while the Peltier pauses, the fogger even adds heat.
 - **Do not touch:** The vibration plate and the water column above it hurt to touch, animals must not be able to reach it `[manufacturer]`. The fog itself is not hot.

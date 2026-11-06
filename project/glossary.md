@@ -72,6 +72,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Ausfallanalyse, Ausfallszenario | failure analysis, failure scenario | The [failure analysis](../hardware_design/failure_analysis.md) goes through the device part by part. The failure scenarios for the whole system are in [safety](../software_design/firmware/safety.md) |
 | Ausfallart | failure mode | One way a part can fail: stays off, stays on, gives wrong values, hangs, loses its supply, loose or broken cable, short circuit. The failure analysis goes through them for each part (FMEA, [review](review.md)) |
 | Bauteiltest | component test | Test of single parts, started by hand in maintenance |
+| Bewertung (Ausfallanalyse): akzeptiert, Lücke, Vorschlag …, offen | rating: accepted, gap, proposal …, open | Last column of the [failure analysis](../hardware_design/failure_analysis.md): “ok”, “accepted”, “Gap → MA…” (a measure follows), “Proposal AA-…, open” (finding from the second look, not yet decided) |
 | durchlegiert | shorted | A transistor that has failed as a permanent short and always conducts |
 | Ebene der Sicherheit | safety layer | One of the three safety layers in [safety](../software_design/firmware/safety.md): software, independent supervisor, passive physics. Always “safety layer”, so that “layer 2” is not confused with the layers of the architecture (Schicht) |
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
@@ -160,6 +161,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
 | Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
 | Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
+| Hauptschalter geht nicht an | Main switch does not turn on | Report of the self-test if GPB6 always reads Low (FB20 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | Heizer | Heater | Page of the component test |
 | Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
@@ -378,6 +380,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Lochraster | perfboard | |
 | Lötbrücke | solder jumper, solder bridge | Solder jumper: made on purpose, e.g. between USB and 5 V pin of the DevKitC (E118). Solder bridge: unwanted short between neighboring pads (E123) |
 | Lötpunkt, Lötstift | solder pad, solder pin | |
+| Lötstelle, kalte Lötstelle | solder joint, cold solder joint | The soldered connection itself, e.g. one that breaks or does not wet properly |
 | mechanische Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
 | Pfostenbuchse | IDC socket | |
 | Platine | main board | The perfboard that carries all parts. The ESP32 sits on its own board, the DevKitC |
