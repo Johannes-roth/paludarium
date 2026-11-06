@@ -406,6 +406,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Lötpunkt, Lötstift | solder pad, solder pin | |
 | Lötstelle, kalte Lötstelle | solder joint, cold solder joint | The soldered connection itself, e.g. one that breaks or does not wet properly |
 | mechanische Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
+| offene Adern | unterminated wires | Cable end without a plug or ferrules, e.g. the power cable of the matrix. Not “open” (that is offen as in not closed) |
 | Pfostenbuchse | IDC socket | |
 | Platine | main board | The perfboard that carries all parts. The ESP32 sits on its own board, the DevKitC |
 | -polig (z. B. 4-polig) | -pin (e.g. 4-pin) | Number of contacts of a connector or pin header |
