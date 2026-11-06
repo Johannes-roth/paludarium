@@ -80,7 +80,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Hauptschalter | main switch | Electronic switch (P-channel MOSFET Q1, high side) in front of the critical loads. On only if ESP32 and watchdog both enable it |
 | Inbetriebnahme | commissioning | First start-up of the device at the tank |
 | Kabelbruch | broken wire | |
-| Lebenszeichen | heartbeat | Pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running |
+| Lebenszeichen | heartbeat, sign of life | Heartbeat: pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running. Sign of life: the few breathing pixels on the matrix (E12), not a signal to the watchdog |
 | linearer Betrieb | linear mode | A MOSFET that is only half on acts like a resistor and gets hot, e.g. the main switch with a flickering enable (AA-03) |
 | Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
 | nass, trocken | wet, dry | What a level or leak sensor reports |
