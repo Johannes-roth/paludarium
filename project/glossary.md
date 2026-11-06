@@ -133,32 +133,62 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 
 | German | English | Where |
 |---|---|---|
+| +30 min | +30 min | Button on the maintenance page (E56) |
+| 2. Option | Option 2 | Placeholder for the second option on the alarm page in the diagram of the [interaction concept](../ux_design/interaction_concept.md) |
+| Abbrechen | Cancel | Rejected button of the earlier popup (V41) |
+| Aktion läuft | Action running | Special page while an action runs |
+| Alarm beenden | End alarm | Rejected label for acknowledging (E63) |
+| Alarm/Warnung | Alarm/Warning | Special page of an alarm or warning |
+| ATO-Fehler | ATO error | Special page after an ATO timeout |
+| ATO-Pumpe | ATO pump | Page of the component test |
 | Beenden | End | Button on the maintenance page (E56) |
 | Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
+| CO2 | CO2 | Page of the component test |
 | Details | Details | Candidate for the second option on the alarm page |
 | Düngen | Fertilize | Menu entry |
+| Dünger | Fertilizer | Page of the component test |
 | Erledigt | Done | Button in a notification |
+| Firmware und Uptime | Firmware and uptime | Entry of the info menu |
 | Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
 | Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
 | Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
+| Heizer | Heater | Page of the component test |
 | Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
+| Info | Info | Menu entry |
 | Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
+| Leitwert | Conductivity | Status page |
+| Letzter Neustart | Last restart | Entry of the info menu |
 | Licht soll an sein | Light should be on | Sensor in Apple Home |
+| Licht soll an, aber dunkel | Light should be on, but dark | Diagnosis |
+| Luftfeuchte | Humidity | Only an example of a status page, the device has no humidity sensor |
+| Menü | Menu | Last page of the carousel |
 | Nachfüllen | Refill | Menu entry |
+| Nachtruhe | Quiet hours | Switch in Apple Home |
 | Nebel | Fog | Menu entry |
+| Nebel erlaubt | Fog allowed | Switch in Apple Home |
+| Nebler | Fogger | Page of the component test |
 | Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110) |
+| Peltier | Peltier | Page of the component test |
 | Rückmeldung defekt | Feedback faulty | Proposed alarm (AA-07) |
 | Selbsttest unvollständig | Self-test incomplete | Proposed notice (AA-05) |
+| Sperre | Lockout | Special page of the watchdog lockout |
 | Starten | Start | Button on a menu entry, open whether it exists |
 | Stoppen | Stop | Button on the page of a running action (E57) |
 | Tag beginnt | Day starts | Switch in Apple Home |
+| Tag starten | Start day | Example of a convenience function in Apple Home, also in the web app ([apple_home](../software_design/apple_home.md)) |
+| Tank sitzt | reservoir seated | Rejected contact at the reservoir, see [reservoirs](../industrial_design/reservoirs.md) |
+| Temp. hoch | Temp. high | Example of an alarm title |
+| Temperatur | Temperature | Status page |
+| Test | Test | Button on the maintenance page that opens the component test (E65) |
 | Ton aus | Sound off | Alternative label for “Seen” |
+| Umwälzpumpe | Circulation pump | Page of the component test |
+| unsicher | uncertain | Mark of a conductivity value that is not reliable ([control](../software_design/firmware/control.md)) |
+| Verbindungen | Connections | Entry of the info menu |
 | Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
 | Wartung starten | Start maintenance | Menu entry and button in a push notification |
+| Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
-
-The other labels from part C are listed with their character counts in PR #71 and PR #73 under “Texte der Oberfläche”.
 
 ## Tank and enclosure
 
