@@ -95,10 +95,16 @@ def short_forms(rows):
     return forms
 
 
+# Words that start like a glossary term but are a different word, e.g. "Raster"
+# (perfboard grid) is not a form of "Raste" (detent of the encoder).
+OTHER_WORDS = {"Raste": ("raster",), "Stufe": ("stufenlos",)}
+
+
 def de_pattern(term):
     t = re.escape(term).replace(r"\ ", r"\s+")
     start = "" if term.startswith("-") else f"(?<![{W}])"
-    return re.compile(start + t + f"[{W}]*", re.I)
+    other = "".join(f"(?!{re.escape(o[len(term):])})" for o in OTHER_WORDS.get(term, ()))
+    return re.compile(start + t + other + f"[{W}]*", re.I)
 
 
 def en_pattern(term):

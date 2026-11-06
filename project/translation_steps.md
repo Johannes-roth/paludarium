@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Procedure for Claude in every translation step of part C and in the review afterwards: rules, checks, content of the PR, condition for “done”."
-decisions: [E125, E136, E137, E138]
+decisions: [E125, E136, E137, E138, E139]
 ---
 # Translation steps in part C
 
@@ -43,13 +43,17 @@ Only the files that the project_plan names for the step. In other files only:
 - what the project_plan explicitly names for the step
 
 Do not:
-- change anything in the content, shorten, add or improve
+- change anything in the content, shorten, add or improve. Exception: unambiguous findings (see below)
 - translate other files or touch the archive
 - change identifiers, net names or keys (C5)
 - change file names. Exception: If a file name no longer fits the English term from the glossary (in C2b `refill_tanks.md` for “reservoir”), ask in the PR. If the user says yes: `git mv` as its own commit, update all links in the repo (in old entries of `log.md` only the link target), give `NEWPATH=OLDPATH` to `check_all.py`
 - change more in decisions than references to changed section names
 - change the check scripts to make a finding go away
-- **open new findings in open_questions** (exception to rule 8 in [doc_rules](doc_rules.md)): What you notice while translating, fix in the step if it is small and fits the scope, otherwise only name it in the PR under “Funde”. Work off the existing findings for the step and delete them, the list does not get longer
+
+**Findings** (what you notice while translating, in the files of the step or elsewhere, also errors in the original): **Nothing may get lost.** A finding that is named only in the PR or in the chat is lost after the merge (C2d to C3a, found on 06.11.2026).
+- **Unambiguous** (there is only one right solution and nobody has to decide anything, e.g. a term that does not match the glossary, an outdated reference, a label missing in the glossary, a value that contradicts the connection table): fix it in the step, also outside the files of the step (in translation steps an exception to “Veraltetes nicht nebenbei aufräumen” in `CLAUDE.md`, user, 06.11.2026). As its own commit, not in `.git-blame-ignore-revs`, and in the PR under “Funde” with the commit. Exception: The content of a decision in [decisions](decisions.md) is never changed on the side, there it is always a finding (next point).
+- **Not unambiguous** (needs a decision, a check on the part or in the datasheet, or is too big for the step): a finding in [open_questions](open_questions.md), “Review”, under “Findings for the documentation review” (rule 8 in [doc_rules](doc_rules.md)), with the step that works it off (e.g. “for C5”) or “at the next documentation review”. In the PR under “Funde” with the place in open_questions. If an item in open_questions already covers it, extend that item instead of opening a new one.
+- Work off the existing findings for the step and delete them (rule 2 in doc_rules).
 
 If a file seems too difficult for the step (many safety statements, unclear passages), say so in the chat before you carry on.
 
@@ -68,7 +72,7 @@ If a file seems too difficult for the step (many safety statements, unclear pass
   - link targets
   - part numbers from manufacturers, also with a comma (e.g. “MKDS 3/2-5,08”)
   - labels on the sockets (E80), they only change in C5
-- **Interface texts** (buttons, menus, messages on the matrix and in the web app, names in Apple Home, mostly in quotation marks): translate them, the interface is English (E138). List each one in the PR under “Texte der Oberfläche”: German, English, number of characters. Then search for every label in the whole repo (except `archive/`), also without quotation marks (in C2c “Erledigt” was missing from a list “(Gesehen, Erledigt, …)”). Every label goes into the glossary (like “freigeben” → “Re-enable”). Name places in files that are still German only in the PR, no finding in open_questions: The step in which the file comes up finds the label in the glossary. Not meant are names of sections of other files (references).
+- **Interface texts** (buttons, menus, messages on the matrix and in the web app, names in Apple Home, mostly in quotation marks): translate them, the interface is English (E138). List each one in the PR under “Texte der Oberfläche”: German, English, number of characters. Then search for every label in the whole repo (except `archive/`), also without quotation marks (in C2c “Erledigt” was missing from a list “(Gesehen, Erledigt, …)”). Every label goes into the glossary (like “freigeben” → “Re-enable”). Name places in files that are still German only in the PR, no finding in open_questions: The step in which the file comes up finds the label in the glossary. A label on the matrix with more than about 12 characters goes into the item “Pixel font and labels” in [open_questions](open_questions.md). Not meant are names of sections of other files (references).
 - **Frontmatter:** The `description` is translated too, the values of `type` and `status` are English since C2a and stay as they are (E136).
 - **Keep safety statements exactly as strong as in the original:** muss (must), nie (never), nur (only), sofort (immediately), höchstens (at most), mindestens (at least), erst wenn (only when). Do not change:
   - negations, conditions, sequences, limits
@@ -79,7 +83,7 @@ If a file seems too difficult for the step (many safety statements, unclear pass
 
   Weaken nothing, tighten nothing.
 - **Ambiguous words** are translated by their meaning and named one by one in the PR. Example from C1: “gesperrt” meant “not enabled” there, not “locked out”.
-- **Errors in the original** are translated literally, not corrected. Name them in the PR under “Funde”, not in open_questions.
+- **Errors in the original** are translated literally in the translation commit, so that the diff shows the translation only. Then as for every finding (see 2. Scope): unambiguous ones are fixed in their own commit, the others become a finding in open_questions.
 - **If a heading changes:** update all links with this anchor in the whole repo, as well as references in words. Search for these also without quotation marks: every old section name in lines with a link to the file (in C2d “Siehe Pin-Bilanz in [overview]” and “im Strombedarf ([power_supply])” were missing at first). Also search for short, general names such as “Elektrik” or “Plan”, they are easily missed (in C2e “Elektrik” in the project_plan was missing at first). In files that are still German, the sentence stays German, only the section name becomes English. The same applies to quotes of the old wording (see 2. Scope).
 - **References to sections of files that are still German:** The section name stays German and is in English quotation marks, e.g. “Alarmseite” (as in C2b and C2c). Name them in the PR under “Deutsch gelassen”.
 - **Diagrams** (text in code blocks): After translating, check that brackets, arrows and labels are still under what they point to. `check_lines.py` only checks the number of lines.
@@ -97,7 +101,7 @@ If a file seems too difficult for the step (many safety statements, unclear pass
 python3 tools/check_all.py --base origin/main <all files of the step>
 ```
 
-Every finding is fixed or explained in the PR with a reason. The summary of the script goes into the PR.
+Every finding is fixed or explained in the PR with a reason. The summary of the script goes into the PR. Read every line that `check_safety_words` reports German against English: Is a must, never, only or a negation lost or added? Steps without a review rely on this (E139).
 
 Does the PR show the same state as the branch? `gh api repos/Johannes-roth/paludarium/pulls/<N> --jq .head.sha` must be equal to `git rev-parse origin/<branch>`. In C2d the PR stayed on the second-to-last commit after server errors during pushing. If not equal: close the PR and open it again.
 
@@ -115,14 +119,15 @@ Does the PR show the same state as the branch? `gh api repos/Johannes-roth/palud
   - “Funde”
   - “Ergebnis der Prüfung”
   - “Nicht geprüft”
-- The PR stays a draft. It is merged after the review.
+- The PR stays a draft. If the project_plan names a review for the step (C4a, C4c, E139), it is merged after the review, otherwise the user merges it after reading the PR.
 
 ### The step is done when
 
 - every file that the project_plan names for the step is translated
 - `tools/check_all.py` has run for these files and every finding is fixed or explained in the PR
 - the PR description has all sections from 6.
-- project_plan, open_questions, `log.md` and `.git-blame-ignore-revs` are updated, without new findings in open_questions
+- project_plan, open_questions, `log.md` and `.git-blame-ignore-revs` are updated
+- every finding in the PR is either fixed (with commit) or in open_questions (with place), none is named only in the PR
 - the PR shows the same state as the branch
 
 At the end in the chat: what the user should look at especially in the diff, with the passages in German and English.
@@ -169,7 +174,7 @@ Pay special attention to:
 
 - **“Nicht wörtlich übersetzt”:** Is every deviation justified correctly?
 - **“Texte der Oberfläche”:** Is a text missing? Does the finding name all places in files that are still German? Is every label short enough for the matrix (about 10–12 characters per line, [device_use](../ux_design/device_use.md))?
-- **Findings:** Is every finding right? Has no new finding been added in open_questions?
+- **Findings:** Is every finding right? Is every finding that the PR does not fix in open_questions, with the step that works it off? Was an unambiguous one put into open_questions instead of being fixed?
 - **Glossary:** Are new terms unambiguous, and do they not clash with existing ones? Is every word choice that comes back in the glossary?
 
 ### 5. Result in the chat, in German
@@ -179,13 +184,13 @@ Pay special attention to:
 - every finding with file, line, German, English, why it is wrong and a suggestion. Sorted by:
   - a) must be fixed before the merge
   - b) should be fixed
-  - c) can stay (only name it, no finding in open_questions)
+  - c) can stay as it is (no change needed, only a remark)
 - what you could not check
 - whether this file should say something more clearly, so that the error does not happen again in the next step
 
 If the user then says “einarbeiten”, you work the findings into the PR:
 - on the branch of the PR
-- all findings a) to c), as far as they fit the scope. Enter nothing in open_questions
+- all findings a) and b), as described under “Findings” in 2. Scope: unambiguous ones are fixed, the others become a finding in open_questions with the step that works it off. Nothing stays only in the chat or in the PR
 - run `tools/check_all.py` again
 - extend the PR description with “Nach dem Review ergänzt”
 

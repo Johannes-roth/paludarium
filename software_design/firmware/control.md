@@ -19,7 +19,7 @@ Primarily via the heater (1–2× Nissō Super Mini, E71, [heating](../../hardwa
 
 **Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) (“Clarify the role of the level sensors”).
 
-**Further rules** (from the research on the pump, pump and driver in [dosing_pumps](../../hardware_design/actuators/dosing_pumps.md)):
+**Further rules** (from the research on the pump, pump and drive in [dosing_pumps](../../hardware_design/actuators/dosing_pumps.md)):
 - **Debouncing:** A sensor counts as switched only after 10–30 s of a continuously identical signal (waves).
 - **Timeout per operation** approx. twice the calibrated fill time (approx. 8 min). After that an **error state that must be cleared manually** (at the encoder or in the web app, E53), instead of just a warning.
 - **Wait time** of at least 15 minutes between two fill operations.

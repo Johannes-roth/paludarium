@@ -11,6 +11,7 @@ FILE are the translated files. Runs:
   4. check_links.py     all links and anchors in the repository
   5. build.py --check   assembly plan: no warnings, generated files up to date
   6. check_netlist.py   connections.json against the base ref
+  7. check_safety_words.py  must, never, only, negations line by line (E139)
 
 Step 5 generates the plan again. If only the date "erzeugt" changes, the old
 files are put back. If more changes, the new files stay: commit them.
@@ -77,6 +78,7 @@ def main():
         ("check_links", run(py + [f"{TOOLS}/check_links.py"])[0]),
         ("build.py --check", plan_check()),
         ("check_netlist", run(py + [f"{TOOLS}/check_netlist.py", "--base", args.base])[0]),
+        ("check_safety_words", run(py + [f"{TOOLS}/check_safety_words.py", "--base", args.base] + files)[0]),
     ]
     print("Summary")
     for name, code in results:
