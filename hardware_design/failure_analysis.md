@@ -12,7 +12,7 @@ Here every part is gone through: How can it fail, what happens then in the tank,
 
 **The rule from [review](../project/review.md):** If **nobody** stands under “Who notices?” for a dangerous consequence, a gap has been found.
 
-**Rule for measures (E104):** New hardware only if, without it, a fault can endanger the animals or the plants (plants without fog die quickly) that nobody notices, and if a few simple parts are enough. Otherwise a simple rule in the firmware or a deliberately accepted residual risk. Every additional part and every additional piece of firmware logic is itself a source of faults.
+**Rule for measures (E104):** New hardware only if, without it, a fault that nobody notices can endanger the animals or the plants (plants without fog die quickly), and if a few simple parts are enough. Otherwise a simple rule in the firmware or a deliberately accepted residual risk. Every additional part and every additional piece of firmware logic is itself a source of faults.
 
 **Rating:** **ok** = detected and protected · **accepted** = harmless or deliberately accepted ([safety](../software_design/firmware/safety.md), “Deliberately accepted residual risk”) · **Gap → MA…** = measure below · **Proposal AA-…, open** = finding from the second look at this file (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), not yet decided ([open_questions](../project/open_questions.md), “Review”). Reference designators such as M1–M6, on the other hand, are parts (the D4184 modules of the connection table).
 
@@ -45,85 +45,85 @@ A less dangerous gap that stays open: A leak sensor without supply stays silent 
 
 ---
 
-## Gemeinsame Ursachen
+## Common causes
 
-Fehler, die mehrere Schutzschichten auf einmal treffen ([review](../project/review.md), „Independence of the safety layers“).
+Faults that hit several safety layers at once ([review](../project/review.md), “Independence of the safety layers”).
 
-### I²C-Busse (zwei seit E108)
+### I²C buses (two since E108)
 
-**Was dran hängt:** Am **ersten Bus** (GPIO8/9) hängt nur der MCP23017. An ihm hängen die Gates von CO2-Ventil, Nebler und Peltier, die Abschaltung der Umwälzpumpe, die Schalter der Dosierpumpen, beide Füllstandssensoren, der Leckagesensor, die Watchdog-Leitungen und die Rückmeldungen von Hauptschalter und CO2-Schalter. Am **zweiten Bus** (GPIO4/5) hängen RTC, Lichtsensor (an einem ca. 40 cm langen Kabel in der Brücke über dem Wasser), EZO-EC und die Strommesser U13, U14 (E108). Bis E108 hing alles an einem Bus.
+**What is connected:** On the **first bus** (GPIO8/9) there is only the MCP23017. Connected to it are the gates of CO2 valve, fogger and Peltier, the cut-off of the circulation pump, the switches of the dosing pumps, both level sensors, the leak sensor, the watchdog lines and the feedback of the main switch and the CO2 switch. On the **second bus** (GPIO4/5) are the RTC, the light sensor (on a cable approx. 40 cm long in the bridge above the water), the EZO-EC and the current sensors U13, U14 (E108). Until E108 everything was on one bus.
 
-**Wie ein Bus hängen kann:** Ein Baustein hält die Datenleitung fest (typisch nach einem Neustart des ESP32 mitten in einer Übertragung), ein Kurzschluss im Kabel zum Lichtsensor (Kondensat in der Brücke, seit E108 nur noch am zweiten Bus), ein defekter Baustein.
+**How a bus can hang:** A chip holds the data line (typically after a restart of the ESP32 in the middle of a transfer), a short circuit in the cable to the light sensor (condensation in the bridge, since E108 only on the second bus), a faulty chip.
 
-**Was passiert, wenn der erste Bus hängt:**
-- Die Ausgänge des MCP23017 bleiben auf dem letzten Wert. Ein offenes CO2-Ventil bleibt offen, ein laufender Nebler läuft weiter.
-- Das Gerät ist blind für Füllstand und Leck. Die Schalter der Dosierpumpen frieren seit E108 ebenfalls ein. Laufen kann eine Pumpe trotzdem nur, wenn der ESP32 ihr Servo-Signal schickt.
-- Der ESP32 kann den MCP23017 nicht direkt zurücksetzen: dessen Reset hängt an EN, und EN zieht nur der Watchdog.
-- Der Watchdog merkt nichts, solange der ESP32 Lebenszeichen schickt.
+**What happens if the first bus hangs:**
+- The outputs of the MCP23017 stay at their last value. An open CO2 valve stays open, a running fogger keeps running.
+- The device is blind to water level and leak. Since E108 the switches of the dosing pumps freeze as well. A pump can still run only if the ESP32 sends its servo signal.
+- The ESP32 cannot reset the MCP23017 directly: its reset is connected to EN, and only the watchdog pulls EN.
+- The watchdog notices nothing as long as the ESP32 sends heartbeats.
 
-**Wer merkt es:** nur die Firmware. **Lücke → MA1** (MA2 ist mit E108 umgesetzt).
+**Who notices:** only the firmware. **Gap → MA1** (MA2 is implemented with E108).
 
-**MA1, Ablauf für die Firmware** (steht jetzt in der Verbindungstabelle, „Firmware implications“):
-1. **Bei einem I²C-Fehler am MCP23017** (Zeitüberschreitung, keine Antwort, ungültige Daten), der sich bei einer sofortigen Wiederholung bestätigt: Hauptschalter aus (GPIO15 hängt direkt am ESP32). Damit sind CO2, Nebler und Peltier stromlos, egal was der Expander ausgibt, und mit ihnen Heizer und Dosierpumpen. ATO und Dünger sperren. Alarm.
-2. **Bus freimachen:** neun Takte auf SCL, dann neu initialisieren. Antwortet der MCP23017 wieder: Ausgänge neu setzen, zurücklesen (MA6), Hauptschalter nach den üblichen Prüfungen wieder freigeben. Fällt der Bus öfter als dreimal in einer Stunde aus, weiter mit Schritt 3.
-3. **Gelingt das nicht, den MCP23017 über den Watchdog zurücksetzen:** Die Firmware vermerkt den Grund im Flash und schickt absichtlich keine Lebenszeichen mehr. Der Watchdog nimmt nach ca. 3 s die Freigabe weg und zieht nach ca. 30 s EN (E111), ESP32 und MCP23017 starten neu. Das zählt als Eingriff, wiederholt es sich, sperrt der Watchdog (E45).
-4. **Ist der Bus nach dem Neustart immer noch tot:** Der Hauptschalter bleibt aus, der Alarm bleibt, bis jemand nachsieht. Nach dem Reset sind alle Pins des MCP23017 hochohmig: CO2, Nebler und Peltier sind über ihre Pull-downs aus, die Umwälzpumpe läuft (E95). Auch der Heizer bleibt aus, das Wasser kühlt langsam auf Raumtemperatur ab (im Winter ca. 18 °C, das übersteht der Besatz einige Tage). Der Nebler steht ebenfalls, sein Gate hängt am MCP23017. **Kein Notbetrieb** (E104, V68 neu bewertet: Auch ein Notbetrieb könnte den Nebler nicht schalten, der Ausfall löst aber sofort Alarm aus): Ohne lesbaren Füllstand dürfte der Heizer nicht laufen (Heizen nur bei Wasserstand „OK“), und ein defekter MCP23017 könnte einen Ausgang festhalten, der mit dem Hauptschalter wieder Strom bekäme.
-5. **Lebenszeichen** nur aus einem Durchlauf, der seine Pflichtlesungen geschafft hat. Im Zustand aus Schritt 4 gehört der MCP23017 nicht mehr dazu, sonst würde der Watchdog immer wieder neu starten. Damit führt auch eine Firmware, die den Fehler übersieht, über den Watchdog zum Reset des Expanders.
+**MA1, procedure for the firmware** (now in the connection table, “Firmware implications”):
+1. **On an I²C error at the MCP23017** (timeout, no answer, invalid data) that is confirmed on an immediate retry: main switch off (GPIO15 is connected directly to the ESP32). With that CO2, fogger and Peltier are unpowered, no matter what the expander outputs, and with them heater and dosing pumps. Disable ATO and fertilizer. Alarm.
+2. **Free the bus:** nine clocks on SCL, then initialize again. If the MCP23017 answers again: set the outputs again, read them back (MA6), enable the main switch again after the usual checks. If the bus fails more than three times in one hour, continue with step 3.
+3. **If that does not work, reset the MCP23017 via the watchdog:** The firmware records the reason in flash and deliberately sends no more heartbeats. After approx. 3 s the watchdog removes the enable, and after approx. 30 s it pulls EN (E111), ESP32 and MCP23017 restart. This counts as an intervention, if it repeats, the watchdog locks out (E45).
+4. **If the bus is still dead after the restart:** The main switch stays off, the alarm stays until someone checks. After the reset all pins of the MCP23017 are high-impedance: CO2, fogger and Peltier are off through their pull-downs, the circulation pump runs (E95). The heater stays off too, the water slowly cools down to room temperature (in winter approx. 18 °C, the livestock survives that for a few days). The fogger stops as well, its gate is connected to the MCP23017. **No degraded mode** (E104, V68 reassessed: even a degraded mode could not switch the fogger, but the failure raises an alarm immediately): Without a readable water level the heater would not be allowed to run (heating only at water level “OK”), and a faulty MCP23017 could hold an output that would get power again with the main switch.
+5. **Heartbeats** only from a loop cycle that has completed its mandatory readings. In the state from step 4 the MCP23017 is no longer part of them, otherwise the watchdog would restart again and again. This way even a firmware that overlooks the fault leads, via the watchdog, to a reset of the expander.
 
-**MA2, zweiter I²C-Bus (E100, fest seit E108):** Der MCP23017 hat den ersten Bus für sich allein. RTC, Lichtsensor (mit dem langen Kabel), EZO-EC und die Strommesser hängen am zweiten Bus auf GPIO4/5. Der ESP32-S3 hat zwei I²C-Steuerungen. Ein Kurzschluss im Kabel zum Lichtsensor betrifft die Sicherheitssignale nicht mehr. Geplant war der zweite Bus erst nach dem Matrix-Test.
+**MA2, second I²C bus (E100, fixed since E108):** The MCP23017 has the first bus to itself. RTC, light sensor (with the long cable), EZO-EC and the current sensors are on the second bus on GPIO4/5. The ESP32-S3 has two I²C controllers. A short circuit in the cable to the light sensor no longer affects the safety signals. At first the second bus was planned only after the matrix test.
 
-**Was passiert, wenn der zweite Bus hängt** (Kondensat am Kabel zum Lichtsensor, Übersprechen vom HUB75-Kabel, ein defektes Modul): RTC, Lichtsensor, EZO-EC, U13 und U14 sind gleichzeitig unlesbar. Die Lasten laufen weiter, nur die Messungen fehlen. **Wer merkt es:** die Firmware (keine Antwort, E109), Alarm. Der Nebler ist dann nur noch über F4 geschützt, die Überstrom-Regel (E115) greift nicht. MA1 gilt bisher nur für den ersten Bus. **Vorschlag AA-11, offen:** Bus freimachen und Fehler zählen auch für den zweiten Bus, I²C-Kabel nicht im Bündel mit dem HUB75-Kabel, Adern verdrillt.
+**What happens if the second bus hangs** (condensation on the cable to the light sensor, crosstalk from the HUB75 cable, a faulty module): RTC, light sensor, EZO-EC, U13 and U14 are unreadable at the same time. The loads keep running, only the measurements are missing. **Who notices:** the firmware (no answer, E109), alarm. The fogger is then protected only by F4, the overcurrent rule (E115) does not take effect. So far MA1 applies only to the first bus. **Proposal AA-11, open:** freeing the bus and counting errors also for the second bus, I²C cables not in a bundle with the HUB75 cable, cores twisted.
 
-### Versorgung
+### Supply
 
-| Ursache | Was ausfällt | Folge | Bewertung |
+| Cause | What fails | Consequence | Rating |
 |---|---|---|---|
-| Netzteil aus | alles | Keine Regelung, Umwälzpumpe steht. Das Wasser puffert die Temperatur über Stunden. Der Wächter in der Cloud bemerkt das verstummte Gerät | akzeptiert ([safety](../software_design/firmware/safety.md)) |
-| 5-V-Buck U1 aus oder F1 durch | ESP32, Watchdog, Matrix, Sensoren, Umwälzpumpe | Hauptschalter aus (kein Signal von ESP32 und Watchdog), alle Lasten aus. Umwälzpumpe steht. Wächter | akzeptiert |
-| 5-V-Buck U1 reicht 12 V durch | alles am 5-V-Kreis bekommt 12 V | ESP32-Board, Pegelwandler, Matrix, Füllstandssensoren und Umwälzpumpe werden vermutlich zerstört. Der Watchdog überlebt (Regler bis 13,2 V, V54), ohne Lebenszeichen bleibt der Hauptschalter aus. Selten | akzeptiert (E104, eine Schutzdiode würde kaum helfen) |
-| 3,3-V-Regler des DevKitC aus | ESP32, MCP23017, alle 3,3-V-Sensoren | Hauptschalter aus, MCP-Ausgänge hochohmig. **Die Umwälzpumpe läuft weiter** (Pull-up auf 5 V, E95). Watchdog zählt Eingriffe und sperrt. Wächter. **Die Matrix kann mit einer Zeile dauerhaft hell leuchten** (R20 hält OE ohne 3,3 V nicht mehr hoch, FD05), im Gerät bleibt das stumm | ok für Tiere und Pflanzen. Matrix akzeptiert mit Bedienhinweis (E116) |
-| Signalmasse A07 lose | ESP32 und Sensoren verlieren ihren Bezug | Ströme suchen sich Wege über Signalleitungen, Verhalten unbestimmt. Beim Aufbau Lötstellen der Masse prüfen | akzeptiert (Bauhinweis) |
+| Power supply off | everything | No control, circulation pump stops. The water buffers the temperature for hours. The alive-signal monitor in the cloud notices that the device has gone silent | accepted ([safety](../software_design/firmware/safety.md)) |
+| 5 V buck converter U1 off or F1 blown | ESP32, watchdog, matrix, sensors, circulation pump | Main switch off (no signal from ESP32 and watchdog), all loads off. Circulation pump stops. Alive-signal monitor | accepted |
+| 5 V buck converter U1 passes 12 V through | everything on the 5 V circuit gets 12 V | ESP32 board, level shifter, matrix, level sensors and circulation pump are probably destroyed. The watchdog survives (regulator up to 13.2 V, V54), without heartbeats the main switch stays off. Rare | accepted (E104, a protection diode would hardly help) |
+| 3.3 V regulator of the DevKitC off | ESP32, MCP23017, all 3.3 V sensors | Main switch off, MCP outputs high-impedance. **The circulation pump keeps running** (pull-up to 5 V, E95). Watchdog counts interventions and locks out. Alive-signal monitor. **The matrix can light one row brightly all the time** (without 3.3 V, R20 no longer holds OE high, FD05), the device itself stays silent about it | ok for animals and plants. Matrix accepted with an operating note (E116) |
+| Signal ground A07 loose | ESP32 and sensors lose their reference | Currents find their way over signal lines, behavior undefined. During assembly check the solder joints of the ground | accepted (build note) |
 
-### Hauptschalter als gemeinsame zweite Schicht
+### Main switch as a shared second layer of protection
 
-Jede Last hinter dem Hauptschalter hat zwei Schalter in Reihe (E6). Fällt einer davon still aus, ist das zunächst harmlos. Gefährlich wird es erst mit dem zweiten Fehler, und bis dahin weiß niemand, dass die Reserve fehlt. Beim Hauptschalter betrifft das alle Lasten auf einmal: Q1 durchlegiert, Q2 oder Q3 durchlegiert, R1 offen (dann bleibt das Gate nach dem Abschalten geladen). **Lücke → MA3.**
+Every load behind the main switch has two switches in series (E6). If one of them fails silently, that is harmless at first. It becomes dangerous only with the second fault, and until then nobody knows that the reserve is missing. At the main switch this affects all loads at once: Q1 shorted, Q2 or Q3 shorted, R1 open (then the gate stays charged after switching off). **Gap → MA3.**
 
-**MA3, Rückmeldung und Selbsttest (E101):** Ein Spannungsteiler von `+12V_SW` auf einen freien Eingang des MCP23017 (GPB6) zeigt, ob hinter dem Hauptschalter Spannung ist. Beim Start testet die Firmware jede Stufe einzeln, bevor sie Lasten einschaltet:
+**MA3, feedback and self-test (E101):** A voltage divider from `+12V_SW` to a free input of the MCP23017 (GPB6) shows whether there is voltage behind the main switch. At start the firmware tests every stage on its own before it switches on loads:
 
-| Schritt | ESP32-Freigabe | Watchdog-Freigabe | erwartet an `+12V_SW` | Wenn nicht: defekt ist |
+| Step | ESP32 enable | Watchdog enable | expected at `+12V_SW` | If not, faulty is |
 |---|---|---|---|---|
-| 1 | aus | aus (noch keine Lebenszeichen) | aus | Q1 durchlegiert, oder Q2 und Q3 beide |
-| 2 | an | aus | aus | Q3 durchlegiert oder der Watchdog gibt zu früh frei |
-| 3 | aus | an | aus | Q2 durchlegiert |
-| 4 | an | an | an, nach ca. 3 ms | Q1 offen, R2 offen, Kette unterbrochen |
-| 5 | aus (Wegnehmen prüfen) | an | aus nach höchstens ca. 10 s | R1 offen, Q1 hängt |
+| 1 | off | off (no heartbeats yet) | off | Q1 shorted, or Q2 and Q3 both |
+| 2 | on | off | off | Q3 shorted or the watchdog enables too early |
+| 3 | off | on | off | Q2 shorted |
+| 4 | on | on | on, after approx. 3 ms | Q1 open, R2 open, chain broken |
+| 5 | off (check the removal) | on | off after at most approx. 10 s | R1 open, Q1 stuck |
 
-Voraussetzung: Der Watchdog gibt erst frei, wenn er Lebenszeichen bekommt (Programm des ATtiny, [open_questions](../project/open_questions.md)). Schritt 5 dauert, weil sich die Kondensatoren hinter Q1 erst über den Spannungsteiler entladen. Schlägt ein Schritt fehl: Alarm, **der Betrieb läuft weiter** (E110). Eine fehlende Schutzschicht allein ist keine Gefahr, gesperrte Heizer und Nebler wären es. Vor E110 blieben die betroffenen Lasten gesperrt.
+Precondition: The watchdog enables only when it receives heartbeats (program of the ATtiny, [open_questions](../project/open_questions.md)). Step 5 takes time, because the capacitors behind Q1 first have to discharge through the voltage divider. If a step fails: alarm, **operation continues** (E110). A missing layer of protection alone is no danger, a disabled heater and fogger would be. Before E110 the affected loads stayed disabled.
 
-**Einschränkung (Vorschlag AA-05, offen):** Die Schritte 1 und 2 brauchen einen Watchdog, der noch nicht freigibt. Nach einem Software-Neustart (Update über WLAN, schneller Absturz, Brownout) fehlen die Lebenszeichen aber kürzer als 3 s, die Freigabe bleibt an (E111). Dann laufen nur die Schritte 3 bis 5, ein durchlegierter Q3 bliebe womöglich monatelang unbemerkt. Vorschlag: Schritte 1 und 2 nur, wenn GPB3 „gibt nicht frei“ zeigt, sonst Hinweis „Selbsttest unvollständig“. Im Bauteiltest die Lebenszeichen dafür absichtlich ca. 3 s anhalten, nach jedem Update und z. B. monatlich.
+**Limitation (Proposal AA-05, open):** Steps 1 and 2 need a watchdog that does not enable yet. After a software restart (OTA update, fast crash, brownout), however, the heartbeats are missing for less than 3 s, the enable stays on (E111). Then only steps 3 to 5 run, a shorted Q3 might stay unnoticed for months. Proposal: steps 1 and 2 only if GPB3 shows “does not enable”, otherwise the notice “Self-test incomplete”. For this, deliberately hold back the heartbeats for approx. 3 s in the component test, after every update and e.g. monthly.
 
-**Nur beim Start (E101, E104).** Im laufenden Betrieb gibt der Watchdog frei, und abschalten lässt er sich nur, indem der ESP32 keine Lebenszeichen mehr schickt. Jeder solche Ausfall zählt für die Sperre (E45, E111), ein Test in jeder Wartung wäre also jedes Mal ein Eingriff. Vor E111 hätte er außerdem jedes Mal einen Neustart bedeutet. Stattdessen lässt sich der Test von Hand im Bauteiltest auslösen (Neustart, dann die fünf Schritte, siehe aber die Einschränkung oben). Ein Schalter, der zwischen zwei Starts ausfällt, bleibt bis zum nächsten Start unbemerkt. Das ist akzeptiert: Gefährlich wird erst ein zweiter Fehler.
+**Only at start (E101, E104).** During operation the watchdog enables, and it can be switched off only by the ESP32 sending no more heartbeats. Every such failure counts toward the lockout (E45, E111), so a test in every maintenance would be an intervention every time. Before E111 it would also have meant a restart every time. Instead the test can be triggered by hand in the component test (restart, then the five steps, but see the limitation above). A switch that fails between two starts stays unnoticed until the next start. This is accepted: Only a second fault becomes dangerous.
 
 ### Firmware
 
-Die Firmware steuert alle Lasten und liest alle Sensoren. Der Watchdog prüft nur, ob sie lebt, nicht, ob sie richtig regelt. Das ist bewusst akzeptiert ([safety](../software_design/firmware/safety.md), „Deliberately accepted residual risk“). Die Maßnahmen dieser Analyse verschieben aber einige Fehler von „niemand merkt es“ zu „die Firmware kann es prüfen“: Rückmeldungen (MA3, MA4), Zurücklesen (MA6) und Strommessung (MA10).
+The firmware controls all loads and reads all sensors. The watchdog only checks whether it is alive, not whether it controls correctly. This is deliberately accepted ([safety](../software_design/firmware/safety.md), “Deliberately accepted residual risk”). The measures of this analysis, however, move some faults from “nobody notices” to “the firmware can check it”: feedback (MA3, MA4), reading back (MA6) and current measurement (MA10).
 
-### Nässe an Kabeln nach außen
+### Wet external cables
 
-Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: Umwälzpumpe (im Wasser), Füllstandssensoren und Temperaturfühler (im Wasser), Leckagesensor (Rucksackboden), Matrix, Lichtsensor, Encoder (Brücke). Die 12-V-Lasten haben je eine Sicherung (E48). Die 5-V- und 3,3-V-Abgänge hatten keine: Ein nasses Kabel hätte den ganzen 5-V-Kreis zusammenbrechen lassen, also auch ESP32, Watchdog und Alarm. **Lücke → MA5.**
+Cables that leave the enclosure or lie in the bridge above the water: circulation pump (in the water), level sensors and temperature probes (in the water), leak sensor (backpack bottom), matrix, light sensor, encoder (bridge). The 12 V loads have one fuse each (E48). The 5 V and 3.3 V outgoing external connections had none: A wet cable would have brought down the whole 5 V circuit, including ESP32, watchdog and alarm. **Gap → MA5.**
 
-**MA5, Abgänge absichern (E103):** Umwälzpumpe und Matrix bekommen je eine eigene Feinsicherung im selben Halter wie F1–F6, **flink** (F7 1 A F, F8 2,5 A F). Flink, weil der 5-V-Wandler einen Kurzschluss selbst auf wenige Ampere begrenzt: Bei so wenig Überstrom bräuchte eine träge Sicherung Sekunden bis Minuten. Möglich ist, dass das Gerät dabei einmal neu startet, danach läuft es ohne das betroffene Teil weiter (Test in [open_questions](../project/open_questions.md)). **Nicht belegt ist, ob F7 und F8 überhaupt auslösen** (S4-02 in [15_review_protokoll](../archive/15_review_protokoll.md)): Geht der 5-V-Wandler bei einem Kurzschluss in einen Hiccup-Betrieb mit wenig mittlerem Strom, bricht der 5-V-Kreis womöglich immer wieder ein, und im Gerät merkt es niemand, nur der Wächter. Test vor dem Einbau ins Becken, Plan B erst danach (E104). Die Sensoren bekommen je 47 Ω in ihrer Versorgung, das begrenzt einen Kurzschluss auf ca. 0,1 A. Die Widerstände sind so stark gewählt (0,6 W, an den 5-V-Füllstandssensoren 1 W), dass sie einen Kurzschluss auch über Tage aushalten. Der Encoder braucht nichts: Sein Kabel führt keine Versorgung, die Pull-ups sitzen auf der Hauptplatine.
+**MA5, fusing the outgoing connections (E103):** Circulation pump and matrix each get their own fuse in the same holder as F1–F6, **fast-acting** (F7 1 A F, F8 2.5 A F). Fast-acting, because the 5 V converter itself limits a short circuit to a few amperes: with so little overcurrent a time-delay fuse would need seconds to minutes. It is possible that the device restarts once in the process, after that it keeps running without the affected part (test in [open_questions](../project/open_questions.md)). **It is not established whether F7 and F8 blow at all** (S4-02 in [15_review_protokoll](../archive/15_review_protokoll.md)): If the 5 V converter goes into hiccup mode with little average current on a short circuit, the 5 V circuit may collapse again and again, and nobody in the device notices, only the alive-signal monitor. Test before installing it at the tank, plan B only after that (E104). The sensors get 47 Ω each in their supply, that limits a short circuit to approx. 0.1 A. The resistors are rated so strongly (0.6 W, at the 5 V level sensors 1 W) that they withstand a short circuit even for days. The encoder needs nothing: Its cable carries no supply, the pull-ups sit on the main board.
 
-### Wasser als Leiter (AA-15)
+### Water as a conductor (AA-15)
 
-Über das Beckenwasser sind alle Teile im Wasser leitend verbunden: Temperaturfühler, Füllstandssensoren, Umwälzpumpe, Mistflow (Wassersensor und Schwingplatte), Heizer, später die EC-Sonde. Hat eines davon eine Verbindung zu GND, überbrückt es geschaltete Massen (z. B. die der Umwälzpumpe), und Gleichstrom durchs Wasser löst mit der Zeit Metall aus Hülsen und Kontakten. Darauf reagieren Garnelen empfindlich. Der Fehler ist still.
+Through the tank water all parts in the water are conductively connected: temperature probes, level sensors, circulation pump, Mistflow (water sensor and vibration plate), heater, later the EC probe. If one of them has a connection to GND, it bridges switched negatives (e.g. that of the circulation pump), and direct current through the water dissolves metal from sleeves and contacts over time. Shrimp react sensitively to this. The fault is silent.
 
-**Was schützt:** die Regel in den Netzen der [Verbindungstabelle](connection_table.md) und die Messung Teil für Teil vor dem Einbau ([open_questions](../project/open_questions.md), „Water as a conductor“). **Vorschlag AA-15, offen:** Bei ausgeschaltetem Nebler liegt `NEB_GND` auf ca. 12 V. Fließt Strom übers Wasser nach GND, läuft er durch U13. Eine Schwelle von wenigen mA für „Strom bei ausgeschalteter Last“ (E109) würde so einen Leckpfad am Mistflow erkennen, bei der Umwälzpumpe in der Wartung über U14.
+**What protects:** the rule in the nets of the [connection table](connection_table.md) and the measurement part by part before installation ([open_questions](../project/open_questions.md), “Water as a conductor”). **Proposal AA-15, open:** With the fogger switched off, `NEB_GND` sits at approx. 12 V. If current flows through the water to GND, it runs through U13. A threshold of a few mA for “current with the load switched off” (E109) would detect such a leakage path at the Mistflow, for the circulation pump in maintenance via U14.
 
-### Wärme und Feuchte im Gehäuse (AA-16, AA-17)
+### Heat and moisture in the enclosure (AA-16, AA-17)
 
-- **Wärme:** Bis Prio 6 gibt es keinen Lüfter. CO2-Spule (ca. 5 W über die CO2-Zeit), Boost (ca. 3 W in Nebelsessions), U1, Q1, der Shunt von U13 und der ESP32 bringen tagsüber grob 8–12 W ins Gehäuse. Ein Teil davon kann über die Rückwand ins Becken gehen und rückt im Sommer die Obergrenze von 27 °C (E105) näher. Gehäuseluft und Feuchte über einen CO2-Tag mit Nebel messen, Deckel zu ([open_questions](../project/open_questions.md)). Über ca. 45 °C Lüftungsschlitze.
-- **Feuchte auf der Hauptplatine (Vorschlag AA-17, offen):** Hochohmige Eingänge (Leck an GPB2, GPB3, die Eingänge des ATtiny) sind empfindlich für *Kriechströme* über einen Feuchtefilm. Ein Film nach GND verdeckt ein echtes Leck, einer nach 3,3 V meldet eines. Benachbarte Klemmen mit 12 V Unterschied am D4184 können mit der Zeit überbrückt werden. Vorschlag: Leck-Signal in der Firmware entprellen (z. B. 2–5 s stabil), nach dem Breadboard Schutzlack erwägen (E104).
+- **Heat:** Up to Prio 6 there is no fan. CO2 coil (approx. 5 W over the CO2 time), boost converter (approx. 3 W in fog sessions), U1, Q1, the shunt of U13 and the ESP32 bring roughly 8–12 W into the enclosure during the day. Part of it can go through the rear wall into the tank and in summer brings the upper limit of 27 °C (E105) closer. Measure enclosure air and humidity over a CO2 day with fog, lid closed ([open_questions](../project/open_questions.md)). Above approx. 45 °C ventilation slots.
+- **Moisture on the main board (Proposal AA-17, open):** High-impedance inputs (leak at GPB2, GPB3, the inputs of the ATtiny) are sensitive to *leakage currents* through a film of moisture. A film to GND hides a real leak, one to 3.3 V reports one. Neighboring terminals with 12 V difference at the D4184 can be bridged over time. Proposal: debounce the leak signal in the firmware (e.g. stable for 2–5 s), consider conformal coating after the breadboard (E104).
 
 ---
 
