@@ -1,37 +1,37 @@
 ---
 type: topic
 status: current
-description: Umwälzpumpe JYC-D1022 (flintronic D1) als Ersatz für die DOOA-Pumpe mit Auswahl, Aufschriften, technischen Daten und Anschluss.
+description: Circulation pump JYC-D1022 (flintronic D1) as a replacement for the DOOA pump, with selection, labels, technical data and connection.
 decisions: [E76, E95, E99]
 ---
-# Umwälzpumpe: Ersatz für die DOOA-Pumpe
+# Circulation pump: replacement for the DOOA pump
 
-**Herkunft der Angaben:** nach Fotos von Verpackung und Pumpe ([E76](../../project/decisions.md)). `[Typenschild]` = Gravur auf der Pumpe, `[gemessen]` = selbst ausprobiert, `[Einschätzung]` = eigene Ableitung.
+**Source of the data:** from photos of the packaging and the pump ([E76](../../project/decisions.md)). `[nameplate]` = engraving on the pump, `[measured]` = tried out ourselves, `[estimate]` = our own derivation.
 
-Statt der Original-Pumpe des Terra 30 läuft eine Pumpe von Amazon. Verpackung und Gerät nennen verschiedene Namen und Nummern, deshalb hier alles an einem Ort.
+Instead of the Terra 30's original pump, a pump from Amazon runs. The packaging and the pump itself give different names and numbers, so everything is gathered here in one place.
 
-## Auswahl
+## Selection
 
-Mehrere Pumpen wurden ausprobiert. Diese war die **leiseste** (wichtig im Schlafzimmer), und der **Durchfluss passt** für die Kaskade `[gemessen]`. Welche Pumpen sonst getestet wurden, ist nicht festgehalten.
+Several pumps were tried. This one was the **quietest** (important in the bedroom), and the **flow rate fits** the cascade `[measured]`. Which other pumps were tested is not recorded.
 
-## Aufschriften und technische Daten
+## Labels and technical data
 
-**Wie man sie wiederfindet:**
+**How to find it again:**
 
-| Quelle | Aufschrift |
+| Source | Label |
 |---|---|
-| Händlername (Amazon-Angebot, Verpackung) | **flintronic D1** |
-| Verpackungsetikett, Produktzeile | „Submersible pump“, „FLI-A7-CE标-加工成品-3W USB (D-1022)“, chinesisch „直流水泵底吸“ (Gleichstrom-Wasserpumpe, Ansaugung unten) |
-| Pumpe selbst (Gravur) | **JIAYAOCHENG JYC-D1022**, „DC Submersible Pump“ |
-| Weitere Nummern auf dem Verpackungsetikett | X001Z10169 (Strichcode), 3040711, D4976814 (Bedeutung unklar, vermutlich Händler-/Lagernummern) |
+| Retailer name (Amazon listing, packaging) | **flintronic D1** |
+| Packaging label, product line | “Submersible pump”, “FLI-A7-CE标-加工成品-3W USB (D-1022)”, Chinese “直流水泵底吸” (DC water pump, bottom suction) |
+| Pump itself (engraving) | **JIAYAOCHENG JYC-D1022**, “DC Submersible Pump” |
+| Other numbers on the packaging label | X001Z10169 (barcode), 3040711, D4976814 (meaning unclear, probably retailer/warehouse numbers) |
 
-**Technische Daten (Gravur auf der Pumpe)** `[Typenschild]`: DC 5 V, 1–3 W, Hmax 0–120 cm, Qmax 0–150 L/h, IPX8 (dauerhaft untertauchbar), CE-Zeichen. Quadratisches Gehäuse, Kabel schwarz.
+**Technical data (engraving on the pump)** `[nameplate]`: DC 5 V, 1–3 W, Hmax 0–120 cm, Qmax 0–150 L/h, IPX8 (permanently submersible), CE mark. Square housing, black cable.
 
-**Hersteller laut Verpackung:** Shenzhen Xing Jia Yi Ke Ji You Xian Gong Si (China, Shenzhen). EU-Vertreter: Buren Sp. z o.o., Warschau (info@buren.pl). UK-Vertreter: Legaltank Ltd, London. Die Pumpe trägt den Markennamen Jiayaocheng, verkauft wird sie als flintronic: Das ist dieselbe Pumpe, die Verpackung nennt den Händlernamen, das Gerät den Herstellernamen.
+**Manufacturer according to the packaging:** Shenzhen Xing Jia Yi Ke Ji You Xian Gong Si (China, Shenzhen). EU representative: Buren Sp. z o.o., Warsaw (info@buren.pl). UK representative: Legaltank Ltd, London. The pump carries the brand name Jiayaocheng, sold as flintronic: it is the same pump, the packaging gives the retailer name, the pump itself the manufacturer name.
 
-**Zu den verwirrenden Angaben:**
-- „**3W USB**“ auf der Verpackung heißt: 5-V-Pumpe mit USB-Stecker (USB liefert 5 V). Die Pumpe selbst braucht kein USB-Protokoll, nur 5 V Gleichspannung. **Anschluss (E95, E99):** Stecker abschneiden, Kabel durch die Kabelverschraubung, dann einen JST-XH-Stecker anlöten. Der USB-Stecker passt nicht durch die Kabelverschraubung, und sein Metallgehäuse dürfte die geschaltete Masse nicht berühren.
-- „**1–3 W**“ ist der Bereich, in dem sie je nach Gegendruck arbeitet. Für die Stromplanung zählt der Höchstwert 3 W (ca. 0,6 A, [power_supply](../power_supply.md)).
-- „**Hmax 120 cm**“ und „**Qmax 150 L/h**“ sind Höchstwerte, die nicht gleichzeitig erreicht werden. Im Terra 30 sind Förderhöhe und Durchflussregler bremsend, der echte Durchfluss liegt darunter `[Einschätzung]`.
+**On the confusing information:**
+- “**3W USB**” on the packaging means: a 5 V pump with a USB plug (USB supplies 5 V). The pump itself needs no USB protocol, just 5 V DC. **Connection (E95, E99):** cut off the plug, run the cable through the cable gland, then solder on a JST-XH connector. The USB plug does not fit through the cable gland, and its metal housing should not touch the switched negative.
+- “**1–3 W**” is the range it works in depending on back pressure. For the power planning the maximum value of 3 W counts (approx. 0.6 A, [power_supply](../power_supply.md)).
+- “**Hmax 120 cm**” and “**Qmax 150 L/h**” are maximum values that are not reached at the same time. In the Terra 30, lift height and flow rate controller act as brakes, so the real flow is lower `[estimate]`.
 
-**Offen:** Reicht die Förderung für eine halb gefüllte Kaskadenrinne (Voraussetzung für den Mistflow)? Steht in [open_questions](../../project/open_questions.md).
+**Open:** Does the output suffice for a half-filled cascade spillway (a requirement for the Mistflow)? See [open_questions](../../project/open_questions.md).
