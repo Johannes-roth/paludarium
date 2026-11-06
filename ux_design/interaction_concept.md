@@ -99,7 +99,7 @@ If an alarm or the advance warning of maintenance appears while you are operatin
 
 Whoever is not operating at the moment is not snatched away anyway: After the timeout the device is home, at the next wake-up the alarm page is the first thing there.
 
-Why this works: **On the device seconds never count.** Everything that has to be fast, the device does itself (main switch, watchdog, runtime limits, built-in heater thermostat, E6, E7). Alarms to humans concern situations that develop over minutes or hours, and the reaction is mostly physical (pull the plug, wipe up water).
+Why this works: **On the device seconds never count.** Everything that has to be fast, the device does itself (main switch, watchdog, run-time limits, built-in heater thermostat, E6, E7). Alarms to humans concern situations that develop over minutes or hours, and the reaction is mostly physical (pull the plug, wipe up water).
 
 **Acknowledging:** On the alarm page there is a button “Seen” (working title, same word as in the web app). “End alarm” would be wrong because acknowledging does not end the problem (E16). **Acknowledging changes only the sound, never the information:** Sound and escalation stop, the page stays with the same text until the value is normal again. Only the button changes.
 
