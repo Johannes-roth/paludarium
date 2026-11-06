@@ -1,134 +1,134 @@
 ---
 type: topic
 status: current
-description: Stromversorgung mit dem externen Netzteil, Strombedarf der 12-V-Schiene und Absicherung jedes Zweigs mit Werten, Bauform und Zusammenspiel mit dem Netzteil.
+description: Power supply with the external PSU, current demand of the 12 V rail and fusing of every branch with values, form factor and interaction with the PSU.
 decisions: [E30, E48, E49, E73, E80, E81, E87, E103, E112]
 ---
-# Stromversorgung
+# Power supply
 
-## Netzteil
+## Power supply unit (PSU)
 
-### Warum extern
+### Why external
 
-Ein offenes Industrienetzteil (z. B. Meanwell LRS-200-12) wäre das größte Bauteil im Gerät. Es hat blanke 230-V-Schraubklemmen und müsste berührungssicher eingebaut werden, was effektiv noch mehr Platz kostet. Ein geschlossenes Tischnetzteil („Laptop-Brick“) der Meanwell-GST-Serie bietet dieselbe Qualität:
+An open industrial power supply (e.g. Meanwell LRS-200-12) would be the biggest part in the device. It has bare 230 V screw terminals and would have to be built in touch-safe, which effectively costs even more space. A closed desktop power supply (“laptop brick”) of the Meanwell GST series offers the same quality:
 
-- kein Gehäusebau, keine offene Netzspannung im Gerät
-- liegt unsichtbar hinter dem Schrank, am Becken kommt nur ein dünnes 12-V-Kabel an
-- im Defektfall ohne Werkzeug tauschbar
+- no enclosure building, no exposed mains voltage in the device
+- lies out of sight behind the cabinet, only a thin 12 V cable arrives at the tank
+- replaceable without tools if it fails
 
-| Modell | Leistung | Maße (ca.) | Wann |
+| Model | Power | Dimensions (approx.) | When |
 |---|---|---|---|
-| GST160A12 | 12 V / 11,5 A | 168 × 62 × 36 mm (etwa halbes Volumen des LRS-200) | Nur mit Lastmanagement (Nebler ⟷ Peltier verriegelt) |
-| **GST220A12 (gewählt)** | 12 V / 15 A | 200 × 98 × 39 mm | Ohne Lastmanagement, volle Reserve für alle Fälle |
+| GST160A12 | 12 V / 11.5 A | 168 × 62 × 36 mm (about half the volume of the LRS-200) | Only with load management (fogger ⟷ Peltier interlocked) |
+| **GST220A12 (chosen)** | 12 V / 15 A | 200 × 98 × 39 mm | Without load management, full reserve for all cases |
 
-**Nicht kleiner** als 160 W (etwa die ganz kompakten 100-W-Adapter): Das Peltier allein zieht 6,5 A, und ein dauerhaft an der Belastungsgrenze laufendes Netzteil wird heiß und altert schnell.
+**Not smaller** than 160 W (such as the very compact 100 W adapters): the Peltier alone draws 6.5 A, and a power supply that runs permanently at its load limit gets hot and ages quickly.
 
-### Lastmanagement
+### Load management
 
-Nicht nötig: Das GST220A12 trägt auch den ungünstigsten Fall (siehe „Strombedarf“ unten). Die Verriegelung Nebler ⟷ Peltier bleibt als Reserve in der Firmware (E30).
+Not needed: the GST220A12 carries even the worst case (see “Current demand” below). The fogger ⟷ Peltier interlock stays in the firmware as a reserve (E30).
 
-### Zu beachten
+### Keep in mind
 
-- **DC-Stecker und Buchse (E81):** Standardvariante **GST220A12-R7B**, 4-poliger Power-DIN-Stecker mit Verriegelung, Kabel 4 × 16 AWG (1 m), je zwei Adern pro Pol: Pin 1 und 4 Plus, Pin 2 und 3 Minus `[Datenblatt]`. Am Gerät die Einbaubuchse **Kycon KPJX-PM-4S** (7,5 A pro Kontakt, also 15 A pro Pol), von dort je Pol eine Ader 2,5 mm² zu den Schraubklemmen. Der Knubbel am Kabel vor dem Stecker ist ein Ferritkern gegen Funkstörungen und bleibt dran.
-- **Minus liegt auf Schutzleiter:** Laut Datenblatt ist −V mit dem Schutzleiter (FG) des Netzsteckers verbunden. Die Masse des ganzen Geräts ist damit geerdet, die [Verbindungstabelle](connection_table.md) führt das beim Netz `GND`.
-- **Verwechslungsschutz durch Beschriftung (E80):** CO2-Ventil, Nebler und Heizer enden alle in einem Hohlstecker, Mistflow und CO2-Ventil nachweislich im selben. Statt verschiedener Steckerformen werden Kabel und Anschlüsse am Gerät eindeutig beschriftet. Vertauscht würde z. B. das CO2-Ventil öffnen, sobald geheizt wird.
-- **Kabellänge kurz halten bzw. Querschnitt ausreichend wählen**, damit bei 10 A kein nennenswerter Spannungsabfall entsteht.
-- **Keine Hauptsicherung (E49):** Eingangsbuchse, Kabel bis zur Verteilung, Hauptschalter und Leiterbahnen bis zu den Zweigsicherungen werden deshalb für die Strombegrenzung des Netzteils ausgelegt, also für **20 A** (z. B. 2,5 mm², verlötet oder Schraubklemme, keine Stiftleiste). Die Sicherungen sitzen wie im Abschnitt „Absicherung“ beschrieben.
-- **Überlastverhalten:** Das GST220A12 schaltet bei 105–135 % Last und bei Kurzschluss in den **Hiccup-Modus**: Es schaltet kurz ab und versucht es dann erneut. Es liefert also höchstens ca. 16–20 A. Folgen siehe „Absicherung“.
+- **DC plug and socket (E81):** Standard variant **GST220A12-R7B**, 4-pin power DIN plug with locking, cable 4 × 16 AWG (1 m), two cores per pole: pins 1 and 4 plus, pins 2 and 3 minus `[datasheet]`. On the device the panel-mount socket **Kycon KPJX-PM-4S** (7.5 A per contact, so 15 A per pole), from there one core of 2.5 mm² per pole to the screw terminals. The lump on the cable in front of the plug is a ferrite core against radio interference and stays on.
+- **Minus is on protective earth:** According to the datasheet, −V is connected to the protective earth (FG) of the mains plug. The ground of the whole device is thus earthed, the [connection table](connection_table.md) notes this at the net `GND`.
+- **Protection against mix-ups by labeling (E80):** CO2 valve, fogger and heater all end in a DC barrel connector, Mistflow and CO2 valve verifiably in the same one. Instead of different plug shapes, cables and connectors on the device are labeled unambiguously. If they were swapped, the CO2 valve would, for example, open as soon as heating starts.
+- **Keep the cable short or choose a sufficient cross-section**, so that at 10 A there is no significant voltage drop.
+- **No main fuse (E49):** The input socket, the cable up to the distribution, the main switch and the traces up to the branch fuses are therefore rated for the current limiting of the power supply, i.e. for **20 A** (e.g. 2.5 mm², soldered or screw terminal, no pin header). The fuses sit as described in the section “Fusing”.
+- **Overload behavior:** The GST220A12 switches into **hiccup mode** at 105–135 % load and on a short circuit: it switches off briefly and then tries again. So it delivers at most approx. 16–20 A. Consequences see “Fusing”.
 
-### Strombedarf (12-V-Schiene)
+### Current demand (12 V rail)
 
-*Annahmen: Nebler hinter dem Hauptschalter (E46), Dosierpumpen DFR0523 (E36, E42), Matrix im 5-V-Kreis.*
+*Assumptions: fogger behind the main switch (E46), dosing pumps DFR0523 (E36, E42), matrix in the 5 V circuit.*
 
-Höchstwerte je Zweig, gemessen am 12-V-Eingang:
+Maximum values per branch, measured at the 12 V input:
 
-| Zweig | Last | Strom | Sicherung |
+| Branch | Load | Current | Fuse |
 |---|---|---|---|
-| F1 · 5-V-Kreis | ESP32 (Spitze 0,35 A beim Senden über WLAN), Matrix (Firmware deckelt auf 1 A, ungedeckelt bis 2 A, [led_matrix](display_and_controls/led_matrix.md)), Umwälzpumpe (0,6 A), Rest ca. 0,25 A (Sensoren, Pegelwandler, Watchdog, Piezo). Zusammen bei 5 V: üblich ca. 0,6 A, mit Deckel bis 2,2 A, ohne Deckel bis 3,2 A. Wirkungsgrad des Buck ca. 90 % | üblich 0,3 A, mit Deckel 1,0 A, ohne Deckel 1,5 A | 3 A |
-| F2 · Peltier + Lüfter | AQ-75C (75 W laut Typenschild) + Noctua | 6,5 A | 10 A |
-| F3 · Heizer | 1–2× Nissō Super Mini 20 W (E71) | 1,7 / 3,3 A | 5 A |
-| F4 · Nebler | Mistflow 24 V / 1 A über Boost, mit Wandlerverlust ca. 27 W | 2,2 A | 4 A |
-| F5 · Pumpen-Buck | DFR0523: Motor 5 W bei 6 V, Treiber bis 1,8 A (Datenblatt). Pro Pumpe üblich ca. 0,5 A, höchstens 1,0 A | eine 1,0 A, beide 2,0 A | 3,15 A |
-| F6 · CO2-Ventil | geschätzt, gemessen wird mit der Prüfliste in [co2](actuators/co2.md) | 0,45 A | 2 A |
+| F1 · 5 V circuit | ESP32 (peak 0.35 A when transmitting over Wi-Fi), matrix (firmware caps at 1 A, uncapped up to 2 A, [led_matrix](display_and_controls/led_matrix.md)), circulation pump (0.6 A), rest approx. 0.25 A (sensors, level shifter, watchdog, piezo). Together at 5 V: usually approx. 0.6 A, with cap up to 2.2 A, without cap up to 3.2 A. Efficiency of the buck approx. 90 % | usually 0.3 A, with cap 1.0 A, without cap 1.5 A | 3 A |
+| F2 · Peltier + fan | AQ-75C (75 W according to the nameplate) + Noctua | 6.5 A | 10 A |
+| F3 · Heater | 1–2× Nissō Super Mini 20 W (E71) | 1.7 / 3.3 A | 5 A |
+| F4 · Fogger | Mistflow 24 V / 1 A via boost, with converter loss approx. 27 W | 2.2 A | 4 A |
+| F5 · Pump buck | DFR0523: motor 5 W at 6 V, driver up to 1.8 A (datasheet). Per pump usually approx. 0.5 A, at most 1.0 A | one 1.0 A, both 2.0 A | 3.15 A |
+| F6 · CO2 valve | estimated, measured with the checklist in [co2](actuators/co2.md) | 0.45 A | 2 A |
 
-| Szenario | Was läuft gleichzeitig | Strom am Netzteil | davon durch den Hauptschalter |
+| Scenario | What runs at the same time | Current at the power supply | of which through the main switch |
 |---|---|---|---|
-| **Sommer, ungünstigster Fall** | Peltier, Nebler, CO2, beide Pumpen, 5-V-Kreis ohne Deckel | **ca. 12,7 A** (84 % von 15 A) | ca. 11,2 A |
-| Sommer, üblich | Peltier, CO2, 5-V-Kreis mit Deckel, zeitweise Nebler | ca. 8,0 A, mit Nebler 10,2 A | ca. 7,0 / 9,2 A |
-| Winter, ungünstigster Fall | 2 Heizer, Nebler, CO2, beide Pumpen, 5-V-Kreis ohne Deckel | ca. 9,5 A | ca. 8,0 A |
+| **Summer, worst case** | Peltier, fogger, CO2, both pumps, 5 V circuit without cap | **approx. 12.7 A** (84 % of 15 A) | approx. 11.2 A |
+| Summer, usual | Peltier, CO2, 5 V circuit with cap, fogger at times | approx. 8.0 A, with fogger 10.2 A | approx. 7.0 / 9.2 A |
+| Winter, worst case | 2 heaters, fogger, CO2, both pumps, 5 V circuit without cap | approx. 9.5 A | approx. 8.0 A |
 
-- **Heizer und Peltier laufen nie gleichzeitig** (Verriegelung, [control](../software_design/firmware/control.md)). Peltier-Heizen (Stufe 4) zieht so viel wie Kühlen.
-- **Das Netzteil reicht ohne Lastmanagement:** Auch der ungünstigste Fall bleibt unter dem Nennstrom von 15 A (ca. 2,3 A Reserve) und erst recht unter der Überlastgrenze von 105 % (15,75 A). Er ist zudem unwahrscheinlich, denn beide Dosierpumpen laufen selten zur selben Zeit wie eine Nebelsession.
-- **Hauptschalter (SUP53P06-20-E3, E112):** Bis Prio 4 fließen höchstens ca. 5 A, das sind ca. 0,7 W, ohne Kühlkörper ca. 40 K über der Gehäuseluft. Bei 11,2 A (ab Prio 6, warmes Bauteil ca. 30 mΩ) wären es ca. 3,7 W, das geht nur mit Kühlkörper. Vor Prio 6 neu entscheiden ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
-- **Die Kühlung kommt erst später, wird aber von Anfang an eingeplant:** Netzteil, Eingangsbuchse, Sicherungen (10-A-Platz) und Leitungen werden auf den vollen Ausbau ausgelegt.
-- **Bestätigt durch die Typenschilder** ([fogger](actuators/fogger.md), [circulation_pump](actuators/circulation_pump.md), [cooling](actuators/cooling.md)): Mistflow 24 V / höchstens 1 A, Umwälzpumpe 5 V / höchstens 3 W, AQ-75C 75 W. Den Mistflow muss man nicht nachmessen (E73).
-- **Gemessen wird mit den Prüflisten der Bauteile:** Strom der Matrix in [led_matrix](display_and_controls/led_matrix.md#prüfliste-am-modul), Spulenstrom des CO2-Ventils in [co2](actuators/co2.md#am-set-prüfen), Strom des Peltier in [cooling](actuators/cooling.md#plan).
+- **Heater and Peltier never run at the same time** (interlock, [control](../software_design/firmware/control.md)). Peltier heating (stage 4) draws as much as cooling.
+- **The power supply is enough without load management:** Even the worst case stays below the rated current of 15 A (approx. 2.3 A reserve) and all the more below the overload limit of 105 % (15.75 A). It is also unlikely, because both dosing pumps rarely run at the same time as a fog session.
+- **Main switch (SUP53P06-20-E3, E112):** Up to Prio 4 at most approx. 5 A flow, that is approx. 0.7 W, without a heat sink approx. 40 K above the enclosure air. At 11.2 A (from Prio 6, warm part approx. 30 mΩ) it would be approx. 3.7 W, which only works with a heat sink. Decide again before Prio 6 ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
+- **Cooling comes only later, but is planned in from the start:** power supply, input socket, fuses (10 A slot) and wiring are rated for the full build-out.
+- **Confirmed by the nameplates** ([fogger](actuators/fogger.md), [circulation_pump](actuators/circulation_pump.md), [cooling](actuators/cooling.md)): Mistflow 24 V / at most 1 A, circulation pump 5 V / at most 3 W, AQ-75C 75 W. The Mistflow does not need to be measured (E73).
+- **Measurements follow the checklists of the parts:** current of the matrix in [led_matrix](display_and_controls/led_matrix.md#prüfliste-am-modul), coil current of the CO2 valve in [co2](actuators/co2.md#am-set-prüfen), current of the Peltier in [cooling](actuators/cooling.md#plan).
 
-## Absicherung
+## Fusing
 
-### Wozu
+### What for
 
-Der Hauptzweck ist **Brandschutz:** Bei einem Kurzschluss fließt so viel Strom, dass ein Kabel heiß wird und die Isolierung schmilzt. Die Sicherung trennt vorher. Sie schützt die Leitung **hinter** sich, deshalb ist es normal, dass alle Sicherungen an einem Ort sitzen.
+The main purpose is **fire protection:** on a short circuit so much current flows that a cable gets hot and the insulation melts. The fuse disconnects before that. It protects the wiring **behind** it, which is why it is normal for all fuses to sit in one place.
 
-Dass der Rest weiterläuft, ist ein Nebeneffekt. Er hilft bei Fehlern, die auf einen Zweig beschränkt sind: ein defektes Bauteil (MOSFET, Peltier, blockierter Pumpenmotor) oder ein nasses bzw. gequetschtes Kabel **außerhalb** des Gehäuses (CO2-Ventil, Pumpen, Heizer). Das gilt auch für die 5-V-Abgänge (E103): Umwälzpumpe und Matrix haben eigene Sicherungen (F7, F8), die Sensoren je 47 Ω in der Versorgung. So nimmt ein nasses Kabel dort nicht ESP32, Watchdog und Alarm mit. Läuft Wasser ins Gehäuse selbst, ist ohnehin alles betroffen.
+That the rest keeps running is a side effect. It helps with faults that are limited to one branch: a defective part (MOSFET, Peltier, blocked pump motor) or a wet or pinched cable **outside** the enclosure (CO2 valve, pumps, heater). This also applies to the 5 V outputs (E103): circulation pump and matrix have their own fuses (F7, F8), the sensors 47 Ω each in the supply. So a wet cable there does not take ESP32, watchdog and alarm down with it. If water runs into the enclosure itself, everything is affected anyway.
 
-### Reihenfolge
+### Order
 
 ```
-Eingangsbuchse (Leitungen bis hier und bis zu den Zweigsicherungen für 20 A)
-   ├─ F1  3 A ──► 5-V-Buck (immer an: ESP32, Watchdog, Sensorik)
-   │               ├─ F7 1 A F ──► U14 → D4184 (Pull-up = Grundzustand an, E58) ► Umwälzpumpe
-   │               └─ F8 2,5 A F ► Matrix
-   └─ Hauptschalter SUP53P06-20-E3
-         ├─ F2 10 A ──► D4184 (Stufe 3), BTS7960 (ab Stufe 4) → Peltier + Lüfter
-         ├─ F3  5 A ──► D4184 → Heizer (1–2×)
-         ├─ F4  4 A ──► U13 → D4184 → Boost 24 V → Nebler
-         ├─ F5  3 A ──► Pumpen-Buck → ATO / Dünger
-         └─ F6  2 A ──► D4184 → CO2-Ventil
+Input socket (wiring up to here and up to the branch fuses for 20 A)
+   ├─ F1  3 A ──► 5 V buck (always on: ESP32, watchdog, sensors)
+   │               ├─ F7 1 A F ──► U14 → D4184 (pull-up = default state on, E58) ► circulation pump
+   │               └─ F8 2.5 A F ► matrix
+   └─ Main switch SUP53P06-20-E3
+         ├─ F2 10 A ──► D4184 (stage 3), BTS7960 (from stage 4) → Peltier + fan
+         ├─ F3  5 A ──► D4184 → heater (1–2×)
+         ├─ F4  4 A ──► U13 → D4184 → boost 24 V → fogger
+         ├─ F5  3 A ──► pump buck → ATO / fertilizer
+         └─ F6  2 A ──► D4184 → CO2 valve
 ```
 
-Die Zweigsicherungen müssen **hinter** dem Hauptschalter sitzen. Ein einzelner Schalter kann nicht mehrere getrennt abgesicherte Zweige schalten, ohne dass sie danach wieder zusammenlaufen. Der 5-V-Kreis bleibt immer an und bekommt seine Sicherung deshalb vor dem Hauptschalter. Es sind zwei Gruppen: F1 vor dem Hauptschalter, F2–F6 mit gemeinsamer Einspeisung dahinter. U13 und U14 sind die Strommesser (E109), sie sitzen hinter ihrer Sicherung.
+The branch fuses must sit **behind** the main switch. A single switch cannot switch several separately fused branches without them running together again afterwards. The 5 V circuit always stays on and therefore gets its fuse in front of the main switch. There are two groups: F1 in front of the main switch, F2–F6 with a common feed behind it. U13 and U14 are the current sensors (E109), they sit behind their fuse.
 
-**Keine Hauptsicherung (E49):** Eine Hauptsicherung (z. B. 15 A) an der Eingangsbuchse würde praktisch nie vor dem Netzteil auslösen und nur gegen ein Versagen seiner Schutzschaltung helfen. Feinsicherungen 5 × 20 mm gibt es nur bis etwa 10 A, und für eine einzige Sicherung ein zweites System einzuführen lohnt sich nicht. Stattdessen wird alles vor den Zweigsicherungen für 20 A ausgelegt. **Folge:** Wird später ein stärkeres Netzteil angeschlossen, muss eine Hauptsicherung nachgerüstet werden.
+**No main fuse (E49):** A main fuse (e.g. 15 A) at the input socket would practically never blow before the power supply cuts out and would only help against a failure of its protection circuit. 5 × 20 mm fuses only exist up to about 10 A, and introducing a second system for a single fuse is not worth it. Instead, everything in front of the branch fuses is rated for 20 A. **Consequence:** If a stronger power supply is connected later, a main fuse must be retrofitted.
 
-### Werte
+### Values
 
-| Sicherung | Zweig | Last | Wert | Auslastung |
+| Fuse | Branch | Load | Value | Utilization |
 |---|---|---|---|---|
-| F1 | 5-V-Buck | üblich ca. 0,3 A, mit Matrix-Deckel bis 1,0 A, ohne Deckel bis 1,5 A | 3 A (bzw. 3,15 A) | bis 50 % |
-| F2 | Peltier + Lüfter | 6,5 A | 10 A | 65 % |
-| F3 | Heizer | 1,7 A (einer), 3,3 A (zwei) | 5 A | 33–67 % |
-| F4 | Nebler | ca. 2,2 A | 4 A | 55 % |
-| F5 | Pumpen-Buck | eine Pumpe bis 1,0 A, beide bis 2,0 A | 3 A (bzw. 3,15 A) | bis 67 % |
-| F6 | CO2-Ventil | ca. 0,45 A | 2 A (nach Messung ggf. 1 A) | |
-| F7 | Umwälzpumpe (5-V-Seite) | bis 0,6 A | 1 A flink | 60 % |
-| F8 | Matrix (5-V-Seite) | gedeckelt 1 A, höchstens 2 A | 2,5 A flink | 40–80 % |
+| F1 | 5 V buck | usually approx. 0.3 A, with matrix cap up to 1.0 A, without cap up to 1.5 A | 3 A (or 3.15 A) | up to 50 % |
+| F2 | Peltier + fan | 6.5 A | 10 A | 65 % |
+| F3 | Heater | 1.7 A (one), 3.3 A (two) | 5 A | 33–67 % |
+| F4 | Fogger | approx. 2.2 A | 4 A | 55 % |
+| F5 | Pump buck | one pump up to 1.0 A, both up to 2.0 A | 3 A (or 3.15 A) | up to 67 % |
+| F6 | CO2 valve | approx. 0.45 A | 2 A (after measurement possibly 1 A) | |
+| F7 | Circulation pump (5 V side) | up to 0.6 A | 1 A fast-acting | 60 % |
+| F8 | Matrix (5 V side) | capped 1 A, at most 2 A | 2.5 A fast-acting | 40–80 % |
 
-- **F1 hat 3 A:** Der Buck ist auf 5,5 A ausgelegt, bei voller Matrix plus Rest wären 2 A zu knapp.
-- **3 A oder 3,15 A:** Feinsicherungen 5 × 20 mm gibt es in beiden Werten, im Sortiment meist 3,15 A. Beide passen für F1 und F5.
-- **F4 hat 4 A statt 3 A** wegen des Einschaltstroms des Boost und des warmen Gehäuses. Gerechnet mit den vollen 1 A des Mistflow, eine Messung ist nicht nötig (E73).
-- **Leitungen passend zur Sicherung davor:** 10 A mit 1,5 mm², 2–5 A mit 0,5–0,75 mm². Alles vor den Zweigsicherungen für 20 A (siehe oben).
+- **F1 has 3 A:** The buck is rated for 5.5 A, with a full matrix plus the rest 2 A would be too tight.
+- **3 A or 3.15 A:** 5 × 20 mm fuses exist in both values, assortments mostly have 3.15 A. Both fit for F1 and F5.
+- **F4 has 4 A instead of 3 A** because of the inrush current of the boost and the warm enclosure. Calculated with the full 1 A of the Mistflow, a measurement is not needed (E73).
+- **Wiring to match the fuse in front of it:** 10 A with 1.5 mm², 2–5 A with 0.5–0.75 mm². Everything in front of the branch fuses for 20 A (see above).
 
-### Bauform (E49)
+### Form factor (E49)
 
-- **Feinsicherungen 5 × 20 mm**, die kleinen Glasröhrchen, für alle acht Sicherungen. Ein einziges System, überall erhältlich (Reichelt, Conrad, Amazon, Baumarkt), Ersatz als Sortimentskasten. Bewusst kein Kfz-Flachsicherungssystem.
-- **Träge** Varianten (Aufdruck „T“), weil Wandler, Boost und Motoren beim Einschalten kurz mehr Strom ziehen. Eine flinke Sicherung würde dabei grundlos auslösen.
-- **Platinenhalter zum Einlöten, mit Schutzkappe**, damit nichts blank liegt. Die Sicherung selbst lässt sich ohne Werkzeug tauschen.
-- **Raster:** Kein 5 × 20-Platinenhalter liegt exakt im 2,54-mm-Raster. Sie passen trotzdem, weil die Löcher etwas Spiel haben. Fotos von BLX-A-Haltern auf Lochraster ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) bestätigen das. Je kleiner die Abweichung, desto leichter sitzt der Halter.
-- **Halter (E49): ein Typ für alle acht Plätze, 5 × 20 Printmontage, Rastermaß 15 mm, 10 A, mit Haube.** Bestellt ist der **Würth WR-FSH 696106003002** mit Haube 696122003001 (laut Würth 20 A nach UL, 6,3 A nach VDE, [Bestellliste](procurement/order_list.md)). Ersatz: [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v) (10 Stück wenige Euro). 15 mm liegt nur ca. 0,24 mm neben 6 Löchern (15,24 mm), die geringste Abweichung aller gefundenen Halter.
-  - **Alternative:** **BLX-A** (Rastermaß 22,3 mm, ca. 0,56 mm neben 9 Löchern), mit einrastender Kappe, auf Lochraster erprobt. Angaben zur Belastbarkeit widersprechen sich: Hersteller XFCN (über LCSC) 10 A, BC Robotics 6 A.
-  - **Zu 10 A:** Nach europäischer Norm gehen 5 × 20-Sicherungen nur bis 6,3 A, deshalb nennen Halter oft „10 A, VDE 6,3 A“. Die 10 A gelten nach UL. Für F2 (Peltier, ca. 6,5 A Dauerstrom) eine **10-A-Sicherung träge nach UL** (meist Keramik) nehmen. Ob der Halter dabei kühl bleibt, wird im Betrieb geprüft ([open_questions](../project/open_questions.md), „F2 im Betrieb prüfen“).
-  - F2 wird erst gebraucht, wenn das Peltier kommt (vor dem Sommer).
-- Ein Satz Ersatzsicherungen in allen Werten liegt im oder am Gerät.
+- **5 × 20 mm fuses**, the small glass tubes, for all eight fuses. One single system, available everywhere (Reichelt, Conrad, Amazon, hardware store), spares as an assortment box. Deliberately no automotive blade fuse system.
+- **Time-delay** variants (marking “T”), because converters, boost and motors briefly draw more current when switching on. A fast-acting fuse would blow for no reason.
+- **PCB holders for soldering in, with a protective cap**, so that nothing is exposed. The fuse itself can be replaced without tools.
+- **Pitch:** No 5 × 20 PCB holder sits exactly on the 2.54 mm pitch. They fit anyway, because the holes have some play. Photos of BLX-A holders on perfboard ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) confirm this. The smaller the deviation, the easier the holder fits.
+- **Holder (E49): one type for all eight slots, 5 × 20 PCB mount, pitch 15 mm, 10 A, with cover.** Ordered is the **Würth WR-FSH 696106003002** with cover 696122003001 (according to Würth 20 A to UL, 6.3 A to VDE, [order list](procurement/order_list.md)). Substitute: [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v) (10 pieces for a few euros). 15 mm is only approx. 0.24 mm off 6 holes (15.24 mm), the smallest deviation of all holders found.
+  - **Alternative:** **BLX-A** (pitch 22.3 mm, approx. 0.56 mm off 9 holes), with a snap-in cap, tried out on perfboard. Ratings contradict each other: manufacturer XFCN (via LCSC) 10 A, BC Robotics 6 A.
+  - **About 10 A:** Under the European standard, 5 × 20 fuses only go up to 6.3 A, which is why holders often state “10 A, VDE 6.3 A”. The 10 A apply to UL. For F2 (Peltier, approx. 6.5 A continuous current) take a **10 A time-delay fuse to UL** (mostly ceramic). Whether the holder stays cool with it is checked in operation ([open_questions](../project/open_questions.md), “F2 im Betrieb prüfen”).
+  - F2 is only needed when the Peltier comes (before summer).
+- A set of spare fuses in all values is kept in or on the device.
 
-### Zusammenspiel mit dem Netzteil (Hiccup-Modus)
+### Interaction with the power supply (hiccup mode)
 
-Das GST220A12 liefert höchstens ca. 16–20 A und schaltet dann kurz ab (siehe „Netzteil“). Daraus folgt:
+The GST220A12 delivers at most approx. 16–20 A and then switches off briefly (see “Power supply unit (PSU)”). It follows:
 
-- **Kleine Zweige (F3–F6, F1):** Bei einem Kurzschluss fließt ein Vielfaches des Nennwerts, die Sicherung brennt sofort durch. Der Rest läuft weiter.
-- **Peltier-Zweig (F2, 10 A):** Hier fließt nur das 1,5- bis 2-fache. Das Netzteil geht vermutlich in den Hiccup-Modus, bevor die Sicherung auslöst. Dann startet **das ganze Gerät** kurz neu, auch der 5-V-Kreis. Das ist harmlos, weil der Hauptschalter beim Neustart aus ist und sich das Netzteil erholt. Ein anderes Netzteil würde daran kaum etwas ändern.
-- **Firmware:** Gibt der ESP32 nach dem Neustart wieder frei, kommt ein dauerhafter Kurzschluss zurück, und es entsteht eine Schleife, die der Watchdog nicht zählt. Der ESP32 muss sie selbst erkennen und nach einigen Versuchen sperren (E48, Ablauf in [watchdog_main_switch](watchdog_main_switch.md#sonderfall-neustart-durch-kurzschluss), Test in [open_questions](../project/open_questions.md)).
+- **Small branches (F3–F6, F1):** On a short circuit, a multiple of the rated value flows, the fuse blows immediately. The rest keeps running.
+- **Peltier branch (F2, 10 A):** Here only 1.5 to 2 times flows. The power supply probably goes into hiccup mode before the fuse blows. Then **the whole device** briefly restarts, including the 5 V circuit. That is harmless, because the main switch is off at the restart and the power supply recovers. Another power supply would hardly change this.
+- **Firmware:** If the ESP32 enables again after the restart, a permanent short circuit comes back, and a loop arises that the watchdog does not count. The ESP32 has to detect it itself and lock out after a few attempts (E48, procedure in [watchdog_main_switch](watchdog_main_switch.md#special-case-restart-caused-by-a-short-circuit), test in [open_questions](../project/open_questions.md)).
 
-### Sanftes Einschalten des Hauptschalters
+### Soft start of the main switch
 
-Hinter dem Hauptschalter hängen die Eingangskondensatoren von H-Brücke, Pumpen-Buck und Boost. Schaltet der Hauptschalter schlagartig ein, laden sie sich mit einem kräftigen Stromstoß auf, den das Netzteil für einen Kurzschluss halten könnte. Deshalb schaltet der Hauptschalter **langsam** ein (Kondensatoren am Gate, Anstieg ca. 16 V pro ms, E87). Ein Puffer-Elko (1000 µF) auf der 12-V-Schiene sitzt **vor** dem Hauptschalter. Erklärung in [watchdog_main_switch](watchdog_main_switch.md), Werte in der [Verbindungstabelle](connection_table.md).
+Behind the main switch hang the input capacitors of the H-bridge, pump buck and boost. If the main switch turns on abruptly, they charge with a strong current surge that the power supply could take for a short circuit. That is why the main switch turns on **slowly** (capacitors at the gate, rise approx. 16 V per ms, E87). A bulk capacitor (1000 µF) on the 12 V rail sits **in front of** the main switch. Explanation in [watchdog_main_switch](watchdog_main_switch.md), values in the [connection table](connection_table.md).

@@ -52,7 +52,7 @@ A *net* is everything that is electrically connected and therefore gets one comm
 
 ## A · Supply and fusing
 
-From the power supply to the fuses. Everything before the branch fuses F2–F6 is rated for 20 A (E49). Order and values of the fuses: “Absicherung” in [power_supply](power_supply.md) (E48).
+From the power supply to the fuses. Everything before the branch fuses F2–F6 is rated for 20 A (E49). Order and values of the fuses: “Fusing” in [power_supply](power_supply.md) (E48).
 
 **Power paths as wire (E86):** The copper traces of the EPLZON boards are meant for signals, no current rating is given. Every connection above approx. 1 A therefore runs as wire with the cross-section of the connection, soldered directly from solder point to solder point (at the terminal, fuse holder, main switch), not over the traces.
 
@@ -588,7 +588,7 @@ For the order list: XH pin headers and pre-crimped XH cables (2-, 3- and 4-pin, 
 
 ## Current budget
 
-The currents of the branches and the scenarios are in [power_supply](power_supply.md) (section “Strombedarf”). In short: in the worst case approx. 12.7 A at the power supply (15 A), of which at most approx. 11.2 A through the main switch.
+The currents of the branches and the scenarios are in [power_supply](power_supply.md) (section “Current demand”). In short: in the worst case approx. 12.7 A at the power supply (15 A), of which at most approx. 11.2 A through the main switch.
 
 ## Firmware implications
 
