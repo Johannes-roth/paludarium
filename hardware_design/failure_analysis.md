@@ -127,22 +127,22 @@ Through the tank water all parts in the water are conductively connected: temper
 
 ---
 
-## A · Versorgung und Absicherung
+## A · Supply and fusing
 
-| Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
+| No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
-| FA01 | Netzteil | liefert nichts | wie Stromausfall | Wächter (Cloud) | Wasser puffert, Netzteil ohne Werkzeug tauschbar | akzeptiert |
-| FA02 | Netzteil | Hiccup bei Kurzschluss (Peltier-Zweig, harter Kurzschluss hinter U13, womöglich auch die kleinen Zweige, siehe AA-01) | Gerät startet immer wieder neu. Nach N Versuchen bleibt der Hauptschalter gesperrt, dann stehen auch Nebler, ATO und Heizer, bis jemand am Gerät freigibt | Firmware (Vermerk „Freigabe läuft“, E48) | Hauptschalter beim Neustart aus, Sperre nach N Versuchen | ok. Ob F3–F6 vor dem Netzteil auslösen, ist nicht belegt (träge Sicherungen brauchen beim 4- bis 10-fachen Nennstrom ca. 10 ms bis 3 s): Vorschlag AA-01, offen, erst ein Test am Netzteil allein, dann F5/F6 flink oder bewusst akzeptieren |
-| FA03 | Netzteil | Spannung zu hoch | Heizer heizt stärker (Leistung steigt mit dem Quadrat), Lüfter dreht schneller. Die Wandler vertragen es | niemand | eigener Thermostat des Heizers, Temperaturregelung | akzeptiert. Geprüft ([Verbindungstabelle](connection_table.md), A01): Das Netzteil schaltet zwischen 12,6 und 16,2 V ab, Q1 und die übrigen 12-V-Teile vertragen das |
-| FA04 | X1, Stecker | Wackelkontakt | Neustarts | Firmware (Neustarts zählen, [safety](../software_design/firmware/safety.md)) | verriegelter Stecker (E81) | ok |
-| FA05 | X2 und andere Schraubklemmen im 20-A-Pfad | lockere Schraube, Übergangswiderstand | Klemme wird heiß, im schlimmsten Fall schmilzt die Isolierung | niemand | Klemme für 24 A, Litze mit Aderendhülsen, beim Aufbau fest anziehen und nach einigen Tagen nachziehen | akzeptiert (Bauhinweis MA11) |
-| FA06 | C1 Puffer-Elko | gealtert (weniger Kapazität) | Einschalten des Hauptschalters bringt das Netzteil kurz zum Abschalten | Firmware (wie FA02) | Sperre nach N Versuchen | ok |
-| FA07 | C1 Puffer-Elko | Kurzschluss | Netzteil im Hiccup, Gerät tot | Wächter | – | akzeptiert (selten) |
-| FA08 | F2–F6 | löst aus | ein Lastzweig fehlt | Firmware, je nach Zweig: Peltier (Lüfter-Tacho steht, kühlt nicht), Heizer („Heizung wirkt nicht“), Pumpen (ATO-Zeitüberschreitung), Nebler (U13 misst keinen Strom, E109), CO2 (die Rückmeldung zeigt „bestromt“, MA4, G48) | Rest läuft weiter. Bei F6 schaltet die CO2-Rückmeldung nachts den Hauptschalter ab, mit ihm Nebler und Heizer (E102, bewusst akzeptiert) | ok. Ob die Sicherung vor dem Netzteil auslöst: FA02 |
-| FA09 | Sicherungen | falscher Wert eingesetzt (zu groß) | Brandschutz des Zweigs fehlt | niemand | Wert neben jeden Halter schreiben (MA11) | akzeptiert (Bauhinweis) |
-| FA10 | U1 5-V-Buck | aus, reicht 12 V durch | siehe „Gemeinsame Ursachen“ | | | akzeptiert |
-| FA11 | Leistungspfade als Draht | Lötstelle bricht | Zweig fällt aus oder Wackelkontakt | wie FA08 | | ok |
-| FA12 | C2 (Elko 5-V-Kreis) | offen oder Kurzschluss | offen: mehr Störungen auf 5 V. Kurzschluss: 5-V-Kreis bricht zusammen wie FA10 | offen: Firmware (Neustarts, Bildfehler). Kurzschluss: Wächter | – | akzeptiert (selten) |
+| FA01 | Power supply | delivers nothing | like a power outage | alive-signal monitor (cloud) | water buffers, power supply replaceable without tools | accepted |
+| FA02 | Power supply | hiccup on a short circuit (Peltier branch, hard short circuit behind U13, possibly also the small branches, see AA-01) | Device restarts again and again. After N attempts the main switch stays locked out, then fogger, ATO and heater stop too, until someone clears it at the device | firmware (note “enable in progress”, E48) | main switch off at restart, lockout after N attempts | ok. Whether F3–F6 blow before the power supply is not established (time-delay fuses need approx. 10 ms to 3 s at 4 to 10 times the rated current): Proposal AA-01, open, first a test on the power supply alone, then F5/F6 fast-acting or accept deliberately |
+| FA03 | Power supply | voltage too high | Heater heats harder (power rises with the square), fan spins faster. The converters tolerate it | nobody | built-in heater thermostat, temperature control | accepted. Checked ([connection table](connection_table.md), A01): The power supply switches off between 12.6 and 16.2 V, Q1 and the other 12 V parts tolerate that |
+| FA04 | X1, plug | loose contact | restarts | firmware (counting restarts, [safety](../software_design/firmware/safety.md)) | locking plug (E81) | ok |
+| FA05 | X2 and other screw terminals in the 20 A path | loose screw, contact resistance | Terminal gets hot, in the worst case the insulation melts | nobody | terminal for 24 A, stranded wire with ferrules, tighten firmly during assembly and retighten after a few days | accepted (build note MA11) |
+| FA06 | C1 bulk capacitor | aged (less capacitance) | Switching on the main switch briefly makes the power supply shut down | firmware (like FA02) | lockout after N attempts | ok |
+| FA07 | C1 bulk capacitor | short circuit | power supply in hiccup, device dead | alive-signal monitor | – | accepted (rare) |
+| FA08 | F2–F6 | blows | a load branch is missing | firmware, depending on the branch: Peltier (fan tach stopped, does not cool), heater (“Heating has no effect”), pumps (ATO timeout), fogger (U13 measures no current, E109), CO2 (the feedback shows “energized”, MA4, G48) | The rest keeps running. With F6 the CO2 feedback switches the main switch off at night, and with it fogger and heater (E102, deliberately accepted) | ok. Whether the fuse blows before the power supply: FA02 |
+| FA09 | Fuses | wrong value fitted (too large) | fire protection of the branch is missing | nobody | write the value next to every holder (MA11) | accepted (build note) |
+| FA10 | U1 5 V buck converter | off, passes 12 V through | see “Common causes” | | | accepted |
+| FA11 | Power paths as wire | solder joint breaks | branch fails or loose contact | like FA08 | | ok |
+| FA12 | C2 (electrolytic capacitor of the 5 V circuit) | open or short circuit | open: more interference on 5 V. Short circuit: 5 V circuit collapses like FA10 | open: firmware (restarts, display glitches). Short circuit: alive-signal monitor | – | accepted (rare) |
 
 ## B · Hauptschalter und Watchdog
 
