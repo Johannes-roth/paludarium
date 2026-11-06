@@ -6,7 +6,7 @@ decisions: [E7, E71, E97]
 ---
 # Heizung
 
-Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../../archive/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [hardware_design/overview](../overview.md) (Gesamtsystem) und [power_supply](../power_supply.md), die Regelung und Verriegelungen in [control](../../software_design/firmware/control.md), das Heizen per Peltier in [cooling](cooling.md#heizen-durch-umpolen), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
+Hier steht alles zum Heizer: gewähltes Modell, Einbau, Sicherheit und Wärmebedarf. Die Marktübersicht und die Recherche zum Selbstbau stehen im [Archiv](../../archive/19_heizung_recherche.md). **Woanders stehen:** Strom, Sicherung F3 und Pins in [hardware_design/overview](../overview.md) (Gesamtsystem) und [power_supply](../power_supply.md), die Regelung und Verriegelungen in [control](../../software_design/firmware/control.md), das Heizen per Peltier in [cooling](cooling.md#heating-by-reversing-the-polarity), die Reihenfolge der Umsetzung im Stufenplan in [project_plan](../../project/project_plan.md). Heizen und Kühlen bleiben in getrennten Dateien.
 
 ## Gewählter Heizer
 

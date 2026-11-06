@@ -136,11 +136,11 @@ Alles, was hier neu entsteht, ist gleich englisch (E125).
 
 ### Stufe 4: Heizen per Umpolen (optional)
 
-- H-Brücke (BTS7960) einbauen und Heizen durch Umpolen testen ([cooling](../hardware_design/actuators/cooling.md#heizen-durch-umpolen)).
+- H-Brücke (BTS7960) einbauen und Heizen durch Umpolen testen ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)).
 - **Reicht die Heizleistung, können die Nissō wieder raus.** Dann gibt es ein Bauteil weniger im Becken.
 - **Vermutlich das riskanteste Thema im Projekt:**
   - Es gibt keine Herstellerfreigabe für den Heizbetrieb.
   - Der Kühlkörper kann beschlagen, direkt neben der Elektronik.
   - Vor allem: **Das Peltier hat keinen eigenen Thermostat.** Bleibt es im Heizbetrieb hängen, bringt es mehr Wärme ins Wasser als die 75 W, die es aufnimmt, und nur Firmware und Hauptschalter halten es auf (V6). Bei den Nissō greift zusätzlich ihr fester Thermostat (E71).
   - Fallen die Nissō weg, fällt deshalb auch diese zweite Grenze weg. Das bei der Entscheidung nach Stufe 4 mit abwägen.
-  - DYT nennt für einen Eigenumbau mit Heizen zwei Bedingungen: robuster Übertemperaturschutz und genug Strömung an den Rohren ([cooling](../hardware_design/actuators/cooling.md#heizen-durch-umpolen)). Offene Punkte dazu in [open_questions](open_questions.md).
+  - DYT nennt für einen Eigenumbau mit Heizen zwei Bedingungen: robuster Übertemperaturschutz und genug Strömung an den Rohren ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)). Offene Punkte dazu in [open_questions](open_questions.md).

@@ -122,7 +122,7 @@ Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste
 
 ## 2026-10-22
 
-- **Entschieden** (ohne PR, vor dem Repo im claude.ai-Projekt): Ergebnis des Gesprächs vom 22.10.2026 in [watchdog_main_switch](hardware_design/watchdog_main_switch.md), Entscheidungen E43–E46, E48 und E49 in [decisions](project/decisions.md). [power_supply](hardware_design/power_supply.md): Absicherung (E48, E49). [review](project/review.md) angelegt. [co2](hardware_design/actuators/co2.md): CO2-Set bestellt, noch nicht angekommen; [Kühlleistung](hardware_design/actuators/cooling.md#kühlleistung) aus zwei Herstellerangaben eingetragen. [led_matrix](hardware_design/display_and_controls/led_matrix.md): Modul bestellt, noch nicht angekommen.
+- **Entschieden** (ohne PR, vor dem Repo im claude.ai-Projekt): Ergebnis des Gesprächs vom 22.10.2026 in [watchdog_main_switch](hardware_design/watchdog_main_switch.md), Entscheidungen E43–E46, E48 und E49 in [decisions](project/decisions.md). [power_supply](hardware_design/power_supply.md): Absicherung (E48, E49). [review](project/review.md) angelegt. [co2](hardware_design/actuators/co2.md): CO2-Set bestellt, noch nicht angekommen; [Kühlleistung](hardware_design/actuators/cooling.md#cooling-capacity) aus zwei Herstellerangaben eingetragen. [led_matrix](hardware_design/display_and_controls/led_matrix.md): Modul bestellt, noch nicht angekommen.
 
 ## 2026-10-19
 
