@@ -5286,7 +5286,7 @@
    "signal": "Matrix, up to 2 A (firmware caps at 1 A)",
    "spannung": "5 V",
    "bezug": "GND",
-   "ausfuehrung": "JST-XH 2-pin (E99). Panel cable: POWER1 plug on the panel, open cores at the other end, a pre-crimped XH cable (AWG 22) soldered on there, heat-shrink tubing. From X5 to the `+5V` distribution wire 0.75 mm². **Minus of X5 as its own wire 0.75 mm² directly to U1 GND**, not over the traces of the main board (E86, step 4)",
+   "ausfuehrung": "JST-XH 2-pin (E99). Panel cable: POWER1 plug on the panel, unterminated wires at the other end, a pre-crimped XH cable (AWG 22) soldered on there, heat-shrink tubing. From X5 to the `+5V` distribution wire 0.75 mm². **Minus of X5 as its own wire 0.75 mm² directly to U1 GND**, not over the traces of the main board (E86, step 4)",
    "prio": "1",
    "prio_text": "1",
    "bemerkung": "F8: a short circuit in the cable in the bridge disconnects only the matrix (E103). Directly from the buck, not via the DevKitC ([led_matrix](display_and_controls/led_matrix.md)). Identify the mating connector of POWER1 on the panel, a power cable is usually included",

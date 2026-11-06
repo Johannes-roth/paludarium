@@ -117,7 +117,7 @@ Substitute if not available: Wittko ([10 pieces, pitch 15 mm, 10 A, with cover](
 
 Only what the user has checked personally (date in brackets).
 
-- **LED matrix** Houkem P1.25 64 × 32 with **power cable** (28.10., bare cores at the other end), **without HUB75 cable** (30.10., ordered).
+- **LED matrix** Houkem P1.25 64 × 32 with **power cable** (28.10., unterminated wires at the other end), **without HUB75 cable** (30.10., ordered).
 - **Calibration solution** for the conductivity (30.10.).
 - **CO2 set** with 12 V solenoid valve (01.11., [co2](../actuators/co2.md)).
 - **Without a date, enter at the next check:** DOOA Mistflow and circulation pump JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)), Arduino Uno (programmer for the ATtiny, E85).
@@ -152,7 +152,7 @@ According to the user (31.10.2026), these small items should be in the workshop.
 | USB cable for the Arduino Uno (USB-B on the Uno R3) | Programming the ATtiny | Prio 2 |
 | 27 kΩ (2 pieces), count 100 kΩ again | Table above | Prio 2–4 |
 
-**If crimping tool and XH cables are missing at the first test:** For the breadboard test, the bare cores of the matrix power cable can for now be soldered directly in place of X5, the plug comes later.
+**If crimping tool and XH cables are missing at the first test:** For the breadboard test, the unterminated wires of the matrix power cable can for now be soldered directly in place of X5, the plug comes later.
 
 **If 27 kΩ is missing:** combine from the assortment, **22 kΩ + 4.7 kΩ in series** (26.7 kΩ: at 12.6 V there are 3.43 V at the input, at 11.4 V 3.11 V, threshold 2.64 V). Not 22 kΩ alone (3.9 V, too much for the MCP23017) and not 33 kΩ alone (at 11.4 V only 2.65 V, too tight).
 
@@ -212,7 +212,7 @@ Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_rev
 | Power supply → X1 | Plug R7B on the power supply, panel-mount socket X1 (DigiKey) |
 | X1 → X2 and power paths | Stranded wire 2.5 mm² FLRY-B (Amazon), ferrules (on hand) |
 | X4 → matrix (HUB75) | Ribbon cable W2 (Amazon). On the breadboard the self-built adapter, jumper wires from Dupont cables (on hand) |
-| X5 → matrix (power) | Power cable of the matrix (on hand, bare cores). XH housing and contacts from the JTAREA set (Amazon), crimped with an XH crimping tool, or pre-crimped XH cable AWG 22, both from the workshop (not checked yet) |
+| X5 → matrix (power) | Power cable of the matrix (on hand, unterminated wires). XH housing and contacts from the JTAREA set (Amazon), crimped with an XH crimping tool, or pre-crimped XH cable AWG 22, both from the workshop (not checked yet) |
 | X6 → encoder | Breakout board of perfboard with right-angle pin header (set), Dupont cables (on hand) |
 | X24 → piezo | Two cores (Dupont cable or stranded wire 0.75 mm²) soldered to the piezo, heat-shrink tubing |
 | X7, X8 → temperature probe | Gravity cable from KIT0021 (check when unpacking). Final assembly: PH2.0 cable (later) |
