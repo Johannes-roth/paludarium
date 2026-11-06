@@ -342,5 +342,5 @@ Some identifiers still use German words or abbreviations. They are renamed in C5
 | `HEIZ−`, layout part `HEIZ` | Heizer | heater |
 | `UWP−`, layout part `UWP` | Umwälzpumpe | circulation pump |
 | layout part `DUENG` | Dünger | fertilizer |
-| labels on the jacks „NEBEL 24 V“, „HEIZER“ (E80) | Nebel, Heizer | fog, heater |
+| labels on the sockets „NEBEL 24 V“, „HEIZER“ (E80) | Nebel, Heizer | fog, heater |
 | keys in `connections.json` and `layout.json`, names in `build.py` and `template.html` (e.g. `leitungen`, `bauteile`, `extern`, `am_kabel`) | | |
