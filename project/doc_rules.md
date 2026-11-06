@@ -21,7 +21,7 @@ The concept grows organically over many conversations. So that it stays clear an
 - Archived files are no longer maintained, only links are repaired. They stay German (E125).
 - Where something in the current state moves to the archive, one sentence with a link to the archive stays there.
 - Open questions from an archived file are already in [open_questions](open_questions.md) beforehand.
-- Whoever archives, moves: The file keeps its name and gets `status: archiv` (see “Frontmatter”). Every moved passage is named in the PR.
+- Whoever archives, moves: The file keeps its name and gets `status: archive` (see “Frontmatter”). Every moved passage is named in the PR.
 
 ## General rules
 
@@ -47,29 +47,29 @@ The **frontmatter** is a short block at the very top of the file, between two li
 
 | Field | Required | Allowed values | Meaning |
 |---|---|---|---|
-| `type` | yes | `einstieg`, `thema`, `entscheidungen`, `offene-fragen`, `anforderungen`, `recherche`, `review` | Kind of file, see below |
-| `status` | yes | `aktuell`, `archiv` | `archiv` exactly when the file is in `archive/` |
+| `type` | yes | `overview`, `topic`, `decisions`, `open-questions`, `requirements`, `research`, `review` | Kind of file, see below |
+| `status` | yes | `current`, `archive` | `archive` exactly when the file is in `archive/` |
 | `description` | yes | one sentence | What is in the file, so that one can decide without opening it whether one needs it (see “Overview without `index.md`”). If the sentence contains a colon, it is in quotation marks |
 | `updated` | only in the [connection table](../hardware_design/connection_table.md) | date as YYYY-MM-DD | Last change to the content of the table, `build.py` shows it as the “as of” date in the assembly plan. Pure link or typo corrections do not count. Other files have no `updated`, their date is shown by Git (E132) |
 | `decisions` | no | list of E numbers, e.g. `[E43, E45]` | The E numbers that the file mainly describes or implements, at most about ten. Not every mention. In [decisions](decisions.md) the field is omitted |
 
 The values of `type`:
-- `einstieg`: introduction and overview, e.g. [overview](overview.md) and [glossary](glossary.md).
-- `thema`: current state of a topic, e.g. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), this file, connection table, failure analysis, order list and the other topic files in the areas.
-- `entscheidungen`: only [decisions](decisions.md).
-- `offene-fragen`: only [open_questions](open_questions.md).
-- `anforderungen`: requirements for a component (from restructuring part D on).
-- `recherche`: market overviews, models, derivations, mostly in the archive.
+- `overview`: introduction and overview, e.g. [overview](overview.md) and [glossary](glossary.md).
+- `topic`: current state of a topic, e.g. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), this file, connection table, failure analysis, order list and the other topic files in the areas.
+- `decisions`: only [decisions](decisions.md).
+- `open-questions`: only [open_questions](open_questions.md).
+- `requirements`: requirements for a component (from restructuring part D on).
+- `research`: market overviews, models, derivations, mostly in the archive.
 - `review`: procedure and reports of reviews, e.g. [review](review.md) (procedure) and its report in the archive.
 
-The keys are English as in OKF, the values still German. At the start of C2 the values are translated in all files at once, following the assignment in the [glossary](glossary.md) (E136). New fields or values only with an entry in [decisions](decisions.md). No `title` (it is in the heading, rule 1) and no `tags`.
+The keys are English as in OKF. New fields or values only with an entry in [decisions](decisions.md). No `title` (it is in the heading, rule 1) and no `tags`.
 
 Example of a topic file, `hardware_design/watchdog_main_switch.md` (the real values are in [watchdog_main_switch](../hardware_design/watchdog_main_switch.md)):
 
 ```yaml
 ---
-type: thema
-status: aktuell
+type: topic
+status: current
 description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
 decisions: [E43, E45, E74, E75, E101, E111, E112]
 ---
