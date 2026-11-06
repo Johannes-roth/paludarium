@@ -274,7 +274,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Absicherung | fusing | The fuses of a circuit, their values and their order, e.g. group A “Supply and fusing” |
 | Ansteuerung | driver, drive | Driver: small transistor that drives a bigger switch. Drive: how a part is controlled as a whole, e.g. the section “Drive” in [led_matrix](../hardware_design/display_and_controls/led_matrix.md) |
 | Basiswiderstand, Reihenwiderstand, Entladewiderstand, Schutzwiderstand | base resistor, series resistor, discharge resistor, protection resistor | |
-| Bauform | form factor | Physical shape of a part: TO-220, radial, module, THT, … |
+| Bauform | form factor | Physical shape of a part: TO-220, radial, module, THT, … The two kinds of D4184 modules that are sold under the same name are two “designs” (E94) |
 | Baugruppe | group | One of the groups A–G of the [connection table](../hardware_design/connection_table.md) |
 | Bauteil, Bauteilliste, Bauteilwert | part, parts list, part value | |
 | Bauteilgehäuse (Gehäuse eines Bauteils) | package, housing | Package of a chip or transistor (TO-220, DIP-8), housing of a sensor or the piezo. The enclosure of the device is “enclosure” (Gehäuse) |
