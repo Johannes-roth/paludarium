@@ -1,12 +1,12 @@
 ---
 type: topic
 status: current
-description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, drive, levels, power supply, safe state and a checklist on the module.
+description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, drive, levels, supply, safe state and a checklist on the module.
 decisions: [E13, E38, E90, E108, E116]
 ---
 # LED matrix (Houkem P1.25 64×32)
 
-The local display will be an RGB matrix (E38). Here is what is known about the module, what of that is still uncertain, and what it means for the drive, power supply and enclosure. When the matrix lights up and what it shows is in [device_use](../../ux_design/device_use.md).
+The local display will be an RGB matrix (E38). Here is what is known about the module, what of that is still uncertain, and what it means for the drive, supply and enclosure. When the matrix lights up and what it shows is in [device_use](../../ux_design/device_use.md).
 
 **Source of the data:** `[manufacturer]` = product page or information from the manufacturer, `[manufacturer email]` = email from the manufacturer to the user from 29.10.2026 about the HUB75 pinout, `[photo V1.1]` = photo of the back of the current revision (received 22.10.2026, not in the repo, the module is kept by the user), `[photo V1.0]` = earlier photo of the old revision, `[datasheet DP5125D]` = datasheet of the driver IC DP5125D (Depuw, Rev 1.2, 2023), `[datasheet RT5960]` = datasheet of the row driver (Raffar), `[invoice]` = figure on the invoice, `[estimate]` = our own derivation, `[check]` = to clarify on the module (checklist below).
 
@@ -140,7 +140,7 @@ The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 
 - **Level shifter** between the ESP32 and the matrix, e.g. 74HCT245. HCT chips reliably detect 3.3 V as High and output 5 V. *Stays planned in.*
 - That it “mostly” works without a converter is not an argument: marginal levels lead to sporadic image errors.
 
-## Power supply
+## Supply
 
 The manufacturer does not state a power figure. Estimate from the architecture `[estimate]`: at 1/64 scan, 96 channels are constantly active (one row with 32 RGB pixels). At full white, depending on the set LED current, that gives:
 

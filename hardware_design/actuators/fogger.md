@@ -26,7 +26,7 @@ Ultrasonic, 37 mm Ø × 25 mm `[retailer]`. Operation 1–35 °C `[manufacturer]
 
 ## Supply
 
-The original power supply, a Fuyuan FY2401000, delivers **24 V DC, max. 1 A** (DC barrel connector, center plus) `[nameplate]`. Connector 5.5 × 2.1 mm, plug on the Mistflow, socket on the power supply (measured 27.10.2026). This fits the concept in [hardware_design/overview](../overview.md): boost converter 12 → 24 V (Pololu U3V50F24, approx. 2 A, E73), switched on the input side via a D4184, calculated with approx. 27 W including converter loss. The Mistflow can therefore be powered directly by the device, its own power supply is not needed. The 1 A is the power supply's limit, the real consumption is probably lower. Measuring is not necessary, because everything is designed for the full 1 A. In operation the device measures the current in the supply line anyway (U13, E109), so that a fogger that has stopped is noticed.
+The original power supply, a Fuyuan FY2401000, delivers **24 V DC, max. 1 A** (DC barrel connector, center plus) `[nameplate]`. Connector 5.5 × 2.1 mm, plug on the fogger, socket on the power supply (measured 27.10.2026). This fits the concept in [hardware_design/overview](../overview.md): boost converter 12 → 24 V (Pololu U3V50F24, approx. 2 A, E73), switched on the input side via a D4184, calculated with approx. 27 W including converter loss. The Mistflow can therefore be powered directly by the device, its own power supply is not needed. The 1 A is the power supply's limit, the real consumption is probably lower. Measuring is not necessary, because everything is designed for the full 1 A. In operation the device measures the current in the supply line anyway (U13, E109), so that a fogger that has stopped is noticed.
 
 ## Sources
 

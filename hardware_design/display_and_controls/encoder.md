@@ -35,7 +35,7 @@ Ordered is the VT6C2 with 32 detents (E68, E120).
 What we looked for was an encoder with detents (one detent = one step, E60), a push button that switches cleanly already on pressing down (E59), a protection class against the Mistflow's fog and against dripping water from above (location on the top, E67), simple installation and a small form factor.
 
 - **Mechanical instead of optical:** passive, no supply, directly at 3.3 V. The advantage of optical encoders (no contact wear) does not count here: at a few dozen detents a day the lifetime lasts for decades (V47).
-- **32 detents at 16 PPR (E120):** half a signal cycle per detent, 11.25° per detent. “Hard left” (E60) therefore needs a whole revolution, or the firmware converts it. Whether 32 detents under the small knob can still be counted well blind is shown by the prototype ([open_questions](../../project/open_questions.md)). Why it is 32 detents is in E120.
+- **32 detents at 16 PPR (E120):** half a signal cycle per detent, 11.25° per detent. “Hard left” (E60) therefore needs a whole revolution, or the firmware converts it. Whether 32 detents under the small knob can be counted well blind is shown by the prototype ([open_questions](../../project/open_questions.md)). Why it is 32 detents is in E120.
 - **1.5 Ncm detent torque:** the knob will be small (1–2 cm diameter). The force at the edge is the detent torque divided by the radius: approx. 1.5 N for a 2 cm knob, approx. 3 N for 1 cm. At 2.5 Ncm it would be 2.5 and 5 N respectively, which feels stiff and coarse with a small knob. The O-ring of the seal increases the torque slightly further according to the datasheet. Side effect: at 1.5 Ncm it lasts over 1 million revolutions instead of 300,000.
 - **IP68 at the shaft and front panel**, gold-plated contacts. The front-panel seal is exactly what the cutout on the top needs against dripping water. Cheap encoders (€2–3) usually only have IP40 and oxidize in humid air (V48).
 - **Shaft type 45:** only 5 mm long, fits under a knob of at most 10 mm height without shortening.
@@ -95,15 +95,15 @@ Important: the front seal only works if the O-ring is squeezed between the encod
 
 ## Installation in the enclosure
 
-**Cutout in the top of the enclosure (E67):** Ø 7 mm (+0.04 / +0.13 mm) with a **flat ground to 6.2 mm** (+0.04 / +0.13 mm). The flat prevents the encoder from turning along with the knob. For 3D printing, add some clearance depending on the printer.
+**Cutout in the top of the enclosure (E67):** Ø 7 mm (+0.04 / +0.13 mm) with a **flat that reduces it to 6.2 mm** (+0.04 / +0.13 mm). The flat prevents the encoder from turning along. For 3D printing, add some clearance depending on the printer.
 
 **Nut:** M7 × 0.75, nickel-plated brass, 10 mm across flats, 2 mm thick. Replacement: Elma 4516-40.
 
-**Wall thickness:** the thread is 6 mm long, the nut needs 2 mm of that. So the top can be at most about 4 mm thick at this spot. 3–4 mm is ideal: then only the nut sticks out. If the wall is thinner, print a reinforcement on the inside at this spot, **do not** compensate with washers (seal, see above).
+**Wall thickness:** the thread is 6 mm long, the nut needs 2 mm of that. So the top must be at most about 4 mm thick at this spot. 3–4 mm is ideal: then only the nut sticks out. If the wall is thinner, print a reinforcement on the inside at this spot, **do not** compensate with washers (seal, see above).
 
 **Height above the top:** with a 4 mm wall, approx. 2 mm of thread (= nut) plus 5 mm of shaft stick out, together approx. 7 mm. That fits under a knob of at most 10 mm height.
 
-**Knob:** diameter 1.5–2 cm recommended (at 1 cm, gripping becomes fiddly and the detent force at the edge doubles). Is self-printed: driver hole matching the shaft (4.5 mm, with clearance), room for the nut on the inside, secured with an M2 screw or a tight fit.
+**Knob:** diameter 1.5–2 cm recommended (at 1 cm, gripping becomes fiddly and the detent force at the edge doubles). Printed ourselves: driver hole matching the shaft (4.5 mm, with clearance), room for the nut on the inside, secured with an M2 screw or a tight fit.
 
 ## Connection
 
@@ -132,7 +132,7 @@ The encoder is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as 
 
 In the enclosure, the encoder sits with the nut in the top, the small board hangs underneath it on the inside.
 
-### Wiring on the main board
+### Circuit on the main board
 
 | Connection | Encoder pin | to | Circuit |
 |---|---|---|---|
@@ -148,6 +148,6 @@ Signals are **active low**: closed contact = 0 V.
 ### Notes for the firmware
 
 - Evaluate the rotation via the **PCNT** hardware counter of the ESP32-S3, with its glitch filter against bounce.
-- 16 PPR at 32 detents: **one detent = half a quadrature cycle = 2 edges** (E120). One step of operation is therefore 2 counted edges (with four-fold decoding). At rest, A and B alternate between both open and both closed. The [connection table](../connection_table.md), “Firmware implications”, is authoritative.
+- 16 PPR at 32 detents: **one detent = half a quadrature cycle = 2 edges** (E120). One step of operation is therefore 2 counted edges (with four-fold decoding). In the rest positions, A and B are alternately both open or both closed. The [connection table](../connection_table.md), “Firmware implications”, is authoritative.
 - A before B = clockwise (viewed from above). Which direction of rotation means “forward” is still open ([open_questions](../../project/open_questions.md), E67), so keep it switchable in the firmware.
 - Push button: trigger on the falling edge (pressing down), not on release (E59).

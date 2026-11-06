@@ -49,7 +49,7 @@ Cartridge ─► Pressure regulator (gauge: cylinder pressure) ─► Needle val
 - **Purely time-controlled** (E33), no feedback via pH.
 - **CO2 starts with the start of the day, no lead time.** Off approx. 1 h before lights-out. Never at night.
 - Background: the rule of thumb from the aquarium hobby is CO2 approx. 1 h before lights-on, because the concentration first has to build up. But the start of the day follows waking up (E18, E19), so the device only knows the time with the event. A lead time would complicate the logic and brings little here: at 7–8 L the target concentration is reached quickly (more like 30 min), and the emersed plants are not affected by it at all. **Deliberately accepted:** in the first half hour of light there is still little CO2 in the water. Re-evaluate if there are algae problems.
-- **The shrimp (Caridina) take priority over plant growth.** They react sensitively to too much CO2 and to pH swings. So: dose low (Easy), do not reduce surface movement, no CO2 overnight. Warning signs: shrimp gather at the surface or become sluggish → close the valve, turn the needle valve back.
+- **The shrimp (Caridina) take priority over plant growth.** They react sensitively to too much CO2 and to pH swings. So: dose low (Easy), do not reduce surface movement, no CO2 overnight. Warning signs: shrimp gather at the surface or become sluggish → close the valve, turn the needle valve down.
 - **Safe state: valve closed.** Nothing is made up after a fault (E9).
 - The most important barrier against overdose remains the **conservatively set needle valve**: the setting must be safe even with the solenoid valve permanently open (E7, [open_questions](../../project/open_questions.md)).
 
@@ -63,7 +63,7 @@ Basis: Tropica table for 10 L, converted to 16 g (16 / 95 = 0.168) and corrected
 | Medium | 10 mg/L | 4 | approx. 30 days | **approx. 40 days** |
 | Advanced | 25 mg/L | 9 | approx. 13 days | **approx. 17 days** |
 
-- The table applies to fully submersed planting. **Emersed plants in the terrarium get their CO2 from the air**, so the real demand is more likely below that. Start with Easy to Medium, fine-tune via the weekly pH value (E33).
+- The table applies to fully submersed planting. **Emersed plants in the paludarium get their CO2 from the air**, so the real demand is more likely below that. Start with Easy to Medium, fine-tune via the weekly pH value (E33).
 - Cost: 16 g cartridges in a multipack approx. €0.80–1.20 each (approx. 6 ct/g), about half as expensive per gram as 95 g cartridges.
 - **95 g need 5/8" UNF.** Switching to the large cartridges requires the matching adapter, and the sleeve holds at most 40 × 180 mm.
 

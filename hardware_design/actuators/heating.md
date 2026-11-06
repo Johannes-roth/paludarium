@@ -28,7 +28,7 @@ E71. Not ordered yet: temperature comes last according to the project plan, in s
 
 **Installation location:** in the passage at the bottom between filter chambers 1 and 2, measured **200 × 75 × 60 mm**. Two heaters fit stacked (2 × 16 mm). Water flows through this passage from K1 to K2, so it must not be blocked. The heater has to be inserted from above through the shaft, whose dimensions are still open ([open_questions](../../project/open_questions.md)).
 
-**Electrically:** its own D4184 module, 5 A fuse (F3), the same hysteresis logic as the Peltier element. Two heaters draw 3.3 A together. Both hang on **one shared D4184** with its own output socket for each (E97). Wiring in the [connection table](../connection_table.md), group G.
+**Electrically:** its own D4184 module, 5 A fuse (F3), the same hysteresis logic as the Peltier element. Two heaters draw 3.3 A together. Both hang on **one shared D4184** with a separate output socket for each heater (E97). Connections in the [connection table](../connection_table.md), group G.
 
 **Why a ready-made heater** (E71):
 - **No self-built sealing.** A dip sleeve with epoxy or a cable gland is a leak risk (V51).

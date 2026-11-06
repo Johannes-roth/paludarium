@@ -42,7 +42,7 @@ Probably a Kamoer NKP with a control board added on top. Listen: [video from app
 5. **Three rollers, low pulsation:** favorable by design for quiet running (impression from the video, with reservation).
 6. **Value for money:** a third of the stepper-motor variant's price, with markedly less integration effort.
 
-**Deliberately accepted:** the flow is not countable. Dosing is time-based, the level sensors remain the authoritative reference. This makes the remaining-amount counter (see [diagnostics](../../software_design/firmware/diagnostics.md)) less accurate. Can optionally be backed up with a **load cell (HX711) under the reservoir**, which also warns before an empty canister.
+**Deliberately accepted:** the flow is not countable. Dosing is time-based, the level sensors remain the authoritative reference. This makes the remaining-amount counter (see [diagnostics](../../software_design/firmware/diagnostics.md)) less accurate. Can optionally be backed up with a **load cell (HX711) under the reservoir**, which also warns of an empty canister.
 
 ## Implementation in the concept
 
@@ -51,9 +51,9 @@ Probably a Kamoer NKP with a control board added on top. Listen: [video from app
 - **Its own buck converter 12 → 6 V for both pumps (Pololu D36V50F6), behind the main switch.** Each pump additionally has its own switch in the **positive line** (P-channel MOSFET SUP53P06-20-E3, E96, E112). The switch is driven by the MCP23017, the servo signal comes directly from the ESP32 (E108). So a pump runs only if both signals are right. Reasons:
   - The 5 V buck already carries the ESP32, sensors, circulation pump and matrix. 1.8 A continuous and 2.5 A peak no longer fit in there.
   - The ATO pump is a **critical load** (flooding). It must be able to become unpowered when the watchdog or the firmware demands it, instead of relying only on a stop signal (the principle “safe states in hardware”, E5).
-  - **Switch the positive line, not ground:** signal and ground sit on the same plug. If the ground were disconnected, current would flow back into the ESP32 via the servo line (V64).
-- Electrolytic capacitor 1000 µF at the output of the pump buck against dips at start-up.
-- Ground of the pump and the ESP32 stays permanently connected. Connector Gravity PH2.0-3P, an adapter cable is included. Wiring and values in the [connection table](../connection_table.md), group G.
+  - **Switch the positive line, not ground:** signal and ground sit on the same plug. If the ground were disconnected, current would flow into the ESP32 via the servo line (V64).
+- Electrolytic capacitor 1000 µF at the output of the pump buck against voltage dips at start-up.
+- Ground of the pump and the ESP32 stays permanently connected. Connector Gravity PH2.0-3P, an adapter cable is included. Connections and values in the [connection table](../connection_table.md), group G.
 - No flyback diode needed, the driver is integrated.
 - **The firmware never sends pulses in the reverse range** (> 1600 µs) and hard-limits the value. Reverse would pump tank water into the reservoir.
 
