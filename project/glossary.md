@@ -206,7 +206,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Last, Lastzweig, Zweigsicherung | load, load branch, branch fuse | Each load branch behind the main switch has its own fuse (F2–F6) |
 | Lastmanagement | load management | Firmware rule that keeps loads from running together so that the power supply is not overloaded. Not needed with the GST220A12 (E30) |
 | Leistungspfad | power path | Connection that carries more than approx. 1 A, made as soldered wire (E86) |
-| Leitung | connection | One row of the connection table, e.g. A03. Compounds keep the usual English: signal line, address line, ground wire |
+| Leitung | connection, wiring | One row of the connection table, e.g. A03. The physical wire or cable (cross-section, fuse protects it) is “wiring” or “wire”. Compounds keep the usual English: signal line, address line, ground wire |
 | Masse, Leistungsmasse, Signalmasse, Sternpunkt | ground (GND), power ground, signal ground, star point | Power and signal ground run separately to the star point at X2 (E86) |
 | Netz | net | Everything that is electrically connected, with one name, e.g. `+5V` |
 | Netzspannung, Netzstecker | mains voltage, mains plug | The 230 V from the wall outlet. Not a net (Netz) |
