@@ -1,47 +1,47 @@
 ---
 type: topic
 status: current
-description: Jedes Bauteil mit Ausfallarten, Folgen, Erkennung und Schutz (vereinfachte FMEA), dazu gemeinsame Ursachen und Maßnahmen.
+description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
 decisions: [E100, E101, E102, E103, E104, E105, E106, E109, E110, E115]
 ---
-# Ausfallanalyse
+# Failure analysis
 
-Grundlage ist die [Verbindungstabelle](connection_table.md), Kennzeichen wie Q1 oder R20 beziehen sich auf sie.
+It is based on the [connection table](connection_table.md), reference designators such as Q1 or R20 refer to it.
 
-Hier wird jedes Bauteil durchgegangen: Wie kann es ausfallen, was passiert dann im Becken, wer merkt es, und was schützt? Das ist eine vereinfachte **FMEA** (Fehlermöglichkeits- und Einflussanalyse, ein Standardverfahren der Technik). Ausfallarten, die für jedes Teil geprüft werden: bleibt aus · bleibt an · liefert falsche Werte · hängt · Versorgung fehlt · Kabel ab oder Wackelkontakt · Kurzschluss. Aufgeführt sind die Ausfälle, die eine Folge haben.
+Here every part is gone through: How can it fail, what happens then in the tank, who notices it, and what protects? This is a simplified **FMEA** (*Failure Mode and Effects Analysis*, a standard method in engineering). Failure modes that are checked for every part: stays off · stays on · gives wrong values · hangs · loses its supply · cable disconnected or loose contact · short circuit. Listed are the failures that have a consequence.
 
-**Die Regel aus [review](../project/review.md):** Steht bei einer gefährlichen Folge unter „Wer merkt es?“ **niemand**, ist eine Lücke gefunden.
+**The rule from [review](../project/review.md):** If **nobody** stands under “Who notices?” for a dangerous consequence, a gap has been found.
 
-**Regel für Maßnahmen (E104):** Neue Hardware nur, wenn ohne sie ein Fehler die Tiere oder die Pflanzen gefährden kann (Pflanzen ohne Nebel gehen schnell ein), den niemand bemerkt, und wenn wenige einfache Teile reichen. Sonst eine einfache Regel in der Firmware oder ein bewusst akzeptiertes Restrisiko. Jedes zusätzliche Teil und jede zusätzliche Firmware-Logik ist selbst eine Fehlerquelle.
+**Rule for measures (E104):** New hardware only if, without it, a fault can endanger the animals or the plants (plants without fog die quickly) that nobody notices, and if a few simple parts are enough. Otherwise a simple rule in the firmware or a deliberately accepted residual risk. Every additional part and every additional piece of firmware logic is itself a source of faults.
 
-**Bewertung:** **ok** = erkannt und geschützt · **akzeptiert** = harmlos oder bewusst in Kauf genommen ([safety](../software_design/firmware/safety.md), „Deliberately accepted residual risk“) · **Lücke → MA…** = Maßnahme unten · **Vorschlag AA-…, offen** = Fund aus dem zweiten Blick auf diese Datei (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), noch nicht entschieden ([open_questions](../project/open_questions.md), „Review“). Kennzeichen wie M1–M6 sind dagegen Bauteile (die D4184-Module der Verbindungstabelle).
+**Rating:** **ok** = detected and protected · **accepted** = harmless or deliberately accepted ([safety](../software_design/firmware/safety.md), “Deliberately accepted residual risk”) · **Gap → MA…** = measure below · **Proposal AA-…, open** = finding from the second look at this file (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)), not yet decided ([open_questions](../project/open_questions.md), “Review”). Reference designators such as M1–M6, on the other hand, are parts (the D4184 modules of the connection table).
 
-Die Szenarien für das ganze System (Stromausfall, WLAN weg, Wasserwechsel) stehen in [safety](../software_design/firmware/safety.md), „Failure scenarios“. Diese Datei geht eine Ebene tiefer, Bauteil für Bauteil.
+The scenarios for the whole system (power outage, Wi-Fi gone, water change) are in [safety](../software_design/firmware/safety.md), “Failure scenarios”. This file goes one level deeper, part by part.
 
 ---
 
-## Ergebnis auf einen Blick
+## Result at a glance
 
-Gefundene Lücken, bei denen ohne Maßnahme niemand einen gefährlichen Fehler bemerkt hätte:
+Gaps found where, without a measure, nobody would have noticed a dangerous fault:
 
-| Lücke | Warum gefährlich | Maßnahme |
+| Gap | Why dangerous | Measure |
 |---|---|---|
-| **I²C-Bus des MCP23017 hängt** (Hinweis des Nutzers vom 28.10.2026) | Die Ausgänge des MCP23017 frieren ein: ein offenes CO2-Ventil bleibt offen. Füllstand und Leck sind unlesbar. Abgefangen wird das nur, wenn die Firmware es richtig macht | MA1 Ablauf für die Firmware, MA2 zweiter I²C-Bus (E100, fest seit E108) |
-| **Hauptschalter durchlegiert** (Q1, Q2, Q3 oder R1) | Der Fehler ist still. Danach hat jede Last nur noch einen Schalter, ohne dass es jemand weiß. Der zweite Fehler wäre dann nicht mehr abgesichert | MA3 Rückmeldung und Selbsttest (E101) |
-| **CO2-Schalter durchlegiert** (M1) | Das Ventil ist dauernd offen, auch nachts. Ohne pH-Sonde merkt es das Gerät nicht, es bleibt nur das Nadelventil | MA4 Rückmeldung des CO2-Schalters (E102) |
-| **Ausgang des MCP23017 klemmt** | Wie ein durchlegierter Schalter, aber für jede Last am Expander | MA6 Ausgänge zurücklesen (Firmware) |
-| **Nasses Kabel an einem 5-V-Abgang** (Umwälzpumpe, Matrix, Sensoren) | Ein Kurzschluss im Kabel bringt den ganzen 5-V-Kreis zum Erliegen, also auch ESP32 und Alarm. Die 12-V-Zweige haben eigene Sicherungen, die 5-V-Abgänge nicht | MA5 eigene Sicherungen und Widerstände (E103) |
-| **Uhrzeit falsch** (Knopfzelle leer, Quarz steht) | Der Tag startet über die Fallback-Uhrzeit zur falschen Zeit, CO2 kann nachts laufen | MA7 kein Tagesbeginn über ungültige Uhrzeit (Firmware) |
-| **Watchdog hängt mit Freigabe an** (ATtiny) | Wie Hauptschalter durchlegiert: still, bis der ESP32 einmal hängt | MA3 (Selbsttest bei jedem Start), dazwischen akzeptiert (MA9) |
-| **Heizer- oder Nebler-Schalter durchlegiert** | Das Wasser wird wärmer, bis der Thermostat im Heizer greift (im ungünstigsten Fall 28,5 °C) bzw. dauernd | MA8 Obergrenze (E105) |
-| **Peltier-Schalter durchlegiert** (ab Stufe 3) | Das Wasser kühlt dauernd ab, im Winter womöglich unter die Raumtemperatur | MA12 Kühlkörperfühler (E106) |
-| **Nebler oder Umwälzpumpe steht** (Sicherung, Wandler, Kabel, Schalter, das Gerät selbst; seit E104 zählen die Pflanzen) | Ohne Nebel gehen die Pflanzen in einem halben bis ganzen Tag ein, ohne Umwälzung leiden Tiere und Filter. Bisher merkte es niemand | MA10 Strommessung (E109) |
-| **Überlast am Nebler** (ca. 3,2 bis 5 A, oder der Ausgang des Boost bricht ein) | F4 löst lange oder gar nicht aus, der Shunt von U13 wird heiß | MA13 Nebler abschalten (E115) |
-| **Laststrom über die Steuerader eines D4184** (Leistungsmasse lose) | Die dünne Ader wird heiß, die Last läuft weiter, niemand merkt es | MA14 Steuerleitung einadrig (E122) |
+| **I²C bus of the MCP23017 hangs** (user's note of 28.10.2026) | The outputs of the MCP23017 freeze: an open CO2 valve stays open. Water level and leak are unreadable. This is caught only if the firmware does it right | MA1 procedure for the firmware, MA2 second I²C bus (E100, fixed since E108) |
+| **Main switch shorted** (Q1, Q2, Q3 or R1) | The fault is silent. After it, every load has only one switch left, without anyone knowing. The second fault would then no longer be protected against | MA3 feedback and self-test (E101) |
+| **CO2 switch shorted** (M1) | The valve is open all the time, also at night. Without a pH probe the device does not notice, only the needle valve remains | MA4 feedback of the CO2 switch (E102) |
+| **Output of the MCP23017 stuck** | Like a shorted switch, but for every load on the expander | MA6 read back the outputs (firmware) |
+| **Wet cable at a 5 V outgoing external connection** (circulation pump, matrix, sensors) | A short circuit in the cable brings down the whole 5 V circuit, including ESP32 and alarm. The 12 V branches have their own fuses, the 5 V outgoing connections do not | MA5 own fuses and resistors (E103) |
+| **Wrong time of day** (coin cell empty, crystal stopped) | The day starts at the wrong time via the fallback time, CO2 can run at night | MA7 no day start via an invalid time (firmware) |
+| **Watchdog hangs with the enable on** (ATtiny) | Like a shorted main switch: silent until the ESP32 hangs once | MA3 (self-test at every start), in between accepted (MA9) |
+| **Heater or fogger switch shorted** | The water gets warmer until the built-in heater thermostat steps in (in the worst case 28.5 °C), or the fogger runs all the time | MA8 upper limit (E105) |
+| **Peltier switch shorted** (from stage 3) | The water cools all the time, in winter possibly below room temperature | MA12 heat-sink sensor (E106) |
+| **Fogger or circulation pump stopped** (fuse, converter, cable, switch, the device itself; since E104 the plants count) | Without fog the plants die within half a day to a whole day, without circulation animals and filter suffer. Before, nobody noticed it | MA10 current measurement (E109) |
+| **Overload at the fogger** (approx. 3.2 to 5 A, or the output of the boost converter collapses) | F4 takes long to blow or does not blow at all, the shunt of U13 gets hot | MA13 switch off the fogger (E115) |
+| **Load current through the control core of a D4184** (power ground loose) | The thin core gets hot, the load keeps running, nobody notices | MA14 control line single-core (E122) |
 
-Weniger gefährliche Lücke, die offen bleibt: Ein Leckagesensor ohne Versorgung bleibt stumm (Bauteiltest, E79). Die Umwälzpumpe ist seit E109 überwacht (MA10, vorher eine Idee für später).
+A less dangerous gap that stays open: A leak sensor without supply stays silent (component test, E79). The circulation pump has been monitored since E109 (MA10, before that an idea for later).
 
-**Noch nicht entschieden** sind die Vorschläge aus dem zweiten Blick (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)): AA-01 (lösen die kleinen Sicherungen vor dem Netzteil aus?), AA-03 (Q1 leitet halb), AA-05 (Selbsttest nach einem Software-Neustart unvollständig), AA-07 bis AA-09 (Rückmeldung als Diagnose, Lebenszeichen durch Störungen, schnelle Absturzschleifen), AA-11 (zweiter Bus), AA-13 (Füllstand ohne Versorgung), AA-15 (Wasser als Leiter), AA-17 (Feuchte auf der Platine). Keiner davon gefährdet Tiere oder Pflanzen, ohne dass es jemand merkt, keiner braucht neue Teile. Entscheidung vor dem ersten Code ([open_questions](../project/open_questions.md), „Review“). Die Zeilen unten nennen sie.
+**Not yet decided** are the proposals from the second look (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)): AA-01 (do the small fuses blow before the power supply?), AA-03 (Q1 half on), AA-05 (self-test incomplete after a software restart), AA-07 to AA-09 (feedback as a diagnosis, heartbeat from interference, fast crash loops), AA-11 (second bus), AA-13 (water level without supply), AA-15 (water as a conductor), AA-17 (moisture on the main board). None of them endangers animals or plants without anyone noticing, none needs new parts. Decision before the first code ([open_questions](../project/open_questions.md), “Review”). The rows below name them.
 
 ---
 
