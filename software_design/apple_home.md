@@ -84,7 +84,7 @@ Applies to a device that has only one user. There are no functions for it on the
 
 - **Matter over Wi-Fi**, not Thread. The device needs Wi-Fi anyway for the cloud.
 - **The firmware itself must be a Matter device** (e.g. via the Matter SDK from Espressif). ESPHome is ruled out, because there is no Home Assistant.
-- **Apple TV purchase:** The model with Ethernet is also a Thread border router (useful for other devices later). The cheaper variant without Ethernet has no Thread. Does not matter for the paludarium itself. Check current models before buying ([open_questions](../project/open_questions.md), “Apple-TV-Modell”).
+- **Apple TV purchase:** The model with Ethernet is also a Thread border router (useful for other devices later). The cheaper variant without Ethernet has no Thread. Does not matter for the paludarium itself. Check current models before buying ([open_questions](../project/open_questions.md), “Apple TV model”).
 - **Certification:** Not needed for personal use, Apple Home then only shows the warning “not certified”. Only becomes relevant when the device is to be sold (cost of official Matter certification).
 
 ## Test early on the prototype

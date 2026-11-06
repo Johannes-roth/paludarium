@@ -19,6 +19,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | ATO | ATO (*auto top-off*) | Refills evaporated water automatically from a reservoir |
 | Backend | backend | Server part of the platform: database, logic, push notifications |
 | Becken | tank | The paludarium, a DOOA System Terra 30 |
+| Beruhigungsrohr | stilling tube | Tube around the level sensors that keeps waves away from them ([water_level](../hardware_design/sensors/water_level.md)) |
 | Brücke | bridge | Top part of the backpack over the tank rim, carries matrix and encoder. Everything that goes into the water runs through it (E78) |
 | CO2-Magnetventil | CO2 solenoid valve | Valve at the CO2 cylinder, opened by the device. Safe state: closed |
 | Dosierpumpe | dosing pump | Peristaltic pump (DFR0523), used for ATO and fertilizer |
@@ -80,6 +81,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Inbetriebnahme | commissioning | First start-up of the device at the tank |
 | Kabelbruch | broken wire | |
 | Lebenszeichen | heartbeat | Pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running |
+| linearer Betrieb | linear mode | A MOSFET that is only half on acts like a resistor and gets hot, e.g. the main switch with a flickering enable (AA-03) |
 | Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
 | nass, trocken | wet, dry | What a level or leak sensor reports |
 | Neustart, Software-Neustart | restart, software restart | A software restart (crash, update) does not pull EN low, a restart by the watchdog does |
@@ -91,6 +93,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Restrisiko | residual risk | Risk that is deliberately accepted ([safety](../software_design/firmware/safety.md)) |
 | Rückmeldung | feedback | Signal that reports back what really happened, e.g. the voltage behind the main switch at GPB6 |
 | Selbsttest | self-test | Check of the main switch in five steps at every start (MA3 in the [failure analysis](../hardware_design/failure_analysis.md)) |
+| sicherer Arbeitsbereich | safe operating area (SOA) | The limits of current, voltage and time that a transistor withstands while switching (AA-04) |
 | sicherer Zustand | safe state | The state a load takes without an active signal |
 | Sperre, sperren, Sperre aufheben | lockout, lock out, clear the lockout | After N watchdog interventions the watchdog keeps the main switch off until the user clears the lockout on the device (E45, E75) |
 | Sperrzeit (ATO) | wait time | Minimum time between two refill operations. Not a lockout |
@@ -124,6 +127,37 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Vorwarnung, Vorwarnton | advance warning, advance-warning tone | Warning before a maintenance session ends (E56) |
 | Zuhause (Zustand der Anzeige) | home | The page the device returns to after a few seconds without input: the idle state, during maintenance the maintenance page (E64) |
 
+## Interface texts
+
+Texts on the matrix, in the web app and in Apple Home are English (E138). Most labels are provisional. On the matrix a line has about 10–12 characters ([device_use](../ux_design/device_use.md)). Sorted alphabetically by the German text.
+
+| German | English | Where |
+|---|---|---|
+| Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
+| Details | Details | Candidate for the second option on the alarm page |
+| Düngen | Fertilize | Menu entry |
+| Erledigt | Done | Button in a notification |
+| Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
+| Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
+| Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
+| Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
+| Heizung wirkt nicht | Heating has no effect | Diagnosis |
+| Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
+| Licht soll an sein | Light should be on | Sensor in Apple Home |
+| Nachfüllen | Refill | Menu entry |
+| Nebel | Fog | Menu entry |
+| Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110) |
+| Rückmeldung defekt | Feedback faulty | Proposed alarm (AA-07) |
+| Selbsttest unvollständig | Self-test incomplete | Proposed notice (AA-05) |
+| Starten | Start | Button on a menu entry, open whether it exists |
+| Tag beginnt | Day starts | Switch in Apple Home |
+| Ton aus | Sound off | Alternative label for “Seen” |
+| Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
+| Wartung starten | Start maintenance | Menu entry and button in a push notification |
+| Zurück | Back | Entry at the left end stop of menu and component test |
+
+The other labels from part C are listed with their character counts in PR #71 and PR #73 under “Texte der Oberfläche”.
+
 ## Tank and enclosure
 
 | German | English | Meaning |
@@ -131,6 +165,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Auslass (des Terra 30) | outflow point | Where outflow pipe A ends at the top, above the cascade spillway. Name as in the ADA manual |
 | Durchflussregler | flow rate controller | Part of the Terra 30 between outflow pipes B and A that sets the flow of the cascade (low, medium, high). Name as in the ADA manual |
 | Filterkammer | filter chamber | One of the three chambers K1–K3 of the filter behind the rear wall of the tank |
+| Heberwirkung | siphon effect | Liquid flows by itself through a hose when one end is lower than the other, e.g. from a reservoir into the tank ([reservoirs](../industrial_design/reservoirs.md)) |
 | Heizbetrieb, Kühlbetrieb | heating mode, cooling mode | The two directions of the Peltier element: heating the water (stage 4) or cooling it |
 | Kaskadenrinne | cascade spillway | Channel above the rear wall of the Terra 30, the water runs from it over the mats. Name as in the ADA manual |
 | Rinne | gutter | Any other open channel that leads drops away, e.g. the condensation gutter under the heat sink |
@@ -222,6 +257,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Kennzeichen | reference designator (Ref.) | R3, Q1, U4, … |
 | Kleinsignaltransistor | small-signal transistor | BC547, BC557 |
 | Kleinteile | small parts | Resistors, capacitors, diodes. The assembly plan shows them with the part they belong to |
+| Kriechstrom | leakage current | Small current through a film of moisture or dirt on the board, e.g. between neighboring terminals (AA-17) |
 | Kühlkörper | heat sink | |
 | Kurzschluss, Überstrom | short circuit, overcurrent | |
 | Ladestrom, Anlaufstrom | charging current, inrush current | |
@@ -242,6 +278,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | sanftes Einschalten | soft start | The main switch turns on slowly so that the capacitors behind it charge gently (E87) |
 | Schalter (D4184-Modul), Pumpenschalter | switch, pump switch | |
 | Schiene (12-V-Schiene) | rail (12 V rail) | The 12 V from the power supply that all branches are fed from |
+| Schutzlack | conformal coating | Thin coating on the board against moisture |
 | Schutzleiter | protective earth (PE) | |
 | Sicherungshalter, Haube | fuse holder, cover | |
 | Strombedarf | current demand | Current that a load or branch draws, e.g. the section “Current demand” in [power_supply](../hardware_design/power_supply.md) |
@@ -249,6 +286,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Strombudget | current budget | |
 | Stromversorgung | power supply, supply | Power supply: the whole topic, as in [power_supply](../hardware_design/power_supply.md). Supply: how a single part is powered, e.g. the section “Supply” in [led_matrix](../hardware_design/display_and_controls/led_matrix.md). The device itself is the PSU (Netzteil) |
 | Teiler | voltage divider | |
+| Übersprechen | crosstalk | A signal couples over onto a neighboring line, e.g. on the perfboard (AA-08) |
 | Versorgung, Versorgungsleitung | supply, supply line | Voltage that powers a part or a circuit, e.g. the 5 V supply, and the connection that carries it. Not the power supply (PSU), that is the Netzteil |
 | Verteilung | distribution | Point where a supply branches, e.g. the `+5V` distribution |
 
@@ -271,6 +309,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | Flachbandkabel | ribbon cable | |
 | Gegenstecker | mating connector | |
 | Gehäuse, Gehäusewand | enclosure, enclosure wall | |
+| Hohlbuchse | DC barrel socket | Panel-mount socket for a DC barrel connector, e.g. X15, X16 |
 | Hohlstecker | DC barrel connector | |
 | IC-Sockel, Präzisionssockel | IC socket, machined-pin socket | |
 | Kabel nach außen | external cable | Cable from a connector X… to a part outside the main board |

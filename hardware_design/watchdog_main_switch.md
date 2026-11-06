@@ -169,7 +169,7 @@ If a short circuit behind the main switch persists (e.g. in the Peltier branch, 
 
 ## Open questions and tests
 
-Collected in [open_questions](../project/open_questions.md): “Hauptschalter vor Prio 6” under “Gerät und Hardware”, the proposals from the second look under “Review” and the sections “Firmware und Betrieb” and “Früh am Prototyp testen”.
+Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the proposals from the second look under “Review” and the sections “Firmware and operation” and “Test early on the prototype”.
 
 ## Rejected parts
 

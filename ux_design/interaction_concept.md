@@ -65,7 +65,7 @@ The pagination counts only pages, the buttons are intermediate stations.
 
 | Page (appears only when needed) | Buttons |
 |---|---|
-| Alarm or warning | “Seen”, second option open ([open_questions](../project/open_questions.md), “Alarmseite”) |
+| Alarm or warning | “Seen”, second option open ([open_questions](../project/open_questions.md), “Alarm page”) |
 | Watchdog lockout | “Re-enable” |
 | Refill stopped (timeout) | “Re-enable” |
 | Maintenance active, with countdown | “+30 min”, “End”, “Test” |
@@ -89,7 +89,7 @@ In the operating flow the attention is already there, then the preselection save
 
 **The first input in the dark only wakes.** It does not turn pages and triggers nothing, you first see the most important page. A press exactly during the fade-out still counts as “awake”, otherwise the device seems to have swallowed it.
 
-**Cost:** Acknowledging is not a single press but turn and press. Whether that works when half asleep is checked by the prototype ([open_questions](../project/open_questions.md#früh-am-prototyp-testen)).
+**Cost:** Acknowledging is not a single press but turn and press. Whether that works when half asleep is checked by the prototype ([open_questions](../project/open_questions.md#test-early-on-the-prototype)).
 
 ## Alarms during operation: never snatch away (E63)
 
@@ -155,4 +155,4 @@ They count as interaction sounds (see [sound_design](sound_design.md)). Elaborat
 
 ## Open points
 
-The open questions on the interaction concept are in [open_questions](../project/open_questions.md) under “Bedienung am Gerät”.
+The open questions on the interaction concept are in [open_questions](../project/open_questions.md) under “Operation on the device”.

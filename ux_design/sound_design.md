@@ -15,4 +15,4 @@ A sounder for emergencies and as a sound design task (navigation sounds, confirm
 - **The alarm tone** follows neither the quiet hours nor the switch-off.
 - The alarm tone is clearly different from all other sounds, so that even when half asleep it is never mistaken for a confirmation sound.
 
-How the individual sounds sound is an idea for later, whether the alarm on 5 V is loud enough is a test in the enclosure (both in [open_questions](../project/open_questions.md): “Sounddesign” under “Ideen für später” and “Piezo-Treiber”).
+How the individual sounds sound is an idea for later, whether the alarm on 5 V is loud enough is a test in the enclosure (both in [open_questions](../project/open_questions.md): “Sound design” under “Ideas for later” and “Piezo driver”).

@@ -35,7 +35,7 @@ Picture it like this: The router is a doorman who lets everything out from the i
 
 **Side effect:** If the connection breaks and the device does not report back, the cloud knows that something is wrong at home (alive signal).
 
-**Without a separate MQTT broker:** The device talks directly to the backend (principle “few services”). The exact mechanism (HTTPS, WebSocket, realtime function of the backend) is open ([open_questions](../project/open_questions.md), “Kommunikationsweg Gerät ↔ Backend”).
+**Without a separate MQTT broker:** The device talks directly to the backend (principle “few services”). The exact mechanism (HTTPS, WebSocket, realtime function of the backend) is open ([open_questions](../project/open_questions.md), “Communication path device ↔ backend”).
 
 ## Where the data lives
 
@@ -44,7 +44,7 @@ Picture it like this: The router is a doorman who lets everything out from the i
 | **Device** | Control configuration (limits, default day start, light duration), current state, buffer of the measured values of the last days, pump counters (remaining amounts) |
 | **Cloud** | Entire history, event log (automatic + manual, e.g. the weekly pH measurement), calendar/reminders, long-term analyses |
 
-**Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. How many days in which memory is open ([open_questions](../project/open_questions.md), “Puffer auf dem Gerät”).
+**Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. How many days in which memory is open ([open_questions](../project/open_questions.md), “Buffer on the device”).
 
 **It follows that:** The device needs **its own clock (RTC with battery)**. Without it, offline data would have no timestamp, and schedules like “no fog at night” would not work without a network.
 

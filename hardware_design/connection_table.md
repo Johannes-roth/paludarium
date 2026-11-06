@@ -617,7 +617,7 @@ What the circuit requires from the firmware. The rules from [control](../softwar
 
 ## Checks during assembly
 
-The checks for this table are in [open_questions](../project/open_questions.md), section “Früh am Prototyp testen”, those for the matrix in [led_matrix](display_and_controls/led_matrix.md). The most important ones before switching on for the first time: variant, pinout and revision of the DevKitC (N16R8 without “V”, on the clone 44 pins in the right order, position of the RGB LED, solder jumper USB–5 V open, see group C), resistance TRIG–GND on every D4184 module, pinout of every BC547 (C-B-E), address of the two INA219 (resolder U14 to 0x41), EZO-EC switched to I²C (F06). To program over USB, plug in the power supply (A09).
+The checks for this table are in [open_questions](../project/open_questions.md), section “Test early on the prototype”, those for the matrix in [led_matrix](display_and_controls/led_matrix.md). The most important ones before switching on for the first time: variant, pinout and revision of the DevKitC (N16R8 without “V”, on the clone 44 pins in the right order, position of the RGB LED, solder jumper USB–5 V open, see group C), resistance TRIG–GND on every D4184 module, pinout of every BC547 (C-B-E), address of the two INA219 (resolder U14 to 0x41), EZO-EC switched to I²C (F06). To program over USB, plug in the power supply (A09).
 
 ## Sources
 

@@ -28,7 +28,7 @@ The device does not just measure, it understands what its measurements mean. Tha
 
 **CO2:** Without a pH sensor in the device there is no short-term diagnosis for CO2 (“cylinder empty”, “valve leaking”). A replacement is open, see [open_questions](../../project/open_questions.md). The pH diagnostics of the discarded pH concept are in the [archive](../../archive/09_ph_konzept_alt.md).
 
-The time windows of the diagnostics and after how many days without refilling a warning is issued are open ([open_questions](../../project/open_questions.md), “Zeitfenster der Diagnosen” and “ATO-Grenzen”).
+The time windows of the diagnostics and after how many days without refilling a warning is issued are open ([open_questions](../../project/open_questions.md), “Time windows of the diagnoses” and “ATO limits”).
 
 ## Long-term, in the cloud
 
