@@ -20,7 +20,7 @@ Beim Lesen aufgefallen, bewusst nicht nebenbei aufgeräumt:
 | [02](../hardware_design/power_supply.md) | Bei den Strom-Szenarien: „Beim Festlegen des Netzteils neu rechnen“, das Netzteil ist festgelegt. **Erledigt am 28.10.2026** | Veraltet |
 | [02](../hardware_design/sensors/water_level.md), [08](../project/open_questions.md) | Die Frage zur Rolle der ATO-Sensoren steht als ⚠️-Hinweis in 02 und noch einmal in 08. **Erledigt am 01.11.2026** (A2): in 02 nur noch ein Verweis auf 08 | Doppelt, offene Frage außerhalb von 08 |
 | [02](../hardware_design/sensors/water_level.md) | „Beim Kauf prüfen“ bei den Füllstandssensoren, obwohl der SEN0205 gewählt und beide Punkte (5 V, Spannungsteiler) erledigt sind. **Erledigt am 28.10.2026** (Spannungsteiler seitdem durch E92 ersetzt) | Veraltet |
-| [00](../project/overview.md#das-system-auf-einen-blick) | Das Schichtenbild nennt „Status-LED“ und „Tasten“, beide sind seit E12 (22.10.2026) entfallen bzw. offen. **Erledigt am 26.10.2026** | Veraltet |
+| [00](../project/overview.md#the-system-at-a-glance) | Das Schichtenbild nennt „Status-LED“ und „Tasten“, beide sind seit E12 (22.10.2026) entfallen bzw. offen. **Erledigt am 26.10.2026** | Veraltet |
 | [02](../hardware_design/power_supply.md) | Die Strom-Szenarien rechnen noch mit 2× 12-V-Peristaltik statt DFR0523. **Erledigt am 28.10.2026** | Veraltet |
 | [10](../hardware_design/actuators/co2.md) | Abschnitt CO2, „Elektrik“: „eigene 2-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F6). **Erledigt am 28.10.2026** | Veraltet |
 | [10](../hardware_design/actuators/cooling.md) | Abschnitt Kühlung, „Elektrik“: „10-A-Flachsicherung“. Seit E49 Feinsicherung 5 × 20 mm, träge (F2). **Erledigt am 28.10.2026** | Veraltet |
@@ -44,7 +44,7 @@ Beim Einarbeiten des Interaktionskonzepts (E59–E66) aufgefallen:
 |---|---|---|
 | [03](../software_design/firmware/operation.md), [04](../ux_design/alarms.md) | Laut 03 (Modi) stoppt die Wartung „Alarme“, also alle. Laut 04 (Quittieren) unterdrückt sie „die passenden Alarme“. Wichtig für die Frage, ob ein Leck-Alarm während Wartung und Bauteiltest durchkommt ([08](../project/open_questions.md)). **Entschieden am 01.11.2026** (E124): nur die passenden, ein Leck und Fehler am Gerät kommen immer durch. 03 und 04 erledigt am 01.11.2026 (A4) | Widerspruch |
 | [13](../hardware_design/display_and_controls/led_matrix.md) | Abschnitt „Helligkeit und Calm Tech“: „Farbe ergänzt die Status-LED, ersetzt sie aber nicht“. Die Status-LED ist seit E12 (22.10.2026) entfallen. **Erledigt am 28.10.2026** | Veraltet |
-| [00](../project/overview.md#das-system-auf-einen-blick) | Zum Fund vom 22.10.: Die Frage „Tasten“ ist seit E59 entschieden (keine Tasten). **Erledigt am 26.10.2026** | Veraltet |
+| [00](../project/overview.md#the-system-at-a-glance) | Zum Fund vom 22.10.: Die Frage „Tasten“ ist seit E59 entschieden (keine Tasten). **Erledigt am 26.10.2026** | Veraltet |
 
 ### Funde aus der Ausfallanalyse (28.10.2026)
 
@@ -481,7 +481,7 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | [04](../ux_design/device_use.md) | „Zu prüfen: Was zeigt die Matrix, wenn die Firmware hängt?“ stand in 04 statt in 08 | Offene Frage außerhalb von 08 | Erledigt am 01.11.2026 (A4): als Test in 08, in 04 ein Verweis |
 | [04](../hardware_design/display_and_controls/buzzer.md) | Piezo „Scheibe ca. 20 mm“, der PUI hat 24 mm (E121) | Veraltet (E121) | Erledigt am 01.11.2026 (A4) |
 | [08](../project/open_questions.md) | „Werte für den Watchdog“ nannte noch eine Schonfrist nach dem Start (E111). In der Liste der Vorschläge aus dem zweiten Blick fehlten AA-04 und AA-06. Der Test des Hauptschalters nannte zuerst den IPP120P04P4L-03 | Veraltet, Lücke | Erledigt am 01.11.2026 (A4) |
-| [00](../project/overview.md#wo-das-projekt-steht), [18](../project/project_plan.md), CLAUDE.md | „Als Nächstes: Weg zur Bestellung“ bzw. Umbau ohne Teil A und B. In 18 fehlte der Schritt „Vorschläge aus dem zweiten Blick entscheiden“ | Veraltet | Erledigt am 01.11.2026 (A4), in 18 als Schritt 7 |
+| [00](../project/overview.md#where-the-project-stands), [18](../project/project_plan.md), CLAUDE.md | „Als Nächstes: Weg zur Bestellung“ bzw. Umbau ohne Teil A und B. In 18 fehlte der Schritt „Vorschläge aus dem zweiten Blick entscheiden“ | Veraltet | Erledigt am 01.11.2026 (A4), in 18 als Schritt 7 |
 
 ### README-Review (26.10.2026)
 
