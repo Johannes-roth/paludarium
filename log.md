@@ -1,6 +1,6 @@
-# Änderungsprotokoll
+# Change log
 
-Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste oben, ein Satz pro PR. Regeln in [doc_rules](project/doc_rules.md) (E127, E132), Begründungen in [decisions](project/decisions.md), Einzelheiten im PR und im Git-Verlauf. Einträge vor dem 26.10.2026 stammen aus der Zeit vor dem Repo und lassen sich im Git-Verlauf nicht prüfen.
+What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
 ## 2026-11-06
 
