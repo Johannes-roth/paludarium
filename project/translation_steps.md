@@ -49,6 +49,7 @@ Nicht tun:
 - Dateinamen ändern. Ausnahme: Passt ein Dateiname nicht mehr zum englischen Begriff aus dem Glossar (in C2b `refill_tanks.md` zu „reservoir“), im PR fragen. Sagt der Nutzer ja: `git mv` als eigener Commit, alle Links im Repo nachziehen (in alten Einträgen von `log.md` nur das Link-Ziel), bei `check_all.py` `NEU=ALT` angeben
 - in decisions mehr ändern als Verweise auf geänderte Abschnittsnamen
 - die Prüfskripte ändern, damit ein Fund verschwindet
+- **neue Funde in open_questions anlegen** (Ausnahme zu Regel 8 in [doc_rules](doc_rules.md)): Was beim Übersetzen auffällt, im Schritt beheben, wenn es klein ist und in den Umfang passt, sonst nur im PR unter „Funde“ nennen. Bestehende Funde für den Schritt abarbeiten und löschen, die Liste wird nicht länger
 
 Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unklare Stellen), das im Chat sagen, bevor du weitermachst.
 
@@ -66,7 +67,7 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
   - Link-Ziele
   - Teilenummern von Herstellern, auch mit Komma (z. B. „MKDS 3/2-5,08“)
   - Aufschriften an den Buchsen (E80), sie ändern sich erst in C5
-- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Jedes Label danach im ganzen Repo suchen (außer `archive/`), auch ohne Anführungszeichen (in C2c fehlte „Erledigt“ aus einer Aufzählung „(Gesehen, Erledigt, …)“), und alle Stellen in noch deutschen Dateien in einem Fund in open_questions nennen, mit dem Schritt, in dem die Datei drankommt. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
+- **Texte der Oberfläche** (Buttons, Menüs, Meldungen auf der Matrix und in der Web-App, Namen in Apple Home, meist in Anführungszeichen): übersetzen, die Oberfläche ist englisch (E138). Jeden im PR unter „Texte der Oberfläche“ auflisten: Deutsch, Englisch, Zahl der Zeichen. Jedes Label danach im ganzen Repo suchen (außer `archive/`), auch ohne Anführungszeichen (in C2c fehlte „Erledigt“ aus einer Aufzählung „(Gesehen, Erledigt, …)“), Jedes Label kommt ins Glossar (wie „freigeben“ → “Re-enable”). Stellen in noch deutschen Dateien nur im PR nennen, kein Fund in open_questions: Der Schritt, in dem die Datei drankommt, findet das Label im Glossar. Nicht gemeint sind Namen von Abschnitten anderer Dateien (Verweise).
 - **Frontmatter:** Die `description` wird mit übersetzt, die Werte von `type` und `status` nicht (das macht C2a).
 - **Sicherheitsaussagen genau so stark lassen wie im Original:** muss, nie, nur, sofort, höchstens, mindestens, erst wenn. Nicht verändern:
   - Verneinungen, Bedingungen, Reihenfolgen, Grenzwerte
@@ -77,8 +78,8 @@ Scheint eine Datei zu schwierig für den Schritt (viele Sicherheitsaussagen, unk
 
   Nichts abschwächen, nichts verschärfen.
 - **Mehrdeutige Wörter** nach dem Sinn übersetzen und im PR einzeln nennen. Beispiel aus C1: „gesperrt“ hieß dort „not enabled“, nicht „locked out“.
-- **Fehler im Original** wörtlich übersetzen, nicht korrigieren. Als Fund in [open_questions](open_questions.md) unter „Funde für den Doku-Review“ notieren und im PR nennen.
-- **Ändert sich eine Überschrift:** alle Links mit diesem Anker im ganzen Repo nachziehen, ebenso Verweise in Worten. In noch deutschen Dateien bleibt der Satz deutsch, nur der Abschnittsname wird englisch. Ebenso Zitate des alten Wortlauts (siehe 2. Umfang).
+- **Fehler im Original** wörtlich übersetzen, nicht korrigieren. Im PR unter „Funde“ nennen, nicht in open_questions.
+- **Ändert sich eine Überschrift:** alle Links mit diesem Anker im ganzen Repo nachziehen, ebenso Verweise in Worten. Diese auch ohne Anführungszeichen suchen: jeden alten Abschnittsnamen in Zeilen mit einem Link auf die Datei (in C2d fehlten zuerst „Siehe Pin-Bilanz in [overview]“ und „im Strombedarf ([power_supply])“). In noch deutschen Dateien bleibt der Satz deutsch, nur der Abschnittsname wird englisch. Ebenso Zitate des alten Wortlauts (siehe 2. Umfang).
 - **Verweise auf Abschnitte noch deutscher Dateien:** Der Abschnittsname bleibt deutsch und steht in englischen Anführungszeichen, z. B. “Alarmseite” (wie in C2b und C2c). Im PR unter „Deutsch gelassen“ nennen.
 - **Diagramme** (Text in Codeblöcken): Nach dem Übersetzen prüfen, dass Klammern, Pfeile und Beschriftungen noch unter dem stehen, worauf sie zeigen. `check_lines.py` prüft nur die Zahl der Zeilen.
 - **Liest ein Skript Text aus der Datei** (z. B. `build.py` die Tabelle „Hardware“ im project_plan): so übersetzen, dass das Skript ihn weiter findet.
@@ -96,6 +97,8 @@ python3 tools/check_all.py --base origin/main <alle Dateien des Schritts>
 ```
 
 Jeder Fund wird behoben oder im PR mit Grund erklärt. Die Zusammenfassung des Skripts kommt in den PR.
+
+Zeigt der PR denselben Stand wie der Branch? `gh api repos/Johannes-roth/paludarium/pulls/<N> --jq .head.sha` muss gleich `git rev-parse origin/<branch>` sein. In C2d blieb der PR nach Serverfehlern beim Pushen auf dem vorletzten Commit stehen. Wenn nicht gleich: PR schließen und wieder öffnen.
 
 ### 6. Abschluss
 
@@ -118,7 +121,8 @@ Jeder Fund wird behoben oder im PR mit Grund erklärt. Die Zusammenfassung des S
 - jede Datei, die der project_plan beim Schritt nennt, übersetzt ist
 - `tools/check_all.py` für diese Dateien gelaufen ist und jeder Fund behoben oder im PR erklärt ist
 - die PR-Beschreibung alle Abschnitte aus 6. hat
-- project_plan, open_questions, `log.md` und `.git-blame-ignore-revs` nachgezogen sind
+- project_plan, open_questions, `log.md` und `.git-blame-ignore-revs` nachgezogen sind, ohne neue Funde in open_questions
+- der PR denselben Stand zeigt wie der Branch
 
 Am Ende im Chat: was der Nutzer im Diff besonders ansehen soll, mit den Textstellen auf Deutsch und Englisch.
 
@@ -129,7 +133,7 @@ Immer in einem frischen Chat, ohne Vorwissen. Du kennst den PR nicht und sollst 
 ### 1. Vorbereiten
 
 - Den offenen PR finden, dessen Titel den Schritt nennt (`gh api repos/Johannes-roth/paludarium/pulls`). Gibt es keinen oder mehrere: nachfragen.
-- Den Branch des PR auschecken.
+- Den Branch des PR auschecken. Zeigt der PR denselben Stand wie der Branch (siehe 5. Prüfen)? Wenn nicht, ist das ein Fund a).
 - Zusätzlich lesen:
   - den Abschnitt „Übersetzungsschritt“ oben: Das waren die Regeln für den PR
   - die PR-Beschreibung
@@ -164,7 +168,7 @@ Achte besonders auf:
 
 - **„Nicht wörtlich übersetzt“:** Ist jede Abweichung richtig begründet?
 - **„Texte der Oberfläche“:** Fehlt ein Text? Nennt der Fund alle Stellen in noch deutschen Dateien? Ist jedes Label kurz genug für die Matrix (etwa 10–12 Zeichen pro Zeile, [device_use](../ux_design/device_use.md))?
-- **Funde:** Stimmt jeder Fund, und steht er schon so auf `main`?
+- **Funde:** Stimmt jeder Fund? Ist in open_questions kein neuer Fund dazugekommen?
 - **Glossar:** Sind neue Begriffe eindeutig und stoßen sie nicht mit bestehenden zusammen? Steht jede Wortwahl, die wiederkommt, im Glossar?
 
 ### 5. Ergebnis im Chat, auf Deutsch
@@ -174,12 +178,13 @@ Achte besonders auf:
 - jeder Fund mit Datei, Zeile, Deutsch, Englisch, warum falsch und Vorschlag. Sortiert nach:
   - a) muss vor dem Merge behoben werden
   - b) sollte behoben werden
-  - c) kann als Fund in open_questions
+  - c) kann bleiben (nur nennen, kein Fund in open_questions)
 - was du nicht prüfen konntest
 - ob diese Datei etwas klarer sagen sollte, damit der Fehler beim nächsten Schritt nicht wieder passiert
 
 Sagt der Nutzer danach „einarbeiten“, arbeitest du die Funde in den PR ein:
 - auf dem Branch des PR
+- alle Funde a) bis c), soweit sie in den Umfang passen. Nichts in open_questions eintragen
 - `tools/check_all.py` noch einmal laufen lassen
 - die PR-Beschreibung um „Nach dem Review ergänzt“ erweitern
 
