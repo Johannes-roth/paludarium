@@ -227,7 +227,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] EZO-EC: vom UART- in den I²C-Modus umstellen (Anleitung von Atlas), Adresse 0x64 prüfen.
 - [ ] CO2-Menge einstellen: einmal einen Tagesverlauf mit dem pH-Handmessgerät aufnehmen (vor CO2-Start, in der ersten Stunde alle 15 min, mittags, abends). Zeigt auch, wie schnell das CO2 nach dem Start ansteigt.
 - [ ] CO2-Nadelventil: Welche Einstellung ist auch im Dauerbetrieb unbedenklich?
-- [ ] **CO2-Set:** Prüfliste in [co2](../hardware_design/actuators/co2.md#am-set-prüfen) (Polarität, Spulenstrom, Schlauchmaß, Dichtigkeit, schließt das Ventil sauber).
+- [ ] **CO2-Set:** Prüfliste in [co2](../hardware_design/actuators/co2.md#checks-on-the-set) (Polarität, Spulenstrom, Schlauchmaß, Dichtigkeit, schließt das Ventil sauber).
 - [ ] Optische Füllstandssensoren: Schalten sie zuverlässig bei Beckenlicht an und aus, bei laufendem Nebler (Kondensat) und bei Wellen der Umwälzpumpe?
 - [ ] Volumen zwischen den Füllstandssensoren einmal von Hand mit Messbecher bestimmen (gerechnet 180 ml, mit Einbauten eher 120–150 ml).
 - [ ] DFR0523: Was tut der Treiber, wenn das Servo-Signal ausfällt oder der ESP32 bootet? Stoppt er sicher?
