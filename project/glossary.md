@@ -127,6 +127,37 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | Vorwarnung, Vorwarnton | advance warning, advance-warning tone | Warning before a maintenance session ends (E56) |
 | Zuhause (Zustand der Anzeige) | home | The page the device returns to after a few seconds without input: the idle state, during maintenance the maintenance page (E64) |
 
+## Interface texts
+
+Texts on the matrix, in the web app and in Apple Home are English (E138). Most labels are provisional. On the matrix a line has about 10–12 characters ([device_use](../ux_design/device_use.md)). Sorted alphabetically by the German text.
+
+| German | English | Where |
+|---|---|---|
+| Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
+| Details | Details | Candidate for the second option on the alarm page |
+| Düngen | Fertilize | Menu entry |
+| Erledigt | Done | Button in a notification |
+| Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
+| Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
+| Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
+| Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
+| Heizung wirkt nicht | Heating has no effect | Diagnosis |
+| Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
+| Licht soll an sein | Light should be on | Sensor in Apple Home |
+| Nachfüllen | Refill | Menu entry |
+| Nebel | Fog | Menu entry |
+| Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110) |
+| Rückmeldung defekt | Feedback faulty | Proposed alarm (AA-07) |
+| Selbsttest unvollständig | Self-test incomplete | Proposed notice (AA-05) |
+| Starten | Start | Button on a menu entry, open whether it exists |
+| Tag beginnt | Day starts | Switch in Apple Home |
+| Ton aus | Sound off | Alternative label for “Seen” |
+| Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
+| Wartung starten | Start maintenance | Menu entry and button in a push notification |
+| Zurück | Back | Entry at the left end stop of menu and component test |
+
+The other labels from part C are listed with their character counts in PR #71 and PR #73 under “Texte der Oberfläche”.
+
 ## Tank and enclosure
 
 | German | English | Meaning |
