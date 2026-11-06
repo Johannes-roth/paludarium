@@ -8,7 +8,7 @@ Where the project stands and what comes next: [`project/overview.md`](project/ov
 
 | Folder | Content |
 |---|---|
-| [`project/`](project/) | Project overview with the guiding principles, the system at a glance and where the project stands, glossary, decisions, open questions, project plan, review, rules for the documentation and working with Claude. **Start here: [`project/overview.md`](project/overview.md)** |
+| [`project/`](project/) | Project overview with the guiding principles, the system at a glance and where the project stands, glossary, decisions, open questions, project plan, review, rules for the documentation, working with Claude and the translation steps of part C. **Start here: [`project/overview.md`](project/overview.md)** |
 | [`hardware_design/`](hardware_design/) | Parts, power supply, watchdog and main switch. [Connection table](hardware_design/connection_table.md) (pins, connections, part values) with the interactive [assembly plan](hardware_design/assembly_plan/README.md) generated from it, [failure analysis](hardware_design/failure_analysis.md). Later the schematic. Procurement is in [`procurement/`](hardware_design/procurement/): [order list](hardware_design/procurement/order_list.md), [price matrix](hardware_design/procurement/price_matrix.md) and Octopart exports |
 | [`software_design/`](software_design/) | What the software should do, only the concept: architecture, firmware, platform, Apple Home |
 | [`ux_design/`](ux_design/) | Operation on the device, interaction concept, sound design, alarms |
