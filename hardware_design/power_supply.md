@@ -62,7 +62,7 @@ Maximum values per branch, measured at the 12 V input:
 - **Main switch (SUP53P06-20-E3, E112):** Up to Prio 4 at most approx. 5 A flow, that is approx. 0.7 W, without a heat sink approx. 40 K above the enclosure air. At 11.2 A (from Prio 6, warm part approx. 30 mΩ) it would be approx. 3.7 W, which only works with a heat sink. Decide again before Prio 6 ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
 - **Cooling comes only later, but is planned in from the start:** power supply, input socket, fuses (10 A slot) and wiring are rated for the full build-out.
 - **Confirmed by the nameplates** ([fogger](actuators/fogger.md), [circulation_pump](actuators/circulation_pump.md), [cooling](actuators/cooling.md)): Mistflow 24 V / at most 1 A, circulation pump 5 V / at most 3 W, AQ-75C 75 W. The Mistflow does not need to be measured (E73).
-- **Measurements follow the checklists of the parts:** current of the matrix in [led_matrix](display_and_controls/led_matrix.md#prüfliste-am-modul), coil current of the CO2 valve in [co2](actuators/co2.md#checks-on-the-set), current of the Peltier in [cooling](actuators/cooling.md#plan).
+- **Measurements follow the checklists of the parts:** current of the matrix in [led_matrix](display_and_controls/led_matrix.md#checklist-on-the-module), coil current of the CO2 valve in [co2](actuators/co2.md#checks-on-the-set), current of the Peltier in [cooling](actuators/cooling.md#plan).
 
 ## Fusing
 

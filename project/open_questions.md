@@ -202,7 +202,7 @@ Diese Punkte entscheiden, ob Annahmen tragen. Lieber früh mit minimalem Aufbau 
 - [ ] Web-Push auf iPhone und iPad über die Home-Bildschirm-Web-App: Zuverlässigkeit im Alltag.
 - [ ] Rückweg „Gesehen“ aus der Web-App bis zum Gerät (für die Eskalation).
 - [ ] Einrichtung einmal durchspielen: Speicher per USB löschen, mit der Home-App neu koppeln (WLAN kommt dabei mit). So sieht später auch ein WLAN-Wechsel aus ([apple_home](../software_design/apple_home.md)).
-- [ ] **LED-Matrix:** Prüfliste in [led_matrix](../hardware_design/display_and_controls/led_matrix.md#prüfliste-am-modul) (Signal- und Pixelzuordnung, Adressleitungen, Stromaufnahme, kleinste Helligkeit, Flackern bei WLAN).
+- [ ] **LED-Matrix:** Prüfliste in [led_matrix](../hardware_design/display_and_controls/led_matrix.md#checklist-on-the-module) (Signal- und Pixelzuordnung, Adressleitungen, Stromaufnahme, kleinste Helligkeit, Flackern bei WLAN).
 - [ ] Encoder-Bedienung im Halbschlaf: Klappt Quittieren mit Drehen und Drücken (E62), ohne Licht und ohne Brille?
 - [ ] Encoder-Bedienung blind: Findet man über Anschläge und Rasten zuverlässig Menü und „Zurück“ (E60)? Fehlt ein Notausgang per langem Druck (V42)?
 - [ ] Drehrichtung beim Encoder oben (E67): Von oben gesehen läuft beim Drehen im Uhrzeigersinn die Vorderkante nach links. Bedeutet „im Uhrzeigersinn“ trotzdem intuitiv „weiter, nach rechts“ (wie beim Lautstärkeknopf), auch wenn man mit einem Finger an der Vorderkante dreht? Beide Varianten am Klick-Prototyp oder am Breadboard ausprobieren ([16](../archive/16_vorbilder_drehbedienung.md)). Beim E33 kommt im Uhrzeigersinn A vor B ([encoder](../hardware_design/display_and_controls/encoder.md)), die Zuordnung in der Firmware also umschaltbar halten.
