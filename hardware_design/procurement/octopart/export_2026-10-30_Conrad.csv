@@ -1,4 +1,4 @@
-Menge,Hersteller-Teilenummer,Hersteller,Kennzeichen,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
+Menge,Hersteller-Teilenummer,Manufacturer,Ref.,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
 2,ATTINY85-20PU,Microchip,U2,ATTINY85-20PU,Microchip,Exact,MCU 8-bit AVR RISC 8KB Flash 3.3V/5V 8-Pin PDIP W Tube / IC MCU 8BIT 8KB FLASH 8DIP,Conrad,3027679,75,4.61,2,9.22
 2,MCP23017-E/SP,Microchip,U5,MCP23017-E/SP,Microchip,Exact,MCP23017 Series 5.5 V 1.7 MHz SMT 16-Bit I2C I/O Expander - SPDIP-28,Conrad,651440,1111,3.61,2,7.22
 3,SN74HCT245N,Texas Instruments,"U6, U7",SN74HCT245N,Texas Instruments,Exact,6mA 8 4.5V~5.5V 6mA 1 DIP-20 Buffer/Driver/Transceiver ROHS,Conrad,2993683,256,1.67,3,5.01

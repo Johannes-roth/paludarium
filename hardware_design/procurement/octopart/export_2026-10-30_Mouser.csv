@@ -1,4 +1,4 @@
-Menge,Hersteller-Teilenummer,Hersteller,Kennzeichen,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
+Menge,Hersteller-Teilenummer,Manufacturer,Ref.,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
 4,SUP53P06-20-E3,Vishay,"Q1, Q9, Q11",SUP53P06-20-E3,Vishay,Exact,SUP53P06-20 Series 60 V 19.5 mOhm P-Channel MOSFET - TO-220AB,Mouser,781-SUP53P06-20-E3,154,3.87,4,15.5
 1,KPJX-PM-4S,Kycon,X1,KPJX-PM-4S,Kycon,Exact,"4 (Power) Position Circular Connector Jack, Female Sockets Solder",Mouser,806-KPJX-PM-4S,8458,2.4,1,2.4
 1,2104,Adafruit,X4,2104,Adafruit,Exact,Idc Breakout Helper - 2X8 (16 Pin) |Adafruit 2104,Mouser,485-2104,114,1.12,1,1.12

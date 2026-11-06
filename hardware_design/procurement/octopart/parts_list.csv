@@ -1,52 +1,52 @@
-Menge,Hersteller-Teilenummer,Hersteller,Beschreibung,Kennzeichen
-2,ESP32-S3-DevKitC-1 N16R8,diymore,"Controller-Board, Nachbau (E118, Bezug Amazon, nicht über Octopart)",U4
-4,SUP53P06-20-E3,Vishay,P-Kanal-MOSFET TO-220,"Q1, Q9, Q11"
-1,KPJX-PM-4S,Kycon,Einbaubuchse Power-DIN 4-polig,X1
+Menge,Hersteller-Teilenummer,Manufacturer,Part description,Ref.
+2,ESP32-S3-DevKitC-1 N16R8,diymore,"Controller board, clone (E118, source Amazon, not via Octopart)",U4
+4,SUP53P06-20-E3,Vishay,P-channel MOSFET TO-220,"Q1, Q9, Q11"
+1,KPJX-PM-4S,Kycon,Panel-mount socket power DIN 4-pin,X1
 2,AT-2440-TWT-R,PUI Audio,Piezo (E121),LS1
 1,D36V50F5,Pololu,Buck 12 -> 5 V,U1
 1,U3V50F24,Pololu,Boost 12 -> 24 V,U11
 1,D36V50F6,Pololu,Buck 12 -> 6 V,U12
-1,4162,Adafruit,VEML7700 Lichtsensor,U9
-3,904,Adafruit,INA219 Strommesser,"U13, U14"
-1,4965,Adafruit,Leckagesensor,-
+1,4162,Adafruit,VEML7700 light sensor,U9
+3,904,Adafruit,INA219 current sensor,"U13, U14"
+1,4965,Adafruit,Leak sensor,-
 1,5188,Adafruit,"RTC DS3231 STEMMA QT (E119)",U8
-2,KIT0021,DFRobot,DS18B20 Kit,-
-2,SEN0205,DFRobot,Füllstandssensor,-
-2,DFR0523,DFRobot,Dosierpumpe,-
+2,KIT0021,DFRobot,DS18B20 kit,-
+2,SEN0205,DFRobot,Level sensor,-
+2,DFR0523,DFRobot,Dosing pump,-
 2,ATTINY85-20PU,Microchip,Watchdog DIP-8,U2
-2,MCP23017-E/SP,Microchip,I/O-Erweiterung DIP-28,U5
-3,SN74HCT245N,Texas Instruments,Pegelwandler DIP-20 (HCT; Beispiel-Typ),"U6, U7"
-2,MCP1702-3302E/TO,Microchip,Regler 3.3 V TO-92,U3
-20,BC547B,,Kleinsignaltransistor,"Q2-Q5, Q7, Q8, Q10, Q12"
-5,BC557B,,Kleinsignaltransistor,Q6
-5,1N5819,,Schottky-Diode,D1
-5,BAT85,,Schottky-Diode,"D2, D3"
+2,MCP23017-E/SP,Microchip,I/O expander DIP-28,U5
+3,SN74HCT245N,Texas Instruments,Level shifter DIP-20 (HCT; example type),"U6, U7"
+2,MCP1702-3302E/TO,Microchip,Regulator 3.3 V TO-92,U3
+20,BC547B,,Small-signal transistor,"Q2-Q5, Q7, Q8, Q10, Q12"
+5,BC557B,,Small-signal transistor,Q6
+5,1N5819,,Schottky diode,D1
+5,BAT85,,Schottky diode,"D2, D3"
 5,1N4007,,Diode,D4
-2,1711725,Phoenix Contact,"Einspeiseklemme MKDS 3/2-5,08 (24 A)",X2
-1,GST220A12-R7B,Mean Well,Netzteil 12 V 15 A,-
+2,1711725,Phoenix Contact,"Power input terminal MKDS 3/2-5,08 (24 A)",X2
+1,GST220A12-R7B,Mean Well,Power supply 12 V 15 A,-
 1,E33-VT6C2-M45T,Elma,Encoder (E120),-
-10,FMP100JR-52-47R,YAGEO,Widerstand 47 Ohm 1 W Metallschicht,R67-R72
-5,FMP100JR-52-100R,YAGEO,Widerstand 100 Ohm 1 W Metallschicht,"R29, R31"
-10,FG18X7R1H104KNT06,TDK,Keramik 100 nF 50 V X7R radial,"C5, C8-C10, C16, C17"
-5,C320C103K5R5TA,KEMET,Keramik 10 nF 50 V X7R radial,C11-C13
-5,FG14X7R1H105KRT06,TDK,Keramik 1 uF 50 V X7R radial,"C6, C7"
-5,FG24X7R1H105KRT00,TDK,Alternative zu FG14X7R1H105KRT06,"C6, C7"
-3,FG26X7R1H335KRT06,TDK,"Keramik 3,3 uF 50 V X7R RM 5",C4
-3,C322C335K5R5TA,KEMET,Alternative zu FG26X7R1H335KRT06,C4
-3,MKS2D032201C00KSSD,WIMA,Folie 220 nF 100 V RM 5,C3
-3,UHE1E102MHD6,Nichicon,Elko 1000 uF 25 V 105 °C low-ESR RM 5,"C1, C14"
-3,EEU-FR1E102L,Panasonic,Alternative zu UHE1E102MHD6,"C1, C14"
-2,UHE1C471MPD,Nichicon,Elko 470 uF 16 V 105 °C,C2
-2,EEU-FR1C471,Panasonic,Alternative zu UHE1C471MPD,C2
-4,02133.15MXP,Littelfuse,"Feinsicherung 5x20 3,15 A träge","F1, F5"
-2,0213004.MXP,Littelfuse,Feinsicherung 5x20 4 A träge,F4
-2,0213002.MXP,Littelfuse,Feinsicherung 5x20 2 A träge,F6
-2,0213001.MXP,Littelfuse,Feinsicherung 5x20 1 A träge (F6 nach Messung),F6
-2,0217001.MXP,Littelfuse,Feinsicherung 5x20 1 A flink,F7
-2,021702.5MXP,Littelfuse,"Feinsicherung 5x20 2,5 A flink",F8
-2,110-43-308-41-001000,Mill-Max,IC-Sockel 8-polig gedrehte Kontakte,U2
-2,110-44-320-41-001000,Mill-Max,"IC-Sockel 20-polig gedrehte Kontakte, verzinnt","U6, U7"
-1,110-43-328-41-001000,Mill-Max,IC-Sockel 28-polig schmal gedrehte Kontakte,U5
-2,61201621621,Würth Elektronik,Wannenstecker 2x8 gerade,X4
-2,302-S161,On Shore Technology,Alternative zu 61201621621,X4
-2,721A,Switchcraft,"Hohlbuchse 5,5 x 2,1 Einbau, Kunststoffgehäuse","X15, X16"
+10,FMP100JR-52-47R,YAGEO,Resistor 47 Ohm 1 W metal film,R67-R72
+5,FMP100JR-52-100R,YAGEO,Resistor 100 Ohm 1 W metal film,"R29, R31"
+10,FG18X7R1H104KNT06,TDK,Ceramic 100 nF 50 V X7R radial,"C5, C8-C10, C16, C17"
+5,C320C103K5R5TA,KEMET,Ceramic 10 nF 50 V X7R radial,C11-C13
+5,FG14X7R1H105KRT06,TDK,Ceramic 1 uF 50 V X7R radial,"C6, C7"
+5,FG24X7R1H105KRT00,TDK,Alternative to FG14X7R1H105KRT06,"C6, C7"
+3,FG26X7R1H335KRT06,TDK,"Ceramic 3.3 uF 50 V X7R pitch 5",C4
+3,C322C335K5R5TA,KEMET,Alternative to FG26X7R1H335KRT06,C4
+3,MKS2D032201C00KSSD,WIMA,Film 220 nF 100 V pitch 5,C3
+3,UHE1E102MHD6,Nichicon,Electrolytic capacitor 1000 uF 25 V 105 °C low-ESR pitch 5,"C1, C14"
+3,EEU-FR1E102L,Panasonic,Alternative to UHE1E102MHD6,"C1, C14"
+2,UHE1C471MPD,Nichicon,Electrolytic capacitor 470 uF 16 V 105 °C,C2
+2,EEU-FR1C471,Panasonic,Alternative to UHE1C471MPD,C2
+4,02133.15MXP,Littelfuse,"Fuse 5x20 3.15 A time-delay","F1, F5"
+2,0213004.MXP,Littelfuse,Fuse 5x20 4 A time-delay,F4
+2,0213002.MXP,Littelfuse,Fuse 5x20 2 A time-delay,F6
+2,0213001.MXP,Littelfuse,Fuse 5x20 1 A time-delay (F6 after measurement),F6
+2,0217001.MXP,Littelfuse,Fuse 5x20 1 A fast-acting,F7
+2,021702.5MXP,Littelfuse,"Fuse 5x20 2.5 A fast-acting",F8
+2,110-43-308-41-001000,Mill-Max,IC socket 8-pin turned contacts,U2
+2,110-44-320-41-001000,Mill-Max,"IC socket 20-pin turned contacts, tin-plated","U6, U7"
+1,110-43-328-41-001000,Mill-Max,IC socket 28-pin narrow turned contacts,U5
+2,61201621621,Würth Elektronik,Box header 2x8 straight,X4
+2,302-S161,On Shore Technology,Alternative to 61201621621,X4
+2,721A,Switchcraft,"DC barrel socket 5.5 x 2.1 panel mount, plastic housing","X15, X16"
