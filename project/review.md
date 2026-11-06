@@ -52,7 +52,7 @@ The FMEA (*Failure Mode and Effects Analysis*) goes through, for every part, how
 
 Failure modes to go through for every part: stays off · stays on · gives wrong values · hangs · supply missing · cable disconnected or loose contact · short circuit.
 
-**Result:** [hardware_design/failure_analysis.md](../hardware_design/failure_analysis.md), with a column “Bewertung” and a section “Gemeinsame Ursachen”. Decisions from it: E104, E105, V68, V69.
+**Result:** [hardware_design/failure_analysis.md](../hardware_design/failure_analysis.md), with a column “Rating” and a section “Common causes”. Decisions from it: E104, E105, V68, V69.
 
 ### Step 3 · Checklist by error classes
 
