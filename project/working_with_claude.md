@@ -21,7 +21,7 @@ Claude works best when the **whole task** comes at once, with a clear condition 
 ```
 Ziel: [Was am Ende anders sein soll und warum.]
 
-Lies zuerst: [Dateien und Abschnitte, z. B. „project_plan, Umbau des Repos“, E-Nummern.]
+Lies zuerst: [Dateien und Abschnitte, z. B. „project_plan, Restructuring of the repo“, E-Nummern.]
 
 Aufgabe:
 1. [...]

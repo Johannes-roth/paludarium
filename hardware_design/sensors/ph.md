@@ -41,7 +41,7 @@ Reasons:
 - A permanent probe is expensive (kits approx. $65–175, in the concept even double plus isolator boards) and has to be replaced every 6–24 months.
 - You still cannot rely on it: to detect unnoticed drift, you would have to cross-check regularly by hand anyway. Then the manual measurement can just as well be the measurement.
 - Fewer parts in the water, no galvanic isolation pH ⟷ conductivity, less calibration effort.
-- Fits “Reasonable bleiben”: the pH value changes slowly in an established tank.
+- Fits “Stay reasonable”: the pH value changes slowly in an established tank.
 
 ## What the findings mean for the handheld meter
 

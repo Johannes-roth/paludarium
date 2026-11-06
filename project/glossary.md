@@ -334,7 +334,7 @@ The keys of the frontmatter are English already. Its values switch to English in
 
 ## German abbreviations in identifiers
 
-Some identifiers still use German words or abbreviations. They are renamed in C5 of the [project plan](project_plan.md#teil-c-übersetzung-ins-englische-e125), until then they stay as they are:
+Some identifiers still use German words or abbreviations. They are renamed in C5 of the [project plan](project_plan.md#part-c-translation-into-english-e125), until then they stay as they are:
 
 | Identifier | German | English |
 |---|---|---|

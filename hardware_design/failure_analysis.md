@@ -254,7 +254,7 @@ Kabel, die das Gehäuse verlassen oder in der Brücke über dem Wasser liegen: U
 | FG18 | Heizer | ohne Wasser | überhitzt | Firmware (Wasserstand) | Heizen nur bei Wasserstand „OK“ ([heating](actuators/heating.md)) | ok |
 | FG19 | Heizer, Kabel | Kurzschluss, nass | F3 löst aus | Firmware („Heizung wirkt nicht“) | F3 | ok |
 | FG20 | M5 / H-Brücke (Peltier) | durchlegiert, Kühlen | Wasser kühlt dauernd ab, im Winter womöglich unter die Raumtemperatur | Firmware (Kühlkörper heiß, obwohl Peltier und Lüfter aus, MA12) | Hauptschalter | ok mit MA12 |
-| FG21 | H-Brücke (Stufe 4) | klemmt auf Heizen | heizt ohne eigenen Thermostat | Firmware (Obergrenze MA8, es wird ja nicht gekühlt; Kühlkörper kalt, obwohl Peltier aus, MA12) | nur Hauptschalter | akzeptiert ([project_plan](../project/project_plan.md), Stufe 4) |
+| FG21 | H-Brücke (Stufe 4) | klemmt auf Heizen | heizt ohne eigenen Thermostat | Firmware (Obergrenze MA8, es wird ja nicht gekühlt; Kühlkörper kalt, obwohl Peltier aus, MA12) | nur Hauptschalter | akzeptiert ([project_plan](../project/project_plan.md), Stage 4) |
 | FG22 | Lüfter | steht | Warmseite des Peltier überhitzt | Firmware (Tacho, Kühlkörperfühler) | Peltier aus | ok |
 | FG23 | Q13 (Lüfter-PWM) | durchlegiert | PWM dauernd Low, Lüfter steht | Firmware (Tacho) | Peltier aus | ok |
 | FG24 | F7 | ermüdet durch die Anlaufströme der Umwälzpumpe und löst irgendwann beim Einschalten aus (S4-11) | Pumpe steht bis zum Tausch | Firmware (U14, E109) | Prüfpunkt in G14: 50-mal schalten am Breadboard | ok (bemerkt) |
@@ -302,4 +302,4 @@ Nach den Maßnahmen bleibt bei keiner gefährlichen Folge „niemand“ stehen, 
 
 ## Wie es weitergeht
 
-Schritt 3 (Checkliste nach Fehlerklassen) und Schritt 4 (zweiter Blick von außen) sind erledigt, der zweite Blick auf diese Datei am 31.10.2026 ebenfalls ([15_review_protokoll](../archive/15_review_protokoll.md)). Die offenen Vorschläge werden vor dem ersten Code entschieden ([open_questions](../project/open_questions.md), „Review“), danach diese Datei nachziehen. Kommt ein Teil dazu oder wird eines ersetzt: „Wann Schritte wiederholt werden“ in [review](../project/review.md).
+Step 3 (Checklist by error classes) und Step 4 (Second look from outside) sind erledigt, der zweite Blick auf diese Datei am 31.10.2026 ebenfalls ([15_review_protokoll](../archive/15_review_protokoll.md)). Die offenen Vorschläge werden vor dem ersten Code entschieden ([open_questions](../project/open_questions.md), „Review“), danach diese Datei nachziehen. Kommt ein Teil dazu oder wird eines ersetzt: „When steps are repeated“ in [review](../project/review.md).
