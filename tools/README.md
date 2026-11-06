@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Check scripts for the translation steps of part C, what each one checks, how to run them and how to read the results.
-decisions: [E125, E136, E137]
+decisions: [E125, E136, E137, E139]
 ---
 # Check scripts
 
@@ -27,6 +27,7 @@ python3 tools/check_all.py --base origin/main FILE [FILE ...]
 | [`check_german.py`](check_german.py) | Umlauts and common German words outside `code`, links and quotes. German in quotes is listed as info | `612: …zuerst the servo to stop…` |
 | [`check_links.py`](check_links.py) | Every relative link in all Markdown files outside `archive/` (`--archive` includes it), with anchors by GitHub's rules, and the `docs` paths in `layout.json` | `anchor missing: ../software_design/firmware/control.md#…` |
 | [`check_netlist.py`](check_netlist.py) | `connections.json` field by field against `--base`: structure, values, numbers and designators in every text. Routes in the drawing may change | `.bauteile.X2.wert: numbers …` |
+| [`check_safety_words.py`](check_safety_words.py) | Line by line against the German original: the same number of must, never, only, immediately, at most, at least and negations. Steps without a review read every reported line (E139) | `75: only 2→4` (“erst” translated as “only”) |
 | `build.py --check` (in `check_all.py`) | No warnings from the [assembly plan](../hardware_design/assembly_plan/README.md), generated files up to date | |
 
 Shared code is in [`common.py`](common.py).
