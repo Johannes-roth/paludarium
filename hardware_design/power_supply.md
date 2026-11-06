@@ -60,7 +60,7 @@ Maximum values per branch, measured at the 12 V input:
 - **Heater and Peltier never run at the same time** (interlock, [control](../software_design/firmware/control.md)). Peltier heating (stage 4) draws as much as cooling.
 - **The power supply is enough without load management:** Even the worst case stays below the rated current of 15 A (approx. 2.3 A reserve) and all the more below the overload limit of 105 % (15.75 A). It is also unlikely, because both dosing pumps rarely run at the same time as a fog session.
 - **Main switch (SUP53P06-20-E3, E112):** Up to Prio 4 at most approx. 5 A flow, that is approx. 0.7 W, without a heat sink approx. 40 K above the enclosure air. At 11.2 A (from Prio 6, warm part approx. 30 mΩ) it would be approx. 3.7 W, which only works with a heat sink. Decide again before Prio 6 ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
-- **Cooling comes only later, but is planned in from the start:** power supply, input socket, fuses (10 A slot) and connections are rated for the full build-out.
+- **Cooling comes only later, but is planned in from the start:** power supply, input socket, fuses (10 A slot) and wiring are rated for the full build-out.
 - **Confirmed by the nameplates** ([fogger](actuators/fogger.md), [circulation_pump](actuators/circulation_pump.md), [cooling](actuators/cooling.md)): Mistflow 24 V / at most 1 A, circulation pump 5 V / at most 3 W, AQ-75C 75 W. The Mistflow does not need to be measured (E73).
 - **Measurements follow the checklists of the parts:** current of the matrix in [led_matrix](display_and_controls/led_matrix.md#prüfliste-am-modul), coil current of the CO2 valve in [co2](actuators/co2.md#am-set-prüfen), current of the Peltier in [cooling](actuators/cooling.md#plan).
 
@@ -68,14 +68,14 @@ Maximum values per branch, measured at the 12 V input:
 
 ### What for
 
-The main purpose is **fire protection:** on a short circuit so much current flows that a cable gets hot and the insulation melts. The fuse disconnects before that. It protects the connection **behind** it, which is why it is normal for all fuses to sit in one place.
+The main purpose is **fire protection:** on a short circuit so much current flows that a cable gets hot and the insulation melts. The fuse disconnects before that. It protects the wiring **behind** it, which is why it is normal for all fuses to sit in one place.
 
 That the rest keeps running is a side effect. It helps with faults that are limited to one branch: a defective part (MOSFET, Peltier, blocked pump motor) or a wet or pinched cable **outside** the enclosure (CO2 valve, pumps, heater). This also applies to the 5 V outputs (E103): circulation pump and matrix have their own fuses (F7, F8), the sensors 47 Ω each in the supply. So a wet cable there does not take ESP32, watchdog and alarm down with it. If water runs into the enclosure itself, everything is affected anyway.
 
 ### Order
 
 ```
-Input socket (connections up to here and up to the branch fuses for 20 A)
+Input socket (wiring up to here and up to the branch fuses for 20 A)
    ├─ F1  3 A ──► 5 V buck (always on: ESP32, watchdog, sensors)
    │               ├─ F7 1 A F ──► U14 → D4184 (pull-up = default state on, E58) ► circulation pump
    │               └─ F8 2.5 A F ► matrix
@@ -107,19 +107,19 @@ The branch fuses must sit **behind** the main switch. A single switch cannot swi
 - **F1 has 3 A:** The buck is rated for 5.5 A, with a full matrix plus the rest 2 A would be too tight.
 - **3 A or 3.15 A:** 5 × 20 mm fuses exist in both values, assortments mostly have 3.15 A. Both fit for F1 and F5.
 - **F4 has 4 A instead of 3 A** because of the inrush current of the boost and the warm enclosure. Calculated with the full 1 A of the Mistflow, a measurement is not needed (E73).
-- **Connections to match the fuse in front of them:** 10 A with 1.5 mm², 2–5 A with 0.5–0.75 mm². Everything in front of the branch fuses for 20 A (see above).
+- **Wiring to match the fuse in front of it:** 10 A with 1.5 mm², 2–5 A with 0.5–0.75 mm². Everything in front of the branch fuses for 20 A (see above).
 
 ### Form factor (E49)
 
 - **5 × 20 mm fuses**, the small glass tubes, for all eight fuses. One single system, available everywhere (Reichelt, Conrad, Amazon, hardware store), spares as an assortment box. Deliberately no automotive blade fuse system.
 - **Time-delay** variants (marking “T”), because converters, boost and motors briefly draw more current when switching on. A fast-acting fuse would blow for no reason.
 - **PCB holders for soldering in, with a protective cap**, so that nothing is exposed. The fuse itself can be replaced without tools.
-- **Pitch:** No 5 × 20 PCB holder sits exactly on the 2.54 mm pitch. They fit anyway, because the holes have some play. Photos of BLX-A holders on perfboard ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) confirm this. The smaller the deviation, the easier the holder sits.
+- **Pitch:** No 5 × 20 PCB holder sits exactly on the 2.54 mm pitch. They fit anyway, because the holes have some play. Photos of BLX-A holders on perfboard ([BC Robotics](https://bc-robotics.com/shop/5mm-x-20mm-breadboard-fuse-holder/)) confirm this. The smaller the deviation, the easier the holder fits.
 - **Holder (E49): one type for all eight slots, 5 × 20 PCB mount, pitch 15 mm, 10 A, with cover.** Ordered is the **Würth WR-FSH 696106003002** with cover 696122003001 (according to Würth 20 A to UL, 6.3 A to VDE, [order list](procurement/order_list.md)). Substitute: [Wittko](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v) (10 pieces for a few euros). 15 mm is only approx. 0.24 mm off 6 holes (15.24 mm), the smallest deviation of all holders found.
   - **Alternative:** **BLX-A** (pitch 22.3 mm, approx. 0.56 mm off 9 holes), with a snap-in cap, tried out on perfboard. Ratings contradict each other: manufacturer XFCN (via LCSC) 10 A, BC Robotics 6 A.
   - **About 10 A:** Under the European standard, 5 × 20 fuses only go up to 6.3 A, which is why holders often state “10 A, VDE 6.3 A”. The 10 A apply to UL. For F2 (Peltier, approx. 6.5 A continuous current) take a **10 A time-delay fuse to UL** (mostly ceramic). Whether the holder stays cool with it is checked in operation ([open_questions](../project/open_questions.md), “F2 im Betrieb prüfen”).
   - F2 is only needed when the Peltier comes (before summer).
-- A set of spare fuses in all values lies in or at the device.
+- A set of spare fuses in all values is kept in or on the device.
 
 ### Interaction with the power supply (hiccup mode)
 

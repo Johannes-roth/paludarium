@@ -70,7 +70,7 @@ Behind the main switch hang the input capacitors of the H-bridge, pump buck and 
 
 - **Capacitor between gate and drain (220 nF).** The actual switching happens while the gate stays at a fixed voltage (Miller plateau), and without help takes only microseconds. A capacitor only between gate and source would change nothing about that. The capacitor to the drain slows down exactly this step: the output voltage rises at approx. 16 V per ms, the capacitors behind it charge in just under 1 ms.
 - **Capacitor between gate and source (3.3 µF).** If the running power supply is plugged in, the source jumps to 12 V. Without this capacitor, the first one would hold the gate where it is, and the main switch would conduct for a few milliseconds. With it, less than 1 V remains between gate and source, and the switch stays off.
-- **Consequences:** Switching on approx. 3 ms after the enable, switching off approx. 45 ms after the enable is removed. Both do not matter for the purpose. When switching off, the MOSFET is in transition for approx. 8 ms, the heat from that is small.
+- **Consequences:** Switching on approx. 3 ms after the enable, switching off approx. 45 ms after the enable is removed. Neither matters for the purpose. When switching off, the MOSFET is in transition for approx. 8 ms, the heat from that is small.
 - **Bulk capacitor (1000 µF / 25 V)** on the 12 V rail **in front of** the main switch. It supplies the charging current, the power supply hardly sees it.
 
 Values and connections in the [connection table](connection_table.md), group B. Whether the power supply stays calm when switching on with all loads is checked on the prototype ([open_questions](../project/open_questions.md)).
