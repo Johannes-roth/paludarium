@@ -171,44 +171,44 @@ Through the tank water all parts in the water are conductively connected: temper
 | FB21 | Heartbeat (B10, PB2) | interference creates edges although the CPU hangs: DMA of the matrix and PWM of the piezo (GPIO17, next to GPIO16) keep running, crosstalk on the perfboard. Or GPIO15/16 oscillate, because the firmware sets the RTC clock to “external crystal” | The watchdog takes a hanging ESP32 for alive | nobody | – | Gap, low. Proposal AA-08, open: ATtiny counts only pulses with plausible length and plausible spacing, RTC clock internal, do not run GPIO16 parallel to matrix and piezo lines |
 | FB22 | C4 (gate–source) | open | When the power supply is plugged in while already running, Q1 conducts for a few milliseconds, the loads twitch briefly | nobody | switch of every load | accepted (harmless) |
 
-## C · ESP32 und MCP23017
+## C · ESP32 and MCP23017
 
-| Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
+| No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
-| FC01 | ESP32 | Firmware hängt | Ausgänge bleiben stehen, die PWM-Hardware läuft weiter (eine Dosierpumpe mit Servo-Signal liefe weiter) | Watchdog: Freigabe nach ca. 3 s weg, Neustart nach ca. 30 s (E111, vorher „nach ca. 1 s“) | Hauptschalter aus, dann Neustart (E43, E45, E111) | ok |
-| FC02 | ESP32 | stürzt beim Einschalten einer Last immer wieder ab | Schleife | Der Watchdog zählt nur, wenn ca. 3 s lang kein Lebenszeichen kommt. Ein Absturz mit sofortigem Neustart (*Panic*) ist schneller wieder da, dann zählt nur die Firmware selbst | Sperre nach N Eingriffen (E45) | Lücke, mittel. Vorschlag AA-09, offen: bei Panic anhalten statt neu starten, dann übernimmt der Watchdog (Freigabe nach 3 s weg, Neustart nach 30 s, Zählung nach E45). Vorher stand hier „ok“ |
-| FC03 | ESP32 | startet sich selbst schnell neu (Software-Neustart, kürzer als die Wartezeit des Watchdogs) | Lasten gehen bei jedem Start kurz aus | Firmware (Neustarts zählen) | Pins nach dem Neustart hochohmig | ok ([safety](../software_design/firmware/safety.md), „Detect boot loops“) |
-| FC04 | ESP32 | Pin klemmt auf High (z. B. Heizer GPIO21) | Heizer heizt dauernd | Firmware (Obergrenze, MA8) | Hauptschalter, Thermostat im Heizer | ok mit MA8 |
-| FC05 | ESP32 | WLAN-Last bricht die Versorgung ein (*Brownout*) | Neustart | Ein schneller Neustart nach einem Brownout dauert womöglich keine 3 s, dann sieht ihn der Watchdog nicht (AA-09). Die Firmware erkennt ihn am Reset-Grund | eigener Regler des Watchdogs (E74) | Lücke, mittel. Vorschlag AA-09, offen: Brownouts früh beim Start zählen. Vorher stand hier „Watchdog zählt, ok“ |
-| FC06 | MCP23017 | erster I²C-Bus hängt | siehe „Gemeinsame Ursachen“ | Firmware | MA1, MA2 | Lücke → MA1 (MA2 umgesetzt) |
-| FC07 | MCP23017 | Ausgang klemmt (Treiber defekt) | Last am Expander lässt sich nicht abschalten (z. B. CO2) | bisher niemand, mit MA6 die Firmware | Hauptschalter | Lücke → MA6 |
-| FC08 | MCP23017 | setzt sich unbemerkt zurück (Störung an EN) | Lasten am Expander aus, Umwälzpumpe an | Firmware (Konfiguration zurücklesen, MA6) | Pull-downs | ok mit MA6 |
-| FC09 | MCP23017 | Software-Neustart des ESP32 | Ausgänge stehen noch auf dem alten Wert | – | Firmware setzt alles neu (Verbindungstabelle, „Firmware implications“) | ok |
-| FC10 | INTA-Leitung | entfällt seit E108 | – | – | Die Firmware fragt den MCP23017 in jedem Durchlauf ab (MA6) | – |
-| FC11 | Board-Nachbau (E118) | weicht vom Original ab: Lötbrücke zwischen USB und 5-V-Pin geschlossen, anderer 3,3-V-Regler (womöglich AMS1117), Antenne auf „extern“ ohne Antenne, womöglich ein 32-kHz-Quarz an GPIO15/16 (FB21) | je nach Abweichung: Netzteil speist in den PC, Regler wird heiß, WLAN schwach | Prüfpunkte beim Auspacken ([Verbindungstabelle](connection_table.md), Baugruppe C) | nicht verbauen, wenn Pins oder Lötbrücke nicht passen (E118) | ok mit Prüfpunkten. Temperatur des 3,3-V-Reglers nach 1 h WLAN im Gehäuse fühlen (AA-10, [open_questions](../project/open_questions.md)) |
-| FC12 | zweiter I²C-Bus | hängt | RTC, Lichtsensor, EZO-EC, U13 und U14 unlesbar, die Lasten laufen weiter | Firmware, Alarm (E109) | MCP23017 unberührt (MA2) | ok (bemerkt). Vorschlag AA-11, offen (siehe „Gemeinsame Ursachen“) |
-| FC13 | Sockel (ATtiny, MCP23017, 74HCT245) und Buchsenleisten (DevKitC, Module) | Wackelkontakt | je nach Pin: Neustarts, flackernde Freigabe (FB19), I²C-Fehler (MA1), Bildfehler | Firmware über die jeweilige Diagnose | Sockel mit gedrehten Kontakten für den ATtiny (E114, Bestellliste), stromlos umstecken | akzeptiert |
+| FC01 | ESP32 | firmware hangs | Outputs freeze, the PWM hardware keeps running (a dosing pump with a servo signal would keep running) | watchdog: enable gone after approx. 3 s, restart after approx. 30 s (E111, before “after approx. 1 s”) | main switch off, then restart (E43, E45, E111) | ok |
+| FC02 | ESP32 | crashes again and again when a load is switched on | loop | The watchdog counts only if no heartbeat comes for approx. 3 s. A crash with an immediate restart (*panic*) is back faster, then only the firmware itself counts | lockout after N interventions (E45) | Gap, medium. Proposal AA-09, open: on a panic halt instead of restarting, then the watchdog takes over (enable gone after 3 s, restart after 30 s, counting according to E45). Before, this said “ok” |
+| FC03 | ESP32 | restarts itself quickly (software restart, shorter than the waiting time of the watchdog) | loads go off briefly at every start | firmware (counting restarts) | pins high-impedance after the restart | ok ([safety](../software_design/firmware/safety.md), “Detect boot loops”) |
+| FC04 | ESP32 | pin stuck at High (e.g. heater GPIO21) | heater heats all the time | firmware (upper limit, MA8) | main switch, built-in heater thermostat | ok with MA8 |
+| FC05 | ESP32 | Wi-Fi load makes the supply dip (*brownout*) | restart | A fast restart after a brownout may not even take 3 s, then the watchdog does not see it (AA-09). The firmware detects it from the reset reason | own regulator of the watchdog (E74) | Gap, medium. Proposal AA-09, open: count brownouts early at start. Before, this said “Watchdog counts, ok” |
+| FC06 | MCP23017 | first I²C bus hangs | see “Common causes” | firmware | MA1, MA2 | Gap → MA1 (MA2 implemented) |
+| FC07 | MCP23017 | output stuck (driver faulty) | load on the expander cannot be switched off (e.g. CO2) | so far nobody, with MA6 the firmware | main switch | Gap → MA6 |
+| FC08 | MCP23017 | resets itself unnoticed (interference on EN) | loads on the expander off, circulation pump on | firmware (reading back the configuration, MA6) | pull-downs | ok with MA6 |
+| FC09 | MCP23017 | software restart of the ESP32 | outputs still at the old value | – | firmware sets everything again (connection table, “Firmware implications”) | ok |
+| FC10 | INTA line | dropped since E108 | – | – | The firmware polls the MCP23017 in every loop cycle (MA6) | – |
+| FC11 | Board clone (E118) | differs from the original: solder jumper between USB and 5 V pin closed, other 3.3 V regulator (possibly AMS1117), antenna set to “external” without an antenna, possibly a 32 kHz crystal at GPIO15/16 (FB21) | depending on the difference: power supply feeds into the PC, regulator gets hot, weak Wi-Fi | check items when unpacking ([connection table](connection_table.md), group C) | do not fit it if pins or solder jumper do not match (E118) | ok with check items. Feel the temperature of the 3.3 V regulator after 1 h of Wi-Fi in the enclosure (AA-10, [open_questions](../project/open_questions.md)) |
+| FC12 | second I²C bus | hangs | RTC, light sensor, EZO-EC, U13 and U14 unreadable, the loads keep running | firmware, alarm (E109) | MCP23017 unaffected (MA2) | ok (noticed). Proposal AA-11, open (see “Common causes”) |
+| FC13 | Sockets (ATtiny, MCP23017, 74HCT245) and socket headers (DevKitC, modules) | loose contact | depending on the pin: restarts, flickering enable (FB19), I²C errors (MA1), display glitches | firmware via the diagnosis in question | machined-pin socket for the ATtiny (E114, order list), replug while unpowered | accepted |
 
 ## D · Matrix
 
-| Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
+| No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
-| FD01 | Matrix, Kabel, 74HCT245 | dunkel | keine lokale Anzeige | niemand (Gerät merkt es nicht) | Push und Piezo bleiben | akzeptiert ([device_use](../ux_design/device_use.md)) |
-| FD02 | Matrix | Zeile bleibt bei Absturz an | 64-fache Helligkeit auf einer Zeile | Watchdog: Freigabe nach ca. 3 s weg, Neustart erst nach ca. 30 s (E111, vorher „nach ca. 1 s“). Hängt der ESP32 mit OE aktiv auf Low, kann die Zeile also bis zu ca. 30 s leuchten. Die Watchdogs in ESP-IDF starten bei den meisten Hängern früher neu | Pull-up an OE (E90) | ok |
-| FD03 | Stromkabel der Matrix | Kurzschluss (Kondensat in der Brücke) | bisher: ganzer 5-V-Kreis bricht zusammen, ESP32, Watchdog und Umwälzpumpe aus | bisher Wächter | mit MA5: F8 trennt nur die Matrix | Lücke → MA5 |
-| FD04 | HUB75-Pin 8 ist GND | Pegelwandler treibt gegen Masse | – | – | Gemessen am 28.10.2026: Pin 8 ist GND. Die Leitung E und JP1 entfallen seit E108, Pin 8 liegt auch auf der Platine an GND (D15). Vorher: „JP1 erst nach Messung“ | ok |
-| FD05 | Matrix ohne 3,3 V (3,3-V-Regler aus, oder DevKitC unter Strom gezogen) | R20 hält OE nicht mehr hoch, die Pegelwandler laufen an 5 V weiter | Eine Zeile leuchtet dauerhaft hell, bis ca. 2 A. Licht im Schlafzimmer, das Panel kann bei längerem Leuchten Schaden nehmen | Mensch. Im Gerät stumm (der Piezo hängt am ESP32) | Bedienhinweis: Gerät kurz vom Strom trennen, X5 abziehen, wieder einstecken, die Umwälzpumpe läuft weiter (E116). DevKitC nur stromlos stecken und ziehen (D14) | akzeptiert (E116) |
-| FD06 | Flachbandkabel W2, Stecker X4 | ab oder Wackelkontakt | OE am Panel hängt offen, Zustand unbekannt, womöglich Licht | Mensch | – | akzeptiert (für die Tiere ungefährlich). Beim Display-Test stromlos abziehen, dann einschalten und schauen (AA-12, [open_questions](../project/open_questions.md)) |
+| FD01 | Matrix, cable, 74HCT245 | dark | no local display | nobody (the device does not notice) | push and piezo remain | accepted ([device_use](../ux_design/device_use.md)) |
+| FD02 | Matrix | row stays on during a crash | 64 times the brightness on one row | watchdog: enable gone after approx. 3 s, restart only after approx. 30 s (E111, before “after approx. 1 s”). If the ESP32 hangs with OE active at Low, the row can therefore light for up to approx. 30 s. The watchdogs in ESP-IDF restart earlier for most hangs | pull-up at OE (E90) | ok |
+| FD03 | Power cable of the matrix | short circuit (condensation in the bridge) | so far: whole 5 V circuit collapses, ESP32, watchdog and circulation pump off | so far the alive-signal monitor | with MA5: F8 disconnects only the matrix | Gap → MA5 |
+| FD04 | HUB75 pin 8 is GND | level shifter drives against ground | – | – | Measured on 28.10.2026: pin 8 is GND. The address line E and JP1 are dropped since E108, pin 8 is also connected to GND on the main board (D15). Before: “JP1 only after measurement” | ok |
+| FD05 | Matrix without 3.3 V (3.3 V regulator off, or DevKitC pulled while powered) | R20 no longer holds OE high, the level shifters keep running at 5 V | One row lights brightly all the time, up to approx. 2 A. Light in the bedroom, the panel can be damaged if it lights for longer | a person. Silent in the device (the piezo is connected to the ESP32) | Operating note: disconnect the device from power briefly, unplug X5, plug it back in, the circulation pump keeps running (E116). Plug and unplug the DevKitC only when unpowered (D14) | accepted (E116) |
+| FD06 | Ribbon cable W2, plug X4 | disconnected or loose contact | OE at the panel floats, state unknown, possibly light | a person | – | accepted (not dangerous for the animals). In the display test unplug it while unpowered, then switch on and look (AA-12, [open_questions](../project/open_questions.md)) |
 
-## E · Bedienung
+## E · HMI
 
-| Nr. | Bauteil | Ausfall | Folge im Becken | Wer merkt es? | Was schützt? | Bewertung |
+| No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
-| FE01 | Encoder | prellt, meldet Drehungen ohne Bedienung | Fokus springt | Mensch | Ein Druck löst nur den beschrifteten, fokussierten Button aus (E61), riskante Funktionen nur in der Wartung (E51) | akzeptiert |
-| FE02 | Encoder-Taster | klemmt gedrückt | ein einziger Druck wird erkannt (Flanke) | Mensch | | akzeptiert |
-| FE03 | Encoder-Kabel | Kurzschluss | Leitung meldet gedrückt bzw. gedreht | Mensch | Kabel ohne Versorgung | akzeptiert |
-| FE04 | Piezo | stumm | kein lokaler Alarm | niemand | Push, Matrix. Probealarm in der Web-App (E27) zeigt es | akzeptiert |
-| FE05 | Piezo-Kabel | Kurzschluss | Piezo stumm wie FE04. R29 begrenzt den Strom auf ca. 50 mA, mit der 12-V-Option auf ca. 60 mA, der 5-V-Kreis bleibt unberührt | niemand | R29 in der Plus-Leitung ([Verbindungstabelle](connection_table.md), E06–E09) | akzeptiert (wie FE04) |
+| FE01 | Encoder | bounces, reports turns without being operated | focus jumps | a person | A press triggers only the labeled button that has the focus (E61), risky functions only in maintenance (E51) | accepted |
+| FE02 | Encoder push button | stuck pressed | a single press is detected (edge) | a person | | accepted |
+| FE03 | Encoder cable | short circuit | line reports pressed or turned | a person | cable without supply | accepted |
+| FE04 | Piezo | silent | no local alarm | nobody | push, matrix. Test alarm in the web app (E27) shows it | accepted |
+| FE05 | Piezo cable | short circuit | Piezo silent like FE04. R29 limits the current to approx. 50 mA, with the 12 V option to approx. 60 mA, the 5 V circuit stays unaffected | nobody | R29 in the positive line ([connection table](connection_table.md), E06–E09) | accepted (like FE04) |
 
 ## F · Sensoren
 
