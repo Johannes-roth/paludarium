@@ -102,3 +102,6 @@ c2adf9370fa285ddfc4dae98705d4e1910e2a85d
 
 # C5c (PR #90): names in check_exports.py, columns and match values in the CSV files of octopart/
 bbacc22c54fa1e7ce75b3ccae554b7e1de4e2fc0
+
+# C5d (PR #91): names in the code of the assembly plan as in the glossary
+fbd005181c4836b0d291a83234eddb5570e6a83a
