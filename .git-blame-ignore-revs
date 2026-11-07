@@ -96,3 +96,6 @@ c2adf9370fa285ddfc4dae98705d4e1910e2a85d
 
 # C5a (PR #88): net names, abbreviations of the parts in the layout, labels on the sockets
 88ba50f7717d8c0cb5cf7012b16c6362b42c7cba
+
+# C5b (PR #89): keys of connections.json and layout.json, names in build.py and template.html
+2ea2de38da9b2d776a317a3ae0232da00bb21e3b
