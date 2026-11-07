@@ -51,7 +51,7 @@ header.top {
 }
 .brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
 .brand h1 { font-family: var(--f-display); font-weight: 600; font-size: 20px; letter-spacing: .01em; margin: 0; white-space: nowrap; }
-.brand .stand { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.brand .as-of { color: var(--muted); font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .search { position: relative; margin-left: auto; flex: 0 1 280px; min-width: 160px; }
 .search input { width: 100%; box-sizing: border-box; font: inherit; padding: 7px 10px; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 .search input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -113,16 +113,16 @@ details.ln { border: 1px solid var(--line); border-radius: 8px; background: var(
 details.ln summary { list-style: none; display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: baseline; padding: 7px 10px; cursor: pointer; }
 details.ln summary::-webkit-details-marker { display: none; }
 details.ln summary:focus-visible { outline: 2px solid var(--accent); border-radius: 8px; }
-details.ln .nr { font: 600 13px var(--f-mono); }
+details.ln .no { font: 600 13px var(--f-mono); }
 details.ln .what { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
 details.ln .what .sw { margin-right: 6px; vertical-align: middle; }
 details.ln .body { padding: 0 10px 10px 58px; font-size: 13px; line-height: 1.5; }
 details.ln .body div { margin-top: 4px; }
 details.ln .body b { font-weight: 600; color: var(--muted); font-size: 12px; }
-.kts { display: flex; flex-wrap: wrap; gap: 6px; }
-.kt { font: 600 12px var(--f-mono); border-radius: 6px; padding: 3px 7px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
-.kt:hover { border-color: var(--accent); }
-.ktinfo { margin-top: 8px; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); }
+.part-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.part-chip { font: 600 12px var(--f-mono); border-radius: 6px; padding: 3px 7px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.part-chip:hover { border-color: var(--accent); }
+.part-info { margin-top: 8px; font-size: 13px; padding: 8px 10px; border-radius: 8px; background: var(--accent-soft); }
 table.pins { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
 table.pins td { border-top: 1px solid var(--line); padding: 4px 6px 4px 0; vertical-align: top; }
 table.pins td:first-child { font-family: var(--f-mono); white-space: nowrap; }
@@ -142,12 +142,12 @@ a { color: var(--accent); }
 .edge path.vis { fill: none; stroke-linecap: round; }
 .edge path.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
 /* From 1 A: link with a border in the warning color (“not via the breadboard”) */
-.edge path.rand { fill: none; stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
-.edge path.rand.innen { stroke: var(--zone); }
-.nohoch .edge path.rand { display: none; }
+.edge path.border { fill: none; stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+.edge path.border.inner { stroke: var(--zone); }
+.no-high-current .edge path.border { display: none; }
 .badge.gnd.hi rect { stroke: var(--warn); stroke-width: 2.2; fill: var(--warn-soft); }
-.nohoch .badge.gnd.hi rect { stroke: var(--gnd); stroke-width: 1.2; fill: var(--surface); }
-.sw.rand { position: relative; border-top-width: 3px; box-shadow: 0 -3px 0 1px var(--zone), 0 -3px 0 3px var(--warn); margin-top: 4px; }
+.no-high-current .badge.gnd.hi rect { stroke: var(--gnd); stroke-width: 1.2; fill: var(--surface); }
+.sw.border { position: relative; border-top-width: 3px; box-shadow: 0 -3px 0 1px var(--zone), 0 -3px 0 3px var(--warn); margin-top: 4px; }
 .hi-pill { display: inline-block; font: 600 11px var(--f-mono); border-radius: 6px; padding: 1px 6px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
 .hiwarn { margin: 12px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); font-size: 13px; line-height: 1.5; }
 .hiwarn b { color: var(--warn); }
@@ -189,7 +189,7 @@ a { color: var(--accent); }
 
 <div class="app">
   <header class="top">
-    <div class="brand"><h1>Paludarium assembly plan</h1><span class="stand" id="stand"></span></div>
+    <div class="brand"><h1>Paludarium assembly plan</h1><span class="as-of" id="as-of"></span></div>
     <div class="search">
       <input id="q" type="search" placeholder="Search: M1, GPIO15, R38, G21 …" autocomplete="off" aria-label="Search for a part, pin or connection">
       <div class="suggest" id="suggest" hidden></div>
@@ -203,9 +203,9 @@ a { color: var(--accent); }
       <span class="prio-name" id="prioName"></span></div>
     <div class="tgroup"><span class="tlabel">Groups</span><span id="groupTogs" class="tgroup"></span></div>
     <div class="tgroup"><span class="tlabel">Links</span><span id="kindTogs" class="tgroup"></span></div>
-    <div class="tgroup"><span class="tlabel">Routing</span><div class="seg" id="viewSeg"><button type="button" data-v="eckig">orthogonal</button><button type="button" data-v="bogen">curved</button></div>
-      <button class="tog" id="fahnenTog" type="button" title="Hide the 5 V and 3.3 V links and show them as a badge on the part">5 V / 3.3 V as badge</button>
-      <button class="tog" id="hochTog" type="button" title="Mark links from approx. 1 A with a border: not via the breadboard, wire directly">mark from 1 A</button></div>
+    <div class="tgroup"><span class="tlabel">Routing</span><div class="seg" id="viewSeg"><button type="button" data-v="orthogonal">orthogonal</button><button type="button" data-v="curved">curved</button></div>
+      <button class="tog" id="badgesTog" type="button" title="Hide the 5 V and 3.3 V links and show them as a badge on the part">5 V / 3.3 V as badge</button>
+      <button class="tog" id="highCurrentTog" type="button" title="Mark links from approx. 1 A with a border: not via the breadboard, wire directly">mark from 1 A</button></div>
     <div class="tgroup"><span class="tlabel">Filtered out</span><div class="seg" id="modeSeg"><button type="button" data-m="fade">dim</button><button type="button" data-m="hide">hide</button></div></div>
   </div></div>
   <main class="stage">
@@ -221,13 +221,13 @@ a { color: var(--accent); }
 const DATA = /*__DATA__*/null;
 const REPO = "https://github.com/Johannes-roth/paludarium/blob/main/";
 const NS = "http://www.w3.org/2000/svg";
-const N = DATA.bauteile;
-const LINES = Object.fromEntries(DATA.leitungen.map(l => [l.nr, l]));
+const N = DATA.parts;
+const LINES = Object.fromEntries(DATA.connections.map(l => [l.no, l]));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => {
     // relative links are relative to the connection table, the file the texts come from
-    const href = new URL(u, REPO + DATA.quelle).href;
+    const href = new URL(u, REPO + DATA.source).href;
     return `<a href="${href}" target="_blank" rel="noopener">${t}</a>`;
   });
 
@@ -268,18 +268,18 @@ function pathFor(a, b) {
 
 /* ---------- Draw the parts ---------- */
 const t = (x, y, s, cls, extra = "") => `<text x="${x}" y="${y}" class="${cls}" ${extra}>${esc(s)}</text>`;
-function shortWert(n) {
-  const s = (n.wert || "").replace(/^(Espressif|Infineon|Pololu|DFRobot( Fermion)?|Adafruit|Atlas) /, "").split(/[,(]/)[0].trim();
+function shortValue(n) {
+  const s = (n.value || "").replace(/^(Espressif|Infineon|Pololu|DFRobot( Fermion)?|Adafruit|Atlas) /, "").split(/[,(]/)[0].trim();
   return s.length > 24 ? s.slice(0, 23) + "…" : s;
 }
 const CONN = new Set(["header", "jst", "jack", "terminal", "boxheader"]);
 function titleOf(n) {
-  if (!n.kennz) return n.label;
-  return `${n.kennz} · ${CONN.has(n.type) && n.sub ? n.sub : shortWert(n) || n.label}`;
+  if (!n.ref) return n.label;
+  return `${n.ref} · ${CONN.has(n.type) && n.sub ? n.sub : shortValue(n) || n.label}`;
 }
 function captionOf(n) {
-  if (CONN.has(n.type)) return (n.wert || "").replace(/^Breadboard: .*Main board: /, "").split(/[,(]/)[0].trim();
-  return n.sub || n.bauteil || "";
+  if (CONN.has(n.type)) return (n.value || "").replace(/^Breadboard: .*Main board: /, "").split(/[,(]/)[0].trim();
+  return n.sub || n.part || "";
 }
 function fitText(s, n) { const max = Math.max(14, Math.floor((n.w + 44) / 7)); return s.length > max ? s.slice(0, max - 1) + "…" : s; }
 function below(n) { return t(0, n.h + 15, fitText(titleOf(n), n), "lbl") + t(0, n.h + 29, fitText(captionOf(n), n), "lbl2"); }
@@ -298,18 +298,18 @@ function drawNode(n) {
         t(6, 12, "+", "on") + t(w - 12, 12, "−", "on") + below(n); break;
     case "fuse":
       s = `<rect width="${w}" height="${h}" rx="5" fill="var(--pcb-black)"/><rect x="18" y="7" width="${w-36}" height="${h-14}" rx="7" fill="var(--glass)" stroke="var(--metal)" stroke-width="3"/><line x1="24" y1="${h/2}" x2="${w-24}" y2="${h/2}" stroke="var(--metal-dark)" stroke-width="1.4"/>` +
-        t(0, h + 15, `${n.kennz} · ${(n.wert || "").split(" (")[0].split(" per")[0]}`, "lbl") + t(0, h + 29, captionOf(n), "lbl2"); break;
+        t(0, h + 15, `${n.ref} · ${(n.value || "").split(" (")[0].split(" per")[0]}`, "lbl") + t(0, h + 29, captionOf(n), "lbl2"); break;
     case "pololu":
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-green)"/><rect x="38" y="16" width="30" height="30" rx="3" fill="var(--chip)"/><rect x="76" y="18" width="26" height="26" rx="3" fill="var(--metal-dark)"/>` +
         Array.from({length: 6}, (_, i) => `<circle cx="${12 + i * 18}" cy="${h - 9}" r="3.2" fill="var(--metal)"/>`).join("") + below(n); break;
     case "to220":
       s = `<rect x="6" y="0" width="${w-12}" height="34" rx="3" fill="var(--metal)"/><circle cx="${w/2}" cy="15" r="6" fill="var(--bg)"/><rect x="4" y="30" width="${w-8}" height="42" rx="3" fill="var(--chip)"/>` +
         [0,1,2].map(i => `<rect x="${w/2 - 15 + i*15 - 2}" y="72" width="4" height="${h-72}" fill="var(--metal-dark)"/>`).join("") +
-        t(10, 56, n.kennz, "on") + below(n); break;
+        t(10, 56, n.ref, "on") + below(n); break;
     case "to92":
       s = `<path d="M6,0 H${w-6} V36 A${(w-12)/2},10 0 0 1 6,36 Z" fill="var(--chip)"/>` +
         [0,1,2].map(i => `<rect x="${w/2 - 13 + i*13 - 1.5}" y="44" width="3" height="${h-44}" fill="var(--metal-dark)"/>`).join("") +
-        t(10, 22, n.kennz, "on") + below(n); break;
+        t(10, 22, n.ref, "on") + below(n); break;
     case "dip": {
       const half = n.pins / 2, names = STDPINS[n.id] || [];
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--chip)"/><path d="M${w/2-8},0 A8,8 0 0 0 ${w/2+8},0" fill="var(--bg)"/><circle cx="12" cy="10" r="2.5" fill="var(--metal-dark)"/>`;
@@ -330,7 +330,7 @@ function drawNode(n) {
       for (const side of ["1", "3"]) for (let i = 1; i <= 22; i++) {
         const key = `J${side}-${i}`, r = rows[key], p = pinPos(n, key), ly = p.y - n.y, left = side === "1";
         const name = r ? r.name.replace(/^GPIO/, "IO").replace(/ \(GPIO(\d+)\)/, " $1").replace("RST (EN)", "EN") : "";
-        const free = !r || /not used|RGB LED|USB D/.test(r.belegung);
+        const free = !r || /not used|RGB LED|USB D/.test(r.function);
         s += `<rect x="${left ? 2 : w - 8}" y="${ly - 3}" width="6" height="6" fill="var(--metal)"/>`;
         s += t(left ? 12 : w - 12, ly + 3, name, "ptxt" + (free ? " dim" : ""), left ? "" : 'text-anchor="end"');
       }
@@ -357,15 +357,15 @@ function drawNode(n) {
       s = `<circle cx="${w/2}" cy="${h/2}" r="${w/2}" fill="var(--pcb-black)"/><circle cx="${w/2}" cy="${h/2}" r="6" fill="var(--led)"/>` + below(n); break;
     case "module":
       s = `<rect width="${w}" height="${h}" rx="5" fill="${n.color || "var(--pcb-blue)"}"/><rect x="12" y="12" width="26" height="22" rx="2" fill="var(--chip)"/>` +
-        Array.from({length: 4}, (_, i) => `<circle cx="${60 + i * 14}" cy="${h - 10}" r="3" fill="var(--metal)"/>`).join("") + t(48, 26, n.kennz, "on") + below(n); break;
+        Array.from({length: 4}, (_, i) => `<circle cx="${60 + i * 14}" cy="${h - 10}" r="3" fill="var(--metal)"/>`).join("") + t(48, 26, n.ref, "on") + below(n); break;
     case "d4184":
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-blue)"/><rect x="${w/2-18}" y="14" width="16" height="22" fill="var(--chip)"/><rect x="${w/2+2}" y="14" width="16" height="22" fill="var(--chip)"/>` +
         [6, w - 30].map(x => `<rect x="${x}" y="8" width="24" height="${h-16}" rx="2" fill="var(--clamp)"/>` + [0,1].map(i => `<circle cx="${x+12}" cy="${20 + i*22}" r="6" fill="var(--metal)"/>`).join("")).join("") +
-        t(w/2, h - 8, "D4184", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.kennz} · ${n.sub}`, "lbl") + t(0, h + 29, "Switch, negative side", "lbl2"); break;
+        t(w/2, h - 8, "D4184", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Switch, negative side", "lbl2"); break;
     case "bts7960":
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-red)"/><rect x="40" y="6" width="70" height="${h-12}" rx="3" fill="var(--metal)"/>` +
         Array.from({length: 8}, (_, i) => `<line x1="${46 + i*8.5}" y1="10" x2="${46 + i*8.5}" y2="${h-10}" stroke="var(--metal-dark)" stroke-width="2"/>`).join("") +
-        t(0, h + 15, `${n.kennz} · BTS7960`, "lbl") + t(0, h + 29, captionOf(n), "lbl2"); break;
+        t(0, h + 15, `${n.ref} · BTS7960`, "lbl") + t(0, h + 29, captionOf(n), "lbl2"); break;
     case "gnd":
       s = `<rect width="${w}" height="${h}" rx="8" fill="none" stroke="var(--gnd)" stroke-width="1.5" stroke-dasharray="4 3"/>` +
         `<g stroke="var(--gnd)" stroke-width="2.2"><line x1="22" y1="14" x2="22" y2="24"/><line x1="10" y1="24" x2="34" y2="24"/><line x1="14" y1="30" x2="30" y2="30"/><line x1="18" y1="36" x2="26" y2="36"/></g>` +
@@ -395,52 +395,52 @@ const colorOf = e => e.kind === "gnd" ? "var(--gnd)" : e.kind === "cable" ? "var
   ({24: "var(--w24)", 12: "var(--w12)", 6: "var(--w6)", 5: "var(--w5)", 3.3: "var(--w33)"}[e.volt] || "var(--gnd)");
 const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.wire ? 1.2 + e.wire * 1.1 : 2;
 const dashOf = e => e.kind === "switched" ? "7 4" : e.kind === "cable" ? "2 5" : "";
-const ALL_EDGES = DATA.kanten.map(e => ({ ...e, prio: minPrio(e.lines.map(nr => LINES[nr].prio)) }));
+const ALL_EDGES = DATA.links.map(e => ({ ...e, prio: minPrio(e.lines.map(no => LINES[no].prio)) }));
 const EDGES = ALL_EDGES
-  .concat(DATA.kabel.filter(c => !c.doppelt).map(c => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: c.id, weg: c.weg, weg_fahnen: c.weg_fahnen, strom: c.strom, hochstrom: c.hochstrom })));
+  .concat(DATA.cables.filter(c => !c.duplicate).map(c => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: c.id, route: c.route, route_badges: c.route_badges, current: c.current, high_current: c.high_current })));
 /* Ground and (optionally) supply as a sign on the part instead of a link */
 function badgesOf(id) {
   const out = [];
   const g = ALL_EDGES.filter(e => e.kind === "gnd" && (e.a === id || e.b === id) && id !== "GND");
   if (g.length && !S.kinds.gnd) {
-    const hi = g.filter(e => e.hochstrom), a = Math.max(0, ...hi.map(e => e.strom));
+    const hi = g.filter(e => e.high_current), a = Math.max(0, ...hi.map(e => e.current));
     out.push({ k: hi.length ? "gnd hi" : "gnd", txt: "⏚", tip: "to ground: " + [...new Set(g.flatMap(e => e.lines))].join(", ") +
       (hi.length ? `\nGround with up to ${fmtA(a)}: not via the breadboard` : ""), prio: minPrio(g.map(e => e.prio)) });
   }
-  if (S.fahnen) {
+  if (S.badges) {
     for (const [v, lab] of [[5, "5 V"], [3.3, "3.3 V"]]) {
-      const f = ALL_EDGES.filter(e => e.versorgung && e.volt === v && (e.a === id || e.b === id) && !(id === "U1" && v === 5) && !(id === "U4" && v === 3.3));
+      const f = ALL_EDGES.filter(e => e.supply && e.volt === v && (e.a === id || e.b === id) && !(id === "U1" && v === 5) && !(id === "U4" && v === 3.3));
       if (f.length) out.push({ k: v === 5 ? "v5" : "v33", txt: lab, tip: `${lab} via ` + [...new Set(f.flatMap(e => e.lines))].join(", "), prio: minPrio(f.map(e => e.prio)) });
     }
   }
   return out;
 }
 const fmtA = a => (a < 1 ? (a * 1000).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " mA" : a.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " A");
-const HOCH_TXT = "Not via the breadboard: its contacts and jumpers usually carry only approx. 1 A. Wire directly, with the cross-section of the connection (E86)";
+const HIGH_CURRENT_TXT = "Not via the breadboard: its contacts and jumpers usually carry only approx. 1 A. Wire directly, with the cross-section of the connection (E86)";
 function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); return d.length ? String(Math.min(...d)) : (ps.includes("Option") ? "Option" : ps.includes("Reserve") ? "Reserve" : ""); }
 
 /* ---------- State ---------- */
-const GROUPS = Object.keys(DATA.zonen);
-let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "eckig", fahnen: false, hoch: true, sel: null };
-try { const saved = JSON.parse(localStorage.getItem("aufbauplan2") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
-const save = () => { try { localStorage.setItem("aufbauplan2", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
+const GROUPS = Object.keys(DATA.zones);
+let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "orthogonal", badges: false, highCurrent: true, sel: null };
+try { const saved = JSON.parse(localStorage.getItem("assembly_plan") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
+const save = () => { try { localStorage.setItem("assembly_plan", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
 
 /* ---------- Build the SVG ---------- */
 const svg = document.getElementById("plan"), world = document.getElementById("world");
 function build() {
-  document.getElementById("zones").innerHTML = Object.entries(DATA.zonen).map(([g, z]) =>
+  document.getElementById("zones").innerHTML = Object.entries(DATA.zones).map(([g, z]) =>
     `<g class="zone" data-g="${g}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14"/><text x="${z.x + 14}" y="${z.y + 22}">${esc(z.label)}</text></g>`).join("");
   document.getElementById("nodes").innerHTML = Object.values(N).map(n =>
     `<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})" tabindex="0" role="button" aria-label="${esc(titleOf(n))}"><title>${esc(titleOf(n) + " – " + captionOf(n))}</title>${drawNode(n)}${drawBadges(n)}</g>`).join("");
-  document.getElementById("edges").innerHTML = EDGES.filter(e => !(S.fahnen && e.versorgung)).map(e => {
+  document.getElementById("edges").innerHTML = EDGES.filter(e => !(S.badges && e.supply)).map(e => {
     const a = N[e.a], b = N[e.b];
     const pa = pinPos(a, e.ap) || sideAnchor(a, b), pb = pinPos(b, e.bp) || sideAnchor(b, a);
-    const weg = S.fahnen ? e.weg_fahnen : e.weg;
-    const d = S.view === "eckig" && weg ? orthoPath(weg) : pathFor(pa, pb), sw = widthOf(e);
-    const tip = (e.kind === "cable" ? e.label : e.lines.map(nr => `${nr}: ${LINES[nr].signal}`).join("\n")) + (e.hochstrom ? "\n⚠ " + HOCH_TXT : "");
-    const rand = e.hochstrom ? `<path class="rand" d="${d}" stroke-width="${sw + 5}"/><path class="rand innen" d="${d}" stroke-width="${sw + 1.6}"/>` : "";
+    const route = S.badges ? e.route_badges : e.route;
+    const d = S.view === "orthogonal" && route ? orthoPath(route) : pathFor(pa, pb), sw = widthOf(e);
+    const tip = (e.kind === "cable" ? e.label : e.lines.map(no => `${no}: ${LINES[no].signal}`).join("\n")) + (e.high_current ? "\n⚠ " + HIGH_CURRENT_TXT : "");
+    const border = e.high_current ? `<path class="border" d="${d}" stroke-width="${sw + 5}"/><path class="border inner" d="${d}" stroke-width="${sw + 1.6}"/>` : "";
     const marks = [e.ap && pinPos(a, e.ap), e.bp && pinPos(b, e.bp)].filter(Boolean).map(p => `<circle class="pinmark" cx="${p.x}" cy="${p.y}" r="2.6"/>`).join("");
-    return `<g class="edge" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title>${rand}<path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
+    return `<g class="edge" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title>${border}<path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
   }).join("");
 }
 
@@ -473,7 +473,7 @@ const nodeOn = n => prioOK(n.prio || "") && S.groups[n.group];
 function apply() {
   const edgeOn = {}, touched = new Set();
   for (const e of EDGES) {
-    const on = S.kinds[e.kind] && !(S.fahnen && e.versorgung) && prioOK(e.prio) && (S.groups[N[e.a].group] || S.groups[N[e.b].group]) && prioOK(N[e.a].prio || "") && prioOK(N[e.b].prio || "");
+    const on = S.kinds[e.kind] && !(S.badges && e.supply) && prioOK(e.prio) && (S.groups[N[e.a].group] || S.groups[N[e.b].group]) && prioOK(N[e.a].prio || "") && prioOK(N[e.b].prio || "");
     edgeOn[e.id] = on; if (on) { touched.add(e.a); touched.add(e.b); }
   }
   let focus = null;
@@ -498,30 +498,30 @@ function apply() {
   document.querySelectorAll(".zone").forEach(el => el.classList.toggle("faded", !S.groups[el.dataset.g]));
   // Toolbar
   document.querySelectorAll("#prioSeg button").forEach(b => b.classList.toggle("on", +b.dataset.p === S.prio));
-  document.getElementById("prioName").textContent = DATA.prioritaeten[S.prio] ? `${S.prio}: ${DATA.prioritaeten[S.prio]}` : "";
+  document.getElementById("prioName").textContent = DATA.priorities[S.prio] ? `${S.prio}: ${DATA.priorities[S.prio]}` : "";
   document.getElementById("optTog").classList.toggle("on", S.option);
   document.querySelectorAll("#groupTogs .tog").forEach(b => b.classList.toggle("on", S.groups[b.dataset.g]));
   document.querySelectorAll("#kindTogs .tog").forEach(b => b.classList.toggle("on", S.kinds[b.dataset.k]));
   document.querySelectorAll("#modeSeg button").forEach(b => b.classList.toggle("on", b.dataset.m === S.mode));
   document.querySelectorAll("#viewSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
-  document.getElementById("fahnenTog").classList.toggle("on", S.fahnen);
-  document.getElementById("hochTog").classList.toggle("on", S.hoch);
-  document.body.classList.toggle("nohoch", !S.hoch);
+  document.getElementById("badgesTog").classList.toggle("on", S.badges);
+  document.getElementById("highCurrentTog").classList.toggle("on", S.highCurrent);
+  document.body.classList.toggle("no-high-current", !S.highCurrent);
   document.querySelectorAll(".badge").forEach(el => el.classList.toggle("faded", !prioOK(el.dataset.prio || "")));
   save();
 }
 
 /* ---------- Toolbar ---------- */
 function toolbar() {
-  document.getElementById("stand").textContent = `Connection table as of ${DATA.stand_tabelle}`;
+  document.getElementById("as-of").textContent = `Connection table as of ${DATA.table_as_of}`;
   const st = document.getElementById("status");
-  if (DATA.hinweise.length) { st.className = "chip-status warn"; st.textContent = `${DATA.hinweise.length} warning${DATA.hinweise.length > 1 ? "s" : ""} on the table`; }
+  if (DATA.warnings.length) { st.className = "chip-status warn"; st.textContent = `${DATA.warnings.length} warning${DATA.warnings.length > 1 ? "s" : ""} on the table`; }
   else { st.className = "chip-status ok"; st.textContent = "Table consistent"; }
   st.onclick = () => select(null);
-  document.getElementById("prioSeg").innerHTML = [1,2,3,4,5,6].map(p => `<button type="button" data-p="${p}" title="${esc(DATA.prioritaeten[p] || "")}">${p}</button>`).join("");
+  document.getElementById("prioSeg").innerHTML = [1,2,3,4,5,6].map(p => `<button type="button" data-p="${p}" title="${esc(DATA.priorities[p] || "")}">${p}</button>`).join("");
   document.getElementById("prioSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.prio = +b.dataset.p; apply(); } };
   document.getElementById("optTog").onclick = () => { S.option = !S.option; apply(); };
-  document.getElementById("groupTogs").innerHTML = GROUPS.map(g => `<button type="button" class="tog" data-g="${g}" title="${esc(DATA.zonen[g].label)}"><span class="g">${g}</span>${esc(DATA.baugruppen[g] ? DATA.baugruppen[g].split(" and ")[0] : "")}</button>`).join("");
+  document.getElementById("groupTogs").innerHTML = GROUPS.map(g => `<button type="button" class="tog" data-g="${g}" title="${esc(DATA.zones[g].label)}"><span class="g">${g}</span>${esc(DATA.groups[g] ? DATA.groups[g].split(" and ")[0] : "")}</button>`).join("");
   document.getElementById("groupTogs").onclick = e => {
     const b = e.target.closest(".tog"); if (!b) return;
     const g = b.dataset.g, allOn = GROUPS.every(x => S.groups[x]);
@@ -534,36 +534,36 @@ function toolbar() {
   document.getElementById("kindTogs").onclick = e => { const b = e.target.closest(".tog"); if (!b) return; S.kinds[b.dataset.k] = !S.kinds[b.dataset.k]; if (b.dataset.k === "gnd") build(); apply(); };
   document.getElementById("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; apply(); } };
   document.getElementById("viewSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.view = b.dataset.v; build(); apply(); } };
-  document.getElementById("fahnenTog").onclick = () => { S.fahnen = !S.fahnen; build(); apply(); };
-  document.getElementById("hochTog").onclick = () => { S.hoch = !S.hoch; apply(); };
+  document.getElementById("badgesTog").onclick = () => { S.badges = !S.badges; build(); apply(); };
+  document.getElementById("highCurrentTog").onclick = () => { S.highCurrent = !S.highCurrent; apply(); };
 }
 
 /* ---------- Detail panel ---------- */
 const panel = document.getElementById("panel");
-const prioPill = p => p ? `<span class="prio-pill ${/^\d$/.test(p) && +p <= S.prio ? "" : "later"}" title="${esc(DATA.prioritaeten[p] || "")}">${/^\d$/.test(p) ? "Prio " + p : p}</span>` : "";
+const prioPill = p => p ? `<span class="prio-pill ${/^\d$/.test(p) && +p <= S.prio ? "" : "later"}" title="${esc(DATA.priorities[p] || "")}">${/^\d$/.test(p) ? "Prio " + p : p}</span>` : "";
 function lineSw(l) { const e = { kind: l.kind, volt: l.volt }; return `<span class="sw ${l.kind === "switched" ? "dash" : ""}" style="border-color:${colorOf(e)}"></span>`; }
 function lineHtml(l, open) {
-  return `<details class="ln" ${open ? "open" : ""}><summary><span class="nr">${esc(l.nr)}</span><span class="what">${lineSw(l)}${md(l.signal)}${l.hochstrom ? ` <span class="hi-pill" title="${esc(HOCH_TXT)}">from 1 A</span>` : ""}</span>${prioPill(l.prio)}</summary><div class="body">
-    <div><b>From</b> ${md(l.von)}</div><div><b>To</b> ${md(l.nach)}</div>
-    <div><b>Voltage</b> ${md(l.spannung)} <b>Relative to</b> ${md(l.bezug)}</div>
-    <div><b>Wiring</b> ${md(l.ausfuehrung)}</div>${l.hochstrom ? `<div><b>Current</b> up to ${fmtA(l.strom)}: not via the breadboard</div>` : ""}${l.bemerkung ? `<div><b>Remarks</b> ${md(l.bemerkung)}</div>` : ""}</div></details>`;
+  return `<details class="ln" ${open ? "open" : ""}><summary><span class="no">${esc(l.no)}</span><span class="what">${lineSw(l)}${md(l.signal)}${l.high_current ? ` <span class="hi-pill" title="${esc(HIGH_CURRENT_TXT)}">from 1 A</span>` : ""}</span>${prioPill(l.prio)}</summary><div class="body">
+    <div><b>From</b> ${md(l.from)}</div><div><b>To</b> ${md(l.to)}</div>
+    <div><b>Voltage</b> ${md(l.voltage)} <b>Relative to</b> ${md(l.relative_to)}</div>
+    <div><b>Wiring</b> ${md(l.wiring)}</div>${l.high_current ? `<div><b>Current</b> up to ${fmtA(l.current)}: not via the breadboard</div>` : ""}${l.remarks ? `<div><b>Remarks</b> ${md(l.remarks)}</div>` : ""}</div></details>`;
 }
 function partChips(refs) {
   if (!refs.length) return "";
-  return `<h3>Small parts here</h3><div class="kts">${refs.map(r => `<button type="button" class="kt" data-r="${r}">${r}</button>`).join("")}</div><div id="ktinfo"></div>`;
+  return `<h3>Small parts here</h3><div class="part-chips">${refs.map(r => `<button type="button" class="part-chip" data-r="${r}">${r}</button>`).join("")}</div><div id="part-info"></div>`;
 }
 function bindChips() {
-  panel.querySelectorAll(".kt").forEach(b => b.onclick = () => {
-    const p = DATA.kleinteile[b.dataset.r]; const box = panel.querySelector("#ktinfo");
-    box.innerHTML = p ? `<div class="ktinfo"><b>${esc(b.dataset.r)}</b> · ${md(p.bauteil)}: ${md(p.wert)} <span class="sub">(${md(p.bauform)})</span> ${prioPill(p.prio)}${p.hinweis ? `<div>${md(p.hinweis)}</div>` : ""}</div>` : "";
+  panel.querySelectorAll(".part-chip").forEach(b => b.onclick = () => {
+    const p = DATA.small_parts[b.dataset.r]; const box = panel.querySelector("#part-info");
+    box.innerHTML = p ? `<div class="part-info"><b>${esc(b.dataset.r)}</b> · ${md(p.part)}: ${md(p.value)} <span class="sub">(${md(p.form_factor)})</span> ${prioPill(p.prio)}${p.note ? `<div>${md(p.note)}</div>` : ""}</div>` : "";
   });
   panel.querySelectorAll("[data-goto]").forEach(a => a.onclick = ev => { ev.preventDefault(); select({ t: "node", id: a.dataset.goto }); });
 }
 function intro() {
-  const nLines = DATA.leitungen.length, nParts = Object.keys(DATA.kleinteile).length + Object.keys(N).length;
+  const nLines = DATA.connections.length, nParts = Object.keys(DATA.small_parts).length + Object.keys(N).length;
   return `<div class="eyebrow">How to read the plan</div><h2>Every connection from the connection table</h2>
   <p>Tap a part or a link to see values, pins and remarks. Drag to move the plan, zoom with the mouse wheel or two fingers.</p>
-  <div class="stats"><div><b>${nLines}</b>connections</div><div><b>${Object.keys(N).length}</b>parts in the plan</div><div><b>${Object.keys(DATA.kleinteile).length}</b>small parts</div></div>
+  <div class="stats"><div><b>${nLines}</b>connections</div><div><b>${Object.keys(N).length}</b>parts in the plan</div><div><b>${Object.keys(DATA.small_parts).length}</b>small parts</div></div>
   <h3>Colors of the links</h3><div class="legend">
     <span class="sw" style="border-color:var(--w24)"></span><span>24 V (fogger)</span>
     <span class="sw" style="border-color:var(--w12)"></span><span>12 V from the power supply</span>
@@ -576,48 +576,48 @@ function intro() {
     <span class="sw" style="border-color:var(--gnd)"></span><span>Ground wire</span>
     <span class="bdg v5">5 V</span><span>Badge instead of a 5 V link (switch “as badge”)</span>
     <span class="sw dot" style="border-color:var(--cable)"></span><span>Cable to a device outside</span>
-    <span class="sw rand" style="border-color:var(--w12)"></span><span><b>Orange border: from approx. 1 A, not via the breadboard.</b> The contacts and jumpers of a breadboard usually carry only approx. 1 A. Wire these connections directly on the breadboard too (E86). Switch “mark from 1 A”</span>
+    <span class="sw border" style="border-color:var(--w12)"></span><span><b>Orange border: from approx. 1 A, not via the breadboard.</b> The contacts and jumpers of a breadboard usually carry only approx. 1 A. Wire these connections directly on the breadboard too (E86). Switch “mark from 1 A”</span>
     <span class="bdg hi">⏚</span><span>Ground with approx. 1 A or more, also not via the breadboard</span></div>
   <p class="sub">Thick lines are power wires, the thickness follows the cross-section. A dot on a chip marks the pin. Where links run together for a stretch, they belong to the same net, e.g. the same pin or the 5 V distribution.</p>
   <h3>Build by prio</h3><p>The numbers at the top dim what is added only in later stages (project plan, file project/project_plan.md).</p>
-  <h3>Check of the table</h3>${DATA.hinweise.length ? `<ul class="hints">${DATA.hinweise.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : `<p>No inconsistencies found: every connection has recognized parts, every designator appears in a connection, no pin is used twice.</p>`}
-  <p class="sub">Generated on ${esc(DATA.erzeugt.split("-").reverse().join("."))} from <a href="${REPO}${DATA.quelle}" target="_blank" rel="noopener">${esc(DATA.quelle)}</a>. Always make changes there, then generate the plan again.</p>`;
+  <h3>Check of the table</h3>${DATA.warnings.length ? `<ul class="hints">${DATA.warnings.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : `<p>No inconsistencies found: every connection has recognized parts, every designator appears in a connection, no pin is used twice.</p>`}
+  <p class="sub">Generated on ${esc(DATA.generated.split("-").reverse().join("."))} from <a href="${REPO}${DATA.source}" target="_blank" rel="noopener">${esc(DATA.source)}</a>. Always make changes there, then generate the plan again.</p>`;
 }
-function hochBox(nrs) {
-  if (!nrs.length) return "";
-  const a = Math.max(...nrs.map(nr => LINES[nr].strom || 0));
-  return `<div class="hiwarn"><b>Not via the breadboard.</b> Up to ${fmtA(a)} flow here (${nrs.join(", ")}). The contacts and jumpers of a breadboard usually carry only approx. 1 A: wire these terminals directly, with the cross-section of the connection (E86).</div>`;
+function highCurrentBox(nos) {
+  if (!nos.length) return "";
+  const a = Math.max(...nos.map(no => LINES[no].current || 0));
+  return `<div class="hiwarn"><b>Not via the breadboard.</b> Up to ${fmtA(a)} flow here (${nos.join(", ")}). The contacts and jumpers of a breadboard usually carry only approx. 1 A: wire these terminals directly, with the cross-section of the connection (E86).</div>`;
 }
 function nodeHtml(n) {
-  const lines = n.leitungen.filter(x => LINES[x]).map(x => LINES[x]);
-  const cables = DATA.kabel.filter(c => c.from === n.id || c.to === n.id);
-  const small = [...new Set([...(n.eigene || []), ...lines.flatMap(l => l.kleinteile)])].filter(r => DATA.kleinteile[r])
+  const lines = n.connections.filter(x => LINES[x]).map(x => LINES[x]);
+  const cables = DATA.cables.filter(c => c.from === n.id || c.to === n.id);
+  const small = [...new Set([...(n.owned || []), ...lines.flatMap(l => l.small_parts)])].filter(r => DATA.small_parts[r])
     .sort((a, b) => a[0].localeCompare(b[0]) || parseInt(a.slice(1)) - parseInt(b.slice(1)) || 0);
   let pins = "";
   if (DATA.pins[n.id]?.length) {
     pins = `<h3>Pinout</h3><div style="overflow-x:auto"><table class="pins"><tbody>${DATA.pins[n.id].map(r =>
-      `<tr class="${/not used|free|Spare|–/.test(r.belegung) && r.belegung.length < 40 ? "free" : ""}"><td>${esc(r.pin)}</td><td>${esc(r.name)}</td><td>${md(r.belegung)}</td></tr>`).join("")}</tbody></table></div>`;
+      `<tr class="${/not used|free|Spare|–/.test(r.function) && r.function.length < 40 ? "free" : ""}"><td>${esc(r.pin)}</td><td>${esc(r.name)}</td><td>${md(r.function)}</td></tr>`).join("")}</tbody></table></div>`;
   }
   const docs = n.docs ? `<p><a href="${REPO}${n.docs}" target="_blank" rel="noopener">More in the concept</a></p>` : "";
   return `<button class="back" type="button" onclick="select(null)">← Overview</button>
-    <div class="eyebrow">${n.kennz ? esc(n.kennz) + " · " : ""}Group ${esc(n.group)}</div><h2>${esc(n.kennz ? (n.bauteil || n.label) : n.label)}</h2>${n.sub && n.sub !== n.bauteil ? `<div class="sub">${esc(n.sub)}</div>` : ""}
-    <dl class="facts">${n.wert ? `<dt>Type</dt><dd>${md(n.wert)}</dd>` : ""}${n.bauform ? `<dt>Form factor</dt><dd>${md(n.bauform)}</dd>` : ""}
-      <dt>Needed from</dt><dd>${prioPill(n.prio) || "–"} <span class="sub">${esc(DATA.prioritaeten[n.prio] || "")}</span></dd>
-      ${n.hinweis ? `<dt>Note</dt><dd>${md(n.hinweis)}</dd>` : ""}${n.info ? `<dt>Role</dt><dd>${md(n.info)}</dd>` : ""}</dl>${hochBox(n.hochstrom || [])}${docs}
+    <div class="eyebrow">${n.ref ? esc(n.ref) + " · " : ""}Group ${esc(n.group)}</div><h2>${esc(n.ref ? (n.part || n.label) : n.label)}</h2>${n.sub && n.sub !== n.part ? `<div class="sub">${esc(n.sub)}</div>` : ""}
+    <dl class="facts">${n.value ? `<dt>Type</dt><dd>${md(n.value)}</dd>` : ""}${n.form_factor ? `<dt>Form factor</dt><dd>${md(n.form_factor)}</dd>` : ""}
+      <dt>Needed from</dt><dd>${prioPill(n.prio) || "–"} <span class="sub">${esc(DATA.priorities[n.prio] || "")}</span></dd>
+      ${n.note ? `<dt>Note</dt><dd>${md(n.note)}</dd>` : ""}${n.info ? `<dt>Role</dt><dd>${md(n.info)}</dd>` : ""}</dl>${highCurrentBox(n.high_current || [])}${docs}
     ${pins}
-    ${cables.length ? `<h3>Cables</h3>${cables.map(c => `<p><a href="#" data-goto="${c.from === n.id ? c.to : c.from}">${esc(N[c.from === n.id ? c.to : c.from].label)}</a>: ${md(c.label)}${c.hochstrom ? ` <span class="hi-pill" title="${esc(HOCH_TXT)}">up to ${fmtA(c.strom)}</span>` : ""}</p>`).join("")}` : ""}
+    ${cables.length ? `<h3>Cables</h3>${cables.map(c => `<p><a href="#" data-goto="${c.from === n.id ? c.to : c.from}">${esc(N[c.from === n.id ? c.to : c.from].label)}</a>: ${md(c.label)}${c.high_current ? ` <span class="hi-pill" title="${esc(HIGH_CURRENT_TXT)}">up to ${fmtA(c.current)}</span>` : ""}</p>`).join("")}` : ""}
     <h3>Connections (${lines.length})</h3><div class="lines">${lines.map(l => lineHtml(l, false)).join("") || '<p class="sub">None.</p>'}</div>
     ${partChips(small)}`;
 }
 function edgeHtml(e) {
   const a = N[e.a], b = N[e.b];
   const head = `<button class="back" type="button" onclick="select(null)">← Overview</button>
-    <div class="eyebrow">Link</div><h2><a href="#" data-goto="${a.id}">${esc(a.kennz || a.label)}</a> ↔ <a href="#" data-goto="${b.id}">${esc(b.kennz || b.label)}</a></h2>
+    <div class="eyebrow">Link</div><h2><a href="#" data-goto="${a.id}">${esc(a.ref || a.label)}</a> ↔ <a href="#" data-goto="${b.id}">${esc(b.ref || b.label)}</a></h2>
     <div class="sub">${esc(a.label)}${e.ap ? " (Pin " + esc(e.ap) + ")" : ""} and ${esc(b.label)}${e.bp ? " (Pin " + esc(e.bp) + ")" : ""}</div>`;
-  if (e.kind === "cable") return head + (e.hochstrom ? `<div class="hiwarn"><b>Not via the breadboard.</b> Up to ${fmtA(e.strom)} flow through this cable. Wire the terminal directly on the breadboard too (E86).</div>` : "") + `<p>${md(e.label)}</p>`;
-  const lines = e.lines.map(nr => LINES[nr]);
-  return head + hochBox(lines.filter(l => l.hochstrom).map(l => l.nr)) + `<h3>From the connection table</h3><div class="lines">${lines.map(l => lineHtml(l, lines.length < 3)).join("")}</div>` +
-    partChips([...new Set(lines.flatMap(l => l.kleinteile))].filter(r => DATA.kleinteile[r]));
+  if (e.kind === "cable") return head + (e.high_current ? `<div class="hiwarn"><b>Not via the breadboard.</b> Up to ${fmtA(e.current)} flow through this cable. Wire the terminal directly on the breadboard too (E86).</div>` : "") + `<p>${md(e.label)}</p>`;
+  const lines = e.lines.map(no => LINES[no]);
+  return head + highCurrentBox(lines.filter(l => l.high_current).map(l => l.no)) + `<h3>From the connection table</h3><div class="lines">${lines.map(l => lineHtml(l, lines.length < 3)).join("")}</div>` +
+    partChips([...new Set(lines.flatMap(l => l.small_parts))].filter(r => DATA.small_parts[r]));
 }
 function select(sel) {
   S.sel = sel;
@@ -636,21 +636,21 @@ function search(text) {
   const s = text.trim().toLowerCase(); if (!s) return [];
   const out = [];
   for (const n of Object.values(N)) {
-    const hay = [n.id, n.label, n.sub, n.bauteil, n.wert].join(" ").toLowerCase();
-    if (hay.includes(s)) out.push({ k: n.kennz || "", d: titleOf(n) + " – " + captionOf(n), go: { t: "node", id: n.id }, rank: n.id.toLowerCase() === s ? 0 : 2 });
+    const hay = [n.id, n.label, n.sub, n.part, n.value].join(" ").toLowerCase();
+    if (hay.includes(s)) out.push({ k: n.ref || "", d: titleOf(n) + " – " + captionOf(n), go: { t: "node", id: n.id }, rank: n.id.toLowerCase() === s ? 0 : 2 });
   }
-  for (const l of DATA.leitungen) {
-    const hay = [l.nr, l.von, l.nach, l.signal].join(" ").toLowerCase();
+  for (const l of DATA.connections) {
+    const hay = [l.no, l.from, l.to, l.signal].join(" ").toLowerCase();
     if (hay.includes(s) || new RegExp("\\b" + s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(hay)) {
-      const e = EDGES.find(x => x.lines.includes(l.nr));
-      const go = e ? { t: "edge", id: e.id } : (l.bauteile[0] ? { t: "node", id: l.bauteile[0] } : null);
-      if (go) out.push({ k: l.nr, d: `${l.von} → ${l.nach}`.replace(/`/g, ""), go, rank: l.nr.toLowerCase() === s ? 0 : 3 });
+      const e = EDGES.find(x => x.lines.includes(l.no));
+      const go = e ? { t: "edge", id: e.id } : (l.parts[0] ? { t: "node", id: l.parts[0] } : null);
+      if (go) out.push({ k: l.no, d: `${l.from} → ${l.to}`.replace(/`/g, ""), go, rank: l.no.toLowerCase() === s ? 0 : 3 });
     }
   }
-  for (const [r, p] of Object.entries(DATA.kleinteile)) if (r.toLowerCase() === s) {
-    const l = DATA.leitungen.find(x => x.kleinteile.includes(r));
-    const owner = l?.bauteile.find(b => b !== "GND") || null;
-    if (owner) out.push({ k: r, d: `${p.bauteil}, ${p.wert}`, go: { t: "node", id: owner }, rank: 1 });
+  for (const [r, p] of Object.entries(DATA.small_parts)) if (r.toLowerCase() === s) {
+    const l = DATA.connections.find(x => x.small_parts.includes(r));
+    const owner = l?.parts.find(b => b !== "GND") || null;
+    if (owner) out.push({ k: r, d: `${p.part}, ${p.value}`, go: { t: "node", id: owner }, rank: 1 });
   }
   return out.sort((a, b) => a.rank - b.rank).slice(0, 8);
 }

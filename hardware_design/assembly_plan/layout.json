@@ -1,5 +1,5 @@
 {
-  "_hinweis": "Display only: position, look and assignment of the parts in the assembly plan. \"extern\" = device outside, \"am_kabel\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in hardware_design/connection_table.md.",
+  "_note": "Display only: position, look and assignment of the parts in the assembly plan. \"external\" = device outside, \"on_cable\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in hardware_design/connection_table.md.",
   "canvas": {
     "w": 2312,
     "h": 1728
@@ -64,7 +64,7 @@
       "label": "Power supply",
       "sub": "Meanwell GST220A12, 12 V / 15 A",
       "prio": "1",
-      "extern": true,
+      "external": true,
       "info": "External desktop power supply behind the cabinet. Only 12 V arrive at the device (E29, E81).",
       "docs": "hardware_design/power_supply.md"
     },
@@ -230,7 +230,7 @@
       "label": "LED matrix",
       "sub": "Houkem P1.25 64×32",
       "prio": "1",
-      "extern": true,
+      "external": true,
       "info": "RGB matrix via HUB75 (ribbon cable) and its own 5 V supply line. Pin 1 on the panel is marked “MARK”.",
       "docs": "hardware_design/display_and_controls/led_matrix.md"
     },
@@ -250,7 +250,7 @@
       "label": "Rotary encoder",
       "sub": "Elma E33-VT6C2, 32 detents",
       "prio": "2",
-      "extern": true,
+      "external": true,
       "info": "The only control: turn and press (E59–E68). Ordered as E33-VT6C2-M45T with 32 detents, one detent is half a signal cycle (E120, firmware implications in the connection table). On the breadboard too the Elma E33 on its breakout board, passive, without supply (E117). Only as a fallback a KY-040 on 3.3 V (E05).",
       "docs": "hardware_design/display_and_controls/encoder.md"
     },
@@ -285,7 +285,7 @@
       "label": "Temperature probe 1",
       "sub": "DS18B20 (KIT0021)",
       "prio": "4",
-      "extern": true,
+      "external": true,
       "info": "Water temperature, its own 1-Wire bus (E70).",
       "docs": "hardware_design/sensors/temperature.md"
     },
@@ -305,7 +305,7 @@
       "label": "Temperature probe 2",
       "sub": "DS18B20 (KIT0021)",
       "prio": "4",
-      "extern": true,
+      "external": true,
       "info": "Second water probe, its own 1-Wire bus (E70).",
       "docs": "hardware_design/sensors/temperature.md"
     },
@@ -317,7 +317,7 @@
       "label": "Heat-sink sensor",
       "sub": "DS18B20",
       "prio": "6",
-      "extern": true,
+      "external": true,
       "info": "On the heat sink of the AQ-75C, in parallel on the bus of probe 2. From stage 3.",
       "docs": "hardware_design/overview.md"
     },
@@ -343,7 +343,7 @@
       "x": 1992,
       "y": 496,
       "sub": "Light sensor VEML7700",
-      "am_kabel": true,
+      "on_cable": true,
       "color": "#1d1d1f"
     },
     "X11": {
@@ -360,7 +360,7 @@
       "x": 1992,
       "y": 600,
       "sub": "Conductivity EZO-EC",
-      "am_kabel": true,
+      "on_cable": true,
       "color": "#2b2b2b"
     },
     "X12": {
@@ -379,7 +379,7 @@
       "label": "Level sensor 1",
       "sub": "SEN0205, target level",
       "prio": "4",
-      "extern": true,
+      "external": true,
       "info": "Optical sensor. A broken wire reads “wet”: the ATO then does not pump (E92).",
       "docs": "hardware_design/sensors/water_level.md"
     },
@@ -399,7 +399,7 @@
       "label": "Level sensor 2",
       "sub": "SEN0205, overfill protection",
       "prio": "4",
-      "extern": true,
+      "external": true,
       "info": "Second level point as overfill protection. Broken wire = wet = alarm (E92).",
       "docs": "hardware_design/sensors/water_level.md"
     },
@@ -419,7 +419,7 @@
       "label": "Leak sensor",
       "sub": "Adafruit 4965",
       "prio": "4",
-      "extern": true,
+      "external": true,
       "info": "On the backpack bottom. Broken wire = leak alarm (E79).",
       "docs": "hardware_design/sensors/overview.md"
     },
@@ -445,7 +445,7 @@
       "label": "CO2 solenoid valve",
       "sub": "12 V, flyback diode D4",
       "prio": "2",
-      "extern": true,
+      "external": true,
       "info": "First load that can harm the animals. Safe state: closed.",
       "docs": "hardware_design/actuators/co2.md"
     },
@@ -485,7 +485,7 @@
       "label": "Fogger",
       "sub": "DOOA Mistflow, 24 V",
       "prio": "3",
-      "extern": true,
+      "external": true,
       "info": "Behind the main switch (E46). The whole boost hangs on the switched ground FOG_GND.",
       "docs": "hardware_design/actuators/fogger.md"
     },
@@ -519,7 +519,7 @@
       "label": "Circulation pump",
       "sub": "5 V, safe state: on",
       "prio": "3",
-      "extern": true,
+      "external": true,
       "info": "The only load that runs without a signal (E58, E95). Hangs on the 5 V circuit before the main switch.",
       "docs": "hardware_design/actuators/circulation_pump.md"
     },
@@ -552,7 +552,7 @@
       "label": "Heater",
       "sub": "Nissō, 12 V",
       "prio": "6",
-      "extern": true,
+      "external": true,
       "info": "Stage 2 of the temperature plan. One gate for both heaters (E97).",
       "docs": "hardware_design/actuators/heating.md"
     },
@@ -586,7 +586,7 @@
       "label": "ATO pump",
       "sub": "DFR0523, 6 V",
       "prio": "4",
-      "extern": true,
+      "external": true,
       "info": "Refills with RO water. Critical load (flooding). Servo signal never in the reverse range.",
       "docs": "hardware_design/actuators/dosing_pumps.md"
     },
@@ -613,7 +613,7 @@
       "label": "Fertilizer pump",
       "sub": "DFR0523, 6 V",
       "prio": "4",
-      "extern": true,
+      "external": true,
       "info": "Same pump type as ATO (E42), its own switch (V67).",
       "docs": "hardware_design/actuators/dosing_pumps.md"
     },
@@ -646,7 +646,7 @@
       "label": "Peltier cooler",
       "sub": "DYT AQ-75C, converted",
       "prio": "6",
-      "extern": true,
+      "external": true,
       "info": "Cools in summer. Stage 3 via M5, stage 4 (heating by reversing the polarity) via the H-bridge M6 (E40).",
       "docs": "hardware_design/actuators/cooling.md"
     },
@@ -666,7 +666,7 @@
       "label": "Fan",
       "sub": "Noctua, 12 V PWM",
       "prio": "6",
-      "extern": true,
+      "external": true,
       "info": "Heat-sink fan of the Peltier. Ground permanently to GND, never to PELT− (E98).",
       "docs": "hardware_design/actuators/cooling.md"
     }
