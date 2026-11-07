@@ -153,7 +153,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Bauteiltest | Component test | Rejected menu entry (V45). The component test opens with “Test” on the maintenance page (E65) |
 | Beenden | End | Button on the maintenance page (E56) |
 | Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
-| CO2 | CO2 | Page of the component test |
+| CO2 | CO2 | Page of the component test, label on the socket X15 (E80) |
 | Details | Details | Candidate for the second option on the alarm page |
 | Düngen | Fertilize | Menu entry |
 | Dünger | Fertilizer | Page of the component test |
@@ -165,6 +165,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
 | Hauptschalter geht nicht an | Main switch does not turn on | Report of the self-test if GPB6 always reads Low (FB20 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | Heizer | Heater | Page of the component test |
+| HEIZER | HEATER | Label on the sockets X20, X21 (E80) |
 | Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
 | Info | Info | Menu entry |
@@ -181,6 +182,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Nachfüllen | Refill | Menu entry |
 | Nachtruhe | Quiet hours | Switch in Apple Home |
 | Nebel | Fog | Menu entry |
+| NEBEL 24 V | FOG 24 V | Label on the socket X16 (E80) |
 | Nebel erlaubt | Fog allowed | Switch in Apple Home |
 | Nebler | Fogger | Page of the component test |
 | Nebler steht | Fogger stopped | Example of an alarm from the current measurement (E113) |
@@ -332,7 +334,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Folie, Keramik (Kondensator) | film, ceramic | Kind of capacitor, e.g. “220 nF / 100 V, film” |
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
 | Fuse (ATtiny) | fuse | Setting in the ATtiny that is written once when programming, e.g. the brown-out detection at 2.7 V (E74). Not a fuse in a holder (Feinsicherung) |
-| geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
+| geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `FOG_GND`, …) |
 | H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
 | Hiccup-Modus | hiccup mode | The power supply switches off briefly on overload or short circuit and then tries again |
 | High-side, low-side | high side, low side | High side switches the positive line, low side the ground line |
@@ -463,13 +465,8 @@ The keys of the frontmatter are English already. Its values switch to English in
 
 ## German abbreviations in identifiers
 
-Some identifiers still use German words or abbreviations. They are renamed in C5 of the [project plan](project_plan.md#part-c-translation-into-english-e125), until then they stay as they are:
+Some identifiers still use German words or abbreviations. They are renamed in C5b and C5c of the [project plan](project_plan.md#part-c-translation-into-english-e125), until then they stay as they are:
 
 | Identifier | German | English |
 |---|---|---|
-| `+24V_NEB`, `NEB_GND` | Nebler | fogger |
-| `HEIZ−`, layout part `HEIZ` | Heizer | heater |
-| `UWP−`, layout part `UWP` | Umwälzpumpe | circulation pump |
-| layout part `DUENG` | Dünger | fertilizer |
-| labels on the sockets „NEBEL 24 V“, „HEIZER“ (E80) | Nebel, Heizer | fog, heater |
 | keys in `connections.json` and `layout.json`, names in `build.py` and `template.html` (e.g. `leitungen`, `bauteile`, `extern`, `am_kabel`) | | |

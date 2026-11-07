@@ -1,7 +1,7 @@
 {
- "erzeugt": "2026-11-06",
+ "erzeugt": "2026-11-07",
  "quelle": "hardware_design/connection_table.md",
- "stand_tabelle": "06.11.2026",
+ "stand_tabelle": "07.11.2026",
  "baugruppen": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -69,7 +69,7 @@
    "sicherung": "F5"
   },
   {
-   "netz": "`+24V_NEB`",
+   "netz": "`+24V_FOG`",
    "was": "24 V for the fogger",
    "woher": "U11 (U3V50F24)",
    "sicherung": "F4"
@@ -81,7 +81,7 @@
    "sicherung": "–"
   },
   {
-   "netz": "`CO2−`, `NEB_GND`, `HEIZ−`, `PELT−`, `UWP−`",
+   "netz": "`CO2−`, `FOG_GND`, `HEATER−`, `PELT−`, `CIRC−`",
    "was": "**switched negatives** behind a D4184 (CO2 valve, boost with fogger, heater, Peltier in stage 3, circulation pump). When off they sit at approx. +12 V or +5 V relative to GND",
    "woher": "OUT− of the D4184",
    "sicherung": "–"
@@ -1580,7 +1580,7 @@
    "group": "G",
    "x": 1040,
    "y": 1288,
-   "sub": "“NEBEL 24 V”",
+   "sub": "“FOG 24 V”",
    "id": "X16",
    "label": "Output socket CO2, fogger",
    "kennz": "X16",
@@ -1611,7 +1611,7 @@
    "sub": "DOOA Mistflow, 24 V",
    "prio": "3",
    "extern": true,
-   "info": "Behind the main switch (E46). The whole boost hangs on the switched ground NEB_GND.",
+   "info": "Behind the main switch (E46). The whole boost hangs on the switched ground FOG_GND.",
    "docs": "hardware_design/actuators/fogger.md",
    "id": "MIST",
    "w": 144,
@@ -1697,11 +1697,11 @@
    "leitungen": [
     "G17",
     "G18",
-    "Cable X17–UWP"
+    "Cable X17–CIRC"
    ],
    "hochstrom": []
   },
-  "UWP": {
+  "CIRC": {
    "type": "pump",
    "group": "G",
    "x": 1208,
@@ -1712,12 +1712,12 @@
    "extern": true,
    "info": "The only load that runs without a signal (E58, E95). Hangs on the 5 V circuit before the main switch.",
    "docs": "hardware_design/actuators/circulation_pump.md",
-   "id": "UWP",
+   "id": "CIRC",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Cable X17–UWP"
+    "Cable X17–CIRC"
    ],
    "hochstrom": []
   },
@@ -1770,7 +1770,7 @@
    "leitungen": [
     "G34",
     "G35",
-    "Cable X20–HEIZ"
+    "Cable X20–HEATER"
    ],
    "hochstrom": [
     "G34",
@@ -1797,14 +1797,14 @@
    "leitungen": [
     "G34",
     "G35",
-    "Cable X21–HEIZ"
+    "Cable X21–HEATER"
    ],
    "hochstrom": [
     "G34",
     "G35"
    ]
   },
-  "HEIZ": {
+  "HEATER": {
    "type": "heater",
    "group": "G",
    "x": 1208,
@@ -1815,13 +1815,13 @@
    "extern": true,
    "info": "Stage 2 of the temperature plan. One gate for both heaters (E97).",
    "docs": "hardware_design/actuators/heating.md",
-   "id": "HEIZ",
+   "id": "HEATER",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Cable X20–HEIZ",
-    "Cable X21–HEIZ"
+    "Cable X20–HEATER",
+    "Cable X21–HEATER"
    ],
    "hochstrom": []
   },
@@ -1988,14 +1988,14 @@
     "G29",
     "G31",
     "G32",
-    "Cable X19–DUENG"
+    "Cable X19–FERT"
    ],
    "hochstrom": [
     "G31",
     "G32"
    ]
   },
-  "DUENG": {
+  "FERT": {
    "type": "pump",
    "group": "G",
    "x": 2056,
@@ -2006,12 +2006,12 @@
    "extern": true,
    "info": "Same pump type as ATO (E42), its own switch (V67).",
    "docs": "hardware_design/actuators/dosing_pumps.md",
-   "id": "DUENG",
+   "id": "FERT",
    "w": 144,
    "h": 56,
    "eigene": [],
    "leitungen": [
-    "Cable X19–DUENG"
+    "Cable X19–FERT"
    ],
    "hochstrom": []
   },
@@ -6218,7 +6218,7 @@
    "nach": "U11 VIN",
    "signal": "Boost input, up to 2.2 A",
    "spannung": "12 V",
-   "bezug": "`NEB_GND`",
+   "bezug": "`FOG_GND`",
    "ausfuehrung": "Wire 0.75 mm²",
    "prio": "3",
    "prio_text": "3",
@@ -6270,7 +6270,7 @@
    "group": "G",
    "von": "U11 GND",
    "nach": "M2 OUT−",
-   "signal": "`NEB_GND`, switched, up to 2.2 A",
+   "signal": "`FOG_GND`, switched, up to 2.2 A",
    "spannung": "12 V",
    "bezug": "switched",
    "ausfuehrung": "Wire 0.75 mm²",
@@ -6324,9 +6324,9 @@
    "group": "G",
    "von": "U11 VOUT",
    "nach": "X16 center (plus)",
-   "signal": "`+24V_NEB`, up to 1 A",
+   "signal": "`+24V_FOG`, up to 1 A",
    "spannung": "24 V",
-   "bezug": "`NEB_GND`",
+   "bezug": "`FOG_GND`",
    "ausfuehrung": "Wire 0.5 mm²",
    "prio": "3",
    "prio_text": "3",
@@ -6350,13 +6350,13 @@
    "group": "G",
    "von": "X16 sleeve",
    "nach": "U11 GND",
-   "signal": "`NEB_GND`, up to 1 A",
+   "signal": "`FOG_GND`, up to 1 A",
    "spannung": "–",
    "bezug": "switched",
    "ausfuehrung": "Wire 0.5 mm²",
    "prio": "3",
    "prio_text": "3",
-   "bemerkung": "X16 made of plastic. Label “NEBEL 24 V” (E80)",
+   "bemerkung": "X16 made of plastic. Label “FOG 24 V” (E80)",
    "bauteile": [
     "GND",
     "U11",
@@ -6490,7 +6490,7 @@
    "group": "G",
    "von": "X17 minus",
    "nach": "M3 OUT−",
-   "signal": "`UWP−`, switched, up to 0.6 A",
+   "signal": "`CIRC−`, switched, up to 0.6 A",
    "spannung": "5 V",
    "bezug": "switched",
    "ausfuehrung": "Wire 0.5 mm²",
@@ -6962,13 +6962,13 @@
    "group": "G",
    "von": "X20 sleeve, X21 sleeve",
    "nach": "M4 OUT−",
-   "signal": "`HEIZ−`, switched, together up to 3.3 A",
+   "signal": "`HEATER−`, switched, together up to 3.3 A",
    "spannung": "12 V",
    "bezug": "switched",
    "ausfuehrung": "Wire 0.75 mm²",
    "prio": "6",
    "prio_text": "6",
-   "bemerkung": "X20, X21 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEIZER” (E80)",
+   "bemerkung": "X20, X21 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80)",
    "bauteile": [
     "M4",
     "X20",
@@ -19135,7 +19135,7 @@
   },
   {
    "from": "X17",
-   "to": "UWP",
+   "to": "CIRC",
    "label": "JST-XH 2-pin",
    "prio": "3",
    "kind": "cable",
@@ -19199,7 +19199,7 @@
   },
   {
    "from": "X19",
-   "to": "DUENG",
+   "to": "FERT",
    "label": "Adapter cable of the pump (D, +, −)",
    "prio": "4",
    "kind": "cable",
@@ -19231,7 +19231,7 @@
   },
   {
    "from": "X20",
-   "to": "HEIZ",
+   "to": "HEATER",
    "label": "Barrel connector, size per the Nissō",
    "prio": "6",
    "kind": "cable",
@@ -19271,7 +19271,7 @@
   },
   {
    "from": "X21",
-   "to": "HEIZ",
+   "to": "HEATER",
    "label": "Barrel connector, size per the Nissō",
    "prio": "6",
    "kind": "cable",
