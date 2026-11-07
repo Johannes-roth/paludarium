@@ -475,7 +475,7 @@
       "group": "G",
       "x": 1040,
       "y": 1288,
-      "sub": "“NEBEL 24 V”"
+      "sub": "“FOG 24 V”"
     },
     "MIST": {
       "type": "mist",
@@ -486,7 +486,7 @@
       "sub": "DOOA Mistflow, 24 V",
       "prio": "3",
       "extern": true,
-      "info": "Behind the main switch (E46). The whole boost hangs on the switched ground NEB_GND.",
+      "info": "Behind the main switch (E46). The whole boost hangs on the switched ground FOG_GND.",
       "docs": "hardware_design/actuators/fogger.md"
     },
     "M3": {
@@ -511,7 +511,7 @@
       "poles": 2,
       "sub": "Pump"
     },
-    "UWP": {
+    "CIRC": {
       "type": "pump",
       "group": "G",
       "x": 1208,
@@ -544,7 +544,7 @@
       "y": 1552,
       "sub": "Heater 2"
     },
-    "HEIZ": {
+    "HEATER": {
       "type": "heater",
       "group": "G",
       "x": 1208,
@@ -605,7 +605,7 @@
       "poles": 3,
       "sub": "Fertilizer"
     },
-    "DUENG": {
+    "FERT": {
       "type": "pump",
       "group": "G",
       "x": 2056,
@@ -790,7 +790,7 @@
       "U12"
     ],
     [
-      "`\\+24V_NEB`",
+      "`\\+24V_FOG`",
       "U11"
     ],
     [
@@ -847,7 +847,7 @@
     },
     {
       "from": "X17",
-      "to": "UWP",
+      "to": "CIRC",
       "label": "JST-XH 2-pin",
       "prio": "3"
     },
@@ -859,19 +859,19 @@
     },
     {
       "from": "X19",
-      "to": "DUENG",
+      "to": "FERT",
       "label": "Adapter cable of the pump (D, +, −)",
       "prio": "4"
     },
     {
       "from": "X20",
-      "to": "HEIZ",
+      "to": "HEATER",
       "label": "Barrel connector, size per the Nissō",
       "prio": "6"
     },
     {
       "from": "X21",
-      "to": "HEIZ",
+      "to": "HEATER",
       "label": "Barrel connector, size per the Nissō",
       "prio": "6"
     },

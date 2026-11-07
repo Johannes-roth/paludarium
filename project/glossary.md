@@ -334,7 +334,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Folie, Keramik (Kondensator) | film, ceramic | Kind of capacitor, e.g. “220 nF / 100 V, film” |
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
 | Fuse (ATtiny) | fuse | Setting in the ATtiny that is written once when programming, e.g. the brown-out detection at 2.7 V (E74). Not a fuse in a holder (Feinsicherung) |
-| geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `NEB_GND`, …) |
+| geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `FOG_GND`, …) |
 | H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
 | Hiccup-Modus | hiccup mode | The power supply switches off briefly on overload or short circuit and then tries again |
 | High-side, low-side | high side, low side | High side switches the positive line, low side the ground line |

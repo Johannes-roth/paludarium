@@ -118,7 +118,7 @@ Cables that leave the enclosure or lie in the bridge above the water: circulatio
 
 Through the tank water all parts in the water are conductively connected: temperature probes, level sensors, circulation pump, Mistflow (water sensor and vibration plate), heater, later the EC probe. If one of them has a connection to GND, it bridges switched negatives (e.g. that of the circulation pump), and direct current through the water dissolves metal from sleeves and contacts over time. Shrimp react sensitively to this. The fault is silent.
 
-**What protects:** the rule in the nets of the [connection table](connection_table.md) and the measurement part by part before installation ([open_questions](../project/open_questions.md), “Water as a conductor”). **Proposal AA-15, open:** With the fogger switched off, `NEB_GND` sits at approx. 12 V. If current flows through the water to GND, it runs through U13. A threshold of a few mA for “current with the load switched off” (E109) would detect such a leakage path at the Mistflow, for the circulation pump in maintenance via U14.
+**What protects:** the rule in the nets of the [connection table](connection_table.md) and the measurement part by part before installation ([open_questions](../project/open_questions.md), “Water as a conductor”). **Proposal AA-15, open:** With the fogger switched off, `FOG_GND` sits at approx. 12 V. If current flows through the water to GND, it runs through U13. A threshold of a few mA for “current with the load switched off” (E109) would detect such a leakage path at the Mistflow, for the circulation pump in maintenance via U14.
 
 ### Heat and moisture in the enclosure (AA-16, AA-17)
 

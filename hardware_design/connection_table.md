@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, plus connectors, current budget, firmware implications and checks during assembly.
-updated: 2026-11-06
+updated: 2026-11-07
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Connection table
@@ -40,9 +40,9 @@ A *net* is everything that is electrically connected and therefore gets one comm
 | `+3V3` | 3.3 V for ESP32, MCP23017 and sensors | regulator on the DevKitC | F1 |
 | `+3V3_WD` | 3.3 V only for the watchdog (E74) | U3 (MCP1702) | F1 |
 | `+6V_P` | 6 V for the two dosing pumps | U12 (D36V50F6) | F5 |
-| `+24V_NEB` | 24 V for the fogger | U11 (U3V50F24) | F4 |
+| `+24V_FOG` | 24 V for the fogger | U11 (U3V50F24) | F4 |
 | `GND` | common ground. **Connected to protective earth via the power supply**, so the whole device is earthed ([power_supply](power_supply.md)) | X2 minus | – |
-| `CO2−`, `NEB_GND`, `HEIZ−`, `PELT−`, `UWP−` | **switched negatives** behind a D4184 (CO2 valve, boost with fogger, heater, Peltier in stage 3, circulation pump). When off they sit at approx. +12 V or +5 V relative to GND | OUT− of the D4184 | – |
+| `CO2−`, `FOG_GND`, `HEATER−`, `PELT−`, `CIRC−` | **switched negatives** behind a D4184 (CO2 valve, boost with fogger, heater, Peltier in stage 3, circulation pump). When off they sit at approx. +12 V or +5 V relative to GND | OUT− of the D4184 | – |
 
 **Rule for switched negatives:** They must never touch GND, not even through a metal enclosure, a jack, a mounting screw or the shield of a cable. Otherwise the D4184 is bypassed and the load always runs ([hardware_design/overview](overview.md)). Hence panel-mount sockets made of plastic. **This also applies through the tank water:** fogger, heater and circulation pump sit in the water and, when off, are at approx. +12 V or +5 V relative to GND. Their original power supplies were floating, now everything shares one ground. No part in the water may therefore have a conductive connection to GND (e.g. the stainless-steel sleeve of a temperature probe), otherwise direct current flows through the water. It would not only bypass switches but over time also dissolve metal from sleeves and contacts, and shrimp react sensitively to that. Measure on the prototype ([open_questions](../project/open_questions.md)).
 
@@ -472,17 +472,17 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G05 | M1 VIN− | Power ground | Return, approx. 0.45 A | – | – | Wire 0.5 mm² | 2 | |
 | G06 | D4 cathode to X15 center, anode to X15 sleeve | | Flyback | 12 V | – | soldered directly to the socket | 2 | 1N4007, cathode to plus (E84) |
 | G07 | F4 output → U13 VIN+, U13 VIN− | M2 VIN+ | `+12V_F4`, up to 2.2 A | 12 V | GND | Wire 0.75 mm², screw terminals of the module | 3 | U13 measures the current of the fogger (E109) |
-| G08 | M2 OUT+ | U11 VIN | Boost input, up to 2.2 A | 12 V | `NEB_GND` | Wire 0.75 mm² | 3 | The input is switched, ENABLE stays open (E73) |
+| G08 | M2 OUT+ | U11 VIN | Boost input, up to 2.2 A | 12 V | `FOG_GND` | Wire 0.75 mm² | 3 | The input is switched, ENABLE stays open (E73) |
 | G09 | MCP23017 GPA1 | M2 TRIG | Fogger on, High = on | 3.3 V | GND | Pin header, one core (E122) | 3 | R39 (10 kΩ) TRIG–GND at the module terminal. Behind the main switch (E46) |
-| G10 | U11 GND | M2 OUT− | `NEB_GND`, switched, up to 2.2 A | 12 V | switched | Wire 0.75 mm² | 3 | Input and output ground of the boost are the same: the whole boost and the Mistflow hang on the switched ground. Mount the boost insulated |
+| G10 | U11 GND | M2 OUT− | `FOG_GND`, switched, up to 2.2 A | 12 V | switched | Wire 0.75 mm² | 3 | Input and output ground of the boost are the same: the whole boost and the Mistflow hang on the switched ground. Mount the boost insulated |
 | G11 | M2 VIN− | Power ground | Return, up to 2.2 A | – | – | Wire 0.75 mm² | 3 | |
-| G12 | U11 VOUT | X16 center (plus) | `+24V_NEB`, up to 1 A | 24 V | `NEB_GND` | Wire 0.5 mm² | 3 | Mistflow center plus ([fogger](actuators/fogger.md)) |
-| G13 | X16 sleeve | U11 GND | `NEB_GND`, up to 1 A | – | switched | Wire 0.5 mm² | 3 | X16 made of plastic. Label “NEBEL 24 V” (E80) |
+| G12 | U11 VOUT | X16 center (plus) | `+24V_FOG`, up to 1 A | 24 V | `FOG_GND` | Wire 0.5 mm² | 3 | Mistflow center plus ([fogger](actuators/fogger.md)) |
+| G13 | X16 sleeve | U11 GND | `FOG_GND`, up to 1 A | – | switched | Wire 0.5 mm² | 3 | X16 made of plastic. Label “FOG 24 V” (E80) |
 | G14 | `+5V` | F7 (1 A F) → U14 VIN+, U14 VIN− → M3 VIN+ | Circulation pump, up to 0.6 A | 5 V | GND | Wire 0.5 mm², screw terminals of the module | 3 | U14 measures the current of the pump (E109). Before the main switch (E58). F7: a short in the pump cable (in the water) disconnects only the pump. The device may restart once, after that ESP32 and alarm keep running without the pump (E103). **Check on the breadboard:** switch the pump on and off approx. 50 times with F7 inserted. Nobody knows the inrush current of the circulation pump ([circulation_pump](actuators/circulation_pump.md)), and repeated current surges can make a fast-acting fuse blow over time (step 4). U14 would report that |
 | G15 | MCP23017 GPA2 | Q8 base via R41 (10 kΩ) | Pump **off**, High = off | 3.3 V | GND | Pin header | 3 | R42 (100 kΩ) base → GND: without signal the pump runs. Q8 emitter to GND |
 | G16 | Q8 collector | M3 TRIG | Gate drive | 5 V | GND | one core to the module (E122) | 3 | R40 (1 kΩ) TRIG → `+5V` at the module terminal. **No** pull-down on this module |
 | G17 | M3 OUT+ | X17 plus | Pump plus, up to 0.6 A | 5 V | GND | Wire 0.5 mm² | 3 | |
-| G18 | X17 minus | M3 OUT− | `UWP−`, switched, up to 0.6 A | 5 V | switched | Wire 0.5 mm² | 3 | E95: cut off the USB plug of the pump, run the cable through the cable gland, then solder on a JST-XH plug (pre-crimped cable, E99). Measure and mark the polarity first. The plastic plug cannot bypass the switch, a metal housing could have |
+| G18 | X17 minus | M3 OUT− | `CIRC−`, switched, up to 0.6 A | 5 V | switched | Wire 0.5 mm² | 3 | E95: cut off the USB plug of the pump, run the cable through the cable gland, then solder on a JST-XH plug (pre-crimped cable, E99). Measure and mark the polarity first. The plastic plug cannot bypass the switch, a metal housing could have |
 | G19 | M3 VIN− | GND at the 5 V buck | Return, up to 0.6 A | – | – | Wire 0.5 mm² | 3 | |
 | G20 | F5 output | U12 VIN; U12 GND to power ground; U12 VOUT to `+6V_P` | Pump buck, 12 V side up to 2 A | 12 V → 6 V | GND | Wire 0.75 mm², both VOUT pins | 4 | C14 (1000 µF / 16 V) at `+6V_P` against dips at start-up ([dosing_pumps](actuators/dosing_pumps.md)). Ground permanently connected |
 | G21 | MCP23017 GPB4 | Q10 base via R45 (10 kΩ) | ATO pump power on, High = on | 3.3 V | GND | soldered | 4 | E108. R46 (100 kΩ) base → GND: off after a reset of the MCP23017. Q10 emitter to GND |
@@ -499,7 +499,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G32 | X19 Pin − | U12 GND (power ground) | Ground, permanent, return current up to 1.8 A | – | – | same as G26 | 4 | same as G26 |
 | G33 | ESP32 GPIO21 | M4 TRIG | Heater on, High = on | 3.3 V | GND | Pin header, one core (E122) | 6 | R55 (10 kΩ) TRIG–GND at the module terminal. One gate for both heaters (E97) |
 | G34 | F3 output → M4 VIN+, M4 OUT+ | X20 center, X21 center | Heater plus, together up to 3.3 A | 12 V | GND | Wire 0.75 mm² | 6 | Stage 2 |
-| G35 | X20 sleeve, X21 sleeve | M4 OUT− | `HEIZ−`, switched, together up to 3.3 A | 12 V | switched | Wire 0.75 mm² | 6 | X20, X21 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEIZER” (E80) |
+| G35 | X20 sleeve, X21 sleeve | M4 OUT− | `HEATER−`, switched, together up to 3.3 A | 12 V | switched | Wire 0.75 mm² | 6 | X20, X21 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80) |
 | G36 | M4 VIN− | Power ground | Return, up to 3.3 A | – | – | Wire 0.75 mm² | 6 | |
 | G37 | MCP23017 GPA3 | M5 TRIG (stage 3), later M6 RPWM (stage 4) | Peltier cool, High = on | 3.3 V | GND | Pin header, one core to M5 (E122) | 6 | R56 (10 kΩ) at M5, in stage 4 R57 (10 kΩ) at M6. Whether 3.3 V at the gate are enough for 6.5 A is open ([open_questions](../project/open_questions.md)) |
 | G38 | F2 output → M5 VIN+, M5 OUT+ | X22 plus → Peltier | `+12V_F2`, 6.5 A | 12 V | GND | Wire 1.5 mm², screw terminal 2-pin 5.08 mm | 6 | Stage 3. A thermal switch of the original stays in series ([cooling](actuators/cooling.md)) |
