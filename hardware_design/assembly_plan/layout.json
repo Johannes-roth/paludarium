@@ -48,7 +48,7 @@
       "h": 608
     }
   },
-  "nodes": {
+  "parts": {
     "PSU": {
       "type": "psu",
       "group": "A",

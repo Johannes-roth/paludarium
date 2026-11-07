@@ -31,7 +31,7 @@ def up8(v):
     return int(math.ceil(v / G) * G)
 
 
-def node_size(n):
+def part_size(n):
     t = n["type"]
     if t == "dip":
         return (96 if n["pins"] >= 20 else 80, n["pins"] // 2 * PITCH + 32)
@@ -75,12 +75,12 @@ DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]  # right, down, left, up
 
 
 class Router:
-    def __init__(self, nodes, canvas_w, canvas_h, extra=()):
-        self.nodes = nodes
+    def __init__(self, parts, canvas_w, canvas_h, extra=()):
+        self.parts = parts
         self.W, self.H = canvas_w // G + 1, canvas_h // G + 1
         self.blocked = bytearray(self.W * self.H)
         self.owner = {}  # cell -> part the obstacle belongs to
-        rects = [r for n in nodes.values() for r in obstacles(n)] + list(extra)
+        rects = [r for n in parts.values() for r in obstacles(n)] + list(extra)
         for (x0, y0, x1, y1) in rects:
             for gx in range(max(0, (x0 - 4) // G), min(self.W, (x1 + 4) // G + 1)):
                 for gy in range(max(0, (y0 - 4) // G), min(self.H, (y1 + 4) // G + 1)):
@@ -90,9 +90,9 @@ class Router:
         self.used = {}  # cell -> list (axis, net)
 
     # ---- End points ----
-    def ends(self, nid, pin, other):
+    def ends(self, pid, pin, other):
         """Possible start cells: [(cell, direction, anchor point)]."""
-        n = self.nodes[nid]
+        n = self.parts[pid]
         pp = pin_pos(n, pin)
         if pp:
             px, py, d = pp
@@ -118,8 +118,8 @@ class Router:
         return [o for o in out if 0 <= o[0][0] < self.W and 0 <= o[0][1] < self.H]
 
     # ---- Search ----
-    def route(self, a, ap, b, bp, net):
-        sa, sb = self.ends(a, ap, b), self.ends(b, bp, a)
+    def route(self, a, from_pin, b, to_pin, net):
+        sa, sb = self.ends(a, from_pin, b), self.ends(b, to_pin, a)
         if not sa or not sb:
             return None
         targets = {c: (d, anchor) for c, d, anchor in sb}
@@ -208,10 +208,10 @@ def simplify(pts):
     return out
 
 
-def route_all(nodes, edges, canvas, skip, zones=None):
+def route_all(parts, links, canvas, skip, zones=None):
     """Routes all links except those in skip. Returns {id: points}."""
     labels = [(z["x"] + 8, z["y"] + 6, z["x"] + 16 + len(z["label"]) * 10, z["y"] + 28) for z in (zones or {}).values()]
-    r = Router(nodes, canvas["w"], canvas["h"], labels)
+    r = Router(parts, canvas["w"], canvas["h"], labels)
     ids = {}
     netbits = {}
 
@@ -221,24 +221,24 @@ def route_all(nodes, edges, canvas, skip, zones=None):
         return netbits[key]
 
     order = []
-    for e in edges:
+    for e in links:
         if e["id"] in skip:
             continue
-        a, b = nodes[e["a"]], nodes[e["b"]]
+        a, b = parts[e["from"]], parts[e["to"]]
         dist = abs(a["x"] - b["x"]) + abs(a["y"] - b["y"])
         order.append((e["kind"] == "gnd", dist, e))
     # ground last: so all other links lie the same, whether ground is shown or not
     order.sort(key=lambda t: (t[0], t[1]))
     for _, _, e in order:
         net = bit("GND") if e["kind"] == "gnd" else 0
-        for node, pin in ((e["a"], e.get("ap")), (e["b"], e.get("bp"))):
+        for part, pin in ((e["from"], e.get("from_pin")), (e["to"], e.get("to_pin"))):
             if pin:
-                net |= bit((node, pin))
+                net |= bit((part, pin))
             elif e["kind"] in ("power", "cable"):
-                net |= bit((node, e["kind"], e.get("volt")))
+                net |= bit((part, e["kind"], e.get("volts")))
         if net == 0:
             net = bit(("solo", e["id"]))
-        pts = r.route(e["a"], e.get("ap"), e["b"], e.get("bp"), net)
+        pts = r.route(e["from"], e.get("from_pin"), e["to"], e.get("to_pin"), net)
         if pts:
             ids[e["id"]] = pts
     return ids
