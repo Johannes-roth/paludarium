@@ -116,6 +116,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 |---|---|---|
 | Alarmstufe | alarm level | One of the four levels of an alarm: Info, Reminder, Warning, Alarm. Not the *stage* of the temperature plan (Stufe) |
 | Anschlag (am Ende einer Reihe) | end stop | Where a row of pages ends. The device marks it with its own sound and a short bounce of the page, because the encoder has no stop you can feel (E60, E66) |
+| Bedienung (am Gerät), lokale Bedienung | operation on the device, local operation | How the user operates the device with encoder, matrix and sounder ([device_use](../ux_design/device_use.md)). Always with “on the device” or “local”, because “operation” alone is Betrieb, as in [operation](../software_design/firmware/operation.md). Not the group E of the connection table, that is HMI (Bedienung, Baugruppe E) |
 | Bedienungstöne | interaction sounds | Navigation sounds and confirmations. They follow the quiet hours and can be switched off (E66) |
 | Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
 | Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |
