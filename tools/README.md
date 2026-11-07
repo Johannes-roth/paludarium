@@ -26,7 +26,7 @@ python3 tools/check_all.py --base origin/main FILE [FILE ...]
 | [`check_glossary.py`](check_glossary.py) | If the German line has a glossary term, the English line must have its English term. `--forms` lists the short forms that also count ("LED matrix" → "matrix") | `605: “Hauptschalter” → expected “main switch”` |
 | [`check_german.py`](check_german.py) | Umlauts and common German words outside `code`, links and quotes. German in quotes is listed as info | `612: …zuerst the servo to stop…` |
 | [`check_links.py`](check_links.py) | Every relative link in all Markdown files outside `archive/` (`--archive` includes it), with anchors by GitHub's rules, and the `docs` paths in `layout.json` | `anchor missing: ../software_design/firmware/control.md#…` |
-| [`check_netlist.py`](check_netlist.py) | `connections.json` field by field against `--base`: structure, values, numbers and designators in every text. Routes in the drawing may change | `.bauteile.X2.wert: numbers …` |
+| [`check_netlist.py`](check_netlist.py) | `connections.json` field by field against `--base`: structure, values, numbers and designators in every text. Routes in the drawing may change | `.parts.X2.value: numbers …` |
 | [`check_safety_words.py`](check_safety_words.py) | Line by line against the German original: the same number of must, never, only, immediately, at most, at least and negations. Steps without a review read every reported line (E139) | `75: only 2→4` (“erst” translated as “only”) |
 | `build.py --check` (in `check_all.py`) | No warnings from the [assembly plan](../hardware_design/assembly_plan/README.md), generated files up to date | |
 
@@ -50,6 +50,6 @@ python3 tools/side_by_side.py --base origin/main FILE [FILE ...] [--context 2]
 ## Limits
 
 - `check_lines.py` expects a translation line by line, as in part C. For other changes it reports every line that moved.
-- `check_netlist.py` does not work for C5, where the keys of `connections.json` are renamed on purpose.
+- `check_netlist.py` compares the keys as they are. Against a ref before C5b, whose keys in `connections.json` are still German, it reports every renamed key.
 - `check_german.py` knows only a list of common words. A sentence without umlauts and without these words passes.
 - [`project/glossary.md`](../project/glossary.md) is German on purpose and is skipped by `check_german.py`.

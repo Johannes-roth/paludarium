@@ -9,11 +9,12 @@ Walks both files field by field. Must stay the same:
   - every number, true/false and null
   - in every text: the numbers (3,3 → 3.3 is fine), dates, designators and
     `code` spans
-Allowed and only listed: changed words in texts, the date "erzeugt", and the
-routes of links in the drawing ("weg", "weg_fahnen"), as long as start and end
-of each "weg" stay the same ("weg_fahnen" ends at the label, which may move).
+Allowed and only listed: changed words in texts, the date "generated", and the
+routes of links in the drawing ("route", "route_badges"), as long as start and end
+of each "route" stay the same ("route_badges" ends at the label, which may move).
 
-Does not work for C5 (renamed keys): there the structure changes on purpose.
+Compares the keys as they are: against a ref before C5b, whose keys are still
+German, it reports every renamed key.
 
 Exit code 1 if anything else changed.
 """
@@ -26,7 +27,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import code_spans, die, git_show, identifiers, numbers, read, report  # noqa: E402
 
 NETLIST = "hardware_design/assembly_plan/connections.json"
-ROUTES = ("weg", "weg_fahnen")
+ROUTES = ("route", "route_badges")
 
 
 def main():
@@ -44,10 +45,10 @@ def main():
         if key in ROUTES:
             if x != y:
                 info["routes"] += 1
-                if key == "weg" and not (x and y and x[0] == y[0] and x[-1] == y[-1]):
+                if key == "route" and not (x and y and x[0] == y[0] and x[-1] == y[-1]):
                     errors.append(f"{path}: route changed its start or end")
             return
-        if key == "erzeugt":
+        if key == "generated":
             return
         if type(x) is not type(y):
             errors.append(f"{path}: type {type(x).__name__} → {type(y).__name__}")

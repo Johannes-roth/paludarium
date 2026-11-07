@@ -1,7 +1,7 @@
 ---
 type: overview
 status: current
-description: German–English glossary of the technical terms with a short explanation each, plus the English values for frontmatter and log.md and the German abbreviations that identifiers still use.
+description: German–English glossary of the technical terms with a short explanation each, plus the English values for frontmatter and log.md.
 ---
 # Glossary
 
@@ -462,11 +462,3 @@ The keys of the frontmatter are English already. Its values switch to English in
 | Entschieden | Decided | first word of a log.md entry |
 | Archiviert | Archived | first word of a log.md entry |
 | Gelöscht | Deleted | first word of a log.md entry |
-
-## German abbreviations in identifiers
-
-Some identifiers still use German words or abbreviations. They are renamed in C5b and C5c of the [project plan](project_plan.md#part-c-translation-into-english-e125), until then they stay as they are:
-
-| Identifier | German | English |
-|---|---|---|
-| keys in `connections.json` and `layout.json`, names in `build.py` and `template.html` (e.g. `leitungen`, `bauteile`, `extern`, `am_kabel`) | | |

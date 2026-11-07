@@ -13,7 +13,7 @@ FILE are the translated files. Runs:
   6. check_netlist.py   connections.json against the base ref
   7. check_safety_words.py  must, never, only, negations line by line (E139)
 
-Step 5 generates the plan again. If only the date "erzeugt" changes, the old
+Step 5 generates the plan again. If only the date "generated" changes, the old
 files are put back. If more changes, the new files stay: commit them.
 
 Exit code 1 if any check has findings. Copy the summary into the PR.
@@ -30,7 +30,7 @@ from common import ROOT, parse_file_args  # noqa: E402
 TOOLS = os.path.dirname(os.path.abspath(__file__))
 PLAN = "hardware_design/assembly_plan"
 GENERATED = [f"{PLAN}/connections.json", f"{PLAN}/assembly_plan.html"]
-DATE = re.compile(r'"erzeugt": "\d{4}-\d{2}-\d{2}"')
+DATE = re.compile(r'"generated": "\d{4}-\d{2}-\d{2}"')
 
 
 def run(cmd):
