@@ -1,60 +1,60 @@
-Ref.;Part;MPN;Abgleich;Hersteller;Muss in Beschreibung;Darf nicht in Beschreibung;Preis min;Preis max;Price per;Risk of confusion
-U4;Controller board, clone (E118, source Amazon);ESP32-S3-DevKitC-1 N16R8;gleichwertig;;;;10;30;piece;Variants with “V” (e.g. N32R16V, there 1.8 V at GPIO47/48), boards with 42 pins or a different pin order, only the module without board. Bought: diymore, Amazon B0FKBPJRQC, variant with antenna socket, antenna selection by solder jumper on the module (addendum E118). The photos of the listing also show a board with 42 pins in a different order, do not take it
-Q1, Q9, Q11;P-channel MOSFET;SUP53P06-20-E3;exakt;Vishay;;;1;6;piece;SUP53P06-20-GE3 (equivalent, halogen-free), other P-MOSFETs in TO-220
-X1;Panel-mount socket;KPJX-PM-4S;exakt;Kycon;;;1.5;9;piece;KPJX-PM-4S-S (with shield plate), KPJX-4S (board version), KPJX-PM-3S (3-pin)
-LS1;Piezo, passive (E121);AT-2440-TWT-R;exakt;PUI Audio;;;1;4;piece;other sizes of the series (AT-2428 among others), magnetic buzzers, buzzers with built-in electronics (“internally driven”). Before that Murata PKM22EPPH4001-B0 (Last Time Buy, no longer available)
-U1;Buck 5 V;D36V50F5;exakt;Pololu;;;25;45;piece;D36V50F6 and other output voltages, D24V50F5 (other series)
-U11;Boost 24 V;U3V50F24;exakt;Pololu;;;20;40;piece;U3V50F12 and other voltages, U3V70x
-U12;Buck 6 V;D36V50F6;exakt;Pololu;;;25;45;piece;D36V50F5 and other voltages
-U9;Light sensor module;4162;exakt;Adafruit;;;3;12;piece;the bare chip VEML7700 (Vishay), Adafruit 5378 (right-angle version), at Octopart wrong hits on the number “4162”
-U13, U14;Current sensor INA219;904;exakt;Adafruit;;;6;14;piece;INA219 chip without board, Adafruit 3650 (FeatherWing), no-name modules
-–;Leak sensor;4965;exakt;Adafruit;;;1;6;piece;other Adafruit numbers
-U8;RTC DS3231, STEMMA QT (E119);5188;exakt;Adafruit;;;6;20;piece;Adafruit 3013 (DS3231 without STEMMA QT, equivalent), Adafruit 5189 (PCF8523, up to 2 s deviation per day, do not take), at Octopart wrong hits on the number “5188”
-–;DS18B20 kit;KIT0021;exakt;DFRobot;;;5;12;piece;DFR0198 (only probe without adapter), loose DS18B20 in TO-92
-–;Level sensor;SEN0205;exakt;DFRobot;;;4;12;piece;SEN0204 (contactless, different principle)
-–;Dosing pump;DFR0523;exakt;DFRobot;;;15;35;piece;Adafruit peristaltic pump without driver, 12 V versions
-U2;Watchdog;ATTINY85-20PU;exakt;Microchip;;;0.8;5;piece;ATTINY85-20SU (SMD, SOIC), ATTINY85V-10PU, ATTINY45
-U5;I/O expander;MCP23017-E/SP;exakt;Microchip;;;0.8;4;piece;MCP23017-E/SO or -E/SS (SMD), MCP23S17 (SPI instead of I²C)
-U6, U7;Level shifter;SN74HCT245N;exakt;Texas Instruments;;;0.2;2.5;piece;74HC245 without T (wrong input levels), SMD packages DW/PW
-U3;Regulator 3.3 V;MCP1702-3302E/TO;exakt;Microchip;;;0.2;1.5;piece;MCP1702-3302E/CB (SMD), other voltages (e.g. 5002)
-Q2–Q5, Q7, Q8, Q10, Q12;Transistor NPN;BC547B;gleichwertig;;TO-92;SOT-23;0.02;0.5;piece;BC847 (SMD), BC547A/C (different gain, C works too). Check pinout C-B-E in the datasheet
-Q6;Transistor PNP;BC557B;gleichwertig;;TO-92;SOT-23;0.02;0.5;piece;BC857 (SMD). Check pinout C-B-E
-D1;Schottky diode;1N5819;gleichwertig;;DO-41;SOD-123|SMA|SMD;0.03;0.8;piece;1N5819HW (SOD-123), SS14 (SMD)
-D2, D3;Schottky diode;BAT85;gleichwertig;;DO-35|DO-34|SOD-27|axial;SOD-80|MiniMELF|SMD;0.03;0.8;piece;BAT85 in the MiniMELF package (SMD), BAT54 (SMD)
-D4;Diode;1N4007;gleichwertig;;DO-41|DO-204;SMA|SMD|1N4007W;0.01;0.4;piece;1N4007W and M7 (SMD)
-X2;Power input terminal;1711725;exakt;Phoenix Contact;;;0.4;4;piece;1715721 = MKDS 1,5/2-5,08 (only 17.5 A), other numbers of poles. Octopart finds the terminal only via the order number 1711725, not via the name
-–;Power supply;GST220A12-R7B;exakt;Mean Well;;;50;100;piece;GSM220A12 (medical, more expensive), GST220A24 (24 V), other plugs instead of R7B
-–;Encoder (E120);E33-VT6C2-M45T;exakt;Elma;;;20;60;piece;other shafts (M03T, M01T), E33-VT652-M45T (16 detents, originally planned, E68), E33-VT632 (8 PPR), E33-CT… (horizontal)
-M1–M3;D4184 module;;gleichwertig;;D4184|zwei MOSFET|Dual MOS|XY-MOS;Optokoppler|Optocoupler|PC817|Isolated|isoliert|HW-532;1;5;piece;Variant with optocoupler (works only from approx. 6 V load, E94, sold as “Isolated”, “Relais-Ersatz”, HW-532A), modules with only one MOSFET. On the photo: two MOSFETs side by side marked D4184, no four-legged optocoupler, back side often “XY-MOS”. In the title the right design is often not called D4184 at all, but “Dual MOSFET 15A 400W” or “Trigger Switch Drive Module”
-R67–R72;Resistor 47 Ω, 1 W (also for R69–R72, there 0.6 W are enough);FMP100JR-52-47R;exakt;YAGEO;;;0.02;0.5;piece;FMP100JR-52-47K (47 kΩ), FMP100JR-52-4R7 (4.7 Ω), RSF100 (metal oxide, larger)
-R29, R31;Resistor 100 Ω, 1 W (0.6 W required);FMP100JR-52-100R;exakt;YAGEO;;;0.02;0.5;piece;FMP100JR-52-100K (100 kΩ), FMP100JR-52-10R
-C5, C8–C10, C16, C17;Ceramic 100 nF / 50 V, X7R, radial;FG18X7R1H104KNT06;exakt;TDK;;;0.03;0.4;piece;FG18X7R1H104KNT00 (equivalent, not in stock), FG18X7R1E… (25 V). C320C104K5R5TA rejected: in the export 30.10. €0.84 net per piece
-C6, C7;Ceramic 1 µF / 50 V, X7R, radial;FG14X7R1H105KRT06;exakt;TDK;;;0.05;1;piece;FG18X7R1E105KRT06 (only 25 V), Y5V/Z5U types
-C6, C7;Alternative: ceramic 1 µF / 50 V, X7R, radial;FG24X7R1H105KRT00;exakt;TDK;;;0.05;1;piece;as above
-C4;Ceramic 3.3 µF / 50 V, X7R, pitch 5;FG26X7R1H335KRT06;exakt;TDK;;;0.1;2;piece;FG26X7R1H335KRT00 (not in stock, equivalent), C350C335K5R5TA (pitch 10.16), 1210-SMD
-C4;Alternative: ceramic 3.3 µF / 50 V, X7R, pitch 5.08;C322C335K5R5TA;exakt;KEMET;;;0.1;2;piece;C350C335K5R5TA (pitch 10.16)
-C3;Film 220 nF / 100 V, pitch 5;MKS2D032201C00KSSD;exakt;WIMA;;;0.05;1.5;piece;MKS2C032201… (only 63 V), MKP2 (pitch 5, polypropylene, also suitable, but larger)
-C11–C13;Ceramic 10 nF / 50 V, X7R, radial;C320C103K5R5TA;exakt;KEMET;;;0.03;0.6;piece;C320C102… (1 nF), C320C104… (100 nF)
-C1, C14;Electrolytic capacitor 1000 µF / 25 V, 105 °C, low-ESR, pitch 5;UHE1E102MHD6;exakt;Nichicon;;;0.2;2.5;piece;UHE1C102… (16 V), UVR series (85 °C, not low-ESR)
-C1, C14;Alternative: electrolytic capacitor 1000 µF / 25 V, 105 °C, low-ESR, pitch 5;EEU-FR1E102L;exakt;Panasonic;;;0.2;2.5;piece;EEU-FR1C102 (16 V)
-C2;Electrolytic capacitor 470 µF / 16 V, 105 °C;UHE1C471MPD;exakt;Nichicon;;;0.1;1.5;piece;UHE0J471… (6.3 V), UHE1A471… (10 V)
-C2;Alternative: electrolytic capacitor 470 µF / 16 V, 105 °C;EEU-FR1C471;exakt;Panasonic;;;0.1;1.5;piece;EEU-FR1A471 (10 V)
-F1–F8;Fuse holder 5 × 20, pitch 15 mm (source RS 893-0586);696106003002;exakt;Würth Elektronik;;;0.2;2;piece;696105003002 (with polarization pin), pitch 22.5 mm, holders for 6.3 × 32 mm. To VDE 6.3 A, to UL 20 A (E49 calculates with UL)
-F1–F8;Cover for the fuse holder (source RS 893-0596);696122003001;exakt;Würth Elektronik;;;0.1;2;piece;covers of other holders, sold separately
-F1, F5;Fuse 5 × 20, 3.15 A time-delay (T);02133.15MXP;exakt;Littelfuse;;;0.2;1.5;piece;0217… (fast-acting). 0218… and 0219… are time-delay too and equivalent
-F4;Fuse 5 × 20, 4 A time-delay (T);0213004.MXP;exakt;Littelfuse;;;0.2;1.5;piece;0217004.MXP (fast-acting)
-F6;Fuse 5 × 20, 2 A time-delay (T);0213002.MXP;exakt;Littelfuse;;;0.2;1.5;piece;0217002.MXP (fast-acting)
-F6;Fuse 5 × 20, 1 A time-delay (T), if the measurement at the valve allows it;0213001.MXP;exakt;Littelfuse;;;0.2;1.5;piece;0217001.MXP (fast-acting, that is F7)
-F7;Fuse 5 × 20, 1 A fast-acting (F);0217001.MXP;exakt;Littelfuse;;;0.2;1.5;piece;0213001.MXP (time-delay, E103)
-F8;Fuse 5 × 20, 2.5 A fast-acting (F);021702.5MXP;exakt;Littelfuse;;;0.2;1.5;piece;021702.5MXEP (with lead wires, does not fit into the holder), 021802.5… (time-delay). Substitute if stock is missing: 021702.5HXP (same fuse, different manufacturer packaging)
-X4;Box header 2 × 8, straight, 2.54 mm;61201621621;exakt;;;;0.1;1.5;piece;61201621721 (right-angle), 61201021621 (2 × 5). Manufacturer deliberately empty: Octopart writes Würth with and without ü
-X4;Alternative: box header 2 × 8, straight;302-S161;exakt;On Shore;;;0.1;1.5;piece;302-R161 (right-angle)
-X5, X17, X24;JST-XH set with pre-crimped cables;;gleichwertig;;XH|2,5 mm;PH|2,0 mm|Dupont;5;25;set;JST-PH (2.0 mm) or Dupont (2.54 mm) instead of XH (2.5 mm), set without 2-pin plugs
-X15, X16;DC barrel socket 5.5 × 2.1 panel mount, plastic housing;721A;exakt;Switchcraft;;;0.8;8;piece;722A and 712A (2.0 and 2.5 mm pin respectively), L721A (longer sleeve, also suitable). Threaded sleeve and nut are made of metal, see price matrix
-X3, X6 …, X24, U4, X9;Set of pin and socket headers 2.54 mm (straight, right-angle, socket);;gleichwertig;;2,54;2,0 mm|1,27;4;20;set;pitch 2.0 mm or 1.27 mm, set only with pin headers without socket headers
-U2;IC socket 8-pin, turned contacts;110-43-308-41-001000;exakt;Mill-Max;;;0.3;2.5;piece;110-43-308-41-105000 (other terminals), 110-44-308-41-001000 (tin-plated, also suitable)
-U6, U7;IC socket 20-pin, turned contacts (tin-plated);110-44-320-41-001000;exakt;Mill-Max;;;0.3;2.5;piece;110-44-620-… (wide, 15.24 mm). 110-43-320 (gold-plated) rejected: €3.55 net per piece
-U5;IC socket 28-pin narrow (7.62 mm), turned contacts;110-43-328-41-001000;exakt;Mill-Max;;;0.5;7;piece;110-43-628-41-001000 (wide, 15.24 mm, does not fit the MCP23017-E/SP). Expensive at €5.13 net, only 1 piece
-X14, X10;Dupont cable socket–socket, 30–40 cm (leak sensor, light sensor);;gleichwertig;;Buchse|female;Stecker-Stecker|male-male;1;8;set;plug–plug or plug–socket, only 10–20 cm long
-U8;Coin cell CR1220;;gleichwertig;;CR1220;CR1225|CR2032|CR1216;0.5;3;piece;CR1225 or CR1216 (similar dimensions)
-W1 …;Stranded wire 2.5 / 1.5 / 0.75 / 0.5 mm²;;gleichwertig;;Litze|mm²;Massivdraht|Schaltdraht|AWG;0.1;2;m;hookup wire (solid) instead of stranded wire, value in AWG converted wrongly
+Ref.;Part;MPN;Match;Manufacturer;Must be in description;Must not be in description;Price min;Price max;Price per;Risk of confusion
+U4;Controller board, clone (E118, source Amazon);ESP32-S3-DevKitC-1 N16R8;equivalent;;;;10;30;piece;Variants with “V” (e.g. N32R16V, there 1.8 V at GPIO47/48), boards with 42 pins or a different pin order, only the module without board. Bought: diymore, Amazon B0FKBPJRQC, variant with antenna socket, antenna selection by solder jumper on the module (addendum E118). The photos of the listing also show a board with 42 pins in a different order, do not take it
+Q1, Q9, Q11;P-channel MOSFET;SUP53P06-20-E3;exact;Vishay;;;1;6;piece;SUP53P06-20-GE3 (equivalent, halogen-free), other P-MOSFETs in TO-220
+X1;Panel-mount socket;KPJX-PM-4S;exact;Kycon;;;1.5;9;piece;KPJX-PM-4S-S (with shield plate), KPJX-4S (board version), KPJX-PM-3S (3-pin)
+LS1;Piezo, passive (E121);AT-2440-TWT-R;exact;PUI Audio;;;1;4;piece;other sizes of the series (AT-2428 among others), magnetic buzzers, buzzers with built-in electronics (“internally driven”). Before that Murata PKM22EPPH4001-B0 (Last Time Buy, no longer available)
+U1;Buck 5 V;D36V50F5;exact;Pololu;;;25;45;piece;D36V50F6 and other output voltages, D24V50F5 (other series)
+U11;Boost 24 V;U3V50F24;exact;Pololu;;;20;40;piece;U3V50F12 and other voltages, U3V70x
+U12;Buck 6 V;D36V50F6;exact;Pololu;;;25;45;piece;D36V50F5 and other voltages
+U9;Light sensor module;4162;exact;Adafruit;;;3;12;piece;the bare chip VEML7700 (Vishay), Adafruit 5378 (right-angle version), at Octopart wrong hits on the number “4162”
+U13, U14;Current sensor INA219;904;exact;Adafruit;;;6;14;piece;INA219 chip without board, Adafruit 3650 (FeatherWing), no-name modules
+–;Leak sensor;4965;exact;Adafruit;;;1;6;piece;other Adafruit numbers
+U8;RTC DS3231, STEMMA QT (E119);5188;exact;Adafruit;;;6;20;piece;Adafruit 3013 (DS3231 without STEMMA QT, equivalent), Adafruit 5189 (PCF8523, up to 2 s deviation per day, do not take), at Octopart wrong hits on the number “5188”
+–;DS18B20 kit;KIT0021;exact;DFRobot;;;5;12;piece;DFR0198 (only probe without adapter), loose DS18B20 in TO-92
+–;Level sensor;SEN0205;exact;DFRobot;;;4;12;piece;SEN0204 (contactless, different principle)
+–;Dosing pump;DFR0523;exact;DFRobot;;;15;35;piece;Adafruit peristaltic pump without driver, 12 V versions
+U2;Watchdog;ATTINY85-20PU;exact;Microchip;;;0.8;5;piece;ATTINY85-20SU (SMD, SOIC), ATTINY85V-10PU, ATTINY45
+U5;I/O expander;MCP23017-E/SP;exact;Microchip;;;0.8;4;piece;MCP23017-E/SO or -E/SS (SMD), MCP23S17 (SPI instead of I²C)
+U6, U7;Level shifter;SN74HCT245N;exact;Texas Instruments;;;0.2;2.5;piece;74HC245 without T (wrong input levels), SMD packages DW/PW
+U3;Regulator 3.3 V;MCP1702-3302E/TO;exact;Microchip;;;0.2;1.5;piece;MCP1702-3302E/CB (SMD), other voltages (e.g. 5002)
+Q2–Q5, Q7, Q8, Q10, Q12;Transistor NPN;BC547B;equivalent;;TO-92;SOT-23;0.02;0.5;piece;BC847 (SMD), BC547A/C (different gain, C works too). Check pinout C-B-E in the datasheet
+Q6;Transistor PNP;BC557B;equivalent;;TO-92;SOT-23;0.02;0.5;piece;BC857 (SMD). Check pinout C-B-E
+D1;Schottky diode;1N5819;equivalent;;DO-41;SOD-123|SMA|SMD;0.03;0.8;piece;1N5819HW (SOD-123), SS14 (SMD)
+D2, D3;Schottky diode;BAT85;equivalent;;DO-35|DO-34|SOD-27|axial;SOD-80|MiniMELF|SMD;0.03;0.8;piece;BAT85 in the MiniMELF package (SMD), BAT54 (SMD)
+D4;Diode;1N4007;equivalent;;DO-41|DO-204;SMA|SMD|1N4007W;0.01;0.4;piece;1N4007W and M7 (SMD)
+X2;Power input terminal;1711725;exact;Phoenix Contact;;;0.4;4;piece;1715721 = MKDS 1,5/2-5,08 (only 17.5 A), other numbers of poles. Octopart finds the terminal only via the order number 1711725, not via the name
+–;Power supply;GST220A12-R7B;exact;Mean Well;;;50;100;piece;GSM220A12 (medical, more expensive), GST220A24 (24 V), other plugs instead of R7B
+–;Encoder (E120);E33-VT6C2-M45T;exact;Elma;;;20;60;piece;other shafts (M03T, M01T), E33-VT652-M45T (16 detents, originally planned, E68), E33-VT632 (8 PPR), E33-CT… (horizontal)
+M1–M3;D4184 module;;equivalent;;D4184|zwei MOSFET|Dual MOS|XY-MOS;Optokoppler|Optocoupler|PC817|Isolated|isoliert|HW-532;1;5;piece;Variant with optocoupler (works only from approx. 6 V load, E94, sold as “Isolated”, “Relais-Ersatz”, HW-532A), modules with only one MOSFET. On the photo: two MOSFETs side by side marked D4184, no four-legged optocoupler, back side often “XY-MOS”. In the title the right design is often not called D4184 at all, but “Dual MOSFET 15A 400W” or “Trigger Switch Drive Module”
+R67–R72;Resistor 47 Ω, 1 W (also for R69–R72, there 0.6 W are enough);FMP100JR-52-47R;exact;YAGEO;;;0.02;0.5;piece;FMP100JR-52-47K (47 kΩ), FMP100JR-52-4R7 (4.7 Ω), RSF100 (metal oxide, larger)
+R29, R31;Resistor 100 Ω, 1 W (0.6 W required);FMP100JR-52-100R;exact;YAGEO;;;0.02;0.5;piece;FMP100JR-52-100K (100 kΩ), FMP100JR-52-10R
+C5, C8–C10, C16, C17;Ceramic 100 nF / 50 V, X7R, radial;FG18X7R1H104KNT06;exact;TDK;;;0.03;0.4;piece;FG18X7R1H104KNT00 (equivalent, not in stock), FG18X7R1E… (25 V). C320C104K5R5TA rejected: in the export 30.10. €0.84 net per piece
+C6, C7;Ceramic 1 µF / 50 V, X7R, radial;FG14X7R1H105KRT06;exact;TDK;;;0.05;1;piece;FG18X7R1E105KRT06 (only 25 V), Y5V/Z5U types
+C6, C7;Alternative: ceramic 1 µF / 50 V, X7R, radial;FG24X7R1H105KRT00;exact;TDK;;;0.05;1;piece;as above
+C4;Ceramic 3.3 µF / 50 V, X7R, pitch 5;FG26X7R1H335KRT06;exact;TDK;;;0.1;2;piece;FG26X7R1H335KRT00 (not in stock, equivalent), C350C335K5R5TA (pitch 10.16), 1210-SMD
+C4;Alternative: ceramic 3.3 µF / 50 V, X7R, pitch 5.08;C322C335K5R5TA;exact;KEMET;;;0.1;2;piece;C350C335K5R5TA (pitch 10.16)
+C3;Film 220 nF / 100 V, pitch 5;MKS2D032201C00KSSD;exact;WIMA;;;0.05;1.5;piece;MKS2C032201… (only 63 V), MKP2 (pitch 5, polypropylene, also suitable, but larger)
+C11–C13;Ceramic 10 nF / 50 V, X7R, radial;C320C103K5R5TA;exact;KEMET;;;0.03;0.6;piece;C320C102… (1 nF), C320C104… (100 nF)
+C1, C14;Electrolytic capacitor 1000 µF / 25 V, 105 °C, low-ESR, pitch 5;UHE1E102MHD6;exact;Nichicon;;;0.2;2.5;piece;UHE1C102… (16 V), UVR series (85 °C, not low-ESR)
+C1, C14;Alternative: electrolytic capacitor 1000 µF / 25 V, 105 °C, low-ESR, pitch 5;EEU-FR1E102L;exact;Panasonic;;;0.2;2.5;piece;EEU-FR1C102 (16 V)
+C2;Electrolytic capacitor 470 µF / 16 V, 105 °C;UHE1C471MPD;exact;Nichicon;;;0.1;1.5;piece;UHE0J471… (6.3 V), UHE1A471… (10 V)
+C2;Alternative: electrolytic capacitor 470 µF / 16 V, 105 °C;EEU-FR1C471;exact;Panasonic;;;0.1;1.5;piece;EEU-FR1A471 (10 V)
+F1–F8;Fuse holder 5 × 20, pitch 15 mm (source RS 893-0586);696106003002;exact;Würth Elektronik;;;0.2;2;piece;696105003002 (with polarization pin), pitch 22.5 mm, holders for 6.3 × 32 mm. To VDE 6.3 A, to UL 20 A (E49 calculates with UL)
+F1–F8;Cover for the fuse holder (source RS 893-0596);696122003001;exact;Würth Elektronik;;;0.1;2;piece;covers of other holders, sold separately
+F1, F5;Fuse 5 × 20, 3.15 A time-delay (T);02133.15MXP;exact;Littelfuse;;;0.2;1.5;piece;0217… (fast-acting). 0218… and 0219… are time-delay too and equivalent
+F4;Fuse 5 × 20, 4 A time-delay (T);0213004.MXP;exact;Littelfuse;;;0.2;1.5;piece;0217004.MXP (fast-acting)
+F6;Fuse 5 × 20, 2 A time-delay (T);0213002.MXP;exact;Littelfuse;;;0.2;1.5;piece;0217002.MXP (fast-acting)
+F6;Fuse 5 × 20, 1 A time-delay (T), if the measurement at the valve allows it;0213001.MXP;exact;Littelfuse;;;0.2;1.5;piece;0217001.MXP (fast-acting, that is F7)
+F7;Fuse 5 × 20, 1 A fast-acting (F);0217001.MXP;exact;Littelfuse;;;0.2;1.5;piece;0213001.MXP (time-delay, E103)
+F8;Fuse 5 × 20, 2.5 A fast-acting (F);021702.5MXP;exact;Littelfuse;;;0.2;1.5;piece;021702.5MXEP (with lead wires, does not fit into the holder), 021802.5… (time-delay). Substitute if stock is missing: 021702.5HXP (same fuse, different manufacturer packaging)
+X4;Box header 2 × 8, straight, 2.54 mm;61201621621;exact;;;;0.1;1.5;piece;61201621721 (right-angle), 61201021621 (2 × 5). Manufacturer deliberately empty: Octopart writes Würth with and without ü
+X4;Alternative: box header 2 × 8, straight;302-S161;exact;On Shore;;;0.1;1.5;piece;302-R161 (right-angle)
+X5, X17, X24;JST-XH set with pre-crimped cables;;equivalent;;XH|2,5 mm;PH|2,0 mm|Dupont;5;25;set;JST-PH (2.0 mm) or Dupont (2.54 mm) instead of XH (2.5 mm), set without 2-pin plugs
+X15, X16;DC barrel socket 5.5 × 2.1 panel mount, plastic housing;721A;exact;Switchcraft;;;0.8;8;piece;722A and 712A (2.0 and 2.5 mm pin respectively), L721A (longer sleeve, also suitable). Threaded sleeve and nut are made of metal, see price matrix
+X3, X6 …, X24, U4, X9;Set of pin and socket headers 2.54 mm (straight, right-angle, socket);;equivalent;;2,54;2,0 mm|1,27;4;20;set;pitch 2.0 mm or 1.27 mm, set only with pin headers without socket headers
+U2;IC socket 8-pin, turned contacts;110-43-308-41-001000;exact;Mill-Max;;;0.3;2.5;piece;110-43-308-41-105000 (other terminals), 110-44-308-41-001000 (tin-plated, also suitable)
+U6, U7;IC socket 20-pin, turned contacts (tin-plated);110-44-320-41-001000;exact;Mill-Max;;;0.3;2.5;piece;110-44-620-… (wide, 15.24 mm). 110-43-320 (gold-plated) rejected: €3.55 net per piece
+U5;IC socket 28-pin narrow (7.62 mm), turned contacts;110-43-328-41-001000;exact;Mill-Max;;;0.5;7;piece;110-43-628-41-001000 (wide, 15.24 mm, does not fit the MCP23017-E/SP). Expensive at €5.13 net, only 1 piece
+X14, X10;Dupont cable socket–socket, 30–40 cm (leak sensor, light sensor);;equivalent;;Buchse|female;Stecker-Stecker|male-male;1;8;set;plug–plug or plug–socket, only 10–20 cm long
+U8;Coin cell CR1220;;equivalent;;CR1220;CR1225|CR2032|CR1216;0.5;3;piece;CR1225 or CR1216 (similar dimensions)
+W1 …;Stranded wire 2.5 / 1.5 / 0.75 / 0.5 mm²;;equivalent;;Litze|mm²;Massivdraht|Schaltdraht|AWG;0.1;2;m;hookup wire (solid) instead of stranded wire, value in AWG converted wrongly

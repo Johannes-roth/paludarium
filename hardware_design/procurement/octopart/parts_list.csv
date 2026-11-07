@@ -1,4 +1,4 @@
-Menge,Hersteller-Teilenummer,Manufacturer,Part description,Ref.
+Quantity,Manufacturer Part Number,Manufacturer,Part description,Ref.
 2,ESP32-S3-DevKitC-1 N16R8,diymore,"Controller board, clone (E118, source Amazon, not via Octopart)",U4
 4,SUP53P06-20-E3,Vishay,P-channel MOSFET TO-220,"Q1, Q9, Q11"
 1,KPJX-PM-4S,Kycon,Panel-mount socket power DIN 4-pin,X1

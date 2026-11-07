@@ -6,51 +6,51 @@ import csv, re, sys, pathlib
 
 HERE = pathlib.Path(__file__).parent
 norm = lambda s: re.sub(r"[^A-Z0-9]", "", (s or "").upper())
-regeln = {norm(r["MPN"]): r for r in csv.DictReader(open(HERE / "type_checks.csv", encoding="utf-8"), delimiter=";") if r["MPN"]}
+rules = {norm(r["MPN"]): r for r in csv.DictReader(open(HERE / "type_checks.csv", encoding="utf-8"), delimiter=";") if r["MPN"]}
 
-def pruefe(z):
-    r = regeln.get(norm(z["Hersteller-Teilenummer"]))
+def check(row):
+    r = rules.get(norm(row["Manufacturer Part Number"]))
     if r is None:
         return "?", "no check rule"
-    if not z.get("Selected Distributor"):
+    if not row.get("Selected Distributor"):
         return "no offer", ""
-    fehler, hinweise = [], []
-    ist, soll = norm(z["Matched Part Number"]), norm(r["MPN"])
-    desc = (z.get("Description") or "").upper()
-    if r["Abgleich"] == "exakt":
-        if not (ist == soll or ist.startswith(soll)):
-            fehler.append(f"other part: {z['Matched Part Number']} ({z['Matched Manufacturer']})")
-        elif ist != soll:
-            hinweise.append(f"variant {z['Matched Part Number']}")
-        if r["Hersteller"] and norm(r["Hersteller"])[:5] not in norm(z["Matched Manufacturer"]):
-            fehler.append(f"manufacturer {z['Matched Manufacturer']}")
+    errors, warnings = [], []
+    actual, expected = norm(row["Matched Part Number"]), norm(r["MPN"])
+    desc = (row.get("Description") or "").upper()
+    if r["Match"] == "exact":
+        if not (actual == expected or actual.startswith(expected)):
+            errors.append(f"other part: {row['Matched Part Number']} ({row['Matched Manufacturer']})")
+        elif actual != expected:
+            warnings.append(f"variant {row['Matched Part Number']}")
+        if r["Manufacturer"] and norm(r["Manufacturer"])[:5] not in norm(row["Matched Manufacturer"]):
+            errors.append(f"manufacturer {row['Matched Manufacturer']}")
     else:
-        if soll not in ist:
-            fehler.append(f"other part: {z['Matched Part Number']}")
-        if r["Muss in Beschreibung"] and not any(k.upper() in desc for k in r["Muss in Beschreibung"].split("|")):
-            hinweise.append(f"package not confirmed ({r['Muss in Beschreibung']})")
-    for k in filter(None, r["Darf nicht in Beschreibung"].split("|")):
+        if expected not in actual:
+            errors.append(f"other part: {row['Matched Part Number']}")
+        if r["Must be in description"] and not any(k.upper() in desc for k in r["Must be in description"].split("|")):
+            warnings.append(f"package not confirmed ({r['Must be in description']})")
+    for k in filter(None, r["Must not be in description"].split("|")):
         if k.upper() in desc:
-            fehler.append(f"description contains {k}")
-    preis = float(z["Unit Price, €"])
-    if not float(r["Preis min"]) <= preis <= float(r["Preis max"]):
-        fehler.append(f"price €{preis:.2f} implausible (€{r['Preis min']}–€{r['Preis max']})")
-    if int(float(z["Total Quantity"])) > int(float(z["Menge"])):
-        hinweise.append(f"minimum quantity {int(float(z['Total Quantity']))}")
-    if int(float(z["Stock"])) < int(float(z["Menge"])):
-        fehler.append(f"stock {z['Stock']} < need")
-    if fehler:
-        return "WRONG", "; ".join(fehler + hinweise)
-    return ("OK, check" if hinweise else "OK"), "; ".join(hinweise)
+            errors.append(f"description contains {k}")
+    price = float(row["Unit Price, €"])
+    if not float(r["Price min"]) <= price <= float(r["Price max"]):
+        errors.append(f"price €{price:.2f} implausible (€{r['Price min']}–€{r['Price max']})")
+    if int(float(row["Total Quantity"])) > int(float(row["Quantity"])):
+        warnings.append(f"minimum quantity {int(float(row['Total Quantity']))}")
+    if int(float(row["Stock"])) < int(float(row["Quantity"])):
+        errors.append(f"stock {row['Stock']} < need")
+    if errors:
+        return "WRONG", "; ".join(errors + warnings)
+    return ("OK, check" if warnings else "OK"), "; ".join(warnings)
 
 if __name__ == "__main__":
-    for datei in sys.argv[1:]:
-        print(f"== {pathlib.Path(datei).name}")
-        leser = csv.DictReader(open(datei, encoding="utf-8"))
-        if "Matched Part Number" not in (leser.fieldnames or []):
+    for path in sys.argv[1:]:
+        print(f"== {pathlib.Path(path).name}")
+        reader = csv.DictReader(open(path, encoding="utf-8"))
+        if "Matched Part Number" not in (reader.fieldnames or []):
             print("  skipped: column “Matched Part Number” missing (old export)")
             continue
-        for z in leser:
-            status, text = pruefe(z)
+        for row in reader:
+            status, text = check(row)
             if status != "no offer":
-                print(f"  {status:11} {z['Hersteller-Teilenummer']:24} {z.get('Selected Distributor_SKU', z.get('Selected Distributor SKU','')):30} {text}")
+                print(f"  {status:11} {row['Manufacturer Part Number']:24} {row.get('Selected Distributor_SKU', row.get('Selected Distributor SKU','')):30} {text}")

@@ -272,10 +272,12 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 
 | German | English | Meaning |
 |---|---|---|
+| Abgleich (Spalte), exakt, gleichwertig | Match (column), exact, equivalent | Column of [`type_checks.csv`](../hardware_design/procurement/octopart/type_checks.csv) that says how `check_exports.py` compares a part. Exact: the part number Octopart matched must be the one in the check rule (with a suffix it is reported as a variant) and the manufacturer must match, if the rule names one. Equivalent: any part whose number contains it counts, from any manufacturer, the words in “Must be in description” confirm the package. Not the offset calibration (Offset-Abgleich) |
 | Angebot (eines Händlers) | listing, offer | Listing: the page of a product at a retailer, e.g. on Amazon. Offer: what Octopart finds for a part at one retailer (“no offer” in the price matrix) |
 | brutto, netto | gross, net | Price with or without VAT. Octopart shows net prices |
 | Durchgang (der Preismatrix) | pass | One round of filling the price matrix, e.g. pass 3 (E130). Not a loop cycle (Durchlauf) |
 | Händler | retailer | Shop the parts are bought from, e.g. DigiKey, Amazon, RS |
+| Hersteller-Teilenummer | manufacturer part number (MPN) | Number under which the manufacturer sells a part, e.g. SUP53P06-20-E3. Column “MPN” in `type_checks.csv`, “Manufacturer Part Number” in [`parts_list.csv`](../hardware_design/procurement/octopart/parts_list.csv) and the Octopart exports |
 | Lager (beim Händler), auf Lager | stock, in stock | How many pieces a retailer has available. Not the stock of RO water or fertilizer (Vorrat) |
 | Mindestmenge | minimum quantity | Smallest quantity a retailer sells of a part |
 | Privatkunde | private customer | Customer without a business. A part needs retailers that sell to private customers (E131) |
