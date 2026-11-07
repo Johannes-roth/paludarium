@@ -230,6 +230,13 @@ def main():
         node["w"], node["h"] = route.node_size(node)
         nodes[nid] = node
 
+    # Names of the zones from the headings of the connection table, not a second time in the layout
+    zones = {}
+    for g, z in layout["zones"].items():
+        if g not in groups:
+            warnings.append(f"Zone {g} in the layout has no group in the connection table")
+        zones[g] = dict(z, label=f"{g} · {groups.get(g, '')}")
+
     owners = layout["owners"]
     alias_res = [(re.compile(a), target) for a, target in layout["aliases"]]
 
@@ -460,8 +467,8 @@ def main():
     for e in edge_list:
         e["supply"] = is_supply(e)
     t0 = time.time()
-    r_all = route.route_all(nodes, routable, layout["canvas"], skip=set(), zones=layout["zones"])
-    r_flag = route.route_all(nodes, routable, layout["canvas"], skip={e["id"] for e in edge_list if e["supply"]}, zones=layout["zones"])
+    r_all = route.route_all(nodes, routable, layout["canvas"], skip=set(), zones=zones)
+    r_flag = route.route_all(nodes, routable, layout["canvas"], skip={e["id"] for e in edge_list if e["supply"]}, zones=zones)
     for e in edge_list:
         e["route"] = r_all.get(e["id"])
         e["route_badges"] = r_flag.get(e["id"])
@@ -526,7 +533,7 @@ def main():
         "groups": groups,
         "priorities": prio_names,
         "nets": nets,
-        "zones": layout["zones"],
+        "zones": zones,
         "grid": route.G,
         "canvas": layout["canvas"],
         "parts": nodes,

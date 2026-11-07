@@ -25,7 +25,7 @@ An interactive plan of the whole device for building it: the parts look roughly 
 2. From the root of the repository: `python3 hardware_design/assembly_plan/build.py`
 3. If a new part is added that should appear in the picture (module, IC, connector X…), it gets a place in `layout.json`. Resistors, capacitors and diodes need none: they appear as small parts with the part on whose connection they sit.
 
-The script reports **warnings** when the table is not consistent: connections without a recognized part, designators that appear in a connection but in no parts list (and the other way round), duplicate connection numbers, references in the pinouts to connections that do not exist, ESP32 pins used twice, parts without a link, power connections (wire) without a current in “Signal / current” and connectors from the section “Connectors” without an external cable. The warnings also appear at the top right of the plan. With `--check` the script exits with error code 1 as soon as there are warnings.
+The script reports **warnings** when the table is not consistent: connections without a recognized part, designators that appear in a connection but in no parts list (and the other way round), duplicate connection numbers, references in the pinouts to connections that do not exist, ESP32 pins used twice, parts without a link, zones in the layout without a group in the table, power connections (wire) without a current in “Signal / current” and connectors from the section “Connectors” without an external cable. The warnings also appear at the top right of the plan. With `--check` the script exits with error code 1 as soon as there are warnings.
 
 ## How the script reads the table
 
