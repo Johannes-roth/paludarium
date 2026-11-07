@@ -110,7 +110,7 @@ What is ordered at Amazon and what to watch out for is in the [order list](order
 
 ## How the matrix is filled
 
-- **DigiKey, Mouser, Conrad:** one Octopart export each, in which **only this one retailer** is allowed in the BOM tool (done 30.10.2026). Exports in [`octopart/`](octopart/), check them before entering with `python3 hardware_design/procurement/octopart/check_exports.py <Export>`. New parts first need a row in `type_checks.csv`.
+- **DigiKey, Mouser, Conrad:** one Octopart export each, in which **only this one retailer** is allowed in the BOM tool (done 30.10.2026). Exports in [`octopart/`](octopart/), check them before entering with `python3 hardware_design/procurement/octopart/check_exports.py <Export>`. New parts first need a row in `type_checks.csv`. Upload [`parts_list.csv`](octopart/parts_list.csv) again before the next export: A BOM saved at Octopart before C5c (07.11.2026) still has the German columns “Menge” and “Hersteller-Teilenummer”, which `check_exports.py` no longer reads.
 - **Right version in the shop:** On every shop page, read the columns “Risk of confusion” and “Price min/max” from `type_checks.csv` against it. Where the shop shows the manufacturer part number or EAN, it must match.
 - **Berrybase, Eckstein, RobotShop EU, Botland:** only for the first table (modules) now, by Claude in passes, every cell via the opened shop page. Commit after every pass.
 - **Small parts (from pass 3 on):** only DigiKey via the Octopart export. If a part fails, first the alternative in the parts list, then a retailer that is ordered from anyway.
