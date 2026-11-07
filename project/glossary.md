@@ -153,7 +153,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Bauteiltest | Component test | Rejected menu entry (V45). The component test opens with “Test” on the maintenance page (E65) |
 | Beenden | End | Button on the maintenance page (E56) |
 | Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
-| CO2 | CO2 | Page of the component test |
+| CO2 | CO2 | Page of the component test, label on the socket X15 (E80) |
 | Details | Details | Candidate for the second option on the alarm page |
 | Düngen | Fertilize | Menu entry |
 | Dünger | Fertilizer | Page of the component test |
@@ -165,6 +165,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
 | Hauptschalter geht nicht an | Main switch does not turn on | Report of the self-test if GPB6 always reads Low (FB20 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | Heizer | Heater | Page of the component test |
+| HEIZER | HEATER | Label on the sockets X20, X21 (E80) |
 | Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
 | Info | Info | Menu entry |
@@ -181,6 +182,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Nachfüllen | Refill | Menu entry |
 | Nachtruhe | Quiet hours | Switch in Apple Home |
 | Nebel | Fog | Menu entry |
+| NEBEL 24 V | FOG 24 V | Label on the socket X16 (E80) |
 | Nebel erlaubt | Fog allowed | Switch in Apple Home |
 | Nebler | Fogger | Page of the component test |
 | Nebler steht | Fogger stopped | Example of an alarm from the current measurement (E113) |
