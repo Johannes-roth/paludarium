@@ -6,7 +6,7 @@ decisions: [E126, E137]
 ---
 # Working with Claude
 
-This file is for the user: how to give Claude a task so that the result is right and does not have to be reworked. The rules that Claude itself follows are in brief in the [`CLAUDE.md`](../CLAUDE.md) under “Arbeitsweise”. Why these rules exist is in E126 in [decisions](decisions.md).
+This file is for the user: how to give Claude a task so that the result is right and does not have to be reworked. The rules that Claude itself follows are in brief in the [`CLAUDE.md`](../CLAUDE.md) under “Way of working”. Why these rules exist is in E126 in [decisions](decisions.md).
 
 ## One task, one chat
 

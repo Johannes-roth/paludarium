@@ -1,55 +1,55 @@
 # CLAUDE.md
 
-Projektkontext für Claude. Wird zu Beginn jeder Sitzung gelesen.
+Project context for Claude. Read at the start of every session.
 
-## Das Projekt
+## The project
 
-Steuergerät für ein Nano-Paludarium (DOOA System Terra 30) im Schlafzimmer. Es regelt Temperatur, Nachfüllen (ATO), CO2, Dünger und Nebel, hat eine eigene Plattform (Backend + Web-App) und eine Anbindung an Apple Home über Matter. Im Becken leben Garnelen: Fehler in der Regelung können Tiere töten.
+Control unit for a nano paludarium (DOOA System Terra 30) in the bedroom. It controls temperature, refilling (ATO), CO2, fertilizer and fog, has its own platform (backend + web app) and a connection to Apple Home over Matter. Shrimp live in the tank: errors in the control can kill animals.
 
-Der Nutzer ist Einsteiger im Programmieren und baut das Projekt mit Claude („Vibe-Coding“). Erklärungen kurz und verständlich halten, Fachbegriffe beim ersten Auftreten erklären. Sprache in Gesprächen: **Deutsch**, auch über englische Inhalte. Doku und Commits vorerst Deutsch, ab Teil C des Umbaus Englisch (E125).
+The user is a beginner at programming and builds the project with Claude (“vibe coding”). Keep explanations short and easy to understand, explain technical terms the first time they appear. Language in conversations: **German**, also about English content. Content of the repo in **English**: documentation, code, comments and commit messages, with the terms from the [glossary](project/glossary.md), in American spelling with a decimal point and dates in the text as DD.MM.YYYY (E136). PR descriptions and the archive stay German (E125).
 
-Wo das Projekt steht und was als Nächstes kommt: [overview](project/overview.md#where-the-project-stands), „Where the project stands“, und [project_plan](project/project_plan.md).
+Where the project stands and what comes next: [overview](project/overview.md#where-the-project-stands), “Where the project stands”, and [project_plan](project/project_plan.md).
 
-## Regeln, die nie gebrochen werden
+## Rules that are never broken
 
-Aus den Leitprinzipien in [`project/overview.md`](project/overview.md#the-guiding-principles):
+From the guiding principles in [`project/overview.md`](project/overview.md#the-guiding-principles):
 
-1. **Lebenswichtiges läuft lokal.** Nichts, was die Tiere schützt, darf von WLAN, Apple Home oder dem Backend abhängen.
-2. **Das Gerät hat das letzte Wort.** Befehle von außen sind Wünsche und werden gegen die eigenen Grenzen geprüft.
-3. **Sichere Zustände in Hardware.** Ohne aktives Signal sind alle Lasten aus. Einzige Ausnahme: die Umwälzpumpe, ihr sicherer Zustand ist „an“ (E5, E58).
-4. **Nach einem Fehler wird nichts nachgeholt** (E9).
-5. **Calm Tech:** dunkel und still ist der Normalzustand.
+1. **Everything vital runs locally.** Nothing that protects the animals may depend on Wi-Fi, Apple Home or the backend.
+2. **The device has the last word.** Commands from outside are requests and are checked against the device's own limits.
+3. **Safe states in hardware.** Without an active signal all loads are off. The only exception: the circulation pump, its safe state is “on” (E5, E58).
+4. **After a fault, nothing is made up** (E9).
+5. **Calm Tech:** dark and quiet is the normal state.
 
-Wer Firmware schreibt oder ändert, die Lasten schaltet, prüft sie gegen diese Regeln und gegen [`software_design/firmware/control.md`](software_design/firmware/control.md) („Interlocks and safety rules“) und [`software_design/firmware/safety.md`](software_design/firmware/safety.md) („Failure scenarios“). Im Zweifel nachfragen statt annehmen.
+Whoever writes or changes firmware that switches the loads checks it against these rules and against [`software_design/firmware/control.md`](software_design/firmware/control.md) (“Interlocks and safety rules”) and [`software_design/firmware/safety.md`](software_design/firmware/safety.md) (“Failure scenarios”). When in doubt, ask instead of assuming.
 
-## Arbeitsweise
+## Way of working
 
-- **Vor größeren Änderungen einen kurzen Plan zeigen** und auf Zustimmung warten.
-- **Kleine Schritte, aber jeder Schritt ganz.** Eine Funktion oder ein Umbauschritt pro PR, damit der Nutzer jeden einzeln prüfen kann. Innerhalb eines Schritts selbstständig arbeiten, bis er fertig ist, statt nach jedem Teil zu fragen (E126).
-- **Jede Aufgabe hat eine Bedingung für „fertig“.** Nennt der Nutzer keine, zu Beginn eine prüfbare vorschlagen (z. B. Tests grün, `build.py` ohne Hinweise, Links funktionieren, erledigter Punkt aus [open_questions](project/open_questions.md) gelöscht).
-- **Fertig heißt geprüft.** Erst prüfen, dann „fertig“ melden. Was sich nicht prüfen ließ, ausdrücklich nennen.
-- **Nicht zu früh aufhören.** Offene Punkte als Checkliste führen. Nicht mit einer Zusammenfassung oder einer Ankündigung des nächsten Schritts enden, solange noch etwas offen ist und keine Frage an den Nutzer den Weg blockiert.
-- **Wie der Nutzer Aufgaben stellt**, steht in [`project/working_with_claude.md`](project/working_with_claude.md).
-- **Konzeptänderungen über einen eigenen Branch und Pull Request**, damit Kürzungen im Diff sichtbar sind. Nichts aus dem Konzept löschen, ohne es im PR zu nennen.
-- **Doku-Regeln aus `project/doc_rules.md` einhalten:** jede Information an genau einem Ort, Entscheidungen mit E-Nummer in [decisions](project/decisions.md), offene Fragen nur in [open_questions](project/open_questions.md), jede Änderung mit einem Eintrag im Änderungsprotokoll [`log.md`](log.md) statt in Stand-Zeilen, Frontmatter pflegen (E127).
-- **Veraltetes nicht nebenbei aufräumen.** Was beim Arbeiten an Veraltetem oder an Verstößen gegen die Doku-Regeln auffällt, in [open_questions](project/open_questions.md), „Review“, unter „Findings for the documentation review“ notieren (Regel 8 in [doc_rules](project/doc_rules.md)).
-- **Nichts stillschweigend festlegen.** Frameworks und Build-Werkzeuge für Firmware, Backend und Web-App sind noch nicht festgelegt. Nicht stillschweigend festlegen, sondern vorschlagen und als Entscheidung in [decisions](project/decisions.md) eintragen lassen.
-- Wenn Code eine Entscheidung trifft, die im Konzept fehlt: im Konzept nachtragen oder als offene Frage in [open_questions](project/open_questions.md) eintragen.
-- **Keine Geheimnisse im Repo:** WLAN-Daten, Backend-Schlüssel, Matter-Pairing-Code gehören in eine `.env`-Datei oder eine andere Datei, die in `.gitignore` steht.
+- **Before bigger changes, show a short plan** and wait for approval.
+- **Small steps, but every step whole.** One function or one restructuring step per PR, so that the user can check each one on its own. Within a step, work independently until it is done, instead of asking after every part (E126).
+- **Every task has a condition for “done”.** If the user names none, propose a checkable one at the start (e.g. tests pass, `build.py` without warnings, links work, done item deleted from [open_questions](project/open_questions.md)).
+- **Done means checked.** First check, then report “done”. Name explicitly what could not be checked.
+- **Do not stop too early.** Keep open items as a checklist. Do not end with a summary or an announcement of the next step as long as something is still open and no question to the user blocks the way.
+- **How the user gives tasks** is in [`project/working_with_claude.md`](project/working_with_claude.md).
+- **Changes to the concept through a branch of their own and a pull request**, so that cuts are visible in the diff. Delete nothing from the concept without naming it in the PR.
+- **Follow the documentation rules from `project/doc_rules.md`:** every piece of information in exactly one place, decisions with an E number in [decisions](project/decisions.md), open questions only in [open_questions](project/open_questions.md), every change with an entry in the change log [`log.md`](log.md) instead of in status lines, keep the frontmatter up to date (E127).
+- **Do not tidy up outdated content on the side.** Whatever outdated content or violation of the documentation rules you notice while working, note it in [open_questions](project/open_questions.md), “Review”, under “Findings for the documentation review” (rule 8 in [doc_rules](project/doc_rules.md)).
+- **Settle nothing silently.** Frameworks and build tools for firmware, backend and web app are not settled yet. Do not settle them silently, but propose them and have them entered as a decision in [decisions](project/decisions.md).
+- If code makes a decision that is missing from the concept: add it to the concept or enter it as an open question in [open_questions](project/open_questions.md).
+- **No secrets in the repo:** Wi-Fi credentials, backend keys, Matter pairing code belong in a `.env` file or another file that is listed in `.gitignore`.
 
-## Wo was steht
+## Where to find what
 
-Was in einer Datei steht, zeigt ihre `description` im Frontmatter. Zuerst die Beschreibungen ansehen (z. B. `grep -r '^description:' hardware_design/`) und nur öffnen, was gebraucht wird. Die [README](README.md) führt zu allen Bereichen.
+What is in a file is shown by its `description` in the frontmatter. Look at the descriptions first (e.g. `grep -r '^description:' hardware_design/`) and open only what is needed. The [README](README.md) leads to all areas.
 
-- **Einstieg ins Konzept:** [`project/overview.md`](project/overview.md): Leitprinzipien, Systemüberblick, wo das Projekt steht. Begriffe im [Glossar](project/glossary.md), Doku-Regeln in [`project/doc_rules.md`](project/doc_rules.md).
-- **Entscheidungen:** [`project/decisions.md`](project/decisions.md). E-Nummern für Entscheidungen, V-Nummern für Verworfenes. **Bevor eine Frage neu diskutiert wird, hier nachsehen.**
-- **Offene Fragen:** nur in [`project/open_questions.md`](project/open_questions.md).
-- **Review-Funde:** in [`project/open_questions.md`](project/open_questions.md), „Review“, unter „Findings for the documentation review“. Ablauf und Checkliste des Technik-Reviews: [`project/review.md`](project/review.md). Protokolle abgeschlossener Reviews im Archiv ([`archive/`](archive/), nur lesen, wenn danach gefragt wird).
-- **Projektplan (Reihenfolge, Prioritäten):** [`project/project_plan.md`](project/project_plan.md).
-- **Hardware:** Wer in `hardware_design/` arbeitet, liest zuerst [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): was dort wo steht, wie `build.py` läuft und was bei Bestellungen gilt. Pins, Leitungen und Bauteilwerte stehen nur in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Wer Firmware schreibt, liest dort den Abschnitt „Firmware implications“. Der Einkauf (Bestellliste, Preismatrix, Octopart) liegt in [`hardware_design/procurement/`](hardware_design/procurement/).
-- **Software (nur das Konzept):** [`software_design/`](software_design/): Architektur, Firmware in [`software_design/firmware/`](software_design/firmware/), Plattform, Apple Home. Der Code kommt in den Hauptordner `src/` (E133).
-- **Bedienung und Alarme:** [`ux_design/`](ux_design/). **Gehäuse, Vorratstanks, Becken:** [`industrial_design/`](industrial_design/).
-- **Übersetzungsschritte aus Teil C und ihr Review:** Ablauf in [`project/translation_steps.md`](project/translation_steps.md), Prüfskripte in [`tools/`](tools/README.md) (E137).
-- **Änderungsprotokoll:** [`log.md`](log.md), das Neueste oben.
-- **Archiv:** [`archive/`](archive/): abgeschlossene Reviews, Vorbilder, Marktübersichten, Herleitungen. **`archive/` nur lesen, wenn danach gefragt wird.**
-- **Quellen:** als Link im Abschnitt „Quellen“ der Datei, die sie nutzt. Datenblätter und Anleitungen liegen nicht im Repo (E129).
+- **Entry to the concept:** [`project/overview.md`](project/overview.md): guiding principles, the system at a glance, where the project stands. Terms in the [glossary](project/glossary.md), documentation rules in [`project/doc_rules.md`](project/doc_rules.md).
+- **Decisions:** [`project/decisions.md`](project/decisions.md). E numbers for decisions, V numbers for rejected ones. **Before a question is discussed again, look here.**
+- **Open questions:** only in [`project/open_questions.md`](project/open_questions.md).
+- **Review findings:** in [`project/open_questions.md`](project/open_questions.md), “Review”, under “Findings for the documentation review”. Procedure and checklist of the technical review: [`project/review.md`](project/review.md). Reports of completed reviews in the archive ([`archive/`](archive/), read only when someone asks for it).
+- **Project plan (order, priorities):** [`project/project_plan.md`](project/project_plan.md).
+- **Hardware:** Whoever works in `hardware_design/` first reads [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): what is where there, how `build.py` runs and what applies to orders. Pins, connections and part values are only in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Whoever writes firmware reads the section “Firmware implications” there. Procurement (order list, price matrix, Octopart) is in [`hardware_design/procurement/`](hardware_design/procurement/).
+- **Software (only the concept):** [`software_design/`](software_design/): architecture, firmware in [`software_design/firmware/`](software_design/firmware/), platform, Apple Home. The code goes into the root folder `src/` (E133).
+- **Operation on the device and alarms:** [`ux_design/`](ux_design/). **Enclosure, reservoirs, tank:** [`industrial_design/`](industrial_design/).
+- **Translation steps of part C and their review:** procedure in [`project/translation_steps.md`](project/translation_steps.md), check scripts in [`tools/`](tools/README.md) (E137).
+- **Change log:** [`log.md`](log.md), newest on top.
+- **Archive:** [`archive/`](archive/): completed reviews, models, market overviews, derivations. **Read `archive/` only when someone asks for it.**
+- **Sources:** as a link in the section “Sources” of the file that uses them. Datasheets and manuals are not in the repo (E129).

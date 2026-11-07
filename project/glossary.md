@@ -50,6 +50,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 | RTC | RTC (*real-time clock*) | Clock with its own battery, keeps running without power and internet |
 | Rucksack, Rucksackboden | backpack, backpack bottom | The enclosure of the device that hangs beside the tank. The leak sensor lies on its bottom |
 | Schicht (Architektur) | layer | One of the three layers of the [architecture](../software_design/architecture.md): device, home network, cloud. Not the safety layers (Ebene der Sicherheit) |
+| Steuergerät | control unit | The whole device that controls the tank: main board with ESP32, watchdog and switches in the backpack. Not the ESP32 alone, the microcontroller that [decisions](decisions.md) calls “controller” (E4) |
 | Strommesser | current sensor | INA219 module that measures the current of the fogger and the circulation pump |
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
@@ -115,6 +116,7 @@ Sorted by topic, within a topic alphabetically by the German term. American spel
 |---|---|---|
 | Alarmstufe | alarm level | One of the four levels of an alarm: Info, Reminder, Warning, Alarm. Not the *stage* of the temperature plan (Stufe) |
 | Anschlag (am Ende einer Reihe) | end stop | Where a row of pages ends. The device marks it with its own sound and a short bounce of the page, because the encoder has no stop you can feel (E60, E66) |
+| Bedienung (am Gerät), lokale Bedienung | operation on the device, local operation | How the user operates the device with encoder, matrix and sounder ([device_use](../ux_design/device_use.md)). Always with “on the device” or “local”, because “operation” alone is Betrieb, as in [operation](../software_design/firmware/operation.md). Not the group E of the connection table, that is HMI (Bedienung, Baugruppe E) |
 | Bedienungstöne | interaction sounds | Navigation sounds and confirmations. They follow the quiet hours and can be switched off (E66) |
 | Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
 | Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |

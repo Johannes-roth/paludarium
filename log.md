@@ -1,6 +1,10 @@
-# Änderungsprotokoll
+# Change log
 
-Was sich in der Doku und den Hardware-Unterlagen wann geändert hat, das Neueste oben, ein Satz pro PR. Regeln in [doc_rules](project/doc_rules.md) (E127, E132), Begründungen in [decisions](project/decisions.md), Einzelheiten im PR und im Git-Verlauf. Einträge vor dem 26.10.2026 stammen aus der Zeit vor dem Repo und lassen sich im Git-Verlauf nicht prüfen.
+What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
+
+## 2026-11-07
+
+- **Changed** (PR #87, restructuring C4c): The [README](README.md), [`CLAUDE.md`](CLAUDE.md), [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md) and the heading and introduction of this change log are English with the terms of the [glossary](project/glossary.md), which got “control unit” for “Steuergerät” and “operation on the device” for “Bedienung am Gerät”, `CLAUDE.md` now states the language rule of E125 (content of the repo in English, conversations, PR descriptions and archive German) with the spelling of E136, the references to its section “Way of working” are updated in [decisions](project/decisions.md), [translation_steps](project/translation_steps.md) and [working_with_claude](project/working_with_claude.md), and as findings the README names translation_steps and the [overview](project/overview.md) counts the steps of part C up to C4c.
 
 ## 2026-11-06
 
