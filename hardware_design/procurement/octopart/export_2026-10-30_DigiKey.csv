@@ -1,4 +1,4 @@
-Menge,Hersteller-Teilenummer,Manufacturer,Ref.,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
+Quantity,Manufacturer Part Number,Manufacturer,Ref.,Matched Part Number,Matched Manufacturer,Part Match,Description,Selected Distributor,Selected Distributor SKU,Stock,"Unit Price, €",Total Quantity,Total Price
 2,ESP32-S3-DevKitC-1-N8R8,Espressif,U4,ESP32-S3-DevKitC-1-N8R8,Espressif,Exact,Espressif ESP32-S3-DevKitC-1-N8R8 PCB Board Wi-Fi BT USB DevKit,DigiKey,1965-ESP32-S3-DEVKITC-1-N8R8-ND,50,13.17,2,26.34
 4,SUP53P06-20-E3,Vishay,"Q1, Q9, Q11",SUP53P06-20-E3,Vishay,Exact,SUP53P06-20 Series 60 V 19.5 mOhm P-Channel MOSFET - TO-220AB,DigiKey,SUP53P06-20-E3-ND,3964,4.46,4,17.84
 1,KPJX-PM-4S,Kycon,X1,KPJX-PM-4S,Kycon,Exact,"4 (Power) Position Circular Connector Jack, Female Sockets Solder",DigiKey,2092-KPJX-PM-4S-ND,21114,2.15,1,2.15
