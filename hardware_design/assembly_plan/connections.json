@@ -3503,8 +3503,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": 20.0,
    "high_current": true,
    "links": [
@@ -3529,8 +3529,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 20.0,
    "high_current": true,
    "links": [
@@ -3556,8 +3556,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 2.5,
+   "volts": null,
+   "cross_section_mm2": 2.5,
    "current": 20.0,
    "high_current": true,
    "links": [
@@ -3584,8 +3584,8 @@
     "C1"
    ],
    "kind": "power",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -3608,8 +3608,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 1.5,
    "high_current": true,
    "links": [
@@ -3634,8 +3634,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
    "current": 1.5,
    "high_current": true,
    "links": [
@@ -3661,8 +3661,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
+   "volts": null,
+   "cross_section_mm2": 0.75,
    "current": 3.2,
    "high_current": true,
    "links": [
@@ -3689,8 +3689,8 @@
     "C2"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.75,
+   "volts": 5.0,
+   "cross_section_mm2": 0.75,
    "current": 3.2,
    "high_current": true,
    "links": []
@@ -3713,8 +3713,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": 0.45,
    "high_current": false,
    "links": [
@@ -3738,8 +3738,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": 0.1,
    "high_current": false,
    "links": []
@@ -3762,8 +3762,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 20.0,
    "high_current": true,
    "links": [
@@ -3792,8 +3792,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 20.0,
    "high_current": true,
    "links": [
@@ -3822,8 +3822,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 6.7,
    "high_current": true,
    "links": [
@@ -3848,8 +3848,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 3.3,
    "high_current": true,
    "links": [
@@ -3874,8 +3874,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 2.2,
    "high_current": true,
    "links": [
@@ -3900,8 +3900,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 2.0,
    "high_current": true,
    "links": [
@@ -3926,8 +3926,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
    "current": 0.45,
    "high_current": false,
    "links": [
@@ -3952,8 +3952,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 2.5,
+   "volts": null,
+   "cross_section_mm2": 2.5,
    "current": 11.2,
    "high_current": true,
    "links": [
@@ -3979,8 +3979,8 @@
     "C2"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4004,8 +4004,8 @@
     "R1"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4029,8 +4029,8 @@
     "C4"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4054,8 +4054,8 @@
     "C3"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4080,8 +4080,8 @@
     "R2"
    ],
    "kind": "power",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": 0.001,
    "high_current": false,
    "links": []
@@ -4106,8 +4106,8 @@
     "Q3"
    ],
    "kind": "signal",
-   "volt": 1.0,
-   "wire": null,
+   "volts": 1.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4132,8 +4132,8 @@
     "Q3"
    ],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4162,8 +4162,8 @@
     "R4"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4192,8 +4192,8 @@
     "R6"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4222,8 +4222,8 @@
     "R8"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4251,8 +4251,8 @@
     "R13"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4280,8 +4280,8 @@
     "R15"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4309,8 +4309,8 @@
     "R10"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4337,8 +4337,8 @@
     "R11"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4366,8 +4366,8 @@
     "R16"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4394,8 +4394,8 @@
     "C6"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4423,8 +4423,8 @@
     "C7"
    ],
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4450,8 +4450,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4476,8 +4476,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4504,8 +4504,8 @@
     "R64"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4530,8 +4530,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4558,8 +4558,8 @@
     "C8"
    ],
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4586,8 +4586,8 @@
     "R18"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4614,8 +4614,8 @@
     "R19"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4640,8 +4640,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4665,8 +4665,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -4689,8 +4689,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4722,8 +4722,8 @@
     "R74"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4758,8 +4758,8 @@
     "R74"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4789,8 +4789,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4817,8 +4817,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4845,8 +4845,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4873,8 +4873,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4901,8 +4901,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4929,8 +4929,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4957,8 +4957,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -4985,8 +4985,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5013,8 +5013,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5041,8 +5041,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5068,8 +5068,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5095,8 +5095,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5123,8 +5123,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5153,8 +5153,8 @@
     "R20"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5180,8 +5180,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5206,8 +5206,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5236,8 +5236,8 @@
     "C10"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5265,8 +5265,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5299,8 +5299,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.75,
+   "volts": 5.0,
+   "cross_section_mm2": 0.75,
    "current": 2.0,
    "high_current": true,
    "links": [
@@ -5328,8 +5328,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": null,
-   "wire": null,
+   "volts": null,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5359,8 +5359,8 @@
     "R24"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5391,8 +5391,8 @@
     "R25"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5423,8 +5423,8 @@
     "R26"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5450,8 +5450,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5479,8 +5479,8 @@
     "R29"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": 0.05,
    "high_current": false,
    "links": [
@@ -5508,8 +5508,8 @@
     "R30"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": 0.05,
    "high_current": false,
    "links": []
@@ -5536,8 +5536,8 @@
     "R28"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5568,8 +5568,8 @@
     "R33"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5597,8 +5597,8 @@
     "R32"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -5625,8 +5625,8 @@
     "R35"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5652,8 +5652,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5680,8 +5680,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5712,8 +5712,8 @@
     "R70"
    ],
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5746,8 +5746,8 @@
     "X9"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5778,8 +5778,8 @@
     "R72"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5809,8 +5809,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5842,8 +5842,8 @@
     "R67"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": 0.025,
    "high_current": false,
    "links": [
@@ -5875,8 +5875,8 @@
     "R68"
    ],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": 0.025,
    "high_current": false,
    "links": [
@@ -5904,8 +5904,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5933,8 +5933,8 @@
     "R36"
    ],
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5962,8 +5962,8 @@
     "R37"
    ],
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -5988,8 +5988,8 @@
    ],
    "small_parts": [],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6017,8 +6017,8 @@
     "R71"
    ],
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6044,8 +6044,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.5,
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
    "current": 0.45,
    "high_current": false,
    "links": [
@@ -6070,8 +6070,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.5,
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
    "current": 0.45,
    "high_current": false,
    "links": [
@@ -6098,8 +6098,8 @@
     "R38"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6124,8 +6124,8 @@
    ],
    "small_parts": [],
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 0.5,
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
    "current": 0.45,
    "high_current": false,
    "links": [
@@ -6150,8 +6150,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 0.5,
+   "volts": null,
+   "cross_section_mm2": 0.5,
    "current": 0.45,
    "high_current": false,
    "links": [
@@ -6177,8 +6177,8 @@
     "D4"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -6202,8 +6202,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
    "current": 2.2,
    "high_current": true,
    "links": [
@@ -6229,8 +6229,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
    "current": 2.2,
    "high_current": true,
    "links": [
@@ -6257,8 +6257,8 @@
     "R39"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6284,8 +6284,8 @@
    ],
    "small_parts": [],
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 0.75,
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
    "current": 2.2,
    "high_current": true,
    "links": [
@@ -6311,8 +6311,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
+   "volts": null,
+   "cross_section_mm2": 0.75,
    "current": 2.2,
    "high_current": true,
    "links": [
@@ -6337,8 +6337,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 24.0,
-   "wire": 0.5,
+   "volts": 24.0,
+   "cross_section_mm2": 0.5,
    "current": 1.0,
    "high_current": true,
    "links": [
@@ -6364,8 +6364,8 @@
    ],
    "small_parts": [],
    "kind": "switched",
-   "volt": null,
-   "wire": 0.5,
+   "volts": null,
+   "cross_section_mm2": 0.5,
    "current": 1.0,
    "high_current": true,
    "links": [
@@ -6393,8 +6393,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.5,
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
    "current": 0.6,
    "high_current": false,
    "links": [
@@ -6425,8 +6425,8 @@
     "R42"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6453,8 +6453,8 @@
     "R40"
    ],
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -6477,8 +6477,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.5,
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
    "current": 0.6,
    "high_current": false,
    "links": [
@@ -6503,8 +6503,8 @@
    ],
    "small_parts": [],
    "kind": "switched",
-   "volt": 5.0,
-   "wire": 0.5,
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
    "current": 0.6,
    "high_current": false,
    "links": [
@@ -6529,8 +6529,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 0.5,
+   "volts": null,
+   "cross_section_mm2": 0.5,
    "current": 0.6,
    "high_current": false,
    "links": [
@@ -6558,8 +6558,8 @@
     "C14"
    ],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
    "current": 2.0,
    "high_current": true,
    "links": [
@@ -6589,8 +6589,8 @@
     "R46"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6618,8 +6618,8 @@
     "R44"
    ],
    "kind": "signal",
-   "volt": 6.0,
-   "wire": null,
+   "volts": 6.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -6645,8 +6645,8 @@
     "R48"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6671,8 +6671,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
    "current": 2.5,
    "high_current": true,
    "links": [
@@ -6697,8 +6697,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
    "current": 2.5,
    "high_current": true,
    "links": [
@@ -6724,8 +6724,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
+   "volts": null,
+   "cross_section_mm2": 0.75,
    "current": 2.5,
    "high_current": true,
    "links": [
@@ -6755,8 +6755,8 @@
     "R52"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6784,8 +6784,8 @@
     "R50"
    ],
    "kind": "signal",
-   "volt": 6.0,
-   "wire": null,
+   "volts": 6.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": []
@@ -6811,8 +6811,8 @@
     "R54"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6837,8 +6837,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
    "current": 1.8,
    "high_current": true,
    "links": [
@@ -6863,8 +6863,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
    "current": 1.8,
    "high_current": true,
    "links": [
@@ -6890,8 +6890,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
+   "volts": null,
+   "cross_section_mm2": 0.75,
    "current": 1.8,
    "high_current": true,
    "links": [
@@ -6919,8 +6919,8 @@
     "R55"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -6947,8 +6947,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
    "current": 3.3,
    "high_current": true,
    "links": [
@@ -6976,8 +6976,8 @@
    ],
    "small_parts": [],
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 0.75,
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
    "current": 3.3,
    "high_current": true,
    "links": [
@@ -7003,8 +7003,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
+   "volts": null,
+   "cross_section_mm2": 0.75,
    "current": 3.3,
    "high_current": true,
    "links": [
@@ -7033,8 +7033,8 @@
     "R57"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7062,8 +7062,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 1.5,
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
    "current": 6.5,
    "high_current": true,
    "links": [
@@ -7092,8 +7092,8 @@
     "R58"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7120,8 +7120,8 @@
     "R59"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7150,8 +7150,8 @@
     "R61"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7179,8 +7179,8 @@
     "R62"
    ],
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7205,8 +7205,8 @@
    ],
    "small_parts": [],
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 1.5,
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
    "current": 6.5,
    "high_current": true,
    "links": [
@@ -7231,8 +7231,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": null,
-   "wire": 1.5,
+   "volts": null,
+   "cross_section_mm2": 1.5,
    "current": 6.5,
    "high_current": true,
    "links": [
@@ -7259,8 +7259,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 1.5,
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
    "current": 6.5,
    "high_current": true,
    "links": [
@@ -7288,8 +7288,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
+   "volts": 5.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7317,8 +7317,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.5,
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
    "current": 0.15,
    "high_current": false,
    "links": [
@@ -7350,8 +7350,8 @@
     "R66"
    ],
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
+   "volts": 12.0,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7379,8 +7379,8 @@
    ],
    "small_parts": [],
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
+   "volts": 3.3,
+   "cross_section_mm2": null,
    "current": null,
    "high_current": false,
    "links": [
@@ -7394,14 +7394,14 @@
  ],
  "links": [
   {
-   "a": "PSU",
-   "ap": null,
-   "b": "X1",
-   "bp": null,
+   "from": "PSU",
+   "from_pin": null,
+   "to": "X1",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": null,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": null,
+   "connections": [
     "A01"
    ],
    "current": 20.0,
@@ -7430,14 +7430,14 @@
    ]
   },
   {
-   "a": "X1",
-   "ap": null,
-   "b": "X2",
-   "bp": null,
+   "from": "X1",
+   "from_pin": null,
+   "to": "X2",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A02"
    ],
    "current": 20.0,
@@ -7466,14 +7466,14 @@
    ]
   },
   {
-   "a": "X1",
-   "ap": null,
-   "b": "X2",
-   "bp": null,
+   "from": "X1",
+   "from_pin": null,
+   "to": "X2",
+   "to_pin": null,
    "kind": "power",
-   "volt": null,
-   "wire": 2.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A03"
    ],
    "current": 20.0,
@@ -7502,14 +7502,14 @@
    ]
   },
   {
-   "a": "X1",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "X1",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 2.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A03"
    ],
    "current": 20.0,
@@ -7566,14 +7566,14 @@
    ]
   },
   {
-   "a": "X2",
-   "ap": null,
-   "b": "F1",
-   "bp": null,
+   "from": "X2",
+   "from_pin": null,
+   "to": "F1",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A05"
    ],
    "current": 1.5,
@@ -7626,14 +7626,14 @@
    ]
   },
   {
-   "a": "F1",
-   "ap": null,
-   "b": "U1",
-   "bp": null,
+   "from": "F1",
+   "from_pin": null,
+   "to": "U1",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "A06"
    ],
    "current": 1.5,
@@ -7678,14 +7678,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "X2",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "X2",
+   "to_pin": null,
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "A07"
    ],
    "current": 3.2,
@@ -7730,14 +7730,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X2",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X2",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 2.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A07",
     "A18"
    ],
@@ -7791,14 +7791,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "U4",
-   "bp": "J1-21",
+   "from": "U1",
+   "from_pin": null,
+   "to": "U4",
+   "to_pin": "J1-21",
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "A09"
    ],
    "current": 0.45,
@@ -7826,14 +7826,14 @@
    "route_badges": null
   },
   {
-   "a": "X2",
-   "ap": null,
-   "b": "Q1",
-   "bp": null,
+   "from": "X2",
+   "from_pin": null,
+   "to": "Q1",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A11"
    ],
    "current": 20.0,
@@ -7862,14 +7862,14 @@
    ]
   },
   {
-   "a": "Q1",
-   "ap": null,
-   "b": "F2",
-   "bp": null,
+   "from": "Q1",
+   "from_pin": null,
+   "to": "F2",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A12",
     "A13"
    ],
@@ -7923,14 +7923,14 @@
    ]
   },
   {
-   "a": "Q1",
-   "ap": null,
-   "b": "F3",
-   "bp": null,
+   "from": "Q1",
+   "from_pin": null,
+   "to": "F3",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A12",
     "A14"
    ],
@@ -7984,14 +7984,14 @@
    ]
   },
   {
-   "a": "Q1",
-   "ap": null,
-   "b": "F4",
-   "bp": null,
+   "from": "Q1",
+   "from_pin": null,
+   "to": "F4",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A12",
     "A15"
    ],
@@ -8045,14 +8045,14 @@
    ]
   },
   {
-   "a": "Q1",
-   "ap": null,
-   "b": "F5",
-   "bp": null,
+   "from": "Q1",
+   "from_pin": null,
+   "to": "F5",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A12",
     "A16"
    ],
@@ -8106,14 +8106,14 @@
    ]
   },
   {
-   "a": "Q1",
-   "ap": null,
-   "b": "F6",
-   "bp": null,
+   "from": "Q1",
+   "from_pin": null,
+   "to": "F6",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 2.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 2.5,
+   "connections": [
     "A12",
     "A17"
    ],
@@ -8167,14 +8167,14 @@
    ]
   },
   {
-   "a": "Q1",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "Q1",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "B06"
    ],
    "current": null,
@@ -8231,14 +8231,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-8",
-   "b": "Q1",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-8",
+   "to": "Q1",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B07"
    ],
    "current": null,
@@ -8283,14 +8283,14 @@
    ]
   },
   {
-   "a": "U2",
-   "ap": "2",
-   "b": "Q1",
-   "bp": null,
+   "from": "U2",
+   "from_pin": "2",
+   "to": "Q1",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B08"
    ],
    "current": null,
@@ -8335,14 +8335,14 @@
    ]
   },
   {
-   "a": "U2",
-   "ap": "2",
-   "b": "U5",
-   "bp": "4",
+   "from": "U2",
+   "from_pin": "2",
+   "to": "U5",
+   "to_pin": "4",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B09"
    ],
    "current": null,
@@ -8387,14 +8387,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-9",
-   "b": "U2",
-   "bp": "7",
+   "from": "U4",
+   "from_pin": "J1-9",
+   "to": "U2",
+   "to_pin": "7",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B10"
    ],
    "current": null,
@@ -8455,14 +8455,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "8",
-   "b": "U2",
-   "bp": "5",
+   "from": "U5",
+   "from_pin": "8",
+   "to": "U2",
+   "to_pin": "5",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B11"
    ],
    "current": null,
@@ -8523,14 +8523,14 @@
    ]
   },
   {
-   "a": "U2",
-   "ap": null,
-   "b": "U4",
-   "bp": "J1-3",
+   "from": "U2",
+   "from_pin": null,
+   "to": "U4",
+   "to_pin": "J1-3",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B13"
    ],
    "current": null,
@@ -8591,14 +8591,14 @@
    ]
   },
   {
-   "a": "U2",
-   "ap": null,
-   "b": "U5",
-   "bp": "18",
+   "from": "U2",
+   "from_pin": null,
+   "to": "U5",
+   "to_pin": "18",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B13"
    ],
    "current": null,
@@ -8667,14 +8667,14 @@
    ]
   },
   {
-   "a": "U2",
-   "ap": "1",
-   "b": "U3",
-   "bp": null,
+   "from": "U2",
+   "from_pin": "1",
+   "to": "U3",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B14"
    ],
    "current": null,
@@ -8703,14 +8703,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "U3",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "U3",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "B15"
    ],
    "current": null,
@@ -8742,14 +8742,14 @@
    "route_badges": null
   },
   {
-   "a": "U3",
-   "ap": null,
-   "b": "U2",
-   "bp": "8",
+   "from": "U3",
+   "from_pin": null,
+   "to": "U2",
+   "to_pin": "8",
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B16"
    ],
    "current": null,
@@ -8810,14 +8810,14 @@
    ]
   },
   {
-   "a": "U3",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "U3",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "B17"
    ],
    "current": null,
@@ -8874,14 +8874,14 @@
    ]
   },
   {
-   "a": "U2",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "U2",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "B17"
    ],
    "current": null,
@@ -8950,14 +8950,14 @@
    ]
   },
   {
-   "a": "Q1",
-   "ap": null,
-   "b": "U5",
-   "bp": "7",
+   "from": "Q1",
+   "from_pin": null,
+   "to": "U5",
+   "to_pin": "7",
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": null,
+   "connections": [
     "B20"
    ],
    "current": null,
@@ -9018,14 +9018,14 @@
    ]
   },
   {
-   "a": "X3",
-   "ap": null,
-   "b": "U2",
-   "bp": null,
+   "from": "X3",
+   "from_pin": null,
+   "to": "U2",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "B19"
    ],
    "current": null,
@@ -9054,14 +9054,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "U5",
-   "bp": "9",
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "U5",
+   "to_pin": "9",
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C01"
    ],
    "current": null,
@@ -9097,14 +9097,14 @@
    "route_badges": null
   },
   {
-   "a": "U4",
-   "ap": "J1-12",
-   "b": "U5",
-   "bp": "13",
+   "from": "U4",
+   "from_pin": "J1-12",
+   "to": "U5",
+   "to_pin": "13",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C02"
    ],
    "current": null,
@@ -9165,14 +9165,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-15",
-   "b": "U5",
-   "bp": "12",
+   "from": "U4",
+   "from_pin": "J1-15",
+   "to": "U5",
+   "to_pin": "12",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C03"
    ],
    "current": null,
@@ -9233,14 +9233,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "U5",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "C04"
    ],
    "current": null,
@@ -9309,14 +9309,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "18",
-   "b": "U4",
-   "bp": "J1-3",
+   "from": "U5",
+   "from_pin": "18",
+   "to": "U4",
+   "to_pin": "J1-3",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C06"
    ],
    "current": null,
@@ -9377,14 +9377,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-4",
-   "b": "U8",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-4",
+   "to": "U8",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C07"
    ],
    "current": null,
@@ -9477,14 +9477,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-4",
-   "b": "U9",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-4",
+   "to": "U9",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C07"
    ],
    "current": null,
@@ -9545,14 +9545,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-4",
-   "b": "U10",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-4",
+   "to": "U10",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C07"
    ],
    "current": null,
@@ -9613,14 +9613,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-4",
-   "b": "U13",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-4",
+   "to": "U13",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C07"
    ],
    "current": null,
@@ -9673,14 +9673,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-4",
-   "b": "U14",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-4",
+   "to": "U14",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C07"
    ],
    "current": null,
@@ -9741,14 +9741,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-5",
-   "b": "U8",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-5",
+   "to": "U8",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C08"
    ],
    "current": null,
@@ -9809,14 +9809,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-5",
-   "b": "U9",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-5",
+   "to": "U9",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C08"
    ],
    "current": null,
@@ -9877,14 +9877,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-5",
-   "b": "U10",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-5",
+   "to": "U10",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C08"
    ],
    "current": null,
@@ -9945,14 +9945,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-5",
-   "b": "U13",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-5",
+   "to": "U13",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C08"
    ],
    "current": null,
@@ -10005,14 +10005,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-5",
-   "b": "U14",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-5",
+   "to": "U14",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "C08"
    ],
    "current": null,
@@ -10073,14 +10073,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-2",
-   "b": "U6",
-   "bp": "2",
+   "from": "U4",
+   "from_pin": "J3-2",
+   "to": "U6",
+   "to_pin": "2",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D01"
    ],
    "current": null,
@@ -10141,14 +10141,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "18",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "18",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D01"
    ],
    "current": null,
@@ -10193,14 +10193,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-14",
-   "b": "U6",
-   "bp": "3",
+   "from": "U4",
+   "from_pin": "J3-14",
+   "to": "U6",
+   "to_pin": "3",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D02"
    ],
    "current": null,
@@ -10269,14 +10269,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "17",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "17",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D02"
    ],
    "current": null,
@@ -10321,14 +10321,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-15",
-   "b": "U6",
-   "bp": "4",
+   "from": "U4",
+   "from_pin": "J3-15",
+   "to": "U6",
+   "to_pin": "4",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D03"
    ],
    "current": null,
@@ -10413,14 +10413,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "16",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "16",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D03"
    ],
    "current": null,
@@ -10465,14 +10465,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-13",
-   "b": "U6",
-   "bp": "5",
+   "from": "U4",
+   "from_pin": "J1-13",
+   "to": "U6",
+   "to_pin": "5",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D04"
    ],
    "current": null,
@@ -10533,14 +10533,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "15",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "15",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D04"
    ],
    "current": null,
@@ -10569,14 +10569,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-14",
-   "b": "U6",
-   "bp": "6",
+   "from": "U4",
+   "from_pin": "J1-14",
+   "to": "U6",
+   "to_pin": "6",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D05"
    ],
    "current": null,
@@ -10637,14 +10637,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "14",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "14",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D05"
    ],
    "current": null,
@@ -10689,14 +10689,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-11",
-   "b": "U6",
-   "bp": "7",
+   "from": "U4",
+   "from_pin": "J1-11",
+   "to": "U6",
+   "to_pin": "7",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D06"
    ],
    "current": null,
@@ -10765,14 +10765,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "13",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "13",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D06"
    ],
    "current": null,
@@ -10817,14 +10817,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-17",
-   "b": "U7",
-   "bp": "2",
+   "from": "U4",
+   "from_pin": "J3-17",
+   "to": "U7",
+   "to_pin": "2",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D07"
    ],
    "current": null,
@@ -10869,14 +10869,14 @@
    ]
   },
   {
-   "a": "U7",
-   "ap": "18",
-   "b": "X4",
-   "bp": null,
+   "from": "U7",
+   "from_pin": "18",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D07"
    ],
    "current": null,
@@ -10945,14 +10945,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-16",
-   "b": "U7",
-   "bp": "3",
+   "from": "U4",
+   "from_pin": "J3-16",
+   "to": "U7",
+   "to_pin": "3",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D08"
    ],
    "current": null,
@@ -10997,14 +10997,14 @@
    ]
   },
   {
-   "a": "U7",
-   "ap": "17",
-   "b": "X4",
-   "bp": null,
+   "from": "U7",
+   "from_pin": "17",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D08"
    ],
    "current": null,
@@ -11049,14 +11049,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-5",
-   "b": "U7",
-   "bp": "4",
+   "from": "U4",
+   "from_pin": "J3-5",
+   "to": "U7",
+   "to_pin": "4",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D09"
    ],
    "current": null,
@@ -11101,14 +11101,14 @@
    ]
   },
   {
-   "a": "U7",
-   "ap": "16",
-   "b": "X4",
-   "bp": null,
+   "from": "U7",
+   "from_pin": "16",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D09"
    ],
    "current": null,
@@ -11177,14 +11177,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-10",
-   "b": "U7",
-   "bp": "5",
+   "from": "U4",
+   "from_pin": "J3-10",
+   "to": "U7",
+   "to_pin": "5",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D10"
    ],
    "current": null,
@@ -11229,14 +11229,14 @@
    ]
   },
   {
-   "a": "U7",
-   "ap": "15",
-   "b": "X4",
-   "bp": null,
+   "from": "U7",
+   "from_pin": "15",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D10"
    ],
    "current": null,
@@ -11297,14 +11297,14 @@
    ]
   },
   {
-   "a": "U7",
-   "ap": "6",
-   "b": "GND",
-   "bp": null,
+   "from": "U7",
+   "from_pin": "6",
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "D11"
    ],
    "current": null,
@@ -11365,14 +11365,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-6",
-   "b": "U6",
-   "bp": "8",
+   "from": "U4",
+   "from_pin": "J3-6",
+   "to": "U6",
+   "to_pin": "8",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D12"
    ],
    "current": null,
@@ -11441,14 +11441,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "12",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "12",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D12"
    ],
    "current": null,
@@ -11501,14 +11501,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-7",
-   "b": "U6",
-   "bp": "9",
+   "from": "U4",
+   "from_pin": "J3-7",
+   "to": "U6",
+   "to_pin": "9",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D13"
    ],
    "current": null,
@@ -11609,14 +11609,14 @@
    ]
   },
   {
-   "a": "U6",
-   "ap": "11",
-   "b": "X4",
-   "bp": null,
+   "from": "U6",
+   "from_pin": "11",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D13"
    ],
    "current": null,
@@ -11669,14 +11669,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-8",
-   "b": "U7",
-   "bp": "7",
+   "from": "U4",
+   "from_pin": "J3-8",
+   "to": "U7",
+   "to_pin": "7",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D14"
    ],
    "current": null,
@@ -11721,14 +11721,14 @@
    ]
   },
   {
-   "a": "U7",
-   "ap": "13",
-   "b": "X4",
-   "bp": null,
+   "from": "U7",
+   "from_pin": "13",
+   "to": "X4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "D14"
    ],
    "current": null,
@@ -11789,14 +11789,14 @@
    ]
   },
   {
-   "a": "X4",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "X4",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "D15"
    ],
    "current": null,
@@ -11857,14 +11857,14 @@
    ]
   },
   {
-   "a": "U7",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "U7",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "D16"
    ],
    "current": null,
@@ -11941,14 +11941,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "U6",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "U6",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "D17"
    ],
    "current": null,
@@ -11992,14 +11992,14 @@
    "route_badges": null
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "U7",
-   "bp": "20",
+   "from": "U1",
+   "from_pin": null,
+   "to": "U7",
+   "to_pin": "20",
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "D17"
    ],
    "current": null,
@@ -12043,14 +12043,14 @@
    "route_badges": null
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "U6",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "U6",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "D18"
    ],
    "current": null,
@@ -12139,14 +12139,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "U7",
-   "bp": "1",
+   "from": "U1",
+   "from_pin": null,
+   "to": "U7",
+   "to_pin": "1",
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "D18"
    ],
    "current": null,
@@ -12211,14 +12211,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "D18",
     "G46"
    ],
@@ -12264,14 +12264,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "U6",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "U6",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "D18"
    ],
    "current": null,
@@ -12364,14 +12364,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "U7",
-   "bp": "1",
+   "from": "GND",
+   "from_pin": null,
+   "to": "U7",
+   "to_pin": "1",
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "D18"
    ],
    "current": null,
@@ -12448,14 +12448,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "F8",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "F8",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "D19"
    ],
    "current": 2.0,
@@ -12475,14 +12475,14 @@
    "route_badges": null
   },
   {
-   "a": "F8",
-   "ap": null,
-   "b": "X5",
-   "bp": null,
+   "from": "F8",
+   "from_pin": null,
+   "to": "X5",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "D19"
    ],
    "current": 2.0,
@@ -12551,14 +12551,14 @@
    ]
   },
   {
-   "a": "X5",
-   "ap": null,
-   "b": "PANEL",
-   "bp": null,
+   "from": "X5",
+   "from_pin": null,
+   "to": "PANEL",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "D19"
    ],
    "current": 2.0,
@@ -12595,14 +12595,14 @@
    ]
   },
   {
-   "a": "X5",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "X5",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "D19"
    ],
    "current": 2.0,
@@ -12687,14 +12687,14 @@
    ]
   },
   {
-   "a": "X6",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "X6",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "E01"
    ],
    "current": null,
@@ -12763,14 +12763,14 @@
    ]
   },
   {
-   "a": "ENC",
-   "ap": null,
-   "b": "X6",
-   "bp": null,
+   "from": "ENC",
+   "from_pin": null,
+   "to": "X6",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "E02",
     "E03",
     "E04"
@@ -12801,14 +12801,14 @@
    ]
   },
   {
-   "a": "X6",
-   "ap": null,
-   "b": "U4",
-   "bp": "J1-16",
+   "from": "X6",
+   "from_pin": null,
+   "to": "U4",
+   "to_pin": "J1-16",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "E02"
    ],
    "current": null,
@@ -12869,14 +12869,14 @@
    ]
   },
   {
-   "a": "X6",
-   "ap": null,
-   "b": "U4",
-   "bp": "J1-17",
+   "from": "X6",
+   "from_pin": null,
+   "to": "U4",
+   "to_pin": "J1-17",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "E03"
    ],
    "current": null,
@@ -12937,14 +12937,14 @@
    ]
   },
   {
-   "a": "X6",
-   "ap": null,
-   "b": "U4",
-   "bp": "J1-18",
+   "from": "X6",
+   "from_pin": null,
+   "to": "U4",
+   "to_pin": "J1-18",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "E04"
    ],
    "current": null,
@@ -13005,14 +13005,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "ENC",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "ENC",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "E05"
    ],
    "current": null,
@@ -13081,14 +13081,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "LS1",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "LS1",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "E06"
    ],
    "current": 0.05,
@@ -13132,14 +13132,14 @@
    "route_badges": null
   },
   {
-   "a": "U4",
-   "ap": "J1-10",
-   "b": "LS1",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-10",
+   "to": "LS1",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "E08"
    ],
    "current": null,
@@ -13200,14 +13200,14 @@
    ]
   },
   {
-   "a": "F1",
-   "ap": null,
-   "b": "LS1",
-   "bp": null,
+   "from": "F1",
+   "from_pin": null,
+   "to": "LS1",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": null,
+   "connections": [
     "E09"
    ],
    "current": null,
@@ -13284,14 +13284,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "28",
-   "b": "LS1",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "28",
+   "to": "LS1",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "E11"
    ],
    "current": null,
@@ -13336,14 +13336,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-19",
-   "b": "X7",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-19",
+   "to": "X7",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F01"
    ],
    "current": null,
@@ -13420,14 +13420,14 @@
    ]
   },
   {
-   "a": "X7",
-   "ap": null,
-   "b": "T1",
-   "bp": null,
+   "from": "X7",
+   "from_pin": null,
+   "to": "T1",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F01"
    ],
    "current": null,
@@ -13456,14 +13456,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-20",
-   "b": "X8",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-20",
+   "to": "X8",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F02"
    ],
    "current": null,
@@ -13548,14 +13548,14 @@
    ]
   },
   {
-   "a": "X8",
-   "ap": null,
-   "b": "T2",
-   "bp": null,
+   "from": "X8",
+   "from_pin": null,
+   "to": "T2",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F02"
    ],
    "current": null,
@@ -13584,14 +13584,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "X7",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "X7",
+   "to_pin": null,
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F03"
    ],
    "current": null,
@@ -13643,14 +13643,14 @@
    "route_badges": null
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "X8",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "X8",
+   "to_pin": null,
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F03"
    ],
    "current": null,
@@ -13710,14 +13710,14 @@
    "route_badges": null
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X7",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X7",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F03"
    ],
    "current": null,
@@ -13786,14 +13786,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X8",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X8",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F03"
    ],
    "current": null,
@@ -13862,14 +13862,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "U8",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "U8",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F04"
    ],
    "current": null,
@@ -13954,14 +13954,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "U8",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "U8",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F04"
    ],
    "current": null,
@@ -14014,14 +14014,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "X10",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "X10",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F05"
    ],
    "current": null,
@@ -14106,14 +14106,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X10",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X10",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F05"
    ],
    "current": null,
@@ -14166,14 +14166,14 @@
    ]
   },
   {
-   "a": "X10",
-   "ap": null,
-   "b": "U9",
-   "bp": null,
+   "from": "X10",
+   "from_pin": null,
+   "to": "U9",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F05"
    ],
    "current": null,
@@ -14202,14 +14202,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "X11",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "X11",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F06"
    ],
    "current": null,
@@ -14294,14 +14294,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X11",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X11",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F06"
    ],
    "current": null,
@@ -14354,14 +14354,14 @@
    ]
   },
   {
-   "a": "X11",
-   "ap": null,
-   "b": "U10",
-   "bp": null,
+   "from": "X11",
+   "from_pin": null,
+   "to": "U10",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F06"
    ],
    "current": null,
@@ -14390,14 +14390,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "X12",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "X12",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "F07"
    ],
    "current": 0.025,
@@ -14445,14 +14445,14 @@
    "route_badges": null
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X12",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X12",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F07"
    ],
    "current": 0.025,
@@ -14505,14 +14505,14 @@
    ]
   },
   {
-   "a": "X12",
-   "ap": null,
-   "b": "L1",
-   "bp": null,
+   "from": "X12",
+   "from_pin": null,
+   "to": "L1",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "F07"
    ],
    "current": 0.025,
@@ -14541,14 +14541,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "X13",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "X13",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "F08"
    ],
    "current": 0.025,
@@ -14596,14 +14596,14 @@
    "route_badges": null
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X13",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X13",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F08"
    ],
    "current": 0.025,
@@ -14656,14 +14656,14 @@
    ]
   },
   {
-   "a": "X13",
-   "ap": null,
-   "b": "L2",
-   "bp": null,
+   "from": "X13",
+   "from_pin": null,
+   "to": "L2",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "F08"
    ],
    "current": 0.025,
@@ -14692,14 +14692,14 @@
    ]
   },
   {
-   "a": "T3",
-   "ap": null,
-   "b": "X8",
-   "bp": null,
+   "from": "T3",
+   "from_pin": null,
+   "to": "X8",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F09"
    ],
    "current": null,
@@ -14744,14 +14744,14 @@
    ]
   },
   {
-   "a": "X12",
-   "ap": null,
-   "b": "U5",
-   "bp": "1",
+   "from": "X12",
+   "from_pin": null,
+   "to": "U5",
+   "to_pin": "1",
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "F10"
    ],
    "current": null,
@@ -14820,14 +14820,14 @@
    ]
   },
   {
-   "a": "X13",
-   "ap": null,
-   "b": "U5",
-   "bp": "2",
+   "from": "X13",
+   "from_pin": null,
+   "to": "U5",
+   "to_pin": "2",
    "kind": "signal",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "F11"
    ],
    "current": null,
@@ -14912,14 +14912,14 @@
    ]
   },
   {
-   "a": "X14",
-   "ap": null,
-   "b": "U5",
-   "bp": "3",
+   "from": "X14",
+   "from_pin": null,
+   "to": "U5",
+   "to_pin": "3",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F12"
    ],
    "current": null,
@@ -15012,14 +15012,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "X14",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "X14",
+   "to_pin": null,
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "F13"
    ],
    "current": null,
@@ -15055,14 +15055,14 @@
    "route_badges": null
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X14",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X14",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "F13"
    ],
    "current": null,
@@ -15115,14 +15115,14 @@
    ]
   },
   {
-   "a": "F6",
-   "ap": null,
-   "b": "M1",
-   "bp": null,
+   "from": "F6",
+   "from_pin": null,
+   "to": "M1",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G01"
    ],
    "current": 0.45,
@@ -15167,14 +15167,14 @@
    ]
   },
   {
-   "a": "M1",
-   "ap": null,
-   "b": "X15",
-   "bp": null,
+   "from": "M1",
+   "from_pin": null,
+   "to": "X15",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G02"
    ],
    "current": 0.45,
@@ -15227,14 +15227,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "21",
-   "b": "M1",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "21",
+   "to": "M1",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G03"
    ],
    "current": null,
@@ -15287,14 +15287,14 @@
    ]
   },
   {
-   "a": "X15",
-   "ap": null,
-   "b": "M1",
-   "bp": null,
+   "from": "X15",
+   "from_pin": null,
+   "to": "M1",
+   "to_pin": null,
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G04"
    ],
    "current": 0.45,
@@ -15339,14 +15339,14 @@
    ]
   },
   {
-   "a": "M1",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "M1",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G05"
    ],
    "current": 0.45,
@@ -15383,14 +15383,14 @@
    ]
   },
   {
-   "a": "F4",
-   "ap": null,
-   "b": "U13",
-   "bp": null,
+   "from": "F4",
+   "from_pin": null,
+   "to": "U13",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G07"
    ],
    "current": 2.2,
@@ -15435,14 +15435,14 @@
    ]
   },
   {
-   "a": "U13",
-   "ap": null,
-   "b": "M2",
-   "bp": null,
+   "from": "U13",
+   "from_pin": null,
+   "to": "M2",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G07"
    ],
    "current": 2.2,
@@ -15495,14 +15495,14 @@
    ]
   },
   {
-   "a": "M2",
-   "ap": null,
-   "b": "U11",
-   "bp": null,
+   "from": "M2",
+   "from_pin": null,
+   "to": "U11",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G08"
    ],
    "current": 2.2,
@@ -15531,14 +15531,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "22",
-   "b": "M2",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "22",
+   "to": "M2",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G09"
    ],
    "current": null,
@@ -15591,14 +15591,14 @@
    ]
   },
   {
-   "a": "U11",
-   "ap": null,
-   "b": "M2",
-   "bp": null,
+   "from": "U11",
+   "from_pin": null,
+   "to": "M2",
+   "to_pin": null,
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G10"
    ],
    "current": 2.2,
@@ -15627,14 +15627,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "M2",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "M2",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G10",
     "G11"
    ],
@@ -15680,14 +15680,14 @@
    ]
   },
   {
-   "a": "U11",
-   "ap": null,
-   "b": "X16",
-   "bp": null,
+   "from": "U11",
+   "from_pin": null,
+   "to": "X16",
+   "to_pin": null,
    "kind": "power",
-   "volt": 24.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 24.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G12"
    ],
    "current": 1.0,
@@ -15716,14 +15716,14 @@
    ]
   },
   {
-   "a": "X16",
-   "ap": null,
-   "b": "U11",
-   "bp": null,
+   "from": "X16",
+   "from_pin": null,
+   "to": "U11",
+   "to_pin": null,
    "kind": "switched",
-   "volt": null,
-   "wire": 0.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G13"
    ],
    "current": 1.0,
@@ -15752,14 +15752,14 @@
    ]
   },
   {
-   "a": "X16",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "X16",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G13"
    ],
    "current": 1.0,
@@ -15828,14 +15828,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "F7",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "F7",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G14"
    ],
    "current": 0.6,
@@ -15863,14 +15863,14 @@
    "route_badges": null
   },
   {
-   "a": "F7",
-   "ap": null,
-   "b": "U14",
-   "bp": null,
+   "from": "F7",
+   "from_pin": null,
+   "to": "U14",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G14"
    ],
    "current": 0.6,
@@ -15931,14 +15931,14 @@
    ]
   },
   {
-   "a": "U14",
-   "ap": null,
-   "b": "M3",
-   "bp": null,
+   "from": "U14",
+   "from_pin": null,
+   "to": "M3",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G14"
    ],
    "current": 0.6,
@@ -15967,14 +15967,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "23",
-   "b": "M3",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "23",
+   "to": "M3",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G15"
    ],
    "current": null,
@@ -16051,14 +16051,14 @@
    ]
   },
   {
-   "a": "M3",
-   "ap": null,
-   "b": "X17",
-   "bp": null,
+   "from": "M3",
+   "from_pin": null,
+   "to": "X17",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G17"
    ],
    "current": 0.6,
@@ -16111,14 +16111,14 @@
    ]
   },
   {
-   "a": "X17",
-   "ap": null,
-   "b": "M3",
-   "bp": null,
+   "from": "X17",
+   "from_pin": null,
+   "to": "M3",
+   "to_pin": null,
    "kind": "switched",
-   "volt": 5.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G18"
    ],
    "current": 0.6,
@@ -16163,14 +16163,14 @@
    ]
   },
   {
-   "a": "M3",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "M3",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G19"
    ],
    "current": 0.6,
@@ -16207,14 +16207,14 @@
    ]
   },
   {
-   "a": "F5",
-   "ap": null,
-   "b": "U12",
-   "bp": null,
+   "from": "F5",
+   "from_pin": null,
+   "to": "U12",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G20"
    ],
    "current": 2.0,
@@ -16275,14 +16275,14 @@
    ]
   },
   {
-   "a": "F5",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "F5",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G20"
    ],
    "current": 2.0,
@@ -16319,14 +16319,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "5",
-   "b": "Q9",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "5",
+   "to": "Q9",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G21"
    ],
    "current": null,
@@ -16459,14 +16459,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-6",
-   "b": "X18",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-6",
+   "to": "X18",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G23"
    ],
    "current": null,
@@ -16535,14 +16535,14 @@
    ]
   },
   {
-   "a": "U12",
-   "ap": null,
-   "b": "Q9",
-   "bp": null,
+   "from": "U12",
+   "from_pin": null,
+   "to": "Q9",
+   "to_pin": null,
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G24"
    ],
    "current": 2.5,
@@ -16571,14 +16571,14 @@
    ]
   },
   {
-   "a": "Q9",
-   "ap": null,
-   "b": "X18",
-   "bp": null,
+   "from": "Q9",
+   "from_pin": null,
+   "to": "X18",
+   "to_pin": null,
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G25"
    ],
    "current": 2.5,
@@ -16607,14 +16607,14 @@
    ]
   },
   {
-   "a": "X18",
-   "ap": null,
-   "b": "U12",
-   "bp": null,
+   "from": "X18",
+   "from_pin": null,
+   "to": "U12",
+   "to_pin": null,
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G26"
    ],
    "current": 2.5,
@@ -16659,14 +16659,14 @@
    ]
   },
   {
-   "a": "X18",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "X18",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G26"
    ],
    "current": 2.5,
@@ -16719,14 +16719,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "6",
-   "b": "Q11",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "6",
+   "to": "Q11",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G27"
    ],
    "current": null,
@@ -16819,14 +16819,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-7",
-   "b": "X19",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-7",
+   "to": "X19",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G29"
    ],
    "current": null,
@@ -16887,14 +16887,14 @@
    ]
   },
   {
-   "a": "U12",
-   "ap": null,
-   "b": "Q11",
-   "bp": null,
+   "from": "U12",
+   "from_pin": null,
+   "to": "Q11",
+   "to_pin": null,
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G30"
    ],
    "current": 1.8,
@@ -16939,14 +16939,14 @@
    ]
   },
   {
-   "a": "Q11",
-   "ap": null,
-   "b": "X19",
-   "bp": null,
+   "from": "Q11",
+   "from_pin": null,
+   "to": "X19",
+   "to_pin": null,
    "kind": "power",
-   "volt": 6.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G31"
    ],
    "current": 1.8,
@@ -16975,14 +16975,14 @@
    ]
   },
   {
-   "a": "X19",
-   "ap": null,
-   "b": "U12",
-   "bp": null,
+   "from": "X19",
+   "from_pin": null,
+   "to": "U12",
+   "to_pin": null,
    "kind": "power",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G32"
    ],
    "current": 1.8,
@@ -17035,14 +17035,14 @@
    ]
   },
   {
-   "a": "X19",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "X19",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G32"
    ],
    "current": 1.8,
@@ -17095,14 +17095,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-18",
-   "b": "M4",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J3-18",
+   "to": "M4",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G33"
    ],
    "current": null,
@@ -17163,14 +17163,14 @@
    ]
   },
   {
-   "a": "F3",
-   "ap": null,
-   "b": "M4",
-   "bp": null,
+   "from": "F3",
+   "from_pin": null,
+   "to": "M4",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G34"
    ],
    "current": 3.3,
@@ -17215,14 +17215,14 @@
    ]
   },
   {
-   "a": "M4",
-   "ap": null,
-   "b": "X20",
-   "bp": null,
+   "from": "M4",
+   "from_pin": null,
+   "to": "X20",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G34"
    ],
    "current": 3.3,
@@ -17251,14 +17251,14 @@
    ]
   },
   {
-   "a": "M4",
-   "ap": null,
-   "b": "X21",
-   "bp": null,
+   "from": "M4",
+   "from_pin": null,
+   "to": "X21",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G34"
    ],
    "current": 3.3,
@@ -17311,14 +17311,14 @@
    ]
   },
   {
-   "a": "X20",
-   "ap": null,
-   "b": "M4",
-   "bp": null,
+   "from": "X20",
+   "from_pin": null,
+   "to": "M4",
+   "to_pin": null,
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G35"
    ],
    "current": 3.3,
@@ -17347,14 +17347,14 @@
    ]
   },
   {
-   "a": "X21",
-   "ap": null,
-   "b": "M4",
-   "bp": null,
+   "from": "X21",
+   "from_pin": null,
+   "to": "M4",
+   "to_pin": null,
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 0.75,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G35"
    ],
    "current": 3.3,
@@ -17407,14 +17407,14 @@
    ]
   },
   {
-   "a": "M4",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "M4",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.75,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
     "G36"
    ],
    "current": 3.3,
@@ -17443,14 +17443,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "24",
-   "b": "M5",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "24",
+   "to": "M5",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G37"
    ],
    "current": null,
@@ -17511,14 +17511,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "24",
-   "b": "M6",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "24",
+   "to": "M6",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G37"
    ],
    "current": null,
@@ -17579,14 +17579,14 @@
    ]
   },
   {
-   "a": "F2",
-   "ap": null,
-   "b": "M5",
-   "bp": null,
+   "from": "F2",
+   "from_pin": null,
+   "to": "M5",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 1.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G38"
    ],
    "current": 6.5,
@@ -17647,14 +17647,14 @@
    ]
   },
   {
-   "a": "M5",
-   "ap": null,
-   "b": "X22",
-   "bp": null,
+   "from": "M5",
+   "from_pin": null,
+   "to": "X22",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 1.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G38"
    ],
    "current": 6.5,
@@ -17683,14 +17683,14 @@
    ]
   },
   {
-   "a": "X22",
-   "ap": null,
-   "b": "PELT",
-   "bp": null,
+   "from": "X22",
+   "from_pin": null,
+   "to": "PELT",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 1.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G38"
    ],
    "current": 6.5,
@@ -17719,14 +17719,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "25",
-   "b": "M6",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "25",
+   "to": "M6",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G39"
    ],
    "current": null,
@@ -17783,14 +17783,14 @@
    ]
   },
   {
-   "a": "U5",
-   "ap": "26",
-   "b": "M6",
-   "bp": null,
+   "from": "U5",
+   "from_pin": "26",
+   "to": "M6",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G40"
    ],
    "current": null,
@@ -17867,14 +17867,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J3-4",
-   "b": "X23",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J3-4",
+   "to": "X23",
+   "to_pin": null,
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G41"
    ],
    "current": null,
@@ -17983,14 +17983,14 @@
    ]
   },
   {
-   "a": "X23",
-   "ap": null,
-   "b": "U4",
-   "bp": "J3-9",
+   "from": "X23",
+   "from_pin": null,
+   "to": "U4",
+   "to_pin": "J3-9",
    "kind": "signal",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G42"
    ],
    "current": null,
@@ -18075,14 +18075,14 @@
    ]
   },
   {
-   "a": "X22",
-   "ap": null,
-   "b": "M5",
-   "bp": null,
+   "from": "X22",
+   "from_pin": null,
+   "to": "M5",
+   "to_pin": null,
    "kind": "switched",
-   "volt": 12.0,
-   "wire": 1.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G43"
    ],
    "current": 6.5,
@@ -18111,14 +18111,14 @@
    ]
   },
   {
-   "a": "M5",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "M5",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 1.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G44"
    ],
    "current": 6.5,
@@ -18171,14 +18171,14 @@
    ]
   },
   {
-   "a": "F2",
-   "ap": null,
-   "b": "M6",
-   "bp": null,
+   "from": "F2",
+   "from_pin": null,
+   "to": "M6",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 1.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G45"
    ],
    "current": 6.5,
@@ -18239,14 +18239,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "M6",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "M6",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 1.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G45",
     "G46"
    ],
@@ -18300,14 +18300,14 @@
    ]
   },
   {
-   "a": "M6",
-   "ap": null,
-   "b": "X22",
-   "bp": null,
+   "from": "M6",
+   "from_pin": null,
+   "to": "X22",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 1.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 1.5,
+   "connections": [
     "G45"
    ],
    "current": 6.5,
@@ -18352,14 +18352,14 @@
    ]
   },
   {
-   "a": "U1",
-   "ap": null,
-   "b": "M6",
-   "bp": null,
+   "from": "U1",
+   "from_pin": null,
+   "to": "M6",
+   "to_pin": null,
    "kind": "power",
-   "volt": 5.0,
-   "wire": null,
-   "lines": [
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
     "G46"
    ],
    "current": null,
@@ -18395,14 +18395,14 @@
    "route_badges": null
   },
   {
-   "a": "F2",
-   "ap": null,
-   "b": "X23",
-   "bp": null,
+   "from": "F2",
+   "from_pin": null,
+   "to": "X23",
+   "to_pin": null,
    "kind": "power",
-   "volt": 12.0,
-   "wire": 0.5,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G47"
    ],
    "current": 0.15,
@@ -18463,14 +18463,14 @@
    ]
   },
   {
-   "a": "F2",
-   "ap": null,
-   "b": "GND",
-   "bp": null,
+   "from": "F2",
+   "from_pin": null,
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G47"
    ],
    "current": 0.15,
@@ -18507,14 +18507,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "X23",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "X23",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": 0.5,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": 0.5,
+   "connections": [
     "G47"
    ],
    "current": 0.15,
@@ -18567,14 +18567,14 @@
    ]
   },
   {
-   "a": "M1",
-   "ap": null,
-   "b": "U5",
-   "bp": "27",
+   "from": "M1",
+   "from_pin": null,
+   "to": "U5",
+   "to_pin": "27",
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": null,
+   "connections": [
     "G48"
    ],
    "current": null,
@@ -18627,14 +18627,14 @@
    ]
   },
   {
-   "a": "X15",
-   "ap": null,
-   "b": "U5",
-   "bp": "27",
+   "from": "X15",
+   "from_pin": null,
+   "to": "U5",
+   "to_pin": "27",
    "kind": "signal",
-   "volt": 12.0,
-   "wire": null,
-   "lines": [
+   "volts": 12.0,
+   "cross_section_mm2": null,
+   "connections": [
     "G48"
    ],
    "current": null,
@@ -18679,14 +18679,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "U13",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "U13",
+   "to_pin": null,
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G49"
    ],
    "current": null,
@@ -18718,14 +18718,14 @@
    "route_badges": null
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "GND",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "GND",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "G49"
    ],
    "current": null,
@@ -18762,14 +18762,14 @@
    ]
   },
   {
-   "a": "U4",
-   "ap": "J1-1",
-   "b": "U14",
-   "bp": null,
+   "from": "U4",
+   "from_pin": "J1-1",
+   "to": "U14",
+   "to_pin": null,
    "kind": "power",
-   "volt": 3.3,
-   "wire": null,
-   "lines": [
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
     "G49"
    ],
    "current": null,
@@ -18805,14 +18805,14 @@
    "route_badges": null
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "U13",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "U13",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "G49"
    ],
    "current": null,
@@ -18885,14 +18885,14 @@
    ]
   },
   {
-   "a": "GND",
-   "ap": null,
-   "b": "U14",
-   "bp": null,
+   "from": "GND",
+   "from_pin": null,
+   "to": "U14",
+   "to_pin": null,
    "kind": "gnd",
-   "volt": null,
-   "wire": null,
-   "lines": [
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
     "G49"
    ],
    "current": null,

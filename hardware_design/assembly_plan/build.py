@@ -33,15 +33,15 @@ OUT_JSON = HERE / "connections.json"
 OUT_HTML = HERE / "assembly_plan.html"
 
 # Designators that appear as a part of their own in the plan (modules, ICs, switches, connectors)
-NODE_REF = re.compile(r"\b(U|Q|M|F|X|LS|JP)([1-9]\d*)\b")
+PART_REF = re.compile(r"\b(U|Q|M|F|X|LS|JP)([1-9]\d*)\b")
 # All designators (also resistors, capacitors, diodes)
 ANY_REF = re.compile(r"\b(R|C|D|U|Q|M|F|X|LS|JP|W)([1-9]\d*)\b")
 RANGE = re.compile(r"\b([A-Z]{1,2})(\d+)\s*–\s*(?:\1)?(\d+)\b")
 
 
 def cells(line):
-    parts = line.strip().strip("|").split("|")
-    return [p.strip() for p in parts]
+    pieces = line.strip().strip("|").split("|")
+    return [p.strip() for p in pieces]
 
 
 def expand_ranges(text):
@@ -142,8 +142,8 @@ def main():
 
     tables = parse_table_md(md)
     groups = {}
-    lines_out = []
-    parts = {}
+    connections = []
+    parts_list = {}
     esp_pins, mcp_pins, tiny_pins = {}, {}, {}
     esp_pin_rows, mcp_pin_rows, tiny_pin_rows = [], [], []
     nets = []
@@ -159,7 +159,7 @@ def main():
                 if len(r) < 9:
                     warnings.append(f"Row with too few columns: {r[0]}")
                     continue
-                lines_out.append({
+                connections.append({
                     "no": r[0], "group": sec[0] if sec else "",
                     "from": r[1], "to": r[2], "signal": r[3], "voltage": r[4],
                     "relative_to": r[5], "wiring": r[6], "prio": parse_prio(r[7]),
@@ -172,12 +172,12 @@ def main():
                          "prio": parse_prio(r[4]), "prio_text": r[4], "note": r[5] if len(r) > 5 else "",
                          "group": sec[0] if sec else ""}
                 if not refs:
-                    parts.setdefault("_none", []).append(entry)
+                    parts_list.setdefault("_none", []).append(entry)
                 prios = prio_per_ref(refs, r[4])
                 for k in refs:
-                    if k in parts:
+                    if k in parts_list:
                         warnings.append(f"Designator {k} appears twice in the parts lists")
-                    parts[k] = dict(entry, ref=k, prio=prios[k])
+                    parts_list[k] = dict(entry, ref=k, prio=prios[k])
         elif h[:4] == ["Pin", "Name", "Function", "No."]:
             for r in t["rows"]:
                 esp_pin_rows.append({"pin": r[0], "name": r[1], "function": r[2], "no": r[3], "prio": r[4]})
@@ -212,23 +212,23 @@ def main():
         warnings.append("Priorities not found in the project plan")
 
     # ---- Parts of the plan ----
-    nodes = {}
-    for nid, n in layout["nodes"].items():
-        p = parts.get(nid)
-        node = dict(n, id=nid)
+    parts = {}
+    for pid, n in layout["parts"].items():
+        p = parts_list.get(pid)
+        part = dict(n, id=pid)
         if p:
-            node.setdefault("label", p["part"])
-            node["ref"] = nid
-            node["part"] = p["part"]
-            node["value"] = p["value"]
-            node["form_factor"] = p["form_factor"]
-            node["note"] = p["note"]
-            node["prio"] = p["prio"]
-        elif not n.get("external") and nid != "GND":
-            warnings.append(f"{nid} is in the layout but missing from the parts lists")
-        node.setdefault("label", nid)
-        node["w"], node["h"] = route.node_size(node)
-        nodes[nid] = node
+            part.setdefault("label", p["part"])
+            part["ref"] = pid
+            part["part"] = p["part"]
+            part["value"] = p["value"]
+            part["form_factor"] = p["form_factor"]
+            part["note"] = p["note"]
+            part["prio"] = p["prio"]
+        elif not n.get("external") and pid != "GND":
+            warnings.append(f"{pid} is in the layout but missing from the parts lists")
+        part.setdefault("label", pid)
+        part["w"], part["h"] = route.part_size(part)
+        parts[pid] = part
 
     # Names of the zones from the headings of the connection table, not a second time in the layout
     zones = {}
@@ -242,22 +242,22 @@ def main():
 
     def resolve_ref(ref):
         ref = owners.get(ref, ref)
-        return ref if ref in nodes else None
+        return ref if ref in parts else None
 
-    def find_nodes(seg):
+    def find_parts(seg):
         """All parts in a text segment, with their position."""
         hits = []
-        for m in NODE_REF.finditer(seg):
-            nid = resolve_ref(m.group(0))
-            if nid:
-                hits.append((m.start(), m.end(), nid, m.group(0)))
-            elif m.group(0) not in parts:
+        for m in PART_REF.finditer(seg):
+            pid = resolve_ref(m.group(0))
+            if pid:
+                hits.append((m.start(), m.end(), pid, m.group(0)))
+            elif m.group(0) not in parts_list:
                 warnings.append(f"Unknown designator {m.group(0)}")
         for rx, target in alias_res:
             for m in rx.finditer(seg):
-                nid = m.expand(target) if "\\" in target else target
-                if nid in nodes:
-                    hits.append((m.start(), m.end(), nid, m.group(0)))
+                pid = m.expand(target) if "\\" in target else target
+                if pid in parts:
+                    hits.append((m.start(), m.end(), pid, m.group(0)))
         hits.sort(key=lambda h: (h[0], -(h[1] - h[0])))
         out = []
         for h in hits:
@@ -273,39 +273,39 @@ def main():
                 merged.append(h)
         return merged
 
-    def pin_for(nid, token, tail):
+    def pin_for(pid, token, tail):
         """Pin of a part from the text right after it."""
-        if nid == "U4":
+        if pid == "U4":
             m = re.search(r"GPIO\d+|J[13]-\d+", token + " " + tail)
             if m:
                 return esp_pins.get(m.group(0), m.group(0) if m.group(0).startswith("J") else None)
             for net, (pn, pin) in layout["net_pins"].items():
-                if pn == nid and net in token:
+                if pn == pid and net in token:
                     return pin
-        if nid == "U5":
+        if pid == "U5":
             m = re.search(r"GP[AB]\d", token + " " + tail)
             if m:
                 return mcp_pins.get(m.group(0))
             m = re.search(r"\bPin (\d+)", tail)
             if m:
                 return m.group(1)
-        if nid == "U2":
+        if pid == "U2":
             m = re.search(r"\bPin (\d+)", tail)
             if m:
                 return m.group(1)
             m = re.search(r"PB\d", token + " " + tail)
             if m:
                 return tiny_pins.get(m.group(0))
-        if nid in ("U6", "U7"):
+        if pid in ("U6", "U7"):
             m = re.search(r"\((?:Pin )?(\d+)\)", tail)
             if m:
                 return m.group(1)
         return None
 
-    by_no = {l["no"]: l for l in lines_out}
+    by_no = {conn["no"]: conn for conn in connections}
 
-    def kind_of(line):
-        sig, wiring, voltage_text, rel = line["signal"], line["wiring"], line["voltage"], line["relative_to"]
+    def kind_of(conn):
+        sig, wiring, voltage_text, rel = conn["signal"], conn["wiring"], conn["voltage"], conn["relative_to"]
         for _ in range(3):  # resolve "same as F07"
             m = re.match(r"same as ([A-G]\d{2})", sig)
             if m and m.group(1) in by_no:
@@ -318,84 +318,84 @@ def main():
             re.search(r"^`\+|\bsupply\b|\bbuffer\b|\breturn\b|\blogic\b|\bcurrents?\b(?! on)|\d+(\.\d+)?\s?A\b", sig, re.I))
         if re.search(r"\bfeedback\b|\benable\b|\binterrupt\b|\bheartbeat\b|\bgate drive\b|\b1-Wire\b", sig, re.I):
             is_power = False
-        volt = None
+        volts = None
         m = re.search(r"(\d+(?:\.\d+)?) V", voltage_text)
         if m:
-            volt = float(m.group(1))
+            volts = float(m.group(1))
         mm = re.search(r"(\d+(?:\.\d+)?) mm²", wiring)
-        wire = float(mm.group(1)) if mm else None
+        cross_section_mm2 = float(mm.group(1)) if mm else None
         switched = "switched" in rel
         current = max_current(sig)
         return {
             "kind": ("switched" if switched else "power") if is_power or switched else "signal",
-            "volt": volt,
-            "wire": wire,
+            "volts": volts,
+            "cross_section_mm2": cross_section_mm2,
             "current": current,
             "high_current": current is not None and current >= BREADBOARD_A,
             "wiring_resolved": wiring,
         }
 
     # ---- Resolve the connections ----
-    edges = {}
-    for ln in lines_out:
-        text = expand_ranges(ln["from"]) + " → " + expand_ranges(ln["to"])
+    links = {}
+    for conn in connections:
+        text = expand_ranges(conn["from"]) + " → " + expand_ranges(conn["to"])
         segs = [s for s in text.split("→")]
-        resolved = []  # list of segments: [(nid, pin)]
+        resolved = []  # list of segments: [(pid, pin)]
         last = None
         for seg in segs:
-            hits = find_nodes(seg)
+            hits = find_parts(seg)
             if not hits:
                 # output pin of a part in the segment before ("→ B1 (Pin 18)")
                 m = re.search(r"\((?:Pin )?(\d+)\)", seg)
                 if m and last and last[0] in ("U6", "U7"):
                     last[2] = m.group(1)
                 continue
-            seg_nodes = []
-            for k, (s, e, nid, token) in enumerate(hits):
+            seg_parts = []
+            for k, (s, e, pid, token) in enumerate(hits):
                 tail = seg[e: hits[k + 1][0] if k + 1 < len(hits) else len(seg)]
-                pin = pin_for(nid, token, tail)
-                same = [x for x in seg_nodes if x[0] == nid]
+                pin = pin_for(pid, token, tail)
+                same = [x for x in seg_parts if x[0] == pid]
                 if same:
                     same[0][1] = same[0][1] or pin
                     continue
-                seg_nodes.append([nid, pin, None])  # id, input pin, output pin
-            resolved.append(seg_nodes)
-            last = seg_nodes[-1]
-        ln["parts"] = sorted({e[0] for seg in resolved for e in seg})
-        ln["small_parts"] = sorted({m.group(0) for m in ANY_REF.finditer(ln["from"] + " " + ln["to"] + " " + ln["remarks"])
-                                   if m.group(0) in parts and m.group(0) not in nodes},
+                seg_parts.append([pid, pin, None])  # id, input pin, output pin
+            resolved.append(seg_parts)
+            last = seg_parts[-1]
+        conn["parts"] = sorted({e[0] for seg in resolved for e in seg})
+        conn["small_parts"] = sorted({m.group(0) for m in ANY_REF.finditer(conn["from"] + " " + conn["to"] + " " + conn["remarks"])
+                                   if m.group(0) in parts_list and m.group(0) not in parts},
                                   key=lambda k: (k[0], int(re.sub(r"\D", "", k) or 0)))
-        ln.update(kind_of(ln))
-        wiring_resolved = ln.pop("wiring_resolved")
-        ln["links"] = []
+        conn.update(kind_of(conn))
+        wiring_resolved = conn.pop("wiring_resolved")
+        conn["links"] = []
         for a_seg, b_seg in zip(resolved, resolved[1:]):
             for a in a_seg:
                 for b in b_seg:
                     if a[0] == b[0]:
                         continue
-                    kind = "gnd" if "GND" in (a[0], b[0]) else ln["kind"]
-                    volt = None if kind == "gnd" else ln["volt"]
-                    ap = a[2] or a[1]
-                    bp = b[1]
-                    key = (a[0], ap, b[0], bp, kind, volt)
-                    rkey = (b[0], bp, a[0], ap, kind, volt)
-                    if rkey in edges:
+                    kind = "gnd" if "GND" in (a[0], b[0]) else conn["kind"]
+                    volts = None if kind == "gnd" else conn["volts"]
+                    from_pin = a[2] or a[1]
+                    to_pin = b[1]
+                    key = (a[0], from_pin, b[0], to_pin, kind, volts)
+                    rkey = (b[0], to_pin, a[0], from_pin, kind, volts)
+                    if rkey in links:
                         key = rkey
-                    e = edges.setdefault(key, {"a": key[0], "ap": key[1], "b": key[2], "bp": key[3],
-                                               "kind": kind, "volt": volt, "wire": ln["wire"], "lines": [],
+                    e = links.setdefault(key, {"from": key[0], "from_pin": key[1], "to": key[2], "to_pin": key[3],
+                                               "kind": kind, "volts": volts, "cross_section_mm2": conn["cross_section_mm2"], "connections": [],
                                                "current": None, "high_current": False})
-                    if ln["wire"] and (not e["wire"] or ln["wire"] > e["wire"]):
-                        e["wire"] = ln["wire"]
-                    if ln["current"] is not None and (e["current"] is None or ln["current"] > e["current"]):
-                        e["current"] = ln["current"]
-                        e["high_current"] = ln["high_current"]
-                    if ln["no"] not in e["lines"]:
-                        e["lines"].append(ln["no"])
-                    ln["links"].append(f"{a[0]}–{b[0]}")
-        if not ln["parts"]:
-            warnings.append(f"{ln['no']}: no part recognized ({ln['from']} → {ln['to']})")
-        if ln["kind"] != "signal" and re.search(r"\bwires?\b|mm²", wiring_resolved, re.I) and ln["current"] is None:
-            warnings.append(f"{ln['no']}: power connection without a current in “Signal / current” "
+                    if conn["cross_section_mm2"] and (not e["cross_section_mm2"] or conn["cross_section_mm2"] > e["cross_section_mm2"]):
+                        e["cross_section_mm2"] = conn["cross_section_mm2"]
+                    if conn["current"] is not None and (e["current"] is None or conn["current"] > e["current"]):
+                        e["current"] = conn["current"]
+                        e["high_current"] = conn["high_current"]
+                    if conn["no"] not in e["connections"]:
+                        e["connections"].append(conn["no"])
+                    conn["links"].append(f"{a[0]}–{b[0]}")
+        if not conn["parts"]:
+            warnings.append(f"{conn['no']}: no part recognized ({conn['from']} → {conn['to']})")
+        if conn["kind"] != "signal" and re.search(r"\bwires?\b|mm²", wiring_resolved, re.I) and conn["current"] is None:
+            warnings.append(f"{conn['no']}: power connection without a current in “Signal / current” "
                             f"(needed for the mark “not via the breadboard”)")
 
     # ---- External cables ----
@@ -403,19 +403,19 @@ def main():
     #    ("external" or "on_cable" in the layout).
     # 2. From the layout: cables that have no connection of their own in the table (e.g. X4 → matrix),
     #    and labels.
-    edge_list = []
-    for i, e in enumerate(edges.values()):
+    link_list = []
+    for i, e in enumerate(links.values()):
         e["id"] = f"e{i}"
-        edge_list.append(e)
-    pairs = {frozenset((e["a"], e["b"])) for e in edge_list}
-    outside = {nid for nid, n in nodes.items() if n.get("external") or n.get("on_cable")}
-    is_conn = lambda nid: re.fullmatch(r"X\d+", nid) is not None
-    lines_of = {}
-    for e in edge_list:
-        a, b = e["a"], e["b"]
+        link_list.append(e)
+    pairs = {frozenset((e["from"], e["to"])) for e in link_list}
+    outside = {pid for pid, n in parts.items() if n.get("external") or n.get("on_cable")}
+    is_conn = lambda pid: re.fullmatch(r"X\d+", pid) is not None
+    connections_of = {}
+    for e in link_list:
+        a, b = e["from"], e["to"]
         if (is_conn(a) and b in outside) or (is_conn(b) and a in outside):
             x, other = (a, b) if is_conn(a) else (b, a)
-            lines_of.setdefault((x, other), set()).update(e["lines"])
+            connections_of.setdefault((x, other), set()).update(e["connections"])
     from_layout = {frozenset((c["from"], c["to"])): c for c in layout["cables"]}
     cables = []
     k = 0
@@ -426,14 +426,14 @@ def main():
             cab["id"] = f"c{k}"
             k += 1
         cables.append(cab)
-    for (x, other), nos in sorted(lines_of.items(), key=lambda kv: (int(kv[0][0][1:]), kv[0][1])):
+    for (x, other), nos in sorted(connections_of.items(), key=lambda kv: (int(kv[0][0][1:]), kv[0][1])):
         if frozenset((x, other)) in from_layout:
             continue
         nos = sorted(nos)
-        conn = connectors.get(x)
+        connector = connectors.get(x)
         direct = any(re.search(rf"\b{x}\b", by_no[n]["from"] + " " + by_no[n]["to"]) for n in nos)
-        if conn and direct:
-            label = f"{conn['to']}, {conn['poles']}-pin. Initial assembly: {conn['initial_assembly']}. Final assembly: {conn['final_assembly']}"
+        if connector and direct:
+            label = f"{connector['to']}, {connector['poles']}-pin. Initial assembly: {connector['initial_assembly']}. Final assembly: {connector['final_assembly']}"
         else:
             label = by_no[nos[0]]["wiring"]
         ps = [by_no[n]["prio"] for n in nos if by_no[n]["prio"].isdigit()]
@@ -442,7 +442,7 @@ def main():
     # current of a cable: highest current at its connector X…
     for c in cables:
         x = c["from"] if is_conn(c["from"]) else c["to"]
-        ss = [e["current"] for e in edge_list if x in (e["a"], e["b"]) and e["current"] is not None]
+        ss = [e["current"] for e in link_list if x in (e["from"], e["to"]) and e["current"] is not None]
         c["current"] = max(ss) if ss else None
         c["high_current"] = c["current"] is not None and c["current"] >= BREADBOARD_A
     have = {c["from"] for c in cables} | {c["to"] for c in cables}
@@ -454,22 +454,22 @@ def main():
     def is_supply(e):
         if e["kind"] != "power":
             return False
-        for n_, p_ in ((e["a"], e["ap"]), (e["b"], e["bp"])):
-            if n_ == "U1" and e["volt"] == 5.0:
+        for n_, p_ in ((e["from"], e["from_pin"]), (e["to"], e["to_pin"])):
+            if n_ == "U1" and e["volts"] == 5.0:
                 return True
             if n_ == "U4" and p_ == "J1-1":
                 return True
         return False
 
-    routable = list(edge_list) + \
-               [dict(a=c["from"], ap=None, b=c["to"], bp=None, kind="cable", volt=None, id=c["id"])
+    routable = list(link_list) + \
+               [{"from": c["from"], "from_pin": None, "to": c["to"], "to_pin": None, "kind": "cable", "volts": None, "id": c["id"]}
                 for c in cables if not c["duplicate"]]
-    for e in edge_list:
+    for e in link_list:
         e["supply"] = is_supply(e)
     t0 = time.time()
-    r_all = route.route_all(nodes, routable, layout["canvas"], skip=set(), zones=zones)
-    r_flag = route.route_all(nodes, routable, layout["canvas"], skip={e["id"] for e in edge_list if e["supply"]}, zones=zones)
-    for e in edge_list:
+    r_all = route.route_all(parts, routable, layout["canvas"], skip=set(), zones=zones)
+    r_flag = route.route_all(parts, routable, layout["canvas"], skip={e["id"] for e in link_list if e["supply"]}, zones=zones)
+    for e in link_list:
         e["route"] = r_all.get(e["id"])
         e["route_badges"] = r_flag.get(e["id"])
     for c in cables:
@@ -482,7 +482,7 @@ def main():
     print(f"Routing: {time.time() - t0:.1f} s")
 
     # ---- Checks ----
-    nos = [l["no"] for l in lines_out]
+    nos = [conn["no"] for conn in connections]
     for no in {n for n in nos if nos.count(n) > 1}:
         warnings.append(f"Connection {no} appears more than once in the table")
     known_nos = set(nos)
@@ -490,16 +490,16 @@ def main():
         for no in re.findall(r"\b[A-G]\d{2}\b", r["no"]):
             if no not in known_nos:
                 warnings.append(f"Pinout {r['pin']} refers to {no}, but there is no such connection")
-    all_text = "\n".join(l["from"] + " " + l["to"] + " " + l["remarks"] + " " + l["signal"] for l in lines_out)
+    all_text = "\n".join(conn["from"] + " " + conn["to"] + " " + conn["remarks"] + " " + conn["signal"] for conn in connections)
     all_text = expand_ranges(all_text)
     mentioned = {m.group(0) for m in ANY_REF.finditer(all_text)}
-    for k, p in parts.items():
+    for k, p in parts_list.items():
         if k == "_none" or k.startswith("W"):
             continue
-        if k not in mentioned and k not in nodes:
+        if k not in mentioned and k not in parts:
             warnings.append(f"{k} ({p['part']}) is in the parts list but in no connection")
     for k in mentioned:
-        if k not in parts and k not in nodes and not k.startswith("W"):
+        if k not in parts_list and k not in parts and not k.startswith("W"):
             warnings.append(f"{k} appears in a connection but is missing from the parts lists")
     # pins used twice in the pinouts
     seen = {}
@@ -509,20 +509,20 @@ def main():
                 warnings.append(f"{g} appears twice in the pinout of the ESP32")
             seen[g] = r["pin"]
     # parts in the layout without any link
-    connected = {e["a"] for e in edges.values()} | {e["b"] for e in edges.values()} | \
+    connected = {e["from"] for e in links.values()} | {e["to"] for e in links.values()} | \
                 {c["from"] for c in cables} | {c["to"] for c in cables}
-    for nid in nodes:
-        if nid not in connected:
-            warnings.append(f"{nid} ({nodes[nid]['label']}) has no link in the plan")
+    for pid in parts:
+        if pid not in connected:
+            warnings.append(f"{pid} ({parts[pid]['label']}) has no link in the plan")
 
     # small parts per part
-    for nid, n in nodes.items():
-        n["owned"] = sorted([k for k, o in owners.items() if o == nid])
-        n["connections"] = [l["no"] for l in lines_out if nid in l["parts"]]
-        n["connections"] += [f"Cable {c['from']}–{c['to']}" for c in cables if nid in (c["from"], c["to"])]
-        n["high_current"] = [l["no"] for l in lines_out if nid in l["parts"] and l["high_current"]]
+    for pid, n in parts.items():
+        n["owned"] = sorted([k for k, o in owners.items() if o == pid])
+        n["connections"] = [conn["no"] for conn in connections if pid in conn["parts"]]
+        n["connections"] += [f"Cable {c['from']}–{c['to']}" for c in cables if pid in (c["from"], c["to"])]
+        n["high_current"] = [conn["no"] for conn in connections if pid in conn["parts"] and conn["high_current"]]
         if not n.get("prio"):
-            ps = [l["prio"] for l in lines_out if nid in l["parts"] and l["prio"].isdigit()]
+            ps = [conn["prio"] for conn in connections if pid in conn["parts"] and conn["prio"].isdigit()]
             n["prio"] = min(ps) if ps else ""
 
     warnings = sorted(set(warnings))
@@ -536,11 +536,11 @@ def main():
         "zones": zones,
         "grid": route.G,
         "canvas": layout["canvas"],
-        "parts": nodes,
-        "small_parts": {k: v for k, v in parts.items() if k != "_none" and k not in nodes},
-        "other_parts": parts.get("_none", []),
-        "connections": lines_out,
-        "links": edge_list,
+        "parts": parts,
+        "small_parts": {k: v for k, v in parts_list.items() if k != "_none" and k not in parts},
+        "other_parts": parts_list.get("_none", []),
+        "connections": connections,
+        "links": link_list,
         "cables": cables,
         "pins": {"U4": esp_pin_rows, "U5": mcp_pin_rows, "U2": tiny_pin_rows},
         "warnings": warnings,
@@ -550,8 +550,8 @@ def main():
         "/*__DATA__*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
     OUT_HTML.write_text(html, encoding="utf-8")
 
-    print(f"{len(lines_out)} connections, {len(nodes)} parts in the plan, {len(edges)} links, "
-          f"{len(parts)} designators in the parts lists")
+    print(f"{len(connections)} connections, {len(parts)} parts in the plan, {len(links)} links, "
+          f"{len(parts_list)} designators in the parts lists")
     if warnings:
         print(f"{len(warnings)} warnings:")
         for w in warnings:

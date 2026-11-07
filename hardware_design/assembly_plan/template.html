@@ -108,17 +108,17 @@ dl.facts dt { color: var(--muted); font-size: 13px; }
 dl.facts dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
 .prio-pill { display: inline-block; font: 600 12px var(--f-mono); border-radius: 6px; padding: 1px 6px; background: var(--accent-soft); color: var(--accent); }
 .prio-pill.later { background: var(--bg); color: var(--muted); border: 1px solid var(--line); }
-.lines { display: flex; flex-direction: column; gap: 6px; }
-details.ln { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
-details.ln summary { list-style: none; display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: baseline; padding: 7px 10px; cursor: pointer; }
-details.ln summary::-webkit-details-marker { display: none; }
-details.ln summary:focus-visible { outline: 2px solid var(--accent); border-radius: 8px; }
-details.ln .no { font: 600 13px var(--f-mono); }
-details.ln .what { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
-details.ln .what .sw { margin-right: 6px; vertical-align: middle; }
-details.ln .body { padding: 0 10px 10px 58px; font-size: 13px; line-height: 1.5; }
-details.ln .body div { margin-top: 4px; }
-details.ln .body b { font-weight: 600; color: var(--muted); font-size: 12px; }
+.connections { display: flex; flex-direction: column; gap: 6px; }
+details.conn { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+details.conn summary { list-style: none; display: grid; grid-template-columns: 40px 1fr auto; gap: 8px; align-items: baseline; padding: 7px 10px; cursor: pointer; }
+details.conn summary::-webkit-details-marker { display: none; }
+details.conn summary:focus-visible { outline: 2px solid var(--accent); border-radius: 8px; }
+details.conn .no { font: 600 13px var(--f-mono); }
+details.conn .what { min-width: 0; overflow-wrap: anywhere; font-size: 13px; }
+details.conn .what .sw { margin-right: 6px; vertical-align: middle; }
+details.conn .body { padding: 0 10px 10px 58px; font-size: 13px; line-height: 1.5; }
+details.conn .body div { margin-top: 4px; }
+details.conn .body b { font-weight: 600; color: var(--muted); font-size: 12px; }
 .part-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .part-chip { font: 600 12px var(--f-mono); border-radius: 6px; padding: 3px 7px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
 .part-chip:hover { border-color: var(--accent); }
@@ -129,7 +129,7 @@ table.pins td:first-child { font-family: var(--f-mono); white-space: nowrap; }
 table.pins td:nth-child(2) { font-family: var(--f-mono); white-space: nowrap; color: var(--muted); }
 table.pins tr.free td { color: var(--muted); }
 .legend { display: grid; grid-template-columns: 28px 1fr; gap: 6px 10px; align-items: center; font-size: 13px; }
-ul.hints { padding-left: 18px; margin: 6px 0; line-height: 1.5; }
+ul.warnings { padding-left: 18px; margin: 6px 0; line-height: 1.5; }
 .back { font: 500 13px var(--f-body); border: 0; background: none; color: var(--accent); cursor: pointer; padding: 0; margin-bottom: 10px; }
 a { color: var(--accent); }
 .stats { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
@@ -139,32 +139,32 @@ a { color: var(--accent); }
 /* SVG */
 .zone rect { fill: var(--zone); stroke: var(--line); stroke-width: 1.2; }
 .zone text { font-family: var(--f-display); font-weight: 600; font-size: 15px; letter-spacing: .06em; fill: var(--muted); text-transform: uppercase; }
-.edge path.vis { fill: none; stroke-linecap: round; }
-.edge path.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
+.link path.vis { fill: none; stroke-linecap: round; }
+.link path.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
 /* From 1 A: link with a border in the warning color (“not via the breadboard”) */
-.edge path.border { fill: none; stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
-.edge path.border.inner { stroke: var(--zone); }
-.no-high-current .edge path.border { display: none; }
+.link path.border { fill: none; stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
+.link path.border.inner { stroke: var(--zone); }
+.no-high-current .link path.border { display: none; }
 .badge.gnd.hi rect { stroke: var(--warn); stroke-width: 2.2; fill: var(--warn-soft); }
 .no-high-current .badge.gnd.hi rect { stroke: var(--gnd); stroke-width: 1.2; fill: var(--surface); }
 .sw.border { position: relative; border-top-width: 3px; box-shadow: 0 -3px 0 1px var(--zone), 0 -3px 0 3px var(--warn); margin-top: 4px; }
 .hi-pill { display: inline-block; font: 600 11px var(--f-mono); border-radius: 6px; padding: 1px 6px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
 .hiwarn { margin: 12px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); font-size: 13px; line-height: 1.5; }
 .hiwarn b { color: var(--warn); }
-.edge:hover path.vis { stroke-width: calc(var(--sw) + 2px); }
-.node { cursor: pointer; }
-.node .lbl { font-family: var(--f-mono); font-weight: 600; font-size: 12px; fill: var(--ink); }
-.node .lbl2 { font-family: var(--f-body); font-size: 11px; fill: var(--muted); }
-.node .ptxt { font-family: var(--f-mono); font-size: 8.5px; fill: var(--on-part); }
-.node .ptxt.dim { opacity: .45; }
-.node .pnum { font-family: var(--f-mono); font-size: 8px; fill: var(--muted); }
-.node .on { fill: var(--on-part); font-family: var(--f-mono); font-weight: 600; font-size: 11px; }
-.node .on2 { fill: var(--on-part); font-family: var(--f-body); font-size: 10px; opacity: .85; }
-.node .sel { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 5 3; opacity: 0; }
-.node.selected .sel { opacity: 1; }
-.node:hover .sel { opacity: .6; }
-.node:focus { outline: none; }
-.node:focus-visible .sel { opacity: 1; }
+.link:hover path.vis { stroke-width: calc(var(--sw) + 2px); }
+.part { cursor: pointer; }
+.part .lbl { font-family: var(--f-mono); font-weight: 600; font-size: 12px; fill: var(--ink); }
+.part .lbl2 { font-family: var(--f-body); font-size: 11px; fill: var(--muted); }
+.part .ptxt { font-family: var(--f-mono); font-size: 8.5px; fill: var(--on-part); }
+.part .ptxt.dim { opacity: .45; }
+.part .pnum { font-family: var(--f-mono); font-size: 8px; fill: var(--muted); }
+.part .on { fill: var(--on-part); font-family: var(--f-mono); font-weight: 600; font-size: 11px; }
+.part .on2 { fill: var(--on-part); font-family: var(--f-body); font-size: 10px; opacity: .85; }
+.part .sel { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 5 3; opacity: 0; }
+.part.selected .sel { opacity: 1; }
+.part:hover .sel { opacity: .6; }
+.part:focus { outline: none; }
+.part:focus-visible .sel { opacity: 1; }
 .pinmark { fill: var(--accent); }
 .badge rect { fill: var(--surface); stroke: var(--gnd); stroke-width: 1.2; }
 .badge text { font: 600 10px var(--f-mono); fill: var(--ink); }
@@ -176,7 +176,7 @@ a { color: var(--accent); }
 .faded { opacity: .09; }
 .ghost { opacity: .42; }
 .hidden { display: none; }
-@media (prefers-reduced-motion: no-preference) { .node, .edge { transition: opacity .18s ease; } }
+@media (prefers-reduced-motion: no-preference) { .part, .link { transition: opacity .18s ease; } }
 
 @media (max-width: 860px) {
   main.stage { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; }
@@ -210,7 +210,7 @@ a { color: var(--accent); }
   </div></div>
   <main class="stage">
     <div class="canvas" id="canvas">
-      <svg id="plan" role="img" aria-label="Assembly plan with all parts and links"><g id="world"><g id="zones"></g><g id="edges"></g><g id="nodes"></g></g></svg>
+      <svg id="plan" role="img" aria-label="Assembly plan with all parts and links"><g id="world"><g id="zones"></g><g id="links"></g><g id="parts"></g></g></svg>
       <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" class="wide" id="zfit">Whole plan</button></div>
     </div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -222,7 +222,7 @@ const DATA = /*__DATA__*/null;
 const REPO = "https://github.com/Johannes-roth/paludarium/blob/main/";
 const NS = "http://www.w3.org/2000/svg";
 const N = DATA.parts;
-const LINES = Object.fromEntries(DATA.connections.map(l => [l.no, l]));
+const CONNECTIONS = Object.fromEntries(DATA.connections.map(l => [l.no, l]));
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const md = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<b>$1</b>')
   .replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, t, u) => {
@@ -284,7 +284,7 @@ function captionOf(n) {
 function fitText(s, n) { const max = Math.max(14, Math.floor((n.w + 44) / 7)); return s.length > max ? s.slice(0, max - 1) + "…" : s; }
 function below(n) { return t(0, n.h + 15, fitText(titleOf(n), n), "lbl") + t(0, n.h + 29, fitText(captionOf(n), n), "lbl2"); }
 
-function drawNode(n) {
+function drawPart(n) {
   const w = n.w, h = n.h; let s = "";
   switch (n.type) {
     case "psu":
@@ -392,25 +392,25 @@ function drawNode(n) {
 
 /* ---------- Links ---------- */
 const colorOf = e => e.kind === "gnd" ? "var(--gnd)" : e.kind === "cable" ? "var(--cable)" : e.kind === "signal" ? "var(--sig)" :
-  ({24: "var(--w24)", 12: "var(--w12)", 6: "var(--w6)", 5: "var(--w5)", 3.3: "var(--w33)"}[e.volt] || "var(--gnd)");
-const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.wire ? 1.2 + e.wire * 1.1 : 2;
+  ({24: "var(--w24)", 12: "var(--w12)", 6: "var(--w6)", 5: "var(--w5)", 3.3: "var(--w33)"}[e.volts] || "var(--gnd)");
+const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.cross_section_mm2 ? 1.2 + e.cross_section_mm2 * 1.1 : 2;
 const dashOf = e => e.kind === "switched" ? "7 4" : e.kind === "cable" ? "2 5" : "";
-const ALL_EDGES = DATA.links.map(e => ({ ...e, prio: minPrio(e.lines.map(no => LINES[no].prio)) }));
-const EDGES = ALL_EDGES
-  .concat(DATA.cables.filter(c => !c.duplicate).map(c => ({ a: c.from, b: c.to, kind: "cable", lines: [], label: c.label, prio: c.prio, id: c.id, route: c.route, route_badges: c.route_badges, current: c.current, high_current: c.high_current })));
+const ALL_LINKS = DATA.links.map(e => ({ ...e, prio: minPrio(e.connections.map(no => CONNECTIONS[no].prio)) }));
+const LINKS = ALL_LINKS
+  .concat(DATA.cables.filter(c => !c.duplicate).map(c => ({ from: c.from, to: c.to, kind: "cable", connections: [], label: c.label, prio: c.prio, id: c.id, route: c.route, route_badges: c.route_badges, current: c.current, high_current: c.high_current })));
 /* Ground and (optionally) supply as a sign on the part instead of a link */
 function badgesOf(id) {
   const out = [];
-  const g = ALL_EDGES.filter(e => e.kind === "gnd" && (e.a === id || e.b === id) && id !== "GND");
+  const g = ALL_LINKS.filter(e => e.kind === "gnd" && (e.from === id || e.to === id) && id !== "GND");
   if (g.length && !S.kinds.gnd) {
     const hi = g.filter(e => e.high_current), a = Math.max(0, ...hi.map(e => e.current));
-    out.push({ k: hi.length ? "gnd hi" : "gnd", txt: "⏚", tip: "to ground: " + [...new Set(g.flatMap(e => e.lines))].join(", ") +
+    out.push({ k: hi.length ? "gnd hi" : "gnd", txt: "⏚", tip: "to ground: " + [...new Set(g.flatMap(e => e.connections))].join(", ") +
       (hi.length ? `\nGround with up to ${fmtA(a)}: not via the breadboard` : ""), prio: minPrio(g.map(e => e.prio)) });
   }
   if (S.badges) {
     for (const [v, lab] of [[5, "5 V"], [3.3, "3.3 V"]]) {
-      const f = ALL_EDGES.filter(e => e.supply && e.volt === v && (e.a === id || e.b === id) && !(id === "U1" && v === 5) && !(id === "U4" && v === 3.3));
-      if (f.length) out.push({ k: v === 5 ? "v5" : "v33", txt: lab, tip: `${lab} via ` + [...new Set(f.flatMap(e => e.lines))].join(", "), prio: minPrio(f.map(e => e.prio)) });
+      const f = ALL_LINKS.filter(e => e.supply && e.volts === v && (e.from === id || e.to === id) && !(id === "U1" && v === 5) && !(id === "U4" && v === 3.3));
+      if (f.length) out.push({ k: v === 5 ? "v5" : "v33", txt: lab, tip: `${lab} via ` + [...new Set(f.flatMap(e => e.connections))].join(", "), prio: minPrio(f.map(e => e.prio)) });
     }
   }
   return out;
@@ -430,17 +430,17 @@ const svg = document.getElementById("plan"), world = document.getElementById("wo
 function build() {
   document.getElementById("zones").innerHTML = Object.entries(DATA.zones).map(([g, z]) =>
     `<g class="zone" data-g="${g}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14"/><text x="${z.x + 14}" y="${z.y + 22}">${esc(z.label)}</text></g>`).join("");
-  document.getElementById("nodes").innerHTML = Object.values(N).map(n =>
-    `<g class="node" data-id="${n.id}" transform="translate(${n.x},${n.y})" tabindex="0" role="button" aria-label="${esc(titleOf(n))}"><title>${esc(titleOf(n) + " – " + captionOf(n))}</title>${drawNode(n)}${drawBadges(n)}</g>`).join("");
-  document.getElementById("edges").innerHTML = EDGES.filter(e => !(S.badges && e.supply)).map(e => {
-    const a = N[e.a], b = N[e.b];
-    const pa = pinPos(a, e.ap) || sideAnchor(a, b), pb = pinPos(b, e.bp) || sideAnchor(b, a);
+  document.getElementById("parts").innerHTML = Object.values(N).map(n =>
+    `<g class="part" data-id="${n.id}" transform="translate(${n.x},${n.y})" tabindex="0" role="button" aria-label="${esc(titleOf(n))}"><title>${esc(titleOf(n) + " – " + captionOf(n))}</title>${drawPart(n)}${drawBadges(n)}</g>`).join("");
+  document.getElementById("links").innerHTML = LINKS.filter(e => !(S.badges && e.supply)).map(e => {
+    const a = N[e.from], b = N[e.to];
+    const pa = pinPos(a, e.from_pin) || sideAnchor(a, b), pb = pinPos(b, e.to_pin) || sideAnchor(b, a);
     const route = S.badges ? e.route_badges : e.route;
     const d = S.view === "orthogonal" && route ? orthoPath(route) : pathFor(pa, pb), sw = widthOf(e);
-    const tip = (e.kind === "cable" ? e.label : e.lines.map(no => `${no}: ${LINES[no].signal}`).join("\n")) + (e.high_current ? "\n⚠ " + HIGH_CURRENT_TXT : "");
+    const tip = (e.kind === "cable" ? e.label : e.connections.map(no => `${no}: ${CONNECTIONS[no].signal}`).join("\n")) + (e.high_current ? "\n⚠ " + HIGH_CURRENT_TXT : "");
     const border = e.high_current ? `<path class="border" d="${d}" stroke-width="${sw + 5}"/><path class="border inner" d="${d}" stroke-width="${sw + 1.6}"/>` : "";
-    const marks = [e.ap && pinPos(a, e.ap), e.bp && pinPos(b, e.bp)].filter(Boolean).map(p => `<circle class="pinmark" cx="${p.x}" cy="${p.y}" r="2.6"/>`).join("");
-    return `<g class="edge" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title>${border}<path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
+    const marks = [e.from_pin && pinPos(a, e.from_pin), e.to_pin && pinPos(b, e.to_pin)].filter(Boolean).map(p => `<circle class="pinmark" cx="${p.x}" cy="${p.y}" r="2.6"/>`).join("");
+    return `<g class="link" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title>${border}<path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
   }).join("");
 }
 
@@ -469,31 +469,31 @@ function drawBadges(n) {
 
 /* ---------- Filter ---------- */
 const prioOK = p => /^\d$/.test(p) ? +p <= S.prio : (p === "Option" || p === "Spare") ? S.option : true;
-const nodeOn = n => prioOK(n.prio || "") && S.groups[n.group];
+const partOn = n => prioOK(n.prio || "") && S.groups[n.group];
 function apply() {
-  const edgeOn = {}, touched = new Set();
-  for (const e of EDGES) {
-    const on = S.kinds[e.kind] && !(S.badges && e.supply) && prioOK(e.prio) && (S.groups[N[e.a].group] || S.groups[N[e.b].group]) && prioOK(N[e.a].prio || "") && prioOK(N[e.b].prio || "");
-    edgeOn[e.id] = on; if (on) { touched.add(e.a); touched.add(e.b); }
+  const linkOn = {}, touched = new Set();
+  for (const e of LINKS) {
+    const on = S.kinds[e.kind] && !(S.badges && e.supply) && prioOK(e.prio) && (S.groups[N[e.from].group] || S.groups[N[e.to].group]) && prioOK(N[e.from].prio || "") && prioOK(N[e.to].prio || "");
+    linkOn[e.id] = on; if (on) { touched.add(e.from); touched.add(e.to); }
   }
   let focus = null;
-  if (S.sel?.t === "node") { focus = new Set([S.sel.id]); EDGES.forEach(e => { if (edgeOn[e.id] && (e.a === S.sel.id || e.b === S.sel.id)) { focus.add(e.a); focus.add(e.b); } }); }
-  if (S.sel?.t === "edge") { const e = EDGES.find(x => x.id === S.sel.id); focus = new Set([e.a, e.b]); }
+  if (S.sel?.t === "part") { focus = new Set([S.sel.id]); LINKS.forEach(e => { if (linkOn[e.id] && (e.from === S.sel.id || e.to === S.sel.id)) { focus.add(e.from); focus.add(e.to); } }); }
+  if (S.sel?.t === "link") { const e = LINKS.find(x => x.id === S.sel.id); focus = new Set([e.from, e.to]); }
   const off = S.mode === "hide" ? "hidden" : "faded";
-  document.querySelectorAll(".node").forEach(el => {
-    const id = el.dataset.id, n = N[id], on = nodeOn(n), ghost = !on && touched.has(id);
+  document.querySelectorAll(".part").forEach(el => {
+    const id = el.dataset.id, n = N[id], on = partOn(n), ghost = !on && touched.has(id);
     el.classList.remove("faded", "hidden", "ghost");
-    el.classList.toggle("selected", S.sel?.t === "node" && S.sel.id === id);
+    el.classList.toggle("selected", S.sel?.t === "part" && S.sel.id === id);
     if (!on && !ghost) el.classList.add(off);
     else if (ghost) el.classList.add("ghost");
     else if (focus && !focus.has(id)) el.classList.add("faded");
   });
-  document.querySelectorAll(".edge").forEach(el => {
-    const id = el.dataset.id, e = EDGES.find(x => x.id === id);
+  document.querySelectorAll(".link").forEach(el => {
+    const id = el.dataset.id, e = LINKS.find(x => x.id === id);
     el.classList.remove("faded", "hidden");
-    if (!edgeOn[id]) el.classList.add(off === "hidden" || !S.kinds[e.kind] ? "hidden" : "faded");
-    else if (S.sel?.t === "node" && e.a !== S.sel.id && e.b !== S.sel.id) el.classList.add("faded");
-    else if (S.sel?.t === "edge" && S.sel.id !== id) el.classList.add("faded");
+    if (!linkOn[id]) el.classList.add(off === "hidden" || !S.kinds[e.kind] ? "hidden" : "faded");
+    else if (S.sel?.t === "part" && e.from !== S.sel.id && e.to !== S.sel.id) el.classList.add("faded");
+    else if (S.sel?.t === "link" && S.sel.id !== id) el.classList.add("faded");
   });
   document.querySelectorAll(".zone").forEach(el => el.classList.toggle("faded", !S.groups[el.dataset.g]));
   // Toolbar
@@ -541,9 +541,9 @@ function toolbar() {
 /* ---------- Detail panel ---------- */
 const panel = document.getElementById("panel");
 const prioPill = p => p ? `<span class="prio-pill ${/^\d$/.test(p) && +p <= S.prio ? "" : "later"}" title="${esc(DATA.priorities[p] || "")}">${/^\d$/.test(p) ? "Prio " + p : p}</span>` : "";
-function lineSw(l) { const e = { kind: l.kind, volt: l.volt }; return `<span class="sw ${l.kind === "switched" ? "dash" : ""}" style="border-color:${colorOf(e)}"></span>`; }
-function lineHtml(l, open) {
-  return `<details class="ln" ${open ? "open" : ""}><summary><span class="no">${esc(l.no)}</span><span class="what">${lineSw(l)}${md(l.signal)}${l.high_current ? ` <span class="hi-pill" title="${esc(HIGH_CURRENT_TXT)}">from 1 A</span>` : ""}</span>${prioPill(l.prio)}</summary><div class="body">
+function connectionSw(l) { const e = { kind: l.kind, volts: l.volts }; return `<span class="sw ${l.kind === "switched" ? "dash" : ""}" style="border-color:${colorOf(e)}"></span>`; }
+function connectionHtml(l, open) {
+  return `<details class="conn" ${open ? "open" : ""}><summary><span class="no">${esc(l.no)}</span><span class="what">${connectionSw(l)}${md(l.signal)}${l.high_current ? ` <span class="hi-pill" title="${esc(HIGH_CURRENT_TXT)}">from 1 A</span>` : ""}</span>${prioPill(l.prio)}</summary><div class="body">
     <div><b>From</b> ${md(l.from)}</div><div><b>To</b> ${md(l.to)}</div>
     <div><b>Voltage</b> ${md(l.voltage)} <b>Relative to</b> ${md(l.relative_to)}</div>
     <div><b>Wiring</b> ${md(l.wiring)}</div>${l.high_current ? `<div><b>Current</b> up to ${fmtA(l.current)}: not via the breadboard</div>` : ""}${l.remarks ? `<div><b>Remarks</b> ${md(l.remarks)}</div>` : ""}</div></details>`;
@@ -557,13 +557,13 @@ function bindChips() {
     const p = DATA.small_parts[b.dataset.r]; const box = panel.querySelector("#part-info");
     box.innerHTML = p ? `<div class="part-info"><b>${esc(b.dataset.r)}</b> · ${md(p.part)}: ${md(p.value)} <span class="sub">(${md(p.form_factor)})</span> ${prioPill(p.prio)}${p.note ? `<div>${md(p.note)}</div>` : ""}</div>` : "";
   });
-  panel.querySelectorAll("[data-goto]").forEach(a => a.onclick = ev => { ev.preventDefault(); select({ t: "node", id: a.dataset.goto }); });
+  panel.querySelectorAll("[data-goto]").forEach(a => a.onclick = ev => { ev.preventDefault(); select({ t: "part", id: a.dataset.goto }); });
 }
 function intro() {
-  const nLines = DATA.connections.length, nParts = Object.keys(DATA.small_parts).length + Object.keys(N).length;
+  const nConnections = DATA.connections.length, nParts = Object.keys(DATA.small_parts).length + Object.keys(N).length;
   return `<div class="eyebrow">How to read the plan</div><h2>Every connection from the connection table</h2>
   <p>Tap a part or a link to see values, pins and remarks. Drag to move the plan, zoom with the mouse wheel or two fingers.</p>
-  <div class="stats"><div><b>${nLines}</b>connections</div><div><b>${Object.keys(N).length}</b>parts in the plan</div><div><b>${Object.keys(DATA.small_parts).length}</b>small parts</div></div>
+  <div class="stats"><div><b>${nConnections}</b>connections</div><div><b>${Object.keys(N).length}</b>parts in the plan</div><div><b>${Object.keys(DATA.small_parts).length}</b>small parts</div></div>
   <h3>Colors of the links</h3><div class="legend">
     <span class="sw" style="border-color:var(--w24)"></span><span>24 V (fogger)</span>
     <span class="sw" style="border-color:var(--w12)"></span><span>12 V from the power supply</span>
@@ -580,18 +580,18 @@ function intro() {
     <span class="bdg hi">⏚</span><span>Ground with approx. 1 A or more, also not via the breadboard</span></div>
   <p class="sub">Thick lines are power wires, the thickness follows the cross-section. A dot on a chip marks the pin. Where links run together for a stretch, they belong to the same net, e.g. the same pin or the 5 V distribution.</p>
   <h3>Build by prio</h3><p>The numbers at the top dim what is added only in later stages (project plan, file project/project_plan.md).</p>
-  <h3>Check of the table</h3>${DATA.warnings.length ? `<ul class="hints">${DATA.warnings.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : `<p>No inconsistencies found: every connection has recognized parts, every designator appears in a connection, no pin is used twice.</p>`}
+  <h3>Check of the table</h3>${DATA.warnings.length ? `<ul class="warnings">${DATA.warnings.map(h => `<li>${md(h)}</li>`).join("")}</ul>` : `<p>No inconsistencies found: every connection has recognized parts, every designator appears in a connection, no pin is used twice.</p>`}
   <p class="sub">Generated on ${esc(DATA.generated.split("-").reverse().join("."))} from <a href="${REPO}${DATA.source}" target="_blank" rel="noopener">${esc(DATA.source)}</a>. Always make changes there, then generate the plan again.</p>`;
 }
 function highCurrentBox(nos) {
   if (!nos.length) return "";
-  const a = Math.max(...nos.map(no => LINES[no].current || 0));
+  const a = Math.max(...nos.map(no => CONNECTIONS[no].current || 0));
   return `<div class="hiwarn"><b>Not via the breadboard.</b> Up to ${fmtA(a)} flow here (${nos.join(", ")}). The contacts and jumpers of a breadboard usually carry only approx. 1 A: wire these terminals directly, with the cross-section of the connection (E86).</div>`;
 }
-function nodeHtml(n) {
-  const lines = n.connections.filter(x => LINES[x]).map(x => LINES[x]);
+function partHtml(n) {
+  const conns = n.connections.filter(x => CONNECTIONS[x]).map(x => CONNECTIONS[x]);
   const cables = DATA.cables.filter(c => c.from === n.id || c.to === n.id);
-  const small = [...new Set([...(n.owned || []), ...lines.flatMap(l => l.small_parts)])].filter(r => DATA.small_parts[r])
+  const small = [...new Set([...(n.owned || []), ...conns.flatMap(l => l.small_parts)])].filter(r => DATA.small_parts[r])
     .sort((a, b) => a[0].localeCompare(b[0]) || parseInt(a.slice(1)) - parseInt(b.slice(1)) || 0);
   let pins = "";
   if (DATA.pins[n.id]?.length) {
@@ -606,24 +606,24 @@ function nodeHtml(n) {
       ${n.note ? `<dt>Note</dt><dd>${md(n.note)}</dd>` : ""}${n.info ? `<dt>Role</dt><dd>${md(n.info)}</dd>` : ""}</dl>${highCurrentBox(n.high_current || [])}${docs}
     ${pins}
     ${cables.length ? `<h3>Cables</h3>${cables.map(c => `<p><a href="#" data-goto="${c.from === n.id ? c.to : c.from}">${esc(N[c.from === n.id ? c.to : c.from].label)}</a>: ${md(c.label)}${c.high_current ? ` <span class="hi-pill" title="${esc(HIGH_CURRENT_TXT)}">up to ${fmtA(c.current)}</span>` : ""}</p>`).join("")}` : ""}
-    <h3>Connections (${lines.length})</h3><div class="lines">${lines.map(l => lineHtml(l, false)).join("") || '<p class="sub">None.</p>'}</div>
+    <h3>Connections (${conns.length})</h3><div class="connections">${conns.map(l => connectionHtml(l, false)).join("") || '<p class="sub">None.</p>'}</div>
     ${partChips(small)}`;
 }
-function edgeHtml(e) {
-  const a = N[e.a], b = N[e.b];
+function linkHtml(e) {
+  const a = N[e.from], b = N[e.to];
   const head = `<button class="back" type="button" onclick="select(null)">← Overview</button>
     <div class="eyebrow">Link</div><h2><a href="#" data-goto="${a.id}">${esc(a.ref || a.label)}</a> ↔ <a href="#" data-goto="${b.id}">${esc(b.ref || b.label)}</a></h2>
-    <div class="sub">${esc(a.label)}${e.ap ? " (Pin " + esc(e.ap) + ")" : ""} and ${esc(b.label)}${e.bp ? " (Pin " + esc(e.bp) + ")" : ""}</div>`;
+    <div class="sub">${esc(a.label)}${e.from_pin ? " (Pin " + esc(e.from_pin) + ")" : ""} and ${esc(b.label)}${e.to_pin ? " (Pin " + esc(e.to_pin) + ")" : ""}</div>`;
   if (e.kind === "cable") return head + (e.high_current ? `<div class="hiwarn"><b>Not via the breadboard.</b> Up to ${fmtA(e.current)} flow through this cable. Wire the terminal directly on the breadboard too (E86).</div>` : "") + `<p>${md(e.label)}</p>`;
-  const lines = e.lines.map(no => LINES[no]);
-  return head + highCurrentBox(lines.filter(l => l.high_current).map(l => l.no)) + `<h3>From the connection table</h3><div class="lines">${lines.map(l => lineHtml(l, lines.length < 3)).join("")}</div>` +
-    partChips([...new Set(lines.flatMap(l => l.small_parts))].filter(r => DATA.small_parts[r]));
+  const conns = e.connections.map(no => CONNECTIONS[no]);
+  return head + highCurrentBox(conns.filter(l => l.high_current).map(l => l.no)) + `<h3>From the connection table</h3><div class="connections">${conns.map(l => connectionHtml(l, conns.length < 3)).join("")}</div>` +
+    partChips([...new Set(conns.flatMap(l => l.small_parts))].filter(r => DATA.small_parts[r]));
 }
 function select(sel) {
   S.sel = sel;
   if (!sel) panel.innerHTML = intro();
-  else if (sel.t === "node") panel.innerHTML = nodeHtml(N[sel.id]);
-  else panel.innerHTML = edgeHtml(EDGES.find(e => e.id === sel.id));
+  else if (sel.t === "part") panel.innerHTML = partHtml(N[sel.id]);
+  else panel.innerHTML = linkHtml(LINKS.find(e => e.id === sel.id));
   panel.scrollTop = 0; panel.classList.remove("small");
   bindChips(); apply();
 }
@@ -637,20 +637,20 @@ function search(text) {
   const out = [];
   for (const n of Object.values(N)) {
     const hay = [n.id, n.label, n.sub, n.part, n.value].join(" ").toLowerCase();
-    if (hay.includes(s)) out.push({ k: n.ref || "", d: titleOf(n) + " – " + captionOf(n), go: { t: "node", id: n.id }, rank: n.id.toLowerCase() === s ? 0 : 2 });
+    if (hay.includes(s)) out.push({ k: n.ref || "", d: titleOf(n) + " – " + captionOf(n), go: { t: "part", id: n.id }, rank: n.id.toLowerCase() === s ? 0 : 2 });
   }
   for (const l of DATA.connections) {
     const hay = [l.no, l.from, l.to, l.signal].join(" ").toLowerCase();
     if (hay.includes(s) || new RegExp("\\b" + s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b").test(hay)) {
-      const e = EDGES.find(x => x.lines.includes(l.no));
-      const go = e ? { t: "edge", id: e.id } : (l.parts[0] ? { t: "node", id: l.parts[0] } : null);
+      const e = LINKS.find(x => x.connections.includes(l.no));
+      const go = e ? { t: "link", id: e.id } : (l.parts[0] ? { t: "part", id: l.parts[0] } : null);
       if (go) out.push({ k: l.no, d: `${l.from} → ${l.to}`.replace(/`/g, ""), go, rank: l.no.toLowerCase() === s ? 0 : 3 });
     }
   }
   for (const [r, p] of Object.entries(DATA.small_parts)) if (r.toLowerCase() === s) {
     const l = DATA.connections.find(x => x.small_parts.includes(r));
     const owner = l?.parts.find(b => b !== "GND") || null;
-    if (owner) out.push({ k: r, d: `${p.part}, ${p.value}`, go: { t: "node", id: owner }, rank: 1 });
+    if (owner) out.push({ k: r, d: `${p.part}, ${p.value}`, go: { t: "part", id: owner }, rank: 1 });
   }
   return out.sort((a, b) => a.rank - b.rank).slice(0, 8);
 }
@@ -679,7 +679,7 @@ function fit(box) {
   V.x = (r.width - b.w * V.k) / 2 - b.x * V.k; V.y = (r.height - b.h * V.k) / 2 - b.y * V.k; setV();
 }
 function focusOn(go) {
-  const ids = go.t === "node" ? [go.id] : (e => [e.a, e.b])(EDGES.find(e => e.id === go.id));
+  const ids = go.t === "part" ? [go.id] : (e => [e.from, e.to])(LINKS.find(e => e.id === go.id));
   const ns = ids.map(i => N[i]);
   const x0 = Math.min(...ns.map(n => n.x)) - 60, y0 = Math.min(...ns.map(n => n.y)) - 60;
   const x1 = Math.max(...ns.map(n => n.x + n.w)) + 60, y1 = Math.max(...ns.map(n => n.y + n.h)) + 60;
@@ -704,14 +704,14 @@ const up = e => {
   ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; canvas.classList.remove("drag");
   if (e.type === "pointerup" && moved < 5 && ptrs.size === 0) {
     const el = document.elementFromPoint(e.clientX, e.clientY);
-    const nd = el?.closest(".node"), ed = el?.closest(".edge");
-    if (nd && !nd.classList.contains("hidden")) select({ t: "node", id: nd.dataset.id });
-    else if (ed && !ed.classList.contains("hidden")) select({ t: "edge", id: ed.dataset.id });
+    const nd = el?.closest(".part"), ed = el?.closest(".link");
+    if (nd && !nd.classList.contains("hidden")) select({ t: "part", id: nd.dataset.id });
+    else if (ed && !ed.classList.contains("hidden")) select({ t: "link", id: ed.dataset.id });
     else if (S.sel) select(null);
   }
 };
 canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
-document.getElementById("nodes").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".node")) { e.preventDefault(); select({ t: "node", id: e.target.closest(".node").dataset.id }); } });
+document.getElementById("parts").addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.closest(".part")) { e.preventDefault(); select({ t: "part", id: e.target.closest(".part").dataset.id }); } });
 document.getElementById("zin").onclick = () => { const r = canvas.getBoundingClientRect(); zoomAt(1.25, r.width / 2, r.height / 2); };
 document.getElementById("zout").onclick = () => { const r = canvas.getBoundingClientRect(); zoomAt(0.8, r.width / 2, r.height / 2); };
 document.getElementById("zfit").onclick = () => fit();
