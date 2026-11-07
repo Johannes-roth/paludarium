@@ -48,7 +48,7 @@ What is in a file is shown by its `description` in the frontmatter. Look at the 
 - **Project plan (order, priorities):** [`project/project_plan.md`](project/project_plan.md).
 - **Hardware:** Whoever works in `hardware_design/` first reads [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): what is where there, how `build.py` runs and what applies to orders. Pins, connections and part values are only in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Whoever writes firmware reads the section “Firmware implications” there. Procurement (order list, price matrix, Octopart) is in [`hardware_design/procurement/`](hardware_design/procurement/).
 - **Software (only the concept):** [`software_design/`](software_design/): architecture, firmware in [`software_design/firmware/`](software_design/firmware/), platform, Apple Home. The code goes into the root folder `src/` (E133).
-- **Operation and alarms:** [`ux_design/`](ux_design/). **Enclosure, reservoirs, tank:** [`industrial_design/`](industrial_design/).
+- **Operation on the device and alarms:** [`ux_design/`](ux_design/). **Enclosure, reservoirs, tank:** [`industrial_design/`](industrial_design/).
 - **Translation steps of part C and their review:** procedure in [`project/translation_steps.md`](project/translation_steps.md), check scripts in [`tools/`](tools/README.md) (E137).
 - **Change log:** [`log.md`](log.md), newest on top.
 - **Archive:** [`archive/`](archive/): completed reviews, models, market overviews, derivations. **Read `archive/` only when someone asks for it.**
