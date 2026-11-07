@@ -417,7 +417,7 @@ function badgesOf(id) {
 }
 const fmtA = a => (a < 1 ? (a * 1000).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " mA" : a.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " A");
 const HIGH_CURRENT_TXT = "Not via the breadboard: its contacts and jumpers usually carry only approx. 1 A. Wire directly, with the cross-section of the connection (E86)";
-function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); return d.length ? String(Math.min(...d)) : (ps.includes("Option") ? "Option" : ps.includes("Reserve") ? "Reserve" : ""); }
+function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); return d.length ? String(Math.min(...d)) : (ps.includes("Option") ? "Option" : ps.includes("Spare") ? "Spare" : ""); }
 
 /* ---------- State ---------- */
 const GROUPS = Object.keys(DATA.zones);
@@ -468,7 +468,7 @@ function drawBadges(n) {
 }
 
 /* ---------- Filter ---------- */
-const prioOK = p => /^\d$/.test(p) ? +p <= S.prio : (p === "Option" || p === "Reserve") ? S.option : true;
+const prioOK = p => /^\d$/.test(p) ? +p <= S.prio : (p === "Option" || p === "Spare") ? S.option : true;
 const nodeOn = n => prioOK(n.prio || "") && S.groups[n.group];
 function apply() {
   const edgeOn = {}, touched = new Set();
