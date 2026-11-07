@@ -93,3 +93,6 @@ c2adf9370fa285ddfc4dae98705d4e1910e2a85d
 73946765b6ac8425ccd2cdb8c52342f77e9091bd
 82bc79903881c19c335b0f43ceafa0e00c4f94d3
 8cb0f2bc1c136c2c8a6938e91e7c2615e3b7e4f0
+
+# C5a (PR #88): net names, abbreviations of the parts in the layout, labels on the sockets
+88ba50f7717d8c0cb5cf7012b16c6362b42c7cba
