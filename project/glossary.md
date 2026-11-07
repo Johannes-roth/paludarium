@@ -465,13 +465,8 @@ The keys of the frontmatter are English already. Its values switch to English in
 
 ## German abbreviations in identifiers
 
-Some identifiers still use German words or abbreviations. They are renamed in C5 of the [project plan](project_plan.md#part-c-translation-into-english-e125), until then they stay as they are:
+Some identifiers still use German words or abbreviations. They are renamed in C5b and C5c of the [project plan](project_plan.md#part-c-translation-into-english-e125), until then they stay as they are:
 
 | Identifier | German | English |
 |---|---|---|
-| `+24V_NEB`, `NEB_GND` | Nebler | fogger |
-| `HEIZ−`, layout part `HEIZ` | Heizer | heater |
-| `UWP−`, layout part `UWP` | Umwälzpumpe | circulation pump |
-| layout part `DUENG` | Dünger | fertilizer |
-| labels on the sockets „NEBEL 24 V“, „HEIZER“ (E80) | Nebel, Heizer | fog, heater |
 | keys in `connections.json` and `layout.json`, names in `build.py` and `template.html` (e.g. `leitungen`, `bauteile`, `extern`, `am_kabel`) | | |
