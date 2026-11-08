@@ -11,7 +11,8 @@ the working tree, line by line. Every line must keep:
   - all numbers (3,3 → 3.3 is fine), dates, designators (R12, GPIO15, E125),
     `code` spans, link targets (the part before #) and the number of ** (bold)
 Frontmatter: keys stay, `decisions` and `updated` stay, `description` keeps its
-numbers. The values of `type` and `status` are not checked (they change in C2a).
+numbers. The values of `type` and `status` are not checked (in the German originals
+they were German until C2a).
 Changed anchors (the part after #) are only listed, check_links.py checks them.
 
 Exit code 1 if anything does not match.
