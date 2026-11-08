@@ -12,7 +12,7 @@ by default, more with --allow).
 German text in quotes („…“ or “…”) is listed separately as info: such quotes stay German
 on purpose (texts on the device, references to sections of files that are still
 German) and must be named in the PR. The values of `type` and `status` in the
-frontmatter are skipped (they change in C2a).
+frontmatter are skipped (in the German originals they were German until C2a).
 
 Not meant for project/glossary.md, which is German on purpose.
 

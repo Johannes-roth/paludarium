@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-07",
+ "generated": "2026-11-08",
  "source": "hardware_design/connection_table.md",
  "table_as_of": "07.11.2026",
  "groups": {
@@ -6713,7 +6713,7 @@
    "signal": "Ground of the pump, **permanent**, return current up to 1.8 A (start-up 2.5 A)",
    "voltage": "–",
    "relative_to": "–",
-   "wiring": "Wire 0.75 mm² from the solder point of the pin header X18 directly to U12 GND",
+   "wiring": "Wire 0.75 mm² from the solder pad of the pin header X18 directly to U12 GND",
    "prio": "4",
    "prio_text": "4",
    "remarks": "Not over the signal ground of the main board: the motor current is pulsed and would disturb I²C and probes (E86, step 4). The servo line refers to the same ground",

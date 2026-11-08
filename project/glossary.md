@@ -9,6 +9,8 @@ Conversations with Claude are in German, the repository is in English (E125). Th
 
 Sorted by topic, within a topic alphabetically by the German term. American spelling, decimal point (3.3 V), dates in the text as DD.MM.YYYY (E136).
 
+Two English words have several meanings here and are never used alone: “level” always with its addition (alarm level, dimming level, water level, target level, level 0–3 of the interaction concept), “home” as the state of the display only where it cannot be confused with home screen, home hub or Apple Home.
+
 ## Device and functions
 
 | German | English | Meaning |
@@ -446,7 +448,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 
 ## Frontmatter and log.md
 
-The keys of the frontmatter are English already. Its values switch to English in all files at once at the start of C2 (E136), until then the German values stay. `log.md` is written in English from C1 on (E136).
+Keys and values of the frontmatter are English in all files, also in the archive (E136). The table gives the German values that were used until C2a. `log.md` is written in English from C1 on (E136).
 
 | German | English | Where |
 |---|---|---|

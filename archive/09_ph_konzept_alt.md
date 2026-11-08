@@ -1,5 +1,5 @@
 ---
-type: topic
+type: research
 status: archive
 description: Das ursprüngliche pH-Konzept mit pH-Dauermessung im Becken, seit E33 (18.10.2026) veraltet, mit den Textstellen, die damals aus 01, 02, 03, 04, 06 und 08 verschoben wurden, und der Gegenüberstellung alt gegen neu aus 09.
 decisions: [E33]

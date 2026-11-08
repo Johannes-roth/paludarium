@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-08
+
+- **Changed** (PR #92, documentation review, step 1): The nine findings for the documentation review are solved and deleted from [open_questions](project/open_questions.md): the servo pull-down is 100 kΩ in E96 and in the paragraph “Dosing pumps high side (E96)” of the [connection table](hardware_design/connection_table.md), which also says “solder pad” now, E99 says “unterminated wires”, E118 points to the sentence below, V52 and V60 end with “Instead E71” and “Instead E81” in [decisions](project/decisions.md), [enclosure](industrial_design/enclosure.md) no longer calls connections above approx. 3 A power paths, the [glossary](project/glossary.md) says the frontmatter values are English and that “level” and “home” are never used alone, the comments in `check_german.py` and `check_lines.py` no longer announce C2a, `archive/09_ph_konzept_alt.md` has `type: research`, and the [project_plan](project/project_plan.md) has the three steps of the review (user, 08.11.2026).
+
 ## 2026-11-07
 
 - **Changed** (PR #91, restructuring C5d): The names in `build.py`, `route.py`, `template.html` and the keys of `layout.json` and `connections.json` of the [assembly plan](hardware_design/assembly_plan/README.md) follow the [glossary](project/glossary.md) everywhere, part for a part in the plan, link for a drawn link and connection for a row of the connection table (e.g. `parts`, `connections`, `from`, `to`, `volts`, `cross_section_mm2`, before `nodes`, `lines`, `a`, `b`, `volt`, `wire`), with the netlist and the plan unchanged.
