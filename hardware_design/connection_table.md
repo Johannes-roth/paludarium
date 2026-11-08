@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, plus connectors, current budget, firmware implications and checks during assembly.
-updated: 2026-11-07
+updated: 2026-11-09
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Connection table
@@ -557,7 +557,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R65 | Divider CO2 feedback, top | 27 kΩ | 0.25 W | 2 | E102 |
 | R66 | Divider CO2 feedback, bottom | 10 kΩ | 0.25 W | 2 | |
 | C17 | Filter CO2 feedback | 100 nF / 50 V, ceramic | radial | 2 | |
-| U13, U14 | Current sensor fogger, circulation pump | Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C | Module | 3 | E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order according to Adafruit VCC, GND, SCL, SDA, VIN−, VIN+, check on the part). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal |
+| U13, U14 | Current sensor fogger, circulation pump | Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C | Module | 3 | E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order according to Adafruit VCC, GND, SCL, SDA, VIN−, VIN+, check on the part). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal |
 
 ---
 
@@ -627,6 +627,9 @@ The checks for this table are in [open_questions](../project/open_questions.md),
 - Infineon IPP120P04P4L-03 datasheet (discontinued, candidate for Q1 before Prio 6, E112): [infineon.com](https://www.infineon.com/dgdl/Infineon-IPP_B_I120P04P4L_03-DataSheet-v01_02-EN.pdf)
 - ESP32-S3-WROOM-1 datasheet (octal PSRAM takes GPIO35–37, variants): [espressif.com](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
 - Adafruit INA219 (shunt 0.1 Ω, measuring range, addresses): [adafruit.com](https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout)
+- TI INA219 datasheet (bus voltage at VIN− against GND, 0–26 V, 4 mV per step, shunt 10 µV per step, offset at most ±100 µV): [ti.com](https://www.ti.com/product/INA219)
+- ATtiny25/45/85 datasheet (ATtiny85-20PU 2.7–5.5 V, up to 10 MHz at 2.7–5.5 V, brown-out BODLEVEL 101 at 2.5–2.9 V): [usc.edu](https://ece-classes.usc.edu/ee459/library/documents/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf)
+- onsemi BC547 datasheet (pinout C-B-E, VBE(on) 0.58–0.70 V at 2 mA, hFE 110–800, VCE(sat) at most 0.25 V at 10 mA): [lcsc.com](https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2309151158_onsemi-BC547TF_C3201731.pdf)
 - MCP23017 datasheet (GPA7/GPB7 output only, levels): [farnell.com](https://www.farnell.com/datasheets/4797368.pdf)
 - MCP1702 datasheet (pinout TO-92): [reichelt.de](https://cdn-reichelt.de/documents/datenblatt/A200/MCP1702_MIC.pdf)
 - Pololu D36V50F5 (EN, header pins): [pololu.com](https://www.pololu.com/product/4091)

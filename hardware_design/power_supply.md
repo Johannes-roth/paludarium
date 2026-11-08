@@ -125,10 +125,14 @@ The branch fuses must sit **behind** the main switch. A single switch cannot swi
 
 The GST220A12 delivers at most approx. 16–20 A and then switches off briefly (see “Power supply unit (PSU)”). It follows:
 
-- **Small branches (F3–F6, F1):** On a short circuit, a multiple of the rated value flows, the fuse blows immediately. The rest keeps running.
+- **Small branches (F3–F6, F1):** On a short circuit, 3 to 10 times the rated value flows. The time-delay fuses (ordered: Littelfuse 213) then need 0.15–3 s at 4 times the rated current and 0.02–0.3 s at 10 times. Whether they blow before the power supply goes into hiccup mode is not established (AA-01, test in [open_questions](../project/open_questions.md), “Power supply alone against a fuse”). If they do, the rest keeps running.
 - **Peltier branch (F2, 10 A):** Here only 1.5 to 2 times flows. The power supply probably goes into hiccup mode before the fuse blows. Then **the whole device** briefly restarts, including the 5 V circuit. That is harmless, because the main switch is off at the restart and the power supply recovers. Another power supply would hardly change this.
 - **Firmware:** If the ESP32 enables again after the restart, a permanent short circuit comes back, and a loop arises that the watchdog does not count. The ESP32 has to detect it itself and lock out after a few attempts (E48, procedure in [watchdog_main_switch](watchdog_main_switch.md#special-case-restart-caused-by-a-short-circuit), test in [open_questions](../project/open_questions.md)).
 
 ### Soft start of the main switch
 
 Behind the main switch hang the input capacitors of the H-bridge, pump buck and boost. If the main switch turns on abruptly, they charge with a strong current surge that the power supply could take for a short circuit. That is why the main switch turns on **slowly** (capacitors at the gate, rise approx. 16 V per ms, E87). A bulk capacitor (1000 µF) on the 12 V rail sits **in front of** the main switch. Explanation in [watchdog_main_switch](watchdog_main_switch.md), values in the [connection table](connection_table.md).
+
+## Sources
+
+- Littelfuse 213 series, 5 × 20 mm time-delay (opening times at 150, 210, 275, 400 and 1000 % of the rated current, ordered for F1, F4, F5, F6): [littelfuse.com](https://www.littelfuse.com/products/fuses/cartridge-fuses/5x20mm-fuses/213.aspx)

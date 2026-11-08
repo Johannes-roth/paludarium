@@ -90,7 +90,7 @@ A small microcontroller (DIP-8, in an **IC socket**) that has only one task: wat
 | When it stops coming | After approx. **3 s** without a heartbeat it **immediately** removes the enable for the main switch. It restarts the ESP32 via **EN** only after approx. **30 s** without a heartbeat. If the heartbeats come back before that, it enables again, without a restart. Every outage counts toward the lockout (E111) |
 | In normal operation | The heartbeat **never** pauses, every pause is a fault. The firmware writes the memory in small pieces, memory and Wi-Fi do not block the control (E111) |
 | Prevent a restart loop | Count the interventions itself. After N interventions within a period the main switch stays locked out (see below). The lockout survives a power outage (E75) |
-| Level | Runs at 3.3 V from its own regulator (E74) and understands the ESP32 directly |
+| Level | Runs at 3.3 V from its own regulator (E74) and understands the ESP32 directly. At 3.3 V the ATtiny85-20PU is specified up to 10 MHz, the internal 8 MHz oscillator fits (datasheet, [connection table](connection_table.md#sources)) |
 
 ### Supply (E74)
 
@@ -107,7 +107,7 @@ That does not depend on the regulator, but on four details of the circuit (E74):
 | **Pull-down at the base of BC547 no. 2** | An unpowered ATtiny outputs nothing, its pin is open. The pull-down (resistor to ground) pulls the base to 0 V, the BC547 turns off, the pull-up at the main switch switches it off |
 | **Resistor in every line to the ATtiny** (order of 10 kΩ) | Every input has internal protection diodes to the supply. Without a resistor, a High level from the ESP32 or MCP23017 could half power the unpowered ATtiny through them (“back-feeding”), and it would start up uncontrolled |
 | **Reset of the ESP32 (EN) via a BC547** (E82) | With it, the ATtiny can only actively pull EN low. Connected directly, an unpowered ATtiny would pull EN to approx. 0.6 V via its protection diode, and the ESP32 would hang in reset permanently: loads off, but also no alarm and no display |
-| **Brown-out detection (BOD) at 2.7 V** | A setting in the ATtiny (fuse), set once during programming, no code. If the voltage falls below 2.7 V, it holds itself in reset. In reset all pins are open, and the pull-down takes effect. Also covers “supply is shaky”, not just “gone completely” |
+| **Brown-out detection (BOD) at 2.7 V** | A setting in the ATtiny (fuse BODLEVEL 101), set once during programming, no code. If the voltage falls below 2.7 V (datasheet 2.5–2.9 V, the reset comes before the ATtiny stops working correctly), it holds itself in reset. In reset all pins are open, and the pull-down takes effect. Also covers “supply is shaky”, not just “gone completely” |
 
 ### Connections to the ESP32 (E74, E75)
 
