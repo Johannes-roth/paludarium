@@ -43,7 +43,7 @@ All rows of the [order list](order_list.md), only prices for private customers. 
 
 ### Small parts: only DigiKey
 
-Column DigiKey as above (unit price gross · stock · link · check result · source). Source is the Octopart export of 30.10. ([`octopart/export_2026-10-30_DigiKey_d3.csv`](octopart/export_2026-10-30_DigiKey_d3.csv)), for four rows the web search. In the user's cart (30.10.) all rows were in stock except the Murata piezo (replaced, E121). All rows for uploading into the DigiKey cart: [`octopart/digikey_cart.csv`](octopart/digikey_cart.csv), together with the power supply and the modules from the first table that are cheapest at DigiKey. Total according to the [order list](order_list.md) approx. €322 gross, shipping free (UPS, DDP, user's trial cart 30.10.).
+Column DigiKey as above (unit price gross · stock · link · check result · source). Source is the Octopart export of 30.10. ([`octopart/export_2026-10-30_digikey_d3.csv`](octopart/export_2026-10-30_digikey_d3.csv)), for four rows the web search. In the user's cart (30.10.) all rows were in stock except the Murata piezo (replaced, E121). All rows for uploading into the DigiKey cart: [`octopart/digikey_cart.csv`](octopart/digikey_cart.csv), together with the power supply and the modules from the first table that are cheapest at DigiKey. Total according to the [order list](order_list.md) approx. €322 gross, shipping free (UPS, DDP, user's trial cart 30.10.).
 
 | Ref. | Part | Chosen type | Quantity | DigiKey |
 |---|---|---|---|---|
@@ -81,7 +81,7 @@ Column DigiKey as above (unit price gross · stock · link · check result · so
 | F7 | Fuse 1 A fast-acting | Littelfuse **0217001.MXP** | 2 | €0.64 · 37 484 · [↗](https://www.digikey.de/de/products/result?keywords=F5929-ND) · ✓ · O 30.10. |
 | F8 | Fuse 2.5 A fast-acting | Littelfuse **021702.5MXP** | 2 | [↗](https://www.digikey.de/de/products/result?keywords=F4639-ND) · not in the export, because the number in the parts list was wrong (02172.5MXP). Check stock in the cart, substitute 021702.5HXP (F2400-ND) |
 
-Fuses: one each in the holder and one spare, at 3.15 A for two slots. Littelfuse 213 is time-delay, 217 fast-acting, both made of glass. The Mouser export ([`octopart/export_2026-10-30_Mouser_d3.csv`](octopart/export_2026-10-30_Mouser_d3.csv)) is only for comparison.
+Fuses: one each in the holder and one spare, at 3.15 A for two slots. Littelfuse 213 is time-delay, 217 fast-acting, both made of glass. The Mouser export ([`octopart/export_2026-10-30_mouser_d3.csv`](octopart/export_2026-10-30_mouser_d3.csv)) is only for comparison.
 
 ### Resistors
 
