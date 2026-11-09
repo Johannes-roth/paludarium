@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-08",
+ "generated": "2026-11-09",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "07.11.2026",
+ "table_as_of": "09.11.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -1530,7 +1530,7 @@
    "part": "Current sensor fogger, circulation pump",
    "value": "Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C",
    "form_factor": "Module",
-   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order according to Adafruit VCC, GND, SCL, SDA, VIN−, VIN+, check on the part). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal",
+   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order VCC, GND, SCL, SDA, VIN−, VIN+, read off on the board by the user, 09.11.2026). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal",
    "prio": "3",
    "w": 128,
    "h": 56,
@@ -1663,7 +1663,7 @@
    "part": "Current sensor fogger, circulation pump",
    "value": "Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C",
    "form_factor": "Module",
-   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order according to Adafruit VCC, GND, SCL, SDA, VIN−, VIN+, check on the part). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal",
+   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order VCC, GND, SCL, SDA, VIN−, VIN+, read off on the board by the user, 09.11.2026). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal",
    "prio": "3",
    "w": 128,
    "h": 56,
@@ -4241,7 +4241,7 @@
    "wiring": "Pin header",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R13 (100 kΩ) at PB2 → GND: an ESP32 in reset delivers a clean Low instead of noise that could count as transitions. PB2 = INT0 for counting",
+   "remarks": "R13 (100 kΩ) at PB2 → GND: an ESP32 in reset delivers a clean Low instead of noise that could count as transitions. PB2 = INT0 for counting. Do not run the line parallel to the lines of matrix and piezo (E145)",
    "parts": [
     "U2",
     "U4"
@@ -5767,7 +5767,7 @@
    "wiring": "Pin header 4-pin (GND, `+3V3`, SDA, SCL as X11), cable approx. 40 cm",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "E93: Adafruit VEML7700 (4162). Pin 3Vo open. VIN via R72 (47 Ω, E103). Behind the enclosure wall, optically separated from the matrix ([hardware_design/overview](overview.md)). Longest I²C cable, therefore on the second bus (C07, C08, E100, E108): a short in the cable does not take down the MCP23017",
+   "remarks": "E93: Adafruit VEML7700 (4162). Pin 3Vo open. VIN via R72 (47 Ω, E103). Behind the enclosure wall, optically separated from the matrix ([hardware_design/overview](overview.md)). Longest I²C cable, therefore on the second bus (C07, C08, E100, E108): a short in the cable does not take down the MCP23017. Not in a bundle with the HUB75 cable, SDA twisted with GND and SCL with `+3V3`, never SDA with SCL (E147)",
    "parts": [
     "GND",
     "U4",

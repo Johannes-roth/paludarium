@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
-decisions: [E6, E43, E44, E45, E74, E75, E87, E101, E111, E112]
+decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151]
 ---
 # Watchdog and main switch
 
@@ -60,7 +60,7 @@ For the main switch, low side does not work: it would cut off the ground of the 
 | AND logic | **2× BC547** (NPN bipolar transistor, TO-92) in series between gate and ground, via 2.2 kΩ at the gate, each with base resistor 10 kΩ and pull-down at the base 100 kΩ (E82, E87) | One controlled by the ESP32, one by the watchdog. Only if both conduct is the gate pulled low and the switch **on**. With the divider of 10 kΩ and 2.2 kΩ there are then approx. −9.8 V between gate and source, where roughly the datasheet value at −10 V applies (19.5 mΩ). A bipolar transistor switches via a small current into the base and conducts from approx. 0.7 V, so reliably at 3.3 V. A 2N7000 would be too marginal for this (V61) |
 | Soft start | 220 nF between gate and drain, 3.3 µF between gate and source (E87) | See below |
 
-**Short-circuit protection:** The fuses take care of that. The stretch between the input socket and the branch fuses, so also the main switch itself, has no fuse of its own (E49). It is protected by the current limiting of the power supply (hiccup mode, at most approx. 16–20 A) and is therefore rated for **20 A**. In the hiccup mode of the power supply the current flows only in bursts anyway. Whether the SUP53P06-20-E3 stays within its safe operating area here and when switching on into a short circuit is only estimated, not checked against the diagram in the datasheet (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), test in [open_questions](../project/open_questions.md)). Make the terminals of the main switch accordingly too: soldered or screw terminal, no pin header ([power_supply](power_supply.md)).
+**Short-circuit protection:** The fuses take care of that. The stretch between the input socket and the branch fuses, so also the main switch itself, has no fuse of its own (E49). It is protected by the current limiting of the power supply (hiccup mode, at most approx. 16–20 A) and is therefore rated for **20 A**. In the hiccup mode of the power supply the current flows only in bursts anyway. Whether the SUP53P06-20-E3 stays within its safe operating area here and when switching on into a short circuit is only estimated, not checked against the diagram in the datasheet (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), test in [open_questions](../project/open_questions.md)). That is why the firmware locks out after only 3 failed starts in a row (E141). Make the terminals of the main switch accordingly too: soldered or screw terminal, no pin header ([power_supply](power_supply.md)).
 
 **Current:** Up to Prio 4 at most approx. 5 A. From Prio 6 in summer usually approx. 7–9 A (Peltier and heater never run at the same time), in the worst case approx. 11.2 A (current demand in [power_supply](power_supply.md)). **Do not route over socket headers** (they are usually rated for only 3 A), but solder or use screw terminals.
 
@@ -77,7 +77,23 @@ Values and connections in the [connection table](connection_table.md), group B. 
 
 ### Feedback and self-test (E101)
 
-If one of the switches fails silently (Q1 or a BC547 shorted, the pull-up at the gate open), at first nobody notices. Every load then has only one switch left, and only the second fault would be dangerous. That is why a voltage divider reports to the MCP23017 whether there is voltage behind the main switch. At every start the firmware checks each switching stage individually before it switches on loads. The test can be triggered by hand in the component test (restart, then test). A regular test during operation would not work without a restart, because the watchdog can only be switched off by the ESP32 no longer sending heartbeats. The five steps are in the [failure analysis](failure_analysis.md) (MA3). Precondition: the watchdog enables only once it receives heartbeats.
+If one of the switches fails silently (Q1 or a BC547 shorted, the pull-up at the gate open), at first nobody notices. Every load then has only one switch left, and only the second fault would be dangerous. That is why a voltage divider reports to the MCP23017 whether there is voltage behind the main switch. At every start the firmware checks each switching stage individually before it switches on loads. After a software restart the watchdog may still enable, then steps 1 and 2 are skipped with the log entry “Self-test incomplete” (E142). The **full self-test** is started by hand in the component test: the firmware writes a note in the NVS and holds back the heartbeats for longer than 30 s, the watchdog removes the enable and resets the ESP32 via Q4. If the note is still there after the restart, the reset works, then all five steps run (E143). A regular test during operation would not work without a restart, because the watchdog can only be switched off by the ESP32 no longer sending heartbeats. The five steps are in the [failure analysis](failure_analysis.md) (MA3). Precondition: the watchdog enables only once it receives heartbeats.
+
+### Watching the main switch during operation (E140, E144)
+
+From Prio 3 on, U13 (INA219 at the fogger) also measures the bus voltage at VIN− against GND, that is `+12V_SW` behind F4, even with the fogger switched off. The firmware uses it as a second, real voltage measurement behind the main switch:
+
+| Main switch enabled for longer than approx. 1 s, U13 shows | GPB6 | Meaning | Reaction |
+|---|---|---|---|
+| above approx. 10.5 V | High | normal | – |
+| above approx. 10.5 V | Low | divider R63/R64 or C16 faulty | alarm “Feedback faulty”, the loads keep running (E144) |
+| between approx. 1 and 10.5 V | any | Q1 half on (*linear mode*), it gets hot | GPIO15 off, every load switch behind the main switch off individually (the circulation pump keeps running), alarm “Main switch faulty” (E140) |
+| below approx. 1 V | High | F4 blown or U13 faulty | reported via the fogger (no current, E109) |
+| below approx. 1 V | Low | the main switch does not turn on (FB02) | report “Main switch does not turn on” (MA3) |
+
+The same reaction as for Q1 half on comes if GPB3 shows “not enabled” although the firmware has sent heartbeats without a gap for the last approx. 3 s (e.g. a flickering enable from a worn socket). GPIO15 is only ever a simple output, never PWM. Every load switch goes off individually, because a shorted C3 keeps Q1 half on even without GPIO15: without load current it does not heat. GPB6 is never a condition for switching on. The thresholds are starting values ([open_questions](../project/open_questions.md), measurement of U13 in normal operation).
+
+**Limit:** The threshold of 10.5 V catches only a clear half on, from approx. 1–2 V across Q1 depending on the voltage of the power supply. A slightly underdriven Q1 (e.g. a wrong value of R2) makes 2–3 W already at 1 V and 2–3 A, without a heat sink far above 150 °C. That is why the voltage across Q1 is measured under load when building it ([open_questions](../project/open_questions.md), “Main switch in the closed enclosure”).
 
 ## Watchdog: ATtiny85
 
@@ -85,12 +101,12 @@ A small microcontroller (DIP-8, in an **IC socket**) that has only one task: wat
 
 | Task | Implementation |
 |---|---|
-| Check the heartbeat | Count only **changes** at the input. A stuck pin does not count as “alive” |
+| Check the heartbeat | Count only **changes** at the input, and only pulses with a plausible length and a plausible spacing (E145). A stuck pin or interference from neighboring lines does not count as “alive” |
 | After the start | It gives the enable only once heartbeats arrive (E101). After **every** restart the first one must be there within approx. 3 s, otherwise the restart counts toward the lockout (E111). Control loop and heartbeat therefore start before Wi-Fi and Matter ([connection table](connection_table.md), “Firmware implications”) |
 | When it stops coming | After approx. **3 s** without a heartbeat it **immediately** removes the enable for the main switch. It restarts the ESP32 via **EN** only after approx. **30 s** without a heartbeat. If the heartbeats come back before that, it enables again, without a restart. Every outage counts toward the lockout (E111) |
 | In normal operation | The heartbeat **never** pauses, every pause is a fault. The firmware writes the memory in small pieces, memory and Wi-Fi do not block the control (E111) |
 | Prevent a restart loop | Count the interventions itself. After N interventions within a period the main switch stays locked out (see below). The lockout survives a power outage (E75) |
-| Level | Runs at 3.3 V from its own regulator (E74) and understands the ESP32 directly |
+| Level | Runs at 3.3 V from its own regulator (E74) and understands the ESP32 directly. At 3.3 V the ATtiny85-20PU is specified up to 10 MHz, the internal 8 MHz oscillator fits (datasheet, [connection table](connection_table.md#sources)) |
 
 ### Supply (E74)
 
@@ -107,7 +123,7 @@ That does not depend on the regulator, but on four details of the circuit (E74):
 | **Pull-down at the base of BC547 no. 2** | An unpowered ATtiny outputs nothing, its pin is open. The pull-down (resistor to ground) pulls the base to 0 V, the BC547 turns off, the pull-up at the main switch switches it off |
 | **Resistor in every line to the ATtiny** (order of 10 kΩ) | Every input has internal protection diodes to the supply. Without a resistor, a High level from the ESP32 or MCP23017 could half power the unpowered ATtiny through them (“back-feeding”), and it would start up uncontrolled |
 | **Reset of the ESP32 (EN) via a BC547** (E82) | With it, the ATtiny can only actively pull EN low. Connected directly, an unpowered ATtiny would pull EN to approx. 0.6 V via its protection diode, and the ESP32 would hang in reset permanently: loads off, but also no alarm and no display |
-| **Brown-out detection (BOD) at 2.7 V** | A setting in the ATtiny (fuse), set once during programming, no code. If the voltage falls below 2.7 V, it holds itself in reset. In reset all pins are open, and the pull-down takes effect. Also covers “supply is shaky”, not just “gone completely” |
+| **Brown-out detection (BOD) at 2.7 V** | A setting in the ATtiny (fuse BODLEVEL 101), set once during programming, no code. If the voltage falls below 2.7 V (datasheet 2.5–2.9 V, the reset comes before the ATtiny stops working correctly), it holds itself in reset. In reset all pins are open, and the pull-down takes effect. Also covers “supply is shaky”, not just “gone completely” |
 
 ### Connections to the ESP32 (E74, E75)
 
@@ -134,11 +150,13 @@ This uses 4 of the 5 free pins of the ATtiny. The sixth pin stays reset, otherwi
 
 | Who | When does it open the main switch? |
 |---|---|
-| **ESP32** | When it notices itself that something is wrong, but still works normally. Candidates: temperature probes disagree, I²C bus hangs (outputs of the MCP23017 frozen, procedure in the [failure analysis](failure_analysis.md), MA1), water level implausible, a feedback does not match (E101, E102), the water is above the upper limit while no cooling is running (E105), the Peltier runs unintentionally (E106). The ESP32 stays awake, keeps measuring and raises an alarm. It can reset the MCP23017 only via the watchdog, by deliberately no longer sending heartbeats |
+| **ESP32** | Only if the own switch of a load can no longer be trusted or the outputs of the MCP23017 are frozen (E151): I²C error at the MCP23017 (MA1 in the [failure analysis](failure_analysis.md)), reading back the outputs deviates (MA6), CO2 feedback “energized” outside the CO2 time (E102, E110), the water is above the upper limit while no cooling is running (E105), the Peltier runs unintentionally (E106), Q1 half on or a flickering enable (E140), failed starts in a row at the enable of the main switch (E141, as a lockout). The ESP32 stays awake, keeps measuring and raises an alarm. It can reset the MCP23017 only via the watchdog, by deliberately no longer sending heartbeats |
 | **Watchdog** | When the ESP32 no longer works at all (crashed, hangs), after approx. 3 s without a heartbeat (E111) |
 | **Power supply** (indirectly) | On a short circuit that the branch fuse does not disconnect fast enough (above all the Peltier branch): the power supply switches off briefly, the ESP32 restarts, the main switch is off meanwhile |
 
 One of the two is enough to switch off. To switch on, ESP32 and watchdog must agree.
+
+**Not via the main switch** (E151), because it takes fogger and heater along (E110): If the temperature probes disagree, only the heating is disabled. If the water level is implausible, only the ATO. A leak stops ATO and fertilizer (E79, E110), an overcurrent the fogger (E115). Failed starts in a row at the switch-on of a load lock out only this load (E141). If the self-test fails, there is only an alarm (E110).
 
 ## Behavior after a restart (E45)
 
@@ -147,12 +165,16 @@ One of the two is enough to switch off. To switch on, ESP32 and watchdog must ag
 3. If the heartbeats come back within approx. 30 s, it enables again, without a restart. Otherwise it restarts the ESP32 via EN, and with it the MCP23017.
 4. The ESP32 boots, sends heartbeats after at most approx. 3 s, reads the sensors, checks them (self-test, E101) and only then enables the main switch.
 
+**A crash halts** (E146): On a *panic* the firmware does not restart by itself but halts (`CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT`), a timeout of the task watchdog of ESP-IDF also triggers a panic (`CONFIG_ESP_TASK_WDT_PANIC`). This way every crash goes through steps 2 and 3 and is counted by the ATtiny, which does not crash along with it. The price: after a crash the loads stay on for up to approx. 3 s. The core dump goes into the flash (`CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH`). A brownout does not halt, the chip is reset after it (ESP-IDF documentation, [connection table](connection_table.md#sources)). While developing without the ATtiny (E114) a crashed ESP32 stays halted until someone presses its reset button.
+
+**Recognizing the restart** (E152): A reset via EN looks to the ESP32 like switching on (reset reason `ESP_RST_POWERON`, according to the Espressif forum, confirmed on the breadboard). If there is a core dump in the flash, the notice is “Restart by the watchdog after a crash”, with the reason. Without a core dump it is “Restart (power outage or watchdog)”. Interventions without a restart the ESP32 sees at GPB3.
+
 The late restart goes well with the rollback after updates: a new firmware is discarded only when it really hangs (E111).
 
 **Rule:** After an intervention the enable is given again automatically, but only a limited number of times. After N interventions within a period the main switch stays locked out until a person clears the lockout, also across a power outage (E75).
 
 **Escalation:**
-- Every watchdog intervention, also without a restart (E111), is a **digital notice** (app, log).
+- Every watchdog intervention, also without a restart (E111), is a **digital notice** (app, log). So is every other unplanned restart (E153).
 - If it repeats without a reaction, it becomes an **alarm**.
 - After N interventions: lockout and alarm.
 
@@ -161,15 +183,18 @@ The late restart goes well with the rollback after updates: a new firmware is di
 
 ### Special case: restart caused by a short circuit
 
-If a short circuit behind the main switch persists (e.g. in the Peltier branch, whose 10 A fuse does not blow before the power supply cuts out), a similar loop arises: enable, short circuit, power supply switches off, ESP32 restarts, enable. The watchdog does not count this, because it did not trigger the restart. The ESP32 has to detect it itself (E48):
+If a short circuit behind the main switch persists (e.g. in the Peltier branch, whose 10 A fuse does not blow before the power supply cuts out), a similar loop arises: switch on, short circuit, power supply switches off, ESP32 restarts, switch on again. The watchdog does not count this, because it did not trigger the restart. The ESP32 has to detect it itself (E48, E141):
 
-- Before enabling, note “enable in progress” in flash, and delete it again after a few seconds of stable operation.
-- If the note is still there at boot and the reason was a voltage dip, it was probably a short circuit. Count along and lock out after N attempts, with an alarm, as with E45.
-- Optionally switch the loads on one after the other after the enable, then the affected branch can be named.
+- Before the enable of the main switch and before the first switch-on of each load after a start, note “enable in progress” in the NVS (flash of the ESP32), with the name of this element. Delete it after approx. 2 s. These first switch-ons run one after the other, so that the note names only one element.
+- A start counts as **failed** if the note is still there at boot.
+- After **3 failed starts in a row for the same element** exactly this element stays locked out, with an alarm that names it: a load stays disabled, the main switch stays locked out only if the note names it. Cleared only on the device (E53). A successful switch-on of the element resets its count.
+- **A brownout alone is not a failed start**, but a notice. Repeated without a reaction it becomes an alarm, as in the escalation above. A brownout loop at the start of Wi-Fi (FC05) would not stop through a lockout either.
+
+This way a wet CO2 cable locks out only the CO2 valve, fogger and heater keep running. **Flickering power** locks nothing out, there is no degraded mode of its own (E153). After every start the Peltier switches on only after the dead time of approx. 5 min ([control](../software_design/firmware/control.md)).
 
 ## Open questions and tests
 
-Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the proposals from the second look under “Review” and the sections “Firmware and operation” and “Test early on the prototype”.
+Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the values of the watchdog under “Firmware and operation”, the tests under “Test early on the prototype” (among them “Second look at the failure analysis”).
 
 ## Rejected parts
 

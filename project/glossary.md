@@ -76,11 +76,13 @@ Two English words have several meanings here and are never used alone: “level�
 | Ausfallart | failure mode | One way a part can fail: stays off, stays on, gives wrong values, hangs, loses its supply, loose or broken cable, short circuit. The failure analysis goes through them for each part (FMEA, [review](review.md)) |
 | Bauteiltest | component test | Test of single parts, started by hand in maintenance |
 | Bewertung (Ausfallanalyse): akzeptiert, Lücke, Vorschlag …, offen | rating: accepted, gap, proposal …, open | Last column of the [failure analysis](../hardware_design/failure_analysis.md): “ok”, “accepted”, “Gap → MA…” (a measure follows), “Proposal AA-…, open” (finding from the second look, not yet decided) |
+| Core Dump | core dump | Memory image that ESP-IDF writes into the flash on a crash. After the restart it shows that and why the firmware crashed (E146, E152) |
 | durchlegiert | shorted | A transistor that has failed as a permanent short and always conducts |
 | Ebene der Sicherheit | safety layer | One of the three safety layers in [safety](../software_design/firmware/safety.md): software, independent supervisor, passive physics. Always “safety layer”, so that “layer 2” is not confused with the layers of the architecture (Schicht) |
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Einschaltdauer | on-time | How long a load is on. Logged for the heater: on-time × heating power = heat loss of the tank ([control](../software_design/firmware/control.md)) |
 | Entprellung | debouncing | A sensor counts as switched only after its signal has stayed the same for a while, e.g. the level sensors against waves ([control](../software_design/firmware/control.md)) |
+| Fehlstart | failed start | A start at which the note “enable in progress” is still there. After 3 in a row for the same element exactly this one stays locked out, a load or the main switch. A brownout alone is not a failed start (E141) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
 | freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
@@ -89,11 +91,11 @@ Two English words have several meanings here and are never used alone: “level�
 | Inbetriebnahme | commissioning | First start-up of the device at the tank |
 | Kabelbruch | broken wire | |
 | Lebenszeichen | heartbeat, sign of life | Heartbeat: pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running. Sign of life: the few breathing pixels on the matrix (E12), not a signal to the watchdog |
-| linearer Betrieb | linear mode | A MOSFET that is only half on acts like a resistor and gets hot, e.g. the main switch with a flickering enable (AA-03) |
+| linearer Betrieb | linear mode | A MOSFET that is only half on acts like a resistor and gets hot, e.g. the main switch with a flickering enable (E140) |
 | Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
 | nass, trocken | wet, dry | What a level or leak sensor reports |
-| Neustart, Software-Neustart | restart, software restart | A software restart (crash, update) does not pull EN low, a restart by the watchdog does |
-| Notbetrieb | degraded mode | Running on with reduced functions after a fault. The device has none (V68) |
+| Neustart, Software-Neustart | restart, software restart | A software restart (update, brownout) does not pull EN low, a restart by the watchdog does. A crash halts, then the watchdog restarts (E146) |
+| Notbetrieb | degraded mode | Running on with reduced functions after a fault. The device has none (V68, E153) |
 | Notlösung | fallback | Alternative that is used only if the planned part or pin does not work |
 | Offset-Abgleich | offset calibration | One-time comparison of all temperature probes at commissioning, so that their tolerance does not trip the safety rule in normal operation (E70) |
 | Pflichtlesungen | mandatory readings | Readings a loop cycle must complete before it may send a heartbeat |
@@ -164,7 +166,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Flasche leer | Cylinder empty | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
 | Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
-| Hauptschalter defekt | Main switch faulty | Proposed alarm (AA-03) |
+| Hauptschalter defekt | Main switch faulty | Alarm if Q1 is half on (E140) |
 | Hauptschalter geht nicht an | Main switch does not turn on | Report of the self-test if GPB6 always reads Low (FB20 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | Heizer | Heater | Page of the component test |
 | HEIZER | HEATER | Label on the sockets X20, X21 (E80) |
@@ -188,10 +190,12 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Nebel erlaubt | Fog allowed | Switch in Apple Home |
 | Nebler | Fogger | Page of the component test |
 | Nebler steht | Fogger stopped | Example of an alarm from the current measurement (E113) |
-| Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110) |
+| Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110). The fogger then stays off until it is switched on again (E156) |
+| Neustart (Stromausfall oder Watchdog) | Restart (power outage or watchdog) | Notice after a restart without a core dump (E152) |
+| Neustart durch den Watchdog nach Absturz | Restart by the watchdog after a crash | Notice after a restart with a core dump (E152) |
 | Peltier | Peltier | Page of the component test |
-| Rückmeldung defekt | Feedback faulty | Proposed alarm (AA-07) |
-| Selbsttest unvollständig | Self-test incomplete | Proposed notice (AA-05) |
+| Rückmeldung defekt | Feedback faulty | Alarm if GPB6 contradicts U13 (E144) |
+| Selbsttest unvollständig | Self-test incomplete | Log entry after a software restart (E142) |
 | Sperre | Lockout | Special page of the watchdog lockout |
 | Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |
@@ -376,7 +380,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Stromversorgung | power supply, supply | Power supply: the whole topic, as in [power_supply](../hardware_design/power_supply.md). Supply: how a single part is powered, e.g. the section “Supply” in [led_matrix](../hardware_design/display_and_controls/led_matrix.md). The device itself is the PSU (Netzteil) |
 | Teiler | voltage divider | |
 | Thermosicherung | thermal fuse | Fuse that opens for good above a set temperature. Planned on the heating cartridge, replaced by the built-in heater thermostat (E7, E71) |
-| Übersprechen | crosstalk | A signal couples over onto a neighboring line, e.g. on the perfboard (AA-08) |
+| Übersprechen | crosstalk | A signal couples over onto a neighboring line, e.g. on the perfboard (E145) |
 | Versorgung, Versorgungsleitung | supply, supply line | Voltage that powers a part or a circuit, e.g. the 5 V supply, and the connection that carries it. Not the power supply (PSU), that is the Netzteil |
 | Verteilung | distribution | Point where a supply branches, e.g. the `+5V` distribution |
 
