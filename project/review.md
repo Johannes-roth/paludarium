@@ -2,7 +2,7 @@
 type: review
 status: current
 description: Procedure of the technical review in four steps with the checklist by error classes, when steps are repeated, and a reference to the documentation review.
-decisions: [E47, E107]
+decisions: [E47, E107, E159]
 ---
 # Review
 
@@ -43,7 +43,7 @@ The column **Wiring** sets for each connection how it is made on the EPLZON boar
 
 The FMEA (*Failure Mode and Effects Analysis*) goes through, for every part, how it can fail and what happens then. Simplified here means: one row per part. If, for a dangerous consequence, the column “Who notices?” says **“nobody”**, a gap has been found.
 
-**Not every gap needs new hardware (E104).** New parts only if, without them, a fault that nobody notices can endanger the animals or the plants (plants without fog die quickly), and if a few simple parts are enough. Otherwise a simple rule in the firmware or a deliberately accepted residual risk. This applies to all further steps of the review.
+**Not every gap needs a new measure (E159, E104).** A new part, firmware rule, check or alarm only if, without it, a fault that nobody notices can endanger the animals or the plants (plants without fog die quickly). Then the simplest step that works: an alarm if a person can still react in time, otherwise a firmware rule, new parts only if a few simple parts are enough. Otherwise a deliberately accepted residual risk, which every proposal names as an option. A second look delivers findings, the user decides once between both sides. This applies to all further steps of the review.
 
 | Part | How can it fail? | What happens in the tank? | Who notices? | What protects? |
 |---|---|---|---|---|

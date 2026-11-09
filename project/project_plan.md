@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136, E137, E139]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136, E137, E139, E159]
 ---
 # Project plan
 
@@ -26,7 +26,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | Step | What | Status |
 |---|---|---|
 | 5 | Breadboard following the priorities below | **next**, as soon as the parts are here. Before that, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
-| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e, C2f, C2g, C3a, C3b, C3c, C4a, C4b, C4c, C5a, C5b, C5c and C5d done.** Open: the documentation review after C5 (E139), in three steps ([below](#part-c-translation-into-english-e125)), and the review of the way of working ([below](#review-of-the-way-of-working)) |
+| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e, C2f, C2g, C3a, C3b, C3c, C4a, C4b, C4c, C5a, C5b, C5c and C5d done.** Open: the documentation review after C5 (E139), in three steps ([below](#part-c-translation-into-english-e125)), and topics 2 and 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
 - **Orders are made from the connection table.** It is the current state of the hardware. Outdated sentences in other files change nothing about the order.
@@ -45,7 +45,7 @@ The current state is translated, the archive stays German, except the values of 
 Each step is its own PR and runs according to the procedure in [translation_steps](translation_steps.md). The user starts it with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation). The check scripts are in [`tools/`](../tools/README.md) (E137). Every further step runs with Opus (E139). The steps without a review use `check_safety_words.py` instead, which `check_all.py` runs.
 - **Documentation review** after C5, before part D (E139). D1 collects the requirements from all files, so outdated content has to be gone before that. Since restructuring B7 the content has hardly changed, almost all was translation checked by the scripts, so the review does not go through the whole checklist in [doc_rules](doc_rules.md). It solves what can be solved now instead of carrying it on (user, 08.11.2026), in three steps:
   1. The collected findings in [open_questions](open_questions.md), “Findings for the documentation review”, plus the checklist items change log and file names.
-  2. Sort [open_questions](open_questions.md) and work it off: Claude solves what needs no decision (done items, duplicates, statements from memory checked against the datasheet), proposes a decision for everything that can be decided now, and the user decides in rounds, in two or three PRs by topic (safety and the proposals of step 7, firmware values, operation on the device). What waits for hardware, a test or a later stage stays, with what it waits for. **Round 1 is done** (safety and the proposals of step 7, E140–E158, PR #93). **Before round 2** the bar for new measures is settled ([below](#review-of-the-way-of-working)), so that rounds 2 and 3 decide against it.
+  2. Sort [open_questions](open_questions.md) and work it off: Claude solves what needs no decision (done items, duplicates, statements from memory checked against the datasheet), proposes a decision for everything that can be decided now, and the user decides in rounds, in two or three PRs by topic (safety and the proposals of step 7, firmware values, operation on the device). What waits for hardware, a test or a later stage stays, with what it waits for. **Round 1 is done** (safety and the proposals of step 7, E140–E158, PR #93). Rounds 2 and 3 decide against the bar for new measures (E159).
   3. A reading pass in a fresh chat for contradictions and outdated statements in the files that D1 draws on (`software_design/`, `ux_design/`, “Firmware implications” in the [connection table](../hardware_design/connection_table.md)), and the statements about the repo that are outdated with the end of part C.
 
 Part C does not have to be completely finished before part D begins.
@@ -54,7 +54,7 @@ Part C does not have to be completely finished before part D begins.
 
 Before the code, the rules by which Claude and the user work are checked and made clearer, so that the same questions are not discussed again and again and no loops arise in which two chats want different things (user, 09.11.2026). Three topics, each its own PR. The open decisions are in [open_questions](open_questions.md), “Way of working”.
 
-1. **The bar for new measures**, first, before round 2 of the documentation review: when a new part, a new firmware rule or a new check comes in, when a residual risk is deliberately accepted instead, when a decided point is opened again, and how a back-and-forth comes to an end. So far E104 sets this clearly only for new hardware. Result: a decision with an E number that extends or replaces E104 and applies to every proposal of Claude and in [review](review.md).
+1. **Done (PR #95, E159):** **The bar for new measures**, first, before round 2 of the documentation review: when a new part, a new firmware rule or a new check comes in, when a residual risk is deliberately accepted instead, when a decided point is opened again, and how a back-and-forth comes to an end. So far E104 sets this clearly only for new hardware. Result: a decision with an E number that extends or replaces E104 and applies to every proposal of Claude and in [review](review.md).
 2. **The `CLAUDE.md` files and the working rules** ([`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), [doc_rules](doc_rules.md), [working_with_claude](working_with_claude.md), [translation_steps](translation_steps.md), [review](review.md)): what contradicts itself, what was only needed for part C, what is missing, what can go. After the documentation review, before D3, which builds the new `CLAUDE.md` files, rules and skills on them.
 3. **Token usage**, together with topic 2, because the `CLAUDE.md` files are loaded in every session: what every session loads anyway, which large files are read often, which model for which task (E139), and what makes it leaner.
 

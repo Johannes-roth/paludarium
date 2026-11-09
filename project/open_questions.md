@@ -114,6 +114,7 @@ decisions: [E47, E127, E132, E134]
 - [ ] **CO2 calculation from pH and KH** on the platform: KH drop test how often?
 
 ### Firmware and operation
+- [ ] **Simplify E141?** (E159, point 7): Check once whether the failed-start lockout can be simpler, i.e. the note per element in the NVS, the approx. 2 s, the count per element and the special handling of brownouts, or whether a general mechanism covers it. E141 stays valid until then. *Waits for:* D1.
 - [ ] **Concrete values:** fallback time for the start of the day, light duration, fog window. (There is no longer a time window for the start, E18.)
 - [ ] **Limits and levels:** Which situation is Info, Warning, Alarm? From when does what escalate how fast? They are set in the web app (E52), this is about sensible starting values.
 - [ ] **What counts as “worse”** (E16): fixed amount per reading, e.g. 1 °C for the temperature.
@@ -136,11 +137,6 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Apple TV model:** check current models shortly before buying (Ethernet/Thread variant recommended). *Waits for:* the purchase.
 
 ### Way of working (see [project_plan](project_plan.md#review-of-the-way-of-working))
-- [ ] **Bar for new measures** (before round 2 of the documentation review): E104 says when new hardware comes in. Open:
-  - Does a bar apply to new firmware rules and checks too, and which? E104 counts “more firmware” as a cost, but names a firmware rule as the cheap alternative.
-  - When is a residual risk deliberately accepted? Does every proposal of Claude name “accept” as an option of its own?
-  - When is a decided point opened again, e.g. only with a new fact (measurement, datasheet) or a new argument?
-  - How does a back-and-forth end, e.g. when a second look from outside wants something different from the first proposal? Example from PR #93: E141 and E153 were each right on their own, together a few short power outages during a thunderstorm could have locked out the main switch.
 - [ ] **Review of the `CLAUDE.md` files and the working rules:** Do [`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), [doc_rules](doc_rules.md), [working_with_claude](working_with_claude.md), [translation_steps](translation_steps.md) and [review](review.md) contradict each other? Which rules were only needed for part C? What is missing, e.g. how the review of a second chat is taken over? What can go? *Waits for:* the end of the documentation review.
 - [ ] **Token usage:** Which files does every session load anyway (the `CLAUDE.md` files)? Which large files are read often (decisions with its long rows, open_questions, the connection table)? Which model for which task (E139: Opus for every further step of part C)? What makes it leaner, e.g. shorter `CLAUDE.md` files, rules only for the folders they concern (`.claude/rules/`, D3) or skills instead of long instructions? Measure on a few typical tasks before and after. *Waits for:* together with the review of the `CLAUDE.md` files.
 
