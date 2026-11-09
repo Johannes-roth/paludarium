@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Water level with two optical sensors DFRobot SEN0205 at two level points, with principle, arrangement, mounting location and maintenance.
-decisions: [E31, E92]
+decisions: [E31, E92, E160, E161]
 ---
 # Water level
 
@@ -47,9 +47,9 @@ Small plastic or stainless steel bodies (about the size of a thumbnail, with M8/
 
 On top of that come in software a **maximum pump run time per refill operation and per day** and physically the **limited reservoir**. For the safety-critical direction (overfilling) there are thus four independent layers of protection: target-level sensor, overfill sensor, run-time monitor, reservoir volume.
 
-**Open:** which role the two sensors have. Question and options are in [open_questions](../../project/open_questions.md) (“Clarify the role of the level sensors”).
+**Role decided (E160):** It stays as in the table: sensor 1 starts and stops, sensor 2 is only the overfill protection. Starting from the target level costs several small refill operations a day instead of 1–3 large ones, but keeps the overfill sensor as a layer of protection of its own (V88).
 
-The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time ([control](../../software_design/firmware/control.md)).
+The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time: “dry” counts only after 60 s without a break, “wet” after 10 s (E160, [control](../../software_design/firmware/control.md)).
 
 **Mounting location:** The obvious choice are the filter chambers of the Terra 30 (K2 or K3). Under the filter lid it is dark (no stray light) and calmer than in the front tank. Avoid K1, the Mistflow splashes there. The level must also suit the Mistflow: its sensor should be approx. 1 cm below the surface, and the pump must always stay under water ([paludarium](../../industrial_design/paludarium.md)).
 
@@ -57,4 +57,4 @@ The sensors sit in a **stilling tube** (against waves, from the pump research). 
 
 Algae or biofilm can at some point fake “permanently wet”. Then the system never refills and the level drops unnoticed. Countermeasures:
 - Briefly wipe the tip once a month along with the weekly pH measurement.
-- Plausibility rule in software: **“No single refill operation for X days → warning”**. In an open tank with a fogger, “no evaporation” is physically impossible.
+- Plausibility rule in software: **“No single refill operation for 2 days → warning”** (E161). In an open tank with a fogger, “no evaporation” is physically impossible.

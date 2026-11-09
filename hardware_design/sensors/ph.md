@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Why there is no pH probe in the device and what that means for the handheld meter and the rest of the concept.
-decisions: [E33]
+decisions: [E33, E173]
 ---
 # pH value
 
@@ -48,7 +48,7 @@ Reasons:
 The handheld meter has the same kind of electrode and ages just the same. Therefore:
 - **Write down the calibration values** (slope and offset with date, if the meter shows them), e.g. as an entry on the platform. Electrodes do not die suddenly, you see the deterioration months in advance.
 - **Occasional one-point check** with pH 7 buffer: do not calibrate, only read.
-- **Independent cross-check:** With a KH drop test, the CO2 content can be calculated from pH and KH. The platform can do that, and it gives a plausibility check at the same time.
+- **Independent cross-check:** With a KH drop test, the CO2 content can be calculated from pH and KH. The platform can do that, and it gives a plausibility check at the same time. The KH test comes once a month together with a pH measurement. Below 2 °dKH it is dropped, the calculation does not work any more then (E173).
 - When buying, look for a **double junction reference** and a **replaceable electrode**.
 
 ## Consequences for the rest of the concept

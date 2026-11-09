@@ -17,7 +17,6 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Shaded mount** for the level sensors (filter chamber?). *Waits for:* the mounting location in the filter chambers (below, “Existing hardware”).
 - [ ] **Leak sensor in the component test:** Tap it with a wet finger. That way it also detects a torn-off supply, which would otherwise stay silent. How often, and does that belong in maintenance?
 - [ ] **Leak sensor in the long run:** No gold plating stated. The traces are almost always dry and must still trip after years. Replace after a real leak?
-- [ ] **ATO limits:** maximum run time per refill operation and per day; after how many days without refilling a warning is given.
 - [ ] **SMA connectors of the EC probe:** Where do they sit (probe ↔ extension ↔ carrier board), so that they stay dry? Check the cable length of the mini probe when unpacking (sources say 45 cm or 1 m). *Waits for:* the parts of Prio 5.
 - [ ] **Temperature** (2× DFRobot KIT0021, [temperature](../hardware_design/sensors/temperature.md)):
   - Procedure of the offset calibration at commissioning (reference thermometer?). As with the calibration, guiding it through the web app (E54) is the obvious choice, not decided yet.
@@ -29,7 +28,6 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Test the light sensor behind the diffuser:** How much light comes through the white wall? Is the optical separation from the matrix enough? *Waits for:* the enclosure.
 - [ ] **Piezo driver:** Check volume and sound at **5 V** in the enclosure (E85): Does the alarm wake you at night? Do the quiet interaction sounds still sound good via the duty cycle? Otherwise fit the 12 V stage. Sound opening. *Waits for:* the enclosure.
 - [ ] **Main switch before Prio 6** (E112): The SUP53P06-20-E3 manages only approx. 5 A without a heat sink. Before heater and Peltier come (up to approx. 11 A), decide: IPP120P04P4L-03 as old stock from China (user's wish, e.g. LCSC, watch out for authenticity) or a heat sink for the SUP53P06-20-E3. The tab is on the switched 12 V output, a heat sink would have to be mounted insulated. For the heat, calculate with at most 150 °C in the junction, the IPP120P04P4L-03 tolerates 175 °C (S4-05). *Waits for:* the order of Prio 6.
-- [ ] **Buffer on the device:** How many days of readings, in which memory (keep flash wear in mind)?
 
 ### Operation on the device (E59–E66, see [interaction_concept](../ux_design/interaction_concept.md))
 - [ ] **Revise the overview of the navigation architecture.** A first draft as an artifact from 24.10.2026 ([Navigation architecture on the device](https://claude.ai/artifact/AwXAhr4GkkEYbJKjYL8HeZ)) shows levels and pages as matrix tiles. Feedback from the user is pending, to be discussed in a conversation of its own.
@@ -63,10 +61,6 @@ decisions: [E47, E127, E132, E134]
   - **Sensor at the pipe block?** In heating mode the heat-sink sensor sees the cold side, not the hot pipes.
   - **Ensure the flow:** Peltier heating only when the circulation pump is running and the water level reports “OK” (as with the heater). In maintenance mode the pump is stopped (E58), then heating is off anyway. How do you detect a pump that is running but clogged?
   - **Are the pipes in filter chamber 2 in the flow** of the circulation pump, or in the calm area behind the sponges?
-- [ ] **Continuous run time in the firmware:** According to Zensui a cooler should switch off within 2 hours, ideally within 1 hour in summer. Otherwise the load on the device gets high. The original has no protective cut-off ([cooling](../hardware_design/actuators/cooling.md)). Options:
-  - **Only log:** record the run time per cooling cycle, evaluate it on the platform.
-  - **Warn:** from 2 hours in a row on, a warning (“Cooler can't keep up, room too warm?”).
-  - **Pause:** after 2 hours a forced pause. Spares the Peltier, but lets the water get warmer. Conflict of goals with the shrimp, which tolerate heat poorly.
 
 ### Heating (E71, see [heating](../hardware_design/actuators/heating.md))
 - [ ] **One or two heaters?** The estimate says: one is probably enough in continuous operation, two bring a reserve for water changes and cold nights. Clarified by stage 1 of the temperature stage plan ([project_plan](project_plan.md)), later by the logged on-time ([control](../software_design/firmware/control.md)). *Waits for:* stage 1 of the temperature stage plan.
@@ -77,9 +71,8 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Check the heat estimate:** It depends on the evaporation (see “Measure the evaporation” under ATO) and on the real room temperature in the bedroom in winter. *Waits for:* the measurement of the evaporation and a winter.
 
 ### Project plan (E72, see [project_plan](project_plan.md))
-- [ ] **Stage 1, test heater:** Which model (approx. 20 W, 230 V, adjustable if possible)? How to measure: thermometer in the tank, plus a plug-in energy meter (kilowatt-hours per day divided by 24 hours gives the mean heat demand in watts). *Waits for:* stage 1.
+- [ ] **Stage 1, test heater:** Which model (approx. 20–25 W, 230 V, adjustable if possible, as short as possible: the front tank is only 12.5 cm high inside)? Candidate from step 2 of the documentation review: Marina Mini 25 W (15 cm, 20–28 °C, approx. €23, [testbericht.de](https://www.testbericht.de/produkte/hagen-marina-heizer-25w-mini)). How to measure is in the [project_plan](project_plan.md#stage-1-test-with-a-low-cost-heater). *Waits for:* stage 1, the user does not want to commit yet.
 - [ ] **Stage 3, limit for the stuck Peltier** (E106): check approx. 50 °C when building stage 3. How warm does the heat sink get in normal cooling mode on a hot day? *Waits for:* stage 3.
-- [ ] **Stage 3, cooler and heater alternating:** How do they alternate without working against each other (gap between the switching points)?
 - [ ] **Price matrix after the order of Prio 5 and 6:** The [price matrix](../hardware_design/procurement/price_matrix.md) stays, together with [`octopart/`](../hardware_design/procurement/octopart/), the tool for the next order (user, 03.11.2026, restructuring B5b). Once Prio 5 and 6 are ordered, check whether it goes into the [archive](../archive/). Before that, its way of working would have to move to a place in the current state. The rules for retailers are in E130 and E131. *Waits for:* the order of Prio 5 and 6.
 
 ### Existing hardware (see [paludarium](../industrial_design/paludarium.md))
@@ -90,9 +83,6 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Mounting location in the filter chambers:** level sensors (K2 or K3?) and temperature probes (at the bottom of K1 or K2?). The heater goes into the passage between K1 and K2 (E71). Does everything fit next to sponges, pump and Mistflow? *Waits for:* the parts at the tank.
 
 ### ATO (see [dosing_pumps](../hardware_design/actuators/dosing_pumps.md))
-- [ ] **Clarify the role of the level sensors** (software, conversation of its own). Hardware consequence: build the mount in the stilling tube so that the height of both sensors can be adjusted. Then it fits both variants. The research uses them as start/stop (180 ml between them), E31 as target level + overfill protection. Three sensors are rejected (22.10.2026), it stays at two. Options:
-  - **B · Two sensors as start/stop:** Overfilling is then caught only by timeout, main switch and the volume of the stock. A dirty stop sensor tends to report “wet” and stops early, so it mostly fails safe.
-  - **C · As before (E31):** One sensor for start and stop. Then there are many small filling operations instead of 1–3 large ones, with more pump noise.
 - [ ] **Reservoir vs. passive protection:** At approx. 595 cm² water surface (measured), 1 cm of free height holds just under 600 ml. There is hardly any margin (fillable up to 2 mm below the rim), so the buffer comes only from a lowered target level. At 1 cm distance approx. 0.6 l, so about 2 days. Accept a small stock or give up this safety layer? The drop-in reservoir (E37) can be cut exactly to the volume, see [reservoirs](../industrial_design/reservoirs.md). *Waits for:* the target level of the ATO (above, “Existing hardware”) and the evaporation (below).
 - [ ] **Weigh stock and vacation again (E104):** If the stock is empty, the level falls, and the Mistflow switches itself off when its water sensor is dry ([fogger](../hardware_design/actuators/fogger.md)). Since E104 that means: the plants get no more fog, after half a day to a whole day it gets critical. The current measurement (E109) reports it, but on vacation only a stock that lasts for the whole absence helps, or someone who refills. Decide together with “Reservoir vs. passive protection”. *Waits for:* the same as “Reservoir vs. passive protection”.
 - [ ] **Measure the evaporation:** The 2 l per week are an assumption (just under 5 mm per day, rather high). *Waits for:* a measurement at the tank over a few weeks.
@@ -109,26 +99,17 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Compatibility with fertilizer:** Do the lip seal and stainless steel strainer of the base withstand liquid fertilizer in the long run? *Waits for:* a long-term test with fertilizer.
 
 ### pH and CO2 (E33)
-- [ ] **Which pH handheld meter?** Criteria: double-junction reference, replaceable electrode, shows slope and offset after calibrating.
-- [ ] **CO2 monitoring without a pH probe:** How do you notice an empty cylinder earlier than at the weekly measurement? Ideas: pressure sensor or manometer at the cylinder, bubble counter, permanent test (drop checker) in the tank. For the ordered set see [co2](../hardware_design/actuators/co2.md) (load cell, optical bubble counting).
-- [ ] **CO2 calculation from pH and KH** on the platform: KH drop test how often?
+- [ ] **Which pH handheld meter?** Criteria: double-junction reference, replaceable electrode, shows slope and offset after calibrating. A mV mode would also do: from the mV values in two buffers the web app can calculate slope and offset itself. Candidate from step 2 of the documentation review: Apera PH60-Z (replaceable probe, mV, warns at a slope outside 85–110 %, approx. US$145, double junction not confirmed, [JJS Tech](https://jjstech.com/ap-ph60-z.html)). The simpler PH60 shows neither slope nor offset. *Waits for:* the purchase decision of the user, before the test “Set the CO2 amount” (below).
 
 ### Firmware and operation
 - [ ] **Check every firmware rule against E159** (point 7): In D1 every firmware rule from [decisions](decisions.md), the [firmware](../software_design/firmware/) concept and the “Firmware implications” of the [connection table](../hardware_design/connection_table.md) becomes a requirement. Claude checks each one against E159 and proposes in one list which can be merged, simplified or deleted, e.g. E141 (note per element, approx. 2 s, count per element, special handling of brownouts). The rules stay valid until then. *Waits for:* D1.
-- [ ] **Concrete values:** fallback time for the start of the day, light duration, fog window. (There is no longer a time window for the start, E18.)
-- [ ] **Limits and levels:** Which situation is Info, Warning, Alarm? From when does what escalate how fast? They are set in the web app (E52), this is about sensible starting values.
 - [ ] **What counts as “worse”** (E16): fixed amount per reading, e.g. 1 °C for the temperature.
-- [ ] **Escalation times:** waiting times between the steps and the reminder after acknowledging, per level (e.g. Warning at the latest the next morning, Alarm after a few hours). Also: after how many brownouts in a row the notice becomes an alarm (E141).
-- [ ] **Duration of the maintenance mode** and of the actions on the device (e.g. how long fog). Advance warning (2 minutes) and extension (+30 min) are fixed (E56).
 - [ ] **Which actions** go into the device menu (candidates: fog, refill, fertilize), and which parts into the component test (E51, E65)?
-- [ ] **Time windows of the diagnoses** (e.g. how long heating without a temperature rise until “Heating has no effect”).
 - [ ] **Procedure of the calibration in the web app** (E54): set the steps for pumps and conductivity probe. The pumps are calibrated at setup and after a hose change.
-- [ ] **Values for the watchdog** (program in the ATtiny): Since E111 the starting values are approx. 3 s without heartbeat until the enable is removed and approx. 30 s until the restart, both to be checked at the update on the breadboard (see below). There is no longer a long grace period after the start: after every restart the first heartbeat must come within approx. 3 s. Still open: N interventions per period until the lockout (E45), pattern for clearing the lockout (order of magnitude 3 s, E75). How long must the ESP32 send heartbeats before it shows “watchdog does not enable” as a lockout? **Fixed since E101:** The watchdog enables only when it gets heartbeats, otherwise step 2 of the self-test does not work.
 
 ### Platform
 - [ ] **Backend:** Supabase (fits time series better technically) or Firebase (hosting and push included, fewer services)? Check prices and limits again beforehand. *Waits for:* D2 in part D.
 - [ ] **Communication path device ↔ backend** without an MQTT broker (HTTPS, WebSocket, realtime function). For the conductivity calibration the web app must see the current reading live (E54). *Waits for:* part D.
-- [ ] **Alive-signal monitor:** keep it internal or extend it to an external one? How long silence until the alarm?
 - [ ] **Data compaction:** From which age which resolution? *Waits for:* the backend (D2).
 - [ ] **Data model** for the shared event log (automatic + manual), incl. pH measurements, calibration values of the handheld meter and the entries after the maintenance mode (E55). *Waits for:* part D.
 
@@ -159,9 +140,7 @@ Decisions for part D of the restructuring. The backend service is above under �
   - **Datasheets not read or only via retailers:** Kycon KPJX-PM-4S (only retailer data, 7.5 A per contact), Pololu D36V50F5 (states no short-circuit current, see test “Short circuit at an outgoing external connection”), Adafruit 4965 (the datasheet is only an image), 74HCT245 (values from knowledge), DFR0523 (servo input), adapter of the KIT0021, BAT85, Phoenix MKDS, fuse holders, the pages on the D4184 modules, Pololu U3V50F24 (only retailer pages). Catch up in the topic file of the part (section “Sources”, E129) or mark it there as unchecked.
   - **Not checked in the final check of the order list:** the data of the ordered fuse holder (pitch 15 mm, 20 A per UL, 6.3 A per VDE, matching cover), the pitch of the HUB75 connector on the panel, whether 2.5 mm² fits into the solder cups of X1. Check when unpacking and during assembly. *Waits for:* unpacking and assembly.
 - [ ] **Findings for the documentation review** (rule 8 in [doc_rules](doc_rules.md)): What is noticed during work about violations of the documentation rules comes here as a sub-item and is not tidied up on the side. Worked off in the step the finding belongs to (e.g. C5 in the [project_plan](project_plan.md#part-c-translation-into-english-e125)), otherwise at the next documentation review ([review](review.md)). Findings that need a decision are an open question of their own at their place in this file. Reports of completed reviews go into the [archive](../archive/).
-  - **Duplicate in “Stage 1, test heater”** (above, “Project plan”): How to measure (thermometer, plug-in energy meter, kilowatt-hours per day divided by 24 hours) is also in the [project_plan](project_plan.md#stage-1-test-with-a-low-cost-heater), “Measure”. Only the choice of the model is open (found in step 2 of the documentation review, 09.11.2026, for round 2).
   - **Contradiction in the [project_plan](project_plan.md#part-c-translation-into-english-e125):** “Part C does not have to be completely finished before part D begins” contradicts E139 (the documentation review comes after C5 and before part D) and the review of the way of working before part D (found while adding it, 09.11.2026).
-  - **Half decided in “Alive-signal monitor”** (above, “Platform”): Internal at first, external as an option is decided (E26, “External alive-signal monitor” in the ideas for later). Only “How long silence until the alarm?” is open (found in step 2 of the documentation review, 09.11.2026, for round 2).
 
 ## Test early on the prototype
 
@@ -203,7 +182,8 @@ These items decide whether assumptions hold. Better check them early with a mini
 - [ ] Optical level sensors: Do they switch on and off reliably with the tank light, with the fogger running (condensation) and with waves from the circulation pump?
 - [ ] Determine the volume between the level sensors once by hand with a measuring cup (calculated 180 ml, with fittings rather 120–150 ml).
 - [ ] DFR0523: What does the driver do if the servo signal fails or the ESP32 boots? Does it stop reliably?
-- [ ] DFR0523: volume in the bedroom at the slowest setting, with and without decoupling.
+- [ ] DFR0523: volume in the bedroom at the slowest setting, with and without decoupling. If it is quiet enough, refilling may also run in the quiet hours (E164).
+- [ ] **ATO values on the tank** (E160, E161, starting values): Does the 60 s for “dry” hold when someone walks across the wooden floor? Is the drop over the quiet hours (no refilling, fog runs) below 150 ml, so that the first refill in the morning does not end in the error state? Is 600 ml per day enough on a warm day with fog? Adjust after the measurement of the evaporation.
 - [ ] DFR0523: Does the inrush current cause a voltage dip at the ESP32 (electrolytic capacitor sufficient)?
 - [ ] **Pull-ups on the second I²C bus:** all modules plugged in, without power, measure the resistance SDA → `+3V3`. Below approx. 2 kΩ, R73 and R74 are left out ([connection table](../hardware_design/connection_table.md), C07, check item from “Offene Prüfungen für die neu gewählten Teile” in the [archive](../archive/15_review_protokoll.md#offene-prüfungen-für-die-neu-gewählten-teile-28102026)).
 - [ ] **F7 and the inrush current of the circulation pump** (S4-11): switch the pump on and off approx. 50 times on the breadboard. Does the fast-acting 1 A fuse hold, without blowing over time when switching on ([connection table](../hardware_design/connection_table.md), G14, [failure analysis](../hardware_design/failure_analysis.md), FG24)?
@@ -221,7 +201,7 @@ These items decide whether assumptions hold. Better check them early with a mini
 - [ ] Watchdog: ATtiny without power or pulled out. Is the main switch off? Does the ESP32 keep running (does not hang in reset), and does it show the lockout (E74, E75)?
 - [ ] Watchdog: Unplug only the regulator of the ATtiny, the ESP32 runs and sends heartbeats. Does the ATtiny stay off (no back-feeding)?
 - [ ] Watchdog: Slowly lower the supply of the ATtiny on the lab power supply. Does it go into reset below approx. 2.7 V (datasheet 2.5–2.9 V), and is the main switch continuously off meanwhile?
-- [ ] Watchdog: Trigger the restart lockout after N interventions and clear it again at the encoder.
+- [ ] Watchdog: Trigger the restart lockout after 5 interventions (E169) and clear it again at the encoder.
 - [ ] Watchdog: Trigger the lockout, pull the plug, plug it in again. Is the lockout still there, and does the device show it (E75)?
 - [ ] Watchdog: Restart the ESP32 or hold the MCP23017 in reset. Does the lockout remain (no accidental clearing pattern)?
 - [ ] Measure the boot time of the ESP32, normally and after a firmware update: Does the first heartbeat come reliably within the approx. 3 s (E111)?

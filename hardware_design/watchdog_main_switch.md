@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
-decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151]
+decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169]
 ---
 # Watchdog and main switch
 
@@ -101,11 +101,11 @@ A small microcontroller (DIP-8, in an **IC socket**) that has only one task: wat
 
 | Task | Implementation |
 |---|---|
-| Check the heartbeat | Count only **changes** at the input, and only pulses with a plausible length and a plausible spacing (E145). A stuck pin or interference from neighboring lines does not count as “alive” |
-| After the start | It gives the enable only once heartbeats arrive (E101). After **every** restart the first one must be there within approx. 3 s, otherwise the restart counts toward the lockout (E111). Control loop and heartbeat therefore start before Wi-Fi and Matter ([connection table](connection_table.md), “Firmware implications”) |
+| Check the heartbeat | Count only **changes** at the input, and only pulses with a plausible length and a plausible spacing (E145): the firmware sends a pulse of approx. 5 ms every approx. 250 ms, the ATtiny counts only pulses of 2–20 ms with at least 100 ms spacing to the previous one (E169). A stuck pin or interference from neighboring lines does not count as “alive” |
+| After the start | It gives the enable only once heartbeats arrive, after 3 valid pulses in a row (E101, E169). After **every** restart the first one must be there within approx. 3 s, otherwise the restart counts toward the lockout (E111). Control loop and heartbeat therefore start before Wi-Fi and Matter ([connection table](connection_table.md), “Firmware implications”) |
 | When it stops coming | After approx. **3 s** without a heartbeat it **immediately** removes the enable for the main switch. It restarts the ESP32 via **EN** only after approx. **30 s** without a heartbeat. If the heartbeats come back before that, it enables again, without a restart. Every outage counts toward the lockout (E111) |
 | In normal operation | The heartbeat **never** pauses, every pause is a fault. The firmware writes the memory in small pieces, memory and Wi-Fi do not block the control (E111) |
-| Prevent a restart loop | Count the interventions itself. After N interventions within a period the main switch stays locked out (see below). The lockout survives a power outage (E75) |
+| Prevent a restart loop | Count the interventions itself. After 5 interventions within 24 h the main switch stays locked out (see below, E169). The lockout survives a power outage (E75) |
 | Level | Runs at 3.3 V from its own regulator (E74) and understands the ESP32 directly. At 3.3 V the ATtiny85-20PU is specified up to 10 MHz, the internal 8 MHz oscillator fits (datasheet, [connection table](connection_table.md#sources)) |
 
 ### Supply (E74)
@@ -131,8 +131,8 @@ That does not depend on the regulator, but on four details of the circuit (E74):
 |---|---|---|
 | ESP32 → watchdog | **Heartbeat** (GPIO of the ESP32) | Pulses from the control loop, see above |
 | Watchdog → ESP32 | **Reset (EN)** via BC547 | Restart of the ESP32 after an intervention |
-| Watchdog → ESP32 | **Feedback:** The enable line of the ATtiny is also read via an input at the MCP23017, tapped **before** the base resistor of BC547 no. 2 (at the base itself there are only approx. 0.7 V when switched on, E82) | If the ESP32 is running, has been sending heartbeats for a few seconds, and the watchdog still does not enable, it is **locked out** or **unpowered or missing**. The device shows both as a lockout (lockout page, web app, E53). In both cases someone has to take a look |
-| ESP32 → watchdog | **Clear the lockout:** output at the MCP23017 to an input at the ATtiny, with pull-down | The ATtiny clears the lockout only on a **fixed pattern** (order of magnitude: 3 s continuously on). A crashing ESP32 or an MCP23017 in reset (all pins open) does not produce it. Triggered by the button “Re-enable” at the encoder (E53). If the watchdog still does not enable after that, it is unpowered or defective, and the device says so |
+| Watchdog → ESP32 | **Feedback:** The enable line of the ATtiny is also read via an input at the MCP23017, tapped **before** the base resistor of BC547 no. 2 (at the base itself there are only approx. 0.7 V when switched on, E82) | If the ESP32 is running, has been sending heartbeats for 3 s (E169), and the watchdog still does not enable, it is **locked out** or **unpowered or missing**. The device shows both as a lockout (lockout page, web app, E53). In both cases someone has to take a look |
+| ESP32 → watchdog | **Clear the lockout:** output at the MCP23017 to an input at the ATtiny, with pull-down | The ATtiny clears the lockout only on a **fixed pattern**: 2.5–5 s continuously on, then off (E169). A crashing ESP32 or an MCP23017 in reset (all pins open) does not produce it. Triggered by the button “Re-enable” at the encoder (E53). If the watchdog still does not enable after that, it is unpowered or defective, and the device says so |
 
 This uses 4 of the 5 free pins of the ATtiny. The sixth pin stays reset, otherwise it could no longer be programmed via the ISP header. **Assignment (E88):** PB3 enable, PB4 reset of the ESP32, PB2 heartbeat, PB0 clear the lockout, PB1 free. The two outputs are on pins that the ISP does not use. Every input of the ATtiny has a pull-down (100 kΩ), so that an ESP32 in reset cleanly delivers Low and no interference counts as a heartbeat.
 
@@ -171,12 +171,12 @@ One of the two is enough to switch off. To switch on, ESP32 and watchdog must ag
 
 The late restart goes well with the rollback after updates: a new firmware is discarded only when it really hangs (E111).
 
-**Rule:** After an intervention the enable is given again automatically, but only a limited number of times. After N interventions within a period the main switch stays locked out until a person clears the lockout, also across a power outage (E75).
+**Rule:** After an intervention the enable is given again automatically, but only a limited number of times. After 5 interventions within 24 h (E169) the main switch stays locked out until a person clears the lockout, also across a power outage (E75).
 
 **Escalation:**
 - Every watchdog intervention, also without a restart (E111), is a **digital notice** (app, log). So is every other unplanned restart (E153).
-- If it repeats without a reaction, it becomes an **alarm**.
-- After N interventions: lockout and alarm.
+- If the same notice comes 3 times within 24 h without “Seen”, it becomes a **warning** (E167).
+- After 5 interventions: lockout and alarm.
 
 **Why not always automatic?** A fault that makes the ESP32 crash e.g. every time the heating switches on would otherwise create a loop: every few minutes heating on, crash, off, restart.
 **Why not never automatic?** A single slip during a vacation would otherwise leave the tank without heating for days.
@@ -194,7 +194,7 @@ This way a wet CO2 cable locks out only the CO2 valve, fogger and heater keep ru
 
 ## Open questions and tests
 
-Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the values of the watchdog under “Firmware and operation”, the tests under “Test early on the prototype” (among them “Second look at the failure analysis”).
+Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the tests under “Test early on the prototype” (among them “Second look at the failure analysis”).
 
 ## Rejected parts
 

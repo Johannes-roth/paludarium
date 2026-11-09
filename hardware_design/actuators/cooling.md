@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Cooling and Peltier heating with the converted DYT AQ-75C, with the device, cooling capacity, plan, electrics, heating by reversing the polarity, mechanics and installation location.
-decisions: [E40, E97, E98, E106]
+decisions: [E40, E97, E98, E106, E162]
 ---
 # Cooling and Peltier heating: DYT AQ-75C (converted)
 
@@ -65,7 +65,7 @@ Reference conditions (room temperature, cover, circulation) are not stated in th
 - **Ideally:** in summer it cools down within 1 hour and switches off.
 - This rule is not in the DYT material or in the shop notes.
 - **For our own tank** (7–8 L, below the smallest table row) the rule is probably easy to meet. During the reference measurement (Plan, step 1), note down the running time per cooling cycle on a warm day.
-- What our own firmware does with that is open ([open_questions](../../project/open_questions.md)).
+- Our own firmware logs the running time and neither warns nor pauses (E162).
 
 ## Plan
 
@@ -93,7 +93,7 @@ Reverse engineering is not needed in the strict sense: the original controller i
 - **Fan:** 12 V from the same branch, ground permanently to GND, never to the Peltier switch. PWM via a transistor, because the fan internally pulls its PWM input up to as much as 5 V (E98).
 - **Peltier element only on/off with hysteresis, not dimmed via PWM** (V20). Fast thermal cycles wear out the element.
 - **A pause before every direction change,** of a few minutes. Abrupt reversal suddenly flips the temperature gradient and stresses the solder joints in the element.
-- **Continuous running time:** the original controller does not limit it, the 2 hours are a design rule (see Cooling capacity). Whether our own firmware monitors, warns about or pauses the running time is open ([open_questions](../../project/open_questions.md)).
+- **Continuous running time:** the original controller does not limit it, the 2 hours are a design rule (see Cooling capacity). Our own firmware only logs the running time per cooling cycle, without a warning or a pause of its own. If the water gets too warm, the temperature warning informs (E162, V89).
 - **The fan runs as long as the Peltier element is on,** in both directions, and runs on briefly after that. The controlled variable is the heat-sink temperature. **After the run-on it stays off,** even if the heat sink is warm: only this way does a hot heat sink reveal a Peltier element that is running unintentionally (E106).
 - **Heat-sink sensor:** a DS18B20 at the heat sink. Supplies the controlled variable for the fan and cuts off on overtemperature (e.g. fan failed). If the Peltier element should be off and the heat sink gets hot anyway, its switch is stuck: then the firmware switches off the main switch (E106). In heating mode it also detects a heat sink that is too cold (condensation, see below).
 - **Diagnosis:** Peltier element on, tach reports standstill → off immediately. Peltier element on, water temperature does not move in the expected direction → warning (pattern E10).

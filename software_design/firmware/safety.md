@@ -45,12 +45,12 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Faulty update | Device no longer starts | Two firmware partitions with automatic rollback |
 | Heating stays on | Overheating | Main switch, fixed built-in heater thermostat (at the latest at approx. 28.5 °C, E71). For Peltier heating only the main switch |
 | **ATO pump stays on** | **Flooding** | Overfill sensor, run-time limit, main switch, reservoir smaller than the free space in the tank |
-| ATO sensor dirty | Pump never refills, water level drops unnoticed | Plausibility “X days without refilling”, monthly cleaning |
+| ATO sensor dirty | Pump never refills, water level drops unnoticed | Plausibility “2 days without refilling” (E161), monthly cleaning |
 | Water level still drops far | Mistflow switches off (own dry-run protection), after that the circulation pump runs dry and is damaged | ATO diagnostics; heater is disabled via “water level OK” |
 | Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it (E58), advance warning before the end (E56). Maintenance survives a restart (E154) |
 | Power supply fails | Like a power outage | Power supply external and replaceable without tools; alive-signal monitor in the cloud raises an alarm |
 | **CO2 valve stays open** | **Danger to life for animals** | Throttled flow, main switch. The device does not detect it, because it has no pH sensor (E33, [ph](../../hardware_design/sensors/ph.md)) |
-| CO2 cylinder empty | Plants get no CO2, harmless for animals | Noticed only at the weekly pH measurement. Better detection open ([open_questions](../../project/open_questions.md), “CO2 monitoring without a pH probe”) |
+| CO2 cylinder empty | Plants get no CO2, harmless for animals | Accepted: noticed at the weekly pH measurement and at the glance at the bubble counter, the platform reminds to check the cartridge (E172) |
 | Fan fails | Warm side of the Peltier overheats | Monitor the tach, switch off the Peltier |
 | Sensor faulty or contradictory | Wrong control | Redundancy, plausibility, safe state |
 | Water runs out of the tank | Empty tank | Conspicuously frequent refilling ([diagnostics](diagnostics.md)), ATO limited by the size of the reservoir (E7). No wired sensor under the tank (V58), optionally an Apple Home sensor ([apple_home](../apple_home.md)) |
