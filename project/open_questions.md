@@ -114,7 +114,7 @@ decisions: [E47, E127, E132, E134]
 - [ ] **CO2 calculation from pH and KH** on the platform: KH drop test how often?
 
 ### Firmware and operation
-- [ ] **Simplify E141?** (E159, point 7): Check once whether the failed-start lockout can be simpler, i.e. the note per element in the NVS, the approx. 2 s, the count per element and the special handling of brownouts, or whether a general mechanism covers it. E141 stays valid until then. *Waits for:* D1.
+- [ ] **Check every firmware rule against E159** (point 7): In D1 every firmware rule from [decisions](decisions.md), the [firmware](../software_design/firmware/) concept and the “Firmware implications” of the [connection table](../hardware_design/connection_table.md) becomes a requirement. Claude checks each one against E159 and proposes in one list which can be merged, simplified or deleted, e.g. E141 (note per element, approx. 2 s, count per element, special handling of brownouts). The rules stay valid until then. *Waits for:* D1.
 - [ ] **Concrete values:** fallback time for the start of the day, light duration, fog window. (There is no longer a time window for the start, E18.)
 - [ ] **Limits and levels:** Which situation is Info, Warning, Alarm? From when does what escalate how fast? They are set in the web app (E52), this is about sensible starting values.
 - [ ] **What counts as “worse”** (E16): fixed amount per reading, e.g. 1 °C for the temperature.

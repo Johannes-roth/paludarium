@@ -68,6 +68,8 @@ Everything that is newly created here is in English right away (E125).
   - a checkable criterion “counts as met when …”
   - a stage from this plan
 
+  Every firmware rule is checked against E159 on the way (merge, simplify, delete), the proposals go to the user in one list ([open_questions](open_questions.md), “Firmware and operation”).
+
   The safety requirements come first, derived from the guiding principles and the failure analysis. Open values (limits, times) refer to their item in [open_questions](open_questions.md).
 - **D2 · Basic decisions** as a proposal with an E number in [decisions](decisions.md): framework and build tool for firmware and watchdog, backend service, web framework, how testing is done. The questions are in [open_questions](open_questions.md) under “Preparation for the code”, the backend service under “Platform”.
 - **D3 · Set up the repo for Claude Code:**
