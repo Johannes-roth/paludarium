@@ -102,6 +102,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Regelschleife, Durchlauf | control loop, loop cycle | The repeating main loop of the firmware and one pass through it |
 | Restrisiko | residual risk | Risk that is deliberately accepted ([safety](../software_design/firmware/safety.md)) |
 | Rückmeldung | feedback | Signal that reports back what really happened, e.g. the voltage behind the main switch at GPB6 |
+| Schutzmaßnahme | protective measure | A part, firmware rule, check or alarm against a fault, only under the bar of E159 |
 | Schutzschicht | layer of protection | A protective measure on top of the others, e.g. the main switch as a second switch in front of every load (E110, E113). Not one of the three safety layers (Ebene der Sicherheit) |
 | Selbsttest | self-test | Check of the main switch in five steps at every start (MA3 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | sicherer Arbeitsbereich | safe operating area (SOA) | The limits of current, voltage and time that a transistor withstands while switching (AA-04) |
