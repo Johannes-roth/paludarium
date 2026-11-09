@@ -43,7 +43,7 @@ The column **Wiring** sets for each connection how it is made on the EPLZON boar
 
 The FMEA (*Failure Mode and Effects Analysis*) goes through, for every part, how it can fail and what happens then. Simplified here means: one row per part. If, for a dangerous consequence, the column “Who notices?” says **“nobody”**, a gap has been found.
 
-**Not every gap needs a new measure (E159, E104).** A new part, firmware rule, check or alarm only if, without it, a fault can harm people, the home, the animals, the plants (plants without fog die quickly) or the device before someone can react. Then the simplest step that works: an alarm if a person can still react in time, otherwise a firmware rule, new parts only if a few simple parts are enough. Otherwise an accepted residual risk, which every proposal names as an option. A finding reopens a decided point only with a reason that was not on the table then, and the user decides it once. This applies to all further steps of the review.
+**Not every gap needs a new measure.** Whether a measure comes in, which one, and when a residual risk is accepted instead is set by E159 in [decisions](decisions.md). This applies to all further steps of the review.
 
 | Part | How can it fail? | What happens in the tank? | Who notices? | What protects? |
 |---|---|---|---|---|

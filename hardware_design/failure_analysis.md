@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E104, E109, E110, E140, E141, E142, E146, E147, E149]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149]
 ---
 # Failure analysis
 
@@ -12,7 +12,7 @@ Here every part is gone through: How can it fail, what happens then in the tank,
 
 **The rule from [review](../project/review.md):** If **nobody** stands under “Who notices?” for a dangerous consequence, a gap has been found.
 
-**Rule for measures (E159, E104):** A new part, firmware rule, check or alarm against a fault only if, without it, the fault can harm people, the home, the animals, the plants (plants without fog die quickly) or the device before someone can react. Then the simplest step that works: an alarm if a person can still react in time, otherwise a firmware rule, new hardware only if a few simple parts are enough. Otherwise an accepted residual risk. Every additional part and every additional piece of firmware logic is itself a source of faults.
+**Rule for measures:** E159 in [decisions](../project/decisions.md). The plants count like the animals: without fog they die within half a day to a whole day (E104).
 
 **Rating:** **ok** = detected and protected · **accepted** = harmless or deliberately accepted ([safety](../software_design/firmware/safety.md), “Deliberately accepted residual risk”) · **Gap → MA…** = measure below · **Proposal AA-…, open** = finding from the second look at this file (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)) that waits for a test on the breadboard ([open_questions](../project/open_questions.md), “Review”). The other findings are decided (E122, E123, E140–E150). Reference designators such as M1–M6, on the other hand, are parts (the D4184 modules of the connection table).
 

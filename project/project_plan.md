@@ -54,7 +54,7 @@ Part C does not have to be completely finished before part D begins.
 
 Before the code, the rules by which Claude and the user work are checked and made clearer, so that the same questions are not discussed again and again and no loops arise in which two chats want different things (user, 09.11.2026). Three topics, each its own PR. The open decisions are in [open_questions](open_questions.md), “Way of working”.
 
-1. **Done (PR #95, E159):** **The bar for new measures**, first, before round 2 of the documentation review: when a new part, a new firmware rule or a new check comes in, when a residual risk is deliberately accepted instead, when a decided point is opened again, and how a back-and-forth comes to an end. So far E104 sets this clearly only for new hardware. Result: a decision with an E number that extends or replaces E104 and applies to every proposal of Claude and in [review](review.md).
+1. **Done (PR #95, E159):** the bar for protective measures and who decides what.
 2. **The `CLAUDE.md` files and the working rules** ([`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), [doc_rules](doc_rules.md), [working_with_claude](working_with_claude.md), [translation_steps](translation_steps.md), [review](review.md)): what contradicts itself, what was only needed for part C, what is missing, what can go. After the documentation review, before D3, which builds the new `CLAUDE.md` files, rules and skills on them.
 3. **Token usage**, together with topic 2, because the `CLAUDE.md` files are loaded in every session: what every session loads anyway, which large files are read often, which model for which task (E139), and what makes it leaner.
 
