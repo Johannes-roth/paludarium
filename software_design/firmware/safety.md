@@ -40,7 +40,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Scenario | What happens | Protection |
 |---|---|---|
 | Short power outage | Everything stops. The water buffers the temperature for hours | Clean restart, **do not make up anything**, note the duration via RTC and report it. Alive-signal monitor in the cloud raises an alarm |
-| Flickering power | Constant restarts, stress for the Peltier | No degraded mode of its own (E153): failed starts in a row lock out (E141, E146), watchdog interventions count (E45), every unplanned restart is a notice. After every start the Peltier waits for the dead time of approx. 5 min ([control](control.md)) |
+| Flickering power | Constant restarts, stress for the Peltier | No degraded mode of its own (E153): flickering power locks nothing out, a brownout alone is not a failed start (E141), watchdog interventions count (E45), every unplanned restart is a notice, repeated brownouts an alarm. After every start the Peltier waits for the dead time of approx. 5 min ([control](control.md)) |
 | Firmware hangs or crashes | Control stands still | External watchdog: loads off after approx. 3 s, restart after approx. 30 s (E111); a crash halts so that the watchdog counts it (E146). The breathing pixels of the matrix stop moving. The circulation pump keeps running (E58) |
 | Faulty update | Device no longer starts | Two firmware partitions with automatic rollback |
 | Heating stays on | Overheating | Main switch, fixed built-in heater thermostat (at the latest at approx. 28.5 °C, E71). For Peltier heating only the main switch |

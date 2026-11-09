@@ -82,7 +82,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Einschaltdauer | on-time | How long a load is on. Logged for the heater: on-time × heating power = heat loss of the tank ([control](../software_design/firmware/control.md)) |
 | Entprellung | debouncing | A sensor counts as switched only after its signal has stayed the same for a while, e.g. the level sensors against waves ([control](../software_design/firmware/control.md)) |
-| Fehlstart | failed start | A start at which the note “enable in progress” is still there or whose reset reason is a brownout. After 3 in a row the main switch stays locked out (E141) |
+| Fehlstart | failed start | A start at which the note “enable in progress” is still there. After 3 in a row for the same element exactly this one stays locked out, a load or the main switch. A brownout alone is not a failed start (E141) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
 | freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
@@ -195,7 +195,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Neustart durch den Watchdog nach Absturz | Restart by the watchdog after a crash | Notice after a restart with a core dump (E152) |
 | Peltier | Peltier | Page of the component test |
 | Rückmeldung defekt | Feedback faulty | Alarm if GPB6 contradicts U13 (E144) |
-| Selbsttest unvollständig | Self-test incomplete | Notice after a software restart (E142) |
+| Selbsttest unvollständig | Self-test incomplete | Log entry after a software restart (E142) |
 | Sperre | Lockout | Special page of the watchdog lockout |
 | Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |

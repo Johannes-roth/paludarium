@@ -5767,7 +5767,7 @@
    "wiring": "Pin header 4-pin (GND, `+3V3`, SDA, SCL as X11), cable approx. 40 cm",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "E93: Adafruit VEML7700 (4162). Pin 3Vo open. VIN via R72 (47 Ω, E103). Behind the enclosure wall, optically separated from the matrix ([hardware_design/overview](overview.md)). Longest I²C cable, therefore on the second bus (C07, C08, E100, E108): a short in the cable does not take down the MCP23017. Not in a bundle with the HUB75 cable, cores twisted (E147)",
+   "remarks": "E93: Adafruit VEML7700 (4162). Pin 3Vo open. VIN via R72 (47 Ω, E103). Behind the enclosure wall, optically separated from the matrix ([hardware_design/overview](overview.md)). Longest I²C cable, therefore on the second bus (C07, C08, E100, E108): a short in the cable does not take down the MCP23017. Not in a bundle with the HUB75 cable, SDA twisted with GND and SCL with `+3V3`, never SDA with SCL (E147)",
    "parts": [
     "GND",
     "U4",
