@@ -4241,7 +4241,7 @@
    "wiring": "Pin header",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R13 (100 kΩ) at PB2 → GND: an ESP32 in reset delivers a clean Low instead of noise that could count as transitions. PB2 = INT0 for counting",
+   "remarks": "R13 (100 kΩ) at PB2 → GND: an ESP32 in reset delivers a clean Low instead of noise that could count as transitions. PB2 = INT0 for counting. Do not run the line parallel to the lines of matrix and piezo (E145)",
    "parts": [
     "U2",
     "U4"
@@ -5767,7 +5767,7 @@
    "wiring": "Pin header 4-pin (GND, `+3V3`, SDA, SCL as X11), cable approx. 40 cm",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "E93: Adafruit VEML7700 (4162). Pin 3Vo open. VIN via R72 (47 Ω, E103). Behind the enclosure wall, optically separated from the matrix ([hardware_design/overview](overview.md)). Longest I²C cable, therefore on the second bus (C07, C08, E100, E108): a short in the cable does not take down the MCP23017",
+   "remarks": "E93: Adafruit VEML7700 (4162). Pin 3Vo open. VIN via R72 (47 Ω, E103). Behind the enclosure wall, optically separated from the matrix ([hardware_design/overview](overview.md)). Longest I²C cable, therefore on the second bus (C07, C08, E100, E108): a short in the cable does not take down the MCP23017. Not in a bundle with the HUB75 cable, cores twisted (E147)",
    "parts": [
     "GND",
     "U4",

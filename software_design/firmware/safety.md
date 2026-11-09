@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Three safety layers with an external watchdog and deliberately accepted residual risk, plus the failure scenarios for the whole system.
-decisions: [E6, E7, E9, E33, E45, E58, E71, E79, E110, E111]
+decisions: [E6, E7, E9, E33, E45, E58, E110, E111, E153, E155]
 ---
 # Safety
 
@@ -27,9 +27,9 @@ Dead man's switch principle (like the pedal of a train driver): The ESP32 regula
 
 A firmware that runs, sends heartbeats and still controls wrongly is not caught by safety layer 2. For ATO and CO2 the physics takes effect (safety layer 3). **For overheating via the water there is only one coarse barrier outside the firmware:** the fixed built-in heater thermostat (26 °C ± 2.5 °C, in the worst case takes effect only at 28.5 °C, E71). For Peltier heating there is none, a protection for it is open ([open_questions](../../project/open_questions.md), “Peltier heating: overtemperature protection and flow”). A bimetal thermal switch was deliberately rejected (V6 in [decisions](../../project/decisions.md)). Both temperature probes are read by the same firmware. Consequence: The heating logic must be clean and well tested. A second microcontroller can be retrofitted later (idea in [open_questions](../../project/open_questions.md#ideas-for-later)).
 
-**CO2 overdose (E33):** The device does not detect it itself, because it has no pH sensor. Only the conservatively set needle valve (safety layer 3) and the main switch if the firmware hangs (safety layer 2) protect against it.
+**CO2 overdose (E33, E155):** The device does not detect it itself, because it has no pH sensor. Electrical faults are caught by the CO2 feedback (E102), a hanging firmware by the main switch (safety layer 2). Against a valve stuck open mechanically only the needle valve protects (safety layer 3). It is therefore set so that even continuous operation, valve open day and night, is harmless, checked on the prototype before CO2 runs unattended (E155).
 
-**Circulation pump after a restart (E58):** If the firmware hangs in the middle of a water change, the circulation pump starts up after the restart, because its safe state is “on”. Whether maintenance survives a restart is open ([open_questions](../../project/open_questions.md)).
+**Circulation pump after a restart (E58, E154):** If the firmware hangs in the middle of a water change, the watchdog restarts it. Maintenance survives the restart (E154), but during booting the circulation pump runs for a few seconds, because its safe state is “on”.
 
 **Feedback of the CO2 switch (E102, E110):** If the feedback of the CO2 switch shows “powered” outside the CO2 time, the main switch goes off, and with it fogger and heater. This also happens with harmless causes (valve cable off, coil open, F6 blown), the firmware cannot tell them apart from the shorted switch ([connection table](../../hardware_design/connection_table.md), G48).
 
@@ -40,14 +40,14 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Scenario | What happens | Protection |
 |---|---|---|
 | Short power outage | Everything stops. The water buffers the temperature for hours | Clean restart, **do not make up anything**, note the duration via RTC and report it. Alive-signal monitor in the cloud raises an alarm |
-| Flickering power | Constant restarts, stress for the Peltier | Detect boot loops → degraded mode. What “degraded mode” means here is open ([open_questions](../../project/open_questions.md)) |
-| Firmware hangs | Control stands still | External watchdog: loads off after approx. 3 s, restart after approx. 30 s (E111); the breathing pixels of the matrix stop moving. The circulation pump keeps running (E58) |
+| Flickering power | Constant restarts, stress for the Peltier | No degraded mode of its own (E153): failed starts in a row lock out (E141, E146), watchdog interventions count (E45), every unplanned restart is a notice. After every start the Peltier waits for the dead time of approx. 5 min ([control](control.md)) |
+| Firmware hangs or crashes | Control stands still | External watchdog: loads off after approx. 3 s, restart after approx. 30 s (E111); a crash halts so that the watchdog counts it (E146). The breathing pixels of the matrix stop moving. The circulation pump keeps running (E58) |
 | Faulty update | Device no longer starts | Two firmware partitions with automatic rollback |
 | Heating stays on | Overheating | Main switch, fixed built-in heater thermostat (at the latest at approx. 28.5 °C, E71). For Peltier heating only the main switch |
 | **ATO pump stays on** | **Flooding** | Overfill sensor, run-time limit, main switch, reservoir smaller than the free space in the tank |
 | ATO sensor dirty | Pump never refills, water level drops unnoticed | Plausibility “X days without refilling”, monthly cleaning |
 | Water level still drops far | Mistflow switches off (own dry-run protection), after that the circulation pump runs dry and is damaged | ATO diagnostics; heater is disabled via “water level OK” |
-| Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it (E58), advance warning before the end (E56) |
+| Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it (E58), advance warning before the end (E56). Maintenance survives a restart (E154) |
 | Power supply fails | Like a power outage | Power supply external and replaceable without tools; alive-signal monitor in the cloud raises an alarm |
 | **CO2 valve stays open** | **Danger to life for animals** | Throttled flow, main switch. The device does not detect it, because it has no pH sensor (E33, [ph](../../hardware_design/sensors/ph.md)) |
 | CO2 cylinder empty | Plants get no CO2, harmless for animals | Noticed only at the weekly pH measurement. Better detection open ([open_questions](../../project/open_questions.md), “CO2 monitoring without a pH probe”) |
@@ -55,7 +55,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Sensor faulty or contradictory | Wrong control | Redundancy, plausibility, safe state |
 | Water runs out of the tank | Empty tank | Conspicuously frequent refilling ([diagnostics](diagnostics.md)), ATO limited by the size of the reservoir (E7). No wired sensor under the tank (V58), optionally an Apple Home sensor ([apple_home](../apple_home.md)) |
 | I²C bus hangs | Outputs of the MCP23017 freeze, water level and leak unreadable | Main switch off, ATO and fertilizer disabled, reset via the watchdog. If the bus stays dead: main switch off and alarm, no degraded mode (V68) ([failure analysis](../../hardware_design/failure_analysis.md), MA1). Only the MCP23017 is on the first bus, RTC, light sensor, EZO-EC and current sensor are on the second (E100, E108) |
-| Water in the device (hose came off, condensation, bridge leaking) | Water on the electronics | Design of the backpack (E78). Leak sensor in the backpack bottom (E79): **Stop ATO and fertilizer pump, alarm.** The fogger keeps running, the alarm page offers “Stop fogger” in case the water comes from the fog (E110). Heater, Peltier and circulation pump keep running, the main switch stays untouched (V57). The alarm also comes through during maintenance (E124) |
+| Water in the device (hose came off, condensation, bridge leaking) | Water on the electronics | Design of the backpack (E78). Leak sensor in the backpack bottom (E79): **Stop ATO and fertilizer pump, alarm.** They start again only after “Re-enable”, not when the sensor is dry (E157). The fogger keeps running, the alarm page offers “Stop fogger” in case the water comes from the fog (E110), after that it stays off until it is switched on again, the alarm stays open (E156). Heater, Peltier and circulation pump keep running, the main switch stays untouched (V57). The alarm also comes through during maintenance (E124) |
 | Reservoir leaking (valve, glued joint) | RO water or fertilizer leaks out at the reservoir location | The reservoir holds little (E7). No leak sensor at the reservoir location (V58) |
 | Wi-Fi or internet gone | No logging, no push notifications | Device keeps working, buffers, escalates locally |
 | Backend down | No logging, no reminders | Device keeps working; escalation for lack of response up to the piezo (sounder in the device, [sound_design](../../ux_design/sound_design.md)) |

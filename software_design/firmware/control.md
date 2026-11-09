@@ -29,7 +29,7 @@ Primarily via the heater (1–2× Nissō Super Mini, E71, [heating](../../hardwa
 
 ## CO2
 - **Purely time-controlled:** The solenoid valve opens and closes according to the daily schedule (see daily rhythm in [operation](operation.md)). The needle valve sets the amount.
-- **No feedback loop**, because there is no pH sensor in the device (E33, see [ph](../../hardware_design/sensors/ph.md)). Whether the dosing is right is shown by the weekly manual measurement.
+- **No feedback loop**, because there is no pH sensor in the device (E33, see [ph](../../hardware_design/sensors/ph.md)). Whether the dosing is right is shown by the weekly manual measurement. The needle valve is set so that even continuous operation is harmless (E155, [safety](safety.md)).
 
 ## Circulation pump
 Always runs, except in maintenance mode. Its safe state is “on”: Without an active signal from the firmware it runs, it is switched off only actively (E58, hardware in [hardware_design/overview](../../hardware_design/overview.md)).
@@ -44,6 +44,8 @@ Measurement only, no control depends on it (E35). The firmware regularly sends t
 - **Fogger ⟷ Peltier interlock: only in reserve** (E30). The power supply GST220A12 does not need it ([power_supply](../../hardware_design/power_supply.md), “Current demand”). Stays in the firmware as an option: During a fog session the Peltier pauses. Thanks to the inertia of the water, the temperature moves only by tenths of a degree in those few minutes.
 - **Upper limit of the water temperature** (E105): Above 27 °C heater and CO2 are disabled, alarm. The main switch goes off, unless cooling is running at that moment. If the water does not get cooler within one hour with that, the cause is the room: The main switch may turn on again and stays on until the water has been below 26 °C. The heater stays disabled until below 26 °C. **The fogger is never disabled**, it is only off while the main switch is off. Catches a shorted heater or fogger switch ([failure analysis](../../hardware_design/failure_analysis.md), MA8).
 - **Stuck Peltier** (E106, from stage 3): If the Peltier is off, the fan also stands still after the run-on. If the heat sink still gets hot (above approx. 50 °C), the Peltier is running unintentionally: main switch off, alarm.
+- **Peltier after a start** (E153): After every start of the firmware the Peltier switches on only after the dead time of approx. 5 min, as for a change of direction. Flickering power thus does not create fast thermal cycles.
+- **Main switch only where the own switch is not enough** (E151): The list of cases is in [watchdog_main_switch](../../hardware_design/watchdog_main_switch.md#who-switches-off). Otherwise only the affected function is disabled (heating for disagreeing probes, ATO for an implausible water level).
 - Heater enabled only if the water level reports “OK”. Whether the heater itself has dry-run protection is open ([open_questions](../../project/open_questions.md)).
 
 These protection rules always apply. They are not alarm limits and cannot be changed in the web app. The alarm limits, by contrast, are freely adjustable there (E52).
