@@ -135,6 +135,15 @@ decisions: [E47, E127, E132, E134]
 - [ ] **Which Matter device types** for “Day starts”, “Light should be on” and the optional modes? For “Day starts” a switch would be elegant where **switching off resets the start of the day** (E18).
 - [ ] **Apple TV model:** check current models shortly before buying (Ethernet/Thread variant recommended). *Waits for:* the purchase.
 
+### Way of working (see [project_plan](project_plan.md#review-of-the-way-of-working))
+- [ ] **Bar for new measures** (before round 2 of the documentation review): E104 says when new hardware comes in. Open:
+  - Does a bar apply to new firmware rules and checks too, and which? E104 counts “more firmware” as a cost, but names a firmware rule as the cheap alternative.
+  - When is a residual risk deliberately accepted? Does every proposal of Claude name “accept” as an option of its own?
+  - When is a decided point opened again, e.g. only with a new fact (measurement, datasheet) or a new argument?
+  - How does a back-and-forth end, e.g. when a second look from outside wants something different from the first proposal? Example from PR #93: E141 and E153 were each right on their own, together a few short power outages during a thunderstorm could have locked out the main switch.
+- [ ] **Review of the `CLAUDE.md` files and the working rules:** Do [`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), [doc_rules](doc_rules.md), [working_with_claude](working_with_claude.md), [translation_steps](translation_steps.md) and [review](review.md) contradict each other? Which rules were only needed for part C? What is missing, e.g. how the review of a second chat is taken over? What can go? *Waits for:* the end of the documentation review.
+- [ ] **Token usage:** Which files does every session load anyway (the `CLAUDE.md` files)? Which large files are read often (decisions with its long rows, open_questions, the connection table)? Which model for which task (E139: Opus for every further step of part C)? What makes it leaner, e.g. shorter `CLAUDE.md` files, rules only for the folders they concern (`.claude/rules/`, D3) or skills instead of long instructions? Measure on a few typical tasks before and after. *Waits for:* together with the review of the `CLAUDE.md` files.
+
 ### Preparation for the code (part D, see [project_plan](project_plan.md#part-d-preparation-for-the-code))
 Decisions for part D of the restructuring. The backend service is above under “Platform”.
 - [ ] **Location of the requirements (D1):** Where do the requirements go, one file per component (E128, E133)? Candidate: next to the concept of the component in `software_design/`. *Waits for:* D1.
@@ -155,6 +164,7 @@ Decisions for part D of the restructuring. The backend service is above under �
   - **Not checked in the final check of the order list:** the data of the ordered fuse holder (pitch 15 mm, 20 A per UL, 6.3 A per VDE, matching cover), the pitch of the HUB75 connector on the panel, whether 2.5 mm² fits into the solder cups of X1. Check when unpacking and during assembly. *Waits for:* unpacking and assembly.
 - [ ] **Findings for the documentation review** (rule 8 in [doc_rules](doc_rules.md)): What is noticed during work about violations of the documentation rules comes here as a sub-item and is not tidied up on the side. Worked off in the step the finding belongs to (e.g. C5 in the [project_plan](project_plan.md#part-c-translation-into-english-e125)), otherwise at the next documentation review ([review](review.md)). Findings that need a decision are an open question of their own at their place in this file. Reports of completed reviews go into the [archive](../archive/).
   - **Duplicate in “Stage 1, test heater”** (above, “Project plan”): How to measure (thermometer, plug-in energy meter, kilowatt-hours per day divided by 24 hours) is also in the [project_plan](project_plan.md#stage-1-test-with-a-low-cost-heater), “Measure”. Only the choice of the model is open (found in step 2 of the documentation review, 09.11.2026, for round 2).
+  - **Contradiction in the [project_plan](project_plan.md#part-c-translation-into-english-e125):** “Part C does not have to be completely finished before part D begins” contradicts E139 (the documentation review comes after C5 and before part D) and the review of the way of working before part D (found while adding it, 09.11.2026).
   - **Half decided in “Alive-signal monitor”** (above, “Platform”): Internal at first, external as an option is decided (E26, “External alive-signal monitor” in the ideas for later). Only “How long silence until the alarm?” is open (found in step 2 of the documentation review, 09.11.2026, for round 2).
 
 ## Test early on the prototype
