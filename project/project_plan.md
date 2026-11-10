@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189]
 ---
 # Project plan
 
@@ -26,7 +26,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | Step | What | Status |
 |---|---|---|
 | 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here except the Pololu converters from Eckstein (user, 10.11.2026), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
-| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Open: topic 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
+| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Then the review of the way of working (E159, E188, E189). Next: part D |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
 The [HMI work package](#hmi-work-package) runs alongside, it is not needed for the order.
@@ -37,17 +37,9 @@ The [HMI work package](#hmi-work-package) runs alongside, it is not needed for t
 
 After the order, before the first code. The repo has grown organically and serves many purposes at the same time. It should stay understandable for humans and be efficient for Claude Code, without everything being read every time.
 
-Four parts: A the findings from the technical review, B the new structure, C the translation into English (E125), D the preparation for the code. Between C and D comes the review of the way of working. **Each part runs in several small PRs one after the other.** A completed step is deleted here, its PR number goes into the line “Done”. What it changed is in [log.md](../log.md). Decisions that a step needs are in [open_questions](open_questions.md) (E134).
+Four parts: A the findings from the technical review, B the new structure, C the translation into English (E125), D the preparation for the code. **Each part runs in several small PRs one after the other.** A completed step is deleted here, its PR number goes into the line “Done”. What it changed is in [log.md](../log.md). Decisions that a step needs are in [open_questions](open_questions.md) (E134).
 
-**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), part C, translation into English with its check scripts, deleted afterwards (PR #66 to #91, E125, E137, E188), and the documentation review after it (PR #92, #93, #96, #97 and #102, E139).
-
-### Review of the way of working
-
-Before the code, the rules by which Claude and the user work are checked and made clearer, so that the same questions are not discussed again and again and no loops arise in which two chats want different things (user, 09.11.2026). Three topics, each its own PR. The open decisions are in [open_questions](open_questions.md), “Way of working”.
-
-1. **Done (PR #95, E159):** the bar for protective measures and who decides what.
-2. **Done (PR #104, E188):** the `CLAUDE.md` files and the working rules.
-3. **Token usage**, above all of the `CLAUDE.md` files, because they are loaded in every session: what every session loads anyway, which large files are read often, which model for which task (E139), and what makes it leaner.
+**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), part C, translation into English with its check scripts, deleted afterwards (PR #66 to #91, E125, E137, E188), and the documentation review after it (PR #92, #93, #96, #97 and #102, E139), as well as the review of the way of working: the bar for protective measures, the working rules and the token usage (PR #95, #104 and #105, E159, E188, E189).
 
 ### Part D: Preparation for the code
 

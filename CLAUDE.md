@@ -28,6 +28,7 @@ Whoever writes or changes firmware that switches the loads checks it against the
 - **Small steps, but every step whole** (E126): one function or one restructuring step per PR, so that the user can check each one on its own. Within it, work independently until it is done.
 - **Every task has a condition for “done”.** If the user names none, propose a checkable one at the start (e.g. tests pass, `build.py` without warnings, `tools/check_links.py` OK, done item deleted from [open_questions](project/open_questions.md)).
 - **Done means checked.** First check, then report “done”. Name explicitly what could not be checked.
+- **Model and effort for the next task** (E189): at the end of every PR, propose the model and the effort for the next task. Sonnet only for tasks that are very unambiguous and need little context, otherwise Opus.
 - **Do not stop too early.** Keep open items as a checklist. No closing summary or announcement of the next step while something is open and no question to the user blocks the way.
 - **Who decides ([E159](project/decisions.md)):** Claude decides alone within the concept, with an E number for what sets the behavior of the device. Protective measures, deviations from the concept, limits, costs and basic decisions such as frameworks go to the user as yes/no questions with a recommendation, collected before building on them. A plan comes first only when the task asks for it (E188). A protective measure only if a fault could otherwise cause harm before someone can react, always with “accept” as an option. Reopen a decided point only with a new reason, named in one sentence.
 - **Findings on the side** (rule 8 in [doc_rules](project/doc_rules.md)): unambiguous ones are fixed as a commit of their own and named in the PR, everything else goes to [open_questions](project/open_questions.md). No finding stays only in the PR or in the chat.
@@ -38,10 +39,11 @@ Whoever writes or changes firmware that switches the loads checks it against the
 
 ## Where to find what
 
-What is in a file is shown by its `description` in the frontmatter. Look at the descriptions first (e.g. `grep -r '^description:' hardware_design/`) and open only what is needed. The [README](README.md) leads to all areas.
+Everything needed is in the repo, do not search old chats (E189). What is in a file is shown by its `description` in the frontmatter. Look at the descriptions first (e.g. `grep -r '^description:' hardware_design/`) and open only what is needed. The [README](README.md) leads to all areas.
 
 - **Entry to the concept:** [`project/overview.md`](project/overview.md): guiding principles, the system at a glance, where the project stands. Terms in the [glossary](project/glossary.md).
-- **Decisions:** [`project/decisions.md`](project/decisions.md). E numbers for decisions, V numbers for rejected ones. **Before a question is discussed again, look here.**
+- **Decisions:** [`project/decisions.md`](project/decisions.md). E numbers for decisions, V numbers for rejected ones. **Before a question is discussed again, look here,** by the row of the decision: `grep '^| E104 ' project/decisions.md`. A plain `grep E104` returns every row that mentions E104, about ten times as much (E189).
+- **Long files:** in [log.md](log.md) new entries go on top, its first 20 lines are enough. [open_questions](project/open_questions.md), the [glossary](project/glossary.md) and the connection table: first the headings (`grep -n '^#'`), then only the section.
 - **Reviews:** procedure of the technical review and of the review of a PR in [`project/review.md`](project/review.md), reports in the archive.
 - **Project plan (order, priorities):** [`project/project_plan.md`](project/project_plan.md).
 - **Hardware:** Whoever works in `hardware_design/` first reads [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): what is where there, how `build.py` runs and what applies to orders. Pins, connections and part values are only in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Whoever writes firmware reads the section “Firmware implications” there.

@@ -94,9 +94,6 @@ These questions are decided in the HMI work package ([project_plan](project_plan
 - [ ] **Data compaction:** From which age which resolution? *Waits for:* the backend (D2).
 - [ ] **Data model** for the shared event log (automatic + manual), incl. pH measurements, calibration values of the handheld meter and the entries after the maintenance mode (E55). Also: in which format do the measured values since 01.11.2026 come for the import ([platform](../software_design/platform.md))? *Waits for:* part D.
 
-### Way of working (see [project_plan](project_plan.md#review-of-the-way-of-working))
-- [ ] **Token usage:** Which files does every session load anyway (the `CLAUDE.md` files)? Which large files are read often (decisions with its long rows, open_questions, the connection table)? Which model for which task (E139: Opus for every further step of part C)? What makes it leaner, e.g. shorter `CLAUDE.md` files, rules only for the folders they concern (`.claude/rules/`, D3) or skills instead of long instructions? Measure on a few typical tasks before and after, the sizes of the rule files before topic 2 are in PR #104. *Waits for:* topic 3 of the review of the way of working.
-
 ### Preparation for the code (part D, see [project_plan](project_plan.md#part-d-preparation-for-the-code))
 Decisions for part D of the restructuring. The backend service is above under “Platform”.
 - [ ] **Location of the requirements (D1):** Where do the requirements go, one file per component (E128, E133)? Candidate: next to the concept of the component in `software_design/`. *Waits for:* D1.
