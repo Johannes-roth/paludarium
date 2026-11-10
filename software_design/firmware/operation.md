@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Daily rhythm from waking up, the modes quiet hours, maintenance, component test and action with their rules, and regular maintenance.
-decisions: [E9, E17, E18, E19, E39, E55, E56, E57, E164, E165, E176, E177, E179, E180]
+decisions: [E9, E17, E18, E19, E39, E55, E56, E57, E164, E165, E176, E177, E179, E180, E187]
 ---
 # Operation
 
@@ -14,6 +14,7 @@ The day of the tank begins when you get up (E18).
 - **The device calculates everything else itself:** light on, light off after 8 hours, CO2 times (starting values, E164).
 - **Fixed light duration**, only the starting point shifts. The quiet hours begin at a fixed clock time, at first 24:00, independent of the day start (E164).
 - **Fog** 10 min every 2 hours, around the clock, also in the quiet hours: the plants need it at night too (E164, V91).
+- **Fertilizer:** the daily dose once per day at the start of the day, together with the light. You enter it in ml in the web app, the device converts it into a run time with the calibrated flow. Without an entered dose there is no fertilizing, also not as an action or in the component test. A dose that cannot run then (maintenance, a stop after a leak, a fault) is dropped (E187, E9).
 - **No time window** for the start (V37). Instead the **day start can be reset**, in the web app and additionally in Apple Home. Example: The day was started by mistake at 5 a.m. After the reset the device waits again for the wake-up signal or the fallback time.
 - **End the day early** (E180), e.g. with a migraine: light off, CO2 off and the quiet hours from now on until the next start of the day, in the web app and additionally in Apple Home (switch “Day ends”). Switching it off before then returns to the normal plan, nothing missed is made up (E9).
 - **Fallback:** If no signal arrives by the fallback time (you are away, iPhone off, Wi-Fi broken), the device starts at the **fallback time from the platform**, at first 10:00 (E164). Runs completely offline thanks to the RTC.
