@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Control of cooling, heating, ATO, CO2, circulation pump and conductivity with the interlocks and safety rules that always apply.
-decisions: [E30, E31, E33, E35, E58, E70, E71, E97, E105, E106, E160, E163]
+decisions: [E30, E31, E33, E35, E58, E70, E71, E97, E105, E106, E160, E163, E176, E179]
 ---
 # Control
 
@@ -37,8 +37,9 @@ Always runs, except in maintenance mode. Its safe state is “on”: Without an 
 Measurement only, no control depends on it (E35). The firmware regularly sends the EZO-EC the temperature of DS18B20 no. 1, if that one fails the temperature of no. 2, for temperature compensation (E69, E70). If both fail, the conductivity is marked as “uncertain”.
 
 ## Interlocks and safety rules
-- Heating is disabled if the temperature sensors disagree by more than approx. 1 °C or one of them fails. Prerequisite: a one-time **offset calibration** of all probes at commissioning, otherwise the ±0.5 °C tolerance of the DS18B20 triggers the rule already in normal operation (see [temperature](../../hardware_design/sensors/temperature.md)). There are only two probes, no 2-out-of-3 logic (E70).
+- Heating is disabled if the temperature sensors disagree by more than approx. 1 °C or one of them fails. Prerequisite: a one-time **offset calibration** of all probes at commissioning (procedure in E179), otherwise the ±0.5 °C tolerance of the DS18B20 triggers the rule already in normal operation (see [temperature](../../hardware_design/sensors/temperature.md)). There are only two probes, no 2-out-of-3 logic (E70).
 - A DS18B20 value of exactly 85.0 °C (start-up value after a voltage dip) or −127 °C (read error), as well as every measurement with a wrong checksum (CRC), counts as invalid and is treated like a failed probe (E70).
+- **In the component test** these interlocks and cut-offs stay active, the part is only switched without the control (E176).
 - Peltier heating and heater are interlocked against each other. From stage 3 the same applies to heater and cooler: **never at the same time** (E163). The device accepts the switching points from the web app only in the order heater on < heater off ≤ cooler off < cooler on.
 - **Fogger ⟷ Peltier interlock: only in reserve** (E30). The power supply GST220A12 does not need it ([power_supply](../../hardware_design/power_supply.md), “Current demand”). Stays in the firmware as an option: During a fog session the Peltier pauses. Thanks to the inertia of the water, the temperature moves only by tenths of a degree in those few minutes.
 - **Upper limit of the water temperature** (E105): Above 27 °C heater and CO2 are disabled, alarm. The main switch goes off, unless cooling is running at that moment. If the water does not get cooler within one hour with that, the cause is the room: The main switch may turn on again and stays on until the water has been below 26 °C. The heater stays disabled until below 26 °C. **The fogger is never disabled**, it is only off while the main switch is off. Catches a shorted heater or fogger switch ([failure analysis](../../hardware_design/failure_analysis.md), MA8).

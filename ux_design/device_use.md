@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Operation on the device following Calm Tech: what you can do on the device, the three states of the display, the status pixels and the LED matrix."
-decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116]
+decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116, E176, E180]
 ---
 # Operation on the device
 
@@ -32,7 +32,7 @@ On the device there is only what you need on site. In daily use the web app is t
 | **Read and acknowledge alarms and errors** | Acknowledging means “known, as long as it does not get worse” (see [alarms](alarms.md)) | Alarm page, button “Seen” (E63) |
 | **Actions** | With built-in logic and protection, e.g. fog for 10 min, refill now (runs until the sensor, at most 150 ml), fertilize now (one daily dose, E165). **A running action can be stopped**, also an automatic fog session (E57) | Start in the menu, stop on the action page |
 | **Maintenance mode** on and off | With an expiry time (E17). Advance warning 2 minutes before the end, extend or end (E56). When it ends, a push notification arrives, on the phone you enter what was done (E55) | Start in the menu, everything else on the maintenance page |
-| **Component test** | Single parts raw on and off. **Only in maintenance mode**, ends with it. **Only on the device** (E50): Switching a part on raw without seeing what happens makes no sense | Maintenance page → Test (E65) |
+| **Component test** | Single parts raw on and off, the protective cut-offs stay active (E176). **Only in maintenance mode**, ends with it. **Only on the device** (E50): Switching a part on raw without seeing what happens makes no sense | Maintenance page → Test (E65) |
 | **Clear the watchdog lockout** | **Only on the device** (E53). Whoever clears a safety lockout should stand in front of it and see whether something smokes, drips or smells | Lockout page, button “Re-enable” |
 | **Clear an ATO error** | On the device and in the web app (E53). A timeout usually means reservoir empty or sensor dirty, this can also be cleared remotely | Error page, button “Re-enable” |
 
@@ -40,7 +40,7 @@ On the device there is only what you need on site. In daily use the web app is t
 - **Calibration** of pumps and conductivity probe: guided in the web app, the device only carries it out (E54).
 - **Entries** such as reservoir filled, sensors cleaned, water change: on the phone (E55).
 - **Test alarm:** button in the web app (E27).
-- Trigger and reset the **day start**: web app, additionally Apple Home (E18, E50).
+- Trigger and reset the **day start** and **end the day early**: web app, additionally Apple Home (E18, E50, E180).
 - **Limits and all other settings:** web app (E52).
 - **Restart:** The watchdog does that itself when there are problems. Otherwise you stand in front of it and pull the plug.
 - **Factory reset, pairing mode, account linking:** Setup via Apple Home, reset via USB on the laptop (see “Setup” in [apple_home](../software_design/apple_home.md)).

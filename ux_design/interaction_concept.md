@@ -2,11 +2,11 @@
 type: topic
 status: current
 description: "Interaction concept with the encoder: control element, pages in the carousel, focus and press, preselection, alarms during operation, home, maintenance and component test, stopping an action and sounds."
-decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66]
+decisions: [E56, E57, E59, E60, E61, E62, E63, E64, E65, E66, E175, E176, E177]
 ---
 # Interaction concept (E59–E66)
 
-The models were devices without mouse and touch: above all the **Nest thermostat** (rotatable ring, the whole device can be pressed, no physical button, always only one thing on the screen), also the iPod Classic, game consoles and the first BMW iDrive. The analysis of these models (Nest, iPod, Apple Watch, Surface Dial) is in the archive ([16](../archive/16_vorbilder_drehbedienung.md)), the suggestions derived from it as open questions in [open_questions](../project/open_questions.md). The encoder sits on the top of the enclosure (E67).
+The models were devices without mouse and touch: above all the **Nest thermostat** (rotatable ring, the whole device can be pressed, no physical button, always only one thing on the screen), also the iPod Classic, game consoles and the first BMW iDrive. The analysis of these models (Nest, iPod, Apple Watch, Surface Dial) is in the archive ([16](../archive/16_vorbilder_drehbedienung.md)), the suggestions derived from it as open questions in [open_questions](../project/open_questions.md). The encoder sits on the top of the enclosure (E67). The concept is revised on drafts and in a click prototype in the [HMI work package](../project/project_plan.md#hmi-work-package).
 
 ## Control element (E59)
 
@@ -23,7 +23,7 @@ The models were devices without mouse and touch: above all the **Nest thermostat
 
 ## Pages: one thing per page (E60)
 
-There is no dashboard and as far as possible no lists, but always **one thing per page**. The pages lie side by side in rows, at most two levels deep (the info lies one level deeper for now, open in [open_questions](../project/open_questions.md), “Info”).
+There is no dashboard and as far as possible no lists, but always **one thing per page**. The pages lie side by side in rows, at most two levels deep (the info lies one level deeper for now, open in [open_questions](../project/open_questions.md), “Mental model of the navigation”).
 
 ```
 Level 0  Idle (dark, breathing pixels) · during maintenance: maintenance page
@@ -33,7 +33,7 @@ Level 1  Carousel
             └─────────────────── appear only when needed ────────────────────┘                                     always at the far right
 
 Level 2  Menu           |◀ Back · Fog · Refill · Fertilize · Start maintenance · Info ▶|
-         Component test |◀ Back · Heater · Peltier · Fogger · ATO pump · Fertilizer · CO2 · Circulation pump ▶|   (via “Test” on the maintenance page)
+         Component test |◀ Back · Heater · Peltier · Fogger · ATO pump · Fertilizer · CO2 · Circulation pump · Leak sensor · Self-test ▶|   (via “Test” on the maintenance page)
 
 Level 3  Info           |◀ Back · Connections · Firmware and uptime · Last restart ▶|
 ```
@@ -65,7 +65,7 @@ The pagination counts only pages, the buttons are intermediate stations.
 
 | Page (appears only when needed) | Buttons |
 |---|---|
-| Alarm or warning | “Seen”, second option open ([open_questions](../project/open_questions.md), “Alarm page”) |
+| Alarm or warning | “Seen”, a second button only where the alarm catalog needs one, e.g. “Stop fogger” at the leak (E175) |
 | Watchdog lockout | “Re-enable” |
 | Refill stopped (timeout) | “Re-enable” |
 | Maintenance active, with countdown | “+30 min”, “End”, “Test” |
@@ -107,7 +107,7 @@ Why this works: **On the device seconds never count.** Everything that has to be
 
 - After a few seconds without input the device returns **home**. That takes care of most ways back: wake it, look at it, walk away.
 - **Home** is normally the dark idle state. **During maintenance it is the maintenance page** with the countdown, the display then does not go to the idle state.
-- **The running maintenance is visible everywhere**, on every page and in the idle state. It suppresses the matching alarms (E124), whoever forgets it relies on a monitoring that is currently partly off. How it is displayed is open: frame in the maintenance color, status bar or the breathing pixels in the maintenance color. Favorite is frame plus breathing pixels ([open_questions](../project/open_questions.md)).
+- **The running maintenance is visible everywhere**, on every page and in the idle state. It suppresses the matching alarms (E124), whoever forgets it relies on a monitoring that is currently partly off. How it is displayed is open: frame, line or blinking dot ([open_questions](../project/open_questions.md)).
 - Whoever leaves the maintenance page, e.g. to look at the temperature, **does not end the maintenance**.
 
 ## Maintenance and component test (E56, E65)
@@ -123,19 +123,24 @@ Why this works: **On the device seconds never count.** Everything that has to be
 - **The advance-warning tone always comes**, also with interaction sounds switched off and in quiet hours. It belongs to the deliberately started maintenance.
 - Extending and ending also work in the web app (E50).
 
-**Component test (E65):** “Test” on the maintenance page opens a row with **one page per part**. Each page shows the sensor on which you see the effect, and a button to switch on and off:
+**Component test (E65, E176, E177):** “Test” on the maintenance page opens a row with **one page per part**. Each page shows the sensor on which you see the effect, and a button to switch on and off:
 
 | Part | Value on the same page |
 |---|---|
-| Heater | Water temperature |
-| Peltier | Water temperature |
+| Heater | Water temperature. The circulation pump runs along (E177) |
+| Peltier (from stage 3) | Water temperature. The circulation pump runs along (E177) |
 | ATO pump | Level sensor wet or dry |
-| Fogger, fertilizer pump, CO2 valve, circulation pump | No suitable sensor, you look (fogger: E65) |
+| Fertilizer pump | No sensor. One press pumps exactly one daily dose, then it stops by itself (E177) |
+| Fogger, CO2 valve, circulation pump | No suitable sensor, you look (fogger: E65) |
+| Leak sensor | Wet or dry. Tested with a wet finger (E178) |
+| Self-test | The full self-test of the main switch with reset via Q4 (E143) |
 
+- **The protective cut-offs stay active** (E176), e.g. the heater only at water level “OK”, the ATO pump stops at sensor 2. If a cut-off keeps a part off, its page says why.
 - **A leak and faults of the device** are also reported in the component test (E124).
-- **Whoever leaves the page switches the part off.** This way at most the part on the visible page runs, and nothing keeps running raw that you can no longer see.
+- **Whoever leaves the page switches the part off.** This way at most the part on the visible page runs (plus the circulation pump at heater and Peltier), and nothing keeps running raw that you can no longer see.
+- **As long as a part is on, the display does not go home** (E176). Otherwise the timeout would switch the heater off before the temperature moves.
 - The component test ends at the latest with maintenance mode.
-- Open: timeout as long as a part is on (the heater needs minutes until the temperature moves), and whether a test needs two parts at the same time ([open_questions](../project/open_questions.md)).
+- Whether parts can be combined freely is open ([open_questions](../project/open_questions.md)).
 
 ## Stopping an action (E57)
 
@@ -155,4 +160,4 @@ They count as interaction sounds (see [sound_design](sound_design.md)). Elaborat
 
 ## Open points
 
-The open questions on the interaction concept are in [open_questions](../project/open_questions.md) under “Operation on the device”.
+The open questions on the interaction concept are in [open_questions](../project/open_questions.md) under “Operation on the device”. They are decided in the [HMI work package](../project/project_plan.md#hmi-work-package).

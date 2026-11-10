@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Platform of backend and web app: what it must be able to do, backend candidates, alive-signal monitor, app or web app, phased plan and costs."
-decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55]
+decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55, E179, E180]
 ---
 # Platform
 
@@ -22,10 +22,10 @@ In daily use the web app is the **control center** (E50). Everything that can be
 - **Limits per measured value:** levels (Info, Warning, Alarm) upward and downward, what counts as “worse” (e.g. +1 °C) and the reminder times after acknowledging. Freely adjustable, without fixed bounds in the firmware (E16, E52).
 
 **Operating and triggering**
-- Trigger and reset the **day start** (E18).
+- Trigger and reset the **day start** (E18), **end the day early** (E180).
 - **Actions** as on the device (e.g. fog, refill, fertilize) and **stopping a running action**, also an automatic fog session (E57).
 - Start, **extend** and end **maintenance mode** (E56).
-- **Guided calibration** of pumps and conductivity probe. Switches maintenance mode on automatically, the device only carries it out (E54). For conductivity the web app shows the current measured value live. The EZO board stores the calibration itself, the device only sends the calibration commands (E69).
+- **Guided calibration** of pumps, conductivity probe and the offset of the temperature probes, steps in E179. Switches maintenance mode on automatically, the device only carries it out (E54). For conductivity the web app shows the current measured value live. The EZO board stores the calibration itself, the device only sends the calibration commands (E69).
 - **Clear an ATO error** (E53).
 - **Show the watchdog lockout:** that it is locked out, why, and that it has to be cleared at the encoder (E53).
 - **Test alarm** via a button: test alarm through all channels, then showing which channel worked (E27).

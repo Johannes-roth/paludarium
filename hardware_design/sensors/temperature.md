@@ -2,14 +2,14 @@
 type: topic
 status: current
 description: Water temperature with two DS18B20 (DFRobot KIT0021), the findings on accuracy and calibration, and the mounting.
-decisions: [E70]
+decisions: [E70, E179]
 ---
 # Temperature
 
 ## Findings
 
 - **±0.5 °C for the DS18B20 sounds bad, but is not critical.** It is the *worst-case* tolerance of the chip over the range −10 to +85 °C. For the animals it does not matter whether the tank is at 22.0 or 22.4 °C. What matters is **stability and repeatability**, and those are good. Resolution: 0.0625 °C at 12 bit.
-- **The real catch:** The safety rule disables heating if the probes disagree by more than approx. 1 °C. Two DS18B20 that are each off by ±0.5 °C may, according to the datasheet, differ by up to 1.0 °C. That would cause false trips. **Solution:** a one-time **offset calibration at commissioning** (all probes together in the same water, store the deviations as corrections). After that they are typically a few hundredths apart.
+- **The real catch:** The safety rule disables heating if the probes disagree by more than approx. 1 °C. Two DS18B20 that are each off by ±0.5 °C may, according to the datasheet, differ by up to 1.0 °C. That would cause false trips. **Solution:** a one-time **offset calibration at commissioning** (both probes side by side in the tank, store the deviations as corrections, procedure in E179). After that they are typically a few hundredths apart.
 - **PT1000 is hardly more accurate at 22 °C.** Class B to IEC 60751 means ±(0.3 + 0.005 · T) °C, so at 22 °C about ±0.41 °C. The ±0.3 °C from Atlas apply at 0 °C. On top of that, a PT1000 needs analog evaluation and an ADC channel.
 - **A shared 1-Wire bus is a shared point of failure:** If both DS18B20 hang on the same GPIO, a short circuit or a defective probe brings the bus down and with it both values. Remedy: each DS18B20 on its **own GPIO**.
 - **Only one measuring principle, catch common faults (E70):** Both probes are DS18B20 on the same supply. After a voltage dip a DS18B20 reports exactly 85.0 °C (start value of its register), on read errors −127 °C, in the unfavorable case both at the same time. Then they would agree, and the control would take a normal tank for too hot and might cool. That is why the firmware discards exactly these values and every reading with a wrong checksum (CRC) ([control](../../software_design/firmware/control.md)). Against both slipping out together, separate mounting helps (see Result).

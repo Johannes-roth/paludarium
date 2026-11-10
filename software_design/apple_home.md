@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Connection to Apple Home over Matter: role of Apple Home, modes instead of parts, waking up and light, setup."
-decisions: [E18, E19, E20, E21, E22, E50]
+decisions: [E18, E19, E20, E21, E22, E50, E180, E181]
 ---
 # Apple Home and Matter
 
@@ -29,19 +29,20 @@ Apple Home knows only a fixed list of standard device types (lamps, outlets, swi
 
 | In Apple Home | Purpose |
 |---|---|
-| Switch “Day starts” | Receives the wake-up trigger from the iPhone. Switch on by hand = start the day, switch off = reset the day start (E18, whether Apple Home allows that is open, see below). Also in the web app |
+| Switch “Day starts” | Receives the wake-up trigger from the iPhone. Switch on by hand = start the day, switch off = reset the day start (E18). Also in the web app |
 | Sensor “Light should be on” | Controls the light outlet via an automation |
-| Switch “Quiet hours” | Optional |
+| Switch “Day ends” | Ends the day early: light off, CO2 off and the quiet hours from now on until the next start of the day (E180). Also in the web app |
 | Switch “Fog allowed” | Optional (Nice-to-have) |
 | Switch “Maintenance” | Optional |
 | Temperature sensor | Optional (Nice-to-have) |
-| Leak sensor/alarm sensor | Optional, additional notification path independent of our own backend |
 
 **CO2 valve, ATO pump and heating do not appear in Apple Home.** Fits the principle “the device has the last word”.
 
 **Optional, not part of the device: leak sensor under the tank.** A separate Apple Home sensor as additional safety, independent of the ESP32 and the backend (V58). Candidate: **IKEA KLIPPBOK** (Matter over Thread, no IKEA hub needed, its own signal tone even without a connection, approx. €7, two AAA batteries). Needs a home hub with Thread, e.g. Apple TV 4K with 128 GB. One test reports occasional dropped connections after pairing.
 
-Which Matter device types suit each case best, also for the switch “Day starts”, has to be tested on the prototype ([open_questions](../project/open_questions.md), “Apple Home”).
+**Device types (E181):** The switches are *On/Off Plug-in Units*, “Light should be on” is a *Contact Sensor*, the temperature a *Temperature Sensor*. All three are on the list of the types that Apple Home supports ([Sources](#sources)). A *Generic Switch* would only know short presses. The test on the prototype confirms the choice ([open_questions](../project/open_questions.md), “Test early on the prototype”).
+
+Passing on the alarms of the device via Apple Home is an idea for later ([open_questions](../project/open_questions.md), “Ideas for later”, V94).
 
 ## Sequence: waking up and light
 
@@ -90,3 +91,7 @@ Applies to a device that has only one user. There are no functions for it on the
 ## Test early on the prototype
 
 Apple ecosystems like to hold surprises at such points. The points to check (sensor as trigger, “Waking Up” with sleep mode ended manually, switch “Day starts” as reset, re-pairing after USB reset) are collected in [open_questions](../project/open_questions.md).
+
+## Sources
+
+- [Matter Development and Testing with/on Apple Devices](https://project-chip.github.io/connectedhomeip-doc/_sources/guides/darwin.md) (Matter SDK documentation, as of 10.11.2026): table of the device types supported in Apple Home, among them On/Off Plug-In Unit (0x010A), Contact Sensor (0x0015), Temperature Sensor (0x0302), Generic Switch (0x000F) only as a momentary switch. The list says itself that it is not exhaustive and may be out of date. Basis for E181.

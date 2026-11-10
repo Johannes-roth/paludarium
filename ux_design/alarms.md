@@ -88,7 +88,7 @@ Every false alarm makes the next real alarm less credible:
 | Device local (matrix, piezo) | Device is alive | Always, last escalation step |
 | Push via the backend (web app) | Internet + backend are running | Reminders, warnings, first escalation step |
 | Alive-signal monitor (alive signal) | Backend is running (or an external service) | Power outage, device dead, connection lost: push after 15 min of silence, another one when it reports again (E170) |
-| Apple Home notification (optional) | Internet + Apple TV are running | Additional way independent of your own backend, e.g. for leaks |
+| Apple Home notification (idea for later) | Internet + Apple TV are running | Additional way independent of your own backend. If it comes, it hands on what the device has interpreted, not single sensors ([open_questions](../project/open_questions.md), “Ideas for later”, V94) |
 
 ## Worked through: Who learns what when?
 
