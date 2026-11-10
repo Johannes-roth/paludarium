@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Rules for the documentation with the three kinds of content, general rules, frontmatter, the overview without index.md, change log and the checklist for the documentation review.
-decisions: [E47, E127, E128, E129, E132, E133, E134, E136, E188]
+decisions: [E47, E127, E128, E129, E132, E133, E134, E136, E188, E190]
 ---
 # Rules for the documentation
 
@@ -27,10 +27,10 @@ The concept grows organically over many conversations. So that it stays clear an
 
 1. **Every piece of information has exactly one place.** Other files link there instead of repeating it.
 2. **Open questions are only in [open_questions](open_questions.md)**, topic files link there. **Checks for the prototype:** Tests of the whole device are directly in open_questions under “Test early on the prototype”. A checklist that belongs to a part (what to check when unpacking, when opening or on the module) is next to its explanation in the file of the part, for all parts of an order in the [order list](../hardware_design/procurement/order_list.md) under “Check when unpacking”. open_questions has exactly one line with a link for each such checklist. No check item is in two places. **Done items are deleted in open_questions immediately**, as soon as their content is in its place: in [decisions](decisions.md), in the topic file or in the [change log](../log.md), also partial steps and findings of a step that is still running (E132). Whoever deletes names in the PR for each item where its content is. From part D on, tasks are GitHub issues, open_questions keeps the open decisions (E134).
-3. **Decisions are in [decisions](decisions.md)** with an E number, rejections with a V number and a reason. Topic files describe the current state and name the numbers.
+3. **Decisions are in [decisions](decisions.md)** with an E number, rejections with a V number and a reason. Topic files describe the current state and name the numbers. **Rules for the way of working** (Git, documentation, chats, models, reviews) get no E number (E190): the rule is in one place, in a `CLAUDE.md`, here or in [working_with_claude](working_with_claude.md), and its reason is one sentence here or in working_with_claude, not in a `CLAUDE.md`, so that the file read in every session stays short. What sets the behavior of the device or who decides about it stays in decisions (E159). Older rules for the way of working keep their E rows.
 4. **Outdated material is deleted, moved to the archive or clearly marked as “rejected”**, not left standing. What explains nothing any more is deleted (it stays in the git history). What is still useful as a derivation goes to the archive. The reason is in [decisions](decisions.md).
 5. **If a topic file gets too long or a topic gets big**, it gets its own file in the matching area, with an English name without a number in snake_case (lowercase, words joined with an underscore, e.g. `order_list.md`, E128), and frontmatter with a `description` (see “Frontmatter”).
-6. **Every change to the content** gets an entry in the [change log](../log.md). Git shows when a file changed (`git log -1 -- <file>`). Only the [connection table](../hardware_design/connection_table.md) has a date in the frontmatter (`updated`), because `build.py` writes it into the assembly plan as the “as of” date (E132). Long status lines at the top of the files no longer exist.
+6. **Every change to the documentation and the hardware documents** gets an entry in the [change log](../log.md), a change only to code in `src/` gets none (see “Change log”). Git shows when a file changed (`git log -1 -- <file>`). Only the [connection table](../hardware_design/connection_table.md) has a date in the frontmatter (`updated`), because `build.py` writes it into the assembly plan as the “as of” date (E132). Long status lines at the top of the files no longer exist.
 7. **Technical terms** are explained briefly the first time they appear in a file. The [glossary](glossary.md) collects the most important terms for looking up (from part C on German–English, E125), but does not replace the explanation in the file.
 8. **Findings** that violate these rules or are outdated, noticed while working: **unambiguous** ones (only one right solution, nobody has to decide, e.g. a dead link, a term that does not match the glossary, a value that contradicts the connection table) are fixed in the same PR, as a commit of their own, and named in the PR under “Funde”. The content of a decision in [decisions](decisions.md) is never changed on the side. **All others** go to [open_questions](open_questions.md), “Review”, under “Findings for the documentation review”, with the step that works them off or “at the next documentation review”. No finding stays only in the PR or in the chat, they are lost after the merge (E188). Reports of completed reviews are in the [archive](../archive/).
 9. **Material from outside** (manuals, datasheets, photos) is not in the repo. The file that uses it names it in the section “Sources” with a link and records the values we rely on (E129).
@@ -84,13 +84,23 @@ There is no `index.md` per folder (E132). What is in a file is shown by its `des
 
 ### Change log (`log.md`)
 
-There is **one** `log.md` for the whole documentation and the hardware documents, in the root folder: [`log.md`](../log.md). It replaces the long status lines. One per folder would be duplicated, because most changes touch several folders (V80). Code folders from part D can get their own if they need one.
+There is **one** `log.md` for the whole documentation and the hardware documents, in the root folder: [`log.md`](../log.md). It replaces the long status lines. One per folder would be duplicated, because most changes touch several folders (V80).
+
+**Split between log.md and Git** (E190):
+
+| What the PR changes | Where its history is |
+|---|---|
+| Only documentation or hardware documents | an entry in `log.md` |
+| Only code in `src/` | no entry: the commits and the PR description, `git log -- src/`. A decision within the concept is named in the PR description |
+| Code and the concept (e.g. a value in a topic file, a new E number) | an entry in `log.md` for the change to the concept |
+
+`src/` has no log of its own. For code Git is the usual log, and `log.md` would only repeat it.
 
 Format of an entry:
 - The date is the heading (`## YYYY-MM-DD`), newest on top, also within a day.
 - One item per PR, changes without a PR get one item each.
 - The item begins with a bold word: **New**, **Changed**, **Decided**, **Archived** or **Deleted**. For several kinds the most important one. Entries are English from restructuring C1 on, older ones stay German and begin with **Neu**, **Geändert**, **Entschieden**, **Archiviert** or **Gelöscht** (E136).
-- Then in brackets the PR number, then **one sentence** on what changed, with the most important files as links (relative to the root folder) and the E and V numbers (E132). Details are in the PR.
+- Then in brackets the PR number, then **one sentence of at most about 40 words** on what changed, with the most important files as links (relative to the root folder) and the E and V numbers (E132, E190). Details are in the PR.
 - Entries are not rewritten later, only PR numbers and links are added.
 
 Pattern (placeholders in angle brackets):
@@ -111,7 +121,7 @@ The documentation review checks whether the rules above are followed. The checkl
 - [ ] **Duplicates:** Is the same information in several places instead of linking? (e.g. the reason of a V entry once more in the topic file, the same measuring points in several files, the data of a device also in the file of the tank)
 - [ ] **Open questions outside open_questions:** Every open question belongs in [open_questions](open_questions.md), other files link there.
 - [ ] **Done items in open_questions:** Is anything done still there, e.g. ticked off, struck through, already bought or decided (rule 2)?
-- [ ] **Decisions without an entry in [decisions](decisions.md):** Every decision has an E number, every rejection a V number, also working rules in a `CLAUDE.md` or a topic file (e.g. rules for orders). Replaced decisions are marked as such, in both directions: “Changed by E…” or “Replaced by E…” at the older one, “Changes E…” at the newer one (form above under “Three kinds of content”).
+- [ ] **Decisions without an entry in [decisions](decisions.md):** Every decision has an E number, every rejection a V number, also rules in a `CLAUDE.md` or a topic file that set the behavior of the device or who decides (e.g. rules for orders). A rule for the way of working has its reason next to it in this file or in [working_with_claude](working_with_claude.md) instead (rule 3). Replaced decisions are marked as such, in both directions: “Changed by E…” or “Replaced by E…” at the older one, “Changes E…” at the newer one (form above under “Three kinds of content”).
 - [ ] **Dead references:** Do all links and numbers (E, V, files) point to something that exists and fits?
 - [ ] **References in words:** Is there the section or item that a reference names (e.g. the section “ATO” in [open_questions](open_questions.md) or “see above”), and does it say what the reference promises? A link script only checks targets and anchors.
 - [ ] **After splitting, moving or deleting:** Do the heading and introduction still fit the file, and are references such as “in the rest of the document”, “above” or “below” still correct? Does every file explain its abbreviations itself? Is no heading left without content?
@@ -123,5 +133,5 @@ The documentation review checks whether the rules above are followed. The checkl
 - [ ] **History in the current state:** Do topic files still contain sentences like “before X, changed on …”? They belong in the change log or must go.
 - [ ] **Frontmatter:** Does every file have the required fields with allowed values? Do `description` and `decisions` fit the content?
 - [ ] **README:** Does the README lead to every area, and does its sentence for every area still fit the content? Is there no `index.md`?
-- [ ] **Change log:** Does every change since restructuring B1 have an entry in [`log.md`](../log.md)?
+- [ ] **Change log:** Does every change to the documentation and the hardware documents since restructuring B1 have an entry in [`log.md`](../log.md), of at most about 40 words from E190 on? Pure code changes in `src/` have none.
 - [ ] **Archive:** Does the current state only refer to the archive with one sentence and a link? Does no topic file rely on the archive as a source?
