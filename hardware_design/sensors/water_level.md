@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Water level with two optical sensors DFRobot SEN0205 at two level points, with principle, arrangement, mounting location and maintenance.
-decisions: [E31, E92, E160, E161]
+decisions: [E31, E92, E160, E161, E185]
 ---
 # Water level
 
@@ -26,7 +26,7 @@ Target level + overfill protection, plus run-time limits. Arrangement and logic 
 | Price | $6.90 | Two pieces plus a spare cost almost nothing |
 
 **Keep in mind:**
-- **Stray light:** The manufacturer warns against bright light and direct sun. The tank lamp shines directly onto the water → mount the sensors shaded, e.g. in the filter chamber or behind the rear wall. Test on the prototype with the light on and off.
+- **Stray light:** The manufacturer warns against bright light and direct sun. The tank lamp shines directly onto the water → the sensors sit shaded in the filter chamber (mounting location below). Test on the prototype with the light on and off.
 - **Biofilm** on the prism: see [below](#maintenance-biofilm-on-the-prism-tip) (plausibility rule, wipe monthly).
 - **Splash water and condensation** on the tip could fake “wet”, above all at the overfill sensor above the waterline while the fogger runs. Check on the prototype.
 
@@ -51,7 +51,7 @@ On top of that come in software a **maximum pump run time per refill operation a
 
 The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time: “dry” counts only after 60 s without a break, “wet” after 10 s (E160, [control](../../software_design/firmware/control.md)).
 
-**Mounting location:** The obvious choice are the filter chambers of the Terra 30 (K2 or K3). Under the filter lid it is dark (no stray light) and calmer than in the front tank. Avoid K1, the Mistflow splashes there. The level must also suit the Mistflow: its sensor should be approx. 1 cm below the surface, and the pump must always stay under water ([paludarium](../../industrial_design/paludarium.md)).
+**Mounting location (E185):** in filter chamber 3 of the Terra 30, next to the pump. The chamber is always covered by the filter lid and dark (no stray light). K1 is ruled out, the Mistflow splashes there. Whether the level in K3 differs from the front tank while the pump runs is open ([open_questions](../../project/open_questions.md), “Level difference between front tank and K3”). The level must also suit the Mistflow: its sensor should be approx. 1 cm below the surface, and the pump must always stay under water ([paludarium](../../industrial_design/paludarium.md)).
 
 ### Maintenance: biofilm on the prism tip
 

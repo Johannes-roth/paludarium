@@ -2,11 +2,11 @@
 type: topic
 status: current
 description: Drop-in reservoirs for reverse osmosis water and fertilizer with the tank valve of a Nespresso machine, home-built from acrylic glass, parts list, operation and maintenance.
-decisions: [E7, E37]
+decisions: [E7, E37, E183]
 ---
 # Reservoirs
 
-The device needs two stocks: **reverse osmosis (RO) water for the ATO** and **liquid fertilizer** for the fertilizer pump. The narrow gap behind the tank and a place under the tank are possible locations (E78), this is open ([open_questions](../project/open_questions.md)). Here is how the reservoirs are built and connected. The pumps are in [hardware_design/actuators/dosing_pumps.md](../hardware_design/actuators/dosing_pumps.md), the water level in the tank in [hardware_design/sensors/water_level.md](../hardware_design/sensors/water_level.md).
+The device needs two stocks: **reverse osmosis (RO) water for the ATO** and **liquid fertilizer** for the fertilizer pump, one reservoir each. The fertilizer is mixed so that one reservoir covers everything important (E183). The narrow gap behind the tank and a place under the tank are possible locations (E78), this is open ([open_questions](../project/open_questions.md)). Here is how the reservoirs are built and connected. The pumps are in [hardware_design/actuators/dosing_pumps.md](../hardware_design/actuators/dosing_pumps.md), the water level in the tank in [hardware_design/sensors/water_level.md](../hardware_design/sensors/water_level.md).
 
 ## Requirements
 
@@ -85,7 +85,7 @@ For RO water and fertilizer everything is needed twice. Source for the Nespresso
 
 ## Remaining amount and reservoir change
 
-A **load cell under the base plate** (HX711) could weigh the remaining amount directly, because the reservoir always stands at the same place on the base. That would make the time-based counter of the DFR0523 more accurate. Whether it is worth it is open ([open_questions](../project/open_questions.md), “Load cell (HX711) under the stock”). A reservoir change is not detected by the device, not even via a contact “reservoir seated”: It is entered in the web app (E55, V38).
+A **load cell under the base plate** (HX711) could weigh the remaining amount directly, because the reservoir always stands at the same place on the base. That would make the time-based counter of the DFR0523 more accurate. That is an idea for later ([open_questions](../project/open_questions.md), “Ideas for later”). A reservoir change is not detected by the device, not even via a contact “reservoir seated”: It is entered in the web app (E55, V38).
 
 ## Rejected
 
@@ -93,4 +93,4 @@ Rejected are industrial quick couplings and blind-mate couplings (V25) and gluin
 
 ## Open
 
-The open questions on the reservoirs (dimensions and location, material of the reservoir bottom, hose transition, siphon effect, number of fertilizer reservoirs, compatibility with fertilizer) are in [open_questions](../project/open_questions.md) under “Reservoirs”.
+The open questions on the reservoirs (dimensions and location, material of the reservoir bottom, hose transition, siphon effect, compatibility with fertilizer) are in [open_questions](../project/open_questions.md) under “Reservoirs”.
