@@ -188,7 +188,7 @@ If a short circuit behind the main switch persists (e.g. in the Peltier branch, 
 - Before the enable of the main switch and before the first switch-on of each load after a start, note “enable in progress” in the NVS (flash of the ESP32), with the name of this element. Delete it after approx. 2 s. These first switch-ons run one after the other, so that the note names only one element.
 - A start counts as **failed** if the note is still there at boot.
 - After **3 failed starts in a row for the same element** exactly this element stays locked out, with an alarm that names it: a load stays disabled, the main switch stays locked out only if the note names it. Cleared only on the device (E53). A successful switch-on of the element resets its count.
-- **A brownout alone is not a failed start**, but a notice. Repeated without a reaction it becomes an alarm, as in the escalation above. A brownout loop at the start of Wi-Fi (FC05) would not stop through a lockout either.
+- **A brownout alone is not a failed start**, but a notice. Repeated without a reaction it becomes a warning, as in the escalation above (E167). A brownout loop at the start of Wi-Fi (FC05) would not stop through a lockout either.
 
 This way a wet CO2 cable locks out only the CO2 valve, fogger and heater keep running. **Flickering power** locks nothing out, there is no degraded mode of its own (E153). After every start the Peltier switches on only after the dead time of approx. 5 min ([control](../software_design/firmware/control.md)).
 
