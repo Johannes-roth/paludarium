@@ -98,7 +98,7 @@ Every load behind the main switch has two switches in series (E6). If one of the
 | 4 | on | on | on, after approx. 3 ms | Q1 open, R2 open, chain broken |
 | 5 | off (check the removal) | on | off after at most approx. 10 s | R1 open, Q1 stuck |
 
-Precondition: The watchdog enables only when it receives heartbeats (program of the ATtiny, [open_questions](../project/open_questions.md)). Step 5 takes time, because the capacitors behind Q1 first have to discharge through the voltage divider. If a step fails: alarm, **operation continues** (E110). A missing layer of protection alone is no danger, a disabled heater and fogger would be.
+Precondition: The watchdog enables only when it receives heartbeats, after 3 valid pulses in a row (program of the ATtiny, E169). Step 5 takes time, because the capacitors behind Q1 first have to discharge through the voltage divider. If a step fails: alarm, **operation continues** (E110). A missing layer of protection alone is no danger, a disabled heater and fogger would be.
 
 **After a software restart (E142):** Steps 1 and 2 need a watchdog that does not enable yet. After a software restart (OTA update, brownout) the heartbeats are missing for less than 3 s, and the enable stays on (E111). The firmware then runs steps 1 and 2 only if GPB3 shows that the watchdog does not enable, otherwise it skips them and writes the log entry “Self-test incomplete”. **Full self-test (E143):** In the component test the firmware writes a note in the NVS and holds back the heartbeats for longer than 30 s. The watchdog removes the enable and resets the ESP32 via Q4. If the note is still there after the restart, the reset works, then all five steps run. This counts as one intervention (E45).
 
@@ -219,7 +219,7 @@ Through the tank water all parts in the water are conductively connected: temper
 | FF02 | DS18B20 (both) | slip out of the water together | Probes measure air (room colder than water), heater heats up to its thermostat (up to 28.5 °C) | nobody | separate mounting (E70), built-in heater thermostat | accepted ([safety](../software_design/firmware/safety.md)) |
 | FF03 | DS18B20 | short circuit in the cable | bus of the probe dead, with MA5 only this probe | firmware (FF01) | own pin per probe (E70), 47 Ω in the supply (MA5) | ok |
 | FF04 | Heat-sink sensor | fails | fan control blind | firmware (invalid value) | Peltier off | ok |
-| FF05 | Level sensor 1 | reports wet all the time (biofilm, broken wire, IR LED faulty) | no refilling, level falls | firmware (“X days without refilling”, E32) | Mistflow switches itself off when running dry | ok |
+| FF05 | Level sensor 1 | reports wet all the time (biofilm, broken wire, IR LED faulty) | no refilling, level falls | firmware (“2 days without refilling”, E161, E32) | Mistflow switches itself off when running dry | ok |
 | FF06 | Level sensor 1 | reports dry all the time (electronics faulty) | pump runs | firmware (overfill sensor, plausibility, timeout) | run-time limit, reservoir volume (E7) | ok |
 | FF07 | Level sensor 2 | reports dry all the time | overfill protection silently missing | nobody | target-level sensor, run-time limit, reservoir volume | accepted (second fault needed) |
 | FF08 | Level sensor | short circuit in the cable | so far the 5 V circuit collapsed, with MA5 only this sensor (then reads dry or wet) | firmware (plausibility) | 47 Ω in the supply (MA5) | ok with MA5 |

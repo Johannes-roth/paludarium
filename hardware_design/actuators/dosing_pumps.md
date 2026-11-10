@@ -16,7 +16,7 @@ How the device refills (ATO, *auto top-off*) and fertilizes: both pumps are a DF
 | Distance between the level sensors | 3 mm = 0.3 cm |
 | **Volume between the sensors** | **approx. 180 ml** |
 | Evaporation (**assumption**, not yet measured) | approx. 2 l per week ≈ 285 ml per day |
-| From that | approx. 1–3 refill operations per day, under 10 minutes running time per day |
+| From that | under 10 minutes running time per day, in several small refill operations, because sensor 1 starts and stops (E160) |
 
 - Evaporation of 2 l per week corresponds to just under 5 mm of water level per day. That is set rather high (fogger, open tank). Measure it in operation, the platform learns the real value anyway (see [diagnostics](../../software_design/firmware/diagnostics.md)).
 - Further requirements: control via the ESP32 (no ready-made device), as quiet as possible (bedroom), as compact as possible.
@@ -77,4 +77,4 @@ One pump type, one spare tube, the same drive. For the small amounts (a few ml) 
 
 ## Open
 
-Which role the two level sensors have (the research uses them as start and stop, E31 as target level and overfill protection) and how big the reservoir may be is in [open_questions](../../project/open_questions.md) under “ATO”.
+How big the reservoir may be is in [open_questions](../../project/open_questions.md) under “ATO”. The role of the level sensors is decided: target level and overfill protection as in E31 (E160), not start and stop as in the research (V88).

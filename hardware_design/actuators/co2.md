@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: CO2 system (mini disposable set with 12 V solenoid valve), with parts, gas chain, electrics, control logic, cartridges, remaining amount and a checklist for the set.
-decisions: [E33, E39, E84, E94, E102, E110]
+decisions: [E33, E39, E84, E94, E102, E110, E155, E172]
 ---
 # CO2 system
 
@@ -73,6 +73,7 @@ Basis: Tropica table for 10 L, converted to 16 g (16 / 95 = 0.168) and corrected
 - **No electronic pressure monitoring with this set:** no free G1/4 port, only push-in fittings. A pressure sensor would only work via a T-piece in the tube, and would not measure the bubble rate anyway.
 - **Idea:** load cell (HX711) under the base. Gives the remaining amount in grams instead of a pressure that stays constant until shortly before the end. With 16 g of content the resolution needs to be good, though, and tube pull distorts the measurement.
 - **Idea:** optical bubble counting (IR LED and phototransistor at the bubble counter). Does not replace the bubble counter, but automates it. “Valve open, no bubbles” would be the diagnosis “cartridge empty” (pattern E10).
+- **Decided (E172):** none of these ideas, an empty cartridge is accepted (V90). The platform reminds “Check the CO2 cartridge”, at first 30 days after the entered cartridge change, later after the running time of the last cartridges. At the weekly pH measurement a glance at the bubble counter.
 
 ## Checks on the set
 

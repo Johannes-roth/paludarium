@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Daily rhythm from waking up, the modes quiet hours, maintenance, component test and action with their rules, and regular maintenance.
-decisions: [E9, E17, E18, E19, E39, E50, E55, E56, E57, E124]
+decisions: [E9, E17, E18, E19, E39, E55, E56, E57, E164, E165]
 ---
 # Operation
 
@@ -11,10 +11,11 @@ decisions: [E9, E17, E18, E19, E39, E50, E55, E56, E57, E124]
 The day of the tank begins when you get up (E18).
 
 - **A single event from outside:** “The day starts now”. It comes from the iPhone wake-up trigger via Apple Home or is triggered by hand, in the web app or additionally in Apple Home (E50).
-- **The device calculates everything else itself:** light on, light off after e.g. 8 hours, CO2 times, fog window.
-- **Fixed day duration**, only the starting point shifts.
+- **The device calculates everything else itself:** light on, light off after 8 hours, CO2 times (starting values, E164).
+- **Fixed light duration**, only the starting point shifts. The quiet hours begin at a fixed clock time, at first 24:00, independent of the day start (E164).
+- **Fog** 10 min every 2 hours, around the clock, also in the quiet hours: the plants need it at night too (E164, V91).
 - **No time window** for the start (V37). Instead the **day start can be reset**, in the web app and additionally in Apple Home. Example: The day was started by mistake at 5 a.m. After the reset the device waits again for the wake-up signal or the fallback time.
-- **Fallback:** If no signal arrives by the fallback time (you are away, iPhone off, Wi-Fi broken), the device starts with the **default from the platform**. Runs completely offline thanks to the RTC.
+- **Fallback:** If no signal arrives by the fallback time (you are away, iPhone off, Wi-Fi broken), the device starts at the **fallback time from the platform**, at first 10:00 (E164). Runs completely offline thanks to the RTC.
 
 Rationale: A shift of a few hours is unproblematic for most inhabitants of a paludarium. The fewer signals from outside are needed, the less can go wrong.
 
@@ -24,10 +25,10 @@ Rationale: A shift of a few hours is unproblematic for most inhabitants of a pal
 
 | Mode | What it does | End |
 |---|---|---|
-| **Quiet hours** | No fog, no refilling (ATO), matrix off, interaction sounds off, non-urgent warnings wait until wake-up | Day start |
-| **Maintenance** | Stops all pumps **including the circulation pump** (E58), heating and fogger, e.g. for a water change. It suppresses **only the matching alarms**, that is those of the functions it stops or that you deliberately disturb during it. A leak and faults of the device itself always come through, also in the component test (E124). The Mistflow must be unpowered before you take it out of the water ([fogger](../../hardware_design/actuators/fogger.md)). Also starts automatically with a calibration from the web app (E54). The matrix stays on, the running maintenance is visible on every page (E64) | **Automatically after e.g. 30 minutes**, so that you cannot forget it. Advance warning 2 minutes before, extend or end on the maintenance page (E56, operation in [interaction_concept](../../ux_design/interaction_concept.md)). Survives a restart: the end is stored, without a valid time maintenance starts again with its normal duration (E154) |
+| **Quiet hours** | From 24:00 (E164): no refilling (ATO) until the test of the pump volume allows it, matrix off, interaction sounds off, non-urgent warnings wait until wake-up. The fog keeps running | Day start |
+| **Maintenance** | Stops all pumps **including the circulation pump** (E58), heating and fogger, e.g. for a water change. It suppresses **only the matching alarms**, that is those of the functions it stops or that you deliberately disturb during it. A leak and faults of the device itself always come through, also in the component test (E124). The Mistflow must be unpowered before you take it out of the water ([fogger](../../hardware_design/actuators/fogger.md)). Also starts automatically with a calibration from the web app (E54). The matrix stays on, the running maintenance is visible on every page (E64) | **Automatically after 30 minutes** (E165), so that you cannot forget it. Advance warning 2 minutes before, extend or end on the maintenance page (E56, operation in [interaction_concept](../../ux_design/interaction_concept.md)). Survives a restart: the end is stored, without a valid time maintenance starts again with its normal duration (E154) |
 | **Component test** | Single parts raw on and off, only within maintenance mode and only on the device (E50, E51). One page per part, at most the part of the visible page runs (E65) | Part off as soon as you leave its page. At the latest together with maintenance mode |
-| **Action** (e.g. fog for a few minutes, refill now, fertilize now) | Overrides automatic operation, with the same protection rules as the automatic operation (run-time limits, sensors) | **Limited in time or by amount**, then back to automatic. Can be stopped early (E57) |
+| **Action** (e.g. fog for 10 min, refill now: one refill operation, fertilize now: one daily dose, E165) | Overrides automatic operation, with the same protection rules as the automatic operation (run-time limits, sensors) | **Limited in time or by amount**, then back to automatic. Can be stopped early (E57) |
 
 **Rules:**
 - Everything manual has an expiry time.
@@ -51,4 +52,4 @@ The device can remind you of these tasks via the platform. What is done, you ent
 
 ## Open points
 
-Open values and questions about operation are in [open_questions](../../project/open_questions.md) under “Firmware and operation”: fallback time, light duration and fog window, duration of maintenance and actions, which actions go into the menu.
+Fallback time, light duration, fog and quiet hours are set in E164, the durations of maintenance and actions in E165. Which actions go into the menu is open ([open_questions](../../project/open_questions.md), “Firmware and operation”).

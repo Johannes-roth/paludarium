@@ -76,7 +76,7 @@ Every additional account, every subscription, every changed pricing tier is a so
 | **Internal (default):** scheduled function in our own backend checks “last seen” | No additional service | Alive-signal monitor and backend can fail together (bug, pausing, outage) |
 | **External (ideal state):** service like Healthchecks.io, the device additionally pings it | Independent of our own backend; power outage alarm also works with backend problems | Another account, another dependency |
 
-Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). Whether it is extended to external, and how long the silence may last before the alarm, is open ([open_questions](../project/open_questions.md), “Alive-signal monitor”).
+Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). After 15 min of silence a push notification “Device does not report” comes, and another one when the device reports again (E170).
 
 ## App or web app?
 
