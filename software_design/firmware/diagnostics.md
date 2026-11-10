@@ -14,7 +14,7 @@ The device does not just measure, it understands what its measurements mean. Tha
 
 | Observation | Possible diagnosis | Note |
 |---|---|---|
-| ATO runs, target-level sensor does not get wet again | A) Stock empty · B) Sensor, pump or hose faulty | Stop after the limit of 150 ml per operation (E161). Combine with the estimated remaining amount: If the counter says “400 ml left”, more likely the sensor, pump or hose |
+| ATO runs, target-level sensor does not get wet again | A) Stock empty · B) Sensor, pump or hose faulty | Stop after the limit per operation ([FW-S46](../requirements/firmware.md#fw-s46), E161). Combine with the estimated remaining amount: If the counter says “400 ml left”, more likely the sensor, pump or hose |
 | Overfill sensor gets wet | Target-level sensor faulty or pump runs despite being switched off | Pump hard off, alarm |
 | Not a single refill operation for 2 days (E161) | Biofilm on the prism tip fakes “wet” | With an open tank and fogger, zero evaporation is impossible → warning, clean sensor |
 | Heating runs 60 min, temperature rises less than 0.2 °C (E168) | Heater faulty or no longer in the water · built-in heater thermostat has switched off (target temperature too close to 23.5 °C) · heating power is not enough (room very cold) | |

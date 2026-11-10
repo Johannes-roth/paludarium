@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Power supply with the external PSU, current demand of the 12 V rail and fusing of every branch with values, form factor and interaction with the PSU.
-decisions: [E30, E48, E49, E73, E80, E81, E87, E103, E112]
+decisions: [E48, E49, E73, E80, E81, E87, E103, E112]
 ---
 # Power supply
 
@@ -25,7 +25,7 @@ An open industrial power supply (e.g. Meanwell LRS-200-12) would be the biggest 
 
 ### Load management
 
-Not needed: the GST220A12 carries even the worst case (see “Current demand” below). The fogger ⟷ Peltier interlock stays in the firmware as a reserve (E30).
+Not needed: the GST220A12 carries even the worst case (see “Current demand” below). There is no fogger ⟷ Peltier interlock, not even in reserve (E198).
 
 ### Keep in mind
 

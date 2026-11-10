@@ -82,7 +82,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Einschaltdauer | on-time | How long a load is on. Logged for the heater: on-time × heating power = heat loss of the tank ([control](../software_design/firmware/control.md)) |
 | Entprellung | debouncing | A sensor counts as switched only after its signal has stayed the same for a while, e.g. the level sensors against waves ([control](../software_design/firmware/control.md)) |
-| Fehlstart | failed start | A start at which the note “enable in progress” is still there. After 3 in a row for the same element exactly this one stays locked out, a load or the main switch. A brownout alone is not a failed start (E141) |
+| Fehlstart | failed start | A start at which the note “enable in progress” is still there. After a few in a row for the same element exactly this one stays locked out, a load or the main switch. A brownout alone is not a failed start (E141, [FW-S19](../software_design/requirements/firmware.md#fw-s19)) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
 | freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
@@ -98,7 +98,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Notbetrieb | degraded mode | Running on with reduced functions after a fault. The device has none (V68, E153) |
 | Notlösung | fallback | Alternative that is used only if the planned part or pin does not work |
 | Offset-Abgleich | offset calibration | One-time comparison of all temperature probes at commissioning, so that their tolerance does not trip the safety rule in normal operation (E70) |
-| Pflichtlesungen | mandatory readings | Readings a loop cycle must complete before it may send a heartbeat |
+| Pflichtlesungen | mandatory readings | Readings a loop cycle must complete before it may send a heartbeat ([FW-S06](../software_design/requirements/firmware.md#fw-s06), E191) |
 | Regelschleife, Durchlauf | control loop, loop cycle | The repeating main loop of the firmware and one pass through it |
 | Restrisiko | residual risk | Risk that is deliberately accepted ([safety](../software_design/firmware/safety.md)) |
 | Rückmeldung | feedback | Signal that reports back what really happened, e.g. the voltage behind the main switch at GPB6 |
@@ -192,13 +192,14 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Nebler | Fogger | Page of the component test |
 | Nebler steht | Fogger stopped | Example of an alarm from the current measurement (E113) |
 | Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110). The fogger then stays off until it is switched on again (E156) |
-| Neustart (Stromausfall oder Watchdog) | Restart (power outage or watchdog) | Notice after a restart without a core dump (E152) |
-| Neustart durch den Watchdog nach Absturz | Restart by the watchdog after a crash | Notice after a restart with a core dump (E152) |
+| Neustart | Restart | Notice after every unplanned restart, with the reason (crash, brownout, power outage or watchdog) and the downtime (E196) |
+| Neustart (Stromausfall oder Watchdog) | Restart (power outage or watchdog) | Rejected as a notice of its own, now the reason “power outage or watchdog” in the notice “Restart” (E196) |
+| Neustart durch den Watchdog nach Absturz | Restart by the watchdog after a crash | Rejected as a notice of its own, now the reason “crash” in the notice “Restart” (E196) |
 | Peltier | Peltier | Page of the component test |
-| Rückmeldung defekt | Feedback faulty | Alarm if GPB6 contradicts U13 (E144) |
+| Rückmeldung defekt | Feedback faulty | Warning if GPB6 contradicts U13 (E144, E197) |
 | Selbsttest | Self-test | Page of the component test (E177) |
 | Selbsttest unvollständig | Self-test incomplete | Log entry after a software restart (E142) |
-| Sperre | Lockout | Special page of the watchdog lockout |
+| Sperre | Lockout | Special page of the watchdog lockout, its text is “Watchdog does not enable” (E195) |
 | Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |
 | Stoppen | Stop | Button on the page of a running action (E57) |
@@ -219,6 +220,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Wartung | Maintenance | Page and switch in Apple Home. Not a second option on the alarm page (E175) |
 | Wartung starten | Start maintenance | Menu entry and button in a push notification |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
+| Watchdog gibt nicht frei | Watchdog does not enable | Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
 
@@ -300,6 +302,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | German | English | Meaning |
 |---|---|---|
 | Änderungsprotokoll | change log | [`log.md`](../log.md): what changed when, newest first, one sentence per PR (E127, E132) |
+| Anforderung, Anforderungsdatei | requirement, requirement file | One row in a file in [`software_design/requirements/`](../software_design/requirements/): ID, a sentence with “must”, decision, criterion “Counts as met when …” and stage. The code names the ID ([doc_rules](doc_rules.md#requirements)) |
 | Bedingung für „fertig“ | condition for “done” | A condition that can be checked and says when a task is finished, e.g. “tests pass” (E126, [working_with_claude](working_with_claude.md)) |
 | Doku-Review | documentation review | Review of whether the concept is free of contradictions, current and understandable ([doc_rules](doc_rules.md), [review](review.md)). Not the technical review (Technik-Review) |
 | Durchgang (eines Reviews) | pass | One run of a review step over its material, e.g. the pass of step 3 over the whole connection table. Not a loop cycle (Durchlauf) |

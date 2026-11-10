@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: Rules for the documentation with the three kinds of content, general rules, frontmatter, the overview without index.md, change log and the checklist for the documentation review.
+description: Rules for the documentation with the three kinds of content, general rules, frontmatter, the overview without index.md, requirement files and where values live, change log and the checklist for the documentation review.
 decisions: [E47, E127, E128, E129, E132, E133, E134, E136, E188, E190]
 ---
 # Rules for the documentation
@@ -58,7 +58,7 @@ The values of `type`:
 - `topic`: current state of a topic, e.g. [project_plan](project_plan.md), [working_with_claude](working_with_claude.md), this file, connection table, failure analysis, order list and the other topic files in the areas.
 - `decisions`: only [decisions](decisions.md).
 - `open-questions`: only [open_questions](open_questions.md).
-- `requirements`: requirements for a component (from restructuring part D on).
+- `requirements`: requirements for a component, in [`software_design/requirements/`](../software_design/requirements/) (see “Requirements” below).
 - `research`: market overviews, models, derivations, mostly in the archive.
 - `review`: procedure and reports of reviews, e.g. [review](review.md) (procedure) and its report in the archive.
 
@@ -81,6 +81,20 @@ A second example is at the very top of this file.
 ### Overview without `index.md`
 
 There is no `index.md` per folder (E132). What is in a file is shown by its `description` in the frontmatter. The [README](../README.md) is the map for humans: It names every area with one sentence and the entry files. Claude gets the overview of a folder with one command, e.g. `grep -r '^description:' hardware_design/`, and then opens only what is needed. Whoever creates, renames or moves an area adjusts the README in the same PR.
+
+### Requirements
+
+What the code must do is in **requirement files**, one per component, in [`software_design/requirements/`](../software_design/requirements/): `firmware.md` and `watchdog.md`, later `backend.md`, `web_app.md` and `apple_home.md`, each with `type: requirements`. They mirror the folders in `src/` (E133). Every requirement is one row of a table:
+
+| Column | Content |
+|---|---|
+| ID | Prefix of the file (`FW`, `WD`, `BE`, `WA`, `AH`), a letter for the section where the file has sections, and a number, e.g. `FW-S07`. An ID is never renumbered and never reused, also not after its requirement is deleted. The cell starts with an anchor (`<a id="fw-s07"></a>`), so that other files can link to the row |
+| Requirement | One sentence with “must” and the values it needs |
+| Decision | The E numbers it rests on. Where there is none, where it comes from: the row of the connection table, the measure or row of the failure analysis, or the topic file |
+| Counts as met when … | A checkable criterion: a unit test on the computer, a check of the configuration, a test on the breadboard or at the tank |
+| Stage | From when the code must meet it, after the [project_plan](project_plan.md): `SW 1`–`SW 5` for the software priorities, `HW 1`–`HW 6` for the hardware priorities (from the first code that drives these parts), `Stage 3` and `Stage 4` for the temperature stage plan |
+
+**The requirement is the one place of its rule and its values** (limits, times, amounts, rule 1). The code names the ID at every constant and every check, e.g. `// FW-S07`, so that concept, code and test meet at one ID. Topic files explain how and why and link to the ID instead of repeating the rule or its values. A long procedure or table (e.g. the five steps of the self-test) stays in its topic file, and the requirement links to it. [decisions](decisions.md) keeps the values as they were decided, pins stay in the [connection table](../hardware_design/connection_table.md). Reason: a value written in the concept and once more as a constant in the code drifts apart unnoticed.
 
 ### Change log (`log.md`)
 
@@ -135,3 +149,4 @@ The documentation review checks whether the rules above are followed. The checkl
 - [ ] **README:** Does the README lead to every area, and does its sentence for every area still fit the content? Is there no `index.md`?
 - [ ] **Change log:** Does every change to the documentation and the hardware documents since restructuring B1 have an entry in [`log.md`](../log.md), of at most about 40 words from E190 on? Pure code changes in `src/` have none.
 - [ ] **Archive:** Does the current state only refer to the archive with one sentence and a link? Does no topic file rely on the archive as a source?
+- [ ] **Requirements:** Does every row have an ID with an anchor, a sentence with “must”, a decision or source, a checkable criterion and a stage? Does no topic file repeat a rule or a value that is in a requirement, instead of linking to its ID (“Requirements” above)?
