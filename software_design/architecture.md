@@ -41,7 +41,7 @@ Picture it like this: The router is a doorman who lets everything out from the i
 
 | Place | Data |
 |---|---|
-| **Device** | Control configuration (limits, default day start, light duration), current state, buffer of the measured values of the last days, pump counters (remaining amounts) |
+| **Device** | Control configuration (the settings in [platform](platform.md#what-the-platform-must-be-able-to-do), “Settings that go to the device”), current state, buffer of the measured values of the last days, pump counters (remaining amounts) |
 | **Cloud** | Entire history, event log (automatic + manual, e.g. the weekly pH measurement), calendar/reminders, long-term analyses |
 
 **Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. At least the last 14 days, in a ring buffer in the flash, the oldest is overwritten first (E171).
