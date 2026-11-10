@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, the line for a review in a fresh chat, effort level and where Claude works."
-decisions: [E126, E159, E188]
+description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, the line for a review in a fresh chat, model and effort, the project instructions on claude.ai and where Claude works."
+decisions: [E126, E159, E188, E189]
 ---
 # Working with Claude
 
@@ -10,7 +10,8 @@ This file is for the user: how to give Claude a task so that the result is right
 
 ## One task, one chat
 
-- **A new chat for every task**, for example a step of the restructuring or a function of the firmware. A long chat drags old context along, and Claude then mixes up old and new states more easily.
+- **A new chat for every task**, for example a step of the restructuring or a function of the firmware. A long chat drags old context along: it is read again with every answer, and after a pause written again at about double the price. A new chat pays only once for the start (cloning, `CLAUDE.md`, what the task needs, E189). In a long chat Claude also mixes up old and new states more easily.
+- **Stay in the chat** for corrections to the same PR, e.g. “Arbeite die Funde ein”. What was read there is still useful.
 - What has to be passed on between two chats belongs in the repo (mostly in [open_questions](open_questions.md)), not only in the chat.
 
 ## Template for a task
@@ -54,11 +55,23 @@ Claude changes nothing and reports the findings. If you agree, you write in the 
 
 If Claude ends with a summary although something is still open, a short reply that names the open items is enough: “Mach weiter mit Punkt 4 und 5.” Pushing more than two or three times is not worth it. If the task is still stuck after that, it is better to start again in a new chat with a more precise task.
 
-## How thoroughly Claude thinks
+## Model and effort
 
+- **At the end of every PR Claude proposes the model and the effort for the next task** (E189). You set both when you start the new chat.
+- **Claude Sonnet** only for tasks that are very unambiguous and need little context, e.g. fixing a link or a typo. **Otherwise Claude Opus.** Sonnet uses less, but misses connections more easily.
 - **Writing “Denk gründlich nach” into the prompt does little.** How much Claude thinks is set with the effort level, in Claude Code via the model or effort menu.
 - **Normally “medium” is enough**, the default for Claude Opus 5.5.
 - **Higher (“high” or “xhigh”) for work where errors are expensive:** firmware that switches loads, safety checks, reviews of the failure analysis.
+
+## Project instructions on claude.ai
+
+The same on every account (E189). The rules themselves are only in the [`CLAUDE.md`](../CLAUDE.md), so they cannot differ:
+
+```
+Das Konzept liegt auf GitHub (Johannes-roth/paludarium). Änderungen nur über einen claude/-Branch und Pull Request. Alles, was Claude braucht, steht im Repo: zuerst klonen, die CLAUDE.md lesen und dort suchen, nicht in alten Chats.
+```
+
+If the token stands in the project instructions on an account (only in a project nobody else sees), the line “Token:” in the template is left out.
 
 ## Where Claude works
 
