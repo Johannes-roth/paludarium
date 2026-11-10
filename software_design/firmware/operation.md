@@ -26,8 +26,8 @@ Rationale: A shift of a few hours is unproblematic for most inhabitants of a pal
 
 | Mode | What it does | End |
 |---|---|---|
-| **Quiet hours** | From 24:00 (E164) or earlier with “Day ends” (E180): no refilling (ATO) until the test of the pump volume allows it, matrix off, interaction sounds off, non-urgent warnings wait until wake-up. The fog keeps running | Day start |
-| **Maintenance** | Stops all pumps **including the circulation pump** (E58), heating and fogger, e.g. for a water change. It suppresses **only the matching alarms**, that is those of the functions it stops or that you deliberately disturb during it. A leak and faults of the device itself always come through, also in the component test (E124). The Mistflow must be unpowered before you take it out of the water ([fogger](../../hardware_design/actuators/fogger.md)). Also starts automatically with a calibration from the web app (E54). The matrix stays on, the running maintenance is visible on every page (E64) | **Automatically after 30 minutes** (E165), so that you cannot forget it. Advance warning 2 minutes before, extend or end on the maintenance page (E56, operation in [interaction_concept](../../ux_design/interaction_concept.md)). Survives a restart: the end is stored, without a valid time maintenance starts again with its normal duration (E154) |
+| **Quiet hours** | From 24:00 (E164) or earlier with “Day ends” (E180): no refilling (ATO) until the test of the pump volume allows it, matrix off, interaction sounds off, reminders and warnings wait until wake-up (E167). The fog keeps running | Day start |
+| **Maintenance** | Stops all pumps **including the circulation pump** (E58), heating, cooling, CO2 and fogger (E57), e.g. for a water change or a change of the CO2 cylinder. It suppresses **only the matching alarms**, that is those of the functions it stops or that you deliberately disturb during it. A leak and faults of the device itself always come through, also in the component test (E124). The Mistflow must be unpowered before you take it out of the water ([fogger](../../hardware_design/actuators/fogger.md)). Also starts automatically with a calibration from the web app (E54). The matrix stays on, the running maintenance is visible on every page (E64) | **Automatically after 30 minutes** (E165), so that you cannot forget it. Advance warning 2 minutes before, extend or end on the maintenance page (E56, operation in [interaction_concept](../../ux_design/interaction_concept.md)). Survives a restart: the end is stored, without a valid time maintenance starts again with its normal duration (E154) |
 | **Component test** | Single parts on and off without the control, only within maintenance mode and only on the device (E50, E51). The protective cut-offs stay active (E176). One page per part, at most the part of the visible page runs, at heater and Peltier the circulation pump runs along, the fertilizer pump pumps one daily dose per press (E65, E177). The display stays on as long as a part runs (E176) | Part off as soon as you leave its page. At the latest together with maintenance mode |
 | **Action** (e.g. fog for 10 min, refill now: one refill operation, fertilize now: one daily dose, E165) | Overrides automatic operation, with the same protection rules as the automatic operation (run-time limits, sensors) | **Limited in time or by amount**, then back to automatic. Can be stopped early (E57) |
 
@@ -41,8 +41,8 @@ Rationale: A shift of a few hours is unproblematic for most inhabitants of a pal
 
 | Interval | Task |
 |---|---|
-| Weekly | Measure pH with the external meter and enter it on the platform |
-| Monthly (at one of the pH measurements) | Briefly wipe the prism tips of the level sensors |
+| Weekly | Measure pH with the external meter and enter it on the platform, a glance at the bubble counter of the CO2 (E172) |
+| Monthly (at one of the pH measurements) | KH drop test, dropped if the KH is below 2 °dKH (E173). Briefly wipe the prism tips of the level sensors |
 | Regularly | Rinse the top filter sponge in chamber 2 (coarse filter) in tank water; clean the cascade spillway with a brush before the flow suffers ([paludarium](../../industrial_design/paludarium.md)) |
 | Every 3–4 months | Replace the vibration plate of the Mistflow (in maintenance mode) |
 | Every few months (when refilling the reservoirs) | Clean the strainer of the reservoir base, fertilizer crystallizes easily (see [reservoirs](../../industrial_design/reservoirs.md)) |
@@ -55,4 +55,4 @@ The device can remind you of these tasks via the platform. What is done, you ent
 
 ## Open points
 
-Fallback time, light duration, fog and quiet hours are set in E164, the durations of maintenance and actions in E165. The menu keeps fog, refill and fertilize (E51, E165). Whether a manual action replaces the next planned one is open ([open_questions](../../project/open_questions.md), “Operation on the device”, “Actions”).
+Whether a manual action replaces the next planned one or, as so far, comes on top (E165) is open ([open_questions](../../project/open_questions.md), “Operation on the device”, “Actions”).
