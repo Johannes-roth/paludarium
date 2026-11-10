@@ -2,11 +2,11 @@
 type: topic
 status: current
 description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, the line for a review in a fresh chat, model and effort, the project instructions on claude.ai and where Claude works."
-decisions: [E126, E159, E188, E189]
+decisions: [E126, E159, E188, E189, E190]
 ---
 # Working with Claude
 
-This file is for the user: how to give Claude a task so that the result is right and does not have to be reworked. The rules that Claude itself follows are in brief in the [`CLAUDE.md`](../CLAUDE.md) under “Way of working”. Why these rules exist is in E126 in [decisions](decisions.md).
+This file is for the user: how to give Claude a task so that the result is right and does not have to be reworked. The rules that Claude itself follows are in brief in the [`CLAUDE.md`](../CLAUDE.md) under “Way of working”. Why these rules exist is in E126 in [decisions](decisions.md). New rules for the way of working get no E number: their reason is one sentence next to the rule, here or in [doc_rules](doc_rules.md) (E190).
 
 ## One task, one chat
 
