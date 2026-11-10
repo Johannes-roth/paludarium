@@ -32,7 +32,7 @@ In daily use the web app is the **control center** (E50). Everything that can be
 - **Test alarm** via a button: test alarm through all channels, then showing which channel worked (E27).
 
 **In the background**
-- **Alive-signal monitor** (alive signal): alarm if the device stops reporting.
+- **Alive-signal monitor** (alive signal): warns if the device stops reporting ([below](#the-alive-signal-monitor)).
 - **Push notifications** to iPhone and iPad, with a way to react (“Seen”) that goes back to the device.
 - Access from **iPhone and iPad**, also on the go.
 

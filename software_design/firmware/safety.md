@@ -39,7 +39,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 
 | Scenario | What happens | Protection |
 |---|---|---|
-| Short power outage | Everything stops. The water buffers the temperature for hours | Clean restart, **do not make up anything**, note the duration via RTC and report it. Alive-signal monitor in the cloud raises an alarm |
+| Short power outage | Everything stops. The water buffers the temperature for hours | Clean restart, **do not make up anything**, note the duration via RTC and report it. The alive-signal monitor in the cloud warns after 15 min (E170) |
 | Flickering power | Constant restarts, stress for the Peltier | No degraded mode of its own (E153): flickering power locks nothing out, a brownout alone is not a failed start (E141), watchdog interventions count (E45), every unplanned restart is a notice, repeated brownouts a warning (E167). After every start the Peltier waits for the dead time of approx. 5 min ([control](control.md)) |
 | Firmware hangs or crashes | Control stands still | External watchdog: loads off after approx. 3 s, restart after approx. 30 s (E111); a crash halts so that the watchdog counts it (E146). The breathing pixels of the matrix stop moving. The circulation pump keeps running (E58) |
 | Faulty update | Device no longer starts | Two firmware partitions with automatic rollback |
@@ -48,7 +48,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | ATO sensor dirty | Pump never refills, water level drops unnoticed | Plausibility “2 days without refilling” (E161), monthly cleaning |
 | Water level still drops far | Mistflow switches off (own dry-run protection), after that the circulation pump runs dry and is damaged | ATO diagnostics; heater is disabled via “water level OK” |
 | Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it (E58), advance warning before the end (E56). Maintenance survives a restart (E154) |
-| Power supply fails | Like a power outage | Power supply external and replaceable without tools; alive-signal monitor in the cloud raises an alarm |
+| Power supply fails | Like a power outage | Power supply external and replaceable without tools; the alive-signal monitor in the cloud warns (E170) |
 | **CO2 valve stays open** | **Danger to life for animals** | Throttled flow, main switch. The device does not detect it, because it has no pH sensor (E33, [ph](../../hardware_design/sensors/ph.md)) |
 | CO2 cylinder empty | Plants get no CO2, harmless for animals | Accepted: noticed at the weekly pH measurement and at the glance at the bubble counter, the platform reminds to check the cartridge (E172) |
 | Fan fails | Warm side of the Peltier overheats | Monitor the tach, switch off the Peltier |

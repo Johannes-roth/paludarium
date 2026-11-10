@@ -92,7 +92,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Kabelbruch | broken wire | |
 | Lebenszeichen | heartbeat, sign of life | Heartbeat: pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running. Sign of life: the few breathing pixels on the matrix (E12), not a signal to the watchdog |
 | linearer Betrieb | linear mode | A MOSFET that is only half on acts like a resistor and gets hot, e.g. the main switch with a flickering enable (E140) |
-| Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
+| Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend warns (E170) |
 | nass, trocken | wet, dry | What a level or leak sensor reports |
 | Neustart, Software-Neustart | restart, software restart | A software restart (update, brownout) does not pull EN low, a restart by the watchdog does. A crash halts, then the watchdog restarts (E146) |
 | Notbetrieb | degraded mode | Running on with reduced functions after a fault. The device has none (V68, E153) |
