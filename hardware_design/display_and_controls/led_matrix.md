@@ -1,14 +1,14 @@
 ---
 type: topic
 status: current
-description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, drive, levels, supply, safe state and a checklist on the module.
+description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, the drive as determined in the test on the module, levels, supply, safe state and a checklist on the module.
 decisions: [E13, E38, E90, E108, E116]
 ---
 # LED matrix (Houkem P1.25 64×32)
 
 The local display will be an RGB matrix (E38). Here is what is known about the module, what of that is still uncertain, and what it means for the drive, supply and enclosure. When the matrix lights up and what it shows is in [device_use](../../ux_design/device_use.md).
 
-**Source of the data:** `[manufacturer]` = product page or information from the manufacturer, `[manufacturer email]` = email from the manufacturer to the user from 29.10.2026 about the HUB75 pinout, `[photo V1.1]` = photo of the back of the current revision (received 22.10.2026, not in the repo, the module is kept by the user), `[photo V1.0]` = earlier photo of the old revision, `[datasheet DP5125D]` = datasheet of the driver IC DP5125D (Depuw, Rev 1.2, 2023), `[datasheet RT5960]` = datasheet of the row driver (Raffar), `[invoice]` = figure on the invoice, `[estimate]` = our own derivation, `[check]` = to clarify on the module (checklist below).
+**Source of the data:** `[manufacturer]` = product page or information from the manufacturer, `[manufacturer email]` = email from the manufacturer to the user from 29.10.2026 about the HUB75 pinout, `[photo V1.1]` = photo of the back of the current revision (received 22.10.2026, not in the repo, the module is kept by the user), `[photo V1.0]` = earlier photo of the old revision, `[datasheet DP5125D]` = datasheet of the driver IC DP5125D (Depuw, Rev 1.2, 2023), `[datasheet RT5960]` = datasheet of the row driver (Raffar), `[invoice]` = figure on the invoice, `[test]` = test by the user with the ESP32 on 02. and 03.11.2026 (see “Tests on the module”), `[estimate]` = our own derivation, `[check]` = to clarify on the module (checklist below).
 
 ## The module
 
@@ -17,12 +17,12 @@ The local display will be an RGB matrix (E38). Here is what is known about the m
 | Manufacturer | Houkem (Guangdong, China) |
 | Part number | Houkem-6432-BRGB |
 | PCB imprint | **P1.25-64x32-V1.1**, date 2026-07-28, “2630” (probably week 30/2026) `[photo V1.1]` |
-| Interface | **HUB75**: 2 × 16-pin box headers (IN on the right, OUT on the left, pin 1 marked “MARK”) `[photo V1.1]` `[invoice]` |
+| Interface | **HUB75**: 2 × 16-pin box headers (IN on the right, OUT on the left, seen on the back, pin 1 marked “MARK”) `[photo V1.1]` `[invoice]`, pitch 2.54 mm (the ribbon cable fits, `[test]`) |
 | Resolution | 64 × 32 = 2048 RGB pixels |
 | Pixel pitch | 1.25 mm (P1.25) |
 | LED type | 1010 SMD RGB (1.0 × 1.0 mm package), 100–300 mcd per chip `[manufacturer]` |
-| Scan rate | **1/64** `[manufacturer]` |
-| Column driver | 6× **DP5125F** (Depuw), 16-channel constant current: UR1/UR2, UG1/UG2, UB1/UB2, one each per color and HUB75 data line `[photo V1.1]` |
+| Scan rate | **1/64** `[manufacturer]`, confirmed `[test]` |
+| Column driver | 6× **DP5125F** (Depuw), 16-channel constant current: UR1/UR2, UG1/UG2, UB1/UB2 `[photo V1.1]`. The two drivers of a color probably hang in series on one data line `[test]` |
 | Row driver | 4× **RT5960BSS** (Raffar), 16-channel scan driver with shift register, UH1–UH4 `[photo V1.1]` |
 | Input buffer | 2× **DP2450** (U1, U2) directly at the IN connector, function not documented `[photo V1.1]` |
 | Power connector | 2-pin socket POWER1 (VCC/GND), electrolytic capacitor 220 µF / 10 V on the board `[photo V1.1]` |
@@ -41,18 +41,18 @@ The local display will be an RGB matrix (E38). Here is what is known about the m
 ```
 HUB75 IN ──► 2× DP2450 (buffer)
                │
-               ├─► R1 ─► UR1 ┐   16 channels each = 16 columns per color and half
-               ├─► R2 ─► UR2 │   6 drivers × 16 = 96 channels
-               ├─► G1/G2 ─► UG1/UG2   = 32 RGB pixels at once
-               ├─► B1/B2 ─► UB1/UB2 ┘
+               ├─► R1 (lights blue)  ─► 2 drivers in series ┐  32 channels per color
+               ├─► G1 (green)        ─► 2 drivers in series │  = one row with
+               ├─► B1 (lights red)   ─► 2 drivers in series ┘  32 RGB pixels
+               │   (R2, G2, B2 have no effect)
                │
-               └─► Row signals ─► UH1 → UH2 → UH3 → UH4   (4 × 16 = 64 rows,
-                                 (DOUT → DIN chained)      a “1” travels through)
+               └─► C (row data), A (row clock), B (rows off)
+                     ─► UH1 → UH2 → UH3 → UH4   (4 × 16 = 64 rows,
+                        (DOUT → DIN chained)      a “1” travels through)
 ```
 
-- **Columns:** each of the six HUB75 data lines feeds exactly one 16-bit driver. So only **16 clock pulses** are needed per scan step, then all 32 RGB pixels of a row are loaded `[estimate]`. Which pixels belong to R1 and which to R2 (e.g. left and right half of the short side) still needs to be mapped.
-- **Rows:** the RT5960 is **not an address decoder**. Instead of A/B/C it has a serial data input (DIN), a latch input (LCK), an enable input (BK) and an output DOUT to pass on `[datasheet RT5960]`. According to the datasheet it replaces the classic 74HC138 decoders. Four of them in series form a 64-bit shift register: the active row is selected by shifting a single “1” through the chain, clock by clock `[estimate]`.
-- **Consequence for HUB75:** there is no E on this panel, pin 8 is GND (measured and `[manufacturer email]`). The pins A, B, C, D are quite certainly **not used as a binary address**, but instead lead (via the buffer) to DIN, LCK and BK of the row drivers `[estimate]` `[check]`. The manufacturer email says the opposite, see “Contradiction at A–D”.
+- **Columns:** one data line per color feeds the whole row. Per row, **32 clock pulses** (CLK) are needed, then all 32 RGB pixels are loaded `[test]`. R2, G2 and B2 have no effect, not in the middle of the matrix either. Probably the two 16-channel drivers of a color (e.g. UR1 and UR2) hang in series `[estimate]`.
+- **Rows:** the RT5960 is **not an address decoder**, but a shift register with a serial data input (DIN), a latch input (LCK), an enable input (BK) and an output DOUT to pass on `[datasheet RT5960]`. Four of them in series form a 64-bit shift register: the active row is selected by shifting a single “1” through the chain, clock by clock. The test confirms this `[test]`, the lines A, B and C lead to it (“HUB75 pinout”).
 
 ### RT5960 (row driver) in brief `[datasheet RT5960]`
 
@@ -68,77 +68,86 @@ HUB75 IN ──► 2× DP2450 (buffer)
 
 ## HUB75 pinout
 
-Pinout per the manufacturer email `[manufacturer email]`. It matches the standard pinout of the 16-pin connector. Pin 8 is additionally measured. **The only open question is what A–D do on this panel** `[check]`:
+Pin numbers and names per the manufacturer email `[manufacturer email]`, the standard pinout of the 16-pin connector. What each line does on this panel was determined in the test `[test]`:
 
-| Pin | Signal | Pin | Signal |
-|---|---|---|---|
-| 1 | R1 (data, upper half) | 2 | G1 |
-| 3 | B1 | 4 | GND |
-| 5 | R2 (data, lower half) | 6 | G2 |
-| 7 | B2 | 8 | **GND** (measured 28.10.2026, confirmed by email) |
-| 9 | A | 10 | B |
-| 11 | C | 12 | D |
-| 13 | CLK | 14 | LAT |
-| 15 | OE (Low = on) | 16 | GND |
+| Pin | Name | Function on this panel | Pin | Name | Function on this panel |
+|---|---|---|---|---|---|
+| 1 | R1 | **blue**, whole row | 2 | G1 | green, whole row |
+| 3 | B1 | **red**, whole row | 4 | GND | |
+| 5 | R2 | no effect | 6 | G2 | no effect |
+| 7 | B2 | no effect | 8 | **GND** | measured 28.10.2026, confirmed by email |
+| 9 | A | **row clock:** every pulse shifts the lit row one further | 10 | B | **rows off:** 1 = dark, 0 = on |
+| 11 | C | **row data:** a “1” is taken into the first row at the next pulse on A | 12 | D | no recognizable function |
+| 13 | CLK | clock of the column data | 14 | LAT | latch |
+| 15 | OE | Low = on | 16 | GND | |
 
-### Contradiction at A–D
-
-**According to the manufacturer email:** “Pin 9‑12: A, B, C, D (Row address lines; A is the least significant bit)”, so a binary address for the row `[manufacturer email]`.
-
-**The actual population of parts speaks against this** `[estimate]`:
-
-- 4 bits only select 16 rows. That would be 1/16 scan, but according to the product page the panel has 1/64 scan `[manufacturer]`.
-- At 1/16 scan, a whole row of 64 pixels in each half would have to be loaded per step: 64 columns × 3 colors × 2 halves = 384 channels, so 24 column drivers with 16 channels each. 6 are installed `[photo V1.1]`. Those only match 1/64 scan (see “Structure” above).
-- The RT5960 row drivers have no address input, only DIN, LCK and BK `[datasheet RT5960]`.
-
-**Possible explanations:**
-
-1. The email is boilerplate text for HUB75 panels and does not describe this panel precisely. Then A–D lead to DIN, LCK and BK, and probably one of the four lines is not needed. *More likely.*
-2. The DP2450 (U1, U2) translates the binary address into the signals for the shift chain. Then the email is correct from the connector's point of view, all four lines are needed, and a standard library could work without adaptation. But even then 4 bits are not enough for a 1/64 scan, the panel would have to count the rows differently.
-
-**Contact exhausted (user, 29.10.2026):** no further replies are to be expected from the manufacturer. What is open, we clarify ourselves on the module (questions under “Reverse engineering on the module”).
-
-**Consequence for the pins (E108):** line E is dropped. The calculation assumes explanation 1, so three address lines, they are on GPIO47, 48 and 2. If explanation 2 is right and all four are needed, D comes as a fallback on GPIO38, the RGB LED of the board is then taped over ([connection table](../connection_table.md), D10). The display test with the ESP32 (Prio 1) clarifies that.
-
-**Determine the mapping without power:** measure with a continuity tester from the HUB75 pins via the DP2450 to pins 2 (DIN), 3 (LCK) and 4 (BK) of UH1. At the buffer, the input and output are usually across from each other (as with the 74HC245). Check the same way for the column drivers, which HUB75 pin goes to which chip.
+- **Red and blue are swapped:** R1 lights blue, B1 red. This fits the part number “BRGB”. Wrong cables are ruled out, they were measured through.
+- **The manufacturer email was wrong about A–D:** it calls them a binary row address (“A is the least significant bit”). On this panel they work as a shift register, as the RT5960 suggests. Counting A–D as a binary number lights only every second row: A changes at every step and so clocks the row register, and whatever is on C at that moment is taken over `[estimate]`.
+- **B only switches the rows off.** It does not clear the row register, after B = 0 the same row lights again. A pulse on B or D does not shift.
+- **Which lines the device wires** is in the [connection table](../connection_table.md), group D.
 
 ## Drive
 
-- **Column driver per the DP5125D datasheet, with reservations.** Installed is the DP5125F. It is probably from the same family, but no datasheet for it is available. For the D, the timing is simple: shift in data on every CLK edge, latch with LE, turn on with OE `[datasheet DP5125D]`. To clarify for the F: the same timing? Does it need a register configuration at start-up? Some “smart” drivers otherwise stay dark. In the forum of the hzeller project, the DP5125 family (B/D) is considered a standard driver with no init sequence.
-- **All signals as one DMA data stream.** Not just data and clock, LAT, OE and the row signals also have to switch exactly in time, 64 times per image and bit plane. If the CPU drives them via interrupt, it comes too late under Wi-Fi and Matter load, and at 1/64 scan that is immediately visible as flickering. So output all lines via the parallel LCD peripheral of the **ESP32-S3** (E4) as an endlessly running DMA stream, without CPU involvement. ESP32-HUB75-MatrixPanel-DMA works the same way `[estimate]`.
+### As determined on the module
+
+Confirmed with a whole image (text and figure, three colors mixed) `[test]`:
+
+1. Shift in 32 bits per color via R1 (blue), G1 (green) and B1 (red) with CLK, in the pixel order below.
+2. Latch them with LAT.
+3. Select the row: for the first row C = 1 and one pulse on A, for every further row C = 0 and one pulse on A.
+4. Let it light briefly with OE Low and B = 0.
+5. 64 rows per image, so 1/64 scan.
+
+**Clear the row register at start:** about 70 pulses on A with C = 0. Otherwise an old “1” from before the restart travels along, and a second row lights.
+
+**Pixel order and orientation** (seen on the LED side, the matrix in landscape 64 × 32):
+
+- **x (0–63)** is the row of the row driver. Row 0 is the short side at the IN connector, on the left.
+- **y (0–31)** is the position in the chain of 32 column bits. y = 0 is the long edge on the side where the red core of the ribbon cable lies, at the top.
+- The chain runs from the middle outward and back: steps 0–15 from the middle out to the top edge, steps 16–31 from the bottom edge back to the middle. Step 0 and step 31 sit side by side.
+- Conversion from y to the step s in the chain: s = 15 − y for y ≤ 15, s = 47 − y for y ≥ 16. Bits are shifted in from s = 31 down to s = 0.
+- Nothing has to be mirrored.
+
+### For the finished device
+
+- **Column driver:** installed is the DP5125F, without a datasheet. In the test it ran without a start configuration, with simple shifting, LAT and OE as described for the DP5125D (shift in data on every CLK edge, latch with LE, turn on with OE) `[test]` `[datasheet DP5125D]`. Whether that also holds at the fast output is checked with it (checklist).
+- **All signals as one DMA data stream.** Not just data and clock, LAT, OE and the row signals also have to switch exactly in time, 64 times per image and bit plane. If the CPU drives them via interrupt, it comes too late under Wi-Fi and Matter load, and at 1/64 scan that is immediately visible as flickering. So output all lines via the parallel LCD peripheral of the **ESP32-S3** (E4) as an endlessly running DMA stream (direct memory access: the hardware reads the data itself, without the CPU). ESP32-HUB75-MatrixPanel-DMA works the same way `[estimate]`. In the test the lines were switched one after another by the program (bit-banging with `digitalWrite`), which is enough for still images only.
 - **Grayscale is generated by the controller.** The DP5125 has no PWM engine of its own. Grayscale is produced via Binary Code Modulation (BCM): output the bit planes one after another, each twice as long as the previous one `[estimate]`.
-- **Clock budget:** 16 clocks × 64 rows × 8 bit planes × 200 Hz ≈ 1.6 MHz per data line, plus the row clock. Far below what the drivers and the ESP32 can handle `[estimate]`.
+- **Clock budget:** 32 clocks × 64 rows × 8 bit planes × 200 Hz ≈ 3.3 MHz per data line, plus the row clock. Below what the drivers and the ESP32 can handle `[estimate]`.
 - **Refresh rate more like 200 Hz than 100 Hz.** At 1/64 scan each row only lights briefly, at 100 Hz you can see flicker in the corner of your eye `[estimate]`.
-- **Separate graphics and output.** Write icons, numbers and the framebuffer independently of the output layer. Then the graphics can already be developed beforehand (e.g. on the computer or on a standard panel), and only the output layer depends on the module.
-- **Resources on the S3:** 12 GPIOs (6 color, 3 address, CLK, LAT, OE), 13 with four address lines (E108), plus level shifters, permanently the LCD peripheral with DMA. The output buffer needs roughly 50–100 KB of RAM, depending on the bit width and the number of bit planes `[estimate]`.
+- **Separate graphics and output.** Write icons, numbers and the framebuffer independently of the output layer. Then the graphics can already be developed beforehand (e.g. on the computer), and only the output layer depends on the module.
+- **Resources on the S3:** 9 GPIOs (R1, G1, B1, A, B, C, CLK, LAT, OE) `[test]`, plus level shifters, permanently the LCD peripheral with DMA. The output buffer needs roughly 50–100 KB of RAM, depending on the bit width and the number of bit planes `[estimate]`.
 
 ### Ready-made library?
 
-According to its README, ESP32-HUB75-MatrixPanel-DMA already supports shift-register row drivers in one combination (DP3246 with SM5368). So the code for rows via a shift register basically exists there. But 1/64 scan, DP5125 and RT5960 are not mentioned. Realistically:
+ESP32-HUB75-MatrixPanel-DMA expects the usual layout: two halves with their own data lines, rows via an address or, in one combination (DP3246 with SM5368), via a shift register. This panel has one data line per color for the whole row and its own row shift register on A, B, C. So the library probably does not fit as it is `[estimate]`. Realistically:
 
-1. First try the library with matching settings.
-2. If that does not work, adapt the existing shift-register path.
-3. Otherwise write the output ourselves. The principle is now clear: shift 16 bits per color line, latch them, shift a “1” further along in the row chain.
+1. Look briefly whether the library can be set up for this panel after all (checklist).
+2. Otherwise write the output ourselves. The principle is clear (“As determined on the module”).
 
-### Reverse engineering on the module
+### Tests on the module
 
-Through identifying the chips, most of this is clarified. What remains open:
+Three modules were delivered. **Module 1** has missing or dark pixels in the top left corner, the first tests ran on it (02. and 03.11.2026). **Modules 2 and 3** were tested afterwards with 13 test images (full red, green, blue, white and black, checkerboard and inverse, frame with colored corners, a running column and row, vertical color stripes, R2/G2/B2 = 1 and D = 1 as counter-checks): no pixel errors, no stuck pixels, no shorts between neighboring pixels, the same orientation as module 1 `[test]`.
 
-1. **Signal mapping:** which HUB75 pin goes to DIN, LCK and BK of the row drivers (see above)? Or is the manufacturer email right, and A–D are a binary address that the DP2450 translates (“Contradiction at A–D”)?
-2. **Pixel mapping:** which pixels hang off R1/G1/B1, which off R2/G2/B2, and in what order? According to the email, R1/G1/B1 belongs to the upper half and R2/G2/B2 to the lower half `[manufacturer email]`. Whether “upper” means the long or the short side, map with test patterns.
-3. **Direction of the row chain:** does UH1 start at the top or the bottom, does the “1” run from DIN toward OUT0 or OUT15?
-4. **DP5125F:** timing like the D, or is an init sequence needed? No datasheet to be expected, try it out on the module.
-5. **DP2450:** just a buffer (like the 74HC245), or a chip with its own logic? No datasheet to be expected. Question 1 gives a hint: if every address line arrives at exactly one pin, and the pin opposite it leads to DIN, LCK or BK, it is probably a plain buffer.
-6. **Are all four address lines needed?** Decides whether D has to go as a fallback on GPIO38 (E108).
+**Setup** `[test]`: the matrix on its own 5 V power supply (3.1 A), the ESP32 over USB from the computer, common ground via the GND pins of the HUB75 connector. The ribbon cable in the IN connector of the matrix, Dupont cables at its free end, without level shifter. 10 kΩ pull-up from OE to 3.3 V. Test pins without strapping function, not the pins of the [connection table](../connection_table.md). All cables measured through without power (Fluke 115). Only replugged without power.
 
-**Testing without the ESP32 is possible** `[estimate]`, but not necessary: the display test with the ESP32 (Prio 1) settles the question anyway, and on the breadboard the address lines can then be assigned freely. The approach remains as a fallback: the Arduino Leonardo works with 5 V levels and therefore needs no level shifter. It is too slow for a whole image, but is enough for static tests: shift in a few pixels via R1, latch with LAT, briefly take OE Low, then switch A–D one after another and observe what happens. If the lit row jumps with the binary number, the email is right. If it only moves one row further on pulses on a particular line, it is the shift chain, and that line is the clock for the rows. Caution: for this the panel needs its own 5 V power supply, not the USB connector. Only switch on a few pixels and keep OE Low only briefly, because a static row gets the full load (see “Safe state on crash”).
+**Measured on module 3** `[test]`:
+
+| Test image | Voltage at the matrix |
+|---|---|
+| Black | 5.15 V |
+| White (whole area, 40 µs lighting time per row) | 4.80 V |
+
+Whether the 0.35 V drop under load is in the power supply or in the cable is not measured yet (checklist).
+
+**White looks clearly reddish** on all modules, also at low brightness. So it probably does not come from the voltage drop: then white would have to get more neutral at low load, because green and blue need more voltage than red. More likely is the matching of the LEDs or of the driver currents (R-EXT) `[estimate]`. Compensate later in the firmware with a white balance (red weaker), as soon as there is grayscale. With on/off alone that does not work cleanly, because OE switches all three colors together.
 
 ## Levels: 3.3 V probably is not enough
 
 The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 V (V_IH = 0.7 × VDD) `[datasheet DP5125D]` `[datasheet RT5960]`. On the V1.1, though, the DP2450 sit in front of them. Whether these reliably detect 3.3 V depends on whether they behave like an HC or an HCT chip. Nothing is documented about this. Many HUB75 panels with 74HC245 work in practice at 3.3 V, but marginally.
 
 - **Level shifter** between the ESP32 and the matrix, e.g. 74HCT245. HCT chips reliably detect 3.3 V as High and output 5 V. *Stays planned in.*
-- That it “mostly” works without a converter is not an argument: marginal levels lead to sporadic image errors.
+- In the test the matrix ran directly at 3.3 V without visible errors `[test]`. That was the slow output by bit-banging, and flicker was not looked for specifically. That it “mostly” works without a converter is not an argument: marginal levels lead to sporadic image errors at the fast output.
 
 ## Supply
 
@@ -159,11 +168,12 @@ On top of that comes the drivers' own consumption. For the DP5125D the LED curre
 
 ## Safe state on crash
 
-If the output freezes (crash, reset), a single row can stay on permanently. It then lights 64 times brighter than in operation, with the full load on those LEDs. In line with E5: pull OE to “off” via a resistor, so that the matrix is dark as long as the ESP32 is not actively driving it `[estimate]`. **Implemented (E90):** 10 kΩ pull-up at OE before the level shifter, OE on a pin without a strapping function ([connection table](../connection_table.md)). A crash where the ESP32 actively holds OE Low remains possible, then only the watchdog restart helps. That only comes after approx. 30 s (E111), so the row can light for that long. **If the 3.3 V regulator fails,** the pull-up no longer holds OE high, and a row can light permanently. That is deliberately accepted, with an operating note (E116).
+If the output freezes (crash, reset), a single row can stay on permanently. It then lights 64 times brighter than in operation, with the full load on those LEDs. In line with E5: pull OE to “off” via a resistor, so that the matrix is dark as long as the ESP32 is not actively driving it `[estimate]`. **Implemented (E90):** 10 kΩ pull-up at OE before the level shifter, OE on a pin without a strapping function ([connection table](../connection_table.md)). In the test the matrix stayed dark as long as the ESP32 did not drive it `[test]`. A crash where the ESP32 actively holds OE Low remains possible, then only the watchdog restart helps. That only comes after approx. 30 s (E111), so the row can light for that long. **If the 3.3 V regulator fails,** the pull-up no longer holds OE high, and a row can light permanently. That is deliberately accepted, with an operating note (E116).
 
 ## Brightness and Calm Tech
 
 - Each LED lights for only 1/64 of the time. The maximum brightness is therefore moderate, enough for indoors. In the bedroom that is more of an advantage `[estimate]`.
+- The full brightness has not been seen yet: in the test each row lit only 40 µs, while shifting with `digitalWrite` took much longer, and the matrix is dark during that time `[test]`. More brightness comes with the fast output via DMA. The 10 kΩ pull-up at OE does not limit the brightness, OE is only a control input (approx. 0.3 mA through the resistor).
 - What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. Test in the dark bedroom ([open_questions](../../project/open_questions.md)).
 - Color supplements the breathing status pixels and the text, but does not replace them ([device_use](../../ux_design/device_use.md)). There is no separate status LED (E12).
 
@@ -177,14 +187,14 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 - [x] V1.1 with HUB75: imprint P1.25-64x32-V1.1 on the back (user, 04.11.2026).
 - [ ] Confirm the imprints of the driver and row chips.
-- [ ] Map the HUB75 signal assignment with a continuity tester (mainly A–D → DIN/LCK/BK of the RT5960). Or a binary address per the manufacturer email? See “Contradiction at A–D”.
 - [x] **Before the first connection:** measure HUB75 pin 8 against GND. If it is GND, the jumper JP1 for E stays open (E90). Result (28.10.2026): pin 8 is GND, JP1 stays open. Measured with an Arduino Leonardo (input with pull-up, panel unpowered, pin 4 at GND). Cross-check: pin 7 (a signal) shows HIGH, pin 8 again LOW.
-- [ ] Which address lines are needed? E is dropped (pin 8 is GND, 28.10.2026). Three lines are on GPIO47, 48 and 2 (E108), freely assignable on the breadboard. If all four are needed, D on GPIO38 ([connection table](../connection_table.md), D10).
-- [ ] DP2450: map inputs and outputs, search the imprint for further clues.
-- [ ] Try ESP32-HUB75-MatrixPanel-DMA first, before writing our own protocol.
-- [ ] Read off R-EXT, measure the current draw (full white, typical display, lowest brightness).
-- [ ] Map the pixel assignment and the direction of the row chain with test patterns.
-- [ ] Install the level shifter (74HCT245) and check the image for sporadic errors.
+- [x] Function of the HUB75 lines, pixel order and direction of the row chain: determined in the test, with counter-checks on modules 2 and 3 (03.11.2026, “HUB75 pinout” and “As determined on the module”). Needed are R1, G1, B1, A, B, C, CLK, LAT, OE.
+- [x] Pixel errors: modules 2 and 3 without errors, module 1 with dark pixels in the top left corner (03.11.2026, “Tests on the module”).
+- [ ] Look briefly whether ESP32-HUB75-MatrixPanel-DMA can be set up for one data line per color with 32 clocks per row and the row shift register on A, B, C. Otherwise write the output ourselves.
+- [ ] Read off R-EXT (different values per color? see the reddish white), measure the current draw (black, full white, typical display, lowest brightness). Needs crocodile clips for a safe connection in the +5 V line.
+- [ ] Measure the voltage at the terminals of the power supply at full white: is the drop of 0.35 V in the power supply or in the cable?
+- [ ] Reddish white: white balance in the firmware as soon as there is grayscale.
+- [ ] Fast output with grayscale (BCM) and DMA, on the pins of the [connection table](../connection_table.md) and with the level shifters (74HCT245): does the DP5125F still run without a start configuration, does the image show flicker or sporadic errors?
 - [ ] Lowest brightness in the dark bedroom: comfortable or still too bright?
 - [ ] Does the display flicker when Wi-Fi and Matter run at the same time?
 - [x] Determine the type of the POWER1 socket, get the mating connector. Result (28.10.2026): the mating connector is on the supplied cable, the other end gets JST-XH (E99).
@@ -195,4 +205,5 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 - ESP32-HUB75-MatrixPanel-DMA: https://github.com/mrcodetastic/ESP32-HUB75-MatrixPanel-DMA
 - rpi-rgb-led-matrix forum, DP5125B: https://rpi-rgb-led-matrix.discourse.group/t/support-for-dp5125b-chipset/1056
 - DP5125D datasheet (Depuw, Rev 1.2, 2023): not publicly findable. The PDF is kept by the user, also in the tag `stand-2026-10-26`: [DP5125D_REV1.2_EN.pdf](https://github.com/Johannes-roth/paludarium/blob/stand-2026-10-26/docs/quellen/DP5125D_REV1.2_EN.pdf). The values used (V_IH, R-EXT) are above tagged `[datasheet DP5125D]`
-- Email from the manufacturer to the user from 29.10.2026 with the HUB75 pinout: kept by the user. Content in full in the table under “HUB75 pinout”, the line about A–D verbatim under “Contradiction at A–D”
+- Email from the manufacturer to the user from 29.10.2026 with the HUB75 pinout: kept by the user. Pin numbers and names in the table under “HUB75 pinout”, the statement about A–D quoted below it
+- Test protocol of the user, 02. and 03.11.2026 (tests with the ESP32 and test sketches in the Arduino IDE, measurements with a Fluke 115): kept by the user, not in the repo. The results we rely on are above, tagged `[test]`

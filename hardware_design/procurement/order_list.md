@@ -12,10 +12,10 @@ The reference designators (U4, Q1, …) refer to the [connection table](../conne
 
 | Retailer | What | Amount | Shipping | Delivery |
 |---|---|---|---|---|
-| **DigiKey** | Power supply, sensors and modules, RTC, ICs, all small parts | approx. €322 gross | free (from €50) | approx. 3 days |
-| **Amazon** | Board (clone), D4184 modules, sets, ribbon cable, stranded wire, coin cells, IEC power cord | €58.25 for the five parts with a known price, plus D4184 pack of 8 (reordered), pin header set, CR1220 and stranded wire 0.75 mm². The D4184 pack of 16 (€8.99) goes back | free (Prime) | 31.10. to 4.11., the reordered pack of 8: date not noted |
-| **Eckstein** | three Pololu converters | €121.20 | from €6.50 | 5 V converter immediately, the others by 14.11. (cart) |
-| **RS** | Encoder, fuse holders, covers | €43.61 net without covers | €14.95 net | 04.11. |
+| **DigiKey** | Power supply, sensors and modules, RTC, ICs, all small parts | approx. €322 gross | free (from €50) | arrived (user, 10.11.2026) |
+| **Amazon** | Board (clone), D4184 modules, sets, ribbon cable, stranded wire, coin cells, IEC power cord | €58.25 for the five parts with a known price, plus D4184 pack of 8 (reordered), pin header set, CR1220 and stranded wire 0.75 mm². The D4184 pack of 16 (€8.99) goes back | free (Prime) | arrived, also the reordered pack of 8 (user, 10.11.2026) |
+| **Eckstein** | three Pololu converters | €121.20 | from €6.50 | **not yet arrived** (user, 10.11.2026), according to the cart by 14.11. |
+| **RS** | Encoder, fuse holders, covers | €43.61 net without covers | €14.95 net | arrived (user, 10.11.2026) |
 | **Total** | | **approx. €620** with shipping (covers and three Amazon parts estimated) | | |
 
 ## 1 · DigiKey
@@ -95,7 +95,7 @@ As ordered, everything with “Fulfilled by Amazon” (Prime).
 | U11 | Boost 12 → 24 V | Pololu **U3V50F24** (PO2569) | 1 | |
 | U12 | Buck 12 → 6 V | Pololu **D36V50F6** (PO4092) | 1 | |
 
-Ordered, types checked in the cart (30.10.). For Prio 1 only U1 is needed, U11 only from Prio 3 on, U12 from Prio 4 on. According to the cart, the 5 V converter is available immediately, the others by 14.11. Whether Eckstein sends the 5 V converter ahead is not noted. Otherwise the first test waits for the complete delivery.
+Ordered, types checked in the cart (30.10.). For Prio 1 only U1 is needed, U11 only from Prio 3 on, U12 from Prio 4 on. According to the cart, the 5 V converter was available immediately, the others by 14.11. On 10.11.2026 the delivery had not arrived yet (user). The first display tests therefore ran without U1, with the matrix on a 5 V power supply of its own ([led_matrix](../display_and_controls/led_matrix.md)).
 
 ## 4 · RS
 
@@ -117,11 +117,13 @@ Substitute if not available: Wittko ([10 pieces, pitch 15 mm, 10 A, with cover](
 
 Only what the user has checked personally (date in brackets).
 
-- **LED matrix** Houkem P1.25 64 × 32 with **power cable** (28.10., unterminated wires at the other end), **without HUB75 cable** (30.10., ordered).
+- **LED matrix** Houkem P1.25 64 × 32, **three modules**, module 1 with dark pixels in the top left corner, modules 2 and 3 without errors (03.11., [led_matrix](../display_and_controls/led_matrix.md)), with **power cable** (28.10., unterminated wires at the other end).
+- **HUB75 ribbon cable** W2 (03.11., measured through, see “Check when unpacking”).
+- **Board** ESP32-S3-DevKitC-1 N16R8, clone, pack of 2 (02.11., pinout checked, the other checks in the connection table, group C).
 - **Calibration solution** for the conductivity (30.10.).
 - **CO2 set** with 12 V solenoid valve (01.11., [co2](../actuators/co2.md)).
 - **Without a date, enter at the next check:** DOOA Mistflow and circulation pump JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)), Arduino Uno (programmer for the ATtiny, E85).
-- **Tools and consumables** (30.10.): breadboard, jumpers and jumper cables, **Dupont cables, “loads of them”** (answer to the question about socket–socket with at least 30 cm, for X10 and X14), perfboards, soldering iron and solder, multimeter, heat-shrink tubing, USB-C data cable, ferrules with crimping tool.
+- **Tools and consumables** (30.10.): breadboard, jumpers and jumper cables, **Dupont cables, “loads of them”** (answer to the question about socket–socket with at least 30 cm, for X10 and X14), perfboards, soldering iron and solder, multimeter (Fluke 115, 03.11.), heat-shrink tubing, USB-C data cable, ferrules with crimping tool. A 5 V power supply with 3.1 A for tests (03.11.).
 - **Resistors with 0.25 W** (30.10.): metal film assortment Quadrios 201711P002 (20 values, probably 20 pieces per value), Arduino starter kit (among others 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4.7 kΩ), plus resistors in the workshop:
 
 | Value | Needed | From where |
@@ -177,14 +179,14 @@ According to the user (31.10.2026), these small items should be in the workshop.
 
 ## Check when unpacking
 
-- [ ] **Board clone:** 44 pins in the order of the original (one of the boards in the listing has 42 pins in a different order), pin of the RGB LED, solder jumper between USB and 5 V pin open, position of the antenna solder jumper on the module (at “external”: screw on the antenna before the Wi-Fi runs), flash and PSRAM at the first connection. Everything in the connection table, group C. If the pinout does not match, do not install it.
+- [ ] **Board clone:** 44 pins in the order of the original (checked on 02.11.2026, matches), pin of the RGB LED, solder jumper between USB and 5 V pin open, position of the antenna solder jumper on the module (at “external”: screw on the antenna before the Wi-Fi runs), flash and PSRAM at the first connection. Everything in the connection table, group C. If the pinout does not match, do not install it.
 - [ ] **Supplied items:** Gravity cables with KIT0021 and SEN0205, adapter cable with DFR0523, pin headers with the Pololu and Adafruit modules, screw terminals with the INA219, connector on the leak sensor 4965 (according to Adafruit a 3-pin pin header, E99, connection table). If something is missing, reorder it before the assembly.
 - [ ] **D4184 (pack of 8):** two chips marked “D4184” and with the logo of Alpha & Omega, no optocoupler. The product photos do not necessarily show the delivered version. Measure every module and test it under load ([open_questions](../../project/open_questions.md)). Swap whatever fails for a spare module. The pack of 16 goes back, do not mix them.
 - [ ] **Fuses:** F7 and F8 fast-acting (Littelfuse 217), all others time-delay (213).
 - [ ] **Perfboard:** Put the solder pins of the power input terminal (MKDS 3) and of the fuse holders into a leftover piece. If they do not fit, drill out. Do the fuse holders sit without force, and do contacts and cover seem solid?
 - [ ] **Encoder:** E33-VT6C2-M45T (shaft type 45).
 - [ ] **Piezo:** PUI AT-2440-TWT-R, plus marking on the housing at R29 (connection table, E06).
-- [ ] **Ribbon cable:** Check pin 1 at both ends for continuity.
+- [x] **Ribbon cable:** Check pin 1 at both ends for continuity. Result (03.11.2026): measured without power from the socket at the panel end through the cable to the GPIO at the ESP32, pin 1 is the red core, pins 1, 3, 5, 6, 7, 12 and the GND pins 4, 8, 16 are correct.
 - [ ] **RTC:** Read off the order of the pins on the module, cut the socket header X9 to match.
 - [ ] **INA219 for U14:** Close solder jumper A0 (address 0x41).
 - [ ] **IEC power cord:** Does 0.9 m reach the outlet?
