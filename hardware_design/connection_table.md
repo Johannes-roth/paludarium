@@ -192,8 +192,8 @@ The two outputs are on pins the ISP does not use. If the ATtiny were programmed 
 
 From the datasheet of the ESP32-S3 (table 2-1: state of the pins at reset, table 2-2: short pulses at power-up) and the schematic of the DevKitC-1 v1.1:
 
-- **Not usable:** GPIO19/20 (USB for programming), **GPIO38** (RGB LED on the board, on v1.0 of the board it is GPIO48; only as a fallback, see D10) and **GPIO44** (receive line of UART0, actively driven by the USB-UART converter on the board). **Also GPIO35–37 (E108):** the modules N8R8 and N16R8 have octal PSRAM, which uses these three pins internally. That leaves **29 pins**.
-- **Strapping pins** GPIO0, 3, 45, 46, plus **GPIO43** (prints text at boot) and **GPIO18** (short High pulse at power-up): only for the color data of the matrix. They go into high-impedance inputs of the 74HCT245 and draw nothing. As long as OE keeps the matrix dark, their twitching is invisible.
+- **Not usable:** GPIO19/20 (USB for programming), **GPIO38** (RGB LED on the board, on v1.0 of the board it is GPIO48, E182) and **GPIO44** (receive line of UART0, actively driven by the USB-UART converter on the board). **Also GPIO35–37 (E108):** the modules N8R8 and N16R8 have octal PSRAM, which uses these three pins internally. That leaves **29 pins**.
+- **Strapping pins** GPIO0, 3, 45, 46, plus **GPIO43** (prints text at boot) and **GPIO18** (short High pulse at power-up): only for the color data of the matrix. They go into high-impedance inputs of the 74HCT245 and draw nothing. As long as OE keeps the matrix dark, their twitching is invisible. Since E182 the matrix needs only three color lines, GPIO3, 18 and 46 are spare and keep this rule.
 - **Loads, main switch, heartbeat:** only pins without pull-up at reset and without High pulse. GPIO1–17 (including GPIO15 and 16, in the datasheet XTAL_32K_P/N) have a Low pulse of approx. 60 µs at power-up. That is harmless for a load with pull-down, Low means off anyway.
 - **GPIO39** has a weak pull-up after reset. It therefore gets an input that has a pull-up anyway (fan tach).
 - **Inputs with pull-up** never on GPIO0, 45, 46: a hanging bus or a pressed push button could change the boot mode.
@@ -202,7 +202,7 @@ The ESP32 is programmed and read **only over the USB port “USB”** (GPIO19/20
 
 ### ESP32-S3-DevKitC-1, pinout
 
-**Check when unpacking:** variant (N16R8, none with “V” such as N32R16V, there GPIO47/48 work at 1.8 V) and revision of the board. On v1.0 the RGB LED sits on GPIO48: then GPIO38 and GPIO48 swap roles (matrix B on GPIO38, fallback for D is GPIO48).
+**Check when unpacking:** variant (N16R8, none with “V” such as N32R16V, there GPIO47/48 work at 1.8 V) and revision of the board. On v1.0 the RGB LED sits on GPIO48: then GPIO38 and GPIO48 swap roles (matrix B on GPIO38).
 
 **In addition for the clone (E118),** before plugging it in for the first time: (1) **44 pins**, labeled in exactly the order of the table below (J1-1 3V3 to J1-22 G, J3-1 G to J3-22 G). Some clones have 42 pins or a different order, then do not build them in and decide again. (2) **RGB LED:** which GPIO it is connected to (38 or 48), then as above. If there is a solder jumper “RGB”, open it. (3) **Solder jumper between USB and the 5 V pin** (often labeled “IN-OUT” or “USB-OTG”): it must be open so that the 5 V pin is separated from USB by a diode as on the original (A09). If it is closed, the power supply feeds into the PC when a USB cable is plugged in. Check with the multimeter: there may be continuity between VBUS of the USB socket and J1-21 only in the forward direction of a diode. (4) **Antenna:** the variant bought has an antenna connector (addendum to E118). According to the listing photo, a 0 Ω resistor next to the connector selects between PCB antenna and connector. Look at how it is set: on “external”, screw on the supplied antenna before Wi-Fi runs for the first time. On “internal”, do not resolder anything. (5) **Flash and PSRAM:** at the first connection read with `esptool.py flash_id` or in the Arduino IDE (below): 16 MB flash and 8 MB built-in PSRAM. The pin assignment (GPIO35–37 taken, E108) assumes the octal PSRAM of the N16R8.
 
@@ -221,10 +221,10 @@ The ESP32 is programmed and read **only over the USB port “USB”** (GPIO19/20
 | J1-8 | GPIO15 | Main switch enable (Q2) | B07 | 2 |
 | J1-9 | GPIO16 | Heartbeat to the watchdog | B10 | 2 |
 | J1-10 | GPIO17 | Piezo (Q5) | E08 | 2 |
-| J1-11 | GPIO18 | Matrix B2 | D06 | 1 |
+| J1-11 | GPIO18 | **free** (spare, High pulse at power-up, E182) | – | Spare |
 | J1-12 | GPIO8 | I²C-1 SDA (MCP23017 only) | C02 | 2 |
-| J1-13 | GPIO3 | Matrix R2 | D04 | 1 |
-| J1-14 | GPIO46 | Matrix G2 | D05 | 1 |
+| J1-13 | GPIO3 | **free** (spare, strapping pin, E182) | – | Spare |
+| J1-14 | GPIO46 | **free** (spare, strapping pin, no pull-up, E182) | – | Spare |
 | J1-15 | GPIO9 | I²C-1 SCL (MCP23017 only) | C03 | 2 |
 | J1-16 | GPIO10 | Encoder A | E02 | 2 |
 | J1-17 | GPIO11 | Encoder B | E03 | 2 |
@@ -234,35 +234,36 @@ The ESP32 is programmed and read **only over the USB port “USB”** (GPIO19/20
 | J1-21 | 5V | `+5V` | A09 | 1 |
 | J1-22 | G | GND | – | 1 |
 | J3-1 | G | GND | – | 1 |
-| J3-2 | TX (GPIO43) | Matrix R1 | D01 | 1 |
+| J3-2 | TX (GPIO43) | Matrix R1 (blue on this panel) | D01 | 1 |
 | J3-3 | RX (GPIO44) | **not used** (USB-UART converter) | – | – |
 | J3-4 | GPIO1 | Fan PWM (Q13) | G41 | 6 |
-| J3-5 | GPIO2 | Matrix C | D09 | 1 |
+| J3-5 | GPIO2 | Matrix C (row data) | D09 | 1 |
 | J3-6 | GPIO42 | Matrix CLK | D12 | 1 |
 | J3-7 | GPIO41 | Matrix LAT | D13 | 1 |
 | J3-8 | GPIO40 | Matrix OE | D14 | 1 |
 | J3-9 | GPIO39 | Fan tach | G42 | 6 |
-| J3-10 | GPIO38 | **RGB LED of the board.** Fallback: matrix D, only if four address lines are needed | D10 | Option |
+| J3-10 | GPIO38 | **RGB LED of the board**, not used (E182) | – | – |
 | J3-11 | GPIO37 | **not usable** (octal PSRAM, E108) | – | – |
 | J3-12 | GPIO36 | **not usable** (octal PSRAM) | – | – |
 | J3-13 | GPIO35 | **not usable** (octal PSRAM) | – | – |
 | J3-14 | GPIO0 | Matrix G1 | D02 | 1 |
-| J3-15 | GPIO45 | Matrix B1 | D03 | 1 |
-| J3-16 | GPIO48 | Matrix B | D08 | 1 |
-| J3-17 | GPIO47 | Matrix A | D07 | 1 |
+| J3-15 | GPIO45 | Matrix B1 (red on this panel) | D03 | 1 |
+| J3-16 | GPIO48 | Matrix B (rows off) | D08 | 1 |
+| J3-17 | GPIO47 | Matrix A (row clock) | D07 | 1 |
 | J3-18 | GPIO21 | Heater gate (M4) | G33 | 6 |
 | J3-19 | GPIO20 | USB D+ | – | – |
 | J3-20 | GPIO19 | USB D− | – | – |
 | J3-21, J3-22 | G | GND | – | 1 |
 
-**Pin budget (E108):** 29 of 29 usable pins used, 12 of them for the matrix (6 color, CLK, LAT, OE, 3 address lines), **no spare**. This is how it adds up:
+**Pin budget (E108, E182):** 26 of 29 usable pins used, 9 of them for the matrix (R1, G1, B1, the row lines A, B, C, and CLK, LAT, OE). **3 spare: GPIO3, 18 and 46.** They are strapping pins or twitch High at power-up, so they suit only uses that tolerate this, never a load (rules above, E89). This is how it adds up:
 - The address line E is dropped: HUB75 pin 8 is GND (measured 28.10.2026, E90).
-- Of A–D, the row driver RT5960 needs only three according to its datasheet (DIN, LCK, BK, [led_matrix](display_and_controls/led_matrix.md)). Which three, the matrix test shows. The ones used are on **GPIO47, 48 and 2** (all without pull-up and without High pulse at start). If the test does show four, the fourth goes on GPIO38 as a fallback (D10).
+- Of A–D the panel uses A (row clock), B (rows off) and C (row data), D has no function (test 03.11.2026, [led_matrix](display_and_controls/led_matrix.md)). They are on **GPIO47, 48 and 2** (all without pull-up and without High pulse at start).
+- R2, G2 and B2 have no effect on this panel, one data line per color feeds the whole row (E182).
 - The **second I²C bus** (GPIO4/5) is firmly planned (E100, E108): only the MCP23017 is on the first, RTC, light sensor, EZO-EC and the current sensors are on the second.
 - The switches of the dosing pumps sit on the MCP23017 (GPB4, GPB5), the servo signals stay on the ESP32.
 - The interrupt line of the MCP23017 (INTA) is dropped, the firmware polls it in every loop cycle (MA6).
 
-For a second heater gate (E97) no pin is free. If more inputs or outputs are needed later: a second MCP23017 on the first bus (address 0x21).
+For a second heater gate (E97) no suitable pin is free, the spare pins do not suit a load. If more inputs or outputs are needed later: a second MCP23017 on the first bus (address 0x21).
 
 ### MCP23017, pinout
 
@@ -318,7 +319,7 @@ Address 0x20 (A0–A2 to GND). After a reset all pins are inputs and high-impeda
 
 ## D · Matrix
 
-HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/led_matrix.md)): they reliably read the 3.3 V of the ESP32 as High and output 5 V. Both work permanently in one direction (A → B) and are always enabled. **The matrix is not tested yet:** the address line E is dropped, HUB75 pin 8 is GND (E90). Of A–D the panel probably needs three (DIN, LCK, BK of the row driver). Which ones, the checklist in [led_matrix](display_and_controls/led_matrix.md) clarifies. The ones used go on GPIO47, 48 and 2 (D07–D09), a fourth only as a fallback on GPIO38 (D10, E108). On the breadboard they can be assigned freely after the test.
+HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/led_matrix.md)): they reliably read the 3.3 V of the ESP32 as High and output 5 V. Both work permanently in one direction (A → B) and are always enabled. **Tested on the module** (02. and 03.11.2026, [led_matrix](display_and_controls/led_matrix.md)): the panel uses nine lines, R1, G1, B1, A, B, C, CLK, LAT and OE (E182). The address line E is dropped, HUB75 pin 8 is GND (E90). R2, G2, B2 and D have no effect: their level shifter inputs are on GND, so these panel inputs are held Low and are not open (D04–D06, D10). The test ran on other pins without level shifters, the pins here are not tested yet.
 
 **Safe state (E90):** R20 pulls OE before the level shifter High. As long as the ESP32 does not actively drive (start, crash, reset), the matrix stays dark, and no row can stay lit at full load ([led_matrix](display_and_controls/led_matrix.md)). That is why OE is on a normal pin (GPIO40) and not on a strapping pin: GPIO45/46 need Low at start and do not tolerate a pull-up.
 
@@ -328,16 +329,16 @@ HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/le
 
 | No. | From | To | Signal / current | Voltage | Relative to | Wiring | Prio | Remarks |
 |---|---|---|---|---|---|---|---|---|
-| D01 | ESP32 GPIO43 | U6 A1 (Pin 2) → B1 (Pin 18) → HUB75 Pin 1 | R1 (red, upper half) | 3.3 V → 5 V | GND | Pin header, soldered, ribbon cable | 1 | UART0 TX: twitches at boot, harmless with OE off |
-| D02 | ESP32 GPIO0 | U6 A2 (3) → B2 (17) → HUB75 Pin 2 | G1 | 3.3 V → 5 V | GND | same as D01 | 1 | Strapping pin, boot button of the board. No pull-down on this line |
-| D03 | ESP32 GPIO45 | U6 A3 (4) → B3 (16) → HUB75 Pin 3 | B1 | 3.3 V → 5 V | GND | same as D01 | 1 | Strapping pin, must be Low at start: **no pull-up** |
-| D04 | ESP32 GPIO3 | U6 A4 (5) → B4 (15) → HUB75 Pin 5 | R2 (lower half) | 3.3 V → 5 V | GND | same as D01 | 1 | Strapping pin |
-| D05 | ESP32 GPIO46 | U6 A5 (6) → B5 (14) → HUB75 Pin 6 | G2 | 3.3 V → 5 V | GND | same as D01 | 1 | Strapping pin, no pull-up |
-| D06 | ESP32 GPIO18 | U6 A6 (7) → B6 (13) → HUB75 Pin 7 | B2 | 3.3 V → 5 V | GND | same as D01 | 1 | High pulse at power-up, harmless here |
-| D07 | ESP32 GPIO47 | U7 A1 (2) → B1 (18) → HUB75 Pin 9 | A | 3.3 V → 5 V | GND | same as D01 | 1 | E108. No pulse at start |
-| D08 | ESP32 GPIO48 | U7 A2 (3) → B2 (17) → HUB75 Pin 10 | B | 3.3 V → 5 V | GND | same as D01 | 1 | E108. No pulse at start |
-| D09 | ESP32 GPIO2 | U7 A3 (4) → B3 (16) → HUB75 Pin 11 | C | 3.3 V → 5 V | GND | same as D01 | 1 | E108. Short Low pulse at start, harmless with a dark matrix |
-| D10 | ESP32 GPIO38 | U7 A4 (5) → B4 (15) → HUB75 Pin 12 | D | 3.3 V → 5 V | GND | same as D01 | Option | Only if the matrix test shows four address lines (E108). GPIO38 also drives the RGB LED of the board, it then flashes in random colors. Cover the LED with black tape, do not cut anything on the board (user, 29.10.2026). Whether D is needed, the display test (Prio 1) shows. If D is not needed: U7 A4 to GND like A7 and A8 |
+| D01 | ESP32 GPIO43 | U6 A1 (Pin 2) → B1 (Pin 18) → HUB75 Pin 1 | R1 (blue on this panel, whole row) | 3.3 V → 5 V | GND | Pin header, soldered, ribbon cable | 1 | UART0 TX: twitches at boot, harmless with OE off |
+| D02 | ESP32 GPIO0 | U6 A2 (3) → B2 (17) → HUB75 Pin 2 | G1 (green, whole row) | 3.3 V → 5 V | GND | same as D01 | 1 | Strapping pin, boot button of the board. No pull-down on this line |
+| D03 | ESP32 GPIO45 | U6 A3 (4) → B3 (16) → HUB75 Pin 3 | B1 (red on this panel, whole row) | 3.3 V → 5 V | GND | same as D01 | 1 | Strapping pin, must be Low at start: **no pull-up** |
+| D04 | GND | U6 A4 (Pin 5) → B4 (Pin 15) → HUB75 Pin 5 | R2, held Low (no effect on this panel) | 0 V | GND | same as D01 | 1 | E182: input on GND, so the panel input is not open. GPIO3 is spare |
+| D05 | GND | U6 A5 (6) → B5 (14) → HUB75 Pin 6 | G2, held Low | 0 V | GND | same as D01 | 1 | E182. GPIO46 is spare |
+| D06 | GND | U6 A6 (7) → B6 (13) → HUB75 Pin 7 | B2, held Low | 0 V | GND | same as D01 | 1 | E182. GPIO18 is spare |
+| D07 | ESP32 GPIO47 | U7 A1 (2) → B1 (18) → HUB75 Pin 9 | A (row clock) | 3.3 V → 5 V | GND | same as D01 | 1 | E108. No pulse at start |
+| D08 | ESP32 GPIO48 | U7 A2 (3) → B2 (17) → HUB75 Pin 10 | B (rows off, 1 = dark) | 3.3 V → 5 V | GND | same as D01 | 1 | E108. No pulse at start |
+| D09 | ESP32 GPIO2 | U7 A3 (4) → B3 (16) → HUB75 Pin 11 | C (row data) | 3.3 V → 5 V | GND | same as D01 | 1 | E108. Short Low pulse at start, harmless with a dark matrix |
+| D10 | GND | U7 A4 (5) → B4 (15) → HUB75 Pin 12 | D, held Low (no function on this panel) | 0 V | GND | same as D01 | 1 | E182. GPIO38 stays with the RGB LED of the board, nothing is taped over |
 | D11 | U7 A5 (Pin 6) | GND | unused input | – | – | soldered | 1 | E is dropped: HUB75 pin 8 is GND (E90). Output B5 stays free |
 | D12 | ESP32 GPIO42 | U6 A7 (8) → B7 (12) → HUB75 Pin 13 | CLK (clock) | 3.3 V → 5 V | GND | same as D01 | 1 | Fastest line. If the image shows errors, add 33 Ω in series at the output |
 | D13 | ESP32 GPIO41 | U6 A8 (9) → B8 (11) → HUB75 Pin 14 | LAT (latch) | 3.3 V → 5 V | GND | same as D01 | 1 | |
@@ -603,7 +604,7 @@ What the circuit requires from the firmware. The rules from [control](../softwar
 - **Order (E114):** Heartbeat to the watchdog (GPIO16) and OTA update over Wi-Fi with rollback (E111) are among the first functions of the firmware. Until then flashing is done over USB, and for that the ATtiny has to come out of its socket every time. After that, updates run only over Wi-Fi, the enclosure stays closed. After **every** restart, not only after an update, the firmware must send heartbeats again within approx. 3 s (E111), otherwise the restart counts towards the lockout (E45). So start the control loop and the heartbeat before Wi-Fi and Matter.
 - **Console over USB:** GPIO43 is matrix R1. The output of the firmware runs over native USB (in ESP-IDF “USB Serial/JTAG”), not over UART0. Only the bootloader still writes briefly to GPIO43 at start, which is harmless.
 - **Encoder (E120):** 32 detents at 16 PPR, one detent is half a signal cycle: one step is **2 counted edges**. At rest, A and B alternate between both open and both closed.
-- **Matrix:** Enable OE only when the DMA stream is running. Cap the brightness sum at approx. 1 A ([led_matrix](display_and_controls/led_matrix.md)).
+- **Matrix:** Enable OE only when the DMA stream is running. Cap the brightness sum at approx. 1 A. The drive as determined on the module (32 clocks per row via R1, G1, B1, red and blue swapped, rows via the shift register on A, B, C, clear it at start) is in [led_matrix](display_and_controls/led_matrix.md#as-determined-on-the-module).
 - **Main switch:** After the enable, Q1 needs approx. 3 ms until “on”, after the enable is removed approx. 45 ms until “off” (B, E87). After the enable, switch on loads only once Q1 is on. GPIO15 only as a simple output, never PWM. From Prio 3 on, watch the bus voltage of U13 (`+12V_SW` behind F4): Q1 half on, feedback faulty or F4 blown, table and reactions in [watchdog_main_switch](watchdog_main_switch.md#watching-the-main-switch-during-operation-e140-e144) (E140, E144). GPB6 is only a diagnosis, never a condition for switching on. The ESP32 opens the main switch itself only in the cases of E151.
 - **Self-test of the main switch** at every start, in five steps via the feedback at GPB6 ([failure analysis](failure_analysis.md), MA3, E101). Steps 1 and 2 only if GPB3 shows that the watchdog does not enable yet, otherwise skip them and write the log entry “Self-test incomplete”, without a notice in the app (E142). The full self-test in the component test writes a note in the NVS, holds back the heartbeats for longer than 30 s and checks after the restart whether the note is still there (reset via Q4, E143). If a step fails: alarm, **operation continues** (E110). A missing layer of protection is not yet a danger, disabled loads would be (fogger, heater). If the main switch does not turn on at all, the loads do not run anyway.
 - **I²C error at the MCP23017** ([failure analysis](failure_analysis.md), MA1): Repeat a read error once immediately. If it is confirmed: main switch off, disable ATO and fertilizer, alarm. Then free the bus (nine clocks on SCL) and initialize again. If that fails, or the bus fails more often than three times per hour: note the reason in flash and deliberately stop sending heartbeats, so that the watchdog resets ESP32 and MCP23017 (after approx. 30 s, E111). If the bus stays dead after that: the main switch stays off, alarm, no degraded mode (V68, E104). Send heartbeats only from a loop cycle that has completed its mandatory readings.

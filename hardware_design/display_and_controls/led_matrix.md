@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, the drive as determined in the test on the module, levels, supply, safe state and a checklist on the module.
-decisions: [E13, E38, E90, E108, E116]
+decisions: [E13, E38, E90, E108, E116, E182]
 ---
 # LED matrix (Houkem P1.25 64×32)
 
@@ -84,7 +84,7 @@ Pin numbers and names per the manufacturer email `[manufacturer email]`, the sta
 - **Red and blue are swapped:** R1 lights blue, B1 red. This fits the part number “BRGB”. Wrong cables are ruled out, they were measured through.
 - **The manufacturer email was wrong about A–D:** it calls them a binary row address (“A is the least significant bit”). On this panel they work as a shift register, as the RT5960 suggests. Counting A–D as a binary number lights only every second row: A changes at every step and so clocks the row register, and whatever is on C at that moment is taken over `[estimate]`.
 - **B only switches the rows off.** It does not clear the row register, after B = 0 the same row lights again. A pulse on B or D does not shift.
-- **Which lines the device wires** is in the [connection table](../connection_table.md), group D.
+- **The device wires only the nine lines that have an effect** (E182). R2, G2, B2 and D are held Low via the level shifters, the pins are in the [connection table](../connection_table.md), group D.
 
 ## Drive
 
