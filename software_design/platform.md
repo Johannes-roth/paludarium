@@ -13,14 +13,17 @@ In daily use the web app is the **control center** (E50). Everything that can be
 **Data and analysis**
 - **Store measured values** and display them over time.
 - **Import the measured values since 01.11.2026,** which the user records outside the repo while the tank runs without the device (user, 10.11.2026, [paludarium](../industrial_design/paludarium.md#operation-until-the-device-takes-over)).
-- **An event log on a timeline:** automatic events from the device (diagnostics, alarms, failures, maintenance mode) and manual entries (weekly pH measurement, drop tests such as KH, calibration values of the handheld pH meter, fertilizing, water change, reservoir refilled, sensors cleaned). No stand-alone solution can do exactly that.
+- **An event log on a timeline:** automatic events from the device (diagnostics, alarms, failures, maintenance mode) and manual entries (weekly pH measurement, drop tests such as KH, calibration values of the handheld pH meter, fertilizing, water change, reservoir refilled, CO2 cartridge changed, sensors cleaned). No stand-alone solution can do exactly that.
 - **Entries after maintenance mode:** When it ends, a push notification arrives, you enter what was done. A reservoir change without maintenance mode is also entered here (E55).
-- **Reminders:** partly by calendar (e.g. weekly pH measurement), partly as needed (e.g. conductivity trend → water change due soon).
+- **Reminders:** partly by calendar (e.g. weekly pH measurement, monthly KH test, checking the CO2 cartridge 30 days after its change, E172, E173), partly as needed (e.g. conductivity trend → water change due soon).
 - **Long-term diagnostics** (evaporation, trends, consumption, course of the manual pH measurements, optionally CO2 content from pH and KH).
 
 **Settings that go to the device** (the device stores a copy)
-- Fallback time for the day start, light duration.
-- **Limits per measured value:** levels (Info, Warning, Alarm) upward and downward, what counts as “worse” (e.g. +1 °C) and the reminder times after acknowledging. Freely adjustable, without fixed bounds in the firmware (E16, E52).
+- Fallback time for the day start, light duration, fog and the start of the quiet hours (E164).
+- Daily dose of fertilizer in ml, without a starting value (E187).
+- Switching points of heater and cooler, checked by the device ([control](firmware/control.md), E163).
+- **Limits per measured value:** levels (Reminder, Warning, Alarm) upward and downward and what counts as “worse” (e.g. +1 °C, E174). Freely adjustable, without fixed bounds in the firmware (E16, E52).
+- Escalation times per level, also the reminder after “Seen” ([alarms](../ux_design/alarms.md), E167).
 
 **Operating and triggering**
 - Trigger and reset the **day start** (E18), **end the day early** (E180).
@@ -32,7 +35,7 @@ In daily use the web app is the **control center** (E50). Everything that can be
 - **Test alarm** via a button: test alarm through all channels, then showing which channel worked (E27).
 
 **In the background**
-- **Alive-signal monitor** (alive signal): alarm if the device stops reporting.
+- **Alive-signal monitor** (alive signal): warns if the device stops reporting ([below](#the-alive-signal-monitor)).
 - **Push notifications** to iPhone and iPad, with a way to react (“Seen”) that goes back to the device.
 - Access from **iPhone and iPad**, also on the go.
 

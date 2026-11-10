@@ -40,7 +40,7 @@ build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_ques
 
 ## Templates for part C (translation)
 
-Two chats for every step of part C in the [project_plan](project_plan.md#part-c-translation-into-english-e125). You only replace `C2b` with the step. What Claude then does is in [translation_steps](translation_steps.md) (E137).
+Two chats for every step of part C in the [project_plan](project_plan.md#restructuring-of-the-repo-e107). You only replace `C2b` with the step. What Claude then does is in [translation_steps](translation_steps.md) (E137).
 
 **1st chat, the step itself.** Model as given for the step in the project_plan, effort “high”:
 

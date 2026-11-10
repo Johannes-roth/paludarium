@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E136, E137, E139, E159]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159]
 ---
 # Project plan
 
@@ -26,7 +26,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | Step | What | Status |
 |---|---|---|
 | 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here except the Pololu converters from Eckstein (user, 10.11.2026), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
-| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e, C2f, C2g, C3a, C3b, C3c, C4a, C4b, C4c, C5a, C5b, C5c and C5d done.** Open: the documentation review after C5 (E139), in three steps ([below](#part-c-translation-into-english-e125)), and topics 2 and 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
+| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Open: topics 2 and 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
 The [HMI work package](#hmi-work-package) runs alongside, it is not needed for the order.
@@ -39,17 +39,7 @@ After the order, before the first code. The repo has grown organically and serve
 
 Four parts: A the findings from the technical review, B the new structure, C the translation into English (E125), D the preparation for the code. Between C and D comes the review of the way of working. **Each part runs in several small PRs one after the other.** A completed step is deleted here, its PR number goes into the line “Done”. What it changed is in [log.md](../log.md). Decisions that a step needs are in [open_questions](open_questions.md) (E134).
 
-**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), from part C the step C1, glossary, connection table and assembly plan (PR #66), the preparation for the rest of part C: check scripts, procedure and templates (PR #67, #68), the step C2a, frontmatter values (PR #69), the step C2b, `ux_design/` and `industrial_design/` (PR #71), the step C2c, `software_design/` (PR #73), and the step C2d, `hardware_design/`, part 1 (PR #75), and the step C2e, `hardware_design/`, part 2 (PR #76), and the step C2f, `project/`, part 1 (PR #77), and the step C2g, open_questions (PR #78), and the step C3a, decisions E1–E100 (PR #79), and the follow-up of the findings that were named only in the PRs of C2b to C3a (PR #80), and the step C3b, decisions E101–E138 (PR #81), and the step C3c, decisions V1–V87 (PR #82), and the step C4a, failure analysis (PR #84), and the step C4b, `procurement/` (PR #86), and the step C4c, entry points (PR #87), and the step C5a, visible names: net names, abbreviations of the parts in the layout and labels on the sockets (PR #88), and the step C5b, keys and names in the code of the assembly plan (PR #89), and the step C5c, names and columns in `octopart/` (PR #90), and the step C5d, the names in the code of the assembly plan as in the glossary (PR #91).
-
-### Part C: Translation into English (E125)
-
-The current state is translated, the archive stays German, except the values of `type` and `status` in the frontmatter (E136). From part C on, the files are maintained in English. The terms are in the [glossary](glossary.md), spelling and language of `log.md` in E136. Translation is line by line, so that GitHub shows German and English side by side in the “Split” view. Every commit that only translates goes into `.git-blame-ignore-revs` in the root folder, so that `git blame` skips it.
-Each step is its own PR and runs according to the procedure in [translation_steps](translation_steps.md). The user starts it with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation). The check scripts are in [`tools/`](../tools/README.md) (E137). Every further step runs with Opus (E139). The steps without a review use `check_safety_words.py` instead, which `check_all.py` runs.
-- **Documentation review** after C5, before part D (E139). D1 collects the requirements from all files, so outdated content has to be gone before that. Since restructuring B7 the content has hardly changed, almost all was translation checked by the scripts, so the review does not go through the whole checklist in [doc_rules](doc_rules.md). It solves what can be solved now instead of carrying it on (user, 08.11.2026), in three steps:
-  1. The collected findings in [open_questions](open_questions.md), “Findings for the documentation review”, plus the checklist items change log and file names.
-  2. Sort [open_questions](open_questions.md) and work it off: Claude solves what needs no decision (done items, duplicates, statements from memory checked against the datasheet), proposes a decision for everything that can be decided now, and the user decides in rounds, in two or three PRs by topic (safety and the proposals of step 7, firmware values, operation on the device). What waits for hardware, a test or a later stage stays, with what it waits for. **Round 1 is done** (safety and the proposals of step 7, E140–E158, PR #93), **round 2 as well** (firmware values and rules, E160–E174, PR #96), **and round 3** (operation on the device, decided against the bar for new measures, E159: E175–E181). The questions about screens and navigation from round 3 go into the [HMI work package](#hmi-work-package).
-  3. A reading pass in a fresh chat for contradictions and outdated statements in the files that D1 draws on (`software_design/`, `ux_design/`, “Firmware implications” in the [connection table](../hardware_design/connection_table.md)), and the statements about the repo that are outdated with the end of part C.
-
+**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), part C, translation into English with its check scripts in [`tools/`](../tools/README.md) (PR #66 to #91, E125, E137), and the documentation review after it (PR #92, #93, #96, #97 and #102, E139).
 
 ### Review of the way of working
 

@@ -92,7 +92,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Kabelbruch | broken wire | |
 | Lebenszeichen | heartbeat, sign of life | Heartbeat: pulses from the ESP32 (GPIO16) to the watchdog that show the firmware is running. Sign of life: the few breathing pixels on the matrix (E12), not a signal to the watchdog |
 | linearer Betrieb | linear mode | A MOSFET that is only half on acts like a resistor and gets hot, e.g. the main switch with a flickering enable (E140) |
-| Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend raises an alarm |
+| Meldung ans Backend, Wächter (bisher „Heartbeat“, „Wächter“) | alive signal, alive-signal monitor | The device reports to the backend at regular intervals. If the reports stop, the alive-signal monitor in the backend warns (E170) |
 | nass, trocken | wet, dry | What a level or leak sensor reports |
 | Neustart, Software-Neustart | restart, software restart | A software restart (update, brownout) does not pull EN low, a restart by the watchdog does. A crash halts, then the watchdog restarts (E146) |
 | Notbetrieb | degraded mode | Running on with reduced functions after a fault. The device has none (V68, E153) |
@@ -126,7 +126,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
 | Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |
 | Karussell | carousel | The row of status pages and special pages, level 1 of the [interaction concept](../ux_design/interaction_concept.md) |
-| Nachtruhe | quiet hours | Time in which the display is off and only real emergencies make a sound |
+| Nachtruhe | quiet hours | Time in which the display is off except the breathing pixels (E186) and only real emergencies make a sound |
 | Paginierung | pagination | Row of dots that shows the pages while the encoder turns |
 | Probealarm | test alarm | Alarm that the web app sends through all channels (E27) |
 | Push-Nachricht | push notification | |
@@ -159,7 +159,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Beenden | End | Button on the maintenance page (E56) |
 | Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
 | CO2 | CO2 | Page of the component test, label on the socket X15 (E80) |
-| Details | Details | Candidate for the second option on the alarm page |
+| Details | Details | Rejected as a general second option on the alarm page (E175) |
 | Düngen | Fertilize | Menu entry |
 | Dünger | Fertilizer | Page of the component test |
 | Erledigt | Done | Button in a notification |
@@ -175,7 +175,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
 | Info | Info | Menu entry |
 | kritische Hinweise | Critical Alerts | Apple's own name of the notifications that break through Focus modes, not a text of ours (V13) |
-| Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
+| Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Rejected warning for the continuous run time of the cooler (E162, V89) |
 | Leck GPB2 | Leak GPB2 | Example of an unclear label on the device (E113) |
 | Lecksensor | Leak sensor | Page of the component test (E177) |
 | Leitwert | Conductivity | Status page |
@@ -216,7 +216,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | unsicher | uncertain | Mark of a conductivity value that is not reliable ([control](../software_design/firmware/control.md)) |
 | Ventil undicht | Valve leaking | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Verbindungen | Connections | Entry of the info menu |
-| Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
+| Wartung | Maintenance | Page and switch in Apple Home. Not a second option on the alarm page (E175) |
 | Wartung starten | Start maintenance | Menu entry and button in a push notification |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
@@ -244,7 +244,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 
 ## Source tags
 
-The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text, translated in the files in the order of part C. Names, part numbers, revisions and dates in a tag stay as they are, e.g. `[Zensui, Mail 26.10.2026]` → `[Zensui, email 26.10.2026]`.
+The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text. Names, part numbers, revisions and dates in a tag stay as they are, e.g. `[Zensui, Mail 26.10.2026]` → `[Zensui, email 26.10.2026]`.
 
 | German | English | Meaning |
 |---|---|---|

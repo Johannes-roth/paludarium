@@ -15,7 +15,7 @@ decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E170, E174]
 | **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for 2 days | Status pixels yellow | Push, then escalation |
 | **Alarm** | Temperature critical, leak | Status pixels red | Push, fast escalation up to the piezo (the sounder in the device, [sound_design](sound_design.md)) |
 
-**Limits** are set per measured value in the web app: the levels upward and downward, what counts as “worse” and the reminder times. They are freely adjustable, without fixed bounds in the firmware (E52). The device stores a copy because the escalation runs locally.
+**Limits** are set per measured value in the web app: the levels upward and downward and what counts as “worse”. They are freely adjustable, without fixed bounds in the firmware (E52). The times of the escalation, also the reminder after “Seen”, apply per level (E167, “Times per level” below). The device stores a copy because the escalation runs locally.
 
 **Starting values of the limits** (E166):
 
