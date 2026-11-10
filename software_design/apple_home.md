@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Connection to Apple Home over Matter: role of Apple Home, modes instead of parts, waking up and light, setup."
-decisions: [E18, E19, E20, E21, E22, E50, E180, E181]
+decisions: [E18, E19, E20, E21, E22, E50, E180, E181, E184]
 ---
 # Apple Home and Matter
 
@@ -15,7 +15,7 @@ decisions: [E18, E19, E20, E21, E22, E50, E180, E181]
 - Measured values and operation belong on our own platform ([platform](platform.md)). What is additionally visible in Apple Home is nice-to-have.
 - **Setup** via Apple Home is fine (see below).
 
-**Hub:** A new Apple TV (planned) serves as the home hub. Automations run on it locally, even without internet, as long as Wi-Fi and Apple TV are running.
+**Hub:** An Apple TV 4K (3rd generation, Wi-Fi, 64 GB) serves as the home hub (E184). Automations run on it locally, even without internet, as long as Wi-Fi and Apple TV are running.
 
 ## What Apple Home understands
 
@@ -38,7 +38,7 @@ Apple Home knows only a fixed list of standard device types (lamps, outlets, swi
 
 **CO2 valve, ATO pump and heating do not appear in Apple Home.** Fits the principle “the device has the last word”.
 
-**Optional, not part of the device: leak sensor under the tank.** A separate Apple Home sensor as additional safety, independent of the ESP32 and the backend (V58). Candidate: **IKEA KLIPPBOK** (Matter over Thread, no IKEA hub needed, its own signal tone even without a connection, approx. €7, two AAA batteries). Needs a home hub with Thread, e.g. Apple TV 4K with 128 GB. One test reports occasional dropped connections after pairing.
+**Optional, not part of the device: leak sensor under the tank.** A separate Apple Home sensor as additional safety, independent of the ESP32 and the backend (V58). Candidate: **IKEA KLIPPBOK** (Matter over Thread, no IKEA hub needed, its own signal tone even without a connection, approx. €7, two AAA batteries). Needs a home hub with Thread or another Thread border router (a device that connects Thread to the home network). Our Apple TV has no Thread (E184), so the sensor would need e.g. a HomePod mini. One test reports occasional dropped connections after pairing.
 
 **Device types (E181):** The switches are *On/Off Plug-in Units*, “Light should be on” is a *Contact Sensor*, the temperature a *Temperature Sensor*. All three are on the list of the types that Apple Home supports ([Sources](#sources)). A *Generic Switch* would only know short presses. The test on the prototype confirms the choice ([open_questions](../project/open_questions.md), “Test early on the prototype”).
 
@@ -85,7 +85,7 @@ Applies to a device that has only one user. There are no functions for it on the
 
 - **Matter over Wi-Fi**, not Thread. The device needs Wi-Fi anyway for the cloud.
 - **The firmware itself must be a Matter device** (e.g. via the Matter SDK from Espressif). ESPHome is ruled out, because there is no Home Assistant.
-- **Apple TV purchase:** The model with Ethernet is also a Thread border router (useful for other devices later). The cheaper variant without Ethernet has no Thread. Does not matter for the paludarium itself. Check current models before buying ([open_questions](../project/open_questions.md), “Apple TV model”).
+- **Apple TV without Thread** (E184): The Wi-Fi model with 64 GB has neither Ethernet nor Thread, only the model with Ethernet and 128 GB has both. For the paludarium it does not matter: the device uses Matter over Wi-Fi, and both models are a home hub for Matter ([Sources](#sources)).
 - **Certification:** Not needed for personal use, Apple Home then only shows the warning “not certified”. Only becomes relevant when the device is to be sold (cost of official Matter certification).
 
 ## Test early on the prototype
@@ -95,3 +95,4 @@ Apple ecosystems like to hold surprises at such points. The points to check (sen
 ## Sources
 
 - [Matter Development and Testing with/on Apple Devices](https://project-chip.github.io/connectedhomeip-doc/_sources/guides/darwin.md) (Matter SDK documentation, as of 10.11.2026): table of the device types supported in Apple Home, among them On/Off Plug-In Unit (0x010A), Contact Sensor (0x0015), Temperature Sensor (0x0302), Generic Switch (0x000F) only as a momentary switch. The list says itself that it is not exhaustive and may be out of date. Basis for E181.
+- [Apple TV 4K (3rd generation) – Tech Specs](https://support.apple.com/en-mk/111839) (Apple, as of 10.11.2026): Thread and Gigabit Ethernet only in the Wi-Fi + Ethernet model with 128 GB, the Wi-Fi model has 64 GB. Thread accessories need a Thread-enabled home hub, e.g. Apple TV 4K or HomePod mini, or a third-party Thread border router. Matter is supported by both models according to retailer pages ([Costco](https://www.costco.com/p/-/apple-tv-4k-64gb-wi-fi/4000094162)). Basis for E184.

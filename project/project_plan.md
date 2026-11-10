@@ -93,6 +93,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 - **Starting material:** the analysis of the models for the rotary operation in the [archive](../archive/16_vorbilder_drehbedienung.md). It stays there and is read for this work package (user).
 - **Click prototype in the browser** with exactly the resolution of the matrix: 64 × 32 pixels, one LED is one pixel, scaled up sharply without smoothing, optionally in the real size of 80 × 40 mm. Encoder with the mouse wheel (one detent per step) and a click as press. A/B variants can be switched. It needs no firmware and therefore does not wait for part D.
 - **Type tester:** pixel fonts side by side on 64 × 32 with all interface texts from the [glossary](glossary.md).
+- **Icon language and sound design** belong to the work package, they are planned tasks and not optional (user, 10.11.2026). The icons are drawn in the click prototype, the sounds are checked on the piezo ([sound_design](../ux_design/sound_design.md)).
 - **When:** after the documentation review, in parallel with part D. Done before D1 collects the requirements of the operation on the device and before software Prio 2. D1 begins with the safety requirements anyway.
 
 ## Priorities
