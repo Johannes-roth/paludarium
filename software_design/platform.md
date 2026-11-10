@@ -21,8 +21,8 @@ In daily use the web app is the **control center** (E50). Everything that can be
 **Settings that go to the device** (the device stores a copy)
 - Fallback time for the day start, light duration, fog and the start of the quiet hours (E164).
 - Switching points of heater and cooler, checked by the device ([control](firmware/control.md), E163).
-- **Limits per measured value:** levels (Reminder, Warning, Alarm) upward and downward, what counts as “worse” (e.g. +1 °C, E174) and the reminder times after acknowledging. Freely adjustable, without fixed bounds in the firmware (E16, E52).
-- Escalation times per level ([alarms](../ux_design/alarms.md), E167).
+- **Limits per measured value:** levels (Reminder, Warning, Alarm) upward and downward and what counts as “worse” (e.g. +1 °C, E174). Freely adjustable, without fixed bounds in the firmware (E16, E52).
+- Escalation times per level, also the reminder after “Seen” ([alarms](../ux_design/alarms.md), E167).
 
 **Operating and triggering**
 - Trigger and reset the **day start** (E18), **end the day early** (E180).
