@@ -26,7 +26,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | Step | What | Status |
 |---|---|---|
 | 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here except the Pololu converters from Eckstein (user, 10.11.2026), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
-| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Then the review of the way of working (E159, E188, E189). Next: part D |
+| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Then the review of the way of working (E159, E188, E189). Next: part D, beginning with D0 |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
 The [HMI work package](#hmi-work-package) runs alongside, it is not needed for the order.
@@ -44,6 +44,7 @@ Four parts: A the findings from the technical review, B the new structure, C the
 ### Part D: Preparation for the code
 
 Everything that is newly created here is in English right away (E125).
+- **D0 · Slim down the way of working for the code phase,** before D1, so that the steps of part D and the first code do not carry the effort of the concept phase. The questions and the measured sizes are in [open_questions](open_questions.md), “Preparation for the code”, “Effort of the documentation machinery (D0)”. The result goes to the user as yes/no questions with a recommendation (E159), then into `CLAUDE.md`, [doc_rules](doc_rules.md) and [working_with_claude](working_with_claude.md).
 - **D1 · Collect requirements,** one file per component: firmware, watchdog, backend, web app, Apple Home. Where they go is open ([open_questions](open_questions.md), “Location of the requirements”). So far the requirements are scattered: in [platform](../software_design/platform.md) (“What the platform must be able to do”), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in the E numbers, in “Firmware implications” of the connection table and in the AA proposals. Every requirement gets:
   - an ID
   - a “must” sentence
@@ -53,15 +54,15 @@ Everything that is newly created here is in English right away (E125).
 
   Every firmware rule and every reminder, warning and alarm is checked against E159 on the way (merge, simplify, delete, lower level), the proposals go to the user in one list ([open_questions](open_questions.md), “Firmware and operation”).
 
-  The safety requirements come first, derived from the guiding principles and the failure analysis. Open values (limits, times) refer to their item in [open_questions](open_questions.md).
+  The safety requirements come first, derived from the guiding principles and the failure analysis. Open values (limits, times) refer to their item in [open_questions](open_questions.md). Before the first requirement with a value: decide where values live once there is code ([open_questions](open_questions.md), “Where values live with code (D1)”).
 - **D2 · Basic decisions** as a proposal with an E number in [decisions](decisions.md): framework and build tool for firmware and watchdog, backend service, web framework, how testing is done. The questions are in [open_questions](open_questions.md) under “Preparation for the code”, the backend service under “Platform”.
-- **D3 · Set up the repo for Claude Code:**
+- **D3 · Set up the repo for Claude Code,** starting with the minimum, the rest only when a concrete problem calls for it ([open_questions](open_questions.md), “What the way of working still lacks for code (D3)”):
   - the top-level folder `src/` for the code (E133), in it `firmware/`, `watchdog/`, `backend/`, `web/`, `shared/`, each with its own `CLAUDE.md` (commands for building, testing, flashing, link to the concept under `software_design/`)
   - path-scoped rules under `.claude/rules/`, e.g. the safety rules for everything under `src/firmware/` and `src/watchdog/`
   - a hook that runs `build.py` after every change to the connection table
   - a few skills of our own, e.g. “Record a decision” and “Safety check against the guiding principles”
   - a review subagent without prior knowledge that makes the “second look from outside” a routine
-  - **Tasks as GitHub issues** (E134): create labels for the areas and milestones for the priorities and stages. The tasks from [open_questions](open_questions.md) become issues, as do the checklists of the parts that “Test early on the prototype” refers to there. Results then go into the file of the topic, open_questions keeps the open decisions.
+  - **Tasks as GitHub issues** (E134), if they still fit next to E189 (4) ([open_questions](open_questions.md), “Issues or a file in the repo (D3)”): create labels for the areas and milestones for the priorities and stages. The tasks from [open_questions](open_questions.md) become issues, as do the checklists of the parts that “Test early on the prototype” refers to there. Results then go into the file of the topic, open_questions keeps the open decisions.
 - **D4 · Scaffolding for checks:**
   - logic (control, alarm levels, state machines) separate from the hardware, with unit tests on the computer
   - a fixed format for the output on the serial console, so that Claude can read it at the breadboard
