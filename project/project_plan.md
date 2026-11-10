@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188]
 ---
 # Project plan
 
@@ -26,7 +26,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | Step | What | Status |
 |---|---|---|
 | 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here except the Pololu converters from Eckstein (user, 10.11.2026), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
-| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Open: topics 2 and 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
+| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Open: topic 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
 The [HMI work package](#hmi-work-package) runs alongside, it is not needed for the order.
@@ -46,7 +46,7 @@ Four parts: A the findings from the technical review, B the new structure, C the
 Before the code, the rules by which Claude and the user work are checked and made clearer, so that the same questions are not discussed again and again and no loops arise in which two chats want different things (user, 09.11.2026). Three topics, each its own PR. The open decisions are in [open_questions](open_questions.md), “Way of working”.
 
 1. **Done (PR #95, E159):** the bar for protective measures and who decides what.
-2. **The `CLAUDE.md` files and the working rules** ([`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), [doc_rules](doc_rules.md), [working_with_claude](working_with_claude.md), [translation_steps](translation_steps.md), [review](review.md)): what contradicts itself, what was only needed for part C, what is missing, what can go. After the documentation review, before D3, which builds the new `CLAUDE.md` files, rules and skills on them.
+2. **Done (PR #104, E188):** the `CLAUDE.md` files and the working rules.
 3. **Token usage**, together with topic 2, because the `CLAUDE.md` files are loaded in every session: what every session loads anyway, which large files are read often, which model for which task (E139), and what makes it leaner.
 
 ### Part D: Preparation for the code

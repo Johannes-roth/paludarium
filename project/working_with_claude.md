@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, the two lines for translation step and review in part C, effort level and where Claude works."
-decisions: [E126, E137]
+description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, the line for a review in a fresh chat, effort level and where Claude works."
+decisions: [E126, E159, E188]
 ---
 # Working with Claude
 
@@ -11,7 +11,6 @@ This file is for the user: how to give Claude a task so that the result is right
 ## One task, one chat
 
 - **A new chat for every task**, for example a step of the restructuring or a function of the firmware. A long chat drags old context along, and Claude then mixes up old and new states more easily.
-- **Reviews always in a fresh chat**, without prior knowledge. Whoever wrote something themselves overlooks their own errors (as with the “second look from outside” in [review](review.md)).
 - What has to be passed on between two chats belongs in the repo (mostly in [open_questions](open_questions.md)), not only in the chat.
 
 ## Template for a task
@@ -19,6 +18,8 @@ This file is for the user: how to give Claude a task so that the result is right
 Claude works best when the **whole task** comes at once, with a clear condition for when it is done. Then Claude plans the steps itself and works through them instead of asking after every step.
 
 ```
+Token: [für GitHub] (Ablauf: [Datum])
+
 Ziel: [Was am Ende anders sein soll und warum.]
 
 Lies zuerst: [Dateien und Abschnitte, z. B. „project_plan, Restructuring of the repo“, E-Nummern.]
@@ -29,8 +30,7 @@ Aufgabe:
 
 Nicht tun: [Was ausdrücklich nicht dazugehört, z. B. „keine Dateinamen ändern“.]
 
-Arbeitsweise: [z. B. „Erst einen kurzen Plan zeigen und auf Zustimmung warten.“
-Branch claude/..., ein PR.]
+Arbeitsweise: [nur wenn anders als in CLAUDE.md, z. B. „Erst einen kurzen Plan zeigen.“]
 
 Fertig ist die Aufgabe, wenn: [prüfbare Liste, z. B. PR offen, Tests grün,
 build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_questions gelöscht.]
@@ -38,23 +38,17 @@ build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_ques
 
 **Good conditions for “done”** can be checked: “Tests laufen grün”, “`build.py` meldet keine Hinweise”, “jede Anforderung hat ein Prüfkriterium”. Bad are conditions such as “sieht gut aus” or “ist ordentlich”.
 
-## Templates for part C (translation)
+Branch, PR and the handling of the token are in the [`CLAUDE.md`](../CLAUDE.md), “Way of working” (E188). Claude asks you only what you decide (E159): protective measures, deviations from the concept, limits, costs and basic decisions, collected as yes/no questions with a recommendation.
 
-Two chats for every step of part C in the [project_plan](project_plan.md#restructuring-of-the-repo-e107). You only replace `C2b` with the step. What Claude then does is in [translation_steps](translation_steps.md) (E137).
+## Review in a fresh chat
 
-**1st chat, the step itself.** Model as given for the step in the project_plan, effort “high”:
-
-```
-Übersetzungsschritt C2b. Arbeite nach project/translation_steps.md.
-```
-
-**2nd chat, the review,** only once the PR from the 1st chat is open. Always a fresh chat, Opus, effort “high”:
+Whoever wrote something themselves overlooks their own errors. That is why a review runs in a new chat without prior knowledge, once the PR is open. It is required for firmware that switches loads (E159), otherwise you start one when you want a second look:
 
 ```
-Review C2b. Arbeite nach project/translation_steps.md.
+Review PR #123. Arbeite nach project/review.md.
 ```
 
-If the review finds something, you write in the review chat: “Arbeite die Funde ein.” Then merge, with “Create a merge commit”.
+Claude changes nothing and reports the findings. If you agree, you write in the review chat: “Arbeite die Funde ein.” Claude works them into the same PR. Then merge.
 
 ## When Claude stops too early
 
@@ -69,5 +63,5 @@ If Claude ends with a summary although something is still open, a short reply th
 ## Where Claude works
 
 - **In the cloud** (claude.ai or Claude Code in the browser): for documentation, concept, backend, web app and everything that needs no hardware. The repo comes from GitHub, changes go back via PR.
-- **Locally** (Claude Code in the desktop app or in VS Code): as soon as the board is connected over USB. Only there can Claude flash and read the output of the serial console. Before every flashing over USB, take the ATtiny out of its socket so that it has no power (E114).
+- **Locally** (Claude Code in the desktop app or in VS Code): as soon as the board is connected over USB. Only there can Claude flash and read the output of the serial console. Before every flashing over USB, take the ATtiny out of its socket ([build note in group B](../hardware_design/connection_table.md#b--main-switch-and-watchdog), E114).
 - **No other AI tool** such as Cursor (E126).
