@@ -57,7 +57,7 @@ decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118]
 
 The **tank lighting** is not part of the device: the existing DOOA Sol Stand G hangs with its plug-in power supply on a Matter outlet (see [apple_home](../software_design/apple_home.md)). The power supply is an LED driver (18–24 V, 0.8 A, probably constant current), the lamp receives DC voltage (see [paludarium](../industrial_design/paludarium.md)).
 
-**Tank:** DOOA System Terra 30, approx. 10 L, filter with three chambers behind the rear wall. According to the manufacturer it must not be modified (no drilling). Sensors, heater and hoses are therefore placed or clamped into the filter chambers. Everything that goes into the tank runs bundled through the bridge of the backpack from above into the water (E78). Details and consequences in [paludarium](../industrial_design/paludarium.md).
+**Tank:** DOOA System Terra 30, approx. 12 L of water, filter with three chambers behind the rear wall. According to the manufacturer it must not be modified (no drilling). Sensors, heater and hoses are therefore placed or clamped into the filter chambers. Everything that goes into the tank runs bundled through the bridge of the backpack from above into the water (E78). Details and consequences in [paludarium](../industrial_design/paludarium.md).
 
 ## System diagram
 

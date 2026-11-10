@@ -54,7 +54,7 @@ Reference conditions (room temperature, cover, circulation) are not stated in th
 
 - Zensui calls the values **guidelines, not a guarantee.** The installation situation and other devices running at the same time can change the performance. From 45 cm tank width, Zensui recommends stronger coolers (ZC, ZR, ZTK series).
 - **The two sources do not quite match.** A tank of 45 × 30 × 30 cm nominally holds approx. 40 L. Zensui states a 6 °C drop for that, DYT names only 4 °C at 30 L. The more cautious DYT values apply for the planning.
-- **Our own tank** has approx. 7–8 L of real water volume (see [co2](co2.md)) and so lies below the smallest table row (10 L: 8 °C). That it cools at least as well there is only an extrapolation. Hence the reference measurement before the conversion (see Plan, step 1).
+- **Our own tank** has approx. 12 L of real water volume ([paludarium](../../industrial_design/paludarium.md)) and so lies between the rows 10 L (8 °C) and 20 L (6 °C), i.e. approx. 7–8 °C by DYT `[estimate]`. Hence the reference measurement before the conversion (see Plan, step 1).
 - According to DYT, the performance drops if something blocks the air behind the fan or the pipes dip in less deep. Both need to be kept in mind for our own enclosure.
 
 **Continuous running time** `[Zensui, email 26.10.2026]`
@@ -64,7 +64,7 @@ Reference conditions (room temperature, cover, circulation) are not stated in th
 - **It is a design rule, not a cut-off.** There is no protective device, the unit keeps running. What is meant: choose the cooler so that it brings the water to the target temperature within at most 2 hours.
 - **Ideally:** in summer it cools down within 1 hour and switches off.
 - This rule is not in the DYT material or in the shop notes.
-- **For our own tank** (7–8 L, below the smallest table row) the rule is probably easy to meet. During the reference measurement (Plan, step 1), note down the running time per cooling cycle on a warm day.
+- **For our own tank** (approx. 12 L, near the smallest table row) the rule is probably easy to meet. During the reference measurement (Plan, step 1), note down the running time per cooling cycle on a warm day.
 - Our own firmware logs the running time and neither warns nor pauses (E162).
 
 ## Plan
