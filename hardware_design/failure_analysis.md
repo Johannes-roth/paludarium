@@ -39,7 +39,7 @@ Gaps found where, without a measure, nobody would have noticed a dangerous fault
 | **Overload at the fogger** (approx. 3.2 to 5 A, or the output of the boost converter collapses) | F4 takes long to blow or does not blow at all, the shunt of U13 gets hot | MA13 switch off the fogger (E115) |
 | **Load current through the control core of a D4184** (power ground loose) | The thin core gets hot, the load keeps running, nobody notices | MA14 control line single-core (E122) |
 
-A less dangerous gap that stays open: A leak sensor without supply stays silent (component test, E79).
+A less dangerous gap that stays open: A leak sensor without supply stays silent (component test, E79, E178).
 
 **The proposals from the second look** (31.10.2026, [15_review_protokoll](../archive/15_review_protokoll.md)) are decided (E140–E150): Q1 half on (E140), failed starts in a row (E141), self-test after a software restart and reset via Q4 (E142, E143), feedback as a diagnosis (E144), heartbeat from interference (E145), fast crash loops (E146), second bus (E147), level sensor without supply (E148), water as a conductor (E149), debouncing the leak (E150). **Still open, each waiting for a test:** AA-01 (do the small fuses blow before the power supply?), AA-16 (heat in the enclosure) and the conformal coating from AA-17. None of them endangers animals or plants without anyone noticing, none needs new parts ([open_questions](../project/open_questions.md), “Review”). The rows below name them.
 
@@ -224,7 +224,7 @@ Through the tank water all parts in the water are conductively connected: temper
 | FF07 | Level sensor 2 | reports dry all the time | overfill protection silently missing | nobody | target-level sensor, run-time limit, reservoir volume | accepted (second fault needed) |
 | FF08 | Level sensor | short circuit in the cable | so far the 5 V circuit collapsed, with MA5 only this sensor (then reads dry or wet) | firmware (plausibility) | 47 Ω in the supply (MA5) | ok with MA5 |
 | FF09 | Leak sensor | reports wet without a leak (condensation) | ATO and fertilizer stop. Since E110 the fogger keeps running, the alarm page offers “Stop fogger” in case the water does come from the fog | firmware, alarm | – | accepted (E79, E110) |
-| FF10 | Leak sensor | without supply, silent | leak is not reported | nobody | slots in the backpack bottom, component test with a wet finger | accepted (E79) |
+| FF10 | Leak sensor | without supply, silent | leak is not reported | nobody | slots in the backpack bottom, component test with a wet finger (E178) | accepted (E79, E178) |
 | FF11 | RTC | coin cell empty, crystal stopped | after a restart wrong time, day start via the fallback time at the wrong time, CO2 possible at night | so far nobody | with MA7: flag for an oscillator stop in the DS3231 (E119), time only with a valid flag or time from the network | Gap → MA7 |
 | FF12 | EZO-EC | wrong value | water change reminder wrong | plausibility | not safety-critical (E35) | accepted |
 | FF13 | Light sensor | wrong value, cable shorted | Matrix dimmed wrongly. On a short circuit of the data lines only the second I²C bus hangs (FC12, E108) | firmware | MA2, 47 Ω in the supply (MA5) | ok (FC12) |

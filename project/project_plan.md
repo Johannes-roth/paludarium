@@ -29,6 +29,8 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e, C2f, C2g, C3a, C3b, C3c, C4a, C4b, C4c, C5a, C5b, C5c and C5d done.** Open: the documentation review after C5 (E139), in three steps ([below](#part-c-translation-into-english-e125)), and topics 2 and 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
+The [HMI work package](#hmi-work-package) runs alongside, it is not needed for the order.
+
 - **Orders are made from the connection table.** It is the current state of the hardware. Outdated sentences in other files change nothing about the order.
 
 ## Restructuring of the repo (E107)
@@ -45,10 +47,9 @@ The current state is translated, the archive stays German, except the values of 
 Each step is its own PR and runs according to the procedure in [translation_steps](translation_steps.md). The user starts it with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation). The check scripts are in [`tools/`](../tools/README.md) (E137). Every further step runs with Opus (E139). The steps without a review use `check_safety_words.py` instead, which `check_all.py` runs.
 - **Documentation review** after C5, before part D (E139). D1 collects the requirements from all files, so outdated content has to be gone before that. Since restructuring B7 the content has hardly changed, almost all was translation checked by the scripts, so the review does not go through the whole checklist in [doc_rules](doc_rules.md). It solves what can be solved now instead of carrying it on (user, 08.11.2026), in three steps:
   1. The collected findings in [open_questions](open_questions.md), “Findings for the documentation review”, plus the checklist items change log and file names.
-  2. Sort [open_questions](open_questions.md) and work it off: Claude solves what needs no decision (done items, duplicates, statements from memory checked against the datasheet), proposes a decision for everything that can be decided now, and the user decides in rounds, in two or three PRs by topic (safety and the proposals of step 7, firmware values, operation on the device). What waits for hardware, a test or a later stage stays, with what it waits for. **Round 1 is done** (safety and the proposals of step 7, E140–E158, PR #93), **round 2 as well** (firmware values and rules, E160–E174). Round 3 decides against the bar for new measures (E159).
+  2. Sort [open_questions](open_questions.md) and work it off: Claude solves what needs no decision (done items, duplicates, statements from memory checked against the datasheet), proposes a decision for everything that can be decided now, and the user decides in rounds, in two or three PRs by topic (safety and the proposals of step 7, firmware values, operation on the device). What waits for hardware, a test or a later stage stays, with what it waits for. **Round 1 is done** (safety and the proposals of step 7, E140–E158, PR #93), **round 2 as well** (firmware values and rules, E160–E174, PR #96), **and round 3** (operation on the device, decided against the bar for new measures, E159: E175–E181). The questions about screens and navigation from round 3 go into the [HMI work package](#hmi-work-package).
   3. A reading pass in a fresh chat for contradictions and outdated statements in the files that D1 draws on (`software_design/`, `ux_design/`, “Firmware implications” in the [connection table](../hardware_design/connection_table.md)), and the statements about the repo that are outdated with the end of part C.
 
-Part C does not have to be completely finished before part D begins.
 
 ### Review of the way of working
 
@@ -85,6 +86,15 @@ Everything that is newly created here is in English right away (E125).
   - CI on GitHub that builds and tests on every PR
   - the message formats in `shared/` as a schema, before device, backend and web app invent them each on their own
 
+## HMI work package
+
+The concept for the operation on the device (E59–E66, [interaction_concept](../ux_design/interaction_concept.md), [device_use](../ux_design/device_use.md), [alarms](../ux_design/alarms.md)) is revised on drafts instead of in lists: diagrams, wireframes, screen designs and A/B variants (user, 10.11.2026). The open questions are in [open_questions](open_questions.md), “Operation on the device”. E59–E66 apply until the work package changes them, the user can reopen them (E159, point 3).
+
+- **Starting material:** the analysis of the models for the rotary operation in the [archive](../archive/16_vorbilder_drehbedienung.md). It stays there and is read for this work package (user).
+- **Click prototype in the browser** with exactly the resolution of the matrix: 64 × 32 pixels, one LED is one pixel, scaled up sharply without smoothing, optionally in the real size of 80 × 40 mm. Encoder with the mouse wheel (one detent per step) and a click as press. A/B variants can be switched. It needs no firmware and therefore does not wait for part D.
+- **Type tester:** pixel fonts side by side on 64 × 32 with all interface texts from the [glossary](glossary.md).
+- **When:** after the documentation review, in parallel with part D. Done before D1 collects the requirements of the operation on the device and before software Prio 2. D1 begins with the safety requirements anyway.
+
 ## Priorities
 
 ### Hardware
@@ -103,7 +113,7 @@ Everything that is newly created here is in English right away (E125).
 | Prio | Task | Note |
 |---|---|---|
 | 1 | Get the hardware running, settings directly in the code | e.g. the CO2 duration as fixed values in the code for now. **First** heartbeat to the watchdog and OTA update over Wi-Fi (E114). Until then, before every flashing over USB, take the ATtiny out of its socket so that it has no power ([watchdog_main_switch](../hardware_design/watchdog_main_switch.md)) |
-| 2 | Operation on the device (HMI) | Interaction concept in [interaction_concept](../ux_design/interaction_concept.md) |
+| 2 | Operation on the device (HMI) | Interaction concept in [interaction_concept](../ux_design/interaction_concept.md), after the [HMI work package](#hmi-work-package) |
 | 3 | Frontend functional, plus the backend | Backend service still open ([platform](../software_design/platform.md)) |
 | 4 | Connection to Apple Home | [apple_home](../software_design/apple_home.md) |
 | 5 | Design of the frontend | |

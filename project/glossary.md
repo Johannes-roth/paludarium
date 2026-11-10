@@ -177,6 +177,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | kritische Hinweise | Critical Alerts | Apple's own name of the notifications that break through Focus modes, not a text of ours (V13) |
 | Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
 | Leck GPB2 | Leak GPB2 | Example of an unclear label on the device (E113) |
+| Lecksensor | Leak sensor | Page of the component test (E177) |
 | Leitwert | Conductivity | Status page |
 | Letzter Neustart | Last restart | Entry of the info menu |
 | Licht kurz an | Light on briefly | Rejected function on the device (V39) |
@@ -185,7 +186,6 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Luftfeuchte | Humidity | Only an example of a status page, the device has no humidity sensor |
 | Menü | Menu | Last page of the carousel |
 | Nachfüllen | Refill | Menu entry |
-| Nachtruhe | Quiet hours | Switch in Apple Home |
 | Nebel | Fog | Menu entry |
 | NEBEL 24 V | FOG 24 V | Label on the socket X16 (E80) |
 | Nebel erlaubt | Fog allowed | Switch in Apple Home |
@@ -196,12 +196,14 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Neustart durch den Watchdog nach Absturz | Restart by the watchdog after a crash | Notice after a restart with a core dump (E152) |
 | Peltier | Peltier | Page of the component test |
 | Rückmeldung defekt | Feedback faulty | Alarm if GPB6 contradicts U13 (E144) |
+| Selbsttest | Self-test | Page of the component test (E177) |
 | Selbsttest unvollständig | Self-test incomplete | Log entry after a software restart (E142) |
 | Sperre | Lockout | Special page of the watchdog lockout |
 | Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |
 | Stoppen | Stop | Button on the page of a running action (E57) |
 | Tag beginnt | Day starts | Switch in Apple Home |
+| Tag endet | Day ends | Switch in Apple Home, ends the day early (E180) |
 | Tag starten | Start day | Example of a convenience function in Apple Home, also in the web app ([apple_home](../software_design/apple_home.md)) |
 | Tank aufgefüllt? | Reservoir refilled? | Rejected question after a reservoir change (V38) |
 | Tank sitzt | reservoir seated | Rejected contact at the reservoir, see [reservoirs](../industrial_design/reservoirs.md) |
