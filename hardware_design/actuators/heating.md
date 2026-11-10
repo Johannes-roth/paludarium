@@ -84,6 +84,7 @@ Rough estimate for water at 22 °C with approx. 18 °C room temperature (4 °C d
 
 - **Evaporation is the biggest item.** The cascade over the wet mats and the fogger drive it up. A closed cube tank with 8 L loses markedly less.
 - **That balances out:** the Nissō is built for 26 °C, its figure “up to approx. 8 L” probably applies to 8–10 °C above room temperature. We only need approx. 4 °C, and the heat loss grows roughly with this difference. A 20 W heater therefore has roughly double the reserve.
+- **Our tank holds approx. 12 L** ([paludarium](../../industrial_design/paludarium.md)), more than the 8 L of the manufacturer figure. The estimate above hardly depends on it: the losses come from surfaces and evaporation, the deficit after a water change from the changed water. More water only makes every change of temperature slower `[estimate]`.
 - **It gets tight after a water change:** 2.5 L of tap water at 15 °C bring a deficit of approx. 73 kJ. With one heater, approx. 8 W remain after subtracting the losses, catching up takes about 2.5 hours. With two heaters, about 45 minutes.
 - **And on cold nights:** at 15 °C in the room (e.g. window open) the demand rises to approx. 18–20 W. One heater then runs at its limit.
 - **Measure instead of calculate:** stage 1 of the stage plan ([project_plan](../../project/project_plan.md)) checks the performance with an inexpensive 20 W heater. Later the firmware logs the on-time ([control](../../software_design/firmware/control.md)): if a 20 W heater runs half the time, the tank loses 10 W.

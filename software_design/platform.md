@@ -12,6 +12,7 @@ In daily use the web app is the **control center** (E50). Everything that can be
 
 **Data and analysis**
 - **Store measured values** and display them over time.
+- **Import the measured values since 01.11.2026,** which the user records outside the repo while the tank runs without the device (user, 10.11.2026, [paludarium](../industrial_design/paludarium.md#operation-until-the-device-takes-over)).
 - **An event log on a timeline:** automatic events from the device (diagnostics, alarms, failures, maintenance mode) and manual entries (weekly pH measurement, drop tests such as KH, calibration values of the handheld pH meter, fertilizing, water change, reservoir refilled, sensors cleaned). No stand-alone solution can do exactly that.
 - **Entries after maintenance mode:** When it ends, a push notification arrives, you enter what was done. A reservoir change without maintenance mode is also entered here (E55).
 - **Reminders:** partly by calendar (e.g. weekly pH measurement), partly as needed (e.g. conductivity trend → water change due soon).

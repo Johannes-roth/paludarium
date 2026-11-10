@@ -92,7 +92,7 @@ These questions are decided in the HMI work package ([project_plan](project_plan
 - [ ] **Backend:** Supabase (fits time series better technically) or Firebase (hosting and push included, fewer services)? Check prices and limits again beforehand. *Waits for:* D2 in part D.
 - [ ] **Communication path device ↔ backend** without an MQTT broker (HTTPS, WebSocket, realtime function). For the conductivity calibration the web app must see the current reading live (E54). *Waits for:* part D.
 - [ ] **Data compaction:** From which age which resolution? *Waits for:* the backend (D2).
-- [ ] **Data model** for the shared event log (automatic + manual), incl. pH measurements, calibration values of the handheld meter and the entries after the maintenance mode (E55). *Waits for:* part D.
+- [ ] **Data model** for the shared event log (automatic + manual), incl. pH measurements, calibration values of the handheld meter and the entries after the maintenance mode (E55). Also: in which format do the measured values since 01.11.2026 come for the import ([platform](../software_design/platform.md))? *Waits for:* part D.
 
 ### Way of working (see [project_plan](project_plan.md#review-of-the-way-of-working))
 - [ ] **Review of the `CLAUDE.md` files and the working rules:** Do [`CLAUDE.md`](../CLAUDE.md), [`hardware_design/CLAUDE.md`](../hardware_design/CLAUDE.md), [doc_rules](doc_rules.md), [working_with_claude](working_with_claude.md), [translation_steps](translation_steps.md) and [review](review.md) contradict each other? Which rules were only needed for part C? What is missing, e.g. how the review of a second chat is taken over? What can go? *Waits for:* the end of the documentation review.

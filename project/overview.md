@@ -12,7 +12,7 @@ A fully automated nano paludarium (water and land part) in the bedroom. It keeps
 
 Motivation: The market only has stand-alone solutions (an ATO here, a dosing pump there) that know nothing about each other. This device knows everything at the same time. It is also a learning project: vibe coding, hardware, 3D printing.
 
-The device is built around an existing tank: **DOOA System Terra 30** (30 × 30 × 40 cm, approx. 10 L, filter behind the rear wall) with Mistflow fogger and Sol Stand G lamp. Details in [industrial_design/paludarium.md](../industrial_design/paludarium.md).
+The device is built around an existing tank: **DOOA System Terra 30** (30 × 30 × 40 cm, approx. 12 L of water, filter behind the rear wall) with Mistflow fogger and Sol Stand G lamp. Details in [industrial_design/paludarium.md](../industrial_design/paludarium.md).
 
 ## The guiding principles
 
@@ -59,6 +59,7 @@ The terms in the diagram, briefly explained: The **ESP32** is a small microcontr
 ## Where the project stands
 
 - **Concept:** The hardware components are chosen, the parts for Prio 1–4 are ordered (31.10.2026, [order list](../hardware_design/procurement/order_list.md)) and here except the Pololu converters (10.11.2026). The first display tests with the ESP32 are done ([led_matrix](../hardware_design/display_and_controls/led_matrix.md)). The interaction concept on the device is in place (E59–E66) and is revised on drafts in the [HMI work package](../project/project_plan.md#hmi-work-package). No code in the repo yet.
+- **Tank:** running since 01.11.2026, planted and filled, for now without the device, with timers for light and fogger ([paludarium](../industrial_design/paludarium.md#operation-until-the-device-takes-over)).
 - **Approach:** agile, in stages (E72). Order and priorities are in [project_plan](../project/project_plan.md), heating and cooling come last.
 - **Technical review done, with gaps** ([report in the archive](../archive/15_review_protokoll.md)): [connection table](../hardware_design/connection_table.md), [failure analysis](../hardware_design/failure_analysis.md), checklist by error classes and a second look from outside. What it did not check or only roughly checked is in [open_questions](../project/open_questions.md), “Review”, and is caught up on before the respective step.
 - **Restructuring of the repo:** Part A (findings from the technical review), part B (new structure and documentation review) and, from part C, the steps C1 to C5d (glossary, connection table, assembly plan, frontmatter values, the topic files, the open questions, the decisions, the failure analysis, procurement and the entry points README and `CLAUDE.md` in English, and the net names, abbreviations of the parts, labels on the sockets and the keys and names in the code of the assembly plan and in `octopart/`) are complete, details in [log.md](../log.md). Still open are the documentation review after C5 (E139) and part D (preparation for the code), plan in [project_plan](../project/project_plan.md#restructuring-of-the-repo-e107), “Restructuring of the repo”.

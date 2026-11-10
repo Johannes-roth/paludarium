@@ -8,7 +8,7 @@ decisions: [E7, E21, E78, E185]
 
 The device is built around an existing tank. Here is what is already there, which technical data the manufacturer manuals give and what follows from it for the concept. Planting and animal keeping do not belong here.
 
-**Source of the data:** `[manufacturer]` = manual from ADA or manufacturer data at retailers (see [Sources](#sources)), `[nameplate]` = read off our own device (19.10.2026), `[measured]` = measured or tried out ourselves (19.10.2026), `[retailer]` = retailer page, `[estimate]` = own derivation.
+**Source of the data:** `[manufacturer]` = manual from ADA or manufacturer data at retailers (see [Sources](#sources)), `[nameplate]` = read off our own device (19.10.2026), `[measured]` = measured or tried out ourselves (19.10.2026, unless another date is given), `[retailer]` = retailer page, `[estimate]` = own derivation.
 
 ## Overview
 
@@ -17,12 +17,16 @@ Circulation pump, fogger and CO2 have files of their own with their data. Here o
 | Part | Model | Key data |
 |---|---|---|
 | Tank | **DOOA System Terra 30** (ADA) | 30 × 30 × 40 cm (W × D × H), glass 5 mm `[retailer]`. Filter with 3 chambers behind the rear wall, cascade over 6 Wabi-Kusa mats |
-| Water | – | approx. 10 L in total `[retailer]`. ADA recommends heaters “for 10 L” `[manufacturer]`. Front tank inside **29 × 20.5 × 12.5 cm**, can be filled up to 2 mm below the rim `[measured]`. Gross thus at most approx. 7.3 L, minus substrate and hardscape |
+| Water | – | approx. 10 L in total `[retailer]`. ADA recommends heaters “for 10 L” `[manufacturer]`. Front tank inside **29 × 20.5 × 12.5 cm**, can be filled up to 2 mm below the rim `[measured]`. Gross thus at most approx. 7.3 L, minus substrate and hardscape. **Real water volume approx. 12 L** when filled to the brim, with substrate and hardscape in the tank `[measured]` (user, 10.11.2026). More than the front tank holds, the rest is in the filter chambers, the cascade and the pipes `[estimate]` |
 | Circulation pump | **Jiayaocheng JYC-D1022**, sold as “**flintronic D1**” (Amazon). Replaces the DOOA pump because it is the quietest of several tested ones | Data in [circulation_pump](../hardware_design/actuators/circulation_pump.md). Is attached to outflow pipe C of the Terra 30, flow rate controller stays |
 | Fogger | **DOOA Mistflow** | Data and supply in [fogger](../hardware_design/actuators/fogger.md) |
 | Light | **DOOA Sol Stand G** | LED, 18 W, 850 mA ± 5 %, 1,200–1,500 lm, 7,500–8,500 K, 54 LEDs at 0.3 W each, lifetime > 30,000 h, operation 0–35 °C `[manufacturer]`. Touch on/off only, no dimmer. Power supply Fuyuan FY2101200: **LED driver 18–24 V / 0.8 A**, output 24 V DC / 0.8 A, center positive `[nameplate]` |
 | Cover | DOOA Glass Cover for Terra 30 | 28.2 × 9.5 cm `[retailer]`, covers only a strip. Tank otherwise open at the top |
 | CO2 | Mini disposable set with 12 V solenoid valve, **on hand**, details in [co2](../hardware_design/actuators/co2.md) | Tank has a pipe opening in the side pane for CO2 `[manufacturer]`, it is not needed (E78, below) |
+
+## Operation until the device takes over
+
+The tank has been running since 01.11.2026: planted and filled, with only the circulation pump and with timers for light and fogger (user, 10.11.2026). The measured values are recorded outside the repo for now and are imported into the web app later ([platform](../software_design/platform.md)).
 
 ## Structure of the System Terra 30
 
