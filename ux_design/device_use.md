@@ -55,7 +55,7 @@ On the device there is only what you need on site. In daily use the web app is t
 ### Status pixels: dark must not be ambiguous
 
 “Everything dark” could also mean “device dead”. Therefore:
-- **A few pixels of the matrix breathe very faintly** (like the LED on MacBooks used to). Breathing means “I am alive”.
+- **A few pixels of the matrix breathe very faintly** (like the LED on MacBooks used to), also in the quiet hours, their brightness follows the ambient light sensor (E186). Breathing means “I am alive”.
 - Since the breathing is produced by the firmware, it stops at a crash. **Standstill means “something is not right”.**
 - Color as traffic light: green/neutral = ok, yellow = warning, red = alarm.
 
@@ -69,6 +69,6 @@ On the device there is only what you need on site. In daily use the web app is t
 
 - **Lights up only when there is something to report or when the encoder is used.** Exception: During maintenance the maintenance page stays on (E64).
 - Automatic dimming via ambient light sensor (LED matrices are often still bright at the lowest level).
-- Quiet hours: completely off, wake up via encoder.
+- Quiet hours: off except the breathing pixels (E186), wake up via encoder.
 - **Own symbol language:** Few own icons (drop, thermometer, fog cloud, wave) plus numbers instead of scrolling text. **In addition short text labels** for everything a press triggers (E61). With a small pixel font about 10–12 characters fit in a line, so the labels must stay short.
 - **RGB** (E38): Houkem P1.25, 64 × 32 pixels, visible area 80 × 40 mm. Details in [led_matrix](../hardware_design/display_and_controls/led_matrix.md).

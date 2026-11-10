@@ -126,7 +126,7 @@ Two English words have several meanings here and are never used alone: â€œlevelâ
 | Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
 | Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |
 | Karussell | carousel | The row of status pages and special pages, level 1 of the [interaction concept](../ux_design/interaction_concept.md) |
-| Nachtruhe | quiet hours | Time in which the display is off and only real emergencies make a sound |
+| Nachtruhe | quiet hours | Time in which the display is off except the breathing pixels (E186) and only real emergencies make a sound |
 | Paginierung | pagination | Row of dots that shows the pages while the encoder turns |
 | Probealarm | test alarm | Alarm that the web app sends through all channels (E27) |
 | Push-Nachricht | push notification | |
