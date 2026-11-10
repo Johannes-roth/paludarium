@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Alarm levels, escalation across all channels, acknowledging and false alarms, alarm channels at a glance, worked-through cases and test alarm.
-decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E170]
+decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E170, E174]
 ---
 # Alarms
 
@@ -15,7 +15,7 @@ decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E170]
 | **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for 2 days | Status pixels yellow | Push, then escalation |
 | **Alarm** | Temperature critical, leak | Status pixels red | Push, fast escalation up to the piezo (the sounder in the device, [sound_design](sound_design.md)) |
 
-**Limits** are set per measured value in the web app: the levels upward and downward, what counts as “worse” and the reminder times. They are freely adjustable, without fixed bounds in the firmware (E52). The device stores a copy because the escalation runs locally. What counts as “worse” is still open ([open_questions](../project/open_questions.md)).
+**Limits** are set per measured value in the web app: the levels upward and downward, what counts as “worse” and the reminder times. They are freely adjustable, without fixed bounds in the firmware (E52). The device stores a copy because the escalation runs locally.
 
 **Starting values of the limits** (E166):
 
@@ -68,7 +68,7 @@ In both cases the device itself speaks up at some point.
 Some conditions cannot be fixed right away, e.g. in high summer the tank is 2 °C too warm for a day. Then the alarm should not come back every half hour. Therefore:
 
 - Acknowledging confirms: “I have seen it.” After that the alarm is quiet **until the situation gets worse** or the value is normal again. The cause is of course not fixed by this, and the alarm page stays up for that long (E63).
-- **“Worse” has a fixed definition**, otherwise the alarm would go off again at every tenth of a degree: The next level is reached (warning becomes alarm), or the value moves further away by a fixed amount, e.g. 1 °C. Then a new escalation starts immediately, which can be acknowledged again.
+- **“Worse” has a fixed definition**, otherwise the alarm would go off again at every tenth of a degree: The next level is reached (warning becomes alarm), or the water temperature moves 1 °C further away than at the moment of “Seen” (E174). For all other measured values only the next level counts. Then a new escalation starts immediately, which can be acknowledged again.
 - **Reminders only rarely and depending on severity:** For a warning at most one reminder the next morning, if it is still the case then. For an alarm after 4 h (E167).
 - An alarm ends only when the measured value is safely back in the normal range (with hysteresis).
 - **There is no separate mute** (V34). Whoever takes care of a problem stands at the tank and turns maintenance mode on. It suppresses the matching alarms, with an expiry time. A leak and faults of the device come through anyway (E124).

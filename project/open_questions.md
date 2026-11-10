@@ -103,7 +103,6 @@ decisions: [E47, E127, E132, E134]
 
 ### Firmware and operation
 - [ ] **Check every firmware rule against E159** (point 7): In D1 every firmware rule from [decisions](decisions.md), the [firmware](../software_design/firmware/) concept and the “Firmware implications” of the [connection table](../hardware_design/connection_table.md) becomes a requirement. Claude checks each one against E159 and proposes in one list which can be merged, simplified or deleted, e.g. E141 (note per element, approx. 2 s, count per element, special handling of brownouts). The rules stay valid until then. *Waits for:* D1.
-- [ ] **What counts as “worse”** (E16): fixed amount per reading, e.g. 1 °C for the temperature.
 - [ ] **Which actions** go into the device menu (candidates: fog, refill, fertilize), and which parts into the component test (E51, E65)?
 - [ ] **Procedure of the calibration in the web app** (E54): set the steps for pumps and conductivity probe. The pumps are calibrated at setup and after a hose change.
 
