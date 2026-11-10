@@ -25,7 +25,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 
 | Step | What | Status |
 |---|---|---|
-| 5 | Breadboard following the priorities below | **next**, as soon as the parts are here. Before that, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
+| 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here except the Pololu converters from Eckstein (user, 10.11.2026), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
 | 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A, part B, C1, C2a, C2b, C2c, C2d, C2e, C2f, C2g, C3a, C3b, C3c, C4a, C4b, C4c, C5a, C5b, C5c and C5d done.** Open: the documentation review after C5 (E139), in three steps ([below](#part-c-translation-into-english-e125)), and topics 2 and 3 of the review of the way of working ([below](#review-of-the-way-of-working)) |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
 
@@ -101,7 +101,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 
 | Prio | Task | Note |
 |---|---|---|
-| 1 | Test the display | The delivery from China has arrived. Checklist in [led_matrix](../hardware_design/display_and_controls/led_matrix.md) |
+| 1 | Test the display | First tests with the ESP32 done (02. and 03.11.2026, slow output without level shifters): drive, pixel order and orientation are known. Open: the fast output with DMA and grayscale on the final pins with level shifters, current draw. Checklist in [led_matrix](../hardware_design/display_and_controls/led_matrix.md) |
 | 2 | Rotary encoder → simple operation on the device (MVP)<br>CO2 control | Encoder: the Elma E33 on its breakout board right away, also on the breadboard (E117, [encoder](../hardware_design/display_and_controls/encoder.md))<br>CO2: solenoid valve via D4184 ([co2](../hardware_design/actuators/co2.md)). **The valve is the first load that can harm the animals:** main switch, watchdog, MCP23017, RTC and the fuse holders therefore already belong to Prio 2 |
 | 3 | Integrate existing hardware: circulation pump and fogger | [circulation_pump](../hardware_design/actuators/circulation_pump.md), [fogger](../hardware_design/actuators/fogger.md) |
 | 4 | Water level and dosing system (ATO, fertilizer)<br>Measure the temperature | Water level and dosing: [water_level](../hardware_design/sensors/water_level.md), [dosing_pumps](../hardware_design/actuators/dosing_pumps.md), [reservoirs](../industrial_design/reservoirs.md)<br>Temperature: 2× DS18B20 ([temperature](../hardware_design/sensors/temperature.md)), only measure and display, no control yet |
