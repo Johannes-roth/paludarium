@@ -20,8 +20,38 @@ import re
 import sys
 import urllib.parse
 
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import CODE, LINK, ROOT, md_files, read, report  # noqa: E402
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+CODE = re.compile(r"`[^`]*`")
+
+
+def read(path):
+    with open(os.path.join(ROOT, path), encoding="utf-8") as f:
+        return f.read()
+
+
+def rel(path):
+    """Path relative to the repository root, with forward slashes."""
+    return os.path.relpath(os.path.abspath(path), ROOT).replace(os.sep, "/")
+
+
+def md_files(include_archive=False):
+    for dp, dn, fn in os.walk(ROOT):
+        dn[:] = [d for d in dn if d != ".git" and (include_archive or rel(os.path.join(dp, d)) != "archive")]
+        for f in fn:
+            if f.endswith(".md"):
+                yield rel(os.path.join(dp, f))
+
+
+def report(findings, title):
+    """Print findings, return exit code."""
+    if findings:
+        print(f"{title}: {len(findings)} finding(s)")
+        for f in findings:
+            print("  " + f)
+        return 1
+    print(f"{title}: OK")
+    return 0
 
 _anchors = {}
 

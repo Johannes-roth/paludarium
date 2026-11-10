@@ -4,7 +4,6 @@ Project context for Claude in `hardware_design/`. Claude Code loads this file wh
 
 ## Where to find what
 
-- **Pins, connections, part values:** only in [`connection_table.md`](connection_table.md). Whoever writes firmware reads the section “Firmware implications” there.
 - **Assembly plan and machine-readable netlist:** [`assembly_plan/`](assembly_plan/README.md), generated from the connection table. After every change to the table run `python3 hardware_design/assembly_plan/build.py` and commit the generated files along with it. If the script reports warnings, these are inconsistencies in the table.
 - **What happens when a part fails:** [`failure_analysis.md`](failure_analysis.md).
 - **What is ordered (Prio 1–4):** [`procurement/order_list.md`](procurement/order_list.md), compiled by hand from the parts lists of the connection table.

@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Rules for the documentation with the three kinds of content, general rules, frontmatter, the overview without index.md, change log and the checklist for the documentation review.
-decisions: [E47, E127, E128, E129, E132, E133, E134, E136]
+decisions: [E47, E127, E128, E129, E132, E133, E134, E136, E188]
 ---
 # Rules for the documentation
 
@@ -32,7 +32,7 @@ The concept grows organically over many conversations. So that it stays clear an
 5. **If a topic file gets too long or a topic gets big**, it gets its own file in the matching area, with an English name without a number in snake_case (lowercase, words joined with an underscore, e.g. `order_list.md`, E128), and frontmatter with a `description` (see “Frontmatter”).
 6. **Every change to the content** gets an entry in the [change log](../log.md). Git shows when a file changed (`git log -1 -- <file>`). Only the [connection table](../hardware_design/connection_table.md) has a date in the frontmatter (`updated`), because `build.py` writes it into the assembly plan as the “as of” date (E132). Long status lines at the top of the files no longer exist.
 7. **Technical terms** are explained briefly the first time they appear in a file. The [glossary](glossary.md) collects the most important terms for looking up (from part C on German–English, E125), but does not replace the explanation in the file.
-8. Findings that violate these rules are collected in [open_questions](open_questions.md), “Review”, under “Findings for the documentation review” and worked off in the documentation review. Reports of completed reviews are in the [archive](../archive/).
+8. **Findings** that violate these rules or are outdated, noticed while working: **unambiguous** ones (only one right solution, nobody has to decide, e.g. a dead link, a term that does not match the glossary, a value that contradicts the connection table) are fixed in the same PR, as a commit of their own, and named in the PR under “Funde”. The content of a decision in [decisions](decisions.md) is never changed on the side. **All others** go to [open_questions](open_questions.md), “Review”, under “Findings for the documentation review”, with the step that works them off or “at the next documentation review”. No finding stays only in the PR or in the chat, they are lost after the merge (E188). Reports of completed reviews are in the [archive](../archive/).
 9. **Material from outside** (manuals, datasheets, photos) is not in the repo. The file that uses it names it in the section “Sources” with a link and records the values we rely on (E129).
 
 ## Conventions

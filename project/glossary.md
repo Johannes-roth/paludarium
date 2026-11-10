@@ -308,11 +308,10 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Fund (aus einem Review oder einer Prüfung) | finding | Something a review or a check script found. Open ones are collected in [open_questions](open_questions.md), “Review” |
 | Kurzbegründung | short reason | Third column of the table in [decisions](decisions.md) |
 | Leitprinzipien | guiding principles | The seven principles in the [overview](overview.md) that stand above all single decisions |
-| Prüfskript | check script | Script in [`tools/`](../tools/README.md) that checks a translation step before it is called done (E137) |
+| Prüfskript | check script | Script in [`tools/`](../tools/README.md) that checks the repo, e.g. its links (E137, E188) |
 | Stufenplan (Temperatur) | temperature stage plan | The four stages of heating and cooling in the [project plan](project_plan.md), see Stufe |
 | Technik-Review | technical review | Review of whether the parts fit together and what happens when one fails ([review](review.md), E107). Not the documentation review (Doku-Review) |
 | Themendatei | topic file | File that describes the current state of one topic (`type: topic`) |
-| Übersetzungsschritt | translation step | One of the steps C2a, C2b, … of part C, run by [translation_steps](translation_steps.md) (E137) |
 | Umbau (des Repos) | restructuring | The restructuring of the repo in parts A to D ([project plan](project_plan.md), E107). “Umbau” in the title of a PR stays German |
 | von Claude gewählt, von Claude vorgeschlagen | chosen by Claude, proposed by Claude | Notes on where a decision comes from, followed by “Bestätigung im PR” (confirmation in the PR) or “vom Nutzer bestätigt” (confirmed by the user). See user's wish |
 | Vorlage | template | Text that the user copies into a chat to start a task ([working_with_claude](working_with_claude.md)) |

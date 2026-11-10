@@ -1,12 +1,12 @@
 ---
 type: topic
-status: current
+status: archive
 description: "Procedure for Claude in every translation step of part C and in the review afterwards: rules, checks, content of the PR, condition for “done”."
 decisions: [E125, E136, E137, E138, E139]
 ---
 # Translation steps in part C
 
-This file is for Claude. The user starts a step of part C in the [project_plan](project_plan.md#restructuring-of-the-repo-e107) with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation), e.g. “Übersetzungsschritt C2b” or “Review C2b”. This file says what Claude then does (E137). In the following, “the step” is the step that the user names.
+This file is for Claude. The user starts a step of part C in the [project_plan](../project/project_plan.md#restructuring-of-the-repo-e107) with a line from [working_with_claude](../project/working_with_claude.md), e.g. “Übersetzungsschritt C2b” or “Review C2b”. This file says what Claude then does (E137). In the following, “the step” is the step that the user names.
 
 ## For both
 
@@ -14,9 +14,9 @@ This file is for Claude. The user starts a step of part C in the [project_plan](
 - Never write the token into files, commits or PR texts, and do not repeat it in the chat.
 - Talk to GitHub via the REST API. GraphQL is blocked in the sessions, so `gh pr …` commands often do not work, `gh api repos/…` does.
 - Read:
-  - in [decisions](decisions.md) E125, E136, E137 and E138
-  - the [glossary](glossary.md) completely
-  - the step in the [project_plan](project_plan.md#restructuring-of-the-repo-e107), with the list of its files and the notes on it
+  - in [decisions](../project/decisions.md) E125, E136, E137 and E138
+  - the [glossary](../project/glossary.md) completely
+  - the step in the [project_plan](../project/project_plan.md#restructuring-of-the-repo-e107), with the list of its files and the notes on it
   - [`tools/README.md`](../tools/README.md)
   - `hardware_design/CLAUDE.md`, if the step has files there
 
@@ -26,8 +26,8 @@ This file is for Claude. The user starts a step of part C in the [project_plan](
 
 - **Precondition:** The steps before this one in the project_plan are merged, as are PRs with decisions that the step needs, and no PR for another step of part C is open. If not, ask first.
 - Also read:
-  - in [doc_rules](doc_rules.md) rule 2 and “Frontmatter”
-  - in [open_questions](open_questions.md) under “Review” the findings for the step
+  - in [doc_rules](../project/doc_rules.md) rule 2 and “Frontmatter”
+  - in [open_questions](../project/open_questions.md) under “Review” the findings for the step
 - Branch `claude/<step>-<short-description>`, e.g. `claude/c2b-ux-industrial`, never directly on `main`.
 - Open a draft PR early:
   - Title: `[Claude] Umbau <Schritt>: …`
@@ -51,8 +51,8 @@ Do not:
 - change the check scripts to make a finding go away
 
 **Findings** (what you notice while translating, in the files of the step or elsewhere, also errors in the original): **Nothing may get lost.** A finding that is named only in the PR or in the chat is lost after the merge (C2d to C3a, found on 06.11.2026).
-- **Unambiguous** (there is only one right solution and nobody has to decide anything, e.g. a term that does not match the glossary, an outdated reference, a label missing in the glossary, a value that contradicts the connection table): fix it in the step, also outside the files of the step (in translation steps an exception to “Do not tidy up outdated content on the side” in `CLAUDE.md`, user, 06.11.2026). As its own commit, not in `.git-blame-ignore-revs`, and in the PR under “Funde” with the commit. Exception: The content of a decision in [decisions](decisions.md) is never changed on the side, there it is always a finding (next point).
-- **Not unambiguous** (needs a decision, a check on the part or in the datasheet, or is too big for the step): a finding in [open_questions](open_questions.md), “Review”, under “Findings for the documentation review” (rule 8 in [doc_rules](doc_rules.md)), with the step that works it off (e.g. “for C5”) or “at the next documentation review”. In the PR under “Funde” with the place in open_questions. If an item in open_questions already covers it, extend that item instead of opening a new one.
+- **Unambiguous** (there is only one right solution and nobody has to decide anything, e.g. a term that does not match the glossary, an outdated reference, a label missing in the glossary, a value that contradicts the connection table): fix it in the step, also outside the files of the step (in translation steps an exception to “Do not tidy up outdated content on the side” in `CLAUDE.md`, user, 06.11.2026). As its own commit, not in `.git-blame-ignore-revs`, and in the PR under “Funde” with the commit. Exception: The content of a decision in [decisions](../project/decisions.md) is never changed on the side, there it is always a finding (next point).
+- **Not unambiguous** (needs a decision, a check on the part or in the datasheet, or is too big for the step): a finding in [open_questions](../project/open_questions.md), “Review”, under “Findings for the documentation review” (rule 8 in [doc_rules](../project/doc_rules.md)), with the step that works it off (e.g. “for C5”) or “at the next documentation review”. In the PR under “Funde” with the place in open_questions. If an item in open_questions already covers it, extend that item instead of opening a new one.
 - Work off the existing findings for the step and delete them (rule 2 in doc_rules).
 
 If a file seems too difficult for the step (many safety statements, unclear passages), say so in the chat before you carry on.
@@ -68,11 +68,11 @@ If a file seems too difficult for the step (many safety statements, unclear pass
   - numbers and units
   - designators (R12, GPIO15, X5)
   - E and V numbers
-  - net names and everything in `backticks`, except the source tags at the end of a statement (`[Hersteller]`, `[gemessen]` etc.): They are translated, the words are in the [glossary](glossary.md#source-tags). `check_lines.py` reports them as finding “code”, that goes into the PR
+  - net names and everything in `backticks`, except the source tags at the end of a statement (`[Hersteller]`, `[gemessen]` etc.): They are translated, the words are in the [glossary](../project/glossary.md#source-tags). `check_lines.py` reports them as finding “code”, that goes into the PR
   - link targets
   - part numbers from manufacturers, also with a comma (e.g. “MKDS 3/2-5,08”)
   - labels on the sockets (E80), they only change in C5
-- **Interface texts** (buttons, menus, messages on the matrix and in the web app, names in Apple Home, mostly in quotation marks): translate them, the interface is English (E138). List each one in the PR under “Texte der Oberfläche”: German, English, number of characters. Then search for every label in the whole repo (except `archive/`), also without quotation marks (in C2c “Erledigt” was missing from a list “(Gesehen, Erledigt, …)”). Every label goes into the glossary (like “freigeben” → “Re-enable”). Name places in files that are still German only in the PR, no finding in open_questions: The step in which the file comes up finds the label in the glossary. A label on the matrix with more than about 12 characters goes into the item “Pixel font and labels” in [open_questions](open_questions.md). Not meant are names of sections of other files (references).
+- **Interface texts** (buttons, menus, messages on the matrix and in the web app, names in Apple Home, mostly in quotation marks): translate them, the interface is English (E138). List each one in the PR under “Texte der Oberfläche”: German, English, number of characters. Then search for every label in the whole repo (except `archive/`), also without quotation marks (in C2c “Erledigt” was missing from a list “(Gesehen, Erledigt, …)”). Every label goes into the glossary (like “freigeben” → “Re-enable”). Name places in files that are still German only in the PR, no finding in open_questions: The step in which the file comes up finds the label in the glossary. A label on the matrix with more than about 12 characters goes into the item “Pixel font and labels” in [open_questions](../project/open_questions.md). Not meant are names of sections of other files (references).
 - **Frontmatter:** The `description` is translated too, the values of `type` and `status` are English since C2a and stay as they are (E136).
 - **Keep safety statements exactly as strong as in the original:** muss (must), nie (never), nur (only), sofort (immediately), höchstens (at most), mindestens (at least), erst wenn (only when). Do not change:
   - negations, conditions, sequences, limits
