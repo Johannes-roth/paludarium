@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Operation on the device following Calm Tech: what you can do on the device, the three states of the display, the status pixels and the LED matrix."
-decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116, E176, E180]
+decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116, E176, E180, E186]
 ---
 # Operation on the device
 
@@ -68,7 +68,7 @@ On the device there is only what you need on site. In daily use the web app is t
 ### LED matrix
 
 - **Lights up only when there is something to report or when the encoder is used.** Exception: During maintenance the maintenance page stays on (E64).
-- Automatic dimming via ambient light sensor (LED matrices are often still bright at the lowest level).
+- Automatic dimming via ambient light sensor (LED matrices are often still bright at the lowest level). If the sensor does not answer, the brightest step (E186).
 - Quiet hours: off except the breathing pixels (E186), wake up via encoder.
 - **Own symbol language:** Few own icons (drop, thermometer, fog cloud, wave) plus numbers instead of scrolling text. **In addition short text labels** for everything a press triggers (E61). With a small pixel font about 10–12 characters fit in a line, so the labels must stay short.
 - **RGB** (E38): Houkem P1.25, 64 × 32 pixels, visible area 80 × 40 mm. Details in [led_matrix](../hardware_design/display_and_controls/led_matrix.md).

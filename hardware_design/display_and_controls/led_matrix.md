@@ -195,7 +195,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 - [ ] Measure the voltage at the terminals of the power supply at full white: is the drop of 0.35 V in the power supply or in the cable?
 - [ ] Reddish white: white balance in the firmware as soon as there is grayscale.
 - [ ] Fast output with grayscale (BCM) and DMA, on the pins of the [connection table](../connection_table.md) and with the level shifters (74HCT245): does the DP5125F still run without a start configuration, does the image show flicker or sporadic errors?
-- [ ] Lowest brightness in the dark bedroom: comfortable or still too bright?
+- [ ] Lowest brightness in the dark bedroom: comfortable or still too bright? The breathing pixels stay on at night (E186).
 - [ ] Does the display flicker when Wi-Fi and Matter run at the same time?
 - [x] Determine the type of the POWER1 socket, get the mating connector. Result (28.10.2026): the mating connector is on the supplied cable, the other end gets JST-XH (E99).
 
