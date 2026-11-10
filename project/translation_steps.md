@@ -6,7 +6,7 @@ decisions: [E125, E136, E137, E138, E139]
 ---
 # Translation steps in part C
 
-This file is for Claude. The user starts a step of part C in the [project_plan](project_plan.md#part-c-translation-into-english-e125) with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation), e.g. “Übersetzungsschritt C2b” or “Review C2b”. This file says what Claude then does (E137). In the following, “the step” is the step that the user names.
+This file is for Claude. The user starts a step of part C in the [project_plan](project_plan.md#restructuring-of-the-repo-e107) with a line from [working_with_claude](working_with_claude.md#templates-for-part-c-translation), e.g. “Übersetzungsschritt C2b” or “Review C2b”. This file says what Claude then does (E137). In the following, “the step” is the step that the user names.
 
 ## For both
 
@@ -16,7 +16,7 @@ This file is for Claude. The user starts a step of part C in the [project_plan](
 - Read:
   - in [decisions](decisions.md) E125, E136, E137 and E138
   - the [glossary](glossary.md) completely
-  - the step in the [project_plan](project_plan.md#part-c-translation-into-english-e125), with the list of its files and the notes on it
+  - the step in the [project_plan](project_plan.md#restructuring-of-the-repo-e107), with the list of its files and the notes on it
   - [`tools/README.md`](../tools/README.md)
   - `hardware_design/CLAUDE.md`, if the step has files there
 

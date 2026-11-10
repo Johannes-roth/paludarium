@@ -244,7 +244,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 
 ## Source tags
 
-The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text, translated in the files in the order of part C. Names, part numbers, revisions and dates in a tag stay as they are, e.g. `[Zensui, Mail 26.10.2026]` → `[Zensui, email 26.10.2026]`.
+The tags in backticks that say where a value comes from, used at the end of a statement. Written in English like the rest of the text. Names, part numbers, revisions and dates in a tag stay as they are, e.g. `[Zensui, Mail 26.10.2026]` → `[Zensui, email 26.10.2026]`.
 
 | German | English | Meaning |
 |---|---|---|
