@@ -159,7 +159,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Beenden | End | Button on the maintenance page (E56) |
 | Beim Aufwachen | Waking Up | Apple's own name of the automation in the Shortcuts app, not a text of ours |
 | CO2 | CO2 | Page of the component test, label on the socket X15 (E80) |
-| Details | Details | Candidate for the second option on the alarm page |
+| Details | Details | Rejected as a general second option on the alarm page (E175) |
 | Düngen | Fertilize | Menu entry |
 | Dünger | Fertilizer | Page of the component test |
 | Erledigt | Done | Button in a notification |
@@ -175,7 +175,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
 | Info | Info | Menu entry |
 | kritische Hinweise | Critical Alerts | Apple's own name of the notifications that break through Focus modes, not a text of ours (V13) |
-| Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Proposed warning for the continuous run time of the cooler |
+| Kühler kommt nicht nach, Raum zu warm? | Cooler can't keep up, room too warm? | Rejected warning for the continuous run time of the cooler (E162, V89) |
 | Leck GPB2 | Leak GPB2 | Example of an unclear label on the device (E113) |
 | Lecksensor | Leak sensor | Page of the component test (E177) |
 | Leitwert | Conductivity | Status page |
@@ -216,7 +216,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | unsicher | uncertain | Mark of a conductivity value that is not reliable ([control](../software_design/firmware/control.md)) |
 | Ventil undicht | Valve leaking | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Verbindungen | Connections | Entry of the info menu |
-| Wartung | Maintenance | Page and switch in Apple Home, candidate for the second option on the alarm page |
+| Wartung | Maintenance | Page and switch in Apple Home. Not a second option on the alarm page (E175) |
 | Wartung starten | Start maintenance | Menu entry and button in a push notification |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
