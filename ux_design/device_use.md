@@ -37,7 +37,7 @@ On the device there is only what you need on site. In daily use the web app is t
 | **Clear an ATO error** | On the device and in the web app (E53). A timeout usually means reservoir empty or sensor dirty, this can also be cleared remotely | Error page, button “Re-enable” |
 
 **Deliberately not on the device** (V36, V39):
-- **Calibration** of pumps and conductivity probe: guided in the web app, the device only carries it out (E54).
+- **Calibration** of pumps, conductivity probe and the offset of the temperature probes: guided in the web app, the device only carries it out (E54, E179).
 - **Entries** such as reservoir filled, sensors cleaned, water change: on the phone (E55).
 - **Test alarm:** button in the web app (E27).
 - Trigger and reset the **day start** and **end the day early**: web app, additionally Apple Home (E18, E50, E180).
