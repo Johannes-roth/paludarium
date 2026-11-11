@@ -39,6 +39,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Home-Hub | home hub | Device that runs Apple Home automations at home, here an Apple TV |
 | Koppeln, Kopplungscode | pairing, pairing code | Adding the device to Apple Home: the Home app scans the code on the sticker and hands over the Wi-Fi credentials ([AH-S01](../software_design/requirements/apple_home.md#ah-s01)) |
 | Kühlkörperfühler | heat-sink sensor | DS18B20 on the heat sink of the Peltier cooler |
+| Kurzbefehl | shortcut | Button of one's own in Apple's Shortcuts app on the iPhone. Here four of them start and end the day through the backend (E209, [apple_home](../software_design/apple_home.md#shortcuts-for-the-day)) |
 | Laufzeitgrenze, Laufzeitwächter | run-time limit, run-time monitor | How long the ATO pump may run per refill operation and per day, and the firmware rule that watches it (E31) |
 | Leckagesensor | leak sensor | Sensor on the backpack bottom that reports water |
 | Leitwert | conductivity | Electrical conductivity of the water, measured by the EZO-EC |
@@ -146,7 +147,7 @@ Two English words have several meanings here and are never used alone: “level�
 
 ## Interface texts
 
-Texts on the matrix, in the web app and in Apple Home are English (E138). Most labels are provisional. On the matrix a line has about 10–12 characters ([device_use](../ux_design/device_use.md)). Sorted alphabetically by the German text.
+Texts on the matrix, in the web app, in Apple Home and of the shortcuts are English (E138). Most labels are provisional. On the matrix a line has about 10–12 characters ([device_use](../ux_design/device_use.md)). Sorted alphabetically by the German text.
 
 | German | English | Where |
 |---|---|---|
@@ -209,9 +210,11 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |
 | Stoppen | Stop | Button on the page of a running action (E57) |
-| Tag beginnt | Day starts | Switch in Apple Home |
-| Tag endet | Day ends | Switch in Apple Home, ends the day early (E180) |
-| Tag starten | Start day | Example of a convenience function in Apple Home, also in the web app ([apple_home](../software_design/apple_home.md)) |
+| Tag beenden | End day | Shortcut on the iPhone that starts “Day ends” (E209) |
+| Tag beginnt | Day starts | Signal that starts the day ([FW-O01](../software_design/requirements/firmware.md#fw-o01)), from the shortcut “Start day” or the web app |
+| Tag endet | Day ends | The early end of the day (E180), from the shortcut “End day” or the web app |
+| Tag fortsetzen | Resume day | Shortcut on the iPhone that switches “Day ends” off again (E209) |
+| Tag starten | Start day | Shortcut on the iPhone, also run by the automation “Waking Up”, and button in the web app (E209) |
 | Tank aufgefüllt? | Reservoir refilled? | Rejected question after a reservoir change (V38) |
 | Tank sitzt | reservoir seated | Rejected contact at the reservoir, see [reservoirs](../industrial_design/reservoirs.md) |
 | Temp. hoch | Temp. high | Example of an alarm title |
@@ -228,6 +231,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Watchdog gibt nicht frei | Watchdog does not enable | Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
+| Weiterschlafen | Sleep in | Shortcut on the iPhone that resets the day start (E209, [FW-O03](../software_design/requirements/firmware.md#fw-o03)) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
 
 ## Tank and enclosure

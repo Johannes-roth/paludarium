@@ -33,13 +33,13 @@ These principles stand above all individual decisions. If a new question comes u
 │ LAYER 3 · CLOUD PLATFORM (convenience, memory)               │
 │ Backend: measurement history, event log, reminders, settings,│
 │ alive-signal monitor (alive signal), push notifications      │
-│ Web app (PWA) on iPhone & iPad                               │
+│ Web app (PWA) and shortcuts on iPhone & iPad                 │
 └───────────────▲──────────────────────────────────────────────┘
                 │ Device establishes the connection from inside to outside
 ┌───────────────┴──────────────────────────────────────────────┐
 │ LAYER 2 · HOME NETWORK (coordination, local)                 │
 │ Apple TV as home hub · Matter over Wi-Fi                     │
-│ iPhone wake-up automation · Matter outlet (tank lamp)        │
+│ Light automations · Matter outlet (tank lamp)                │
 └───────────────▲──────────────────────────────────────────────┘
                 │ Matter
 ┌───────────────┴──────────────────────────────────────────────┐
@@ -52,7 +52,7 @@ These principles stand above all individual decisions. If a new question comes u
         External desktop power supply (behind the cabinet)
 ```
 
-If layer 3 fails, statistics and reminders are missing. If layer 2 fails, you control things on the device itself and the light does not switch automatically. In no case does anything happen to the animals.
+If layer 3 fails, statistics, reminders and the shortcuts for the day are missing, the day starts at the fallback time. If layer 2 fails, you control things on the device itself and the light does not switch automatically. In no case does anything happen to the animals.
 
 The terms in the diagram, briefly explained: The **ESP32** is a small microcontroller with Wi-Fi, the “brain” of the device. The **RTC** (*Real-Time Clock*) is a clock with its own battery, it also keeps running without power and internet. The **watchdog** is a small supervisor chip: If the firmware no longer reports in, it switches the loads off and restarts. The **main switch** is an electronic switch in front of the critical loads, it is only on when the ESP32 and the watchdog agree. The device is operated with an **encoder**, a pressable rotary knob with detents, sounds come from a **piezo**, a small sounder. **Matter** is an open smart-home standard that the device uses to talk to Apple Home. The **home hub**, here an Apple TV, runs the Apple Home automations at home. The **PWA** is a website that behaves like an app on the home screen. With the **alive signal** the device reports to the backend at regular intervals, if the report is missing, the alive-signal monitor warns. For looking things up, these and further terms are in the [glossary](glossary.md).
 

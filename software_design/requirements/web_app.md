@@ -1,14 +1,14 @@
 ---
 type: requirements
 status: current
-description: "Requirements for the web app of the platform, each with ID, decision, criterion and stage: operation, calibration, settings, entries, views, and the app on iPhone and iPad."
-decisions: [E24, E27, E50, E52, E53, E54, E55, E179, E205, E206]
+description: "Requirements for the web app of the platform, each with ID, decision, criterion and stage: operation, calibration, settings, entries, views, and the app on iPhone and iPad with the key for the shortcuts."
+decisions: [E24, E27, E50, E52, E53, E54, E55, E179, E205, E206, E209]
 ---
 # Web app requirements
 
 What the web app of the platform must offer, one row per requirement. The columns and the rules for IDs and values are in [doc_rules](../../project/doc_rules.md#requirements), “Requirements”. Why it is a web app and not a native app is in [platform](../platform.md#app-or-web-app), the reasons in [decisions](../../project/decisions.md).
 
-In daily use the web app is the control center (E50): everything that can be triggered or set in Apple Home works here too, and everything from the device that makes sense without standing in front of it. What stays on the device is [WA-O08](#wa-o08). The web app is only the window: rules and calculations are in the [backend](backend.md) or on the device ([firmware](firmware.md)), the web app shows and passes on.
+In daily use the web app is the control center (E50): everything that can be triggered in Apple Home or with the shortcuts on the iPhone (E209) works here too, and everything from the device that makes sense without standing in front of it. What stays on the device is [WA-O08](#wa-o08). The web app is only the window: rules and calculations are in the [backend](backend.md) or on the device ([firmware](firmware.md)), the web app shows and passes on.
 
 The sections: O operation, C calibration, S settings, E entries, V views, A the app on iPhone and iPad.
 
@@ -22,7 +22,7 @@ The sections: O operation, C calibration, S settings, E entries, V views, A the 
 
 | ID | Requirement | Decision | Counts as met when … | Stage |
 |---|---|---|---|---|
-| <a id="wa-o01"></a>WA-O01 | The web app must offer to start the day and to reset the day start ([FW-O01](firmware.md#fw-o01), [FW-O03](firmware.md#fw-o03)), and to end the day early and switch that off again ([FW-O04](firmware.md#fw-o04)), with the same effect as the switches “Day starts” and “Day ends” in Apple Home ([AH-E02](apple_home.md#ah-e02), [AH-E03](apple_home.md#ah-e03)) | E18, E50, E180 | Test: each button sends its command, the state shown follows the answer of the device | SW 3 |
+| <a id="wa-o01"></a>WA-O01 | The web app must offer to start the day and to reset the day start ([FW-O01](firmware.md#fw-o01), [FW-O03](firmware.md#fw-o03)), and to end the day early and switch that off again ([FW-O04](firmware.md#fw-o04)), with the same effect as the shortcuts “Start day”, “Sleep in”, “End day” and “Resume day” ([BE-C03](backend.md#be-c03)) | E18, E50, E180, E209 | Test: each button sends its command, the state shown follows the answer of the device | SW 3 |
 | <a id="wa-o02"></a>WA-O02 | The web app must offer the actions “Fog”, “Refill” and “Fertilize” ([FW-O09](firmware.md#fw-o09)) and, while an action or an automatic fog session runs, show its remaining time with “Stop” ([FW-O10](firmware.md#fw-o10)) | E57, E165 | Test: an action shows its remaining time, “Stop” sends the command, an action the device rejects in maintenance shows the rejection | SW 3 |
 | <a id="wa-o03"></a>WA-O03 | The web app must offer to start maintenance, to extend it with “+30 min” and to end it with “End” ([FW-O08](firmware.md#fw-o08)), and show its remaining time while it runs | E56, E165 | Test: start, extension and end send their commands, the remaining time follows the device | SW 3 |
 | <a id="wa-o04"></a>WA-O04 | The web app must offer “Seen” on every open warning and alarm of the device ([FW-A04](firmware.md#fw-a04)) | E16, E63 | Test: “Seen” sends the command, the message stays shown until the device reports its end | SW 3 |
@@ -71,3 +71,4 @@ The steps of each calibration are set in E179, the device carries them out and s
 | ID | Requirement | Decision | Counts as met when … | Stage |
 |---|---|---|---|---|
 | <a id="wa-a01"></a>WA-A01 | The web app must run on the home screen of iPhone and iPad (PWA, a website that behaves like an app), also on the go, with the login of [BE-A01](backend.md#be-a01). Each iPhone or iPad on which push is allowed registers for it ([BE-P01](backend.md#be-p01)). Push works only from the home screen, the web app says so where it is not set up. Its texts are English | E24, E138 | Test on an iPhone: added to the home screen and logged in, the test alarm arrives as a push, in the browser without the home screen the web app shows the notice | SW 3 |
+| <a id="wa-a02"></a>WA-A02 | The web app must create the key of the shortcuts ([BE-A02](backend.md#be-a02)) on request and show it only this once, together with the address of each of the four commands ([BE-C03](backend.md#be-c03)), and offer to revoke it. Creating a new key replaces the old one | E209 | Test: the key is shown once, the page shows it no more after reloading, a new key and revoking make the old one invalid | SW 4 |
