@@ -50,7 +50,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it ([FW-S53](../requirements/firmware.md#fw-s53)), advance warning before the end (E56). Maintenance survives a restart ([FW-S24](../requirements/firmware.md#fw-s24)) |
 | Power supply fails | Like a power outage | Power supply external and replaceable without tools; the alive-signal monitor in the cloud warns (E170) |
 | **CO2 valve stays open** | **Danger to life for animals** | Throttled flow, main switch. The device does not detect it, because it has no pH sensor (E33, [ph](../../hardware_design/sensors/ph.md)) |
-| CO2 cylinder empty | Plants get no CO2, harmless for animals | Accepted: noticed at the weekly pH measurement and at the glance at the bubble counter, the platform reminds to check the cartridge (E172) |
+| CO2 cylinder empty | Plants get no CO2, harmless for animals | Accepted: noticed at the weekly pH measurement and at the glance at the bubble counter, the platform reminds to check the cartridge ([BE-R04](../requirements/backend.md#be-r04), E172) |
 | Fan fails | Warm side of the Peltier overheats | Monitor the tach, switch off the Peltier ([FW-S38](../requirements/firmware.md#fw-s38)) |
 | Sensor faulty or contradictory | Wrong control | Redundancy, plausibility, safe state |
 | Water runs out of the tank | Empty tank | Conspicuously frequent refilling ([diagnostics](diagnostics.md)), ATO limited by the size of the reservoir (E7). No wired sensor under the tank (V58), optionally an Apple Home sensor ([apple_home](../apple_home.md)) |

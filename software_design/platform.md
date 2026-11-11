@@ -2,42 +2,20 @@
 type: topic
 status: current
 description: "Platform of backend and web app: what it must be able to do, backend candidates, alive-signal monitor, app or web app, phased plan and costs."
-decisions: [E23, E24, E25, E26, E27, E50, E52, E53, E54, E55, E179, E180]
+decisions: [E23, E24, E25, E26, E50, E55, E159, E170, E205]
 ---
 # Platform
 
 ## What the platform must be able to do
 
-In daily use the web app is the **control center** (E50). Everything that can be triggered or set in Apple Home also works here. From the device, everything that makes sense without standing in front of it is possible here. **Only on the device** is what you have to see on site: clearing the watchdog lockout (E53) and the component test ([device_use](../ux_design/device_use.md)).
+In daily use the web app is the **control center** (E50). Everything that can be triggered or set in Apple Home also works here. From the device, everything that makes sense without standing in front of it is possible here. **Only on the device** is what you have to see on site: clearing the watchdog lockout (E53) and the component test ([device_use](../ux_design/device_use.md), [WA-O08](requirements/web_app.md#wa-o08)).
 
-**Data and analysis**
-- **Store measured values** and display them over time.
-- **Import the measured values since 01.11.2026,** which the user records outside the repo while the tank runs without the device (user, 10.11.2026, [paludarium](../industrial_design/paludarium.md#operation-until-the-device-takes-over)).
-- **An event log on a timeline:** automatic events from the device (diagnostics, alarms, failures, maintenance mode) and manual entries (weekly pH measurement, drop tests such as KH, calibration values of the handheld pH meter, fertilizing, water change, reservoir refilled, CO2 cartridge changed, sensors cleaned). No stand-alone solution can do exactly that.
-- **Entries after maintenance mode:** When it ends, a push notification arrives, you enter what was done. A reservoir change without maintenance mode is also entered here (E55).
-- **Reminders:** partly by calendar (e.g. weekly pH measurement, monthly KH test, checking the CO2 cartridge 30 days after its change, E172, E173), partly as needed (e.g. conductivity trend → water change due soon).
-- **Long-term diagnostics** (evaporation, trends, consumption, course of the manual pH measurements, optionally CO2 content from pH and KH).
+What the platform must do is in the requirements, one row each with its values:
 
-**Settings that go to the device** (the device stores a copy)
-- Fallback time for the day start, light duration, fog and the start of the quiet hours (E164).
-- Daily dose of fertilizer in ml, without a starting value (E187).
-- Switching points of heater and cooler, checked by the device ([control](firmware/control.md), E163).
-- **Limits per measured value:** levels (Reminder, Warning, Alarm) upward and downward and what counts as “worse” (e.g. +1 °C, E174). Freely adjustable, without fixed bounds in the firmware (E16, E52).
-- Escalation times per level, also the reminder after “Seen” ([alarms](../ux_design/alarms.md), E167).
+- **[Backend](requirements/backend.md):** store the measured values and the log of the device, import the values recorded before the device takes over, thin out old data, and calculate on-time, stock and CO2 content (section D), the reminders (R), the alive-signal monitor (M), the push notifications (P), passing commands and settings to the device (C) and the access (A).
+- **[Web app](requirements/web_app.md):** operating and triggering (O), the guided calibrations (C), the settings that go to the device (S), the entries in the event log (E), the views of state, history, messages and evaluations (V), and the app on iPhone and iPad (A).
 
-**Operating and triggering**
-- Trigger and reset the **day start** (E18), **end the day early** (E180).
-- **Actions** as on the device (e.g. fog, refill, fertilize) and **stopping a running action**, also an automatic fog session (E57).
-- Start, **extend** and end **maintenance mode** (E56).
-- **Guided calibration** of pumps, conductivity probe and the offset of the temperature probes, steps in E179. Switches maintenance mode on automatically, the device only carries it out (E54). For conductivity the web app shows the current measured value live. The EZO board stores the calibration itself, the device only sends the calibration commands (E69).
-- **Clear an ATO error** (E53).
-- **Show the watchdog lockout:** that it is locked out, why, and that it has to be cleared at the encoder (E53).
-- **Test alarm** via a button: test alarm through all channels, then showing which channel worked (E27).
-
-**In the background**
-- **Alive-signal monitor** (alive signal): warns if the device stops reporting ([below](#the-alive-signal-monitor)).
-- **Push notifications** to iPhone and iPad, with a way to react (“Seen”) that goes back to the device.
-- Access from **iPhone and iPad**, also on the go.
+The **event log** is the reason for a platform of our own: one timeline with the events of the device and what you enter yourself (weekly pH measurement, KH test, water change, reservoir refilled, CO2 cartridge changed …). No stand-alone solution can do exactly that. The entries also reset reminders and counters, e.g. the stock after “reservoir refilled” (E55). Clever functions of the platform only propose (E159, [BE-C02](requirements/backend.md#be-c02)).
 
 ## Yes, a server is needed
 
@@ -71,7 +49,7 @@ Every additional account, every subscription, every changed pricing tier is a so
 ### What to watch out for
 
 - **Pausing on inactivity (Supabase Free):** As long as the device sends data, no problem. But in a long power outage during a vacation the backend would go to sleep, and with it the alive-signal monitor.
-- **Data volume:** Ten measured values per minute ≈ just over 5 million rows per year, which fills 500 MB in about a year. **Solution: condense old data** (last weeks per minute, after that 15-minute or hourly averages). From which age which resolution applies is open ([open_questions](../project/open_questions.md), “Data compaction”).
+- **Data volume:** Ten measured values per minute ≈ just over 5 million rows per year, which fills 500 MB in about a year. **Solution: thin out old data**, e.g. 15-minute or hourly averages after a few weeks ([BE-D03](requirements/backend.md#be-d03)).
 
 ## The alive-signal monitor
 
@@ -80,7 +58,7 @@ Every additional account, every subscription, every changed pricing tier is a so
 | **Internal (default):** scheduled function in our own backend checks “last seen” | No additional service | Alive-signal monitor and backend can fail together (bug, pausing, outage) |
 | **External (ideal state):** service like Healthchecks.io, the device additionally pings it | Independent of our own backend; power outage alarm also works with backend problems | Another account, another dependency |
 
-Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). After 15 min of silence a push notification “Device does not report” comes, and another one when the device reports again (E170).
+Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). When it warns is [BE-M01](requirements/backend.md#be-m01) (E170).
 
 ## App or web app?
 

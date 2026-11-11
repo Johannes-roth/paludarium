@@ -18,7 +18,7 @@ How the device refills (ATO, *auto top-off*) and fertilizes: both pumps are a DF
 | Evaporation (**assumption**, not yet measured) | approx. 2 l per week ≈ 285 ml per day |
 | From that | under 10 minutes running time per day, in several small refill operations, because sensor 1 starts and stops (E160) |
 
-- Evaporation of 2 l per week corresponds to just under 5 mm of water level per day. That is set rather high (fogger, open tank). Measure it in operation, the platform learns the real value anyway (see [diagnostics](../../software_design/firmware/diagnostics.md)).
+- Evaporation of 2 l per week corresponds to just under 5 mm of water level per day. That is set rather high (fogger, open tank). Measure it in operation, the platform shows the real value anyway as the RO water pumped per day ([WA-V04](../../software_design/requirements/web_app.md#wa-v04)).
 - Further requirements: control via the ESP32 (no ready-made device), as quiet as possible (bedroom), as compact as possible.
 
 ## Finding: volume

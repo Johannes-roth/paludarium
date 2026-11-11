@@ -41,8 +41,8 @@ Picture it like this: The router is a doorman who lets everything out from the i
 
 | Place | Data |
 |---|---|
-| **Device** | Control configuration (the settings in [platform](platform.md#what-the-platform-must-be-able-to-do), “Settings that go to the device”), current state, buffer of the measured values of the last days, pump counters (remaining amounts) |
-| **Cloud** | Entire history, event log (automatic + manual, e.g. the weekly pH measurement), calendar/reminders, long-term analyses |
+| **Device** | Control configuration (the settings of [WA-S01](requirements/web_app.md#wa-s01)), current state, buffer of the measured values of the last days, pump counters (amount pumped since refilling, [FW-L05](requirements/firmware.md#fw-l05)) |
+| **Cloud** | Entire history, event log (automatic + manual, e.g. the weekly pH measurement), reminders, remaining stock and other long-term analyses ([backend](requirements/backend.md)) |
 
 **Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. At least the last 14 days, in a ring buffer in the flash, the oldest is overwritten first (E171).
 
@@ -64,6 +64,6 @@ Details on diagnostics: [software_design/firmware/diagnostics.md](firmware/diagn
 **Most important insight:** Every push notification to an iPhone goes through Apple’s servers. Without internet there is in principle no push notification, whether app, web app or Apple Home. It follows that:
 
 - The **local alarm on the device** is the only tier that always works.
-- A **power outage in the house** cannot be reported by the device itself, because router and device are dead then. Only an **alive-signal monitor in the cloud** can detect that: “Nothing heard for 15 minutes → push notification ‘Device does not report’” (E170). The absence of data is itself a signal.
+- A **power outage in the house** cannot be reported by the device itself, because router and device are dead then. Only an **alive-signal monitor in the cloud** can detect that: if it hears nothing for a while, it sends the push notification “Device does not report” ([BE-M01](requirements/backend.md#be-m01), E170). The absence of data is itself a signal.
 
 Details: [ux_design/alarms.md](../ux_design/alarms.md).

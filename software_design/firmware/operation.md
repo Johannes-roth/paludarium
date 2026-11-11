@@ -38,23 +38,24 @@ Rationale: A shift of a few hours is unproblematic for most inhabitants of a pal
 - Everything manual has an expiry time ([FW-S56](../requirements/firmware.md#fw-s56)).
 - **Stop instead of waiting:** A running action can be stopped early, and so can a running automatic fog session ([FW-O10](../requirements/firmware.md#fw-o10)). This one session is dropped, the next one comes as usual. Heating, cooling, ATO and CO2 cannot be stopped this way, for that there is maintenance mode. Aborted amounts are not made up (E57, [FW-S03](../requirements/firmware.md#fw-s03)).
 - Every local change is reported immediately to Apple Home and the platform ([FW-L03](../requirements/firmware.md#fw-l03)). All touchpoints always show the same state.
-- **Events end up in the log** ([FW-L01](../requirements/firmware.md#fw-l01)): When maintenance mode ends, a push notification arrives, and in the web app you enter what was done (water change, sensors cleaned, reservoir refilled etc.). The entries reset the matching reminders and counters. You enter a reservoir change without maintenance mode in the web app. The device does not detect it (E55).
+- **Events end up in the log** ([FW-L01](../requirements/firmware.md#fw-l01)): When maintenance mode ends, a push notification arrives ([BE-R03](../requirements/backend.md#be-r03)), and in the web app you enter what was done (water change, sensors cleaned, reservoir refilled etc., [WA-E01](../requirements/web_app.md#wa-e01)). The entries reset the matching reminders and counters ([WA-E02](../requirements/web_app.md#wa-e02)). You enter a reservoir change without maintenance mode in the web app. The device does not detect it (E55).
 
 ## Regular maintenance
 
 | Interval | Task |
 |---|---|
 | Weekly | Measure pH with the external meter and enter it on the platform, a glance at the bubble counter of the CO2 (E172) |
+| 30 days after the last cartridge change | Check the CO2 cartridge at the pressure gauge, change it if it is empty ([co2](../../hardware_design/actuators/co2.md#cartridges-and-running-time), E172) |
 | Monthly (at one of the pH measurements) | KH drop test, dropped if the KH is below 2 °dKH (E173). Briefly wipe the prism tips of the level sensors |
 | Regularly | Rinse the top filter sponge in chamber 2 (coarse filter) in tank water; clean the cascade spillway with a brush before the flow suffers ([paludarium](../../industrial_design/paludarium.md)) |
-| Every 3–4 months | Replace the vibration plate of the Mistflow (in maintenance mode) |
+| Every 3 months | Replace the vibration plate of the Mistflow (in maintenance mode) |
 | Every few months (when refilling the reservoirs) | Clean the strainer of the reservoir base, fertilizer crystallizes easily (see [reservoirs](../../industrial_design/reservoirs.md)) |
 | Yearly | Visually inspect the BPT hose in the head of the ATO pump, replace it if flattened. Lift off the reservoir beforehand |
 | As needed | Calibrate peristaltic pumps (ml/min with a graduated cylinder) and calibrate conductivity probe, both guided in the web app (E54, E179, [FW-O11](../requirements/firmware.md#fw-o11)). Calibrate handheld pH meter (enter calibration values) |
 | After replacing a temperature probe | Offset calibration of both probes in the tank, guided in the web app (E179, [FW-O12](../requirements/firmware.md#fw-o12)) |
 | After a real leak | Dry the leak sensor and test it with a wet finger in the component test (E178) |
 
-The device can remind you of these tasks via the platform. What is done, you enter on the phone (E55). A test alarm exists only on a button press in the web app ([FW-A06](../requirements/firmware.md#fw-a06), E27).
+The platform reminds you of every task with a fixed interval, counted from your last entry of it ([BE-R04](../requirements/backend.md#be-r04), E206). What is done, you enter on the phone (E55). A test alarm exists only on a button press in the web app ([FW-A06](../requirements/firmware.md#fw-a06), E27).
 
 ## Open points
 

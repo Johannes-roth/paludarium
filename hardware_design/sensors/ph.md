@@ -35,7 +35,7 @@ An offset above ±30 mV at pH 7 points to a problem of the reference, even if th
 
 ## Consequence: no pH probe in the device (E33)
 
-**pH is measured once a week by hand with an external meter.** The value is recorded as a manual entry on the platform.
+**pH is measured once a week by hand with an external meter.** The value is recorded as a manual entry on the platform ([WA-E01](../../software_design/requirements/web_app.md#wa-e01)).
 
 Reasons:
 - A permanent probe is expensive (kits approx. $65–175, in the concept even double plus isolator boards) and has to be replaced every 6–24 months.
@@ -48,7 +48,7 @@ Reasons:
 The handheld meter has the same kind of electrode and ages just the same. Therefore:
 - **Write down the calibration values** (slope and offset with date, if the meter shows them), e.g. as an entry on the platform. Electrodes do not die suddenly, you see the deterioration months in advance.
 - **Occasional one-point check** with pH 7 buffer: do not calibrate, only read.
-- **Independent cross-check:** With a KH drop test, the CO2 content can be calculated from pH and KH. The platform can do that, and it gives a plausibility check at the same time. The KH test comes once a month together with a pH measurement. Below 2 °dKH it is dropped, the calculation does not work any more then (E173).
+- **Independent cross-check:** With a KH drop test, the CO2 content can be calculated from pH and KH. The platform can do that ([BE-D06](../../software_design/requirements/backend.md#be-d06)), and it gives a plausibility check at the same time. The KH test comes once a month together with a pH measurement. Below 2 °dKH it is dropped, the calculation does not work any more then (E173).
 - When buying, look for a **double junction reference** and a **replaceable electrode**.
 
 ## Consequences for the rest of the concept

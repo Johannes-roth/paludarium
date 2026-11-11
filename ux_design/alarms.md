@@ -29,7 +29,7 @@ How the firmware raises, escalates and ends its messages is a requirement in sec
 | Fertilizer stock | lasts approx. 7 more days | – | – |
 
 - **Conductivity:** fixed values for Caridina, for which 200 ± 50 µS/cm is recommended ([Sources](#sources)). It changes slowly, someone can always react, so it has no level Alarm (E159).
-- **Entered pH value:** If it is more than 0.3 away from the mean of the last 4 measurements, the web app shows a notice right when entering. No push and no escalation, the web app is open anyway.
+- **Entered pH value:** If it is far from the last measurements, the web app shows a notice right when entering ([WA-E04](../software_design/requirements/web_app.md#wa-e04)). No push and no escalation, the web app is open anyway.
 - **Faults of the device** (main switch, sensor, watchdog …): their level is in their row of the [firmware requirements](../software_design/requirements/firmware.md), sections S and D (E197), the alarm catalog explains each of them (E113).
 
 ## Escalation: first quiet and personal, then loud and for everyone
@@ -90,7 +90,7 @@ Both values are in [FW-A02](../software_design/requirements/firmware.md#fw-a02).
 |---|---|---|
 | Device local (matrix, piezo) | Device is alive | Always, last escalation step |
 | Push via the backend (web app) | Internet + backend are running | Reminders, warnings, first escalation step |
-| Alive-signal monitor (alive signal) | Backend is running (or an external service) | Power outage, device dead, connection lost: push after 15 min of silence, another one when it reports again (E170) |
+| Alive-signal monitor (alive signal) | Backend is running (or an external service) | Power outage, device dead, connection lost: push after a time of silence, another one when it reports again ([BE-M01](../software_design/requirements/backend.md#be-m01), E170) |
 | Apple Home notification (idea for later) | Internet + Apple TV are running | Additional way independent of your own backend. If it comes, it hands on what the device has interpreted, not single sensors ([open_questions](../project/open_questions.md), “Ideas for later”, V94) |
 
 ## Worked through: Who learns what when?
@@ -106,7 +106,7 @@ Both values are in [FW-A02](../software_design/requirements/firmware.md#fw-a02).
 
 ## Test alarm (E27)
 
-A button in the web app sends a test alarm through all channels: push, matrix, piezo ([FW-A06](../software_design/requirements/firmware.md#fw-a06)). You acknowledge it, and the web app shows which channel worked. **There is no automatic test** that starts by itself (V33), and none on the device.
+A button in the web app sends a test alarm through all channels: push, matrix, piezo ([FW-A06](../software_design/requirements/firmware.md#fw-a06)). You acknowledge it, and the web app shows which channel worked ([WA-O06](../software_design/requirements/web_app.md#wa-o06)). **There is no automatic test** that starts by itself (V33), and none on the device.
 
 That an alarm path silently breaks is already partly covered in another way: The alive-signal monitor notices when the device goes silent, and every real push notification shows that the path works.
 
