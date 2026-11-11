@@ -494,13 +494,13 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G20 | F5 output | U12 VIN; U12 GND to power ground; U12 VOUT to `+6V_P` | Pump buck, 12 V side up to 2 A | 12 V → 6 V | GND | Wire 0.75 mm², both VOUT pins | 4 | C14 (1000 µF / 16 V) at `+6V_P` against dips at start-up ([dosing_pumps](actuators/dosing_pumps.md)). Ground permanently connected |
 | G21 | MCP23017 GPB4 | Q10 base via R45 (10 kΩ) | ATO pump power on, High = on | 3.3 V | GND | soldered | 4 | E108. R46 (100 kΩ) base → GND: off after a reset of the MCP23017. Q10 emitter to GND |
 | G22 | Q10 collector | R44 (1 kΩ) → Q9 gate | Gate drive | 6 V | `+6V_P` | soldered | 4 | R43 (10 kΩ) Q9 gate–source: off without signal |
-| G23 | ESP32 GPIO6 | R47 (1 kΩ) → X18 Pin D | Servo signal ATO | 3.3 V | GND | Pin header 3-pin (D, +, −), adapter cable of the pump | 4 | R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check ([open_questions](../project/open_questions.md)) |
+| G23 | ESP32 GPIO6 | R47 (1 kΩ) → X18 Pin D | Servo signal ATO | 3.3 V | GND | Pin header 3-pin (D, +, −), adapter cable of the pump | 4 | R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check ([open_questions](../project/open_questions.md)). Label “ATO” on the main board, on the cable and on the pump (E208) |
 | G24 | `+6V_P` | Q9 source (Pin 3) | Supply ATO pump, up to 1.8 A (peak 2.5 A) | 6 V | GND | Wire 0.5 mm² | 4 | |
 | G25 | Q9 drain (Pin 2) | X18 Pin + | ATO pump, up to 1.8 A (peak 2.5 A) | 6 V | GND | Wire 0.5 mm² | 4 | The tab of Q9 is at drain, do not let it touch anything |
 | G26 | X18 Pin − | U12 GND (power ground) | Ground of the pump, **permanent**, return current up to 1.8 A (start-up 2.5 A) | – | – | Wire 0.75 mm² from the solder pad of the pin header X18 directly to U12 GND | 4 | Not over the signal ground of the main board: the motor current is pulsed and would disturb I²C and probes (E86, step 4). The servo line refers to the same ground |
 | G27 | MCP23017 GPB5 | Q12 base via R51 (10 kΩ) | Fertilizer pump power on, High = on | 3.3 V | GND | soldered | 4 | E108. R52 (100 kΩ) base → GND |
 | G28 | Q12 collector | R50 (1 kΩ) → Q11 gate | Gate drive | 6 V | `+6V_P` | soldered | 4 | R49 (10 kΩ) Q11 gate–source |
-| G29 | ESP32 GPIO7 | R53 (1 kΩ) → X19 Pin D | Servo signal fertilizer | 3.3 V | GND | same as G23 | 4 | R54 (100 kΩ) X19-D → GND |
+| G29 | ESP32 GPIO7 | R53 (1 kΩ) → X19 Pin D | Servo signal fertilizer | 3.3 V | GND | same as G23 | 4 | R54 (100 kΩ) X19-D → GND. Label “FERT” on the main board, on the cable and on the pump (E208) |
 | G30 | `+6V_P` | Q11 source | Supply fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | |
 | G31 | Q11 drain | X19 Pin + | Fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | |
 | G32 | X19 Pin − | U12 GND (power ground) | Ground, permanent, return current up to 1.8 A | – | – | same as G26 | 4 | same as G26 |
@@ -587,7 +587,7 @@ First build and test with the supplied cables (Dupont sockets on pin headers), t
 
 **Pin order, so that a swapped plug breaks nothing** (step 3 of the review): In the initial assembly loose Dupont sockets are plugged in, which can be twisted or put on the wrong connector.
 
-- **3-pin:** always signal, plus, minus as on the Gravity cables, i.e. plus in the middle. Plugged in twisted, only signal and GND are swapped, never the supply and GND.
+- **3-pin:** always signal, plus, minus as on the Gravity cables, i.e. plus in the middle. Plugged in twisted, only signal and GND are swapped, never the supply and GND. X18 (ATO pump) and X19 (fertilizer pump) can be mixed up with each other and nobody would notice it: label both (E208).
 - **4-pin:** GND on pin 1. X10 and X11 with the same pin order (GND, `+3V3`, SDA, SCL): both are on the second I²C bus, swapping them does no harm.
 - **2-pin JST-XH (X5, X17, X24):** XH cannot be plugged in with reversed polarity, but the three connectors can be mixed up with each other. Label them on the main board. The pump cable (X17) comes through the cable gland and is routed separately from the other cables.
 
