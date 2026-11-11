@@ -29,6 +29,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Drehencoder, Encoder | rotary encoder, encoder | Knob with detents that can also be pressed, the only control on the device |
 | Dünger-Pumpe | fertilizer pump | Dosing pump for liquid fertilizer |
 | EC-Sonde, pH-Sonde, Handmessgerät (Sonde allein: probe) | EC probe, pH probe, handheld meter | Probe: the part of a sensor that sits in the water. Handheld meter: the external pH meter for the weekly measurement (E33) |
+| Endpunkt | endpoint | One building block of the device in Matter, e.g. a switch or a sensor, a tile of its own in the Home app ([Apple Home requirements](../software_design/requirements/apple_home.md)) |
 | ESP32 | ESP32 | Small, low-cost microcontroller with Wi-Fi, the "brain" of the device |
 | Fremdlicht | stray light | Light from outside that disturbs an optical sensor, e.g. the tank lamp at the level sensors. Not the ambient light that the light sensor measures (Umgebungslicht) |
 | Füllstand, Füllstandssensor | water level, level sensor | Optical sensor (SEN0205) that reports wet or dry at its height. Level sensor 1 sits at the target level, level sensor 2 higher as overfill protection |
@@ -36,7 +37,9 @@ Two English words have several meanings here and are never used alone: “level�
 | Heizer | heater | Aquarium heater (Nissō) switched by the device |
 | Heizpatrone, Tauchhülse | heating cartridge, immersion sleeve | Self-built heater from a 12 V heating cartridge in a stainless steel tube closed at one end, rejected (V51) |
 | Home-Hub | home hub | Device that runs Apple Home automations at home, here an Apple TV |
+| Koppeln, Kopplungscode | pairing, pairing code | Adding the device to Apple Home: the Home app scans the code on the sticker and hands over the Wi-Fi credentials ([AH-S01](../software_design/requirements/apple_home.md#ah-s01)) |
 | Kühlkörperfühler | heat-sink sensor | DS18B20 on the heat sink of the Peltier cooler |
+| Kurzbefehl | shortcut | Button of one's own in Apple's Shortcuts app on the iPhone. Here four of them start and end the day through the backend (E209, [apple_home](../software_design/apple_home.md#shortcuts-for-the-day)) |
 | Laufzeitgrenze, Laufzeitwächter | run-time limit, run-time monitor | How long the ATO pump may run per refill operation and per day, and the firmware rule that watches it (E31) |
 | Leckagesensor | leak sensor | Sensor on the backpack bottom that reports water |
 | Leitwert | conductivity | Electrical conductivity of the water, measured by the EZO-EC |
@@ -144,7 +147,7 @@ Two English words have several meanings here and are never used alone: “level�
 
 ## Interface texts
 
-Texts on the matrix, in the web app and in Apple Home are English (E138). Most labels are provisional. On the matrix a line has about 10–12 characters ([device_use](../ux_design/device_use.md)). Sorted alphabetically by the German text.
+Texts on the matrix, in the web app, in Apple Home and of the shortcuts are English (E138). Most labels are provisional. On the matrix a line has about 10–12 characters ([device_use](../ux_design/device_use.md)). Sorted alphabetically by the German text.
 
 | German | English | Where |
 |---|---|---|
@@ -192,7 +195,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Nachfüllen | Refill | Menu entry |
 | Nebel | Fog | Menu entry |
 | NEBEL 24 V | FOG 24 V | Label on the socket X16 (E80) |
-| Nebel erlaubt | Fog allowed | Switch in Apple Home |
+| Nebel erlaubt | Fog allowed | Rejected switch in Apple Home (V99) |
 | Nebler | Fogger | Page of the component test |
 | Nebler steht | Fogger stopped | Example of an alarm from the current measurement (E113) |
 | Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110). The fogger then stays off until it is switched on again (E156) |
@@ -207,9 +210,11 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |
 | Stoppen | Stop | Button on the page of a running action (E57) |
-| Tag beginnt | Day starts | Switch in Apple Home |
-| Tag endet | Day ends | Switch in Apple Home, ends the day early (E180) |
-| Tag starten | Start day | Example of a convenience function in Apple Home, also in the web app ([apple_home](../software_design/apple_home.md)) |
+| Tag beenden | End day | Shortcut on the iPhone that starts “Day ends” (E209) |
+| Tag beginnt | Day starts | Signal that starts the day ([FW-O01](../software_design/requirements/firmware.md#fw-o01)), from the shortcut “Start day” or the web app |
+| Tag endet | Day ends | The early end of the day (E180), from the shortcut “End day” or the web app |
+| Tag fortsetzen | Resume day | Shortcut on the iPhone that switches “Day ends” off again (E209) |
+| Tag starten | Start day | Shortcut on the iPhone, also run by the automation “Waking Up”, and button in the web app (E209) |
 | Tank aufgefüllt? | Reservoir refilled? | Rejected question after a reservoir change (V38) |
 | Tank sitzt | reservoir seated | Rejected contact at the reservoir, see [reservoirs](../industrial_design/reservoirs.md) |
 | Temp. hoch | Temp. high | Example of an alarm title |
@@ -221,11 +226,12 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | unsicher | uncertain | Mark of a conductivity value that is not reliable ([control](../software_design/firmware/control.md)) |
 | Ventil undicht | Valve leaking | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Verbindungen | Connections | Entry of the info menu |
-| Wartung | Maintenance | Page and switch in Apple Home. Not a second option on the alarm page (E175) |
+| Wartung | Maintenance | Page. Not a switch in Apple Home (V99) and not a second option on the alarm page (E175) |
 | Wartung starten | Start maintenance | Menu entry on the device and button in the web app. In a notification only with a native app (idea for later) |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Watchdog gibt nicht frei | Watchdog does not enable | Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
+| Weiterschlafen | Sleep in | Shortcut on the iPhone that resets the day start (E209, [FW-O03](../software_design/requirements/firmware.md#fw-o03)) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
 
 ## Tank and enclosure
