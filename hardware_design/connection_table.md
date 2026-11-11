@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, plus connectors, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-11-10
+updated: 2026-11-11
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Connection table
@@ -127,8 +127,8 @@ Design and reasoning in [watchdog_main_switch](watchdog_main_switch.md). Here th
 | B05 | Q2 emitter | Q3 collector | Series connection = AND | < 1 V | GND | soldered | 2 | Q2 on top (ESP32), Q3 below (watchdog) |
 | B06 | Q3 emitter | GND (signal ground) | | – | – | soldered | 2 | |
 | B07 | ESP32 GPIO15 | Q2 base via R3 (10 kΩ) | Enable ESP32, High = on | 3.3 V | GND | Pin header | 2 | R4 (100 kΩ) base → GND. GPIO15 has no pull-up and no High pulse at start, only, like GPIO1–17, a Low pulse of approx. 60 µs: harmless, Low means off (E89, datasheet table 2-2, step 4) |
-| B08 | ATtiny PB3 (Pin 2) | Q3 base via R5 (10 kΩ) | Enable watchdog, High = on | 3.3 V | GND | soldered | 2 | R6 (100 kΩ) base → GND: unpowered ATtiny = off (E74) |
-| B09 | ATtiny PB3 (Pin 2) | MCP23017 GPB3 via R7 (10 kΩ) | Feedback: does the watchdog enable? | 3.3 V | GND | soldered | 2 | Tap **before** R5 (E82). R8 (100 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7. High at the MCP: 3.0 V (threshold 2.64 V) |
+| B08 | ATtiny PB3 (Pin 2) | Q3 base via R5 (4.7 kΩ) | Enable watchdog, High = on | 3.3 V | GND | soldered | 2 | R6 (4.7 kΩ) base → GND: unpowered or missing ATtiny = off (E74), also when GPB3 drives High: the base stays below approx. 0.3 V (E210). Base current from the ATtiny approx. 0.38 mA |
+| B09 | ATtiny PB3 (Pin 2) | MCP23017 GPB3 via R7 (47 kΩ) | Feedback: does the watchdog enable? | 3.3 V | GND | soldered | 2 | Tap **before** R5 (E82). R8 (470 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7, and without the ATtiny GPB3 would lie between the thresholds and could read “enabled” ([FW-S27](../software_design/requirements/firmware.md#fw-s27)). R7 is much larger than R5 and R6, so GPB3 cannot switch on Q3, not even as an output High (E210). High at the MCP: approx. 2.9 V (threshold 2.64 V) |
 | B10 | ESP32 GPIO16 | ATtiny PB2 (Pin 7) via R12 (10 kΩ) | Heartbeat (pulses) | 3.3 V | GND | Pin header | 2 | R13 (100 kΩ) at PB2 → GND: an ESP32 in reset delivers a clean Low instead of noise that could count as transitions. PB2 = INT0 for counting. Do not run the line parallel to the lines of matrix and piezo (E145) |
 | B11 | MCP23017 GPB7 | ATtiny PB0 (Pin 5) via R14 (10 kΩ) | Clear the lockout (fixed pattern, E75) | 3.3 V | GND | soldered | 2 | R15 (100 kΩ) at PB0 → GND. GPB7 can only be an output (E89) |
 | B12 | ATtiny PB4 (Pin 3) | Q4 base via R9 (10 kΩ) | Reset of the ESP32 | 3.3 V | GND | soldered | 2 | R10 (100 kΩ) base → GND |
@@ -156,7 +156,7 @@ Design and reasoning in [watchdog_main_switch](watchdog_main_switch.md). Here th
 
 The two outputs are on pins the ISP does not use. If the ATtiny were programmed in the circuit after all, the programmer moves only inputs that are decoupled through 10 kΩ. Enable and reset do not twitch. Clock: internal oscillator, so PB3 and PB4 are free. Fuses: BOD 2.7 V (E74).
 
-**Build note flashing (E114):** Before every flashing or debugging of the ESP32 over USB, take the ATtiny out of its socket and put it back in afterwards. The same as long as the firmware does not send heartbeats yet. **Pull and insert the ATtiny only without power**, like the DevKitC (D14): under power the leads make contact in random order, and inserted the wrong way round, plus and minus are swapped. Flashing itself is done with the power supply plugged in (A09). Order: power supply off, pull the ATtiny, power supply on, flash, power supply off, insert the ATtiny (mind the notch, pin 1 is marked next to the socket on the main board, E158), power supply on. Without the ATtiny the main switch stays off (R6) and there is no reset (R10). Loads can be tested only with the ATtiny inserted. OTA updates over Wi-Fi do not need this.
+**Build note flashing (E114):** Before every flashing or debugging of the ESP32 over USB, take the ATtiny out of its socket and put it back in afterwards. The same as long as the firmware does not send heartbeats yet. **Pull and insert the ATtiny only without power**, like the DevKitC (D14): under power the leads make contact in random order, and inserted the wrong way round, plus and minus are swapped. Flashing itself is done with the power supply plugged in (A09). Order: power supply off, pull the ATtiny, power supply on, flash, power supply off, insert the ATtiny (mind the notch, pin 1 is marked next to the socket on the main board, E158), power supply on. Without the ATtiny the main switch stays off (R6, also if a firmware error drives GPB3 High, E210) and there is no reset (R10). Loads can be tested only with the ATtiny inserted. OTA updates over Wi-Fi do not need this.
 
 ### Parts B
 
@@ -168,10 +168,14 @@ The two outputs are on pins the ISP does not use. If the ATtiny were programmed 
 | C3 | Gate–drain | 220 nF / 100 V, film, pitch 5 mm | radial | 2 | E87 |
 | C4 | Gate–source | 3.3 µF / 50 V, ceramic X7R, pitch 5.08 mm | radial | 2 | E87 |
 | Q2, Q3, Q4 | Small-signal transistor | BC547 (B or C) | TO-92 | 2 | E82. Check the pinout C-B-E |
-| R3, R5, R9 | Base resistor | 10 kΩ | 0.25 W | 2 | |
-| R4, R6, R10 | Base pull-down | 100 kΩ | 0.25 W | 2 | |
-| R7, R12, R14 | Protection resistor watchdog line | 10 kΩ | 0.25 W | 2 | against back-feeding (E74) |
-| R8, R13, R15 | Pull-down | 100 kΩ | 0.25 W | 2 | |
+| R3, R9 | Base resistor | 10 kΩ | 0.25 W | 2 | |
+| R5 | Base resistor Q3 | 4.7 kΩ | 0.25 W | 2 | E210 |
+| R4, R10 | Base pull-down | 100 kΩ | 0.25 W | 2 | |
+| R6 | Base pull-down Q3 | 4.7 kΩ | 0.25 W | 2 | E210 |
+| R7 | Protection resistor feedback | 47 kΩ | 0.25 W | 2 | against back-feeding (E74) and against switching on Q3 from GPB3 (E210) |
+| R12, R14 | Protection resistor watchdog line | 10 kΩ | 0.25 W | 2 | against back-feeding (E74) |
+| R8 | Pull-down feedback | 470 kΩ | 0.25 W | 2 | E210 |
+| R13, R15 | Pull-down | 100 kΩ | 0.25 W | 2 | |
 | R11 | Collector resistor EN | 220 Ω | 0.25 W | 2 | |
 | R16 | Reset pull-up | 10 kΩ | 0.25 W | 2 | |
 | U2 | Watchdog | ATtiny85-20PU | DIP-8 in socket | 2 | E44 |

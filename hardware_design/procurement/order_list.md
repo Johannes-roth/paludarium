@@ -124,20 +124,22 @@ Only what the user has checked personally (date in brackets).
 - **CO2 set** with 12 V solenoid valve (01.11., [co2](../actuators/co2.md)).
 - **Without a date, enter at the next check:** DOOA Mistflow and circulation pump JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)), Arduino Uno (programmer for the ATtiny, E85).
 - **Tools and consumables** (30.10.): breadboard, jumpers and jumper cables, **Dupont cables, “loads of them”** (answer to the question about socket–socket with at least 30 cm, for X10 and X14), perfboards, soldering iron and solder, multimeter (Fluke 115, 03.11.), heat-shrink tubing, USB-C data cable, ferrules with crimping tool. A 5 V power supply with 3.1 A for tests (03.11.).
-- **Resistors with 0.25 W** (30.10.): metal film assortment Quadrios 201711P002 (20 values, probably 20 pieces per value), Arduino starter kit (among others 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4.7 kΩ), plus resistors in the workshop:
+- **Resistors with 0.25 W** (30.10.): metal film assortment Quadrios 201711P002 (20 values, 1 %, probably 20 pieces per value: 1, 10, 47, 100, 150, 220, 330, 470 Ω, 1, 1.5, 2.2, 4.7, 10, 22, 33, 47, 100, 220, 470 kΩ, 1 MΩ, values checked by the user on 11.11.), Arduino starter kit (among others 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4.7 kΩ), plus resistors in the workshop:
 
 | Value | Needed | From where |
 |---|---|---|
 | 220 Ω | 1 | Assortment, starter kit |
 | 1 kΩ | 6 | Assortment |
 | 2.2 kΩ | 1 | Assortment |
-| 4.7 kΩ | 5 | Assortment |
-| 10 kΩ | 29 | Assortment (20) and starter kit (20) |
-| 27 kΩ | 2 | Workshop, **still to check** |
-| 100 kΩ | 13 | Assortment, **count again** (13 of probably 20) |
-| 47 Ω (6) and 100 Ω (2) with 0.6 W | 8 | not on hand, 1 W types ordered at DigiKey |
+| 4.7 kΩ | 7 | Assortment and starter kit (5) |
+| 10 kΩ | 27 | Assortment (20) and starter kit (20) |
+| 27 kΩ | 2 | Workshop, **still to check** (not in the assortment) |
+| 47 kΩ | 1 | Assortment |
+| 100 kΩ | 11 | Assortment, **count again** (13 of probably 20) |
+| 470 kΩ | 1 | Assortment |
+| 47 Ω (6) and 100 Ω (2) with 0.6 W | 8 | not on hand (the assortment has only 0.25 W), 1 W types ordered at DigiKey |
 
-Which 20 values the assortment has is not noted. During assembly, tick off the values of the table once.
+During assembly, tick off the values of the table once.
 
 ## Not ordered, from the workshop
 
@@ -149,10 +151,10 @@ According to the user (31.10.2026), these small items should be in the workshop.
 | Side cutters, wire strippers, slotted screwdriver for the terminals, lighter or hot air for the heat-shrink tubing | Assembly in general (not asked so far, rule 4) | Prio 1 |
 | Drill bit approx. 1.5–2 mm or hand reamer | Retaining clips of the E33 in the perfboard ([encoder](../display_and_controls/encoder.md)), if needed also for the solder pins of power input terminal and fuse holders | Prio 1–2 |
 | Second breadboard | On a standard breadboard the DevKitC-1 leaves a row of holes free on only one side (from memory, not checked) | Prio 1 |
-| Resistor 33 Ω | Only for image errors of the matrix (D12) | Prio 1, if needed |
+| Resistor 33 Ω (not in the assortment) | Only for image errors of the matrix (D12) | Prio 1, if needed |
 | Electrolytic capacitor 10 µF, from 16 V | Arduino Uno as ATtiny programmer (“Arduino as ISP”), between RESET and GND | Prio 2 |
 | USB cable for the Arduino Uno (USB-B on the Uno R3) | Programming the ATtiny | Prio 2 |
-| 27 kΩ (2 pieces), count 100 kΩ again | Table above | Prio 2–4 |
+| 27 kΩ (2 pieces, not in the assortment), count 100 kΩ again | Table above | Prio 2–4 |
 
 **If crimping tool and XH cables are missing at the first test:** For the breadboard test, the unterminated wires of the matrix power cable can for now be soldered directly in place of X5, the plug comes later.
 
