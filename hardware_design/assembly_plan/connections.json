@@ -2313,7 +2313,7 @@
    "form_factor": "0.25 W",
    "prio": "2",
    "prio_text": "2",
-   "note": "E207",
+   "note": "E210",
    "group": "B",
    "ref": "R5"
   },
@@ -2346,7 +2346,7 @@
    "form_factor": "0.25 W",
    "prio": "2",
    "prio_text": "2",
-   "note": "E207",
+   "note": "E210",
    "group": "B",
    "ref": "R6"
   },
@@ -2357,7 +2357,7 @@
    "form_factor": "0.25 W",
    "prio": "2",
    "prio_text": "2",
-   "note": "against back-feeding (E74) and against switching on Q3 from GPB3 (E207)",
+   "note": "against back-feeding (E74) and against switching on Q3 from GPB3 (E210)",
    "group": "B",
    "ref": "R7"
   },
@@ -2390,7 +2390,7 @@
    "form_factor": "0.25 W",
    "prio": "2",
    "prio_text": "2",
-   "note": "E207",
+   "note": "E210",
    "group": "B",
    "ref": "R8"
   },
@@ -4181,7 +4181,7 @@
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R6 (4.7 kΩ) base → GND: unpowered or missing ATtiny = off (E74), also when GPB3 drives High: the base stays below approx. 0.3 V (E207). Base current from the ATtiny approx. 0.38 mA",
+   "remarks": "R6 (4.7 kΩ) base → GND: unpowered or missing ATtiny = off (E74), also when GPB3 drives High: the base stays below approx. 0.3 V (E210). Base current from the ATtiny approx. 0.38 mA",
    "parts": [
     "Q1",
     "U2"
@@ -4211,7 +4211,7 @@
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "Tap **before** R5 (E82). R8 (470 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7, and without the ATtiny GPB3 would read “enabled” ([FW-S27](../software_design/requirements/firmware.md#fw-s27)). R7 is much larger than R5 and R6, so GPB3 cannot switch on Q3, not even as an output High (E207). High at the MCP: approx. 2.9 V (threshold 2.64 V)",
+   "remarks": "Tap **before** R5 (E82). R8 (470 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7, and without the ATtiny GPB3 would read “enabled” ([FW-S27](../software_design/requirements/firmware.md#fw-s27)). R7 is much larger than R5 and R6, so GPB3 cannot switch on Q3, not even as an output High (E210). High at the MCP: approx. 2.9 V (threshold 2.64 V)",
    "parts": [
     "U2",
     "U5"
@@ -6637,7 +6637,7 @@
    "wiring": "Pin header 3-pin (D, +, −), adapter cable of the pump",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check ([open_questions](../project/open_questions.md)). Label “ATO” on the main board, on the cable and on the pump (E208)",
+   "remarks": "R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check ([open_questions](../project/open_questions.md)). Label “ATO” on the main board, on the cable and on the pump (E211)",
    "parts": [
     "U4",
     "X18"
@@ -6803,7 +6803,7 @@
    "wiring": "same as G23",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "R54 (100 kΩ) X19-D → GND. Label “FERT” on the main board, on the cable and on the pump (E208)",
+   "remarks": "R54 (100 kΩ) X19-D → GND. Label “FERT” on the main board, on the cable and on the pump (E211)",
    "parts": [
     "U4",
     "X19"

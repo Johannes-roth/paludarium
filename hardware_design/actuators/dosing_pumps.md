@@ -65,7 +65,7 @@ Probably a Kamoer NKP with a control board added on top. Listen: [video from app
 
 **Mechanics**
 - Mount the pump decoupled (foam rubber or Sorbothane), do not pull tubes and cables taut.
-- **Label both pumps, their cables and hoses** “ATO” and “FERT” (E208). Same pump, same connector, same hose: swapped, a refill operation would pump fertilizer into the tank, and nobody would notice it ([failure analysis](../failure_analysis.md), FG39, FG40).
+- **Label both pumps, their cables and hoses** “ATO” and “FERT” (E211). Same pump, same connector, same hose: swapped, a refill operation would pump fertilizer into the tank, and nobody would notice it ([failure analysis](../failure_analysis.md), FG39, FG40).
 - Enclosing it is possible, since the on-time is minimal and no cooling is needed.
 
 **Maintenance**

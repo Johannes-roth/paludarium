@@ -69,7 +69,7 @@ For RO water and fertilizer everything is needed twice. Source for the Nespresso
 
 - **Venting:** The lid needs a small hole (1–2 mm). Otherwise a vacuum develops during suction, delivery stops or the reservoir deforms.
 - **Secure the hose:** Tighten the hose on the spigot of the base with a cable tie.
-- **Label the hoses** “ATO” and “FERT” at both ends (E208): swapped, the ATO pump would draw fertilizer ([failure analysis](../hardware_design/failure_analysis.md), FG40).
+- **Label the hoses** “ATO” and “FERT” at both ends (E211): swapped, the ATO pump would draw fertilizer ([failure analysis](../hardware_design/failure_analysis.md), FG40).
 - **The pump is the second valve.** Between base and pump there is always liquid. This section is sealed only by the peristaltic pump, whose rollers pinch the hose shut at standstill. This applies to the DFR0523 (ATO) as well as to the fertilizer pump. Consequences:
   - Before changing a hose in the pump head, **lift off the reservoir first**. Then only the hose contents run out.
   - Check that the pump clamps reliably at standstill (see prototype tests in [open_questions](../project/open_questions.md)).
