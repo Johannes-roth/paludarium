@@ -84,7 +84,7 @@ There is no `index.md` per folder (E132). What is in a file is shown by its `des
 
 ### Requirements
 
-What the code must do is in **requirement files**, one per component, in [`software_design/requirements/`](../software_design/requirements/): `firmware.md` and `watchdog.md`, later `backend.md`, `web_app.md` and `apple_home.md`, each with `type: requirements`. They mirror the folders in `src/` (E133). Every requirement is one row of a table:
+What the code must do is in **requirement files**, one per component, in [`software_design/requirements/`](../software_design/requirements/): `firmware.md`, `watchdog.md`, `backend.md`, `web_app.md` and `apple_home.md`, each with `type: requirements`. They mirror the folders in `src/` (E133). Every requirement is one row of a table:
 
 | Column | Content |
 |---|---|
