@@ -26,8 +26,8 @@ Goal: finish the hardware check and order parts, without detours (E107).
 | Step | What | Status |
 |---|---|---|
 | 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here except the Pololu converters from Eckstein (user, 10.11.2026), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
-| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Then the review of the way of working (E159, E188, E189). Next: part D, beginning with D1 |
-| 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | open |
+| 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Then the review of the way of working (E159, E188, E189). Next: part D (step 8) |
+| 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | **running:** D0 and D1a done, next D1b |
 
 The [HMI work package](#hmi-work-package) runs alongside, it is not needed for the order.
 
@@ -39,21 +39,16 @@ After the order, before the first code. The repo has grown organically and serve
 
 Four parts: A the findings from the technical review, B the new structure, C the translation into English (E125), D the preparation for the code. **Each part runs in several small PRs one after the other.** A completed step is deleted here, its PR number goes into the line “Done”. What it changed is in [log.md](../log.md). Decisions that a step needs are in [open_questions](open_questions.md) (E134).
 
-**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), part C, translation into English with its check scripts, deleted afterwards (PR #66 to #91, E125, E137, E188), and the documentation review after it (PR #92, #93, #96, #97 and #102, E139), as well as the review of the way of working: the bar for protective measures, the working rules and the token usage (PR #95, #104 and #105, E159, E188, E189), and D0 of part D, the way of working slimmed down for the code phase (PR #107, E190).
+**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), part C, translation into English with its check scripts, deleted afterwards (PR #66 to #91, E125, E137, E188), and the documentation review after it (PR #92, #93, #96, #97 and #102, E139), as well as the review of the way of working: the bar for protective measures, the working rules and the token usage (PR #95, #104 and #105, E159, E188, E189), D0 of part D, the way of working slimmed down for the code phase (PR #107, E190), and D1a, the safety requirements of firmware and watchdog (PR #108, E191).
 
 ### Part D: Preparation for the code
 
 Everything that is newly created here is in English right away (E125).
-- **D1 · Collect requirements,** one file per component: firmware, watchdog, backend, web app, Apple Home. Where they go is open ([open_questions](open_questions.md), “Location of the requirements”). So far the requirements are scattered: in [platform](../software_design/platform.md) (“What the platform must be able to do”), [firmware](../software_design/firmware/), [ux_design](../ux_design/), in the E numbers, in “Firmware implications” of the connection table and in the AA proposals. Every requirement gets:
-  - an ID
-  - a “must” sentence
-  - a link to the E number
-  - a checkable criterion “counts as met when …”
-  - a stage from this plan
-
-  Every firmware rule and every reminder, warning and alarm is checked against E159 on the way (merge, simplify, delete, lower level), the proposals go to the user in one list ([open_questions](open_questions.md), “Firmware and operation”).
-
-  The safety requirements come first, derived from the guiding principles and the failure analysis. Open values (limits, times) refer to their item in [open_questions](open_questions.md). Before the first requirement with a value: decide where values live once there is code ([open_questions](open_questions.md), “Where values live with code (D1)”).
+- **D1 · Collect requirements,** one file per component in [`software_design/requirements/`](../software_design/requirements/): firmware, watchdog, backend, web app, Apple Home. Every requirement has an ID, a “must” sentence with its values, the E number, a checkable criterion “counts as met when …” and a stage from this plan. The requirement is the one place of its rule and its values, the code names its ID ([doc_rules](doc_rules.md), “Requirements”). Each sub-step moves the rules it collects out of their topic files, which link to the IDs from then on, checks every rule and every reminder, warning and alarm against E159 on the way (merge, simplify, delete, lower level) and puts its proposals to the user in one list. Open values (limits, times) refer to their item in [open_questions](open_questions.md). Sub-steps, one PR each (D1a, the safety requirements, is done, see “Done” above):
+  - **D1b · The rest of the firmware:** control, daily rhythm and modes ([operation](../software_design/firmware/operation.md)), [diagnostics](../software_design/firmware/diagnostics.md) and the reminders, warnings and alarms of the firmware ([alarms](../ux_design/alarms.md)).
+  - **D1c · Backend and web app:** [platform](../software_design/platform.md) (“What the platform must be able to do”), alive-signal monitor, reminders and push notifications.
+  - **D1d · Apple Home:** [apple_home](../software_design/apple_home.md).
+  - **D1e · Operation on the device,** after the [HMI work package](#hmi-work-package): [interaction_concept](../ux_design/interaction_concept.md), [device_use](../ux_design/device_use.md), [sound_design](../ux_design/sound_design.md).
 - **D2 · Basic decisions** as a proposal with an E number in [decisions](decisions.md): framework and build tool for firmware and watchdog, backend service, web framework, how testing is done. The questions are in [open_questions](open_questions.md) under “Preparation for the code”, the backend service under “Platform”.
 - **D3 · Set up the repo for Claude Code,** starting with the minimum, the rest only when a concrete problem calls for it ([open_questions](open_questions.md), “What the way of working still lacks for code (D3)”):
   - the top-level folder `src/` for the code (E133), in it `firmware/`, `watchdog/`, `backend/`, `web/`, `shared/`, each with its own `CLAUDE.md` (commands for building, testing, flashing, link to the concept under `software_design/`)
@@ -76,7 +71,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 - **Click prototype in the browser** with exactly the resolution of the matrix: 64 × 32 pixels, one LED is one pixel, scaled up sharply without smoothing, optionally in the real size of 80 × 40 mm. Encoder with the mouse wheel (one detent per step) and a click as press. A/B variants can be switched. It needs no firmware and therefore does not wait for part D.
 - **Type tester:** pixel fonts side by side on 64 × 32 with all interface texts from the [glossary](glossary.md).
 - **Icon language and sound design** belong to the work package, they are planned tasks and not optional (user, 10.11.2026). The icons are drawn in the click prototype, the sounds are checked on the piezo ([sound_design](../ux_design/sound_design.md)).
-- **When:** after the documentation review, in parallel with part D. Done before D1 collects the requirements of the operation on the device and before software Prio 2. D1 begins with the safety requirements anyway.
+- **When:** after the documentation review, in parallel with part D. Done before D1e collects the requirements of the operation on the device and before software Prio 2.
 
 ## Priorities
 

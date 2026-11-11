@@ -55,7 +55,7 @@ Probably a Kamoer NKP with a control board added on top. Listen: [video from app
 - Electrolytic capacitor 1000 µF at the output of the pump buck against voltage dips at start-up.
 - Ground of the pump and the ESP32 stays permanently connected. Connector Gravity PH2.0-3P, an adapter cable is included. Connections and values in the [connection table](../connection_table.md), group G.
 - No flyback diode needed, the driver is integrated.
-- **The firmware never sends pulses in the reverse range** (> 1600 µs) and hard-limits the value. Reverse would pump tank water into the reservoir.
+- **The firmware never sends pulses in the reverse range** and hard-limits the value ([FW-S51](../../software_design/requirements/firmware.md#fw-s51)). Reverse would pump tank water into the reservoir.
 
 **Calibration**
 - Start at approx. 1150–1200 µs, determine ml/min with the included measuring cylinder, choose the slowest acceptable setting.

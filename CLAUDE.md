@@ -20,7 +20,7 @@ From the guiding principles in [`project/overview.md`](project/overview.md#the-g
 4. **After a fault, nothing is made up** (E9).
 5. **Calm Tech:** dark and quiet is the normal state.
 
-Whoever writes or changes firmware that switches the loads checks it against these rules and against [`software_design/firmware/control.md`](software_design/firmware/control.md) (“Interlocks and safety rules”) and [`software_design/firmware/safety.md`](software_design/firmware/safety.md) (“Failure scenarios”). When in doubt, ask instead of assuming.
+Whoever writes or changes firmware that switches the loads checks it against these rules and against the safety requirements in [`software_design/requirements/firmware.md`](software_design/requirements/firmware.md) (section S) and [`watchdog.md`](software_design/requirements/watchdog.md). When in doubt, ask instead of assuming.
 
 ## Way of working
 
@@ -46,8 +46,9 @@ Everything needed is in the repo, do not search old chats (E189). What is in a f
 - **Long files:** in [log.md](log.md) new entries go on top, its first 20 lines are enough. [open_questions](project/open_questions.md), the [glossary](project/glossary.md) and the connection table: first the headings (`grep -n '^#'`), then only the section.
 - **Reviews:** procedure of the technical review and of the review of a PR in [`project/review.md`](project/review.md), reports in the archive.
 - **Project plan (order, priorities):** [`project/project_plan.md`](project/project_plan.md).
-- **Hardware:** Whoever works in `hardware_design/` first reads [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): what is where there, how `build.py` runs and what applies to orders. Pins, connections and part values are only in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). Whoever writes firmware reads the section “Firmware implications” there.
+- **Hardware:** Whoever works in `hardware_design/` first reads [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): what is where there, how `build.py` runs and what applies to orders. Pins, connections and part values are only in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). What the circuit requires from the firmware is in the requirements (below).
 - **Software (only the concept):** [`software_design/`](software_design/): architecture, firmware in [`software_design/firmware/`](software_design/firmware/), platform, Apple Home. The code goes into the root folder `src/` (E133).
+- **Requirements:** [`software_design/requirements/`](software_design/requirements/), one file per component. Each rule and its values are only there, the code names the ID at every constant and check ([doc_rules](project/doc_rules.md#requirements)).
 - **Operation on the device and alarms:** [`ux_design/`](ux_design/). **Enclosure, reservoirs, tank:** [`industrial_design/`](industrial_design/).
 - **Check scripts for the repo:** [`tools/`](tools/README.md).
 - **Archive:** [`archive/`](archive/): completed reviews, models, market overviews, derivations, the procedure of part C. **Read `archive/` only when someone asks for it.**
