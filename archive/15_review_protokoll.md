@@ -1,12 +1,12 @@
 ---
 type: review
 status: archive
-description: Protokoll der Reviews vom 22.10. bis 01.11.2026 mit allen Funden und Grenzen aus dem Technik-Review (Schritt 1 bis 4), den Reviews der PRs 20 und 23, Bestellung und Schlusscheck, dem zweiten Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A und dem README-Review.
+description: Protokoll der Reviews vom 22.10. bis 11.11.2026 mit allen Funden und Grenzen aus dem Technik-Review (Schritt 1 bis 4), den Reviews der PRs 20 und 23, Bestellung und Schlusscheck, dem zweiten Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A, dem README-Review und dem Hardware-Review vor Prio 2 (11.11.2026).
 decisions: [E104, E107, E108, E109, E110, E111, E112, E114, E115, E116]
 ---
-# 15 · Review: Protokolle und Funde (22.10. bis 01.11.2026)
+# 15 · Review: Protokolle und Funde (22.10. bis 11.11.2026)
 
-> Herausgelöst aus [15](../project/review.md) im Umbau B2 (02.11.2026), der Text ist unverändert, nur Links sind angepasst. Ablauf, Checkliste nach Fehlerklassen und „Wann Schritte wiederholt werden“ stehen weiter in [15](../project/review.md): Darauf beziehen sich „oben“, „Teil 1“ und „Checkliste“ in den Abschnitten unten. Was noch offen ist, steht in [08](../project/open_questions.md), „Review“ und „Früh am Prototyp testen“. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [15](../project/review.md) im Umbau B2 (02.11.2026), der Text bis zum README-Review ist unverändert, nur Links sind angepasst. Der Abschnitt „Hardware-Review vor Prio 2 (11.11.2026)“ kam mit PR #115 dazu. Ablauf, Checkliste nach Fehlerklassen und „Wann Schritte wiederholt werden“ stehen weiter in [15](../project/review.md): Darauf beziehen sich „oben“, „Teil 1“ und „Checkliste“ in den Abschnitten unten. Was noch offen ist, steht in [08](../project/open_questions.md), „Review“ und „Früh am Prototyp testen“. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Funde und Protokolle
 
@@ -482,6 +482,35 @@ Der Umbau des Repos (E107) ist in zwei Teile geteilt (Nutzer, 01.11.2026). **Tei
 | [04](../hardware_design/display_and_controls/buzzer.md) | Piezo „Scheibe ca. 20 mm“, der PUI hat 24 mm (E121) | Veraltet (E121) | Erledigt am 01.11.2026 (A4) |
 | [08](../project/open_questions.md) | „Werte für den Watchdog“ nannte noch eine Schonfrist nach dem Start (E111). In der Liste der Vorschläge aus dem zweiten Blick fehlten AA-04 und AA-06. Der Test des Hauptschalters nannte zuerst den IPP120P04P4L-03 | Veraltet, Lücke | Erledigt am 01.11.2026 (A4) |
 | [00](../project/overview.md#where-the-project-stands), [18](../project/project_plan.md), CLAUDE.md | „Als Nächstes: Weg zur Bestellung“ bzw. Umbau ohne Teil A und B. In 18 fehlte der Schritt „Vorschläge aus dem zweiten Blick entscheiden“ | Veraltet | Erledigt am 01.11.2026 (A4), in 18 als Schritt 7 |
+
+### Hardware-Review vor Prio 2 (11.11.2026)
+
+Zweiter Blick von außen vor dem Aufbau von Prio 2 auf dem Steckbrett ([review](../project/review.md), Teil 1, Schritt 4), mit Claude Fable 5.2 in einem eigenen Chat, Stand `main` Commit `cfa2542`. Geprüft wurde, was für Prio 1 bis 4 gebaut wird: Verbindungstabelle (Gruppen A, B, C, G, Strombudget), Watchdog und Hauptschalter, Stromversorgung, Ausfallanalyse, CO2, Umwälzpumpe, Dosierpumpen, Nebler, gegen die Datenblätter. Nachgerechnet und eingearbeitet in einem zweiten Chat am selben Tag.
+
+**Ergebnis:** kein kritischer Befund, zwei hohe, sieben niedrige. Start, Reset, fehlende Teilversorgung und Flashen halten alle Lasten aus, mit der Einschränkung H1.
+
+**H1 · hoch · Der ESP32 konnte die Watchdog-Freigabe über GPB3 selbst erzeugen.** GPB3 hing über R7 (10 kΩ) am Knoten PB3 und von dort über R5 (10 kΩ) an der Basis von Q3, R6 (100 kΩ) zog die Basis nach GND. Hält der ATtiny PB3 nicht aktiv Low (gezogen beim Flashen nach E114, stromlos, im Reset, verkehrt gesteckt), lieferte GPB3 als Ausgang High ca. 126 µA Basisstrom, mit internem Pull-up ca. 8,5 µA, genug für Q3 (hFE 110–800) und damit für Q1 ganz oder halb an (FB19). Ein Firmware-Fehler hätte gereicht, niemand hätte es bemerkt: FW-S27 prüfte GPPU nicht, FW-S13 überspringt Schritt 1 und 2, wenn GPB3 „freigegeben“ zeigt. Quellen: MCP23017 DS20001952 (Pull-up 100 kΩ, nach Reset IODIR 0xFF, GPPU 0x00), ATtiny25/45/85 (Pins im Reset hochohmig), SUP53P06-20 (VGS(th) −1 bis −3 V), BC547 (hFE 110–800). **Umgesetzt:** E210, R5 und R6 4,7 kΩ, R7 47 kΩ, R8 470 kΩ, FW-S27 prüft GPPU, FB24. Nachgerechnet mit einer Ebers-Moll-Näherung bei 25 und 60 °C: Basis ohne ATtiny höchstens 0,28 V, Basisstrom vom ATtiny 0,38 mA, Pegel an GPB3 bei Freigabe 2,87 V.
+
+**H2 · hoch · Vertauschte Pumpenstecker X18/X19 waren nirgends abgedeckt.** Gleicher Pumpentyp, gleicher Stecker: vertauscht fördert ein Nachfüllvorgang bis zu 150 ml Dünger (FW-S46), und der Füllstand steigt wie erwartet. **Umgesetzt:** E211 (Beschriftung wie E80, auch die Schläuche), FG39, FG40, kodierte Stecker abgelehnt (V101). Beim Einarbeiten gefunden: vertauschte Behälter beim Nachfüllen, offene Frage in [open_questions](../project/open_questions.md), „Reservoirs“.
+
+**Niedrige Befunde:**
+
+| Nr. | Befund | Verbleib |
+|---|---|---|
+| N1 | Die 6-V-Seite (`+6V_P`) hat keine Sicherung, F5 vor U12 sieht einen Kurzschluss im Pumpenkabel nicht. FMEA-Zeile fehlt. Quellen: Pololu D36V50Fx (Kurzschlussschutz ohne Angaben), Littelfuse 213 (150 % mindestens 60 min) | FG41, open_questions, Review, und Kurzschlusstest |
+| N2 | Beim Flashen mit eingestecktem Netzteil zweite Masseverbindung über USB und Schutzerde. Löst sich die Minusleitung (A03), fließt der Rückstrom unbemerkt über USB. Quelle: GST220A (−V an FG) | open_questions, Review |
+| N3 | D4184 an 3,3 V vom MCP23017 ohne Reserve im schlechtesten Fall. Quellen: MCP23017 (VOH ≥ VDD − 0,7 V bei 3 mA), AOD4184A (VGS(th) 1,7–2,6 V, Nachbauten bis 3 V) | Test „Every D4184 module under load“ geschärft |
+| N4 | Beim Einstecken des laufenden Netzteils bleiben am Gate 0,75 V, mit Toleranzen ca. 1,06 V: „less than 1 V“ hatte keine Reserve. Harmlos | Soft start in watchdog_main_switch und FB22 korrigiert |
+| N5 | Kein Kondensator am ATtiny-RESET: ein Störimpuls löscht den Zähler der Eingriffe | open_questions, Review |
+| N6 | FB18: Bei 5 V am ATtiny liegt die High-Schwelle bei 3,0 V, der Heartbeat kommt mit 3,0 V an. Sichere Richtung, aber Lockout. Quelle: ATtiny VIH = 0,6 × VCC | FB18 korrigiert |
+| N7 | A10 nannte SGM2212, geliefert wurde AMS1117 mit höherem Spannungsabfall (laut Datenblatt bis 1,3 V bei 800 mA, nachgelesen im Review von PR #115). 3,3 V unter WLAN-Last ungemessen | A10 korrigiert, Messung bei AA-10 |
+| Gruppe D | Matrixstrom fließt teils über die GND-Pins des HUB75-Kabels und die Signalmasse | open_questions, Review |
+
+**Geprüft ohne Befund:** SUP53P06-20 (Grenzwerte, Gatespannungen, Schaltzeiten, Erwärmung), GST220A12 (Überlast mit Hiccup, Pinbelegung), ESP32-S3 (Impulse beim Einschalten, Strapping, Download-Modus, Flashen über USB, Reset über Q4), MCP23017 (Pegel, Klemmströme, Teiler B20 und G48), MCP1702, ATtiny85 (Brown-out), Littelfuse 213, Pololu U3V50F24, DFR0523, Umwälzpumpe (kein Pfad zum ungewollten Stillstand), Strombudget.
+
+**Grenzen:** Das Diagramm zum sicheren Arbeitsbereich von Q1 war nicht lesbar (AA-04 bleibt geschätzt). Das Kurzschlussverhalten von D36V50F5/F6 steht nicht auf der Pololu-Seite (Test S4-02 bleibt). ESP32-S3-Tabellen aus den Hardware Design Guidelines, die Tabelle der Pin-Zustände nach Reset nur lückenhaft. Nicht nachgelesen: BC547 (hFE aus der Quelle im Repo), AMS1117, INA219, 74HCT245, Kycon KPJX-PM-4S, Sicherungshalter, Seiten der D4184-Module. Datenblätter teils als Kopien bei Händlern. Im Review von PR #115 nachgelesen und bestätigt: MCP23017 (Pull-up 40–115 µA bei 5 V, Schwellen 0,2 und 0,8 × VDD, Leckstrom ±1 µA), ATtiny85 (VIH 0,6 × VCC, Pins im Reset hochohmig, BOD 2,5–2,9 V), BC547 (hFE 110–800, VBE(on) ab 0,55 V bei 2 mA), SUP53P06-20, AOD4184A (Nachbauten bis 3 V), GST220A (−V an FG), Littelfuse 213, Pololu D36V50F6 (Kurzschlussschutz ohne Zahlen), AMS1117.
+
+**Quellen:** Vishay SUP53P06-20 Rev. C, Mean Well GST220A, Espressif ESP32-S3 Hardware Design Guidelines, Microchip MCP23017 DS20001952, Microchip MCP1702, Microchip ATtiny25/45/85, Alpha & Omega AOD4184A, Littelfuse 213, Pololu D36V50F5 und U3V50F24, DFRobot DFR0523.
 
 ### README-Review (26.10.2026)
 

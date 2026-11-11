@@ -3732,7 +3732,7 @@
    "wiring": "Pin header",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "Regulator on the DevKitC (SGM2212). Supplies MCP23017, RTC, light sensor, EZO-EC, DS18B20, leak sensor, pull-ups",
+   "remarks": "Regulator on the DevKitC (SGM2212 on the original, AMS1117 on the delivered clone, see group C). Supplies MCP23017, RTC, light sensor, EZO-EC, DS18B20, leak sensor, pull-ups",
    "parts": [
     "U4"
    ],
