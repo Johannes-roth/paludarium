@@ -47,13 +47,14 @@ A **shortcut** is a button of your own in Apple's Shortcuts app. It can be put i
 
 | Shortcut | What the device does |
 |---|---|
-| “Start day” | Starts the day ([FW-O01](requirements/firmware.md#fw-o01)), also from the automation “Waking Up”. While the day runs it changes nothing |
+| “Start day” | Starts the day ([FW-O01](requirements/firmware.md#fw-o01)), also from the automation “Waking Up”, but from it only at home (below). While the day runs it changes nothing |
 | “Sleep in” | Resets the day start ([FW-O03](requirements/firmware.md#fw-o03)): light and CO2 off, the next wake-up or the fallback time starts the day |
 | “End day” | Ends the day early: light off, CO2 off and the quiet hours until the next day start ([FW-O04](requirements/firmware.md#fw-o04), E180) |
 | “Resume day” | Switches “End day” off again before the next day start, the plan of the day goes on ([FW-O04](requirements/firmware.md#fw-o04)) |
 
 - Each shortcut sends the same command as the button in the web app to the backend, over the internet ([BE-C03](requirements/backend.md#be-c03)). The backend passes it on and answers with one sentence about what the device did, e.g. “Day already running since 07:00, light until 15:00.” The shortcut shows it.
 - The shortcuts log in with a key of their own, which allows only these four commands ([BE-A02](requirements/backend.md#be-a02)).
+- **Waking up counts only at home** (E209): the automation “Waking Up” runs “Start day” only while the iPhone is in the home Wi-Fi. On holiday, also in another time zone, waking up starts nothing at home, the day there starts at the fallback time. Tapped by hand, the shortcuts work from anywhere.
 - Every button has its own name and its own effect. That is the reason for the shortcuts: a switch in Apple Home would show only on or off, and the same tap would do different things depending on the time (V100).
 
 ## Sequence: waking up and light
@@ -62,7 +63,7 @@ A **shortcut** is a button of your own in Apple's Shortcuts app. It can be put i
 
 ```
 iPhone: sleep mode ends / alarm clock
-   │  Shortcuts automation “Waking Up” runs “Start day”
+   │  Shortcuts automation “Waking Up” runs “Start day”, only in the home Wi-Fi
    ▼
 Backend: passes the command on
    ▼
@@ -98,9 +99,9 @@ Applies to a device that has only one user. There are no functions for it on the
   - in the web app create the key for the shortcuts ([WA-A02](requirements/web_app.md#wa-a02)), it is shown only once
   - in the Shortcuts app create the four shortcuts of the table above: each calls the address of its command with the key and shows the answer ([BE-C03](requirements/backend.md#be-c03))
   - put them where they are handy: Control Center, home screen, Action button
-  - the personal automation “Waking Up” → run “Start day”, set to run without asking ([sequence](#sequence-waking-up-and-light))
+  - the personal automation “Waking Up” → if the iPhone is in the home Wi-Fi (its name), run “Start day”, otherwise nothing. Set to run without asking ([sequence](#sequence-waking-up-and-light))
 - **Access to the backend:** The key of the device is built into the firmware when flashing, from the `.env` file ([BE-A01](requirements/backend.md#be-a01)). This way the device automatically belongs to our own account, a linking code is not needed.
-- **Changing Wi-Fi** (new router, new password): Apple Home does not change the Wi-Fi data afterwards. Therefore erase only the Matter and Wi-Fi data of the ESP32 over USB on the laptop and pair again ([AH-S02](requirements/apple_home.md#ah-s02)). Settings, calibrations, locks and the log stay, the log of the time without Wi-Fi goes up afterwards. For the Home app it is a new device: remove the old one and set up the two automations above again. The shortcuts stay as they are. Happens every few years.
+- **Changing Wi-Fi** (new router, new password): Apple Home does not change the Wi-Fi data afterwards. Therefore erase only the Matter and Wi-Fi data of the ESP32 over USB on the laptop and pair again ([AH-S02](requirements/apple_home.md#ah-s02)). Settings, calibrations, locks and the log stay, the log of the time without Wi-Fi goes up afterwards. For the Home app it is a new device: remove the old one and set up the two automations above again. The shortcuts stay as they are, only the automation “Waking Up” gets the name of the new Wi-Fi. Happens every few years.
 - **Factory reset:** over USB on the laptop, erase the whole flash and flash the firmware again ([AH-S02](requirements/apple_home.md#ah-s02)). That also deletes every lock until “Re-enable” (E192), unlike a change of Wi-Fi.
 
 ## Technical constraints
