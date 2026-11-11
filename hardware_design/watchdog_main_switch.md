@@ -83,11 +83,11 @@ If one of the switches fails silently (Q1 or a BC547 shorted, the pull-up at the
 
 From Prio 3 on, U13 (INA219 at the fogger) also measures the bus voltage at VIN− against GND, that is `+12V_SW` behind F4, even with the fogger switched off. The firmware uses it as a second, real voltage measurement behind the main switch ([FW-S16](../software_design/requirements/firmware.md#fw-s16)):
 
-| Main switch enabled for longer than approx. 1 s, U13 shows | GPB6 | Meaning | Reaction |
+| Main switch on ([FW-S14](../software_design/requirements/firmware.md#fw-s14)), U13 shows | GPB6 | Meaning | Reaction |
 |---|---|---|---|
 | above approx. 10.5 V | High | normal | – |
 | above approx. 10.5 V | Low | divider R63/R64 or C16 faulty | warning “Feedback faulty”, the loads keep running (E144, E197) |
-| between approx. 1 and 10.5 V | any | Q1 half on (*linear mode*), it gets hot | GPIO15 off, every load switch behind the main switch off individually (the circulation pump keeps running), alarm “Main switch faulty” (E140) |
+| between approx. 1 and 10.5 V | any | Q1 half on (*linear mode*), it gets hot | GPIO15 off, every load switch behind the main switch off individually (the circulation pump keeps running), alarm “Main switch faulty”, locked until “Re-enable” (E140, [FW-S57](../software_design/requirements/firmware.md#fw-s57)) |
 | below approx. 1 V | High | F4 blown or U13 faulty | reported via the fogger (no current, E109) |
 | below approx. 1 V | Low | the main switch does not turn on (FB02) | report “Main switch does not turn on” (MA3) |
 
@@ -187,7 +187,7 @@ If a short circuit behind the main switch persists (e.g. in the Peltier branch, 
 
 - Before the enable of the main switch and before the first switch-on of each load after a start, the firmware writes a short note in the NVS (flash of the ESP32) with the name of this element. These first switch-ons run one after the other, so that the note names only one element.
 - A start at which the note is still there counts as **failed** for this element. After a few failed starts in a row exactly this element stays locked out, with an alarm that names it: a load stays disabled, the main switch stays locked out only if the note names it. Cleared only on the device (E53). Rule and values: [FW-S19](../software_design/requirements/firmware.md#fw-s19).
-- **A brownout alone is not a failed start**, but a notice ([FW-S20](../software_design/requirements/firmware.md#fw-s20)). A brownout loop at the start of Wi-Fi (FC05) would not stop through a lockout either.
+- **A brownout is a failed start only if the note is still there**, that is shortly after a switch-on, otherwise a notice ([FW-S20](../software_design/requirements/firmware.md#fw-s20)). A brownout loop at the start of Wi-Fi (FC05) would not stop through a lockout either.
 
 This way a wet CO2 cable locks out only the CO2 valve, fogger and heater keep running. **Flickering power** locks nothing out, there is no degraded mode of its own (E153). After every start the Peltier switches on only after its dead time ([FW-S36](../software_design/requirements/firmware.md#fw-s36)).
 

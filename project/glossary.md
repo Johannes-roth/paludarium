@@ -82,7 +82,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Einschaltdauer | on-time | How long a load is on. Logged for the heater: on-time × heating power = heat loss of the tank ([control](../software_design/firmware/control.md)) |
 | Entprellung | debouncing | A sensor counts as switched only after its signal has stayed the same for a while, e.g. the level sensors against waves ([control](../software_design/firmware/control.md)) |
-| Fehlstart | failed start | A start at which the note “enable in progress” is still there. After a few in a row for the same element exactly this one stays locked out, a load or the main switch. A brownout alone is not a failed start (E141, [FW-S19](../software_design/requirements/firmware.md#fw-s19)) |
+| Fehlstart | failed start | A start at which the note “enable in progress” is still there. After a few in a row for the same element exactly this one stays locked out, a load or the main switch. This holds after a brownout too, a brownout without the note is no failed start (E141, E202, [FW-S19](../software_design/requirements/firmware.md#fw-s19), [FW-S20](../software_design/requirements/firmware.md#fw-s20)) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
 | freigeben (durch den Nutzer) | clear, re-enable | The user allows a function again after an alarm. The button for it, on the device and in the web app, is “Re-enable” |
