@@ -2,20 +2,22 @@
 type: topic
 status: current
 description: Alarm levels, escalation across all channels, acknowledging and false alarms, alarm channels at a glance, worked-through cases and test alarm.
-decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E170, E174]
+decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E204]
 ---
 # Alarms
+
+How the firmware raises, escalates and ends its messages is a requirement in section A of the [firmware requirements](../software_design/requirements/firmware.md#a--alarms). This file explains the idea, the two tables below hold the starting values the requirements link to.
 
 ## Alarm levels
 
 | Level | Examples | Local | Phone |
 |---|---|---|---|
-| **Info** | Dosing finished | On request only | In the log only |
+| **Info** | Dosing finished, restart of the device | On request only | In the log only |
 | **Reminder** | Water change due, weekly pH measurement due, stock is running low | Optional notice on the matrix | Push |
 | **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for a long time ([FW-S50](../software_design/requirements/firmware.md#fw-s50)) | Status pixels yellow | Push, then escalation |
 | **Alarm** | Temperature critical, leak | Status pixels red | Push, fast escalation up to the piezo (the sounder in the device, [sound_design](sound_design.md)) |
 
-**Limits** are set per measured value in the web app: the levels upward and downward and what counts as “worse”. They are freely adjustable, without fixed bounds in the firmware (E52). The times of the escalation, also the reminder after “Seen”, apply per level (E167, “Times per level” below). The device stores a copy because the escalation runs locally.
+**Limits** are set per measured value in the web app: the levels upward and downward and what counts as “worse”. They are freely adjustable, without fixed bounds in the firmware (E52, [FW-A02](../software_design/requirements/firmware.md#fw-a02)). The times of the escalation, also the reminder after “Seen”, apply per level (E167, “Times per level” below). The device stores a copy because the escalation runs locally ([FW-L04](../software_design/requirements/firmware.md#fw-l04)).
 
 **Starting values of the limits** (E166):
 
@@ -28,7 +30,7 @@ decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E170, E174]
 
 - **Conductivity:** fixed values for Caridina, for which 200 ± 50 µS/cm is recommended ([Sources](#sources)). It changes slowly, someone can always react, so it has no level Alarm (E159).
 - **Entered pH value:** If it is more than 0.3 away from the mean of the last 4 measurements, the web app shows a notice right when entering. No push and no escalation, the web app is open anyway.
-- **Faults of the device** (main switch, sensor, watchdog …): their level is in the [firmware requirements](../software_design/requirements/firmware.md), section S (E197), the alarm catalog explains each of them (E113).
+- **Faults of the device** (main switch, sensor, watchdog …): their level is in their row of the [firmware requirements](../software_design/requirements/firmware.md), sections S and D (E197), the alarm catalog explains each of them (E113).
 
 ## Escalation: first quiet and personal, then loud and for everyone
 
@@ -39,7 +41,7 @@ Example “Tank is getting too warm”:
 3. **Still no reaction:** the piezo starts quietly.
 4. **After that:** louder and more often.
 
-**Times per level** (starting values, E167):
+**Times per level** (starting values, E167, [FW-A03](../software_design/requirements/firmware.md#fw-a03)):
 
 | Level | Push | Matrix more clearly | Piezo quietly | Piezo louder | Reminder after “Seen” |
 |---|---|---|---|---|---|
@@ -47,9 +49,9 @@ Example “Tank is getting too warm”:
 | Warning | at once, status pixels yellow | after 30 min | after 2 h, only by day | never | the next morning |
 | Alarm | at once, status pixels red | after 5 min | after 10 min | from 20 min every 5 min, also at night | after 4 h |
 
-**Repeated notices:** If the notice of a restart, whatever its reason, or of a watchdog intervention comes again and again without “Seen”, it becomes a warning ([FW-S22](../software_design/requirements/firmware.md#fw-s22), E167, E196).
+**Repeated notices:** The notice of a restart, whatever its reason, and of a watchdog intervention is an Info. If it comes again and again, it becomes a warning ([FW-S22](../software_design/requirements/firmware.md#fw-s22), E167, E196, E204).
 
-**What counts as a reaction:** “Seen” in the web app or “Seen” on the alarm page on the device (E63).
+**What counts as a reaction:** “Seen” in the web app or “Seen” on the alarm page on the device (E63, [FW-A04](../software_design/requirements/firmware.md#fw-a04)).
 
 **The escalation runs on the device and waits for a confirmation.** The device does not know whether a push notification arrived, only whether a reaction came back. The same logic thus covers both cases:
 - You overlooked the message.
@@ -60,17 +62,16 @@ In both cases the device itself speaks up at some point.
 ### Tuning knobs
 
 - **The severity sets the pace.** A warning (e.g. 24.5 °C) escalates slowly, over hours, and at most to a quiet piezo by day. An alarm (e.g. 26.5 °C) escalates in minutes.
-- **The rate of change matters.** A fast rise is more serious than a slow drift.
-- **Quiet hours slow it down.** Reminders and warnings wait until wake-up. Only alarms may escalate up to the piezo at night.
+- **Quiet hours slow it down.** Reminders and warnings wait until wake-up. Only alarms may escalate up to the piezo at night ([FW-A03](../software_design/requirements/firmware.md#fw-a03)).
 
 ### Acknowledging means “known, as long as it does not get worse” (E16)
 
 Some conditions cannot be fixed right away, e.g. in high summer the tank is 2 °C too warm for a day. Then the alarm should not come back every half hour. Therefore:
 
 - Acknowledging confirms: “I have seen it.” After that the alarm is quiet **until the situation gets worse** or the value is normal again. The cause is of course not fixed by this, and the alarm page stays up for that long (E63).
-- **“Worse” has a fixed definition**, otherwise the alarm would go off again at every tenth of a degree: The next level is reached (warning becomes alarm), or the water temperature moves 1 °C further away than at the moment of “Seen” (E174). For all other measured values only the next level counts. Then a new escalation starts immediately, which can be acknowledged again.
+- **“Worse” has a fixed definition**, otherwise the alarm would go off again at every tenth of a degree: The next level is reached (warning becomes alarm), or the water temperature moves a fixed amount further away than at the moment of “Seen” ([FW-A04](../software_design/requirements/firmware.md#fw-a04), E174). For all other measured values only the next level counts. Then a new escalation starts immediately, which can be acknowledged again.
 - **Reminders only rarely and depending on severity:** For a warning at most one reminder the next morning, if it is still the case then. For an alarm after 4 h (E167).
-- An alarm ends only when the measured value is safely back in the normal range (with hysteresis).
+- An alarm ends only when the measured value is safely back in the normal range, with hysteresis ([FW-A02](../software_design/requirements/firmware.md#fw-a02)).
 - **There is no separate mute** (V34). Whoever takes care of a problem stands at the tank and turns maintenance mode on. It suppresses the matching alarms, with an expiry time. A leak and faults of the device come through anyway (E124).
 
 Example high summer: The tank is at 26 °C, a push notification arrives, you acknowledge. After that it is quiet. If it reaches 27 °C, a new message arrives. Only in the really dangerous range does it escalate up to the piezo.
@@ -78,8 +79,10 @@ Example high summer: The tank is at 26 °C, a push notification arrives, you ack
 ### Avoiding false alarms
 
 Every false alarm makes the next real alarm less credible:
-- Alarms get the same **hysteresis** as the control.
-- **Confirmation time:** A single outlier is not an alarm, five minutes above the limit is.
+- Alarms get a **hysteresis**, like the control.
+- **Confirmation time:** A single outlier is not an alarm, a few minutes above the limit is.
+
+Both values are in [FW-A02](../software_design/requirements/firmware.md#fw-a02).
 
 ## Alarm channels at a glance
 
@@ -103,7 +106,7 @@ Every false alarm makes the next real alarm less credible:
 
 ## Test alarm (E27)
 
-A button in the web app sends a test alarm through all channels: push, matrix, piezo. You acknowledge it, and the web app shows which channel worked. **There is no automatic test** that starts by itself (V33), and none on the device.
+A button in the web app sends a test alarm through all channels: push, matrix, piezo ([FW-A06](../software_design/requirements/firmware.md#fw-a06)). You acknowledge it, and the web app shows which channel worked. **There is no automatic test** that starts by itself (V33), and none on the device.
 
 That an alarm path silently breaks is already partly covered in another way: The alive-signal monitor notices when the device goes silent, and every real push notification shows that the path works.
 

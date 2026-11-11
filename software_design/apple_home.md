@@ -60,13 +60,13 @@ Device: calculates the day (light, CO2, fog)
 Apple Home: automation “Sensor active → outlet on”
    ▼
 Matter outlet: tank lamp on
-   │  … after 8 hours: sensor inactive → outlet off
+   │  … after the light duration: sensor inactive → outlet off
    ▼
 Device: ambient light sensor checks whether it is really bright
 ```
 
 - All the logic is on the device (and the settings on the platform). Apple Home runs only two very simple automations.
-- If no wake-up signal arrives, the device starts at the fallback time with the default (see [operation](firmware/operation.md)).
+- If no wake-up signal arrives, the device starts at the fallback time with the default (see [operation](firmware/operation.md), light duration and fallback time in [FW-O01](requirements/firmware.md#fw-o01) and [FW-O02](requirements/firmware.md#fw-o02)).
 - Starting and resetting also always work in the web app (E50).
 - “Waking Up” is a **personal automation in the Shortcuts app** and runs on the iPhone, not on the Apple TV.
 

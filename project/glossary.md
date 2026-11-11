@@ -192,7 +192,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Nebler | Fogger | Page of the component test |
 | Nebler steht | Fogger stopped | Example of an alarm from the current measurement (E113) |
 | Nebler stoppen | Stop fogger | Button on the alarm page of the leak (E110). The fogger then stays off until it is switched on again (E156) |
-| Neustart | Restart | Notice after every unplanned restart, with the reason (crash, brownout, power outage or watchdog) and the downtime (E196) |
+| Neustart | Restart | Notice (level Info) after every unplanned restart, with the reason (crash, brownout, power outage or watchdog) and the downtime (E196, E204) |
 | Neustart (Stromausfall oder Watchdog) | Restart (power outage or watchdog) | Rejected as a notice of its own, now the reason “power outage or watchdog” in the notice “Restart” (E196) |
 | Neustart durch den Watchdog nach Absturz | Restart by the watchdog after a crash | Rejected as a notice of its own, now the reason “crash” in the notice “Restart” (E196) |
 | Peltier | Peltier | Page of the component test |

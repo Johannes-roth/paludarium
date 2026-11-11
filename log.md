@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-11
+
+- **Decided** (PR #109, restructuring D1b): Control, daily rhythm, modes, diagnostics, alarms and log of the firmware are requirements in sections C, O, D, A and L of the [firmware requirements](software_design/requirements/firmware.md) (E203), checked against E159 (E204), topic files link to them.
+
 ## 2026-11-10
 
 - **Decided** (PR #108, restructuring D1a): The safety requirements of firmware and watchdog are in [`software_design/requirements/`](software_design/requirements/), the one place of their rules and values ([doc_rules](project/doc_rules.md)), checked against E159 and after four reviews (E191–E202). Topic files link to them, prototype tests became criteria.
