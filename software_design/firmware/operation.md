@@ -46,7 +46,8 @@ Rationale: A shift of a few hours is unproblematic for most inhabitants of a pal
 |---|---|
 | Weekly | Measure pH with the external meter and enter it on the platform, a glance at the bubble counter of the CO2 (E172) |
 | 30 days after the last cartridge change | Check the CO2 cartridge at the pressure gauge, change it if it is empty ([co2](../../hardware_design/actuators/co2.md#cartridges-and-running-time), E172) |
-| Monthly (at one of the pH measurements) | KH drop test, dropped if the KH is below 2 °dKH (E173). Briefly wipe the prism tips of the level sensors |
+| Monthly (at one of the pH measurements) | KH drop test, dropped if the KH is below 2 °dKH (E173) |
+| Monthly | Briefly wipe the prism tips of the level sensors |
 | Regularly | Rinse the top filter sponge in chamber 2 (coarse filter) in tank water; clean the cascade spillway with a brush before the flow suffers ([paludarium](../../industrial_design/paludarium.md)) |
 | Every 3 months | Replace the vibration plate of the Mistflow (in maintenance mode) |
 | Every few months (when refilling the reservoirs) | Clean the strainer of the reservoir base, fertilizer crystallizes easily (see [reservoirs](../../industrial_design/reservoirs.md)) |
