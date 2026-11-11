@@ -69,7 +69,7 @@ Device: ambient light sensor checks whether it is really bright
 - Starting and resetting also always work in the web app (E50).
 - “Waking Up” is a **personal automation in the Shortcuts app** and runs on the iPhone, not on the Apple TV.
 
-**Weak point:** If the Apple TV fails, the light does not switch. No danger for a few hours. The device notices it through the diagnosis “Light should be on, but dark” and warns.
+**Weak point:** If the Apple TV, the Wi-Fi or the outlet fails, the light does not switch. No danger for a few hours. If it stays off, the device notices it through the diagnosis “Light should be on, but dark” ([FW-D03](requirements/firmware.md#fw-d03)) and warns. If it stays on, at worst through the night, there is no warning: the light sensor also sees the room light, so a check the other way round would warn every evening. One sees the lamp in the bedroom and switches it off in the Home app or at the plug, a night of light harms neither animals nor plants (accepted, E208).
 
 ## Setup
 
