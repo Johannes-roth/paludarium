@@ -4211,7 +4211,7 @@
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "Tap **before** R5 (E82). R8 (470 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7, and without the ATtiny GPB3 would read “enabled” ([FW-S27](../software_design/requirements/firmware.md#fw-s27)). R7 is much larger than R5 and R6, so GPB3 cannot switch on Q3, not even as an output High (E210). High at the MCP: approx. 2.9 V (threshold 2.64 V)",
+   "remarks": "Tap **before** R5 (E82). R8 (470 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7, and without the ATtiny GPB3 would lie between the thresholds and could read “enabled” ([FW-S27](../software_design/requirements/firmware.md#fw-s27)). R7 is much larger than R5 and R6, so GPB3 cannot switch on Q3, not even as an output High (E210). High at the MCP: approx. 2.9 V (threshold 2.64 V)",
    "parts": [
     "U2",
     "U5"
