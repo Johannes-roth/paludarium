@@ -214,7 +214,7 @@ Through the tank water all parts in the water are conductively connected: temper
 
 | No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
-| FF01 | DS18B20 (one) | wrong value, 85 °C, −127 °C, cable disconnected | – | firmware (disagreement, invalid values, E70) | heating disabled | ok |
+| FF01 | DS18B20 (one) | wrong value, 85 °C, −127 °C, cable disconnected | – | firmware (disagreement, invalid values, E70), warning ([FW-D01](../software_design/requirements/firmware.md#fw-d01)) | heating disabled | ok |
 | FF02 | DS18B20 (both) | slip out of the water together | Probes measure air (room colder than water), heater heats up to its thermostat (up to 28.5 °C) | nobody | separate mounting (E70), built-in heater thermostat | accepted ([safety](../software_design/firmware/safety.md)) |
 | FF03 | DS18B20 | short circuit in the cable | bus of the probe dead, with MA5 only this probe | firmware (FF01) | own pin per probe (E70), 47 Ω in the supply (MA5) | ok |
 | FF04 | Heat-sink sensor | fails | fan control blind | firmware (invalid value) | Peltier off | ok |

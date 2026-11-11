@@ -49,7 +49,7 @@ On top of that come in software a **maximum pump run time per refill operation a
 
 **Role decided (E160):** It stays as in the table: sensor 1 starts and stops, sensor 2 is only the overfill protection. Starting from the target level costs several small refill operations a day instead of 1–3 large ones, but keeps the overfill sensor as a layer of protection of its own (V88).
 
-The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time: “dry” counts only after 60 s without a break, “wet” after 10 s (E160, [control](../../software_design/firmware/control.md)).
+The sensors sit in a **stilling tube** (against waves, from the pump research). The firmware additionally debounces their signals over time: “dry” counts only after a long time without a break, “wet” after a short one ([FW-C06](../../software_design/requirements/firmware.md#fw-c06), E160, [control](../../software_design/firmware/control.md)).
 
 **Mounting location (E185):** in filter chamber 3 of the Terra 30, next to the pump. The chamber is always covered by the filter lid and dark (no stray light). K1 is ruled out, the Mistflow splashes there. Whether the level in K3 differs from the front tank while the pump runs is open ([open_questions](../../project/open_questions.md), “Level difference between front tank and K3”). The level must also suit the Mistflow: its sensor should be approx. 1 cm below the surface, and the pump must always stay under water ([paludarium](../../industrial_design/paludarium.md)).
 

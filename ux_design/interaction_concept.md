@@ -115,8 +115,8 @@ Why this works: **On the device seconds never count.** Everything that has to be
 **Maintenance page:** Countdown and the buttons “+30 min”, “End” and “Test”.
 
 **Advance warning before the end (E56):**
-- **2 minutes before the end** a soft sound comes, the maintenance page shows the countdown.
-- **Nothing is preselected.** Whoever wants to keep working turns to “+30 min” and presses. To end you do not have to do anything, it happens after the 2 minutes anyway. “End” is for whoever is done and does not want to wait.
+- **Shortly before the end** ([FW-O08](../software_design/requirements/firmware.md#fw-o08)) a soft sound comes, the maintenance page shows the countdown.
+- **Nothing is preselected.** Whoever wants to keep working turns to “+30 min” and presses. To end you do not have to do anything, it happens after the advance warning anyway. “End” is for whoever is done and does not want to wait.
 - Whoever is operating another page at the moment is not pulled over there (E63).
 - **Without a reaction** the maintenance ends as planned, after that the push notification for the entries comes (E55).
 - **Extending works any number of times**, each time with a new advance warning. The expiry time as protection against forgetting stays in place (E17).

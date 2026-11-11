@@ -47,7 +47,7 @@ Cartridge ─► Pressure regulator (gauge: cylinder pressure) ─► Needle val
 ## Control logic
 
 - **Purely time-controlled** (E33), no feedback via pH.
-- **CO2 starts with the start of the day, no lead time.** Off approx. 1 h before lights-out. Never at night.
+- **CO2 starts with the start of the day, no lead time.** Off before lights-out, never at night ([FW-O02](../../software_design/requirements/firmware.md#fw-o02)).
 - Background: the rule of thumb from the aquarium hobby is CO2 approx. 1 h before lights-on, because the concentration first has to build up. But the start of the day follows waking up (E18, E19), so the device only knows the time with the event. A lead time would complicate the logic and brings little here: at approx. 12 L of water ([paludarium](../../industrial_design/paludarium.md)) the target concentration is presumably reached within roughly 45–60 min `[estimate]`, the daily curve with the pH handheld meter shows it ([open_questions](../../project/open_questions.md), “Set the CO2 amount”), and the emersed plants are not affected by it at all. **Deliberately accepted:** in the first hour of light there is still little CO2 in the water. Re-evaluate if there are algae problems.
 - **The shrimp (Caridina) take priority over plant growth.** They react sensitively to too much CO2 and to pH swings. So: dose low (Easy), do not reduce surface movement, no CO2 overnight. Warning signs: shrimp gather at the surface or become sluggish → close the valve, turn the needle valve down.
 - **Safe state: valve closed.** Nothing is made up after a fault (E9).
