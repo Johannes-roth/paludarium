@@ -2,7 +2,7 @@
 type: requirements
 status: current
 description: "Requirements for the firmware of the ESP32, each with ID, decision, criterion and stage: so far the safety requirements from the guiding principles, the failure analysis and the circuit, and the drive of the hardware."
-decisions: [E9, E101, E105, E111, E141, E151, E191, E192, E195, E197, E200]
+decisions: [E9, E101, E105, E111, E141, E191, E192, E195, E197, E200, E201]
 ---
 # Firmware requirements
 
@@ -94,7 +94,7 @@ Derived from the [guiding principles](../../project/overview.md#the-guiding-prin
 
 | ID | Requirement | Decision | Counts as met when … | Stage |
 |---|---|---|---|---|
-| <a id="fw-s30"></a>FW-S30 | A DS18B20 value of exactly 85.0 °C or −127 °C, every reading with a wrong checksum (CRC) and a value that changes by more than approx. 1 °C per minute (starting value) must count as invalid, like a failed probe | E70, E168 | Unit test with these values and with a jump of 2 °C between two readings 30 s apart | HW 4 |
+| <a id="fw-s30"></a>FW-S30 | A DS18B20 value of exactly 85.0 °C or −127 °C and every reading with a wrong checksum (CRC) must count as invalid, like a failed probe. At the two water probes (DS18B20 no. 1 and 2) a reading that differs from the previous reading of the same probe by more than approx. 1 °C per minute counts as invalid too (starting value), and the probe counts as valid again after two readings in a row within that rate. The heat-sink sensor has no such limit, its fast rise is what [FW-S37](#fw-s37) detects | E70, E168, E201 | Unit test with these values. At a water probe a jump of 2 °C between two readings 30 s apart is invalid, and after two readings without a jump the probe is valid again. At the heat-sink sensor a rise of 5 °C per minute stays valid and with the Peltier off opens the main switch at 51 °C ([FW-S37](#fw-s37)) | HW 4 |
 | <a id="fw-s31"></a>FW-S31 | Heating (heater and Peltier heating) must be disabled while the two probes disagree by more than approx. 1 °C, with the offsets of the offset calibration applied (E179), or while one of them fails | E70, E179 | Unit test: a difference of 1.2 °C or one invalid probe disables heating, 0.8 °C does not | Stage 2 |
 | <a id="fw-s32"></a>FW-S32 | The heater must be switched on only while the water level counts as “OK”. What counts as “OK” is open ([open_questions](../../project/open_questions.md), “Heating”) | [heating](../../hardware_design/actuators/heating.md), FG18 | Set together with the definition | Stage 2 |
 | <a id="fw-s33"></a>FW-S33 | Above 27 °C water temperature, measured with the higher of the valid probes, the firmware must disable heater and CO2 and raise an alarm. It opens the main switch, unless cooling is running at that moment. If the water does not get cooler within one hour with the main switch off, the room is the cause: the main switch may turn on again and stays on until the water has been below 26 °C. The heater stays disabled until the water is below 26 °C. This rule never disables the fogger, it is only off while the main switch is off | E105, E191, MA8 | Unit test with a simulated temperature curve: above 27 °C with and without cooling, one hour without cooling down, back below 26 °C. Breadboard: probe in a cup with 28 °C water, the main switch opens, the heater is disabled, the fogger runs again afterwards, and with the cup kept warm the main switch comes back after one hour | HW 4 |

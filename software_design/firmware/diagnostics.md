@@ -22,7 +22,7 @@ The device does not just measure, it understands what its measurements mean. Tha
 | Fan speed does not match the PWM ([FW-S38](../requirements/firmware.md#fw-s38)) | Old bearing, something blocked | Switch off the Peltier |
 | Temperature rises during every fog session | Normal: The Mistflow gives off heat to the water | Not a fault, but factor it into the cooling capacity in summer ([fogger](../../hardware_design/actuators/fogger.md)) |
 | Light should be on, light sensor sees dark for 10 min (E168) | Outlet or Apple Home automation did not switch | |
-| Measured value changes impossibly fast, e.g. the temperature ([FW-S30](../requirements/firmware.md#fw-s30)) | Sensor fault | Plausibility check: the value counts as invalid |
+| Measured value changes impossibly fast, e.g. the water temperature ([FW-S30](../requirements/firmware.md#fw-s30)) | Sensor fault | Plausibility check: the value counts as invalid |
 | Feedback does not match the target state (main switch, CO2 switch) | Switch shorted or interrupted, valve cable detached | Main switch: self-test and watching during operation ([FW-S13](../requirements/firmware.md#fw-s13), [FW-S16](../requirements/firmware.md#fw-s16)). CO2 switch: [FW-S29](../requirements/firmware.md#fw-s29) |
 | Current of fogger or circulation pump does not match (U13, U14) | Load stopped (fuse, converter, cable, appliance), motor blocked, switch stuck, leakage path through the water | [FW-S40](../requirements/firmware.md#fw-s40), [FW-S41](../requirements/firmware.md#fw-s41). Overcurrent at the fogger: fogger off ([FW-S42](../requirements/firmware.md#fw-s42)) |
 
