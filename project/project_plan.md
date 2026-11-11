@@ -39,7 +39,7 @@ After the order, before the first code. The repo has grown organically and serve
 
 Four parts: A the findings from the technical review, B the new structure, C the translation into English (E125), D the preparation for the code. **Each part runs in several small PRs one after the other.** A completed step is deleted here, its PR number goes into the line “Done”. What it changed is in [log.md](../log.md). Decisions that a step needs are in [open_questions](open_questions.md) (E134).
 
-**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), part C, translation into English with its check scripts, deleted afterwards (PR #66 to #91, E125, E137, E188), and the documentation review after it (PR #92, #93, #96, #97 and #102, E139), as well as the review of the way of working: the bar for protective measures, the working rules and the token usage (PR #95, #104 and #105, E159, E188, E189), D0 of part D, the way of working slimmed down for the code phase (PR #107, E190), D1a, the safety requirements of firmware and watchdog (PR #108, E191), D1b, the rest of the firmware: control, daily rhythm and modes, diagnostics, alarms, log and data (PR #109, E203), D1c, backend and web app (PR #110, E205, E206), and D1d, Apple Home (PR #112, E207, E208).
+**Done:** part A, findings from the technical review (PR #33 to #36), part B, new structure and documentation review (PR #39 to #65), part C, translation into English with its check scripts, deleted afterwards (PR #66 to #91, E125, E137, E188), and the documentation review after it (PR #92, #93, #96, #97 and #102, E139), as well as the review of the way of working: the bar for protective measures, the working rules and the token usage (PR #95, #104 and #105, E159, E188, E189), D0 of part D, the way of working slimmed down for the code phase (PR #107, E190), D1a, the safety requirements of firmware and watchdog (PR #108, E191), D1b, the rest of the firmware: control, daily rhythm and modes, diagnostics, alarms, log and data (PR #109, E203), D1c, backend and web app (PR #110, E205, E206), and D1d, Apple Home and the shortcuts (PR #112, E207 to E209).
 
 ### Part D: Preparation for the code
 
@@ -90,7 +90,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 | 1 | Get the hardware running, settings directly in the code | e.g. the CO2 duration as fixed values in the code for now. **First** heartbeat to the watchdog and OTA update over Wi-Fi (E114). Until then, before every flashing over USB, take the ATtiny out of its socket so that it has no power ([watchdog_main_switch](../hardware_design/watchdog_main_switch.md)) |
 | 2 | Operation on the device (HMI) | Interaction concept in [interaction_concept](../ux_design/interaction_concept.md), after the [HMI work package](#hmi-work-package) |
 | 3 | Frontend functional, plus the backend | Backend service still open ([platform](../software_design/platform.md)) |
-| 4 | Connection to Apple Home | [apple_home](../software_design/apple_home.md) |
+| 4 | Connection to Apple Home and the shortcuts for the day | [apple_home](../software_design/apple_home.md) |
 | 5 | Design of the frontend | |
 
 ## Temperature stage plan
