@@ -6637,7 +6637,7 @@
    "wiring": "Pin header 3-pin (D, +, −), adapter cable of the pump",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check ([open_questions](../project/open_questions.md))",
+   "remarks": "R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check ([open_questions](../project/open_questions.md)). Label “ATO” on the main board, on the cable and on the pump (E211)",
    "parts": [
     "U4",
     "X18"
@@ -6803,7 +6803,7 @@
    "wiring": "same as G23",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "R54 (100 kΩ) X19-D → GND",
+   "remarks": "R54 (100 kΩ) X19-D → GND. Label “FERT” on the main board, on the cable and on the pump (E211)",
    "parts": [
     "U4",
     "X19"
