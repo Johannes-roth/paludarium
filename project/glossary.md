@@ -81,7 +81,9 @@ Two English words have several meanings here and are never used alone: “level�
 | Ebene der Sicherheit | safety layer | One of the three safety layers in [safety](../software_design/firmware/safety.md): software, independent supervisor, passive physics. Always “safety layer”, so that “layer 2” is not confused with the layers of the architecture (Schicht) |
 | Eingriff (des Watchdogs) | watchdog intervention | The watchdog removes its enable or resets the ESP32. N interventions lead to the lockout (E45) |
 | Einschaltdauer | on-time | How long a load is on. Logged for the heater: on-time × heating power = heat loss of the tank ([control](../software_design/firmware/control.md)) |
+| Eintrag | entry | What the user records in the web app: a measured value, a task done or a part replaced ([WA-E01](../software_design/requirements/web_app.md#wa-e01)). It goes into the event log and resets the matching reminders and counters (E55) |
 | Entprellung | debouncing | A sensor counts as switched only after its signal has stayed the same for a while, e.g. the level sensors against waves ([control](../software_design/firmware/control.md)) |
+| Ereignisprotokoll | event log | The timeline in the web app with the events of the device (the log) and the entries ([WA-V02](../software_design/requirements/web_app.md#wa-v02)) |
 | Fehlstart | failed start | A start at which the note “enable in progress” is still there. After a few in a row for the same element exactly this one stays locked out, a load or the main switch. This holds after a brownout too, a brownout without the note is no failed start (E141, E202, [FW-S19](../software_design/requirements/firmware.md#fw-s19), [FW-S20](../software_design/requirements/firmware.md#fw-s20)) |
 | Flashen | flashing | Writing firmware to the ESP32 or the ATtiny |
 | Freigabe | enable | Signal that allows the main switch to turn on. Both the ESP32 and the watchdog must give it |
@@ -162,10 +164,12 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Details | Details | Rejected as a general second option on the alarm page (E175) |
 | Düngen | Fertilize | Menu entry |
 | Dünger | Fertilizer | Page of the component test |
-| Erledigt | Done | Button in a notification |
+| Erledigt | Done | Button at a due task in the web app ([BE-R04](../software_design/requirements/backend.md#be-r04)). In a notification only with a native app (idea for later), the web app cannot show buttons there ([platform](../software_design/platform.md#app-or-web-app)) |
 | Firmware und Uptime | Firmware and uptime | Entry of the info menu |
 | Flasche leer | Cylinder empty | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
+| Gerät meldet sich nicht | Device does not report | Push of the alive-signal monitor ([BE-M01](../software_design/requirements/backend.md#be-m01), E170) |
+| Gerät meldet sich wieder | Device reports again | Push of the alive-signal monitor when the device reports again ([BE-M01](../software_design/requirements/backend.md#be-m01)) |
 | Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
 | Hauptschalter defekt | Main switch faulty | Alarm if Q1 is half on (E140) |
 | Hauptschalter geht nicht an | Main switch does not turn on | Report of the self-test if GPB6 always reads Low (FB20 in the [failure analysis](../hardware_design/failure_analysis.md)) |
@@ -218,7 +222,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Ventil undicht | Valve leaking | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Verbindungen | Connections | Entry of the info menu |
 | Wartung | Maintenance | Page and switch in Apple Home. Not a second option on the alarm page (E175) |
-| Wartung starten | Start maintenance | Menu entry and button in a push notification |
+| Wartung starten | Start maintenance | Menu entry on the device and button in the web app. In a notification only with a native app (idea for later) |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Watchdog gibt nicht frei | Watchdog does not enable | Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |

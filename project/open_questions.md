@@ -93,13 +93,13 @@ These questions are decided in the HMI work package ([project_plan](project_plan
 
 ### Firmware and operation
 - [ ] **How often the firmware stores the time for the downtime** ([FW-S04](../software_design/requirements/firmware.md#fw-s04)): after a power outage the downtime is known only from the last time stored before it. The DS3231 has no memory of its own (E119), so it goes into the NVS. Every minute would be about 500 000 writes a year: does the wear leveling of the NVS manage that, or is a coarser downtime (e.g. 10 min) enough? *Waits for:* the first code (D3).
-- [ ] **Check every notice of the platform against E159** (points 1 and 7): D1c turns every reminder, warning and alarm from [platform](../software_design/platform.md) into a requirement. Claude checks each one against E159 and proposes in one list which can be merged, simplified or deleted, and for each notice whether a lower level is enough. The levels stay valid until then. *Waits for:* D1c.
 
 ### Platform
 - [ ] **Backend:** Supabase (fits time series better technically) or Firebase (hosting and push included, fewer services)? Check prices and limits again beforehand. *Waits for:* D2 in part D.
 - [ ] **Communication path device ↔ backend** without an MQTT broker (HTTPS, WebSocket, realtime function). For the conductivity calibration the web app must see the current reading live (E54). *Waits for:* part D.
 - [ ] **Data compaction:** From which age which resolution? *Waits for:* the backend (D2).
-- [ ] **Data model** for the shared event log (automatic + manual), incl. pH measurements, calibration values of the handheld meter and the entries after the maintenance mode (E55). Also: in which format do the measured values since 01.11.2026 come for the import ([platform](../software_design/platform.md))? *Waits for:* part D.
+- [ ] **Values and log entries without a valid time** ([FW-S28](../software_design/requirements/firmware.md#fw-s28)): without a valid time the device runs by its own clock ([FW-O07](../software_design/requirements/firmware.md#fw-o07)), but [BE-D01](../software_design/requirements/backend.md#be-d01) sorts the history by the time the device gave. Does the device mark these entries, and does the backend store them by their arrival, marked as uncertain, or not at all (E9)? Found in the review of PR #110. *Waits for:* the message formats (D4).
+- [ ] **Data model** for the shared event log: the events of the device ([FW-L01](../software_design/requirements/firmware.md#fw-l01)) and the entries ([WA-E01](../software_design/requirements/web_app.md#wa-e01)). Also: in which format do the measured values since 01.11.2026 come for the import ([platform](../software_design/platform.md))? *Waits for:* part D.
 
 ### Preparation for the code (part D, see [project_plan](project_plan.md#part-d-preparation-for-the-code))
 Decisions for part D of the restructuring. The backend service is above under “Platform”.
@@ -121,7 +121,7 @@ Decisions for part D of the restructuring. The backend service is above under �
   - **Datasheets not read or only via retailers:** Kycon KPJX-PM-4S (only retailer data, 7.5 A per contact), Pololu D36V50F5 (states no short-circuit current, see test “Short circuit at an outgoing external connection”), Adafruit 4965 (the datasheet is only an image), 74HCT245 (values from knowledge), DFR0523 (servo input), adapter of the KIT0021, BAT85, Phoenix MKDS, fuse holders, the pages on the D4184 modules, Pololu U3V50F24 (only retailer pages). Catch up in the topic file of the part (section “Sources”, E129) or mark it there as unchecked.
   - **Not checked in the final check of the order list:** the data of the ordered fuse holder (pitch 15 mm, 20 A per UL, 6.3 A per VDE, matching cover) and whether 2.5 mm² fits into the solder cups of X1. Check when unpacking and during assembly. *Waits for:* unpacking and assembly.
 - [ ] **Findings for the documentation review** (rule 8 in [doc_rules](doc_rules.md)): Findings that are not unambiguous come here as a sub-item, unambiguous ones are fixed in the PR. Worked off in the step the finding belongs to, otherwise at the next documentation review ([review](review.md)). Findings that need a decision are an open question of their own at their place in this file. Reports of completed reviews go into the [archive](../archive/).
-  - **Entries after maintenance that the firmware needs** (review of PR #109): [FW-S40](../software_design/requirements/firmware.md#fw-s40) starts learning the current again with the entry that the vibration plate, the Mistflow or the circulation pump was replaced, [FW-L05](../software_design/requirements/firmware.md#fw-l05) sets the pumped amount to zero with the entry “reservoir refilled”. The web app must offer these entries and send them to the device. *Worked off in:* D1c.
+  - **On-time of the Peltier heating** (review of PR #110): [BE-D04](../software_design/requirements/backend.md#be-d04) calculates the on-time of the heater only, from stage 4 the Peltier heats too (E203 (8)). Does its heating time count toward the heat loss of the tank? *Worked off in:* the next documentation review.
 
 ## Test early on the prototype
 
@@ -202,8 +202,8 @@ These items decide whether assumptions hold. Better check them early with a mini
 - **External alive-signal monitor** (e.g. Healthchecks.io) for independence from our own backend.
 - **Alarms via Apple Home:** hand on what the device has already interpreted, as a second path independent of our own backend, i.e. the alarms that also go out as a push, or at least a general sensor “Alarm”, not single sensors (V94). A sensor has only a state, Apple Home would not show which alarm it is. Watch out for notifications arriving twice.
 - **Apple Home leak sensor under the tank** as an additional notification path independent of the backend, see [apple_home](../software_design/apple_home.md).
-- **Water change reminder as needed** instead of by calendar (conductivity trend).
-- **Learned evaporation** per season as a basis for leak and clogging detection.
+- **Water change forecast** from the conductivity trend (“due in about N days”), in addition to the reminder of the device at its limit (E166, E206).
+- **Learned evaporation** per season as a basis for a warning about a leak or a clogged intake (E206). So far the web app only shows the RO water pumped per day.
 - **Load cell (HX711) under the stock:** more accurate counter of the remaining amount and warning when the canister is empty. With the drop-in reservoir it fits well under the base plate ([reservoirs](../industrial_design/reservoirs.md)). It does not have to detect a reservoir change, that is entered in the web app (E55, V38).
 - **Product idea:** Matter certification, onboarding without router configuration, support for several tanks. Then it would also need pairing and account linking for other users (deliberately left out today, V36).
 - **Read the wake-up time from the Apple sleep schedule in advance**, to start CO2 in time before the light. Low priority: for the start, CO2 with the start of the day is enough (see above).
