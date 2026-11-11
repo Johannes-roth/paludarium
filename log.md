@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-11
 
+- **New** (PR #?, hardware review before Prio 2): The report is in the [archive](archive/15_review_protokoll.md#hardware-review-vor-prio-2-11112026), FB18, FB22 and A10 follow the datasheets, N1, N2, N5 and the matrix ground wait in [open_questions](project/open_questions.md), the D4184 and short-circuit tests are sharper.
 - **Decided** (PR #114, hardware review before Prio 2, H2): Dosing pumps, connectors X18/X19, cables and hoses are labeled “ATO” and “FERT” (E208, changes E80, rejected as V99) in the [failure analysis](hardware_design/failure_analysis.md) (FG39, FG40), [connection table](hardware_design/connection_table.md) and [dosing_pumps](hardware_design/actuators/dosing_pumps.md), swapped reservoirs open.
 - **Decided** (PR #113, hardware review before Prio 2, H1): GPB3 can no longer switch on Q3: new values of R5 to R8 in the [connection table](hardware_design/connection_table.md), GPPU checked by [FW-S27](software_design/requirements/firmware.md#fw-s27), FB24 in the [failure analysis](hardware_design/failure_analysis.md) (E207, changes E82).
 - **Changed** (PR #111): D1e waits for the HMI work package and comes before software Prio 2, part D goes on from D1d directly to D2 to D4 in the [project_plan](project/project_plan.md) (user).
