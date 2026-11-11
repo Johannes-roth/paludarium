@@ -218,7 +218,7 @@ Through the tank water all parts in the water are conductively connected: temper
 | FF02 | DS18B20 (both) | slip out of the water together | Probes measure air (room colder than water), heater heats up to its thermostat (up to 28.5 °C) | nobody | separate mounting (E70), built-in heater thermostat | accepted ([safety](../software_design/firmware/safety.md)) |
 | FF03 | DS18B20 | short circuit in the cable | bus of the probe dead, with MA5 only this probe | firmware (FF01) | own pin per probe (E70), 47 Ω in the supply (MA5) | ok |
 | FF04 | Heat-sink sensor | fails | fan control blind | firmware (invalid value) | Peltier off | ok |
-| FF05 | Level sensor 1 | reports wet all the time (biofilm, broken wire, IR LED faulty) | no refilling, level falls | firmware (“2 days without refilling”, E161, E32) | Mistflow switches itself off when running dry | ok |
+| FF05 | Level sensor 1 | reports wet all the time (biofilm, broken wire, IR LED faulty) | no refilling, level falls | firmware (no refilling for too long, [FW-S50](../software_design/requirements/firmware.md#fw-s50), E32) | Mistflow switches itself off when running dry | ok |
 | FF06 | Level sensor 1 | reports dry all the time (electronics faulty) | pump runs | firmware (overfill sensor, plausibility, timeout) | run-time limit, reservoir volume (E7) | ok |
 | FF07 | Level sensor 2 | reports dry all the time | overfill protection silently missing | nobody | target-level sensor, run-time limit, reservoir volume | accepted (second fault needed) |
 | FF08 | Level sensor | short circuit in the cable | so far the 5 V circuit collapsed, with MA5 only this sensor (then reads dry or wet) | firmware (plausibility) | 47 Ω in the supply (MA5) | ok with MA5 |

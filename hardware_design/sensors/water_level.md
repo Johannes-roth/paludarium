@@ -57,4 +57,4 @@ The sensors sit in a **stilling tube** (against waves, from the pump research). 
 
 Algae or biofilm can at some point fake “permanently wet”. Then the system never refills and the level drops unnoticed. Countermeasures:
 - Briefly wipe the tip once a month along with the weekly pH measurement.
-- Plausibility rule in software: **“No single refill operation for 2 days → warning”** (E161). In an open tank with a fogger, “no evaporation” is physically impossible.
+- Plausibility rule in software: **“No single refill operation for a long time → warning”** ([FW-S50](../../software_design/requirements/firmware.md#fw-s50)). In an open tank with a fogger, “no evaporation” is physically impossible.

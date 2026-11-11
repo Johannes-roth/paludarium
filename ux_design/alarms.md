@@ -12,7 +12,7 @@ decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E170, E174]
 |---|---|---|---|
 | **Info** | Dosing finished | On request only | In the log only |
 | **Reminder** | Water change due, weekly pH measurement due, stock is running low | Optional notice on the matrix | Push |
-| **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for 2 days | Status pixels yellow | Push, then escalation |
+| **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for a long time ([FW-S50](../software_design/requirements/firmware.md#fw-s50)) | Status pixels yellow | Push, then escalation |
 | **Alarm** | Temperature critical, leak | Status pixels red | Push, fast escalation up to the piezo (the sounder in the device, [sound_design](sound_design.md)) |
 
 **Limits** are set per measured value in the web app: the levels upward and downward and what counts as “worse”. They are freely adjustable, without fixed bounds in the firmware (E52). The times of the escalation, also the reminder after “Seen”, apply per level (E167, “Times per level” below). The device stores a copy because the escalation runs locally.
@@ -47,7 +47,7 @@ Example “Tank is getting too warm”:
 | Warning | at once, status pixels yellow | after 30 min | after 2 h, only by day | never | the next morning |
 | Alarm | at once, status pixels red | after 5 min | after 10 min | from 20 min every 5 min, also at night | after 4 h |
 
-**Repeated notices:** If the same notice (watchdog intervention, brownout, unplanned restart) comes again and again without “Seen”, it becomes a warning ([FW-S22](../software_design/requirements/firmware.md#fw-s22), E167).
+**Repeated notices:** If the notice of a restart, whatever its reason, or of a watchdog intervention comes again and again without “Seen”, it becomes a warning ([FW-S22](../software_design/requirements/firmware.md#fw-s22), E167, E196).
 
 **What counts as a reaction:** “Seen” in the web app or “Seen” on the alarm page on the device (E63).
 

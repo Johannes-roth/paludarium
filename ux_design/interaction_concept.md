@@ -67,7 +67,7 @@ The pagination counts only pages, the buttons are intermediate stations.
 |---|---|
 | Alarm or warning | “Seen”, a second button only where the alarm catalog needs one, e.g. “Stop fogger” at the leak (E175) |
 | Watchdog lockout, text “Watchdog does not enable” (E195) | “Re-enable” |
-| ATO error (refill stopped by the timeout, E161) | “Re-enable” |
+| ATO error (limit per refill operation, sensor 2 or implausible sensors, [FW-S46](../software_design/requirements/firmware.md#fw-s46)) | “Re-enable” |
 | Maintenance active, with countdown | “+30 min”, “End”, “Test” |
 | Action running, with remaining time | “Stop” |
 

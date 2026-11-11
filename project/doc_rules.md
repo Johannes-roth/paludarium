@@ -92,7 +92,7 @@ What the code must do is in **requirement files**, one per component, in [`softw
 | Requirement | One sentence with “must” and the values it needs |
 | Decision | The E numbers it rests on. Where there is none, where it comes from: the row of the connection table, the measure or row of the failure analysis, or the topic file |
 | Counts as met when … | A checkable criterion: a unit test on the computer, a check of the configuration, a test on the breadboard or at the tank |
-| Stage | From when the code must meet it, after the [project_plan](project_plan.md): `SW 1`–`SW 5` for the software priorities, `HW 1`–`HW 6` for the hardware priorities (from the first code that drives these parts), `Stage 3` and `Stage 4` for the temperature stage plan |
+| Stage | From when the code must meet it, after the [project_plan](project_plan.md): `SW 1`–`SW 5` for the software priorities, `HW 1`–`HW 6` for the hardware priorities (from the first code that drives these parts), `Stage 2`–`Stage 4` for the temperature stage plan |
 
 **The requirement is the one place of its rule and its values** (limits, times, amounts, rule 1). The code names the ID at every constant and every check, e.g. `// FW-S07`, so that concept, code and test meet at one ID. Topic files explain how and why and link to the ID instead of repeating the rule or its values. A long procedure or table (e.g. the five steps of the self-test) stays in its topic file, and the requirement links to it. [decisions](decisions.md) keeps the values as they were decided, pins stay in the [connection table](../hardware_design/connection_table.md). Reason: a value written in the concept and once more as a constant in the code drifts apart unnoticed.
 

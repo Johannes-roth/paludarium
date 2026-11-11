@@ -446,7 +446,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Bezug (Spalte) | Relative to (column) | Which ground the voltage refers to: GND, switched negative or a supply |
 | Detailfeld | detail panel | Panel on the right of the assembly plan with the details of a part or link |
 | eckig, geschwungen | orthogonal, curved | The two ways the assembly plan draws its links |
-| Folgen für die Firmware | Firmware implications | Section of the connection table: what the circuit requires from the firmware |
+| Folgen für die Firmware | Firmware implications | Section of the connection table, now only a pointer: what the circuit requires from the firmware is in the [firmware requirements](../software_design/requirements/firmware.md) |
 | Hinweise (von `build.py`) | warnings | Inconsistencies in the connection table found by `build.py`. With `--check` the script then exits with an error |
 | Netzliste | netlist | `connections.json`, the machine-readable list of parts and connections |
 | Prüfen beim Aufbau | Checks during assembly | Section of the connection table |

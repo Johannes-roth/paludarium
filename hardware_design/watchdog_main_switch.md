@@ -175,7 +175,7 @@ The late restart goes well with the rollback after updates: a new firmware is di
 
 **Escalation:**
 - Every watchdog intervention, also without a restart, is a **digital notice** (app, log, [FW-S10](../software_design/requirements/firmware.md#fw-s10)). So is every other unplanned restart ([FW-S21](../software_design/requirements/firmware.md#fw-s21)).
-- If the same notice comes again and again without “Seen”, it becomes a **warning** ([FW-S22](../software_design/requirements/firmware.md#fw-s22)).
+- If one of these notices comes again and again without “Seen”, it becomes a **warning**, the restarts count together whatever their reason ([FW-S22](../software_design/requirements/firmware.md#fw-s22)).
 - After too many interventions: lockout ([WD-06](../software_design/requirements/watchdog.md#wd-06)) and alarm ([FW-S11](../software_design/requirements/firmware.md#fw-s11)).
 
 **Why not always automatic?** A fault that makes the ESP32 crash e.g. every time the heating switches on would otherwise create a loop: every few minutes heating on, crash, off, restart.
