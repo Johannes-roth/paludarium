@@ -164,7 +164,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Details | Details | Rejected as a general second option on the alarm page (E175) |
 | Düngen | Fertilize | Menu entry |
 | Dünger | Fertilizer | Page of the component test |
-| Erledigt | Done | Button in a notification |
+| Erledigt | Done | Button at a due task in the web app ([BE-R04](../software_design/requirements/backend.md#be-r04)). In a notification only with a native app (idea for later), the web app cannot show buttons there ([platform](../software_design/platform.md#app-or-web-app)) |
 | Firmware und Uptime | Firmware and uptime | Entry of the info menu |
 | Flasche leer | Cylinder empty | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
@@ -222,7 +222,7 @@ Texts on the matrix, in the web app and in Apple Home are English (E138). Most l
 | Ventil undicht | Valve leaking | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Verbindungen | Connections | Entry of the info menu |
 | Wartung | Maintenance | Page and switch in Apple Home. Not a second option on the alarm page (E175) |
-| Wartung starten | Start maintenance | Menu entry and button in a push notification |
+| Wartung starten | Start maintenance | Menu entry on the device and button in the web app. In a notification only with a native app (idea for later) |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Watchdog gibt nicht frei | Watchdog does not enable | Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |

@@ -44,7 +44,7 @@ Picture it like this: The router is a doorman who lets everything out from the i
 | **Device** | Control configuration (the settings of [WA-S01](requirements/web_app.md#wa-s01)), current state, buffer of the measured values of the last days, pump counters (amount pumped since refilling, [FW-L05](requirements/firmware.md#fw-l05)) |
 | **Cloud** | Entire history, event log (automatic + manual, e.g. the weekly pH measurement), reminders, remaining stock and other long-term analyses ([backend](requirements/backend.md)) |
 
-**Store and forward:** If the connection is lost, the device buffers the measured values locally and uploads them later. At least the last 14 days, in a ring buffer in the flash, the oldest is overwritten first (E171).
+**Store and forward:** If the connection is lost, the device buffers the measured values and the log locally and uploads them later ([FW-L02](requirements/firmware.md#fw-l02), E171).
 
 **It follows that:** The device needs **its own clock (RTC with battery)**. Without it, offline data would have no timestamp, and schedules like “no refilling at night” would not work without a network.
 
