@@ -61,7 +61,7 @@ Probably a Kamoer NKP with a control board added on top. Listen: [video from app
 - Start at approx. 1150–1200 µs, determine ml/min with the included measuring cylinder, choose the slowest acceptable setting.
 - Factor in the tube content: 1 m with 3 mm inner diameter ≈ 7 ml of overrun.
 
-**Control logic:** debouncing, plausibility, a timeout with an error state, the wait time and no refilling during the quiet hours are in [control](../../software_design/firmware/control.md), “ATO (refilling)”. The research assumed fixed clock times for the quiet hours (22–8 via NTP), the device instead uses its quiet-hours mode with the time from the RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
+**Control logic:** debouncing, plausibility, a timeout with an error state, the wait time and no automatic refilling during the quiet hours are in [control](../../software_design/firmware/control.md), “ATO (refilling)”. The research assumed fixed clock times for the quiet hours (22–8 via NTP), the device instead uses its quiet-hours mode with the time from the RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
 
 **Mechanics**
 - Mount the pump decoupled (foam rubber or Sorbothane), do not pull tubes and cables taut.
