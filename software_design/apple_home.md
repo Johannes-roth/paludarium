@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Connection to Apple Home over Matter: role of Apple Home, modes instead of parts, waking up and light, setup, technical constraints. The rules for the firmware are in the Apple Home requirements."
-decisions: [E18, E19, E20, E21, E22, E50, E180, E181, E207, E208]
+decisions: [E18, E19, E20, E21, E22, E50, E180, E181, E184, E207, E208]
 ---
 # Apple Home and Matter
 
