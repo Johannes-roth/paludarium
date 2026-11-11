@@ -11,8 +11,8 @@ decisions: [E1, E2, E3, E11]
 | Layer | Task | May depend on |
 |---|---|---|
 | **1 · Device** | Control (temperature, ATO, CO2, fertilizer, fog), safety rules, short-term diagnostics, local operation, local alarm, daily rhythm | **Nothing.** No Wi-Fi, no internet, no time from the network |
-| **2 · Home network** | Apple TV as home hub, Matter communication, automations (wake-up, light) | Wi-Fi, Apple TV. No internet needed, Matter runs locally |
-| **3 · Cloud platform** | Long-term history, event log, manual entries, reminders, long-term diagnostics, push, alive-signal monitor, access on the go | Internet, backend service |
+| **2 · Home network** | Apple TV as home hub, Matter communication, automations (light) | Wi-Fi, Apple TV. No internet needed, Matter runs locally |
+| **3 · Cloud platform** | Long-term history, event log, manual entries, reminders, long-term diagnostics, push, alive-signal monitor, access on the go, the shortcuts for the day and the wake-up (E209) | Internet, backend service |
 
 **Guiding idea:** Each layer adds convenience, none is vital to survival.
 

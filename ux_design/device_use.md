@@ -40,7 +40,7 @@ On the device there is only what you need on site. In daily use the web app is t
 - **Calibration** of pumps, conductivity probe and the offset of the temperature probes: guided in the web app, the device only carries it out (E54, E179).
 - **Entries** such as reservoir filled, sensors cleaned, water change: on the phone (E55).
 - **Test alarm:** button in the web app (E27).
-- Trigger and reset the **day start** and **end the day early**: web app, additionally Apple Home (E18, E50, E180).
+- Trigger and reset the **day start** and **end the day early**: web app, additionally the shortcuts on the iPhone (E18, E50, E180, E209).
 - **Limits and all other settings:** web app (E52).
 - **Restart:** The watchdog does that itself when there are problems. Otherwise you stand in front of it and pull the plug.
 - **Factory reset, pairing mode, account linking:** Setup via Apple Home, reset via USB on the laptop (see “Setup” in [apple_home](../software_design/apple_home.md)).

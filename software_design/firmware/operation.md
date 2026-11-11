@@ -12,13 +12,13 @@ The rules of the daily rhythm, the modes and the calibration and their values ar
 
 The day of the tank begins when you get up (E18).
 
-- **A single event from outside:** “The day starts now” ([FW-O01](../requirements/firmware.md#fw-o01)). It comes from the iPhone wake-up trigger via Apple Home or is triggered by hand, in the web app or additionally in Apple Home (E50).
+- **A single event from outside:** “The day starts now” ([FW-O01](../requirements/firmware.md#fw-o01)). It comes from the iPhone wake-up trigger, which runs the shortcut “Start day”, or is triggered by hand, in the web app or additionally with the shortcut (E50, E209, [apple_home](../apple_home.md#shortcuts-for-the-day)).
 - **The device calculates everything else itself:** light on, light off after the light duration, CO2 times ([FW-O02](../requirements/firmware.md#fw-o02), E164).
 - **Fixed light duration**, only the starting point shifts. The quiet hours begin at a fixed clock time, independent of the day start ([FW-O06](../requirements/firmware.md#fw-o06), E164).
 - **Fog** in short sessions at fixed clock times, around the clock, also in the quiet hours: the plants need it at night too ([FW-O05](../requirements/firmware.md#fw-o05), E164, V91).
 - **Fertilizer:** the daily dose once per day at the start of the day, together with the light. You enter it in ml in the web app, the device converts it into a run time with the calibrated flow. Without an entered dose there is no fertilizing, also not as an action or in the component test ([FW-S52](../requirements/firmware.md#fw-s52)). A dose that cannot run then (maintenance, a stop after a leak, a fault) is dropped (E187, [FW-S03](../requirements/firmware.md#fw-s03)).
-- **No time window** for the start (V37). Instead the **day start can be reset**, in the web app and additionally in Apple Home ([FW-O03](../requirements/firmware.md#fw-o03)). Example: The day was started by mistake at 5 a.m. After the reset the device waits again for the wake-up signal or the fallback time.
-- **End the day early** (E180), e.g. with a migraine: light off, CO2 off and the quiet hours from now on until the next start of the day, in the web app and additionally in Apple Home (switch “Day ends”, [FW-O04](../requirements/firmware.md#fw-o04)). Switching it off before then returns to the normal plan, nothing missed is made up (E9).
+- **No time window** for the start (V37). Instead the **day start can be reset**, in the web app and additionally with the shortcut “Sleep in” ([FW-O03](../requirements/firmware.md#fw-o03)). Example: The day was started by mistake at 5 a.m. After the reset the device waits again for the wake-up signal or the fallback time.
+- **End the day early** (E180), e.g. with a migraine: light off, CO2 off and the quiet hours from now on until the next start of the day, in the web app and additionally with the shortcut “End day” ([FW-O04](../requirements/firmware.md#fw-o04)). Switching it off before then (“Resume day”) returns to the normal plan, nothing missed is made up (E9).
 - **Fallback:** If no signal arrives by the fallback time (you are away, iPhone off, Wi-Fi broken), the device starts at the **fallback time from the platform** ([FW-O01](../requirements/firmware.md#fw-o01), E164). Runs completely offline thanks to the RTC. Without a valid time the device starts the day only on a signal and runs the rest by its own clock ([FW-O07](../requirements/firmware.md#fw-o07)).
 
 Rationale: A shift of a few hours is unproblematic for most inhabitants of a paludarium. The fewer signals from outside are needed, the less can go wrong.
@@ -37,7 +37,7 @@ Rationale: A shift of a few hours is unproblematic for most inhabitants of a pal
 **Rules:**
 - Everything manual has an expiry time ([FW-S56](../requirements/firmware.md#fw-s56)).
 - **Stop instead of waiting:** A running action can be stopped early, and so can a running automatic fog session ([FW-O10](../requirements/firmware.md#fw-o10)). This one session is dropped, the next one comes as usual. Heating, cooling, ATO and CO2 cannot be stopped this way, for that there is maintenance mode. Aborted amounts are not made up (E57, [FW-S03](../requirements/firmware.md#fw-s03)).
-- Every local change is reported immediately to Apple Home and the platform ([FW-L03](../requirements/firmware.md#fw-l03)). All touchpoints always show the same state.
+- Every local change is reported immediately to the platform, “Light should be on” also to Apple Home ([FW-L03](../requirements/firmware.md#fw-l03)). All touchpoints always show the same state.
 - **Events end up in the log** ([FW-L01](../requirements/firmware.md#fw-l01)): When maintenance mode ends, a push notification arrives ([BE-R03](../requirements/backend.md#be-r03)), and in the web app you enter what was done (water change, sensors cleaned, reservoir refilled etc., [WA-E01](../requirements/web_app.md#wa-e01)). The entries reset the matching reminders and counters ([WA-E02](../requirements/web_app.md#wa-e02)). You enter a reservoir change without maintenance mode in the web app. The device does not detect it (E55).
 
 ## Regular maintenance

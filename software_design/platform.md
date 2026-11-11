@@ -8,7 +8,7 @@ decisions: [E23, E24, E25, E26, E50, E55, E159, E170, E205]
 
 ## What the platform must be able to do
 
-In daily use the web app is the **control center** (E50). Everything that can be triggered or set in Apple Home also works here. From the device, everything that makes sense without standing in front of it is possible here. **Only on the device** is what you have to see on site: clearing the watchdog lockout (E53) and the component test ([device_use](../ux_design/device_use.md), [WA-O08](requirements/web_app.md#wa-o08)).
+In daily use the web app is the **control center** (E50). Everything that can be triggered in Apple Home or with the shortcuts on the iPhone also works here (E209). From the device, everything that makes sense without standing in front of it is possible here. **Only on the device** is what you have to see on site: clearing the watchdog lockout (E53) and the component test ([device_use](../ux_design/device_use.md), [WA-O08](requirements/web_app.md#wa-o08)).
 
 What the platform must do is in the requirements, one row each with its values:
 
@@ -70,7 +70,7 @@ Trade-off: How many accounts and subscriptions is the additional independence wo
 | Action buttons in the notification (Seen, Done) | According to current overviews **no** in Safari, only in the app | Yes |
 | Time-sensitive notifications | No | Yes |
 | Widgets, Live Activity (e.g. maintenance countdown) | No | Yes |
-| Shortcuts integration | Limited | Yes (also for the wake-up automation) |
+| Shortcuts integration | Limited: a shortcut can call the backend, also for the wake-up automation ([BE-C03](requirements/backend.md#be-c03), E209), but the app offers no actions of its own | Yes |
 | Critical alerts (break through silent mode/Focus) | No | Only with Apple approval, unrealistic for hobby projects |
 
 ## Phased plan
