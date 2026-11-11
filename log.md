@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-11
 
+- **Decided** (PR #?, hardware review before Prio 2, H1): The watchdog feedback can no longer switch on Q3 from GPB3, with R5 and R6 4.7 kΩ, R7 47 kΩ and R8 470 kΩ in the [connection table](hardware_design/connection_table.md) and its regenerated assembly plan, and [FW-S27](software_design/requirements/firmware.md#fw-s27) also checks GPPU (E207, changes E82), with FB24 in the [failure analysis](hardware_design/failure_analysis.md).
 - **Changed** (PR #111): D1e waits for the HMI work package and comes before software Prio 2, part D goes on from D1d directly to D2 to D4 in the [project_plan](project/project_plan.md) (user).
 - **Decided** (PR #110, restructuring D1c): Backend and web app are requirements in [backend](software_design/requirements/backend.md) and [web_app](software_design/requirements/web_app.md) (E205), the alive signal is [FW-L06](software_design/requirements/firmware.md#fw-l06), the notices of the platform are checked against E159 (E206, changes E172 and E197: the alive-signal monitor warns at once also at night, U14 not answering is an alarm), the device sends a push request for every push, topic files link to them.
 - **Decided** (PR #109, restructuring D1b): Control, daily rhythm, modes, diagnostics, alarms and log of the firmware are requirements in sections C, O, D, A and L of the [firmware requirements](software_design/requirements/firmware.md) (E203), checked against E159 (E204), topic files link to them.

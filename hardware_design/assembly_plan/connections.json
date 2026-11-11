@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-10",
+ "generated": "2026-11-11",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "10.11.2026",
+ "table_as_of": "11.11.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -2285,7 +2285,7 @@
    "ref": "Q4"
   },
   "R3": {
-   "ref_text": "R3, R5, R9",
+   "ref_text": "R3, R9",
    "part": "Base resistor",
    "value": "10 kΩ",
    "form_factor": "0.25 W",
@@ -2295,19 +2295,8 @@
    "group": "B",
    "ref": "R3"
   },
-  "R5": {
-   "ref_text": "R3, R5, R9",
-   "part": "Base resistor",
-   "value": "10 kΩ",
-   "form_factor": "0.25 W",
-   "prio": "2",
-   "prio_text": "2",
-   "note": "",
-   "group": "B",
-   "ref": "R5"
-  },
   "R9": {
-   "ref_text": "R3, R5, R9",
+   "ref_text": "R3, R9",
    "part": "Base resistor",
    "value": "10 kΩ",
    "form_factor": "0.25 W",
@@ -2317,8 +2306,19 @@
    "group": "B",
    "ref": "R9"
   },
+  "R5": {
+   "ref_text": "R5",
+   "part": "Base resistor Q3",
+   "value": "4.7 kΩ",
+   "form_factor": "0.25 W",
+   "prio": "2",
+   "prio_text": "2",
+   "note": "E207",
+   "group": "B",
+   "ref": "R5"
+  },
   "R4": {
-   "ref_text": "R4, R6, R10",
+   "ref_text": "R4, R10",
    "part": "Base pull-down",
    "value": "100 kΩ",
    "form_factor": "0.25 W",
@@ -2328,19 +2328,8 @@
    "group": "B",
    "ref": "R4"
   },
-  "R6": {
-   "ref_text": "R4, R6, R10",
-   "part": "Base pull-down",
-   "value": "100 kΩ",
-   "form_factor": "0.25 W",
-   "prio": "2",
-   "prio_text": "2",
-   "note": "",
-   "group": "B",
-   "ref": "R6"
-  },
   "R10": {
-   "ref_text": "R4, R6, R10",
+   "ref_text": "R4, R10",
    "part": "Base pull-down",
    "value": "100 kΩ",
    "form_factor": "0.25 W",
@@ -2350,19 +2339,30 @@
    "group": "B",
    "ref": "R10"
   },
-  "R7": {
-   "ref_text": "R7, R12, R14",
-   "part": "Protection resistor watchdog line",
-   "value": "10 kΩ",
+  "R6": {
+   "ref_text": "R6",
+   "part": "Base pull-down Q3",
+   "value": "4.7 kΩ",
    "form_factor": "0.25 W",
    "prio": "2",
    "prio_text": "2",
-   "note": "against back-feeding (E74)",
+   "note": "E207",
+   "group": "B",
+   "ref": "R6"
+  },
+  "R7": {
+   "ref_text": "R7",
+   "part": "Protection resistor feedback",
+   "value": "47 kΩ",
+   "form_factor": "0.25 W",
+   "prio": "2",
+   "prio_text": "2",
+   "note": "against back-feeding (E74) and against switching on Q3 from GPB3 (E207)",
    "group": "B",
    "ref": "R7"
   },
   "R12": {
-   "ref_text": "R7, R12, R14",
+   "ref_text": "R12, R14",
    "part": "Protection resistor watchdog line",
    "value": "10 kΩ",
    "form_factor": "0.25 W",
@@ -2373,7 +2373,7 @@
    "ref": "R12"
   },
   "R14": {
-   "ref_text": "R7, R12, R14",
+   "ref_text": "R12, R14",
    "part": "Protection resistor watchdog line",
    "value": "10 kΩ",
    "form_factor": "0.25 W",
@@ -2384,18 +2384,18 @@
    "ref": "R14"
   },
   "R8": {
-   "ref_text": "R8, R13, R15",
-   "part": "Pull-down",
-   "value": "100 kΩ",
+   "ref_text": "R8",
+   "part": "Pull-down feedback",
+   "value": "470 kΩ",
    "form_factor": "0.25 W",
    "prio": "2",
    "prio_text": "2",
-   "note": "",
+   "note": "E207",
    "group": "B",
    "ref": "R8"
   },
   "R13": {
-   "ref_text": "R8, R13, R15",
+   "ref_text": "R13, R15",
    "part": "Pull-down",
    "value": "100 kΩ",
    "form_factor": "0.25 W",
@@ -2406,7 +2406,7 @@
    "ref": "R13"
   },
   "R15": {
-   "ref_text": "R8, R13, R15",
+   "ref_text": "R13, R15",
    "part": "Pull-down",
    "value": "100 kΩ",
    "form_factor": "0.25 W",
@@ -4174,14 +4174,14 @@
    "no": "B08",
    "group": "B",
    "from": "ATtiny PB3 (Pin 2)",
-   "to": "Q3 base via R5 (10 kΩ)",
+   "to": "Q3 base via R5 (4.7 kΩ)",
    "signal": "Enable watchdog, High = on",
    "voltage": "3.3 V",
    "relative_to": "GND",
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R6 (100 kΩ) base → GND: unpowered ATtiny = off (E74)",
+   "remarks": "R6 (4.7 kΩ) base → GND: unpowered or missing ATtiny = off (E74), also when GPB3 drives High: the base stays below approx. 0.3 V (E207). Base current from the ATtiny approx. 0.38 mA",
    "parts": [
     "Q1",
     "U2"
@@ -4204,20 +4204,22 @@
    "no": "B09",
    "group": "B",
    "from": "ATtiny PB3 (Pin 2)",
-   "to": "MCP23017 GPB3 via R7 (10 kΩ)",
+   "to": "MCP23017 GPB3 via R7 (47 kΩ)",
    "signal": "Feedback: does the watchdog enable?",
    "voltage": "3.3 V",
    "relative_to": "GND",
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "Tap **before** R5 (E82). R8 (100 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7. High at the MCP: 3.0 V (threshold 2.64 V)",
+   "remarks": "Tap **before** R5 (E82). R8 (470 kΩ) at GPB3 → GND, internal pull-up of the MCP **off**: it would back-feed an unpowered ATtiny through R7, and without the ATtiny GPB3 would read “enabled” ([FW-S27](../software_design/requirements/firmware.md#fw-s27)). R7 is much larger than R5 and R6, so GPB3 cannot switch on Q3, not even as an output High (E207). High at the MCP: approx. 2.9 V (threshold 2.64 V)",
    "parts": [
     "U2",
     "U5"
    ],
    "small_parts": [
+    "Q3",
     "R5",
+    "R6",
     "R7",
     "R8"
    ],

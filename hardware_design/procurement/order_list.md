@@ -131,10 +131,12 @@ Only what the user has checked personally (date in brackets).
 | 220 Ω | 1 | Assortment, starter kit |
 | 1 kΩ | 6 | Assortment |
 | 2.2 kΩ | 1 | Assortment |
-| 4.7 kΩ | 5 | Assortment |
-| 10 kΩ | 29 | Assortment (20) and starter kit (20) |
+| 4.7 kΩ | 7 | Assortment and starter kit (5) |
+| 10 kΩ | 27 | Assortment (20) and starter kit (20) |
 | 27 kΩ | 2 | Workshop, **still to check** |
-| 100 kΩ | 13 | Assortment, **count again** (13 of probably 20) |
+| 47 kΩ | 1 | Assortment, **still to check** |
+| 100 kΩ | 11 | Assortment, **count again** (13 of probably 20) |
+| 470 kΩ | 1 | Assortment, **still to check** |
 | 47 Ω (6) and 100 Ω (2) with 0.6 W | 8 | not on hand, 1 W types ordered at DigiKey |
 
 Which 20 values the assortment has is not noted. During assembly, tick off the values of the table once.
@@ -152,7 +154,7 @@ According to the user (31.10.2026), these small items should be in the workshop.
 | Resistor 33 Ω | Only for image errors of the matrix (D12) | Prio 1, if needed |
 | Electrolytic capacitor 10 µF, from 16 V | Arduino Uno as ATtiny programmer (“Arduino as ISP”), between RESET and GND | Prio 2 |
 | USB cable for the Arduino Uno (USB-B on the Uno R3) | Programming the ATtiny | Prio 2 |
-| 27 kΩ (2 pieces), count 100 kΩ again | Table above | Prio 2–4 |
+| 27 kΩ (2 pieces), 47 kΩ and 470 kΩ (1 each, Prio 2, E207), count 100 kΩ again | Table above | Prio 2–4 |
 
 **If crimping tool and XH cables are missing at the first test:** For the breadboard test, the unterminated wires of the matrix power cable can for now be soldered directly in place of X5, the plug comes later.
 
