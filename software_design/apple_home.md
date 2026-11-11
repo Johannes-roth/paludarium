@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Connection to Apple Home over Matter: role of Apple Home, modes instead of parts, waking up and light, setup, technical constraints. The rules for the firmware are in the Apple Home requirements."
-decisions: [E18, E19, E20, E21, E22, E50, E180, E181, E184, E207]
+decisions: [E18, E19, E20, E21, E22, E50, E180, E181, E207, E208]
 ---
 # Apple Home and Matter
 
@@ -14,7 +14,7 @@ What the firmware must do toward Apple Home is in the [Apple Home requirements](
 
 - Apple Home provides only what the web app cannot do: **signals from the Apple ecosystem** (sleep rhythm, waking up) and the **connection to the Matter outlet** of the lamp.
 - Convenient things like “Start day” may exist in Apple Home **in addition**, but never only there. Everything that works in Apple Home also always works in the web app.
-- Measured values and operation belong on our own platform ([platform](platform.md)). What is additionally visible in Apple Home is nice-to-have.
+- Measured values and operation belong on our own platform ([platform](platform.md)). Apple Home shows no measured values (E208).
 - **Setup** via Apple Home is fine (see below).
 
 **Hub:** An Apple TV 4K (3rd generation, Wi-Fi, 64 GB) serves as the home hub (E184). Automations run on it locally, even without internet, as long as Wi-Fi and Apple TV are running.
@@ -34,11 +34,8 @@ Apple Home knows only a fixed list of standard device types (lamps, outlets, swi
 | Switch “Day starts” | Receives the wake-up trigger from the iPhone. On by hand starts the day, off resets the day start (E18, [AH-E02](requirements/apple_home.md#ah-e02)). Also in the web app |
 | Sensor “Light should be on” | Controls the light outlet via two automations ([AH-E04](requirements/apple_home.md#ah-e04)) |
 | Switch “Day ends” | Ends the day early: light off, CO2 off and the quiet hours from now on until the next start of the day (E180, [AH-E03](requirements/apple_home.md#ah-e03)). Also in the web app |
-| Switch “Fog allowed” | Optional (Nice-to-have) |
-| Switch “Maintenance” | Optional |
-| Temperature sensor | Optional (Nice-to-have) |
 
-**CO2 valve, ATO pump and heating do not appear in Apple Home.** Fits the principle “the device has the last word”.
+**Nothing else appears in Apple Home** (E208): no part such as the CO2 valve, the ATO pump or the heating, which fits the principle “the device has the last word”, no switches “Fog allowed” and “Maintenance” and no measured values (V99).
 
 **Optional, not part of the device: leak sensor under the tank.** A separate Apple Home sensor as additional safety, independent of the ESP32 and the backend (V58). Candidate: **IKEA KLIPPBOK** (Matter over Thread, no IKEA hub needed, its own signal tone even without a connection, approx. €7, two AAA batteries). Needs a home hub with Thread or another Thread border router (a device that connects Thread to the home network). Our Apple TV has no Thread (E184), so the sensor would need e.g. a HomePod mini. One test reports occasional dropped connections after pairing.
 
