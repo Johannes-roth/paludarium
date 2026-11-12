@@ -57,7 +57,7 @@ On the device there is only what you need on site. In daily use the web app is t
 “Everything dark” could also mean “device dead”. Therefore:
 - **A few pixels of the matrix breathe very faintly** (like the LED on MacBooks used to), also in the quiet hours, their brightness follows the ambient light sensor (E186). Breathing means “I am alive”.
 - Since the breathing is produced by the firmware, it stops at a crash. **Standstill means “something is not right”.**
-- Color as traffic light: green/neutral = ok, yellow = warning, red = alarm.
+- Color as traffic light: green/neutral = ok, yellow = warning, red = alarm, also in the quiet hours (E218).
 
 **No separate status LED** next to the matrix, for design reasons (E12). **Deliberately accepted:** If the matrix itself fails (panel, cable, driver), the device shows nothing at all locally any more and does not notice it either. Then push and the piezo (sounder, [sound_design](sound_design.md)) remain, and the alive-signal monitor in the cloud notices when the whole device goes silent. For debugging with the enclosure open, the RGB LED on the ESP32 board is enough.
 
@@ -69,6 +69,6 @@ On the device there is only what you need on site. In daily use the web app is t
 
 - **Lights up only when there is something to report or when the encoder is used.** Exception: During maintenance the maintenance page stays on (E64).
 - Automatic dimming via ambient light sensor (LED matrices are often still bright at the lowest level). If the sensor does not answer, the brightest step (E186).
-- Quiet hours: off except the breathing pixels (E186), wake up via encoder.
+- Quiet hours: off except the breathing pixels in their traffic-light color (E186, E218), wake up via encoder.
 - **Own symbol language:** Few own icons (drop, thermometer, fog cloud, wave) plus numbers instead of scrolling text. **In addition short text labels** for everything a press triggers (E61). With a small pixel font about 10–12 characters fit in a line, so the labels must stay short.
 - **RGB** (E38): Houkem P1.25, 64 × 32 pixels, visible area 80 × 40 mm. Details in [led_matrix](../hardware_design/display_and_controls/led_matrix.md).
