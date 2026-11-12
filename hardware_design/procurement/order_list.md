@@ -154,6 +154,7 @@ According to the user (31.10.2026), these small items should be in the workshop.
 | Resistor 33 Ω (not in the assortment) | Only for image errors of the matrix (D12) | Prio 1, if needed |
 | Electrolytic capacitor 10 µF, from 16 V | Arduino Uno as ATtiny programmer (“Arduino as ISP”), between RESET and GND | Prio 2 |
 | USB cable for the Arduino Uno (USB-B on the Uno R3) | Programming the ATtiny | Prio 2 |
+| Ceramic capacitor 100 nF | C18 at the RESET of the ATtiny (E216). The DigiKey order had ten for six places, the user has none left (12.11.2026): count the DigiKey bag once more, otherwise the workshop, otherwise order | Prio 2 |
 | 27 kΩ (2 pieces, not in the assortment), count 100 kΩ again | Table above | Prio 2–4 |
 
 **If crimping tool and XH cables are missing at the first test:** For the breadboard test, the unterminated wires of the matrix power cable can for now be soldered directly in place of X5, the plug comes later.

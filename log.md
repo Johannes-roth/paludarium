@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-12
 
-- **Decided** (PR #117, open questions before D2): heater only while the circulation pump runs ([FW-S32](software_design/requirements/firmware.md#fw-s32)), minus line checked before flashing, 100 nF at the ATtiny RESET without ISP header, each reservoir only on its own base (E216), carried into topic files, [connection table](hardware_design/connection_table.md) and [failure analysis](hardware_design/failure_analysis.md).
+- **Decided** (PR #117, open questions before D2): heater only while the circulation pump runs ([FW-S32](software_design/requirements/firmware.md#fw-s32)), minus line checked before flashing, 100 nF at the ATtiny RESET without ISP header, coded reservoirs, quiet hours again after “Sleep in” (E216), maintenance from the web app stays unlimited (V102).
 - **Decided** (PR #116): the [review](archive/15_review_protokoll.md#review-der-anforderungen-d1b-d1c-und-d1d-12112026) of D1b to D1d and the review of PR #116 give E212 to E215 in the firmware, backend and web app requirements (bounds, calibration run, time, commands, pushes), open findings wait in [open_questions](project/open_questions.md).
 
 ## 2026-11-11
