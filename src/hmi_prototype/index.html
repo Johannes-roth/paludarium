@@ -11,7 +11,7 @@
     <div class="bezel">
       <canvas id="matrix" aria-label="LED matrix 64 by 32 pixels"></canvas>
     </div>
-    <p class="hint">Mouse wheel = one detent · click on the matrix = press · arrow keys and Space work too</p>
+    <p class="hint">Arrow keys left/right = one detent · Enter or Space = press<br>Click on the matrix = press · mouse wheel = turn</p>
     <p id="stats" class="stats"></p>
   </section>
 
@@ -31,8 +31,17 @@
       <select id="look">
         <option value="led" selected>LED (round dots)</option>
         <option value="flat">Flat (squares)</option>
+        <option value="diffused">Diffused (white plastic in front)</option>
       </select>
     </label>
+    <div id="diffusion" hidden>
+      <label>Diffusion <span id="diff-out"></span>
+        <input id="diff" type="range" min="0" max="20" step="1" value="5">
+      </label>
+      <label>Room light <span id="room-out"></span>
+        <input id="room" type="range" min="0" max="100" step="1" value="10">
+      </label>
+    </div>
     <label>Size <span id="size-out"></span>
       <input id="zoom" type="range" min="4" max="20" step="1" value="10">
     </label>
@@ -43,6 +52,14 @@
       <div id="card" class="card"></div>
       <input id="calib" type="range" min="200" max="800" step="1" value="378">
     </div>
+
+    <h2>Input</h2>
+    <label>Mouse wheel
+      <select id="wheel">
+        <option value="mouse" selected>Mouse: every event one detent</option>
+        <option value="trackpad">Trackpad: summed up</option>
+      </select>
+    </label>
 
     <h2>Hardware limits</h2>
     <label>Frame rate
