@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Alarm levels, escalation across all channels, acknowledging and false alarms, alarm channels at a glance, worked-through cases and test alarm.
-decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E204]
+decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E217]
 ---
 # Alarms
 
@@ -13,8 +13,8 @@ How the firmware raises, escalates and ends its messages is a requirement in sec
 | Level | Examples | Local | Phone |
 |---|---|---|---|
 | **Info** | Dosing finished, restart of the device | On request only | In the log only |
-| **Reminder** | Water change due, weekly pH measurement due, stock is running low | Optional notice on the matrix | Push |
-| **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for a long time ([FW-S50](../software_design/requirements/firmware.md#fw-s50)) | Status pixels yellow | Push, then escalation |
+| **Reminder** | Water change due, weekly pH measurement due, stock is running low, replace the coin cell of the clock | Optional notice on the matrix | Push at the day start |
+| **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for a long time ([FW-S50](../software_design/requirements/firmware.md#fw-s50)), no connection ([FW-L08](../software_design/requirements/firmware.md#fw-l08)) | Status pixels yellow | Push, then escalation |
 | **Alarm** | Temperature critical, leak | Status pixels red | Push, fast escalation up to the piezo (the sounder in the device, [sound_design](sound_design.md)) |
 
 **Limits** are set per measured value in the web app: the levels upward and downward and what counts as “worse”. They are freely adjustable, without fixed bounds in the firmware (E52, [FW-A02](../software_design/requirements/firmware.md#fw-a02)). The times of the escalation, also the reminder after “Seen”, apply per level (E167, “Times per level” below). The device stores a copy because the escalation runs locally ([FW-L04](../software_design/requirements/firmware.md#fw-l04)).
@@ -24,11 +24,11 @@ How the firmware raises, escalates and ends its messages is a requirement in sec
 | Measured value | Reminder | Warning | Alarm |
 |---|---|---|---|
 | Water temperature | – | below 20 °C or above 24 °C | below 18 °C or above 26 °C |
-| Conductivity | above 280 µS/cm (“Water change due”) | below 120 µS/cm or above 330 µS/cm | – |
+| Conductivity | above 280 µS/cm (“Water change due”) | below 120 µS/cm or above 330 µS/cm | below 100 µS/cm or above 400 µS/cm |
 | RO water stock | lasts approx. 2 more days | – | empty is the ATO error (E161) |
 | Fertilizer stock | lasts approx. 7 more days | – | – |
 
-- **Conductivity:** fixed values for Caridina, for which 200 ± 50 µS/cm is recommended ([Sources](#sources)). It changes slowly, someone can always react, so it has no level Alarm (E159).
+- **Conductivity:** fixed values for Caridina, for which 200 ± 50 µS/cm is recommended ([Sources](#sources)). It usually changes slowly, but a fault such as a fertilizer pump that does not stop can change it fast, also at night, so it has a level Alarm too (E217).
 - **Entered pH value:** If it is far from the last measurements, the web app shows a notice right when entering ([WA-E04](../software_design/requirements/web_app.md#wa-e04)). No push and no escalation, the web app is open anyway.
 - **Faults of the device** (main switch, sensor, watchdog …): their level is in their row of the [firmware requirements](../software_design/requirements/firmware.md), sections S and D (E197), the alarm catalog explains each of them (E113).
 
@@ -45,7 +45,7 @@ Example “Tank is getting too warm”:
 
 | Level | Push | Matrix more clearly | Piezo quietly | Piezo louder | Reminder after “Seen” |
 |---|---|---|---|---|---|
-| Reminder | once, again after 3 days if still due | – | – | – | – |
+| Reminder | at the next day start, those of the device and of the platform in one push ([BE-R01](../software_design/requirements/backend.md#be-r01), E217), again after 3 days if still due | – | – | – | – |
 | Warning | at once, status pixels yellow | after 30 min | after 2 h, only by day | never | the next morning |
 | Alarm | at once, again every 30 min until “Seen”, status pixels red | after 5 min | after 10 min | from 20 min every 5 min, also at night | after 4 h |
 
