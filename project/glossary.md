@@ -131,7 +131,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
 | Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |
 | Karussell | carousel | The row of status pages and special pages, level 1 of the [interaction concept](../ux_design/interaction_concept.md) |
-| Nachtruhe | quiet hours | Time in which the display is off except the breathing pixels with the traffic-light color (E186, E218), reminders and warnings wait until the day start and only alarms reach the piezo |
+| Nachtruhe | quiet hours | Time in which the display is off except the breathing pixels with the traffic-light color (E186, E218), reminders and warnings wait until the day start and only alarms escalate up to the piezo |
 | Paginierung | pagination | Row of dots that shows the pages while the encoder turns |
 | Probealarm | test alarm | Alarm that the web app sends through all channels (E27) |
 | Push-Nachricht | push notification | |
@@ -171,7 +171,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | Firmware und Uptime | Firmware and uptime | Entry of the info menu |
 | Flasche leer | Cylinder empty | Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21) |
 | Freigeben | Re-enable | Button on the device and in the web app, see freigeben |
-| Gerät meldet sich nicht | Device does not report | Alarm of the alive-signal monitor, its push repeats until “Seen” ([BE-M01](../software_design/requirements/backend.md#be-m01), E170, E219) |
+| Gerät meldet sich nicht | Device does not report | Alarm of the alive-signal monitor, its push repeats until “Seen” and again 4 h after “Seen” ([BE-M01](../software_design/requirements/backend.md#be-m01), E170, E219) |
 | Gerät meldet sich wieder | Device reports again | Push of the alive-signal monitor when the device reports again ([BE-M01](../software_design/requirements/backend.md#be-m01)) |
 | Gesehen | Seen | Button to acknowledge an alarm, see quittieren. The final label is open, alternative “Sound off” |
 | Hauptschalter defekt | Main switch faulty | Alarm if Q1 is half on (E140) |

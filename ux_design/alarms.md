@@ -65,7 +65,7 @@ A channel that does nothing in a situation has no row there. The status pixels a
 | | Matrix | dark, a turn of the encoder wakes it (E62). Which page comes *(open: “Display on and off”)* | same |
 | | Piezo | interaction sounds while operating (E66, E218) | same |
 | **Info** | Matrix | info page on request | same |
-| | Push | none, only in the log | same |
+| | Push | none, in the log, the web app and on the info page (E204) | same |
 | **Reminder** (device and platform) | Matrix | whether a notice appears, and when *(open: “Reminder on the matrix”)* | dark |
 | | Push | one push at the next day start ([BE-R01](../software_design/requirements/backend.md#be-r01), E217), again after 3 days if still due | waits for the day start |
 | **Warning** | Status pixels | yellow at once | same (E218) |
@@ -86,7 +86,7 @@ A channel that does nothing in a situation has no row there. The status pixels a
 
 **For all channels:**
 - **After “Seen”** a warning reports again at the next day start, an alarm after 4 h, also at night ([FW-A04](../software_design/requirements/firmware.md#fw-a04)).
-- **If it gets worse,** the escalation starts again at once, for a warning at night from the day start.
+- **If it gets worse after “Seen”** ([FW-A04](../software_design/requirements/firmware.md#fw-a04), after the confirmation time), a new escalation starts, for a warning in the quiet hours at the day start (see [Acknowledging](#acknowledging-means-known-as-long-as-it-does-not-get-worse-e16)).
 
 ### Tuning knobs
 

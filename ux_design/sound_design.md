@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "What the piezo can do for sound design and which sound comes when: interaction sounds, advance-warning tone of the maintenance and alarm tone."
-decisions: [E12, E56, E66]
+decisions: [E12, E56, E66, E218]
 ---
 # Sounder and sound design
 
