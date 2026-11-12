@@ -77,7 +77,7 @@ A channel that does nothing in a situation has no row there. The status pixels a
 | | Piezo | quietly after 10 min, from 20 min louder every 5 min | same. Whether it wakes one at 5 V *(open: “Piezo driver”)* |
 | | Push | at once, again every 30 min until “Seen” | same. Arrives only if the web app is allowed in the sleep focus (E206) |
 | **Test alarm** | All | at once: red status pixels, matrix on, alarm sound, push | same |
-| **Device does not report**, an alarm of the backend ([BE-M01](../software_design/requirements/backend.md#be-m01)) | Push | at once, repeats like an alarm until “Seen” or until the device reports again, then the push “Device reports again” | same (E206, E219) |
+| **Device does not report**, an alarm of the backend ([BE-M01](../software_design/requirements/backend.md#be-m01)) | Push | at once, repeats like an alarm until “Seen” or until the device reports again, then the push “Device reports again”. After “Seen” again after 4 h while the device stays silent | same (E206, E219) |
 | | Status pixels, matrix, piezo | if the device is alive, its own warning “No connection” ([FW-L08](../software_design/requirements/firmware.md#fw-l08)), see Warning | see Warning |
 | **Maintenance** | Status pixels | a leak and faults of the device stay recognizable (E124). Form *(open: “Make maintenance visible everywhere”)* | same |
 | | Matrix | the maintenance page stays on (E64) | same |
@@ -119,7 +119,7 @@ Both values are in [FW-A02](../software_design/requirements/firmware.md#fw-a02).
 |---|---|---|
 | Device local (matrix, piezo) | Device is alive | Always, last escalation step |
 | Push via the backend (web app) | Internet + backend are running | Reminders, warnings, first escalation step |
-| Alive-signal monitor (alive signal) | Backend is running (or an external service) | Power outage, device dead, connection lost: an alarm as push after a time of silence, repeated until “Seen”, another push when it reports again ([BE-M01](../software_design/requirements/backend.md#be-m01), E170, E219) |
+| Alive-signal monitor (alive signal) | Backend is running (or an external service) | Power outage, device dead, connection lost: an alarm as push after a time of silence, repeated until “Seen”, after “Seen” again after 4 h, another push when it reports again ([BE-M01](../software_design/requirements/backend.md#be-m01), E170, E219) |
 | Apple Home notification (idea for later) | Internet + Apple TV are running | Additional way independent of your own backend. If it comes, it hands on what the device has interpreted, not single sensors ([open_questions](../project/open_questions.md), “Ideas for later”, V94) |
 
 ## Worked through: Who learns what when?
@@ -128,7 +128,7 @@ Both values are in [FW-A02](../software_design/requirements/firmware.md#fw-a02).
 |---|---|
 | Critical value, all online | Push; with no reaction, escalation up to the piezo |
 | Critical value, internet down | Push does not arrive → no reaction → local escalation. The device reports afterwards what happened |
-| Power outage in the house | Device silent, the alive-signal monitor notices the silence and sends a push notification |
+| Power outage in the house | Device silent, the alive-signal monitor notices the silence and raises the alarm “Device does not report” as push ([BE-M01](../software_design/requirements/backend.md#be-m01)) |
 | Device hangs | The watchdog restarts it. If that does not work, the alive-signal monitor notices the silence |
 | Backend failed | No push notifications, local escalation takes effect |
 | You are asleep, someone else is at home | Piezo for real emergencies |
