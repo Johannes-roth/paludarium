@@ -523,11 +523,11 @@ Review der Anforderungen aus D1b, D1c und D1d (PR #109, #110, #112) in einem eig
 | Nr. | Befund | Verbleib |
 |---|---|---|
 | 1 | Nachfüllen bei ausgeschaltetem Hauptschalter endet im ATO-Fehler (FW-C06 gegen FW-S46, FW-S33, FW-S17): die Pumpe hängt hinter dem Hauptschalter, die Laufzeit für 150 ml verstreicht trotzdem, das Nachfüllen ist bis „Re-enable“ gesperrt, obwohl E105 den Hauptschalter gerade fürs Nachfüllen wieder einschaltet | E212 (1), FW-C06, FW-O09, FW-S52 |
-| 2 | Kühler ohne gültige Wassertemperatur nicht festgelegt (FW-C02, FW-C01, FW-D01): fallen beide Fühler aus, bleibt der Peltier, wie er war, E204 (3) wog nur Heizer und Nebler ab | open_questions, Review, Entscheidung des Nutzers |
-| 3 | Die Pumpenkalibrierung umgeht Teil S (FW-O11, WA-C01 gegen FW-S53, FW-S52, FW-S46 bis FW-S48): 60 s Dosierpumpe in der Wartung, beliebig oft, auch von unterwegs, bei der Düngerpumpe ein Vielfaches der Tagesdosis | open_questions, Review, Entscheidung des Nutzers |
-| 4 | Für Einstellungen von außen fehlen die Gerätegrenzen (FW-S02, FW-L04, WA-S01, WA-C01, FW-O09): Durchfluss, Tagesdosis, „Fertilize“ beliebig oft, Nebel-Intervall 0 | open_questions, Review, Entscheidung des Nutzers |
-| 5 | Ein Alarm erreicht einen Abwesenden mit genau einem Push (FW-A03, BE-P01, BE-M01), ohne registriertes iPhone oder bei abgelehnter Zustellung geht er still verloren | open_questions, Review, Entscheidung des Nutzers |
-| 6 | Über 27 °C nimmt die Totzeit des Peltiers nach einem Neustart die Kühlung für eine Stunde weg (FW-C02 gegen FW-S33, FW-S36), E153 und E105 haben das Zusammenspiel nicht abgewogen | open_questions, Review, Entscheidung des Nutzers |
+| 2 | Kühler ohne gültige Wassertemperatur nicht festgelegt (FW-C02, FW-C01, FW-D01): fallen beide Fühler aus, bleibt der Peltier, wie er war, E204 (3) wog nur Heizer und Nebler ab | E213 (1), FW-C02, FW-D01 |
+| 3 | Die Pumpenkalibrierung umgeht Teil S (FW-O11, WA-C01 gegen FW-S53, FW-S52, FW-S46 bis FW-S48): 60 s Dosierpumpe in der Wartung, beliebig oft, auch von unterwegs, bei der Düngerpumpe ein Vielfaches der Tagesdosis | E213 (2), FW-S53, FW-O11, WA-C01 |
+| 4 | Für Einstellungen von außen fehlen die Gerätegrenzen (FW-S02, FW-L04, WA-S01, WA-C01, FW-O09): Durchfluss, Tagesdosis, „Fertilize“ beliebig oft, Nebel-Intervall 0 | E213 (3), FW-S59 |
+| 5 | Ein Alarm erreicht einen Abwesenden mit genau einem Push (FW-A03, BE-P01, BE-M01), ohne registriertes iPhone oder bei abgelehnter Zustellung geht er still verloren | E213 (4), FW-A03, BE-P01, WA-A01, alarms |
+| 6 | Über 27 °C nimmt die Totzeit des Peltiers nach einem Neustart die Kühlung für eine Stunde weg (FW-C02 gegen FW-S33, FW-S36), E153 und E105 haben das Zusammenspiel nicht abgewogen | E213 (5), FW-S33 |
 
 **Niedrige Befunde:**
 
