@@ -14,9 +14,11 @@ Double-click `index.html`, it opens in Chrome. No server, no installation, no bu
 
 | Input | Effect |
 |---|---|
-| Mouse wheel | One notch is one detent. A trackpad works roughly |
-| Click on the matrix | Press |
-| Arrow keys left/right, Space or Enter | Turn and press without a mouse |
+| Left mouse button on the matrix | One detent to the left |
+| Right mouse button on the matrix | One detent to the right |
+| Enter or Space | Press |
+| Arrow keys left/right | Turn without a mouse |
+| Mouse wheel | Extra: one notch is one detent. A trackpad or a smooth-scrolling mouse sends many small events, then detents can get lost |
 
 ## Files
 
@@ -26,7 +28,7 @@ Double-click `index.html`, it opens in Chrome. No server, no installation, no bu
 | `style.css` | Look of the page (not of the matrix) |
 | `js/config.js` | Values of the real hardware: resolution, LED pitch, detents, starting values for frame rate and gray levels |
 | `js/matrix.js` | Frame buffer of 64 × 32 RGB pixels and its drawing, LED look or flat, brightness and gray levels like the panel |
-| `js/input.js` | Mouse wheel, click and keys become turn (+1/−1) and press |
+| `js/input.js` | Mouse buttons, keys and mouse wheel become turn (+1/−1) and press |
 | `js/test_scene.js` | Test image: frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder. A view of its own to check the emulator and the hardware limits |
 | `js/font_placeholder.js` | Placeholder font 3 × 5 pixels, capitals only, as bitmap data. Until the type tester (step 7) |
 | `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A second variant is a second file `variant_b.js` that registers `HMI.structures.b`, and a `<script>` line in `index.html` |

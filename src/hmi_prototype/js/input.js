@@ -1,7 +1,9 @@
-// The encoder in the browser: mouse wheel = one detent per step, click = press.
-// Arrow keys left/right turn, Space or Enter presses.
-// A mouse wheel sends one event per notch, which becomes exactly one detent.
-// A trackpad sends many small events, they are summed up (may feel jumpy, accepted).
+// The encoder in the browser (user, 12.11.2026):
+//   left mouse button = one detent to the left, right mouse button = one to the right,
+//   Enter or Space = press. Arrow keys left/right turn as well.
+// The mouse wheel stays as an extra: one event per notch becomes one detent,
+// the small events of a trackpad or a smooth-scrolling mouse are summed up and
+// can lose detents. That is why the buttons are the main way.
 "use strict";
 
 HMI.Input = class {
@@ -27,8 +29,11 @@ HMI.Input = class {
     }, { passive: false });
 
     target.addEventListener("mousedown", (e) => {
-      if (e.button === 0) { e.preventDefault(); this.onPress(); }
+      if (e.button === 0) { e.preventDefault(); this.onTurn(-1); }
+      else if (e.button === 2) { e.preventDefault(); this.onTurn(1); }
     });
+    // The right button turns, so no context menu on the matrix.
+    target.addEventListener("contextmenu", (e) => e.preventDefault());
 
     window.addEventListener("keydown", (e) => {
       if (e.target && ["INPUT", "SELECT", "BUTTON"].includes(e.target.tagName)) return;
