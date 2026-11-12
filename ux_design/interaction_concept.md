@@ -120,7 +120,7 @@ Why this works: **On the device seconds never count.** Everything that has to be
 - Whoever is operating another page at the moment is not pulled over there (E63).
 - **Without a reaction** the maintenance ends as planned, after that the push notification for the entries comes (E55).
 - **Extending works any number of times**, each time with a new advance warning. The expiry time as protection against forgetting stays in place (E17).
-- **The advance-warning tone always comes**, also with interaction sounds switched off and in quiet hours. It belongs to the deliberately started maintenance.
+- **The advance-warning tone always comes**, also with interaction sounds switched off. It belongs to the deliberately started maintenance.
 - Extending and ending also work in the web app (E50).
 
 **Component test (E65, E176, E177):** “Test” on the maintenance page opens a row with **one page per part**. Each page shows the sensor on which you see the effect, and a button to switch on and off:

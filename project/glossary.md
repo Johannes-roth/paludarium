@@ -127,11 +127,11 @@ Two English words have several meanings here and are never used alone: “level�
 | Alarmstufe | alarm level | One of the four levels of an alarm: Info, Reminder, Warning, Alarm. Not the *stage* of the temperature plan (Stufe) |
 | Anschlag (am Ende einer Reihe) | end stop | Where a row of pages ends. The device marks it with its own sound and a short bounce of the page, because the encoder has no stop you can feel (E60, E66) |
 | Bedienung (am Gerät), lokale Bedienung | operation on the device, local operation | How the user operates the device with encoder, matrix and sounder ([device_use](../ux_design/device_use.md)). Always with “on the device” or “local”, because “operation” alone is Betrieb, as in [operation](../software_design/firmware/operation.md). Not the group E of the connection table, that is HMI (Bedienung, Baugruppe E) |
-| Bedienungstöne | interaction sounds | Navigation sounds and confirmations. They follow the quiet hours and can be switched off (E66) |
+| Bedienungstöne | interaction sounds | Navigation sounds and confirmations. They come also in the quiet hours and can be switched off (E66, E218) |
 | Eskalation, Eskalationsstufe | escalation, escalation step | An alarm gets more visible and louder in steps until someone reacts (E14) |
 | Fokus | focus | The station the encoder points at. A press triggers the button that has the focus (E61) |
 | Karussell | carousel | The row of status pages and special pages, level 1 of the [interaction concept](../ux_design/interaction_concept.md) |
-| Nachtruhe | quiet hours | Time in which the display is off except the breathing pixels (E186) and only real emergencies make a sound |
+| Nachtruhe | quiet hours | Time in which the display is off except the breathing pixels with the traffic-light color (E186, E218), reminders and warnings wait until the day start and only alarms reach the piezo |
 | Paginierung | pagination | Row of dots that shows the pages while the encoder turns |
 | Probealarm | test alarm | Alarm that the web app sends through all channels (E27) |
 | Push-Nachricht | push notification | |

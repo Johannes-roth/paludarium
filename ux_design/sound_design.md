@@ -10,7 +10,7 @@ A sounder for emergencies and as a sound design task (navigation sounds, confirm
 
 **What the piezo can do for sound design:** Tones of any pitch, melodies, glissandi (sliding pitch), rhythms, trills, pauses. Volume via the duty cycle. Tones between approx. 2 and 5 kHz sound best, below that it gets quieter. Fading in and out works only roughly. Sound design therefore lives more on tone sequences and rhythm than on timbre.
 
-- **Interaction sounds** (navigation sounds according to E66, confirmations) follow the quiet hours and can be switched off.
+- **Interaction sounds** (navigation sounds according to E66, confirmations) come also in the quiet hours and can be switched off (E218).
 - **Exception: the advance-warning tone before the end of maintenance** (E56). It is soft like an interaction sound, but always comes.
 - **The alarm tone** follows neither the quiet hours nor the switch-off.
 - The alarm tone is clearly different from all other sounds, so that even when half asleep it is never mistaken for a confirmation sound.

@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Alarm levels, escalation across all channels, acknowledging and false alarms, alarm channels at a glance, worked-through cases and test alarm.
-decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E217]
+decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E217, E218]
 ---
 # Alarms
 
@@ -17,7 +17,7 @@ How the firmware raises, escalates and ends its messages is a requirement in sec
 | **Warning** | Tank is getting too warm, conductivity outside the range, no refilling for a long time ([FW-S50](../software_design/requirements/firmware.md#fw-s50)), no connection ([FW-L08](../software_design/requirements/firmware.md#fw-l08)) | Status pixels yellow | Push, then escalation |
 | **Alarm** | Temperature critical, leak | Status pixels red | Push, fast escalation up to the piezo (the sounder in the device, [sound_design](sound_design.md)) |
 
-**Limits** are set per measured value in the web app: the levels upward and downward and what counts as “worse”. They are freely adjustable, without fixed bounds in the firmware (E52, [FW-A02](../software_design/requirements/firmware.md#fw-a02)). The times of the escalation, also the reminder after “Seen”, apply per level (E167, “Times per level” below). The device stores a copy because the escalation runs locally ([FW-L04](../software_design/requirements/firmware.md#fw-l04)).
+**Limits** are set per measured value in the web app: the levels upward and downward and what counts as “worse”. They are freely adjustable, without fixed bounds in the firmware (E52, [FW-A02](../software_design/requirements/firmware.md#fw-a02)). The times of the escalation, also the reminder after “Seen”, apply per level (E167, [Times per level, day and night](#times-per-level-day-and-night)). The device stores a copy because the escalation runs locally ([FW-L04](../software_design/requirements/firmware.md#fw-l04)).
 
 **Starting values of the limits** (E166):
 
@@ -41,13 +41,7 @@ Example “Tank is getting too warm”:
 3. **Still no reaction:** the piezo starts quietly.
 4. **After that:** louder and more often.
 
-**Times per level** (starting values, E167, [FW-A03](../software_design/requirements/firmware.md#fw-a03)):
-
-| Level | Push | Matrix more clearly | Piezo quietly | Piezo louder | Reminder after “Seen” |
-|---|---|---|---|---|---|
-| Reminder | at the next day start, those of the device and of the platform in one push ([BE-R01](../software_design/requirements/backend.md#be-r01), E217), again after 3 days if still due | – | – | – | – |
-| Warning | at once, status pixels yellow | after 30 min | after 2 h, only by day | never | the next morning |
-| Alarm | at once, again every 30 min until “Seen”, status pixels red | after 5 min | after 10 min | from 20 min every 5 min, also at night | after 4 h |
+When each step comes, by day and at night, is in [Times per level, day and night](#times-per-level-day-and-night) below.
 
 **Repeated notices:** The notice of a restart, whatever its reason, and of a watchdog intervention is an Info. If it comes again and again, it becomes a warning ([FW-S22](../software_design/requirements/firmware.md#fw-s22), E167, E196, E204).
 
@@ -59,10 +53,63 @@ Example “Tank is getting too warm”:
 
 In both cases the device itself speaks up at some point.
 
+### Times per level, day and night
+
+What each channel does, by day and at night side by side (starting values, adjustable per level, E167, [FW-A03](../software_design/requirements/firmware.md#fw-a03)). “Night” means the quiet hours ([FW-O06](../software_design/requirements/firmware.md#fw-o06)), they begin at a fixed time and end with the day start. “*(open)*” marks what the HMI work package or a test still settles, the item in [open_questions](../project/open_questions.md) is named in quotation marks.
+
+**Status pixels** (the breathing pixels of the matrix, [device_use](device_use.md#status-pixels-dark-must-not-be-ambiguous)):
+
+| Situation | Day | Night |
+|---|---|---|
+| Normal operation | breathe neutral, brightness follows the light sensor (E186) | same |
+| Info, reminder | unchanged | same |
+| Warning | yellow at once | same (E218) |
+| Alarm, test alarm | red at once | same |
+| Maintenance | a leak and faults of the device stay recognizable (E124). Form *(open: “Make maintenance visible everywhere”)* | same |
+
+**Matrix:**
+
+| Situation | Day | Night |
+|---|---|---|
+| Normal operation | dark, a turn of the encoder wakes it (E62). Which page comes *(open: “Display on and off”)* | same |
+| Info | info page on request | same |
+| Reminder | whether a notice appears, and when *(open: “Reminder on the matrix”)* | dark |
+| Warning | turns on by itself after 30 min. How it shows the warning and whether it stays on *(open: “Display on and off”)* | dark, the 30 min count from the day start |
+| Alarm | turns on by itself after 5 min and stays on. How it shows the alarm *(open: “Display on and off”)* | same |
+| Test alarm | on at once | same |
+| Maintenance | the maintenance page stays on (E64) | same |
+
+**Piezo:**
+
+| Situation | Day | Night |
+|---|---|---|
+| Operating the device | interaction sounds, can be switched off (E66) | same (E218) |
+| Info, reminder | – | – |
+| Warning | quietly after 2 h, never louder | silent |
+| Alarm | quietly after 10 min, from 20 min louder every 5 min | same. Whether it wakes one at 5 V *(open: “Piezo driver”)* |
+| Test alarm | alarm sound at once | same |
+| Maintenance | advance-warning tone before the end (E56) | same |
+
+**Push to the iPhone:**
+
+| Situation | Day | Night |
+|---|---|---|
+| Info | none, only in the log | same |
+| Reminder (device and platform) | one push at the next day start ([BE-R01](../software_design/requirements/backend.md#be-r01), E217), again after 3 days if still due | waits for the day start |
+| Warning | at once | at the day start |
+| Alarm | at once, again every 30 min until “Seen” | same. Arrives only if the web app is allowed in the sleep focus (E206) |
+| Test alarm | at once | same |
+| Device does not report, reports again ([BE-M01](../software_design/requirements/backend.md#be-m01)) | at once, from the backend | same (E206) |
+| End of maintenance ([BE-R03](../software_design/requirements/backend.md#be-r03)) | at once | at once, after a time without connection at the day start |
+
+**For all channels:**
+- **After “Seen”** a warning reports again at the next day start, an alarm after 4 h, also at night ([FW-A04](../software_design/requirements/firmware.md#fw-a04)).
+- **If it gets worse,** the escalation starts again at once, for a warning at night from the day start.
+
 ### Tuning knobs
 
 - **The severity sets the pace.** A warning (e.g. 24.5 °C) escalates slowly, over hours, and at most to a quiet piezo by day. An alarm (e.g. 26.5 °C) escalates in minutes.
-- **Quiet hours slow it down.** Reminders and warnings wait until wake-up. Only alarms may escalate up to the piezo at night ([FW-A03](../software_design/requirements/firmware.md#fw-a03)).
+- **Quiet hours slow it down.** Reminders and warnings wait until wake-up, only the status pixels show a warning at once (E218). Only alarms may escalate up to the piezo at night ([FW-A03](../software_design/requirements/firmware.md#fw-a03)).
 
 ### Acknowledging means “known, as long as it does not get worse” (E16)
 
