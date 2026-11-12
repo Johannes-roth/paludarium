@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-12
+
+- **Decided** (PR #116): the [review](archive/15_review_protokoll.md#review-der-anforderungen-d1b-d1c-und-d1d-12112026) of D1b to D1d and the review of PR #116 give E212 to E215 in the firmware, backend and web app requirements (bounds, calibration run, time, commands, pushes), open findings wait in [open_questions](project/open_questions.md).
+
 ## 2026-11-11
 
 - **New** (PR #115, hardware review before Prio 2): The report is in the [archive](archive/15_review_protokoll.md#hardware-review-vor-prio-2-11112026), FB18, FB22 and A10 follow the datasheets, N1, N2, N5 and the matrix ground wait in [open_questions](project/open_questions.md), the D4184 and short-circuit tests are sharper. FG41 in the [failure analysis](hardware_design/failure_analysis.md) covers a short circuit in a dosing pump cable, [review](project/review.md) names the new report.

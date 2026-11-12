@@ -1,12 +1,12 @@
 ---
 type: review
 status: archive
-description: Protokoll der Reviews vom 22.10. bis 11.11.2026 mit allen Funden und Grenzen aus dem Technik-Review (Schritt 1 bis 4), den Reviews der PRs 20 und 23, Bestellung und Schlusscheck, dem zweiten Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A, dem README-Review und dem Hardware-Review vor Prio 2 (11.11.2026).
+description: Protokoll der Reviews vom 22.10. bis 12.11.2026 mit allen Funden und Grenzen aus dem Technik-Review (Schritt 1 bis 4), den Reviews der PRs 20 und 23, Bestellung und Schlusscheck, dem zweiten Blick auf die Ausfallanalyse (AA-01 bis AA-18), Umbau Teil A, dem README-Review, dem Hardware-Review vor Prio 2 (11.11.2026) und dem Review der Anforderungen D1b bis D1d (12.11.2026).
 decisions: [E104, E107, E108, E109, E110, E111, E112, E114, E115, E116]
 ---
-# 15 · Review: Protokolle und Funde (22.10. bis 11.11.2026)
+# 15 · Review: Protokolle und Funde (22.10. bis 12.11.2026)
 
-> Herausgelöst aus [15](../project/review.md) im Umbau B2 (02.11.2026), der Text bis zum README-Review ist unverändert, nur Links sind angepasst. Der Abschnitt „Hardware-Review vor Prio 2 (11.11.2026)“ kam mit PR #115 dazu. Ablauf, Checkliste nach Fehlerklassen und „Wann Schritte wiederholt werden“ stehen weiter in [15](../project/review.md): Darauf beziehen sich „oben“, „Teil 1“ und „Checkliste“ in den Abschnitten unten. Was noch offen ist, steht in [08](../project/open_questions.md), „Review“ und „Früh am Prototyp testen“. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [15](../project/review.md) im Umbau B2 (02.11.2026), der Text bis zum README-Review ist unverändert, nur Links sind angepasst. Der Abschnitt „Hardware-Review vor Prio 2 (11.11.2026)“ kam mit PR #115 dazu, der Abschnitt „Review der Anforderungen D1b, D1c und D1d (12.11.2026)“ mit PR #116. Ablauf, Checkliste nach Fehlerklassen und „Wann Schritte wiederholt werden“ stehen weiter in [15](../project/review.md): Darauf beziehen sich „oben“, „Teil 1“ und „Checkliste“ in den Abschnitten unten. Was noch offen ist, steht in [08](../project/open_questions.md), „Review“ und „Früh am Prototyp testen“. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Funde und Protokolle
 
@@ -511,6 +511,44 @@ Zweiter Blick von außen vor dem Aufbau von Prio 2 auf dem Steckbrett ([review](
 **Grenzen:** Das Diagramm zum sicheren Arbeitsbereich von Q1 war nicht lesbar (AA-04 bleibt geschätzt). Das Kurzschlussverhalten von D36V50F5/F6 steht nicht auf der Pololu-Seite (Test S4-02 bleibt). ESP32-S3-Tabellen aus den Hardware Design Guidelines, die Tabelle der Pin-Zustände nach Reset nur lückenhaft. Nicht nachgelesen: BC547 (hFE aus der Quelle im Repo), AMS1117, INA219, 74HCT245, Kycon KPJX-PM-4S, Sicherungshalter, Seiten der D4184-Module. Datenblätter teils als Kopien bei Händlern. Im Review von PR #115 nachgelesen und bestätigt: MCP23017 (Pull-up 40–115 µA bei 5 V, Schwellen 0,2 und 0,8 × VDD, Leckstrom ±1 µA), ATtiny85 (VIH 0,6 × VCC, Pins im Reset hochohmig, BOD 2,5–2,9 V), BC547 (hFE 110–800, VBE(on) ab 0,55 V bei 2 mA), SUP53P06-20, AOD4184A (Nachbauten bis 3 V), GST220A (−V an FG), Littelfuse 213, Pololu D36V50F6 (Kurzschlussschutz ohne Zahlen), AMS1117.
 
 **Quellen:** Vishay SUP53P06-20 Rev. C, Mean Well GST220A, Espressif ESP32-S3 Hardware Design Guidelines, Microchip MCP23017 DS20001952, Microchip MCP1702, Microchip ATtiny25/45/85, Alpha & Omega AOD4184A, Littelfuse 213, Pololu D36V50F5 und U3V50F24, DFRobot DFR0523.
+
+### Review der Anforderungen D1b, D1c und D1d (12.11.2026)
+
+Review der Anforderungen aus D1b, D1c und D1d (PR #109, #110, #112) in einem eigenen Chat mit Claude Fable 5.2 nach [review](../project/review.md), Teil 3, Stand `main` Commit `cb2e651`. Geprüft: `firmware.md` ab Abschnitt C (Teil S nur als Referenz), `backend.md`, `web_app.md` und `apple_home.md`, gegen `control.md`, `platform.md`, `apple_home.md`, `alarms.md` und die Zeilen der zitierten E-Nummern. Eingearbeitet in einem zweiten Chat am selben Tag.
+
+**Ergebnis:** nichts Kritisches, 6 hohe und 14 niedrige Befunde. Kein Befund lässt Tiere sterben, bevor jemand reagieren kann.
+
+**Hohe Befunde:**
+
+| Nr. | Befund | Verbleib |
+|---|---|---|
+| 1 | Nachfüllen bei ausgeschaltetem Hauptschalter endet im ATO-Fehler (FW-C06 gegen FW-S46, FW-S33, FW-S17): die Pumpe hängt hinter dem Hauptschalter, die Laufzeit für 150 ml verstreicht trotzdem, das Nachfüllen ist bis „Re-enable“ gesperrt, obwohl E105 den Hauptschalter gerade fürs Nachfüllen wieder einschaltet | E212 (1), FW-C06, FW-O09, FW-S52 |
+| 2 | Kühler ohne gültige Wassertemperatur nicht festgelegt (FW-C02, FW-C01, FW-D01): fallen beide Fühler aus, bleibt der Peltier, wie er war, E204 (3) wog nur Heizer und Nebler ab | E213 (1), FW-C02, FW-D01 |
+| 3 | Die Pumpenkalibrierung umgeht Teil S (FW-O11, WA-C01 gegen FW-S53, FW-S52, FW-S46 bis FW-S48): 60 s Dosierpumpe in der Wartung, beliebig oft, auch von unterwegs, bei der Düngerpumpe ein Vielfaches der Tagesdosis | E213 (2), FW-S53, FW-O11, WA-C01 |
+| 4 | Für Einstellungen von außen fehlen die Gerätegrenzen (FW-S02, FW-L04, WA-S01, WA-C01, FW-O09): Durchfluss, Tagesdosis, „Fertilize“ beliebig oft, Nebel-Intervall 0 | E213 (3), FW-S59 |
+| 5 | Ein Alarm erreicht einen Abwesenden mit genau einem Push (FW-A03, BE-P01, BE-M01), ohne registriertes iPhone oder bei abgelehnter Zustellung geht er still verloren | E213 (4), FW-A03, BE-P01, WA-A01, alarms |
+| 6 | Über 27 °C nimmt die Totzeit des Peltiers nach einem Neustart die Kühlung für eine Stunde weg (FW-C02 gegen FW-S33, FW-S36), E153 und E105 haben das Zusammenspiel nicht abgewogen | E213 (5), FW-S33 |
+
+**Niedrige Befunde:**
+
+| Nr. | Befund | Verbleib |
+|---|---|---|
+| 7 | Mittelwert verdeckt Temperaturalarme bei abweichenden Fühlern (FW-C01, FW-A02 gegen FW-S31) | open_questions, „A probe that reads too high“ |
+| 8 | Ruhezeit kann nach „End day“ fast einen Tag dauern, das erste Nachfüllen endet dann im ATO-Fehler, und ob nach einem Reset wieder Ruhezeit gilt, steht nirgends (FW-O04, FW-O03, FW-O06) | open_questions, Review |
+| 9 | Offset-Kalibrierung ohne Grenze verdeckt einen defekten Fühler (FW-O12, WA-C03) | open_questions, Review |
+| 10 | „Stop fogger“ fehlt in der Web-App (FW-S44, E156 gegen WA-O05, BE-C01) | E212 (2), FW-S44, WA-O09, BE-C01 |
+| 11 | Wartung aus der Ferne unbegrenzt verlängerbar, neu gegenüber E56 ist E206 (6) | open_questions, Review |
+| 12 | Befehle ohne Verfall und ohne Einmaligkeit am Gerät (BE-C01 gegen FW-S02) | E212 (3), FW-L07, BE-C01 |
+| 13 | Gerät meldet seine Einstellungen nicht zurück (WA-S02, BE-C01 gegen FW-L04, AH-S02), ohne Durchfluss kommt nur die unpassende Warnung „Clean the level sensor“ | E212 (4), FW-L03, WA-S02; die Meldung ohne Durchfluss in open_questions, Review |
+| 14 | Zustandsliste unvollständig (FW-L03 gegen WA-V01, WA-O02, BE-R03) | E212 (4), FW-L03 |
+| 15 | Zeitzone und Sommerzeit nicht festgelegt (FW-O01, FW-O05, FW-O06, BE-R01) | E212 (5), FW-O13 |
+| 16 | Erinnerungen laufen zweierlei: Wiederholzeit aus der Tabelle statt aus der Einstellung, Gerät sofort, Backend am Tagesstart (WA-S01, FW-A03 gegen BE-R01) | Wiederholzeit: E212 (7), BE-R01; Zeitpunkt: open_questions, Review |
+| 17 | Testalarm prüft Matrix und Piezo nicht wirklich (FW-A06, WA-O06) | FW-A06 und WA-O06 sagen, dass das Gerät nur die Ansteuerung meldet |
+| 18 | Abgeschaltete Schutzfunktion bleibt unbemerkt (FW-H01) | open_questions, Review |
+| 19 | Push-Anfrage hinter dem Rückstau (FW-L02, FW-A03), und „mindestens 14 Tage“ gegen den Test mit 15 Tagen | E212 (6), FW-A03; Kriterium von FW-L02 korrigiert |
+| 20 | Noch nicht prüfbar (FW-C04, FW-A05, FW-D03, WA-V03, BE-D02, BE-D03): die Kriterien warten auf offene Festlegungen | Steht schon in den Dateien, nichts zu tun |
+
+**Nicht geprüft:** Teil S und `watchdog.md` selbst (nur als Referenz), alles, was erst Steckbrett oder Prototyp zeigt, das Verhalten des Matter-Bausteins, wenn man das Gerät in der Home-App entfernt (AH-E01, hängt vom Framework aus D2 ab), die PR-Diffs einzeln und das Archiv.
 
 ### README-Review (26.10.2026)
 
