@@ -47,7 +47,7 @@ Example “Tank is getting too warm”:
 |---|---|---|---|---|---|
 | Reminder | once, again after 3 days if still due | – | – | – | – |
 | Warning | at once, status pixels yellow | after 30 min | after 2 h, only by day | never | the next morning |
-| Alarm | at once, status pixels red | after 5 min | after 10 min | from 20 min every 5 min, also at night | after 4 h |
+| Alarm | at once, again every 30 min until “Seen”, status pixels red | after 5 min | after 10 min | from 20 min every 5 min, also at night | after 4 h |
 
 **Repeated notices:** The notice of a restart, whatever its reason, and of a watchdog intervention is an Info. If it comes again and again, it becomes a warning ([FW-S22](../software_design/requirements/firmware.md#fw-s22), E167, E196, E204).
 
@@ -106,9 +106,9 @@ Both values are in [FW-A02](../software_design/requirements/firmware.md#fw-a02).
 
 ## Test alarm (E27)
 
-A button in the web app sends a test alarm through all channels: push, matrix, piezo ([FW-A06](../software_design/requirements/firmware.md#fw-a06)). You acknowledge it, and the web app shows which channel worked ([WA-O06](../software_design/requirements/web_app.md#wa-o06)). **There is no automatic test** that starts by itself (V33), and none on the device.
+A button in the web app sends a test alarm through all channels: push, matrix, piezo ([FW-A06](../software_design/requirements/firmware.md#fw-a06)). You acknowledge it, and the web app shows whether the push arrived and whether the device drove matrix and piezo, whether they light up and sound you see and hear at the device ([WA-O06](../software_design/requirements/web_app.md#wa-o06)). **There is no automatic test** that starts by itself (V33), and none on the device.
 
-That an alarm path silently breaks is already partly covered in another way: The alive-signal monitor notices when the device goes silent, and every real push notification shows that the path works.
+That an alarm path silently breaks is already partly covered in another way: The alive-signal monitor notices when the device goes silent, every real push notification shows that the path works, and the web app shows when no registered device can receive pushes any more ([BE-P01](../software_design/requirements/backend.md#be-p01)).
 
 ## Sources
 
