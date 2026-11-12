@@ -57,50 +57,32 @@ In both cases the device itself speaks up at some point.
 
 What each channel does, by day and at night side by side (starting values, adjustable per level, E167, [FW-A03](../software_design/requirements/firmware.md#fw-a03)). “Night” means the quiet hours ([FW-O06](../software_design/requirements/firmware.md#fw-o06)), they begin at a fixed time and end with the day start. “*(open)*” marks what the HMI work package or a test still settles, the item in [open_questions](../project/open_questions.md) is named in quotation marks.
 
-**Status pixels** (the breathing pixels of the matrix, [device_use](device_use.md#status-pixels-dark-must-not-be-ambiguous)):
+A channel that does nothing in a situation has no row there. The status pixels are the breathing pixels of the matrix ([device_use](device_use.md#status-pixels-dark-must-not-be-ambiguous)).
 
-| Situation | Day | Night |
-|---|---|---|
-| Normal operation | breathe neutral, brightness follows the light sensor (E186) | same |
-| Info, reminder | unchanged | same |
-| Warning | yellow at once | same (E218) |
-| Alarm, test alarm | red at once | same |
-| Maintenance | a leak and faults of the device stay recognizable (E124). Form *(open: “Make maintenance visible everywhere”)* | same |
-
-**Matrix:**
-
-| Situation | Day | Night |
-|---|---|---|
-| Normal operation | dark, a turn of the encoder wakes it (E62). Which page comes *(open: “Display on and off”)* | same |
-| Info | info page on request | same |
-| Reminder | whether a notice appears, and when *(open: “Reminder on the matrix”)* | dark |
-| Warning | turns on by itself after 30 min. How it shows the warning and whether it stays on *(open: “Display on and off”)* | dark, the 30 min count from the day start |
-| Alarm | turns on by itself after 5 min and stays on. How it shows the alarm *(open: “Display on and off”)* | same |
-| Test alarm | on at once | same |
-| Maintenance | the maintenance page stays on (E64) | same |
-
-**Piezo:**
-
-| Situation | Day | Night |
-|---|---|---|
-| Operating the device | interaction sounds, can be switched off (E66) | same (E218) |
-| Info, reminder | – | – |
-| Warning | quietly after 2 h, never louder | silent |
-| Alarm | quietly after 10 min, from 20 min louder every 5 min | same. Whether it wakes one at 5 V *(open: “Piezo driver”)* |
-| Test alarm | alarm sound at once | same |
-| Maintenance | advance-warning tone before the end (E56) | same |
-
-**Push to the iPhone:**
-
-| Situation | Day | Night |
-|---|---|---|
-| Info | none, only in the log | same |
-| Reminder (device and platform) | one push at the next day start ([BE-R01](../software_design/requirements/backend.md#be-r01), E217), again after 3 days if still due | waits for the day start |
-| Warning | at once | at the day start |
-| Alarm | at once, again every 30 min until “Seen” | same. Arrives only if the web app is allowed in the sleep focus (E206) |
-| Test alarm | at once | same |
-| Device does not report, reports again ([BE-M01](../software_design/requirements/backend.md#be-m01)) | at once, from the backend | same (E206) |
-| End of maintenance ([BE-R03](../software_design/requirements/backend.md#be-r03)) | at once | at once, after a time without connection at the day start |
+| Situation | Channel | Day | Night |
+|---|---|---|---|
+| **Normal operation** | Status pixels | breathe neutral, brightness follows the light sensor (E186) | same |
+| | Matrix | dark, a turn of the encoder wakes it (E62). Which page comes *(open: “Display on and off”)* | same |
+| | Piezo | interaction sounds while operating, can be switched off (E66) | same (E218) |
+| **Info** | Matrix | info page on request | same |
+| | Push | none, only in the log | same |
+| **Reminder** (device and platform) | Matrix | whether a notice appears, and when *(open: “Reminder on the matrix”)* | dark |
+| | Push | one push at the next day start ([BE-R01](../software_design/requirements/backend.md#be-r01), E217), again after 3 days if still due | waits for the day start |
+| **Warning** | Status pixels | yellow at once | same (E218) |
+| | Matrix | turns on by itself after 30 min. How it shows the warning and whether it stays on *(open: “Display on and off”)* | dark, the 30 min count from the day start |
+| | Piezo | quietly after 2 h, never louder | silent |
+| | Push | at once | at the day start |
+| **Alarm** | Status pixels | red at once | same |
+| | Matrix | turns on by itself after 5 min and stays on. How it shows the alarm *(open: “Display on and off”)* | same |
+| | Piezo | quietly after 10 min, from 20 min louder every 5 min | same. Whether it wakes one at 5 V *(open: “Piezo driver”)* |
+| | Push | at once, again every 30 min until “Seen” | same. Arrives only if the web app is allowed in the sleep focus (E206) |
+| **Test alarm** | All | at once: red status pixels, matrix on, alarm sound, push | same |
+| **Device does not report** ([BE-M01](../software_design/requirements/backend.md#be-m01)) | Push | at once from the backend, and again when it reports again | same (E206) |
+| | Status pixels, matrix, piezo | if the device is alive, its own warning “No connection” ([FW-L08](../software_design/requirements/firmware.md#fw-l08)), see Warning | see Warning |
+| **Maintenance** | Status pixels | a leak and faults of the device stay recognizable (E124). Form *(open: “Make maintenance visible everywhere”)* | same |
+| | Matrix | the maintenance page stays on (E64) | same |
+| | Piezo | advance-warning tone before the end (E56) | same |
+| | Push | at the end ([BE-R03](../software_design/requirements/backend.md#be-r03)), at once | at once, after a time without connection at the day start |
 
 **For all channels:**
 - **After “Seen”** a warning reports again at the next day start, an alarm after 4 h, also at night ([FW-A04](../software_design/requirements/firmware.md#fw-a04)).
