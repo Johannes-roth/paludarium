@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-12
 
-- **Decided** (PR #116, review of the requirements of D1b to D1d): The report is in the [archive](archive/15_review_protokoll.md#review-der-anforderungen-d1b-d1c-und-d1d-12112026). E212 lets dosing pumps run only with the main switch on, adds “Stop fogger” to the web app, single commands, reported settings and the time zone, E213 (user) bounds for settings, a safe calibration run, repeated alarm pushes and the Peltier rules, in the [firmware](software_design/requirements/firmware.md), [backend](software_design/requirements/backend.md) and [web app](software_design/requirements/web_app.md) requirements, the low findings wait in [open_questions](project/open_questions.md).
+- **Decided** (PR #116): the [review](archive/15_review_protokoll.md#review-der-anforderungen-d1b-d1c-und-d1d-12112026) of D1b to D1d and the review of PR #116 give E212 to E214 in the firmware, backend and web app requirements (bounds, calibration run, time, commands, pushes), open findings wait in [open_questions](project/open_questions.md).
 
 ## 2026-11-11
 
