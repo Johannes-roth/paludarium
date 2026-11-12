@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, plus connectors, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-11-11
+updated: 2026-11-12
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Connection table
