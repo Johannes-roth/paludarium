@@ -28,6 +28,7 @@ The folders ending in `_design` describe the design: what is built and why. Plan
 | `backend/` | Backend of the platform |
 | `web/` | Web app (PWA) |
 | `shared/` | Interfaces between device, backend and web app (message formats, API) |
+| [`hmi_prototype/`](src/hmi_prototype/README.md) | Click prototype of the operation on the device in the browser (E220), exists since 12.11.2026 |
 
 ## Versions
 
