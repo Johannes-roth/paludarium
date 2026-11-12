@@ -107,7 +107,7 @@ Applies to a device that has only one user. There are no functions for it on the
 ## Technical constraints
 
 - **Matter over Wi-Fi**, not Thread ([AH-E01](requirements/apple_home.md#ah-e01)). The device needs Wi-Fi anyway for the cloud.
-- **The firmware itself is a Matter device** ([AH-E01](requirements/apple_home.md#ah-e01)), e.g. via the Matter SDK from Espressif, the framework is decided in D2 ([project_plan](../project/project_plan.md#part-d-preparation-for-the-code)). ESPHome is ruled out, because there is no Home Assistant.
+- **The firmware itself is a Matter device** ([AH-E01](requirements/apple_home.md#ah-e01)), with esp-matter, the Matter SDK from Espressif, on ESP-IDF (E221). ESPHome is ruled out, because there is no Home Assistant.
 - **Apple TV without Thread** (E184): The Wi-Fi model with 64 GB has neither Ethernet nor Thread, only the model with Ethernet and 128 GB has both. For the paludarium it does not matter: the device uses Matter over Wi-Fi, and both models are a home hub for Matter ([Sources](#sources)).
 - **Certification:** Not needed for personal use, Apple Home then only shows the warning “not certified”. Only becomes relevant when the device is to be sold (cost of official Matter certification).
 

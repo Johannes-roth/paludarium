@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Platform of backend and web app: what it must be able to do, backend candidates, alive-signal monitor, app or web app, phased plan and costs."
-decisions: [E23, E24, E25, E26, E50, E55, E159, E170, E205]
+description: "Platform of backend and web app: what it must be able to do, the backend on Firebase and what to watch out for, alive-signal monitor, app or web app, phased plan and costs."
+decisions: [E23, E24, E25, E26, E50, E55, E159, E170, E205, E223, E224]
 ---
 # Platform
 
@@ -34,28 +34,31 @@ Every additional account, every subscription, every changed pricing tier is a so
 - **No Pushover** (V13 in [decisions](../project/decisions.md)).
 - **Alive-signal monitor:** The default is a scheduled function in our own backend. See below.
 
-## Backend: candidates (as of October 2026)
+## Backend: Firebase (E223)
 
-| | Supabase | Firebase |
-|---|---|---|
-| Database | SQL (Postgres), good for measurement series and charts | Document database, billing per read/write operation |
-| Free tier | 2 projects, 500 MB database. **Pauses after 7 days of inactivity** | Spark plan with fixed daily limits |
-| Paid | Pro from approx. $25/month, without pausing | Blaze, usage-based |
-| Web app hosting | Not included → additional host needed | **Included** |
-| Other | Open source, migration to your own server possible. Very common with AI coding tools | One provider for database, hosting, functions and push |
+The backend runs on **Firebase** in the existing Google account of the user, on the pay-as-you-go plan Blaze, which Cloud Functions need (E223):
 
-**Still open**, the question is in [open_questions](../project/open_questions.md) (“Platform”). Technically, Supabase fits measurement series better. On the principle “few services”, Firebase has an advantage because hosting and push are included. Check prices and limits again before deciding.
+| Part | Firebase service |
+|---|---|
+| Database | Firestore (documents) |
+| Logic, reminders, alive-signal monitor | Cloud Functions in TypeScript, the monitor as a scheduled function (E26) |
+| Login | Firebase Authentication ([BE-A01](requirements/backend.md#be-a01)) |
+| Push | Firebase Cloud Messaging ([BE-P01](requirements/backend.md#be-p01)) |
+| Web app | Firebase Hosting (E224) |
+
+Rejected were Supabase (V106) and Postgres inside Firebase with SQL Connect (V107). How the device talks to the backend is still open ([open_questions](../project/open_questions.md), “Communication path device ↔ backend”).
 
 ### What to watch out for
 
-- **Pausing on inactivity (Supabase Free):** As long as the device sends data, no problem. But in a long power outage during a vacation the backend would go to sleep, and with it the alive-signal monitor.
-- **Data volume:** Ten measured values per minute ≈ just over 5 million rows per year, which fills 500 MB in about a year. **Solution: thin out old data**, e.g. 15-minute or hourly averages after a few weeks ([BE-D03](requirements/backend.md#be-d03)).
+- **Every document counts:** Firestore bills written and read documents, free are 20,000 writes and 50,000 reads per day and 1 GiB stored. Ten measured values per minute are about 5 million values per year. One document per minute and value would be too many, so the values of one hour share one document: approx. 1,500 writes per day, a week chart reads 168 documents ([open_questions](../project/open_questions.md), “Data model”). Old values are thinned out ([BE-D03](requirements/backend.md#be-d03)).
+- **No queries per hour or per day:** the calculations of the [backend requirements](requirements/backend.md), section D, read the events of a day and calculate in a function.
+- **No hard cap on Blaze:** a budget alert at €5 per month and, where Firebase offers it, a spend cap budget of the same amount (E223). A spend cap acts with a delay.
 
 ## The alive-signal monitor
 
 | Variant | Advantage | Disadvantage |
 |---|---|---|
-| **Internal (default):** scheduled function in our own backend checks “last seen” | No additional service | Alive-signal monitor and backend can fail together (bug, pausing, outage) |
+| **Internal (default):** scheduled function in our own backend checks “last seen” | No additional service | Alive-signal monitor and backend can fail together (bug, outage) |
 | **External (ideal state):** service like Healthchecks.io, the device additionally pings it | Independent of our own backend; power outage alarm also works with backend problems | Another account, another dependency |
 
 Trade-off: How many accounts and subscriptions is the additional independence worth? Start with internal, external as an optional extension (E26). When it warns is [BE-M01](requirements/backend.md#be-m01) (E170).
@@ -79,14 +82,16 @@ Trade-off: How many accounts and subscriptions is the additional independence wo
 2. **Web app as the first window.** Quick to build and change, runs on iPhone and iPad right away.
 3. **Native app later**, when it is clear what is really needed in daily use. The backend stays, so no fresh start, only a nicer window.
 
-## Costs (rough initial estimate, as of October 2026)
+## Costs
+
+Estimate of 12.11.2026 (E223): the device and one user stay inside the free allowances of Firebase.
 
 | Item | Cost |
 |---|---|
-| Backend (free tier) | €0 |
-| Web app hosting | €0 (included with Firebase, otherwise free tier of a host) |
+| Firestore, Cloud Functions, Authentication, Cloud Messaging, Hosting | €0 to approx. €1 per month, within the free allowances |
+| Scheduled functions | 3 jobs per billing account free, each further one approx. $0.10 per month |
+| Limit | budget alert and spend cap at €5 per month |
 | Apple TV | One-time (hardware) |
 | Native app (later) | approx. €99/year |
-| Backend Pro (if needed) | approx. $25/month (Supabase) or usage-based (Firebase) |
 
-**Realistic start: €0 per month.** For a single tank this probably stays so for a long time.
+**Realistic: €0 to €1 per month.** More would come only from a bug, e.g. a query that reads in a loop; the budget catches it.

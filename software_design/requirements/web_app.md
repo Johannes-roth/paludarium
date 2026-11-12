@@ -16,7 +16,7 @@ The sections: O operation, C calibration, S settings, E entries, V views, A the 
 - **Command** means a request to the device that goes through the backend ([BE-C01](backend.md#be-c01)) and that the device checks ([FW-S02](firmware.md#fw-s02)). The web app shows whether the device has taken it over or rejected it.
 - **Labels** in quotation marks are provisional and English (E138), the texts of the device are in the [glossary](../../project/glossary.md#interface-texts). The final look comes with the design of the frontend (SW 5).
 - **Stage:** backend and web app are built in SW 3 ([project_plan](../../project/project_plan.md#priorities)). A row whose function needs a part (pumps, probes, EZO-EC, heater, Peltier) applies once that part is built too.
-- **Test** means a test of the web app against a simulated backend and device, without hardware, **unit test** a test of its logic on the computer. How testing is done is decided in D2 ([project_plan](../../project/project_plan.md#part-d-preparation-for-the-code)).
+- **Test** means a test of the web app against a simulated backend and device, without hardware, **unit test** a test of its logic on the computer. How testing is done is in E225 ([decisions](../../project/decisions.md)).
 
 ## O · Operation
 
