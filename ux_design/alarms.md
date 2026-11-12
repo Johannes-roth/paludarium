@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Alarm levels, escalation across all channels, acknowledging and false alarms, alarm channels at a glance, worked-through cases and test alarm.
-decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E217, E218]
+decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E217, E218, E219]
 ---
 # Alarms
 
@@ -63,7 +63,7 @@ A channel that does nothing in a situation has no row there. The status pixels a
 |---|---|---|---|
 | **Normal operation** | Status pixels | breathe neutral, brightness follows the light sensor (E186) | same |
 | | Matrix | dark, a turn of the encoder wakes it (E62). Which page comes *(open: “Display on and off”)* | same |
-| | Piezo | interaction sounds while operating, can be switched off (E66) | same (E218) |
+| | Piezo | interaction sounds while operating (E66, E218) | same |
 | **Info** | Matrix | info page on request | same |
 | | Push | none, only in the log | same |
 | **Reminder** (device and platform) | Matrix | whether a notice appears, and when *(open: “Reminder on the matrix”)* | dark |
@@ -77,7 +77,7 @@ A channel that does nothing in a situation has no row there. The status pixels a
 | | Piezo | quietly after 10 min, from 20 min louder every 5 min | same. Whether it wakes one at 5 V *(open: “Piezo driver”)* |
 | | Push | at once, again every 30 min until “Seen” | same. Arrives only if the web app is allowed in the sleep focus (E206) |
 | **Test alarm** | All | at once: red status pixels, matrix on, alarm sound, push | same |
-| **Device does not report** ([BE-M01](../software_design/requirements/backend.md#be-m01)) | Push | at once from the backend, and again when it reports again | same (E206) |
+| **Device does not report**, an alarm of the backend ([BE-M01](../software_design/requirements/backend.md#be-m01)) | Push | at once, repeats like an alarm until “Seen” or until the device reports again, then the push “Device reports again” | same (E206, E219) |
 | | Status pixels, matrix, piezo | if the device is alive, its own warning “No connection” ([FW-L08](../software_design/requirements/firmware.md#fw-l08)), see Warning | see Warning |
 | **Maintenance** | Status pixels | a leak and faults of the device stay recognizable (E124). Form *(open: “Make maintenance visible everywhere”)* | same |
 | | Matrix | the maintenance page stays on (E64) | same |
@@ -119,7 +119,7 @@ Both values are in [FW-A02](../software_design/requirements/firmware.md#fw-a02).
 |---|---|---|
 | Device local (matrix, piezo) | Device is alive | Always, last escalation step |
 | Push via the backend (web app) | Internet + backend are running | Reminders, warnings, first escalation step |
-| Alive-signal monitor (alive signal) | Backend is running (or an external service) | Power outage, device dead, connection lost: push after a time of silence, another one when it reports again ([BE-M01](../software_design/requirements/backend.md#be-m01), E170) |
+| Alive-signal monitor (alive signal) | Backend is running (or an external service) | Power outage, device dead, connection lost: an alarm as push after a time of silence, repeated until “Seen”, another push when it reports again ([BE-M01](../software_design/requirements/backend.md#be-m01), E170, E219) |
 | Apple Home notification (idea for later) | Internet + Apple TV are running | Additional way independent of your own backend. If it comes, it hands on what the device has interpreted, not single sensors ([open_questions](../project/open_questions.md), “Ideas for later”, V94) |
 
 ## Worked through: Who learns what when?
