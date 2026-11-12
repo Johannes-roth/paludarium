@@ -23,3 +23,4 @@ main {
 .panel select, .panel input[type=range], .panel button { width: 100%; margin-top: 4px; }
 .panel label.check input { width: auto; }
 .card { border: 1px dashed #888; border-radius: 3mm; margin: 8px 0; }
+.log { font: 11px/1.4 ui-monospace, monospace; color: #aaa; background: #111; padding: 6px; margin: 0 0 10px; min-height: 4em; white-space: pre-wrap; }

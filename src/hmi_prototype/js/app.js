@@ -16,9 +16,18 @@
     opt.textContent = HMI.scenes[key].label;
     $("view").appendChild(opt);
   }
-  let scene = scenes.test;
-  $("view").value = "test";
-  $("view").addEventListener("change", (e) => { scene = scenes[e.target.value]; });
+  // A scene may bring its own controls (method mountPanel), shown under “Situation”.
+  let scene = null;
+  function showScene(key) {
+    scene = scenes[key];
+    $("view").value = key;
+    const panel = $("scene-panel");
+    panel.innerHTML = "";
+    $("scene-section").hidden = !scene.mountPanel;
+    if (scene.mountPanel) scene.mountPanel(panel);
+  }
+  showScene(scenes.prototype ? "prototype" : "test");
+  $("view").addEventListener("change", (e) => showScene(e.target.value));
   const input = new HMI.Input($("matrix"));
 
   const state = {
