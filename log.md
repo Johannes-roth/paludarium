@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-12
 
-- **Decided** (PR #118, remaining open questions before D2): reminders of the device wait for the day start and go out in one push with those of the platform, the conductivity gets a level Alarm, switched-off leak and level functions lock their pumps and are shown, the Peltier waits its dead time after a missing water temperature, an empty coin cell gives a reminder, a missing connection the warning [FW-L08](software_design/requirements/firmware.md#fw-l08) (E217), V104, V105.
+- **Decided** (PR #118, remaining open questions before D2): device reminders at the day start, conductivity alarm, switched-off functions lock their pumps, dead time after a missing water temperature, coin cell reminder, warning “No connection” ([FW-L08](software_design/requirements/firmware.md#fw-l08)) (E217), V104, V105.
 - **Decided** (PR #117, open questions before D2): heater only while the circulation pump runs ([FW-S32](software_design/requirements/firmware.md#fw-s32)), minus line checked before flashing, 100 nF at the ATtiny RESET, coded reservoirs, quiet hours after “Sleep in”, commands expire alike, probe calibration with a bound (E216), V102, V103.
 - **Decided** (PR #116): the [review](archive/15_review_protokoll.md#review-der-anforderungen-d1b-d1c-und-d1d-12112026) of D1b to D1d and the review of PR #116 give E212 to E215 in the firmware, backend and web app requirements (bounds, calibration run, time, commands, pushes), open findings wait in [open_questions](project/open_questions.md).
 
