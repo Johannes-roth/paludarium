@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Drop-in reservoirs for reverse osmosis water and fertilizer with the tank valve of a Nespresso machine, home-built from acrylic glass, parts list, operation and maintenance.
-decisions: [E7, E37, E183]
+decisions: [E7, E37, E183, E211, E216]
 ---
 # Reservoirs
 
@@ -70,6 +70,7 @@ For RO water and fertilizer everything is needed twice. Source for the Nespresso
 - **Venting:** The lid needs a small hole (1–2 mm). Otherwise a vacuum develops during suction, delivery stops or the reservoir deforms.
 - **Secure the hose:** Tighten the hose on the spigot of the base with a cable tie.
 - **Label the hoses** “ATO” and “FERT” at both ends (E211): swapped, the ATO pump would draw fertilizer ([failure analysis](../hardware_design/failure_analysis.md), FG40).
+- **Each reservoir fits only on its own base** (E216): put on the wrong base, the ATO would pump fertilizer as well, and a label hardly helps when inserting blind ([failure analysis](../hardware_design/failure_analysis.md), FG42). The fertilizer reservoir is the smaller one, because much less fertilizer is used. Smaller alone is not enough, it would fit into the wider guide of the RO reservoir: the coding has to work in both directions. Its form is set with the dimensions ([open_questions](../project/open_questions.md), “Dimensions”).
 - **The pump is the second valve.** Between base and pump there is always liquid. This section is sealed only by the peristaltic pump, whose rollers pinch the hose shut at standstill. This applies to the DFR0523 (ATO) as well as to the fertilizer pump. Consequences:
   - Before changing a hose in the pump head, **lift off the reservoir first**. Then only the hose contents run out.
   - Check that the pump clamps reliably at standstill (see prototype tests in [open_questions](../project/open_questions.md)).

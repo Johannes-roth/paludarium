@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Heating with the chosen heater Nissō Super Mini 20 W, installation, safety, the supplied power supply and heat demand.
-decisions: [E7, E71, E97]
+decisions: [E7, E71, E97, E216]
 ---
 # Heating
 
@@ -39,7 +39,7 @@ E71. Not ordered yet: temperature comes last according to the project plan, in s
 **Roles:** the heater is the primary winter heater (silent, the fan does not need to run). Peltier heating stays the backup path. In what order this gets built in, and whether Peltier heating later replaces the heater, is decided by the stage plan ([project_plan](../../project/project_plan.md)).
 
 **Safety requirements:**
-1. **Operation only under water.** Coupled in software: heating enabled only if the water level reports “OK”. Whether the heater itself has dry-run protection is not confirmed. The manufacturer advertises that paper does not ignite on it. That suggests a low surface temperature, but is not proof.
+1. **Operation only under water and in the flow.** The heater lies at the bottom of the passage. Front tank and filter chambers are connected at the bottom, so it falls dry only in an almost empty tank. That is accepted, the firmware does not couple it to the water level (E216). Whether the heater itself has dry-run protection is not confirmed. The manufacturer advertises that paper does not ignite on it. That suggests a low surface temperature, but is not proof. It heats only while the circulation pump runs ([FW-S32](../../software_design/requirements/firmware.md#fw-s32)): if the pump stops, the water stays in the chambers, but the heat is no longer distributed.
 2. **Position in the flow** of the circulation pump, so that the heat is distributed. The temperature probes not directly next to it ([temperature](../sensors/temperature.md)).
 3. **No contact with the glass.** According to the tank's manufacturer, localized heat and rapid temperature changes can crack the glass ([paludarium](../../industrial_design/paludarium.md)).
 4. **Target temperature well below 23.5 °C**, otherwise the heater's own thermostat switches off (tolerance ± 2.5 °C), see [control](../../software_design/firmware/control.md).

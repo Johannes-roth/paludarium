@@ -42,7 +42,7 @@ The interlocks and safety rules that always apply are requirements, in section S
 - **Stuck Peltier** ([FW-S37](../requirements/firmware.md#fw-s37), E106, from stage 3): a heat sink that gets hot while Peltier and fan are off shows a Peltier that runs although it should be off.
 - **Peltier after a start** ([FW-S36](../requirements/firmware.md#fw-s36), E153): the same dead time as for a change of direction, so that flickering power creates no fast thermal cycles.
 - **Main switch only where the own switch is not enough** ([FW-S17](../requirements/firmware.md#fw-s17), E151): otherwise only the affected function is disabled. Overview of who switches off in [watchdog_main_switch](../../hardware_design/watchdog_main_switch.md#who-switches-off).
-- **Heater only at water level “OK”** ([FW-S32](../requirements/firmware.md#fw-s32)). What counts as “OK”, and whether the heater itself has dry-run protection, is open ([open_questions](../../project/open_questions.md), “Heating”).
+- **Heater only while the circulation pump runs** ([FW-S32](../requirements/firmware.md#fw-s32), E216): without circulation the heat is not distributed. The water level plays no part, the heater lies at the bottom and falls dry only in an almost empty tank.
 - **In the component test** these rules stay active, the part is only switched without the control ([FW-S55](../requirements/firmware.md#fw-s55), E176).
 
 **What the circuit requires from the firmware** (setting up the MCP23017 after every start, inverted logic for circulation pump and fan, servo signal only with the pump switch on): sections S and H of the [firmware requirements](../requirements/firmware.md), the circuit behind them in the [connection table](../../hardware_design/connection_table.md).
