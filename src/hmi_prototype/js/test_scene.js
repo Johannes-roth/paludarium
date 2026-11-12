@@ -1,9 +1,14 @@
 // Test image for step 1: frame, color bars, gray ramp, a breathing pixel and a
 // dot that the encoder moves one position per detent. A press changes its color.
-// It is replaced by the real screens in the next steps.
+// It stays as a view of its own next to the prototype, to check the emulator
+// and the hardware limits (frame rate, gray levels, brightness).
 "use strict";
 
-HMI.TestScene = class {
+HMI.scenes = HMI.scenes || {};
+
+HMI.scenes.test = class {
+  static label = "Test image";
+
   constructor() {
     this.pos = 0;     // position of the dot, 0..WIDTH-4 along row 26
     this.pressed = 0; // number of presses
@@ -16,6 +21,8 @@ HMI.TestScene = class {
   }
 
   press() { this.pressed++; }
+
+  status() { return "dot at x = " + (this.pos + 1); }
 
   draw(m, t) {
     const W = m.w, H = m.h;

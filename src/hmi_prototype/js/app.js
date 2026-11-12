@@ -7,7 +7,18 @@
   const $ = (id) => document.getElementById(id);
 
   const matrix = new HMI.Matrix($("matrix"));
-  const scene = new HMI.TestScene();
+  // Views: every scene in HMI.scenes appears in the panel. Each keeps its own state.
+  const scenes = {};
+  for (const key of Object.keys(HMI.scenes)) {
+    scenes[key] = new HMI.scenes[key]();
+    const opt = document.createElement("option");
+    opt.value = key;
+    opt.textContent = HMI.scenes[key].label;
+    $("view").appendChild(opt);
+  }
+  let scene = scenes.test;
+  $("view").value = "test";
+  $("view").addEventListener("change", (e) => { scene = scenes[e.target.value]; });
   const input = new HMI.Input($("matrix"));
 
   const state = {
@@ -80,8 +91,8 @@
     matrix.render();
     frames++;
     if (now - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = now; }
-    $("stats").textContent = "detents " + state.detents + " · presses " + state.presses +
-      " · dot at x = " + (scene.pos + 1) + " · " + measured + " fps";
+    const extra = scene.status ? " · " + scene.status() : "";
+    $("stats").textContent = "detents " + state.detents + " · presses " + state.presses + extra + " · " + measured + " fps";
   }
 
   load();
@@ -90,5 +101,5 @@
   requestAnimationFrame(loop);
 
   // For tests in the browser console and in headless Chrome.
-  HMI.app = { matrix, scene, input, state };
+  HMI.app = { matrix, scenes, input, state, get scene() { return scene; } };
 })();
