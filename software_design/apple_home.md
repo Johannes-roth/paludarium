@@ -48,7 +48,7 @@ A **shortcut** is a button of your own in Apple's Shortcuts app. It can be put i
 | Shortcut | What the device does |
 |---|---|
 | “Start day” | Starts the day ([FW-O01](requirements/firmware.md#fw-o01)), also from the automation “Waking Up”, but from it only at home (below). While the day runs it changes nothing |
-| “Sleep in” | Resets the day start ([FW-O03](requirements/firmware.md#fw-o03)): light and CO2 off, the next wake-up or the fallback time starts the day |
+| “Sleep in” | Resets the day start ([FW-O03](requirements/firmware.md#fw-o03)): light and CO2 off, quiet hours again, the next wake-up or the fallback time starts the day |
 | “End day” | Ends the day early: light off, CO2 off and the quiet hours until the next day start ([FW-O04](requirements/firmware.md#fw-o04), E180) |
 | “Resume day” | Switches “End day” off again before the next day start, the plan of the day goes on ([FW-O04](requirements/firmware.md#fw-o04)) |
 

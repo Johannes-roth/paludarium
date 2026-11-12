@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: The DOOA System Terra 30 tank and what is already attached to it (circulation pump, fogger, light, CO2) at a glance, its structure, what the manuals mean for tank, water level and light, and maintenance according to the manufacturer.
-decisions: [E7, E21, E78, E185]
+decisions: [E7, E21, E78, E185, E216]
 ---
 # Tank (DOOA System Terra 30)
 
@@ -62,6 +62,7 @@ The tank has been running since 01.11.2026: planted and filled, with only the ci
 ### Water level and pump
 
 - **The water level must always be above the pump.** It drops continuously through evaporation, ADA requires regular topping up. Dry running damages the pump `[manufacturer]`. This is exactly what our ATO takes over.
+- **One water level for front tank and filter chambers:** they are connected at the bottom through the inflow slits. The pump does not fill the chambers, it draws the water out of K3, and the water flows back from the front tank through the slits and the sponges. When water evaporates, the level therefore falls in the front tank and in every chamber, in K3 with the pump running somewhat lower ([open_questions](../project/open_questions.md), “Level difference between front tank and K3”). If the pump stops, the water stays in the chambers and only the flow stops. The heater at the bottom of the passage between K1 and K2 falls dry only in an almost empty tank ([heating](../hardware_design/actuators/heating.md), E216).
 - **The Mistflow wants an exact level:** The tip of its water sensor should lie approx. **1 cm** below the surface. Too deep or too shallow gives less fog `[manufacturer]`. So the ATO keeps not only the pump wet but also the amount of fog constant. The level of the ATO should therefore be matched to the Mistflow ([open_questions](../project/open_questions.md), “Set the target level of the ATO”).
 - **Water surface:** The front tank measures 29 × 20.5 cm inside, i.e. approx. **595 cm²** `[measured]`. For the volume per millimeter of level only the area at the height of the water surface counts:
   - Substrate and hardscape **under water** displace volume, but do not change this.

@@ -49,7 +49,7 @@ Uploaded from [`octopart/digikey_cart.csv`](octopart/digikey_cart.csv) (41 rows:
 | LS1 | Piezo, passive (E121) | PUI Audio **AT-2440-TWT-R** | 2 | €4.97 | 668-1103-ND |
 | R67–R72 | 47 Ω, 1 W (R69–R72 need 0.6 W) | YAGEO **FMP100JR-52-47R** | 10 | €0.93 | 47WCT-ND |
 | R29, R31 | 100 Ω, 1 W (0.6 W needed) | YAGEO **FMP100JR-52-100R** | 5 | €0.77 | 100WCT-ND |
-| C5, C8–C10, C16, C17 | 100 nF / 50 V, X7R | TDK **FG18X7R1H104KNT06** | 10 | €1.42 | 445-173265-1-ND |
+| C5, C8–C10, C16–C18 | 100 nF / 50 V, X7R | TDK **FG18X7R1H104KNT06** | 10 | €1.42 | 445-173265-1-ND |
 | C11–C13 | 10 nF / 50 V, X7R | KEMET **C320C103K5R5TA** | 5 | €1.55 | 399-9772-ND |
 | C6, C7 | 1 µF / 50 V, X7R | TDK **FG14X7R1H105KRT06** | 5 | €2.80 | 445-173135-1-ND |
 | C4 | 3.3 µF / 50 V, X7R, pitch 5 | TDK **FG26X7R1H335KRT06** | 3 | €2.96 | 445-173440-1-ND |
@@ -167,7 +167,7 @@ According to the user (31.10.2026), these small items should be in the workshop.
 - **Reservoirs and hose** ([reservoirs](../../industrial_design/reservoirs.md)) for running ATO and fertilizer. For the pump test on the breadboard, a glass of water is enough.
 - **Enclosure and mounting:** enclosure, standoffs, screws, cable gland for the pump cable (G18), labels on the sockets (E80), space for the antenna of the board (E118). Not planned yet. To clarify with the enclosure: DC barrel sockets in a metal enclosure ([open_questions](../../project/open_questions.md)).
 - **Original board** for the finished device, as soon as available ([open_questions](../../project/open_questions.md)).
-- **Deliberately not ordered, because only an option:** KY-040 (fallback if the E33 is missing, E117), pin header 2 × 3 for X3 (ISP, not fitted, E85; if need be from two single-row pieces).
+- **Deliberately not ordered, because only an option:** KY-040 (fallback if the E33 is missing, E117).
 
 ## Order (done, reported on 31.10.2026)
 

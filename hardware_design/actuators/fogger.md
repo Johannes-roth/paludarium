@@ -16,7 +16,7 @@ Ultrasonic, 37 mm Ø × 25 mm `[retailer]`. Operation 1–35 °C `[manufacturer]
 
 - **Own dry-run protection:** If the water sensor reads dry, the Mistflow switches itself off `[manufacturer]`. An additional layer of protection independent of the device.
 - **Only switch on once it is under water.** Switch off before taking it out `[manufacturer]`. → Maintenance mode must cut power to the fogger.
-- **Generates heat** and cools itself via the tank water. Can raise the water temperature `[manufacturer]`. → Additional heat load in summer, and also a reason for a temperature rise during fog sessions.
+- **Generates heat** and cools itself via the tank water. Can raise the water temperature `[manufacturer]`. → Additional heat load in summer, and also a reason for a temperature rise during fog sessions. With the sessions of [FW-O05](../../software_design/requirements/firmware.md#fw-o05) (10 min every 2 h) and approx. 15–24 W one session brings roughly 0.2–0.3 °C into the approx. 12 L, on average over the day approx. 1–2 W, about as much as the circulation pump `[estimate]`. The upper limit of the water temperature never disables the fogger for that, it is off only while the main switch is off (E105, [FW-S33](../../software_design/requirements/firmware.md#fw-s33)).
 - **Do not touch:** The vibration plate and the water column above it hurt to touch, animals must not be able to reach it `[manufacturer]`. The fog itself is not hot.
 - **The filter lid must be on** (with the protective sticker on the underside), otherwise water splashes `[manufacturer]`. Important if electronics or cables sit in the filter area.
 - **Install it level,** otherwise the water jet permanently hits acrylic parts and deforms them `[manufacturer]`.

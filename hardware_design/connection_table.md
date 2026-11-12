@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, plus connectors, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-11-11
+updated: 2026-11-12
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122]
 ---
 # Connection table
@@ -133,19 +133,18 @@ Design and reasoning in [watchdog_main_switch](watchdog_main_switch.md). Here th
 | B11 | MCP23017 GPB7 | ATtiny PB0 (Pin 5) via R14 (10 kΩ) | Clear the lockout (fixed pattern, E75) | 3.3 V | GND | soldered | 2 | R15 (100 kΩ) at PB0 → GND. GPB7 can only be an output (E89) |
 | B12 | ATtiny PB4 (Pin 3) | Q4 base via R9 (10 kΩ) | Reset of the ESP32 | 3.3 V | GND | soldered | 2 | R10 (100 kΩ) base → GND |
 | B13 | Q4 collector | via R11 (220 Ω) to ESP32 J1-3 (RST/EN) and MCP23017 RESET (Pin 18) | pulls EN Low | 3.3 V | GND | Pin header | 2 | Only pulls down (E74). R11 limits the discharge current of the capacitor at EN. Emitter to GND |
-| B14 | ATtiny RESET (Pin 1) | `+3V3_WD` via R16 (10 kΩ) | Reset inactive | 3.3 V | GND | soldered | 2 | No capacitor, so that ISP stays possible |
+| B14 | ATtiny RESET (Pin 1) | `+3V3_WD` via R16 (10 kΩ) | Reset inactive | 3.3 V | GND | soldered | 2 | C18 (100 nF) RESET → GND, directly at pin 1/pin 4: an interference pulse no longer resets the ATtiny and clears its counter of interventions (E216, source in [watchdog_main_switch](watchdog_main_switch.md#sources)). The ATtiny is programmed only outside the circuit (E85) |
 | B15 | `+5V` | U3 VIN (Pin 2) | Supply watchdog, a few mA | 5 V | GND | soldered | 2 | C6 (1 µF) VIN → GND |
 | B16 | U3 VOUT (Pin 3) | ATtiny VCC (Pin 8) | `+3V3_WD` | 3.3 V | GND | soldered | 2 | C7 (1 µF) VOUT → GND, C5 (100 nF) directly at pin 8/pin 4 |
 | B17 | U3 GND (Pin 1), ATtiny GND (Pin 4) | GND | | – | – | soldered | 2 | |
-| B18 | ATtiny PB1 (Pin 6) | – | free | – | – | – | Spare | MISO of the ISP header. Set as output Low in the firmware |
+| B18 | ATtiny PB1 (Pin 6) | – | free | – | – | – | Spare | MISO when programming on the Uno. Set as output Low in the firmware |
 | B20 | `+12V_SW` | R63 (27 kΩ) → MCP23017 GPB6 | Feedback: voltage behind the main switch, High = on | 12 V → 3.3 V | GND | soldered | 2 | E101. R64 (10 kΩ) GPB6 → GND, C16 (100 nF) GPB6 → GND. At 12.6 V the input sees 3.4 V, at 11.4 V still 3.1 V (threshold 2.64 V). Self-test in 5 steps ([failure analysis](failure_analysis.md), MA3). The divider discharges the capacitors behind Q1 within a few seconds after switch-off |
-| B19 | X3 ISP header 2 × 3 | ATtiny Pins 1, 5, 6, 7, 8, 4 | Programming in the circuit | 3.3 V | GND | Pin header 2 × 3 | Option | Not fitted (E85): the ATtiny is programmed outside on the Arduino Uno. **Never connect the Uno (5 V) in the circuit** |
 
 **ATtiny85, pinout (E88):**
 
 | Pin | Name | ISP function | Function | Direction |
 |---|---|---|---|---|
-| 1 | PB5 / RESET | RESET | Reset, stays reset (otherwise no ISP) | – |
+| 1 | PB5 / RESET | RESET | Reset, stays reset (otherwise no ISP on the Uno) | – |
 | 2 | PB3 | – | **Enable** main switch (B08) and feedback (B09) | Output |
 | 3 | PB4 | – | **Reset of the ESP32** (B12) | Output |
 | 4 | GND | GND | GND | – |
@@ -154,9 +153,9 @@ Design and reasoning in [watchdog_main_switch](watchdog_main_switch.md). Here th
 | 7 | PB2 | SCK | Heartbeat (B10) | Input |
 | 8 | VCC | VCC | `+3V3_WD` | – |
 
-The two outputs are on pins the ISP does not use. If the ATtiny were programmed in the circuit after all, the programmer moves only inputs that are decoupled through 10 kΩ. Enable and reset do not twitch. Clock: internal oscillator, so PB3 and PB4 are free. Fuses: BOD 2.7 V (E74).
+The two outputs are on pins the ISP does not use (E88). The ATtiny is programmed only outside the circuit on the Arduino Uno, the main board has no ISP header (E85, E216). **Never connect the Uno (5 V) in the circuit.** Clock: internal oscillator, so PB3 and PB4 are free. Fuses: BOD 2.7 V (E74).
 
-**Build note flashing (E114):** Before every flashing or debugging of the ESP32 over USB, take the ATtiny out of its socket and put it back in afterwards. The same as long as the firmware does not send heartbeats yet. **Pull and insert the ATtiny only without power**, like the DevKitC (D14): under power the leads make contact in random order, and inserted the wrong way round, plus and minus are swapped. Flashing itself is done with the power supply plugged in (A09). Order: power supply off, pull the ATtiny, power supply on, flash, power supply off, insert the ATtiny (mind the notch, pin 1 is marked next to the socket on the main board, E158), power supply on. Without the ATtiny the main switch stays off (R6, also if a firmware error drives GPB3 High, E210) and there is no reset (R10). Loads can be tested only with the ATtiny inserted. OTA updates over Wi-Fi do not need this.
+**Build note flashing (E114):** Before every flashing or debugging of the ESP32 over USB, take the ATtiny out of its socket and put it back in afterwards. The same as long as the firmware does not send heartbeats yet. **Pull and insert the ATtiny only without power**, like the DevKitC (D14): under power the leads make contact in random order, and inserted the wrong way round, plus and minus are swapped. Flashing itself is done with the power supply plugged in (A09). Order: power supply off, pull the ATtiny, check that the minus line at X1 is firmly connected (A03, otherwise the return current flows unnoticed over the USB cable and the PC, E216), power supply on, flash, power supply off, insert the ATtiny (mind the notch, pin 1 is marked next to the socket on the main board, E158), power supply on. Without the ATtiny the main switch stays off (R6, also if a firmware error drives GPB3 High, E210) and there is no reset (R10). Loads can be tested only with the ATtiny inserted. OTA updates over Wi-Fi do not need this.
 
 ### Parts B
 
@@ -182,8 +181,8 @@ The two outputs are on pins the ISP does not use. If the ATtiny were programmed 
 | – | IC socket | 8-pin, **with turned contacts** (machined-pin socket) | DIP | 2 | The ATtiny is moved before every flashing over USB (E114), a machined-pin socket copes better with that |
 | U3 | Regulator watchdog | MCP1702-3302E/TO | TO-92 | 2 | E74. Pin 1 GND, 2 VIN, 3 VOUT |
 | C5 | Decoupling capacitor | 100 nF / 50 V, ceramic | radial | 2 | |
+| C18 | Reset filter ATtiny | 100 nF / 50 V, ceramic | radial | 2 | E216, directly at pin 1 and pin 4 |
 | C6, C7 | Regulator capacitors | 1 µF / 50 V, ceramic X7R | radial | 2 | at least 1 µF at the output according to the datasheet |
-| X3 | ISP header | Pin header 2 × 3, 2.54 mm | THT | Option | E85 |
 | R63 | Divider feedback, top | 27 kΩ | 0.25 W | 2 | E101 |
 | R64 | Divider feedback, bottom | 10 kΩ | 0.25 W | 2 | |
 | C16 | Filter feedback | 100 nF / 50 V, ceramic | radial | 2 | |

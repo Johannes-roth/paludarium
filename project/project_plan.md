@@ -113,7 +113,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 
 - 1 or 2 Nissō Super Mini 20 W (or the identical MINEHO), depending on the result of stage 1. Best order two, otherwise the second one is the spare.
 - **Requires “Control the temperature” (hardware Prio 6):** Without the device, the Nissō would heat to its fixed 26 °C, which is too warm for the Caridina (the shrimp in the tank). The device therefore switches it via D4184 and controls to approx. 22 °C.
-- From here on the interlocks from [control](../software_design/firmware/control.md) apply: heating only at water level “OK”, heating disabled when the temperature probes disagree, on-time logged.
+- From here on the interlocks from [control](../software_design/firmware/control.md) apply: heating only while the circulation pump runs, heating disabled when the temperature probes disagree, on-time logged.
 
 ### Stage 3: Convert and install the cooler
 

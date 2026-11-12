@@ -162,14 +162,6 @@
       "pins": 8,
       "sub": "Watchdog"
     },
-    "X3": {
-      "type": "header",
-      "group": "B",
-      "x": 960,
-      "y": 328,
-      "poles": 6,
-      "sub": "ISP (Option)"
-    },
     "U4": {
       "type": "devkit",
       "group": "C",

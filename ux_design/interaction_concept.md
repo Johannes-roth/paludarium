@@ -135,7 +135,7 @@ Why this works: **On the device seconds never count.** Everything that has to be
 | Leak sensor | Wet or dry. Tested with a wet finger (E178) |
 | Self-test | The full self-test of the main switch with reset via Q4 (E143) |
 
-- **The protective cut-offs stay active** (E176), e.g. the heater only at water level “OK”, the ATO pump stops at sensor 2. If a cut-off keeps a part off, its page says why.
+- **The protective cut-offs stay active** (E176), e.g. the heater only while the circulation pump runs, the ATO pump stops at sensor 2. If a cut-off keeps a part off, its page says why.
 - **A leak and faults of the device** are also reported in the component test (E124).
 - **Whoever leaves the page switches the part off.** This way at most the part on the visible page runs (plus the circulation pump at heater and Peltier), and nothing keeps running raw that you can no longer see.
 - **As long as a part is on, the display does not go home** (E176). Otherwise the timeout would switch the heater off before the temperature moves.
