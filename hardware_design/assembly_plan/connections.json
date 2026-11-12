@@ -4346,7 +4346,7 @@
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "C18 (100 nF) RESET → GND, directly at pin 1/pin 4: an interference pulse no longer resets the ATtiny and clears its counter of interventions (E216, Microchip AVR042). The ATtiny is programmed only outside the circuit (E85)",
+   "remarks": "C18 (100 nF) RESET → GND, directly at pin 1/pin 4: an interference pulse no longer resets the ATtiny and clears its counter of interventions (E216, source in [watchdog_main_switch](watchdog_main_switch.md#sources)). The ATtiny is programmed only outside the circuit (E85)",
    "parts": [
     "U2",
     "U3"
