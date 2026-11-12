@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HMI prototype · Paludarium</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <section class="stage">
+    <div class="bezel">
+      <canvas id="matrix" aria-label="LED matrix 64 by 32 pixels"></canvas>
+    </div>
+    <p class="hint">Mouse wheel = one detent · click on the matrix = press · arrow keys and Space work too</p>
+    <p id="stats" class="stats"></p>
+  </section>
+
+  <aside class="panel">
+    <h2>Matrix</h2>
+    <label>Look
+      <select id="look">
+        <option value="led" selected>LED (round dots)</option>
+        <option value="flat">Flat (squares)</option>
+      </select>
+    </label>
+    <label>Size <span id="size-out"></span>
+      <input id="zoom" type="range" min="4" max="20" step="1" value="10">
+    </label>
+    <label class="check"><input id="real" type="checkbox"> Real size (80 × 40 mm)</label>
+    <button id="calib-open" type="button">Calibrate real size</button>
+    <div id="calibration" hidden>
+      <p>Hold a bank card against the screen and move the slider until the box has its size.</p>
+      <div id="card" class="card"></div>
+      <input id="calib" type="range" min="200" max="800" step="1" value="378">
+    </div>
+
+    <h2>Hardware limits</h2>
+    <label>Frame rate
+      <select id="fps">
+        <option value="60" selected>60 fps</option>
+        <option value="30">30 fps</option>
+        <option value="24">24 fps</option>
+        <option value="15">15 fps</option>
+        <option value="10">10 fps</option>
+      </select>
+    </label>
+    <label>Gray levels <span id="bits-out">8 bit = 256 levels</span>
+      <input id="bits" type="range" min="1" max="8" step="1" value="8">
+    </label>
+    <label>Brightness <span id="bright-out">100 %</span>
+      <input id="bright" type="range" min="1" max="100" step="1" value="100">
+    </label>
+    <p class="note">Starting values until the test of the matrix with DMA gives the real ones. Dimming costs gray levels, as on the panel.</p>
+  </aside>
+</main>
+
+<script src="js/config.js"></script>
+<script src="js/matrix.js"></script>
+<script src="js/input.js"></script>
+<script src="js/test_scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

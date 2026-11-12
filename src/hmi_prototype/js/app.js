@@ -1,0 +1,94 @@
+// Ties everything together: the frame loop at the chosen frame rate, the panel
+// with the settings, and the real size with calibration.
+"use strict";
+
+(function () {
+  const c = HMI.config;
+  const $ = (id) => document.getElementById(id);
+
+  const matrix = new HMI.Matrix($("matrix"));
+  const scene = new HMI.TestScene();
+  const input = new HMI.Input($("matrix"));
+
+  const state = {
+    fps: c.FPS,
+    zoom: 10,           // CSS pixels per LED when not in real size
+    realSize: false,
+    pxPerMm: 96 / 25.4, // CSS pixels per millimeter, corrected by the calibration
+    detents: 0,
+    presses: 0,
+  };
+
+  // Settings survive a reload if the browser allows storage. Light convenience only.
+  function load() {
+    try {
+      const s = JSON.parse(localStorage.getItem("hmi_prototype") || "{}");
+      if (s.pxPerMm) state.pxPerMm = s.pxPerMm;
+    } catch (e) { /* storage not available: defaults stay */ }
+  }
+  function save() {
+    try { localStorage.setItem("hmi_prototype", JSON.stringify({ pxPerMm: state.pxPerMm })); } catch (e) { /* ignore */ }
+  }
+
+  function applySize() {
+    const cell = state.realSize ? c.PITCH_MM * state.pxPerMm : state.zoom;
+    matrix.setCellSize(cell);
+    $("size-out").textContent = state.realSize
+      ? "real size " + Math.round(c.WIDTH * c.PITCH_MM) + " × " + Math.round(c.HEIGHT * c.PITCH_MM) + " mm"
+      : state.zoom + " px per LED";
+    $("zoom").disabled = state.realSize;
+  }
+
+  // Calibration: a card of 85.6 mm (bank card, ISO/IEC 7810 ID-1) shown on screen.
+  function applyCalibration() {
+    $("card").style.width = (85.6 * state.pxPerMm) + "px";
+    $("card").style.height = (53.98 * state.pxPerMm) + "px";
+    $("calib").value = Math.round(state.pxPerMm * 100);
+  }
+
+  // Panel
+  $("look").addEventListener("change", (e) => { matrix.look = e.target.value; });
+  $("zoom").addEventListener("input", (e) => { state.zoom = +e.target.value; applySize(); });
+  $("real").addEventListener("change", (e) => { state.realSize = e.target.checked; applySize(); });
+  $("fps").addEventListener("change", (e) => { state.fps = +e.target.value; });
+  $("bits").addEventListener("input", (e) => {
+    matrix.grayBits = +e.target.value;
+    $("bits-out").textContent = e.target.value + " bit = " + Math.pow(2, +e.target.value) + " levels";
+  });
+  $("bright").addEventListener("input", (e) => {
+    matrix.brightness = +e.target.value / 100;
+    $("bright-out").textContent = e.target.value + " %";
+  });
+  $("calib-open").addEventListener("click", () => { $("calibration").hidden = !$("calibration").hidden; });
+  $("calib").addEventListener("input", (e) => {
+    state.pxPerMm = +e.target.value / 100;
+    applyCalibration(); applySize(); save();
+  });
+
+  input.onTurn = (dir) => { state.detents += dir; scene.turn(dir); };
+  input.onPress = () => { state.presses++; scene.press(); };
+
+  // Frame loop: requestAnimationFrame runs at the rate of the screen, a new frame
+  // is drawn only when 1/fps has passed, so a low frame rate looks as it would on the panel.
+  let last = 0, frames = 0, fpsTime = 0, measured = 0;
+  function loop(now) {
+    requestAnimationFrame(loop);
+    const interval = 1000 / state.fps;
+    if (now - last < interval - 0.5) return;
+    last = now;
+    scene.draw(matrix, now);
+    matrix.render();
+    frames++;
+    if (now - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = now; }
+    $("stats").textContent = "detents " + state.detents + " · presses " + state.presses +
+      " · dot at x = " + (scene.pos + 1) + " · " + measured + " fps";
+  }
+
+  load();
+  applyCalibration();
+  applySize();
+  requestAnimationFrame(loop);
+
+  // For tests in the browser console and in headless Chrome.
+  HMI.app = { matrix, scene, input, state };
+})();
