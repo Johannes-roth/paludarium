@@ -1,0 +1,165 @@
+// The simulated device behind the prototype: just enough state for the
+// navigation to have something to show and to change. It is not the firmware
+// and decides nothing about the device: values and times are placeholders or
+// the starting values of the requirements named at each one. Scenarios with
+// time lapse follow in step 6.
+//
+// The navigation talks to it in three ways:
+//   is(name)          condition of the structure file, e.g. "maintenance"
+//   text(key)         fills a {placeholder} of a title, body or label
+//   command(name, t)  a press on a button with "do": "<command>"
+"use strict";
+
+HMI.DeviceSim = class {
+  constructor() {
+    this.alarm = null;          // null or { level, title, body, second, acked }
+    this.lockout = false;       // watchdog lockout (E195)
+    this.atoError = false;      // ATO error (FW-S46)
+    this.maintenanceUntil = null;
+    this.action = null;         // null or { id, name, until }
+    this.testPart = null;       // part of the component test that is on
+    this.testUntil = null;      // parts that stop by themselves (dose, self-test)
+    this.foggerStopped = false; // “Stop fogger” at the leak (E156)
+    this.events = [];           // messages for the status line
+  }
+
+  // Alarms the panel can raise. Texts are examples from the glossary.
+  static ALARMS = {
+    warning: { level: "warning", title: "Temp. high", body: "28.4 °C", second: null },
+    leak: { level: "alarm", title: "Water in device", body: "", second: "Stop fogger" },
+  };
+
+  static ACTIONS = {
+    fog: { name: "Fog", ms: 10 * 60e3 },        // FW-O05: 10 min (starting value)
+    refill: { name: "Refill", ms: 60e3 },       // placeholder, runs until the sensor
+    fertilize: { name: "Fertilize", ms: 15e3 }, // placeholder for one daily dose
+  };
+
+  static MAINTENANCE_MS = 30 * 60e3; // FW-S53: 30 min, +30 min each (starting values)
+  static TEST_DOSE_MS = 15e3;        // placeholder for one daily dose in the test
+  static SELF_TEST_MS = 5e3;         // placeholder
+
+  setAlarm(key) {
+    const a = HMI.DeviceSim.ALARMS[key];
+    this.alarm = a ? Object.assign({ acked: false }, a) : null;
+    this.foggerStopped = false;
+    this.note(a ? "alarm raised: " + a.title : "alarm cleared");
+  }
+
+  note(msg) { this.events.push(msg); }
+
+  // ---- conditions -------------------------------------------------------
+  is(name) {
+    if (name[0] === "!") return !this.is(name.slice(1));
+    const [key, arg] = name.split(":");
+    switch (key) {
+      case "alarm": return !!this.alarm;
+      case "alarm_unacked": return !!this.alarm && !this.alarm.acked;
+      case "alarm_acked": return !!this.alarm && this.alarm.acked;
+      case "alarm_second": return !!this.alarm && !!this.alarm.second && !this.foggerStopped;
+      case "lockout": return this.lockout;
+      case "ato_error": return this.atoError;
+      case "maintenance": return this.maintenanceUntil !== null;
+      case "action": return !!this.action;
+      case "test_on": return this.testPart === arg;
+      default: throw new Error("unknown condition: " + name);
+    }
+  }
+
+  // A part of the component test keeps the display on (E176).
+  keepsAwake() { return this.testPart !== null; }
+
+  // ---- texts ------------------------------------------------------------
+  text(key, now) {
+    const [k, arg] = key.split(":");
+    switch (k) {
+      case "alarm_title": return this.alarm ? this.alarm.title : "";
+      case "alarm_body": return this.alarm ? this.alarm.body : "";
+      case "alarm_second": return this.alarm && this.alarm.second ? this.alarm.second : "";
+      case "maintenance_left": return this.maintenanceUntil === null ? "" : HMI.DeviceSim.clock(this.maintenanceUntil - now);
+      case "maintenance_state": return this.maintenanceUntil === null ? "" : "running";
+      case "action_name": return this.action ? this.action.name : "";
+      case "action_left": return this.action ? HMI.DeviceSim.clock(this.action.until - now) : "";
+      case "action_state":
+        if (this.action && this.action.id === arg) return "running " + HMI.DeviceSim.clock(this.action.until - now);
+        if (this.maintenanceUntil !== null) return "not in maint.";
+        return "";
+      case "part_state": return this.testPart === arg ? "on" : "off";
+      case "temperature": return "24.6 °C";
+      case "conductivity": return "412 uS/cm";
+      case "level": return "sensor dry";
+      case "leak": return "dry";
+      case "connections": return "WiFi Matter ok";
+      case "firmware": return "0.0.1 · 3d 4h";
+      case "last_restart": return "power outage";
+      default: return "{" + key + "}";
+    }
+  }
+
+  // ---- commands ---------------------------------------------------------
+  command(name, now) {
+    const [cmd, arg] = name.split(":");
+    switch (cmd) {
+      case "acknowledge":
+        if (this.alarm) { this.alarm.acked = true; this.note("acknowledged: sound and escalation stop"); }
+        return;
+      case "alarm_second": this.foggerStopped = true; this.note("fogger stopped"); return;
+      case "clear_lockout": this.lockout = false; this.note("lockout re-enabled"); return;
+      case "clear_ato_error": this.atoError = false; this.note("ATO error re-enabled"); return;
+      case "start_maintenance":
+        if (this.maintenanceUntil !== null) return;
+        this.maintenanceUntil = now + HMI.DeviceSim.MAINTENANCE_MS;
+        if (this.action) { this.note(this.action.name + " stopped by maintenance"); this.action = null; }
+        this.note("maintenance started");
+        return;
+      case "extend_maintenance":
+        if (this.maintenanceUntil !== null) { this.maintenanceUntil += HMI.DeviceSim.MAINTENANCE_MS; this.note("maintenance +30 min"); }
+        return;
+      case "end_maintenance": this.endMaintenance("ended"); return;
+      case "start_action": {
+        // FW-O09: actions do not start in maintenance. One at a time in the simulation.
+        if (this.maintenanceUntil !== null) { this.note("refused: not in maintenance"); return; }
+        if (this.action) { this.note("refused: " + this.action.name + " is running"); return; }
+        const a = HMI.DeviceSim.ACTIONS[arg];
+        this.action = { id: arg, name: a.name, until: now + a.ms };
+        this.note(a.name + " started");
+        return;
+      }
+      case "stop_action":
+        if (this.action) { this.note(this.action.name + " stopped"); this.action = null; }
+        return;
+      case "test_on": this.testPart = arg; this.testUntil = null; this.note(arg + " on"); return;
+      case "test_dose": this.testPart = arg; this.testUntil = now + HMI.DeviceSim.TEST_DOSE_MS; this.note("one dose"); return;
+      case "test_self": this.testPart = "self_test"; this.testUntil = now + HMI.DeviceSim.SELF_TEST_MS; this.note("self-test running"); return;
+      case "test_off":
+        if (this.testPart) { this.note(this.testPart + " off"); this.testPart = null; this.testUntil = null; }
+        return;
+      default: throw new Error("unknown command: " + name);
+    }
+  }
+
+  endMaintenance(how) {
+    if (this.maintenanceUntil === null) return;
+    this.maintenanceUntil = null;
+    this.command("test_off");
+    this.note("maintenance " + how);
+  }
+
+  // Runs the clocks of the simulated device.
+  tick(now) {
+    if (this.maintenanceUntil !== null && now >= this.maintenanceUntil) this.endMaintenance("expired");
+    if (this.action && now >= this.action.until) { this.note(this.action.name + " done"); this.action = null; }
+    if (this.testUntil !== null && now >= this.testUntil) this.command("test_off");
+  }
+
+  // Automatic fog session, started by the device itself (FW-O05).
+  startAutomaticFog(now) {
+    if (this.maintenanceUntil !== null || this.action) return;
+    this.command("start_action:fog", now);
+  }
+};
+
+HMI.DeviceSim.clock = function (ms) {
+  const s = Math.max(0, Math.ceil(ms / 1000));
+  return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+};

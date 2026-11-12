@@ -31,7 +31,7 @@ HMI.Input = class {
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "SELECT")) return;
+      if (e.target && ["INPUT", "SELECT", "BUTTON"].includes(e.target.tagName)) return;
       if (e.key === "ArrowRight") { e.preventDefault(); this.onTurn(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); this.onTurn(-1); }
       else if (e.key === " " || e.key === "Enter") { e.preventDefault(); this.onPress(); }

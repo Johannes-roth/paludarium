@@ -1,0 +1,240 @@
+// The navigation after E59–E66 (ux_design/interaction_concept.md), made from a
+// structure file (structures/*.js). No drawing and no DOM here, so that it can
+// be tested on the computer (tests/navigation_test.js).
+//
+// What it does:
+//   focus chain    pages and buttons are equal stations, a detent moves one on (E61)
+//   end stop       no wrap-around, a sound of its own and a short bounce (E60, E66)
+//   press          triggers only the station that has the focus, a page without
+//                  "do" does nothing (E61)
+//   preselection   a row you open yourself starts on its first real entry,
+//                  never on “Back” (E62). Everything that appears by itself
+//                  comes without a selection
+//   never pull away  special pages that appear or vanish do not move the focus
+//                  away from what you are looking at (E63)
+//   waking         the first input in the dark only wakes and shows the first
+//                  page of the carousel. An input during the fade-out counts as
+//                  awake (E62)
+//   timeout        after the timeout home: dark, or the maintenance page during
+//                  maintenance. Not while a part of the component test is on (E64, E176)
+"use strict";
+
+HMI.Navigator = class {
+  // Starting values from open_questions, “Operation on the device”.
+  static TIMEOUT_MS = 15000;          // “Display on and off”: dark after 15 s without input
+  static FADE_MS = 600;               // placeholder until the transitions (step 5)
+  static PAGINATION_HOLD_MS = 1500;   // “Pagination”: stays 1.5 s …
+  static PAGINATION_FADE_MS = 300;    // … and fades out in 0.3 s
+  static BOUNCE_MS = 150;             // placeholder until the transitions (step 5)
+
+  constructor(structure, sim, now = 0) {
+    this.st = structure;
+    this.sim = sim;
+    this.timeoutMs = HMI.Navigator.TIMEOUT_MS;
+    this.display = "dark";      // "on", "fading" or "dark"
+    this.row = structure.home.row;
+    this.focus = null;          // id of the station with the focus: "row/page" or "row/page/button"
+    this.pageIndex = 0;         // index of the focused page, for when it vanishes
+    this.stack = [];            // where each opened row was opened from, for “Back”
+    this.lastInput = now;
+    this.fadeStart = 0;
+    this.paginationAt = -Infinity;
+    this.bounce = null;
+    this.sounds = [];           // interaction sounds (E66), shown in the status line for now
+    this.goHome(now);
+    if (this.homeLit()) this.display = "on";
+  }
+
+  // ---- reading the structure -------------------------------------------
+  holds(cond) { return !cond || this.sim.is(cond); }
+  rowAvailable(rowId) { return this.holds(this.st.rows[rowId].when); }
+  pages(rowId) { return this.st.rows[rowId].pages.filter((p) => this.holds(p.when)); }
+  buttons(page) { return (page.buttons || []).filter((b) => this.holds(b.when)); }
+
+  // The focus chain of a row: every page, followed by its buttons (E61).
+  chain(rowId) {
+    const out = [];
+    for (const p of this.pages(rowId)) {
+      out.push({ id: rowId + "/" + p.id, page: p, button: null, pressable: !!p.do });
+      for (const b of this.buttons(p)) {
+        if (!b.inert) out.push({ id: rowId + "/" + p.id + "/" + b.id, page: p, button: b, pressable: !!b.do });
+      }
+    }
+    return out;
+  }
+
+  current() { return this.chain(this.row).find((s) => s.id === this.focus) || null; }
+  pageId(rowId, page) { return rowId + "/" + page.id; }
+
+  // First real entry of a row: the first page that is not “Back” (E62).
+  preselect(rowId) {
+    const p = this.pages(rowId).find((pg) => pg.kind !== "back");
+    return this.pageId(rowId, p);
+  }
+
+  homeLit() { const l = this.st.home.lit; return !!l && this.sim.is(l.when); }
+  homeFocus() {
+    const h = this.st.home;
+    if (this.homeLit()) return h.row + "/" + h.lit.page;
+    return this.pageId(h.row, this.pages(h.row)[0]); // the most important page (E62)
+  }
+
+  fill(text, now) {
+    return (text || "").replace(/\{([^}]+)\}/g, (_, key) => this.sim.text(key, now));
+  }
+
+  // ---- moving ------------------------------------------------------------
+  leave(page, now) { if (page && page.onLeave) this.sim.command(page.onLeave, now); }
+
+  goHome(now) {
+    const cur = this.current();
+    if (cur) this.leave(cur.page, now);
+    this.row = this.st.home.row;
+    this.stack = [];
+    this.focus = this.homeFocus();
+    this.updateIndex();
+  }
+
+  updateIndex() {
+    const pid = this.focus.split("/")[1];
+    const i = this.pages(this.row).findIndex((p) => p.id === pid);
+    if (i >= 0) this.pageIndex = i;
+  }
+
+  // After every change of the simulated device: is the row still there, is the
+  // focused station still there? Special pages come and go without moving the
+  // focus away from what you look at (E63).
+  resolve(now) {
+    this.sim.tick(now);
+    while (!this.rowAvailable(this.row)) {
+      // e.g. the component test ends with the maintenance (E65)
+      const prev = this.stack.pop() || { row: this.st.home.row, focus: "", pageIndex: 0 };
+      this.row = prev.row; this.focus = prev.focus; this.pageIndex = prev.pageIndex;
+    }
+    const chain = this.chain(this.row);
+    if (!chain.some((s) => s.id === this.focus)) {
+      const parts = (this.focus || "").split("/");
+      const pageStation = this.row + "/" + parts[1];
+      if (parts.length === 3 && chain.some((s) => s.id === pageStation)) {
+        this.focus = pageStation;                    // the button went, the page stays
+      } else {
+        const pages = this.pages(this.row);          // the page went: the one now in its place
+        const i = Math.max(0, Math.min(pages.length - 1, this.pageIndex));
+        this.focus = this.pageId(this.row, pages[i]);
+      }
+    }
+    this.updateIndex();
+  }
+
+  sound(name, now) {
+    this.sounds.push({ sound: name, t: now });
+    if (this.sounds.length > 20) this.sounds.shift();
+  }
+
+  // Every input goes through here. In the dark it only wakes (E62).
+  beginInput(now) {
+    this.resolve(now);
+    if (this.display === "dark") {
+      this.display = "on";
+      this.lastInput = now;
+      this.goHome(now);
+      return false;
+    }
+    this.display = "on"; // also during the fade-out: counts as awake (E62)
+    this.lastInput = now;
+    return true;
+  }
+
+  turn(dir, now) {
+    if (!this.beginInput(now)) return;
+    const chain = this.chain(this.row);
+    const i = chain.findIndex((s) => s.id === this.focus);
+    const j = i + dir;
+    if (j < 0 || j >= chain.length) {
+      this.sound("end stop", now);
+      this.bounce = { dir, t: now };
+      return;
+    }
+    if (chain[j].page !== chain[i].page) this.leave(chain[i].page, now); // E65
+    this.focus = chain[j].id;
+    this.updateIndex();
+    this.sound("detent", now);
+    this.paginationAt = now;
+  }
+
+  press(now) {
+    if (!this.beginInput(now)) return;
+    const s = this.current();
+    if (!s || !s.pressable) return; // E61: a page without a button does nothing
+    this.sound("click", now);
+    this.run(s.button ? s.button.do : s.page.do, s, now);
+  }
+
+  run(what, station, now) {
+    if (what.startsWith("open:")) {
+      this.leave(station.page, now);
+      this.stack.push({ row: this.row, focus: this.focus, pageIndex: this.pageIndex });
+      this.row = what.slice(5);
+      this.focus = this.preselect(this.row); // E62
+    } else if (what === "back") {
+      this.leave(station.page, now);
+      const prev = this.stack.pop();
+      if (prev) { this.row = prev.row; this.focus = prev.focus; this.pageIndex = prev.pageIndex; }
+      else { this.row = this.st.home.row; this.focus = this.homeFocus(); }
+    } else {
+      this.sim.command(what, now);
+    }
+    this.resolve(now);
+  }
+
+  // Called every frame: clocks, timeout and fade-out (E64).
+  tick(now) {
+    this.resolve(now);
+    if (this.homeLit() && this.display !== "on") {
+      // Maintenance started (e.g. from the web app): the display does not go dark.
+      this.display = "on"; this.lastInput = now; this.goHome(now);
+    }
+    if (this.display === "on" && !this.sim.keepsAwake() && now - this.lastInput >= this.timeoutMs) {
+      if (this.homeLit()) {
+        if (this.row !== this.st.home.row || this.focus !== this.homeFocus()) this.goHome(now);
+        this.lastInput = now;
+      } else {
+        this.display = "fading"; this.fadeStart = now;
+      }
+    }
+    if (this.display === "fading" && now - this.fadeStart >= HMI.Navigator.FADE_MS) {
+      this.display = "dark";
+      this.goHome(now);
+    }
+  }
+
+  // Everything the drawing needs, nothing it has to work out itself.
+  view(now) {
+    const N = HMI.Navigator;
+    const s = this.current();
+    const page = s.page;
+    const dt = now - this.paginationAt;
+    let pagAlpha = 0;
+    if (dt < N.PAGINATION_HOLD_MS) pagAlpha = 1;
+    else if (dt < N.PAGINATION_HOLD_MS + N.PAGINATION_FADE_MS) pagAlpha = 1 - (dt - N.PAGINATION_HOLD_MS) / N.PAGINATION_FADE_MS;
+    let brightness = this.display === "on" ? 1 : 0;
+    if (this.display === "fading") brightness = Math.max(0, 1 - (now - this.fadeStart) / N.FADE_MS);
+    const bouncing = this.bounce && now - this.bounce.t < N.BOUNCE_MS;
+    return {
+      display: this.display,
+      brightness,
+      row: this.row,
+      level: this.st.rows[this.row].level,
+      page,
+      title: this.fill(page.title, now),
+      body: this.fill(page.body, now),
+      buttons: this.buttons(page).map((b) => ({
+        id: b.id, label: this.fill(b.label, now), inert: !!b.inert, focus: !!s.button && s.button.id === b.id,
+      })),
+      pages: this.pages(this.row),
+      pageIndex: this.pageIndex,
+      paginationAlpha: pagAlpha,
+      bounce: bouncing ? this.bounce.dir : 0,
+    };
+  }
+};
