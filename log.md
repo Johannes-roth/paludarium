@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-12
 
-- **Decided** (PR #116): the [review](archive/15_review_protokoll.md#review-der-anforderungen-d1b-d1c-und-d1d-12112026) of D1b to D1d and the review of PR #116 give E212 to E214 in the firmware, backend and web app requirements (bounds, calibration run, time, commands, pushes), open findings wait in [open_questions](project/open_questions.md).
+- **Decided** (PR #116): the [review](archive/15_review_protokoll.md#review-der-anforderungen-d1b-d1c-und-d1d-12112026) of D1b to D1d and the review of PR #116 give E212 to E215 in the firmware, backend and web app requirements (bounds, calibration run, time, commands, pushes), open findings wait in [open_questions](project/open_questions.md).
 
 ## 2026-11-11
 
