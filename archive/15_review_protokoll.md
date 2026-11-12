@@ -6,7 +6,7 @@ decisions: [E104, E107, E108, E109, E110, E111, E112, E114, E115, E116]
 ---
 # 15 · Review: Protokolle und Funde (22.10. bis 12.11.2026)
 
-> Herausgelöst aus [15](../project/review.md) im Umbau B2 (02.11.2026), der Text bis zum README-Review ist unverändert, nur Links sind angepasst. Der Abschnitt „Hardware-Review vor Prio 2 (11.11.2026)“ kam mit PR #115 dazu. Ablauf, Checkliste nach Fehlerklassen und „Wann Schritte wiederholt werden“ stehen weiter in [15](../project/review.md): Darauf beziehen sich „oben“, „Teil 1“ und „Checkliste“ in den Abschnitten unten. Was noch offen ist, steht in [08](../project/open_questions.md), „Review“ und „Früh am Prototyp testen“. Archiv: nur lesen, wenn danach gefragt wird.
+> Herausgelöst aus [15](../project/review.md) im Umbau B2 (02.11.2026), der Text bis zum README-Review ist unverändert, nur Links sind angepasst. Der Abschnitt „Hardware-Review vor Prio 2 (11.11.2026)“ kam mit PR #115 dazu, der Abschnitt „Review der Anforderungen D1b, D1c und D1d (12.11.2026)“ mit PR #116. Ablauf, Checkliste nach Fehlerklassen und „Wann Schritte wiederholt werden“ stehen weiter in [15](../project/review.md): Darauf beziehen sich „oben“, „Teil 1“ und „Checkliste“ in den Abschnitten unten. Was noch offen ist, steht in [08](../project/open_questions.md), „Review“ und „Früh am Prototyp testen“. Archiv: nur lesen, wenn danach gefragt wird.
 
 ## Funde und Protokolle
 
