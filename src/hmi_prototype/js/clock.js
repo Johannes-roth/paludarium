@@ -8,7 +8,8 @@
 // performance.now(). The frame loop (app.js) draws a new frame whenever the
 // clock has moved on by 1/fps, so in slow motion every frame of the panel is
 // held longer, and the browser still shows no frame the panel could not show.
-// The time lapse of step 6 can use the same clock with a speed above 1.
+// The time lapse of step 6 does not use it: it runs only the simulated
+// device (device_sim.js), the navigation and the motion stay on this clock.
 "use strict";
 
 HMI.clock = (function () {

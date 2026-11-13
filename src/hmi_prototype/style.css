@@ -121,6 +121,7 @@ select { width: 100%; background: var(--panel-2); color: var(--text); border: 1p
 .toggle input:checked + .toggle-track::after { left: 14px; background: #fff; }
 
 .log { font: 11px/1.4 ui-monospace, monospace; color: #aaa; background: #111; padding: 6px; margin: 4px 0 0; min-height: 5em; max-height: 14em; overflow-y: auto; white-space: pre-wrap; border-radius: 3px; }
+.sim-clock { font: 600 20px/1.2 ui-monospace, monospace; color: #ddd; margin: 2px 0 8px; font-variant-numeric: tabular-nums; }
 .card { border: 1px dashed #888; border-radius: 3mm; margin: 8px 0; }
 table.keys { border-collapse: collapse; margin: 4px 0 8px; font-size: 12px; }
 table.keys td { padding: 2px 8px 2px 0; vertical-align: top; }

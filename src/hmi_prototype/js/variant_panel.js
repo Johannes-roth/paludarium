@@ -129,8 +129,22 @@ HMI.variantPanel = (function () {
     const syncMark = decidable(sl, "timeout", (v) => v + " s");
     sec.body.appendChild(sl);
     sec.body.appendChild(u.el("p", "note", "Dark after this time without input (E64). Starting value " + T.start + " s. Fading in and out: section “Motion”, card “Display on and off”."));
+    const controls = {}, marks = [];
+    for (const s of V.SWITCHES.filter((x) => x.group === "display")) {
+      controls[s.id] = u.segmented(s.options, V.get(s.id), (v) => V.set(s.id, v));
+      const f = u.field(s.label, controls[s.id], s.hint);
+      question(f, s.question);
+      marks.push(decidable(f, s.id, (v) => (s.options.find((o) => o.value === v) || { label: v }).label));
+      sec.body.appendChild(f);
+    }
     function sync() {
       if (+sl.input.value !== +V.get("timeout")) sl.set(+V.get("timeout"));
+      for (const id of Object.keys(controls)) {
+        controls[id].set(V.get(id));
+        const d = V.decidedValue(id);
+        for (const b of controls[id].querySelectorAll("button")) b.classList.toggle("decided", b.dataset.value === d);
+      }
+      marks.forEach((m) => m());
       syncMark();
       sec.setSummary("timeout " + V.get("timeout") + " s" + (V.decidedValue("timeout") !== null ? " · ✓" : ""));
     }

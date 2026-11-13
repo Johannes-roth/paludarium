@@ -135,6 +135,13 @@ HMI.variants = (function () {
         { value: "normal", label: "Normal", title: "Gray text on dark" },
         { value: "inverted", label: "Inverted", title: "Dark text on a lit bar over the whole height of the zone" },
       ] },
+
+    { id: "warning_awake", group: "display", label: "Warning keeps the display on", question: "Display on and off",
+      hint: "After its 30 min the warning turns the matrix on (alarms, “Times per level”). An alarm stays on until “Seen” in any case",
+      options: [
+        { value: "yes", label: "Until “Seen”" },
+        { value: "no", label: "Timeout", title: "Turns on once, then dark after the timeout like after an input" },
+      ] },
   ];
 
   // ---- motion (step 5) -------------------------------------------------------
