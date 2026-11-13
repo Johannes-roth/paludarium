@@ -1,0 +1,12 @@
+# Settings of the firmware that differ from ESP-IDF's defaults. The file
+# sdkconfig is generated from this one by the build and is not in Git.
+
+CONFIG_IDF_TARGET="esp32s3"
+
+# ESP32-S3-DevKitC-1 N16R8: 16 MB flash (connection table, ESP32 pinout).
+CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
+
+# The console runs over the native USB port "USB" (GPIO19/20): GPIO43, the
+# transmit line of UART0, drives the matrix (connection table, "Rules for
+# choosing pins", E89).
+CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y

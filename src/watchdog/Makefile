@@ -1,0 +1,69 @@
+# Program of the watchdog, ATtiny85, plain C with avr-gcc (E222).
+#
+#   make            build build/watchdog.hex (warnings are errors)
+#   make test       unit tests of the logic on the computer (E225)
+#   make size       how much flash and RAM the program uses
+#   make flash PORT=/dev/cu.usbmodemXXXX   write the program (Arduino as ISP, E85)
+#   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09)
+#
+# Flashing and fuses only with the ATtiny in the programmer, never in the
+# circuit (WD-11).
+
+MCU := attiny85
+# WD-09: internal oscillator at 8 MHz.
+F_CPU := 8000000UL
+
+# WD-09: low 0xE2 = internal 8 MHz, CKDIV8 off. high 0xDD = BODLEVEL 101
+# (2.7 V), RESET stays the reset pin, ISP (SPIEN) on, EEPROM not kept on a
+# chip erase. extended 0xFF = no self-programming, no bootloader (WD-11).
+LFUSE := 0xE2
+HFUSE := 0xDD
+EFUSE := 0xFF
+
+# Arduino Uno as ISP (E85).
+PROGRAMMER := stk500v1
+BAUD := 19200
+
+CC := avr-gcc
+OBJCOPY := avr-objcopy
+SIZE := avr-size
+CFLAGS := -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -std=c11 -Wall -Wextra -Werror \
+          -ffunction-sections -fdata-sections -I.
+LDFLAGS := -mmcu=$(MCU) -Wl,--gc-sections
+
+SOURCES := main.c logic/wd_logic.c
+BUILD := build
+
+.PHONY: all size test flash fuses clean check-port
+
+all: $(BUILD)/watchdog.hex
+
+$(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h | $(BUILD)
+	$(CC) $(CFLAGS) $(SOURCES) $(LDFLAGS) -o $@
+
+$(BUILD)/watchdog.hex: $(BUILD)/watchdog.elf
+	$(OBJCOPY) -O ihex -R .eeprom $< $@
+
+$(BUILD):
+	mkdir -p $@
+
+size: $(BUILD)/watchdog.elf
+	$(SIZE) --format=avr --mcu=$(MCU) $<
+
+test:
+	cmake -S test -B $(BUILD)/test
+	cmake --build $(BUILD)/test
+	ctest --test-dir $(BUILD)/test --output-on-failure
+
+check-port:
+	@test -n "$(PORT)" || (echo "PORT is missing, e.g. make flash PORT=/dev/cu.usbmodem1101" && false)
+
+flash: $(BUILD)/watchdog.hex check-port
+	avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD) -U flash:w:$<:i
+
+fuses: check-port
+	avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD) \
+	  -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m -U efuse:w:$(EFUSE):m
+
+clean:
+	rm -rf $(BUILD)
