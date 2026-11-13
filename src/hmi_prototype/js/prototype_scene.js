@@ -30,15 +30,18 @@ HMI.scenes.prototype = class {
     n.pagInMs = Number(V.get("pag_in_ms"));
     n.pagHoldMs = Number(V.get("pag_hold_ms"));
     n.pagOutMs = Number(V.get("pag_out_ms"));
+    n.warningHolds = V.get("warning_awake") === "yes";
   }
 
   turn(dir) { this.nav.turn(dir, HMI.clock.now()); }
   press() { this.nav.press(HMI.clock.now()); }
 
+  // The last sound, of the navigation (E66) or of the device by itself
+  // (advance warning, escalation).
   status() {
-    const n = this.nav;
-    const last = n.sounds.length ? n.sounds[n.sounds.length - 1].sound : "–";
-    return "sound " + last;
+    const a = this.nav.sounds[this.nav.sounds.length - 1], b = this.sim.sounds[this.sim.sounds.length - 1];
+    const last = !a ? b : !b ? a : (b.t > a.t ? b : a);
+    return "sound " + (last ? last.sound : "–");
   }
 
   // ---- panels of the tool --------------------------------------------------
@@ -49,12 +52,47 @@ HMI.scenes.prototype = class {
     const now = () => HMI.clock.now();
     this.ui = {};
 
+    // Time of the device (step 6): time lapse and jumps run only the device,
+    // the navigation and the motion stay in real time (device_sim.js).
+    const time = u.section("situation_time", "Time", true);
+    this.ui.clock = u.el("div", "sim-clock");
+    time.body.appendChild(this.ui.clock);
+    this.ui.lapse = u.segmented(HMI.DeviceSim.LAPSES.map((f) => ({ value: String(f), label: "×" + f, title: f === 1 ? "Real time" : "The device runs " + f + " times as fast, the navigation and the motion do not" })),
+      String(this.sim.lapse), (v) => this.sim.setLapse(+v, now()));
+    time.body.appendChild(u.field("Time lapse", this.ui.lapse, "Pause (P) stops the device too"));
+    const jumps = u.el("div", "btn-row");
+    jumps.appendChild(u.button("+1 min", () => this.sim.skip(60e3, now())));
+    jumps.appendChild(u.button("+10 min", () => this.sim.skip(10 * 60e3, now())));
+    this.ui.next = u.button("Next event ›", () => {
+      const e = this.sim.skipToNext(now());
+      if (!e) this.sim.note("no event ahead");
+    });
+    jumps.appendChild(this.ui.next);
+    time.body.appendChild(jumps);
+    this.ui.quiet = u.toggle("Quiet hours", false, (v) => this.sim.setQuiet(v, now()));
+    this.ui.quiet.title = "On: the quiet hours begin (FW-O06). Off: the day starts";
+    time.body.appendChild(this.ui.quiet);
+    this.ui.fogPlan = u.toggle("Fog plan, 10 min every 2 h", false, (v) => this.sim.setFogPlan(v, now()));
+    this.ui.fogPlan.title = "Automatic fog sessions at 00:00, 02:00 … 22:00 (FW-O05)";
+    time.body.appendChild(this.ui.fogPlan);
+    col.appendChild(time.el);
+    this.ui.timeSection = time;
+
+    const vals = u.section("situation_values", "Measured values", false);
+    this.ui.temp = u.slider("Temperature", { min: 150, max: 350, value: Math.round(this.sim.temperature * 10) }, (n) => (n / 10).toFixed(1) + " °C", (n) => { this.sim.temperature = n / 10; });
+    this.ui.ec = u.slider("Conductivity", { min: 0, max: 1500, step: 10, value: this.sim.conductivity }, (n) => n + " uS/cm", (n) => { this.sim.conductivity = n; });
+    vals.body.appendChild(this.ui.temp);
+    vals.body.appendChild(this.ui.ec);
+    vals.body.appendChild(u.el("p", "note", "Only what the pages show. A warning is raised by hand above, the device decides nothing here."));
+    col.appendChild(vals.el);
+    this.ui.valSection = vals;
+
     const err = u.section("situation_errors", "Alarms and errors", true);
     this.ui.alarm = u.segmented([
       { value: "", label: "None" },
       { value: "warning", label: "Warning", title: "Warning “Temp. high”" },
       { value: "leak", label: "Alarm", title: "Alarm “Water in device”, with a second button" },
-    ], "", (v) => this.sim.setAlarm(v));
+    ], "", (v) => this.sim.setAlarm(v, now()));
     err.body.appendChild(u.field("Alarm", this.ui.alarm, "Warning “Temp. high” · alarm “Water in device”"));
     this.ui.lockout = u.toggle("Watchdog lockout", false, (v) => { this.sim.lockout = v; this.sim.note(v ? "watchdog lockout" : "lockout cleared"); });
     this.ui.ato = u.toggle("ATO error", false, (v) => { this.sim.atoError = v; this.sim.note(v ? "ATO error" : "ATO error cleared"); });
@@ -97,6 +135,18 @@ HMI.scenes.prototype = class {
   syncPanel() {
     const u = this.ui;
     if (!u || !u.log) return;
+    const sim = this.sim;
+    const clockT = sim.clockText(undefined, true) + (sim.quiet ? " · quiet hours" : "");
+    if (u.clock.textContent !== clockT) u.clock.textContent = clockT;
+    u.lapse.set(String(sim.lapse));
+    u.quiet.set(sim.quiet);
+    u.fogPlan.set(sim.fogPlan);
+    const nx = sim.nextEvent();
+    const nt = nx ? "Next: " + nx.what + ", in " + HMI.DeviceSim.clock(nx.at - sim.t) : "Nothing the device does by itself ahead";
+    if (u.next.title !== nt) u.next.title = nt;
+    u.next.disabled = !nx;
+    u.timeSection.setSummary(sim.clockText() + (sim.lapse !== 1 ? " · ×" + sim.lapse : "") + (sim.quiet ? " · quiet" : ""));
+    u.valSection.setSummary(sim.text("temperature") + " · " + sim.text("conductivity"));
     u.lockout.set(this.sim.lockout);
     u.ato.set(this.sim.atoError);
     // The alarm can also come from the overview map: the switch follows it.

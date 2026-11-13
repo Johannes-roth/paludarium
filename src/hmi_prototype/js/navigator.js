@@ -46,6 +46,7 @@ HMI.Navigator = class {
     this.pagInMs = HMI.Navigator.PAGINATION_IN_MS;
     this.pagHoldMs = HMI.Navigator.PAGINATION_HOLD_MS;
     this.pagOutMs = HMI.Navigator.PAGINATION_FADE_MS;
+    this.warningHolds = true;   // switch “Warning keeps the display on” (variants.js)
     this.display = "dark";      // "on", "fading" or "dark"
     this.row = structure.home.row;
     this.focus = null;          // id of the station with the focus: "row/page" or "row/page/button"
@@ -336,11 +337,17 @@ HMI.Navigator = class {
   // Called every frame: clocks, timeout and fade-out (E64).
   tick(now) {
     this.resolve(now);
+    // The escalation of a warning or an alarm turns the matrix on by itself
+    // (alarms, “Times per level”). Like waking: the first page. While someone
+    // operates, the page stays (E63).
+    if (this.sim.takeWake() && this.display !== "on") {
+      this.display = "on"; this.lastInput = now; this.goHome(now); this.moved("wake", 0, now);
+    }
     if (this.homeLit() && this.display !== "on") {
       // Maintenance started (e.g. from the web app): the display does not go dark.
       this.display = "on"; this.lastInput = now; this.goHome(now);
     }
-    if (this.display === "on" && !this.sim.keepsAwake() && now - this.lastInput >= this.timeoutMs) {
+    if (this.display === "on" && !this.sim.keepsAwake(this.warningHolds) && now - this.lastInput >= this.timeoutMs) {
       if (this.homeLit()) {
         if (this.row !== this.st.home.row || this.focus !== this.homeFocus()) { this.goHome(now); this.moved("jump", 0, now); }
         this.lastInput = now;
@@ -374,7 +381,8 @@ HMI.Navigator = class {
   timeoutView(now) {
     if (this.display === "dark") return { state: "dark" };
     if (this.display === "fading") return { state: "fading" };
-    if (this.sim.keepsAwake()) return { state: "held", why: "a part of the test is on" };
+    const why = this.sim.keepsAwake(this.warningHolds);
+    if (why) return { state: "held", why };
     const ms = Math.max(0, this.timeoutMs - (now - this.lastInput));
     if (this.homeLit()) {
       const atHome = this.row === this.st.home.row && this.focus === this.homeFocus();

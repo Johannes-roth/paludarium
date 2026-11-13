@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
-decisions: [E59, E60, E61, E62, E63, E64, E65, E220]
+description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), the scenarios with time lapse, saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
+decisions: [E56, E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
 
@@ -43,7 +43,7 @@ The keys work even when a control on the side was used last: every control gives
 | `js/font_placeholder.js` | Placeholder font 3 × 5 pixels, capitals only, as bitmap data. Until the type tester (step 7) |
 | `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A further variant is a further file that registers e.g. `HMI.structures.c`, and a `<script>` line in `index.html` |
 | `js/structures/variant_b.js` | **Structure B, “enter a page with a press”:** made from the data of A, see [Structure B](#structure-b-enter-a-page-with-a-press) |
-| `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device |
+| `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device. Since step 6 also its own **device time** with time lapse and jumps, time of day, quiet hours, fog plan, measured values, the advance warning of the maintenance and the escalation of warnings and alarms ([Scenarios](#scenarios-and-time-lapse)) |
 | `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. It reports every move (page, focus, open, back, end stop, wake) for the transitions. No drawing, so it can be tested without a browser |
 | `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says, the page (`drawPage`, what a transition moves) and what is on every page (`drawChrome`), both together as `drawView` for the pictures of the overview map, and fills the left column (situation, events) |
 | `js/map.js` | The tab **Overview map**: every structure file as a map of rows and pages, a click opens the prototype there |
@@ -52,6 +52,7 @@ The keys work even when a control on the side was used last: every control gives
 | `js/app.js` | Tabs, frame loop at the chosen frame rate on the clock, the panel “Emulator”, slow motion under the matrix, status line, real size with calibration |
 | `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation) |
 | `tests/blocks_test.js` | Tests of the zones, templates and blocks: every page in every variant, what overflows, the countdown: `node src/hmi_prototype/tests/blocks_test.js` |
+| `tests/scenario_test.js` | Tests of the scenarios: time lapse against the timeout, advance warning, escalation, quiet hours, fog plan, “Next event”, measured values: `node src/hmi_prototype/tests/scenario_test.js` |
 | `tests/motion_test.js` | Tests of the motion: the curves, the moves of the navigator, slide, cut, level, glide, end stop, waking, the presets and the clock: `node src/hmi_prototype/tests/motion_test.js` |
 
 ## Layout of the tool
@@ -124,6 +125,18 @@ Step 5: everything that moves on the matrix, in the section **Motion** in the ri
 - **Playback under the matrix:** slow motion holds every frame of the panel longer instead of making up frames in between, so that the frame rate stays a limit of the panel; pause stops the whole prototype, the simulated device included; “Frame ›” moves on by exactly one frame of the panel. A turn while paused starts its transition, which then goes on frame by frame. Not saved: the tool always opens at 1×.
 - **How it is built** (`js/motion.js`): the page is drawn into a picture of its own, the transition puts the picture shown before (A) and the new page (B) onto the matrix with an offset and a brightness after the easing curve. A turn during a running transition starts the next one from what is shown at that moment.
 
+## Scenarios and time lapse
+
+Step 6a. The left column plays what the device does by itself, so that a situation of 30 min is seen in seconds (user and Claude, 12.11.2026).
+
+- **Section “Time”:** the time of day of the device, large. **Time lapse** ×1, ×10, ×60, ×600: only the device runs faster, its clocks, countdowns and the escalation. The navigation, the timeout of the display and the motion stay in real time, so that a page change still takes its 200 ms. Pause (P) stops the device too. **+1 min, +10 min** jump, **Next event ›** jumps to 3 s before the next thing the device does by itself (its tooltip names it), so that one sees it happen. **Quiet hours** on and off (off = the day starts), **Fog plan**: a session of 10 min at every even hour ([FW-O05](../../software_design/requirements/firmware.md#fw-o05)).
+- **Section “Measured values”:** temperature and conductivity as sliders. They fill the status pages, the test pages, the status bar and the body of the warning “Temp. high”. A value raises no warning, that is done by hand under “Alarms and errors”.
+- **Advance warning** 2 min before the end of the maintenance ([FW-O08](../../software_design/requirements/firmware.md#fw-o08), E56), again after every “+30 min”: a soft tone, in the events and as “sound advance warning” under the matrix.
+- **Escalation** after the table “Times per level, day and night” in [alarms](../../ux_design/alarms.md#times-per-level-day-and-night) ([FW-A03](../../software_design/requirements/firmware.md#fw-a03)): push, matrix on, piezo, louder, each step in the events with the time of day. The matrix turns on by itself after 5 min (alarm) or 30 min (warning), a warning in the quiet hours waits for the day start.
+- **Switch “Warning keeps the display on”** in the section “Display on and off” on the right (open_questions, “Display on and off”).
+
+What is still to come in step 6b: tasks with a protocol and paths, see [Tasks and paths](#tasks-and-paths-step-6).
+
 ## Saved choices and the marks “decided”
 
 - **Saved choices** (user, 13.11.2026): every choice is remembered in the browser after every change and restored at the next start: the variants, the timeout, the marks ✓, the open tab and the settings of the emulator. Chrome keeps it for every file opened by double-click on this computer. A link with variants in the address wins, so that a link still shows exactly its view. In the section “Saved choices”: **Save as file** downloads the same data as `hmi_prototype_settings.json`, **Load file** reads such a file back (e.g. on another computer), **Forget** opens with the starting values again. The calibration of the real size stays with the screen and is not in the file.
@@ -156,7 +169,7 @@ How the tool is to be built (user and Claude, 12.11.2026). The questions about t
 
 ### Layout of the tool
 
-Done: see [Layout of the tool](#layout-of-the-tool). Still to come: scenarios with time lapse in the left column (step 6) and the protocol of a task under the matrix (step 6), because the right column holds only the design options (user, 13.11.2026).
+Done: see [Layout of the tool](#layout-of-the-tool). Still to come: the protocol of a task under the matrix (step 6b), because the right column holds only the design options (user, 13.11.2026).
 
 ### Structure as data and overview map
 
@@ -188,10 +201,15 @@ Built in step 5, see [Motion](#motion). The ideas behind it:
 
 ### Scenarios (step 6)
 
+Built in step 6a, see [Scenarios and time lapse](#scenarios-and-time-lapse). The ideas behind it:
+
 - **Triggered by hand:** alarm, warning, watchdog lockout, ATO error, maintenance with its countdown, a running fog session, quiet hours on or off, and **measured values** (e.g. the temperature) for the status pages. The first part is in the left column since step 2.
 - **Time lapse** (×1, ×10, …), so that one need not wait e.g. 30 min for the advance warning before the end of maintenance.
 
 ### Tasks and paths (step 6)
+
+Step 6b, the next one.
+
 
 Two different things, both for decisions with numbers instead of a feeling only:
 
@@ -228,6 +246,7 @@ The navigation follows E59–E66. Where they leave something open, the prototype
 - **Placeholders:** the icon is a box with the first letter of the title until the icon editor (step 7), as high as the value, at most 7 rows where the zone has no more (the letter only from 7 rows). The large value is the placeholder font doubled with one dark LED between two characters, so that “24.6 °C” fits the width. The status bar shows the temperature or the row.
 - **Status pages without buttons** give the value the bottom zone too (template *status*, “Zones of the screen”). The normal value therefore sits lower than in step 4.
 - **Motion** (“Transitions”): the end stop moves the page the way a turn would move it (a turn to the right pushes it to the left) and back; before step 5 it moved one LED the other way. A change of level moves vertically, a turn horizontally. Pages that come or go by themselves (an alarm, the end of maintenance) change with a cut, so that nothing moves without an input (E63). The focus glides only with the focus “Frame” or “Line”; with “Bright” there is nothing to glide. Status pixels that breathe on every page never go below 30 %, so that they stay readable.
+- **Scenarios** (step 6a): the time of day starts at 14:00, so that the quiet hours and the fog plan are reached with the time lapse. The quiet hours are switched by hand, not by the clock (the day start needs signals the prototype does not have). A jump over several fog times starts one session, nothing is made up ([FW-S03](../../software_design/requirements/firmware.md#fw-s03)). The matrix that the escalation turns on shows the first page, like waking (“Display on and off”). A warning keeps it on until “Seen” as a starting value, the switch compares it with the timeout. The advance warning of the maintenance gives only its tone and does not turn the matrix on: interaction_concept names the tone and the countdown, not the display (“Display on and off”).
 - **Countdown “Both”:** the bar is 2 rows high where the zone has 8 rows, else 1, so that text and bar fit into the 7 rows of *Bar 6* (“Actions”).
 
-The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 5 (the motion: transitions, easing, presets, slow motion and single frames), on top of step 4 with the feedback of the user of 13.11.2026 (design options alone on the right, the panel Emulator, saved choices, marks ✓, nothing clipped that should fit): zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).
+The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 6a (scenarios with time lapse in the left column), on top of step 5 (the motion: transitions, easing, presets, slow motion and single frames), on top of step 4 with the feedback of the user of 13.11.2026 (design options alone on the right, the panel Emulator, saved choices, marks ✓, nothing clipped that should fit): zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).
