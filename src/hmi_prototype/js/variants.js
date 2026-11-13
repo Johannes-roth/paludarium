@@ -64,13 +64,19 @@ HMI.variants = (function () {
       ] },
     { id: "opens_sign", group: "page", label: "Entry that opens a row", question: "Mental model of the navigation",
       options: [
-        { value: "arrow", label: "Menu ›", title: "A sign “›” after entries that open a row" },
+        { value: "arrow", label: "With sign", title: "A sign after entries that open a row, its direction from “Signs of a change of level”" },
         { value: "none", label: "Menu", title: "No sign" },
       ] },
     { id: "back_label", group: "page", label: "“Back”", question: "Mental model of the navigation",
       options: [
-        { value: "back", label: "‹ Back" },
-        { value: "target", label: "‹ Destination", title: "Shows where it goes, e.g. “‹ Menu”" },
+        { value: "back", label: "Back", title: "“Back” with the sign of “Signs of a change of level”" },
+        { value: "target", label: "Destination", title: "Shows where it goes, e.g. “˄ Menu”" },
+      ] },
+    { id: "level_sign", group: "page", label: "Signs of a change of level", question: "Mental model of the navigation", start: "vertical",
+      hint: "“‹ Back” contradicted the vertical motion of a change of level (user, 13.11.2026)",
+      options: [
+        { value: "vertical", label: "˄ Back · Menu ˅", title: "Up and down, like a change of level moves: down into a row, up with “Back”" },
+        { value: "horizontal", label: "‹ Back · Menu ›", title: "Left and right, as before: “Back” at the left end of the row" },
       ] },
     { id: "entry_body", group: "page", label: "Second line of a menu entry", question: "Mental model of the navigation",
       hint: "e.g. “running 9:41” under “Fog”",
@@ -79,12 +85,28 @@ HMI.variants = (function () {
         { value: "hide", label: "Hidden" },
       ] },
 
+    { id: "status_color", group: "page", label: "Status color in the page", question: "Alarms on the device",
+      hint: "In the color of what the page shows: a measured value by its own state, an alarm by its level. Pages without a state stay white",
+      options: [
+        { value: "off", label: "Off" },
+        { value: "title", label: "Title", title: "The title in the color of the state" },
+        { value: "value", label: "Value", title: "The value or the text in the color of the state" },
+        { value: "icon", label: "Icon", title: "The icon in the color of the state, only with “Icon on status pages: Left of the value”" },
+        { value: "line", label: "Line", title: "A vertical line left of the title in the color of the state" },
+      ] },
+
     { id: "pagination", group: "every", label: "Pagination", question: "Pagination",
       hint: "Starting value: appears when turning, 1.5 s, fades in 0.3 s",
       options: [
         { value: "turning", label: "While turning" },
         { value: "always", label: "Always" },
         { value: "off", label: "Off" },
+      ] },
+    { id: "pag_menu", group: "every", label: "Menu in the pagination", question: "Pagination",
+      hint: "The short dash of before read as two dots (user, 13.11.2026)",
+      options: [
+        { value: "dot", label: "Dot", title: "A dot like every other page" },
+        { value: "apart", label: "Apart", title: "A dot like every other page, with a wider gap before it: the menu stands apart from the pages" },
       ] },
     { id: "maintenance", group: "every", label: "Maintenance everywhere", question: "Make maintenance visible everywhere",
       hint: "The status pixels must stay recognizable for a leak alarm during maintenance (E124)",
@@ -105,8 +127,13 @@ HMI.variants = (function () {
       hint: "Only with a zone grid that has a bar",
       options: [
         { value: "temp", label: "Temperature" },
-        { value: "where", label: "Where", title: "Row and position, e.g. “MENU 2/6”" },
+        { value: "where", label: "Where", title: "The row you are in, e.g. “MENU”. No page count: the pagination shows the position" },
         { value: "empty", label: "Empty" },
+      ] },
+    { id: "status_bar_look", group: "every", label: "Status bar look", question: "Zones of the screen",
+      options: [
+        { value: "normal", label: "Normal", title: "Gray text on dark" },
+        { value: "inverted", label: "Inverted", title: "Dark text on a lit bar over the whole height of the zone" },
       ] },
   ];
 
@@ -143,19 +170,19 @@ HMI.variants = (function () {
       ] },
     { id: "page_style", element: "page", label: "Style", start: "slide",
       options: [
-        { value: "slide", label: "Slide", title: "Both pages move by the whole width" },
-        { value: "axis", label: "Shared axis", title: "A short way of 10 LEDs, the old page fades out, the new one in" },
-        { value: "fade", label: "Fade" },
+        { value: "slide", label: "Slide", title: "Both pages move the whole width of 64 LEDs, the new one pushes the old one out, like a strip of paper" },
+        { value: "axis", label: "Shared axis", title: "Only a short way of 10 LEDs while the old page fades out and the new one fades in: the direction is still seen, but less moves" },
+        { value: "fade", label: "Fade", title: "No way at all: the old page fades out, the new one in" },
         { value: "cut", label: "Cut", title: "Hard cut" },
       ] },
     { id: "page_ms", element: "page", kind: "number", label: "Duration", min: 40, max: 800, step: 10, start: 200, unit: "ms" },
     { id: "page_ease", element: "page", label: "Easing", start: "expo", options: EASE },
     { id: "level_style", element: "level", label: "Style", start: "axis",
       options: [
-        { value: "axis", label: "Shared axis", title: "A short way of 6 LEDs up or down, with a fade" },
-        { value: "slide", label: "Slide", title: "Both pages move by the whole height" },
-        { value: "fade", label: "Fade" },
-        { value: "cut", label: "Cut" },
+        { value: "axis", label: "Shared axis", title: "Only a short way of 6 LEDs up or down while the old page fades out and the new one fades in" },
+        { value: "slide", label: "Slide", title: "Both pages move the whole height, the new one pushes the old one out" },
+        { value: "fade", label: "Fade", title: "No way at all: the old page fades out, the new one in" },
+        { value: "cut", label: "Cut", title: "Hard cut" },
       ] },
     { id: "level_ms", element: "level", kind: "number", label: "Duration", min: 40, max: 800, step: 10, start: 220, unit: "ms" },
     { id: "level_ease", element: "level", label: "Easing", start: "expo", options: EASE },

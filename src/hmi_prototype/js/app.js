@@ -316,7 +316,8 @@
   function overflowNote(frame) {
     const names = { bar: "status bar", top: "top", middle: "middle", bottom: "bottom", pag: "pagination" };
     const over = frame ? Object.keys(frame.overflow) : [];
-    const t = over.length ? "overflows: " + over.map((z) => names[z] + (frame.blocks && frame.blocks[z] ? " (" + frame.blocks[z] + ")" : "")).join(", ") : "";
+    const why = (z) => (typeof frame.overflow[z] === "string" ? ", " + frame.overflow[z] : "");
+    const t = over.length ? "overflows: " + over.map((z) => names[z] + (frame.blocks && frame.blocks[z] ? " (" + frame.blocks[z] + why(z) + ")" : "")).join(", ") : "";
     if ($("over").textContent !== t) $("over").textContent = t;
   }
 
