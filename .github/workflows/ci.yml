@@ -1,0 +1,106 @@
+# CI: builds and tests firmware and watchdog on every pull request and on
+# main (D3b in project/project_plan.md). The job "ci" collects the result and
+# is the check that branch protection requires for main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Which parts changed: a pull request that changes only the documentation
+  # does not wait for the firmware build. On main everything runs.
+  changes:
+    runs-on: ubuntu-24.04
+    outputs:
+      firmware: ${{ steps.paths.outputs.firmware }}
+      watchdog: ${{ steps.paths.outputs.watchdog }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - id: paths
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ] \
+             || ! changed=$(git diff --name-only "$BASE_SHA" HEAD); then
+            echo "firmware=true" >> "$GITHUB_OUTPUT"
+            echo "watchdog=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "$changed"
+          workflow=$(echo "$changed" | grep -c '^\.github/workflows/' || true)
+          firmware=$(echo "$changed" | grep -c '^src/firmware/' || true)
+          watchdog=$(echo "$changed" | grep -c '^src/watchdog/' || true)
+          [ $((workflow + firmware)) -gt 0 ] && fw=true || fw=false
+          [ $((workflow + watchdog)) -gt 0 ] && wd=true || wd=false
+          echo "firmware=$fw" >> "$GITHUB_OUTPUT"
+          echo "watchdog=$wd" >> "$GITHUB_OUTPUT"
+
+  firmware-tests:
+    needs: changes
+    if: needs.changes.outputs.firmware == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y libgtest-dev cmake
+      - name: Unit tests of the firmware logic (E225)
+        working-directory: src/firmware/test
+        run: |
+          cmake -S . -B build
+          cmake --build build
+          ctest --test-dir build --output-on-failure
+
+  firmware-build:
+    needs: changes
+    if: needs.changes.outputs.firmware == 'true'
+    runs-on: ubuntu-24.04
+    # ESP-IDF v6.0.2 (E221).
+    container: espressif/idf:v6.0.2
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Build the firmware
+        working-directory: src/firmware
+        shell: bash
+        run: |
+          . "$IDF_PATH/export.sh"
+          idf.py build
+
+  watchdog:
+    needs: changes
+    if: needs.changes.outputs.watchdog == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: sudo apt-get update && sudo apt-get install -y gcc-avr avr-libc binutils-avr libgtest-dev cmake
+      - name: Build the watchdog (E222)
+        working-directory: src/watchdog
+        run: |
+          make
+          make size
+      - name: Unit tests of the watchdog logic (E225)
+        working-directory: src/watchdog
+        run: make test
+
+  # The required check: green when every job that had to run passed.
+  ci:
+    needs: [changes, firmware-tests, firmware-build, watchdog]
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - run: |
+          echo '${{ toJSON(needs) }}'
+          if echo '${{ toJSON(needs) }}' | grep -Eq '"result": "(failure|cancelled)"'; then
+            echo "A job failed."
+            exit 1
+          fi
