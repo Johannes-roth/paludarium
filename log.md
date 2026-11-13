@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-12
 
+- **Changed** (PR #123, HMI work package): the click prototype is operated with the arrow keys and Enter, the mouse wheel stays as an extra, and it gets a diffused look behind white plastic ([project_plan](project/project_plan.md#hmi-work-package), user).
 - **Decided** (PR #122, restructuring D2): firmware on ESP-IDF, watchdog in plain C, backend on Firebase, web app with React, testing (E221 to E225), V106 to V111, and a pause switch with a fast cost warning ([BE-K01](software_design/requirements/backend.md#be-k01), [platform](software_design/platform.md#when-the-costs-run-high), E226, changes E219), with what a pause costs named as accepted.
 - **Changed** (PR #121, HMI work package, step 2): step 2 of the click prototype, structure as data and navigation after E59–E66, is marked done in the [project_plan](project/project_plan.md#hmi-work-package), the code is in [`src/hmi_prototype/`](src/hmi_prototype/README.md).
 - **New** (PR #120, HMI work package, step 1): the click prototype in [`src/hmi_prototype/`](src/hmi_prototype/README.md) with the emulator of the matrix, plain JavaScript without a build step (E220, changes E133), its parts and order in the [project_plan](project/project_plan.md#hmi-work-package), the folder in the [README](README.md).

@@ -12,7 +12,17 @@ HMI.Matrix = class {
     this.buf = new Float32Array(this.w * this.h * 3); // r, g, b in 0..1
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
-    this.look = "led";           // "led" (round dots with gaps) or "flat" (squares)
+    this.look = "led";           // "led" (round dots), "flat" (squares) or "diffused"
+    // Diffused look: the panel behind a translucent white plastic. Placeholders
+    // until a sample of the plastic is tried on the real matrix.
+    this.diffusionMm = 0.5;      // how far the light of one LED spreads in the plastic
+    this.roomLight = 0.1;        // 0..1, how bright the plastic looks lit from the room
+    this.off = document.createElement("canvas"); // 64 x 32, one pixel per LED
+    this.off.width = this.w; this.off.height = this.h;
+    this.offCtx = this.off.getContext("2d");
+    this.offImg = this.offCtx.createImageData(this.w, this.h);
+    this.sharp = document.createElement("canvas"); // the LEDs as sharp squares, full size
+    this.sharpCtx = this.sharp.getContext("2d");
     this.grayBits = c.GRAY_BITS;
     this.brightness = c.BRIGHTNESS;
     this.cell = 10;              // CSS pixels per LED, set by setCellSize()
@@ -51,6 +61,7 @@ HMI.Matrix = class {
   }
 
   render() {
+    if (this.look === "diffused") { this.renderDiffused(); return; }
     const ctx = this.ctx;
     const cw = this.canvas.width / this.w;
     const ch = this.canvas.height / this.h;
@@ -78,6 +89,50 @@ HMI.Matrix = class {
         }
       }
     }
+  }
+
+  // Light of every LED spreads in the plastic like a soft blur, a second wider
+  // blur gives the halo. The plastic itself is milky white in the room light,
+  // the LEDs add their light on top of it. An approximation to compare variants,
+  // not a measurement.
+  renderDiffused() {
+    const ctx = this.ctx;
+    const W = this.canvas.width, H = this.canvas.height;
+    const d = this.offImg.data;
+    for (let p = 0; p < this.w * this.h; p++) {
+      d[p * 4] = Math.round(this.quantize(this.buf[p * 3]) * 255);
+      d[p * 4 + 1] = Math.round(this.quantize(this.buf[p * 3 + 1]) * 255);
+      d[p * 4 + 2] = Math.round(this.quantize(this.buf[p * 3 + 2]) * 255);
+      d[p * 4 + 3] = 255;
+    }
+    this.offCtx.putImageData(this.offImg, 0, 0);
+
+    const a = this.roomLight;
+    ctx.save();
+    ctx.filter = "none";
+    ctx.globalAlpha = 1;
+    ctx.globalCompositeOperation = "source-over";
+    ctx.fillStyle = rgb(0.93 * a, 0.92 * a, 0.89 * a); // warm white plastic
+    ctx.fillRect(0, 0, W, H);
+
+    // First the LEDs as sharp squares at full size, then this image blurred:
+    // blurring the small 64 x 32 image directly would leave smoothing artifacts.
+    if (this.sharp.width !== W || this.sharp.height !== H) { this.sharp.width = W; this.sharp.height = H; }
+    this.sharpCtx.imageSmoothingEnabled = false;
+    this.sharpCtx.clearRect(0, 0, W, H);
+    this.sharpCtx.drawImage(this.off, 0, 0, W, H);
+
+    const pxPerMm = (W / this.w) / HMI.config.PITCH_MM; // device pixels per millimeter
+    const r = this.diffusionMm * pxPerMm;
+    ctx.globalCompositeOperation = "lighter";
+    ctx.filter = r > 0 ? "blur(" + r.toFixed(2) + "px)" : "none";
+    ctx.drawImage(this.sharp, 0, 0);
+    if (r > 0) {
+      ctx.globalAlpha = 0.25; // faint halo around bright areas
+      ctx.filter = "blur(" + (r * 4).toFixed(2) + "px)";
+      ctx.drawImage(this.sharp, 0, 0);
+    }
+    ctx.restore();
   }
 };
 

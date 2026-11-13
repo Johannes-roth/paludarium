@@ -67,7 +67,29 @@
   }
 
   // Panel
-  $("look").addEventListener("change", (e) => { matrix.look = e.target.value; });
+  $("look").addEventListener("change", (e) => {
+    matrix.look = e.target.value;
+    $("diffusion").hidden = matrix.look !== "diffused";
+  });
+  function applyDiffusion() {
+    matrix.diffusionMm = +$("diff").value / 10;
+    matrix.roomLight = +$("room").value / 100;
+    $("diff-out").textContent = matrix.diffusionMm.toFixed(1) + " mm";
+    $("room-out").textContent = $("room").value + " %";
+  }
+  $("diff").addEventListener("input", applyDiffusion);
+  $("room").addEventListener("input", applyDiffusion);
+  applyDiffusion();
+  $("wheel").addEventListener("change", (e) => { input.wheelMode = e.target.value; });
+
+  // After every use of the panel the focus goes back to the page, so that the
+  // arrow keys turn the encoder again instead of changing a select.
+  document.querySelector(".panel").addEventListener("change", (e) => {
+    if (e.target.blur) e.target.blur();
+  });
+  document.querySelector(".panel").addEventListener("click", (e) => {
+    if (e.target.tagName === "BUTTON") e.target.blur();
+  });
   $("zoom").addEventListener("input", (e) => { state.zoom = +e.target.value; applySize(); });
   $("real").addEventListener("change", (e) => { state.realSize = e.target.checked; applySize(); });
   $("fps").addEventListener("change", (e) => { state.fps = +e.target.value; });
@@ -101,7 +123,9 @@
     frames++;
     if (now - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = now; }
     const extra = scene.status ? " · " + scene.status() : "";
-    $("stats").textContent = "detents " + state.detents + " · presses " + state.presses + extra + " · " + measured + " fps";
+    const w = input.lastWheel;
+    const wheel = w.deltaY ? " · last wheel event " + (+w.deltaY.toFixed(1)) + (w.deltaMode ? " lines" : " px") : "";
+    $("stats").textContent = "detents " + state.detents + " · presses " + state.presses + extra + wheel + " · " + measured + " fps";
   }
 
   load();

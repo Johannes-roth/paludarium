@@ -3,11 +3,16 @@
 // zones and building blocks follow in step 4, transitions in step 5.
 //
 // Layout on 64 × 32 (placeholder):
-//   rows  1–11  title, up to two lines
-//   rows 14–18  body (value, countdown)
-//   rows 20–26  buttons, the focused one filled
-//   row  30     pagination while turning
+//   rows  2–12  title, up to two lines
+//   rows 16–20  body (value, countdown)
+//   rows 23–27  buttons, the focused one marked
+//   row  31     pagination while turning
 //   pixel 63/0  maintenance is running (form open, open_questions)
+//
+// The focus is marked in one of three styles, switchable in the panel, so
+// that they can be compared on the matrix: a frame around the text, a line
+// under it, or only brighter text. Inverted text (dark on lit) cannot be
+// read on the LEDs (user, 12.11.2026).
 "use strict";
 
 HMI.scenes = HMI.scenes || {};
@@ -20,6 +25,7 @@ HMI.scenes.prototype = class {
     this.variant = Object.keys(HMI.structures)[0];
     this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, performance.now());
     this.ui = null;
+    this.focusStyle = "frame"; // "frame", "underline" or "bright"
   }
 
   turn(dir) { this.nav.turn(dir, performance.now()); }
@@ -35,6 +41,11 @@ HMI.scenes.prototype = class {
   mountPanel(el) {
     el.innerHTML = `
       <label>Structure <select data-id="variant"></select></label>
+      <label>Focus <select data-id="focus">
+        <option value="frame">Frame around the text</option>
+        <option value="underline">Line under the text</option>
+        <option value="bright">Only brighter text</option>
+      </select></label>
       <label>Alarm <select data-id="alarm">
         <option value="">none</option>
         <option value="warning">Warning “Temp. high”</option>
@@ -65,6 +76,8 @@ HMI.scenes.prototype = class {
       this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, performance.now());
       this.nav.timeoutMs = t;
     });
+    q("focus").value = this.focusStyle;
+    q("focus").addEventListener("change", (e) => { this.focusStyle = e.target.value; });
     this.ui.alarm.addEventListener("change", (e) => this.sim.setAlarm(e.target.value));
     this.ui.lockout.addEventListener("change", (e) => { this.sim.lockout = e.target.checked; });
     this.ui.ato.addEventListener("change", (e) => { this.sim.atoError = e.target.checked; });
@@ -100,38 +113,45 @@ HMI.scenes.prototype = class {
     const f = HMI.fontPlaceholder;
     const k = v.brightness;
     const dx = v.bounce; // end stop: the page bounces one pixel (E60)
+    const WHITE = [0.85, 0.85, 0.85], GRAY = [0.4, 0.4, 0.4], DIM = [0.15, 0.15, 0.15];
+    const px = (x, y, c) => m.set(x + dx, y, c[0] * k, c[1] * k, c[2] * k);
     const text = (s, x, y, c) => f.draw(m, s, x + dx, y, c[0] * k, c[1] * k, c[2] * k);
-    const box = (x, y, w, h, c) => {
-      for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) m.set(x + dx + i, y + j, c[0] * k, c[1] * k, c[2] * k);
+    // Marks the focus around a block of text at x, y with width w and height h.
+    const mark = (x, y, w, h) => {
+      if (this.focusStyle === "frame") {
+        for (let i = x - 2; i <= x + w + 1; i++) { px(i, y - 2, WHITE); px(i, y + h + 1, WHITE); }
+        for (let j = y - 2; j <= y + h + 1; j++) { px(x - 2, j, WHITE); px(x + w + 1, j, WHITE); }
+      } else if (this.focusStyle === "underline") {
+        for (let i = x - 1; i <= x + w; i++) px(i, y + h + 1, WHITE);
+      }
     };
-    const WHITE = [0.85, 0.85, 0.85], GRAY = [0.45, 0.45, 0.45], DIM = [0.18, 0.18, 0.18], BLACK = [0, 0, 0];
 
-    // Title. A page that is itself pressed (menu entry, “Back”, “Menu”) is drawn
-    // like a focused button: what a press does is always written (E61).
+    // Title. A page that is itself pressed (menu entry, “Back”, “Menu”) has the
+    // focus on its title: what a press does is always written (E61).
     let title = v.title;
     if (v.page.kind === "back") title = "‹ " + title;
     if (v.page.opens) title = title + " ›";
     const lines = f.wrap(title, 15).slice(0, 2);
-    lines.forEach((line, i) => {
-      const y = 1 + i * 7;
-      if (v.page.do) {
-        box(0, y - 1, f.textWidth(line) + 2, 7, WHITE);
-        text(line, 1, y, BLACK);
-      } else {
-        text(line, 1, y, WHITE);
-      }
-    });
-
-    if (v.body) text(v.body.slice(0, 16), 1, 14, GRAY);
-
-    // Buttons in one row, the focused one filled.
-    let x = 0;
-    for (const b of v.buttons) {
-      const w = f.textWidth(b.label) + 2;
-      if (b.focus) { box(x, 20, w, 7, WHITE); text(b.label, x + 1, 21, BLACK); }
-      else text(b.label, x + 1, 21, b.inert ? DIM : GRAY);
-      x += w + 2;
+    lines.forEach((line, i) => text(line, 2, 2 + i * 6, WHITE));
+    if (v.page.do) {
+      const w = Math.max(...lines.map((l) => f.textWidth(l)));
+      mark(2, 2, w, lines.length * 6 - 1);
     }
+
+    if (v.body) text(v.body.slice(0, 15), 2, 16, GRAY);
+
+    // Buttons in one row. Gaps as wide as fits, the focused one marked.
+    const widths = v.buttons.map((b) => f.textWidth(b.label));
+    const sum = widths.reduce((a, b) => a + b, 0);
+    const gaps = Math.max(1, v.buttons.length - 1);
+    const gap = Math.max(2, Math.min(5, Math.floor((60 - sum) / gaps)));
+    let x = 2;
+    v.buttons.forEach((b, i) => {
+      const c = b.focus ? WHITE : b.inert ? DIM : GRAY;
+      text(b.label, x, 23, c);
+      if (b.focus) mark(x, 23, widths[i], 5);
+      x += widths[i] + gap;
+    });
 
     this.drawPagination(m, v, k);
 
@@ -154,7 +174,7 @@ HMI.scenes.prototype = class {
     v.pages.forEach((p, i) => {
       const c = colors[p.dot] || [1, 1, 1];
       const lvl = i === v.pageIndex ? 1 : 0.25;
-      for (let w = 0; w < widths[i]; w++) m.set(x + w, 30, c[0] * lvl * a, c[1] * lvl * a, c[2] * lvl * a);
+      for (let w = 0; w < widths[i]; w++) m.set(x + w, 31, c[0] * lvl * a, c[1] * lvl * a, c[2] * lvl * a);
       x += widths[i] + 2;
     });
   }
