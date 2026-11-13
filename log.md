@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-13
 
-- **Added** (PR #124, HMI work package): everything from the conversation of 12.11.2026 that was not written down, in the [README of the prototype](src/hmi_prototype/README.md), “What the prototype is to become”: layout of the tool, overview map, zone grid first, variants in the URL, transitions as blocks, measured values and time lapse, tasks with protocol apart from paths, type tester marks long texts, square-wave sounds, link to the hardware. The parts moved there from the [project_plan](project/project_plan.md#hmi-work-package). New rule in [CLAUDE.md](CLAUDE.md): what is discussed lands in the repo.
+- **New** (PR #124, HMI work package): how the click prototype is to be built, in its [README](src/hmi_prototype/README.md), moved from the [project_plan](project/project_plan.md#hmi-work-package), its concept questions in [open_questions](project/open_questions.md), and a rule in [CLAUDE.md](CLAUDE.md): what a later chat needs belongs in the repo.
 
 ## 2026-11-12
 

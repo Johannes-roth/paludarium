@@ -12,7 +12,7 @@ This file is for the user: how to give Claude a task so that the result is right
 
 - **A new chat for every task**, for example a step of the restructuring or a function of the firmware. A long chat drags old context along: it is read again with every answer, and after a pause written again at about double the price. A new chat pays only once for the start (cloning, `CLAUDE.md`, what the task needs, E189). In a long chat Claude also mixes up old and new states more easily.
 - **Stay in the chat** for corrections to the same PR, e.g. “Arbeite die Funde ein”. What was read there is still useful.
-- What has to be passed on between two chats belongs in the repo (mostly in [open_questions](open_questions.md)), not only in the chat.
+- What has to be passed on between two chats belongs in the repo (mostly in [open_questions](open_questions.md)), not only in the chat. Claude writes down ideas and plans too, not only the decisions ([`CLAUDE.md`](../CLAUDE.md), “Way of working”): after the conversation that started the HMI work package only the decisions were in the repo, the rest had to be added later (PR #124).
 
 ## Template for a task
 

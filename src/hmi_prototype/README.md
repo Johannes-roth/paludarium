@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, what the prototype is to become (layout, structure and overview map, building blocks and zones, variants in the URL, transitions, scenarios, tasks and paths, type tester, icons, sounds, link to the hardware), and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
 decisions: [E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -49,7 +49,7 @@ The keys work even when a select in the panel was used last: the panel gives the
 
 ## What the prototype is to become
 
-Collected in the conversation that started the work package (user and Claude, 12.11.2026). The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). The questions it is to decide are in [open_questions](../../project/open_questions.md), “Operation on the device”.
+How the tool is to be built (user and Claude, 12.11.2026). The questions about the concept that it is to decide, with their variants, are only in [open_questions](../../project/open_questions.md), “Operation on the device”. The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package).
 
 ### Layout of the tool
 
@@ -61,24 +61,24 @@ Collected in the conversation that started the work package (user and Claude, 12
 
 - The pages, rows and levels are described in a structure file. The prototype and the **overview map** both come from it, so that they cannot drift apart.
 - **Overview map** (step 3): the levels as rows, every page as a real small 64 × 32 image, arrows for turn, press and back. A click on a page opens the prototype exactly there.
-- **A/B for the information architecture** means two structure files, shown side by side as maps and both operable. Example: info as a third level against info as status pages in the carousel.
+- **A/B for the information architecture** means two structure files, shown side by side as maps and both operable.
 
 ### Building blocks, page templates and zones
 
 - **Two levels.** Building blocks: text line, button with focus, large value, icon, countdown, pagination, maintenance indicator, status pixels, possibly a status bar, each with its variants. Page templates: status (icon and value), alarm (text and buttons), action (icon, remaining time, “Stop”), menu entry. A template sets which block sits in which zone.
-- **Every A/B switch is “block X: variant A or B”.** A decision on one block then applies on every page, and blocks are decided one by one. Blocks that answer open questions: maintenance indicator (frame, line or blinking dot), permanent sign of an alarm, pagination, font, icons.
-- **The zone grid comes first in step 4,** because it frames every other block: how many rows the top, the middle and the bottom get, and whether there is a status bar at all or status pixels at the edge are enough. Every row counts: a status bar in a 5 × 7 font with one row of space costs 8 of 32 rows, a quarter of the screen.
+- **Every A/B switch is “block X: variant A or B”.** A decision on one block then applies on every page, and blocks are decided one by one.
+- **The zone grid comes first in step 4,** because it frames every other block (open_questions, “Zones of the screen”).
 - **The firmware is built the same way later:** one drawing function per block. The prototype is then nearly its template.
 
 ### Variants A/B
 
-- **One switch per open question,** for example: maintenance as frame, line or dot · “Back” or “Up” · the label “Seen” or “Sound off” · font 5 × 7 or 4 × 6 (with one column of space 10 or 12 characters per line).
+- **One switch per open question,** with the variants named there.
 - **The chosen variants are in the URL.** Two variants can then be opened side by side in two windows, and a link shows someone else exactly the same variant.
 
 ### Transitions and animations (step 5)
 
 - The emulator draws frame by frame. A transition is a function “image A → image B over time”: page change, the bounce at the end stop (E60), the fade-out of the pagination, the breathing status pixels.
-- **Transitions are blocks with variants too,** e.g. “page change: hard cut or slide in 150 ms”.
+- **Transitions are blocks with variants too** (open_questions, “Transitions”).
 - Slow motion and single frames for judging. Frame rate and gray levels stay limits, so the browser shows no more than the panel can.
 
 ### Scenarios (step 6)
@@ -95,8 +95,8 @@ Two different things, both for decisions with numbers instead of a feeling only:
 
 ### Type tester, icons, sounds (step 7)
 
-- **Type tester:** pixel fonts side by side on 64 × 32 with all interface texts from the [glossary](../../project/glossary.md). Texts longer than 12 characters are marked red.
-- **Icon editor:** icons are drawn directly at 64 × 32 in the tool (drop, thermometer, fog cloud, wave, the actions).
+- **Type tester:** pixel fonts side by side on 64 × 32 with all interface texts from the [glossary](../../project/glossary.md). Texts too long for one line are marked red.
+- **Icon editor:** icons are drawn directly at 64 × 32 in the tool.
 - **Fonts and icons as bitmap data** the firmware takes over (E220). Since both use them, they may later move to `src/shared/`.
 - **Sounds:** square-wave tones in the browser come roughly close to the piezo, enough to compare variants. The real check stays on the piezo ([sound_design](../../ux_design/sound_design.md)).
 
