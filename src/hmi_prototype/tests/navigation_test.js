@@ -10,16 +10,16 @@ const vm = require("vm");
 const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
-const files = ["config.js", "structures/variant_a.js", "device_sim.js", "navigator.js"];
+const files = ["config.js", "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js"];
 
-function fresh() {
+function fresh(structure = "a") {
   const sandbox = { console };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
   const HMI = sandbox.HMI;
   const sim = new HMI.DeviceSim();
-  const nav = new HMI.Navigator(HMI.structures.a, sim, 0);
+  const nav = new HMI.Navigator(HMI.structures[structure], sim, 0);
   let t = 0;
   const step = (ms = 100) => { t += ms; nav.tick(t); return t; };
   const turn = (d, n = 1) => { for (let i = 0; i < n; i++) { step(); nav.turn(d, t); } };
@@ -368,6 +368,99 @@ test("status line: what the timeout does next (E64, E176)", () => {
   x.nav.openAt("test/heater/switch", x.t);
   x.press();
   assert.strictEqual(x.nav.timeoutView(x.t).state, "held", "a part of the test is on");
+});
+
+// ---- structure B: enter a page with a press (user, 13.11.2026) -------------
+
+test("B: turning goes from page to page, never over the buttons", () => {
+  const x = fresh("b");
+  x.sim.setAlarm("warning");
+  x.wake();
+  assert.strictEqual(x.nav.focus, "carousel/alarm");
+  x.turn(1);
+  assert.strictEqual(x.nav.focus, "carousel/temperature", "the button “Seen” is skipped");
+  assert.ok(x.nav.chainView(x.t).every((s) => !s.button));
+});
+
+test("B: a press enters the page, turning stays inside, a press on the title leaves it", () => {
+  const x = fresh("b");
+  x.sim.setAlarm("leak");
+  x.wake();
+  x.press();
+  assert.strictEqual(x.nav.focus, "carousel/alarm/seen", "entered: the focus on the first button");
+  assert.strictEqual(x.nav.view(x.t).inside, true);
+  assert.strictEqual(x.nav.view(x.t).paginationAlpha, 0, "no pagination inside the page");
+  x.turn(1);
+  assert.strictEqual(x.nav.focus, "carousel/alarm/second");
+  x.turn(1);
+  assert.strictEqual(x.lastSound(), "end stop", "end stop after the last button, no next page");
+  x.turn(-1, 2);
+  assert.strictEqual(x.nav.focus, "carousel/alarm", "the title is the first station inside");
+  assert.strictEqual(x.nav.view(x.t).titleFocus, true);
+  x.turn(-1);
+  assert.strictEqual(x.lastSound(), "end stop");
+  x.press();
+  assert.strictEqual(x.nav.inside, null, "left the page");
+  x.turn(1);
+  assert.strictEqual(x.nav.focus, "carousel/temperature", "turning goes over the pages again");
+});
+
+test("B: a press on a page without buttons does nothing, one with “do” triggers directly", () => {
+  const x = fresh("b");
+  x.wake();
+  x.press();
+  assert.strictEqual(x.nav.inside, null);
+  x.turn(1, 5);
+  x.press();
+  assert.strictEqual(x.nav.row, "menu", "the menu opens with one press as in A");
+});
+
+test("B: “Fog” is a title with “Start”, two presses start it, the focus stays on “Stop”", () => {
+  const x = fresh("b");
+  x.wake();
+  x.turn(1, 5);
+  x.press();
+  assert.strictEqual(x.nav.focus, "menu/fog");
+  x.press();
+  assert.strictEqual(x.nav.focus, "menu/fog/go");
+  assert.ok(!x.sim.action, "entering starts nothing");
+  x.press();
+  assert.strictEqual(x.sim.action.id, "fog");
+  assert.strictEqual(x.nav.focus, "menu/fog/go");
+  assert.strictEqual(x.nav.view(x.t).buttons[0].label, "Stop");
+  x.press();
+  assert.strictEqual(x.sim.action, null);
+});
+
+test("B: when the last button goes, the page is left by itself; “Back” and the timeout leave it too", () => {
+  const x = fresh("b");
+  x.sim.setAlarm("warning");
+  x.wake();
+  x.press();
+  x.press(); // “Seen”: the button becomes inert, nothing is left to reach
+  assert.strictEqual(x.nav.inside, null);
+  assert.strictEqual(x.nav.focus, "carousel/alarm");
+  x.press();
+  assert.strictEqual(x.nav.inside, null, "a page with only an inert button is not entered");
+  x.sim.lockout = true;
+  x.press(); x.turn(1); x.press(); // to the lockout, enter
+  assert.strictEqual(x.nav.focus, "carousel/lockout/reenable");
+  x.wait(20000);
+  assert.strictEqual(x.nav.inside, null, "the timeout goes home");
+});
+
+test("B: the overview map can open every station, buttons inside their page", () => {
+  const x = fresh("b");
+  const st = x.HMI.structures.b;
+  for (const rowId of Object.keys(st.rows)) for (const p of st.rows[rowId].pages) {
+    for (const station of [rowId + "/" + p.id].concat((p.buttons || []).filter((b) => !b.inert).map((b) => rowId + "/" + p.id + "/" + b.id))) {
+      const sim = new x.HMI.DeviceSim(), nav = new x.HMI.Navigator(st, sim, 0);
+      for (const c of x.HMI.Navigator.conditionsFor(st, station)) sim.ensure(c, 0);
+      nav.openAt(station, 0);
+      assert.strictEqual(nav.focus, station, station);
+      assert.strictEqual(!!nav.inside, station.split("/").length === 3, station);
+    }
+  }
 });
 
 let failed = 0;

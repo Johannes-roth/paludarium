@@ -61,7 +61,7 @@ HMI.DeviceSim = class {
       case "lockout": return this.lockout;
       case "ato_error": return this.atoError;
       case "maintenance": return this.maintenanceUntil !== null;
-      case "action": return !!this.action;
+      case "action": return arg ? !!this.action && this.action.id === arg : !!this.action;
       case "test_on": return this.testPart === arg;
       default: throw new Error("unknown condition: " + name);
     }
@@ -198,6 +198,8 @@ HMI.DeviceSim = class {
     const [key, arg] = (neg ? name.slice(1) : name).split(":");
     if (neg) {
       if (key === "test_on") this.command("test_off", now);
+      else if (key === "action") this.command("stop_action", now);
+      else if (key === "maintenance") this.endMaintenance("ended");
       else throw new Error("cannot make hold: " + name);
       return;
     }
@@ -211,7 +213,8 @@ HMI.DeviceSim = class {
       case "action":
         // Actions do not run in maintenance (FW-O09): the maintenance ends first.
         if (this.maintenanceUntil !== null) this.endMaintenance("ended for the action");
-        this.command("start_action:fog", now);
+        if (this.action) this.command("stop_action", now);
+        this.command("start_action:" + (arg || "fog"), now);
         return;
       case "test_on": this.command("test_on:" + arg, now); return;
       default: throw new Error("cannot make hold: " + name);

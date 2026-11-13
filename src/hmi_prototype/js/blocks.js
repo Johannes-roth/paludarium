@@ -111,8 +111,9 @@ HMI.blocks = (function () {
     const y0 = z.y + pad(z);
     const w = Math.max(...lines.map((l) => textW(l)));
     const x0 = o.title_align === "center" ? Math.floor((z.w - w) / 2) : 2;
-    const focused = v.page.do && v.pageFocus;
-    let c = o.focus === "bright" && v.page.do && !focused ? GRAY : WHITE;
+    const pressable = !!v.page.do || !!v.inside;
+    const focused = v.titleFocus !== undefined ? v.titleFocus : pressable && v.pageFocus;
+    let c = o.focus === "bright" && pressable && !focused ? GRAY : WHITE;
     c = stateColor(v, sim, o, "title") || c;
     const bar = stateColor(v, sim, o, "line");
     if (bar) for (let y = y0; y < y0 + lines.length * 6 - 1; y++) p.set(Math.max(0, x0 - 2), y, bar);
@@ -228,7 +229,9 @@ HMI.blocks = (function () {
   // dot like the others or apart from them (switch “Menu in the pagination”,
   // open_questions, “Pagination”). Buttons do not count (E61).
   function pagination(p, z, v, sim, o) {
-    const a = o.pagination === "always" ? 1 : o.pagination === "off" ? 0 : v.paginationAlpha;
+    // Inside an entered page (structure B) the pagination is never shown: the
+    // turns go over the buttons, not over the pages (user, 13.11.2026).
+    const a = v.inside ? 0 : o.pagination === "always" ? 1 : o.pagination === "off" ? 0 : v.paginationAlpha;
     if (a <= 0 || !z.h) return;
     const colors = {
       alarm: sim.alarm && sim.alarm.level === "warning" ? TRAFFIC.yellow : TRAFFIC.red,
