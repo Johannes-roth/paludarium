@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-13
+
+- **Added** (PR #PRNUM, HMI work package): everything from the conversation of 12.11.2026 that was not written down, in the [README of the prototype](src/hmi_prototype/README.md), “What the prototype is to become”: layout of the tool, overview map, zone grid first, variants in the URL, transitions as blocks, measured values and time lapse, tasks with protocol apart from paths, type tester marks long texts, square-wave sounds, link to the hardware. The parts moved there from the [project_plan](project/project_plan.md#hmi-work-package). New rule in [CLAUDE.md](CLAUDE.md): what is discussed lands in the repo.
+
 ## 2026-11-12
 
 - **Changed** (PR #123, HMI work package): the click prototype is operated with the arrow keys and Enter, the mouse wheel stays as an extra, and it gets a diffused look behind white plastic ([project_plan](project/project_plan.md#hmi-work-package), user).
