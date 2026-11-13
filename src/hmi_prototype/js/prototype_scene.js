@@ -1,7 +1,9 @@
 // The click prototype, the tab “Click-through”. It draws what the
 // navigator says with the building blocks of blocks.js, placed in the zones
 // of the page template (layout.js), in the variants chosen under “Variants”
-// (variants.js). Transitions follow in step 5.
+// (variants.js). Every move is animated by motion.js (step 5): the page is
+// drawn into a picture of its own, which the transition puts onto the matrix,
+// then what is on every page is drawn over it.
 "use strict";
 
 HMI.scenes = HMI.scenes || {};
@@ -12,18 +14,26 @@ HMI.scenes.prototype = class {
   constructor() {
     this.sim = new HMI.DeviceSim();
     this.variant = Object.keys(HMI.structures)[0];
-    this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, performance.now());
-    this.applyTimeout();
-    // The timeout is a design option in the right column (variants.js).
-    HMI.variants.onChange((id) => { if (id === "timeout") this.applyTimeout(); });
+    this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, HMI.clock.now());
+    this.applyTiming();
+    // The timeout and the times of the motion are design options in the right column (variants.js).
+    HMI.variants.onChange(() => this.applyTiming());
+    this.motion = new HMI.motion.Engine();
     this.ui = null;
     this.lastFrame = null;     // zones, template and overflow of the last frame, for the zone grid
   }
 
-  applyTimeout() { this.nav.timeoutMs = Number(HMI.variants.get("timeout")) * 1000; }
+  applyTiming() {
+    const V = HMI.variants, n = this.nav;
+    n.timeoutMs = Number(V.get("timeout")) * 1000;
+    n.fadeMs = Number(V.get("wake_out_ms"));
+    n.pagInMs = Number(V.get("pag_in_ms"));
+    n.pagHoldMs = Number(V.get("pag_hold_ms"));
+    n.pagOutMs = Number(V.get("pag_out_ms"));
+  }
 
-  turn(dir) { this.nav.turn(dir, performance.now()); }
-  press() { this.nav.press(performance.now()); }
+  turn(dir) { this.nav.turn(dir, HMI.clock.now()); }
+  press() { this.nav.press(HMI.clock.now()); }
 
   status() {
     const n = this.nav;
@@ -36,7 +46,7 @@ HMI.scenes.prototype = class {
   // timeout of the display is a design option on the right (variant_panel.js).
   mountLeft(col) {
     const u = HMI.ui;
-    const now = () => performance.now();
+    const now = () => HMI.clock.now();
     this.ui = {};
 
     const err = u.section("situation_errors", "Alarms and errors", true);
@@ -118,7 +128,7 @@ HMI.scenes.prototype = class {
   // device first. extra: further conditions, e.g. of a button that exists
   // only in one state (“Turn off”, “Seen” after acknowledging).
   openAt(variant, stationId, extra = []) {
-    const now = performance.now();
+    const now = HMI.clock.now();
     if (variant !== this.variant) this.setVariant(variant);
     const conds = HMI.Navigator.conditionsFor(this.nav.st, stationId).concat(extra);
     for (const c of conds) this.sim.ensure(c, now);
@@ -127,8 +137,9 @@ HMI.scenes.prototype = class {
 
   setVariant(key) {
     this.variant = key;
-    this.nav = new HMI.Navigator(HMI.structures[key], this.sim, performance.now());
-    this.applyTimeout();
+    this.nav = new HMI.Navigator(HMI.structures[key], this.sim, HMI.clock.now());
+    this.applyTiming();
+    this.motion.reset();
     if (this.ui && this.ui.variant) this.ui.variant.set(key);
   }
 
@@ -138,25 +149,51 @@ HMI.scenes.prototype = class {
     this.syncPanel();
     m.clear();
     const v = this.nav.view(t);
+    const o = HMI.variants.snapshot();
     if (v.display === "dark") {
-      this.drawIdle(m, t);
-      this.lastFrame = { zones: HMI.layout.zones(HMI.variants.get("zones")), template: null, overflow: {} };
+      this.drawIdle(m, t, o);
+      this.motion.reset();
+      this.lastFrame = { zones: HMI.layout.zones(o.zones), template: null, overflow: {} };
       return;
     }
-    this.lastFrame = HMI.scenes.prototype.drawView(m, v, this.sim, HMI.variants.snapshot(), t);
+    // The page into a picture of its own, the transition puts it onto the
+    // matrix, then what is on every page over it.
+    const S = HMI.scenes.prototype, mv = this.motion;
+    mv.begin(t, v.row + "/" + v.page.id, this.nav.move, o);
+    mv.cur.clear();
+    const page = S.drawPage(mv.cur, v, this.sim, o, t, 1, { noMark: mv.gliding() });
+    const level = mv.compose(m, t, o, {
+      zones: page.zones, focusRect: page.focusRect, brightness: v.brightness,
+      drawMark: (layer, r) => { const q = HMI.blocks.painter(layer, 1); q.clip(null); HMI.blocks.mark(q, r.x, r.y, r.w, r.h, r.style); },
+    });
+    const chrome = S.drawChrome(m, v, this.sim, o, t, level);
+    this.lastFrame = { zones: page.zones, template: page.template, blocks: page.blocks, overflow: Object.assign({}, page.overflow, chrome.overflow) };
   }
+
+  // What moves right now (motion.js), for the status line and the panel.
+  motionView(t) { return this.motion.active(t); }
 
   // Draws one page as the navigator describes it (view()): the blocks of its
   // template in their zones, then what is on every page. Static, so that the
   // overview map draws its pictures with exactly the same function.
   // Returns { zones, template, overflow } for the zone grid and the map.
   static drawView(m, v, sim, o, t = 0) {
+    const S = HMI.scenes.prototype;
+    const page = S.drawPage(m, v, sim, o, t, v.brightness);
+    const chrome = S.drawChrome(m, v, sim, o, t, v.brightness);
+    return { zones: page.zones, template: page.template, blocks: page.blocks, overflow: Object.assign({}, page.overflow, chrome.overflow) };
+  }
+
+  // The page itself: the blocks of its template in the top, the middle and
+  // the bottom zone. This is what a transition moves.
+  // opts.noMark: the focus mark is only noted (focusRect), the glide draws it.
+  static drawPage(m, v, sim, o, t, k = 1, opts = {}) {
     const B = HMI.blocks, L = HMI.layout;
     const Z = L.zones(o.zones);
     const name = L.templateOf(v.page);
     const tpl = L.TEMPLATES[name];
-    const p = B.painter(m, v.brightness, v.bounce); // end stop: the page bounces one pixel (E60)
-    p.clip(Z.bar); B.statusBar(p, Z.bar, v, sim, o, t);
+    const p = B.painter(m, k);
+    p.noMark = !!opts.noMark;
     const place = L.placement(Z, tpl, v.buttons.length > 0);
     for (const zone of ["top", "middle", "bottom"]) {
       const z = place.zone[zone];
@@ -164,18 +201,26 @@ HMI.scenes.prototype = class {
       p.clip(z);
       B[tpl[zone]](p, z, v, sim, o);
     }
-    // What is on every page is not clipped and does not bounce.
-    const q = B.painter(m, v.brightness, 0);
+    return { zones: Z, template: name, blocks: place.blocks, overflow: p.overflow, focusRect: p.focusRect };
+  }
+
+  // What is on every page and stays where it is during a transition: the
+  // status bar, the pagination, the maintenance indicator, the status pixels.
+  static drawChrome(m, v, sim, o, t, k = 1) {
+    const B = HMI.blocks, Z = HMI.layout.zones(o.zones);
+    const q = B.painter(m, k);
+    q.clip(Z.bar); B.statusBar(q, Z.bar, v, sim, o, t);
     q.clip(Z.pag); B.pagination(q, Z.pag, v, sim, o);
     q.clip(null);
     B.maintenance(q, v, sim, o, t);
-    B.statusPixels(q, v, sim, o);
-    return { zones: Z, template: name, blocks: place.blocks, overflow: Object.assign({}, p.overflow, q.overflow) };
+    B.statusPixels(q, v, sim, o, t);
+    return { overflow: q.overflow };
   }
 
-  // Idle: dark, one breathing pixel in the traffic-light color (device_use).
-  drawIdle(m, t) {
-    const b = 0.05 + 0.25 * (0.5 - 0.5 * Math.cos((t / 4000) * Math.PI * 2));
+  // Idle: dark, one breathing pixel in the traffic-light color (device_use),
+  // its curve and period from the card “Breathing”.
+  drawIdle(m, t, o) {
+    const b = 0.05 + 0.25 * HMI.motion.breath(t, Number(o.breath_ms), o.breath_style);
     const c = HMI.blocks.COLORS.TRAFFIC[this.sim.trafficLight()];
     m.set(62, 30, c[0] * b, c[1] * b, c[2] * b);
   }

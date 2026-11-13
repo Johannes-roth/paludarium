@@ -230,3 +230,40 @@ ul.plain li { margin-bottom: 6px; }
 .btn:disabled { opacity: 0.45; cursor: default; }
 .note.error { color: #ff8a8a; }
 .note.error:empty { display: none; }
+
+/* ---- playback under the matrix (step 5) ------------------------------------ */
+.playback { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; width: 100%; max-width: 900px; flex-wrap: wrap; }
+.playback .seg button { min-width: 34px; }
+.playback .btn { width: auto; flex: none; padding: 3px 10px; font-size: 12px; }
+.playback .btn#pause { min-width: 76px; text-align: center; }
+.playback .btn[aria-pressed=true] { border-color: var(--accent); color: #fff; }
+.playback[data-slow=true] { outline: 1px dashed #b98a2a; outline-offset: 4px; border-radius: 4px; }
+.motion-now { color: var(--muted); font: 12px ui-monospace, monospace; margin-left: 4px; }
+.playback[data-slow=true] .motion-now { color: #e3b35a; }
+
+/* ---- section “Motion”: one card per element -------------------------------- */
+.mcard { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; background: var(--panel-2); }
+.mcard > summary { display: flex; align-items: center; gap: 8px; padding: 6px 8px; margin: 0; cursor: pointer; list-style: none; color: var(--text); }
+.mcard > summary::-webkit-details-marker { display: none; }
+.mcard > summary::before { content: "▸"; color: var(--muted); font-size: 10px; transition: transform 120ms cubic-bezier(.2,.8,.2,1); }
+.mcard[open] > summary::before { transform: rotate(90deg); }
+.mcard-head { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.mcard-title { font-weight: 600; font-size: 12px; }
+.mcard-sum { color: var(--muted); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mcard[data-decided=on] .mcard-title { color: #5fd18a; }
+.mcard[data-decided=some] .mcard-title::after { content: " ·✓"; color: #5fd18a; font-weight: 400; }
+.mcard-body { padding: 0 8px 8px; }
+.mcard-info { display: flex; gap: 8px; align-items: baseline; margin-bottom: 6px; }
+.mcard-info .field-hint { flex: 1; min-width: 0; }
+.mcard-info .field-q { flex: none; max-width: 45%; margin: 0; }
+.mcard .curve:not(.mini) { width: 100%; height: 48px; display: block; }
+.mcard .field { margin: 8px 0 0; }
+.mcard .field-label .field-name { margin-right: auto; margin-left: 0; }
+.mcard .seg button { flex: 1 1 auto; font-size: 11px; padding-left: 3px; padding-right: 3px; white-space: nowrap; }
+.field.inactive { opacity: 0.4; }
+.curve { flex: none; background: #141416; border: 1px solid var(--line); border-radius: 4px; }
+.curve.mini { background: none; border: 0; }
+.curve-base { stroke: #2c2c31; stroke-width: 1; fill: none; }
+.curve-line { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-linejoin: round; }
+.curve.mini .curve-line { stroke: var(--muted); stroke-width: 1.2; }
+.curve-dot { fill: #fff; }

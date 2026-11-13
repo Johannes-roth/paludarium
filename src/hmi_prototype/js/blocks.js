@@ -19,11 +19,15 @@ HMI.blocks = (function () {
   const TRAFFIC = { green: [0, 0.6, 0.15], yellow: [1, 0.75, 0], red: [1, 0, 0] };
 
   // ---- painter ---------------------------------------------------------------
-  // k: brightness of the whole page (fade-out), dx: shift of the bounce (E60).
-  function painter(m, k, dx) {
+  // k: brightness of the whole page, dx: a shift to the right in LEDs.
+  // The transitions (motion.js) move the finished picture of the page, not
+  // the painter, so dx is 0 there.
+  function painter(m, k, dx = 0) {
     const p = {
       clipZone: null,
       overflow: {},
+      focusRect: null, // where the focus mark is, for the glide of the focus (motion.js)
+      noMark: false,   // true: the mark is only noted, motion.js draws it on its way
       clip(zone) { p.clipZone = zone; },
       set(x, y, c, a = 1) {
         const z = p.clipZone;
@@ -57,6 +61,8 @@ HMI.blocks = (function () {
 
   // Marks the focus around a block of text (switch “Focus”).
   function mark(p, x, y, w, h, style) {
+    if (style === "frame" || style === "underline") p.focusRect = { x, y, w, h, style };
+    if (p.noMark) return;
     if (style === "frame") {
       for (let i = x - 2; i <= x + w + 1; i++) { p.set(i, y - 2, WHITE); p.set(i, y + h + 1, WHITE); }
       for (let j = y - 1; j <= y + h; j++) { p.set(x - 2, j, WHITE); p.set(x + w + 1, j, WHITE); }
@@ -221,12 +227,15 @@ HMI.blocks = (function () {
   // Status pixels in the traffic-light color on every page, drawn last so that
   // they stay visible over the maintenance indicator (E124). Switch “Status
   // pixels on every page”.
-  function statusPixels(p, v, sim, o) {
+  // With “Breathes: on every page too” they breathe like in the dark, but
+  // never below 30 %, so that they stay readable (switches of “Breathing”).
+  function statusPixels(p, v, sim, o, t = 0) {
     if (o.status_px === "off") return;
     const H = HMI.config.HEIGHT;
     const c = TRAFFIC[sim.trafficLight()];
-    if (o.status_px === "corner") p.set(W - 1, H - 1, c);
-    else for (let y = 12; y < 20; y++) p.set(W - 1, y, c);
+    const a = o.breath_where === "every" ? 0.3 + 0.7 * HMI.motion.breath(t, Number(o.breath_ms), o.breath_style) : 1;
+    if (o.status_px === "corner") p.set(W - 1, H - 1, c, a);
+    else for (let y = 12; y < 20; y++) p.set(W - 1, y, c, a);
   }
 
   // Status bar at the top, if the zone grid has one (switch “Status bar shows”).

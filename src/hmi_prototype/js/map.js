@@ -39,8 +39,8 @@ HMI.OverviewMap = class {
 
   // The tab was opened: the arrows need the layout, which a hidden tab lacks.
   onShow() {
-    this.draw(performance.now());
-    this.mark(performance.now());
+    this.draw(HMI.clock.now());
+    this.mark(HMI.clock.now());
     requestAnimationFrame(() => this.drawArrows());
   }
 
@@ -115,7 +115,7 @@ HMI.OverviewMap = class {
       this.el.appendChild(wrap);
       this.maps.push(map);
     }
-    this.draw(performance.now());
+    this.draw(HMI.clock.now());
     // Arrows need the finished layout.
     requestAnimationFrame(() => this.drawArrows());
   }
@@ -144,7 +144,7 @@ HMI.OverviewMap = class {
       chip.type = "button";
       chip.className = "map-chip" + (b.inert ? " inert" : "");
       // The label as the example state fills it, the condition as a tooltip.
-      chip.textContent = this.example.fill(b.label, performance.now()) || b.label;
+      chip.textContent = this.example.fill(b.label, HMI.clock.now()) || b.label;
       chip.title = (b.inert ? "drawn, but not a station (a press cannot reach it)" : "press: " + b.do)
         + (b.when ? " · only when " + b.when : "");
       // An inert button opens its page in the state that shows it.

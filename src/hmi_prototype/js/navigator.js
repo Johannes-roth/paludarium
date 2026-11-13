@@ -17,20 +17,29 @@
 //                  awake (E62)
 //   timeout        after the timeout home: dark, or the maintenance page during
 //                  maintenance. Not while a part of the component test is on (E64, E176)
+//   moves          every move is reported in `move` (page, focus, open, back,
+//                  end stop, wake, jump), so that the drawing can animate it
+//                  (motion.js). The navigator itself does not animate
 "use strict";
 
 HMI.Navigator = class {
   // Starting values from open_questions, “Operation on the device”.
+  // The prototype sets them from the switches (variants.js), these are
+  // the defaults for the tests.
   static TIMEOUT_MS = 15000;          // “Display on and off”: dark after 15 s without input
-  static FADE_MS = 600;               // placeholder until the transitions (step 5)
-  static PAGINATION_HOLD_MS = 1500;   // “Pagination”: stays 1.5 s …
+  static FADE_MS = 600;               // fade-out before dark
+  static PAGINATION_IN_MS = 0;        // “Pagination”: appears at once …
+  static PAGINATION_HOLD_MS = 1500;   // … stays 1.5 s …
   static PAGINATION_FADE_MS = 300;    // … and fades out in 0.3 s
-  static BOUNCE_MS = 150;             // placeholder until the transitions (step 5)
 
   constructor(structure, sim, now = 0) {
     this.st = structure;
     this.sim = sim;
     this.timeoutMs = HMI.Navigator.TIMEOUT_MS;
+    this.fadeMs = HMI.Navigator.FADE_MS;
+    this.pagInMs = HMI.Navigator.PAGINATION_IN_MS;
+    this.pagHoldMs = HMI.Navigator.PAGINATION_HOLD_MS;
+    this.pagOutMs = HMI.Navigator.PAGINATION_FADE_MS;
     this.display = "dark";      // "on", "fading" or "dark"
     this.row = structure.home.row;
     this.focus = null;          // id of the station with the focus: "row/page" or "row/page/button"
@@ -39,7 +48,9 @@ HMI.Navigator = class {
     this.lastInput = now;
     this.fadeStart = 0;
     this.paginationAt = -Infinity;
-    this.bounce = null;
+    this.paginationShown = -Infinity; // when the pagination last appeared, for its fade-in
+    this.move = null;           // { seq, type, dir, t }: the last move, for the transitions
+    this.moveSeq = 0;
     this.sounds = [];           // interaction sounds (E66), shown in the status line for now
     this.goHome(now);
     if (this.homeLit()) this.display = "on";
@@ -157,7 +168,8 @@ HMI.Navigator = class {
     this.focus = stationId;
     this.display = "on";
     this.lastInput = now;
-    this.paginationAt = now;
+    this.showPagination(now);
+    this.moved("jump", 0, now);
     this.resolve(now);
   }
 
@@ -204,6 +216,20 @@ HMI.Navigator = class {
     this.updateIndex();
   }
 
+  moved(type, dir, now) { this.move = { seq: ++this.moveSeq, type, dir, t: now }; }
+
+  // The pagination appears on a turn; it fades in only when it was gone.
+  showPagination(now) {
+    if (this.paginationLevel(now) <= 0) this.paginationShown = now;
+    this.paginationAt = now;
+  }
+  paginationLevel(now) {
+    const dt = now - this.paginationAt;
+    if (dt < this.pagHoldMs) return 1;
+    if (dt < this.pagHoldMs + this.pagOutMs) return 1 - (dt - this.pagHoldMs) / this.pagOutMs;
+    return 0;
+  }
+
   sound(name, now) {
     this.sounds.push({ sound: name, t: now });
     if (this.sounds.length > 20) this.sounds.shift();
@@ -216,6 +242,7 @@ HMI.Navigator = class {
       this.display = "on";
       this.lastInput = now;
       this.goHome(now);
+      this.moved("wake", 0, now);
       return false;
     }
     this.display = "on"; // also during the fade-out: counts as awake (E62)
@@ -230,14 +257,16 @@ HMI.Navigator = class {
     const j = i + dir;
     if (j < 0 || j >= chain.length) {
       this.sound("end stop", now);
-      this.bounce = { dir, t: now };
+      this.moved("endstop", dir, now);
       return;
     }
-    if (chain[j].page !== chain[i].page) this.leave(chain[i].page, now); // E65
+    const newPage = chain[j].page !== chain[i].page;
+    if (newPage) this.leave(chain[i].page, now); // E65
     this.focus = chain[j].id;
     this.updateIndex();
     this.sound("detent", now);
-    this.paginationAt = now;
+    this.moved(newPage ? "page" : "focus", dir, now);
+    this.showPagination(now);
   }
 
   press(now) {
@@ -254,11 +283,13 @@ HMI.Navigator = class {
       this.stack.push({ row: this.row, focus: this.focus, pageIndex: this.pageIndex });
       this.row = what.slice(5);
       this.focus = this.preselect(this.row); // E62
+      this.moved("open", 1, now);
     } else if (what === "back") {
       this.leave(station.page, now);
       const prev = this.stack.pop();
       if (prev) { this.row = prev.row; this.focus = prev.focus; this.pageIndex = prev.pageIndex; }
       else { this.row = this.st.home.row; this.focus = this.homeFocus(); }
+      this.moved("back", -1, now);
     } else {
       this.sim.command(what, now);
     }
@@ -274,13 +305,13 @@ HMI.Navigator = class {
     }
     if (this.display === "on" && !this.sim.keepsAwake() && now - this.lastInput >= this.timeoutMs) {
       if (this.homeLit()) {
-        if (this.row !== this.st.home.row || this.focus !== this.homeFocus()) this.goHome(now);
+        if (this.row !== this.st.home.row || this.focus !== this.homeFocus()) { this.goHome(now); this.moved("jump", 0, now); }
         this.lastInput = now;
       } else {
         this.display = "fading"; this.fadeStart = now;
       }
     }
-    if (this.display === "fading" && now - this.fadeStart >= HMI.Navigator.FADE_MS) {
+    if (this.display === "fading" && now - this.fadeStart >= this.fadeMs) {
       this.display = "dark";
       this.goHome(now);
     }
@@ -326,16 +357,12 @@ HMI.Navigator = class {
 
   // Everything the drawing needs, nothing it has to work out itself.
   view(now) {
-    const N = HMI.Navigator;
     const s = this.current();
     const page = s.page;
-    const dt = now - this.paginationAt;
-    let pagAlpha = 0;
-    if (dt < N.PAGINATION_HOLD_MS) pagAlpha = 1;
-    else if (dt < N.PAGINATION_HOLD_MS + N.PAGINATION_FADE_MS) pagAlpha = 1 - (dt - N.PAGINATION_HOLD_MS) / N.PAGINATION_FADE_MS;
+    let pagAlpha = this.paginationLevel(now);
+    if (this.pagInMs > 0) pagAlpha *= Math.max(0, Math.min(1, (now - this.paginationShown) / this.pagInMs));
     let brightness = this.display === "on" ? 1 : 0;
-    if (this.display === "fading") brightness = Math.max(0, 1 - (now - this.fadeStart) / N.FADE_MS);
-    const bouncing = this.bounce && now - this.bounce.t < N.BOUNCE_MS;
+    if (this.display === "fading") brightness = this.fadeMs > 0 ? Math.max(0, 1 - (now - this.fadeStart) / this.fadeMs) : 0;
     return {
       display: this.display,
       brightness,
@@ -353,7 +380,6 @@ HMI.Navigator = class {
       countdown: page.countdown ? this.sim.countdown(page.countdown, now) : null,
       backTo: page.kind === "back" ? this.backTarget(now) : null,
       paginationAlpha: pagAlpha,
-      bounce: bouncing ? this.bounce.dir : 0,
     };
   }
 };

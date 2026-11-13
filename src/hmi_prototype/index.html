@@ -67,6 +67,9 @@
         <tr><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>press, holding is one press</td></tr>
         <tr><td>Click on the matrix</td><td>press</td></tr>
         <tr><td>Mouse wheel</td><td>turn, mode below</td></tr>
+        <tr><td><kbd>P</kbd></td><td>pause and go on</td></tr>
+        <tr><td><kbd>.</kbd></td><td>one frame further (pauses first)</td></tr>
+        <tr><td><kbd>S</kbd></td><td>slow motion 1× · ½× · ¼× · ⅒×</td></tr>
       </table>
       <div class="field"><div class="field-label">Mouse wheel</div><div id="wheel"></div>
         <div class="field-hint">Mouse: every event one detent · Trackpad: small events summed up</div></div>
@@ -85,6 +88,13 @@
         <div class="bezel" id="bezel">
           <canvas id="matrix" aria-label="LED matrix 64 by 32 pixels"></canvas>
         </div>
+      </div>
+      <!-- Slow motion, pause and single frames, to judge a transition (clock.js) -->
+      <div class="playback" id="playback" aria-label="Playback">
+        <div id="speed"></div>
+        <button type="button" class="btn" id="pause" title="Pause and go on (P)">❚❚ Pause</button>
+        <button type="button" class="btn" id="step" title="One frame of the panel further (.)">Frame ›</button>
+        <span id="motion-now" class="motion-now" title="What moves right now, counted in frames of the panel"></span>
       </div>
       <div class="statusline">
         <div class="chain" id="chain" aria-label="Focus chain of the current row"></div>
@@ -114,12 +124,14 @@
   <aside class="col col-right" id="right" aria-label="Design options">
     <div id="variants-host"></div>
     <div id="timing-host"></div>
+    <div id="motion-host"></div>
     <div id="config-host"></div>
 
   </aside>
 </div>
 
 <script src="js/config.js"></script>
+<script src="js/clock.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/url_state.js"></script>
 <script src="js/variants.js"></script>
@@ -129,6 +141,7 @@
 <script src="js/test_scene.js"></script>
 <script src="js/font_placeholder.js"></script>
 <script src="js/layout.js"></script>
+<script src="js/motion.js"></script>
 <script src="js/blocks.js"></script>
 <script src="js/structures/variant_a.js"></script>
 <script src="js/device_sim.js"></script>

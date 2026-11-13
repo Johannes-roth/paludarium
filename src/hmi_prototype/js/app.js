@@ -9,6 +9,8 @@
 //   right     the design options: variants, zones, blocks, timeout, saved
 //   Emulator  a panel under the button in the top bar: matrix, hardware
 //             limits, input. How the browser shows the panel, not the design
+//   playback  under the matrix: slow motion, pause and single frames, to
+//             judge a transition frame by frame (clock.js)
 //
 // Every choice is remembered (store.js) and restored at the start.
 "use strict";
@@ -51,6 +53,7 @@
     onOverlay: (on) => { overlay.visible = on; HMI.urlState.set("grid", on ? "1" : null); },
   });
   HMI.variantPanel.mountTiming($("timing-host"));
+  HMI.variantPanel.mountMotion($("motion-host"));
   HMI.variantPanel.mountSaved($("config-host"));
 
   // ---- tabs -------------------------------------------------------------------
@@ -169,7 +172,8 @@
   });
 
   $("fps").appendChild(u.segmented([60, 30, 24, 15, 10].map((f) => ({ value: String(f), label: String(f) })),
-    String(state.fps), (v) => { state.fps = +v; keepEm({ fps: state.fps }); summaries(); }));
+    String(state.fps), (v) => { state.fps = +v; HMI.clock.setFps(state.fps); keepEm({ fps: state.fps }); summaries(); }));
+  HMI.clock.setFps(state.fps);
   function applyBits() {
     matrix.grayBits = +$("bits").value;
     $("bits-out").textContent = matrix.grayBits + " bit = " + Math.pow(2, matrix.grayBits) + " levels";
@@ -236,7 +240,38 @@
   HMI.variants.onChange(() => {
     store.saveDesign();
     summaries();
-    if (map && tab === "map") map.draw(performance.now());
+    if (map && tab === "map") map.draw(HMI.clock.now());
+  });
+
+  // ---- playback under the matrix: slow motion, pause, single frames ------------
+  // Not saved: the tool always opens at normal speed.
+  const clock = HMI.clock;
+  const speedLabel = (s) => (s === 1 ? "1×" : s === 0.5 ? "½×" : s === 0.25 ? "¼×" : "⅒×");
+  const speedSeg = u.segmented(clock.SPEEDS.map((s) => ({ value: String(s), label: speedLabel(s), title: s === 1 ? "Normal speed" : "Slow motion: every frame of the panel is held " + Math.round(1 / s) + " times as long" })),
+    String(clock.speed), (v) => clock.setSpeed(+v));
+  $("speed").appendChild(speedSeg);
+  $("pause").addEventListener("click", (e) => { e.currentTarget.blur(); clock.setPaused(!clock.paused); });
+  $("step").addEventListener("click", (e) => { e.currentTarget.blur(); clock.step(); });
+  function syncPlayback() {
+    speedSeg.set(String(clock.speed));
+    $("pause").textContent = clock.paused ? "▶ Play" : "❚❚ Pause";
+    $("pause").setAttribute("aria-pressed", String(clock.paused));
+    $("step").disabled = !clock.paused;
+    $("playback").dataset.slow = String(clock.paused || clock.speed !== 1);
+  }
+  clock.onChange(syncPlayback);
+  syncPlayback();
+  // P pauses, the period key moves on by one frame, S slows down step by step.
+  window.addEventListener("keydown", (e) => {
+    const t = e.target;
+    if (e.ctrlKey || e.metaKey || e.altKey || (t && (t.tagName === "INPUT" || t.tagName === "SELECT" || t.tagName === "TEXTAREA"))) return;
+    if (e.key === "p" || e.key === "P") { e.preventDefault(); clock.setPaused(!clock.paused); }
+    else if (e.key === ".") { e.preventDefault(); if (!clock.paused) clock.setPaused(true); else clock.step(); }
+    else if (e.key === "s" || e.key === "S") {
+      e.preventDefault();
+      const i = clock.SPEEDS.indexOf(clock.speed);
+      clock.setSpeed(clock.SPEEDS[(i + 1) % clock.SPEEDS.length]);
+    }
   });
 
   input.onTurn = (dir) => { state.detents += dir; scene.turn(dir); };
@@ -285,27 +320,48 @@
     if ($("over").textContent !== t) $("over").textContent = t;
   }
 
+  // What moves right now, under the matrix: e.g. “page change · frame 4 of 12”.
+  const EL_NAMES = {};
+  for (const e of HMI.variants.MOTION_ELEMENTS) EL_NAMES[e.id] = e.label.toLowerCase();
+  function motionLine(list) {
+    const parts = list.map((a) => a.out ? "fade out " + Math.round(a.p * 100) + " %"
+      : EL_NAMES[a.el] + " · frame " + Math.min(a.frame, a.frames) + " of " + a.frames);
+    if (clock.paused) parts.unshift("paused");
+    else if (clock.speed !== 1) parts.unshift(speedLabel(clock.speed));
+    const t = parts.join(" · ");
+    if ($("motion-now").textContent !== t) $("motion-now").textContent = t;
+  }
+
   // ---- frame loop -------------------------------------------------------------
-  // requestAnimationFrame runs at the rate of the screen, a new frame is drawn
-  // only when 1/fps has passed, so a low frame rate looks as it would on the panel.
-  let last = 0, frames = 0, fpsTime = 0, measured = 0;
-  function loop(now) {
+  // requestAnimationFrame runs at the rate of the screen. A new frame is drawn
+  // only when the clock (clock.js) has moved on by 1/fps, so a low frame rate
+  // looks as it would on the panel, and in slow motion every frame of the
+  // panel is held longer instead of new frames being made up in between.
+  // While paused the same moment is drawn again now and then, so that a
+  // switched variant still shows.
+  let lastV = -Infinity, lastReal = 0, frames = 0, fpsTime = 0, measured = 0;
+  function loop(real) {
     requestAnimationFrame(loop);
     const interval = 1000 / state.fps;
-    if (now - last < interval - 0.5) return;
-    last = now;
+    const now = clock.now();
+    const due = now - lastV >= interval - 0.5;
+    if (!due && !(clock.paused && real - lastReal >= 100)) return;
+    if (due) { lastV = now; frames++; }
+    lastReal = real;
     scene.draw(matrix, now);
     if (tab !== "map") matrix.render();
     overlay.update(tab === "prototype" ? scene.lastFrame : null);
     overflowNote(tab === "prototype" ? scene.lastFrame : null);
     if (map && tab === "map") map.tick(now);
-    frames++;
-    if (now - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = now; }
+    const moving = scene.motionView ? scene.motionView(now) : [];
+    motionLine(moving);
+    HMI.variantPanel.motionTick(moving);
+    if (real - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = real; }
     statusLine(now);
     const extra = scene.status ? " · " + scene.status() : "";
     const w = input.lastWheel;
     const wheel = w.deltaY ? " · wheel " + (+w.deltaY.toFixed(1)) + (w.deltaMode ? " lines" : " px") : "";
-    $("stats").textContent = "detents " + state.detents + " · presses " + state.presses + extra + wheel + " · " + measured + " fps";
+    $("stats").textContent = "detents " + state.detents + " · presses " + state.presses + extra + wheel + " · " + measured + " frames/s";
   }
 
   load();
@@ -316,5 +372,5 @@
   requestAnimationFrame(loop);
 
   // For tests in the browser console and in headless Chrome.
-  HMI.app = { matrix, scenes, input, state, map, showTab, showEmulator, get tab() { return tab; }, get scene() { return scene; } };
+  HMI.app = { matrix, scenes, input, state, map, clock, showTab, showEmulator, get tab() { return tab; }, get scene() { return scene; } };
 })();
