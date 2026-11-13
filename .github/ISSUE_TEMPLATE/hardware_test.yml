@@ -1,0 +1,34 @@
+name: Hardware test
+description: A test or measurement the user does at the hardware (breadboard, tank, enclosure).
+title: "Test: "
+labels: ["breadboard-test", "hardware"]
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: What is connected how, which tools are needed (multimeter, oscilloscope, load), what to watch out for.
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: Expectation
+      description: What should happen, with values. Counts as passed when …
+    validations:
+      required: true
+  - type: textarea
+    id: decision
+    attributes:
+      label: Decision after the result
+      description: Only if the result sets a limit or calls for a decision. It is made before the issue is closed (a limit by the user, E159) or goes to open_questions as an item (rule 2 in project/doc_rules.md).
+  - type: input
+    id: topic
+    attributes:
+      label: Result goes into
+      description: The file of the topic, e.g. hardware_design/actuators/co2.md
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "**Result:** after the test, write it as a comment on this issue. Claude moves it into the file of the topic and closes the issue."

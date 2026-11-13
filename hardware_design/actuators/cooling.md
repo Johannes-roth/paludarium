@@ -79,13 +79,9 @@ Reverse engineering is not needed in the strict sense: the original controller i
 
 ## To find out when opening
 
-- [ ] **Peltier element:** according to DYT a **custom part from the supplier**, not a standard type, power approx. 75 W `[DYT, email 28.10.2026]`. So a datasheet is not to be expected. Determine ourselves: one or two elements, imprint on the edge (if present), current at 12 V in operation, internal resistance.
-- [ ] **How the original controller switches:** relay or MOSFET, only on/off or PWM. Best measured in operation before disassembling it (voltage at the Peltier element, current).
+Results from opening the device. The open points, together with the reference measurement of step 1 of the plan, are in issue [#141](https://github.com/Johannes-roth/paludarium/issues/141), their results come here.
+
 - [x] **Does the original controller limit the running time?** No. According to Zensui there is no protective device, the unit keeps running (email 26.10.2026).
-- [ ] **Fan:** size and depth, connector (2-, 3- or 4-pin), voltage. Does an NF-A12x25 (120 × 25 mm) fit the frame?
-- [ ] **Other sensors or protective components:** thermal switch at the heat sink, NTC at the cold block? **Keep any thermal switch that is present** and wire it in series.
-- [ ] **Structure of the cold side:** how is the Peltier element clamped between the heat sink and the pipe block? Thermal paste, insulation, sealing against condensation.
-- [ ] **How deep do the pipes dip in,** and how much of them must be under water?
 
 ## Electrics
 
@@ -115,7 +111,7 @@ Electrically, any Peltier element can be reversed in polarity. Then the pipes ge
 
 ## Mechanics and installation location
 
-- **Pipes in filter chamber 2.** According to the manufacturer, three sponges sit there, the top one is the coarse filter ([paludarium](../../industrial_design/paludarium.md)). Whether the four pipes fit alongside them, or sponges need to be shortened or rearranged, is open ([open_questions](../../project/open_questions.md), “Space in filter chamber 2”). It will be tight. The heater sits in the passage between K1 and K2 (E71).
+- **Pipes in filter chamber 2.** According to the manufacturer, three sponges sit there, the top one is the coarse filter ([paludarium](../../industrial_design/paludarium.md)). Whether the four pipes fit alongside them, or sponges need to be shortened or rearranged, is checked in issue [#213](https://github.com/Johannes-roth/paludarium/issues/213). It will be tight. The heater sits in the passage between K1 and K2 (E71).
 - **Do not put the temperature probes directly next to the pipes** and not next to the heater, otherwise they measure the local cold or heat instead of the tank temperature.
 - **Condensation in cooling mode:** the pipe block and the pipes above the waterline are cold and fog up. What runs down the pipes drips into the tank. For the pipe block in the bridge and the electronics underneath there is a gutter ([enclosure](../../industrial_design/enclosure.md)). Insulate the cold side (the original has a black foam plate there).
 - **Our own enclosure is a backpack behind the tank** (E78), the rest of the electronics sits under the heat sink. Consequences for condensation, fog from K1 and exhaust air are in [enclosure](../../industrial_design/enclosure.md).

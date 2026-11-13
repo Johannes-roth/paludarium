@@ -109,7 +109,7 @@ Shipping €14.95 net, delivery 04.11. (user's cart).
 
 **Encoder:** Planned was the E33-VT652-M45T with 16 detents (RS 241-2353). The cart contained the VT6C2, the user kept it on purpose (E120): same pins and same circuitry, only twice as many detents. The firmware therefore counts 2 instead of 4 edges per step ([FW-H04](../../software_design/requirements/firmware.md#fw-h04)). RS describes the shaft differently from Farnell. What counts is the manufacturer part number **M45T** (shaft type 45, [encoder](../display_and_controls/encoder.md)). The power supply costs €122.36 at RS instead of €75.65 at DigiKey (user, 30.10.) and therefore stays with DigiKey.
 
-**Fuse holder:** Found by the user, 30.10.2026. Meets E49: 5 × 20 mm, for soldering in, pitch 15 mm, according to Würth 20 A to UL (E49 calculates with the UL rating), with cover. Not the variant **with** polarization pin (696105003002): The pin needs an additional hole at a fixed position, which may not lie on the perfboard grid. To VDE the holder is approved only for 6.3 A. For Prio 1–4 that is enough (largest fuse 4 A), for F2 (Peltier, Prio 6) the check from [open_questions](../../project/open_questions.md) applies: if the holder gets warm in operation, switch to a holder with 10 A.
+**Fuse holder:** Found by the user, 30.10.2026. Meets E49: 5 × 20 mm, for soldering in, pitch 15 mm, according to Würth 20 A to UL (E49 calculates with the UL rating), with cover. Not the variant **with** polarization pin (696105003002): The pin needs an additional hole at a fixed position, which may not lie on the perfboard grid. To VDE the holder is approved only for 6.3 A. For Prio 1–4 that is enough (largest fuse 4 A), for F2 (Peltier, Prio 6) the check in issue [#202](https://github.com/Johannes-roth/paludarium/issues/202) applies: if the holder gets warm in operation, switch to a holder with 10 A.
 
 Substitute if not available: Wittko ([10 pieces, pitch 15 mm, 10 A, with cover](https://wittko.eu/product-10-stueck-sicherungshalter-5x20mm-fuer-printmontage-rm-15-mm-10-a-250-v)) or type BLX-A (approved in E49, pitch approx. 22.3 mm). Search terms: “Sicherungshalter 5x20 Print”, “PCB fuse holder 5x20mm cover”, plus “RM 15”. What to look for: 5 × 20 mm, for soldering in, two leads 15 mm apart, 10 A, with cover (with brands often separate), leads thin enough for the perfboard.
 
@@ -118,7 +118,7 @@ Substitute if not available: Wittko ([10 pieces, pitch 15 mm, 10 A, with cover](
 Only what the user has checked personally (date in brackets).
 
 - **LED matrix** Houkem P1.25 64 × 32, **three modules**, module 1 with dark pixels in the top left corner, modules 2 and 3 without errors (03.11., [led_matrix](../display_and_controls/led_matrix.md)), with **power cable** (28.10., unterminated wires at the other end).
-- **HUB75 ribbon cable** W2 (03.11., measured through, see “Check when unpacking”).
+- **HUB75 ribbon cable** W2 (03.11., measured through, see “Check when unpacking” below).
 - **Board** ESP32-S3-DevKitC-1 N16R8, clone, pack of 2 (02.11., pinout checked, the other checks in the connection table, group C).
 - **Calibration solution** for the conductivity (30.10.).
 - **CO2 set** with 12 V solenoid valve (01.11., [co2](../actuators/co2.md)).
@@ -181,17 +181,9 @@ According to the user (31.10.2026), these small items should be in the workshop.
 
 ## Check when unpacking
 
-- [ ] **Board clone:** 44 pins in the order of the original (checked on 02.11.2026, matches), pin of the RGB LED, solder jumper between USB and 5 V pin open, position of the antenna solder jumper on the module (at “external”: screw on the antenna before the Wi-Fi runs), flash and PSRAM at the first connection. Everything in the connection table, group C. If the pinout does not match, do not install it.
-- [ ] **Supplied items:** Gravity cables with KIT0021 and SEN0205, adapter cable with DFR0523, pin headers with the Pololu and Adafruit modules, screw terminals with the INA219, connector on the leak sensor 4965 (according to Adafruit a 3-pin pin header, E99, connection table). If something is missing, reorder it before the assembly.
-- [ ] **D4184 (pack of 8):** two chips marked “D4184” and with the logo of Alpha & Omega, no optocoupler. The product photos do not necessarily show the delivered version. Measure every module and test it under load ([open_questions](../../project/open_questions.md)). Swap whatever fails for a spare module. The pack of 16 goes back, do not mix them.
-- [ ] **Fuses:** F7 and F8 fast-acting (Littelfuse 217), all others time-delay (213).
-- [ ] **Perfboard:** Put the solder pins of the power input terminal (MKDS 3) and of the fuse holders into a leftover piece. If they do not fit, drill out. Do the fuse holders sit without force, and do contacts and cover seem solid?
-- [ ] **Encoder:** E33-VT6C2-M45T (shaft type 45).
-- [ ] **Piezo:** PUI AT-2440-TWT-R, plus marking on the housing at R29 (connection table, E06).
+The checks are in issue [#139](https://github.com/Johannes-roth/paludarium/issues/139), their results come here.
+
 - [x] **Ribbon cable:** Check pin 1 at both ends for continuity. Result (03.11.2026): measured without power from the socket at the panel end through the cable to the GPIO at the ESP32, pin 1 is the red core, pins 1, 3, 5, 6, 7, 12 and the GND pins 4, 8, 16 are correct.
-- [ ] **RTC:** Read off the order of the pins on the module, cut the socket header X9 to match.
-- [ ] **INA219 for U14:** Close solder jumper A0 (address 0x41).
-- [ ] **IEC power cord:** Does 0.9 m reach the outlet?
 
 ## So that nothing is missing
 

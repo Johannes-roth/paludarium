@@ -113,7 +113,7 @@ Applies to a device that has only one user. There are no functions for it on the
 
 ## Test early on the prototype
 
-Apple ecosystems like to hold surprises at such points. What the firmware must show on the prototype (device type, the sensor after a restart, pairing again after erasing over USB) is in the criteria of the [Apple Home requirements](requirements/apple_home.md). What only concerns Apple (the sensor as a reliable trigger, how the Home app shows the open sensor, “Waking Up” with sleep mode ended manually and running “Start day” without asking, the speed of the chain) is in [open_questions](../project/open_questions.md#test-early-on-the-prototype).
+Apple ecosystems like to hold surprises at such points. What the firmware must show on the prototype (device type, the sensor after a restart, pairing again after erasing over USB) is in the criteria of the [Apple Home requirements](requirements/apple_home.md). What only concerns Apple (the sensor as a reliable trigger, how the Home app shows the open sensor, “Waking Up” with sleep mode ended manually and running “Start day” without asking, the speed of the chain) is in the issues [#143](https://github.com/Johannes-roth/paludarium/issues/143), [#146](https://github.com/Johannes-roth/paludarium/issues/146), [#144](https://github.com/Johannes-roth/paludarium/issues/144) and [#145](https://github.com/Johannes-roth/paludarium/issues/145).
 
 ## Sources
 

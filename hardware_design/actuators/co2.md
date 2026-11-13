@@ -48,10 +48,10 @@ Cartridge ─► Pressure regulator (gauge: cylinder pressure) ─► Needle val
 
 - **Purely time-controlled** (E33), no feedback via pH.
 - **CO2 starts with the start of the day, no lead time.** Off before lights-out, never at night ([FW-O02](../../software_design/requirements/firmware.md#fw-o02)).
-- Background: the rule of thumb from the aquarium hobby is CO2 approx. 1 h before lights-on, because the concentration first has to build up. But the start of the day follows waking up (E18, E19), so the device only knows the time with the event. A lead time would complicate the logic and brings little here: at approx. 12 L of water ([paludarium](../../industrial_design/paludarium.md)) the target concentration is presumably reached within roughly 45–60 min `[estimate]`, the daily curve with the pH handheld meter shows it ([open_questions](../../project/open_questions.md), “Set the CO2 amount”), and the emersed plants are not affected by it at all. **Deliberately accepted:** in the first hour of light there is still little CO2 in the water. Re-evaluate if there are algae problems.
+- Background: the rule of thumb from the aquarium hobby is CO2 approx. 1 h before lights-on, because the concentration first has to build up. But the start of the day follows waking up (E18, E19), so the device only knows the time with the event. A lead time would complicate the logic and brings little here: at approx. 12 L of water ([paludarium](../../industrial_design/paludarium.md)) the target concentration is presumably reached within roughly 45–60 min `[estimate]`, the daily curve with the pH handheld meter shows it (issue [#166](https://github.com/Johannes-roth/paludarium/issues/166)), and the emersed plants are not affected by it at all. **Deliberately accepted:** in the first hour of light there is still little CO2 in the water. Re-evaluate if there are algae problems.
 - **The shrimp (Caridina) take priority over plant growth.** They react sensitively to too much CO2 and to pH swings. So: dose low (Easy), do not reduce surface movement, no CO2 overnight. Warning signs: shrimp gather at the surface or become sluggish → close the valve, turn the needle valve down.
 - **Safe state: valve closed.** Nothing is made up after a fault (E9).
-- The most important barrier against overdose remains the **conservatively set needle valve**: the setting must be safe even with the solenoid valve permanently open (E7, [open_questions](../../project/open_questions.md)).
+- The most important barrier against overdose remains the **conservatively set needle valve**: the setting must be safe even with the solenoid valve permanently open (E7, issue [#167](https://github.com/Johannes-roth/paludarium/issues/167)).
 
 ## Cartridges and running time
 
@@ -77,10 +77,6 @@ Basis: Tropica table for 10 L, converted to 16 g (16 / 95 = 0.168) and corrected
 
 ## Checks on the set
 
+Results of the checks on the set. The open checks are in issue [#140](https://github.com/Johannes-roth/paludarium/issues/140), their results come here.
+
 - [x] Barrel connector: 5.5 × 2.1 mm (measured 27.10.2026, same as the Mistflow)
-- [ ] Measure the polarity of the supplied power supply.
-- [ ] Measure the coil current, warming after several hours of continuous operation. Afterward lower F6 from 2 to 1 A if needed ([power_supply](../power_supply.md), “Fusing”).
-- [ ] Tube size of the push-in fittings (probably 4/6 mm) and connection of the check valve.
-- [ ] Is a 5/8 UNF adapter included?
-- [ ] Check all connections for leaks with soapy water.
-- [ ] Does the solenoid valve close cleanly (no bubbles in the counter when the valve is closed)?
