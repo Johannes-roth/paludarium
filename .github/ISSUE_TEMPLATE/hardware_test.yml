@@ -18,12 +18,17 @@ body:
     validations:
       required: true
   - type: textarea
-    id: result
+    id: decision
     attributes:
-      label: Result
-      description: Filled in after the test. Claude moves the result into the file of the topic (named below) and closes the issue.
+      label: Decision after the result
+      description: Only if the result sets a limit or calls for a decision. It is made before the issue is closed (a limit by the user, E159) or goes to open_questions as an item (rule 2 in project/doc_rules.md).
   - type: input
     id: topic
     attributes:
       label: Result goes into
       description: The file of the topic, e.g. hardware_design/actuators/co2.md
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: "**Result:** after the test, write it as a comment on this issue. Claude moves it into the file of the topic and closes the issue."

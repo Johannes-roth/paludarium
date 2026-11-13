@@ -37,7 +37,7 @@ Fertig ist die Aufgabe, wenn: [prüfbare Liste, z. B. PR offen, Tests grün,
 build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_questions gelöscht.]
 ```
 
-**A task from an issue:** if the task is a GitHub issue, its number is enough, e.g. “Bearbeite #136.” The issue holds goal and condition for “done”, Claude reads it and closes it with the PR (“Closes #136”). A test at the hardware is done by you: write the result into the issue (field “Result”), then give Claude the line “Trag das Ergebnis aus #160 ein.”
+**A task from an issue:** if the task is a GitHub issue, its number is enough, e.g. “Bearbeite #136.” The issue holds goal and condition for “done”, Claude reads it and closes it with the PR (“Closes #136”). A test at the hardware is done by you: write the result as a comment on the issue, then give Claude the line “Trag das Ergebnis aus #160 ein.”
 
 **Good conditions for “done”** can be checked: “Tests laufen grün”, “`build.py` meldet keine Hinweise”, “jede Anforderung hat ein Prüfkriterium”. Bad are conditions such as “sieht gut aus” or “ist ordentlich”.
 

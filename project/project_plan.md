@@ -16,13 +16,13 @@ The project is carried out in an **agile** way (E72): not starting with the perf
 - **Expensive imports come late:** The Peltier cooler (Taiwan or Singapore) and the heater (Japan or USA) are expensive to import. Heating and cooling therefore come last, with their own stage plan (see below).
 - Open questions about the plan are, like all open questions, in [open_questions](open_questions.md).
 - **Which connection belongs to which priority** is shown by the column “Prio” of the [connection table](../hardware_design/connection_table.md). The order list is made from it.
-- **Every priority and stage of this plan is a milestone on GitHub** (M0 foundation, M1–M5 hardware Prio 1–5, M6–M9 software Prio 2–5, T1–T4 the temperature stages, HMI the work package), its tasks are [issues](https://github.com/Johannes-roth/paludarium/milestones) (E134, rule 2 in [doc_rules](doc_rules.md)).
+- **Every priority and stage of this plan is a milestone on GitHub** (M0 foundation, M1 hardware Prio 1 and software Prio 1, M2–M5 hardware Prio 2–5, M6–M9 software Prio 2–5, T1–T4 the temperature stages, HMI the work package), its tasks are [issues](https://github.com/Johannes-roth/paludarium/milestones) (E134, rule 2 in [doc_rules](doc_rules.md)).
 
 ## Path to the order
 
 Goal: finish the hardware check and order parts, without detours (E107).
 
-**Steps 1 to 4 and 7 are done:** the technical review in four steps, with gaps (report in the [archive](../archive/15_review_protokoll.md), what it did not check or only roughly checked in [open_questions](open_questions.md), “Review”), the order of Prio 1–4 on 31.10.2026 ([order list](../hardware_design/procurement/order_list.md)), and the decision on the proposals from the second look before the first code that switches loads (E140–E150, PR #93). AA-01, AA-16 and the conformal coating from AA-17 wait for tests on the breadboard ([open_questions](open_questions.md), “Review”).
+**Steps 1 to 4 and 7 are done:** the technical review in four steps, with gaps (report in the [archive](../archive/15_review_protokoll.md), what it did not check or only roughly checked as issues listed at the top of [review](review.md), paragraph “When”), the order of Prio 1–4 on 31.10.2026 ([order list](../hardware_design/procurement/order_list.md)), and the decision on the proposals from the second look before the first code that switches loads (E140–E150, PR #93). AA-01, AA-16 and the conformal coating from AA-17 wait for tests on the breadboard ([open_questions](open_questions.md), “Review”).
 
 | Step | What | Status |
 |---|---|---|
