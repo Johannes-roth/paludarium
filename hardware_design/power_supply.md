@@ -127,7 +127,7 @@ The GST220A12 delivers at most approx. 16–20 A and then switches off briefly (
 
 - **Small branches (F3–F6, F1):** On a short circuit, 3 to 10 times the rated value flows. The time-delay fuses (ordered: Littelfuse 213) then need 0.15–3 s at 4 times the rated current and 0.02–0.3 s at 10 times. Whether they blow before the power supply goes into hiccup mode is not established (AA-01, test in issue [#190](https://github.com/Johannes-roth/paludarium/issues/190)). If they do, the rest keeps running.
 - **Peltier branch (F2, 10 A):** Here only 1.5 to 2 times flows. The power supply probably goes into hiccup mode before the fuse blows. Then **the whole device** briefly restarts, including the 5 V circuit. That is harmless, because the main switch is off at the restart and the power supply recovers. Another power supply would hardly change this.
-- **Firmware:** If the ESP32 enables again after the restart, a permanent short circuit comes back, and a loop arises that the watchdog does not count. The ESP32 has to detect it itself and lock out after a few attempts (E48, procedure in [watchdog_main_switch](watchdog_main_switch.md#special-case-restart-caused-by-a-short-circuit), test in issue [#163](https://github.com/Johannes-roth/paludarium/issues/163)).
+- **Firmware:** If the ESP32 enables again after the restart, a permanent short circuit comes back, and a loop arises that the watchdog does not count. The ESP32 has to detect it itself and lock out after a few attempts (E48, procedure in [watchdog_main_switch](watchdog_main_switch.md#special-case-restart-caused-by-a-short-circuit), test in the criterion of [FW-S19](../software_design/requirements/firmware.md#fw-s19)).
 
 ### Soft start of the main switch
 
