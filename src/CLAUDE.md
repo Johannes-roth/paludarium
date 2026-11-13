@@ -24,4 +24,4 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 ## Done
 
-A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog and runs their unit tests. `main` takes changes only by PR with the CI passing. Build warnings are errors.
+A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog and runs their unit tests. Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.

@@ -1,6 +1,6 @@
 # CI: builds and tests firmware and watchdog on every pull request and on
-# main (D3b in project/project_plan.md). The job "ci" collects the result and
-# is the check that branch protection requires for main.
+# main (D3b in project/project_plan.md). The job "ci" collects the result:
+# a PR is merged only when it passes (src/CLAUDE.md).
 name: CI
 
 on:

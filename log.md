@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-14
 
-- **New** (PR #235, part D, step D3b): skeleton of firmware and watchdog with unit tests, CI and branch protection for `main`, [`src/CLAUDE.md`](src/CLAUDE.md) with the commands, the format of the serial console as [FW-L09](software_design/requirements/firmware.md#fw-l09) in the [firmware README](src/firmware/README.md#output-on-the-serial-console), D3b done in the [project_plan](project/project_plan.md#part-d-preparation-for-the-code) (E221, E222, E225).
+- **New** (PR #235, part D, step D3b): skeleton of firmware and watchdog with unit tests and CI (no branch protection: GitHub Free has none for private repos), [`src/CLAUDE.md`](src/CLAUDE.md) with the commands, the format of the serial console as [FW-L09](software_design/requirements/firmware.md#fw-l09) in the [firmware README](src/firmware/README.md#output-on-the-serial-console), D3b done in the [project_plan](project/project_plan.md#part-d-preparation-for-the-code) (E221, E222, E225).
 
 ## 2026-11-13
 
