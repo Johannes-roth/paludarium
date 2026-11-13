@@ -26,6 +26,10 @@
 //                  the title and the buttons, a press on the title leaves the
 //                  page again. While inside, the pagination is not shown
 //                  (user, 13.11.2026)
+//   results        turn() and press() return what the input did, for the
+//                  protocol of the tasks (tasks.js): "wake", "endstop",
+//                  "page", "focus", "nothing", "enter", "leave", "open:<row>",
+//                  "back" or the command sent to the simulated device
 "use strict";
 
 HMI.Navigator = class {
@@ -281,14 +285,14 @@ HMI.Navigator = class {
   }
 
   turn(dir, now) {
-    if (!this.beginInput(now)) return;
+    if (!this.beginInput(now)) return "wake";
     const chain = this.chain(this.row);
     const i = chain.findIndex((s) => s.id === this.focus);
     const j = i + dir;
     if (j < 0 || j >= chain.length) {
       this.sound("end stop", now);
       this.moved("endstop", dir, now);
-      return;
+      return "endstop";
     }
     const newPage = chain[j].page !== chain[i].page;
     if (newPage) this.leave(chain[i].page, now); // E65
@@ -297,21 +301,24 @@ HMI.Navigator = class {
     this.sound("detent", now);
     this.moved(newPage ? "page" : "focus", dir, now);
     this.showPagination(now);
+    return newPage ? "page" : "focus";
   }
 
   press(now) {
-    if (!this.beginInput(now)) return;
+    if (!this.beginInput(now)) return "wake";
     const s = this.current();
-    if (!s || !s.pressable) return; // E61: a page without a button does nothing
+    if (!s || !s.pressable) return "nothing"; // E61: a page without a button does nothing
     this.sound("click", now);
-    if (!s.button && this.inside) { this.inside = null; this.moved("focus", -1, now); this.showPagination(now); return; } // leaves the page
+    if (!s.button && this.inside) { this.inside = null; this.moved("focus", -1, now); this.showPagination(now); return "leave"; } // leaves the page
     if (!s.button && this.enterable(s.page)) {                    // enters the page: the focus on its first button
       this.inside = s.id;
       this.focus = this.chain(this.row)[1].id;
       this.moved("focus", 1, now);
-      return;
+      return "enter";
     }
-    this.run(s.button ? s.button.do : s.page.do, s, now);
+    const what = s.button ? s.button.do : s.page.do;
+    this.run(what, s, now);
+    return what;
   }
 
   run(what, station, now) {
