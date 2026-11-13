@@ -7,8 +7,8 @@
 //                the system and on acceleration, so the size is ignored.
 //     "trackpad" a trackpad sends a stream of small events, they are summed
 //                up and every 100 pixels of scrolling are one detent.
-// Keys work wherever the focus is, except in the sliders of the panel; the
-// panel gives the focus back after every change (app.js).
+// Keys work wherever the focus is, except in a slider being dragged; every
+// control gives the focus back after a change (ui.js, app.js).
 "use strict";
 
 HMI.Input = class {

@@ -340,6 +340,36 @@ test("opening the component test from the map leaves the part on when asked, and
   assert.strictEqual(x.sim.testPart, null);
 });
 
+test("status line: the focus chain names pages and buttons and marks the focus", () => {
+  const x = fresh();
+  x.sim.setAlarm("leak");
+  x.wake();
+  const chain = x.nav.chainView(x.t);
+  assert.strictEqual(JSON.stringify(chain.slice(0, 3).map((s) => s.label)), JSON.stringify(["Water in device", "Seen", "Stop fogger"]));
+  assert.strictEqual(JSON.stringify(chain.slice(0, 3).map((s) => s.button)), JSON.stringify([false, true, true]));
+  assert.strictEqual(chain.filter((s) => s.focus).length, 1);
+  assert.strictEqual(chain.find((s) => s.focus).id, x.nav.focus);
+});
+
+test("status line: what the timeout does next (E64, E176)", () => {
+  const x = fresh();
+  assert.strictEqual(x.nav.timeoutView(x.t).state, "dark");
+  x.wake();
+  x.wait(5000);
+  const v = x.nav.timeoutView(x.t);
+  assert.strictEqual(v.state, "on");
+  assert.ok(Math.abs(v.ms - 10000) <= 200, "about 10 s left: " + v.ms);
+  x.sim.command("start_maintenance", x.t);
+  x.step();
+  assert.strictEqual(x.nav.timeoutView(x.t).state, "home", "away from the maintenance page it goes home");
+  x.wait(15000);
+  assert.strictEqual(x.nav.focus, "carousel/maintenance");
+  assert.strictEqual(x.nav.timeoutView(x.t).why, "maintenance page is home");
+  x.nav.openAt("test/heater/switch", x.t);
+  x.press();
+  assert.strictEqual(x.nav.timeoutView(x.t).state, "held", "a part of the test is on");
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try { fn(); console.log("ok   " + name); }

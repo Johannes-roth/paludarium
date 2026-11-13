@@ -24,6 +24,18 @@ HMI.scenes.test = class {
 
   status() { return "dot at x = " + (this.pos + 1); }
 
+  // Left column of the tab “Test image”: what to look at.
+  mountLeft(col) {
+    const sec = HMI.ui.section("test_about", "What the test image shows", true);
+    sec.body.innerHTML = `<ul class="plain">
+      <li><b>Frame</b> along the edge: exactly 64 × 32 pixels are used. Corners: top left red, top right green, bottom left blue.</li>
+      <li><b>Color bars</b> and a <b>gray ramp</b>: the effect of the gray levels and the brightness under “Hardware limits”.</li>
+      <li><b>Breathing pixel</b> on the right, period 4 s.</li>
+      <li><b>Dot</b> at the bottom: one position per detent, end stop at both ends (E60). A press changes its color.</li>
+    </ul>`;
+    col.appendChild(sec.el);
+  }
+
   draw(m, t) {
     const W = m.w, H = m.h;
     m.clear();

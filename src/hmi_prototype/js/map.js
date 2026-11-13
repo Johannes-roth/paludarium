@@ -1,5 +1,5 @@
-// The overview map (step 3): every structure file as a map of its rows and
-// pages, made from the same data as the prototype, so that both cannot drift
+// The overview map (step 3), the tab “Overview map”: every structure file as
+// a map of its rows and pages, made from the same data as the prototype, so that both cannot drift
 // apart. Every page is a real small 64 × 32 picture, drawn with the same
 // function as the prototype (prototype_scene.js, drawView).
 //
@@ -22,18 +22,32 @@
 "use strict";
 
 HMI.OverviewMap = class {
-  static CELL = 2;          // CSS pixels per LED in the pictures
+  static CELL = 2;          // CSS pixels per LED in the pictures, switchable 2–4
   static REDRAW_MS = 1000;  // pictures (countdowns) and look of the matrix
   static MARK_MS = 200;     // focus and dimming after the prototype
 
   constructor(el, app) {
     this.el = el;
-    this.app = app;          // { matrix, scenes, showScene(key) }
+    this.app = app;          // { matrix, scenes, showScene(key), showTab(name) }
+    this.cell = HMI.OverviewMap.CELL;
     this.cards = [];         // { variant, row, page, el, canvas, matrix, chips: [{ el, station, button }] }
     this.lastDraw = -Infinity;
     this.lastMark = -Infinity;
     this.build();
     window.addEventListener("resize", () => this.drawArrows());
+  }
+
+  // The tab was opened: the arrows need the layout, which a hidden tab lacks.
+  onShow() {
+    this.draw(performance.now());
+    this.mark(performance.now());
+    requestAnimationFrame(() => this.drawArrows());
+  }
+
+  // Size of the pictures in CSS pixels per LED.
+  setCell(n) {
+    this.cell = n;
+    this.build();
   }
 
   // Rows in the order of the map: the home row first, every opened row right
@@ -54,6 +68,12 @@ HMI.OverviewMap = class {
   }
 
   build() {
+    const stop = () => {
+      const s = document.createElement("span");
+      s.className = "map-stop"; s.title = "end stop";
+      s.style.height = (HMI.config.HEIGHT * this.cell) + "px";
+      return s;
+    };
     this.el.innerHTML = "";
     this.cards = [];
     // Fills the labels of the buttons ({alarm_second} and the like).
@@ -84,7 +104,7 @@ HMI.OverviewMap = class {
         pagesEl.className = "map-pages";
         pagesEl.appendChild(stop());
         row.pages.forEach((page, i) => {
-          if (i > 0) { const t = document.createElement("span"); t.className = "map-turn"; t.textContent = "‹ ›"; t.title = "turn"; pagesEl.appendChild(t); }
+          if (i > 0) { const t = document.createElement("span"); t.className = "map-turn"; t.textContent = "‹ ›"; t.title = "turn"; t.style.paddingTop = (12 * this.cell) + "px"; pagesEl.appendChild(t); }
           pagesEl.appendChild(this.card(key, st, rowId, page));
         });
         pagesEl.appendChild(stop());
@@ -98,19 +118,18 @@ HMI.OverviewMap = class {
     this.draw(performance.now());
     // Arrows need the finished layout.
     requestAnimationFrame(() => this.drawArrows());
-
-    function stop() { const s = document.createElement("span"); s.className = "map-stop"; s.title = "end stop"; return s; }
   }
 
   card(variant, st, rowId, page) {
     const el = document.createElement("div");
     el.className = "map-page";
+    el.style.width = (HMI.config.WIDTH * this.cell) + "px";
     const station = rowId + "/" + page.id;
     el.dataset.station = station;
     const canvas = document.createElement("canvas");
     el.appendChild(canvas);
     const m = new HMI.Matrix(canvas);
-    m.setCellSize(HMI.OverviewMap.CELL);
+    m.setCellSize(this.cell);
     const cap = document.createElement("div");
     cap.className = "map-cap";
     cap.textContent = page.id + (page.when ? " · only when " + page.when : "");
@@ -136,9 +155,8 @@ HMI.OverviewMap = class {
   }
 
   open(variant, station, extra) {
-    this.app.showScene("prototype");
     this.app.scenes.prototype.openAt(variant, station, extra);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    if (this.app.showTab) this.app.showTab("prototype"); else this.app.showScene("prototype");
   }
 
   // ---- every frame (app.js), throttled ------------------------------------
