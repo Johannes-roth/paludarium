@@ -80,7 +80,7 @@ HMI.Matrix = class {
           const off = 0.08;
           ctx.fillStyle = rgb(Math.max(r, off * 0.5), Math.max(g, off * 0.5), Math.max(b, off * 0.5));
           ctx.beginPath();
-          ctx.arc((x + 0.5) * cw, (y + 0.5) * ch, Math.min(cw, ch) * 0.38, 0, Math.PI * 2);
+          ctx.arc((x + 0.5) * cw, (y + 0.5) * ch, Math.min(cw, ch) * HMI.Matrix.LED_RADIUS, 0, Math.PI * 2);
           ctx.fill();
         } else {
           if (r === 0 && g === 0 && b === 0) continue;
@@ -115,26 +115,54 @@ HMI.Matrix = class {
     ctx.fillStyle = rgb(0.93 * a, 0.92 * a, 0.89 * a); // warm white plastic
     ctx.fillRect(0, 0, W, H);
 
-    // First the LEDs as sharp squares at full size, then this image blurred:
-    // blurring the small 64 x 32 image directly would leave smoothing artifacts.
+    // First every LED as a round dot at full size, then this image blurred, so
+    // that the light spreads from round sources as from the real LEDs and not
+    // from squares (user, 13.11.2026). Blurring the small 64 x 32 image directly
+    // would leave smoothing artifacts.
     if (this.sharp.width !== W || this.sharp.height !== H) { this.sharp.width = W; this.sharp.height = H; }
-    this.sharpCtx.imageSmoothingEnabled = false;
-    this.sharpCtx.clearRect(0, 0, W, H);
-    this.sharpCtx.drawImage(this.off, 0, 0, W, H);
+    const sc = this.sharpCtx;
+    sc.clearRect(0, 0, W, H);
+    const cw = W / this.w, ch = H / this.h;
+    const dot = Math.min(cw, ch) * HMI.Matrix.LED_RADIUS;
+    for (let y = 0; y < this.h; y++) {
+      for (let x = 0; x < this.w; x++) {
+        const p = (y * this.w + x) * 4;
+        if (d[p] === 0 && d[p + 1] === 0 && d[p + 2] === 0) continue;
+        sc.fillStyle = "rgb(" + d[p] + "," + d[p + 1] + "," + d[p + 2] + ")";
+        sc.beginPath();
+        sc.arc((x + 0.5) * cw, (y + 0.5) * ch, dot, 0, Math.PI * 2);
+        sc.fill();
+      }
+    }
 
-    const pxPerMm = (W / this.w) / HMI.config.PITCH_MM; // device pixels per millimeter
+    const pxPerMm = cw / HMI.config.PITCH_MM; // device pixels per millimeter
     const r = this.diffusionMm * pxPerMm;
+    // A round dot has less light than a full square. The more the plastic
+    // spreads the light, the less the dot shape is seen and the more only the
+    // amount of light counts: the gain rises from 1 (sharp dots) to the ratio
+    // of the areas (light spread over the whole pitch).
+    const areaRatio = (cw * ch) / (Math.PI * dot * dot);
+    const spread = Math.min(1, r / (0.5 * Math.min(cw, ch)));
+    let gain = 1 + (areaRatio - 1) * spread;
     ctx.globalCompositeOperation = "lighter";
     ctx.filter = r > 0 ? "blur(" + r.toFixed(2) + "px)" : "none";
-    ctx.drawImage(this.sharp, 0, 0);
+    while (gain > 0.001) { // "lighter" adds up: draw once per whole step of the gain
+      ctx.globalAlpha = Math.min(1, gain);
+      ctx.drawImage(this.sharp, 0, 0);
+      gain -= 1;
+    }
     if (r > 0) {
-      ctx.globalAlpha = 0.25; // faint halo around bright areas
+      ctx.globalAlpha = 0.25 * areaRatio * spread; // faint halo around bright areas
       ctx.filter = "blur(" + (r * 4).toFixed(2) + "px)";
       ctx.drawImage(this.sharp, 0, 0);
     }
     ctx.restore();
   }
 };
+
+// Radius of one LED as a share of the pitch, in the LED look and as the light
+// source of the diffused look. Placeholder until a look at the real panel.
+HMI.Matrix.LED_RADIUS = 0.38;
 
 function rgb(r, g, b) {
   return "rgb(" + Math.round(r * 255) + "," + Math.round(g * 255) + "," + Math.round(b * 255) + ")";

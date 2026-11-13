@@ -83,6 +83,84 @@ HMI.Navigator = class {
     return (text || "").replace(/\{([^}]+)\}/g, (_, key) => this.sim.text(key, now));
   }
 
+  // ---- the structure as a graph (also for the overview map) ---------------
+  // Where every row is opened from: rowId -> { row, station, page, button },
+  // found breadth first from the home row, so the shortest way wins. The home
+  // row has none. Rows that nothing opens are missing.
+  static openers(st) {
+    const out = {};
+    const queue = [st.home.row];
+    const seen = new Set(queue);
+    while (queue.length) {
+      const rowId = queue.shift();
+      for (const p of st.rows[rowId].pages) {
+        const stations = [{ station: rowId + "/" + p.id, page: p, button: null, do: p.do }]
+          .concat((p.buttons || []).map((b) => ({ station: rowId + "/" + p.id + "/" + b.id, page: p, button: b, do: b.do })));
+        for (const s of stations) {
+          if (!s.do || !s.do.startsWith("open:")) continue;
+          const target = s.do.slice(5);
+          if (seen.has(target)) continue;
+          seen.add(target);
+          out[target] = { row: rowId, station: s.station, page: s.page, button: s.button };
+          queue.push(target);
+        }
+      }
+    }
+    return out;
+  }
+
+  // The openers from the home row down to rowId, outermost first.
+  static pathTo(st, rowId) {
+    const op = HMI.Navigator.openers(st);
+    const path = [];
+    for (let r = rowId; r !== st.home.row; r = op[r].row) {
+      if (!op[r]) throw new Error("no way to the row " + rowId);
+      path.unshift(op[r]);
+    }
+    return path;
+  }
+
+  // Every condition that must hold for a station to be reachable: its row,
+  // its page and button, and the same for every station on the way there.
+  static conditionsFor(st, stationId) {
+    const [rowId, pageId, buttonId] = stationId.split("/");
+    const out = [];
+    const add = (rowOrNull, page, button) => {
+      if (rowOrNull && rowOrNull.when) out.push(rowOrNull.when);
+      if (page && page.when) out.push(page.when);
+      if (button && button.when) out.push(button.when);
+    };
+    for (const o of HMI.Navigator.pathTo(st, rowId)) add(st.rows[o.row], o.page, o.button);
+    const row = st.rows[rowId];
+    const page = row.pages.find((p) => p.id === pageId);
+    // A button id can appear twice with opposite conditions (the switch of the
+    // component test): the first one counts.
+    const button = buttonId ? (page.buttons || []).find((b) => b.id === buttonId) : null;
+    if (!page) throw new Error("unknown station " + stationId);
+    add(row, page, button);
+    return [...new Set(out)];
+  }
+
+  // Opens the prototype directly at a station, as if the way there had been
+  // walked: the stack for “Back” is filled, the display is on. Used by the
+  // overview map. The conditions must already hold (conditionsFor).
+  openAt(stationId, now) {
+    this.resolve(now);
+    const cur = this.current();
+    const rowId = stationId.split("/")[0];
+    if (cur) this.leave(cur.page, now);
+    this.stack = HMI.Navigator.pathTo(this.st, rowId).map((o) => ({
+      row: o.row, focus: o.station,
+      pageIndex: Math.max(0, this.pages(o.row).findIndex((p) => p.id === o.page.id)),
+    }));
+    this.row = rowId;
+    this.focus = stationId;
+    this.display = "on";
+    this.lastInput = now;
+    this.paginationAt = now;
+    this.resolve(now);
+  }
+
   // ---- moving ------------------------------------------------------------
   leave(page, now) { if (page && page.onLeave) this.sim.command(page.onLeave, now); }
 
@@ -226,6 +304,7 @@ HMI.Navigator = class {
       row: this.row,
       level: this.st.rows[this.row].level,
       page,
+      pageFocus: !s.button,
       title: this.fill(page.title, now),
       body: this.fill(page.body, now),
       buttons: this.buttons(page).map((b) => ({

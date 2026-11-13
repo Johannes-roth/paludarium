@@ -70,12 +70,7 @@ HMI.scenes.prototype = class {
       this.ui.variant.appendChild(o);
     }
     this.ui.variant.value = this.variant;
-    this.ui.variant.addEventListener("change", (e) => {
-      this.variant = e.target.value;
-      const t = this.nav.timeoutMs;
-      this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, performance.now());
-      this.nav.timeoutMs = t;
-    });
+    this.ui.variant.addEventListener("change", (e) => this.setVariant(e.target.value));
     q("focus").value = this.focusStyle;
     q("focus").addEventListener("change", (e) => { this.focusStyle = e.target.value; });
     this.ui.alarm.addEventListener("change", (e) => this.sim.setAlarm(e.target.value));
@@ -95,11 +90,33 @@ HMI.scenes.prototype = class {
     if (!u || !u.log.isConnected) return;
     u.lockout.checked = this.sim.lockout;
     u.ato.checked = this.sim.atoError;
-    if (!this.sim.alarm) u.alarm.value = "";
+    // The alarm can also come from the overview map: the select follows it.
+    const A = HMI.DeviceSim.ALARMS;
+    u.alarm.value = this.sim.alarm ? Object.keys(A).find((k) => A[k].title === this.sim.alarm.title) || "" : "";
     u.maint.textContent = this.sim.is("maintenance") ? "End maintenance from the web app" : "Start maintenance from the web app";
     u.timeoutOut.textContent = Math.round(this.nav.timeoutMs / 1000) + " s";
     const log = this.sim.events.slice(-8).join("\n");
     if (u.log.textContent !== log) u.log.textContent = log;
+  }
+
+  // Opens the prototype at a station of a structure, for the overview map.
+  // What the station needs (e.g. an alarm) is made to hold in the simulated
+  // device first. extra: further conditions, e.g. of a button that exists
+  // only in one state (“Turn off”, “Seen” after acknowledging).
+  openAt(variant, stationId, extra = []) {
+    const now = performance.now();
+    if (variant !== this.variant) this.setVariant(variant);
+    const conds = HMI.Navigator.conditionsFor(this.nav.st, stationId).concat(extra);
+    for (const c of conds) this.sim.ensure(c, now);
+    this.nav.openAt(stationId, now);
+  }
+
+  setVariant(key) {
+    this.variant = key;
+    const t = this.nav.timeoutMs;
+    this.nav = new HMI.Navigator(HMI.structures[key], this.sim, performance.now());
+    this.nav.timeoutMs = t;
+    if (this.ui) this.ui.variant.value = key;
   }
 
   // ---- drawing ------------------------------------------------------------
@@ -109,7 +126,12 @@ HMI.scenes.prototype = class {
     m.clear();
     const v = this.nav.view(t);
     if (v.display === "dark") { this.drawIdle(m, t); return; }
+    HMI.scenes.prototype.drawView(m, v, this.sim, this.focusStyle);
+  }
 
+  // Draws one page as the navigator describes it (view()). Static, so that
+  // the overview map draws its pictures with exactly the same function.
+  static drawView(m, v, sim, focusStyle) {
     const f = HMI.fontPlaceholder;
     const k = v.brightness;
     const dx = v.bounce; // end stop: the page bounces one pixel (E60)
@@ -118,10 +140,10 @@ HMI.scenes.prototype = class {
     const text = (s, x, y, c) => f.draw(m, s, x + dx, y, c[0] * k, c[1] * k, c[2] * k);
     // Marks the focus around a block of text at x, y with width w and height h.
     const mark = (x, y, w, h) => {
-      if (this.focusStyle === "frame") {
+      if (focusStyle === "frame") {
         for (let i = x - 2; i <= x + w + 1; i++) { px(i, y - 2, WHITE); px(i, y + h + 1, WHITE); }
         for (let j = y - 2; j <= y + h + 1; j++) { px(x - 2, j, WHITE); px(x + w + 1, j, WHITE); }
-      } else if (this.focusStyle === "underline") {
+      } else if (focusStyle === "underline") {
         for (let i = x - 1; i <= x + w; i++) px(i, y + h + 1, WHITE);
       }
     };
@@ -133,7 +155,7 @@ HMI.scenes.prototype = class {
     if (v.page.opens) title = title + " ›";
     const lines = f.wrap(title, 15).slice(0, 2);
     lines.forEach((line, i) => text(line, 2, 2 + i * 6, WHITE));
-    if (v.page.do) {
+    if (v.page.do && v.pageFocus) {
       const w = Math.max(...lines.map((l) => f.textWidth(l)));
       mark(2, 2, w, lines.length * 6 - 1);
     }
@@ -153,19 +175,19 @@ HMI.scenes.prototype = class {
       x += widths[i] + gap;
     });
 
-    this.drawPagination(m, v, k);
+    HMI.scenes.prototype.drawPagination(m, v, k, sim);
 
     // Maintenance visible on every page (E64), placeholder form.
-    if (this.sim.is("maintenance")) m.set(63, 0, 0, 0.3 * k, 1 * k);
+    if (sim.is("maintenance")) m.set(63, 0, 0, 0.3 * k, 1 * k);
   }
 
   // Pagination: one dot per page, special pages in their color, the menu as a
   // dash (open_questions, “Pagination”). Buttons do not count (E61).
-  drawPagination(m, v, k) {
+  static drawPagination(m, v, k, sim) {
     const a = v.paginationAlpha * k;
     if (a <= 0) return;
     const colors = {
-      alarm: this.sim.alarm && this.sim.alarm.level === "warning" ? [1, 0.75, 0] : [1, 0, 0],
+      alarm: sim.alarm && sim.alarm.level === "warning" ? [1, 0.75, 0] : [1, 0, 0],
       red: [1, 0, 0], blue: [0, 0.3, 1], white: [1, 1, 1],
     };
     const widths = v.pages.map((p) => (p.dot === "dash" ? 2 : 1));

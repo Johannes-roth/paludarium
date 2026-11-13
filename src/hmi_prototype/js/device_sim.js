@@ -152,6 +152,49 @@ HMI.DeviceSim = class {
     if (this.testUntil !== null && now >= this.testUntil) this.command("test_off");
   }
 
+  // Makes a condition of the structure file hold, as far as the simulation
+  // allows: the overview map uses it to open a page that does not exist in
+  // the current situation. Each change is noted in the events.
+  ensure(name, now) {
+    if (this.is(name)) return;
+    const neg = name[0] === "!";
+    const [key, arg] = (neg ? name.slice(1) : name).split(":");
+    if (neg) {
+      if (key === "test_on") this.command("test_off", now);
+      else throw new Error("cannot make hold: " + name);
+      return;
+    }
+    switch (key) {
+      case "alarm": case "alarm_unacked": this.setAlarm(this.alarm ? (this.alarm.second ? "leak" : "warning") : "warning"); return;
+      case "alarm_acked": if (!this.alarm) this.setAlarm("warning"); this.command("acknowledge", now); return;
+      case "alarm_second": this.setAlarm("leak"); return;
+      case "lockout": this.lockout = true; this.note("watchdog lockout"); return;
+      case "ato_error": this.atoError = true; this.note("ATO error"); return;
+      case "maintenance": this.command("start_maintenance", now); return;
+      case "action":
+        // Actions do not run in maintenance (FW-O09): the maintenance ends first.
+        if (this.maintenanceUntil !== null) this.endMaintenance("ended for the action");
+        this.command("start_action:fog", now);
+        return;
+      case "test_on": this.command("test_on:" + arg, now); return;
+      default: throw new Error("cannot make hold: " + name);
+    }
+  }
+
+  // A state in which every page of the structure exists, for the pictures of
+  // the overview map. Not a real situation: an action and the maintenance
+  // never run at the same time on the device (FW-O09).
+  static example(now) {
+    const s = new HMI.DeviceSim();
+    s.setAlarm("leak");
+    s.lockout = true;
+    s.atoError = true;
+    s.maintenanceUntil = now + HMI.DeviceSim.MAINTENANCE_MS;
+    s.action = { id: "fog", name: "Fog", until: now + HMI.DeviceSim.ACTIONS.fog.ms };
+    s.events = [];
+    return s;
+  }
+
   // Automatic fog session, started by the device itself (FW-O05).
   startAutomaticFog(now) {
     if (this.maintenanceUntil !== null || this.action) return;

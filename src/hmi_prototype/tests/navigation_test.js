@@ -266,6 +266,80 @@ test("every do and when of the structure is known to the simulated device", () =
   }
 });
 
+// ---- overview map (step 3): the graph of the structure and opening at a station
+
+test("every row except home is opened from somewhere, by the shortest way", () => {
+  const x = fresh();
+  const st = x.HMI.structures.a;
+  const op = x.HMI.Navigator.openers(st);
+  // JSON: arrays from the sandbox have a prototype of their own
+  assert.strictEqual(JSON.stringify(Object.keys(op).sort()), JSON.stringify(Object.keys(st.rows).filter((r) => r !== st.home.row).sort()));
+  assert.strictEqual(op.menu.station, "carousel/menu");
+  assert.strictEqual(op.test.station, "carousel/maintenance/test");
+  assert.strictEqual(op.info.station, "menu/info");
+  assert.strictEqual(x.HMI.Navigator.pathTo(st, "info").map((o) => o.station).join(" > "), "carousel/menu > menu/info");
+});
+
+test("the conditions of a station include those on the way there", () => {
+  const x = fresh();
+  const c = x.HMI.Navigator.conditionsFor(x.HMI.structures.a, "test/heater/switch");
+  assert.ok(c.includes("maintenance"), "the test row and the maintenance page need the maintenance");
+  assert.strictEqual(x.HMI.Navigator.conditionsFor(x.HMI.structures.a, "info/firmware").length, 0);
+});
+
+test("every condition of the structure can be made to hold by the simulated device", () => {
+  const x = fresh();
+  const conds = new Set();
+  for (const row of Object.values(x.HMI.structures.a.rows)) {
+    if (row.when) conds.add(row.when);
+    for (const p of row.pages) {
+      if (p.when) conds.add(p.when);
+      for (const b of p.buttons || []) if (b.when) conds.add(b.when);
+    }
+  }
+  for (const c of conds) {
+    const sim = new x.HMI.DeviceSim();
+    if (c[0] === "!") sim.ensure(c.slice(1), 0); // start from the opposite
+    sim.ensure(c, 0);
+    assert.ok(sim.is(c), "does not hold after ensure: " + c);
+  }
+});
+
+test("every page exists in the example state of the map", () => {
+  const x = fresh();
+  const sim = x.HMI.DeviceSim.example(0);
+  const nav = new x.HMI.Navigator(x.HMI.structures.a, sim, 0);
+  for (const [rowId, row] of Object.entries(x.HMI.structures.a.rows)) {
+    assert.ok(nav.rowAvailable(rowId), rowId);
+    assert.strictEqual(nav.pages(rowId).length, row.pages.length, rowId);
+  }
+});
+
+test("opening at a station fills the way back, “Back” walks it", () => {
+  const x = fresh();
+  x.step();
+  x.nav.openAt("info/firmware", x.t);
+  assert.strictEqual(x.nav.display, "on");
+  assert.strictEqual(x.nav.focus, "info/firmware");
+  x.turn(-1, 2); // to “Back”
+  assert.strictEqual(x.nav.focus, "info/back");
+  x.press();
+  assert.strictEqual(x.nav.focus, "menu/info", "back to where info is opened");
+  x.turn(-1, 5); x.press();
+  assert.strictEqual(x.nav.focus, "carousel/menu");
+});
+
+test("opening the component test from the map leaves the part on when asked, and leaving switches it off (E65)", () => {
+  const x = fresh();
+  x.step();
+  for (const c of x.HMI.Navigator.conditionsFor(x.HMI.structures.a, "test/heater/switch").concat(["test_on:heater"])) x.sim.ensure(c, x.t);
+  x.nav.openAt("test/heater/switch", x.t);
+  assert.strictEqual(x.sim.testPart, "heater");
+  assert.strictEqual(x.nav.stack[0].focus, "carousel/maintenance/test");
+  x.turn(1); x.turn(1); // on to the next page
+  assert.strictEqual(x.sim.testPart, null);
+});
+
 let failed = 0;
 for (const { name, fn } of tests) {
   try { fn(); console.log("ok   " + name); }
