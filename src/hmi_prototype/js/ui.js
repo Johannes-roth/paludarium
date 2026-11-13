@@ -22,6 +22,7 @@ HMI.ui = (function () {
     const f = el("div", "field");
     if (label) { const l = el("div", "field-label"); l.appendChild(el("span", "field-name", label)); f.appendChild(l); }
     f.appendChild(control);
+    if (control.desc) f.appendChild(control.desc);
     if (hint) f.appendChild(el("div", "field-hint", hint));
     return f;
   }
@@ -29,8 +30,12 @@ HMI.ui = (function () {
   // Segmented switch: a row of buttons, exactly one is pressed. For a choice
   // of two to four short options, where a select would hide the others.
   // options: [{ value, label, title }]
+  // The title of the pressed option is written under the switch (wrap.desc,
+  // placed by field), so that the difference between two options can be read
+  // without hovering (user, 13.11.2026: “Shared axis” and “Slide”).
   function segmented(options, value, onChange) {
     const wrap = el("div", "seg");
+    wrap.desc = el("div", "seg-desc");
     wrap.setAttribute("role", "radiogroup");
     const buttons = options.map((o) => {
       const b = el("button", "", o.label);
@@ -50,6 +55,8 @@ HMI.ui = (function () {
     function set(v) {
       wrap.value = v;
       for (const b of buttons) b.setAttribute("aria-checked", String(b.dataset.value === String(v)));
+      const o = options.find((x) => String(x.value) === String(v));
+      wrap.desc.textContent = o && o.title ? o.title : "";
     }
     wrap.set = set;
     set(value);

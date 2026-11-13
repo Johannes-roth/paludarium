@@ -92,6 +92,8 @@ kbd { font: 11px ui-monospace, monospace; background: var(--panel-2); border: 1p
 .field-label > :last-child:not(:first-child) { margin-left: auto; }
 .field-value { color: var(--muted); }
 .field-hint { margin-top: 3px; }
+.seg-desc { margin-top: 3px; color: #bbb; font-size: 12px; }
+.seg-desc:empty { display: none; }
 input[type=range] { width: 100%; margin: 0; accent-color: var(--accent); }
 select { width: 100%; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 4px; font: inherit; }
 
@@ -187,7 +189,7 @@ ul.plain li { margin-bottom: 6px; }
 .zone-svg rect.overlay { stroke: #b08cff; }
 .zone-svg rect.over { stroke: #ff5252; stroke-opacity: 1; stroke-dasharray: none; stroke-width: 2; }
 .zone-labels { position: absolute; left: calc(100% + 12px); width: 220px; pointer-events: none; }
-.zone-label { position: absolute; left: 0; display: flex; align-items: center; font-size: 11px; color: var(--muted); white-space: nowrap; border-left: 2px solid #34507a; padding-left: 6px; box-sizing: border-box; }
+.zone-label { position: absolute; left: 0; display: flex; align-items: center; font-size: 11px; color: var(--muted); white-space: normal; width: 100%; line-height: 1.25; border-left: 2px solid #34507a; padding-left: 6px; box-sizing: border-box; }
 .zone-label b { color: #bbb; font-weight: 600; margin-right: 4px; }
 .zone-label.over { color: #ff8a8a; border-left-color: #ff5252; }
 .zone-tpl { position: absolute; top: -18px; left: 0; font-size: 11px; color: #bbb; white-space: nowrap; }

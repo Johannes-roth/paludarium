@@ -175,6 +175,77 @@ test("countdown “both” fits a middle of 7 rows (Bar 6)", () => {
   });
 });
 
+test("the zone grid says why a zone overflows (user, 13.11.2026)", () => {
+  const HMI = load();
+  const why = {};
+  everyPage(HMI, Object.assign(HMI.variants.snapshot(), { zones: "5-9-9-2" }), (station, res) => { why[station] = res.overflow.top; });
+  assert.strictEqual(why["menu/start_maintenance"], "2 lines, room for 1");
+  why.x = null;
+  everyPage(HMI, HMI.variants.snapshot(), (station, res) => { if (station === "menu/start_maintenance") why.x = res.overflow.top; });
+  assert.strictEqual(why.x, "no room for the focus mark", "No bar: both lines fit, the frame does not");
+});
+
+test("status bar “Where” names only the row, without a page count; inverted lights the whole bar", () => {
+  const HMI = load();
+  const o = Object.assign(HMI.variants.snapshot(), { zones: "6-9-9-1", status_bar: "where", maintenance: "dot", status_px: "off" });
+  const bars = {};
+  everyPage(HMI, o, (station, res, m) => {
+    let s = ""; for (let y = 0; y < 6; y++) for (let x = 0; x < 63; x++) s += m.lit(x, y) ? "#" : ".";
+    bars[station] = s;
+  });
+  assert.strictEqual(bars["menu/fog"], bars["menu/info"], "same bar on every page of a row");
+  assert.notStrictEqual(bars["menu/fog"], bars["info/firmware"]);
+  everyPage(HMI, Object.assign(o, { status_bar_look: "inverted" }), (station, res, m) => {
+    if (station !== "menu/fog") return;
+    assert.ok(m.lit(40, 0) && m.lit(40, 5), "the bar is lit over all 6 rows");
+    assert.ok(!m.lit(3, 1), "the text is dark in it");
+  });
+});
+
+test("pagination: the menu is a single dot, “Apart” moves it 3 LEDs away", () => {
+  const HMI = load();
+  const dots = {};
+  for (const pag_menu of ["dot", "apart"]) {
+    const o = Object.assign(HMI.variants.snapshot(), { pagination: "always", pag_menu, status_px: "off", maintenance: "dot" });
+    everyPage(HMI, o, (station, res, m) => {
+      if (station !== "carousel/temperature") return;
+      dots[pag_menu] = []; for (let x = 0; x < 64; x++) if (m.lit(x, 31)) dots[pag_menu].push(x);
+    });
+  }
+  const d = dots.dot, a = dots.apart;
+  assert.strictEqual(d.length, 8, "8 pages, 8 single LEDs, no dash");
+  for (let i = 1; i < d.length; i++) assert.strictEqual(d[i] - d[i - 1], 3);
+  assert.strictEqual(a[a.length - 1] - a[a.length - 2], 6);
+});
+
+test("status color in the page: the temperature by its own state, pages without a state stay white", () => {
+  const HMI = load();
+  const o = Object.assign(HMI.variants.snapshot(), { status_color: "title" });
+  const st = HMI.structures.a, sim = new HMI.DeviceSim(), nav = new HMI.Navigator(st, sim, 0);
+  const colorAt = (station) => {
+    nav.openAt(station, 0);
+    const m = buffer();
+    HMI.scenes.prototype.drawView(m, nav.view(0), sim, o, 0);
+    for (let y = 0; y < 16; y++) for (let x = 0; x < 40; x++) if (m.lit(x, y)) { const i = (y * 64 + x) * 3; return [m.px[i], m.px[i + 1], m.px[i + 2]].map((q) => Math.round(q * 100) / 100).join(); }
+    return null;
+  };
+  const green = colorAt("carousel/temperature");
+  assert.ok(green.startsWith("0,"), "green: " + green);
+  sim.setAlarm("warning");
+  assert.ok(colorAt("carousel/temperature").startsWith("1,"), "yellow while “Temp. high”");
+  assert.strictEqual(colorAt("carousel/conductivity"), green, "the warning is not about the conductivity");
+  assert.strictEqual(colorAt("carousel/menu"), "0.85,0.85,0.85");
+});
+
+test("signs of a change of level point up and down, or left and right as before", () => {
+  const HMI = load();
+  const st = HMI.structures.a, sim = new HMI.DeviceSim(), nav = new HMI.Navigator(st, sim, 0);
+  const rows = (o) => { nav.openAt("menu/back", 0); const m = buffer(); HMI.scenes.prototype.drawView(m, nav.view(0), sim, o, 0); return [m.lit(3, 3), m.lit(3, 4)]; };
+  const base = Object.assign(HMI.variants.snapshot(), { zones: "0-14-9-1" });
+  assert.deepStrictEqual(rows(Object.assign({}, base, { level_sign: "vertical" })), [true, false], "˄: the tip on row 1 of the glyph, open below");
+  assert.deepStrictEqual(rows(Object.assign({}, base, { level_sign: "horizontal" })), [false, true], "‹: the middle column lit only on row 2, the tip");
+});
+
 test("decided marks keep their option, are not in the address, and “Show decided” restores them", () => {
   const HMI = load();
   const V = HMI.variants;

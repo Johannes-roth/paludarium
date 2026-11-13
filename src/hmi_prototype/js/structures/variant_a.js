@@ -12,7 +12,9 @@
 //              kind    "special", "status", "entry", "back" or "test"; the
 //                      drawing and the pagination use it
 //              dot     look of its pagination dot: a color for special pages,
-//                      "dash" for the menu (open_questions, “Pagination”)
+//                      "menu" for the menu (open_questions, “Pagination”)
+//              state   what the switch “Status color in the page” colors it
+//                      by: "alarm", "fault" or a measured value (device_sim.js)
 //              opens   a press opens a row (drawn with “›”)
 //              template  page template of layout.js: which block sits in
 //                      which zone. Without it the kind decides
@@ -61,7 +63,7 @@ HMI.structures.a = {
       level: 1,
       pages: [
         {
-          id: "alarm", kind: "special", dot: "alarm", when: "alarm",
+          id: "alarm", kind: "special", dot: "alarm", state: "alarm", when: "alarm",
           title: "{alarm_title}", body: "{alarm_body}",
           buttons: [
             { id: "seen", label: "Seen", do: "acknowledge", when: "alarm_unacked" },
@@ -72,12 +74,12 @@ HMI.structures.a = {
           ],
         },
         {
-          id: "lockout", kind: "special", dot: "red", when: "lockout",
+          id: "lockout", kind: "special", dot: "red", state: "fault", when: "lockout",
           title: "Watchdog does not enable", body: "",
           buttons: [{ id: "reenable", label: "Re-enable", do: "clear_lockout" }],
         },
         {
-          id: "ato_error", kind: "special", dot: "red", when: "ato_error",
+          id: "ato_error", kind: "special", dot: "red", state: "fault", when: "ato_error",
           title: "ATO error", body: "",
           buttons: [{ id: "reenable", label: "Re-enable", do: "clear_ato_error" }],
         },
@@ -97,9 +99,9 @@ HMI.structures.a = {
           title: "{action_name}", body: "{action_left}",
           buttons: [{ id: "stop", label: "Stop", do: "stop_action" }],
         },
-        { id: "temperature", kind: "status", title: "Temperature", body: "{temperature}" },
-        { id: "conductivity", kind: "status", title: "Conductivity", body: "{conductivity}" },
-        { id: "menu", kind: "entry", dot: "dash", title: "Menu", do: "open:menu", opens: true },
+        { id: "temperature", kind: "status", state: "temperature", title: "Temperature", body: "{temperature}" },
+        { id: "conductivity", kind: "status", state: "conductivity", title: "Conductivity", body: "{conductivity}" },
+        { id: "menu", kind: "entry", dot: "menu", title: "Menu", do: "open:menu", opens: true },
       ],
     },
 

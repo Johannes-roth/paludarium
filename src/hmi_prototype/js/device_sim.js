@@ -26,7 +26,7 @@ HMI.DeviceSim = class {
 
   // Alarms the left column of the tool can raise. Texts are examples from the glossary.
   static ALARMS = {
-    warning: { level: "warning", title: "Temp. high", body: "28.4 °C", second: null },
+    warning: { level: "warning", title: "Temp. high", body: "28.4 °C", second: null, topic: "temperature" },
     leak: { level: "alarm", title: "Water in device", body: "", second: "Stop fogger" },
   };
 
@@ -87,6 +87,18 @@ HMI.DeviceSim = class {
     if ((this.alarm && this.alarm.level === "alarm") || this.lockout || this.atoError) return "red";
     if (this.alarm) return "yellow";
     return "green";
+  }
+
+  // State of what one page shows, for the switch “Status color in the page”
+  // (structure field “state”): "alarm" by the level of the alarm, "fault"
+  // red (lockout, ATO error), a measured value yellow or red while an alarm
+  // is about it (field “topic” of the alarm), else green.
+  stateOf(name) {
+    if (!name) return null;
+    const lvl = (a) => (a.level === "warning" ? "yellow" : "red");
+    if (name === "alarm") return this.alarm ? lvl(this.alarm) : null;
+    if (name === "fault") return "red";
+    return this.alarm && this.alarm.topic === name ? lvl(this.alarm) : "green";
   }
 
   // A part of the component test keeps the display on (E176).

@@ -26,7 +26,7 @@ HMI.ZoneOverlay = class {
       return;
     }
     const cell = parseFloat(this.canvas.style.width) / HMI.config.WIDTH;
-    const key = [this.visible, cell, frame.template, JSON.stringify(frame.zones), Object.keys(frame.overflow).sort().join()].join("|");
+    const key = [this.visible, cell, frame.template, JSON.stringify(frame.zones), JSON.stringify(frame.overflow)].join("|");
     if (key === this.key) return;
     this.key = key;
     this.svg.style.display = this.labels.style.display = this.visible ? "" : "none";
@@ -53,7 +53,8 @@ HMI.ZoneOverlay = class {
       let block = name === "bar" ? "status bar" : name === "pag" ? "dots" : frame.blocks ? frame.blocks[name] : "";
       if (!frame.blocks && name !== "bar" && name !== "pag") block = "dark";
       html += '<div class="zone-label' + (over ? " over" : "") + '" style="top:' + y + "px;height:" + h + 'px">'
-        + "<b>" + NAMES[name] + "</b> " + z.h + (z.overlay ? " (on bottom)" : "") + " · " + block + (over ? " · overflows" : "") + "</div>";
+        + "<div><b>" + NAMES[name] + "</b> " + z.h + (z.overlay ? " (on bottom)" : "") + " · " + block
+        + (over ? '<div class="zone-why">overflows' + (typeof frame.overflow[name] === "string" ? ": " + frame.overflow[name] : "") + "</div>" : "") + "</div></div>";
     }
     this.svg.innerHTML = svg;
     this.labels.innerHTML = (frame.template ? '<div class="zone-tpl">template “' + frame.template + "”</div>" : "") + html;

@@ -25,13 +25,17 @@ HMI.blocks = (function () {
   function painter(m, k, dx = 0) {
     const p = {
       clipZone: null,
-      overflow: {},
+      overflow: {},    // zone name -> true, or why it overflows, e.g. "2 lines, room for 1"
+      reason: null,    // set by a block before it draws what may not fit
       focusRect: null, // where the focus mark is, for the glide of the focus (motion.js)
       noMark: false,   // true: the mark is only noted, motion.js draws it on its way
-      clip(zone) { p.clipZone = zone; },
+      clip(zone) { p.clipZone = zone; p.reason = null; },
       set(x, y, c, a = 1) {
         const z = p.clipZone;
-        if (z && (x < z.x || x >= z.x + z.w || y < z.y || y >= z.y + z.h)) { p.overflow[z.name] = true; return; }
+        if (z && (x < z.x || x >= z.x + z.w || y < z.y || y >= z.y + z.h)) {
+          if (p.overflow[z.name] === undefined || p.overflow[z.name] === true) p.overflow[z.name] = p.reason || true;
+          return;
+        }
         m.set(x + dx, y, c[0] * k * a, c[1] * k * a, c[2] * k * a);
       },
       // Text in the placeholder font, scale 2 doubles every pixel. The gap
@@ -59,6 +63,27 @@ HMI.blocks = (function () {
   const pad = (z) => (z.h >= 9 ? 2 : z.h >= 7 ? 1 : 0);
   const maxChars = (w) => Math.floor((w - 4 + 1) / f.advance);
 
+  // Lines of text 6 rows apart from y0 that fit into the zone, and the reason
+  // for the zone grid when they do not all fit (user, 13.11.2026: “why does
+  // it say overflows?”).
+  function linesReason(z, y0, n) {
+    const fits = Math.max(0, Math.floor((z.y + z.h - y0 + 1) / 6));
+    return n > fits ? n + " lines, room for " + fits : null;
+  }
+
+  // Color of the state of what the page shows (switch “Status color in the
+  // page”): a measured value by its own state, an alarm by its level. Null
+  // for pages without a state (structure field “state”).
+  function stateColor(v, sim, o, where) {
+    if (o.status_color !== where || !v.page.state || !sim.stateOf) return null;
+    const k = sim.stateOf(v.page.state);
+    return k ? TRAFFIC[k] : null;
+  }
+
+  // Signs of a change of level (switch “Signs of a change of level”): up and
+  // down like the motion of a change of level, or left and right as before.
+  const signs = (o) => (o.level_sign === "horizontal" ? { back: "‹", opens: "›" } : { back: "˄", opens: "˅" });
+
   // Marks the focus around a block of text (switch “Focus”).
   function mark(p, x, y, w, h, style) {
     if (style === "frame" || style === "underline") p.focusRect = { x, y, w, h, style };
@@ -79,14 +104,19 @@ HMI.blocks = (function () {
   function title(p, z, v, sim, o) {
     if (!z.h) return;
     let t = v.title;
-    if (v.page.kind === "back") t = "‹ " + (o.back_label === "target" && v.backTo ? v.backTo : t);
-    if (v.page.opens && o.opens_sign === "arrow") t += " ›";
+    const sg = signs(o);
+    if (v.page.kind === "back") t = sg.back + " " + (o.back_label === "target" && v.backTo ? v.backTo : t);
+    if (v.page.opens && o.opens_sign === "arrow") t += " " + sg.opens;
     const lines = f.wrap(t, maxChars(z.w));
     const y0 = z.y + pad(z);
     const w = Math.max(...lines.map((l) => textW(l)));
     const x0 = o.title_align === "center" ? Math.floor((z.w - w) / 2) : 2;
     const focused = v.page.do && v.pageFocus;
-    const c = o.focus === "bright" && v.page.do && !focused ? GRAY : WHITE;
+    let c = o.focus === "bright" && v.page.do && !focused ? GRAY : WHITE;
+    c = stateColor(v, sim, o, "title") || c;
+    const bar = stateColor(v, sim, o, "line");
+    if (bar) for (let y = y0; y < y0 + lines.length * 6 - 1; y++) p.set(Math.max(0, x0 - 2), y, bar);
+    p.reason = linesReason(z, y0, lines.length) || (focused && o.focus !== "bright" ? "no room for the focus mark" : null);
     lines.forEach((line, i) => {
       const x = o.title_align === "center" ? Math.floor((z.w - textW(line)) / 2) : 2;
       p.text(line, x, y0 + i * 6, c);
@@ -101,19 +131,23 @@ HMI.blocks = (function () {
     if (v.page.kind === "entry" && o.entry_body === "hide") return;
     const lines = f.wrap(v.body, maxChars(z.w));
     const y0 = z.y + Math.min(2, pad(z));
+    const c = stateColor(v, sim, o, "value") || GRAY;
+    p.reason = linesReason(z, y0, lines.length);
     lines.forEach((line, i) => {
       const x = o.title_align === "center" ? Math.floor((z.w - textW(line)) / 2) : 2;
-      p.text(line, x, y0 + i * 6, GRAY);
+      p.text(line, x, y0 + i * 6, c);
     });
   }
 
   // Placeholder icon: a dim box with the first letter, until the icon editor.
-  function icon(p, x, y, size, letter) {
+  // color: the status color (switch “Status color in the page”: Icon).
+  function icon(p, x, y, size, letter, color) {
+    const box = color || DIM;
     for (let i = 0; i < size; i++) {
-      p.set(x + i, y, DIM); p.set(x + i, y + size - 1, DIM);
-      p.set(x, y + i, DIM); p.set(x + size - 1, y + i, DIM);
+      p.set(x + i, y, box); p.set(x + i, y + size - 1, box);
+      p.set(x, y + i, box); p.set(x + size - 1, y + i, box);
     }
-    if (size >= 7) p.text(letter, x + Math.floor((size - 3) / 2), y + Math.floor((size - 5) / 2), GRAY);
+    if (size >= 7) p.text(letter, x + Math.floor((size - 3) / 2), y + Math.floor((size - 5) / 2), color || GRAY);
   }
 
   // Large value of a status page, with the placeholder icon on its left
@@ -129,17 +163,18 @@ HMI.blocks = (function () {
     const y = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
     let x = 2;
     if (isize) {
-      icon(p, x, y, isize, (v.title || "?")[0]);
+      icon(p, x, y, isize, (v.title || "?")[0], stateColor(v, sim, o, "icon"));
       x += isize + 3;
     }
     const ty = y + Math.floor((tall - h) / 2);
+    const sc = stateColor(v, sim, o, "value");
     // “Number large”: the number doubled, the unit after the first space in
     // the normal font, on the same baseline.
     const cut = o.value === "number" ? v.body.indexOf(" ") : -1;
-    if (cut < 0) { p.text(v.body, x, ty, WHITE, scale); return; }
+    if (cut < 0) { p.text(v.body, x, ty, sc || WHITE, scale); return; }
     const num = v.body.slice(0, cut), unit = v.body.slice(cut + 1);
-    p.text(num, x, ty, WHITE, 2);
-    p.text(unit, x + textW(num, 2) + 3, ty + h - textH(1), GRAY);
+    p.text(num, x, ty, sc || WHITE, 2);
+    p.text(unit, x + textW(num, 2) + 3, ty + h - textH(1), sc || GRAY);
   }
 
   // Remaining time of the maintenance or an action (switch “Countdown”):
@@ -154,7 +189,7 @@ HMI.blocks = (function () {
     const y0 = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
     if (o.icon === "left") {
       const is = Math.max(5, Math.min(7, z.h));
-      icon(p, x, y0 + Math.floor((tall - is) / 2), is, (v.title || "?")[0]);
+      icon(p, x, y0 + Math.floor((tall - is) / 2), is, (v.title || "?")[0], stateColor(v, sim, o, "icon"));
       x += is + 3;
     }
     if (style !== "bar" && v.body) p.text(v.body, x, y0, WHITE);
@@ -189,8 +224,9 @@ HMI.blocks = (function () {
 
   // ---- blocks on every page -------------------------------------------------------
 
-  // Pagination: one dot per page, special pages in their color, the menu as a
-  // dash (open_questions, “Pagination”). Buttons do not count (E61).
+  // Pagination: one dot per page, special pages in their color, the menu a
+  // dot like the others or apart from them (switch “Menu in the pagination”,
+  // open_questions, “Pagination”). Buttons do not count (E61).
   function pagination(p, z, v, sim, o) {
     const a = o.pagination === "always" ? 1 : o.pagination === "off" ? 0 : v.paginationAlpha;
     if (a <= 0 || !z.h) return;
@@ -198,15 +234,17 @@ HMI.blocks = (function () {
       alarm: sim.alarm && sim.alarm.level === "warning" ? TRAFFIC.yellow : TRAFFIC.red,
       red: TRAFFIC.red, blue: BLUE, white: [1, 1, 1],
     };
-    const widths = v.pages.map((pg) => (pg.dot === "dash" ? 2 : 1));
-    const total = widths.reduce((s, w) => s + w, 0) + 2 * (v.pages.length - 1);
+    // The gap before each dot: 2 dark LEDs, 5 before the menu when it stands apart.
+    const gaps = v.pages.map((pg, i) => (i === 0 ? 0 : pg.dot === "menu" && o.pag_menu === "apart" ? 5 : 2));
+    const total = v.pages.length + gaps.reduce((s, g) => s + g, 0);
     let x = Math.floor((W - total) / 2);
     const y = z.y + z.h - 1;
     v.pages.forEach((pg, i) => {
+      x += gaps[i];
       const c = colors[pg.dot] || [1, 1, 1];
       const lvl = (i === v.pageIndex ? 1 : 0.25) * a;
-      for (let w = 0; w < widths[i]; w++) p.set(x + w, y, c, lvl);
-      x += widths[i] + 2;
+      p.set(x, y, c, lvl);
+      x += 1;
     });
   }
 
@@ -238,14 +276,18 @@ HMI.blocks = (function () {
     else for (let y = 12; y < 20; y++) p.set(W - 1, y, c, a);
   }
 
-  // Status bar at the top, if the zone grid has one (switch “Status bar shows”).
+  // Status bar at the top, if the zone grid has one (switches “Status bar
+  // shows” and “Status bar look”). “Where” names only the row: the position
+  // in it is what the pagination shows (user, 13.11.2026). Inverted: a lit
+  // bar over the whole height of the zone, the text dark in it.
   function statusBar(p, z, v, sim, o, now) {
-    if (!z.h || o.status_bar === "empty") return;
-    const y = z.y + Math.max(0, Math.floor((z.h - 1 - 5) / 2));
-    let s = "";
-    if (o.status_bar === "temp") s = sim.text("temperature", now);
-    else s = v.row.toUpperCase() + " " + (v.pageIndex + 1) + "/" + v.pages.length;
-    p.text(s, 1, y, GRAY);
+    if (!z.h) return;
+    const inv = o.status_bar_look === "inverted";
+    if (inv) for (let y = z.y; y < z.y + z.h; y++) for (let x = 0; x < W; x++) p.set(x, y, GRAY);
+    if (o.status_bar === "empty") return;
+    const y = z.y + Math.max(0, Math.floor((z.h - (inv ? 0 : 1) - 5) / 2));
+    const s = o.status_bar === "temp" ? sim.text("temperature", now) : v.row.toUpperCase();
+    p.text(s, inv ? 2 : 1, y, inv ? [0, 0, 0] : GRAY);
   }
 
   return {

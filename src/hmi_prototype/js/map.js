@@ -192,7 +192,7 @@ HMI.OverviewMap = class {
       m.render();
       // Zones the page does not fit into, so that the map shows them all at once.
       const over = Object.keys(res.overflow);
-      const t = over.length ? "overflows: " + over.join(", ") : "";
+      const t = over.length ? "overflows: " + over.map((z) => z + (typeof res.overflow[z] === "string" ? " (" + res.overflow[z] + ")" : "")).join(", ") : "";
       if (c.over.textContent !== t) c.over.textContent = t;
     }
   }
