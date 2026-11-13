@@ -26,7 +26,7 @@ E71. Not ordered yet: temperature comes last according to the project plan, in s
 | Connector | 12 V DC barrel connector, center plus, size open (see “Supplied power supply”) |
 | Not confirmed | Dry-run protection, cable length |
 
-**Installation location:** in the passage at the bottom between filter chambers 1 and 2, measured **200 × 75 × 60 mm**. Two heaters fit stacked (2 × 16 mm). Water flows through this passage from K1 to K2, so it must not be blocked. The heater has to be inserted from above through the shaft, whose dimensions are still open ([open_questions](../../project/open_questions.md)).
+**Installation location:** in the passage at the bottom between filter chambers 1 and 2, measured **200 × 75 × 60 mm**. Two heaters fit stacked (2 × 16 mm). Water flows through this passage from K1 to K2, so it must not be blocked. The heater has to be inserted from above through the shaft, whose dimensions are still open (issue [#214](https://github.com/Johannes-roth/paludarium/issues/214)).
 
 **Electrically:** its own D4184 module, 5 A fuse (F3), the same hysteresis logic as the Peltier element. Two heaters draw 3.3 A together. Both hang on **one shared D4184** with a separate output socket for each heater (E97). Connections in the [connection table](../connection_table.md), group G.
 
@@ -61,7 +61,7 @@ According to the nameplate (screenshot from a YouTube review, see [Sources](#sou
 **What this means:**
 - **Confirms 12 V DC.** The device powers the heater directly, the power supply is not used (as with the Mistflow and the AQ-75C).
 - **2 A is the power supply's rating, not the heater's consumption.** 20 W at 12 V is approx. 1.7 A, so the power supply has around 20% reserve. Probably also for a brief inrush current, in case the ceramic element draws a bit more when cold. That does not change anything about F3 (5 A, time-delay), not even with two heaters.
-- **Barrel connector center plus:** the size (5.5 × 2.1 or 5.5 × 2.5 mm) is still open ([open_questions](../../project/open_questions.md)). So, like the CO2 valve, the heater ends in a 12 V barrel connector. **Protection against mix-ups through labeling (E80):** if swapped, the CO2 valve would open whenever heating happens, also at night, and the heater would run on the CO2 schedule ([power_supply](../power_supply.md)).
+- **Barrel connector center plus:** the size (5.5 × 2.1 or 5.5 × 2.5 mm) is still open (issue [#215](https://github.com/Johannes-roth/paludarium/issues/215)). So, like the CO2 valve, the heater ends in a 12 V barrel connector. **Protection against mix-ups through labeling (E80):** if swapped, the CO2 valve would open whenever heating happens, also at night, and the heater would run on the CO2 schedule ([power_supply](../power_supply.md)).
 - **100–240 V:** with a travel adapter for type A, the power supply also works in Germany. This lets a heater be tested on its own right after arrival, e.g. in a bucket with a thermometer, to see where its thermostat really switches off. Keep the power supply (IP20) away from the water while doing so. At the tank with shrimp this is not continuous operation: on its own the heater heats up to its 26 °C.
 
 ## Requirement

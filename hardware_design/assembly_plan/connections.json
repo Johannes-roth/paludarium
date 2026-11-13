@@ -1,7 +1,7 @@
 {
- "generated": "2026-11-12",
+ "generated": "2026-11-13",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "12.11.2026",
+ "table_as_of": "13.11.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -3343,7 +3343,7 @@
   {
    "ref_text": "–",
    "part": "Fuse holder (8×)",
-   "value": "5 × 20 PCB mount, pitch 15 mm, with cover: Würth WR-FSH 696106003002, cover 696122003001 (according to Würth 20 A per UL, 6.3 A per VDE, for F2 the check in [open_questions](../project/open_questions.md))",
+   "value": "5 × 20 PCB mount, pitch 15 mm, with cover: Würth WR-FSH 696106003002, cover 696122003001 (according to Würth 20 A per UL, 6.3 A per VDE, for F2 the check in issue [#202](https://github.com/Johannes-roth/paludarium/issues/202))",
    "form_factor": "THT",
    "prio": "1",
    "prio_text": "1 (F1, F8), 2 (F2–F7)",
@@ -5945,7 +5945,7 @@
    "wiring": "Pin header 3-pin (S, +, −), cable to the backpack bottom",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "Internal pull-up of the MCP on (E79): broken wire = leak alarm. Precondition: the sensor pulls firmly to GND when dry. No schematic of the module could be found, so measure on the part ([open_questions](../project/open_questions.md)). **Criteria at GPB2 with the pull-up on:** dry below 0.66 V, wet (also with a single drop) above 2.64 V. According to Adafruit a “slightly biased transistor” drives the output, the voltage varies with the amount of water. If it is an emitter follower, it delivers at most approx. 2.6 V on 3.3 V, i.e. exactly at the limit (step 4)",
+   "remarks": "Internal pull-up of the MCP on (E79): broken wire = leak alarm. Precondition: the sensor pulls firmly to GND when dry. No schematic of the module could be found, so measure on the part (issue [#160](https://github.com/Johannes-roth/paludarium/issues/160)). **Criteria at GPB2 with the pull-up on:** dry below 0.66 V, wet (also with a single drop) above 2.64 V. According to Adafruit a “slightly biased transistor” drives the output, the voltage varies with the amount of water. If it is an emitter follower, it delivers at most approx. 2.6 V on 3.3 V, i.e. exactly at the limit (step 4)",
    "parts": [
     "U5",
     "X14"
@@ -6599,7 +6599,7 @@
    "wiring": "Pin header 3-pin (D, +, −), adapter cable of the pump",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check ([open_questions](../project/open_questions.md)). Label “ATO” on the main board, on the cable and on the pump (E211)",
+   "remarks": "R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check (issue [#161](https://github.com/Johannes-roth/paludarium/issues/161)). Label “ATO” on the main board, on the cable and on the pump (E211)",
    "parts": [
     "U4",
     "X18"
@@ -6986,7 +6986,7 @@
    "wiring": "Pin header, one core to M5 (E122)",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R56 (10 kΩ) at M5, in stage 4 R57 (10 kΩ) at M6. Whether 3.3 V at the gate are enough for 6.5 A is open ([open_questions](../project/open_questions.md))",
+   "remarks": "R56 (10 kΩ) at M5, in stage 4 R57 (10 kΩ) at M6. Whether 3.3 V at the gate are enough for 6.5 A is open (issue [#206](https://github.com/Johannes-roth/paludarium/issues/206))",
    "parts": [
     "M5",
     "M6",
@@ -7075,7 +7075,7 @@
    "wiring": "Pin header, cable",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R59 (10 kΩ) at M6 → GND. M6 needs 5 V signals, adaptation open (E83, [open_questions](../project/open_questions.md))",
+   "remarks": "R59 (10 kΩ) at M6 → GND. M6 needs 5 V signals, adaptation open (E83, issue [#205](https://github.com/Johannes-roth/paludarium/issues/205))",
    "parts": [
     "M6",
     "U5"

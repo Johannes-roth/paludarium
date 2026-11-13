@@ -15,4 +15,4 @@ A sounder for emergencies and as a sound design task (navigation sounds, confirm
 - **The alarm tone** does not follow the quiet hours.
 - The alarm tone is clearly different from all other sounds, so that even when half asleep it is never mistaken for a confirmation sound.
 
-How the individual sounds sound is designed in the HMI work package ([project_plan](../project/project_plan.md#hmi-work-package)), whether the alarm on 5 V is loud enough is a test in the enclosure (both in [open_questions](../project/open_questions.md): “Sound design” under “Operation on the device” and “Piezo driver”).
+How the individual sounds sound is designed in the HMI work package ([project_plan](../project/project_plan.md#hmi-work-package)), whether the alarm on 5 V is loud enough is a test in the enclosure (“Sound design” in [open_questions](../project/open_questions.md) under “Operation on the device”, the test in issue [#211](https://github.com/Johannes-roth/paludarium/issues/211)).

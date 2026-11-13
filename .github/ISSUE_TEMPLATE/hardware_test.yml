@@ -1,0 +1,29 @@
+name: Hardware test
+description: A test or measurement the user does at the hardware (breadboard, tank, enclosure).
+title: "Test: "
+labels: ["breadboard-test", "hardware"]
+body:
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: What is connected how, which tools are needed (multimeter, oscilloscope, load), what to watch out for.
+    validations:
+      required: true
+  - type: textarea
+    id: expectation
+    attributes:
+      label: Expectation
+      description: What should happen, with values. Counts as passed when …
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: Filled in after the test. Claude moves the result into the file of the topic (named below) and closes the issue.
+  - type: input
+    id: topic
+    attributes:
+      label: Result goes into
+      description: The file of the topic, e.g. hardware_design/actuators/co2.md

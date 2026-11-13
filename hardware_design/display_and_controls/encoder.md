@@ -8,7 +8,7 @@ decisions: [E67, E68, E91, E117, E120]
 
 *All values from the Elma E33 datasheet, edition 05|21, unless marked otherwise.*
 
-The encoder (rotary encoder) is the only control on the device: turn with detents, press as a push button. How it is operated is in [interaction_concept](../../ux_design/interaction_concept.md) (E59–E66). It sits on the top of the enclosure (E67), for examples see [16](../../archive/16_vorbilder_drehbedienung.md) in the archive, the open question about the direction of rotation is in [open_questions](../../project/open_questions.md). Here is which part it is and how it is installed and connected.
+The encoder (rotary encoder) is the only control on the device: turn with detents, press as a push button. How it is operated is in [interaction_concept](../../ux_design/interaction_concept.md) (E59–E66). It sits on the top of the enclosure (E67), for examples see [16](../../archive/16_vorbilder_drehbedienung.md) in the archive, the test of the direction of rotation is issue [#151](https://github.com/Johannes-roth/paludarium/issues/151). Here is which part it is and how it is installed and connected.
 
 ## Chosen: Elma E33-VT6C2-M45T (E120)
 
@@ -35,7 +35,7 @@ Ordered is the VT6C2 with 32 detents (E68, E120).
 What we looked for was an encoder with detents (one detent = one step, E60), a push button that switches cleanly already on pressing down (E59), a protection class against the Mistflow's fog and against dripping water from above (location on the top, E67), simple installation and a small form factor.
 
 - **Mechanical instead of optical:** passive, no supply, directly at 3.3 V. The advantage of optical encoders (no contact wear) does not count here: at a few dozen detents a day the lifetime lasts for decades (V47).
-- **32 detents at 16 PPR (E120):** half a signal cycle per detent, 11.25° per detent. “Hard left” (E60) therefore needs a whole revolution, or the firmware converts it. Whether 32 detents under the small knob can be counted well blind is shown by the prototype ([open_questions](../../project/open_questions.md)). Why it is 32 detents is in E120.
+- **32 detents at 16 PPR (E120):** half a signal cycle per detent, 11.25° per detent. “Hard left” (E60) therefore needs a whole revolution, or the firmware converts it. Whether 32 detents under the small knob can be counted well blind is shown by the prototype (issue [#208](https://github.com/Johannes-roth/paludarium/issues/208)). Why it is 32 detents is in E120.
 - **1.5 Ncm detent torque:** the knob will be small (1–2 cm diameter). The force at the edge is the detent torque divided by the radius: approx. 1.5 N for a 2 cm knob, approx. 3 N for 1 cm. At 2.5 Ncm it would be 2.5 and 5 N respectively, which feels stiff and coarse with a small knob. The O-ring of the seal increases the torque slightly further according to the datasheet. Side effect: at 1.5 Ncm it lasts over 1 million revolutions instead of 300,000.
 - **IP68 at the shaft and front panel**, gold-plated contacts. The front-panel seal is exactly what the cutout on the top needs against dripping water. Cheap encoders (€2–3) usually only have IP40 and oxidize in humid air (V48).
 - **Shaft type 45:** only 5 mm long, fits under a knob of at most 10 mm height without shortening.
@@ -50,7 +50,7 @@ What we looked for was an encoder with detents (one detent = one step, E60), a p
 | Detents | 32 per revolution (11.25°), E120 |
 | Detent torque | 1.5 Ncm ± 30% when new, O-ring increases it slightly |
 | Rotational lifetime | > 1,000,000 revolutions (at 1.5 Ncm, room temperature) |
-| Speed | < 60 rpm per the datasheet (see check points in [open_questions](../../project/open_questions.md)) |
+| Speed | < 60 rpm per the datasheet (see issue [#208](https://github.com/Johannes-roth/paludarium/issues/208)) |
 | Permissible shaft load | 50 N push, 50 N pull, 50 N lateral (static, 20 mm above the mounting surface) |
 | Nut tightening torque | < 100 Ncm |
 | Shaft electrically isolated | > 500 V DC to the contact system |
@@ -149,5 +149,5 @@ Signals are **active low**: closed contact = 0 V.
 
 - Evaluate the rotation via the **PCNT** hardware counter of the ESP32-S3, with its glitch filter against bounce.
 - 16 PPR at 32 detents: **one detent = half a quadrature cycle = 2 edges** (E120). One step of operation is therefore 2 counted edges (with four-fold decoding). In the rest positions, A and B are alternately both open or both closed. The [connection table](../connection_table.md), “Firmware implications”, is authoritative.
-- A before B = clockwise (viewed from above). Which direction of rotation means “forward” is still open ([open_questions](../../project/open_questions.md), E67), so keep it switchable in the firmware.
+- A before B = clockwise (viewed from above). Which direction of rotation means “forward” is still open (issue [#151](https://github.com/Johannes-roth/paludarium/issues/151), E67), so keep it switchable in the firmware.
 - Push button: trigger on the falling edge (pressing down), not on release (E59).

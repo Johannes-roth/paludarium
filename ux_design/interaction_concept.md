@@ -89,7 +89,7 @@ In the operating flow the attention is already there, then the preselection save
 
 **The first input in the dark only wakes.** It does not turn pages and triggers nothing, you first see the most important page. A press exactly during the fade-out still counts as “awake”, otherwise the device seems to have swallowed it.
 
-**Cost:** Acknowledging is not a single press but turn and press. Whether that works when half asleep is checked by the prototype ([open_questions](../project/open_questions.md#test-early-on-the-prototype)).
+**Cost:** Acknowledging is not a single press but turn and press. Whether that works when half asleep is checked on the prototype (issue [#149](https://github.com/Johannes-roth/paludarium/issues/149)).
 
 ## Alarms during operation: never snatch away (E63)
 

@@ -60,7 +60,7 @@ For the main switch, low side does not work: it would cut off the ground of the 
 | AND logic | **2× BC547** (NPN bipolar transistor, TO-92) in series between gate and ground, via 2.2 kΩ at the gate, each with base resistor and pull-down at the base, values in the [connection table](connection_table.md), group B (E82, E87, E210) | One controlled by the ESP32, one by the watchdog. Only if both conduct is the gate pulled low and the switch **on**. With the divider of 10 kΩ and 2.2 kΩ there are then approx. −9.8 V between gate and source, where roughly the datasheet value at −10 V applies (19.5 mΩ). A bipolar transistor switches via a small current into the base and conducts from approx. 0.7 V, so reliably at 3.3 V. A 2N7000 would be too marginal for this (V61) |
 | Soft start | 220 nF between gate and drain, 3.3 µF between gate and source (E87) | See below |
 
-**Short-circuit protection:** The fuses take care of that. The stretch between the input socket and the branch fuses, so also the main switch itself, has no fuse of its own (E49). It is protected by the current limiting of the power supply (hiccup mode, at most approx. 16–20 A) and is therefore rated for **20 A**. In the hiccup mode of the power supply the current flows only in bursts anyway. Whether the SUP53P06-20-E3 stays within its safe operating area here and when switching on into a short circuit is only estimated, not checked against the diagram in the datasheet (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), test in [open_questions](../project/open_questions.md)). That is why the firmware locks out after only a few failed starts in a row ([FW-S19](../software_design/requirements/firmware.md#fw-s19), E141). Make the terminals of the main switch accordingly too: soldered or screw terminal, no pin header ([power_supply](power_supply.md)).
+**Short-circuit protection:** The fuses take care of that. The stretch between the input socket and the branch fuses, so also the main switch itself, has no fuse of its own (E49). It is protected by the current limiting of the power supply (hiccup mode, at most approx. 16–20 A) and is therefore rated for **20 A**. In the hiccup mode of the power supply the current flows only in bursts anyway. Whether the SUP53P06-20-E3 stays within its safe operating area here and when switching on into a short circuit is only estimated, not checked against the diagram in the datasheet (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), test in issue [#193](https://github.com/Johannes-roth/paludarium/issues/193)). That is why the firmware locks out after only a few failed starts in a row ([FW-S19](../software_design/requirements/firmware.md#fw-s19), E141). Make the terminals of the main switch accordingly too: soldered or screw terminal, no pin header ([power_supply](power_supply.md)).
 
 **Current:** Up to Prio 4 at most approx. 5 A. From Prio 6 in summer usually approx. 7–9 A (Peltier and heater never run at the same time), in the worst case approx. 11.2 A (current demand in [power_supply](power_supply.md)). **Do not route over socket headers** (they are usually rated for only 3 A), but solder or use screw terminals.
 
@@ -73,7 +73,7 @@ Behind the main switch hang the input capacitors of the H-bridge, pump buck and 
 - **Consequences:** Switching on approx. 3 ms after the enable, switching off approx. 45 ms after the enable is removed. Neither matters for the purpose. When switching off, the MOSFET is in transition for approx. 8 ms, the heat from that is small.
 - **Bulk capacitor (1000 µF / 25 V)** on the 12 V rail **in front of** the main switch. It supplies the charging current, the power supply hardly sees it.
 
-Values and connections in the [connection table](connection_table.md), group B. Whether the power supply stays calm when switching on with all loads is checked on the prototype ([open_questions](../project/open_questions.md)).
+Values and connections in the [connection table](connection_table.md), group B. Whether the power supply stays calm when switching on with all loads is checked on the prototype (issue [#189](https://github.com/Johannes-roth/paludarium/issues/189)).
 
 ### Feedback and self-test (E101)
 
@@ -91,9 +91,9 @@ From Prio 3 on, U13 (INA219 at the fogger) also measures the bus voltage at VIN�
 | below approx. 1 V | High | F4 blown or U13 faulty | reported via the fogger (no current, E109) |
 | below approx. 1 V | Low | the main switch does not turn on (FB02) | report “Main switch does not turn on” (MA3) |
 
-A flickering enable (e.g. from a worn socket) is caught by GPB3: “not enabled” although heartbeats run gets its own reaction, every load switch off individually and the page “Watchdog does not enable” ([FW-S11](../software_design/requirements/firmware.md#fw-s11), E195). GPIO15 is only ever a simple output, never PWM ([FW-S09](../software_design/requirements/firmware.md#fw-s09)). Every load switch goes off individually, because a shorted C3 keeps Q1 half on even without GPIO15: without load current it does not heat. GPB6 is only a diagnosis ([FW-S14](../software_design/requirements/firmware.md#fw-s14)). The thresholds are starting values ([open_questions](../project/open_questions.md), measurement of U13 in normal operation).
+A flickering enable (e.g. from a worn socket) is caught by GPB3: “not enabled” although heartbeats run gets its own reaction, every load switch off individually and the page “Watchdog does not enable” ([FW-S11](../software_design/requirements/firmware.md#fw-s11), E195). GPIO15 is only ever a simple output, never PWM ([FW-S09](../software_design/requirements/firmware.md#fw-s09)). Every load switch goes off individually, because a shorted C3 keeps Q1 half on even without GPIO15: without load current it does not heat. GPB6 is only a diagnosis ([FW-S14](../software_design/requirements/firmware.md#fw-s14)). The thresholds are starting values (issue [#200](https://github.com/Johannes-roth/paludarium/issues/200), measurement of U13 in normal operation).
 
-**Limit:** The threshold of 10.5 V catches only a clear half on, from approx. 1–2 V across Q1 depending on the voltage of the power supply. A slightly underdriven Q1 (e.g. a wrong value of R2) makes 2–3 W already at 1 V and 2–3 A, without a heat sink far above 150 °C. That is why the voltage across Q1 is measured under load when building it ([open_questions](../project/open_questions.md), “Main switch in the closed enclosure”).
+**Limit:** The threshold of 10.5 V catches only a clear half on, from approx. 1–2 V across Q1 depending on the voltage of the power supply. A slightly underdriven Q1 (e.g. a wrong value of R2) makes 2–3 W already at 1 V and 2–3 A, without a heat sink far above 150 °C. That is why the voltage across Q1 is measured under load when building it (issue [#188](https://github.com/Johannes-roth/paludarium/issues/188)).
 
 ## Watchdog: ATtiny85
 
@@ -193,7 +193,7 @@ This way a wet CO2 cable locks out only the CO2 valve, fogger and heater keep ru
 
 ## Open questions and tests
 
-Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the tests under “Test early on the prototype” (among them “Second look at the failure analysis”).
+Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the tests are GitHub issues with the label [`breadboard-test`](https://github.com/Johannes-roth/paludarium/issues?q=label%3Abreadboard-test) (among them the second look at the failure analysis).
 
 ## Rejected parts
 

@@ -55,7 +55,7 @@ In both cases the device itself speaks up at some point.
 
 ### Times per level, day and night
 
-What each channel does, by day and at night side by side (starting values, adjustable per level, E167, [FW-A03](../software_design/requirements/firmware.md#fw-a03)). “Night” means the quiet hours ([FW-O06](../software_design/requirements/firmware.md#fw-o06)), they begin at a fixed time and end with the day start. “*(open)*” marks what the HMI work package or a test still settles, the item in [open_questions](../project/open_questions.md) is named in quotation marks.
+What each channel does, by day and at night side by side (starting values, adjustable per level, E167, [FW-A03](../software_design/requirements/firmware.md#fw-a03)). “Night” means the quiet hours ([FW-O06](../software_design/requirements/firmware.md#fw-o06)), they begin at a fixed time and end with the day start. “*(open)*” marks what the HMI work package or a test still settles, the item in [open_questions](../project/open_questions.md) is named in quotation marks, a test by its issue.
 
 A channel that does nothing in a situation has no row there. The status pixels are the breathing pixels of the matrix ([device_use](device_use.md#status-pixels-dark-must-not-be-ambiguous)).
 
@@ -74,7 +74,7 @@ A channel that does nothing in a situation has no row there. The status pixels a
 | | Push | at once | at the day start |
 | **Alarm** | Status pixels | red at once | same |
 | | Matrix | turns on by itself after 5 min and stays on. How it shows the alarm *(open: “Display on and off”)* | same |
-| | Piezo | quietly after 10 min, from 20 min louder every 5 min | same. Whether it wakes one at 5 V *(open: “Piezo driver”)* |
+| | Piezo | quietly after 10 min, from 20 min louder every 5 min | same. Whether it wakes one at 5 V *(open: issue [#211](https://github.com/Johannes-roth/paludarium/issues/211))* |
 | | Push | at once, again every 30 min until “Seen” | same. Arrives only if the web app is allowed in the sleep focus (E206) |
 | **Test alarm** | All | at once: red status pixels, matrix on, alarm sound, push | same |
 | **Device does not report**, an alarm of the backend ([BE-M01](../software_design/requirements/backend.md#be-m01)) | Push | at once, repeats like an alarm until “Seen” or until the device reports again, then the push “Device reports again”. After “Seen” again after 4 h while the device stays silent | same (E206, E219) |

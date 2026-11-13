@@ -174,7 +174,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 - Each LED lights for only 1/64 of the time. The maximum brightness is therefore moderate, enough for indoors. In the bedroom that is more of an advantage `[estimate]`.
 - The full brightness has not been seen yet: in the test each row lit only 40 µs, while shifting with `digitalWrite` took much longer, and the matrix is dark during that time `[test]`. More brightness comes with the fast output via DMA. The 10 kΩ pull-up at OE does not limit the brightness, OE is only a control input (approx. 0.3 mA through the resistor).
-- What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. Test in the dark bedroom ([open_questions](../../project/open_questions.md)).
+- What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. Test in the dark bedroom (issue [#138](https://github.com/Johannes-roth/paludarium/issues/138)).
 - Color supplements the breathing status pixels and the text, but does not replace them ([device_use](../../ux_design/device_use.md)). There is no separate status LED (E12).
 
 ## Installation
@@ -185,18 +185,12 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 ## Checklist on the module
 
+Results of the checks on the module. The open checks are in issue [#138](https://github.com/Johannes-roth/paludarium/issues/138), their results come here.
+
 - [x] V1.1 with HUB75: imprint P1.25-64x32-V1.1 on the back (user, 04.11.2026).
-- [ ] Confirm the imprints of the driver and row chips.
 - [x] **Before the first connection:** measure HUB75 pin 8 against GND. If it is GND, the jumper JP1 for E stays open (E90). Result (28.10.2026): pin 8 is GND, JP1 stays open. Measured with an Arduino Leonardo (input with pull-up, panel unpowered, pin 4 at GND). Cross-check: pin 7 (a signal) shows HIGH, pin 8 again LOW.
 - [x] Function of the HUB75 lines, pixel order and direction of the row chain: determined in the test, with counter-checks on modules 2 and 3 (03.11.2026, “HUB75 pinout” and “As determined on the module”). Needed are R1, G1, B1, A, B, C, CLK, LAT, OE.
 - [x] Pixel errors: modules 2 and 3 without errors, module 1 with dark pixels in the top left corner (03.11.2026, “Tests on the module”).
-- [ ] Look briefly whether ESP32-HUB75-MatrixPanel-DMA can be set up for one data line per color with 32 clocks per row and the row shift register on A, B, C. Otherwise write the output ourselves.
-- [ ] Read off R-EXT (different values per color? see the reddish white), measure the current draw (black, full white, typical display, lowest brightness). Needs crocodile clips for a safe connection in the +5 V line.
-- [ ] Measure the voltage at the terminals of the power supply at full white: is the drop of 0.35 V in the power supply or in the cable?
-- [ ] Reddish white: white balance in the firmware as soon as there is grayscale.
-- [ ] Fast output with grayscale (BCM) and DMA, on the pins of the [connection table](../connection_table.md) and with the level shifters (74HCT245): does the DP5125F still run without a start configuration, does the image show flicker or sporadic errors?
-- [ ] Lowest brightness in the dark bedroom: comfortable or still too bright? The breathing pixels stay on at night (E186).
-- [ ] Does the display flicker when Wi-Fi and Matter run at the same time?
 - [x] Determine the type of the POWER1 socket, get the mating connector. Result (28.10.2026): the mating connector is on the supplied cable, the other end gets JST-XH (E99).
 
 ## Sources

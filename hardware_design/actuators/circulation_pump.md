@@ -34,4 +34,4 @@ Several pumps were tried. This one was the **quietest** (important in the bedroo
 - “**1–3 W**” is the range it works in depending on back pressure. For the power planning the maximum value of 3 W counts (approx. 0.6 A, [power_supply](../power_supply.md)).
 - “**Hmax 120 cm**” and “**Qmax 150 L/h**” are maximum values that are not reached at the same time. In the Terra 30, lift height and flow rate controller act as brakes, so the real flow is lower `[estimate]`.
 
-**Open:** Does the output suffice for a half-filled cascade spillway (a requirement for the Mistflow)? See [open_questions](../../project/open_questions.md).
+**Open:** Does the output suffice for a half-filled cascade spillway (a requirement for the Mistflow)? See issue [#183](https://github.com/Johannes-roth/paludarium/issues/183).

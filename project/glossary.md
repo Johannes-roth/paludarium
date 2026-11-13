@@ -319,8 +319,11 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Ersetzt durch, Geändert durch, Ändert, Stattdessen | Replaced by, Changed by, Changes, Instead | Notes in [decisions](decisions.md): “Replaced by E…” or “Changed by E…:” in bold at the beginning of the older decision, “Changes E…” in the newer one, “Instead E…” at the end of a V entry with a chosen alternative ([doc_rules](doc_rules.md)) |
 | Fehlerklasse | error class | One kind of error that the checklist of the technical review goes through for every connection, e.g. ground and return currents ([review](review.md)) |
 | Fund (aus einem Review oder einer Prüfung) | finding | Something a review or a check script found. Open ones are collected in [open_questions](open_questions.md), “Review” |
+| Issue | issue | A task on [GitHub](https://github.com/Johannes-roth/paludarium/issues) that ends with “done”: a test, a measurement, a check or code, with labels and a milestone. Its result goes into the file of the topic (E134, [doc_rules](doc_rules.md)) |
 | Kurzbegründung | short reason | Third column of the table in [decisions](decisions.md) |
+| Label | label | Tag on an issue: the area (`firmware`, `watchdog`, `backend`, `web`, `shared`, `hardware`, `hmi`, `docs`) and the kind (`breadboard-test` for what the user does at the hardware, `safety` for code that switches loads, E134) |
 | Leitprinzipien | guiding principles | The seven principles in the [overview](overview.md) that stand above all single decisions |
+| Meilenstein | milestone | A goal on GitHub that is done when all its issues are closed: M0–M9, T1–T4 and HMI after the priorities and stages of the [project plan](project_plan.md) (E134) |
 | Prüfskript | check script | Script in [`tools/`](../tools/README.md) that checks the repo, e.g. its links (E137, E188) |
 | Stufenplan (Temperatur) | temperature stage plan | The four stages of heating and cooling in the [project plan](project_plan.md), see Stufe |
 | Technik-Review | technical review | Review of whether the parts fit together and what happens when one fails ([review](review.md), E107). Not the documentation review (Doku-Review) |

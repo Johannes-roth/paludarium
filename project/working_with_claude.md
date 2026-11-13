@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, the line for a review in a fresh chat, model and effort, the project instructions on claude.ai and where Claude works."
-decisions: [E126, E159, E188, E189, E190]
+description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, tasks from GitHub issues and the Project board, the line for a review in a fresh chat, model and effort, the project instructions on claude.ai and where Claude works."
+decisions: [E126, E134, E159, E188, E189, E190]
 ---
 # Working with Claude
 
@@ -12,7 +12,7 @@ This file is for the user: how to give Claude a task so that the result is right
 
 - **A new chat for every task**, for example a step of the restructuring or a function of the firmware. A long chat drags old context along: it is read again with every answer, and after a pause written again at about double the price. A new chat pays only once for the start (cloning, `CLAUDE.md`, what the task needs, E189). In a long chat Claude also mixes up old and new states more easily.
 - **Stay in the chat** for corrections to the same PR, e.g. “Arbeite die Funde ein”. What was read there is still useful.
-- What has to be passed on between two chats belongs in the repo (mostly in [open_questions](open_questions.md)), not only in the chat. Claude writes down ideas and plans too, not only the decisions ([`CLAUDE.md`](../CLAUDE.md), “Way of working”): after the conversation that started the HMI work package only the decisions were in the repo, the rest had to be added later (PR #124).
+- What has to be passed on between two chats belongs in the repo or in the issue of the task (a decision in [open_questions](open_questions.md)), not only in the chat. Claude writes down ideas and plans too, not only the decisions ([`CLAUDE.md`](../CLAUDE.md), “Way of working”): after the conversation that started the HMI work package only the decisions were in the repo, the rest had to be added later (PR #124).
 
 ## Template for a task
 
@@ -37,9 +37,23 @@ Fertig ist die Aufgabe, wenn: [prüfbare Liste, z. B. PR offen, Tests grün,
 build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_questions gelöscht.]
 ```
 
+**A task from an issue:** if the task is a GitHub issue, its number is enough, e.g. “Bearbeite #136.” The issue holds goal and condition for “done”, Claude reads it and closes it with the PR (“Closes #136”). A test at the hardware is done by you: write the result into the issue (field “Result”), then give Claude the line “Trag das Ergebnis aus #160 ein.”
+
 **Good conditions for “done”** can be checked: “Tests laufen grün”, “`build.py` meldet keine Hinweise”, “jede Anforderung hat ein Prüfkriterium”. Bad are conditions such as “sieht gut aus” or “ist ordentlich”.
 
 Branch, PR and the handling of the token are in the [`CLAUDE.md`](../CLAUDE.md), “Way of working” (E188). Claude asks you only what you decide (E159): protective measures, deviations from the concept, limits, costs and basic decisions, collected as yes/no questions with a recommendation.
+
+## Project board on GitHub
+
+The issues are sorted on a board with the columns “Todo”, “In Progress” and “Done” (E134). Claude cannot set it up: GitHub Projects can only be changed via GraphQL, which can be blocked in Claude sessions. You set it up once, after that it runs by itself:
+
+1. On GitHub, open your profile, tab **Projects**, **New project**, template **Board**, name “Paludarium”, **Create project**.
+2. In the project, menu **⋯** at the top right, **Workflows**:
+   - **Auto-add to project:** edit, repository `Johannes-roth/paludarium`, filter `is:issue`, save and switch it on. New issues then come onto the board by themselves.
+   - **Item closed** and **Pull request merged:** check that both are on and set the status “Done” (they are on by default). Closed issues then move to “Done” by themselves.
+3. Bring the issues that already exist onto the board once: in the empty row at the bottom of the column “Todo”, **+ Add item**, then type `#` and choose the repository (or **Add item from repository** in the menu of **+**). In the form that opens, tick all issues and click **Add selected items**. Auto-add only catches issues that are new or changed afterwards.
+4. In the repository, tab **Projects**, **Link a project**, choose “Paludarium”. Then the board appears in the repository.
+5. Optional: a second view (**+ New view**, **Table**) grouped by **Milestone** shows what is still open per priority and stage.
 
 ## Review in a fresh chat
 
