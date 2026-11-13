@@ -20,7 +20,7 @@ HMI.ui = (function () {
   // A labeled block: the label above, the control below.
   function field(label, control, hint) {
     const f = el("div", "field");
-    if (label) f.appendChild(el("div", "field-label", label));
+    if (label) { const l = el("div", "field-label"); l.appendChild(el("span", "field-name", label)); f.appendChild(l); }
     f.appendChild(control);
     if (hint) f.appendChild(el("div", "field-hint", hint));
     return f;
@@ -74,7 +74,7 @@ HMI.ui = (function () {
   function slider(label, { min, max, step = 1, value }, format, onInput) {
     const f = el("div", "field slider");
     const head = el("div", "field-label");
-    const name = el("span", "", label);
+    const name = el("span", "field-name", label);
     const out = el("span", "field-value");
     head.appendChild(name); head.appendChild(out);
     const input = el("input");

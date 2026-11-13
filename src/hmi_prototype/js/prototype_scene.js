@@ -13,9 +13,14 @@ HMI.scenes.prototype = class {
     this.sim = new HMI.DeviceSim();
     this.variant = Object.keys(HMI.structures)[0];
     this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, performance.now());
+    this.applyTimeout();
+    // The timeout is a design option in the right column (variants.js).
+    HMI.variants.onChange((id) => { if (id === "timeout") this.applyTimeout(); });
     this.ui = null;
     this.lastFrame = null;     // zones, template and overflow of the last frame, for the zone grid
   }
+
+  applyTimeout() { this.nav.timeoutMs = Number(HMI.variants.get("timeout")) * 1000; }
 
   turn(dir) { this.nav.turn(dir, performance.now()); }
   press() { this.nav.press(performance.now()); }
@@ -27,7 +32,8 @@ HMI.scenes.prototype = class {
   }
 
   // ---- panels of the tool --------------------------------------------------
-  // Left column: what the device does by itself, and its events.
+  // Left column: what the device does by itself, and its events. The
+  // timeout of the display is a design option on the right (variant_panel.js).
   mountLeft(col) {
     const u = HMI.ui;
     const now = () => performance.now();
@@ -56,14 +62,6 @@ HMI.scenes.prototype = class {
     self.body.appendChild(this.ui.maint);
     col.appendChild(self.el);
     this.ui.selfSection = self;
-
-    const disp = u.section("situation_display", "Display", false);
-    this.ui.timeout = u.slider("Timeout", { min: 3, max: 60, value: this.nav.timeoutMs / 1000 },
-      (v) => v + " s", (v) => { this.nav.timeoutMs = v * 1000; });
-    disp.body.appendChild(this.ui.timeout);
-    disp.body.appendChild(u.el("p", "note", "Dark after this time without input (E64). Starting value 15 s."));
-    col.appendChild(disp.el);
-    this.ui.dispSection = disp;
 
     const ev = u.section("situation_events", "Events", true);
     this.ui.log = u.el("pre", "log");
@@ -106,7 +104,6 @@ HMI.scenes.prototype = class {
     if (maint) busy.push("maintenance");
     if (this.sim.action) busy.push(this.sim.action.name.toLowerCase());
     u.selfSection.setSummary(busy.join(" · ") || "idle");
-    u.dispSection.setSummary("timeout " + Math.round(this.nav.timeoutMs / 1000) + " s");
     const log = this.sim.events.slice(-12).join("\n");
     if (u.log.textContent !== log) u.log.textContent = log;
   }
@@ -130,9 +127,8 @@ HMI.scenes.prototype = class {
 
   setVariant(key) {
     this.variant = key;
-    const t = this.nav.timeoutMs;
     this.nav = new HMI.Navigator(HMI.structures[key], this.sim, performance.now());
-    this.nav.timeoutMs = t;
+    this.applyTimeout();
     if (this.ui && this.ui.variant) this.ui.variant.set(key);
   }
 
@@ -161,9 +157,12 @@ HMI.scenes.prototype = class {
     const tpl = L.TEMPLATES[name];
     const p = B.painter(m, v.brightness, v.bounce); // end stop: the page bounces one pixel (E60)
     p.clip(Z.bar); B.statusBar(p, Z.bar, v, sim, o, t);
+    const place = L.placement(Z, tpl, v.buttons.length > 0);
     for (const zone of ["top", "middle", "bottom"]) {
-      p.clip(Z[zone]);
-      B[tpl[zone]](p, Z[zone], v, sim, o);
+      const z = place.zone[zone];
+      if (!z) continue; // taken by the middle (template with “grow”)
+      p.clip(z);
+      B[tpl[zone]](p, z, v, sim, o);
     }
     // What is on every page is not clipped and does not bounce.
     const q = B.painter(m, v.brightness, 0);
@@ -171,7 +170,7 @@ HMI.scenes.prototype = class {
     q.clip(null);
     B.maintenance(q, v, sim, o, t);
     B.statusPixels(q, v, sim, o);
-    return { zones: Z, template: name, blocks: tpl, overflow: Object.assign({}, p.overflow, q.overflow) };
+    return { zones: Z, template: name, blocks: place.blocks, overflow: Object.assign({}, p.overflow, q.overflow) };
   }
 
   // Idle: dark, one breathing pixel in the traffic-light color (device_use).

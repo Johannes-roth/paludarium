@@ -6,7 +6,11 @@
 //   tabs      Click-through, Overview map, Test image. The tab is in the URL
 //   left      what the device does by itself, from the scene of the tab
 //   middle    the matrix with the status line, or the overview map
-//   right     variants, matrix, hardware limits, input: sections that fold
+//   right     the design options: variants, zones, blocks, timeout, saved
+//   Emulator  a panel under the button in the top bar: matrix, hardware
+//             limits, input. How the browser shows the panel, not the design
+//
+// Every choice is remembered (store.js) and restored at the start.
 "use strict";
 
 (function () {
@@ -14,7 +18,8 @@
   const u = HMI.ui;
   const $ = (id) => document.getElementById(id);
 
-  HMI.variants.fromUrl(); // before the first frame: a link opens its variants
+  const store = HMI.store;
+  HMI.variants.restore(store.all()); // before the first frame: saved choices, a link wins
   const matrix = new HMI.Matrix($("matrix"));
   const input = new HMI.Input($("matrix"));
 
@@ -33,11 +38,10 @@
   // Section “Variants” in the right column: the structure, link and reset,
   // then the zones and the building blocks (step 4).
   const variants = u.section("variants", "Variants", true);
+  $("right").insertBefore(variants.el, $("right").firstChild);
   if (scenes.prototype && scenes.prototype.mountVariants) scenes.prototype.mountVariants(variants.body);
   HMI.variantPanel.linkTools(variants.body);
-  $("variants-host").appendChild(variants.el);
-  const blocksHost = u.el("div");
-  $("variants-host").appendChild(blocksHost);
+  const blocksHost = $("variants-host");
 
   // Zone grid over the matrix, switched in the section “Zones”.
   const overlay = new HMI.ZoneOverlay($("bezel"), $("matrix"));
@@ -46,6 +50,8 @@
     overlayOn: overlay.visible,
     onOverlay: (on) => { overlay.visible = on; HMI.urlState.set("grid", on ? "1" : null); },
   });
+  HMI.variantPanel.mountTiming($("timing-host"));
+  HMI.variantPanel.mountSaved($("config-host"));
 
   // ---- tabs -------------------------------------------------------------------
   // Which scene a tab shows on the matrix. The map tab keeps the prototype
@@ -66,8 +72,8 @@
     $("map-view").hidden = name !== "map";
     $("left").hidden = name === "map";
     for (const k of Object.keys(lefts)) lefts[k].hidden = k !== TABS[name] || name === "map";
-    variants.el.hidden = blocksHost.hidden = name === "test";
     HMI.urlState.set("tab", name === "prototype" ? null : name);
+    store.save({ tab: name });
     if (name === "map" && map) map.onShow();
   }
   // Kept for the overview map and the console: a scene key opens its tab.
@@ -78,10 +84,19 @@
   }
 
   // ---- settings ---------------------------------------------------------------
+  // Settings of the emulator, as they were left (store.js).
+  const em = Object.assign({ look: matrix.look, zoom: 10, realSize: false, diff: 5, room: 10, fps: c.FPS, bits: 8, bright: 100, wheel: input.wheelMode },
+    store.get("emulator") || {});
+  const keepEm = (part) => store.save({ emulator: part });
+  matrix.look = em.look;
+  input.wheelMode = em.wheel;
+  $("diff").value = em.diff; $("room").value = em.room; $("zoom").value = em.zoom;
+  $("bits").value = em.bits; $("bright").value = em.bright;
+
   const state = {
-    fps: c.FPS,
-    zoom: 10,           // CSS pixels per LED when not in real size
-    realSize: false,
+    fps: +em.fps,
+    zoom: +em.zoom,     // CSS pixels per LED when not in real size
+    realSize: !!em.realSize,
     pxPerMm: 96 / 25.4, // CSS pixels per millimeter, corrected by the calibration
     detents: 0,
     presses: 0,
@@ -103,7 +118,9 @@
     $("sum-matrix").textContent = look + " · " + (state.realSize ? "real size" : state.zoom + " px");
     $("sum-limits").textContent = state.fps + " fps · " + matrix.grayBits + " bit · " + Math.round(matrix.brightness * 100) + " %";
     $("sum-input").textContent = "wheel: " + input.wheelMode;
-    if (scenes.prototype && scenes.prototype.variantSummary) variants.setSummary(scenes.prototype.variantSummary());
+    $("sum-emulator").textContent = look + " · " + (state.realSize ? "real size" : state.zoom + " px");
+    const V = HMI.variants;
+    if (scenes.prototype && scenes.prototype.variantSummary) variants.setSummary(scenes.prototype.variantSummary() + " · " + V.decidedCount() + " of " + V.total() + " ✓");
   }
 
   function applySize() {
@@ -130,27 +147,29 @@
   ], matrix.look, (v) => {
     matrix.look = v;
     $("diffusion").hidden = v !== "diffused";
+    keepEm({ look: v });
     summaries();
   }));
+  $("diffusion").hidden = matrix.look !== "diffused";
   function applyDiffusion() {
     matrix.diffusionMm = +$("diff").value / 10;
     matrix.roomLight = +$("room").value / 100;
     $("diff-out").textContent = matrix.diffusionMm.toFixed(1) + " mm";
     $("room-out").textContent = $("room").value + " %";
   }
-  $("diff").addEventListener("input", applyDiffusion);
-  $("room").addEventListener("input", applyDiffusion);
+  $("diff").addEventListener("input", () => { applyDiffusion(); keepEm({ diff: +$("diff").value }); });
+  $("room").addEventListener("input", () => { applyDiffusion(); keepEm({ room: +$("room").value }); });
   applyDiffusion();
 
-  $("real-host").appendChild(u.toggle("Real size (80 × 40 mm)", false, (v) => { state.realSize = v; applySize(); }));
-  $("zoom").addEventListener("input", (e) => { state.zoom = +e.target.value; applySize(); });
+  $("real-host").appendChild(u.toggle("Real size (80 × 40 mm)", state.realSize, (v) => { state.realSize = v; keepEm({ realSize: v }); applySize(); }));
+  $("zoom").addEventListener("input", (e) => { state.zoom = +e.target.value; keepEm({ zoom: state.zoom }); applySize(); });
   $("calib").addEventListener("input", (e) => {
     state.pxPerMm = +e.target.value / 100;
     applyCalibration(); applySize(); save();
   });
 
   $("fps").appendChild(u.segmented([60, 30, 24, 15, 10].map((f) => ({ value: String(f), label: String(f) })),
-    String(state.fps), (v) => { state.fps = +v; summaries(); }));
+    String(state.fps), (v) => { state.fps = +v; keepEm({ fps: state.fps }); summaries(); }));
   function applyBits() {
     matrix.grayBits = +$("bits").value;
     $("bits-out").textContent = matrix.grayBits + " bit = " + Math.pow(2, matrix.grayBits) + " levels";
@@ -159,14 +178,28 @@
     matrix.brightness = +$("bright").value / 100;
     $("bright-out").textContent = $("bright").value + " %";
   }
-  $("bits").addEventListener("input", () => { applyBits(); summaries(); });
-  $("bright").addEventListener("input", () => { applyBright(); summaries(); });
+  $("bits").addEventListener("input", () => { applyBits(); keepEm({ bits: +$("bits").value }); summaries(); });
+  $("bright").addEventListener("input", () => { applyBright(); keepEm({ bright: +$("bright").value }); summaries(); });
   applyBits(); applyBright();
 
   $("wheel").appendChild(u.segmented([
     { value: "mouse", label: "Mouse" },
     { value: "trackpad", label: "Trackpad" },
-  ], input.wheelMode, (v) => { input.wheelMode = v; summaries(); }));
+  ], input.wheelMode, (v) => { input.wheelMode = v; keepEm({ wheel: v }); summaries(); }));
+
+  // The panel “Emulator” under its button in the top bar. It closes with
+  // Escape, the button, or a click outside. The arrow keys keep turning the
+  // encoder while it is open.
+  const pop = $("emulator"), popBtn = $("toggle-emulator");
+  function showEmulator(open) {
+    pop.hidden = !open;
+    popBtn.setAttribute("aria-expanded", String(open));
+  }
+  popBtn.addEventListener("click", (e) => { e.currentTarget.blur(); showEmulator(pop.hidden); });
+  document.addEventListener("mousedown", (e) => {
+    if (!pop.hidden && !pop.contains(e.target) && !popBtn.contains(e.target)) showEmulator(false);
+  });
+  window.addEventListener("keydown", (e) => { if (e.key === "Escape" && !pop.hidden) showEmulator(false); });
 
   // The settings column can be hidden, e.g. for a wide overview map.
   let showRight = true;
@@ -201,6 +234,7 @@
 
   // A switched variant shows at once, on the matrix and on the map.
   HMI.variants.onChange(() => {
+    store.saveDesign();
     summaries();
     if (map && tab === "map") map.draw(performance.now());
   });
@@ -242,6 +276,15 @@
     $("timer").dataset.state = t.state;
   }
 
+  // What does not fit is named under the matrix even without the zone grid,
+  // so that a clipped block is never taken for the design.
+  function overflowNote(frame) {
+    const names = { bar: "status bar", top: "top", middle: "middle", bottom: "bottom", pag: "pagination" };
+    const over = frame ? Object.keys(frame.overflow) : [];
+    const t = over.length ? "overflows: " + over.map((z) => names[z] + (frame.blocks && frame.blocks[z] ? " (" + frame.blocks[z] + ")" : "")).join(", ") : "";
+    if ($("over").textContent !== t) $("over").textContent = t;
+  }
+
   // ---- frame loop -------------------------------------------------------------
   // requestAnimationFrame runs at the rate of the screen, a new frame is drawn
   // only when 1/fps has passed, so a low frame rate looks as it would on the panel.
@@ -254,6 +297,7 @@
     scene.draw(matrix, now);
     if (tab !== "map") matrix.render();
     overlay.update(tab === "prototype" ? scene.lastFrame : null);
+    overflowNote(tab === "prototype" ? scene.lastFrame : null);
     if (map && tab === "map") map.tick(now);
     frames++;
     if (now - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = now; }
@@ -267,10 +311,10 @@
   load();
   applyCalibration();
   applySize();
-  showTab(HMI.urlState.get("tab") || "prototype");
+  showTab(HMI.urlState.get("tab") || store.get("tab") || "prototype");
   applyRight();
   requestAnimationFrame(loop);
 
   // For tests in the browser console and in headless Chrome.
-  HMI.app = { matrix, scenes, input, state, map, showTab, get tab() { return tab; }, get scene() { return scene; } };
+  HMI.app = { matrix, scenes, input, state, map, showTab, showEmulator, get tab() { return tab; }, get scene() { return scene; } };
 })();

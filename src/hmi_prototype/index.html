@@ -14,8 +14,65 @@
     <button type="button" role="tab" data-tab="test" title="Check the emulator and the hardware limits">Test image</button>
   </nav>
   <span class="topbar-hint">← → turn · Enter press</span>
-  <button type="button" class="topbar-btn" id="toggle-right" title="Show or hide the settings on the right">Settings</button>
+  <button type="button" class="topbar-btn" id="toggle-emulator" aria-expanded="false" aria-controls="emulator" title="How the browser shows the panel: look, size, hardware limits, input">Emulator <span id="sum-emulator" class="topbar-sum"></span> ▾</button>
+  <button type="button" class="topbar-btn" id="toggle-right" title="Show or hide the design options on the right">Design options</button>
 </header>
+
+<!-- How the browser shows the panel: not part of the design, so not in the
+     columns. Opens under the button “Emulator” in the top bar. -->
+<div class="popover" id="emulator" hidden aria-label="Emulator">
+  <div class="popover-head">
+    <span>Emulator</span>
+    <span class="note">how the browser shows the panel, not the design</span>
+  </div>
+  <details class="section" data-key="matrix" open>
+    <summary><span class="section-title">Matrix</span><span class="section-sum" id="sum-matrix"></span></summary>
+    <div class="section-body">
+      <div class="field"><div class="field-label">Look</div><div id="look"></div></div>
+      <div id="diffusion" hidden>
+        <div class="field slider"><div class="field-label"><span>Diffusion</span><span class="field-value" id="diff-out"></span></div>
+          <input id="diff" type="range" min="0" max="20" step="1" value="5"></div>
+        <div class="field slider"><div class="field-label"><span>Room light</span><span class="field-value" id="room-out"></span></div>
+          <input id="room" type="range" min="0" max="100" step="1" value="10"></div>
+      </div>
+      <div class="field slider"><div class="field-label"><span>Size</span><span class="field-value" id="size-out"></span></div>
+        <input id="zoom" type="range" min="4" max="20" step="1" value="10"></div>
+      <div id="real-host"></div>
+      <details class="sub" data-key="calibration">
+        <summary>Calibrate real size</summary>
+        <p class="note">Hold a bank card against the screen and move the slider until the box has its size. The browser keeps the value.</p>
+        <div id="card" class="card"></div>
+        <input id="calib" type="range" min="200" max="800" step="1" value="378">
+      </details>
+    </div>
+  </details>
+
+  <details class="section" data-key="limits">
+    <summary><span class="section-title">Hardware limits</span><span class="section-sum" id="sum-limits"></span></summary>
+    <div class="section-body">
+      <div class="field"><div class="field-label">Frame rate</div><div id="fps"></div></div>
+      <div class="field slider"><div class="field-label"><span>Gray levels</span><span class="field-value" id="bits-out"></span></div>
+        <input id="bits" type="range" min="1" max="8" step="1" value="8"></div>
+      <div class="field slider"><div class="field-label"><span>Brightness</span><span class="field-value" id="bright-out"></span></div>
+        <input id="bright" type="range" min="1" max="100" step="1" value="100"></div>
+      <p class="note">Starting values until the test of the matrix with DMA gives the real ones. Dimming costs gray levels, as on the panel.</p>
+    </div>
+  </details>
+
+  <details class="section" data-key="input">
+    <summary><span class="section-title">Input</span><span class="section-sum" id="sum-input"></span></summary>
+    <div class="section-body">
+      <table class="keys">
+        <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>one detent each</td></tr>
+        <tr><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>press, holding is one press</td></tr>
+        <tr><td>Click on the matrix</td><td>press</td></tr>
+        <tr><td>Mouse wheel</td><td>turn, mode below</td></tr>
+      </table>
+      <div class="field"><div class="field-label">Mouse wheel</div><div id="wheel"></div>
+        <div class="field-hint">Mouse: every event one detent · Trackpad: small events summed up</div></div>
+    </div>
+  </details>
+</div>
 
 <div class="workspace" id="workspace">
   <!-- Left: what the device does by itself (filled by the scene of the tab) -->
@@ -33,6 +90,7 @@
         <div class="chain" id="chain" aria-label="Focus chain of the current row"></div>
         <div class="statusline-row">
           <span id="timer" class="timer"></span>
+          <span id="over" class="over" title="Clipped to its zone: this part of the page is not drawn. Show the zones on the matrix to see where."></span>
           <span id="stats" class="stats"></span>
         </div>
       </div>
@@ -52,57 +110,12 @@
     </section>
   </main>
 
-  <!-- Right: how it looks -->
-  <aside class="col col-right" aria-label="Settings">
+  <!-- Right: the design options, everything that is to be decided -->
+  <aside class="col col-right" id="right" aria-label="Design options">
     <div id="variants-host"></div>
+    <div id="timing-host"></div>
+    <div id="config-host"></div>
 
-    <details class="section" data-key="matrix" open>
-      <summary><span class="section-title">Matrix</span><span class="section-sum" id="sum-matrix"></span></summary>
-      <div class="section-body">
-        <div class="field"><div class="field-label">Look</div><div id="look"></div></div>
-        <div id="diffusion" hidden>
-          <div class="field slider"><div class="field-label"><span>Diffusion</span><span class="field-value" id="diff-out"></span></div>
-            <input id="diff" type="range" min="0" max="20" step="1" value="5"></div>
-          <div class="field slider"><div class="field-label"><span>Room light</span><span class="field-value" id="room-out"></span></div>
-            <input id="room" type="range" min="0" max="100" step="1" value="10"></div>
-        </div>
-        <div class="field slider"><div class="field-label"><span>Size</span><span class="field-value" id="size-out"></span></div>
-          <input id="zoom" type="range" min="4" max="20" step="1" value="10"></div>
-        <div id="real-host"></div>
-        <details class="sub" data-key="calibration">
-          <summary>Calibrate real size</summary>
-          <p class="note">Hold a bank card against the screen and move the slider until the box has its size. The browser keeps the value.</p>
-          <div id="card" class="card"></div>
-          <input id="calib" type="range" min="200" max="800" step="1" value="378">
-        </details>
-      </div>
-    </details>
-
-    <details class="section" data-key="limits">
-      <summary><span class="section-title">Hardware limits</span><span class="section-sum" id="sum-limits"></span></summary>
-      <div class="section-body">
-        <div class="field"><div class="field-label">Frame rate</div><div id="fps"></div></div>
-        <div class="field slider"><div class="field-label"><span>Gray levels</span><span class="field-value" id="bits-out"></span></div>
-          <input id="bits" type="range" min="1" max="8" step="1" value="8"></div>
-        <div class="field slider"><div class="field-label"><span>Brightness</span><span class="field-value" id="bright-out"></span></div>
-          <input id="bright" type="range" min="1" max="100" step="1" value="100"></div>
-        <p class="note">Starting values until the test of the matrix with DMA gives the real ones. Dimming costs gray levels, as on the panel.</p>
-      </div>
-    </details>
-
-    <details class="section" data-key="input">
-      <summary><span class="section-title">Input</span><span class="section-sum" id="sum-input"></span></summary>
-      <div class="section-body">
-        <table class="keys">
-          <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>one detent each</td></tr>
-          <tr><td><kbd>Enter</kbd> <kbd>Space</kbd></td><td>press, holding is one press</td></tr>
-          <tr><td>Click on the matrix</td><td>press</td></tr>
-          <tr><td>Mouse wheel</td><td>turn, mode below</td></tr>
-        </table>
-        <div class="field"><div class="field-label">Mouse wheel</div><div id="wheel"></div>
-          <div class="field-hint">Mouse: every event one detent · Trackpad: small events summed up</div></div>
-      </div>
-    </details>
   </aside>
 </div>
 
@@ -110,6 +123,7 @@
 <script src="js/ui.js"></script>
 <script src="js/url_state.js"></script>
 <script src="js/variants.js"></script>
+<script src="js/store.js"></script>
 <script src="js/matrix.js"></script>
 <script src="js/input.js"></script>
 <script src="js/test_scene.js"></script>

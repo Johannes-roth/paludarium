@@ -54,6 +54,9 @@ kbd { font: 11px ui-monospace, monospace; background: var(--panel-2); border: 1p
 .workspace.no-right { grid-template-columns: 270px minmax(0, 1fr); }
 .workspace.no-right[data-tab=map] { grid-template-columns: minmax(0, 1fr); }
 .workspace.no-right .col-right { display: none; }
+/* The test image has no design options: no right column. */
+.workspace[data-tab=test] { grid-template-columns: 270px minmax(0, 1fr); }
+.workspace[data-tab=test] .col-right { display: none; }
 .col-left, .col-right {
   position: sticky; top: var(--topbar);
   height: calc(100vh - var(--topbar));
@@ -85,7 +88,8 @@ kbd { font: 11px ui-monospace, monospace; background: var(--panel-2); border: 1p
 
 /* ---- controls --------------------------------------------------------------- */
 .field { margin: 8px 0 10px; }
-.field-label { display: flex; justify-content: space-between; color: #bbb; margin-bottom: 4px; font-size: 12px; }
+.field-label { display: flex; align-items: baseline; gap: 6px; color: #bbb; margin-bottom: 4px; font-size: 12px; }
+.field-label > :last-child:not(:first-child) { margin-left: auto; }
 .field-value { color: var(--muted); }
 .field-hint { margin-top: 3px; }
 input[type=range] { width: 100%; margin: 0; accent-color: var(--accent); }
@@ -141,6 +145,8 @@ ul.plain li { margin-bottom: 6px; }
 .timer[data-state=dark], .timer[data-state=fading] { color: var(--muted); }
 .timer[data-state=held] { color: #7fbf7f; }
 .stats { color: var(--muted); }
+.over { color: #ff8a8a; }
+.over:empty { display: none; }
 
 /* ---- overview map (map.js) --------------------------------------------------- */
 .map-toolbar { display: flex; align-items: flex-start; gap: 24px; margin-bottom: 12px; }
@@ -191,4 +197,36 @@ ul.plain li { margin-bottom: 6px; }
 .map-over { font-size: 11px; color: #ff8a8a; min-height: 0; }
 .map-over:empty { display: none; }
 .bezel-wrap.with-zones { padding: 20px 232px 0 0; }
-.field-q { color: #6f7f96; font-size: 11px; margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; cursor: help; }
+.field-q { color: #6f7f96; font-size: 11px; margin-left: auto; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; cursor: help; }
+
+/* ---- Emulator: panel under its button in the top bar ------------------------ */
+.topbar-btn[aria-expanded=true] { color: #fff; border-color: var(--accent); }
+.topbar-sum { color: var(--muted); margin-left: 4px; }
+.topbar-btn:hover .topbar-sum { color: #bbb; }
+.popover {
+  position: fixed; top: calc(var(--topbar) + 6px); right: 12px; z-index: 20;
+  width: 310px; max-height: calc(100vh - var(--topbar) - 24px); overflow-y: auto;
+  background: var(--panel); border: 1px solid #44444b; border-radius: 8px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5); padding: 10px;
+}
+.popover-head { display: flex; flex-direction: column; margin: 0 2px 8px; }
+.popover-head > span:first-child { font-weight: 600; color: #fff; }
+.popover-head .note { margin: 0; }
+
+/* ---- decided: the user's own marks ✓ (variant_panel.js) ------------------- */
+.decide {
+  flex-shrink: 0; width: 16px; height: 16px; padding: 0; line-height: 14px; text-align: center;
+  font-size: 11px; color: transparent; background: none; cursor: pointer;
+  border: 1px solid #55555c; border-radius: 3px;
+}
+.decide:hover { border-color: #aaa; color: #777; }
+.field[data-decided=on] .decide { background: #2f7d4a; border-color: #3fa362; color: #fff; }
+.field[data-decided=away] .decide { background: none; border-color: #c9a227; color: #c9a227; }
+.field[data-decided=on] .field-name { color: #8fd6a6; }
+.field-label > .field-q + .field-value { margin-left: 8px; }
+.seg button.decided { box-shadow: inset 0 0 0 1px #3fa362; }
+.decided-away { color: #d9b84a; font-size: 12px; margin-top: 3px; }
+.decided-away:empty { display: none; }
+.btn:disabled { opacity: 0.45; cursor: default; }
+.note.error { color: #ff8a8a; }
+.note.error:empty { display: none; }

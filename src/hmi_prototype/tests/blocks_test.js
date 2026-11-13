@@ -131,15 +131,76 @@ test("blocks stay in their zones: nothing of a page is drawn in the status bar b
 test("large value: twice the height of the normal one", () => {
   const HMI = load();
   const rows = {};
-  for (const value of ["normal", "large"]) {
+  for (const value of ["normal", "large", "number"]) {
     const o = Object.assign(HMI.variants.snapshot(), { value, zones: "0-10-9-1" });
     everyPage(HMI, o, (station, res, m) => {
       if (station !== "carousel/temperature") return;
-      rows[value] = [...m.litRows()].filter((y) => y >= 10 && y < 22).length;
+      rows[value] = [...m.litRows()].filter((y) => y >= 10 && y < 31).length;
     });
   }
   assert.strictEqual(rows.normal, 5);
   assert.strictEqual(rows.large, 10);
+  assert.strictEqual(rows.number, 10, "the unit stands on the baseline of the number");
+});
+
+test("the large value fits every preset of the zone grid, also with the icon (user, 13.11.2026)", () => {
+  const HMI = load();
+  for (const p of HMI.variants.ZONE_PRESETS) {
+    for (const extra of [{ value: "large" }, { value: "number", icon: "left" }, { value: "normal", icon: "left" }]) {
+      const o = Object.assign(HMI.variants.snapshot(), { zones: p.value }, extra);
+      everyPage(HMI, o, (station, res) => {
+        if (!station.startsWith("carousel/temperature") && !station.startsWith("carousel/conductivity")) return;
+        assert.deepStrictEqual(Object.keys(res.overflow), [], station + " " + p.label + " " + JSON.stringify(extra));
+      });
+    }
+  }
+  // Fully doubled with the icon, “412 uS/cm” is wider than 64 LEDs: shown, not hidden.
+  const o = Object.assign(HMI.variants.snapshot(), { value: "large", icon: "left" });
+  everyPage(HMI, o, (station, res) => { if (station === "carousel/conductivity") assert.ok(res.overflow.middle); });
+});
+
+test("a status page without buttons gives its value the bottom zone too, the zone grid names it", () => {
+  const HMI = load();
+  everyPage(HMI, HMI.variants.snapshot(), (station, res) => {
+    if (station === "carousel/temperature") assert.strictEqual(res.blocks.bottom, "value (no buttons)");
+    if (station === "carousel/alarm") assert.strictEqual(res.blocks.bottom, "buttons");
+  });
+});
+
+test("countdown “both” fits a middle of 7 rows (Bar 6)", () => {
+  const HMI = load();
+  const o = Object.assign(HMI.variants.snapshot(), { zones: "6-9-9-1", countdown: "both" });
+  everyPage(HMI, o, (station, res) => {
+    if (station === "carousel/maintenance" || station === "carousel/action") assert.ok(!res.overflow.middle, station);
+  });
+});
+
+test("decided marks keep their option, are not in the address, and “Show decided” restores them", () => {
+  const HMI = load();
+  const V = HMI.variants;
+  V.set("focus", "underline");
+  V.decide("focus", true);
+  V.set("focus", "bright");
+  assert.strictEqual(V.decidedValue("focus"), "underline");
+  V.applyDecided();
+  assert.strictEqual(V.get("focus"), "underline");
+  V.decide("focus", false);
+  assert.strictEqual(V.decidedValue("focus"), null);
+  assert.strictEqual(V.decidedCount(), 0);
+});
+
+test("saved choices are restored, the timeout is a design value from 3 to 60 s", () => {
+  const HMI = load();
+  const V = HMI.variants;
+  V.restore({ variants: { focus: "bright", timeout: "30", zones: "6-9-9-1", value: "nonsense" }, decided: { focus: "bright", nope: "x" } });
+  assert.strictEqual(V.get("focus"), "bright");
+  assert.strictEqual(V.get("timeout"), "30");
+  assert.strictEqual(V.get("zones"), "6-9-9-1");
+  assert.strictEqual(V.get("value"), "normal", "an unknown value keeps the starting value");
+  assert.strictEqual(V.decidedValue("focus"), "bright");
+  assert.strictEqual(V.decidedValue("nope"), null);
+  V.set("timeout", 2);
+  assert.strictEqual(V.get("timeout"), "30", "below 3 s is refused");
 });
 
 test("countdown bar: the share that is left, and it grows with +30 min", () => {

@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: its tabs and columns, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
 decisions: [E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -17,7 +17,7 @@ Double-click `index.html`, it opens in Chrome. No server, no installation, no bu
 | Arrow keys left/right | One detent each. The main way (user, 12.11.2026) |
 | Enter or Space | Press. Holding the key is one press |
 | Click on the matrix | Press |
-| Mouse wheel | Extra, two modes in the right column under “Input”: **Mouse** counts every wheel event as one detent, **Trackpad** sums up the small events. The status line shows the size of the last wheel event |
+| Mouse wheel | Extra, two modes under “Emulator” › “Input” in the top bar: **Mouse** counts every wheel event as one detent, **Trackpad** sums up the small events. The status line shows the size of the last wheel event |
 
 The keys work even when a control on the side was used last: every control gives the focus back after a change. Only a slider keeps the arrow keys while it is dragged.
 
@@ -30,7 +30,8 @@ The keys work even when a control on the side was used last: every control gives
 | `js/config.js` | Values of the real hardware: resolution, LED pitch, detents, starting values for frame rate and gray levels |
 | `js/ui.js` | Controls of the tool: segmented switch, on/off switch, slider with its value, sections that fold in and out and remember it |
 | `js/url_state.js` | Keeps the open tab and the chosen variants in the address after “#”, so that a link opens the same view |
-| `js/variants.js` | **The switches** for comparing variants: the zone grid and one switch per building block, each with its options and the item of open_questions it serves. The first option is the starting value |
+| `js/variants.js` | **The switches** for comparing variants: the zone grid, one switch per building block and the timeout, each with its options and the item of open_questions it serves. The first option is the starting value. Also the marks “decided” |
+| `js/store.js` | **Saved choices:** remembers every choice in the browser and restores it at the start, “Save as file” and “Load file” |
 | `js/layout.js` | **Zones** (the 32 rows cut into status bar, top, middle, bottom, pagination) and **page templates** (which block sits in which zone) |
 | `js/blocks.js` | **Building blocks:** one drawing function per block, each in the variants of its switch, clipped to its zone. The firmware is to be built the same way later |
 | `js/matrix.js` | Frame buffer of 64 × 32 RGB pixels and its drawing: LED look, flat or diffused, brightness and gray levels like the panel |
@@ -42,9 +43,9 @@ The keys work even when a control on the side was used last: every control gives
 | `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. No drawing, so it can be tested without a browser |
 | `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says, the blocks of the page template in their zones (`drawView`, also the pictures of the overview map), and fills the left column (situation, events) |
 | `js/map.js` | The tab **Overview map**: every structure file as a map of rows and pages, a click opens the prototype there |
-| `js/variant_panel.js` | The sections “Zones”, “Blocks on a page” and “Blocks on every page” in the right column, and link, new window, reset |
+| `js/variant_panel.js` | The design options in the right column: “Zones”, “Blocks on a page”, “Blocks on every page”, “Display on and off”, “Saved choices”, the marks ✓, and link, new window, reset |
 | `js/zone_overlay.js` | The zone grid over the matrix, with the block of each zone and what overflows |
-| `js/app.js` | Tabs, frame loop at the chosen frame rate, settings on the right, status line, real size with calibration |
+| `js/app.js` | Tabs, frame loop at the chosen frame rate, the panel “Emulator”, status line, real size with calibration |
 | `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation) |
 | `tests/blocks_test.js` | Tests of the zones, templates and blocks: every page in every variant, what overflows, the countdown: `node src/hmi_prototype/tests/blocks_test.js` |
 
@@ -58,16 +59,22 @@ The keys work even when a control on the side was used last: every control gives
 | **Overview map** | Every row and page of the structure ([below](#overview-map)). The keys keep operating the prototype here too, the frame on the map shows where the focus goes |
 | **Test image** | Frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder, to check the emulator and the hardware limits |
 
-**Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Settings” at the top right hides the right column, e.g. for a wide overview map.
+**Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Design options” at the top right hides the right column, e.g. for a wide overview map.
 
-- **Left, the situation:** what the device does by itself. *Alarms and errors* (none, warning “Temp. high” or alarm “Water in device”, watchdog lockout, ATO error), *Device by itself* (an automatic fog session, maintenance started or ended in the web app), *Display* (the timeout) and *Events* of the simulated device. On the tab “Test image” it says what the test image shows.
-- **Middle, the matrix** with the **status line** under it: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), the counted detents and presses, the last interaction sound (E66, the piezo comes in step 7) and the frame rate.
-- **Right, how it looks:**
-  - **Variants:** the structure file, then **Copy link**, **New window** (opens the same variants, to switch one there and compare side by side) and **Reset** (all switches back to their starting values).
+- **Left, the situation:** what the device does by itself. *Alarms and errors* (none, warning “Temp. high” or alarm “Water in device”, watchdog lockout, ATO error), *Device by itself* (an automatic fog session, maintenance started or ended in the web app) and *Events* of the simulated device. On the tab “Test image” it says what the test image shows.
+- **Middle, the matrix** with the **status line** under it: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), in red what **overflows** on this page (e.g. “overflows: top (title)”, also without the zone grid), the counted detents and presses, the last interaction sound (E66, the piezo comes in step 7) and the frame rate.
+- **Right, the design options:** only what is to be decided (user, 13.11.2026).
+  - **Variants:** the structure file, then **Copy link**, **New window** (opens the same variants, to switch one there and compare side by side), **Reset** (all switches back to their starting values) and **Show decided ✓** (every switch marked ✓ back to its decided option).
   - **Zones, Blocks on a page, Blocks on every page:** the switches of step 4, see [Zones and building blocks](#zones-and-building-blocks).
-  - **Matrix:** the look LED (round dots with gaps, an LED that is off stays a dark dot), flat (squares, for drawing) or **diffused**: the panel behind a translucent white plastic, the light spreads from round LEDs (user, 13.11.2026). Two sliders for diffused: **Diffusion** (how far the light of one LED spreads, in mm, starting value 0.5 mm) and **Room light** (how bright the plastic itself looks, 0 % is a dark room). An approximation to compare variants, the real look depends on the plastic and its distance to the LEDs and is checked on a sample. Then the size in pixels per LED, or **real size** 80 × 40 mm: calibrate once with a bank card against the screen, the browser keeps the value.
-  - **Hardware limits:** frame rate, gray levels (1–8 bit per color) and brightness. Starting values until the test of the matrix with DMA ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md)) gives the real ones. Brightness is applied before the gray levels, so dimming costs levels as on the panel.
-  - **Input:** the keys at a glance and the mode of the mouse wheel.
+  - **Display on and off:** the timeout, dark after this time without input (E64).
+  - **Saved choices:** see [Saved choices and the marks “decided”](#saved-choices-and-the-marks-decided).
+- **The test image** has no design options: there the right column is not shown.
+
+**Emulator,** a panel under its button in the top bar: how the browser shows the panel, not the design, so not in the columns (user, 13.11.2026). The button shows the look and the size. It closes with Escape, the button or a click outside, the arrow keys keep turning the encoder while it is open.
+
+- **Matrix:** the look LED (round dots with gaps, an LED that is off stays a dark dot), flat (squares, for drawing) or **diffused**: the panel behind a translucent white plastic, the light spreads from round LEDs (user, 13.11.2026). Two sliders for diffused: **Diffusion** (how far the light of one LED spreads, in mm, starting value 0.5 mm) and **Room light** (how bright the plastic itself looks, 0 % is a dark room). An approximation to compare variants, the real look depends on the plastic and its distance to the LEDs and is checked on a sample. Then the size in pixels per LED, or **real size** 80 × 40 mm: calibrate once with a bank card against the screen, the browser keeps the value.
+- **Hardware limits:** frame rate, gray levels (1–8 bit per color) and brightness. Starting values until the test of the matrix with DMA ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md)) gives the real ones. Brightness is applied before the gray levels, so dimming costs levels as on the panel.
+- **Input:** the keys at a glance and the mode of the mouse wheel.
 
 Controls: a **segmented switch** (a row of buttons, one pressed) where two to five short options are compared, so that all of them stay visible; an **on/off switch** for states of the device; a slider with its value for numbers; a select only where the list can grow (the structure files).
 
@@ -81,7 +88,13 @@ Step 4: the screen is built from **building blocks** in **zones**, and every blo
 - **Page templates** in `js/layout.js`: *status* (title, icon and large value), *text* (title, text, buttons: alarm, lockout, ATO error, info, component test), *action* (title, countdown, buttons: maintenance, a running action) and *entry* (title that is itself pressed: menu entries, “Back”, “Menu”). A page names its template in the structure file, otherwise its kind decides. The map names the template under every picture.
 - **Building blocks** in `js/blocks.js`: title, text, large value with icon, countdown, buttons, and on every page the pagination, the maintenance indicator, the status pixels and the status bar. Each switch in the right column names on the right of its label the item of open_questions it serves. The switches and their options are only in `js/variants.js`.
 - **Focus:** a frame around the text, a line under it, or only brighter text. Inverted text (dark on lit) is not among them, it cannot be read on the LEDs (user, 12.11.2026).
-- **In the address:** every switch that differs from its starting value, e.g. `index.html#zones=8-9-9-1&countdown=bar`, and `grid=1` for the zone grid.
+- **Value on status pages:** *Normal*, *Large* (the placeholder font doubled) or *Number large* (the number doubled, the unit in the normal font on the same baseline). A status page has no buttons, so its template gives the value the bottom zone too, the zone grid names it “value (no buttons)”: the large value needs 10 rows, the middle alone has at most 8.
+- **In the address:** every switch that differs from its starting value, e.g. `index.html#zones=8-9-9-1&countdown=bar&timeout=20`, and `grid=1` for the zone grid.
+
+## Saved choices and the marks “decided”
+
+- **Saved choices** (user, 13.11.2026): every choice is remembered in the browser after every change and restored at the next start: the variants, the timeout, the marks ✓, the open tab and the settings of the emulator. Chrome keeps it for every file opened by double-click on this computer. A link with variants in the address wins, so that a link still shows exactly its view. In the section “Saved choices”: **Save as file** downloads the same data as `hmi_prototype_settings.json`, **Load file** reads such a file back (e.g. on another computer), **Forget** opens with the starting values again. The calibration of the real size stays with the screen and is not in the file.
+- **Marks ✓ “decided”** (user, 13.11.2026): a small box left of every switch. A click marks the switch as decided with the option shown at that moment: the box and the label turn green, the decided option gets a green edge. Switched to another option, the box turns amber and “Decided: …” names the decided option. The sections count the marks (“2 ✓”), the section “Variants” all of them (“3 of 15 ✓”). **The marks are only for the user:** nothing is written into [decisions](../../project/decisions.md) or [open_questions](../../project/open_questions.md) from them, that stays a step of its own.
 
 ## Overview map
 
@@ -99,7 +112,7 @@ How the tool is to be built (user and Claude, 12.11.2026). The questions about t
 
 ### Layout of the tool
 
-Done: see [Layout of the tool](#layout-of-the-tool). Still to come in the columns: scenarios with time lapse on the left (step 6) and the protocol of a task on the right (step 6).
+Done: see [Layout of the tool](#layout-of-the-tool). Still to come: scenarios with time lapse in the left column (step 6) and the protocol of a task under the matrix (step 6), because the right column holds only the design options (user, 13.11.2026).
 
 ### Structure as data and overview map
 
@@ -157,13 +170,15 @@ The navigation follows E59–E66. Where they leave something open, the prototype
 - **Menu entries** trigger directly and the focus stays on the entry, its second line shows “running” with the remaining time. The page “Action running” appears on the left of the carousel without pulling away (“Actions”).
 - **After “Seen”** the button stays dim and is no longer a station, the focus goes back to the page (“Alarms on the device”).
 - **When the focused page vanishes** (stopped, re-enabled, maintenance ended), the page now in its place gets the focus, without a button. When only the focused button vanishes, its page gets the focus.
-- **Waking up** shows the first page of the carousel. Dark after 15 s without input (adjustable), the fade-out lasts 0.6 s as a placeholder (“Display on and off”).
+- **Waking up** shows the first page of the carousel. Dark after 15 s without input (switch “Timeout” on the right), the fade-out lasts 0.6 s as a placeholder (“Display on and off”).
 - **The component test** has one switch per page whose label says what the next press does: “Turn on” or “Turn off”. When the maintenance ends during the test, the view returns to the carousel.
 - **The pictures of the overview map** show an example state in which every page exists: alarm with a second button, lockout, ATO error, maintenance and a fog session at once. The device never runs an action during the maintenance (FW-O09), so this state is only for the map. A click on the page “Action running” therefore ends a running maintenance first.
 - **The starting values of the switches** are what the prototype showed before step 4; they are not suggestions. *Bar 6* and *Bar 8* give the top zone 9 rows, enough for one line with the focus frame. With three buttons the frame comes close to the neighboring label (“Pagination”, “Make maintenance visible everywhere”).
 - **Templates of the pages:** the info pages use *text* instead of *status*, because their values are sentences (“Mental model of the navigation”).
 - **“‹ Destination”** shows the title of the page that “Back” returns to: “‹ Menu”, “‹ Info”, “‹ Maintenance” (“Mental model of the navigation”).
 - **Status pixels and the breathing pixel:** red also for the watchdog lockout and the ATO error, like their pagination dots, yellow for a warning, green otherwise (“Alarms on the device”). They are drawn last, over the maintenance indicator (E124).
-- **Placeholders:** the icon is a box with the first letter of the title until the icon editor (step 7), the large value is the placeholder font doubled, the status bar shows the temperature or the row and the position.
+- **Placeholders:** the icon is a box with the first letter of the title until the icon editor (step 7), as high as the value, at most 7 rows where the zone has no more (the letter only from 7 rows). The large value is the placeholder font doubled with one dark LED between two characters, so that “24.6 °C” fits the width. The status bar shows the temperature or the row and the position.
+- **Status pages without buttons** give the value the bottom zone too (template *status*, “Zones of the screen”). The normal value therefore sits lower than in step 4.
+- **Countdown “Both”:** the bar is 2 rows high where the zone has 8 rows, else 1, so that text and bar fit into the 7 rows of *Bar 6* (“Actions”).
 
-The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 4: zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).
+The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 4 with the feedback of the user of 13.11.2026 (design options alone on the right, the panel Emulator, saved choices, marks ✓, nothing clipped that should fit): zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).
