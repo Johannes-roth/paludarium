@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-13
 
+- **Changed** (PR #125, HMI work package, step 3): the click prototype has an overview map made from the structure files, step 3 is marked done in the [project_plan](project/project_plan.md#hmi-work-package), and the diffused look spreads the light from round LEDs ([README](src/hmi_prototype/README.md#overview-map), user).
 - **New** (PR #124, HMI work package): how the click prototype is to be built, in its [README](src/hmi_prototype/README.md), moved from the [project_plan](project/project_plan.md#hmi-work-package), its concept questions in [open_questions](project/open_questions.md), and a rule in [CLAUDE.md](CLAUDE.md): what a later chat needs belongs in the repo.
 
 ## 2026-11-12

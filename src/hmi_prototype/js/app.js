@@ -107,6 +107,9 @@
     applyCalibration(); applySize(); save();
   });
 
+  // Overview map of every structure file (step 3), below the prototype.
+  const map = HMI.OverviewMap ? new HMI.OverviewMap($("map"), { matrix, scenes, showScene }) : null;
+
   input.onTurn = (dir) => { state.detents += dir; scene.turn(dir); };
   input.onPress = () => { state.presses++; scene.press(); };
 
@@ -120,6 +123,7 @@
     last = now;
     scene.draw(matrix, now);
     matrix.render();
+    if (map) map.tick(now);
     frames++;
     if (now - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = now; }
     const extra = scene.status ? " · " + scene.status() : "";
@@ -134,5 +138,5 @@
   requestAnimationFrame(loop);
 
   // For tests in the browser console and in headless Chrome.
-  HMI.app = { matrix, scenes, input, state, get scene() { return scene; } };
+  HMI.app = { matrix, scenes, input, state, map, get scene() { return scene; } };
 })();

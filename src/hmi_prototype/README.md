@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
 decisions: [E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -35,7 +35,8 @@ The keys work even when a select in the panel was used last: the panel gives the
 | `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A second variant is a second file `variant_b.js` that registers `HMI.structures.b`, and a `<script>` line in `index.html` |
 | `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device |
 | `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. No drawing, so it can be tested without a browser |
-| `js/prototype_scene.js` | The view “Prototype (navigation)”: draws what the navigator says with a placeholder layout, and the panel “Situation” |
+| `js/prototype_scene.js` | The view “Prototype (navigation)”: draws what the navigator says with a placeholder layout, and the panel “Situation”. Its drawing of a page (`drawView`) also draws the pictures of the overview map |
+| `js/map.js` | **Overview map** under the prototype: every structure file as a map of rows and pages, a click opens the prototype there |
 | `js/app.js` | Frame loop at the chosen frame rate, panel, real size with calibration |
 | `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation) |
 
@@ -43,9 +44,19 @@ The keys work even when a select in the panel was used last: the panel gives the
 
 - **View:** what the matrix shows. Every scene in `HMI.scenes` appears here, each keeps its own state: the prototype (opens first) and the test image.
 - **Situation** (only for the prototype): the structure variant, the **focus style** (frame around the text, line under it, or only brighter text; inverted text cannot be read on the LEDs, user, 12.11.2026), what the device does by itself (raise an alarm or a warning, watchdog lockout, ATO error, an automatic fog session, maintenance started or ended in the web app) and the timeout. Below, the events of the simulated device. The status line under the matrix shows the display state, the station with the focus and the last interaction sound (E66, the piezo comes in step 7).
-- **Look:** LED (round dots with gaps, an LED that is off stays a dark dot), flat (squares, for drawing) or **diffused**: the panel behind a translucent white plastic. Two sliders: **Diffusion** (how far the light of one LED spreads, in mm, starting value 0.5 mm) and **Room light** (how bright the plastic itself looks, 0 % is a dark room). An approximation to compare variants, the real look depends on the plastic and its distance to the LEDs and is checked on a sample.
+- **Look:** LED (round dots with gaps, an LED that is off stays a dark dot), flat (squares, for drawing) or **diffused**: the panel behind a translucent white plastic, the light spreads from round LEDs (user, 13.11.2026). Two sliders: **Diffusion** (how far the light of one LED spreads, in mm, starting value 0.5 mm) and **Room light** (how bright the plastic itself looks, 0 % is a dark room). An approximation to compare variants, the real look depends on the plastic and its distance to the LEDs and is checked on a sample.
 - **Size:** pixels per LED, or **real size** 80 × 40 mm. For the real size, calibrate once with a bank card against the screen, the browser keeps the value.
 - **Hardware limits:** frame rate, gray levels (1–8 bit per color) and brightness. Starting values until the test of the matrix with DMA ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md)) gives the real ones. Brightness is applied before the gray levels, so dimming costs levels as on the panel.
+
+## Overview map
+
+Below the prototype, made from the same structure file, so that map and prototype cannot drift apart:
+
+- **One strip per row,** the levels from top to bottom, every opened row right below the row it is opened from. Every page is a real 64 × 32 picture, drawn with the same function as the prototype at 2 px per LED (the look LED is shown flat there, round dots are mush at that size).
+- **Arrows:** ‹ › between neighboring pages is a turn, the bar at both ends the end stop. Under every page its buttons, in the order of the focus chain. A solid arrow goes from the station that opens a row to the entry it starts on, a dashed one from “Back” to where the row was opened.
+- **Click** on a page or a button: the prototype opens exactly there, with the way back filled as if it had been walked. What the page needs (an alarm, the maintenance, a part of the test switched on, …) is switched on in the simulated device, the events in the panel say what.
+- **Live:** pages that do not exist in the current situation are dim, the station with the focus is framed.
+- **A/B:** every structure file in `HMI.structures` gets its own map, side by side. A click on the map of B switches the prototype to B.
 
 ## What the prototype is to become
 
@@ -60,7 +71,7 @@ How the tool is to be built (user and Claude, 12.11.2026). The questions about t
 ### Structure as data and overview map
 
 - The pages, rows and levels are described in a structure file. The prototype and the **overview map** both come from it, so that they cannot drift apart.
-- **Overview map** (step 3): the levels as rows, every page as a real small 64 × 32 image, arrows for turn, press and back. A click on a page opens the prototype exactly there.
+- **Overview map** (step 3, done): see [Overview map](#overview-map).
 - **A/B for the information architecture** means two structure files, shown side by side as maps and both operable.
 
 ### Building blocks, page templates and zones
@@ -114,6 +125,7 @@ The navigation follows E59–E66. Where they leave something open, the prototype
 - **When the focused page vanishes** (stopped, re-enabled, maintenance ended), the page now in its place gets the focus, without a button. When only the focused button vanishes, its page gets the focus.
 - **Waking up** shows the first page of the carousel. Dark after 15 s without input (adjustable), the fade-out lasts 0.6 s as a placeholder (“Display on and off”).
 - **The component test** has one switch per page whose label says what the next press does: “Turn on” or “Turn off”. When the maintenance ends during the test, the view returns to the carousel.
+- **The pictures of the overview map** show an example state in which every page exists: alarm with a second button, lockout, ATO error, maintenance and a fog session at once. The device never runs an action during the maintenance (FW-O09), so this state is only for the map. A click on the page “Action running” therefore ends a running maintenance first.
 - **Layout, focus style, pagination and the maintenance pixel** at the top right are placeholders until step 4. With three buttons the frame comes close to the neighboring label (“Pagination”, “Make maintenance visible everywhere”).
 
-The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 2: structure as data and navigation, with the test image as a view of its own, plus the keys as the main input, three focus styles and the diffused look.
+The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 3: the overview map, on top of step 2 (structure as data and navigation, the test image as a view of its own, the keys as the main input, three focus styles and the diffused look).
