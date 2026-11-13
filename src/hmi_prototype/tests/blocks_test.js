@@ -10,7 +10,7 @@ const vm = require("vm");
 const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
-const files = ["config.js", "font_placeholder.js", "variants.js", "layout.js", "blocks.js",
+const files = ["config.js", "clock.js", "font_placeholder.js", "variants.js", "layout.js", "motion.js", "blocks.js",
   "structures/variant_a.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
 
 function load() {
@@ -94,7 +94,7 @@ test("every page draws in every variant of every switch", () => {
   const HMI = load();
   const base = HMI.variants.snapshot();
   const cases = [];
-  for (const s of HMI.variants.SWITCHES) for (const opt of s.options) cases.push(Object.assign({}, base, { [s.id]: opt.value }));
+  for (const s of HMI.variants.SWITCHES) for (const opt of s.options || []) cases.push(Object.assign({}, base, { [s.id]: opt.value }));
   for (const p of HMI.variants.ZONE_PRESETS) cases.push(Object.assign({}, base, { zones: p.value }));
   cases.push(Object.assign({}, base, { zones: "0-14-10-0" }));
   for (const o of cases) {

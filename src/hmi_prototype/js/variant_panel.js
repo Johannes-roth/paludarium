@@ -128,7 +128,7 @@ HMI.variantPanel = (function () {
     question(sl, T.question);
     const syncMark = decidable(sl, "timeout", (v) => v + " s");
     sec.body.appendChild(sl);
-    sec.body.appendChild(u.el("p", "note", "Dark after this time without input (E64). Starting value " + T.start + " s. The fade-out lasts 0.6 s."));
+    sec.body.appendChild(u.el("p", "note", "Dark after this time without input (E64). Starting value " + T.start + " s. Fading in and out: section “Motion”, card “Display on and off”."));
     function sync() {
       if (+sl.input.value !== +V.get("timeout")) sl.set(+V.get("timeout"));
       syncMark();
@@ -210,5 +210,208 @@ HMI.variantPanel = (function () {
 
   function mountSaved(host) { host.appendChild(savedSection().el); }
 
-  return { mount, mountTiming, mountSaved, linkTools };
+  // ---- Motion (step 5) ------------------------------------------------------
+  // One card per element that moves (variants.js, MOTION_ELEMENTS), each
+  // with its style, duration and easing, and a curve: what the element does
+  // over its duration. While it moves on the matrix, a dot runs along the
+  // curve (motionTick). Presets at the top set the feel at once.
+  const SVG = "http://www.w3.org/2000/svg";
+  const M = () => HMI.motion;
+
+  // A small curve: value over progress 0..1, from lo to hi.
+  function curve(w, h, cls) {
+    const svg = document.createElementNS(SVG, "svg");
+    svg.setAttribute("class", "curve" + (cls ? " " + cls : ""));
+    svg.setAttribute("viewBox", "0 0 " + w + " " + h);
+    svg.setAttribute("width", w); svg.setAttribute("height", h);
+    svg.setAttribute("preserveAspectRatio", "none");
+    const base = document.createElementNS(SVG, "path"); base.setAttribute("class", "curve-base");
+    const path = document.createElementNS(SVG, "path"); path.setAttribute("class", "curve-line");
+    const dot = document.createElementNS(SVG, "circle"); dot.setAttribute("class", "curve-dot"); dot.setAttribute("r", "2.5");
+    dot.style.display = "none";
+    svg.append(base, path, dot);
+    let fn = () => 0, lo = 0, hi = 1;
+    const pad = 3;
+    const X = (p) => pad + p * (w - 2 * pad);
+    const Y = (v) => h - pad - ((v - lo) / (hi - lo)) * (h - 2 * pad);
+    return {
+      el: svg,
+      draw(f, range = [0, 1]) {
+        fn = f; [lo, hi] = range;
+        let d = "";
+        for (let i = 0; i <= 60; i++) d += (i ? "L" : "M") + X(i / 60).toFixed(1) + " " + Y(fn(i / 60)).toFixed(1);
+        path.setAttribute("d", d);
+        base.setAttribute("d", "M" + X(0) + " " + Y(0) + "L" + X(1) + " " + Y(0) + "M" + X(0) + " " + Y(1) + "L" + X(1) + " " + Y(1));
+      },
+      dot(p) {
+        if (p === null) { dot.style.display = "none"; return; }
+        dot.style.display = "";
+        dot.setAttribute("cx", X(p).toFixed(1)); dot.setAttribute("cy", Y(fn(p)).toFixed(1));
+      },
+    };
+  }
+
+  // What an element does over its duration, for its curve.
+  function curveOf(el) {
+    const g = (id) => V.get(id), m = M();
+    if (el === "page" || el === "level" || el === "focus") {
+      if (g(el + "_style") === "cut") return { f: (p) => (p > 0 ? 1 : 0), r: [0, 1] };
+      return { f: (p) => m.ease(g(el + "_ease"), p), r: [-0.08, 1.08] };
+    }
+    if (el === "bounce") {
+      if (g("bounce_style") === "off") return { f: () => 0, r: [-0.4, 1] };
+      return { f: (p) => m.bounceShape(g("bounce_style"), p), r: [-0.4, 1] };
+    }
+    if (el === "wake") return { f: (p) => m.ease(g("wake_ease"), p), r: [-0.08, 1.08] };
+    if (el === "pag") {
+      const a = +g("pag_in_ms"), b = +g("pag_hold_ms"), c = +g("pag_out_ms"), T = a + b + c;
+      return { f: (p) => { const t = p * T; return t < a ? t / a : t < a + b ? 1 : c ? Math.max(0, 1 - (t - a - b) / c) : 0; }, r: [0, 1] };
+    }
+    const T = +g("breath_ms");
+    return { f: (p) => m.breath(p * T, T, g("breath_style")), r: [0, 1] };
+  }
+
+  function optionLabel(sw, v) { return (sw.options.find((o) => o.value === v) || { label: v }).label; }
+  function msText(n) { return n === 0 ? "at once" : n >= 1000 && n % 100 === 0 ? (n / 1000) + " s" : n + " ms"; }
+
+  // The short line in the summary of a card.
+  function cardSummary(el) {
+    const g = (id) => V.get(id), sw = (id) => V.SWITCHES.find((x) => x.id === id);
+    const ease = (id) => optionLabel(sw(id), g(id));
+    if (el === "page" || el === "level" || el === "focus") {
+      const st = optionLabel(sw(el + "_style"), g(el + "_style"));
+      return g(el + "_style") === "cut" ? st : st + " · " + g(el + "_ms") + " ms · " + ease(el + "_ease");
+    }
+    if (el === "bounce") return g("bounce_style") === "off" ? "Off" : optionLabel(sw("bounce_style"), g("bounce_style")) + " · " + g("bounce_px") + " px · " + g("bounce_ms") + " ms";
+    if (el === "wake") return "in " + msText(+g("wake_in_ms")) + " · out " + msText(+g("wake_out_ms")) + " · " + ease("wake_ease");
+    if (el === "pag") return "in " + msText(+g("pag_in_ms")) + " · " + msText(+g("pag_hold_ms")) + " · out " + msText(+g("pag_out_ms"));
+    return optionLabel(sw("breath_style"), g("breath_style")) + " · " + msText(+g("breath_ms")) + " · " + optionLabel(sw("breath_where"), g("breath_where")).toLowerCase();
+  }
+
+  // Controls that do nothing in the chosen style are dimmed, e.g. the
+  // duration of a cut.
+  function inactive(id) {
+    const g = (k) => V.get(k);
+    if (/^(page|level|focus)_(ms|ease)$/.test(id)) return g(id.split("_")[0] + "_style") === "cut";
+    if (id === "bounce_px" || id === "bounce_ms") return g("bounce_style") === "off";
+    if (id === "wake_ease") return +g("wake_in_ms") === 0 && +g("wake_out_ms") === 0;
+    if (id === "breath_where") return V.get("status_px") === "off";
+    return false;
+  }
+
+  // One control of a card: a row of options or a slider, with its mark ✓.
+  function motionControl(sw) {
+    if (sw.kind === "number") {
+      const fmt = (n) => {
+        if (sw.unit === "px") return n + " px";
+        if (sw.id === "breath_ms") return (n / 1000) + " s";
+        if (n === 0) return "at once";
+        const fr = HMI.clock.frames(n);
+        return n + " ms · " + fr + (fr === 1 ? " frame" : " frames");
+      };
+      const f = u.slider(sw.label, { min: sw.min, max: sw.max, step: sw.step, value: +V.get(sw.id) }, fmt, (n) => V.set(sw.id, n));
+      f.title = sw.unit === "ms" && sw.id !== "breath_ms" ? "Frames of the panel at the frame rate of the emulator" : "";
+      const mark = decidable(f, sw.id, (v) => fmt(+v));
+      return { el: f, sync() { f.set(+V.get(sw.id)); mark(); } }; // also when only the frame rate changed
+    }
+    const seg = u.segmented(sw.options, V.get(sw.id), (v) => V.set(sw.id, v));
+    const f = u.field(sw.label, seg, sw.hint);
+    const mark = decidable(f, sw.id, (v) => optionLabel(sw, v));
+    return {
+      el: f,
+      sync() {
+        seg.set(V.get(sw.id));
+        const d = V.decidedValue(sw.id);
+        for (const b of seg.querySelectorAll("button")) b.classList.toggle("decided", b.dataset.value === d);
+        mark();
+      },
+    };
+  }
+
+  const cards = {};
+  function motionSection() {
+    const sec = u.section("motion", "Motion", true);
+    sec.body.appendChild(u.el("p", "note", "Everything that moves on the matrix, one card each. Under the matrix: slow motion, pause and single frames (P, “.”, S)."));
+    const presets = u.segmented(V.MOTION_PRESETS.map((p) => ({ value: p.value, label: p.label, title: p.title })), V.motionPreset(), (v) => V.applyMotionPreset(v));
+    sec.body.appendChild(u.field("Preset", presets, "Snappy is the starting value. Cut is what the prototype showed before step 5. A preset does not change “Movement” and “Breathes”"));
+    const controls = [];
+    const px = motionControl(V.SWITCHES.find((x) => x.id === "motion_px"));
+    question(px.el, "Transitions");
+    controls.push({ id: "motion_px", c: px });
+    sec.body.appendChild(px.el);
+
+    for (const el of V.MOTION_ELEMENTS) {
+      const d = u.el("details", "sub mcard");
+      d.dataset.key = "motion_" + el.id;
+      d.open = el.id === "page"; // until the user opens or closes it (persistSections)
+      const sum = u.el("summary");
+      const head = u.el("span", "mcard-head");
+      head.appendChild(u.el("span", "mcard-title", el.label));
+      const line = u.el("span", "mcard-sum");
+      head.appendChild(line);
+      const mini = curve(34, 14, "mini");
+      sum.append(head, mini.el);
+      d.appendChild(sum);
+      const body = u.el("div", "mcard-body");
+      const info = u.el("div", "mcard-info");
+      const q = u.el("span", "field-q", el.question);
+      q.title = "open_questions, “Operation on the device”: " + el.question;
+      info.append(u.el("div", "field-hint", el.hint), q);
+      const big = curve(240, 48);
+      body.append(info, big.el);
+      const mine = [];
+      for (const sw of V.SWITCHES.filter((x) => x.element === el.id)) {
+        const c = motionControl(sw);
+        body.appendChild(c.el);
+        mine.push({ id: sw.id, c });
+        controls.push({ id: sw.id, c });
+      }
+      d.appendChild(body);
+      sec.body.appendChild(d);
+      cards[el.id] = {
+        big, mini,
+        sync() {
+          const cv = curveOf(el.id);
+          big.draw(cv.f, cv.r); mini.draw(cv.f, cv.r);
+          line.textContent = cardSummary(el.id);
+          for (const m of mine) m.c.el.classList.toggle("inactive", inactive(m.id));
+          const marked = mine.filter((m) => V.decidedValue(m.id) !== null).length;
+          d.dataset.decided = marked === mine.length ? "on" : marked ? "some" : "";
+        },
+      };
+    }
+    u.persistSections(sec.body);
+
+    function sync() {
+      presets.set(V.motionPreset());
+      for (const x of controls) x.c.sync();
+      for (const k of Object.keys(cards)) cards[k].sync();
+      const ids = controls.map((x) => x.id);
+      const changed = ids.filter((id) => V.get(id) !== V.defaultOf(id)).length;
+      const decided = ids.filter((id) => V.decidedValue(id) !== null).length;
+      const preset = V.MOTION_PRESETS.find((p) => p.value === V.motionPreset());
+      sec.setSummary((preset ? preset.label : "own") + (changed && !preset ? " · " + changed + " changed" : "") + (decided ? " · " + decided + " ✓" : ""));
+    }
+    sync();
+    return { el: sec.el, sync };
+  }
+
+  function mountMotion(host) {
+    const m = motionSection();
+    host.appendChild(m.el);
+    V.onChange(() => m.sync());
+    HMI.clock.onChange(() => m.sync()); // the frames next to a duration follow the frame rate
+  }
+
+  // Every frame: a dot on the curve of what moves right now.
+  function motionTick(list) {
+    for (const k of Object.keys(cards)) {
+      const a = list.find((x) => x.el === k);
+      const p = a ? a.p : null;
+      cards[k].big.dot(p);
+      cards[k].mini.dot(p);
+    }
+  }
+
+  return { mount, mountTiming, mountSaved, mountMotion, motionTick, linkTools };
 })();
