@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Platform of backend and web app: what it must be able to do, the backend on Firebase and what to watch out for, alive-signal monitor, app or web app, phased plan, costs and what to do when they run high."
-decisions: [E23, E24, E25, E26, E50, E55, E159, E170, E205, E223, E224]
+description: "Platform of backend and web app: what it must be able to do, the backend on Firebase and what to watch out for, alive-signal monitor, app or web app, phased plan, costs, and the pause switch and steps when they run high."
+decisions: [E23, E24, E25, E26, E50, E55, E159, E170, E205, E223, E224, E226]
 ---
 # Platform
 
@@ -52,7 +52,8 @@ Rejected were Supabase (V106) and Postgres inside Firebase with SQL Connect (V10
 
 - **Every document counts:** Firestore bills written and read documents, free are 20,000 writes and 50,000 reads per day and 1 GiB stored ([Sources](#sources)). Ten measured values per minute are about 5 million values per year. With one document per minute and value, writing would still be free (14,400 per day), but a week chart of all values would read about 100,000 documents, twice the free reads of a day. So the values of one hour share one document: a week chart reads 168 documents, and with noting the last message ([BE-M01](requirements/backend.md#be-m01)) there are approx. 3,000 writes per day ([open_questions](../project/open_questions.md), “Data model”). Old values are thinned out ([BE-D03](requirements/backend.md#be-d03)).
 - **Firestore cannot group by hour or day:** it can filter by time, but sums and averages per hour or day are not a query. The calculations of the [backend requirements](requirements/backend.md), section D, read the events of a day and calculate in a function.
-- **No cap for Firestore:** Blaze has no hard cap for the whole project. The budget alert at €5 per month only sends an email, and with a delay. A spend cap, which pauses a service when its budget is used up, exists only for a few services, of ours only for Cloud Functions ([Sources](#sources)). A bug in Firestore therefore costs until someone stops it (accepted, E223). What to do then is [below](#when-the-costs-run-high).
+- **No cap for Firestore:** Blaze has no hard cap for the whole project. A spend cap, which pauses a service when its budget is used up, exists only for a few services, of ours only for Cloud Functions ([Sources](#sources)). A bug in Firestore therefore costs until someone stops it (accepted, E223).
+- **The budget only reports late:** its emails come about once per day, and only when a threshold is crossed, so after the last one nothing more comes ([Sources](#sources)). Hence the fast warning from Cloud Monitoring, which reports within minutes, the thresholds up to 1000 % and the pause switch (E226, [below](#when-the-costs-run-high)).
 - **If the cap of the functions acts,** Firebase pauses all functions until the next month or until the cap is lifted. Then the alive-signal monitor ([BE-M01](requirements/backend.md#be-m01)) and the pushes are silent too. The cap also acts only after a delay of minutes.
 
 ## The alive-signal monitor
@@ -91,31 +92,31 @@ Estimate of 12.11.2026 (E223): the device and one user stay inside the free allo
 |---|---|
 | Firestore, Cloud Functions, Authentication, Cloud Messaging, Hosting | €0 to approx. €1 per month, within the free allowances |
 | Scheduled functions | 3 jobs per billing account free, each further one approx. $0.10 per month |
-| Limit | budget alert at €5 per month for the project, spend cap at €5 per month for Cloud Functions only |
+| Limit | budget alert at €5 per month for the project, spend cap at €5 per month for Cloud Functions only ([BE-K04](requirements/backend.md#be-k04)) |
+| Fast warning (Cloud Monitoring, [BE-K03](requirements/backend.md#be-k03)) | approx. $0.25 per month: $0.10 per condition and month, two conditions, plus the evaluations |
 | Apple TV | One-time (hardware) |
 | Native app (later) | approx. €99/year |
 
-**Realistic: €0 to €1 per month.** More would come only from a bug in our own code, e.g. a query that reads in a loop: the access rules let only the user's login through ([BE-A01](requirements/backend.md#be-a01)). In Firestore such a bug costs roughly a few euros per day until it is stopped, the budget alert only reports it.
+**Realistic: €0 to €1 per month.** More would come only from a bug in our own code, e.g. a query that reads in a loop: the access rules let only the user's login through ([BE-A01](requirements/backend.md#be-a01)). Rough estimate: a device that writes in a loop costs a few euros per day, a web app that reloads a week chart in a loop in a browser tab left open some tens of euros per day. Hence the pause switch and the fast warning (E226).
 
 ## When the costs run high
 
-None of the following steps puts the animals at risk: everything vital runs locally ([overview](../project/overview.md#the-guiding-principles)). Without the backend the web app, the pushes and the alive-signal monitor are missing, the device shows the warning “No connection” ([FW-L08](requirements/firmware.md#fw-l08)) and keeps its values and its log for 14 days until it is connected again ([FW-L02](requirements/firmware.md#fw-l02)). So stopping is always allowed, and the order is: notice, stop, find, fix.
+None of the following steps puts the animals at risk: everything vital runs locally ([overview](../project/overview.md#the-guiding-principles)). Without the backend the web app, the pushes and the alive-signal monitor are missing, the device shows the warning “No connection” ([FW-L08](requirements/firmware.md#fw-l08)) and keeps its values and its log for 14 days until the backend takes them again ([FW-L02](requirements/firmware.md#fw-l02)). So pausing is always allowed, and the order is: notice, pause, fix, resume.
 
-1. **Notice.** The budget alert comes as an email to the Google account, with a delay. The usage of each service per day is in the Firebase console under *Usage and billing*. After every deploy of functions or the web app (a *deploy* uploads a new version), look there the next day: a loop shows up there before the alert.
-2. **Stop the cause, the smallest step first.** All of these can be undone:
-   - **After a deploy:** go back to the version before. The web app with *Rollback* in the release history of Firebase Hosting, the functions by deploying the previous commit again or by deleting the faulty function (`firebase functions:delete <name>`).
-   - **The web app reads in a loop:** close it on every iPhone, iPad and browser, then roll back as above.
-   - **The device sends too much:** cut it off from the Internet, e.g. block it in the router. It keeps running locally.
-   - **The functions run in a loop:** the cap of the functions pauses them by itself (above). Do not lift it before the fix.
-3. **Pull the plug, only if 2 does not help and the costs keep rising:** switch the project back to the free plan Spark (Firebase console, *Usage and billing*), which removes the billing account. Then nothing can cost any more, but all functions stop, including the alive-signal monitor. Google warns that resources of a project without billing can be deleted, so the stored data is at risk ([Sources](#sources)). Switching back to Blaze turns the functions on again. An automatic switch for this was rejected (V110).
-4. **Fix.** Reproduce the bug in the Firebase Emulator Suite, write a test that catches it (E225), deploy the fix and lift the cap of the functions if it acted. Look at the usage again the next day.
-5. **Afterwards:** a bill caused by a bug can be put to the Cloud Billing support. Whether it is waived is up to Google.
+1. **Notice.** The fast warning ([BE-K03](requirements/backend.md#be-k03)) comes within minutes as an email and in the Google Cloud app, the budget emails ([BE-K04](requirements/backend.md#be-k04)) about once per day. After every deploy of functions or the web app (a *deploy* uploads a new version), also look at the usage of each service in the Firebase console under *Usage and billing* the next day.
+2. **Pause.** In the Firebase console, open the document `control/pause` in Firestore and set the field `paused` to `true` ([BE-K01](requirements/backend.md#be-k01)), this also works on the phone. From then on the web app, the device, the shortcuts and the functions stop. Nothing is deleted. What it still costs: at most one read per rejected request. The backend sends the push “Backend paused”, again every 24 h ([BE-K02](requirements/backend.md#be-k02)), so that the pause is not forgotten. If the functions run in a loop, their cap may already have paused them.
+3. **Fix.** Find which service and since when in *Usage and billing*. Either go back to the version before (the web app with *Rollback* in the release history of Firebase Hosting, the functions by deploying the previous commit) or reproduce the bug in the Firebase Emulator Suite, write a test that catches it (E225) and deploy the fix.
+4. **Resume.** Set `paused` back to `false`, lift the cap of the functions if it acted. The device sends what it kept, and the alive-signal monitor counts again from now. Look at the usage again an hour later.
+5. **Last resort, only if the pause does not help and the costs keep rising** (e.g. the bug is in the pause itself): switch the project back to the free plan Spark (*Usage and billing*), which removes the billing account. Then nothing can cost any more, but Google warns that resources of a project without billing can be deleted, so the stored data is at risk ([Sources](#sources)). An automatic switch for this was rejected (V110).
+6. **Afterwards:** a bill caused by a bug can be put to the Cloud Billing support. Whether it is waived is up to Google.
 
 ## Sources
 
 Values as of 12.11.2026.
 
-- [Firestore pricing](https://firebase.google.com/docs/firestore/pricing) (Firebase): free per day 50,000 document reads, 20,000 writes, 20,000 deletes, 1 GiB stored; beyond that approx. $0.03 to $0.06 per 100,000 reads and $0.09 to $0.18 per 100,000 writes, depending on the location. The free amounts reset daily. Basis for E223.
+- [Firestore pricing](https://firebase.google.com/docs/firestore/pricing) (Firebase): free per day 50,000 document reads, 20,000 writes, 20,000 deletes, 1 GiB stored; beyond that approx. $0.03 to $0.06 per 100,000 reads and $0.09 to $0.18 per 100,000 writes, depending on the location. The free amounts reset daily. A query costs at least one read, and reading a document in the access rules costs one read even if the request is rejected. Basis for E223 and BE-K01.
 - [Avoid surprise bills](https://firebase.google.com/docs/projects/billing/avoid-surprise-bills) and [Spend caps](https://firebase.google.com/docs/projects/billing/spend-caps) (Firebase): a budget alert only sends emails and pauses nothing. Spend cap budgets exist only for Firebase AI Logic, App Hosting, Cloud Functions and Extensions, they act after a delay of several minutes, pause the service until the end of the month by default, and lifting one can take up to an hour.
+- [Advanced billing alerts](https://firebase.google.com/docs/projects/billing/advanced-billing-alerts-logic) (Firebase): budget alert emails are typically sent once per day, alerts from Cloud Monitoring usually faster. [Budgets](https://docs.cloud.google.com/billing/docs/reference/budget/rest/v1/billingAccounts.budgets) (Google Cloud): an email goes out when spend crosses a threshold, thresholds can lie above 100 %. Basis for E226.
+- [Monitor usage](https://docs.cloud.google.com/firestore/docs/monitor-usage) (Google Cloud): Cloud Monitoring counts the documents Firestore reads and writes and can raise alerts on them. [Notification channels](https://docs.cloud.google.com/monitoring/support/notification-options) (Google Cloud): among them email and the Google Cloud console mobile app. [Observability pricing](https://cloud.google.com/monitoring/pricing) (Google Cloud): from 01.05.2026 (effective date in the price list) an alerting policy costs $0.10 per condition and month plus $0.35 per million evaluated time series. Basis for BE-K03.
 - [Disable billing usage with notifications](https://docs.cloud.google.com/billing/docs/how-to/disable-billing-with-notifications) (Google Cloud): budget notifications arrive with a delay; without billing all services of the project stop, and resources can be deleted. Basis for V110.
 - [Cloud Scheduler pricing](https://cloud.google.com/scheduler/pricing) (Google Cloud): 3 jobs per month free per billing account, each further job $0.10 per month. A scheduled function is one job.
