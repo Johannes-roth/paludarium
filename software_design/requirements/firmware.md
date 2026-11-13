@@ -15,7 +15,7 @@ The sections: S safety, C control, O daily rhythm, modes and calibration, D diag
 - **Levels:** Info, reminder, warning and alarm are the four alarm levels of [alarms](../../ux_design/alarms.md), how the firmware raises them is section A. The level of a fault of the device is in its row (E197). The notices of [FW-S10](#fw-s10) and [FW-S21](#fw-s21) are an Info ([FW-A01](#fw-a01)). What the alarm explains is set by the alarm catalog (E113, [open_questions](../../project/open_questions.md)), how it reaches the user by the operation on the device (D1e) and the platform ([BE-P01](backend.md#be-p01), [WA-V03](web_app.md#wa-v03)). In a criterion “alarm” or “warning” means that the alarm logic of the firmware raises it, visible in the output on the serial console (D4 in the project_plan).
 - **Main switch on** means GPIO15 on and the enable of the watchdog at GPB3, as defined in [FW-S14](#fw-s14).
 - **Loads** are the parts behind the main switch: CO2 valve, fogger, heater, Peltier and both dosing pumps. The circulation pump is not one of them, its safe state is “on” (E5, E58).
-- **Unit test** means a test of the logic on the computer, without hardware (D4). Pins and signals (GPIO15, GPB3 …) are those of the [connection table](../../hardware_design/connection_table.md).
+- **Unit test** means a test of the logic on the computer, without hardware (D3b). Pins and signals (GPIO15, GPB3 …) are those of the [connection table](../../hardware_design/connection_table.md).
 
 ## S · Safety
 
@@ -215,7 +215,7 @@ How the firmware raises, escalates and ends its messages, after [alarms](../../u
 
 ## L · Log and data
 
-What the firmware keeps and passes on, after [architecture](../architecture.md#where-the-data-lives). The message formats follow in D4 ([project_plan](../../project/project_plan.md#part-d-preparation-for-the-code)), what the backend does with the data in the [backend requirements](backend.md#d--data-and-log).
+What the firmware keeps and passes on, after [architecture](../architecture.md#where-the-data-lives). The message formats follow with the first code that sends a message (D3b, [project_plan](../../project/project_plan.md#part-d-preparation-for-the-code)), what the backend does with the data in the [backend requirements](backend.md#d--data-and-log).
 
 | ID | Requirement | Decision | Counts as met when … | Stage |
 |---|---|---|---|---|

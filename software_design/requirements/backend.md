@@ -16,7 +16,7 @@ The sections: D data and log, R reminders, M alive-signal monitor, P push notifi
 - **Levels** are the four alarm levels of [alarms](../../ux_design/alarms.md#alarm-levels). The device raises and escalates its own messages ([FW-A01](firmware.md#fw-a01) to [FW-A03](firmware.md#fw-a03)), the backend raises only the reminders of section R and the warning of section M.
 - **Day start** means the day start that the device reports ([FW-O01](firmware.md#fw-o01), [FW-L03](firmware.md#fw-l03)). Without a report by the fallback time of the settings ([WA-S01](web_app.md#wa-s01)), the backend takes the fallback time. Clock times are local time in the same time zone as on the device ([FW-O13](firmware.md#fw-o13)).
 - **Stage:** backend and web app are built in SW 3 ([project_plan](../../project/project_plan.md#priorities)). A row whose function needs a part (pumps, probes, heater, Peltier) applies once that part is built too. The shortcuts for the day ([BE-C03](#be-c03), [BE-A02](#be-a02)) come with the connection to Apple Home in SW 4.
-- **Unit test** means a test of the logic on the computer with a simulated clock, without the device (D4 in the [project_plan](../../project/project_plan.md#part-d-preparation-for-the-code)).
+- **Unit test** means a test of the logic on the computer with a simulated clock, without the device (D3b in the [project_plan](../../project/project_plan.md#part-d-preparation-for-the-code)).
 
 ## D · Data and log
 
