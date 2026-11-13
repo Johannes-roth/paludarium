@@ -19,15 +19,15 @@ Where the project stands and what comes next: [`project/overview.md`](project/ov
 
 What is in a file is shown by the `description` at the top of the file (frontmatter, on GitHub a small table above the text). There is no `index.md` per folder ([doc_rules](project/doc_rules.md#overview-without-indexmd), E132).
 
-The folders ending in `_design` describe the design: what is built and why. Planned as soon as the implementation begins: the code in the root folder `src/` (E133), in it:
+The folders ending in `_design` describe the design: what is built and why. The code is in the root folder `src/` (E133), the rules for working there in [`src/CLAUDE.md`](src/CLAUDE.md). In it:
 
 | Folder | Content |
 |---|---|
-| `firmware/` | Firmware for the ESP32-S3 |
-| `watchdog/` | Program for the ATtiny85 (external watchdog) |
-| `backend/` | Backend of the platform |
-| `web/` | Web app (PWA) |
-| `shared/` | Interfaces between device, backend and web app (message formats, API) |
+| [`firmware/`](src/firmware/README.md) | Firmware for the ESP32-S3, a skeleton since D3b |
+| `watchdog/` | Program for the ATtiny85 (external watchdog), a skeleton since D3b |
+| [`backend/`](src/backend/README.md) | Backend of the platform, code from software Prio 3 |
+| [`web/`](src/web/README.md) | Web app (PWA), code from software Prio 3 |
+| [`shared/`](src/shared/README.md) | Interfaces between device, backend and web app (message formats, API), with the first code that sends a message |
 | [`hmi_prototype/`](src/hmi_prototype/README.md) | Click prototype of the operation on the device in the browser (E220), exists since 12.11.2026 |
 
 ## Versions
@@ -37,4 +37,4 @@ The folders ending in `_design` describe the design: what is built and why. Plan
 
 ## For Claude
 
-Project context and working rules for Claude Code are in [`CLAUDE.md`](CLAUDE.md), for work in `hardware_design/` also in [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md).
+Project context and working rules for Claude Code are in [`CLAUDE.md`](CLAUDE.md), for work in `hardware_design/` also in [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md), for the code in [`src/CLAUDE.md`](src/CLAUDE.md).
