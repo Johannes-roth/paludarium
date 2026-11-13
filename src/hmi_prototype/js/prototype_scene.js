@@ -1,18 +1,7 @@
 // The click prototype, the tab “Click-through”. It draws what the
-// navigator says, with the placeholder font and a placeholder layout: the
-// zones and building blocks follow in step 4, transitions in step 5.
-//
-// Layout on 64 × 32 (placeholder):
-//   rows  2–12  title, up to two lines
-//   rows 16–20  body (value, countdown)
-//   rows 23–27  buttons, the focused one marked
-//   row  31     pagination while turning
-//   pixel 63/0  maintenance is running (form open, open_questions)
-//
-// The focus is marked in one of three styles, switchable under “Variants”, so
-// that they can be compared on the matrix: a frame around the text, a line
-// under it, or only brighter text. Inverted text (dark on lit) cannot be
-// read on the LEDs (user, 12.11.2026).
+// navigator says with the building blocks of blocks.js, placed in the zones
+// of the page template (layout.js), in the variants chosen under “Variants”
+// (variants.js). Transitions follow in step 5.
 "use strict";
 
 HMI.scenes = HMI.scenes || {};
@@ -25,7 +14,7 @@ HMI.scenes.prototype = class {
     this.variant = Object.keys(HMI.structures)[0];
     this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, performance.now());
     this.ui = null;
-    this.focusStyle = "frame"; // "frame", "underline" or "bright"
+    this.lastFrame = null;     // zones, template and overflow of the last frame, for the zone grid
   }
 
   turn(dir) { this.nav.turn(dir, performance.now()); }
@@ -91,16 +80,10 @@ HMI.scenes.prototype = class {
       ? u.segmented(opts.map((o) => ({ value: o.value, label: o.value.toUpperCase(), title: o.label })), this.variant, (v) => this.setVariant(v))
       : u.select(opts, this.variant, (v) => this.setVariant(v));
     body.appendChild(u.field("Structure", this.ui.variant, keys.length > 1 ? undefined : "A second structure is a second file in js/structures/"));
-    this.ui.focus = u.segmented([
-      { value: "frame", label: "Frame", title: "Frame around the text" },
-      { value: "underline", label: "Line", title: "Line under the text" },
-      { value: "bright", label: "Bright", title: "Only brighter text" },
-    ], this.focusStyle, (v) => { this.focusStyle = v; });
-    body.appendChild(u.field("Focus", this.ui.focus, "Inverted text cannot be read on the LEDs (user, 12.11.2026)"));
   }
 
   variantSummary() {
-    return this.variant.toUpperCase() + " · " + this.focusStyle;
+    return "structure " + this.variant.toUpperCase();
   }
 
   syncPanel() {
@@ -159,87 +142,42 @@ HMI.scenes.prototype = class {
     this.syncPanel();
     m.clear();
     const v = this.nav.view(t);
-    if (v.display === "dark") { this.drawIdle(m, t); return; }
-    HMI.scenes.prototype.drawView(m, v, this.sim, this.focusStyle);
-  }
-
-  // Draws one page as the navigator describes it (view()). Static, so that
-  // the overview map draws its pictures with exactly the same function.
-  static drawView(m, v, sim, focusStyle) {
-    const f = HMI.fontPlaceholder;
-    const k = v.brightness;
-    const dx = v.bounce; // end stop: the page bounces one pixel (E60)
-    const WHITE = [0.85, 0.85, 0.85], GRAY = [0.4, 0.4, 0.4], DIM = [0.15, 0.15, 0.15];
-    const px = (x, y, c) => m.set(x + dx, y, c[0] * k, c[1] * k, c[2] * k);
-    const text = (s, x, y, c) => f.draw(m, s, x + dx, y, c[0] * k, c[1] * k, c[2] * k);
-    // Marks the focus around a block of text at x, y with width w and height h.
-    const mark = (x, y, w, h) => {
-      if (focusStyle === "frame") {
-        for (let i = x - 2; i <= x + w + 1; i++) { px(i, y - 2, WHITE); px(i, y + h + 1, WHITE); }
-        for (let j = y - 2; j <= y + h + 1; j++) { px(x - 2, j, WHITE); px(x + w + 1, j, WHITE); }
-      } else if (focusStyle === "underline") {
-        for (let i = x - 1; i <= x + w; i++) px(i, y + h + 1, WHITE);
-      }
-    };
-
-    // Title. A page that is itself pressed (menu entry, “Back”, “Menu”) has the
-    // focus on its title: what a press does is always written (E61).
-    let title = v.title;
-    if (v.page.kind === "back") title = "‹ " + title;
-    if (v.page.opens) title = title + " ›";
-    const lines = f.wrap(title, 15).slice(0, 2);
-    lines.forEach((line, i) => text(line, 2, 2 + i * 6, WHITE));
-    if (v.page.do && v.pageFocus) {
-      const w = Math.max(...lines.map((l) => f.textWidth(l)));
-      mark(2, 2, w, lines.length * 6 - 1);
+    if (v.display === "dark") {
+      this.drawIdle(m, t);
+      this.lastFrame = { zones: HMI.layout.zones(HMI.variants.get("zones")), template: null, overflow: {} };
+      return;
     }
-
-    if (v.body) text(v.body.slice(0, 15), 2, 16, GRAY);
-
-    // Buttons in one row. Gaps as wide as fits, the focused one marked.
-    const widths = v.buttons.map((b) => f.textWidth(b.label));
-    const sum = widths.reduce((a, b) => a + b, 0);
-    const gaps = Math.max(1, v.buttons.length - 1);
-    const gap = Math.max(2, Math.min(5, Math.floor((60 - sum) / gaps)));
-    let x = 2;
-    v.buttons.forEach((b, i) => {
-      const c = b.focus ? WHITE : b.inert ? DIM : GRAY;
-      text(b.label, x, 23, c);
-      if (b.focus) mark(x, 23, widths[i], 5);
-      x += widths[i] + gap;
-    });
-
-    HMI.scenes.prototype.drawPagination(m, v, k, sim);
-
-    // Maintenance visible on every page (E64), placeholder form.
-    if (sim.is("maintenance")) m.set(63, 0, 0, 0.3 * k, 1 * k);
+    this.lastFrame = HMI.scenes.prototype.drawView(m, v, this.sim, HMI.variants.snapshot(), t);
   }
 
-  // Pagination: one dot per page, special pages in their color, the menu as a
-  // dash (open_questions, “Pagination”). Buttons do not count (E61).
-  static drawPagination(m, v, k, sim) {
-    const a = v.paginationAlpha * k;
-    if (a <= 0) return;
-    const colors = {
-      alarm: sim.alarm && sim.alarm.level === "warning" ? [1, 0.75, 0] : [1, 0, 0],
-      red: [1, 0, 0], blue: [0, 0.3, 1], white: [1, 1, 1],
-    };
-    const widths = v.pages.map((p) => (p.dot === "dash" ? 2 : 1));
-    const total = widths.reduce((s, w) => s + w, 0) + 2 * (v.pages.length - 1);
-    let x = Math.floor((64 - total) / 2);
-    v.pages.forEach((p, i) => {
-      const c = colors[p.dot] || [1, 1, 1];
-      const lvl = i === v.pageIndex ? 1 : 0.25;
-      for (let w = 0; w < widths[i]; w++) m.set(x + w, 31, c[0] * lvl * a, c[1] * lvl * a, c[2] * lvl * a);
-      x += widths[i] + 2;
-    });
+  // Draws one page as the navigator describes it (view()): the blocks of its
+  // template in their zones, then what is on every page. Static, so that the
+  // overview map draws its pictures with exactly the same function.
+  // Returns { zones, template, overflow } for the zone grid and the map.
+  static drawView(m, v, sim, o, t = 0) {
+    const B = HMI.blocks, L = HMI.layout;
+    const Z = L.zones(o.zones);
+    const name = L.templateOf(v.page);
+    const tpl = L.TEMPLATES[name];
+    const p = B.painter(m, v.brightness, v.bounce); // end stop: the page bounces one pixel (E60)
+    p.clip(Z.bar); B.statusBar(p, Z.bar, v, sim, o, t);
+    for (const zone of ["top", "middle", "bottom"]) {
+      p.clip(Z[zone]);
+      B[tpl[zone]](p, Z[zone], v, sim, o);
+    }
+    // What is on every page is not clipped and does not bounce.
+    const q = B.painter(m, v.brightness, 0);
+    q.clip(Z.pag); B.pagination(q, Z.pag, v, sim, o);
+    q.clip(null);
+    B.maintenance(q, v, sim, o, t);
+    B.statusPixels(q, v, sim, o);
+    return { zones: Z, template: name, blocks: tpl, overflow: Object.assign({}, p.overflow, q.overflow) };
   }
 
   // Idle: dark, one breathing pixel in the traffic-light color (device_use).
   drawIdle(m, t) {
     const b = 0.05 + 0.25 * (0.5 - 0.5 * Math.cos((t / 4000) * Math.PI * 2));
-    let c = [0, 1, 0.3];
-    if (this.sim.alarm) c = this.sim.alarm.level === "warning" ? [1, 0.75, 0] : [1, 0, 0];
+    const c = HMI.blocks.COLORS.TRAFFIC[this.sim.trafficLight()];
     m.set(62, 30, c[0] * b, c[1] * b, c[2] * b);
   }
 };

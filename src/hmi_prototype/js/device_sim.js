@@ -16,7 +16,8 @@ HMI.DeviceSim = class {
     this.lockout = false;       // watchdog lockout (E195)
     this.atoError = false;      // ATO error (FW-S46)
     this.maintenanceUntil = null;
-    this.action = null;         // null or { id, name, until }
+    this.maintenanceStart = null;
+    this.action = null;         // null or { id, name, start, until }
     this.testPart = null;       // part of the component test that is on
     this.testUntil = null;      // parts that stop by themselves (dose, self-test)
     this.foggerStopped = false; // “Stop fogger” at the leak (E156)
@@ -66,6 +67,28 @@ HMI.DeviceSim = class {
     }
   }
 
+  // Remaining and total time of a clock, for the countdown bar (blocks.js).
+  countdown(key, now) {
+    if (key === "maintenance" && this.maintenanceUntil !== null) {
+      return { left: Math.max(0, this.maintenanceUntil - now), total: this.maintenanceUntil - this.maintenanceStart };
+    }
+    if (key === "action" && this.action) {
+      return { left: Math.max(0, this.action.until - now), total: this.action.until - this.action.start };
+    }
+    return null;
+  }
+
+  // Color of the status pixels (device_use, “Status pixels”): red for an
+  // alarm and for what blocks a function until it is re-enabled on the device
+  // (lockout, ATO error), yellow for a warning, else green. The colors of
+  // lockout and ATO error follow their pagination dots, a choice of the
+  // prototype (README).
+  trafficLight() {
+    if ((this.alarm && this.alarm.level === "alarm") || this.lockout || this.atoError) return "red";
+    if (this.alarm) return "yellow";
+    return "green";
+  }
+
   // A part of the component test keeps the display on (E176).
   keepsAwake() { return this.testPart !== null; }
 
@@ -109,6 +132,7 @@ HMI.DeviceSim = class {
       case "start_maintenance":
         if (this.maintenanceUntil !== null) return;
         this.maintenanceUntil = now + HMI.DeviceSim.MAINTENANCE_MS;
+        this.maintenanceStart = now;
         if (this.action) { this.note(this.action.name + " stopped by maintenance"); this.action = null; }
         this.note("maintenance started");
         return;
@@ -121,7 +145,7 @@ HMI.DeviceSim = class {
         if (this.maintenanceUntil !== null) { this.note("refused: not in maintenance"); return; }
         if (this.action) { this.note("refused: " + this.action.name + " is running"); return; }
         const a = HMI.DeviceSim.ACTIONS[arg];
-        this.action = { id: arg, name: a.name, until: now + a.ms };
+        this.action = { id: arg, name: a.name, start: now, until: now + a.ms };
         this.note(a.name + " started");
         return;
       }
@@ -141,6 +165,7 @@ HMI.DeviceSim = class {
   endMaintenance(how) {
     if (this.maintenanceUntil === null) return;
     this.maintenanceUntil = null;
+    this.maintenanceStart = null;
     this.command("test_off");
     this.note("maintenance " + how);
   }
@@ -189,8 +214,11 @@ HMI.DeviceSim = class {
     s.setAlarm("leak");
     s.lockout = true;
     s.atoError = true;
-    s.maintenanceUntil = now + HMI.DeviceSim.MAINTENANCE_MS;
-    s.action = { id: "fog", name: "Fog", until: now + HMI.DeviceSim.ACTIONS.fog.ms };
+    // Clocks a third run, so that the countdown bar shows a part of it.
+    s.maintenanceStart = now - HMI.DeviceSim.MAINTENANCE_MS / 3;
+    s.maintenanceUntil = s.maintenanceStart + HMI.DeviceSim.MAINTENANCE_MS;
+    s.action = { id: "fog", name: "Fog", start: now - HMI.DeviceSim.ACTIONS.fog.ms / 3 };
+    s.action.until = s.action.start + HMI.DeviceSim.ACTIONS.fog.ms;
     s.events = [];
     return s;
   }

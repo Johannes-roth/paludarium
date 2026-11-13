@@ -1,0 +1,199 @@
+// Tests of the zones, page templates and building blocks (step 4), on the
+// computer without a browser:
+//   node src/hmi_prototype/tests/blocks_test.js
+// The matrix is replaced by a plain frame buffer, so no canvas is needed.
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const assert = require("assert");
+
+const root = path.join(__dirname, "..", "js");
+const files = ["config.js", "font_placeholder.js", "variants.js", "layout.js", "blocks.js",
+  "structures/variant_a.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
+
+function load() {
+  const sandbox = { console, performance: { now: () => 0 } };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
+  return sandbox.HMI;
+}
+
+// 64 × 32 frame buffer with the methods drawView uses.
+function buffer() {
+  const px = new Float32Array(64 * 32 * 3);
+  return {
+    w: 64, h: 32, px,
+    set(x, y, r, g, b) {
+      if (x < 0 || y < 0 || x >= 64 || y >= 32) return;
+      const i = (y * 64 + x) * 3; px[i] = r; px[i + 1] = g; px[i + 2] = b;
+    },
+    lit(x, y) { const i = (y * 64 + x) * 3; return px[i] + px[i + 1] + px[i + 2] > 0; },
+    litRows() { const rows = new Set(); for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) if (this.lit(x, y)) rows.add(y); return rows; },
+  };
+}
+
+// Every page of structure A in the example state of the map.
+function everyPage(HMI, o, fn) {
+  const st = HMI.structures.a;
+  const sim = HMI.DeviceSim.example(0);
+  const nav = new HMI.Navigator(st, sim, 0);
+  for (const rowId of Object.keys(st.rows)) {
+    for (const page of st.rows[rowId].pages) {
+      nav.openAt(rowId + "/" + page.id, 0);
+      const m = buffer();
+      const v = nav.view(0);
+      v.paginationAlpha = 1;
+      fn(rowId + "/" + page.id, HMI.scenes.prototype.drawView(m, v, sim, o, 0), m, v);
+    }
+  }
+}
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+
+test("every preset of the zone grid fills exactly 32 rows, the middle keeps rows", () => {
+  const HMI = load();
+  for (const p of HMI.variants.ZONE_PRESETS) {
+    const z = HMI.layout.zones(p.value);
+    const sum = ["bar", "top", "middle", "bottom"].reduce((s, k) => s + z[k].h, 0) + (z.pag.overlay ? 0 : z.pag.h);
+    assert.strictEqual(sum, 32, p.label);
+    assert.ok(z.middle.h >= 5, p.label + ": the middle holds a line of text");
+  }
+});
+
+test("a zone grid that does not fit into 32 rows is refused", () => {
+  const HMI = load();
+  assert.strictEqual(HMI.variants.parseZones("10-20-10-1"), null);
+  assert.strictEqual(HMI.variants.parseZones("0-14-9"), null);
+  HMI.variants.set("zones", "10-20-10-1");
+  assert.strictEqual(HMI.variants.get("zones"), "0-14-9-1", "the old value stays");
+});
+
+test("without a row of its own the pagination lies on the lowest row", () => {
+  const HMI = load();
+  const z = HMI.layout.zones("0-14-10-0");
+  assert.strictEqual(z.pag.overlay, true);
+  assert.strictEqual(z.pag.y, 31);
+  assert.strictEqual(z.bottom.y + z.bottom.h, 32);
+});
+
+test("every template names blocks that exist, every page has a template", () => {
+  const HMI = load();
+  for (const [name, t] of Object.entries(HMI.layout.TEMPLATES)) {
+    for (const zone of ["top", "middle", "bottom"]) assert.strictEqual(typeof HMI.blocks[t[zone]], "function", name + "." + zone);
+  }
+  for (const row of Object.values(HMI.structures.a.rows)) {
+    for (const p of row.pages) assert.ok(HMI.layout.TEMPLATES[HMI.layout.templateOf(p)], p.id);
+  }
+});
+
+test("every page draws in every variant of every switch", () => {
+  const HMI = load();
+  const base = HMI.variants.snapshot();
+  const cases = [];
+  for (const s of HMI.variants.SWITCHES) for (const opt of s.options) cases.push(Object.assign({}, base, { [s.id]: opt.value }));
+  for (const p of HMI.variants.ZONE_PRESETS) cases.push(Object.assign({}, base, { zones: p.value }));
+  cases.push(Object.assign({}, base, { zones: "0-14-10-0" }));
+  for (const o of cases) {
+    everyPage(HMI, o, (station, res, m) => {
+      assert.ok(m.litRows().size > 0, station + " draws something with " + JSON.stringify(o));
+    });
+  }
+});
+
+test("starting values: only “Start maintenance” does not fit, its framed title needs two lines", () => {
+  const HMI = load();
+  const over = [];
+  everyPage(HMI, HMI.variants.snapshot(), (station, res) => { if (Object.keys(res.overflow).length) over.push(station); });
+  assert.strictEqual(JSON.stringify(over), JSON.stringify(["menu/start_maintenance"]));
+});
+
+test("a status bar shows the long titles that need two lines (open_questions, “Pixel font and labels”)", () => {
+  const HMI = load();
+  const o = Object.assign(HMI.variants.snapshot(), { zones: "8-9-9-1" });
+  const over = [];
+  everyPage(HMI, o, (station, res) => { if (res.overflow.top) over.push(station); });
+  for (const s of ["menu/start_maintenance", "info/firmware", "test/circulation_pump"]) assert.ok(over.includes(s), s);
+  assert.ok(!over.includes("carousel/temperature"));
+});
+
+test("blocks stay in their zones: nothing of a page is drawn in the status bar but the bar itself", () => {
+  const HMI = load();
+  const o = Object.assign(HMI.variants.snapshot(), { zones: "8-9-9-1", status_bar: "empty", maintenance: "dot", status_px: "off" });
+  everyPage(HMI, o, (station, res, m) => {
+    for (let y = 0; y < 8; y++) for (let x = 0; x < 63; x++) assert.ok(!m.lit(x, y), station + " lit at " + x + "," + y);
+  });
+});
+
+test("large value: twice the height of the normal one", () => {
+  const HMI = load();
+  const rows = {};
+  for (const value of ["normal", "large"]) {
+    const o = Object.assign(HMI.variants.snapshot(), { value, zones: "0-10-9-1" });
+    everyPage(HMI, o, (station, res, m) => {
+      if (station !== "carousel/temperature") return;
+      rows[value] = [...m.litRows()].filter((y) => y >= 10 && y < 22).length;
+    });
+  }
+  assert.strictEqual(rows.normal, 5);
+  assert.strictEqual(rows.large, 10);
+});
+
+test("countdown bar: the share that is left, and it grows with +30 min", () => {
+  const HMI = load();
+  const sim = new HMI.DeviceSim();
+  sim.command("start_maintenance", 0);
+  let c = sim.countdown("maintenance", 10 * 60e3);
+  assert.strictEqual(c.left, 20 * 60e3);
+  assert.strictEqual(c.total, 30 * 60e3);
+  sim.command("extend_maintenance", 10 * 60e3);
+  c = sim.countdown("maintenance", 10 * 60e3);
+  assert.strictEqual(c.total, 60 * 60e3);
+  assert.strictEqual(sim.countdown("action", 0), null);
+});
+
+test("“‹ Destination” names the page that “Back” returns to", () => {
+  const HMI = load();
+  const sim = HMI.DeviceSim.example(0);
+  const nav = new HMI.Navigator(HMI.structures.a, sim, 0);
+  const expect = { "menu/back": "Menu", "info/back": "Info", "test/back": "Maintenance" };
+  for (const [station, target] of Object.entries(expect)) {
+    nav.openAt(station, 0);
+    assert.strictEqual(nav.view(0).backTo, target, station);
+  }
+});
+
+test("status pixels are drawn over the maintenance frame (E124)", () => {
+  const HMI = load();
+  const sim = HMI.DeviceSim.example(0); // with the leak alarm: red
+  const nav = new HMI.Navigator(HMI.structures.a, sim, 0);
+  nav.openAt("carousel/temperature", 0);
+  const m = buffer();
+  const o = Object.assign(HMI.variants.snapshot(), { maintenance: "frame", status_px: "corner" });
+  HMI.scenes.prototype.drawView(m, nav.view(0), sim, o, 0);
+  const i = (31 * 64 + 63) * 3;
+  assert.ok(m.px[i] > 0.5 && m.px[i + 2] === 0, "the corner is red, not blue");
+});
+
+test("traffic light: red for an alarm, lockout and ATO error, yellow for a warning", () => {
+  const HMI = load();
+  const sim = new HMI.DeviceSim();
+  assert.strictEqual(sim.trafficLight(), "green");
+  sim.setAlarm("warning");
+  assert.strictEqual(sim.trafficLight(), "yellow");
+  sim.lockout = true;
+  assert.strictEqual(sim.trafficLight(), "red");
+  sim.setAlarm(""); sim.lockout = false; sim.setAlarm("leak");
+  assert.strictEqual(sim.trafficLight(), "red");
+});
+
+let failed = 0;
+for (const { name, fn } of tests) {
+  try { fn(); console.log("ok   " + name); }
+  catch (e) { failed++; console.log("FAIL " + name + "\n     " + e.message); }
+}
+console.log(failed ? failed + " of " + tests.length + " failed" : "all " + tests.length + " passed");
+process.exit(failed ? 1 : 0);

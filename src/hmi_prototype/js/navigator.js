@@ -315,6 +315,15 @@ HMI.Navigator = class {
     return { state: "on", ms };
   }
 
+  // Title of the page that “Back” returns to, for the variant “‹ Destination”.
+  backTarget(now) {
+    const prev = this.stack[this.stack.length - 1];
+    if (!prev) return null;
+    const [rowId, pageId] = prev.focus.split("/");
+    const page = this.st.rows[rowId].pages.find((p) => p.id === pageId);
+    return page ? this.fill(page.title, now) : null;
+  }
+
   // Everything the drawing needs, nothing it has to work out itself.
   view(now) {
     const N = HMI.Navigator;
@@ -341,6 +350,8 @@ HMI.Navigator = class {
       })),
       pages: this.pages(this.row),
       pageIndex: this.pageIndex,
+      countdown: page.countdown ? this.sim.countdown(page.countdown, now) : null,
+      backTo: page.kind === "back" ? this.backTarget(now) : null,
       paginationAlpha: pagAlpha,
       bounce: bouncing ? this.bounce.dir : 0,
     };

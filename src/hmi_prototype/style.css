@@ -173,3 +173,22 @@ ul.plain li { margin-bottom: 6px; }
 .map-chip.inert { color: #777; font-style: italic; }
 .map-chip.absent { opacity: 0.45; }
 .map-chip.focus { border-color: var(--accent); color: #fff; }
+
+/* ---- step 4: zones over the matrix, variants ------------------------------- */
+.bezel { position: relative; }
+.zone-svg { position: absolute; pointer-events: none; overflow: visible; }
+.zone-svg rect { fill: none; stroke: #4da3ff; stroke-opacity: 0.7; stroke-width: 1; stroke-dasharray: 4 3; }
+.zone-svg rect.overlay { stroke: #b08cff; }
+.zone-svg rect.over { stroke: #ff5252; stroke-opacity: 1; stroke-dasharray: none; stroke-width: 2; }
+.zone-labels { position: absolute; left: calc(100% + 12px); width: 220px; pointer-events: none; }
+.zone-label { position: absolute; left: 0; display: flex; align-items: center; font-size: 11px; color: var(--muted); white-space: nowrap; border-left: 2px solid #34507a; padding-left: 6px; box-sizing: border-box; }
+.zone-label b { color: #bbb; font-weight: 600; margin-right: 4px; }
+.zone-label.over { color: #ff8a8a; border-left-color: #ff5252; }
+.zone-tpl { position: absolute; top: -18px; left: 0; font-size: 11px; color: #bbb; white-space: nowrap; }
+.btn-row { display: flex; gap: 6px; }
+.btn-row .btn { text-align: center; padding: 5px 4px; font-size: 12px; }
+.link-out { width: 100%; margin: 4px 0; background: #111; color: #aaa; border: 1px solid var(--line); border-radius: 3px; font: 11px ui-monospace, monospace; padding: 3px; }
+.map-over { font-size: 11px; color: #ff8a8a; min-height: 0; }
+.map-over:empty { display: none; }
+.bezel-wrap.with-zones { padding: 20px 232px 0 0; }
+.field-q { color: #6f7f96; font-size: 11px; margin-left: 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 55%; cursor: help; }
