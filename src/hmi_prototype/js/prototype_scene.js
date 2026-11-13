@@ -4,6 +4,12 @@
 // (variants.js). Every move is animated by motion.js (step 5): the page is
 // drawn into a picture of its own, which the transition puts onto the matrix,
 // then what is on every page is drawn over it.
+//
+// Tasks and paths (step 6b, tasks.js): a task starts on a fresh simulated
+// device in its situation, and every input of the person goes into its
+// protocol (task). A path plays the shortest way of the task on the matrix,
+// one input every PLAY_STEP_MS on the clock, so that slow motion and pause
+// apply to it too (play). An input of the person stops a path.
 "use strict";
 
 HMI.scenes = HMI.scenes || {};
@@ -21,7 +27,12 @@ HMI.scenes.prototype = class {
     this.motion = new HMI.motion.Engine();
     this.ui = null;
     this.lastFrame = null;     // zones, template and overflow of the last frame, for the zone grid
+    this.task = null;          // HMI.tasks.Recorder of the running or last task
+    this.play = null;          // path being played: { seq, i, next }
   }
+
+  static PLAY_FIRST_MS = 1200; // the situation is seen before the first input of a path
+  static PLAY_STEP_MS = 700;   // between two inputs of a path
 
   applyTiming() {
     const V = HMI.variants, n = this.nav;
@@ -33,8 +44,59 @@ HMI.scenes.prototype = class {
     n.warningHolds = V.get("warning_awake") === "yes";
   }
 
-  turn(dir) { this.nav.turn(dir, HMI.clock.now()); }
-  press() { this.nav.press(HMI.clock.now()); }
+  turn(dir) { this.input("turn", dir); }
+  press() { this.input("press", 0); }
+
+  // An input of the person, or of a path being played (byPath).
+  input(kind, dir, byPath) {
+    const now = HMI.clock.now();
+    if (this.play && !byPath) this.stopPlay();
+    const r = kind === "turn" ? this.nav.turn(dir, now) : this.nav.press(now);
+    if (this.task) this.task.input(kind, dir, r, this.sim, this.nav, now);
+    return r;
+  }
+
+  // ---- tasks and paths (step 6b) ---------------------------------------------
+  // Starts a task in the structure shown: a fresh simulated device in the
+  // situation of the task (the measured values are kept), the display as
+  // the situation says. With play the tool plays its shortest way.
+  startTask(id, play) {
+    const now = HMI.clock.now();
+    const task = HMI.tasks.byId[id];
+    const old = this.sim;
+    this.sim = new HMI.DeviceSim();
+    this.sim.temperature = old.temperature;
+    this.sim.conductivity = old.conductivity;
+    this.sim.note((play ? "path " + this.variant.toUpperCase() + ": " : "task: ") + task.label);
+    this.nav = new HMI.Navigator(HMI.structures[this.variant], this.sim, now);
+    this.applyTiming();
+    this.motion.reset();
+    const ctx = HMI.tasks.apply(task, this.sim, this.nav, now);
+    this.task = new HMI.tasks.Recorder(task, this.variant, ctx, now);
+    this.task.played = !!play;
+    this.play = play ? { seq: HMI.tasks.path(this.variant, id) || [], i: 0, next: now + HMI.scenes.prototype.PLAY_FIRST_MS } : null;
+  }
+
+  stopTask() {
+    if (this.task) this.task.giveUp(HMI.clock.now());
+    this.play = null;
+  }
+  stopPlay() { if (this.play) { this.play = null; if (this.task) this.task.giveUp(HMI.clock.now()); } }
+
+  // Called every frame: the next input of a path, and the goal of the task.
+  tickTask(t) {
+    const p = this.play;
+    if (p && t >= p.next) {
+      if (p.i < p.seq.length) {
+        const c = p.seq[p.i++];
+        const S = HMI.tasks.SIGNS;
+        this.input(c === S.press ? "press" : "turn", c === S.left ? -1 : 1, true);
+        p.next = t + HMI.scenes.prototype.PLAY_STEP_MS;
+      }
+      if (p.i >= p.seq.length) this.play = null;
+    }
+    if (this.task) this.task.check(this.sim, this.nav, t);
+  }
 
   // The last sound, of the navigation (E66) or of the device by itself
   // (advance warning, escalation).
@@ -51,6 +113,9 @@ HMI.scenes.prototype = class {
     const u = HMI.ui;
     const now = () => HMI.clock.now();
     this.ui = {};
+
+    // Tasks and paths on top: a task sets up the situation below (task_panel.js).
+    if (HMI.taskPanel) HMI.taskPanel.mount(col, this);
 
     // Time of the device (step 6): time lapse and jumps run only the device,
     // the navigation and the motion stay in real time (device_sim.js).
@@ -164,6 +229,7 @@ HMI.scenes.prototype = class {
     if (maint) busy.push("maintenance");
     if (this.sim.action) busy.push(this.sim.action.name.toLowerCase());
     u.selfSection.setSummary(busy.join(" · ") || "idle");
+    if (HMI.taskPanel) HMI.taskPanel.sync(this, HMI.clock.now());
     const log = this.sim.events.slice(-12).join("\n");
     if (u.log.textContent !== log) u.log.textContent = log;
   }
@@ -180,12 +246,18 @@ HMI.scenes.prototype = class {
   openAt(variant, stationId, extra = []) {
     const now = HMI.clock.now();
     if (variant !== this.variant) this.setVariant(variant);
+    this.task = null;
+    this.play = null;
     const conds = HMI.Navigator.conditionsFor(this.nav.st, stationId).concat(extra);
     for (const c of conds) this.sim.ensure(c, now);
     this.nav.openAt(stationId, now);
   }
 
+  // Switching the structure or opening a page from the map ends a task
+  // without a line in the protocol: it would mix two structures.
   setVariant(key) {
+    this.task = null;
+    this.play = null;
     this.variant = key;
     this.nav = new HMI.Navigator(HMI.structures[key], this.sim, HMI.clock.now());
     this.applyTiming();
@@ -196,6 +268,7 @@ HMI.scenes.prototype = class {
   // ---- drawing ------------------------------------------------------------
   draw(m, t) {
     this.nav.tick(t);
+    this.tickTask(t);
     this.syncPanel();
     m.clear();
     const v = this.nav.view(t);

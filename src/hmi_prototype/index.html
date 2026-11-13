@@ -96,6 +96,8 @@
         <button type="button" class="btn" id="step" title="One frame of the panel further (.)">Frame ›</button>
         <span id="motion-now" class="motion-now" title="What moves right now, counted in frames of the panel"></span>
       </div>
+      <!-- The task running right now and its counts (task_panel.js, step 6b) -->
+      <div class="task-live" id="task-live" aria-live="polite"></div>
       <div class="statusline">
         <div class="chain" id="chain" aria-label="Focus chain of the current row"></div>
         <div class="statusline-row">
@@ -147,6 +149,8 @@
 <script src="js/structures/variant_b.js"></script>
 <script src="js/device_sim.js"></script>
 <script src="js/navigator.js"></script>
+<script src="js/tasks.js"></script>
+<script src="js/task_panel.js"></script>
 <script src="js/prototype_scene.js"></script>
 <script src="js/map.js"></script>
 <script src="js/variant_panel.js"></script>

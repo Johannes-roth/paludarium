@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), the scenarios with time lapse, saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), the scenarios with time lapse, the tasks with a protocol and the paths in every structure, saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
 decisions: [E56, E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -45,6 +45,8 @@ The keys work even when a control on the side was used last: every control gives
 | `js/structures/variant_b.js` | **Structure B, “enter a page with a press”:** made from the data of A, see [Structure B](#structure-b-enter-a-page-with-a-press) |
 | `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device. Since step 6 also its own **device time** with time lapse and jumps, time of day, quiet hours, fog plan, measured values, the advance warning of the maintenance and the escalation of warnings and alarms ([Scenarios](#scenarios-and-time-lapse)) |
 | `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. It reports every move (page, focus, open, back, end stop, wake) for the transitions. No drawing, so it can be tested without a browser |
+| `js/tasks.js` | **Tasks and paths:** the list of tasks with their situation and goal, the protocol of an attempt (turns, presses, seconds, mistakes) and the search for the shortest path in every structure file. No DOM, so that it can be tested without a browser ([Tasks and paths](#tasks-and-paths)) |
+| `js/task_panel.js` | The sections “Task”, “Paths” and “Protocol” in the left column and the line of the running task under the matrix |
 | `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says, the page (`drawPage`, what a transition moves) and what is on every page (`drawChrome`), both together as `drawView` for the pictures of the overview map, and fills the left column (situation, events) |
 | `js/map.js` | The tab **Overview map**: every structure file as a map of rows and pages, a click opens the prototype there |
 | `js/variant_panel.js` | The design options in the right column: “Zones”, “Blocks on a page”, “Blocks on every page”, “Display on and off”, “Motion” with its cards and curves, “Saved choices”, the marks ✓, and link, new window, reset |
@@ -53,6 +55,7 @@ The keys work even when a control on the side was used last: every control gives
 | `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation) |
 | `tests/blocks_test.js` | Tests of the zones, templates and blocks: every page in every variant, what overflows, the countdown: `node src/hmi_prototype/tests/blocks_test.js` |
 | `tests/scenario_test.js` | Tests of the scenarios: time lapse against the timeout, advance warning, escalation, quiet hours, fog plan, “Next event”, measured values: `node src/hmi_prototype/tests/scenario_test.js` |
+| `tests/task_test.js` | Tests of the tasks and paths: what an input returns, the counts and mistakes of the protocol, a path in A and B for every task that reaches the goal without a mistake: `node src/hmi_prototype/tests/task_test.js` |
 | `tests/motion_test.js` | Tests of the motion: the curves, the moves of the navigator, slide, cut, level, glide, end stop, waking, the presets and the clock: `node src/hmi_prototype/tests/motion_test.js` |
 
 ## Layout of the tool
@@ -67,8 +70,8 @@ The keys work even when a control on the side was used last: every control gives
 
 **Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Design options” at the top right hides the right column, e.g. for a wide overview map.
 
-- **Left, the situation:** what the device does by itself. *Alarms and errors* (none, warning “Temp. high” or alarm “Water in device”, watchdog lockout, ATO error), *Device by itself* (an automatic fog session, maintenance started or ended in the web app) and *Events* of the simulated device. On the tab “Test image” it says what the test image shows.
-- **Middle, the matrix,** under it the **playback** (slow motion 1× ½× ¼× ⅒×, pause, one frame further, and what moves right now, e.g. “page change · frame 4 of 12”, [Motion](#motion)) and the **status line**: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), in red what **overflows** on this page (e.g. “overflows: top (title)”, also without the zone grid), the counted detents and presses, the last interaction sound (E66, the piezo comes in step 7) and the frame rate.
+- **Left, the situation:** on top the *Task*, *Paths* and *Protocol* of step 6b ([Tasks and paths](#tasks-and-paths)), then what the device does by itself. *Alarms and errors* (none, warning “Temp. high” or alarm “Water in device”, watchdog lockout, ATO error), *Device by itself* (an automatic fog session, maintenance started or ended in the web app) and *Events* of the simulated device. On the tab “Test image” it says what the test image shows.
+- **Middle, the matrix,** under it the **playback**, the **line of the running task** (its counts while it runs, the result at the end, only while there is a task, step 6b) (slow motion 1× ½× ¼× ⅒×, pause, one frame further, and what moves right now, e.g. “page change · frame 4 of 12”, [Motion](#motion)) and the **status line**: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), in red what **overflows** on this page (e.g. “overflows: top (title)”, also without the zone grid), the counted detents and presses, the last interaction sound (E66, the piezo comes in step 7) and the frame rate.
 - **Right, the design options:** only what is to be decided (user, 13.11.2026).
   - **Variants:** the structure file, then **Copy link**, **New window** (opens the same variants, to switch one there and compare side by side), **Reset** (all switches back to their starting values) and **Show decided ✓** (every switch marked ✓ back to its decided option).
   - **Zones, Blocks on a page, Blocks on every page:** the switches of step 4, see [Zones and building blocks](#zones-and-building-blocks).
@@ -135,7 +138,16 @@ Step 6a. The left column plays what the device does by itself, so that a situati
 - **Escalation** after the table “Times per level, day and night” in [alarms](../../ux_design/alarms.md#times-per-level-day-and-night) ([FW-A03](../../software_design/requirements/firmware.md#fw-a03)): push, matrix on, piezo, louder, each step in the events with the time of day. The matrix turns on by itself after 5 min (alarm) or 30 min (warning), a warning in the quiet hours waits for the day start.
 - **Switch “Warning keeps the display on”** in the section “Display on and off” on the right (open_questions, “Display on and off”).
 
-What is still to come in step 6b: tasks with a protocol and paths, see [Tasks and paths](#tasks-and-paths-step-6).
+## Tasks and paths
+
+Step 6b: decisions with numbers instead of a feeling only (user and Claude, 12.11.2026). One list of tasks serves both, in `js/tasks.js`. Each task has a **situation** and a **goal**, e.g. “Acknowledge the alarm, woken at night”: quiet hours, alarm “Water in device” for 5 min, the matrix has just turned on by itself without a selection; the goal is “acknowledged”. The tasks so far: acknowledge an alarm woken at night, acknowledge a warning with the display dark, “Stop fogger” at the leak, re-enable after the watchdog lockout, start and stop a fog session, start, extend and end the maintenance, turn on the heater in the component test, read the firmware version.
+
+- **Section “Task”** at the top of the left column: choose a task, **Start** sets up its situation on a fresh simulated device (the measured values are kept, time lapse, fog plan and alarms start afresh) in the structure shown. Then reach the goal with the keys. The line under the matrix shows the counts while it runs and the result at the end, e.g. “Done ✓ 2 turns · 1 press · 1.4 s · as the path”. **Give up** ends it. **Play path** lets the tool do it instead.
+- **What is counted:** every turn and every press, the first one that only wakes included (E62). The seconds run from the first input to the goal, on the clock of the prototype, so slow motion slows them down and the time lapse does not; the time before the first input (reading) is kept apart. **Mistakes:** an *end stop*, an *empty press* (on a page without a button, E61) and an *other trigger*, a press that sends a command to the device without reaching the goal, e.g. “Seen” when “Stop fogger” was asked. The task goes on after a mistake.
+- **Section “Paths”:** the shortest way to the goal in every structure file, found by the tool itself: it tries every turn and press from the situation (breadth-first search) until the goal holds, a branch with an other trigger is dropped. The table shows turns · presses per task and structure and the sum. Green: fewer inputs than the other structures, a tie marks nothing. The tooltip names every input (“→ wake · → Seen · ⏎ Seen”), a click plays it on the matrix, one input every 0.7 s after 1.2 s to see the situation; slow motion and pause apply, an input of yours stops it. Example: woken at night, A needs a turn and a press to acknowledge, B two presses (enter the page, “Seen”); B needs one press more to start fog, because “Fog” is a page with “Start”.
+- **Section “Protocol”:** every attempt of yours, newest first, with structure, counts, seconds, mistakes and how many inputs it took more than the path. The tooltip has the date, the inputs (e.g. “→→⏎”), the reading time and the variants that differed from their starting values. Kept in the browser with the saved choices and in “Save as file”; given up before the first input is not an attempt. **Copy as table** copies every attempt as tab-separated text, for a spreadsheet or the chat; **Forget** clears the list.
+- **Switching the structure or a click on the overview map** ends a running task without a line in the protocol, so that an attempt never mixes two structures.
+- **A further task** is an entry in `HMI.tasks.LIST` with `setup` and `goal`. The path table and the protocol take it over, `tests/task_test.js` checks that every structure has a path for it.
 
 ## Saved choices and the marks “decided”
 
@@ -169,7 +181,7 @@ How the tool is to be built (user and Claude, 12.11.2026). The questions about t
 
 ### Layout of the tool
 
-Done: see [Layout of the tool](#layout-of-the-tool). Still to come: the protocol of a task under the matrix (step 6b), because the right column holds only the design options (user, 13.11.2026).
+Done: see [Layout of the tool](#layout-of-the-tool). The line of the running task is under the matrix, its protocol in the left column (step 6b), because the right column holds only the design options (user, 13.11.2026).
 
 ### Structure as data and overview map
 
@@ -208,10 +220,7 @@ Built in step 6a, see [Scenarios and time lapse](#scenarios-and-time-lapse). The
 
 ### Tasks and paths (step 6)
 
-Step 6b, the next one.
-
-
-Two different things, both for decisions with numbers instead of a feeling only:
+Built in step 6b, see [Tasks and paths](#tasks-and-paths). The ideas behind it, two different things, both for decisions with numbers instead of a feeling only:
 
 - **Task with protocol:** the tool sets a task, e.g. “Acknowledge the alarm”, and records how the person does it: turns, presses and seconds, mistakes included (e.g. “3 turns · 1 press · 4.2 s”). This checks e.g. whether turning and pressing works half asleep (E62).
 - **Path:** a fixed sequence, e.g. “woken at night, acknowledge the alarm” or “extend maintenance”, that the tool plays in every variant and counts the steps. Result e.g.: variant B needs one step more to acknowledge, but two fewer to extend.

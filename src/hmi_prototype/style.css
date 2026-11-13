@@ -270,3 +270,25 @@ ul.plain li { margin-bottom: 6px; }
 .curve-line { stroke: var(--accent); stroke-width: 1.5; fill: none; stroke-linejoin: round; }
 .curve.mini .curve-line { stroke: var(--muted); stroke-width: 1.2; }
 .curve-dot { fill: #fff; }
+
+/* ---- tasks and paths (step 6b, task_panel.js) ------------------------------ */
+.task-situation { margin: 4px 0 8px; }
+.task-live { font: 12px/1.45 ui-monospace, monospace; white-space: pre-wrap; margin-top: 8px; padding: 6px 10px; border-radius: 3px; background: #111; color: #aaa; width: min(640px, 100%); }
+.task-live:empty { display: none; }
+.task-live[data-state=run] { color: #fff; box-shadow: inset 3px 0 0 var(--accent); }
+.task-live[data-state=play] { color: #ddd; box-shadow: inset 3px 0 0 #aaa; }
+.task-live[data-state=done] { color: #9fe0a8; box-shadow: inset 3px 0 0 #4caf62; }
+table.paths { width: 100%; border-collapse: collapse; font-size: 11px; }
+table.paths th { color: var(--muted); font-weight: 500; text-align: center; padding: 2px 3px; }
+table.paths th:first-child { text-align: left; }
+table.paths td { padding: 2px 3px; border-top: 1px solid var(--line); text-align: center; white-space: nowrap; }
+table.paths td.path-task { text-align: left; white-space: normal; color: #bbb; }
+.path-cell { font: 11px ui-monospace, monospace; background: var(--panel-2); color: var(--text); border: 1px solid var(--line); border-radius: 3px; padding: 1px 5px; cursor: pointer; }
+.path-cell:hover { border-color: #666; }
+.path-cell.best, table.paths td.best { color: #9fe0a8; border-color: #3b7a46; }
+table.paths tr.path-sum td { font-family: ui-monospace, monospace; font-weight: 600; }
+.protocol { max-height: 18em; overflow-y: auto; margin-bottom: 6px; }
+.attempt { padding: 4px 0; border-bottom: 1px solid var(--line); font-size: 12px; }
+.attempt-head { color: #ddd; }
+.attempt-body { color: var(--muted); font: 11px/1.4 ui-monospace, monospace; }
+.attempt.off .attempt-head { color: var(--muted); }
