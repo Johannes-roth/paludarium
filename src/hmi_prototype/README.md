@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
 decisions: [E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -46,6 +46,63 @@ The keys work even when a select in the panel was used last: the panel gives the
 - **Look:** LED (round dots with gaps, an LED that is off stays a dark dot), flat (squares, for drawing) or **diffused**: the panel behind a translucent white plastic. Two sliders: **Diffusion** (how far the light of one LED spreads, in mm, starting value 0.5 mm) and **Room light** (how bright the plastic itself looks, 0 % is a dark room). An approximation to compare variants, the real look depends on the plastic and its distance to the LEDs and is checked on a sample.
 - **Size:** pixels per LED, or **real size** 80 × 40 mm. For the real size, calibrate once with a bank card against the screen, the browser keeps the value.
 - **Hardware limits:** frame rate, gray levels (1–8 bit per color) and brightness. Starting values until the test of the matrix with DMA ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md)) gives the real ones. Brightness is applied before the gray levels, so dimming costs levels as on the panel.
+
+## What the prototype is to become
+
+How the tool is to be built (user and Claude, 12.11.2026). The questions about the concept that it is to decide, with their variants, are only in [open_questions](../../project/open_questions.md), “Operation on the device”. The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package).
+
+### Layout of the tool
+
+- **Matrix in the middle**, below it a status line: the focus chain with the station that has the focus (e.g. “Temperature → Alarm → [Seen] → Maintenance”) and the seconds left until the timeout.
+- **Scenarios on the left:** what the device does by itself (step 6).
+- **Variants and the protocol of a task on the right** (steps 4 and 6).
+
+### Structure as data and overview map
+
+- The pages, rows and levels are described in a structure file. The prototype and the **overview map** both come from it, so that they cannot drift apart.
+- **Overview map** (step 3): the levels as rows, every page as a real small 64 × 32 image, arrows for turn, press and back. A click on a page opens the prototype exactly there.
+- **A/B for the information architecture** means two structure files, shown side by side as maps and both operable.
+
+### Building blocks, page templates and zones
+
+- **Two levels.** Building blocks: text line, button with focus, large value, icon, countdown, pagination, maintenance indicator, status pixels, possibly a status bar, each with its variants. Page templates: status (icon and value), alarm (text and buttons), action (icon, remaining time, “Stop”), menu entry. A template sets which block sits in which zone.
+- **Every A/B switch is “block X: variant A or B”.** A decision on one block then applies on every page, and blocks are decided one by one.
+- **The zone grid comes first in step 4,** because it frames every other block (open_questions, “Zones of the screen”).
+- **The firmware is built the same way later:** one drawing function per block. The prototype is then nearly its template.
+
+### Variants A/B
+
+- **One switch per open question,** with the variants named there.
+- **The chosen variants are in the URL.** Two variants can then be opened side by side in two windows, and a link shows someone else exactly the same variant.
+
+### Transitions and animations (step 5)
+
+- The emulator draws frame by frame. A transition is a function “image A → image B over time”: page change, the bounce at the end stop (E60), the fade-out of the pagination, the breathing status pixels.
+- **Transitions are blocks with variants too** (open_questions, “Transitions”).
+- Slow motion and single frames for judging. Frame rate and gray levels stay limits, so the browser shows no more than the panel can.
+
+### Scenarios (step 6)
+
+- **Triggered by hand:** alarm, warning, watchdog lockout, ATO error, maintenance with its countdown, a running fog session, quiet hours on or off, and **measured values** (e.g. the temperature) for the status pages. The first part is in the panel “Situation” since step 2.
+- **Time lapse** (×1, ×10, …), so that one need not wait e.g. 30 min for the advance warning before the end of maintenance.
+
+### Tasks and paths (step 6)
+
+Two different things, both for decisions with numbers instead of a feeling only:
+
+- **Task with protocol:** the tool sets a task, e.g. “Acknowledge the alarm”, and records how the person does it: turns, presses and seconds, mistakes included (e.g. “3 turns · 1 press · 4.2 s”). This checks e.g. whether turning and pressing works half asleep (E62).
+- **Path:** a fixed sequence, e.g. “woken at night, acknowledge the alarm” or “extend maintenance”, that the tool plays in every variant and counts the steps. Result e.g.: variant B needs one step more to acknowledge, but two fewer to extend.
+
+### Type tester, icons, sounds (step 7)
+
+- **Type tester:** pixel fonts side by side on 64 × 32 with all interface texts from the [glossary](../../project/glossary.md). Texts too long for one line are marked red.
+- **Icon editor:** icons are drawn directly at 64 × 32 in the tool.
+- **Fonts and icons as bitmap data** the firmware takes over (E220). Since both use them, they may later move to `src/shared/`.
+- **Sounds:** square-wave tones in the browser come roughly close to the piezo, enough to compare variants. The real check stays on the piezo ([sound_design](../../ux_design/sound_design.md)).
+
+### Later: link to the real hardware
+
+Over WebSerial (Chrome talks directly to a USB device) to the ESP32: the image from the browser appears on the real LEDs, and the real encoder operates the prototype. Then brightness and readability in the dark are judged on the panel itself. As soon as the encoder (hardware Prio 2) and the matrix run.
 
 ## What the prototype chooses where the concept is silent
 
