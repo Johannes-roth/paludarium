@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-13
 
+- **Changed** (PR #127, HMI work package, step 4): the click prototype builds every page from building blocks in zones after page templates, with one switch per block and a zone grid that shows what overflows, the chosen variants in the address ([README](src/hmi_prototype/README.md#zones-and-building-blocks)), step 4 is marked done and the tool comes before the decisions in the [project_plan](project/project_plan.md#hmi-work-package) (user).
 - **Changed** (PR #126, HMI work package): the click prototype is laid out in three tabs (click-through, overview map, test image) and three columns whose sections fold in and out, with a status line of the focus chain and the timeout under the matrix ([README](src/hmi_prototype/README.md#layout-of-the-tool), user).
 - **Changed** (PR #125, HMI work package, step 3): the click prototype has an overview map made from the structure files, step 3 is marked done in the [project_plan](project/project_plan.md#hmi-work-package), and the diffused look spreads the light from round LEDs ([README](src/hmi_prototype/README.md#overview-map), user).
 - **New** (PR #124, HMI work package): how the click prototype is to be built, in its [README](src/hmi_prototype/README.md), moved from the [project_plan](project/project_plan.md#hmi-work-package), its concept questions in [open_questions](project/open_questions.md), and a rule in [CLAUDE.md](CLAUDE.md): what a later chat needs belongs in the repo.

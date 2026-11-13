@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: its tabs and columns, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: its tabs and columns, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
 decisions: [E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -29,7 +29,10 @@ The keys work even when a control on the side was used last: every control gives
 | `style.css` | Look of the tool (not of the matrix) |
 | `js/config.js` | Values of the real hardware: resolution, LED pitch, detents, starting values for frame rate and gray levels |
 | `js/ui.js` | Controls of the tool: segmented switch, on/off switch, slider with its value, sections that fold in and out and remember it |
-| `js/url_state.js` | Keeps the open tab in the address after “#”, so that a link opens the same view |
+| `js/url_state.js` | Keeps the open tab and the chosen variants in the address after “#”, so that a link opens the same view |
+| `js/variants.js` | **The switches** for comparing variants: the zone grid and one switch per building block, each with its options and the item of open_questions it serves. The first option is the starting value |
+| `js/layout.js` | **Zones** (the 32 rows cut into status bar, top, middle, bottom, pagination) and **page templates** (which block sits in which zone) |
+| `js/blocks.js` | **Building blocks:** one drawing function per block, each in the variants of its switch, clipped to its zone. The firmware is to be built the same way later |
 | `js/matrix.js` | Frame buffer of 64 × 32 RGB pixels and its drawing: LED look, flat or diffused, brightness and gray levels like the panel |
 | `js/input.js` | Keys, click and mouse wheel become turn (+1/−1) and press |
 | `js/test_scene.js` | Test image: frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder. A view of its own to check the emulator and the hardware limits |
@@ -37,10 +40,13 @@ The keys work even when a control on the side was used last: every control gives
 | `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A second variant is a second file `variant_b.js` that registers `HMI.structures.b`, and a `<script>` line in `index.html` |
 | `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device |
 | `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. No drawing, so it can be tested without a browser |
-| `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says with a placeholder layout, fills the left column (situation, events) and the section “Variants”. Its drawing of a page (`drawView`) also draws the pictures of the overview map |
+| `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says, the blocks of the page template in their zones (`drawView`, also the pictures of the overview map), and fills the left column (situation, events) |
 | `js/map.js` | The tab **Overview map**: every structure file as a map of rows and pages, a click opens the prototype there |
+| `js/variant_panel.js` | The sections “Zones”, “Blocks on a page” and “Blocks on every page” in the right column, and link, new window, reset |
+| `js/zone_overlay.js` | The zone grid over the matrix, with the block of each zone and what overflows |
 | `js/app.js` | Tabs, frame loop at the chosen frame rate, settings on the right, status line, real size with calibration |
 | `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation) |
+| `tests/blocks_test.js` | Tests of the zones, templates and blocks: every page in every variant, what overflows, the countdown: `node src/hmi_prototype/tests/blocks_test.js` |
 
 ## Layout of the tool
 
@@ -57,12 +63,25 @@ The keys work even when a control on the side was used last: every control gives
 - **Left, the situation:** what the device does by itself. *Alarms and errors* (none, warning “Temp. high” or alarm “Water in device”, watchdog lockout, ATO error), *Device by itself* (an automatic fog session, maintenance started or ended in the web app), *Display* (the timeout) and *Events* of the simulated device. On the tab “Test image” it says what the test image shows.
 - **Middle, the matrix** with the **status line** under it: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), the counted detents and presses, the last interaction sound (E66, the piezo comes in step 7) and the frame rate.
 - **Right, how it looks:**
-  - **Variants:** the structure file and the **focus style** (frame around the text, line under it, or only brighter text; inverted text cannot be read on the LEDs, user, 12.11.2026). The switches of the building blocks follow in step 4.
+  - **Variants:** the structure file, then **Copy link**, **New window** (opens the same variants, to switch one there and compare side by side) and **Reset** (all switches back to their starting values).
+  - **Zones, Blocks on a page, Blocks on every page:** the switches of step 4, see [Zones and building blocks](#zones-and-building-blocks).
   - **Matrix:** the look LED (round dots with gaps, an LED that is off stays a dark dot), flat (squares, for drawing) or **diffused**: the panel behind a translucent white plastic, the light spreads from round LEDs (user, 13.11.2026). Two sliders for diffused: **Diffusion** (how far the light of one LED spreads, in mm, starting value 0.5 mm) and **Room light** (how bright the plastic itself looks, 0 % is a dark room). An approximation to compare variants, the real look depends on the plastic and its distance to the LEDs and is checked on a sample. Then the size in pixels per LED, or **real size** 80 × 40 mm: calibrate once with a bank card against the screen, the browser keeps the value.
   - **Hardware limits:** frame rate, gray levels (1–8 bit per color) and brightness. Starting values until the test of the matrix with DMA ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md)) gives the real ones. Brightness is applied before the gray levels, so dimming costs levels as on the panel.
   - **Input:** the keys at a glance and the mode of the mouse wheel.
 
 Controls: a **segmented switch** (a row of buttons, one pressed) where two to five short options are compared, so that all of them stay visible; an **on/off switch** for states of the device; a slider with its value for numbers; a select only where the list can grow (the structure files).
+
+## Zones and building blocks
+
+Step 4: the screen is built from **building blocks** in **zones**, and every block can be switched between variants, so that the open questions of open_questions, “Operation on the device”, can be compared on the matrix. The switches decide nothing: their first option is what the prototype showed before, the user decides later (user, 13.11.2026).
+
+- **Zones:** the 32 rows from top to bottom are status bar, top, middle, bottom and pagination. Presets *No bar* (0 · 14 · 8 · 9 · 1 rows), *Bar 6* (status bar in the 3 × 5 font) and *Bar 8* (status bar in a 5 × 7 font, a quarter of the screen), or the rows of each zone with a slider, the middle gets the rest. Without a row of its own the pagination lies on the lowest row of the bottom zone.
+- **Zone grid over the matrix** (switch “Show the zones on the matrix”): a dashed line around every zone and on the right its name, its rows and the block the template puts there.
+- **Overflow:** every block is clipped to its zone. What does not fit is not drawn and the zone turns red, on the matrix and under the picture on the overview map (“overflows: top”). So the map shows at once which pages a zone grid does not fit, e.g. the two-line titles under a status bar.
+- **Page templates** in `js/layout.js`: *status* (title, icon and large value), *text* (title, text, buttons: alarm, lockout, ATO error, info, component test), *action* (title, countdown, buttons: maintenance, a running action) and *entry* (title that is itself pressed: menu entries, “Back”, “Menu”). A page names its template in the structure file, otherwise its kind decides. The map names the template under every picture.
+- **Building blocks** in `js/blocks.js`: title, text, large value with icon, countdown, buttons, and on every page the pagination, the maintenance indicator, the status pixels and the status bar. Each switch in the right column names on the right of its label the item of open_questions it serves. The switches and their options are only in `js/variants.js`.
+- **Focus:** a frame around the text, a line under it, or only brighter text. Inverted text (dark on lit) is not among them, it cannot be read on the LEDs (user, 12.11.2026).
+- **In the address:** every switch that differs from its starting value, e.g. `index.html#zones=8-9-9-1&countdown=bar`, and `grid=1` for the zone grid.
 
 ## Overview map
 
@@ -80,7 +99,7 @@ How the tool is to be built (user and Claude, 12.11.2026). The questions about t
 
 ### Layout of the tool
 
-Done: see [Layout of the tool](#layout-of-the-tool). Still to come in the columns: the switches of the building blocks under “Variants” (step 4), scenarios with time lapse on the left (step 6) and the protocol of a task on the right (step 6).
+Done: see [Layout of the tool](#layout-of-the-tool). Still to come in the columns: scenarios with time lapse on the left (step 6) and the protocol of a task on the right (step 6).
 
 ### Structure as data and overview map
 
@@ -90,15 +109,16 @@ Done: see [Layout of the tool](#layout-of-the-tool). Still to come in the column
 
 ### Building blocks, page templates and zones
 
+Built in step 4, see [Zones and building blocks](#zones-and-building-blocks). The ideas behind it:
+
 - **Two levels.** Building blocks: text line, button with focus, large value, icon, countdown, pagination, maintenance indicator, status pixels, possibly a status bar, each with its variants. Page templates: status (icon and value), alarm (text and buttons), action (icon, remaining time, “Stop”), menu entry. A template sets which block sits in which zone.
 - **Every A/B switch is “block X: variant A or B”.** A decision on one block then applies on every page, and blocks are decided one by one.
-- **The zone grid comes first in step 4,** because it frames every other block (open_questions, “Zones of the screen”).
+- **The zone grid comes first,** because it frames every other block (open_questions, “Zones of the screen”).
 - **The firmware is built the same way later:** one drawing function per block. The prototype is then nearly its template.
 
 ### Variants A/B
 
-- **One switch per open question,** with the variants named there.
-- **The chosen variants are in the URL.** Two variants can then be opened side by side in two windows, and a link shows someone else exactly the same variant.
+Built in step 4: one switch per open question, the chosen variants in the address. Still to come: switches for the questions that need transitions, sounds or a font (steps 5 and 7), and a second structure file for the questions of the information architecture.
 
 ### Transitions and animations (step 5)
 
@@ -140,6 +160,10 @@ The navigation follows E59–E66. Where they leave something open, the prototype
 - **Waking up** shows the first page of the carousel. Dark after 15 s without input (adjustable), the fade-out lasts 0.6 s as a placeholder (“Display on and off”).
 - **The component test** has one switch per page whose label says what the next press does: “Turn on” or “Turn off”. When the maintenance ends during the test, the view returns to the carousel.
 - **The pictures of the overview map** show an example state in which every page exists: alarm with a second button, lockout, ATO error, maintenance and a fog session at once. The device never runs an action during the maintenance (FW-O09), so this state is only for the map. A click on the page “Action running” therefore ends a running maintenance first.
-- **Layout, focus style, pagination and the maintenance pixel** at the top right are placeholders until step 4. With three buttons the frame comes close to the neighboring label (“Pagination”, “Make maintenance visible everywhere”).
+- **The starting values of the switches** are what the prototype showed before step 4; they are not suggestions. *Bar 6* and *Bar 8* give the top zone 9 rows, enough for one line with the focus frame. With three buttons the frame comes close to the neighboring label (“Pagination”, “Make maintenance visible everywhere”).
+- **Templates of the pages:** the info pages use *text* instead of *status*, because their values are sentences (“Mental model of the navigation”).
+- **“‹ Destination”** shows the title of the page that “Back” returns to: “‹ Menu”, “‹ Info”, “‹ Maintenance” (“Mental model of the navigation”).
+- **Status pixels and the breathing pixel:** red also for the watchdog lockout and the ATO error, like their pagination dots, yellow for a warning, green otherwise (“Alarms on the device”). They are drawn last, over the maintenance indicator (E124).
+- **Placeholders:** the icon is a box with the first letter of the title until the icon editor (step 7), the large value is the placeholder font doubled, the status bar shows the temperature or the row and the position.
 
-The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 3, the overview map, with the tool laid out in tabs and columns that fold, on top of step 2 (structure as data and navigation, the test image, the keys as the main input, three focus styles and the diffused look).
+The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 4: zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).

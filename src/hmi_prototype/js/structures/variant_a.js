@@ -14,6 +14,10 @@
 //              dot     look of its pagination dot: a color for special pages,
 //                      "dash" for the menu (open_questions, “Pagination”)
 //              opens   a press opens a row (drawn with “›”)
+//              template  page template of layout.js: which block sits in
+//                      which zone. Without it the kind decides
+//              countdown  a clock of the simulated device whose remaining
+//                      time the template “action” shows as a bar
 //              when    the page exists only while this condition holds
 //                      (special pages appear only when needed, E60)
 //              title   text, may contain {placeholders} that the simulated
@@ -79,6 +83,7 @@ HMI.structures.a = {
         },
         {
           id: "maintenance", kind: "special", dot: "blue", when: "maintenance",
+          template: "action", countdown: "maintenance",
           title: "Maintenance", body: "{maintenance_left}",
           buttons: [
             { id: "extend", label: "+30 min", do: "extend_maintenance" },
@@ -88,6 +93,7 @@ HMI.structures.a = {
         },
         {
           id: "action", kind: "special", dot: "white", when: "action",
+          template: "action", countdown: "action",
           title: "{action_name}", body: "{action_left}",
           buttons: [{ id: "stop", label: "Stop", do: "stop_action" }],
         },
@@ -147,9 +153,9 @@ HMI.structures.a = {
       level: 3,
       pages: [
         { id: "back", kind: "back", title: "Back", do: "back" },
-        { id: "connections", kind: "status", title: "Connections", body: "{connections}" },
-        { id: "firmware", kind: "status", title: "Firmware and uptime", body: "{firmware}" },
-        { id: "last_restart", kind: "status", title: "Last restart", body: "{last_restart}" },
+        { id: "connections", kind: "status", template: "text", title: "Connections", body: "{connections}" },
+        { id: "firmware", kind: "status", template: "text", title: "Firmware and uptime", body: "{firmware}" },
+        { id: "last_restart", kind: "status", template: "text", title: "Last restart", body: "{last_restart}" },
       ],
     },
   },

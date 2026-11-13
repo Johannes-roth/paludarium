@@ -14,6 +14,7 @@
   const u = HMI.ui;
   const $ = (id) => document.getElementById(id);
 
+  HMI.variants.fromUrl(); // before the first frame: a link opens its variants
   const matrix = new HMI.Matrix($("matrix"));
   const input = new HMI.Input($("matrix"));
 
@@ -29,10 +30,22 @@
     lefts[key] = col;
   }
 
-  // Section “Variants” in the right column, filled by the prototype.
+  // Section “Variants” in the right column: the structure, link and reset,
+  // then the zones and the building blocks (step 4).
   const variants = u.section("variants", "Variants", true);
   if (scenes.prototype && scenes.prototype.mountVariants) scenes.prototype.mountVariants(variants.body);
+  HMI.variantPanel.linkTools(variants.body);
   $("variants-host").appendChild(variants.el);
+  const blocksHost = u.el("div");
+  $("variants-host").appendChild(blocksHost);
+
+  // Zone grid over the matrix, switched in the section “Zones”.
+  const overlay = new HMI.ZoneOverlay($("bezel"), $("matrix"));
+  overlay.visible = HMI.urlState.get("grid") === "1";
+  HMI.variantPanel.mount(blocksHost, {
+    overlayOn: overlay.visible,
+    onOverlay: (on) => { overlay.visible = on; HMI.urlState.set("grid", on ? "1" : null); },
+  });
 
   // ---- tabs -------------------------------------------------------------------
   // Which scene a tab shows on the matrix. The map tab keeps the prototype
@@ -53,7 +66,7 @@
     $("map-view").hidden = name !== "map";
     $("left").hidden = name === "map";
     for (const k of Object.keys(lefts)) lefts[k].hidden = k !== TABS[name] || name === "map";
-    variants.el.hidden = name === "test";
+    variants.el.hidden = blocksHost.hidden = name === "test";
     HMI.urlState.set("tab", name === "prototype" ? null : name);
     if (name === "map" && map) map.onShow();
   }
@@ -186,6 +199,12 @@
     ], String(map.cell), (v) => map.setCell(+v))));
   }
 
+  // A switched variant shows at once, on the matrix and on the map.
+  HMI.variants.onChange(() => {
+    summaries();
+    if (map && tab === "map") map.draw(performance.now());
+  });
+
   input.onTurn = (dir) => { state.detents += dir; scene.turn(dir); };
   input.onPress = () => { state.presses++; scene.press(); };
 
@@ -234,6 +253,7 @@
     last = now;
     scene.draw(matrix, now);
     if (tab !== "map") matrix.render();
+    overlay.update(tab === "prototype" ? scene.lastFrame : null);
     if (map && tab === "map") map.tick(now);
     frames++;
     if (now - fpsTime >= 1000) { measured = frames; frames = 0; fpsTime = now; }

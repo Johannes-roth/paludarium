@@ -132,9 +132,12 @@ HMI.OverviewMap = class {
     m.setCellSize(this.cell);
     const cap = document.createElement("div");
     cap.className = "map-cap";
-    cap.textContent = page.id + (page.when ? " · only when " + page.when : "");
+    cap.textContent = page.id + " · " + HMI.layout.templateOf(page) + (page.when ? " · only when " + page.when : "");
     el.appendChild(cap);
-    const c = { variant, row: rowId, page, el, canvas, matrix: m, chips: [] };
+    const over = document.createElement("div");
+    over.className = "map-over";
+    el.appendChild(over);
+    const c = { variant, row: rowId, page, el, canvas, matrix: m, over, chips: [] };
     canvas.addEventListener("click", () => this.open(variant, station, []));
     for (const b of page.buttons || []) {
       const chip = document.createElement("button");
@@ -169,7 +172,7 @@ HMI.OverviewMap = class {
   draw(now) {
     this.lastDraw = now;
     const live = this.app.matrix;
-    const style = this.app.scenes.prototype ? this.app.scenes.prototype.focusStyle : "frame";
+    const opts = HMI.variants.snapshot();
     const navs = {};
     for (const c of this.cards) {
       if (!navs[c.variant]) {
@@ -185,8 +188,12 @@ HMI.OverviewMap = class {
       m.roomLight = live.roomLight;
       m.clear();
       nav.openAt(c.row + "/" + c.page.id, now);
-      HMI.scenes.prototype.drawView(m, nav.view(now), sim, style);
+      const res = HMI.scenes.prototype.drawView(m, nav.view(now), sim, opts, now);
       m.render();
+      // Zones the page does not fit into, so that the map shows them all at once.
+      const over = Object.keys(res.overflow);
+      const t = over.length ? "overflows: " + over.join(", ") : "";
+      if (c.over.textContent !== t) c.over.textContent = t;
     }
   }
 
