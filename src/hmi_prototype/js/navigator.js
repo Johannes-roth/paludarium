@@ -20,6 +20,12 @@
 //   moves          every move is reported in `move` (page, focus, open, back,
 //                  end stop, wake, jump), so that the drawing can animate it
 //                  (motion.js). The navigator itself does not animate
+//   entering       a structure with "enter: true" (structure B) puts only the
+//                  pages into the row. A press on a page with buttons enters
+//                  it: the focus goes to its first button and turns only over
+//                  the title and the buttons, a press on the title leaves the
+//                  page again. While inside, the pagination is not shown
+//                  (user, 13.11.2026)
 "use strict";
 
 HMI.Navigator = class {
@@ -45,6 +51,7 @@ HMI.Navigator = class {
     this.focus = null;          // id of the station with the focus: "row/page" or "row/page/button"
     this.pageIndex = 0;         // index of the focused page, for when it vanishes
     this.stack = [];            // where each opened row was opened from, for “Back”
+    this.inside = null;         // structure with "enter": the page station entered, or null
     this.lastInput = now;
     this.fadeStart = 0;
     this.paginationAt = -Infinity;
@@ -62,9 +69,22 @@ HMI.Navigator = class {
   pages(rowId) { return this.st.rows[rowId].pages.filter((p) => this.holds(p.when)); }
   buttons(page) { return (page.buttons || []).filter((b) => this.holds(b.when)); }
 
+  // A page that a press enters (structure with "enter"): it has buttons a press can reach.
+  enterable(page) { return !!this.st.enter && !page.do && this.buttons(page).some((b) => !b.inert); }
+
   // The focus chain of a row: every page, followed by its buttons (E61).
+  // With "enter": only the pages, or inside a page its title and its buttons.
   chain(rowId) {
     const out = [];
+    if (this.st.enter) {
+      const pid = this.inside && this.inside.split("/")[0] === rowId ? this.inside.split("/")[1] : null;
+      for (const p of this.pages(rowId)) {
+        if (pid && p.id !== pid) continue;
+        out.push({ id: rowId + "/" + p.id, page: p, button: null, pressable: !!p.do || this.enterable(p) });
+        if (pid) for (const b of this.buttons(p)) if (!b.inert) out.push({ id: rowId + "/" + p.id + "/" + b.id, page: p, button: b, pressable: !!b.do });
+      }
+      return out;
+    }
     for (const p of this.pages(rowId)) {
       out.push({ id: rowId + "/" + p.id, page: p, button: null, pressable: !!p.do });
       for (const b of this.buttons(p)) {
@@ -166,6 +186,7 @@ HMI.Navigator = class {
     }));
     this.row = rowId;
     this.focus = stationId;
+    this.inside = this.st.enter && stationId.split("/").length === 3 ? stationId.split("/").slice(0, 2).join("/") : null;
     this.display = "on";
     this.lastInput = now;
     this.showPagination(now);
@@ -181,6 +202,7 @@ HMI.Navigator = class {
     if (cur) this.leave(cur.page, now);
     this.row = this.st.home.row;
     this.stack = [];
+    this.inside = null;
     this.focus = this.homeFocus();
     this.updateIndex();
   }
@@ -200,6 +222,13 @@ HMI.Navigator = class {
       // e.g. the component test ends with the maintenance (E65)
       const prev = this.stack.pop() || { row: this.st.home.row, focus: "", pageIndex: 0 };
       this.row = prev.row; this.focus = prev.focus; this.pageIndex = prev.pageIndex;
+      this.inside = null;
+    }
+    // Entered a page that went, or whose last button went: back to the row.
+    if (this.inside) {
+      const [r, pid] = this.inside.split("/");
+      const page = r === this.row ? this.pages(r).find((p) => p.id === pid) : null;
+      if (!page || !this.enterable(page)) { this.inside = null; if (page) this.focus = r + "/" + pid; }
     }
     const chain = this.chain(this.row);
     if (!chain.some((s) => s.id === this.focus)) {
@@ -274,10 +303,18 @@ HMI.Navigator = class {
     const s = this.current();
     if (!s || !s.pressable) return; // E61: a page without a button does nothing
     this.sound("click", now);
+    if (!s.button && this.inside) { this.inside = null; this.moved("focus", -1, now); this.showPagination(now); return; } // leaves the page
+    if (!s.button && this.enterable(s.page)) {                    // enters the page: the focus on its first button
+      this.inside = s.id;
+      this.focus = this.chain(this.row)[1].id;
+      this.moved("focus", 1, now);
+      return;
+    }
     this.run(s.button ? s.button.do : s.page.do, s, now);
   }
 
   run(what, station, now) {
+    if (what.startsWith("open:") || what === "back") this.inside = null;
     if (what.startsWith("open:")) {
       this.leave(station.page, now);
       this.stack.push({ row: this.row, focus: this.focus, pageIndex: this.pageIndex });
@@ -359,7 +396,7 @@ HMI.Navigator = class {
   view(now) {
     const s = this.current();
     const page = s.page;
-    let pagAlpha = this.paginationLevel(now);
+    let pagAlpha = this.inside ? 0 : this.paginationLevel(now);
     if (this.pagInMs > 0) pagAlpha *= Math.max(0, Math.min(1, (now - this.paginationShown) / this.pagInMs));
     let brightness = this.display === "on" ? 1 : 0;
     if (this.display === "fading") brightness = this.fadeMs > 0 ? Math.max(0, 1 - (now - this.fadeStart) / this.fadeMs) : 0;
@@ -370,6 +407,10 @@ HMI.Navigator = class {
       level: this.st.rows[this.row].level,
       page,
       pageFocus: !s.button,
+      // The title has the focus mark: a page that is pressed itself, or the
+      // title of an entered page, whose press leaves it.
+      titleFocus: !s.button && (!!page.do || !!this.inside),
+      inside: !!this.inside,
       title: this.fill(page.title, now),
       body: this.fill(page.body, now),
       buttons: this.buttons(page).map((b) => ({

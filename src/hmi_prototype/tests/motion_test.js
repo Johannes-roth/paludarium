@@ -12,7 +12,7 @@ const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
 const files = ["config.js", "clock.js", "font_placeholder.js", "variants.js", "layout.js", "motion.js", "blocks.js",
-  "structures/variant_a.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
+  "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
 
 function load() {
   const time = { now: 0 };

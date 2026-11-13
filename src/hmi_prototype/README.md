@@ -41,7 +41,8 @@ The keys work even when a control on the side was used last: every control gives
 | `js/input.js` | Keys, click and mouse wheel become turn (+1/−1) and press |
 | `js/test_scene.js` | Test image: frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder. A view of its own to check the emulator and the hardware limits |
 | `js/font_placeholder.js` | Placeholder font 3 × 5 pixels, capitals only, as bitmap data. Until the type tester (step 7) |
-| `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A second variant is a second file `variant_b.js` that registers `HMI.structures.b`, and a `<script>` line in `index.html` |
+| `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A further variant is a further file that registers e.g. `HMI.structures.c`, and a `<script>` line in `index.html` |
+| `js/structures/variant_b.js` | **Structure B, “enter a page with a press”:** made from the data of A, see [Structure B](#structure-b-enter-a-page-with-a-press) |
 | `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device |
 | `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. It reports every move (page, focus, open, back, end stop, wake) for the transitions. No drawing, so it can be tested without a browser |
 | `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says, the page (`drawPage`, what a transition moves) and what is on every page (`drawChrome`), both together as `drawView` for the pictures of the overview map, and fills the left column (situation, events) |
@@ -128,6 +129,17 @@ Step 5: everything that moves on the matrix, in the section **Motion** in the ri
 - **Saved choices** (user, 13.11.2026): every choice is remembered in the browser after every change and restored at the next start: the variants, the timeout, the marks ✓, the open tab and the settings of the emulator. Chrome keeps it for every file opened by double-click on this computer. A link with variants in the address wins, so that a link still shows exactly its view. In the section “Saved choices”: **Save as file** downloads the same data as `hmi_prototype_settings.json`, **Load file** reads such a file back (e.g. on another computer), **Forget** opens with the starting values again. The calibration of the real size stays with the screen and is not in the file.
 - **Marks ✓ “decided”** (user, 13.11.2026): a small box left of every switch. A click marks the switch as decided with the option shown at that moment: the box and the label turn green, the decided option gets a green edge. Switched to another option, the box turns amber and “Decided: …” names the decided option. The sections count the marks (“2 ✓”), the section “Variants” all of them (“3 of 15 ✓”). **The marks are only for the user:** nothing is written into [decisions](../../project/decisions.md) or [open_questions](../../project/open_questions.md) from them, that stays a step of its own.
 
+## Structure B: enter a page with a press
+
+The second structure file (user, 13.11.2026), switched under “Variants” › “Structure”, and on the overview map next to A. It compares an idea against E61, where pages and buttons are equal stations of one focus chain (open_questions, “Mental model of the navigation”):
+
+- **Turning goes from page to page only.** The buttons of a page are not in the row.
+- **A press on a page with buttons enters it:** the focus goes to its first button, turning goes over the title and the buttons only, with the end stop at both ends. A press on the **title** leaves the page, turning goes over the pages again. The title has the focus mark then, because a press on it does something (E61).
+- **Inside a page the pagination is not shown,** also with “Pagination: Always”: the turns go over the buttons, not over the pages.
+- **Menu entries are pages with a button,** like every other page: “Fog” with “Start” (“Stop” while it runs), the same for “Refill” and “Fertilize”, “Maintenance” with “Start”. Starting an action takes two presses instead of one. Entries that open a row (“Menu”, “Info”) and “Back” are still pressed themselves, “Test” stays a button of the maintenance page.
+- **Where B chooses:** entering puts the focus on the first button, not on the title, because that is why one enters. When the last button of an entered page goes (e.g. “Seen” becomes inert after the press), the page is left by itself. “Back”, opening a row, waking and the timeout leave it too. The motion of entering and leaving is the glide of the focus (card “Focus on a page”).
+- **B is made from the data of A** (`js/structures/variant_b.js`), so that both stay the same everywhere else. The navigator reads the field `enter: true` of the structure.
+
 ## Overview map
 
 A tab of its own, made from the same structure file as the prototype, so that map and prototype cannot drift apart:
@@ -150,7 +162,7 @@ Done: see [Layout of the tool](#layout-of-the-tool). Still to come: scenarios wi
 
 - The pages, rows and levels are described in a structure file. The prototype and the **overview map** both come from it, so that they cannot drift apart.
 - **Overview map** (step 3, done): see [Overview map](#overview-map).
-- **A/B for the information architecture** means two structure files, shown side by side as maps and both operable.
+- **A/B for the information architecture** means two structure files, shown side by side as maps and both operable. The first B is [Structure B](#structure-b-enter-a-page-with-a-press).
 
 ### Building blocks, page templates and zones
 
@@ -163,7 +175,7 @@ Built in step 4, see [Zones and building blocks](#zones-and-building-blocks). Th
 
 ### Variants A/B
 
-Built in step 4: one switch per open question, the chosen variants in the address. The transitions came in step 5. Still to come: switches for the questions that need sounds or a font (step 7), and a second structure file for the questions of the information architecture.
+Built in step 4: one switch per open question, the chosen variants in the address. The transitions came in step 5, the second structure file in the feedback of 13.11.2026. Still to come: switches for the questions that need sounds or a font (step 7).
 
 ### Transitions and animations (step 5)
 
