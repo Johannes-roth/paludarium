@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
 decisions: [E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -18,6 +18,7 @@ Double-click `index.html`, it opens in Chrome. No server, no installation, no bu
 | Enter or Space | Press. Holding the key is one press |
 | Click on the matrix | Press |
 | Mouse wheel | Extra, two modes under “Emulator” › “Input” in the top bar: **Mouse** counts every wheel event as one detent, **Trackpad** sums up the small events. The status line shows the size of the last wheel event |
+| P · . · S | Pause and go on · one frame of the panel further · slow motion 1× ½× ¼× ⅒× ([Motion](#motion)) |
 
 The keys work even when a control on the side was used last: every control gives the focus back after a change. Only a slider keeps the arrow keys while it is dragged.
 
@@ -28,26 +29,29 @@ The keys work even when a control on the side was used last: every control gives
 | `index.html` | Page with the tabs, the three columns and the matrix, loads the scripts in order |
 | `style.css` | Look of the tool (not of the matrix) |
 | `js/config.js` | Values of the real hardware: resolution, LED pitch, detents, starting values for frame rate and gray levels |
+| `js/clock.js` | **The clock** the whole prototype runs on: follows the browser, or slower (slow motion), stands still (pause), moves on by one frame of the panel |
 | `js/ui.js` | Controls of the tool: segmented switch, on/off switch, slider with its value, sections that fold in and out and remember it |
 | `js/url_state.js` | Keeps the open tab and the chosen variants in the address after “#”, so that a link opens the same view |
-| `js/variants.js` | **The switches** for comparing variants: the zone grid, one switch per building block and the timeout, each with its options and the item of open_questions it serves. The first option is the starting value. Also the marks “decided” |
+| `js/variants.js` | **The switches** for comparing variants: the zone grid, one switch per building block, the timeout and the motion (style, duration, easing per element, the presets), each with its options and the item of open_questions it serves. The first option is the starting value unless a switch names its `start`. Also the marks “decided” |
 | `js/store.js` | **Saved choices:** remembers every choice in the browser and restores it at the start, “Save as file” and “Load file” |
 | `js/layout.js` | **Zones** (the 32 rows cut into status bar, top, middle, bottom, pagination) and **page templates** (which block sits in which zone) |
 | `js/blocks.js` | **Building blocks:** one drawing function per block, each in the variants of its switch, clipped to its zone. The firmware is to be built the same way later |
+| `js/motion.js` | **Motion:** the easing curves, the end stop, the breathing, and the transitions that put the old and the new page onto the matrix. No DOM, so that it can be tested without a browser |
 | `js/matrix.js` | Frame buffer of 64 × 32 RGB pixels and its drawing: LED look, flat or diffused, brightness and gray levels like the panel |
 | `js/input.js` | Keys, click and mouse wheel become turn (+1/−1) and press |
 | `js/test_scene.js` | Test image: frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder. A view of its own to check the emulator and the hardware limits |
 | `js/font_placeholder.js` | Placeholder font 3 × 5 pixels, capitals only, as bitmap data. Until the type tester (step 7) |
 | `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A second variant is a second file `variant_b.js` that registers `HMI.structures.b`, and a `<script>` line in `index.html` |
 | `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device |
-| `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. No drawing, so it can be tested without a browser |
-| `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says, the blocks of the page template in their zones (`drawView`, also the pictures of the overview map), and fills the left column (situation, events) |
+| `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. It reports every move (page, focus, open, back, end stop, wake) for the transitions. No drawing, so it can be tested without a browser |
+| `js/prototype_scene.js` | The tab “Click-through”: draws what the navigator says, the page (`drawPage`, what a transition moves) and what is on every page (`drawChrome`), both together as `drawView` for the pictures of the overview map, and fills the left column (situation, events) |
 | `js/map.js` | The tab **Overview map**: every structure file as a map of rows and pages, a click opens the prototype there |
-| `js/variant_panel.js` | The design options in the right column: “Zones”, “Blocks on a page”, “Blocks on every page”, “Display on and off”, “Saved choices”, the marks ✓, and link, new window, reset |
+| `js/variant_panel.js` | The design options in the right column: “Zones”, “Blocks on a page”, “Blocks on every page”, “Display on and off”, “Motion” with its cards and curves, “Saved choices”, the marks ✓, and link, new window, reset |
 | `js/zone_overlay.js` | The zone grid over the matrix, with the block of each zone and what overflows |
-| `js/app.js` | Tabs, frame loop at the chosen frame rate, the panel “Emulator”, status line, real size with calibration |
+| `js/app.js` | Tabs, frame loop at the chosen frame rate on the clock, the panel “Emulator”, slow motion under the matrix, status line, real size with calibration |
 | `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation) |
 | `tests/blocks_test.js` | Tests of the zones, templates and blocks: every page in every variant, what overflows, the countdown: `node src/hmi_prototype/tests/blocks_test.js` |
+| `tests/motion_test.js` | Tests of the motion: the curves, the moves of the navigator, slide, cut, level, glide, end stop, waking, the presets and the clock: `node src/hmi_prototype/tests/motion_test.js` |
 
 ## Layout of the tool
 
@@ -62,11 +66,12 @@ The keys work even when a control on the side was used last: every control gives
 **Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Design options” at the top right hides the right column, e.g. for a wide overview map.
 
 - **Left, the situation:** what the device does by itself. *Alarms and errors* (none, warning “Temp. high” or alarm “Water in device”, watchdog lockout, ATO error), *Device by itself* (an automatic fog session, maintenance started or ended in the web app) and *Events* of the simulated device. On the tab “Test image” it says what the test image shows.
-- **Middle, the matrix** with the **status line** under it: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), in red what **overflows** on this page (e.g. “overflows: top (title)”, also without the zone grid), the counted detents and presses, the last interaction sound (E66, the piezo comes in step 7) and the frame rate.
+- **Middle, the matrix,** under it the **playback** (slow motion 1× ½× ¼× ⅒×, pause, one frame further, and what moves right now, e.g. “page change · frame 4 of 12”, [Motion](#motion)) and the **status line**: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), in red what **overflows** on this page (e.g. “overflows: top (title)”, also without the zone grid), the counted detents and presses, the last interaction sound (E66, the piezo comes in step 7) and the frame rate.
 - **Right, the design options:** only what is to be decided (user, 13.11.2026).
   - **Variants:** the structure file, then **Copy link**, **New window** (opens the same variants, to switch one there and compare side by side), **Reset** (all switches back to their starting values) and **Show decided ✓** (every switch marked ✓ back to its decided option).
   - **Zones, Blocks on a page, Blocks on every page:** the switches of step 4, see [Zones and building blocks](#zones-and-building-blocks).
   - **Display on and off:** the timeout, dark after this time without input (E64).
+  - **Motion:** everything that moves on the matrix, see [Motion](#motion).
   - **Saved choices:** see [Saved choices and the marks “decided”](#saved-choices-and-the-marks-decided).
 - **The test image** has no design options: there the right column is not shown.
 
@@ -90,6 +95,30 @@ Step 4: the screen is built from **building blocks** in **zones**, and every blo
 - **Focus:** a frame around the text, a line under it, or only brighter text. Inverted text (dark on lit) is not among them, it cannot be read on the LEDs (user, 12.11.2026).
 - **Value on status pages:** *Normal*, *Large* (the placeholder font doubled) or *Number large* (the number doubled, the unit in the normal font on the same baseline). A status page has no buttons, so its template gives the value the bottom zone too, the zone grid names it “value (no buttons)”: the large value needs 10 rows, the middle alone has at most 8.
 - **In the address:** every switch that differs from its starting value, e.g. `index.html#zones=8-9-9-1&countdown=bar&timeout=20`, and `grid=1` for the zone grid.
+
+## Motion
+
+Step 5: everything that moves on the matrix, in the section **Motion** in the right column (user, 13.11.2026: snappy and modern). The switches decide nothing, like those of step 4.
+
+**Where the matrix moves,** one card each, with the item of open_questions it serves:
+
+| Card | What moves | Styles | Further |
+|---|---|---|---|
+| Page change | A turn to the next page of a row | Slide (both pages by the whole width), Shared axis (a way of 10 LEDs, the old page fades out, the new one in), Fade, Cut | Duration, easing |
+| Change of level | Opening a row (Menu, Info, Test) and “Back” | the same, but **vertical**: down a level the new page comes from below, “Back” from above, so that a change of level looks different from a turn (“Mental model of the navigation”) | Duration, easing |
+| Focus on a page | From the page to a button and from button to button | Glide (the frame or the line moves and changes its width), Cut | Duration, easing |
+| End stop | The bounce (E60) | Spring (out, back with an overshoot, settles), Nudge (out and back once), Off | Way in px, duration |
+| Display on and off | Waking and going dark (E64) | — | Fade in, fade out (0 = at once), easing |
+| Pagination | The dots while turning | — | Fade in, stays, fade out |
+| Breathing | The status pixels | Sine, Breath (in, out, a rest at the bottom) | Period; only in the dark or on every page too |
+
+- **Every card** has the same parts: its style, its duration in ms with the **frames of the panel** next to it (“200 ms · 12 frames” at 60 fps, it follows the frame rate of the emulator), its easing, and a **curve** of what the element does over its duration. While it moves on the matrix, a dot runs along the curve. The closed card shows its values and a small curve.
+- **Easing:** Linear, Out (fast start, soft stop), In-out, Expo (most of the way in the first frames, then a long soft stop) and Spring (overshoots by about 4 % and settles).
+- **Presets** at the top set the feel at once: **Snappy** is the starting value, **Calm** is slower and softer, **Cut** is what the prototype showed before step 5. They do not change “Movement” and “Breathes”, which are design options of their own. No preset pressed: own values.
+- **Movement:** *Whole LEDs* rounds every position to an LED, *Sub-pixel* shares the light of an LED between two positions: softer, but blurrier while moving. The panel can do both with its gray levels.
+- **Only the page moves.** The status bar, the pagination, the maintenance indicator and the status pixels stay where they are and change at once.
+- **Playback under the matrix:** slow motion holds every frame of the panel longer instead of making up frames in between, so that the frame rate stays a limit of the panel; pause stops the whole prototype, the simulated device included; “Frame ›” moves on by exactly one frame of the panel. A turn while paused starts its transition, which then goes on frame by frame. Not saved: the tool always opens at 1×.
+- **How it is built** (`js/motion.js`): the page is drawn into a picture of its own, the transition puts the picture shown before (A) and the new page (B) onto the matrix with an offset and a brightness after the easing curve. A turn during a running transition starts the next one from what is shown at that moment.
 
 ## Saved choices and the marks “decided”
 
@@ -131,13 +160,16 @@ Built in step 4, see [Zones and building blocks](#zones-and-building-blocks). Th
 
 ### Variants A/B
 
-Built in step 4: one switch per open question, the chosen variants in the address. Still to come: switches for the questions that need transitions, sounds or a font (steps 5 and 7), and a second structure file for the questions of the information architecture.
+Built in step 4: one switch per open question, the chosen variants in the address. The transitions came in step 5. Still to come: switches for the questions that need sounds or a font (step 7), and a second structure file for the questions of the information architecture.
 
 ### Transitions and animations (step 5)
+
+Built in step 5, see [Motion](#motion). The ideas behind it:
 
 - The emulator draws frame by frame. A transition is a function “image A → image B over time”: page change, the bounce at the end stop (E60), the fade-out of the pagination, the breathing status pixels.
 - **Transitions are blocks with variants too** (open_questions, “Transitions”).
 - Slow motion and single frames for judging. Frame rate and gray levels stay limits, so the browser shows no more than the panel can.
+- **Later, still open:** the pagination dot gliding to its new place, a value that changes (e.g. the temperature) rolling to the new number, and a special page arriving (an alarm) with a motion of its own. They come when the user asks for them.
 
 ### Scenarios (step 6)
 
@@ -170,15 +202,16 @@ The navigation follows E59–E66. Where they leave something open, the prototype
 - **Menu entries** trigger directly and the focus stays on the entry, its second line shows “running” with the remaining time. The page “Action running” appears on the left of the carousel without pulling away (“Actions”).
 - **After “Seen”** the button stays dim and is no longer a station, the focus goes back to the page (“Alarms on the device”).
 - **When the focused page vanishes** (stopped, re-enabled, maintenance ended), the page now in its place gets the focus, without a button. When only the focused button vanishes, its page gets the focus.
-- **Waking up** shows the first page of the carousel. Dark after 15 s without input (switch “Timeout” on the right), the fade-out lasts 0.6 s as a placeholder (“Display on and off”).
+- **Waking up** shows the first page of the carousel. Dark after 15 s without input (switch “Timeout” on the right), fading in and out in the card “Display on and off” of the section Motion (“Display on and off”).
 - **The component test** has one switch per page whose label says what the next press does: “Turn on” or “Turn off”. When the maintenance ends during the test, the view returns to the carousel.
 - **The pictures of the overview map** show an example state in which every page exists: alarm with a second button, lockout, ATO error, maintenance and a fog session at once. The device never runs an action during the maintenance (FW-O09), so this state is only for the map. A click on the page “Action running” therefore ends a running maintenance first.
-- **The starting values of the switches** are what the prototype showed before step 4; they are not suggestions. *Bar 6* and *Bar 8* give the top zone 9 rows, enough for one line with the focus frame. With three buttons the frame comes close to the neighboring label (“Pagination”, “Make maintenance visible everywhere”).
+- **The starting values of the switches** are what the prototype showed before step 4; they are not suggestions. The motion starts with the preset *Snappy* instead, because the user wants it snappy and modern (13.11.2026); the preset *Cut* is what was shown before (“Transitions”). *Bar 6* and *Bar 8* give the top zone 9 rows, enough for one line with the focus frame. With three buttons the frame comes close to the neighboring label (“Pagination”, “Make maintenance visible everywhere”).
 - **Templates of the pages:** the info pages use *text* instead of *status*, because their values are sentences (“Mental model of the navigation”).
 - **“‹ Destination”** shows the title of the page that “Back” returns to: “‹ Menu”, “‹ Info”, “‹ Maintenance” (“Mental model of the navigation”).
 - **Status pixels and the breathing pixel:** red also for the watchdog lockout and the ATO error, like their pagination dots, yellow for a warning, green otherwise (“Alarms on the device”). They are drawn last, over the maintenance indicator (E124).
 - **Placeholders:** the icon is a box with the first letter of the title until the icon editor (step 7), as high as the value, at most 7 rows where the zone has no more (the letter only from 7 rows). The large value is the placeholder font doubled with one dark LED between two characters, so that “24.6 °C” fits the width. The status bar shows the temperature or the row and the position.
 - **Status pages without buttons** give the value the bottom zone too (template *status*, “Zones of the screen”). The normal value therefore sits lower than in step 4.
+- **Motion** (“Transitions”): the end stop moves the page the way a turn would move it (a turn to the right pushes it to the left) and back; before step 5 it moved one LED the other way. A change of level moves vertically, a turn horizontally. Pages that come or go by themselves (an alarm, the end of maintenance) change with a cut, so that nothing moves without an input (E63). The focus glides only with the focus “Frame” or “Line”; with “Bright” there is nothing to glide. Status pixels that breathe on every page never go below 30 %, so that they stay readable.
 - **Countdown “Both”:** the bar is 2 rows high where the zone has 8 rows, else 1, so that text and bar fit into the 7 rows of *Bar 6* (“Actions”).
 
-The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 4 with the feedback of the user of 13.11.2026 (design options alone on the right, the panel Emulator, saved choices, marks ✓, nothing clipped that should fit): zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).
+The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 5 (the motion: transitions, easing, presets, slow motion and single frames), on top of step 4 with the feedback of the user of 13.11.2026 (design options alone on the right, the panel Emulator, saved choices, marks ✓, nothing clipped that should fit): zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).
