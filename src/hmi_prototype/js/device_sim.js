@@ -23,7 +23,7 @@ HMI.DeviceSim = class {
     this.events = [];           // messages for the status line
   }
 
-  // Alarms the panel can raise. Texts are examples from the glossary.
+  // Alarms the left column of the tool can raise. Texts are examples from the glossary.
   static ALARMS = {
     warning: { level: "warning", title: "Temp. high", body: "28.4 °C", second: null },
     leak: { level: "alarm", title: "Water in device", body: "", second: "Stop fogger" },

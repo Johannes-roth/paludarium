@@ -12,7 +12,7 @@ HMI.config = {
   PITCH_MM: 1.25,       // distance between two LEDs, P1.25 -> 80 x 40 mm
   DETENTS_PER_TURN: 32, // Elma E33 with 32 detents (E120)
 
-  // Adjustable in the panel, these are the defaults:
+  // Adjustable in the right column of the tool, these are the defaults:
   FPS: 60,              // frames per second the emulator draws
   GRAY_BITS: 8,         // brightness levels per color = 2^GRAY_BITS (product page: 8 bit)
   BRIGHTNESS: 1.0,      // global brightness 0..1, applied before the gray levels

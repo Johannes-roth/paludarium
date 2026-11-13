@@ -286,6 +286,35 @@ HMI.Navigator = class {
     }
   }
 
+  // ---- for the status line of the tool -------------------------------------
+  // The focus chain of the current row with readable labels.
+  chainView(now) {
+    return this.chain(this.row).map((s) => ({
+      id: s.id,
+      label: this.fill(s.button ? s.button.label : s.page.title, now) || (s.button ? s.button.id : s.page.id),
+      button: !!s.button,
+      focus: s.id === this.focus,
+    }));
+  }
+
+  // What the timeout will do next (E64, E176):
+  //   { state: "dark" }                     dark, the next input wakes
+  //   { state: "fading" }                   fading out
+  //   { state: "held", why }                stays on, why in words
+  //   { state: "home", ms }                 goes home in ms (maintenance: home is lit)
+  //   { state: "on", ms }                   goes dark in ms
+  timeoutView(now) {
+    if (this.display === "dark") return { state: "dark" };
+    if (this.display === "fading") return { state: "fading" };
+    if (this.sim.keepsAwake()) return { state: "held", why: "a part of the test is on" };
+    const ms = Math.max(0, this.timeoutMs - (now - this.lastInput));
+    if (this.homeLit()) {
+      const atHome = this.row === this.st.home.row && this.focus === this.homeFocus();
+      return atHome ? { state: "held", why: "maintenance page is home" } : { state: "home", ms };
+    }
+    return { state: "on", ms };
+  }
+
   // Everything the drawing needs, nothing it has to work out itself.
   view(now) {
     const N = HMI.Navigator;
