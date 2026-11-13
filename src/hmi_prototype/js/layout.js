@@ -31,8 +31,10 @@ HMI.layout = (function () {
 
   // Which block sits in which zone (README, “Page templates”). “buttons”
   // always sits in the bottom zone, where the focus chain goes on (E61).
+  // grow: on a page without buttons the block of the middle gets the bottom
+  // zone too (zonesOf), so that a large value has room.
   const TEMPLATES = {
-    status: { top: "title", middle: "value", bottom: "buttons" },     // icon and value: temperature, conductivity
+    status: { top: "title", middle: "value", bottom: "buttons", grow: true }, // icon and value: temperature, conductivity
     text: { top: "title", middle: "text", bottom: "buttons" },        // text and buttons: alarm, lockout, ATO error, info, test
     action: { top: "title", middle: "countdown", bottom: "buttons" }, // remaining time and “Stop”: action, maintenance
     entry: { top: "title", middle: "text", bottom: "buttons" },       // menu entry, “Back”, “Menu”: the title is pressed
@@ -44,5 +46,16 @@ HMI.layout = (function () {
     return page.template || BY_KIND[page.kind] || "text";
   }
 
-  return { zones, TEMPLATES, templateOf };
+  // The zone each block of a template draws in, for one page. With “grow”
+  // and no buttons the middle reaches down over the bottom zone.
+  // Returns { top, middle, bottom } zones (bottom null when it is taken) and
+  // the block names per zone for the zone grid.
+  function placement(Z, tpl, hasButtons) {
+    const grow = tpl.grow && !hasButtons && Z.bottom.h > 0;
+    if (!grow) return { zone: { top: Z.top, middle: Z.middle, bottom: Z.bottom }, blocks: { top: tpl.top, middle: tpl.middle, bottom: tpl.bottom } };
+    const middle = Object.assign({}, Z.middle, { h: Z.middle.h + Z.bottom.h });
+    return { zone: { top: Z.top, middle, bottom: null }, blocks: { top: tpl.top, middle: tpl.middle, bottom: tpl.middle + " (no buttons)" } };
+  }
+
+  return { zones, TEMPLATES, templateOf, placement };
 })();

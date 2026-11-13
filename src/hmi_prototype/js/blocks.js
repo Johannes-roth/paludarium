@@ -30,7 +30,9 @@ HMI.blocks = (function () {
         if (z && (x < z.x || x >= z.x + z.w || y < z.y || y >= z.y + z.h)) { p.overflow[z.name] = true; return; }
         m.set(x + dx, y, c[0] * k * a, c[1] * k * a, c[2] * k * a);
       },
-      // Text in the placeholder font, scale 2 doubles every pixel.
+      // Text in the placeholder font, scale 2 doubles every pixel. The gap
+      // between two characters stays one LED, so that a doubled value still
+      // fits the width (see advance).
       text(s, x, y, c, scale = 1) {
         for (const ch of s) {
           const rows = f.glyph(ch);
@@ -38,14 +40,16 @@ HMI.blocks = (function () {
             if (rows[gy][gx] !== "#") continue;
             for (let sy = 0; sy < scale; sy++) for (let sx = 0; sx < scale; sx++) p.set(x + gx * scale + sx, y + gy * scale + sy, c);
           }
-          x += f.advance * scale;
+          x += advance(scale);
         }
       },
     };
     return p;
   }
 
-  const textW = (s, scale = 1) => (s.length ? (s.length * f.advance - 1) * scale : 0);
+  // Step from one character to the next: the glyph scaled, plus one dark LED.
+  const advance = (scale = 1) => f.width * scale + (f.advance - f.width);
+  const textW = (s, scale = 1) => (s.length ? s.length * advance(scale) - 1 : 0);
   const textH = (scale = 1) => f.height * scale;
   // Top padding in a zone: two rows where the focus frame needs them.
   const pad = (z) => (z.h >= 9 ? 2 : z.h >= 7 ? 1 : 0);
@@ -103,41 +107,53 @@ HMI.blocks = (function () {
       p.set(x + i, y, DIM); p.set(x + i, y + size - 1, DIM);
       p.set(x, y + i, DIM); p.set(x + size - 1, y + i, DIM);
     }
-    p.text(letter, x + Math.floor((size - 3) / 2), y + Math.floor((size - 5) / 2), GRAY);
+    if (size >= 7) p.text(letter, x + Math.floor((size - 3) / 2), y + Math.floor((size - 5) / 2), GRAY);
   }
 
   // Large value of a status page, with the placeholder icon on its left
-  // (switches “Value on status pages” and “Icon”).
+  // (switches “Value on status pages” and “Icon”). A status page has no
+  // buttons, so its template gives the value the bottom zone too (layout.js,
+  // “grow”): the large value needs 10 rows, the middle alone has at most 8.
   function value(p, z, v, sim, o) {
     if (!z.h || !v.body) return;
-    const scale = o.value === "large" ? 2 : 1;
+    const scale = o.value === "normal" ? 1 : 2;
     const h = textH(scale);
-    const isize = Math.max(7, h);
-    const y = z.y + Math.max(0, Math.floor((z.h - (o.icon === "left" ? Math.max(h, isize) : h)) / 2));
+    const isize = o.icon === "left" ? Math.max(h, Math.min(7, z.h)) : 0;
+    const tall = Math.max(h, isize);
+    const y = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
     let x = 2;
-    if (o.icon === "left") {
+    if (isize) {
       icon(p, x, y, isize, (v.title || "?")[0]);
       x += isize + 3;
     }
-    p.text(v.body, x, y + (o.icon === "left" ? Math.floor((isize - h) / 2) : 0), WHITE, scale);
+    const ty = y + Math.floor((tall - h) / 2);
+    // “Number large”: the number doubled, the unit after the first space in
+    // the normal font, on the same baseline.
+    const cut = o.value === "number" ? v.body.indexOf(" ") : -1;
+    if (cut < 0) { p.text(v.body, x, ty, WHITE, scale); return; }
+    const num = v.body.slice(0, cut), unit = v.body.slice(cut + 1);
+    p.text(num, x, ty, WHITE, 2);
+    p.text(unit, x + textW(num, 2) + 3, ty + h - textH(1), GRAY);
   }
 
   // Remaining time of the maintenance or an action (switch “Countdown”):
-  // as m:ss, as a bar that empties, or both.
+  // as m:ss, as a bar that empties, or both. With both, the bar is 2 rows
+  // high where the zone has 8 rows, else 1, so that it fits into 7.
   function countdown(p, z, v, sim, o) {
     if (!z.h) return;
     let x = 2;
     const style = o.countdown;
-    const tall = style === "both" ? 8 : style === "bar" ? 3 : 5;
+    const bh = style === "both" ? (z.h >= 8 ? 2 : 1) : 3;
+    const tall = style === "both" ? 6 + bh : style === "bar" ? 3 : 5;
     const y0 = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
     if (o.icon === "left") {
-      icon(p, x, y0 + Math.floor((tall - 7) / 2), 7, (v.title || "?")[0]);
-      x += 10;
+      const is = Math.max(5, Math.min(7, z.h));
+      icon(p, x, y0 + Math.floor((tall - is) / 2), is, (v.title || "?")[0]);
+      x += is + 3;
     }
     if (style !== "bar" && v.body) p.text(v.body, x, y0, WHITE);
     if (style !== "text" && v.countdown) {
       const by = style === "both" ? y0 + 6 : y0;
-      const bh = style === "both" ? 2 : 3;
       const bw = z.w - 2 - x;
       const share = v.countdown.total > 0 ? Math.max(0, Math.min(1, v.countdown.left / v.countdown.total)) : 0;
       const fill = Math.ceil(share * bw);

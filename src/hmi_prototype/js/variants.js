@@ -36,10 +36,11 @@ HMI.variants = (function () {
         { value: "center", label: "Centered" },
       ] },
     { id: "value", group: "page", label: "Value on status pages", question: "Pixel font and labels",
-      hint: "Large: the placeholder font doubled, 8 px per character",
+      hint: "Large: the placeholder font doubled, 7 px per character. Number large: the unit stays small",
       options: [
         { value: "normal", label: "Normal" },
         { value: "large", label: "Large" },
+        { value: "number", label: "Number large", title: "The number doubled, the unit in the normal font, e.g. 24.6 large and °C small" },
       ] },
     { id: "icon", group: "page", label: "Icon on status pages", question: "Icon language",
       hint: "A box with the first letter holds the place until the icon editor (step 7)",
@@ -108,15 +109,27 @@ HMI.variants = (function () {
       ] },
   ];
 
+  // Timeout of the display (E64, open_questions, “Display on and off”): a
+  // number of seconds, not a switch, but a design value like the others.
+  const TIMEOUT = { id: "timeout", label: "Timeout", question: "Display on and off", min: 3, max: 60, start: 15 };
+
   const byId = {};
   for (const s of SWITCHES) byId[s.id] = s;
   const values = {};
   for (const s of SWITCHES) values[s.id] = s.options[0].value;
   values.zones = ZONE_PRESETS[0].value;
+  values.timeout = String(TIMEOUT.start);
   const listeners = [];
+
+  // Decided: the user's own marks, one per switch, with the option that was
+  // chosen when the mark was set. Only for the user (user, 13.11.2026): they
+  // are kept with the saved choices, never in the address, and nothing is
+  // written into decisions.md from them.
+  const decided = {};
 
   function valid(id, v) {
     if (id === "zones") return parseZones(v) !== null;
+    if (id === "timeout") { const n = Number(v); return Number.isInteger(n) && n >= TIMEOUT.min && n <= TIMEOUT.max; }
     return !!byId[id] && byId[id].options.some((o) => o.value === v);
   }
 
@@ -129,35 +142,64 @@ HMI.variants = (function () {
     return { bar, top, bottom, pag };
   }
 
-  function defaultOf(id) { return id === "zones" ? ZONE_PRESETS[0].value : byId[id].options[0].value; }
+  function defaultOf(id) {
+    if (id === "zones") return ZONE_PRESETS[0].value;
+    if (id === "timeout") return String(TIMEOUT.start);
+    return byId[id].options[0].value;
+  }
+
+  function emit(id, v) { for (const f of listeners) f(id, v); }
 
   function set(id, v, silent) {
+    v = String(v);
     if (!valid(id, v) || values[id] === v) return;
     values[id] = v;
     if (HMI.urlState) HMI.urlState.set(id, v === defaultOf(id) ? null : v);
-    if (!silent) for (const f of listeners) f(id, v);
+    if (!silent) emit(id, v);
   }
 
-  // Values from the address, at the start.
-  function fromUrl() {
+  // At the start: first the saved choices (store.js), then the address, which
+  // wins, so that a link opens exactly its variants. The address then shows
+  // every value that differs from the starting value.
+  function restore(saved) {
+    const fromStore = (saved && saved.variants) || {};
+    for (const id of Object.keys(values)) if (id in fromStore && valid(id, String(fromStore[id]))) values[id] = String(fromStore[id]);
+    for (const [id, v] of Object.entries((saved && saved.decided) || {})) if (id in values && valid(id, String(v))) decided[id] = String(v);
     if (!HMI.urlState) return;
     for (const id of Object.keys(values)) {
       const v = HMI.urlState.get(id);
-      if (v === null) continue;
-      if (valid(id, v)) values[id] = v;
-      else HMI.urlState.set(id, null); // an old or mistyped link: the starting value counts
+      if (v !== null && valid(id, v)) values[id] = v;
+      HMI.urlState.set(id, values[id] === defaultOf(id) ? null : values[id]); // an old or mistyped link: the value before counts
     }
   }
+  // Kept for the tests and older callers: only the address.
+  function fromUrl() { restore(null); }
 
   function reset() {
     for (const id of Object.keys(values)) set(id, defaultOf(id));
   }
 
+  // Marks a switch as decided with its current option, or removes the mark.
+  function decide(id, on) {
+    if (!(id in values)) return;
+    if (on) decided[id] = values[id]; else delete decided[id];
+    emit("decided", id);
+  }
+  // Sets every decided switch to the option it was decided with.
+  function applyDecided() {
+    for (const [id, v] of Object.entries(decided)) set(id, v);
+  }
+
   return {
-    SWITCHES, ZONE_PRESETS, values, parseZones, set, fromUrl, reset, defaultOf,
+    SWITCHES, ZONE_PRESETS, TIMEOUT, values, parseZones, set, fromUrl, restore, reset, defaultOf,
     get: (id) => values[id],
     onChange: (f) => listeners.push(f),
     // A copy of all values, for drawing (drawView) and for tests.
     snapshot: () => Object.assign({}, values),
+    decide, applyDecided,
+    decidedValue: (id) => (id in decided ? decided[id] : null),
+    decidedCount: () => Object.keys(decided).length,
+    total: () => Object.keys(values).length,
+    decidedSnapshot: () => Object.assign({}, decided),
   };
 })();
