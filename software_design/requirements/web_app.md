@@ -2,7 +2,7 @@
 type: requirements
 status: current
 description: "Requirements for the web app of the platform, each with ID, decision, criterion and stage: operation, calibration, settings, entries, views, and the app on iPhone and iPad with the key for the shortcuts."
-decisions: [E24, E27, E50, E52, E53, E54, E55, E179, E205, E206, E209]
+decisions: [E24, E27, E50, E52, E53, E54, E55, E179, E205, E206, E209, E226]
 ---
 # Web app requirements
 
