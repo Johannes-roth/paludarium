@@ -2,7 +2,7 @@
 type: requirements
 status: current
 description: "Requirements for the web app of the platform, each with ID, decision, criterion and stage: operation, calibration, settings, entries, views, and the app on iPhone and iPad with the key for the shortcuts."
-decisions: [E24, E27, E50, E52, E53, E54, E55, E179, E205, E206, E209]
+decisions: [E24, E27, E50, E52, E53, E54, E55, E179, E205, E206, E209, E226]
 ---
 # Web app requirements
 
@@ -16,7 +16,7 @@ The sections: O operation, C calibration, S settings, E entries, V views, A the 
 - **Command** means a request to the device that goes through the backend ([BE-C01](backend.md#be-c01)) and that the device checks ([FW-S02](firmware.md#fw-s02)). The web app shows whether the device has taken it over or rejected it.
 - **Labels** in quotation marks are provisional and English (E138), the texts of the device are in the [glossary](../../project/glossary.md#interface-texts). The final look comes with the design of the frontend (SW 5).
 - **Stage:** backend and web app are built in SW 3 ([project_plan](../../project/project_plan.md#priorities)). A row whose function needs a part (pumps, probes, EZO-EC, heater, Peltier) applies once that part is built too.
-- **Test** means a test of the web app against a simulated backend and device, without hardware, **unit test** a test of its logic on the computer. How testing is done is decided in D2 ([project_plan](../../project/project_plan.md#part-d-preparation-for-the-code)).
+- **Test** means a test of the web app against a simulated backend and device, without hardware, **unit test** a test of its logic on the computer. How testing is done is in E225 ([decisions](../../project/decisions.md)).
 
 ## O · Operation
 
@@ -66,6 +66,7 @@ The steps of each calibration are set in E179, the device carries them out and s
 | <a id="wa-v02"></a>WA-V02 | The web app must show the measured values over time as charts, with a gap where values are missing ([BE-D01](backend.md#be-d01)), and the event log as one timeline of the events of the device ([FW-L01](firmware.md#fw-l01)) and the entries ([WA-E01](#wa-e01)) | E11, E55 | Test: values of 14 days with a gap of 1 h show as charts with the gap, events and entries appear in one timeline in the order of time | SW 3 |
 | <a id="wa-v03"></a>WA-V03 | For every message of the device and for the alarm “Device does not report” of the backend ([BE-M01](backend.md#be-m01)) the web app must show its level, since when it is there, how often it came before, and the seven answers of the alarm catalog (E113, [open_questions](../../project/open_questions.md), “Create the alarm catalog”), also for an Info such as the notice “Restart” with its reason and downtime ([FW-S21](firmware.md#fw-s21)). A tap on a push opens its message | E113, E204, E219 | Set together with the alarm catalog: every message of the catalog shows its seven answers. Test: the notice “Restart” shows reason and downtime, a tap on a push opens its message | SW 3 |
 | <a id="wa-v04"></a>WA-V04 | The web app must show the evaluations of the backend: the on-time of the heater per day and the run time of the cooling cycles ([BE-D04](backend.md#be-d04)), the stock of each reservoir in days ([BE-D05](backend.md#be-d05)), the RO water pumped per day as the evaporation, the pH values with the CO2 content ([BE-D06](backend.md#be-d06)), and slope and offset of the handheld pH meter as entered. They are charts and values only, without a notice of their own | E162, E173, E205, E206 | Test: each evaluation shows from simulated data | SW 3 |
+| <a id="wa-v05"></a>WA-V05 | While the backend is paused ([BE-K01](backend.md#be-k01)), the web app must show on every page only the notice “Backend paused”, that the device keeps its values for 14 days ([FW-L02](firmware.md#fw-l02)) and how to end the pause in the Firebase console, and send nothing. When the pause ends, it works again without a reload | E226 | Test: with the pause switch set every page shows the notice and the web app sends no request except reading the switch, after resetting it the state appears again | SW 3 |
 
 ## A · App on iPhone and iPad
 

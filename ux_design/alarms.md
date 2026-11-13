@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Alarm levels, escalation across all channels, acknowledging and false alarms, alarm channels at a glance, worked-through cases and test alarm.
-decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E217, E218, E219]
+decisions: [E14, E15, E16, E27, E52, E124, E166, E167, E174, E217, E218, E219, E226]
 ---
 # Alarms
 
@@ -78,6 +78,7 @@ A channel that does nothing in a situation has no row there. The status pixels a
 | | Push | at once, again every 30 min until “Seen” | same. Arrives only if the web app is allowed in the sleep focus (E206) |
 | **Test alarm** | All | at once: red status pixels, matrix on, alarm sound, push | same |
 | **Device does not report**, an alarm of the backend ([BE-M01](../software_design/requirements/backend.md#be-m01)) | Push | at once, repeats like an alarm until “Seen” or until the device reports again, then the push “Device reports again”. After “Seen” again after 4 h while the device stays silent | same (E206, E219) |
+| | Push, while the backend is paused | “Backend paused” instead, once and again every 24 h ([BE-K02](../software_design/requirements/backend.md#be-k02), E226) | same |
 | | Status pixels, matrix, piezo | if the device is alive, its own warning “No connection” ([FW-L08](../software_design/requirements/firmware.md#fw-l08)), see Warning | see Warning |
 | **Maintenance** | Status pixels | a leak and faults of the device stay recognizable (E124). Form *(open: “Make maintenance visible everywhere”)* | same |
 | | Matrix | the maintenance page stays on (E64) | same |
