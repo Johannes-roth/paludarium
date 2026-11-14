@@ -3,8 +3,10 @@
 #   make            build build/watchdog.hex (warnings are errors)
 #   make test       unit tests of the logic on the computer (E225)
 #   make size       how much flash and RAM the program uses
-#   make flash PORT=/dev/cu.usbmodemXXXX   write the program (Arduino as ISP, E85)
-#   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09)
+#   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09), first on a
+#                                          new ATtiny
+#   make flash PORT=/dev/cu.usbmodemXXXX   write the program (Arduino as ISP,
+#                                          E85), only if the fuses match
 #
 # Flashing and fuses only with the ATtiny in the programmer, never in the
 # circuit (WD-11).
@@ -23,6 +25,8 @@ EFUSE := 0xFF
 # Arduino Uno as ISP (E85).
 PROGRAMMER := stk500v1
 BAUD := 19200
+
+AVRDUDE = avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD)
 
 CC := avr-gcc
 OBJCOPY := avr-objcopy
@@ -58,12 +62,16 @@ test:
 check-port:
 	@test -n "$(PORT)" || (echo "PORT is missing, e.g. make flash PORT=/dev/cu.usbmodem1101" && false)
 
+# WD-09: the program is written only to an ATtiny whose fuses match. A new
+# ATtiny runs at 1 MHz (CKDIV8 on) and without brown-out detection: with the
+# program built for 8 MHz every time of the watchdog would be 8 times longer.
 flash: $(BUILD)/watchdog.hex check-port
-	avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD) -U flash:w:$<:i
+	$(AVRDUDE) -U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m \
+	  || (echo "Not flashed: the fuses do not match WD-09 or the ATtiny does not answer. On a new ATtiny first: make fuses PORT=$(PORT)" && false)
+	$(AVRDUDE) -U flash:w:$<:i
 
 fuses: check-port
-	avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD) \
-	  -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m -U efuse:w:$(EFUSE):m
+	$(AVRDUDE) -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m -U efuse:w:$(EFUSE):m
 
 clean:
 	rm -rf $(BUILD)
