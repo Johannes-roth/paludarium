@@ -2,6 +2,9 @@
 #include <gtest/gtest.h>
 
 #include <string>
+#include <string_view>
+#include <type_traits>
+#include <utility>
 
 #include "logic/console_line.h"
 
@@ -24,6 +27,24 @@ TEST(ConsoleLine, FW_L09_numbers_use_a_decimal_point) {
   line.add("water_c", 24.75, 2).add("room_c", 21.0, 1);
   EXPECT_EQ(std::string(line.c_str()),
             "PAL 0 temp read water_c=24.75 room_c=21.0");
+}
+
+// Whether add(key, value) builds for a value of the type T.
+template <typename T, typename = void>
+struct CanAdd : std::false_type {};
+template <typename T>
+struct CanAdd<T, std::void_t<decltype(std::declval<ConsoleLine&>().add(
+                     std::string_view{}, std::declval<T>()))>>
+    : std::true_type {};
+
+TEST(ConsoleLine, FW_L09_number_with_decimal_point_needs_its_decimals) {
+  // Without the decimals the value would be cut to a whole number.
+  EXPECT_FALSE(CanAdd<double>::value);
+  EXPECT_FALSE(CanAdd<float>::value);
+  // Whole numbers and text still build.
+  EXPECT_TRUE(CanAdd<int>::value);
+  EXPECT_TRUE(CanAdd<std::int64_t>::value);
+  EXPECT_TRUE(CanAdd<const char*>::value);
 }
 
 TEST(ConsoleLine, FW_L09_uptime_does_not_wrap_after_49_days) {

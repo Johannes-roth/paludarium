@@ -8,6 +8,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string_view>
+#include <type_traits>
 
 namespace logic {
 
@@ -30,6 +31,12 @@ class ConsoleLine {
   ConsoleLine& add(std::string_view key, std::int64_t value);
   // Writes the value with a decimal point and the given number of decimals.
   ConsoleLine& add(std::string_view key, double value, int decimals);
+  // FW-L09: a number with a decimal point is never written without its
+  // decimals. Without this line, add("water_c", 24.75) would build and write
+  // "water_c=24". With it the build stops.
+  template <typename T,
+            typename = std::enable_if_t<std::is_floating_point_v<T>>>
+  ConsoleLine& add(std::string_view key, T value) = delete;
 
   // The finished line, without the line end. Valid as long as this object.
   const char* c_str();
