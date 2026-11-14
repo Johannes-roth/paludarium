@@ -49,7 +49,7 @@ Everything needed is in the repo, do not search old chats (E189). What is in a f
 - **Reviews:** procedure of the technical review and of the review of a PR in [`project/review.md`](project/review.md), reports in the archive.
 - **Project plan (order, priorities):** [`project/project_plan.md`](project/project_plan.md).
 - **Hardware:** Whoever works in `hardware_design/` first reads [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): what is where there, how `build.py` runs and what applies to orders. Pins, connections and part values are only in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). What the circuit requires from the firmware is in the requirements (below).
-- **Software (only the concept):** [`software_design/`](software_design/): architecture, firmware in [`software_design/firmware/`](software_design/firmware/), platform, Apple Home. The code goes into the root folder `src/` (E133).
+- **Software (only the concept):** [`software_design/`](software_design/): architecture, firmware in [`software_design/firmware/`](software_design/firmware/), platform, Apple Home. The code is in the root folder `src/` (E133): whoever works there first reads [`src/CLAUDE.md`](src/CLAUDE.md), with the commands for building, testing and flashing.
 - **Requirements:** [`software_design/requirements/`](software_design/requirements/), one file per component. Each rule and its values are only there, the code names the ID at every constant and check ([doc_rules](project/doc_rules.md#requirements)).
 - **Operation on the device and alarms:** [`ux_design/`](ux_design/). **Enclosure, reservoirs, tank:** [`industrial_design/`](industrial_design/).
 - **Check scripts for the repo:** [`tools/`](tools/README.md).

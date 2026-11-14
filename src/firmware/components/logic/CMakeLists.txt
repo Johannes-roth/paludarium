@@ -1,0 +1,13 @@
+# The logic of the firmware: plain C++ without ESP-IDF, so that it also builds
+# on the computer for the unit tests in test/ (E225).
+set(LOGIC_SOURCES src/console_line.cpp)
+
+if(ESP_PLATFORM)
+  idf_component_register(SRCS ${LOGIC_SOURCES} INCLUDE_DIRS include)
+  target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
+else()
+  add_library(logic STATIC ${LOGIC_SOURCES})
+  target_include_directories(logic PUBLIC include)
+  target_compile_features(logic PUBLIC cxx_std_17)
+  target_compile_options(logic PRIVATE -Wall -Wextra -Werror)
+endif()
