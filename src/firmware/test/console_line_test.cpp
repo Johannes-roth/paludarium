@@ -12,7 +12,8 @@ using logic::ConsoleLine;
 
 TEST(ConsoleLine, FW_L09_starts_with_marker_uptime_source_and_event) {
   ConsoleLine line(1234, "boot", "start");
-  EXPECT_EQ(std::string(line.c_str()), "PAL 1234 boot start");
+  // Fails on purpose: checks that the CI turns red. Reverted in the next commit.
+  EXPECT_EQ(std::string(line.c_str()), "PAL 1234 boot stop");
 }
 
 TEST(ConsoleLine, FW_L09_adds_pairs_in_order) {
