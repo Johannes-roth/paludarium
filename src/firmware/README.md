@@ -29,13 +29,13 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 - **`<uptime_ms>`** is the time since the start in milliseconds. The device time is left out on purpose, because it is not always valid ([FW-S28](../../software_design/requirements/firmware.md#fw-s28)); where it matters it is a pair of its own.
 - **`<source>`** is the part that writes (e.g. `boot`, `co2`, `alarm`), **`<event>`** what happened (e.g. `start`, `on`, `raise`). Both, like the keys, are made of lowercase letters, digits and `_`.
 - **Pairs** `key=value` follow, separated by one space. A key carries its unit as an ending: `_ms`, `_s`, `_c` (°C), `_v`, `_ma`, `_pct`. Numbers have a decimal point. A value has no space and no `=`, an empty value is written as `-`.
-- Characters that would break this form are replaced by `_`, words that are too long are cut. If the pairs do not fit into one line, the pairs that do not fit are left out whole and the line ends with `trunc=1`. The limits are in FW-L09.
+- Characters that would break this form are replaced by `_`, words that are too long are cut. If a pair does not fit into the line, it and every pair after it are left out whole and the line ends with `trunc=1`: what is written is complete up to there. A number too large to write is `overflow`. The limits are in FW-L09.
 - Alarms and warnings appear as the source `alarm` (e.g. `PAL 81234 alarm raise level=warning id=…`): this is what the criteria of the requirements mean by “visible in the output on the serial console”. The names of the alarms come with the alarm catalog ([#212](https://github.com/Johannes-roth/paludarium/issues/212)).
 
 **Lines so far:**
 
 | Line | When | Pairs |
 |---|---|---|
-| `boot start` | once at every start | `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, …, `unknown`) |
+| `boot start` | once at every start | `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
 
 Example: `PAL 312 boot start fw=0.1.0 reset=poweron`
