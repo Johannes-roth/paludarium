@@ -85,7 +85,7 @@ The same on every account (E189). The rules themselves are only in the [`CLAUDE.
 Das Konzept liegt auf GitHub (Johannes-roth/paludarium). Änderungen nur über einen claude/-Branch und Pull Request. Alles, was Claude braucht, steht im Repo: zuerst klonen, die CLAUDE.md lesen und dort suchen, nicht in alten Chats.
 ```
 
-If the token stands in the project instructions on an account (only in a project nobody else sees), the line “Token:” in the template is left out.
+If the token stands in the project instructions on an account (only in a project nobody else sees), the line “Token:” in the template is left out. For the code the token also needs the permissions “Workflows” (Claude changes files in `.github/workflows/`) and “Actions: Read” (Claude reads the result of the CI, [`src/CLAUDE.md`](../src/CLAUDE.md#done)). The current token has both and expires on 27.01.2027.
 
 ## Where Claude works
 

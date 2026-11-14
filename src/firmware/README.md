@@ -13,7 +13,7 @@ The firmware of the ESP32-S3, C++ on ESP-IDF v6.0.2 (E221). What it must do is i
 - `main/`: the hardware side, the only part that uses ESP-IDF. It reads inputs, calls the logic and drives outputs.
 - `components/logic/`: the logic in plain C++ without ESP-IDF headers. It builds in the firmware and on the computer (E225).
 - `test/`: unit tests of the logic with GoogleTest on the computer. Every test names the ID of its requirement in its name.
-- `sdkconfig.defaults`: the settings that differ from ESP-IDF's defaults, each with its reason. The file `sdkconfig` is generated from it by the build and is not in Git.
+- `sdkconfig.defaults`: the settings that differ from ESP-IDF's defaults, each with its reason. The file `sdkconfig` is generated from it by the build and is not in Git. ESP-IDF generates it only when it is missing: a folder that was built before keeps its old `sdkconfig` when `sdkconfig.defaults` changes, while the CI always starts without one. So the check of the configuration (E225, first for [FW-S18](../../software_design/requirements/firmware.md#fw-s18)) must be a part of every build, also on the computer of the user, and stop it: the firmware that is flashed is built there, not in the CI.
 
 **What it does so far** (D3b): at the start it writes the line `boot start` with its version and the reason of the last reset, and then nothing. It drives no pin, so every load stays off by its hardware and the main switch stays off. esp-matter (E221) comes with the connection to Apple Home.
 
