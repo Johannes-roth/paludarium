@@ -92,15 +92,38 @@ jobs:
         working-directory: src/watchdog
         run: make test
 
-  # The required check: green when every job that had to run passed.
+  # The check for the merge (src/CLAUDE.md). It passes only when the job
+  # "changes" passed and every other job did what "changes" asked for: passed
+  # when it had to run, skipped when not. Everything else fails, also a
+  # result this script does not know.
   ci:
     needs: [changes, firmware-tests, firmware-build, watchdog]
     if: always()
     runs-on: ubuntu-24.04
     steps:
-      - run: |
-          echo '${{ toJSON(needs) }}'
-          if echo '${{ toJSON(needs) }}' | grep -Eq '"result": "(failure|cancelled)"'; then
-            echo "A job failed."
-            exit 1
-          fi
+      - env:
+          CHANGES: ${{ needs.changes.result }}
+          FIRMWARE: ${{ needs.changes.outputs.firmware }}
+          WATCHDOG: ${{ needs.changes.outputs.watchdog }}
+          FIRMWARE_TESTS: ${{ needs.firmware-tests.result }}
+          FIRMWARE_BUILD: ${{ needs.firmware-build.result }}
+          WATCHDOG_JOB: ${{ needs.watchdog.result }}
+        run: |
+          failed=0
+          # name, result, whether the job had to run (true or false)
+          expect() {
+            case "$3" in
+              true) want=success ;;
+              false) want=skipped ;;
+              *) want="nothing, 'changes' did not say whether it had to run" ;;
+            esac
+            echo "$1: $2 (expected: $want)"
+            [ "$2" = "$want" ] || failed=1
+          }
+          echo "changes: $CHANGES (expected: success)"
+          [ "$CHANGES" = "success" ] || failed=1
+          expect firmware-tests "$FIRMWARE_TESTS" "$FIRMWARE"
+          expect firmware-build "$FIRMWARE_BUILD" "$FIRMWARE"
+          expect watchdog "$WATCHDOG_JOB" "$WATCHDOG"
+          [ "$failed" -eq 0 ] || echo "A job did not do what was expected."
+          exit "$failed"
