@@ -42,7 +42,8 @@ BUILD := build
 
 all: $(BUILD)/watchdog.hex
 
-$(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h | $(BUILD)
+# The Makefile is a prerequisite: a change to F_CPU or the flags rebuilds.
+$(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h Makefile | $(BUILD)
 	$(CC) $(CFLAGS) $(SOURCES) $(LDFLAGS) -o $@
 
 $(BUILD)/watchdog.hex: $(BUILD)/watchdog.elf

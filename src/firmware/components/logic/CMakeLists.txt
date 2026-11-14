@@ -4,6 +4,7 @@ set(LOGIC_SOURCES src/console_line.cpp)
 
 if(ESP_PLATFORM)
   idf_component_register(SRCS ${LOGIC_SOURCES} INCLUDE_DIRS include)
+  target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
 else()
   add_library(logic STATIC ${LOGIC_SOURCES})
   target_include_directories(logic PUBLIC include)
