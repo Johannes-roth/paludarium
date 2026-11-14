@@ -87,7 +87,8 @@ ConsoleLine& ConsoleLine::add(std::string_view key, double value,
   // snprintf in the "C" locale always writes a decimal point (E136).
   const int written = std::snprintf(text, sizeof(text), "%.*f", decimals, value);
   if (written <= 0 || static_cast<std::size_t>(written) >= sizeof(text)) {
-    return add(key, std::string_view("nan"));
+    // Too large to write. It is a number, so it is not called "nan".
+    return add(key, std::string_view("overflow"));
   }
   return add(key, std::string_view(text));
 }

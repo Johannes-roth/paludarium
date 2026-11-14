@@ -14,8 +14,11 @@
 
 namespace {
 
+// The reason of the last reset as a word, nullptr for one this list does not
+// know (a newer ESP-IDF).
 const char* reset_reason_text(esp_reset_reason_t reason) {
   switch (reason) {
+    case ESP_RST_UNKNOWN: return "unknown";
     case ESP_RST_POWERON: return "poweron";
     case ESP_RST_EXT: return "external";
     case ESP_RST_SW: return "software";
@@ -28,7 +31,10 @@ const char* reset_reason_text(esp_reset_reason_t reason) {
     case ESP_RST_SDIO: return "sdio";
     case ESP_RST_USB: return "usb";
     case ESP_RST_JTAG: return "jtag";
-    default: return "unknown";
+    case ESP_RST_EFUSE: return "efuse";
+    case ESP_RST_PWR_GLITCH: return "pwr_glitch";
+    case ESP_RST_CPU_LOCKUP: return "cpu_lockup";
+    default: return nullptr;
   }
 }
 
@@ -43,7 +49,14 @@ void print_line(logic::ConsoleLine& line) { std::printf("%s\n", line.c_str()); }
 
 extern "C" void app_main(void) {
   logic::ConsoleLine line(uptime_ms(), "boot", "start");
-  line.add("fw", esp_app_get_description()->version)
-      .add("reset", reset_reason_text(esp_reset_reason()));
+  line.add("fw", esp_app_get_description()->version);
+  const esp_reset_reason_t reason = esp_reset_reason();
+  const char* reason_text = reset_reason_text(reason);
+  if (reason_text != nullptr) {
+    line.add("reset", reason_text);
+  } else {
+    // Nothing is made up (E9): a reason without a word keeps its number.
+    line.add("reset", static_cast<std::int64_t>(reason));
+  }
   print_line(line);
 }

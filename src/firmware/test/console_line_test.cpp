@@ -47,6 +47,13 @@ TEST(ConsoleLine, FW_L09_number_with_decimal_point_needs_its_decimals) {
   EXPECT_TRUE(CanAdd<const char*>::value);
 }
 
+TEST(ConsoleLine, FW_L09_too_large_number_is_not_called_nan) {
+  ConsoleLine line(0, "temp", "read");
+  line.add("big", 1e300, 2).add("small", -1e300, 2);
+  EXPECT_EQ(std::string(line.c_str()),
+            "PAL 0 temp read big=overflow small=overflow");
+}
+
 TEST(ConsoleLine, FW_L09_uptime_does_not_wrap_after_49_days) {
   ConsoleLine line(5000000000ULL, "boot", "start");
   EXPECT_EQ(std::string(line.c_str()), "PAL 5000000000 boot start");
