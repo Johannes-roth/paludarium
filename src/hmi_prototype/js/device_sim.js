@@ -288,20 +288,23 @@ HMI.DeviceSim = class {
   }
 
   // ---- commands ---------------------------------------------------------
-  command(name, now) { this.run(name, this.at(now)); }
+  // Returns false when the device refused the command or it had nothing to
+  // do (e.g. “Stop” without an action), so that no confirmation follows.
+  command(name, now) { return this.run(name, this.at(now)); }
 
   // A command at a device time (command() and the device itself).
   run(name, now) {
     const [cmd, arg] = name.split(":");
     switch (cmd) {
       case "acknowledge":
-        if (this.alarm) { this.alarm.acked = true; this.note("acknowledged: sound and escalation stop"); }
+        if (!this.alarm) return false;
+        this.alarm.acked = true; this.note("acknowledged: sound and escalation stop");
         return;
       case "alarm_second": this.foggerStopped = true; this.note("fogger stopped"); return;
       case "clear_lockout": this.lockout = false; this.note("lockout re-enabled"); return;
       case "clear_ato_error": this.atoError = false; this.note("ATO error re-enabled"); return;
       case "start_maintenance":
-        if (this.maintenanceUntil !== null) return;
+        if (this.maintenanceUntil !== null) return false;
         this.maintenanceUntil = now + HMI.DeviceSim.MAINTENANCE_MS;
         this.maintenanceStart = now;
         this.maintenanceWarned = false;
@@ -310,26 +313,29 @@ HMI.DeviceSim = class {
         return;
       case "extend_maintenance":
         // FW-O08: each extension gets a new advance warning.
-        if (this.maintenanceUntil !== null) { this.maintenanceUntil += HMI.DeviceSim.MAINTENANCE_MS; this.maintenanceWarned = false; this.note("maintenance +30 min"); }
+        if (this.maintenanceUntil === null) return false;
+        this.maintenanceUntil += HMI.DeviceSim.MAINTENANCE_MS; this.maintenanceWarned = false; this.note("maintenance +30 min");
         return;
       case "end_maintenance": this.endMaintenance("ended"); return;
       case "start_action": {
         // FW-O09: actions do not start in maintenance. One at a time in the simulation.
-        if (this.maintenanceUntil !== null) { this.note("refused: not in maintenance"); return; }
-        if (this.action) { this.note("refused: " + this.action.name + " is running"); return; }
+        if (this.maintenanceUntil !== null) { this.note("refused: not in maintenance"); return false; }
+        if (this.action) { this.note("refused: " + this.action.name + " is running"); return false; }
         const a = HMI.DeviceSim.ACTIONS[arg];
         this.action = { id: arg, name: a.name, start: now, until: now + a.ms };
         this.note(a.name + " started");
         return;
       }
       case "stop_action":
-        if (this.action) { this.note(this.action.name + " stopped"); this.action = null; }
+        if (!this.action) return false;
+        this.note(this.action.name + " stopped"); this.action = null;
         return;
       case "test_on": this.testPart = arg; this.testUntil = null; this.note(arg + " on"); return;
       case "test_dose": this.testPart = arg; this.testUntil = now + HMI.DeviceSim.TEST_DOSE_MS; this.note("one dose"); return;
       case "test_self": this.testPart = "self_test"; this.testUntil = now + HMI.DeviceSim.SELF_TEST_MS; this.note("self-test running"); return;
       case "test_off":
-        if (this.testPart) { this.note(this.testPart + " off"); this.testPart = null; this.testUntil = null; }
+        if (!this.testPart) return false;
+        this.note(this.testPart + " off"); this.testPart = null; this.testUntil = null;
         return;
       default: throw new Error("unknown command: " + name);
     }

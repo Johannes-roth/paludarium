@@ -12,6 +12,7 @@
     <button type="button" role="tab" data-tab="prototype" title="Operate the prototype like the encoder">Click-through</button>
     <button type="button" role="tab" data-tab="map" title="Every row and page of the structure">Overview map</button>
     <button type="button" role="tab" data-tab="type" title="Pixel fonts with every interface text, and the icon editor">Type &amp; icons</button>
+    <button type="button" role="tab" data-tab="sound" title="The sounds of the piezo: one per event, sets A and B, RTTTL">Sound</button>
     <button type="button" role="tab" data-tab="test" title="Check the emulator and the hardware limits">Test image</button>
   </nav>
   <span class="topbar-hint">← → turn · Enter press</span>
@@ -57,6 +58,16 @@
       <div class="field slider"><div class="field-label"><span>Brightness</span><span class="field-value" id="bright-out"></span></div>
         <input id="bright" type="range" min="1" max="100" step="1" value="100"></div>
       <p class="note">Starting values until the test of the matrix with DMA gives the real ones. Dimming costs gray levels, as on the panel.</p>
+    </div>
+  </details>
+
+  <details class="section" data-key="sound_emulator">
+    <summary><span class="section-title">Sound</span><span class="section-sum" id="sum-sound"></span></summary>
+    <div class="section-body">
+      <div id="sound-on"></div>
+      <div class="field slider"><div class="field-label"><span>Volume</span><span class="field-value" id="vol-out"></span></div>
+        <input id="vol" type="range" min="0" max="100" step="5" value="30"></div>
+      <p class="note">A square wave from the speakers, roughly like the piezo. The browser starts sound only after a key or a click on the page.</p>
     </div>
   </details>
 
@@ -112,6 +123,9 @@
     <!-- The sheet of the type tester, or the icon editor (type_scene.js) -->
     <section class="type-view" id="type-view" hidden aria-label="Type and icons"></section>
 
+    <!-- The sound editor (sound_scene.js) -->
+    <section class="sound-view" id="sound-view" hidden aria-label="Sound"></section>
+
     <section class="map-view" id="map-view" hidden>
       <div class="map-toolbar">
         <div id="map-size"></div>
@@ -155,6 +169,9 @@
 <script src="js/interface_texts.js"></script>
 <script src="js/icons.js"></script>
 <script src="js/icons/set.js"></script>
+<script src="js/sounds.js"></script>
+<script src="js/sounds/sets.js"></script>
+<script src="js/sound_player.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/blocks.js"></script>
@@ -167,6 +184,7 @@
 <script src="js/prototype_scene.js"></script>
 <script src="js/icon_editor.js"></script>
 <script src="js/type_scene.js"></script>
+<script src="js/sound_scene.js"></script>
 <script src="js/map.js"></script>
 <script src="js/variant_panel.js"></script>
 <script src="js/zone_overlay.js"></script>

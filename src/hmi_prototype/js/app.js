@@ -3,7 +3,7 @@
 // real size with calibration.
 //
 // Layout of the tool (README, “Layout of the tool”):
-//   tabs      Click-through, Overview map, Type & icons, Test image. The tab
+//   tabs      Click-through, Overview map, Type & icons, Sound, Test image. The tab
 //             is in the URL
 //   left      what the device does by itself, from the scene of the tab
 //   middle    the matrix with the status line, or the overview map
@@ -25,6 +25,7 @@
   HMI.variants.restore(store.all()); // before the first frame: saved choices, a link wins
   HMI.fontLoader.restore(); // the fonts loaded in the type tester, before the scenes
   HMI.icons.restore();      // the icons drawn in this browser, else the set of the repo
+  HMI.sounds.restore();     // the sounds changed in this browser, else the sets of the repo
   const matrix = new HMI.Matrix($("matrix"));
   const input = new HMI.Input($("matrix"));
 
@@ -41,6 +42,8 @@
   }
   // The sheet of the type tester under the matrix.
   if (scenes.type && scenes.type.mountMain) scenes.type.mountMain($("type-view"));
+  // The sound editor in place of the matrix.
+  if (scenes.sound && scenes.sound.mountMain) scenes.sound.mountMain($("sound-view"));
 
   // Section “Variants” in the right column: the structure, link and reset,
   // then the zones and the building blocks (step 4).
@@ -64,7 +67,7 @@
   // ---- tabs -------------------------------------------------------------------
   // Which scene a tab shows on the matrix. The map tab keeps the prototype
   // running, so that the keys still operate it and the map shows the focus.
-  const TABS = { prototype: "prototype", map: "prototype", type: "type", test: "test" };
+  const TABS = { prototype: "prototype", map: "prototype", type: "type", sound: "sound", test: "test" };
   let tab = null;
   let scene = null;
 
@@ -76,9 +79,11 @@
       b.setAttribute("aria-selected", String(b.dataset.tab === name));
     }
     $("workspace").dataset.tab = name;
-    $("stage").hidden = name === "map";
+    $("stage").hidden = name === "map" || name === "sound";
     $("map-view").hidden = name !== "map";
     $("type-view").hidden = name !== "type";
+    $("sound-view").hidden = name !== "sound";
+    if (name === "sound") scenes.sound.refresh();
     $("left").hidden = name === "map";
     for (const k of Object.keys(lefts)) lefts[k].hidden = k !== TABS[name] || name === "map";
     HMI.urlState.set("tab", name === "prototype" ? null : name);
@@ -86,7 +91,7 @@
     if (name === "map" && map) map.onShow();
   }
   // Kept for the overview map and the console: a scene key opens its tab.
-  function showScene(key) { showTab(key === "test" || key === "type" ? key : "prototype"); }
+  function showScene(key) { showTab(key === "test" || key === "type" || key === "sound" ? key : "prototype"); }
 
   for (const b of document.querySelectorAll(".tabs [role=tab]")) {
     b.addEventListener("click", () => { b.blur(); showTab(b.dataset.tab); });
@@ -94,7 +99,7 @@
 
   // ---- settings ---------------------------------------------------------------
   // Settings of the emulator, as they were left (store.js).
-  const em = Object.assign({ look: matrix.look, zoom: 10, realSize: false, diff: 5, room: 10, fps: c.FPS, bits: 8, bright: 100, wheel: input.wheelMode },
+  const em = Object.assign({ look: matrix.look, zoom: 10, realSize: false, diff: 5, room: 10, fps: c.FPS, bits: 8, bright: 100, wheel: input.wheelMode, sound: true, vol: 30 },
     store.get("emulator") || {});
   const keepEm = (part) => store.save({ emulator: part });
   matrix.look = em.look;
@@ -127,6 +132,7 @@
     $("sum-matrix").textContent = look + " · " + (state.realSize ? "real size" : state.zoom + " px");
     $("sum-limits").textContent = state.fps + " fps · " + matrix.grayBits + " bit · " + Math.round(matrix.brightness * 100) + " %";
     $("sum-input").textContent = "wheel: " + input.wheelMode;
+    $("sum-sound").textContent = em.sound ? Math.round(HMI.soundPlayer.volume * 100) + " %" : "off";
     $("sum-emulator").textContent = look + " · " + (state.realSize ? "real size" : state.zoom + " px");
     const V = HMI.variants;
     if (scenes.prototype && scenes.prototype.variantSummary) variants.setSummary(scenes.prototype.variantSummary() + " · " + V.decidedCount() + " of " + V.total() + " ✓");
@@ -191,6 +197,17 @@
   $("bits").addEventListener("input", () => { applyBits(); keepEm({ bits: +$("bits").value }); summaries(); });
   $("bright").addEventListener("input", () => { applyBright(); keepEm({ bright: +$("bright").value }); summaries(); });
   applyBits(); applyBright();
+
+  // Sound (step 7c): the sounds of the click-through on or off, and the
+  // volume of the speakers. Not a design option: like the look of the panel.
+  $("sound-on").appendChild(u.toggle("Sounds in the click-through", !!em.sound, (v) => { em.sound = v; keepEm({ sound: v }); summaries(); }));
+  function applyVol() {
+    HMI.soundPlayer.setVolume(+$("vol").value / 100);
+    $("vol-out").textContent = $("vol").value + " %";
+  }
+  $("vol").value = em.vol;
+  $("vol").addEventListener("input", () => { applyVol(); keepEm({ vol: +$("vol").value }); summaries(); });
+  applyVol();
 
   $("wheel").appendChild(u.segmented([
     { value: "mouse", label: "Mouse" },
@@ -339,6 +356,21 @@
     if ($("motion-now").textContent !== t) $("motion-now").textContent = t;
   }
 
+  // ---- sounds of the click-through (step 7c) -----------------------------------
+  // The navigator and the simulated device note every sound they make (E66,
+  // escalation, advance warning). New ones are played in the chosen set,
+  // those older than half a second not (a jump in time, a reload), and of
+  // one event only the newest (HMI.sounds.due).
+  const heard = new WeakSet();
+  function playSounds() {
+    const sc = scenes.prototype;
+    if (!sc || !sc.nav) return;
+    const on = !!em.sound && TABS[tab] === "prototype";
+    for (const p of HMI.sounds.due(HMI.variants.get("sound_set"), [sc.nav.sounds, sc.sim.sounds], heard, HMI.clock.now(), on)) {
+      HMI.soundPlayer.play(p.tones, p.volume);
+    }
+  }
+
   // ---- frame loop -------------------------------------------------------------
   // requestAnimationFrame runs at the rate of the screen. A new frame is drawn
   // only when the clock (clock.js) has moved on by 1/fps, so a low frame rate
@@ -356,6 +388,7 @@
     if (due) { lastV = now; frames++; }
     lastReal = real;
     scene.draw(matrix, now);
+    playSounds();
     if (tab !== "map") matrix.render();
     overlay.update(tab === "prototype" ? scene.lastFrame : null);
     overflowNote(tab === "prototype" ? scene.lastFrame : null);

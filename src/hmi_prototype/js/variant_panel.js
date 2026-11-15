@@ -211,6 +211,7 @@ HMI.variantPanel = (function () {
       zonesSection(onOverlay, overlayOn),
       blocksSection("blocks_page", "Blocks on a page", "page"),
       blocksSection("blocks_every", "Blocks on every page", "every"),
+      blocksSection("sounds", "Sounds", "sound"),
     ];
     for (const p of parts) host.appendChild(p.el);
     V.onChange(() => parts.forEach((p) => p.sync()));

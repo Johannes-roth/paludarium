@@ -146,6 +146,13 @@ HMI.variants = (function () {
         { value: "inverted", label: "Inverted", title: "Dark text on a lit bar over the whole height of the zone" },
       ] },
 
+    { id: "sound_set", group: "sound", label: "Sound set", question: "Sound design",
+      hint: "Every sound of the click-through, changed in the tab “Sound”. Volume and on/off: “Emulator” › “Sound”",
+      options: [
+        { value: "a", label: "A", title: "Short ticks, a siren-like glide as the alarm" },
+        { value: "b", label: "B", title: "A detent forward rises, back falls; a pulsing alarm" },
+      ] },
+
     { id: "warning_awake", group: "display", label: "Warning keeps the display on", question: "Display on and off",
       hint: "After its 30 min the warning turns the matrix on (alarms, “Times per level”). An alarm stays on until “Seen” in any case",
       options: [
