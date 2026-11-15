@@ -129,9 +129,11 @@ HMI.fontLoader = (function () {
   function restore() {
     let specs = [];
     try { specs = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { specs = []; }
+    let broken = 0;
     for (const s of Array.isArray(specs) ? specs : []) {
-      try { if (s && s.glyphs && s.height) HMI.fonts.add(Object.assign({}, s, { uploaded: true })); } catch (e) { /* a broken entry is left out */ }
+      try { HMI.fonts.add(Object.assign({}, s, { uploaded: true })); } catch (e) { broken++; } // a broken entry is left out
     }
+    if (broken) keep(); // and is gone at the next start too
   }
   function remove(id) {
     HMI.fonts.remove(id);
