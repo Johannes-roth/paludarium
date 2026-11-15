@@ -59,7 +59,7 @@ The issues are sorted on a board with the columns “Todo”, “In Progress” 
 
 Whoever wrote something themselves overlooks their own errors. That is why a PR is reviewed by a Claude without prior knowledge, by the procedure in [review](review.md#part-3--review-of-a-pr). Who merges is set by E227:
 
-- **Code** (a PR that changes only files in `src/`): Claude starts the review subagent itself, works its findings in and merges once the CI passes and no finding is open ([`src/CLAUDE.md`](../src/CLAUDE.md#review-and-merge)). You do not read the code. You check what the device or the page does: the PR says what you should see on the breadboard or in the browser. If you see something else, write it into a new chat or into the issue.
+- **Code** (a PR that changes only files in `src/` and not `src/CLAUDE.md`): Claude starts the review subagent itself, works its findings in and merges once the CI passes and no finding is open ([`src/CLAUDE.md`](../src/CLAUDE.md#review-and-merge)). You do not read the code. You check what the device or the page does: the PR says what you should see on the breadboard or in the browser. If you see something else, write it into a new chat or into the issue.
 - **Everything else** (concept, requirements, rules, hardware documents, also together with code): you merge. If you want a second look first, start a review in a new chat once the PR is open:
 
   ```
@@ -77,7 +77,7 @@ Why the review is built this way:
 - **Up to five checks are broken on purpose** in firmware and watchdog: the tests are written by the author of the code, and a test that notices nothing when its rule is broken protects nothing.
 - **At most two rounds:** author and reviewer could otherwise go back and forth without end, what is still open then needs your judgment (E159 (4)).
 - **Squash when merging code:** one function is one commit on `main` and can be taken back with one `git revert` if the device behaves wrongly.
-- **A confirmation before every flash command** ([`.claude/settings.json`](../.claude/settings.json)): Claude Code decides most commands by itself by now, and an instruction can be skipped, the confirmation cannot (E126 (5)).
+- **A confirmation before every flash command** ([`.claude/settings.json`](../.claude/settings.json)): Claude Code decides most commands by itself by now, and an instruction can be skipped. The confirmation comes from Claude Code and not from the model, also in auto mode (E126 (5)). It is a safety net, not a lock: it catches the usual spellings of the flash commands, and the mode “bypass permissions” switches it off, so do not use that mode with the board connected.
 
 ## When Claude stops too early
 
@@ -111,11 +111,11 @@ If the token stands in the project instructions on an account (only in a project
 
 ## What is not built
 
-Only the minimum is built for Claude Code (D3 of the restructuring): the `CLAUDE.md` files, the safety rules, the review subagent and the confirmation before flashing. The current models follow every rule closely and work better with a lean context, so further `CLAUDE.md` files, rules, hooks, skills and templates come only when a concrete problem calls for them (E72). Noted as candidates: a PR template with the sections the rules ask for, issue templates with a field for the condition for “done”, and a hook that runs `tools/check_links.py` and `build.py --check` before every push.
+Only the minimum is built for Claude Code (D3 of the restructuring): the `CLAUDE.md` files, the safety rules, the review subagent and the confirmation before flashing. The current models follow every rule closely and work better with a lean context, so further `CLAUDE.md` files, rules, hooks, skills and templates come only when a concrete problem calls for them (E72). Noted as candidates: a PR template with the sections the rules ask for, further issue templates with a field for the condition for “done” (so far there is one, for hardware tests), and a hook that runs `tools/check_links.py` and `build.py --check` before every push.
 
 ## Sources
 
 Read on 14.11.2026, for the review subagent, the rules and the effort levels:
 
 - Anthropic, [Prompting Claude Opus 5.5](https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/prompting-claude-opus-5-5): “medium” is the default and matches or beats Opus 5 at “high” on coding tasks, “xhigh” and “max” only where a gain is measured, stronger code review than the predecessor, name the stops that are wanted and those that are not, end automatic continuations after two or three.
-- Claude Code documentation, [subagents](https://code.claude.com/docs/en/sub-agents): a subagent starts with a fresh context, the `CLAUDE.md` files and its own instruction, the fields `tools`, `model` and `effort`. [Rules](https://code.claude.com/docs/en/memory): a rule with `paths` loads when Claude reads or writes a matching file, instructions are context and not a lock. [Permissions](https://code.claude.com/docs/en/permissions): an `ask` rule is enforced by Claude Code, not by the model. [Best practices](https://code.claude.com/docs/en/best-practices): a review by a subagent that never saw the conversation is not swayed by the reasoning that produced the code.
+- Claude Code documentation, [subagents](https://code.claude.com/docs/en/sub-agents): a subagent starts with a fresh context, the `CLAUDE.md` files and its own instruction, the fields `tools`, `model` and `effort`. [Rules](https://code.claude.com/docs/en/memory): a rule with `paths` loads when Claude reads a matching file, instructions are context and not a lock. [Permissions](https://code.claude.com/docs/en/permissions): an `ask` rule is enforced by Claude Code, not by the model, also in auto mode. It matches the command as written and is not a security boundary, and “bypass permissions” skips the prompts. [Best practices](https://code.claude.com/docs/en/best-practices): a review by a subagent that never saw the conversation is not swayed by the reasoning that produced the code.

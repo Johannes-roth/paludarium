@@ -33,10 +33,10 @@ Claude reads the result itself before it reports “done”: `gh api "repos/Joha
 
 ## Review and merge
 
-Who merges what is [E227](../project/decisions.md): a PR that changes only files in `src/` is merged by Claude itself, every other PR by the user. Before Claude merges, in this order:
+Who merges what is [E227](../project/decisions.md): a PR that changes only files in `src/` is merged by Claude itself, every other PR by the user. A PR that changes this file belongs to the others: it holds the rules for the merge. Before Claude merges, in this order:
 
 1. **`ci` passes** on the last commit (above).
-2. **The reviewer has no open finding.** Start the subagent `pr-reviewer` ([`.claude/agents/pr-reviewer.md`](../.claude/agents/pr-reviewer.md)) with the PR number only, e.g. “Review PR #250.” Do not explain or defend the change: the reviewer must not know your reasoning. Fix every finding a) and b) in the same PR, wait for `ci` and let the same reviewer check the fixes. If you think a finding is wrong, or one is still open after the second round, stop and put it to the user (E159 (4)). Without Claude Code (claude.ai) there is no subagent and Claude does not merge: the user starts the review in a fresh chat ([review](../project/review.md#part-3--review-of-a-pr)).
+2. **The reviewer has no open finding.** Start the subagent `pr-reviewer` ([`.claude/agents/pr-reviewer.md`](../.claude/agents/pr-reviewer.md)) with the PR number only, e.g. “Review PR #250.” Do not explain or defend the change: the reviewer must not know your reasoning. Fix every finding a) and b) in the same PR, wait for `ci` and start the reviewer a second time, fresh and again with the PR number only: it reads what the first round found in the PR description. If you think a finding is wrong, or one is still open after the second round, stop and put it to the user (E159 (4)). Without Claude Code (claude.ai) there is no subagent and Claude does not merge: the user starts the review in a fresh chat ([review](../project/review.md#part-3--review-of-a-pr)).
 3. **The PR description says** what the review found and what was done about it (“Nach dem Review ergänzt”, findings c) included), which decisions Claude made within the concept (E190), and for `firmware/` and `watchdog/` which test proves which requirement and what the user should see on the breadboard.
 4. **Merge with squash:** `gh api -X PUT repos/Johannes-roth/paludarium/pulls/<n>/merge -f merge_method=squash -f sha=<head.sha>`. With `sha` the merge fails if the branch changed after the review.
 
