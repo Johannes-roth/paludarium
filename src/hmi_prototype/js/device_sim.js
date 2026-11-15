@@ -288,7 +288,8 @@ HMI.DeviceSim = class {
   }
 
   // ---- commands ---------------------------------------------------------
-  command(name, now) { this.run(name, this.at(now)); }
+  // Returns false when the device refused the command.
+  command(name, now) { return this.run(name, this.at(now)); }
 
   // A command at a device time (command() and the device itself).
   run(name, now) {
@@ -315,8 +316,8 @@ HMI.DeviceSim = class {
       case "end_maintenance": this.endMaintenance("ended"); return;
       case "start_action": {
         // FW-O09: actions do not start in maintenance. One at a time in the simulation.
-        if (this.maintenanceUntil !== null) { this.note("refused: not in maintenance"); return; }
-        if (this.action) { this.note("refused: " + this.action.name + " is running"); return; }
+        if (this.maintenanceUntil !== null) { this.note("refused: not in maintenance"); return false; }
+        if (this.action) { this.note("refused: " + this.action.name + " is running"); return false; }
         const a = HMI.DeviceSim.ACTIONS[arg];
         this.action = { id: arg, name: a.name, start: now, until: now + a.ms };
         this.note(a.name + " started");

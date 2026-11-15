@@ -351,3 +351,32 @@ table.type-sheet tr.current td { background: #1f3047; }
 .icon-tools .btn { width: auto; text-align: center; }
 .btn-row .icon-new { flex: 1 1 auto; min-width: 0; }
 .btn-row .icon-new + .btn { flex: 0 0 auto; width: auto; padding: 5px 10px; }
+
+/* ---- sound (step 7c, sound_scene.js) ------------------------------------------ */
+.workspace[data-tab=sound] { grid-template-columns: 270px minmax(0, 1fr); }
+.workspace[data-tab=sound] .col-right { display: none; }
+.sound-head { display: flex; align-items: center; gap: 16px; }
+.sound-title { font-size: 16px; margin: 0; color: #fff; }
+.sound-play .btn { width: auto; padding: 4px 12px; }
+.sound-pic { display: block; margin: 8px 0 14px; border: 1px solid var(--line); border-radius: 4px; }
+table.tones { border-collapse: collapse; font-size: 12px; margin-bottom: 8px; }
+table.tones th { color: var(--muted); font-weight: 500; text-align: left; padding: 2px 6px; }
+table.tones td { padding: 2px 6px; border-top: 1px solid #222226; vertical-align: middle; white-space: nowrap; }
+table.tones tr.pause td { color: var(--muted); }
+table.tones .num { color: var(--muted); text-align: right; }
+.tone-in { background: #111; color: #ddd; border: 1px solid var(--line); border-radius: 3px; font: 12px ui-monospace, monospace; padding: 2px 4px; }
+.warn-cell .tone-in { border-color: #c9a227; color: #e3c46a; }
+.unit { color: var(--muted); margin-left: 4px; font-size: 11px; }
+.note-name { color: #9aa7b8; font: 11px ui-monospace, monospace; min-width: 36px; }
+.tone-vol { width: 90px; vertical-align: middle; }
+.tone-ops { display: flex; gap: 2px; }
+.tone-op { width: 24px; padding: 1px 0; text-align: center; }
+.tone-add { max-width: 360px; margin-bottom: 18px; }
+.rtttl { max-width: 640px; }
+.rtttl h3 { font-size: 13px; margin: 0 0 2px; color: #ddd; }
+.rtttl .btn-row { max-width: 360px; margin-top: 6px; }
+.event-list { display: flex; flex-direction: column; }
+.event-row { display: grid; grid-template-columns: 1fr auto 28px; align-items: center; gap: 6px; padding: 2px 0; border-bottom: 1px solid var(--line); }
+.event-row .event-name { background: none; border: 0; padding: 2px 0; color: #ddd; font: inherit; text-align: left; cursor: pointer; width: auto; }
+.event-row[data-on=true] .event-name { color: var(--accent); font-weight: 600; }
+.event-play { width: 26px; padding: 1px 0; text-align: center; }

@@ -264,8 +264,8 @@ HMI.Navigator = class {
     return 0;
   }
 
-  sound(name, now) {
-    this.sounds.push({ sound: name, t: now });
+  sound(name, now, dir = 1) {
+    this.sounds.push({ sound: name, t: now, dir });
     if (this.sounds.length > 20) this.sounds.shift();
   }
 
@@ -298,7 +298,7 @@ HMI.Navigator = class {
     if (newPage) this.leave(chain[i].page, now); // E65
     this.focus = chain[j].id;
     this.updateIndex();
-    this.sound("detent", now);
+    this.sound("detent", now, dir);
     this.moved(newPage ? "page" : "focus", dir, now);
     this.showPagination(now);
     return newPage ? "page" : "focus";
@@ -335,8 +335,8 @@ HMI.Navigator = class {
       if (prev) { this.row = prev.row; this.focus = prev.focus; this.pageIndex = prev.pageIndex; }
       else { this.row = this.st.home.row; this.focus = this.homeFocus(); }
       this.moved("back", -1, now);
-    } else {
-      this.sim.command(what, now);
+    } else if (this.sim.command(what, now) !== false) {
+      this.sound("confirm", now); // carried out, not refused
     }
     this.resolve(now);
   }
