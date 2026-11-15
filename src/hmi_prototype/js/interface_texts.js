@@ -10,7 +10,7 @@ HMI.interfaceTexts = [
   {"text":"Option 2","where":"Placeholder for the second option on the alarm page in the diagram of the interaction concept","rejected":false,"foreign":false},
   {"text":"Cancel","where":"Rejected button of the earlier popup (V41)","rejected":true,"foreign":false},
   {"text":"Action running","where":"Special page while an action runs","rejected":false,"foreign":false},
-  {"text":"Actions","where":"Candidate for the name of the menu when the info is no longer in it, structure C of the click prototype (user, 15.11.2026)","rejected":false,"foreign":false},
+  {"text":"Actions","where":"Candidate for the name of the group of everything that triggers something, next to the group “Info”: the menu when the info is no longer in it, structure C of the click prototype (user, 15.11.2026)","rejected":false,"foreign":false},
   {"text":"End alarm","where":"Rejected label for acknowledging (E63)","rejected":true,"foreign":false},
   {"text":"Alarm/Warning","where":"Special page of an alarm or warning","rejected":false,"foreign":false},
   {"text":"ATO error","where":"Special page after an ATO timeout","rejected":false,"foreign":false},

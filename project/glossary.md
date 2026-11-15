@@ -155,7 +155,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | 2. Option | Option 2 | Placeholder for the second option on the alarm page in the diagram of the [interaction concept](../ux_design/interaction_concept.md) |
 | Abbrechen | Cancel | Rejected button of the earlier popup (V41) |
 | Aktion läuft | Action running | Special page while an action runs |
-| Aktionen | Actions | Candidate for the name of the menu when the info is no longer in it, structure C of the [click prototype](../src/hmi_prototype/README.md#structure-c-two-levels) (user, 15.11.2026) |
+| Aktionen | Actions | Candidate for the name of the group of everything that triggers something, next to the group “Info”: the menu when the info is no longer in it, structure C of the [click prototype](../src/hmi_prototype/README.md#structure-c-two-groups) (user, 15.11.2026) |
 | Alarm beenden | End alarm | Rejected label for acknowledging (E63) |
 | Alarm/Warnung | Alarm/Warning | Special page of an alarm or warning |
 | ATO-Fehler | ATO error | Special page after an ATO timeout |
