@@ -11,7 +11,7 @@ const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
 const files = ["config.js", "clock.js", "fonts.js", "fonts/placeholder_3x5.js", "fonts/fixed_4x6.js", "fonts/fixed_5x7.js", "fonts/fixed_5x8.js", "fonts/fixed_6x10.js", "icons.js", "icons/set.js", "variants.js", "layout.js", "motion.js", "blocks.js",
-  "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js", "icon_editor.js"];
+  "structures/variant_a.js", "structures/variant_b.js", "structures/variant_c.js", "device_sim.js", "navigator.js", "prototype_scene.js", "icon_editor.js"];
 
 // A browser store in memory, so that keeping and restoring can be tested.
 function memoryStore(start = {}) {

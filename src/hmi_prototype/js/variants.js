@@ -19,6 +19,7 @@ HMI.variants = (function () {
     { value: "0-14-9-1", label: "No bar", title: "No status bar: two title lines at the top, 8 rows for the value" },
     { value: "6-9-9-1", label: "Bar 6", title: "Status bar in the 3 × 5 font with one row of space: 6 of 32 rows" },
     { value: "8-9-9-1", label: "Bar 8", title: "Status bar in a 5 × 7 font with one row of space: 8 of 32 rows, a quarter of the screen" },
+    { value: "0-7-18-1", label: "Tall", title: "Tall bottom zone: no status bar, one title line, 18 rows at the bottom: room for two buttons one under the other (“Buttons: Stacked”)" },
   ];
 
   // group: "page" = blocks of a page, "every" = blocks on every page
@@ -32,6 +33,12 @@ HMI.variants = (function () {
         { value: "bright", label: "Bright", title: "Only brighter text, the others dimmer" },
       ] },
     { id: "title_align", group: "page", label: "Title", question: "Zones of the screen",
+      options: [
+        { value: "left", label: "Left" },
+        { value: "center", label: "Centered" },
+      ] },
+    { id: "value_align", group: "page", label: "Value", question: "Zones of the screen",
+      hint: "The measured value of a status page, with its icon and its alert (user, 15.11.2026)",
       options: [
         { value: "left", label: "Left" },
         { value: "center", label: "Centered" },
@@ -61,6 +68,16 @@ HMI.variants = (function () {
         { value: "left", label: "Left" },
         { value: "spread", label: "Spread" },
         { value: "center", label: "Centered" },
+        { value: "stack", label: "Stacked", title: "One under the other. As many as the bottom zone holds, the list moves with the focus: zone grid “Tall” shows two" },
+      ] },
+    { id: "press_look", group: "page", label: "What can be pressed", question: "Mental model of the navigation",
+      hint: "How a button, a menu entry or “Back” is told apart from a text that only informs, also without the focus (user, 15.11.2026). The focus mark comes on top",
+      options: [
+        { value: "plain", label: "Plain", title: "As before: gray text like every other text" },
+        { value: "box", label: "Box", title: "A dim frame around it. With the focus “Frame” the same frame lights up" },
+        { value: "brackets", label: "Brackets", title: "Only the left and the right side of that frame, like [Seen]: less light than a box" },
+        { value: "dotted", label: "Dotted", title: "A dotted line under it, like a link. With the focus “Line” it becomes solid" },
+        { value: "color", label: "Color", title: "One color for everything a press triggers, texts that inform stay white and gray" },
       ] },
     { id: "opens_sign", group: "page", label: "Entry that opens a row", question: "Mental model of the navigation",
       options: [
@@ -95,6 +112,19 @@ HMI.variants = (function () {
         { value: "line", label: "Line", title: "A vertical line left of the title in the color of the state" },
       ] },
 
+    { id: "alert_place", group: "page", label: "Warning about a value", question: "Alarms on the device",
+      hint: "A warning or an alarm about a measured value, e.g. “Temp. high”. On the page of the value: the title stays “Temperature”, the page moves to the far left and gets “Seen” (user, 15.11.2026). A leak keeps its own page",
+      options: [
+        { value: "page", label: "Own page", title: "A special page “Temp. high” at the far left, as before (E60)" },
+        { value: "value", label: "On the value page", title: "No special page: the status page of the value shows it" },
+      ] },
+    { id: "alert_mark", group: "page", label: "Alert next to the value", question: "Alarms on the device",
+      hint: "Only with “Warning about a value: On the value page”. In yellow for a warning, red for an alarm",
+      options: [
+        { value: "arrow", label: "Arrow", title: "An arrow up or down after the value" },
+        { value: "text", label: "Words", title: "“too high” or “too low” after the value, under it where the line is full" },
+      ] },
+
     { id: "font", group: "every", label: "Font", question: "Pixel font and labels",
       hint: "All text of the page and the status bar. Compared side by side in the tab “Type tester”",
       options: [
@@ -111,6 +141,13 @@ HMI.variants = (function () {
         { value: "turning", label: "While turning" },
         { value: "always", label: "Always" },
         { value: "off", label: "Off" },
+      ] },
+    { id: "chevrons", group: "every", label: "Chevrons", question: "Pagination",
+      hint: "‹ and › at the edges while there is a page to turn to, none at an end stop (user, 15.11.2026). They cost 3 columns on each side. With “Status pixels: Edge” the right one shares its place",
+      options: [
+        { value: "off", label: "Off" },
+        { value: "motion", label: "With motion", title: "After a turn the chevron of its direction lights up and moves one LED with the page" },
+        { value: "still", label: "Still", title: "Shown, but they never move" },
       ] },
     { id: "pag_menu", group: "every", label: "Menu in the pagination", question: "Pagination",
       hint: "The short dash of before read as two dots (user, 13.11.2026)",

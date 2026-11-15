@@ -9,7 +9,7 @@ const vm = require("vm");
 const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
-const files = ["config.js", "clock.js", "sounds.js", "sounds/sets.js", "variants.js", "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js"];
+const files = ["config.js", "clock.js", "sounds.js", "sounds/sets.js", "variants.js", "structures/variant_a.js", "structures/variant_b.js", "structures/variant_c.js", "device_sim.js", "navigator.js"];
 
 function load() {
   const sandbox = { console, performance: { now: () => 0 } };

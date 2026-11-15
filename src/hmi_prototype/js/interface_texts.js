@@ -10,6 +10,7 @@ HMI.interfaceTexts = [
   {"text":"Option 2","where":"Placeholder for the second option on the alarm page in the diagram of the interaction concept","rejected":false,"foreign":false},
   {"text":"Cancel","where":"Rejected button of the earlier popup (V41)","rejected":true,"foreign":false},
   {"text":"Action running","where":"Special page while an action runs","rejected":false,"foreign":false},
+  {"text":"Actions","where":"Candidate for the name of the menu when the info is no longer in it, structure C of the click prototype (user, 15.11.2026)","rejected":false,"foreign":false},
   {"text":"End alarm","where":"Rejected label for acknowledging (E63)","rejected":true,"foreign":false},
   {"text":"Alarm/Warning","where":"Special page of an alarm or warning","rejected":false,"foreign":false},
   {"text":"ATO error","where":"Special page after an ATO timeout","rejected":false,"foreign":false},
@@ -41,6 +42,7 @@ HMI.interfaceTexts = [
   {"text":"Leak GPB2","where":"Example of an unclear label on the device (E113)","rejected":true,"foreign":false},
   {"text":"Leak sensor","where":"Page of the component test (E177)","rejected":false,"foreign":false},
   {"text":"Conductivity","where":"Status page","rejected":false,"foreign":false},
+  {"text":"Conduct. high","where":"Example of an alarm title, in the click prototype","rejected":false,"foreign":false},
   {"text":"Last restart","where":"Entry of the info menu","rejected":false,"foreign":false},
   {"text":"Light on briefly","where":"Rejected function on the device (V39)","rejected":true,"foreign":false},
   {"text":"Light should be on","where":"Sensor in Apple Home","rejected":false,"foreign":false},
@@ -88,4 +90,6 @@ HMI.interfaceTexts = [
   {"text":"Keep running","where":"Rejected button of the earlier popup (V41)","rejected":true,"foreign":false},
   {"text":"Sleep in","where":"Shortcut on the iPhone that resets the day start (E209, FW-O03)","rejected":false,"foreign":false},
   {"text":"Back","where":"Entry at the left end stop of menu and component test","rejected":false,"foreign":false},
+  {"text":"too high","where":"Candidate for the alert after a measured value on its status page, instead of a special page (click prototype, user, 15.11.2026)","rejected":false,"foreign":false},
+  {"text":"too low","where":"As “too high”","rejected":false,"foreign":false},
 ];

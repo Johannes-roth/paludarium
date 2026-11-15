@@ -71,7 +71,16 @@ HMI.Navigator = class {
   // ---- reading the structure -------------------------------------------
   holds(cond) { return !cond || this.sim.is(cond); }
   rowAvailable(rowId) { return this.holds(this.st.rows[rowId].when); }
-  pages(rowId) { return this.st.rows[rowId].pages.filter((p) => this.holds(p.when)); }
+  // The pages of a row that exist right now. A status page that shows the
+  // warning or the alarm about its value (field "alert", switch “Warning
+  // about a value”) stands at the far left meanwhile, where the alarm page
+  // would stand: hard left stays the most important thing (E60).
+  pages(rowId) {
+    const all = this.st.rows[rowId].pages.filter((p) => this.holds(p.when));
+    const front = all.filter((p) => this.alerted(p));
+    return front.length ? front.concat(all.filter((p) => !front.includes(p))) : all;
+  }
+  alerted(page) { return !!page.alert && this.sim.is("alert:" + page.alert); }
   buttons(page) { return (page.buttons || []).filter((b) => this.holds(b.when)); }
 
   // A page that a press enters (structure with "enter"): it has buttons a press can reach.
@@ -437,6 +446,12 @@ HMI.Navigator = class {
       // The icon of the page, by the running action where it has one per action.
       icon: page.icon && typeof page.icon === "object" ? (this.sim.action ? page.icon[this.sim.action.id] || null : null) : page.icon || null,
       backTo: page.kind === "back" ? this.backTarget(now) : null,
+      // The alert of the value of this page: { dir, color }, or null.
+      alert: this.alerted(page) ? this.sim.alertOf(page.alert) : null,
+      // For the chevrons: is there a page to turn to, and the last turn.
+      prevPage: this.pageIndex > 0,
+      nextPage: this.pageIndex < this.pages(this.row).length - 1,
+      lastTurn: this.move && this.move.type === "page" ? { dir: this.move.dir, t: this.move.t } : null,
       paginationAlpha: pagAlpha,
     };
   }
