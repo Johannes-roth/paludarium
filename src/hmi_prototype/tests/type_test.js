@@ -260,6 +260,116 @@ test("switch “Font”: every font draws every page, “Tester” without a fon
   assert.ok(longer.fixed_6x10 > longer.placeholder, "the larger font overflows more zones: " + JSON.stringify(longer));
 });
 
+// A font with two widths, so that a text can be exactly as wide as the room:
+// “A” steps 4, “W” 5, the space 2.
+function tinyFont(HMI) {
+  return HMI.fonts.add({ id: "tiny_widths", height: 3, ascent: 3, gap: 1, lineGap: 1, glyphs: {
+    A: "###.|#.#.|###.", W: "####.|#..#.|####.", " ": "..|..|..",
+  } });
+}
+
+test("a text exactly as wide as the room fits, one pixel more does not", () => {
+  const HMI = load();
+  const f = tinyFont(HMI);
+  const fits = "W" + "A".repeat(14), over = "WW" + "A".repeat(13);
+  assert.strictEqual(f.textWidth(fits), 60);
+  assert.strictEqual(f.textWidth(over), 61);
+  const a = HMI.scenes.type.measure(f, fits, 60), b = HMI.scenes.type.measure(f, over, 60);
+  assert.ok(!a.long && !a.word && a.lines.length === 1, "60 px in a room of 60 is not too long");
+  assert.ok(b.long && b.word, "61 px is");
+  const spaced = "WWWAAAAA AAAAAA";
+  assert.strictEqual(f.textWidth(spaced), 60);
+  eq(f.wrap(spaced, 60), [spaced], "wrap keeps a line of exactly the room");
+  eq(f.wrap(spaced, 59), ["WWWAAAAA", "AAAAAA"]);
+});
+
+test("type tester: on the matrix the last column of the room is white, the first beyond it red", () => {
+  const HMI = load();
+  tinyFont(HMI);
+  const sc = new HMI.scenes.type();
+  sc.st.source = "own";
+  sc.st.font = "tiny_widths";
+  sc.st.width = 60;
+  const m = buffer();
+  sc.st.own = "W" + "A".repeat(14);
+  sc.st.i = 0;
+  sc.draw(m);
+  assert.ok(m.at(61, 2)[0] > 0.8 && m.at(61, 2)[1] > 0.8, "x = 61 is the last LED of the room, white");
+  sc.st.own = "WW" + "A".repeat(13);
+  sc.draw(m);
+  eq(m.at(62, 2), [1, 0, 0], "x = 62 is beyond the room");
+});
+
+test("type tester: lines that do not fit the matrix whole are left out and named, the last line shown is marked on the right", () => {
+  const HMI = load();
+  const f = HMI.fonts.get("fixed_6x10");
+  const r = HMI.scenes.type.measure(f, "Main switch does not turn on", 60);
+  assert.strictEqual(r.lines.length, 4);
+  assert.strictEqual(r.shown, 3, "lines from row 2 in steps of " + f.lineHeight + ": three fit 32 rows whole");
+  const sc = new HMI.scenes.type();
+  sc.st.source = "own";
+  sc.st.own = "Main switch does not turn on";
+  sc.st.font = "fixed_6x10";
+  sc.st.i = 0;
+  const m = buffer();
+  sc.draw(m);
+  eq(m.at(63, 22), [1, 0, 0], "third line, right edge");
+  eq(m.at(63, 12), [0, 0, 0], "second line: no mark on the right");
+  assert.ok(/4 lines, 3 fit the matrix/.test(sc.status()), sc.status());
+  sc.st.own = "Seen";
+  sc.draw(m);
+  eq(m.at(63, 2), [0, 0, 0], "a text that fits: no mark on the right");
+});
+
+test("line gap: one dark row, none where the capitals leave the top row free", () => {
+  const HMI = load();
+  assert.strictEqual(HMI.fonts.lineGapOf({ H: "#.#.|###.|#.#." }), 1);
+  assert.strictEqual(HMI.fonts.lineGapOf({ H: "....|#.#.|###.|#.#." }), 0);
+  assert.strictEqual(HMI.fonts.get("fixed_5x7").lineGap, 1);
+  assert.strictEqual(HMI.fonts.get("fixed_5x8").lineGap, 0);
+  assert.strictEqual(HMI.fonts.get("fixed_6x10").lineGap, 0);
+});
+
+test("“Number large”: the unit sits on the baseline of the doubled number in every font", () => {
+  const HMI = load();
+  const st = HMI.structures.a;
+  const sim = HMI.DeviceSim.example(0);
+  const nav = new HMI.Navigator(st, sim, 0);
+  for (const font of HMI.fonts.all().map((f) => f.id)) {
+    const o = Object.assign(HMI.variants.snapshot(), { font, value: "number" });
+    nav.openAt("carousel/temperature", 0);
+    const m = buffer();
+    HMI.scenes.prototype.drawView(m, nav.view(0), sim, o, 0);
+    // The “2” of “24.6 °C” in white from x = 2, the unit in gray.
+    let digit = -1, unit = -1;
+    for (let y = 8; y < 31; y++) for (let x = 0; x < 64; x++) {
+      const [r, g, b] = m.at(x, y);
+      if (x <= 12 && r > 0.8 && g > 0.8 && b > 0.8) digit = y;
+      if (r > 0.35 && r < 0.45 && g > 0.35 && g < 0.45) unit = y;
+    }
+    assert.ok(digit > 0 && unit > 0, font + ": number and unit drawn");
+    assert.strictEqual(unit, digit, font + ": bottom row of the unit and of the digit");
+  }
+});
+
+test("glossary: examples dropped with a rejected function and the counterexample count as rejected", () => {
+  const { rejected } = require("../make_texts.js");
+  assert.ok(rejected("Rejected menu entry (V45)"));
+  assert.ok(rejected("Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21)"));
+  assert.ok(rejected("Example of a load current diagnosis (V30)"));
+  assert.ok(rejected("Example of an unclear label on the device (E113)"));
+  assert.ok(!rejected("Example of an alarm from the current measurement (E113)"));
+  assert.ok(!rejected("Example of an alarm title"));
+  assert.ok(!rejected("Button on the maintenance page (E56)"));
+});
+
+test("type tester: the texts of the pages are made once", () => {
+  const HMI = load();
+  const a = HMI.scenes.type.pageTexts();
+  assert.ok(a.length > 10);
+  assert.strictEqual(HMI.scenes.type.pageTexts(), a);
+});
+
 let failed = 0;
 for (const t of tests) {
   try { t.fn(); console.log("ok   " + t.name); }

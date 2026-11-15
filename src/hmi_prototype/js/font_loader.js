@@ -61,9 +61,13 @@ HMI.fontLoader = (function () {
       // A character the font does not have is drawn by the browser from
       // another font. Drawn twice, once with a monospace and once with a
       // serif font behind it: where both pictures are the same, the
-      // character is the font's own.
-      const draw = (ch, behind) => {
-        ctx.font = px + "px \"" + family + "\", " + behind;
+      // character is the font's own. Unless the character is missing in
+      // both as well: then the browser takes the same system font both
+      // times. So each picture is also compared with the one of its
+      // fallback alone, and a character that looks like both fallbacks is
+      // missing.
+      const draw = (ch, behind, own = true) => {
+        ctx.font = px + "px " + (own ? "\"" + family + "\", " : "") + behind;
         const dx = Math.round(ctx.measureText(ch).width);
         if (dx <= 0 || dx > 32) return null;
         ctx.clearRect(0, 0, cv.width, cv.height);
@@ -84,7 +88,9 @@ HMI.fontLoader = (function () {
         if (!HMI.fonts.keep(code)) continue;
         const ch = String.fromCodePoint(code);
         const a = draw(ch, "monospace"), b = draw(ch, "serif");
-        if (a !== null && a === b) glyphs[ch] = a;
+        if (a === null || a !== b) continue;
+        if (code !== 32 && a === draw(ch, "monospace", false) && b === draw(ch, "serif", false)) continue; // borrowed
+        glyphs[ch] = a;
       }
       if (!glyphs.A && !glyphs.a) throw new Error("the font has no letters");
       return {

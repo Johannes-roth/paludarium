@@ -13,6 +13,8 @@
 
 HMI.scenes = HMI.scenes || {};
 
+let pageTextsCache = null; // HMI.scenes.type.pageTexts
+
 HMI.scenes.type = class {
   static label = "Type & icons";
 
@@ -66,7 +68,10 @@ HMI.scenes.type = class {
   // Every text the pages of the prototype show, in the example state of the
   // overview map: titles, second lines and buttons, with the signs of the
   // starting values (˄ Back, Menu ˅). Each text once.
+  // The pages do not change while the tool runs, so the list is made once:
+  // with the source “Pages” the matrix asks for it in every frame.
   static pageTexts() {
+    if (pageTextsCache) return pageTextsCache;
     const out = [], seen = new Set();
     const addText = (text, where) => {
       if (!text || seen.has(text)) return;
@@ -90,6 +95,7 @@ HMI.scenes.type = class {
         }
       }
     }
+    pageTextsCache = out;
     return out;
   }
 
@@ -118,11 +124,13 @@ HMI.scenes.type = class {
   }
 
   // What a text does in a font: its width, its lines, missing characters.
+  // shown: the lines that fit the 32 rows of the matrix whole, from row 2.
   static measure(font, text, room) {
     const w = font.textWidth(text);
     const lines = font.wrap(text, room);
     const word = lines.some((l) => font.textWidth(l) > room); // a word alone is too long
-    return { w, lines, long: w > room, word, missing: font.missing(text) };
+    const shown = lines.filter((l, k) => 2 + k * font.lineHeight + font.height <= 32).length;
+    return { w, lines, long: w > room, word, shown, missing: font.missing(text) };
   }
 
   status() {
@@ -132,7 +140,7 @@ HMI.scenes.type = class {
     const f = this.font();
     const r = HMI.scenes.type.measure(f, c.t.shown, this.st.width);
     return "text " + (c.i + 1) + " of " + c.n + " · " + f.label + " · " + r.w + " px, room for " + this.st.width +
-      (r.long ? " · " + r.lines.length + " lines" : "") + (r.missing.length ? " · missing " + r.missing.join(" ") : "");
+      (r.long ? " · " + r.lines.length + " lines" : "") + (r.shown < r.lines.length ? ", " + r.shown + " fit the matrix" : "") + (r.missing.length ? " · missing " + r.missing.join(" ") : "");
   }
 
   // ---- the matrix ---------------------------------------------------------------------
@@ -150,13 +158,18 @@ HMI.scenes.type = class {
     const lines = f.wrap(c.t.shown, room);
     lines.forEach((line, k) => {
       const y = 2 + k * f.lineHeight;
-      if (y >= m.h) return;
+      if (y + f.height > m.h) return;
       f.draw((x, yy) => {
         const out = x >= x0 + room;
         if (out) m.set(x, yy, 1, 0, 0); else m.set(x, yy, 0.85, 0.85, 0.85);
       }, line, x0, y);
       if (k > 0) for (let yy = y; yy < y + f.height; yy++) m.set(0, yy, 1, 0, 0);
     });
+    const shown = lines.filter((l, k) => 2 + k * f.lineHeight + f.height <= m.h).length;
+    if (shown < lines.length && shown > 0) {
+      const y = 2 + (shown - 1) * f.lineHeight;
+      for (let yy = y; yy < y + f.height; yy++) m.set(m.w - 1, yy, 1, 0, 0);
+    }
   }
 
   // ---- left column ------------------------------------------------------------------------

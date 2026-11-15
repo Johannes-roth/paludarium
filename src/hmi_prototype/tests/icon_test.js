@@ -11,10 +11,21 @@ const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
 const files = ["config.js", "clock.js", "fonts.js", "fonts/placeholder_3x5.js", "icons.js", "icons/set.js", "variants.js", "layout.js", "motion.js", "blocks.js",
-  "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
+  "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js", "icon_editor.js"];
 
-function load() {
-  const sandbox = { console, performance: { now: () => 0 } };
+// A browser store in memory, so that keeping and restoring can be tested.
+function memoryStore(start = {}) {
+  const store = Object.assign({}, start);
+  return {
+    store,
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: (k) => { delete store[k]; },
+  };
+}
+
+function load(localStorage) {
+  const sandbox = { console, performance: { now: () => 0 }, localStorage: localStorage || memoryStore() };
   sandbox.window = sandbox;
   vm.createContext(sandbox);
   for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
@@ -156,6 +167,120 @@ test("on the status page the icon replaces the placeholder box, a page without i
   HMI.scenes.prototype.drawView(m2, w.v, w.sim, o, 0);
   const top2 = [...Array(32).keys()].find((y) => y >= 14 && m2.lit(2, y));
   assert.ok(m2.lit(2, top2) && m2.lit(8, top2), "the box: its top edge 7 LEDs wide");
+});
+
+// The editor without a page: refresh() stops early without its column.
+function editor(HMI, st) { return new HMI.IconEditor(Object.assign({ icon: "thermometer", size: "6x10" }, st), () => {}); }
+const blank = (w, h) => Array(h).fill(".".repeat(w));
+
+test("undo after “Remove size” does not write the old rows into another size", () => {
+  const HMI = load();
+  const ed = editor(HMI);
+  const small = HMI.icons.get("thermometer").sizes["5x7"].rows.slice();
+  ed.edit(() => blank(6, 10)); // “Clear”
+  assert.strictEqual(ed.undo.length, 1);
+  HMI.icons.removeSize("thermometer", "6x10");
+  assert.strictEqual(ed.st.size, "5x7", "the editor goes on with the size that is left");
+  assert.strictEqual(ed.undo.length, 0, "the steps back of the removed size are gone");
+  ed.back();
+  eq(HMI.icons.get("thermometer").sizes["5x7"].rows, small, "5x7 unchanged");
+  eq(Object.keys(HMI.icons.get("thermometer").sizes), ["5x7"]);
+});
+
+test("undo after “Delete icon” does not write the rows of the deleted icon into another one", () => {
+  const HMI = load();
+  const ed = editor(HMI, { icon: "wrench", size: "7x7" });
+  const before = JSON.stringify(HMI.icons.get("thermometer").sizes);
+  ed.edit((rows) => rows.map((r) => r.replace(/\./g, "#")));
+  HMI.icons.remove("wrench");
+  assert.notStrictEqual(ed.st.icon, "wrench");
+  ed.back();
+  assert.strictEqual(JSON.stringify(HMI.icons.get("thermometer").sizes), before, "the thermometer is unchanged");
+});
+
+test("undo goes back only into the icon and size it was taken from", () => {
+  const HMI = load();
+  const ed = editor(HMI);
+  const rows = HMI.icons.get("thermometer").sizes["6x10"].rows.slice();
+  ed.edit(() => blank(6, 10));
+  ed.back();
+  eq(HMI.icons.get("thermometer").sizes["6x10"].rows, rows, "one step back gives the rows before");
+  // A step whose size is gone is dropped, not written elsewhere.
+  ed.undo.push({ id: "thermometer", key: "9x9", rows: blank(9, 9) });
+  ed.back();
+  assert.ok(!HMI.icons.get("thermometer").sizes["9x9"]);
+});
+
+test("setRows refuses rows that do not match the size of the key", () => {
+  const HMI = load();
+  const before = JSON.stringify(HMI.icons.get("thermometer").sizes);
+  assert.strictEqual(HMI.icons.setRows("thermometer", "5x7", blank(6, 10)), false);
+  assert.strictEqual(HMI.icons.setRows("thermometer", "5x7", blank(5, 6)), false);
+  assert.strictEqual(JSON.stringify(HMI.icons.get("thermometer").sizes), before);
+  assert.strictEqual(HMI.icons.setRows("thermometer", "5x7", blank(5, 7)), true);
+});
+
+test("a new icon whose name gives an existing id gets an id of its own", () => {
+  const HMI = load();
+  assert.strictEqual(HMI.icons.freeId("Drop"), "drop_2");
+  assert.strictEqual(HMI.icons.freeId("Leaf"), "leaf");
+  assert.strictEqual(HMI.icons.freeId("Ü"), "icon");
+  HMI.icons.create("icon", "Ü");
+  assert.strictEqual(HMI.icons.freeId("Ö"), "icon_2");
+});
+
+test("the icon is drawn gray and centered in the box of the value", () => {
+  const HMI = load();
+  // An icon of 3 rows only, in the box of the normal value (at least 7 rows).
+  HMI.icons.create("dot3", "Dot", 3, 3);
+  HMI.icons.setRows("dot3", "3x3", ["###", "###", "###"]);
+  const o = Object.assign(HMI.variants.snapshot(), { icon: "left" });
+  const { v, sim } = view(HMI, "carousel/temperature");
+  v.icon = "dot3";
+  const m = buffer();
+  HMI.scenes.prototype.drawView(m, v, sim, o, 0);
+  const rows = [...Array(32).keys()].filter((y) => y >= 10 && m.lit(3, y));
+  assert.strictEqual(rows.length, 3, "the icon is drawn: " + rows);
+  const i = (rows[0] * 64 + 3) * 3;
+  eq([...m.px.slice(i, i + 3)].map((c) => +c.toFixed(2)), [0.4, 0.4, 0.4], "gray");
+  // The same page with the placeholder box shows where the box is.
+  const w = view(HMI, "carousel/temperature");
+  w.v.icon = null;
+  const m2 = buffer();
+  HMI.scenes.prototype.drawView(m2, w.v, w.sim, o, 0);
+  const box = [...Array(32).keys()].filter((y) => y >= 10 && m2.lit(2, y));
+  const size = box.length;
+  assert.ok(size >= 7, "box " + size + " rows");
+  assert.strictEqual(rows[0], box[0] + Math.floor((size - 3) / 2), "centered in the box");
+});
+
+test("restore: the set kept in the browser comes back, a broken one leaves the repo set", () => {
+  const repoLabel = load().icons.get("drop").label;
+  const store = memoryStore();
+  const H1 = load(store);
+  H1.icons.rename("drop", "Water drop");
+  const H2 = load(memoryStore(store.store));
+  assert.strictEqual(H2.icons.get("drop").label, repoLabel, "before restore: the set of the repo");
+  H2.icons.restore();
+  assert.strictEqual(H2.icons.get("drop").label, "Water drop");
+  assert.ok(H2.icons.edited);
+  assert.strictEqual(H2.icons.all().length, H1.icons.all().length);
+  const H3 = load(memoryStore({ hmi_prototype_icons: "{broken" }));
+  H3.icons.restore();
+  assert.ok(!H3.icons.edited);
+  assert.strictEqual(H3.icons.get("drop").label, repoLabel);
+});
+
+test("an icon file: a broken one and one with an id twice are refused, the set stays", () => {
+  const HMI = load();
+  const n = HMI.icons.all().length;
+  assert.throws(() => HMI.icons.parseFile("// nothing"), /not an icon file/);
+  assert.throws(() => HMI.icons.parseFile("HMI.icons.add({\n  id: ,\n});"), /could not be read/);
+  const file = HMI.icons.toFile();
+  const one = file.slice(file.indexOf("HMI.icons.add({"), file.indexOf("});") + 3);
+  assert.throws(() => HMI.icons.load(HMI.icons.parseFile(one + "\n" + one)), /two icons have the id/);
+  assert.strictEqual(HMI.icons.all().length, n);
+  assert.ok(!HMI.icons.edited);
 });
 
 let failed = 0;
