@@ -88,7 +88,8 @@ TEST(ConsoleLine, FW_L09_pair_at_the_exact_length_limit_is_kept) {
   // limit, so that a line with the mark is never longer than kMaxLength.
   const std::string start = "PAL 1 test edge";
   const std::string mark = " trunc=1";
-  // " k=" and a value that bring the line exactly to the limit.
+  // " k=" and a value that bring the line exactly to the limit for a line
+  // without the mark.
   const std::string value(
       ConsoleLine::kMaxLength - mark.size() - start.size() - 3, 'x');
 
