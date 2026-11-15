@@ -88,6 +88,7 @@
     for (const k of Object.keys(lefts)) lefts[k].hidden = k !== TABS[name] || name === "map";
     HMI.urlState.set("tab", name === "prototype" ? null : name);
     store.save({ tab: name });
+    fitRight(); // the tabs differ in what stands next to the design options
     if (name === "map" && map) map.onShow();
   }
   // Kept for the overview map and the console: a scene key opens its tab.
@@ -275,38 +276,45 @@
   }
 
   // The design options are as wide as one drags them at their left edge.
-  const RIGHT = { min: 290, max: 760, start: 360 };
-  let rightW = RIGHT.start;
+  // wanted is the width dragged and remembered, shown what the window allows:
+  // the middle keeps MIDDLE px, room for the matrix at 10 px per LED with its
+  // frame, next to the left column where the tab has one. A window made
+  // smaller and larger again gives the wanted width back.
+  const RIGHT = { min: 290, max: 760, start: 360, MIDDLE: 700, LEFT: 270 };
+  let rightWanted = RIGHT.start, rightShown = RIGHT.start;
   // The page without a classic scrollbar: the handle is measured the same way.
   const pageW = () => document.documentElement.clientWidth;
-  function setRightWidth(w, keep) {
-    const most = Math.max(RIGHT.min, Math.min(RIGHT.max, pageW() - 520));
-    rightW = Math.round(Math.max(RIGHT.min, Math.min(most, w)));
-    document.documentElement.style.setProperty("--right-w", rightW + "px");
-    if (keep) { try { localStorage.setItem("hmi_prototype_right_w", String(rightW)); } catch (err) { /* ignore */ } }
+  function fitRight() {
+    const left = tab === "map" ? 0 : RIGHT.LEFT;
+    const most = Math.max(RIGHT.min, Math.min(RIGHT.max, pageW() - left - RIGHT.MIDDLE));
+    rightShown = Math.round(Math.max(RIGHT.min, Math.min(most, rightWanted)));
+    document.documentElement.style.setProperty("--right-w", rightShown + "px");
     if (map && tab === "map") requestAnimationFrame(() => map.drawArrows());
   }
+  function keepRight() {
+    try { localStorage.setItem("hmi_prototype_right_w", String(rightWanted)); } catch (err) { /* ignore */ }
+  }
   {
-    let w = RIGHT.start;
-    try { w = +localStorage.getItem("hmi_prototype_right_w") || RIGHT.start; } catch (e) { /* default */ }
-    setRightWidth(w, false);
-    // A smaller window: the middle keeps its room. The saved width stays.
-    window.addEventListener("resize", () => setRightWidth(rightW, false));
+    try { rightWanted = +localStorage.getItem("hmi_prototype_right_w") || RIGHT.start; } catch (e) { /* default */ }
+    fitRight();
+    window.addEventListener("resize", fitRight);
     const h = $("right-resizer");
     h.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       h.setPointerCapture(e.pointerId);
       h.classList.add("drag"); document.body.classList.add("resizing");
-      const move = (ev) => setRightWidth(pageW() - ev.clientX, false);
-      // The end keeps the width dragged last: a canceled drag has no position.
+      let moved = false;
+      const move = (ev) => { moved = true; rightWanted = pageW() - ev.clientX; fitRight(); };
+      // The end keeps the width shown last: a canceled drag has no position,
+      // and a click without a move changes nothing.
       const up = () => {
-        setRightWidth(rightW, true);
+        if (moved) { rightWanted = rightShown; keepRight(); }
         h.classList.remove("drag"); document.body.classList.remove("resizing");
         h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
       };
       h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
     });
-    h.addEventListener("dblclick", () => setRightWidth(RIGHT.start, true));
+    h.addEventListener("dblclick", () => { rightWanted = RIGHT.start; keepRight(); fitRight(); });
   }
 
   // A switched variant shows at once, on the matrix and on the map.
