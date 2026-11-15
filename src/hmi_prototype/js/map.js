@@ -18,7 +18,9 @@
 // The pictures show an example state in which every page exists
 // (DeviceSim.example). Pages that do not exist in the current situation of
 // the prototype are dim, the station with the focus is framed.
-// With a second structure file (variant_b.js) the maps stand side by side.
+// One structure at a time, the one of the prototype, so that its rows have
+// the whole width (user, 15.11.2026). “All” puts every structure file side by
+// side, each as wide as it is, and the view scrolls sideways.
 "use strict";
 
 HMI.OverviewMap = class {
@@ -30,6 +32,9 @@ HMI.OverviewMap = class {
     this.el = el;
     this.app = app;          // { matrix, scenes, showScene(key), showTab(name) }
     this.cell = HMI.OverviewMap.CELL;
+    this.show = "one";       // "one": the structure of the prototype · "all": every structure
+    this.shown = null;       // the structure built with "one"
+    this.onFollow = null;    // (key): the prototype changed its structure, the map followed
     this.cards = [];         // { variant, row, page, el, canvas, matrix, chips: [{ el, station, button }] }
     this.lastDraw = -Infinity;
     this.lastMark = -Infinity;
@@ -48,6 +53,17 @@ HMI.OverviewMap = class {
   setCell(n) {
     this.cell = n;
     this.build();
+  }
+
+  // One structure or all of them.
+  setShow(show) {
+    this.show = show;
+    this.build();
+  }
+  // The structure of the prototype, the one shown with "one".
+  current() {
+    const scene = this.app.scenes.prototype;
+    return scene && HMI.structures[scene.variant] ? scene.variant : Object.keys(HMI.structures)[0];
   }
 
   // Rows in the order of the map: the home row first, every opened row right
@@ -79,7 +95,9 @@ HMI.OverviewMap = class {
     // Fills the labels of the buttons ({alarm_second} and the like).
     this.example = new HMI.Navigator(HMI.structures[Object.keys(HMI.structures)[0]], HMI.DeviceSim.example(0), 0);
     this.maps = [];
-    for (const key of Object.keys(HMI.structures)) {
+    this.shown = this.show === "all" ? null : this.current();
+    this.el.classList.toggle("all", this.show === "all");
+    for (const key of this.show === "all" ? Object.keys(HMI.structures) : [this.shown]) {
       const st = HMI.structures[key];
       const op = HMI.Navigator.openers(st);
       const wrap = document.createElement("div");
@@ -202,6 +220,11 @@ HMI.OverviewMap = class {
     this.lastMark = now;
     const scene = this.app.scenes.prototype;
     if (!scene) return;
+    // The prototype has another structure now: the map follows it.
+    if (this.show === "one" && this.shown !== this.current()) {
+      this.build();
+      if (this.onFollow) this.onFollow(this.shown);
+    }
     const nav = scene.nav;
     const awake = nav.display !== "dark";
     for (const c of this.cards) {

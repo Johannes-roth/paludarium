@@ -254,9 +254,53 @@
   // ---- overview map (step 3), a tab of its own --------------------------------
   const map = HMI.OverviewMap ? new HMI.OverviewMap($("map"), { matrix, scenes, showScene, showTab }) : null;
   if (map) {
+    // Which structure the map shows: the one of the prototype (a click here
+    // switches the prototype too), or all of them side by side.
+    const keys = Object.keys(HMI.structures);
+    const mapSel = u.segmented(
+      keys.map((k) => ({ value: k, label: k.toUpperCase(), title: HMI.structures[k].label }))
+        .concat([{ value: "all", label: "All", title: "Every structure side by side, the view scrolls sideways" }]),
+      store.get("mapShow") === "all" ? "all" : map.current(),
+      (v) => {
+        store.save({ mapShow: v === "all" ? "all" : "one" });
+        if (v !== "all" && scenes.prototype.variant !== v) scenes.prototype.setVariant(v);
+        map.setShow(v === "all" ? "all" : "one");
+      });
+    map.onFollow = (k) => mapSel.set(k);
+    if (store.get("mapShow") === "all") map.setShow("all");
+    if (keys.length > 1) { $("map-structure").appendChild(u.field("Structure", mapSel)); }
     $("map-size").appendChild(u.field("Pictures", u.segmented([
       { value: "2", label: "2 px" }, { value: "3", label: "3 px" }, { value: "4", label: "4 px" },
     ], String(map.cell), (v) => map.setCell(+v))));
+  }
+
+  // The design options are as wide as one drags them at their left edge.
+  const RIGHT = { min: 290, max: 760, start: 360 };
+  function setRightWidth(w, keep) {
+    const most = Math.max(RIGHT.min, Math.min(RIGHT.max, window.innerWidth - 520));
+    w = Math.round(Math.max(RIGHT.min, Math.min(most, w)));
+    document.documentElement.style.setProperty("--right-w", w + "px");
+    if (keep) { try { localStorage.setItem("hmi_prototype_right_w", String(w)); } catch (err) { /* ignore */ } }
+    if (map && tab === "map") requestAnimationFrame(() => map.drawArrows());
+  }
+  {
+    let w = RIGHT.start;
+    try { w = +localStorage.getItem("hmi_prototype_right_w") || RIGHT.start; } catch (e) { /* default */ }
+    setRightWidth(w, false);
+    const h = $("right-resizer");
+    h.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      h.setPointerCapture(e.pointerId);
+      h.classList.add("drag"); document.body.classList.add("resizing");
+      const move = (ev) => setRightWidth(window.innerWidth - ev.clientX, false);
+      const up = (ev) => {
+        setRightWidth(window.innerWidth - ev.clientX, true);
+        h.classList.remove("drag"); document.body.classList.remove("resizing");
+        h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
+      };
+      h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+    });
+    h.addEventListener("dblclick", () => setRightWidth(RIGHT.start, true));
   }
 
   // A switched variant shows at once, on the matrix and on the map.

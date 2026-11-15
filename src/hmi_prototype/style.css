@@ -8,6 +8,7 @@
   --muted: #8a8a90;
   --accent: #4da3ff;
   --topbar: 48px;
+  --right-w: 360px; /* width of the design options, dragged at their left edge (app.js) */
 }
 * { box-sizing: border-box; }
 body {
@@ -46,11 +47,11 @@ kbd { font: 11px ui-monospace, monospace; background: var(--panel-2); border: 1p
 /* ---- three columns -------------------------------------------------------- */
 .workspace {
   display: grid;
-  grid-template-columns: 270px minmax(0, 1fr) 290px;
+  grid-template-columns: 270px minmax(0, 1fr) var(--right-w);
   align-items: start;
   gap: 0;
 }
-.workspace[data-tab=map] { grid-template-columns: minmax(0, 1fr) 290px; }
+.workspace[data-tab=map] { grid-template-columns: minmax(0, 1fr) var(--right-w); }
 .workspace.no-right { grid-template-columns: 270px minmax(0, 1fr); }
 .workspace.no-right[data-tab=map] { grid-template-columns: minmax(0, 1fr); }
 .workspace.no-right .col-right { display: none; }
@@ -67,6 +68,26 @@ kbd { font: 11px ui-monospace, monospace; background: var(--panel-2); border: 1p
 .col-left { border-right: 1px solid var(--line); }
 .col-right { border-left: 1px solid var(--line); }
 .col-main { min-width: 0; padding: 24px; }
+/* The design options: more air than the left column, and no label is cut
+   off: a row of choices that does not fit wraps into a second line. */
+.col-right { padding: 14px 16px; }
+.col-right .section-body { padding: 4px 12px 12px; }
+.col-right .field { margin: 12px 0 18px; }
+.col-right .field-label { margin-bottom: 6px; }
+.col-right .seg { flex-wrap: wrap; }
+.col-right .seg button { flex: 1 1 auto; min-width: max-content; overflow: visible; padding: 5px 8px; }
+.col-right .mcard .field { margin: 10px 0 0; }
+/* The handle at the left edge of the design options: drag to make them wider
+   or narrower, a double click sets the width back. */
+.col-resizer {
+  position: fixed; top: var(--topbar); bottom: 0; right: calc(var(--right-w) - 4px);
+  width: 8px; cursor: col-resize; z-index: 5; touch-action: none;
+}
+.col-resizer::after { content: ""; position: absolute; top: 0; bottom: 0; left: 3px; width: 2px; background: transparent; transition: background .12s; }
+.col-resizer:hover::after, .col-resizer.drag::after { background: var(--accent); }
+.workspace.no-right ~ .col-resizer, .workspace[data-tab=test] ~ .col-resizer,
+.workspace[data-tab=type] ~ .col-resizer, .workspace[data-tab=sound] ~ .col-resizer { display: none; }
+body.resizing { cursor: col-resize; user-select: none; }
 
 /* ---- sections that fold in and out ---------------------------------------- */
 .section { border: 1px solid var(--line); border-radius: 6px; background: var(--bg); margin-bottom: 10px; }
@@ -158,8 +179,14 @@ ul.plain li { margin-bottom: 6px; }
 .legend { max-width: 700px; color: #bbb; }
 .legend summary { cursor: pointer; color: var(--muted); }
 .legend p { margin: 6px 0; font-size: 12px; }
-#map { display: flex; gap: 32px; align-items: flex-start; }
-.map-variant { flex: 1; min-width: 0; }
+.map-toolbar #map-structure .field { margin-top: 0; }
+.map-toolbar #map-structure .seg button { min-width: 34px; }
+/* One structure has the whole width. “All” puts them side by side, each as
+   wide as it is: the view scrolls sideways instead of squeezing them. */
+#map { display: flex; gap: 48px; align-items: flex-start; overflow-x: auto; }
+.map-variant { flex: none; min-width: 0; max-width: 100%; }
+#map.all .map-variant { max-width: none; }
+#map.all .map-scroll { overflow-x: visible; }
 .map-variant h3 { font-size: 13px; font-weight: 600; margin: 8px 0; color: #ddd; }
 .map-scroll { overflow-x: auto; }
 .map-inner { position: relative; width: max-content; padding: 0 0 8px 40px; }
