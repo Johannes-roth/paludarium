@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "ask": [
+      "Bash(idf.py *flash*)",
+      "Bash(esptool*)",
+      "Bash(make flash*)",
+      "Bash(make fuses*)",
+      "Bash(make * flash*)",
+      "Bash(make * fuses*)",
+      "Bash(avrdude*)"
+    ]
+  }
+}
