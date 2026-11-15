@@ -128,7 +128,7 @@ Pattern (placeholders in angle brackets):
 
 ## Pure code PRs
 
-A PR that changes only files in `src/` and no `CLAUDE.md` there: `src/CLAUDE.md` holds the rules for the merge. Claude merges it itself after the review (E227), so it must stay pure: as soon as it changes `src/CLAUDE.md` or a file outside `src/`, the user merges it. Of the rules above only these apply to it:
+A PR that changes only files in `src/`, but no `CLAUDE.md` there and not `src/firmware/sdkconfig.defaults`: `src/CLAUDE.md` holds the rules for the merge, and a safety requirement rests on the settings of the firmware (FW-S09). Claude merges it itself after the review (E227), so it must stay pure: as soon as it changes one of these files or a file outside `src/`, the user merges it. Of the rules above only these apply to it:
 
 - **Requirement IDs** at every constant, every check and in the name of every test (“Requirements”).
 - **The README of the folder** says how the code is laid out and what it does so far, with its frontmatter. Commands are only in [`src/CLAUDE.md`](../src/CLAUDE.md) (rule 1).

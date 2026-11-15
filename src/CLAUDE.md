@@ -23,7 +23,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 **After a change to `sdkconfig.defaults`** delete `src/firmware/sdkconfig` before building: ESP-IDF generates it only when it is missing, an existing one keeps its old settings ([firmware README](firmware/README.md#layout)).
 
-**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11). Before every flash command Claude asks in the chat whether the ATtiny is out, or sits in the Arduino. Claude Code also asks for a confirmation of every such command by itself ([`.claude/settings.json`](../.claude/settings.json), `ask`).
+**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11). Before every flash command Claude asks in the chat whether the ATtiny is out, or sits in the Arduino. Claude Code also asks for a confirmation of every such command by itself, and of debugging over USB (`openocd`, `idf.py gdb`) and of burning eFuses ([`.claude/settings.json`](../.claude/settings.json), `ask`).
 
 ## Done
 
@@ -33,7 +33,7 @@ Claude reads the result itself before it reports “done”: `gh api "repos/Joha
 
 ## Review and merge
 
-Who merges what is [E227](../project/decisions.md): a PR that changes only files in `src/` is merged by Claude itself, every other PR by the user. A PR that changes this file belongs to the others: it holds the rules for the merge. Before Claude merges, in this order:
+Who merges what is [E227](../project/decisions.md): a PR that changes only files in `src/` is merged by Claude itself, every other PR by the user. A PR that changes this file or `firmware/sdkconfig.defaults` belongs to the others: this file holds the rules for the merge, and FW-S09 rests on the settings of the firmware. Before Claude merges, in this order:
 
 1. **`ci` passes** on the last commit (above).
 2. **The reviewer has no open finding a) or b).** Start the subagent `pr-reviewer` ([`.claude/agents/pr-reviewer.md`](../.claude/agents/pr-reviewer.md)) with the PR number only, e.g. “Review PR #250.” Do not explain or defend the change: the reviewer must not know your reasoning. Fix every finding a) and b) in the same PR, wait for `ci` and start the reviewer a second time, fresh and again with the PR number only: it reads what the first round found in the PR description. If you think a finding is wrong, or one is still open after the second round, stop and put it to the user (E159 (4)). Without Claude Code (claude.ai) there is no subagent and Claude does not merge: the user starts the review in a fresh chat ([review](../project/review.md#part-3--review-of-a-pr)).
