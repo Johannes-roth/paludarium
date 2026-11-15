@@ -87,10 +87,12 @@ HMI.IconEditor = class {
     v.icon = i.id;
     v.paginationAlpha = 0;
     const o = Object.assign(HMI.variants.snapshot(), { icon: "left" });
-    // On the status page the size being drawn is the one shown: the value is
-    // made large for an icon higher than 7 rows, as the switch “Value on
-    // status pages” would. The action page picks the size that fits its zone
-    // (blocks.js, countdown), at most 7 rows.
+    // On the status page the size being drawn is the one shown, whatever
+    // the font (iconKey, blocks.js): the value is made large for an icon
+    // higher than 7 rows, as the switch “Value on status pages” would. The
+    // action page picks the size that fits its zone (blocks.js, countdown),
+    // at most 7 rows.
+    if (this.st.preview === "status") v.iconKey = this.st.size;
     const b = this.bitmap();
     if (b && this.st.preview === "status" && b.h > 7 && o.value === "normal") o.value = "large";
     if (b && this.st.preview === "status" && b.h <= 7 && o.value !== "normal") o.value = "normal";

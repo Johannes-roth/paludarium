@@ -80,10 +80,17 @@ HMI.store = (function () {
   }
 
   // Forgets everything saved, the tool opens with the starting values.
+  // “Forget”: everything the tool keeps in this browser under its prefix,
+  // loaded fonts included. The calibration of the real size (key
+  // “hmi_prototype”, without the prefix) stays with the screen.
   function clear() {
     clearTimeout(timer);
     data = {};
-    try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
+    try {
+      const keys = [];
+      for (let i = 0; i < localStorage.length; i++) keys.push(localStorage.key(i));
+      for (const k of keys) if (k && (k === KEY || k.startsWith("hmi_prototype_"))) localStorage.removeItem(k);
+    } catch (e) { /* ignore */ }
   }
 
   return {

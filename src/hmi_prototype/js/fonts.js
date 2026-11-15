@@ -32,13 +32,22 @@ HMI.fonts = (function () {
   // ---- a font from its data --------------------------------------------------
   // spec: { id, label, note, license, source, height, ascent, gap, lineGap,
   //         glyphs: { ch: "rows|..." }, uploaded }
+  // A font whose data do not fit together is refused with an Error that says
+  // why: drawing it would break every page (a loaded or kept font file).
   function make(spec) {
+    if (!spec || typeof spec.glyphs !== "object" || !spec.glyphs) throw new Error("the font has no characters");
+    const height = spec.height;
+    if (!Number.isInteger(height) || height < 3 || height > 32) throw new Error("the font is " + height + " rows high, 3 to 32 are possible");
+    if (spec.ascent !== undefined && !(Number.isInteger(spec.ascent) && spec.ascent >= 0 && spec.ascent <= height)) throw new Error("the ascent " + spec.ascent + " does not fit the height " + height);
     const glyphs = {};
     for (const [ch, s] of Object.entries(spec.glyphs)) {
-      const rows = s.split("|");
+      const rows = typeof s === "string" ? s.split("|") : [];
+      const bad = rows.length !== height ? rows.length + " rows instead of " + height
+        : !rows[0].length || rows.some((r) => r.length !== rows[0].length) ? "rows of different widths"
+        : rows.some((r) => /[^#.]/.test(r)) ? "signs other than # and ." : "";
+      if (bad) throw new Error("the character “" + ch + "” has " + bad);
       glyphs[ch] = { w: rows[0].length, rows };
     }
-    const height = spec.height;
     const ascent = spec.ascent !== undefined ? spec.ascent : height;
     const gap = spec.gap !== undefined ? spec.gap : 1;
     const lineGap = spec.lineGap !== undefined ? spec.lineGap : 1;
