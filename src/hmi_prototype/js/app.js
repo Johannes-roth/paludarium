@@ -258,7 +258,7 @@
     // switches the prototype too), or all of them side by side.
     const keys = Object.keys(HMI.structures);
     const mapSel = u.segmented(
-      keys.map((k) => ({ value: k, label: k.toUpperCase(), title: HMI.structures[k].label }))
+      keys.map((k) => ({ value: k, label: k.toUpperCase(), title: HMI.structures[k].label + " · also switches the prototype, which ends a running task" }))
         .concat([{ value: "all", label: "All", title: "Every structure side by side, the view scrolls sideways" }]),
       store.get("mapShow") === "all" ? "all" : map.current(),
       (v) => {
@@ -276,25 +276,31 @@
 
   // The design options are as wide as one drags them at their left edge.
   const RIGHT = { min: 290, max: 760, start: 360 };
+  let rightW = RIGHT.start;
+  // The page without a classic scrollbar: the handle is measured the same way.
+  const pageW = () => document.documentElement.clientWidth;
   function setRightWidth(w, keep) {
-    const most = Math.max(RIGHT.min, Math.min(RIGHT.max, window.innerWidth - 520));
-    w = Math.round(Math.max(RIGHT.min, Math.min(most, w)));
-    document.documentElement.style.setProperty("--right-w", w + "px");
-    if (keep) { try { localStorage.setItem("hmi_prototype_right_w", String(w)); } catch (err) { /* ignore */ } }
+    const most = Math.max(RIGHT.min, Math.min(RIGHT.max, pageW() - 520));
+    rightW = Math.round(Math.max(RIGHT.min, Math.min(most, w)));
+    document.documentElement.style.setProperty("--right-w", rightW + "px");
+    if (keep) { try { localStorage.setItem("hmi_prototype_right_w", String(rightW)); } catch (err) { /* ignore */ } }
     if (map && tab === "map") requestAnimationFrame(() => map.drawArrows());
   }
   {
     let w = RIGHT.start;
     try { w = +localStorage.getItem("hmi_prototype_right_w") || RIGHT.start; } catch (e) { /* default */ }
     setRightWidth(w, false);
+    // A smaller window: the middle keeps its room. The saved width stays.
+    window.addEventListener("resize", () => setRightWidth(rightW, false));
     const h = $("right-resizer");
     h.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       h.setPointerCapture(e.pointerId);
       h.classList.add("drag"); document.body.classList.add("resizing");
-      const move = (ev) => setRightWidth(window.innerWidth - ev.clientX, false);
-      const up = (ev) => {
-        setRightWidth(window.innerWidth - ev.clientX, true);
+      const move = (ev) => setRightWidth(pageW() - ev.clientX, false);
+      // The end keeps the width dragged last: a canceled drag has no position.
+      const up = () => {
+        setRightWidth(rightW, true);
         h.classList.remove("drag"); document.body.classList.remove("resizing");
         h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
       };

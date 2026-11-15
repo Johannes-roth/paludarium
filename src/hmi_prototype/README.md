@@ -86,7 +86,7 @@ The keys work even when a control on the side was used last: every control gives
 | **Sound** | The sounds of the piezo, one per event, in the sets A and B, with RTTTL ([below](#sound)). No matrix on this tab |
 | **Test image** | Frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder, to check the emulator and the hardware limits |
 
-**Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Design options” at the top right hides the right column, e.g. for a wide overview map. The right column is as wide as one drags it at its left edge, from 290 to 760 px, a double click sets it back to 360 px, the browser remembers the width (user, 15.11.2026: the design options were too tight). A row of choices that does not fit there wraps into a second line instead of cutting its labels off.
+**Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Design options” at the top right hides the right column, e.g. for a wide overview map. The right column is as wide as one drags it at its left edge, from 290 to 760 px and never so wide that the middle has less than 520 px, a double click sets it back to 360 px, the browser remembers the width (user, 15.11.2026: the design options were too tight). A row of choices that does not fit there wraps into a second line instead of cutting its labels off.
 
 - **Left, the situation:** on top the *Task*, *Paths* and *Protocol* of step 6b ([Tasks and paths](#tasks-and-paths)), then what the device does by itself. *Alarms and errors* (none, the warnings “Temp. high” and “Conduct. high”, each about a measured value, or the alarm “Water in device”, watchdog lockout, ATO error), *Device by itself* (an automatic fog session, maintenance started or ended in the web app) and *Events* of the simulated device. On the tab “Test image” it says what the test image shows.
 - **Middle, the matrix,** under it the **playback**, the **line of the running task** (its counts while it runs, the result at the end, only while there is a task, step 6b) (slow motion 1× ½× ¼× ⅒×, pause, one frame further, and what moves right now, e.g. “page change · frame 4 of 12”, [Motion](#motion)) and the **status line**: the focus chain of the current row, every page and its buttons in brackets, the station with the focus marked (e.g. “Temp. high → [Seen] → Temperature → Conductivity → Menu”), then what the timeout does next (“dark in 12 s”, “home in 8 s” during maintenance, “stays on: a part of the test is on”), in red what **overflows** on this page (e.g. “overflows: top (title)”, also without the zone grid), the counted detents and presses, the last sound (E66, played since step 7c, [Sound](#sound)) and the frame rate.
@@ -221,7 +221,7 @@ Step 7c, the tab “Sound”: the sounds of the piezo, one per event (open_quest
 
 ## Structure B: enter a page with a press
 
-The second structure file (user, 13.11.2026), switched under “Variants” › “Structure”, and on the overview map next to A. It compares an idea against E61, where pages and buttons are equal stations of one focus chain (open_questions, “Mental model of the navigation”):
+The second structure file (user, 13.11.2026), switched under “Variants” › “Structure”, and on the overview map (switch “Structure”, or all side by side with “All”). It compares an idea against E61, where pages and buttons are equal stations of one focus chain (open_questions, “Mental model of the navigation”):
 
 - **Turning goes from page to page only.** The buttons of a page are not in the row.
 - **A press on a page with buttons enters it:** the focus goes to its first button, turning goes over the title and the buttons only, with the end stop at both ends. A press on the **title** leaves the page, turning goes over the pages again. The title has the focus mark then, because a press on it does something (E61).
@@ -238,7 +238,7 @@ A tab of its own, made from the same structure file as the prototype, so that ma
 - **Arrows:** ‹ › between neighboring pages is a turn, the bar at both ends the end stop. Under every page its buttons, in the order of the focus chain. A solid arrow goes from the station that opens a row to the entry it starts on, a dashed one from “Back” to where the row was opened.
 - **Click** on a page or a button: the tab “Click-through” opens exactly there, with the way back filled as if it had been walked. What the page needs (an alarm, the maintenance, a part of the test switched on, …) is switched on in the simulated device, the events on the left say what.
 - **Live:** pages that do not exist in the current situation are dim, the station with the focus is framed.
-- **One structure at a time** (user, 15.11.2026: side by side the maps were too narrow): the switch “Structure” at the top of the map shows the map of A, B or C over the whole width. It is the structure of the prototype: a click here switches the prototype too, and the map follows when the structure is switched elsewhere. **All** puts every structure file in `HMI.structures` side by side, each as wide as it is, and the view scrolls sideways. A click on the map of B switches the prototype to B.
+- **One structure at a time** (user, 15.11.2026: side by side the maps were too narrow): the switch “Structure” at the top of the map shows the map of A, B or C over the whole width. It is the structure of the prototype: a click here switches the prototype too, which ends a running task ([Tasks and paths](#tasks-and-paths)), and the map follows when the structure is switched elsewhere. **All** puts every structure file in `HMI.structures` side by side, each as wide as it is, and the view scrolls sideways. A click on the map of B switches the prototype to B.
 
 ## Structure C: two levels
 
@@ -261,7 +261,7 @@ Done: see [Layout of the tool](#layout-of-the-tool). The line of the running tas
 
 - The pages, rows and levels are described in a structure file. The prototype and the **overview map** both come from it, so that they cannot drift apart.
 - **Overview map** (step 3, done): see [Overview map](#overview-map).
-- **A/B for the information architecture** means two structure files, shown side by side as maps and both operable. The first B is [Structure B](#structure-b-enter-a-page-with-a-press), then [Structure C](#structure-c-two-levels).
+- **A/B for the information architecture** means two structure files, each shown as a map, one at a time or side by side with “All”, and both operable. The first B is [Structure B](#structure-b-enter-a-page-with-a-press), then [Structure C](#structure-c-two-levels).
 
 ### Building blocks, page templates and zones
 
