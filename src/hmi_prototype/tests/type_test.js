@@ -370,6 +370,56 @@ test("type tester: the texts of the pages are made once", () => {
   assert.strictEqual(HMI.scenes.type.pageTexts(), a);
 });
 
+test("a font whose characters do not fit its height is refused, a kept one is dropped at the start", () => {
+  const HMI = load();
+  const good = { id: "ok", height: 3, glyphs: { A: "##.|#..|##." } };
+  assert.ok(HMI.fonts.make(good));
+  const bad = (glyphs, more = {}) => () => HMI.fonts.make(Object.assign({ id: "bad", height: 3, glyphs }, more));
+  assert.throws(bad({ A: "##.|#.." }), /“A” has 2 rows instead of 3/);
+  assert.throws(bad({ A: "##.|#.|##." }), /different widths/);
+  assert.throws(bad({ A: "##.|#x.|##." }), /signs other than/);
+  assert.throws(bad({ A: 5 }), /“A”/);
+  assert.throws(bad({ A: "##.|#..|##." }, { height: 40 }), /40 rows high/);
+  assert.throws(bad({ A: "##.|#..|##." }, { ascent: 4 }), /ascent/);
+  // A font file whose character is too short: refused when loaded.
+  const file = HMI.fonts.toFile(HMI.fonts.get("fixed_5x7")).replace(/"A": "[^"]*"/, '"A": "#####|#...#"');
+  const spec = HMI.fonts.parseFile(file);
+  const before = HMI.fonts.all().length;
+  assert.throws(() => HMI.fonts.add(spec), /“A” has 2 rows instead of 7/);
+  assert.strictEqual(HMI.fonts.all().length, before, "nothing added");
+
+  // Kept in the browser from before the check: left out, and the store rewritten.
+  const store = {};
+  const ls = { getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; } };
+  const sb = { console, performance: { now: () => 0 }, localStorage: ls };
+  sb.window = sb;
+  vm.createContext(sb);
+  vm.runInContext("var HMI = {};", sb);
+  for (const f of ["fonts.js", "fonts/placeholder_3x5.js", "font_loader.js"]) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sb, { filename: f });
+  const keepGood = Object.assign({}, good, { id: "loaded_good", uploaded: true });
+  store.hmi_prototype_fonts = JSON.stringify([Object.assign({}, spec, { id: "loaded_broken" }), keepGood]);
+  sb.HMI.fontLoader.restore();
+  assert.ok(sb.HMI.fonts.get("loaded_good"), "the good one is restored");
+  assert.ok(!sb.HMI.fonts.get("loaded_broken"), "the broken one is left out");
+  eq(JSON.parse(store.hmi_prototype_fonts).map((f) => f.id), ["loaded_good"], "and gone from the store");
+});
+
+test("“Forget” removes everything the tool keeps, the calibration stays", () => {
+  const store = { hmi_prototype: "{\"pxPerMm\":4}", hmi_prototype_settings: "{}", hmi_prototype_fonts: "[]", hmi_prototype_sections: "{}", other_site: "x" };
+  const ls = {
+    get length() { return Object.keys(store).length; },
+    key: (i) => Object.keys(store)[i],
+    getItem: (k) => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: (k) => { delete store[k]; },
+  };
+  const sb = { console, performance: { now: () => 0 }, localStorage: ls, setTimeout, clearTimeout };
+  sb.window = sb;
+  vm.createContext(sb);
+  vm.runInContext("var HMI = {};", sb);
+  vm.runInContext(fs.readFileSync(path.join(root, "store.js"), "utf8"), sb, { filename: "store.js" });
+  sb.HMI.store.clear();
+  eq(Object.keys(store).sort(), ["hmi_prototype", "other_site"]);
+});
+
 let failed = 0;
 for (const t of tests) {
   try { t.fn(); console.log("ok   " + t.name); }
