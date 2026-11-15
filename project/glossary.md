@@ -325,6 +325,8 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Leitprinzipien | guiding principles | The seven principles in the [overview](overview.md) that stand above all single decisions |
 | Meilenstein | milestone | A goal on GitHub that is done when all its issues are closed: M0–M9, T1–T4 and HMI after the priorities and stages of the [project plan](project_plan.md) (E134) |
 | Prüfskript | check script | Script in [`tools/`](../tools/README.md) that checks the repo, e.g. its links (E137, E188) |
+| reiner Code-PR | pure code PR | A PR that changes only files in `src/`, but no `CLAUDE.md` there and not `src/firmware/sdkconfig.defaults`. Claude merges it itself after the review, every other PR is merged by the user (E227, [doc_rules](doc_rules.md#pure-code-prs)) |
+| Review-Subagent | review subagent | A second Claude that the first one starts for a review, with a fresh context: it has not seen the conversation that produced the PR. It reviews every pure code PR before the merge and changes nothing ([review](review.md#part-3--review-of-a-pr), E227) |
 | Stufenplan (Temperatur) | temperature stage plan | The four stages of heating and cooling in the [project plan](project_plan.md), see Stufe |
 | Technik-Review | technical review | Review of whether the parts fit together and what happens when one fails ([review](review.md), E107). Not the documentation review (Doku-Review) |
 | Themendatei | topic file | File that describes the current state of one topic (`type: topic`) |
