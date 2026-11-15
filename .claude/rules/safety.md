@@ -14,7 +14,7 @@ An error in this code can kill animals, and nobody reads it except Claude and th
 
 ## While writing
 
-- **Every rule of section S and of the watchdog sits in the logic part and has a unit test there** (`components/logic/`, `watchdog/logic/`, E225). The hardware side only reads inputs, calls the logic and writes outputs.
+- **Every rule of section S and of the watchdog whose “Counts as met when …” names a unit test sits in the logic part and has that test there** (`components/logic/`, `watchdog/logic/`, E225). The hardware side only reads inputs, calls the logic and writes outputs. A row that names a check of the configuration or a test on the breadboard is proved the way the row says.
 - **Write the test from the row, not from the code.** It covers every case that “Counts as met when …” names for a unit test, and the faults the row names (e.g. no valid time, a missing sensor, a restart in the middle). A test derived from the code repeats its errors.
 - **Never make a check pass by weakening it.** No test deleted, disabled or loosened, no warning switched off, no change to `.github/workflows/` or `sdkconfig.defaults` to get `ci` to pass. If a test looks wrong, compare it with its row. If the row looks wrong, stop and ask.
 - **A requirement row is not changed in a code PR.** If the code shows that a row is wrong or cannot be met, stop: the row changes first, in a PR of its own that the user merges.
