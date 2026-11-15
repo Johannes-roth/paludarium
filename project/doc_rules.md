@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: Rules for the documentation with the three kinds of content, general rules, frontmatter, the overview without index.md, requirement files and where values live, change log and the checklist for the documentation review.
-decisions: [E47, E127, E128, E129, E132, E133, E134, E136, E188, E190]
+description: Rules for the documentation with the three kinds of content, general rules, frontmatter, the overview without index.md, requirement files and where values live, change log, what applies to a pure code PR and the checklist for the documentation review.
+decisions: [E47, E127, E128, E129, E132, E133, E134, E136, E188, E190, E227]
 ---
 # Rules for the documentation
 
@@ -32,7 +32,7 @@ The concept grows organically over many conversations. So that it stays clear an
 5. **If a topic file gets too long or a topic gets big**, it gets its own file in the matching area, with an English name without a number in snake_case (lowercase, words joined with an underscore, e.g. `order_list.md`, E128), and frontmatter with a `description` (see “Frontmatter”).
 6. **Every change to the documentation and the hardware documents** gets an entry in the [change log](../log.md), a change only to code in `src/` gets none (see “Change log”). Git shows when a file changed (`git log -1 -- <file>`). Only the [connection table](../hardware_design/connection_table.md) has a date in the frontmatter (`updated`), because `build.py` writes it into the assembly plan as the “as of” date (E132). Long status lines at the top of the files no longer exist.
 7. **Technical terms** are explained briefly the first time they appear in a file. The [glossary](glossary.md) collects the most important terms for looking up (from part C on German–English, E125), but does not replace the explanation in the file.
-8. **Findings** that violate these rules or are outdated, noticed while working: **unambiguous** ones (only one right solution, nobody has to decide, e.g. a dead link, a term that does not match the glossary, a value that contradicts the connection table) are fixed in the same PR, as a commit of their own, and named in the PR under “Funde”. The content of a decision in [decisions](decisions.md) is never changed on the side. **All others** go to [open_questions](open_questions.md), “Review”, under “Findings for the documentation review”, with the step that works them off or “at the next documentation review”. No finding stays only in the PR or in the chat, they are lost after the merge (E188). Reports of completed reviews are in the [archive](../archive/).
+8. **Findings** that violate these rules or are outdated, noticed while working: **unambiguous** ones (only one right solution, nobody has to decide, e.g. a dead link, a term that does not match the glossary, a value that contradicts the connection table) are fixed in the same PR, as a commit of their own, and named in the PR under “Funde”. The content of a decision in [decisions](decisions.md) is never changed on the side. **All others** go to [open_questions](open_questions.md), “Review”, under “Findings for the documentation review”, with the step that works them off or “at the next documentation review”. No finding stays only in the PR or in the chat, they are lost after the merge (E188). Reports of completed reviews are in the [archive](../archive/). **In the code:** in `src/firmware/` and `src/watchdog/` nothing is fixed on the side, a finding there becomes an issue, so that the review sees one function (E126, E227). A finding in the concept that is noticed in a [pure code PR](#pure-code-prs) goes into a PR of its own or to open_questions, so that the code PR stays one that Claude may merge.
 9. **Material from outside** (manuals, datasheets, photos) is not in the repo. The file that uses it names it in the section “Sources” with a link and records the values we rely on (E129).
 
 ## Conventions
@@ -43,7 +43,7 @@ The conventions follow the model of the **Open Knowledge Format** (OKF, version 
 
 The **frontmatter** is a short block at the very top of the file, between two lines `---`, in **YAML** (a simple notation “key: value”). GitHub shows it as a small table above the text. With it Claude can find and classify files without reading them completely.
 
-**Where:** in every Markdown file in the areas and in `archive/`. Excluded are `log.md`, all `CLAUDE.md` and the README in the root folder.
+**Where:** in every Markdown file in the areas and in `archive/`. Excluded are `log.md`, all `CLAUDE.md` and the README in the root folder. The files in `.claude/` have the frontmatter that Claude Code reads there instead (`paths` in a rule, `name`, `description`, `tools`, `model` and `effort` in a subagent).
 
 | Field | Required | Allowed values | Meaning |
 |---|---|---|---|
@@ -126,6 +126,17 @@ Pattern (placeholders in angle brackets):
 - **Changed** (PR #<number>): …
 ```
 
+## Pure code PRs
+
+A PR that changes only files in `src/`, but no `CLAUDE.md` there and not `src/firmware/sdkconfig.defaults`: `src/CLAUDE.md` holds the rules for the merge, and a safety requirement rests on the settings of the firmware (FW-S09). Claude merges it itself after the review (E227), so it must stay pure: as soon as it changes one of these files or a file outside `src/`, the user merges it. Of the rules above only these apply to it:
+
+- **Requirement IDs** at every constant, every check and in the name of every test (“Requirements”).
+- **The README of the folder** says how the code is laid out and what it does so far, with its frontmatter. Commands are only in [`src/CLAUDE.md`](../src/CLAUDE.md) (rule 1).
+- **Findings** by rule 8, “In the code”.
+- **The PR description,** in German, is the history together with the commits (E190): what changed and why, the decisions Claude made within the concept, what the review found and what was done about it, and what the user should see at the hardware or in the browser.
+
+It gets no entry in `log.md` and names nothing that “goes”: Git shows deleted code. A decision that sets the behavior of the device still gets an E number (E159), and with it the PR is no longer pure.
+
 ## Checklist for the documentation review
 
 The documentation review checks whether the rules above are followed. The checklist grows with it: If a new kind of error is noticed, it is added here.
@@ -140,7 +151,7 @@ The documentation review checks whether the rules above are followed. The checkl
 - [ ] **References in words:** Is there the section or item that a reference names (e.g. the section “ATO” in [open_questions](open_questions.md) or “see above”), and does it say what the reference promises? A link script only checks targets and anchors.
 - [ ] **After splitting, moving or deleting:** Do the heading and introduction still fit the file, and are references such as “in the rest of the document”, “above” or “below” still correct? Does every file explain its abbreviations itself? Is no heading left without content?
 - [ ] **Date:** Is `updated` in the connection table current, and does no other file have an `updated`?
-- [ ] **Statements about the repo:** Do sentences about folders, files, scripts and the way of working (what exists, what is generated from what, how done items are treated) agree with the repo and the rules, also in the `CLAUDE.md` files and the templates in [working_with_claude](working_with_claude.md)?
+- [ ] **Statements about the repo:** Do sentences about folders, files, scripts and the way of working (what exists, what is generated from what, how done items are treated) agree with the repo and the rules, also in the `CLAUDE.md` files, in `.claude/` and in the templates in [working_with_claude](working_with_claude.md)?
 - [ ] **Sources:** Does every file that relies on material from outside name it in the section “Sources” (rule 9), and are origin statements such as “photographed by the user” or “measured” correct?
 - [ ] **File names:** Do the names follow rule 5 (English, snake_case, without a number), also for scripts and tables?
 - [ ] **Comprehensibility:** Can someone new understand every file without knowing the conversations? Are technical terms explained the first time they appear?

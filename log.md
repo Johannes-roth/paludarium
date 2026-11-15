@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-15
+
+- **New** (PR #240, part D, step D3c): safety rules for firmware and watchdog ([`.claude/rules/safety.md`](.claude/rules/safety.md)), the review subagent ([`pr-reviewer`](.claude/agents/pr-reviewer.md)), Claude merges pure code PRs after its review ([`src/CLAUDE.md`](src/CLAUDE.md#review-and-merge)), a confirmation before flashing, D3 done in the [project_plan](project/project_plan.md) (E227, V112).
+
 ## 2026-11-14
 
 - **New** (PR #235, part D, step D3b): skeleton of firmware and watchdog with unit tests and CI (no branch protection: GitHub Free has none for private repos), [`src/CLAUDE.md`](src/CLAUDE.md) with the commands, the format of the serial console as [FW-L09](software_design/requirements/firmware.md#fw-l09) in the [firmware README](src/firmware/README.md#output-on-the-serial-console), D3b done in the [project_plan](project/project_plan.md#part-d-preparation-for-the-code) (E221, E222, E225).
