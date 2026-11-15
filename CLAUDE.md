@@ -20,7 +20,7 @@ From the guiding principles in [`project/overview.md`](project/overview.md#the-g
 4. **After a fault, nothing is made up** (E9).
 5. **Calm Tech:** dark and quiet is the normal state.
 
-Whoever writes or changes firmware that switches the loads checks it against these rules and against the safety requirements in [`software_design/requirements/firmware.md`](software_design/requirements/firmware.md) (section S) and [`watchdog.md`](software_design/requirements/watchdog.md). When in doubt, ask instead of assuming.
+Whoever writes or changes code in `src/firmware/` or `src/watchdog/` checks it against these rules and against the safety requirements in [`software_design/requirements/firmware.md`](software_design/requirements/firmware.md) (section S) and [`watchdog.md`](software_design/requirements/watchdog.md), by the safety rules in [`.claude/rules/safety.md`](.claude/rules/safety.md). When in doubt, ask instead of assuming.
 
 ## Way of working
 
@@ -36,7 +36,7 @@ Whoever writes or changes firmware that switches the loads checks it against the
 - **What a later chat needs belongs in the repo** or in the issue of the task: ideas and plans that later work is to build on are written down at their place before the PR is done, not only the decisions.
 - **The PR names what goes:** everything deleted from the concept or moved to the archive, with the place where its content is now (rule 2 in doc_rules).
 - **Follow the documentation rules from [`project/doc_rules.md`](project/doc_rules.md):** every piece of information in exactly one place, decisions with an E number in [decisions](project/decisions.md), rules for the way of working without one, open questions only in [open_questions](project/open_questions.md), every change to the documentation with a short entry in the change log [`log.md`](log.md) (a PR with only code in `src/`: commits and PR, E190), keep the frontmatter up to date (E127).
-- **Reviews** of a PR run in a fresh chat by [review](project/review.md), “Part 3 · Review of a PR”. **How the user gives tasks** is in [working_with_claude](project/working_with_claude.md).
+- **Review and merge** (E227): a PR that changes only code in `src/` is reviewed by the subagent `pr-reviewer` and then merged by Claude itself ([`src/CLAUDE.md`](src/CLAUDE.md#review-and-merge)). Every other PR is merged by the user, its review runs when the user asks for it ([review](project/review.md), “Part 3 · Review of a PR”). **How the user gives tasks** is in [working_with_claude](project/working_with_claude.md).
 - **No secrets in the repo:** Wi-Fi credentials, backend keys, Matter pairing code belong in a `.env` file or another file that is listed in `.gitignore`.
 
 ## Where to find what
@@ -50,6 +50,7 @@ Everything needed is in the repo, do not search old chats (E189). What is in a f
 - **Project plan (order, priorities):** [`project/project_plan.md`](project/project_plan.md).
 - **Hardware:** Whoever works in `hardware_design/` first reads [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md): what is where there, how `build.py` runs and what applies to orders. Pins, connections and part values are only in [`hardware_design/connection_table.md`](hardware_design/connection_table.md). What the circuit requires from the firmware is in the requirements (below).
 - **Software (only the concept):** [`software_design/`](software_design/): architecture, firmware in [`software_design/firmware/`](software_design/firmware/), platform, Apple Home. The code is in the root folder `src/` (E133): whoever works there first reads [`src/CLAUDE.md`](src/CLAUDE.md), with the commands for building, testing and flashing.
+- **Setup for Claude Code:** `.claude/`: the safety rules for firmware and watchdog (`rules/`), the review subagent (`agents/`) and the confirmation before flashing (`settings.json`).
 - **Requirements:** [`software_design/requirements/`](software_design/requirements/), one file per component. Each rule and its values are only there, the code names the ID at every constant and check ([doc_rules](project/doc_rules.md#requirements)).
 - **Operation on the device and alarms:** [`ux_design/`](ux_design/). **Enclosure, reservoirs, tank:** [`industrial_design/`](industrial_design/).
 - **Check scripts for the repo:** [`tools/`](tools/README.md).
