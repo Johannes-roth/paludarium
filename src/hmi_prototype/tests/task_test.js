@@ -40,7 +40,7 @@ test("turn and press return what they did", () => {
   const HMI = load();
   const sim = new HMI.DeviceSim();
   const nav = new HMI.Navigator(HMI.structures.a, sim, 0);
-  assert.strictEqual(nav.press(100), "WAKE-broken-on-purpose", "the first input in the dark only wakes (E62)");
+  assert.strictEqual(nav.press(100), "wake", "the first input in the dark only wakes (E62)");
   assert.strictEqual(nav.turn(-1, 200), "endstop");
   assert.strictEqual(nav.press(300), "nothing", "a status page without a button (E61)");
   assert.strictEqual(nav.turn(1, 400), "page");
