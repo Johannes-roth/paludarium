@@ -1,8 +1,8 @@
 ---
 type: review
 status: current
-description: Procedure of the technical review in four steps with the checklist by error classes, when steps are repeated, a reference to the documentation review, and the review of a PR in a fresh chat.
-decisions: [E47, E107, E159, E188]
+description: Procedure of the technical review in four steps with the checklist by error classes, when steps are repeated, a reference to the documentation review, and who reviews a PR when, by the review subagent or in a fresh chat.
+decisions: [E47, E107, E159, E188, E227]
 ---
 # Review
 
@@ -111,13 +111,12 @@ The checklist for the documentation review is in [project/doc_rules.md](doc_rule
 
 ## Part 3 · Review of a PR
 
-In a fresh chat, without prior knowledge: you do not know the PR and do not have to like it, look for errors. Required for firmware that switches loads (E159), otherwise when the user asks for it ([working_with_claude](working_with_claude.md#review-in-a-fresh-chat)). Change nothing, push nothing, merge nothing until the user asks for it.
+Whoever wrote something overlooks their own errors. So a PR is reviewed without prior knowledge: by a Claude that has not seen the conversation that produced it.
 
-1. **Prepare:** Find the PR via the REST API (`repos/Johannes-roth/paludarium/pulls`, see `CLAUDE.md`, “Git and GitHub”), check out its branch, check that the PR shows the branch (`CLAUDE.md`, “Git and GitHub”, otherwise that is a finding a)). Read the PR description and its task on `main` (item in [open_questions](open_questions.md), step in the [project_plan](project_plan.md) or issue), with the rules it names.
-2. **Repeat the checks yourself,** do not trust the results in the PR: e.g. `python3 tools/check_links.py`, `build.py --check`, tests. Check the scope with `git diff --stat origin/main...HEAD`.
-3. **Read every changed line.** Pay special attention to safety statements (must, never, only, immediately, limits, conditions, sequences, directions, on/off, safe states), to omissions, to sentences that say something different from what they replace, and to links and references in words.
-4. **Result in the chat, in German:** verdict merge yes or no, then every finding with file, line, why it is wrong and a proposal, sorted by a) must be fixed before the merge, b) should be fixed, c) remark only. A finding that reopens a decided point goes through E159 (3). Also name what you could not check.
-5. **When the user says “Arbeite die Funde ein”:** work a) and b) into the same PR as in rule 8 of [doc_rules](doc_rules.md), run the checks again and extend the PR description with “Nach dem Review ergänzt”.
+- **Who and when:** before Claude merges a PR that changes only code in `src/`, the subagent `pr-reviewer` reviews it ([`src/CLAUDE.md`](../src/CLAUDE.md#review-and-merge), E227). A subagent is a second Claude that the first one starts for one task, with a fresh context of its own. For every other PR the user starts a review when a second look is wanted ([working_with_claude](working_with_claude.md#review-of-a-pr-and-who-merges)): in Claude Code with the subagent, on claude.ai in a fresh chat.
+- **Procedure and report:** [`.claude/agents/pr-reviewer.md`](../.claude/agents/pr-reviewer.md), the one place for both. In Claude Code the file is the instruction of the subagent, in a fresh chat Claude reads it and follows it. The reviewer changes nothing, pushes nothing and merges nothing. Claude Code reads the file at the start of a session: a PR that changes it is reviewed in a new session, otherwise the old version reviews it.
+- **The findings:** the author works a) and b) into the same PR as in rule 8 of [doc_rules](doc_rules.md), runs the checks again and extends the PR description with “Nach dem Review ergänzt”. After a review in a fresh chat this starts when the user says “Arbeite die Funde ein”, and the review chat does it. A finding that reopens a decided point goes through E159 (3). What is still open after the second round goes to the user (E159 (4)).
+- **The procedure grows** like the checklists above: if an error gets past a review and shows up later, its kind is added to step 4 of the procedure.
 
 ---
 

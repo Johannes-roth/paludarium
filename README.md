@@ -37,4 +37,4 @@ The folders ending in `_design` describe the design: what is built and why. The 
 
 ## For Claude
 
-Project context and working rules for Claude Code are in [`CLAUDE.md`](CLAUDE.md), for work in `hardware_design/` also in [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md), for the code in [`src/CLAUDE.md`](src/CLAUDE.md).
+Project context and working rules for Claude Code are in [`CLAUDE.md`](CLAUDE.md), for work in `hardware_design/` also in [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md), for the code in [`src/CLAUDE.md`](src/CLAUDE.md). The setup for Claude Code is in `.claude/`: the safety rules for firmware and watchdog ([`rules/safety.md`](.claude/rules/safety.md)), the review subagent ([`agents/pr-reviewer.md`](.claude/agents/pr-reviewer.md)) and the confirmation before flashing (`settings.json`).
