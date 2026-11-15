@@ -1,5 +1,6 @@
-# CI: builds and tests firmware and watchdog on every pull request and on
-# main (D3b in project/project_plan.md). The job "ci" collects the result:
+# CI: builds and tests firmware and watchdog and runs the tests of the click
+# prototype on every pull request and on main (D3b in project/project_plan.md,
+# issue #238). The job "ci" collects the result:
 # a PR is merged only when it passes (src/CLAUDE.md).
 name: CI
 
@@ -24,6 +25,7 @@ jobs:
     outputs:
       firmware: ${{ steps.paths.outputs.firmware }}
       watchdog: ${{ steps.paths.outputs.watchdog }}
+      hmi: ${{ steps.paths.outputs.hmi }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -36,16 +38,21 @@ jobs:
              || ! changed=$(git diff --name-only "$BASE_SHA" HEAD); then
             echo "firmware=true" >> "$GITHUB_OUTPUT"
             echo "watchdog=true" >> "$GITHUB_OUTPUT"
+            echo "hmi=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "$changed"
           workflow=$(echo "$changed" | grep -c '^\.github/workflows/' || true)
           firmware=$(echo "$changed" | grep -c '^src/firmware/' || true)
           watchdog=$(echo "$changed" | grep -c '^src/watchdog/' || true)
+          # tests/type_test.js reads the interface texts of the glossary.
+          hmi=$(echo "$changed" | grep -c -e '^src/hmi_prototype/' -e '^project/glossary\.md$' || true)
           [ $((workflow + firmware)) -gt 0 ] && fw=true || fw=false
           [ $((workflow + watchdog)) -gt 0 ] && wd=true || wd=false
           echo "firmware=$fw" >> "$GITHUB_OUTPUT"
+          [ $((workflow + hmi)) -gt 0 ] && hp=true || hp=false
           echo "watchdog=$wd" >> "$GITHUB_OUTPUT"
+          echo "hmi=$hp" >> "$GITHUB_OUTPUT"
 
   firmware-tests:
     needs: changes
@@ -92,12 +99,36 @@ jobs:
         working-directory: src/watchdog
         run: make test
 
+  # The tests of the click prototype (src/hmi_prototype/README.md): every file
+  # in tests/ with the Node.js of the runner, no installation. Every file runs,
+  # also after one failed, so that the log shows all of them.
+  hmi-prototype:
+    needs: changes
+    if: needs.changes.outputs.hmi == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Tests of the click prototype
+        working-directory: src/hmi_prototype
+        run: |
+          node --version
+          failed=0
+          count=0
+          for f in tests/*_test.js; do
+            count=$((count + 1))
+            echo "::group::$f"
+            node "$f" || { echo "::error::$f failed"; failed=1; }
+            echo "::endgroup::"
+          done
+          [ "$count" -gt 0 ] || { echo "::error::no test file found"; failed=1; }
+          exit "$failed"
+
   # The check for the merge (src/CLAUDE.md). It passes only when the job
   # "changes" passed and every other job did what "changes" asked for: passed
   # when it had to run, skipped when not. Everything else fails, also a
   # result this script does not know.
   ci:
-    needs: [changes, firmware-tests, firmware-build, watchdog]
+    needs: [changes, firmware-tests, firmware-build, watchdog, hmi-prototype]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -108,6 +139,8 @@ jobs:
           FIRMWARE_TESTS: ${{ needs.firmware-tests.result }}
           FIRMWARE_BUILD: ${{ needs.firmware-build.result }}
           WATCHDOG_JOB: ${{ needs.watchdog.result }}
+          HMI: ${{ needs.changes.outputs.hmi }}
+          HMI_JOB: ${{ needs.hmi-prototype.result }}
         run: |
           failed=0
           # name, result, whether the job had to run (true or false)
@@ -125,5 +158,6 @@ jobs:
           expect firmware-tests "$FIRMWARE_TESTS" "$FIRMWARE"
           expect firmware-build "$FIRMWARE_BUILD" "$FIRMWARE"
           expect watchdog "$WATCHDOG_JOB" "$WATCHDOG"
+          expect hmi-prototype "$HMI_JOB" "$HMI"
           [ "$failed" -eq 0 ] || echo "A job did not do what was expected."
           exit "$failed"

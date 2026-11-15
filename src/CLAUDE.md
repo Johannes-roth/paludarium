@@ -19,6 +19,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 | Flash the firmware and read the console | `src/firmware` | `idf.py -p <port> flash monitor` |
 | Build the watchdog | `src/watchdog` | `make` and `make size` |
 | Unit tests of the watchdog logic | `src/watchdog` | `make test` |
+| Tests of the click prototype | `src/hmi_prototype` | `for f in tests/*_test.js; do node "$f" \|\| break; done` (Node.js, no installation) |
 | Set the fuses of the watchdog, flash it | `src/watchdog` | `make fuses PORT=<port>` first on a new ATtiny, then `make flash PORT=<port>`: it flashes only if the fuses match (WD-09) |
 
 **After a change to `sdkconfig.defaults`** delete `src/firmware/sdkconfig` before building: ESP-IDF generates it only when it is missing, an existing one keeps its old settings ([firmware README](firmware/README.md#layout)).
@@ -27,7 +28,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 ## Done
 
-A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog and runs their unit tests. Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.
+A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog, runs their unit tests and runs the tests of the click prototype in `hmi_prototype/tests/`. Each part runs only when the PR changes it (or the workflow, for the prototype also `project/glossary.md`), on `main` everything runs. Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.
 
 Claude reads the result itself before it reports “done”: `gh api "repos/Johannes-roth/paludarium/actions/runs?head_sha=<sha>"` shows the run of a commit, `…/actions/runs/<id>/jobs` its jobs and steps. The logs themselves are not reachable from claude.ai (the download leads to a host the sandbox does not allow): when a job fails there, repeat its commands from the table above in the sandbox.
 
