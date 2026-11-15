@@ -1,6 +1,7 @@
 // The last choices of the tool, kept so that it opens as it was left (user,
 // 13.11.2026): the variants and the timeout, the marks “decided”, the open
-// tab and the settings of the emulator.
+// tab, the settings of the emulator and whether the overview map shows one
+// structure or all (mapShow).
 //
 // Kept in the storage of the browser (localStorage), automatically after
 // every change. Chrome keeps it for every file opened by double-click on

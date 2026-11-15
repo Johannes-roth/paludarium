@@ -88,6 +88,7 @@
     for (const k of Object.keys(lefts)) lefts[k].hidden = k !== TABS[name] || name === "map";
     HMI.urlState.set("tab", name === "prototype" ? null : name);
     store.save({ tab: name });
+    fitRight(); // the tabs differ in what stands next to the design options
     if (name === "map" && map) map.onShow();
   }
   // Kept for the overview map and the console: a scene key opens its tab.
@@ -254,9 +255,66 @@
   // ---- overview map (step 3), a tab of its own --------------------------------
   const map = HMI.OverviewMap ? new HMI.OverviewMap($("map"), { matrix, scenes, showScene, showTab }) : null;
   if (map) {
+    // Which structure the map shows: the one of the prototype (a click here
+    // switches the prototype too), or all of them side by side.
+    const keys = Object.keys(HMI.structures);
+    const mapSel = u.segmented(
+      keys.map((k) => ({ value: k, label: k.toUpperCase(), title: HMI.structures[k].label + " · also switches the prototype, which ends a running task" }))
+        .concat([{ value: "all", label: "All", title: "Every structure side by side, the view scrolls sideways" }]),
+      store.get("mapShow") === "all" ? "all" : map.current(),
+      (v) => {
+        store.save({ mapShow: v === "all" ? "all" : "one" });
+        if (v !== "all" && scenes.prototype.variant !== v) scenes.prototype.setVariant(v);
+        map.setShow(v === "all" ? "all" : "one");
+      });
+    map.onFollow = (k) => mapSel.set(k);
+    if (store.get("mapShow") === "all") map.setShow("all");
+    if (keys.length > 1) { $("map-structure").appendChild(u.field("Structure", mapSel)); }
     $("map-size").appendChild(u.field("Pictures", u.segmented([
       { value: "2", label: "2 px" }, { value: "3", label: "3 px" }, { value: "4", label: "4 px" },
     ], String(map.cell), (v) => map.setCell(+v))));
+  }
+
+  // The design options are as wide as one drags them at their left edge.
+  // wanted is the width dragged and remembered, shown what the window allows:
+  // the middle keeps MIDDLE px, room for the matrix at 10 px per LED with its
+  // frame, next to the left column where the tab has one. A window made
+  // smaller and larger again gives the wanted width back.
+  const RIGHT = { min: 290, max: 760, start: 360, MIDDLE: 700, LEFT: 270 };
+  let rightWanted = RIGHT.start, rightShown = RIGHT.start;
+  // The page without a classic scrollbar: the handle is measured the same way.
+  const pageW = () => document.documentElement.clientWidth;
+  function fitRight() {
+    const left = tab === "map" ? 0 : RIGHT.LEFT;
+    const most = Math.max(RIGHT.min, Math.min(RIGHT.max, pageW() - left - RIGHT.MIDDLE));
+    rightShown = Math.round(Math.max(RIGHT.min, Math.min(most, rightWanted)));
+    document.documentElement.style.setProperty("--right-w", rightShown + "px");
+    if (map && tab === "map") requestAnimationFrame(() => map.drawArrows());
+  }
+  function keepRight() {
+    try { localStorage.setItem("hmi_prototype_right_w", String(rightWanted)); } catch (err) { /* ignore */ }
+  }
+  {
+    try { rightWanted = +localStorage.getItem("hmi_prototype_right_w") || RIGHT.start; } catch (e) { /* default */ }
+    fitRight();
+    window.addEventListener("resize", fitRight);
+    const h = $("right-resizer");
+    h.addEventListener("pointerdown", (e) => {
+      e.preventDefault();
+      h.setPointerCapture(e.pointerId);
+      h.classList.add("drag"); document.body.classList.add("resizing");
+      let moved = false;
+      const move = (ev) => { moved = true; rightWanted = pageW() - ev.clientX; fitRight(); };
+      // The end keeps the width shown last: a canceled drag has no position,
+      // and a click without a move changes nothing.
+      const up = () => {
+        if (moved) { rightWanted = rightShown; keepRight(); }
+        h.classList.remove("drag"); document.body.classList.remove("resizing");
+        h.removeEventListener("pointermove", move); h.removeEventListener("pointerup", up); h.removeEventListener("pointercancel", up);
+      };
+      h.addEventListener("pointermove", move); h.addEventListener("pointerup", up); h.addEventListener("pointercancel", up);
+    });
+    h.addEventListener("dblclick", () => { rightWanted = RIGHT.start; keepRight(); fitRight(); });
   }
 
   // A switched variant shows at once, on the matrix and on the map.
