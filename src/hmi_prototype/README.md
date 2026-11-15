@@ -55,7 +55,7 @@ The keys work even when a control on the side was used last: every control gives
 | `js/icon_editor.js` | The half “Icons” of the tab: the list of icons, the grid to draw on with its tools, the sizes, the preview on the matrix |
 | `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A further variant is a further file that registers e.g. `HMI.structures.c`, and a `<script>` line in `index.html` |
 | `js/structures/variant_b.js` | **Structure B, “enter a page with a press”:** made from the data of A, see [Structure B](#structure-b-enter-a-page-with-a-press) |
-| `js/structures/variant_c.js` | **Structure C, “two levels”:** the info pages in the carousel, the menu called “Actions”, made from the data of A, see [Structure C](#structure-c-two-levels) |
+| `js/structures/variant_c.js` | **Structure C, “two groups”:** B with the menu split into the groups “Actions” and “Info”, both opened from the carousel, made from the data of B, see [Structure C](#structure-c-two-groups) |
 | `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device. Since step 6 also its own **device time** with time lapse and jumps, time of day, quiet hours, fog plan, measured values, the advance warning of the maintenance and the escalation of warnings and alarms ([Scenarios](#scenarios-and-time-lapse)) |
 | `js/navigator.js` | **Navigation** from the structure file: focus chain, end stop, preselection, waking, timeout and home. It reports every move (page, focus, open, back, end stop, wake) for the transitions. No drawing, so it can be tested without a browser |
 | `js/tasks.js` | **Tasks and paths:** the list of tasks with their situation and goal, the protocol of an attempt (turns, presses, seconds, mistakes) and the search for the shortest path in every structure file. No DOM, so that it can be tested without a browser ([Tasks and paths](#tasks-and-paths)) |
@@ -240,14 +240,14 @@ A tab of its own, made from the same structure file as the prototype, so that ma
 - **Live:** pages that do not exist in the current situation are dim, the station with the focus is framed.
 - **One structure at a time** (user, 15.11.2026: side by side the maps were too narrow): the switch “Structure” at the top of the map shows the map of A, B or C over the whole width. It is the structure of the prototype: a click here switches the prototype too, which ends a running task ([Tasks and paths](#tasks-and-paths)), and the map follows when the structure is switched elsewhere. **All** puts every structure file in `HMI.structures` side by side, each as wide as it is, and the view scrolls sideways. A click on the map of B switches the prototype to B.
 
-## Structure C: two levels
+## Structure C: two groups
 
-The third structure file (user, 15.11.2026: carousel, menu and info are one level more than needed). It compares an idea against the info as a third level (open_questions, “Mental model of the navigation”):
+The third structure file (user, 15.11.2026: carousel, menu and info are one level more than needed). It is a further development of [Structure B](#structure-b-enter-a-page-with-a-press) and compares an idea against the info as a third level (open_questions, “Mental model of the navigation”):
 
-- **The info pages are status pages of the carousel,** after the measured values: Connections, Firmware and uptime, Last restart. They only inform, like the measured values. The row “info” and its “Back” are gone.
-- **What is left of the menu triggers something,** so it is called **“Actions”:** Fog, Refill, Fertilize, Start maintenance. It stays the last page of the carousel, at the right end stop (E60).
-- **Nothing is deeper than level 2** (E60). The price: three more pages between the measured values and “Actions”, so starting fog takes 8 inputs instead of 5 and starting the maintenance 11 instead of 8, while reading the firmware version takes 3 instead of 9. The section “Paths” counts every task in A, B and C.
-- **C is made from the data of A** (`js/structures/variant_c.js`). It does not have “enter a page with a press” of B: the two ideas are independent, a structure with both would be a fourth file.
+- **The menu becomes two groups, both opened from the carousel.** **“Actions”** is what triggers something: Fog, Refill, Fertilize, Maintenance. **“Info”** is what only informs: Connections, Firmware and uptime, Last restart. The carousel ends with “Actions” and then “Info”, at the right end stop.
+- **Nothing is deeper than level 2** (E60): the info was level 3 behind the menu. Every way is as long as in B, and reading the firmware version takes 5 inputs instead of 9. The section “Paths” counts every task in A, B and C.
+- **Everything of B stays:** turning goes over the pages only, a press enters a page with buttons, an action is a page with a title and a button (“Fog” with “Start”).
+- **C is made from the data of B** (`js/structures/variant_c.js`). With “Menu in the pagination: Apart” the wider gap stands before the two groups, not between them.
 
 ## What the prototype is to become
 
@@ -261,7 +261,7 @@ Done: see [Layout of the tool](#layout-of-the-tool). The line of the running tas
 
 - The pages, rows and levels are described in a structure file. The prototype and the **overview map** both come from it, so that they cannot drift apart.
 - **Overview map** (step 3, done): see [Overview map](#overview-map).
-- **A/B for the information architecture** means two structure files, each shown as a map, one at a time or side by side with “All”, and both operable. The first B is [Structure B](#structure-b-enter-a-page-with-a-press), then [Structure C](#structure-c-two-levels).
+- **A/B for the information architecture** means two structure files, each shown as a map, one at a time or side by side with “All”, and both operable. The first B is [Structure B](#structure-b-enter-a-page-with-a-press), then [Structure C](#structure-c-two-groups).
 
 ### Building blocks, page templates and zones
 

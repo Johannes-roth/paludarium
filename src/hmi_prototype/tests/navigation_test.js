@@ -534,23 +534,42 @@ test("chevrons: the view says whether there is a page to turn to, and the last t
   assert.strictEqual(x.nav.view(x.t).nextPage, false, "the menu is the right end stop");
 });
 
-test("C: two levels, the info pages are in the carousel, the menu is “Actions” at the right end stop", () => {
+test("C: B with two groups, “Actions” and “Info” are opened from the carousel, “Info” at the right end stop", () => {
   const x = fresh("c");
   const st = x.HMI.structures.c;
-  assert.ok(!st.rows.info, "no row “info”");
-  assert.ok(Object.values(st.rows).every((r) => r.level <= 2));
-  assert.strictEqual(x.nav.pages("carousel").map((p) => p.id).join(" "), "temperature conductivity connections firmware last_restart menu");
+  assert.ok(st.enter, "a further development of B: a press enters a page");
+  assert.ok(Object.values(st.rows).every((r) => r.level <= 2), "nothing is deeper than level 2 (E60)");
+  assert.strictEqual(x.nav.pages("carousel").map((p) => p.id).join(" "), "temperature conductivity menu info");
   assert.strictEqual(x.nav.pages("menu").map((p) => p.id).join(" "), "back fog refill fertilize start_maintenance");
+  assert.strictEqual(x.nav.pages("info").map((p) => p.id).join(" "), "back connections firmware last_restart");
   x.wake();
-  x.turn(1, 5);
+  x.turn(1, 2);
   assert.strictEqual(x.nav.view(x.t).title, "Actions");
+  x.press();
+  assert.strictEqual(x.nav.focus, "menu/fog", "preselection (E62)");
+  // Like B: “Fog” is a page with the button “Start”, entered with a press.
+  let v = x.nav.view(x.t);
+  assert.strictEqual(v.buttons.map((b) => b.label).join(" "), "Start");
+  x.press();
+  assert.strictEqual(x.nav.focus, "menu/fog/go");
+  x.press();
+  assert.ok(x.sim.is("action:fog"));
+  // Back to the carousel, on to “Info” at the right end stop.
+  x.nav.openAt("carousel/menu", x.t);
+  x.turn(1);
+  assert.strictEqual(x.nav.view(x.t).title, "Info");
   x.turn(1);
   assert.strictEqual(x.lastSound(), "end stop");
   x.press();
-  assert.strictEqual(x.nav.focus, "menu/fog", "preselection (E62)");
+  assert.strictEqual(x.nav.focus, "info/connections");
+  x.turn(-1); x.press();
+  assert.strictEqual(x.nav.focus, "carousel/info", "“Back” leads to the page that opened the row");
   // A and B are untouched by C.
-  assert.ok(x.HMI.structures.a.rows.info && x.HMI.structures.b.rows.info);
-  assert.strictEqual(x.HMI.structures.a.rows.carousel.pages.find((p) => p.id === "menu").title, "Menu");
+  for (const k of ["a", "b"]) {
+    assert.strictEqual(x.HMI.structures[k].rows.info.level, 3);
+    assert.strictEqual(x.HMI.structures[k].rows.carousel.pages.find((p) => p.id === "menu").title, "Menu");
+    assert.ok(x.HMI.structures[k].rows.menu.pages.some((p) => p.id === "info"));
+  }
 });
 
 let failed = 0;

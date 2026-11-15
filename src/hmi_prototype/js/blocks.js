@@ -374,7 +374,7 @@ HMI.blocks = (function () {
       red: TRAFFIC.red, blue: BLUE, white: [1, 1, 1],
     };
     // The gap before each dot: 2 dark LEDs, 5 before the menu when it stands apart.
-    const gaps = v.pages.map((pg, i) => (i === 0 ? 0 : pg.dot === "menu" && o.pag_menu === "apart" ? 5 : 2));
+    const gaps = v.pages.map((pg, i) => (i === 0 ? 0 : pg.dot === "menu" && v.pages[i - 1].dot !== "menu" && o.pag_menu === "apart" ? 5 : 2));
     const total = v.pages.length + gaps.reduce((s, g) => s + g, 0);
     let x = Math.floor((W - total) / 2);
     const y = z.y + z.h - 1;
