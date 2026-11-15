@@ -29,11 +29,19 @@ function texts(md) {
     out.push({
       text: english,
       where,
-      rejected: /^Rejected\b/.test(where),
+      rejected: rejected(where),
       foreign: /not a text of ours/.test(where),
     });
   }
   return out;
+}
+
+// Not a text of the device today: rejected, dropped with a rejected function,
+// an example that stands only on a rejection (V number, no E number), or the
+// counterexample of an unclear label.
+function rejected(where) {
+  if (/^Rejected\b/.test(where) || /\bdropped\b/.test(where) || /^Example of an unclear\b/.test(where)) return true;
+  return /^Example of\b/.test(where) && /\bV\d+\b/.test(where) && !/\bE\d+\b/.test(where);
 }
 
 function file(list) {
@@ -41,7 +49,7 @@ function file(list) {
     "// The interface texts of project/glossary.md, “Interface texts”, for the type",
     "// tester. Written by make_texts.js: do not change it here, change the",
     "// glossary and run node src/hmi_prototype/make_texts.js.",
-    "//   rejected  the glossary names it as rejected",
+    "//   rejected  not a text of the device today: rejected, dropped or a counterexample",
     "//   foreign   not a text of ours, e.g. Apple's own names",
     "\"use strict\";",
     "",
@@ -59,4 +67,4 @@ if (require.main === module) {
   console.log("wrote " + path.relative(process.cwd(), OUT));
 }
 
-module.exports = { build, texts, OUT };
+module.exports = { build, texts, rejected, OUT };
