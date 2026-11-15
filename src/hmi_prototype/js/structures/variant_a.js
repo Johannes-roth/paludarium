@@ -23,6 +23,9 @@
 //              icon    the icon of js/icons/ left of the value or the
 //                      countdown (switch “Icon on status pages”), or one per
 //                      action: { fog: "fog_cloud", … } by the running action
+//              alert   a measured value: the page shows the warning or the
+//                      alarm about it itself and stands at the far left
+//                      meanwhile (switch “Warning about a value”)
 //              when    the page exists only while this condition holds
 //                      (special pages appear only when needed, E60)
 //              title   text, may contain {placeholders} that the simulated
@@ -66,7 +69,9 @@ HMI.structures.a = {
       level: 1,
       pages: [
         {
-          id: "alarm", kind: "special", dot: "alarm", state: "alarm", when: "alarm",
+          // "alarm_page": every alarm, but with the switch “Warning about a
+          // value: On the value page” not the one about a measured value.
+          id: "alarm", kind: "special", dot: "alarm", state: "alarm", when: "alarm_page",
           title: "{alarm_title}", body: "{alarm_body}",
           buttons: [
             { id: "seen", label: "Seen", do: "acknowledge", when: "alarm_unacked" },
@@ -102,8 +107,8 @@ HMI.structures.a = {
           title: "{action_name}", body: "{action_left}",
           buttons: [{ id: "stop", label: "Stop", do: "stop_action" }],
         },
-        { id: "temperature", kind: "status", state: "temperature", icon: "thermometer", title: "Temperature", body: "{temperature}" },
-        { id: "conductivity", kind: "status", state: "conductivity", icon: "wave", title: "Conductivity", body: "{conductivity}" },
+        valuePage("temperature", "Temperature", "thermometer"),
+        valuePage("conductivity", "Conductivity", "wave"),
         { id: "menu", kind: "entry", dot: "menu", title: "Menu", do: "open:menu", opens: true },
       ],
     },
@@ -165,6 +170,19 @@ HMI.structures.a = {
     },
   },
 };
+
+// A status page of a measured value. With the switch “Warning about a value:
+// On the value page” it shows the warning or the alarm about its value itself
+// and has “Seen” meanwhile, like the alarm page (E63): field "alert".
+function valuePage(id, title, icon) {
+  return {
+    id, kind: "status", state: id, alert: id, icon, title, body: "{" + id + "}",
+    buttons: [
+      { id: "seen", label: "Seen", do: "acknowledge", when: "alert_unacked:" + id },
+      { id: "seen_done", label: "Seen", inert: true, when: "alert_acked:" + id },
+    ],
+  };
+}
 
 // A page of the component test with a switch: the label says what a press does (E61).
 function testPage(id, title, body) {

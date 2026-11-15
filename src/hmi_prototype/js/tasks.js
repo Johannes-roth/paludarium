@@ -107,7 +107,8 @@ HMI.tasks = (function () {
       id: "read_firmware", label: "Read the firmware version",
       situation: "Nothing going on, the display is on with the first page of the carousel.",
       setup(sim, nav, t) { awake(nav, t); },
-      goal: (sim, nav) => nav.display === "on" && nav.row === "info" && nav.focus.split("/")[1] === "firmware",
+      // By the page, not the row: in structure C the info is in the carousel.
+      goal: (sim, nav) => nav.display === "on" && nav.focus.split("/")[1] === "firmware",
     },
   ];
   const byId = {};
@@ -285,7 +286,8 @@ HMI.tasks = (function () {
   // Paths of every task in every structure file, worked out once.
   const cache = {};
   function path(structureKey, taskId) {
-    const k = structureKey + "/" + taskId;
+    // The way to “Seen” depends on where a warning about a value is shown.
+    const k = structureKey + "/" + taskId + "/" + (HMI.variants ? HMI.variants.get("alert_place") : "");
     if (!(k in cache)) cache[k] = solve(HMI.structures[structureKey], byId[taskId]);
     return cache[k];
   }

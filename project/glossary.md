@@ -155,6 +155,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | 2. Option | Option 2 | Placeholder for the second option on the alarm page in the diagram of the [interaction concept](../ux_design/interaction_concept.md) |
 | Abbrechen | Cancel | Rejected button of the earlier popup (V41) |
 | Aktion läuft | Action running | Special page while an action runs |
+| Aktionen | Actions | Candidate for the name of the menu when the info is no longer in it, structure C of the [click prototype](../src/hmi_prototype/README.md#structure-c-two-levels) (user, 15.11.2026) |
 | Alarm beenden | End alarm | Rejected label for acknowledging (E63) |
 | Alarm/Warnung | Alarm/Warning | Special page of an alarm or warning |
 | ATO-Fehler | ATO error | Special page after an ATO timeout |
@@ -186,6 +187,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | Leck GPB2 | Leak GPB2 | Example of an unclear label on the device (E113) |
 | Lecksensor | Leak sensor | Page of the component test (E177) |
 | Leitwert | Conductivity | Status page |
+| Leitwert hoch | Conduct. high | Example of an alarm title, in the click prototype |
 | Letzter Neustart | Last restart | Entry of the info menu |
 | Licht kurz an | Light on briefly | Rejected function on the device (V39) |
 | Licht soll an sein | Light should be on | Sensor in Apple Home |
@@ -233,6 +235,8 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
 | Weiterschlafen | Sleep in | Shortcut on the iPhone that resets the day start (E209, [FW-O03](../software_design/requirements/firmware.md#fw-o03)) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
+| zu hoch | too high | Candidate for the alert after a measured value on its status page, instead of a special page ([click prototype](../src/hmi_prototype/README.md#zones-and-building-blocks), user, 15.11.2026) |
+| zu niedrig | too low | As “too high” |
 
 ## Tank and enclosure
 

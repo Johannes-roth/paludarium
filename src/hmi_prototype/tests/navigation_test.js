@@ -10,7 +10,7 @@ const vm = require("vm");
 const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
-const files = ["config.js", "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js"];
+const files = ["config.js", "structures/variant_a.js", "structures/variant_b.js", "structures/variant_c.js", "device_sim.js", "navigator.js"];
 
 function fresh(structure = "a") {
   const sandbox = { console };
@@ -461,6 +461,96 @@ test("B: the overview map can open every station, buttons inside their page", ()
       assert.strictEqual(!!nav.inside, station.split("/").length === 3, station);
     }
   }
+});
+
+// ---- feedback of 15.11.2026: a warning on the page of its value, structure C ----
+
+test("warning about a value, “On the value page”: no page of its own, the status page stands at the far left with “Seen”", () => {
+  const x = fresh();
+  x.sim.alertOnValue = true;
+  x.sim.setAlarm("warning", 0);
+  x.wake();
+  assert.strictEqual(x.nav.focus, "carousel/temperature", "waking shows the most important page (E62)");
+  const ids = x.nav.pages("carousel").map((p) => p.id);
+  assert.ok(!ids.includes("alarm"), "no alarm page");
+  assert.strictEqual(ids[0], "temperature");
+  const v = x.nav.view(x.t);
+  assert.strictEqual(v.title, "Temperature", "the title stays");
+  assert.strictEqual(JSON.stringify(v.alert), JSON.stringify({ dir: "high", color: "yellow" }));
+  assert.strictEqual(v.prevPage, false);
+  x.turn(1);
+  assert.strictEqual(x.nav.focus, "carousel/temperature/seen");
+  x.press();
+  assert.ok(x.sim.alarm.acked);
+  assert.strictEqual(x.nav.focus, "carousel/temperature", "“Seen” is no station any more (E63)");
+  assert.ok(x.nav.view(x.t).buttons[0].inert);
+  assert.ok(x.nav.view(x.t).alert, "acknowledging changes only the button, never the information (E63)");
+});
+
+test("“On the value page”: the page moves to the far left, the focus stays on what one looks at (E63)", () => {
+  const x = fresh();
+  x.sim.alertOnValue = true;
+  x.sim.lockout = true;
+  x.wake();
+  x.turn(1, 3); // lockout → Re-enable → temperature → conductivity
+  assert.strictEqual(x.nav.focus, "carousel/conductivity");
+  x.sim.setAlarm("ec", x.t);
+  x.step();
+  assert.strictEqual(x.nav.focus, "carousel/conductivity");
+  assert.strictEqual(x.nav.pages("carousel").map((p) => p.id).slice(0, 3).join(" "), "conductivity lockout temperature");
+  assert.strictEqual(x.nav.view(x.t).pageIndex, 0);
+  x.sim.setAlarm("", x.t);
+  x.step();
+  assert.strictEqual(x.nav.focus, "carousel/conductivity");
+  assert.strictEqual(x.nav.view(x.t).pageIndex, 2, "back at its place");
+  assert.strictEqual(x.nav.view(x.t).alert, null);
+});
+
+test("“On the value page”: an alarm that is about no value keeps its own page; with “Own page” nothing changes", () => {
+  let x = fresh();
+  x.sim.alertOnValue = true;
+  x.sim.setAlarm("leak", 0);
+  x.wake();
+  assert.strictEqual(x.nav.focus, "carousel/alarm");
+  x = fresh();
+  x.sim.setAlarm("warning", 0);
+  x.wake();
+  assert.strictEqual(x.nav.focus, "carousel/alarm");
+  x.turn(1, 2);
+  assert.strictEqual(x.nav.focus, "carousel/temperature");
+  assert.strictEqual(x.nav.view(x.t).alert, null);
+  assert.strictEqual(x.nav.view(x.t).buttons.length, 0);
+});
+
+test("chevrons: the view says whether there is a page to turn to, and the last turn", () => {
+  const x = fresh();
+  x.wake();
+  let v = x.nav.view(x.t);
+  assert.strictEqual(JSON.stringify([v.prevPage, v.nextPage, v.lastTurn]), "[false,true,null]");
+  x.turn(1);
+  v = x.nav.view(x.t);
+  assert.strictEqual(JSON.stringify([v.prevPage, v.nextPage, v.lastTurn]), JSON.stringify([true, true, { dir: 1, t: x.t }]));
+  x.turn(1);
+  assert.strictEqual(x.nav.view(x.t).nextPage, false, "the menu is the right end stop");
+});
+
+test("C: two levels, the info pages are in the carousel, the menu is “Actions” at the right end stop", () => {
+  const x = fresh("c");
+  const st = x.HMI.structures.c;
+  assert.ok(!st.rows.info, "no row “info”");
+  assert.ok(Object.values(st.rows).every((r) => r.level <= 2));
+  assert.strictEqual(x.nav.pages("carousel").map((p) => p.id).join(" "), "temperature conductivity connections firmware last_restart menu");
+  assert.strictEqual(x.nav.pages("menu").map((p) => p.id).join(" "), "back fog refill fertilize start_maintenance");
+  x.wake();
+  x.turn(1, 5);
+  assert.strictEqual(x.nav.view(x.t).title, "Actions");
+  x.turn(1);
+  assert.strictEqual(x.lastSound(), "end stop");
+  x.press();
+  assert.strictEqual(x.nav.focus, "menu/fog", "preselection (E62)");
+  // A and B are untouched by C.
+  assert.ok(x.HMI.structures.a.rows.info && x.HMI.structures.b.rows.info);
+  assert.strictEqual(x.HMI.structures.a.rows.carousel.pages.find((p) => p.id === "menu").title, "Menu");
 });
 
 let failed = 0;

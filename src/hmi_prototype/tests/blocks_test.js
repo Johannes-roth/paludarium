@@ -11,7 +11,7 @@ const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
 const files = ["config.js", "clock.js", "fonts.js", "fonts/placeholder_3x5.js", "fonts/fixed_4x6.js", "fonts/fixed_5x7.js", "fonts/fixed_5x8.js", "fonts/fixed_6x10.js", "icons.js", "icons/set.js", "variants.js", "layout.js", "motion.js", "blocks.js",
-  "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
+  "structures/variant_a.js", "structures/variant_b.js", "structures/variant_c.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
 
 function load() {
   const sandbox = { console, performance: { now: () => 0 } };
@@ -320,6 +320,134 @@ test("traffic light: red for an alarm, lockout and ATO error, yellow for a warni
   assert.strictEqual(sim.trafficLight(), "red");
   sim.setAlarm(""); sim.lockout = false; sim.setAlarm("leak");
   assert.strictEqual(sim.trafficLight(), "red");
+});
+
+// ---- feedback of 15.11.2026 --------------------------------------------------
+
+// One page of structure A, drawn with the switches o on a fresh device.
+function draw(HMI, o, station, prep, turns = 0) {
+  const sim = new HMI.DeviceSim();
+  const opt = Object.assign(HMI.variants.snapshot(), o);
+  sim.alertOnValue = opt.alert_place === "value";
+  if (prep) prep(sim);
+  const nav = new HMI.Navigator(HMI.structures.a, sim, 0);
+  nav.openAt(station, 0);
+  let t = 0;
+  for (let i = 0; i < turns; i++) nav.turn(1, t += 100);
+  const m = buffer();
+  const v = nav.view(t + 5000);
+  const res = HMI.scenes.prototype.drawView(m, v, sim, opt, t + 5000);
+  return { m, v, res, sim, nav };
+}
+const litCols = (m, y0, y1) => { const c = []; for (let x = 0; x < 64; x++) for (let y = y0; y < y1; y++) if (m.lit(x, y)) { c.push(x); break; } return c; };
+const count = (m) => { let n = 0; for (let y = 0; y < 32; y++) for (let x = 0; x < 64; x++) if (m.lit(x, y)) n++; return n; };
+
+test("switch “Value”: centered, the value has the same room on both sides", () => {
+  const HMI = load();
+  for (const o of [{}, { icon: "left" }, { value: "number", icon: "left" }]) {
+    const l = litCols(draw(HMI, Object.assign({ value_align: "left" }, o), "carousel/temperature").m, 14, 31);
+    const c = litCols(draw(HMI, Object.assign({ value_align: "center" }, o), "carousel/temperature").m, 14, 31);
+    assert.strictEqual(l[0], 2, "left as before");
+    assert.ok(Math.abs(c[0] - (63 - c[c.length - 1])) <= 1, JSON.stringify(o) + ": " + c[0] + " and " + (63 - c[c.length - 1]));
+  }
+});
+
+test("switch “Chevrons”: at the edges only where a turn leads to a page, the page keeps 3 columns free", () => {
+  const HMI = load();
+  const edge = (m, x0) => { let n = 0; for (let x = x0; x < x0 + 3; x++) for (let y = 0; y < 31; y++) if (m.lit(x, y)) n++; return n; };
+  const off = draw(HMI, {}, "carousel/conductivity").m;
+  const mid = draw(HMI, { chevrons: "still" }, "carousel/conductivity");
+  assert.strictEqual(edge(mid.m, 0), 5); assert.strictEqual(edge(mid.m, 61), 5);
+  assert.strictEqual(mid.res.zones.top.x, 3); assert.strictEqual(mid.res.zones.top.w, 58);
+  assert.strictEqual(mid.res.zones.pag.w, 64, "the pagination keeps the whole width");
+  assert.strictEqual(litCols(off, 0, 14)[0], 2); assert.strictEqual(litCols(mid.m, 0, 12)[0], 5, "the title moved in");
+  const first = draw(HMI, { chevrons: "still" }, "carousel/temperature").m;
+  assert.strictEqual(edge(first, 0), 0, "none at the left end stop"); assert.strictEqual(edge(first, 61), 5);
+  const last = draw(HMI, { chevrons: "still" }, "carousel/menu").m;
+  assert.strictEqual(edge(last, 61), 0, "none at the right end stop");
+});
+
+test("chevrons with motion: after a turn the chevron of its direction lights up and moves, then rests", () => {
+  const HMI = load();
+  const sim = new HMI.DeviceSim(), nav = new HMI.Navigator(HMI.structures.a, sim, 0);
+  nav.openAt("carousel/temperature", 0);
+  nav.turn(1, 1000);
+  const at = (t, mode) => { const m = buffer(); HMI.scenes.prototype.drawChrome(m, nav.view(t), sim, Object.assign(HMI.variants.snapshot(), { chevrons: mode }), t); return m; };
+  const y = 15; // the middle of the page with the zones “No bar”
+  const half = 1000 + HMI.blocks.CHEVRON_MS / 2;
+  assert.ok(at(half, "motion").lit(62, y) && !at(half, "motion").lit(63, y), "pulled one LED along");
+  assert.ok(at(half, "motion").px[(y * 64 + 62) * 3] > 0.8, "lit up");
+  assert.ok(at(half, "still").lit(63, y), "“Still” never moves");
+  const rest = at(1000 + HMI.blocks.CHEVRON_MS + 1, "motion");
+  assert.ok(rest.lit(63, y) && rest.px[(y * 64 + 63) * 3] < 0.4, "back at rest");
+  assert.ok(at(half, "motion").lit(0, y), "the other one stays");
+});
+
+test("switch “Buttons: Stacked”: one under the other, the list moves with the focus and says that there is more", () => {
+  const HMI = load();
+  const maint = (s) => s.command("start_maintenance", 0);
+  const rowsOf = (m, y0) => { const r = new Set(); for (let y = y0; y < 31; y++) for (let x = 6; x < 50; x++) if (m.lit(x, y)) r.add(y); return r.size; };
+  const row = draw(HMI, {}, "carousel/maintenance", maint);
+  const st1 = draw(HMI, { buttons: "stack" }, "carousel/maintenance", maint);
+  const z1 = st1.res.zones.bottom;
+  assert.ok(st1.m.lit(z1.x + z1.w - 4, z1.y + z1.h - 2), "9 rows hold one button: more below");
+  assert.strictEqual(JSON.stringify(st1.res.overflow), "{}", "nothing is cut off");
+  const tall = draw(HMI, { buttons: "stack", zones: "0-7-18-1" }, "carousel/maintenance", maint);
+  assert.ok(rowsOf(tall.m, 14) > rowsOf(row.m, 23), "two rows of text");
+  // The third button with the focus: the list has moved, a sign at the top right.
+  const third = draw(HMI, { buttons: "stack", zones: "0-7-18-1" }, "carousel/maintenance", maint, 3);
+  assert.ok(third.v.buttons[2].focus);
+  const z = third.res.zones.bottom;
+  assert.ok(third.m.lit(z.x + z.w - 4, z.y + 1), "more above");
+  assert.ok(!tall.m.lit(z.x + z.w - 4, z.y + 1) && tall.m.lit(z.x + z.w - 4, z.y + z.h - 2), "more below");
+  // The focus “Bright” needs no frame: all three fit into 21 rows, no sign.
+  const all = draw(HMI, { buttons: "stack", zones: "0-5-21-1", focus: "bright" }, "carousel/maintenance", maint);
+  const za = all.res.zones.bottom;
+  assert.ok(!all.m.lit(za.x + za.w - 4, za.y + za.h - 2) && !all.m.lit(za.x + za.w - 4, za.y + 1));
+});
+
+test("switch “What can be pressed”: every look marks buttons and pressed titles without the focus, never a text or a button that is done", () => {
+  const HMI = load();
+  const leak = (s) => s.setAlarm("leak", 0);
+  const plain = count(draw(HMI, {}, "carousel/alarm", leak).m);
+  for (const look of ["box", "brackets", "dotted"]) {
+    assert.ok(count(draw(HMI, { press_look: look }, "carousel/alarm", leak).m) > plain, look + " on buttons");
+    // A status page has nothing to press: it looks the same.
+    assert.strictEqual(count(draw(HMI, { press_look: look }, "carousel/temperature").m), count(draw(HMI, {}, "carousel/temperature").m), look);
+    // After “Seen” the button is done: only “Stop fogger” keeps the look.
+    const acked = (s) => { s.setAlarm("warning", 0); s.command("acknowledge", 0); };
+    assert.strictEqual(count(draw(HMI, { press_look: look }, "carousel/alarm", acked).m), count(draw(HMI, {}, "carousel/alarm", acked).m), look + " on a done button");
+  }
+  // Color: the buttons are no longer gray, the title of the alarm stays white.
+  const c = draw(HMI, { press_look: "color" }, "carousel/alarm", leak).m;
+  let blue = 0, white = 0;
+  for (let y = 0; y < 31; y++) for (let x = 0; x < 64; x++) { const i = (y * 64 + x) * 3; if (c.px[i + 2] > c.px[i] * 2 && c.px[i + 2] > 0.2) blue++; if (y < 14 && c.px[i] > 0.8) white++; }
+  assert.ok(blue > 20 && white > 20);
+  // The focus “Line” on a box lights only the line, not the box.
+  const maint = (s) => s.command("start_maintenance", 0);
+  const b = draw(HMI, { press_look: "box", focus: "underline" }, "carousel/maintenance", maint, 1).m;
+  const zb = HMI.layout.zones("0-14-9-1").bottom;
+  assert.ok(b.px[(zb.y * 64 + 4) * 3] < 0.4 && b.px[((zb.y + 8) * 64 + 4) * 3] > 0.8, "top edge dim, line lit");
+});
+
+test("switch “Warning about a value: On the value page”: the title stays, an arrow or the words after the value", () => {
+  const HMI = load();
+  const warn = (s) => s.setAlarm("warning", 0);
+  const yellow = (m) => { let n = 0; for (let y = 0; y < 31; y++) for (let x = 0; x < 64; x++) { const i = (y * 64 + x) * 3; if (m.px[i] > 0.9 && m.px[i + 1] > 0.6 && m.px[i + 2] === 0) n++; } return n; };
+  const own = draw(HMI, {}, "carousel/temperature", warn);
+  assert.strictEqual(yellow(own.m), 0, "own page: the status page shows nothing of it");
+  const arrow = draw(HMI, { alert_place: "value" }, "carousel/temperature", warn);
+  assert.strictEqual(arrow.v.title, "Temperature");
+  assert.strictEqual(yellow(arrow.m), 9, "the arrow");
+  assert.strictEqual(arrow.res.blocks.bottom, "buttons", "“Seen” has the bottom zone");
+  assert.strictEqual(JSON.stringify(arrow.res.overflow), "{}");
+  const words = draw(HMI, { alert_place: "value", alert_mark: "text" }, "carousel/temperature", warn);
+  assert.ok(yellow(words.m) > 30);
+  assert.strictEqual(JSON.stringify(words.res.overflow), "{}", "the unit is left out where the line is full");
+  // An arrow down for a value that is too low.
+  const low = draw(HMI, { alert_place: "value" }, "carousel/temperature", (s) => { s.setAlarm("warning", 0); s.alarm.dir = "low"; });
+  assert.notDeepStrictEqual(Array.from(low.m.px), Array.from(arrow.m.px));
+  assert.strictEqual(yellow(low.m), yellow(arrow.m));
 });
 
 let failed = 0;

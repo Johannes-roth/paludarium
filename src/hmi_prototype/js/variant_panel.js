@@ -60,7 +60,7 @@ HMI.variantPanel = (function () {
     const syncMark = decidable(zf, "zones", label);
     sec.body.appendChild(zf);
 
-    const NAMES = [["bar", "Status bar", 0, 10], ["top", "Top", 0, 20], ["bottom", "Bottom", 0, 16], ["pag", "Pagination", 0, 2]];
+    const NAMES = [["bar", "Status bar", 0, 10], ["top", "Top", 0, 20], ["bottom", "Bottom", 0, 24], ["pag", "Pagination", 0, 2]];
     const sliders = {};
     for (const [key, name, min, max] of NAMES) {
       sliders[key] = u.slider(name, { min, max, value: 0 }, (n) => n + (n === 1 ? " row" : " rows"), (n) => {

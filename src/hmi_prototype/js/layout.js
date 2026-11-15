@@ -15,16 +15,20 @@ HMI.layout = (function () {
   const W = HMI.config.WIDTH, H = HMI.config.HEIGHT;
 
   // { bar, top, middle, bottom, pag }, each { name, x, y, w, h }, h may be 0.
-  function zones(spec) {
+  // inset: columns kept free at the left and the right of the page, for the
+  // chevrons (INSET). The status bar and the pagination keep the whole width.
+  const INSET = 3;
+  function zones(spec, inset = 0) {
     const z = typeof spec === "string" ? HMI.variants.parseZones(spec) : spec;
     const middle = H - z.bar - z.top - z.bottom - z.pag;
     let y = 0;
     const strip = (name, h) => { const r = { name, x: 0, y, w: W, h }; y += h; return r; };
     const out = {};
     out.bar = strip("bar", z.bar);
-    out.top = strip("top", z.top);
-    out.middle = strip("middle", middle);
-    out.bottom = strip("bottom", z.bottom);
+    const page = (name, h) => Object.assign(strip(name, h), { x: inset, w: W - 2 * inset });
+    out.top = page("top", z.top);
+    out.middle = page("middle", middle);
+    out.bottom = page("bottom", z.bottom);
     out.pag = z.pag ? strip("pag", z.pag) : { name: "pag", x: 0, y: H - 1, w: W, h: 1, overlay: true };
     return out;
   }
@@ -57,5 +61,8 @@ HMI.layout = (function () {
     return { zone: { top: Z.top, middle, bottom: null }, blocks: { top: tpl.top, middle: tpl.middle, bottom: tpl.middle + " (no buttons)" } };
   }
 
-  return { zones, TEMPLATES, templateOf, placement };
+  // The zones for a set of switches: narrower with the chevrons.
+  const zonesFor = (o) => zones(o.zones, o.chevrons && o.chevrons !== "off" ? INSET : 0);
+
+  return { zones, zonesFor, INSET, TEMPLATES, templateOf, placement };
 })();

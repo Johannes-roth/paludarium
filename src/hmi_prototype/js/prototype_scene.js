@@ -42,6 +42,7 @@ HMI.scenes.prototype = class {
     n.pagHoldMs = Number(V.get("pag_hold_ms"));
     n.pagOutMs = Number(V.get("pag_out_ms"));
     n.warningHolds = V.get("warning_awake") === "yes";
+    this.sim.alertOnValue = V.get("alert_place") === "value";
   }
 
   turn(dir) { this.input("turn", dir); }
@@ -155,10 +156,11 @@ HMI.scenes.prototype = class {
     const err = u.section("situation_errors", "Alarms and errors", true);
     this.ui.alarm = u.segmented([
       { value: "", label: "None" },
-      { value: "warning", label: "Warning", title: "Warning “Temp. high”" },
+      { value: "warning", label: "Warn T", title: "Warning “Temp. high”, about the temperature" },
+      { value: "ec", label: "Warn EC", title: "Warning “Conduct. high”, about the conductivity" },
       { value: "leak", label: "Alarm", title: "Alarm “Water in device”, with a second button" },
     ], "", (v) => this.sim.setAlarm(v, now()));
-    err.body.appendChild(u.field("Alarm", this.ui.alarm, "Warning “Temp. high” · alarm “Water in device”"));
+    err.body.appendChild(u.field("Alarm", this.ui.alarm, "Warnings “Temp. high” and “Conduct. high” · alarm “Water in device”"));
     this.ui.lockout = u.toggle("Watchdog lockout", false, (v) => { this.sim.lockout = v; this.sim.note(v ? "watchdog lockout" : "lockout cleared"); });
     this.ui.ato = u.toggle("ATO error", false, (v) => { this.sim.atoError = v; this.sim.note(v ? "ATO error" : "ATO error cleared"); });
     err.body.appendChild(this.ui.lockout);
@@ -276,7 +278,7 @@ HMI.scenes.prototype = class {
     if (v.display === "dark") {
       this.drawIdle(m, t, o);
       this.motion.reset();
-      this.lastFrame = { zones: HMI.layout.zones(o.zones), template: null, overflow: {} };
+      this.lastFrame = { zones: HMI.layout.zonesFor(o), template: null, overflow: {} };
       return;
     }
     // The page into a picture of its own, the transition puts it onto the
@@ -312,7 +314,7 @@ HMI.scenes.prototype = class {
   // opts.noMark: the focus mark is only noted (focusRect), the glide draws it.
   static drawPage(m, v, sim, o, t, k = 1, opts = {}) {
     const B = HMI.blocks, L = HMI.layout;
-    const Z = L.zones(o.zones);
+    const Z = L.zonesFor(o);
     const name = L.templateOf(v.page);
     const tpl = L.TEMPLATES[name];
     const p = B.painter(m, k, 0, HMI.fonts.forSwitch(o.font));
@@ -330,11 +332,12 @@ HMI.scenes.prototype = class {
   // What is on every page and stays where it is during a transition: the
   // status bar, the pagination, the maintenance indicator, the status pixels.
   static drawChrome(m, v, sim, o, t, k = 1) {
-    const B = HMI.blocks, Z = HMI.layout.zones(o.zones);
+    const B = HMI.blocks, Z = HMI.layout.zonesFor(o);
     const q = B.painter(m, k, 0, HMI.fonts.forSwitch(o.font));
     q.clip(Z.bar); B.statusBar(q, Z.bar, v, sim, o, t);
     q.clip(Z.pag); B.pagination(q, Z.pag, v, sim, o);
     q.clip(null);
+    B.chevrons(q, Z, v, sim, o, t);
     B.maintenance(q, v, sim, o, t);
     B.statusPixels(q, v, sim, o, t);
     return { overflow: q.overflow };

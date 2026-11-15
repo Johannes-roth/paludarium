@@ -28,6 +28,9 @@ HMI.DeviceSim = class {
     this.testPart = null;       // part of the component test that is on
     this.testUntil = null;      // parts that stop by themselves (dose, self-test)
     this.foggerStopped = false; // “Stop fogger” at the leak (E156)
+    // Switch “Warning about a value” (variants.js): the status page of a
+    // measured value shows the warning about it, there is no page of its own.
+    this.alertOnValue = !!(HMI.variants && HMI.variants.get("alert_place") === "value");
     this.events = [];           // messages for the left column, with the time of day
     this.sounds = [];           // sounds the device makes by itself, { sound, t } on the clock
 
@@ -90,7 +93,8 @@ HMI.DeviceSim = class {
 
   // Alarms the left column of the tool can raise. Texts are examples from the glossary.
   static ALARMS = {
-    warning: { level: "warning", title: "Temp. high", body: "28.4 °C", second: null, topic: "temperature" },
+    warning: { level: "warning", title: "Temp. high", body: "28.4 °C", second: null, topic: "temperature", dir: "high" },
+    ec: { level: "warning", title: "Conduct. high", body: "", second: null, topic: "conductivity", dir: "high" },
     leak: { level: "alarm", title: "Water in device", body: "", second: "Stop fogger" },
   };
 
@@ -210,6 +214,13 @@ HMI.DeviceSim = class {
     const [key, arg] = name.split(":");
     switch (key) {
       case "alarm": return !!this.alarm;
+      // Switch “Warning about a value” (alertOnValue): a warning or an alarm
+      // about a measured value has no page of its own, the status page of
+      // the value shows it. Every other alarm keeps its page.
+      case "alarm_page": return !!this.alarm && !this.onValue();
+      case "alert": return this.onValue() && this.alarm.topic === arg;
+      case "alert_unacked": return this.onValue() && this.alarm.topic === arg && !this.alarm.acked;
+      case "alert_acked": return this.onValue() && this.alarm.topic === arg && this.alarm.acked;
       case "alarm_unacked": return !!this.alarm && !this.alarm.acked;
       case "alarm_acked": return !!this.alarm && this.alarm.acked;
       case "alarm_second": return !!this.alarm && !!this.alarm.second && !this.foggerStopped;
@@ -220,6 +231,14 @@ HMI.DeviceSim = class {
       case "test_on": return this.testPart === arg;
       default: throw new Error("unknown condition: " + name);
     }
+  }
+
+  onValue() { return !!this.alertOnValue && !!this.alarm && !!this.alarm.topic; }
+  // The alert of a measured value for its status page: which way it is off
+  // and the color of its level.
+  alertOf(topic) {
+    const a = this.alarm;
+    return a && a.topic === topic ? { dir: a.dir || "high", color: a.level === "warning" ? "yellow" : "red" } : null;
   }
 
   // Remaining and total time of a clock, for the countdown bar (blocks.js).
@@ -265,7 +284,7 @@ HMI.DeviceSim = class {
       case "alarm_title": return this.alarm ? this.alarm.title : "";
       case "alarm_body":
         if (!this.alarm) return "";
-        return this.alarm.topic === "temperature" ? this.text("temperature") : this.alarm.body;
+        return this.alarm.topic ? this.text(this.alarm.topic) : this.alarm.body;
       case "alarm_second": return this.alarm && this.alarm.second ? this.alarm.second : "";
       case "maintenance_left": return this.maintenanceUntil === null ? "" : HMI.DeviceSim.clock(this.maintenanceUntil - now);
       case "maintenance_state": return this.maintenanceUntil === null ? "" : "running";
@@ -394,6 +413,12 @@ HMI.DeviceSim = class {
       return;
     }
     switch (key) {
+      case "alarm_page": this.setAlarm(this.alertOnValue ? "leak" : "warning"); return;
+      case "alert": case "alert_unacked": case "alert_acked":
+        this.alertOnValue = true;
+        this.setAlarm(arg === "conductivity" ? "ec" : "warning");
+        if (key === "alert_acked") this.command("acknowledge", now);
+        return;
       case "alarm": case "alarm_unacked": this.setAlarm(this.alarm ? (this.alarm.second ? "leak" : "warning") : "warning"); return;
       case "alarm_acked": if (!this.alarm) this.setAlarm("warning"); this.command("acknowledge", now); return;
       case "alarm_second": this.setAlarm("leak"); return;
