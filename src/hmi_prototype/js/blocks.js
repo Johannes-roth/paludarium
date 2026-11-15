@@ -140,8 +140,13 @@ HMI.blocks = (function () {
 
   // The icon of a page (js/icons/, step 7b) in the largest size no higher
   // than `want`, or null when the page names none or the icon is missing.
+  // The size that fits, or the one the page names in iconKey (the preview of
+  // the icon editor shows the size being drawn).
   function iconBitmap(v, want) {
-    return v.icon && HMI.icons ? HMI.icons.pick(v.icon, want) : null;
+    if (!v.icon || !HMI.icons) return null;
+    const i = v.iconKey ? HMI.icons.get(v.icon) : null;
+    if (i && i.sizes[v.iconKey]) return i.sizes[v.iconKey];
+    return HMI.icons.pick(v.icon, want);
   }
 
   // Draws the icon of the page into a box `size` rows high, centered in it,

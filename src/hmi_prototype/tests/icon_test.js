@@ -10,7 +10,7 @@ const vm = require("vm");
 const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
-const files = ["config.js", "clock.js", "fonts.js", "fonts/placeholder_3x5.js", "icons.js", "icons/set.js", "variants.js", "layout.js", "motion.js", "blocks.js",
+const files = ["config.js", "clock.js", "fonts.js", "fonts/placeholder_3x5.js", "fonts/fixed_4x6.js", "fonts/fixed_5x7.js", "fonts/fixed_5x8.js", "fonts/fixed_6x10.js", "icons.js", "icons/set.js", "variants.js", "layout.js", "motion.js", "blocks.js",
   "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js", "icon_editor.js"];
 
 // A browser store in memory, so that keeping and restoring can be tested.
@@ -281,6 +281,44 @@ test("an icon file: a broken one and one with an id twice are refused, the set s
   assert.throws(() => HMI.icons.load(HMI.icons.parseFile(one + "\n" + one)), /two icons have the id/);
   assert.strictEqual(HMI.icons.all().length, n);
   assert.ok(!HMI.icons.edited);
+});
+
+test("the preview “Status” shows the size being drawn in every font and value", () => {
+  const HMI = load();
+  for (const font of HMI.fonts.all().map((f) => f.id)) {
+    for (const value of ["normal", "large", "number"]) {
+      HMI.variants.set("font", font);
+      HMI.variants.set("value", value);
+      for (const icon of HMI.icons.all()) {
+        for (const b of HMI.icons.bitmaps(icon)) {
+          const key = b.w + "x" + b.h;
+          const ed = editor(HMI, { icon: icon.id, size: key, preview: "status" });
+          const m = buffer();
+          ed.draw(m, 0);
+          // Rows with lit gray pixels in the columns of the icon, from x = 2.
+          const rows = new Set();
+          for (let y = 9; y < 32; y++) for (let x = 2; x < 2 + b.w; x++) {
+            const i = (y * 64 + x) * 3;
+            if (Math.abs(m.px[i] - 0.4) < 0.01 && Math.abs(m.px[i + 1] - 0.4) < 0.01) rows.add(y);
+          }
+          const want = b.rows.filter((r) => r.includes("#")).length;
+          assert.strictEqual(rows.size, want, font + ", " + value + ": " + icon.id + " " + key + " shows " + rows.size + " lit rows, drawn has " + want);
+        }
+      }
+    }
+  }
+});
+
+test("“Back to the set of the repo” also forgets the set kept in the browser", () => {
+  const store = memoryStore();
+  const HMI = load(store);
+  HMI.icons.rename("drop", "Water drop");
+  assert.ok(store.store.hmi_prototype_icons);
+  HMI.icons.backToRepo();
+  assert.ok(!("hmi_prototype_icons" in store.store));
+  const H2 = load(memoryStore(store.store));
+  H2.icons.restore();
+  assert.ok(!H2.icons.edited, "after a reload the repo set");
 });
 
 let failed = 0;
