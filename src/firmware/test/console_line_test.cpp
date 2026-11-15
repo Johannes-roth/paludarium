@@ -83,6 +83,34 @@ TEST(ConsoleLine, FW_L09_too_long_line_drops_whole_pairs_and_says_so) {
             text.size());
 }
 
+TEST(ConsoleLine, FW_L09_pair_at_the_exact_length_limit_is_kept) {
+  // The room for the mark that says pairs were left out is part of the
+  // limit, so that a line with the mark is never longer than kMaxLength.
+  const std::string start = "PAL 1 test edge";
+  const std::string mark = " trunc=1";
+  // " k=" and a value that bring the line exactly to the limit for a line
+  // without the mark.
+  const std::string value(
+      ConsoleLine::kMaxLength - mark.size() - start.size() - 3, 'x');
+
+  // The pair that lands exactly on the limit is kept.
+  ConsoleLine at_limit(1, "test", "edge");
+  at_limit.add("k", value);
+  EXPECT_EQ(std::string(at_limit.c_str()), start + " k=" + value);
+
+  // A pair after it is left out: the line is then exactly kMaxLength long.
+  ConsoleLine full(1, "test", "edge");
+  full.add("k", value).add("z", "1");
+  const std::string full_text = full.c_str();
+  EXPECT_EQ(full_text, start + " k=" + value + mark);
+  EXPECT_EQ(full_text.size(), ConsoleLine::kMaxLength);
+
+  // One character more and the pair is left out.
+  ConsoleLine over(1, "test", "edge");
+  over.add("k", value + "x");
+  EXPECT_EQ(std::string(over.c_str()), start + mark);
+}
+
 TEST(ConsoleLine, FW_L09_pairs_after_a_dropped_one_are_dropped_too) {
   ConsoleLine line(1, "test", "order");
   line.add("big", std::string(200, 'x')).add("small", "1");
