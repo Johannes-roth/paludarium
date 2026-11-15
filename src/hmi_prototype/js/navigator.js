@@ -434,6 +434,8 @@ HMI.Navigator = class {
       pages: this.pages(this.row),
       pageIndex: this.pageIndex,
       countdown: page.countdown ? this.sim.countdown(page.countdown, now) : null,
+      // The icon of the page, by the running action where it has one per action.
+      icon: page.icon && typeof page.icon === "object" ? (this.sim.action ? page.icon[this.sim.action.id] || null : null) : page.icon || null,
       backTo: page.kind === "back" ? this.backTarget(now) : null,
       paginationAlpha: pagAlpha,
     };

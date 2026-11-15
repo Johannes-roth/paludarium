@@ -20,6 +20,9 @@
 //                      which zone. Without it the kind decides
 //              countdown  a clock of the simulated device whose remaining
 //                      time the template “action” shows as a bar
+//              icon    the icon of js/icons/ left of the value or the
+//                      countdown (switch “Icon on status pages”), or one per
+//                      action: { fog: "fog_cloud", … } by the running action
 //              when    the page exists only while this condition holds
 //                      (special pages appear only when needed, E60)
 //              title   text, may contain {placeholders} that the simulated
@@ -85,7 +88,7 @@ HMI.structures.a = {
         },
         {
           id: "maintenance", kind: "special", dot: "blue", when: "maintenance",
-          template: "action", countdown: "maintenance",
+          template: "action", countdown: "maintenance", icon: "wrench",
           title: "Maintenance", body: "{maintenance_left}",
           buttons: [
             { id: "extend", label: "+30 min", do: "extend_maintenance" },
@@ -95,12 +98,12 @@ HMI.structures.a = {
         },
         {
           id: "action", kind: "special", dot: "white", when: "action",
-          template: "action", countdown: "action",
+          template: "action", countdown: "action", icon: { fog: "fog_cloud", refill: "drop", fertilize: "fertilizer" },
           title: "{action_name}", body: "{action_left}",
           buttons: [{ id: "stop", label: "Stop", do: "stop_action" }],
         },
-        { id: "temperature", kind: "status", state: "temperature", title: "Temperature", body: "{temperature}" },
-        { id: "conductivity", kind: "status", state: "conductivity", title: "Conductivity", body: "{conductivity}" },
+        { id: "temperature", kind: "status", state: "temperature", icon: "thermometer", title: "Temperature", body: "{temperature}" },
+        { id: "conductivity", kind: "status", state: "conductivity", icon: "wave", title: "Conductivity", body: "{conductivity}" },
         { id: "menu", kind: "entry", dot: "menu", title: "Menu", do: "open:menu", opens: true },
       ],
     },

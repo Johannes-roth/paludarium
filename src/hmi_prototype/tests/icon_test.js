@@ -1,0 +1,167 @@
+// Tests of the icons and the icon editor's data (step 7b), on the computer
+// without a browser:
+//   node src/hmi_prototype/tests/icon_test.js
+// The painting with the mouse needs the browser and is not tested here.
+"use strict";
+
+const fs = require("fs");
+const path = require("path");
+const vm = require("vm");
+const assert = require("assert");
+
+const root = path.join(__dirname, "..", "js");
+const files = ["config.js", "clock.js", "fonts.js", "fonts/placeholder_3x5.js", "icons.js", "icons/set.js", "variants.js", "layout.js", "motion.js", "blocks.js",
+  "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
+
+function load() {
+  const sandbox = { console, performance: { now: () => 0 } };
+  sandbox.window = sandbox;
+  vm.createContext(sandbox);
+  for (const f of files) vm.runInContext(fs.readFileSync(path.join(root, f), "utf8"), sandbox, { filename: f });
+  return sandbox.HMI;
+}
+
+function buffer() {
+  const px = new Float32Array(64 * 32 * 3);
+  return {
+    w: 64, h: 32, px,
+    clear() { px.fill(0); },
+    set(x, y, r, g, b) {
+      if (x < 0 || y < 0 || x >= 64 || y >= 32) return;
+      const i = (y * 64 + x) * 3; px[i] = r; px[i + 1] = g; px[i + 2] = b;
+    },
+    lit(x, y) { const i = (y * 64 + x) * 3; return px[i] + px[i + 1] + px[i + 2] > 0; },
+  };
+}
+
+// Values from the sandbox are arrays of another realm: compared as JSON.
+const eq = (a, b, m) => assert.deepStrictEqual(JSON.parse(JSON.stringify(a)), JSON.parse(JSON.stringify(b)), m);
+
+// The page of a structure as the navigator shows it, in the example state of the map.
+function view(HMI, at, sim) {
+  sim = sim || HMI.DeviceSim.example(0);
+  const nav = new HMI.Navigator(HMI.structures.a, sim, 0);
+  nav.openAt(at, 0);
+  return { v: nav.view(0), sim };
+}
+
+const tests = [];
+const test = (name, fn) => tests.push({ name, fn });
+
+test("the set of the repo: every size of every icon has rows of one width", () => {
+  const HMI = load();
+  const ids = HMI.icons.all().map((i) => i.id);
+  assert.ok(ids.length >= 6);
+  assert.strictEqual(new Set(ids).size, ids.length, "ids unique");
+  for (const i of HMI.icons.all()) {
+    for (const [key, b] of Object.entries(i.sizes)) {
+      assert.strictEqual(key, b.w + "x" + b.h, i.id);
+      for (const r of b.rows) assert.ok(r.length === b.w && /^[#.]+$/.test(r), i.id + " " + key);
+      assert.ok(b.rows.some((r) => r.includes("#")), i.id + " " + key + " is not empty");
+    }
+  }
+  assert.strictEqual(HMI.icons.edited, false);
+});
+
+test("every icon a page names is in the set", () => {
+  const HMI = load();
+  for (const key of Object.keys(HMI.structures)) {
+    for (const row of Object.values(HMI.structures[key].rows)) {
+      for (const p of row.pages) {
+        if (!p.icon) continue;
+        const names = typeof p.icon === "object" ? Object.values(p.icon) : [p.icon];
+        for (const n of names) assert.ok(HMI.icons.get(n), key + " " + p.id + ": " + n);
+      }
+    }
+  }
+});
+
+test("the page of a running action takes the icon of that action, without one none", () => {
+  const HMI = load();
+  const { v, sim } = view(HMI, "carousel/action");
+  assert.strictEqual(sim.action.id, "fog");
+  assert.strictEqual(v.icon, "fog_cloud");
+  sim.action.id = "refill";
+  assert.strictEqual(view(HMI, "carousel/action", sim).v.icon, "drop");
+  assert.strictEqual(view(HMI, "carousel/temperature").v.icon, "thermometer");
+  assert.strictEqual(view(HMI, "menu/fog").v.icon, null);
+});
+
+test("pick: the largest size that fits, else the smallest", () => {
+  const HMI = load();
+  assert.strictEqual(HMI.icons.pick("thermometer", 7).h, 7);
+  assert.strictEqual(HMI.icons.pick("thermometer", 9).h, 7);
+  assert.strictEqual(HMI.icons.pick("thermometer", 10).h, 10);
+  assert.strictEqual(HMI.icons.pick("thermometer", 4).h, 7, "nothing fits: the smallest, it overflows");
+  assert.strictEqual(HMI.icons.pick("nothing", 7), null);
+});
+
+test("the set file is written exactly as the editor saves it, and reads back", () => {
+  const HMI = load();
+  const file = fs.readFileSync(path.join(root, "icons", "set.js"), "utf8");
+  assert.strictEqual(HMI.icons.toFile(), file, "js/icons/set.js is in the format of “Save icons as file”");
+  const specs = HMI.icons.parseFile(file);
+  eq(specs.map((s) => s.id), HMI.icons.all().map((i) => i.id));
+  eq(specs[0].sizes["5x7"].split("|"), HMI.icons.get(specs[0].id).sizes["5x7"].rows);
+  assert.throws(() => HMI.icons.parseFile("HMI.fonts.add({})"), /not an icon file/);
+});
+
+test("editing: a change marks the set as drawn here, “Back to the set of the repo” undoes it", () => {
+  const HMI = load();
+  const before = HMI.icons.get("drop").sizes["5x7"].rows.join("|");
+  HMI.icons.setRows("drop", "5x7", ["#####", "#####", "#####", "#####", "#####", "#####", "#####"]);
+  assert.strictEqual(HMI.icons.edited, true);
+  assert.strictEqual(HMI.icons.get("drop").sizes["5x7"].rows[0], "#####");
+  HMI.icons.create("leaf", "Leaf");
+  assert.ok(HMI.icons.get("leaf").sizes["7x7"]);
+  HMI.icons.backToRepo();
+  assert.strictEqual(HMI.icons.edited, false);
+  assert.strictEqual(HMI.icons.get("drop").sizes["5x7"].rows.join("|"), before);
+  assert.strictEqual(HMI.icons.get("leaf"), null);
+});
+
+test("a new size starts from the nearest one, scaled; the last size is not removed", () => {
+  const HMI = load();
+  const key = HMI.icons.addSize("drop", 10, 14);
+  assert.strictEqual(key, "10x14");
+  const b = HMI.icons.get("drop").sizes[key];
+  const small = HMI.icons.get("drop").sizes["5x7"];
+  assert.strictEqual(b.rows.length, 14);
+  assert.strictEqual(b.rows[0].length, 10);
+  for (let r = 0; r < 14; r++) for (let c = 0; c < 10; c++) {
+    assert.strictEqual(b.rows[r][c], small.rows[Math.floor(r / 2)][Math.floor(c / 2)], "pixel " + c + "," + r);
+  }
+  HMI.icons.removeSize("drop", "10x14");
+  HMI.icons.removeSize("drop", "5x7");
+  eq(Object.keys(HMI.icons.get("drop").sizes), ["5x7"], "one size stays");
+});
+
+test("on the status page the icon replaces the placeholder box, a page without icon keeps the box", () => {
+  const HMI = load();
+  const o = Object.assign(HMI.variants.snapshot(), { icon: "left" });
+  const { v, sim } = view(HMI, "carousel/temperature");
+  const m = buffer();
+  HMI.scenes.prototype.drawView(m, v, sim, o, 0);
+  // The 5 × 7 thermometer from x = 2: its top pixel in the middle column,
+  // the corner of a box would be lit at x = 2 on the same row.
+  const b = HMI.icons.pick("thermometer", 7);
+  const top = [...Array(32).keys()].find((y) => y >= 14 && m.lit(4, y)); // below the title
+  assert.ok(top !== undefined, "the thermometer is drawn");
+  assert.ok(!m.lit(2, top), "no box corner");
+  assert.strictEqual(b.rows[0], "..#..");
+  // Without an icon of its own: the placeholder box with the letter.
+  const w = view(HMI, "carousel/temperature");
+  w.v.icon = null;
+  const m2 = buffer();
+  HMI.scenes.prototype.drawView(m2, w.v, w.sim, o, 0);
+  const top2 = [...Array(32).keys()].find((y) => y >= 14 && m2.lit(2, y));
+  assert.ok(m2.lit(2, top2) && m2.lit(8, top2), "the box: its top edge 7 LEDs wide");
+});
+
+let failed = 0;
+for (const t of tests) {
+  try { t.fn(); console.log("ok   " + t.name); }
+  catch (e) { failed++; console.log("FAIL " + t.name + "\n     " + e.message); }
+}
+console.log(failed ? failed + " of " + tests.length + " failed" : "all " + tests.length + " passed");
+process.exit(failed ? 1 : 0);

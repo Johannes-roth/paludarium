@@ -138,9 +138,27 @@ HMI.blocks = (function () {
     });
   }
 
-  // Placeholder icon: a dim box with the first letter, until the icon editor.
-  // color: the status color (switch “Status color in the page”: Icon).
-  function icon(p, x, y, size, letter, color) {
+  // The icon of a page (js/icons/, step 7b) in the largest size no higher
+  // than `want`, or null when the page names none or the icon is missing.
+  function iconBitmap(v, want) {
+    return v.icon && HMI.icons ? HMI.icons.pick(v.icon, want) : null;
+  }
+
+  // Draws the icon of the page into a box `size` rows high, centered in it,
+  // and returns its width. Without an icon of its own: the placeholder, a dim
+  // box with the first letter. color: the status color (switch “Status color
+  // in the page”: Icon), else gray like the rest that is not read first.
+  function icon(p, x, y, size, v, color) {
+    const b = iconBitmap(v, size);
+    if (b) {
+      HMI.icons.draw((px, py) => p.set(px, py, color || GRAY), b, x, y + Math.floor((size - b.h) / 2));
+      return b.w;
+    }
+    placeholderIcon(p, x, y, size, (v.title || "?")[0], color);
+    return size;
+  }
+
+  function placeholderIcon(p, x, y, size, letter, color) {
     const box = color || DIM;
     for (let i = 0; i < size; i++) {
       p.set(x + i, y, box); p.set(x + i, y + size - 1, box);
@@ -159,13 +177,16 @@ HMI.blocks = (function () {
     if (!z.h || !v.body) return;
     const scale = o.value === "normal" ? 1 : 2;
     const h = textH(p, scale);
+    // The box of the icon: as high as the value, at least 7 rows where the
+    // zone has them. An icon of its own may be smaller or larger than it.
     const isize = o.icon === "left" ? Math.max(h, Math.min(7, z.h)) : 0;
-    const tall = Math.max(h, isize);
+    const ib = isize ? iconBitmap(v, isize) : null;
+    const ibox = ib ? Math.max(ib.h, h) : isize;
+    const tall = Math.max(h, ibox);
     const y = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
     let x = 2;
     if (isize) {
-      icon(p, x, y, isize, (v.title || "?")[0], stateColor(v, sim, o, "icon"));
-      x += isize + 3;
+      x += icon(p, x, y, ib ? tall : isize, v, stateColor(v, sim, o, "icon")) + 3;
     }
     const ty = y + Math.floor((tall - h) / 2);
     const sc = stateColor(v, sim, o, "value");
@@ -191,8 +212,7 @@ HMI.blocks = (function () {
     const y0 = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
     if (o.icon === "left") {
       const is = Math.max(5, Math.min(7, z.h));
-      icon(p, x, y0 + Math.floor((tall - is) / 2), is, (v.title || "?")[0], stateColor(v, sim, o, "icon"));
-      x += is + 3;
+      x += icon(p, x, y0 + Math.floor((tall - is) / 2), is, v, stateColor(v, sim, o, "icon")) + 3;
     }
     if (style !== "bar" && v.body) p.text(v.body, x, y0, WHITE);
     if (style !== "text" && v.countdown) {

@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), the scenarios with time lapse, the tasks with a protocol and the paths in every structure, the type tester with the pixel fonts and loading a font, saved choices and the marks “decided”, how the tool is to be built in the next steps (icon editor, sounds with RTTTL import), and where the prototype chooses because the concept is silent."
+description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), the scenarios with time lapse, the tasks with a protocol and the paths in every structure, the type tester with the pixel fonts and loading a font, the icon editor, saved choices and the marks “decided”, how the tool is to be built in the next steps (sounds with RTTTL import), and where the prototype chooses because the concept is silent."
 decisions: [E56, E59, E60, E61, E62, E63, E64, E65, E220]
 ---
 # HMI prototype
@@ -20,7 +20,7 @@ Double-click `index.html`, it opens in Chrome. No server, no installation, no bu
 | Mouse wheel | Extra, two modes under “Emulator” › “Input” in the top bar: **Mouse** counts every wheel event as one detent, **Trackpad** sums up the small events. The status line shows the size of the last wheel event |
 | P · . · S | Pause and go on · one frame of the panel further · slow motion 1× ½× ¼× ⅒× ([Motion](#motion)) |
 
-The keys work even when a control on the side was used last: every control gives the focus back after a change. Only a slider keeps the arrow keys while it is dragged, and a field to type in (the own texts of the type tester) keeps them while the cursor is in it.
+The keys work even when a control on the side was used last: every control gives the focus back after a change. Only a slider keeps the arrow keys while it is dragged, and a field to type in (the own texts of the type tester, the name of an icon) keeps them while the cursor is in it.
 
 ## Files
 
@@ -45,7 +45,10 @@ The keys work even when a control on the side was used last: every control gives
 | `js/font_loader.js` | “Load font” of the type tester: BDF, TTF, OTF, WOFF or a font file of the tool, kept in the browser, and “Save as font file” |
 | `js/interface_texts.js` | The interface texts of the [glossary](../../project/glossary.md#interface-texts), **written by `make_texts.js`**: do not change it by hand |
 | `make_texts.js` | Writes `js/interface_texts.js` from the glossary: `node src/hmi_prototype/make_texts.js` after the table “Interface texts” changed. `tests/type_test.js` fails while it is not up to date |
-| `js/type_scene.js` | The tab **Type tester:** the text on the matrix, the fonts and texts in the left column, the sheet under the matrix |
+| `js/type_scene.js` | The tab **Type & icons**, half “Type”: the text on the matrix, the fonts and texts in the left column, the sheet under the matrix. Switches to the icon editor for the half “Icons” |
+| `js/icons.js` | **The icons:** the list, picking the size that fits, drawing, editing, kept in the browser, the set as an icon file. The format is at the top of the file. No DOM, so that it can be tested without a browser |
+| `js/icons/set.js` | **The icon set of the repo,** bitmap data the firmware can take over (E220), exactly as “Save icons as file” writes it ([Icon editor](#icon-editor)) |
+| `js/icon_editor.js` | The half “Icons” of the tab: the list of icons, the grid to draw on with its tools, the sizes, the preview on the matrix |
 | `js/structures/variant_a.js` | **Structure as data:** rows, pages, buttons and their conditions after E59–E66. How it is built is explained at the top of the file. A further variant is a further file that registers e.g. `HMI.structures.c`, and a `<script>` line in `index.html` |
 | `js/structures/variant_b.js` | **Structure B, “enter a page with a press”:** made from the data of A, see [Structure B](#structure-b-enter-a-page-with-a-press) |
 | `js/device_sim.js` | The simulated device: alarm, lockout, ATO error, maintenance, actions and the component test, with placeholder values. It decides nothing about the device. Since step 6 also its own **device time** with time lapse and jumps, time of day, quiet hours, fog plan, measured values, the advance warning of the maintenance and the escalation of warnings and alarms ([Scenarios](#scenarios-and-time-lapse)) |
@@ -62,6 +65,7 @@ The keys work even when a control on the side was used last: every control gives
 | `tests/scenario_test.js` | Tests of the scenarios: time lapse against the timeout, advance warning, escalation, quiet hours, fog plan, “Next event”, measured values: `node src/hmi_prototype/tests/scenario_test.js` |
 | `tests/task_test.js` | Tests of the tasks and paths: what an input returns, the counts and mistakes of the protocol, a path in A and B for every task that reaches the goal without a mistake: `node src/hmi_prototype/tests/task_test.js` |
 | `tests/motion_test.js` | Tests of the motion: the curves, the moves of the navigator, slide, cut, level, glide, end stop, waking, the presets and the clock: `node src/hmi_prototype/tests/motion_test.js` |
+| `tests/icon_test.js` | Tests of the icons: the set of the repo, every icon a page names, the icon of a running action, picking the size, the set file written and read back, editing and back to the repo, a new size scaled, the icon on the status page: `node src/hmi_prototype/tests/icon_test.js` |
 | `tests/type_test.js` | Tests of the fonts and the type tester: every font file, measuring and breaking, missing characters, reading BDF, a font file written and read back, `interface_texts.js` up to date, the switch “Font” on every page: `node src/hmi_prototype/tests/type_test.js` |
 
 ## Layout of the tool
@@ -72,7 +76,7 @@ The keys work even when a control on the side was used last: every control gives
 |---|---|
 | **Click-through** | The prototype on the matrix, operated with the keys |
 | **Overview map** | Every row and page of the structure ([below](#overview-map)). The keys keep operating the prototype here too, the frame on the map shows where the focus goes |
-| **Type tester** | Pixel fonts side by side with every interface text, the texts too long for one line in red ([below](#type-tester)) |
+| **Type & icons** | Two halves, switched at the top of the left column: **Type**, pixel fonts side by side with every interface text, the texts too long for one line in red ([Type tester](#type-tester)), and **Icons**, the icon editor ([Icon editor](#icon-editor)) |
 | **Test image** | Frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder, to check the emulator and the hardware limits |
 
 **Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Design options” at the top right hides the right column, e.g. for a wide overview map.
@@ -85,7 +89,7 @@ The keys work even when a control on the side was used last: every control gives
   - **Display on and off:** the timeout, dark after this time without input (E64).
   - **Motion:** everything that moves on the matrix, see [Motion](#motion).
   - **Saved choices:** see [Saved choices and the marks “decided”](#saved-choices-and-the-marks-decided).
-- **The test image and the type tester** have no design options: there the right column is not shown.
+- **The test image and the tab “Type & icons”** have no design options: there the right column is not shown.
 
 **Emulator,** a panel under its button in the top bar: how the browser shows the panel, not the design, so not in the columns (user, 13.11.2026). The button shows the look and the size. It closes with Escape, the button or a click outside, the arrow keys keep turning the encoder while it is open.
 
@@ -159,7 +163,7 @@ Step 6b: decisions with numbers instead of a feeling only (user and Claude, 12.1
 
 ## Type tester
 
-Step 7a: which pixel font, with every interface text on the real matrix (open_questions, “Pixel font and labels”, user and Claude, 15.11.2026).
+Step 7a, the half “Type” of the tab “Type & icons”: which pixel font, with every interface text on the real matrix (open_questions, “Pixel font and labels”, user and Claude, 15.11.2026).
 
 - **On the matrix** one text in one font, in the look of the emulator, as a title shows it: from 2 LEDs on the left, broken into lines at spaces. Every line after the first has a red mark on the left edge, a word longer than the line is red where it leaves the room. **Turning** goes from text to text (end stop at both ends), a **press** to the next font that is compared. The status line names the text, the font, its width against the room and its lines.
 - **The sheet** under the matrix: one row per text, one column per font that is compared, every text in one line as LEDs of the matrix and 16 more on the right. **Red**: too long for one line, the part beyond the room red. **Amber**: the font lacks a character, it is drawn as a box. The head of each column counts the texts that are too long and names the missing characters. A click on a picture puts that text and font on the matrix, a click on the name of a font only the font.
@@ -169,6 +173,18 @@ Step 7a: which pixel font, with every interface text on the real matrix (open_qu
   - **Save as font file** saves the font on the matrix as a font file of the tool. **Into the repo:** the file goes into `js/fonts/` with a `<script>` line in `index.html` and an option of the switch “Font”, in a PR.
 - **Texts** (left column): from the **glossary** (the table “Interface texts”, without rejected texts and Apple's names unless switched on), from the **pages** of the prototype (every title, second line and button in the example state of the overview map, with the signs ˄ ˅), or **own** texts, one per line. **All in capitals** compares the texts in capitals. **Room for a line**: 60 LEDs (2 free on each side, like the titles) or the whole 64.
 - **Kept** with the saved choices: the font on the matrix, the fonts compared, the texts, the room, the size of the pictures.
+
+## Icon editor
+
+Step 7b, the half “Icons” of the tab “Type & icons”: the icons drawn pixel by pixel, at the size they have on the matrix (open_questions, “Icon language”, user and Claude, 15.11.2026).
+
+- **Icons** (left column): every icon with its sizes as small pictures, a click chooses it. **New icon** with its name starts an empty 7 × 7.
+- **The grid** under the matrix: a click lights a dark LED or darkens a lit one, dragging goes on with the same. The faint lines mark the middle. Tools: **Undo** (also Ctrl+Z), **Clear**, **Invert**, **Mirror** left-right and up-down, and the arrows move everything by one LED. Above the grid the name, which can be changed, and **Delete icon**.
+- **Sizes:** an icon can have several, e.g. 5 × 7 next to the normal value and 6 × 10 next to the large one. A page takes the largest that fits the height of its value or countdown, else the smallest, which then overflows its zone. **Add size** starts from the nearest size, scaled up or down LED by LED, so that a larger size does not begin empty.
+- **On the matrix** (section “Preview”): the icon on the status page Temperature, on the page of a running fog session, or alone in all its sizes. The pages use the design options of the click-through with “Icon on status pages: Left of the value”; an icon higher than 7 rows shows with the large value. **Turning** goes from icon to icon, a **press** to the next size.
+- **Kept in this browser:** every change at once. The set drawn here replaces the set of the repo on every page of the prototype until **Back to the set of the repo**. **Save icons as file** writes the whole set as `set.js`; into the repo it replaces `js/icons/set.js` in a PR. **Load icons file** reads such a file back, e.g. on another computer.
+- **Which page shows which icon:** the field `icon` of the page in the structure file. The page of a running action names one icon per action (`fog`, `refill`, `fertilize`). The status pages and the pages of actions show it only with “Icon on status pages: Left of the value”, in gray, or in the color of the state with “Status color in the page: Icon”.
+- **The set of the repo** is a first draft by Claude to start from: thermometer (temperature), wave (conductivity), drop (refill), fog cloud (fog), a bottle (fertilize), a wrench (maintenance). device_use names drop, thermometer, fog cloud and wave; the rest and the assignment are guesses until “Icon language” is decided.
 
 ## Saved choices and the marks “decided”
 
@@ -221,7 +237,7 @@ Built in step 4, see [Zones and building blocks](#zones-and-building-blocks). Th
 
 ### Variants A/B
 
-Built in step 4: one switch per open question, the chosen variants in the address. The transitions came in step 5, the second structure file in the feedback of 13.11.2026, the switch “Font” in step 7a. Still to come: switches for the icons (7b) and the sounds (7c).
+Built in step 4: one switch per open question, the chosen variants in the address. The transitions came in step 5, the second structure file in the feedback of 13.11.2026, the switch “Font” in step 7a, the icons of the editor in 7b on the switch “Icon on status pages”. Still to come: switches for the sounds (7c).
 
 ### Transitions and animations (step 5)
 
@@ -251,7 +267,7 @@ Built in step 6b, see [Tasks and paths](#tasks-and-paths). The ideas behind it, 
 Three PRs, one function each (E126, user, 15.11.2026): 7a type tester, 7b icon editor, 7c sounds. 7a and 7b share the tab, which is then called “Type & icons”.
 
 - **Type tester (7a):** built, see [Type tester](#type-tester).
-- **Icon editor (7b):** icons are drawn pixel by pixel at their size on the 64 × 32 grid, in the same tab. A draft is kept in the browser like the saved choices; “Save as icon file” writes it as bitmap data in the format of the fonts, into `js/icons/` in a PR. The icons replace the placeholder box with the first letter on the status pages and on the pages of actions (switch “Icon on status pages”). Which icons: open_questions, “Icon language”.
+- **Icon editor (7b):** built, see [Icon editor](#icon-editor).
 - **Fonts and icons as bitmap data** the firmware takes over (E220). Since both use them, they may later move to `src/shared/`.
 - **Sounds (7c),** a tab “Sound” of its own. The piezo has no timbre, only tones, pauses, volume and gliding ([sound_design](../../ux_design/sound_design.md)), so a sound is a short list of tones, not a recording: no upload of WAV or MP3.
   - **Editor:** one line per tone with its pitch in Hz, its duration in ms, its volume and optionally a glide to the next tone; a pause is a tone without pitch. A play button, and a picture of the tones over time.
@@ -280,11 +296,12 @@ The navigation follows E59–E66. Where they leave something open, the prototype
 - **“Destination”** shows the title of the page that “Back” returns to: “˄ Menu”, “˄ Info”, “˄ Maintenance” (“Mental model of the navigation”).
 - **Signs of a change of level** start with ˄ ˅, not with ‹ › as before, because the user found ‹ › contradicting the vertical motion (13.11.2026). The pagination starts with the menu as a dot like the others: the short dash of before read as two dots (user, 13.11.2026; “Pagination”).
 - **Status pixels and the breathing pixel:** red also for the watchdog lockout and the ATO error, like their pagination dots, yellow for a warning, green otherwise (“Alarms on the device”). They are drawn last, over the maintenance indicator (E124).
-- **Placeholders:** the icon is a box with the first letter of the title until the icon editor (step 7b), as high as the value, at most 7 rows where the zone has no more (the letter only from 7 rows, always in the placeholder font). The large value is the font doubled with one dark LED between two characters, so that “24.6 °C” fits the width. The status bar shows the temperature or the row.
+- **Placeholders:** a page without an icon of its own shows a box with the first letter of the title, as high as the value, at most 7 rows where the zone has no more (the letter only from 7 rows, always in the placeholder font).
+- **Icons** (step 7b, “Icon language”): drawn in gray like the rest that is not read first, the value stays white. The box for the icon is as high as the value, at least 7 rows where the zone has them, the icon of the largest size that fits is centered in it. The large value is the font doubled with one dark LED between two characters, so that “24.6 °C” fits the width. The status bar shows the temperature or the row.
 - **Fonts** (step 7a, “Pixel font and labels”): the switch “Font” sets the font of the page and of the status bar together. Lines follow each other at the height of the font plus one dark row, no dark row where the capitals leave the top row of the font free (5x8, 6x10), so that a descender never touches the next line. The focus mark starts below the free rows above the capitals. With “Number large” the unit sits on the baseline of the doubled number. The chevrons ˄ ˅ of the X11 fonts are drawn for this project.
 - **Status pages without buttons** give the value the bottom zone too (template *status*, “Zones of the screen”). The normal value therefore sits lower than in step 4.
 - **Motion** (“Transitions”): the end stop moves the page the way a turn would move it (a turn to the right pushes it to the left) and back; before step 5 it moved one LED the other way. A change of level moves vertically, a turn horizontally. Pages that come or go by themselves (an alarm, the end of maintenance) change with a cut, so that nothing moves without an input (E63). The focus glides only with the focus “Frame” or “Line”; with “Bright” there is nothing to glide. Status pixels that breathe on every page never go below 30 %, so that they stay readable.
 - **Scenarios** (step 6a): the time of day starts at 14:00, so that the quiet hours and the fog plan are reached with the time lapse. The quiet hours are switched by hand, not by the clock (the day start needs signals the prototype does not have). A jump over several fog times starts one session, nothing is made up ([FW-S03](../../software_design/requirements/firmware.md#fw-s03)). The matrix that the escalation turns on shows the first page, like waking (“Display on and off”). A warning keeps it on until “Seen” as a starting value, the switch compares it with the timeout. The advance warning of the maintenance gives only its tone and does not turn the matrix on: interaction_concept names the tone and the countdown, not the display (“Display on and off”).
 - **Countdown “Both”:** the bar is 2 rows high where the zone has 8 rows, else 1, so that text and bar fit into the 7 rows of *Bar 6* (“Actions”).
 
-The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 7a (the type tester with the X11 fonts, loading a font and the switch “Font”), on top of step 6b (tasks and paths) and step 6a (scenarios with time lapse in the left column), on top of step 5 (the motion: transitions, easing, presets, slow motion and single frames), on top of step 4 with the feedback of the user of 13.11.2026 (design options alone on the right, the panel Emulator, saved choices, marks ✓, nothing clipped that should fit): zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).
+The order of the steps is in the [project_plan](../../project/project_plan.md#hmi-work-package). This state is step 7b (the icon editor in the tab “Type & icons”, the icons on the status pages and the pages of actions), on top of step 7a (the type tester with the X11 fonts, loading a font and the switch “Font”), on top of step 6b (tasks and paths) and step 6a (scenarios with time lapse in the left column), on top of step 5 (the motion: transitions, easing, presets, slow motion and single frames), on top of step 4 with the feedback of the user of 13.11.2026 (design options alone on the right, the panel Emulator, saved choices, marks ✓, nothing clipped that should fit): zones, page templates and building blocks with their switches, on top of step 3 (the overview map, the tool in tabs and columns that fold) and step 2 (structure as data and navigation, the test image, the keys as the main input, the diffused look).

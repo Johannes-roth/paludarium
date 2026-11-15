@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-11-15
 
+- **Changed** (HMI work package, step 7b): the click prototype has an icon editor in the tab “Type & icons” with a first set of icons in several sizes, shown on the status pages and the pages of actions ([README](src/hmi_prototype/README.md#icon-editor)), step 7b is done in the [project_plan](project/project_plan.md#hmi-work-package), the item “Icon language” in [open_questions](project/open_questions.md) points to the editor and names the draft set.
 - **Changed** (HMI work package, step 7a): the click prototype has a tab “Type tester” with the placeholder and four X11 fonts side by side with every interface text of the glossary, the texts too long for one line in red, “Load font” for BDF and TTF and a switch “Font” for the pages ([README](src/hmi_prototype/README.md#type-tester)); step 7 is split into 7a type tester, 7b icon editor and 7c sounds with RTTTL import in the [project_plan](project/project_plan.md#hmi-work-package), the item “Pixel font and labels” in [open_questions](project/open_questions.md) points to the type tester.
 
 ## 2026-11-14

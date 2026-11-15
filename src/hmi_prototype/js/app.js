@@ -3,7 +3,7 @@
 // real size with calibration.
 //
 // Layout of the tool (README, “Layout of the tool”):
-//   tabs      Click-through, Overview map, Type tester, Test image. The tab
+//   tabs      Click-through, Overview map, Type & icons, Test image. The tab
 //             is in the URL
 //   left      what the device does by itself, from the scene of the tab
 //   middle    the matrix with the status line, or the overview map
@@ -24,6 +24,7 @@
   const store = HMI.store;
   HMI.variants.restore(store.all()); // before the first frame: saved choices, a link wins
   HMI.fontLoader.restore(); // the fonts loaded in the type tester, before the scenes
+  HMI.icons.restore();      // the icons drawn in this browser, else the set of the repo
   const matrix = new HMI.Matrix($("matrix"));
   const input = new HMI.Input($("matrix"));
 
