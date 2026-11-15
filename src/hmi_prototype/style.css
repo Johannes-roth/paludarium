@@ -327,3 +327,27 @@ table.type-sheet tr.current td { background: #1f3047; }
 .font-msg[data-bad="1"] { color: #ff8a8a; }
 .font-msg:empty { display: none; }
 .own-texts { width: 100%; margin-top: 8px; background: #111; color: #ddd; border: 1px solid var(--line); border-radius: 3px; font: 12px/1.4 ui-monospace, monospace; padding: 4px; resize: vertical; }
+
+/* ---- icon editor (step 7b, icon_editor.js) --------------------------------- */
+.mode-box { margin-bottom: 10px; }
+.icon-list { display: flex; flex-direction: column; gap: 2px; margin-bottom: 8px; }
+.icon-item { display: grid; grid-template-columns: 64px 1fr; grid-template-rows: auto auto; align-items: center; gap: 0 8px; text-align: left; background: none; border: 1px solid transparent; border-radius: 4px; padding: 4px; color: var(--text); font: inherit; cursor: pointer; }
+.icon-item:hover { border-color: #444; }
+.icon-item[data-on=true] { border-color: var(--accent); background: #1f3047; }
+.icon-pics { grid-row: 1 / 3; display: flex; gap: 4px; align-items: center; }
+.icon-pics canvas { image-rendering: pixelated; }
+.icon-name { font-weight: 600; }
+.icon-new, .icon-label { flex: 1; min-width: 0; background: #111; color: #ddd; border: 1px solid var(--line); border-radius: 3px; font: inherit; padding: 3px 6px; }
+.icon-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.icon-head .icon-label { flex: 0 0 200px; font-weight: 600; }
+.icon-head .btn { width: auto; margin-left: auto; }
+.icon-sizes { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.icon-sizes .btn { width: auto; padding: 3px 10px; }
+.size-chip[aria-pressed=true] { border-color: var(--accent); color: #fff; background: #1f3047; }
+.size-in { width: 52px; background: #111; color: #ddd; border: 1px solid var(--line); border-radius: 3px; font: inherit; padding: 3px 4px; }
+.icon-work { display: flex; gap: 16px; align-items: flex-start; }
+.icon-grid { cursor: crosshair; image-rendering: pixelated; border: 1px solid #333; }
+.icon-tools { display: grid; grid-template-columns: repeat(2, 90px); gap: 6px; }
+.icon-tools .btn { width: auto; text-align: center; }
+.btn-row .icon-new { flex: 1 1 auto; min-width: 0; }
+.btn-row .icon-new + .btn { flex: 0 0 auto; width: auto; padding: 5px 10px; }

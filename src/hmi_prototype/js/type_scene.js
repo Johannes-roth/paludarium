@@ -1,6 +1,8 @@
-// The tab “Type tester” (step 7a): pixel fonts side by side with every
-// interface text, the texts too long for one line marked red (README, “Type
-// tester”). On the matrix one text in one font, in the real look of the
+// The tab “Type & icons”, half “Type” (step 7a): pixel fonts side by side
+// with every interface text, the texts too long for one line marked red
+// (README, “Type tester”). The half “Icons” is the icon editor (step 7b,
+// icon_editor.js); a switch at the top of the left column chooses the half.
+// On the matrix one text in one font, in the real look of the
 // emulator; turning goes from text to text, a press to the next font that is
 // compared. Under the matrix the sheet: one row per text, one column per font.
 //
@@ -14,7 +16,7 @@ HMI.scenes = HMI.scenes || {};
 let pageTextsCache = null; // HMI.scenes.type.pageTexts
 
 HMI.scenes.type = class {
-  static label = "Type tester";
+  static label = "Type & icons";
 
   constructor() {
     const builtIn = HMI.fonts.all().filter((f) => !f.uploaded).map((f) => f.id);
@@ -28,12 +30,18 @@ HMI.scenes.type = class {
       width: 60,           // room for a line: 60 = 2 LEDs free on each side
       cell: 2,             // pixels per LED in the sheet
       i: 0,                // the text on the matrix
+      mode: "type",        // the half of the tab: type or icons
+      icon: null,          // the icon being drawn (icon_editor.js)
+      size: null,          // its size, e.g. "7x7"
+      preview: "status",   // the icon on the matrix: status, action or alone
     }, (HMI.store && HMI.store.get("typeTester")) || {});
     if (!HMI.fonts.get(this.st.font)) this.st.font = "placeholder";
     HMI.fonts.setTester(this.st.font);
     this.main = null;
     this.ui = {};
+    this.icons = HMI.IconEditor ? new HMI.IconEditor(this.st, () => this.keep()) : null;
   }
+  get iconMode() { return this.st.mode === "icons" && !!this.icons; }
 
   // ---- state ------------------------------------------------------------------
   font() { return HMI.fonts.get(this.st.font) || HMI.fonts.forSwitch("placeholder"); }
@@ -93,6 +101,7 @@ HMI.scenes.type = class {
 
   // ---- the encoder -----------------------------------------------------------------
   turn(dir) {
+    if (this.iconMode) return this.icons.turn(dir);
     const n = this.texts().length;
     const i = Math.max(0, Math.min(n - 1, this.st.i + dir)); // end stop (E60)
     if (i !== this.st.i) { this.st.i = i; this.keep(); this.markCurrent(true); }
@@ -100,6 +109,7 @@ HMI.scenes.type = class {
 
   // A press: the next font that is compared.
   press() {
+    if (this.iconMode) return this.icons.press();
     const ids = this.compared().map((f) => f.id);
     if (!ids.length) return;
     const k = ids.indexOf(this.st.font);
@@ -124,6 +134,7 @@ HMI.scenes.type = class {
   }
 
   status() {
+    if (this.iconMode) return this.icons.status();
     const c = this.current();
     if (!c) return "no texts";
     const f = this.font();
@@ -136,7 +147,8 @@ HMI.scenes.type = class {
   // The text as a title would show it: from 2 LEDs on the left, broken into
   // lines at spaces. Lines after the first have a red mark on the left edge,
   // what still does not fit the room is drawn red.
-  draw(m) {
+  draw(m, t) {
+    if (this.iconMode) { this.icons.draw(m, t); return; }
     m.clear();
     const c = this.current();
     if (!c) return;
@@ -163,6 +175,30 @@ HMI.scenes.type = class {
   // ---- left column ------------------------------------------------------------------------
   mountLeft(col) {
     const u = HMI.ui;
+    this.ui.mode = u.segmented([
+      { value: "type", label: "Type", title: "Pixel fonts with every interface text (type tester)" },
+      { value: "icons", label: "Icons", title: "Draw the icons pixel by pixel (icon editor)" },
+    ], this.st.mode, (v) => this.set({ mode: v }));
+    const modeBox = u.el("div", "mode-box");
+    modeBox.appendChild(this.ui.mode);
+    col.appendChild(modeBox);
+    this.ui.typeBox = u.el("div");
+    this.ui.iconBox = u.el("div");
+    col.appendChild(this.ui.typeBox);
+    col.appendChild(this.ui.iconBox);
+    if (this.icons) {
+      const pv = u.section("icon_preview", "Preview", true);
+      this.ui.preview = u.segmented([
+        { value: "status", label: "Status", title: "Temperature, the icon left of the value. An icon higher than 7 rows with the large value" },
+        { value: "action", label: "Action", title: "A running fog session with its countdown" },
+        { value: "alone", label: "Alone", title: "Every size of the icon side by side, the one being drawn bright" },
+      ], this.st.preview, (v) => this.set({ preview: v }));
+      pv.body.appendChild(u.field("On the matrix", this.ui.preview));
+      pv.body.appendChild(u.el("p", "note", "The pages use the design options of the click-through, with “Icon on status pages: Left of the value”."));
+      this.icons.mountLeft(this.ui.iconBox);
+      this.ui.iconBox.appendChild(pv.el);
+    }
+    col = this.ui.typeBox;
     const fonts = u.section("type_fonts", "Fonts", true);
     this.ui.fonts = fonts;
     this.ui.fontList = u.el("div", "font-list");
@@ -291,11 +327,26 @@ HMI.scenes.type = class {
 
   // ---- the sheet under the matrix ------------------------------------------------------------
   mountMain(el) {
-    this.main = el;
+    this.main = HMI.ui.el("div");
+    el.appendChild(this.main);
+    if (this.icons) {
+      this.iconMain = HMI.ui.el("div", "icon-editor");
+      el.appendChild(this.iconMain);
+      this.icons.mountMain(this.iconMain);
+    }
     this.refresh();
   }
 
   refresh() {
+    if (this.ui.mode) {
+      this.ui.mode.set(this.st.mode);
+      this.ui.typeBox.hidden = this.iconMode;
+      this.ui.iconBox.hidden = !this.iconMode;
+      if (this.ui.preview) this.ui.preview.set(this.st.preview);
+    }
+    if (this.main) this.main.hidden = this.iconMode;
+    if (this.iconMain) this.iconMain.hidden = !this.iconMode;
+    if (this.icons) this.icons.refresh();
     this.fontList();
     if (this.ui.source) {
       this.ui.source.set(this.st.source);

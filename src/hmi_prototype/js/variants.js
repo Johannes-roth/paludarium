@@ -44,7 +44,7 @@ HMI.variants = (function () {
         { value: "number", label: "Number large", title: "The number doubled, the unit in the normal font, e.g. 24.6 large and °C small" },
       ] },
     { id: "icon", group: "page", label: "Icon on status pages", question: "Icon language",
-      hint: "A box with the first letter holds the place until the icon editor (step 7)",
+      hint: "The icon of the page from the icon editor (tab “Type & icons”), a box with the first letter where a page has none",
       options: [
         { value: "none", label: "None" },
         { value: "left", label: "Left of the value" },
