@@ -359,21 +359,15 @@
   // ---- sounds of the click-through (step 7c) -----------------------------------
   // The navigator and the simulated device note every sound they make (E66,
   // escalation, advance warning). New ones are played in the chosen set,
-  // those older than half a second not (a jump in time, a reload).
+  // those older than half a second not (a jump in time, a reload), and of
+  // one event only the newest (HMI.sounds.due).
   const heard = new WeakSet();
   function playSounds() {
     const sc = scenes.prototype;
     if (!sc || !sc.nav) return;
-    const real = HMI.clock.now();
-    for (const list of [sc.nav.sounds, sc.sim.sounds]) {
-      for (const s of list) {
-        if (heard.has(s)) continue;
-        heard.add(s);
-        if (!em.sound || TABS[tab] !== "prototype") continue;
-        if (real - s.t > 500) continue;
-        const p = HMI.sounds.forName(HMI.variants.get("sound_set"), s.sound, s.dir);
-        if (p) HMI.soundPlayer.play(p.tones, p.volume);
-      }
+    const on = !!em.sound && TABS[tab] === "prototype";
+    for (const p of HMI.sounds.due(HMI.variants.get("sound_set"), [sc.nav.sounds, sc.sim.sounds], heard, HMI.clock.now(), on)) {
+      HMI.soundPlayer.play(p.tones, p.volume);
     }
   }
 

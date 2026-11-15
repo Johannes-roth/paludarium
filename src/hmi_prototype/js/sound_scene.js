@@ -183,10 +183,12 @@ HMI.scenes.sound = class {
     b.appendChild(u.button("Import", () => this.importRtttl()));
     b.appendChild(u.button("Load file …", () => file.click()));
     b.appendChild(u.button("Export", () => {
-      ta.value = HMI.sounds.toRtttl(this.tones(), this.st.event);
+      const info = {};
+      ta.value = HMI.sounds.toRtttl(this.tones(), this.st.event, info);
       this.st.rtttl = ta.value;
       this.keep();
-      this.say("Exported: volume and gliding are not in RTTTL.");
+      const ch = info.changed;
+      this.say("Exported: volume and gliding are not in RTTTL." + (ch.length ? " " + ch.length + " of " + this.tones().length + " durations rounded to what RTTTL can write, e.g. " + ch[0][0] + " ms → " + ch[0][1] + " ms." : ""));
     }));
     rt.appendChild(b);
     rt.appendChild(file);

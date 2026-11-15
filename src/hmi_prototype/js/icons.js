@@ -7,7 +7,7 @@
 // the fonts (fonts.js): its rows from top to bottom separated by "|", "#" lit
 // and "." dark. One icon can have several sizes, e.g. 7 rows for the normal
 // value and 10 for the large one; a page takes the largest that fits
-// (pick). It is drawn in one color, the page gives the color (white, or the
+// (pick). It is drawn in one color, the page gives the color (gray, or the
 // state with the switch “Status color in the page: Icon”).
 //
 // The set in the repo is js/icons/set.js. What is drawn in the editor is
@@ -80,12 +80,17 @@ HMI.icons = (function () {
     emit();
   }
 
+  // Rows that do not match the size of the key are refused (false), so that
+  // a bitmap never lands under the key of another size.
   function setRows(id, key, rows) {
+    const [w, h] = String(key).split("x").map(Number);
+    if (!rows || rows.length !== h || rows.some((r) => r.length !== w)) return false;
     change(() => {
       const icon = get(id);
       if (!icon) return;
-      icon.sizes[key] = { w: rows[0].length, h: rows.length, rows: rows.slice() };
+      icon.sizes[key] = { w, h, rows: rows.slice() };
     });
+    return true;
   }
 
   function addSize(id, w, h) {
@@ -112,6 +117,15 @@ HMI.icons = (function () {
 
   function removeSize(id, key) {
     change(() => { const icon = get(id); if (icon && Object.keys(icon.sizes).length > 1) delete icon.sizes[key]; });
+  }
+
+  // An id for a new icon from its name that no icon has yet: “Drop” gives
+  // drop, then drop_2, a name without letters icon, icon_2 …
+  function freeId(label) {
+    const base = String(label).toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "icon";
+    let id = base;
+    for (let n = 2; get(id); n++) id = base + "_" + n;
+    return id;
   }
 
   function create(id, label, w = 7, h = 7) {
@@ -190,12 +204,18 @@ HMI.icons = (function () {
     return specs;
   }
 
+  // A loaded set replaces the one of this browser. Two icons with one id
+  // are refused: the pages would find only the first.
   function load(specs) {
-    change(() => { list = specs.map(make); });
+    const ids = specs.map((s) => s && s.id);
+    const twice = ids.find((id, k) => ids.indexOf(id) !== k);
+    if (twice !== undefined) throw new Error("two icons have the id " + twice);
+    const made = specs.map(make);
+    change(() => { list = made; });
   }
 
   return {
-    add, get, pick, draw, bitmaps, setRows, addSize, removeSize, create, remove, rename,
+    add, get, pick, draw, bitmaps, setRows, freeId, addSize, removeSize, create, remove, rename,
     restore, backToRepo, toFile, parseFile, load,
     all: () => list.slice(),
     get edited() { return edited; },

@@ -130,6 +130,73 @@ test("a press that the device carries out sounds click and confirmation, a refus
   assert.strictEqual(nav.sounds[nav.sounds.length - 1].sound, "click", "“Back” is navigation, no confirmation");
 });
 
+test("a jump in time over two steps of the escalation plays the alarm once, at the newest volume", () => {
+  const HMI = load();
+  const sim = HMI.DeviceSim.example(0);
+  sim.sounds.length = 0;
+  sim.setAlarm("leak", 0);
+  sim.tick(0);
+  sim.tick(18 * 60e3);
+  const heard = new WeakSet();
+  HMI.sounds.due("a", [sim.sounds], heard, 18 * 60e3);
+  sim.tick(28 * 60e3);
+  const louder = sim.sounds.filter((s) => s.sound === "alarm, louder");
+  assert.ok(louder.length >= 2, "the device queues two steps at once: " + JSON.stringify(sim.sounds));
+  const p = HMI.sounds.due("a", [sim.sounds], heard, 28 * 60e3);
+  eq(p.map((x) => [x.event, x.volume]), [["alarm", 1]]);
+});
+
+test("what a frame plays: each entry once, not when older than half a second, nothing while off", () => {
+  const HMI = load();
+  const S = HMI.sounds;
+  const heard = new WeakSet();
+  const list = [{ sound: "detent", t: 1000, dir: 1 }, { sound: "alarm, quiet", t: 1000 }, { sound: "alarm, louder", t: 1000 }];
+  eq(S.due("a", [list], heard, 1000 + S.FRESH).map((p) => [p.event, p.volume]), [["detent", 1], ["alarm", 1]], "of one event the newest");
+  eq(S.due("a", [list], heard, 1000), [], "heard once");
+  const old = [{ sound: "click", t: 0 }];
+  eq(S.due("a", [old], new WeakSet(), S.FRESH + 1), [], "older than half a second");
+  const off = [{ sound: "click", t: 0 }];
+  const h2 = new WeakSet();
+  eq(S.due("a", [off], h2, 0, false), [], "off: nothing plays");
+  eq(S.due("a", [off], h2, 0, true), [], "and it stays heard");
+});
+
+test("a command with nothing to do gets no confirmation", () => {
+  const HMI = load();
+  const sim = HMI.DeviceSim.example(0);
+  sim.maintenanceUntil = null; sim.action = null; sim.alarm = null; sim.testPart = null;
+  for (const c of ["extend_maintenance", "stop_action", "acknowledge", "test_off"]) assert.strictEqual(sim.command(c, 0), false, c);
+  assert.notStrictEqual(sim.command("start_maintenance", 0), false);
+  assert.strictEqual(sim.command("start_maintenance", 0), false, "already in maintenance");
+  assert.notStrictEqual(sim.command("extend_maintenance", 0), false);
+});
+
+test("RTTTL: e# and b# are refused, a dot after the octave lengthens the note", () => {
+  const HMI = load();
+  assert.throws(() => HMI.sounds.parseRtttl("x:d=4,o=6,b=120:e#"), /no note/);
+  assert.throws(() => HMI.sounds.parseRtttl("x:d=4,o=6,b=120:b#"), /no note/);
+  eq(HMI.sounds.parseRtttl("x:d=4,o=6,b=60:4c7.").tones, [[2093, 1500, 70, 0]]);
+  eq(HMI.sounds.parseRtttl("x:d=4,o=6,b=60:4c7").tones, [[2093, 1000, 70, 0]]);
+});
+
+test("RTTTL export names the durations it rounded", () => {
+  const HMI = load();
+  const info = {};
+  HMI.sounds.toRtttl([[4186, 4, 70, 0]], "tick", info);
+  assert.strictEqual(info.changed.length, 1);
+  assert.strictEqual(info.changed[0][0], 4);
+  assert.ok(info.changed[0][1] > 4, "the shortest RTTTL note at 900 beats is longer than 4 ms");
+  const ok = {};
+  HMI.sounds.toRtttl([[2093, 125, 70, 0], [2637, 250, 70, 0]], "x", ok);
+  eq(ok.changed, []);
+});
+
+test("a volume that is no number becomes the default, never NaN", () => {
+  const HMI = load();
+  HMI.sounds.setTones("a", "click", [[3000, 20, "loud", 0], [3000, 20, null, 0], [3000, 20, "", 0], [3000, 20, "40", 0]]);
+  eq(HMI.sounds.getSet("a").sounds.click.map((t) => t[2]), [50, 50, 50, 40]);
+});
+
 let failed = 0;
 for (const t of tests) {
   try { t.fn(); console.log("ok   " + t.name); }

@@ -1,7 +1,7 @@
 // The interface texts of project/glossary.md, “Interface texts”, for the type
 // tester. Written by make_texts.js: do not change it here, change the
 // glossary and run node src/hmi_prototype/make_texts.js.
-//   rejected  the glossary names it as rejected
+//   rejected  not a text of the device today: rejected, dropped or a counterexample
 //   foreign   not a text of ours, e.g. Apple's own names
 "use strict";
 
@@ -24,7 +24,7 @@ HMI.interfaceTexts = [
   {"text":"Fertilizer","where":"Page of the component test","rejected":false,"foreign":false},
   {"text":"Done","where":"Button at a due task in the web app (BE-R04). In a notification only with a native app (idea for later), the web app cannot show buttons there (platform)","rejected":false,"foreign":false},
   {"text":"Firmware and uptime","where":"Entry of the info menu","rejected":false,"foreign":false},
-  {"text":"Cylinder empty","where":"Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21)","rejected":false,"foreign":false},
+  {"text":"Cylinder empty","where":"Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21)","rejected":true,"foreign":false},
   {"text":"Re-enable","where":"Button on the device and in the web app, see freigeben","rejected":false,"foreign":false},
   {"text":"Device does not report","where":"Alarm of the alive-signal monitor, its push repeats until “Seen” and again 4 h after “Seen” (BE-M01, E170, E219)","rejected":false,"foreign":false},
   {"text":"Device reports again","where":"Push of the alive-signal monitor when the device reports again (BE-M01)","rejected":false,"foreign":false},
@@ -33,12 +33,12 @@ HMI.interfaceTexts = [
   {"text":"Main switch does not turn on","where":"Report of the self-test if GPB6 always reads Low (FB20 in the failure analysis)","rejected":false,"foreign":false},
   {"text":"Heater","where":"Page of the component test","rejected":false,"foreign":false},
   {"text":"HEATER","where":"Label on the sockets X20, X21 (E80)","rejected":false,"foreign":false},
-  {"text":"Heating on, but no current","where":"Example of a load current diagnosis (V30)","rejected":false,"foreign":false},
+  {"text":"Heating on, but no current","where":"Example of a load current diagnosis (V30)","rejected":true,"foreign":false},
   {"text":"Heating has no effect","where":"Diagnosis","rejected":false,"foreign":false},
   {"text":"Info","where":"Menu entry","rejected":false,"foreign":false},
   {"text":"Critical Alerts","where":"Apple's own name of the notifications that break through Focus modes, not a text of ours (V13)","rejected":false,"foreign":true},
   {"text":"Cooler can't keep up, room too warm?","where":"Rejected warning for the continuous run time of the cooler (E162, V89)","rejected":true,"foreign":false},
-  {"text":"Leak GPB2","where":"Example of an unclear label on the device (E113)","rejected":false,"foreign":false},
+  {"text":"Leak GPB2","where":"Example of an unclear label on the device (E113)","rejected":true,"foreign":false},
   {"text":"Leak sensor","where":"Page of the component test (E177)","rejected":false,"foreign":false},
   {"text":"Conductivity","where":"Status page","rejected":false,"foreign":false},
   {"text":"Last restart","where":"Entry of the info menu","rejected":false,"foreign":false},
@@ -79,7 +79,7 @@ HMI.interfaceTexts = [
   {"text":"Sound off","where":"Alternative label for “Seen”","rejected":false,"foreign":false},
   {"text":"Circulation pump","where":"Page of the component test","rejected":false,"foreign":false},
   {"text":"uncertain","where":"Mark of a conductivity value that is not reliable (control)","rejected":false,"foreign":false},
-  {"text":"Valve leaking","where":"Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21)","rejected":false,"foreign":false},
+  {"text":"Valve leaking","where":"Example of a CO2 diagnosis that was dropped with the continuous pH measurement (V21)","rejected":true,"foreign":false},
   {"text":"Connections","where":"Entry of the info menu","rejected":false,"foreign":false},
   {"text":"Maintenance","where":"Page. Not a switch in Apple Home (V99) and not a second option on the alarm page (E175)","rejected":false,"foreign":false},
   {"text":"Start maintenance","where":"Menu entry on the device and button in the web app. In a notification only with a native app (idea for later)","rejected":false,"foreign":false},

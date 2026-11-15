@@ -11,7 +11,7 @@ HMI.IconEditor = class {
   constructor(st, keep) {
     this.st = st;          // the state of the tab: icon, size, preview (type_scene.js)
     this.keepState = keep; // saves the state of the tab
-    this.undo = [];        // earlier rows of the bitmap being drawn
+    this.undo = [];        // earlier states of the bitmap being drawn: { id, key, rows }
     this.ui = {};
     this.cell = 22;        // pixels per LED in the editor
     this.check();
@@ -26,6 +26,10 @@ HMI.IconEditor = class {
     if (!this.icon() && all.length) this.st.icon = all[0].id;
     const i = this.icon();
     if (i && !i.sizes[this.st.size]) this.st.size = HMI.icons.bitmaps(i).map((b) => b.w + "x" + b.h)[0];
+    // Another icon or size, also after “Remove size” or “Delete icon”: the steps back belong to the bitmap before.
+    const sel = this.st.icon + "/" + this.st.size;
+    if (sel !== this.sel) this.undo = [];
+    this.sel = sel;
   }
   choose(part) {
     Object.assign(this.st, part);
@@ -83,8 +87,10 @@ HMI.IconEditor = class {
     v.icon = i.id;
     v.paginationAlpha = 0;
     const o = Object.assign(HMI.variants.snapshot(), { icon: "left" });
-    // The size being drawn is the one shown: the value is made large for an
-    // icon higher than 7 rows, as the switch “Value on status pages” would.
+    // On the status page the size being drawn is the one shown: the value is
+    // made large for an icon higher than 7 rows, as the switch “Value on
+    // status pages” would. The action page picks the size that fits its zone
+    // (blocks.js, countdown), at most 7 rows.
     const b = this.bitmap();
     if (b && this.st.preview === "status" && b.h > 7 && o.value === "normal") o.value = "large";
     if (b && this.st.preview === "status" && b.h <= 7 && o.value !== "normal") o.value = "normal";
@@ -104,7 +110,7 @@ HMI.IconEditor = class {
     const add = u.button("New icon", () => {
       const label = name.value.trim();
       if (!label) { name.focus(); return; }
-      const id = label.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "icon";
+      const id = HMI.icons.freeId(label);
       HMI.icons.create(id, label);
       name.value = "";
       this.choose({ icon: id });
@@ -131,6 +137,8 @@ HMI.IconEditor = class {
       r.onload = () => {
         try {
           HMI.icons.load(HMI.icons.parseFile(r.result));
+          this.undo = []; // a new set: the steps back belong to the old one
+          this.refresh();
           msg.textContent = "Loaded: " + HMI.icons.all().length + " icons.";
           msg.dataset.bad = "";
         } catch (e) { msg.textContent = "Not loaded: " + e.message + "."; msg.dataset.bad = "1"; }
@@ -142,7 +150,7 @@ HMI.IconEditor = class {
     b1.appendChild(u.button("Load icons file …", () => file.click()));
     set.body.appendChild(b1);
     set.body.appendChild(file);
-    this.ui.back = u.button("Back to the set of the repo", () => HMI.icons.backToRepo());
+    this.ui.back = u.button("Back to the set of the repo", () => { this.undo = []; HMI.icons.backToRepo(); });
     set.body.appendChild(this.ui.back);
     set.body.appendChild(msg);
     set.body.appendChild(u.el("p", "note", "What you draw is kept in this browser and shown on the pages of the prototype. For the repo: “Save icons as file” writes the whole set as js/icons/set.js."));
@@ -228,7 +236,7 @@ HMI.IconEditor = class {
       if (r < 0 || c < 0 || r >= b.h || c >= b.w) return;
       if (value === null) {
         value = b.rows[r][c] === "#" ? "." : "#";
-        this.undo.push(b.rows.slice());
+        this.remember(b);
       }
       if (b.rows[r][c] === value) return;
       const rows = b.rows.slice();
@@ -243,13 +251,19 @@ HMI.IconEditor = class {
   edit(fn) {
     const b = this.bitmap();
     if (!b) return;
-    this.undo.push(b.rows.slice());
+    this.remember(b);
     HMI.icons.setRows(this.icon().id, this.st.size, fn(b.rows.slice()));
   }
 
+  remember(b) { this.undo.push({ id: this.icon().id, key: this.st.size, rows: b.rows.slice() }); }
+
+  // One step back, only into the icon and size it was taken from.
   back() {
-    const rows = this.undo.pop();
-    if (rows && this.icon()) HMI.icons.setRows(this.icon().id, this.st.size, rows);
+    const step = this.undo.pop();
+    if (!step) return;
+    const i = HMI.icons.get(step.id);
+    if (!i || !i.sizes[step.key]) { this.undo = []; this.refresh(); return; }
+    HMI.icons.setRows(step.id, step.key, step.rows);
   }
 
   refresh() {

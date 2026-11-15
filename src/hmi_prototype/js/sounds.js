@@ -10,7 +10,7 @@
 //   ms      duration in milliseconds
 //   volume  0 to 100 %, on the piezo the duty cycle
 //   glide   1: the pitch slides to the next tone during this one
-// Data the firmware can take over, like the fonts and icons (E220).
+// Data the firmware can take over, like the fonts and icons (README, “Sound”).
 //
 // The sets of the repo are in js/sounds/sets.js. What is changed in the
 // editor is kept in this browser and replaces them until “Back to the sets
@@ -45,7 +45,10 @@ HMI.sounds = (function () {
   const emit = () => { for (const f of listeners) f(); };
 
   const copy = (x) => JSON.parse(JSON.stringify(x));
-  const clean = (t) => [Math.max(0, Math.round(+t[0] || 0)), Math.max(1, Math.round(+t[1] || 1)), Math.max(0, Math.min(100, Math.round(t[2] === undefined ? 50 : +t[2]))), t[3] ? 1 : 0];
+  // A number, or the default for anything that is not one (e.g. text in a
+  // loaded file), so that the player never gets NaN.
+  const numOr = (v, d) => (typeof v === "number" || (typeof v === "string" && v.trim() !== "")) && Number.isFinite(+v) ? +v : d;
+  const clean = (t) => [Math.max(0, Math.round(+t[0] || 0)), Math.max(1, Math.round(+t[1] || 1)), Math.max(0, Math.min(100, Math.round(numOr(t[2], 50)))), t[3] ? 1 : 0];
 
   // spec: { id, label, note, sounds: { event: [[hz, ms, volume, glide], …] } }
   function make(spec) {
@@ -76,6 +79,30 @@ HMI.sounds = (function () {
   }
 
   const duration = (tones) => tones.reduce((s, t) => s + t[1], 0);
+
+  // ---- what a frame plays (app.js) ---------------------------------------------------
+  // The sounds the navigator and the device queued, { sound, t, dir }. Each
+  // entry is heard once (heard: a WeakSet). One older than FRESH ms on the clock
+  // (clock.js) is not played, so that a jump in time plays no burst; and of
+  // one event only the newest plays, so that a jump over two steps of the
+  // escalation does not play the alarm twice at once. on: false on the other
+  // tabs or with the sound off, the entries are still marked heard.
+  const FRESH = 500;
+  function due(setId, lists, heard, now, on = true) {
+    const byEvent = new Map();
+    for (const list of lists) {
+      for (const s of list) {
+        if (heard.has(s)) continue;
+        heard.add(s);
+        if (!on || now - s.t > FRESH) continue;
+        const p = forName(setId, s.sound, s.dir);
+        if (!p) continue;
+        byEvent.delete(p.event);
+        byEvent.set(p.event, p);
+      }
+    }
+    return [...byEvent.values()];
+  }
 
   // ---- editing (sound_scene.js) --------------------------------------------------
   function change(fn) {
@@ -146,6 +173,7 @@ HMI.sounds = (function () {
       let ms = whole / dur;
       if (m[4] || m[6]) ms *= 1.5;
       const octave = m[5] ? +m[5] : def.o;
+      if (m[2] !== "p" && NOTES.indexOf(m[2] + m[3]) < 0) throw new Error("“" + raw + "”: " + m[2] + "# is no note, RTTTL knows c# d# f# g# a#");
       const hz = m[2] === "p" ? 0 : hzOf(m[2] + m[3], octave);
       tones.push([Math.round(hz), Math.round(ms), hz ? volume : 0, 0]);
     }
@@ -163,8 +191,10 @@ HMI.sounds = (function () {
 
   // Tones as RTTTL. Volume and gliding are lost, the format has neither. The
   // tempo is chosen so that the durations fit best; a pitch becomes the
-  // nearest note of the octaves 4 to 7, which the format knows.
-  function toRtttl(tones, name = "sound") {
+  // nearest note of the octaves 4 to 7, which the format knows. info, if
+  // given, gets the durations that changed: info.changed = [[from, to] ms].
+  function toRtttl(tones, name = "sound", info = null) {
+    if (info) info.changed = [];
     if (!tones.length) return name + ":d=4,o=6,b=120:p";
     const LEN = [];
     for (const d of [1, 2, 4, 8, 16, 32]) { LEN.push({ d, dot: false, k: 1 / d }); LEN.push({ d, dot: true, k: 1.5 / d }); }
@@ -183,6 +213,8 @@ HMI.sounds = (function () {
     const notes = tones.map((t) => {
       let l = LEN[0], e = Infinity;
       for (const x of LEN) { const d = Math.abs(whole * x.k - t[1]); if (d < e) { e = d; l = x; } }
+      const ms = Math.round(whole * l.k);
+      if (info && ms !== t[1]) info.changed.push([t[1], ms]);
       let note = "p", oct = "";
       if (t[0]) {
         let n = Math.round(69 + 12 * Math.log2(t[0] / 440));
@@ -240,7 +272,7 @@ HMI.sounds = (function () {
   function load(specs) { change(() => { sets = specs.map(make); }); }
 
   return {
-    EVENTS, QUIET, BEST, addSet, forName, duration, setTones, restore, backToRepo,
+    EVENTS, QUIET, BEST, FRESH, addSet, forName, due, duration, setTones, restore, backToRepo,
     parseRtttl, toRtttl, noteOf, hzOf, toFile, parseFile, load,
     getSet, all: () => sets.slice(),
     get edited() { return edited; },
