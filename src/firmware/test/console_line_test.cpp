@@ -111,6 +111,74 @@ TEST(ConsoleLine, FW_L09_pair_at_the_exact_length_limit_is_kept) {
   EXPECT_EQ(std::string(over.c_str()), start + mark);
 }
 
+// An empty value is written as "-" and an empty key as "_" (one character
+// each), so add() must count them as 1 character. Counted as 0, a pair
+// could pass the check and the line would end up longer than kMaxLength.
+//
+// Both pairs below are " k=-" and " _=v", 4 characters. The filler pair
+// brings the line to the point where the empty pair is the last one that
+// fits (with the room for the mark) or the first one that does not.
+namespace {
+
+constexpr std::string_view kStart = "PAL 1 test edge";
+constexpr std::string_view kMark = " trunc=1";
+constexpr std::size_t kEmptyPairLength = 4;
+
+// Filler value so that the line is exactly `room` characters short of the
+// limit (the room for the mark counted) after the filler pair " f=<value>".
+std::string filler_value(std::size_t room) {
+  return std::string(ConsoleLine::kMaxLength - kMark.size() - kStart.size() -
+                         room - 3,
+                     'x');
+}
+
+}  // namespace
+
+TEST(ConsoleLine, FW_L09_empty_value_at_the_exact_length_limit_is_kept) {
+  const std::string filler = filler_value(kEmptyPairLength);
+  ConsoleLine line(1, "test", "edge");
+  line.add("f", filler).add("k", "");
+  const std::string kept = std::string(kStart) + " f=" + filler + " k=-";
+  EXPECT_EQ(std::string(line.c_str()), kept);
+
+  // A pair after it is left out: the line is exactly kMaxLength long.
+  ConsoleLine full(1, "test", "edge");
+  full.add("f", filler).add("k", "").add("z", "1");
+  EXPECT_EQ(std::string(full.c_str()), kept + std::string(kMark));
+  EXPECT_EQ(full.size(), ConsoleLine::kMaxLength);
+}
+
+TEST(ConsoleLine, FW_L09_empty_value_one_character_over_the_limit_is_dropped) {
+  const std::string filler = filler_value(kEmptyPairLength - 1);
+  ConsoleLine line(1, "test", "edge");
+  line.add("f", filler).add("k", "");
+  EXPECT_EQ(std::string(line.c_str()),
+            std::string(kStart) + " f=" + filler + std::string(kMark));
+  EXPECT_LE(line.size(), ConsoleLine::kMaxLength);
+}
+
+TEST(ConsoleLine, FW_L09_empty_key_at_the_exact_length_limit_is_kept) {
+  const std::string filler = filler_value(kEmptyPairLength);
+  ConsoleLine line(1, "test", "edge");
+  line.add("f", filler).add("", "v");
+  const std::string kept = std::string(kStart) + " f=" + filler + " _=v";
+  EXPECT_EQ(std::string(line.c_str()), kept);
+
+  ConsoleLine full(1, "test", "edge");
+  full.add("f", filler).add("", "v").add("z", "1");
+  EXPECT_EQ(std::string(full.c_str()), kept + std::string(kMark));
+  EXPECT_EQ(full.size(), ConsoleLine::kMaxLength);
+}
+
+TEST(ConsoleLine, FW_L09_empty_key_one_character_over_the_limit_is_dropped) {
+  const std::string filler = filler_value(kEmptyPairLength - 1);
+  ConsoleLine line(1, "test", "edge");
+  line.add("f", filler).add("", "v");
+  EXPECT_EQ(std::string(line.c_str()),
+            std::string(kStart) + " f=" + filler + std::string(kMark));
+  EXPECT_LE(line.size(), ConsoleLine::kMaxLength);
+}
+
 TEST(ConsoleLine, FW_L09_pairs_after_a_dropped_one_are_dropped_too) {
   ConsoleLine line(1, "test", "order");
   line.add("big", std::string(200, 'x')).add("small", "1");
