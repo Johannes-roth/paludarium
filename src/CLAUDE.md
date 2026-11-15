@@ -8,6 +8,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 - **How and why:** the concept in [`software_design/`](../software_design/), pins only in the [connection table](../hardware_design/connection_table.md).
 - **Folders:** `firmware/` (ESP32-S3, ESP-IDF v6.0.2, E221), `watchdog/` (ATtiny85, avr-gcc, E222). In both the logic is separate from the hardware and builds on the computer: `firmware/components/logic/` and `watchdog/logic/` use no register and no ESP-IDF header, `firmware/main/` and `watchdog/main.c` connect them to the hardware (E225). `backend/`, `web/` and `shared/` follow with software Prio 3.
 - **Output on the serial console:** the fixed format is in the [firmware README](firmware/README.md#output-on-the-serial-console) (FW-L09).
+- **Safety rules for `firmware/` and `watchdog/`:** [`.claude/rules/safety.md`](../.claude/rules/safety.md). Claude Code loads the file by itself when a file in these folders is opened. It loads on reading a file there, not on creating one, and without Claude Code (claude.ai) not at all: if it is not in the context, read it before the first change there.
 
 ## Commands
 
@@ -22,10 +23,30 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 **After a change to `sdkconfig.defaults`** delete `src/firmware/sdkconfig` before building: ESP-IDF generates it only when it is missing, an existing one keeps its old settings ([firmware README](firmware/README.md#layout)).
 
-**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11).
+**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11). Before every flash command Claude asks in the chat whether the ATtiny is out, or sits in the Arduino. Claude Code also asks for a confirmation of every such command by itself, and of debugging over USB (`openocd`, `idf.py gdb`) and of burning eFuses ([`.claude/settings.json`](../.claude/settings.json), `ask`).
 
 ## Done
 
 A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog and runs their unit tests. Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.
 
 Claude reads the result itself before it reports “done”: `gh api "repos/Johannes-roth/paludarium/actions/runs?head_sha=<sha>"` shows the run of a commit, `…/actions/runs/<id>/jobs` its jobs and steps. The logs themselves are not reachable from claude.ai (the download leads to a host the sandbox does not allow): when a job fails there, repeat its commands from the table above in the sandbox.
+
+## Review and merge
+
+Who merges what is [E227](../project/decisions.md): a PR that changes only files in `src/` is merged by Claude itself, every other PR by the user. A PR that changes this file or `firmware/sdkconfig.defaults` belongs to the others: this file holds the rules for the merge, and FW-S09 rests on the settings of the firmware. Before Claude merges, in this order:
+
+1. **`ci` passes** on the last commit (above).
+2. **The reviewer has no open finding a) or b).** Start the subagent `pr-reviewer` ([`.claude/agents/pr-reviewer.md`](../.claude/agents/pr-reviewer.md)) with the PR number only, e.g. “Review PR #250.” Do not explain or defend the change: the reviewer must not know your reasoning. Fix every finding a) and b) in the same PR, wait for `ci` and start the reviewer a second time, fresh and again with the PR number only: it reads what the first round found in the PR description. If you think a finding is wrong, or one is still open after the second round, stop and put it to the user (E159 (4)). Without Claude Code (claude.ai) there is no subagent and Claude does not merge: the user starts the review in a fresh chat ([review](../project/review.md#part-3--review-of-a-pr)).
+3. **The PR description says** what the review found and what was done about it (“Nach dem Review ergänzt”, findings c) included), which decisions Claude made within the concept (E190), and for `firmware/` and `watchdog/` which test proves which requirement and what the user should see on the breadboard.
+4. **Merge with squash:** `gh api -X PUT repos/Johannes-roth/paludarium/pulls/<n>/merge -f merge_method=squash -f sha=<head.sha>`. With `sha` the merge fails if the branch changed after the review.
+
+## When Claude stops and asks
+
+Claude owns the code in `src/` (E227): it decides structure, names, tests and libraries without a safety role, and it restructures and cleans up, one step per PR (E126). It goes on without asking. A finished partial step, a long session or a question whose answer does not block the rest is no reason to stop. Claude stops and asks the user only before:
+
+- **flashing, wiring** and every other step at the hardware (above),
+- **a change to a requirement** of section S or of the watchdog, a protective measure, a limit that concerns the animals, a deviation from the concept, a library with a safety role (E159 (5)),
+- **choosing a behavior the requirements leave open** in `firmware/` or `watchdog/` ([`.claude/rules/safety.md`](../.claude/rules/safety.md)),
+- **costs:** an order, a paid service or plan.
+
+A decision the code needs and that sets the behavior of the device gets an E number in [decisions](../project/decisions.md) (E159 (5)). The PR then changes the concept too, and the user merges it. What applies to a pure code PR from the documentation rules is in [doc_rules](../project/doc_rules.md#pure-code-prs).
