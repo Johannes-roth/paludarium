@@ -64,7 +64,7 @@ The keys work even when a control on the side was used last: every control gives
 | `js/variant_panel.js` | The design options in the right column: “Zones”, “Blocks on a page”, “Blocks on every page”, “Display on and off”, “Motion” with its cards and curves, “Saved choices”, the marks ✓, and link, new window, reset |
 | `js/zone_overlay.js` | The zone grid over the matrix, with the block of each zone and what overflows |
 | `js/app.js` | Tabs, frame loop at the chosen frame rate on the clock, the panel “Emulator”, slow motion under the matrix, status line, real size with calibration |
-| `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation) |
+| `tests/navigation_test.js` | Tests of the navigation: `node src/hmi_prototype/tests/navigation_test.js` (Node.js, no installation). The CI runs every file in `tests/` on a PR that changes the prototype ([`src/CLAUDE.md`](../CLAUDE.md#done)) |
 | `tests/blocks_test.js` | Tests of the zones, templates and blocks: every page in every variant, what overflows, the countdown: `node src/hmi_prototype/tests/blocks_test.js` |
 | `tests/scenario_test.js` | Tests of the scenarios: time lapse against the timeout, advance warning, escalation, quiet hours, fog plan, “Next event”, measured values: `node src/hmi_prototype/tests/scenario_test.js` |
 | `tests/task_test.js` | Tests of the tasks and paths: what an input returns, the counts and mistakes of the protocol, a path in A and B for every task that reaches the goal without a mistake: `node src/hmi_prototype/tests/task_test.js` |
