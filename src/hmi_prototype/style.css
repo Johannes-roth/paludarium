@@ -292,3 +292,38 @@ table.paths tr.path-sum td { font-family: ui-monospace, monospace; font-weight: 
 .attempt-head { color: #ddd; }
 .attempt-body { color: var(--muted); font: 11px/1.4 ui-monospace, monospace; }
 .attempt.off .attempt-head { color: var(--muted); }
+
+/* ---- type tester (step 7a, type_scene.js) ---------------------------------- */
+/* Like the test image: no design options on the right, no playback. */
+.workspace[data-tab=type] { grid-template-columns: 270px minmax(0, 1fr); }
+.workspace[data-tab=type] .col-right { display: none; }
+.workspace[data-tab=type] .playback, .workspace[data-tab=type] .task-live, .workspace[data-tab=type] .chain { display: none; }
+.type-view { margin-top: 20px; }
+.type-head { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+table.type-sheet { border-collapse: collapse; font-size: 12px; }
+table.type-sheet th { position: sticky; top: var(--topbar); background: var(--bg); z-index: 1; text-align: left; vertical-align: bottom; font-weight: 500; padding: 4px 8px 6px; border-bottom: 1px solid var(--line); }
+table.type-sheet td { padding: 3px 8px; border-bottom: 1px solid #222226; vertical-align: middle; }
+table.type-sheet .num { color: var(--muted); text-align: right; font-variant-numeric: tabular-nums; }
+table.type-sheet tr.current td { background: #1f3047; }
+.type-text { max-width: 230px; color: #ddd; }
+.type-text .where { color: var(--muted); font-size: 11px; line-height: 1.3; }
+.type-cell { cursor: pointer; }
+.type-cell canvas { display: block; image-rendering: pixelated; outline: 1px solid #2a2a2e; }
+.type-cell:hover canvas { outline-color: #888; }
+.type-cell.long canvas { outline: 2px solid #ff5252; }
+.type-cell.missing canvas { box-shadow: 0 0 0 4px #c9a227; }
+.font-head .font-name, .font-row .font-name { background: none; border: 0; padding: 0; color: #ddd; font: inherit; font-weight: 600; cursor: pointer; text-align: left; width: auto; }
+.font-head[data-on=true] .font-name, .font-row[data-on=true] .font-name { color: var(--accent); }
+.font-head[data-on=true] .font-name::after, .font-row[data-on=true] .font-name::after { content: " · on the matrix"; font-weight: 400; color: var(--muted); }
+.font-info { color: var(--muted); font-size: 11px; }
+.bad { color: #ff8a8a; }
+.good { color: #9fe0a8; }
+.warn { color: #d9b84a; }
+.font-list { margin-bottom: 8px; }
+.font-row { display: grid; grid-template-columns: 18px 1fr auto; align-items: center; gap: 0 4px; padding: 3px 0; border-bottom: 1px solid var(--line); }
+.font-row .font-info { grid-column: 2 / 4; }
+.font-x { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 14px; padding: 0 4px; width: auto; }
+.font-x:hover { color: #ff8a8a; }
+.font-msg[data-bad="1"] { color: #ff8a8a; }
+.font-msg:empty { display: none; }
+.own-texts { width: 100%; margin-top: 8px; background: #111; color: #ddd; border: 1px solid var(--line); border-radius: 3px; font: 12px/1.4 ui-monospace, monospace; padding: 4px; resize: vertical; }

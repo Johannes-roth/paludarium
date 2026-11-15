@@ -37,7 +37,7 @@ HMI.variants = (function () {
         { value: "center", label: "Centered" },
       ] },
     { id: "value", group: "page", label: "Value on status pages", question: "Pixel font and labels",
-      hint: "Large: the placeholder font doubled, 7 px per character. Number large: the unit stays small",
+      hint: "Large: the font doubled, one dark LED between two characters. Number large: the unit stays small",
       options: [
         { value: "normal", label: "Normal" },
         { value: "large", label: "Large" },
@@ -95,6 +95,16 @@ HMI.variants = (function () {
         { value: "line", label: "Line", title: "A vertical line left of the title in the color of the state" },
       ] },
 
+    { id: "font", group: "every", label: "Font", question: "Pixel font and labels",
+      hint: "All text of the page and the status bar. Compared side by side in the tab “Type tester”",
+      options: [
+        { value: "placeholder", label: "3×5", title: "The placeholder font of before: capitals only, 15 characters per line" },
+        { value: "fixed_4x6", label: "4x6", title: "X11 misc-fixed 4x6: like the placeholder, with small letters, 15 per line" },
+        { value: "fixed_5x7", label: "5x7", title: "X11 misc-fixed 5x7: capitals 4 × 6, 12 characters per line" },
+        { value: "fixed_5x8", label: "5x8", title: "X11 misc-fixed 5x8: capitals 4 × 6 with room for descenders, 12 per line" },
+        { value: "fixed_6x10", label: "6x10", title: "X11 misc-fixed 6x10: capitals 5 × 7, 10 characters per line" },
+        { value: "tester", label: "Tester", title: "The font chosen in the tab “Type tester”, also a loaded one" },
+      ] },
     { id: "pagination", group: "every", label: "Pagination", question: "Pagination",
       hint: "Starting value: appears when turning, 1.5 s, fades in 0.3 s",
       options: [

@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](project/doc_rules.md) (E127, E132), reasons in [decisions](project/decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-15
+
+- **Changed** (HMI work package, step 7a): the click prototype has a tab “Type tester” with the placeholder and four X11 fonts side by side with every interface text of the glossary, the texts too long for one line in red, “Load font” for BDF and TTF and a switch “Font” for the pages ([README](src/hmi_prototype/README.md#type-tester)); step 7 is split into 7a type tester, 7b icon editor and 7c sounds with RTTTL import in the [project_plan](project/project_plan.md#hmi-work-package), the item “Pixel font and labels” in [open_questions](project/open_questions.md) points to the type tester.
+
 ## 2026-11-14
 
 - **New** (PR #235, part D, step D3b): skeleton of firmware and watchdog with unit tests and CI (no branch protection: GitHub Free has none for private repos), [`src/CLAUDE.md`](src/CLAUDE.md) with the commands, the format of the serial console as [FW-L09](software_design/requirements/firmware.md#fw-l09) in the [firmware README](src/firmware/README.md#output-on-the-serial-console), D3b done in the [project_plan](project/project_plan.md#part-d-preparation-for-the-code) (E221, E222, E225).

@@ -3,7 +3,8 @@
 // real size with calibration.
 //
 // Layout of the tool (README, “Layout of the tool”):
-//   tabs      Click-through, Overview map, Test image. The tab is in the URL
+//   tabs      Click-through, Overview map, Type tester, Test image. The tab
+//             is in the URL
 //   left      what the device does by itself, from the scene of the tab
 //   middle    the matrix with the status line, or the overview map
 //   right     the design options: variants, zones, blocks, timeout, saved
@@ -22,6 +23,7 @@
 
   const store = HMI.store;
   HMI.variants.restore(store.all()); // before the first frame: saved choices, a link wins
+  HMI.fontLoader.restore(); // the fonts loaded in the type tester, before the scenes
   const matrix = new HMI.Matrix($("matrix"));
   const input = new HMI.Input($("matrix"));
 
@@ -36,6 +38,8 @@
     $("left").appendChild(col);
     lefts[key] = col;
   }
+  // The sheet of the type tester under the matrix.
+  if (scenes.type && scenes.type.mountMain) scenes.type.mountMain($("type-view"));
 
   // Section “Variants” in the right column: the structure, link and reset,
   // then the zones and the building blocks (step 4).
@@ -59,7 +63,7 @@
   // ---- tabs -------------------------------------------------------------------
   // Which scene a tab shows on the matrix. The map tab keeps the prototype
   // running, so that the keys still operate it and the map shows the focus.
-  const TABS = { prototype: "prototype", map: "prototype", test: "test" };
+  const TABS = { prototype: "prototype", map: "prototype", type: "type", test: "test" };
   let tab = null;
   let scene = null;
 
@@ -73,6 +77,7 @@
     $("workspace").dataset.tab = name;
     $("stage").hidden = name === "map";
     $("map-view").hidden = name !== "map";
+    $("type-view").hidden = name !== "type";
     $("left").hidden = name === "map";
     for (const k of Object.keys(lefts)) lefts[k].hidden = k !== TABS[name] || name === "map";
     HMI.urlState.set("tab", name === "prototype" ? null : name);
@@ -80,7 +85,7 @@
     if (name === "map" && map) map.onShow();
   }
   // Kept for the overview map and the console: a scene key opens its tab.
-  function showScene(key) { showTab(key === "test" ? "test" : "prototype"); }
+  function showScene(key) { showTab(key === "test" || key === "type" ? key : "prototype"); }
 
   for (const b of document.querySelectorAll(".tabs [role=tab]")) {
     b.addEventListener("click", () => { b.blur(); showTab(b.dataset.tab); });

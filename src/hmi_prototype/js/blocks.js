@@ -12,7 +12,6 @@
 "use strict";
 
 HMI.blocks = (function () {
-  const f = HMI.fontPlaceholder;
   const W = HMI.config.WIDTH;
   const WHITE = [0.85, 0.85, 0.85], GRAY = [0.4, 0.4, 0.4], DIM = [0.15, 0.15, 0.15];
   const BLUE = [0, 0.3, 1];
@@ -22,8 +21,12 @@ HMI.blocks = (function () {
   // k: brightness of the whole page, dx: a shift to the right in LEDs.
   // The transitions (motion.js) move the finished picture of the page, not
   // the painter, so dx is 0 there.
-  function painter(m, k, dx = 0) {
+  // font: the font of the switch “Font” (fonts.js), the placeholder when none
+  // is given.
+  function painter(m, k, dx = 0, font) {
+    const f = font || HMI.fonts.forSwitch("placeholder");
     const p = {
+      font: f,
       clipZone: null,
       overflow: {},    // zone name -> true, or why it overflows, e.g. "2 lines, room for 1"
       reason: null,    // set by a block before it draws what may not fit
@@ -38,36 +41,30 @@ HMI.blocks = (function () {
         }
         m.set(x + dx, y, c[0] * k * a, c[1] * k * a, c[2] * k * a);
       },
-      // Text in the placeholder font, scale 2 doubles every pixel. The gap
-      // between two characters stays one LED, so that a doubled value still
-      // fits the width (see advance).
+      // Text in the font of the page, y is the top of its cell. Scale 2
+      // doubles every pixel, the gap between two characters stays one LED,
+      // so that a doubled value still fits the width (fonts.js, advance).
       text(s, x, y, c, scale = 1) {
-        for (const ch of s) {
-          const rows = f.glyph(ch);
-          for (let gy = 0; gy < f.height; gy++) for (let gx = 0; gx < f.width; gx++) {
-            if (rows[gy][gx] !== "#") continue;
-            for (let sy = 0; sy < scale; sy++) for (let sx = 0; sx < scale; sx++) p.set(x + gx * scale + sx, y + gy * scale + sy, c);
-          }
-          x += advance(scale);
-        }
+        f.draw((px, py) => p.set(px, py, c), s, x, y, scale);
       },
     };
     return p;
   }
 
-  // Step from one character to the next: the glyph scaled, plus one dark LED.
-  const advance = (scale = 1) => f.width * scale + (f.advance - f.width);
-  const textW = (s, scale = 1) => (s.length ? s.length * advance(scale) - 1 : 0);
-  const textH = (scale = 1) => f.height * scale;
+  // Sizes of text in the font of the painter: width, height of the cell,
+  // and the room for text in a zone, 2 LEDs free on each side.
+  const textW = (p, s, scale = 1) => p.font.textWidth(s, scale);
+  const textH = (p, scale = 1) => p.font.height * scale;
+  const lineH = (p) => p.font.lineHeight;
   // Top padding in a zone: two rows where the focus frame needs them.
   const pad = (z) => (z.h >= 9 ? 2 : z.h >= 7 ? 1 : 0);
-  const maxChars = (w) => Math.floor((w - 4 + 1) / f.advance);
+  const room = (z) => z.w - 4;
 
-  // Lines of text 6 rows apart from y0 that fit into the zone, and the reason
-  // for the zone grid when they do not all fit (user, 13.11.2026: “why does
-  // it say overflows?”).
-  function linesReason(z, y0, n) {
-    const fits = Math.max(0, Math.floor((z.y + z.h - y0 + 1) / 6));
+  // Lines of text one line height apart from y0 that fit into the zone, and
+  // the reason for the zone grid when they do not all fit (user, 13.11.2026:
+  // “why does it say overflows?”).
+  function linesReason(p, z, y0, n) {
+    const fits = Math.max(0, Math.floor((z.y + z.h - y0 + p.font.lineGap) / lineH(p)));
     return n > fits ? n + " lines, room for " + fits : null;
   }
 
@@ -107,22 +104,23 @@ HMI.blocks = (function () {
     const sg = signs(o);
     if (v.page.kind === "back") t = sg.back + " " + (o.back_label === "target" && v.backTo ? v.backTo : t);
     if (v.page.opens && o.opens_sign === "arrow") t += " " + sg.opens;
-    const lines = f.wrap(t, maxChars(z.w));
+    const lines = p.font.wrap(t, room(z));
     const y0 = z.y + pad(z);
-    const w = Math.max(...lines.map((l) => textW(l)));
+    const w = Math.max(...lines.map((l) => textW(p, l)));
     const x0 = o.title_align === "center" ? Math.floor((z.w - w) / 2) : 2;
     const pressable = !!v.page.do || !!v.inside;
     const focused = v.titleFocus !== undefined ? v.titleFocus : pressable && v.pageFocus;
     let c = o.focus === "bright" && pressable && !focused ? GRAY : WHITE;
     c = stateColor(v, sim, o, "title") || c;
     const bar = stateColor(v, sim, o, "line");
-    if (bar) for (let y = y0; y < y0 + lines.length * 6 - 1; y++) p.set(Math.max(0, x0 - 2), y, bar);
-    p.reason = linesReason(z, y0, lines.length) || (focused && o.focus !== "bright" ? "no room for the focus mark" : null);
+    const block = lines.length * lineH(p) - p.font.lineGap;
+    if (bar) for (let y = y0; y < y0 + block; y++) p.set(Math.max(0, x0 - 2), y, bar);
+    p.reason = linesReason(p, z, y0, lines.length) || (focused && o.focus !== "bright" ? "no room for the focus mark" : null);
     lines.forEach((line, i) => {
-      const x = o.title_align === "center" ? Math.floor((z.w - textW(line)) / 2) : 2;
-      p.text(line, x, y0 + i * 6, c);
+      const x = o.title_align === "center" ? Math.floor((z.w - textW(p, line)) / 2) : 2;
+      p.text(line, x, y0 + i * lineH(p), c);
     });
-    if (focused) mark(p, x0, y0, w, lines.length * 6 - 1, o.focus);
+    if (focused) mark(p, x0, y0 + p.font.capTop, w, block - p.font.capTop, o.focus);
   }
 
   // Second text: the alarm text, the state of a part, the second line of a
@@ -130,13 +128,13 @@ HMI.blocks = (function () {
   function text(p, z, v, sim, o) {
     if (!z.h || !v.body) return;
     if (v.page.kind === "entry" && o.entry_body === "hide") return;
-    const lines = f.wrap(v.body, maxChars(z.w));
+    const lines = p.font.wrap(v.body, room(z));
     const y0 = z.y + Math.min(2, pad(z));
     const c = stateColor(v, sim, o, "value") || GRAY;
-    p.reason = linesReason(z, y0, lines.length);
+    p.reason = linesReason(p, z, y0, lines.length);
     lines.forEach((line, i) => {
-      const x = o.title_align === "center" ? Math.floor((z.w - textW(line)) / 2) : 2;
-      p.text(line, x, y0 + i * 6, c);
+      const x = o.title_align === "center" ? Math.floor((z.w - textW(p, line)) / 2) : 2;
+      p.text(line, x, y0 + i * lineH(p), c);
     });
   }
 
@@ -148,7 +146,9 @@ HMI.blocks = (function () {
       p.set(x + i, y, box); p.set(x + i, y + size - 1, box);
       p.set(x, y + i, box); p.set(x + size - 1, y + i, box);
     }
-    if (size >= 7) p.text(letter, x + Math.floor((size - 3) / 2), y + Math.floor((size - 5) / 2), color || GRAY);
+    // The letter in the placeholder font: it has to fit into the box.
+    const ph = HMI.fonts.forSwitch("placeholder");
+    if (size >= 7) ph.draw((px, py) => p.set(px, py, color || GRAY), letter.toUpperCase(), x + Math.floor((size - 3) / 2), y + Math.floor((size - 5) / 2));
   }
 
   // Large value of a status page, with the placeholder icon on its left
@@ -158,7 +158,7 @@ HMI.blocks = (function () {
   function value(p, z, v, sim, o) {
     if (!z.h || !v.body) return;
     const scale = o.value === "normal" ? 1 : 2;
-    const h = textH(scale);
+    const h = textH(p, scale);
     const isize = o.icon === "left" ? Math.max(h, Math.min(7, z.h)) : 0;
     const tall = Math.max(h, isize);
     const y = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
@@ -175,7 +175,8 @@ HMI.blocks = (function () {
     if (cut < 0) { p.text(v.body, x, ty, sc || WHITE, scale); return; }
     const num = v.body.slice(0, cut), unit = v.body.slice(cut + 1);
     p.text(num, x, ty, sc || WHITE, 2);
-    p.text(unit, x + textW(num, 2) + 3, ty + h - textH(1), sc || GRAY);
+    // The unit on the baseline of the doubled number.
+    p.text(unit, x + textW(p, num, 2) + 3, ty + p.font.ascent * 2 - p.font.ascent, sc || GRAY);
   }
 
   // Remaining time of the maintenance or an action (switch “Countdown”):
@@ -186,7 +187,7 @@ HMI.blocks = (function () {
     let x = 2;
     const style = o.countdown;
     const bh = style === "both" ? (z.h >= 8 ? 2 : 1) : 3;
-    const tall = style === "both" ? 6 + bh : style === "bar" ? 3 : 5;
+    const tall = style === "both" ? lineH(p) + bh : style === "bar" ? 3 : textH(p);
     const y0 = z.y + Math.max(0, Math.floor((z.h - tall) / 2));
     if (o.icon === "left") {
       const is = Math.max(5, Math.min(7, z.h));
@@ -195,7 +196,7 @@ HMI.blocks = (function () {
     }
     if (style !== "bar" && v.body) p.text(v.body, x, y0, WHITE);
     if (style !== "text" && v.countdown) {
-      const by = style === "both" ? y0 + 6 : y0;
+      const by = style === "both" ? y0 + lineH(p) : y0;
       const bw = z.w - 2 - x;
       const share = v.countdown.total > 0 ? Math.max(0, Math.min(1, v.countdown.left / v.countdown.total)) : 0;
       const fill = Math.ceil(share * bw);
@@ -206,7 +207,7 @@ HMI.blocks = (function () {
   // Buttons in one row (switch “Buttons”), the focused one marked.
   function buttons(p, z, v, sim, o) {
     if (!z.h || !v.buttons.length) return;
-    const widths = v.buttons.map((b) => textW(b.label));
+    const widths = v.buttons.map((b) => textW(p, b.label));
     const sum = widths.reduce((a, b) => a + b, 0);
     const n = v.buttons.length;
     let gap = 4, x = 2;
@@ -218,7 +219,7 @@ HMI.blocks = (function () {
       let c = b.focus ? WHITE : b.inert ? DIM : GRAY;
       if (o.focus === "bright" && !b.focus && !b.inert) c = DIM.map((q) => q * 1.8);
       p.text(b.label, x, y, c);
-      if (b.focus) mark(p, x, y, widths[i], 5, o.focus);
+      if (b.focus) mark(p, x, y + p.font.capTop, widths[i], textH(p) - p.font.capTop, o.focus);
       x += widths[i] + gap;
     });
   }
@@ -288,7 +289,7 @@ HMI.blocks = (function () {
     const inv = o.status_bar_look === "inverted";
     if (inv) for (let y = z.y; y < z.y + z.h; y++) for (let x = 0; x < W; x++) p.set(x, y, GRAY);
     if (o.status_bar === "empty") return;
-    const y = z.y + Math.max(0, Math.floor((z.h - (inv ? 0 : 1) - 5) / 2));
+    const y = z.y + Math.max(0, Math.floor((z.h - (inv ? 0 : 1) - textH(p)) / 2));
     const s = o.status_bar === "temp" ? sim.text("temperature", now) : v.row.toUpperCase();
     p.text(s, inv ? 2 : 1, y, inv ? [0, 0, 0] : GRAY);
   }

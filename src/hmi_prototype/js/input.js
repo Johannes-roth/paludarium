@@ -39,8 +39,11 @@ HMI.Input = class {
 
     window.addEventListener("keydown", (e) => {
       const t = e.target;
-      // Sliders need the arrow keys themselves. Everything else hands them on.
-      if (t && t.tagName === "INPUT" && t.type === "range") return;
+      // Sliders and fields to type in need the arrow keys, Enter and Space
+      // themselves (the own texts of the type tester). Everything else hands
+      // them on.
+      if (t && t.tagName === "INPUT" && ["range", "text", "number", "search"].includes(t.type)) return;
+      if (t && t.tagName === "TEXTAREA") return;
       if (e.key === "ArrowRight") { e.preventDefault(); this.onTurn(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); this.onTurn(-1); }
       else if (e.key === "Enter" || e.key === " ") {
