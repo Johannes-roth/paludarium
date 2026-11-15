@@ -11,6 +11,7 @@
   <nav class="tabs" role="tablist" aria-label="Views of the tool">
     <button type="button" role="tab" data-tab="prototype" title="Operate the prototype like the encoder">Click-through</button>
     <button type="button" role="tab" data-tab="map" title="Every row and page of the structure">Overview map</button>
+    <button type="button" role="tab" data-tab="type" title="Pixel fonts side by side with every interface text">Type tester</button>
     <button type="button" role="tab" data-tab="test" title="Check the emulator and the hardware limits">Test image</button>
   </nav>
   <span class="topbar-hint">← → turn · Enter press</span>
@@ -108,6 +109,9 @@
       </div>
     </section>
 
+    <!-- The sheet of the type tester: every text in every font (type_scene.js) -->
+    <section class="type-view" id="type-view" hidden aria-label="Type tester"></section>
+
     <section class="map-view" id="map-view" hidden>
       <div class="map-toolbar">
         <div id="map-size"></div>
@@ -141,7 +145,14 @@
 <script src="js/matrix.js"></script>
 <script src="js/input.js"></script>
 <script src="js/test_scene.js"></script>
-<script src="js/font_placeholder.js"></script>
+<script src="js/fonts.js"></script>
+<script src="js/fonts/placeholder_3x5.js"></script>
+<script src="js/fonts/fixed_4x6.js"></script>
+<script src="js/fonts/fixed_5x7.js"></script>
+<script src="js/fonts/fixed_5x8.js"></script>
+<script src="js/fonts/fixed_6x10.js"></script>
+<script src="js/font_loader.js"></script>
+<script src="js/interface_texts.js"></script>
 <script src="js/layout.js"></script>
 <script src="js/motion.js"></script>
 <script src="js/blocks.js"></script>
@@ -152,6 +163,7 @@
 <script src="js/tasks.js"></script>
 <script src="js/task_panel.js"></script>
 <script src="js/prototype_scene.js"></script>
+<script src="js/type_scene.js"></script>
 <script src="js/map.js"></script>
 <script src="js/variant_panel.js"></script>
 <script src="js/zone_overlay.js"></script>

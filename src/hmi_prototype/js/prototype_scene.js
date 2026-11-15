@@ -315,7 +315,7 @@ HMI.scenes.prototype = class {
     const Z = L.zones(o.zones);
     const name = L.templateOf(v.page);
     const tpl = L.TEMPLATES[name];
-    const p = B.painter(m, k);
+    const p = B.painter(m, k, 0, HMI.fonts.forSwitch(o.font));
     p.noMark = !!opts.noMark;
     const place = L.placement(Z, tpl, v.buttons.length > 0);
     for (const zone of ["top", "middle", "bottom"]) {
@@ -331,7 +331,7 @@ HMI.scenes.prototype = class {
   // status bar, the pagination, the maintenance indicator, the status pixels.
   static drawChrome(m, v, sim, o, t, k = 1) {
     const B = HMI.blocks, Z = HMI.layout.zones(o.zones);
-    const q = B.painter(m, k);
+    const q = B.painter(m, k, 0, HMI.fonts.forSwitch(o.font));
     q.clip(Z.bar); B.statusBar(q, Z.bar, v, sim, o, t);
     q.clip(Z.pag); B.pagination(q, Z.pag, v, sim, o);
     q.clip(null);

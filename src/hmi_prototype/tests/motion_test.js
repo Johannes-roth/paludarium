@@ -11,7 +11,7 @@ const vm = require("vm");
 const assert = require("assert");
 
 const root = path.join(__dirname, "..", "js");
-const files = ["config.js", "clock.js", "font_placeholder.js", "variants.js", "layout.js", "motion.js", "blocks.js",
+const files = ["config.js", "clock.js", "fonts.js", "fonts/placeholder_3x5.js", "fonts/fixed_4x6.js", "fonts/fixed_5x7.js", "fonts/fixed_5x8.js", "fonts/fixed_6x10.js", "variants.js", "layout.js", "motion.js", "blocks.js",
   "structures/variant_a.js", "structures/variant_b.js", "device_sim.js", "navigator.js", "prototype_scene.js"];
 
 function load() {
