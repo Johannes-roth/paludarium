@@ -2,7 +2,7 @@
 """Checks all relative links in the Markdown files of the repository.
 
 Usage:
-  python3 tools/check_links.py [--archive]
+  python3 .github/tools/check_links.py [--archive]
 
 Every link target must exist, and an anchor (#…) must match a heading of the
 target file, using GitHub's rules: lower case, spaces → -, punctuation removed,
@@ -20,7 +20,7 @@ import re
 import sys
 import urllib.parse
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LINK = re.compile(r"\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
 CODE = re.compile(r"`[^`]*`")
 

@@ -13,7 +13,6 @@ Where the project stands and what comes next: [`project/overview.md`](project/ov
 | [`software_design/`](software_design/) | What the software should do, only the concept: architecture, firmware, platform, Apple Home, and the [requirements](software_design/requirements/) per component (ID, criterion, stage), which the code names by their ID |
 | [`ux_design/`](ux_design/) | Operation on the device, interaction concept, sound design, alarms |
 | [`industrial_design/`](industrial_design/) | Enclosure and cable routing, reservoirs, the tank |
-| [`tools/`](tools/README.md) | Check scripts for the repo: links (E137, E188) |
 | [`archive/`](archive/) | Completed reviews, models, market overviews, derivations. Read only when someone asks for it |
 
 What is in a file is shown by the `description` at the top of the file (frontmatter, on GitHub a small table above the text). There is no `index.md` per folder ([doc_rules](project/doc_rules.md#overview-without-indexmd), E132).
@@ -36,4 +35,4 @@ The folders ending in `_design` describe the design: what is built and why. The 
 
 ## For Claude
 
-Project context and working rules for Claude Code are in [`CLAUDE.md`](CLAUDE.md), for work in `hardware_design/` also in [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md), for the code in [`src/CLAUDE.md`](src/CLAUDE.md). The setup for Claude Code is in `.claude/`: the safety rules for firmware and watchdog ([`rules/safety.md`](.claude/rules/safety.md)), the review subagent ([`agents/pr-reviewer.md`](.claude/agents/pr-reviewer.md)) and the confirmation before flashing (`settings.json`).
+Project context and working rules for Claude Code are in [`CLAUDE.md`](CLAUDE.md), for work in `hardware_design/` also in [`hardware_design/CLAUDE.md`](hardware_design/CLAUDE.md), for the code in [`src/CLAUDE.md`](src/CLAUDE.md). The check scripts for the repo (links, E137, E188) are in [`.github/tools/`](.github/tools/README.md). The setup for Claude Code is in `.claude/`: the safety rules for firmware and watchdog ([`rules/safety.md`](.claude/rules/safety.md)), the review subagent ([`agents/pr-reviewer.md`](.claude/agents/pr-reviewer.md)) and the confirmation before flashing (`settings.json`).
