@@ -315,7 +315,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 
 | German | English | Meaning |
 |---|---|---|
-| Änderungsprotokoll | change log | [`log.md`](../log.md): what changed when, newest first, one sentence per PR (E127, E132) |
+| Änderungsprotokoll | change log | [`log.md`](log.md): what changed when, newest first, one sentence per PR (E127, E132) |
 | Anforderung, Anforderungsdatei | requirement, requirement file | One row in a file in [`software_design/requirements/`](../software_design/requirements/): ID, a sentence with “must”, decision, criterion “Counts as met when …” and stage. The code names the ID ([doc_rules](doc_rules.md#requirements)) |
 | Bedingung für „fertig“ | condition for “done” | A condition that can be checked and says when a task is finished, e.g. “tests pass” (E126, [working_with_claude](working_with_claude.md)) |
 | Doku-Review | documentation review | Review of whether the concept is free of contradictions, current and understandable ([doc_rules](doc_rules.md), [review](review.md)). Not the technical review (Technik-Review) |
