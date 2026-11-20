@@ -111,7 +111,7 @@ If the token stands in the project instructions on an account (only in a project
 
 ## What is not built
 
-Only the minimum is built for Claude Code (D3 of the restructuring): the `CLAUDE.md` files, the safety rules, the review subagent and the confirmation before flashing. The current models follow every rule closely and work better with a lean context, so further `CLAUDE.md` files, rules, hooks, skills and templates come only when a concrete problem calls for them (E72). Noted as candidates: a PR template with the sections the rules ask for, further issue templates with a field for the condition for “done” (so far there is one, for hardware tests), and a hook that runs `tools/check_links.py` and `build.py --check` before every push.
+Only the minimum is built for Claude Code (D3 of the restructuring): the `CLAUDE.md` files, the safety rules, the review subagent and the confirmation before flashing. The current models follow every rule closely and work better with a lean context, so further `CLAUDE.md` files, rules, hooks, skills and templates come only when a concrete problem calls for them (E72). Noted as candidates: a PR template with the sections the rules ask for, further issue templates with a field for the condition for “done” (so far there is one, for hardware tests), and a hook that runs `.github/tools/check_links.py` and `build.py --check` before every push.
 
 ## Sources
 

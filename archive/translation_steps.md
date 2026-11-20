@@ -17,7 +17,7 @@ This file is for Claude. The user starts a step of part C in the [project_plan](
   - in [decisions](../project/decisions.md) E125, E136, E137 and E138
   - the [glossary](../project/glossary.md) completely
   - the step in the [project_plan](../project/project_plan.md#restructuring-of-the-repo-e107), with the list of its files and the notes on it
-  - [`tools/README.md`](../tools/README.md)
+  - [`tools/README.md`](../.github/tools/README.md)
   - `hardware_design/CLAUDE.md`, if the step has files there
 
 ## Translation step

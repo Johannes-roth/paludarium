@@ -20,7 +20,7 @@ Change nothing: no edit in the checkout, no commit, no push, no merge, no commen
    - Tests: does each test assert what its row asks for, can it fail, which cases of the row have no test.
    - Weakening: a test deleted, disabled or loosened, a warning switched off, a change to `.github/workflows/` or `sdkconfig.defaults`.
    - Documentation: safety statements (must, never, only, immediately, limits, conditions, sequences, directions, on/off, safe states), omissions, sentences that say something different from what they replace, links and references in words.
-5. **Repeat the checks yourself,** do not trust the results in the PR: the commands of `src/CLAUDE.md` for the folders the diff touches, `python3 tools/check_links.py` for documentation, `build.py --check` if the connection table changed, the tests a folder brings along. Read the result of `ci` for `head.sha` (`src/CLAUDE.md`, “Done”). Say which check you could not run.
+5. **Repeat the checks yourself,** do not trust the results in the PR: the commands of `src/CLAUDE.md` for the folders the diff touches, `python3 .github/tools/check_links.py` for documentation, `build.py --check` if the connection table changed, the tests a folder brings along. Read the result of `ci` for `head.sha` (`src/CLAUDE.md`, “Done”). Say which check you could not run.
 6. **Are the tests strong enough, for `src/firmware/` and `src/watchdog/`.** Pick up to five checks in the diff whose failure would harm the animals most. In a copy, break each one (flip the comparison, change the value, remove the call) and run the unit tests. A break that no test notices is a finding b): the test for this rule is missing.
 
 ## Report
