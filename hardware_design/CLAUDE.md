@@ -1,6 +1,6 @@
 # CLAUDE.md for `hardware_design/`
 
-Project context for Claude in `hardware_design/`. Claude Code loads this file when it works here, the [CLAUDE.md in the root folder](../CLAUDE.md) still applies.
+Project context for Claude in `hardware_design/`. Claude Code loads this file when it works here, the [main CLAUDE.md](../.claude/CLAUDE.md) in `.claude/` still applies.
 
 ## Where to find what
 

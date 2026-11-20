@@ -5,7 +5,7 @@ paths:
 ---
 # Safety rules for firmware and watchdog
 
-An error in this code can kill animals, and nobody reads it except Claude and the reviewer ([E227](../../project/decisions.md)). The rules that are never broken are in the [`CLAUDE.md`](../../CLAUDE.md) of the root folder. What they mean for the code is section S of the [firmware requirements](../../software_design/requirements/firmware.md#s--safety) and the whole of the [watchdog requirements](../../software_design/requirements/watchdog.md).
+An error in this code can kill animals, and nobody reads it except Claude and the reviewer ([E227](../../project/decisions.md)). The rules that are never broken are in the main [`CLAUDE.md`](../CLAUDE.md). What they mean for the code is section S of the [firmware requirements](../../software_design/requirements/firmware.md#s--safety) and the whole of the [watchdog requirements](../../software_design/requirements/watchdog.md).
 
 ## Before writing
 

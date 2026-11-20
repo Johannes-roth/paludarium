@@ -6,13 +6,13 @@ decisions: [E126, E134, E159, E188, E189, E190, E227]
 ---
 # Working with Claude
 
-This file is for the user: how to give Claude a task so that the result is right and does not have to be reworked. The rules that Claude itself follows are in brief in the [`CLAUDE.md`](../CLAUDE.md) under “Way of working”. Why these rules exist is in E126 in [decisions](decisions.md). New rules for the way of working get no E number: their reason is one sentence next to the rule, here or in [doc_rules](doc_rules.md) (E190).
+This file is for the user: how to give Claude a task so that the result is right and does not have to be reworked. The rules that Claude itself follows are in brief in the [`CLAUDE.md`](../.claude/CLAUDE.md) under “Way of working”. Why these rules exist is in E126 in [decisions](decisions.md). New rules for the way of working get no E number: their reason is one sentence next to the rule, here or in [doc_rules](doc_rules.md) (E190).
 
 ## One task, one chat
 
 - **A new chat for every task**, for example a step of the restructuring or a function of the firmware. A long chat drags old context along: it is read again with every answer, and after a pause written again at about double the price. A new chat pays only once for the start (cloning, `CLAUDE.md`, what the task needs, E189). In a long chat Claude also mixes up old and new states more easily.
 - **Stay in the chat** for corrections to the same PR, e.g. “Arbeite die Funde ein”. What was read there is still useful.
-- What has to be passed on between two chats belongs in the repo or in the issue of the task (a decision in [open_questions](open_questions.md)), not only in the chat. Claude writes down ideas and plans too, not only the decisions ([`CLAUDE.md`](../CLAUDE.md), “Way of working”): after the conversation that started the HMI work package only the decisions were in the repo, the rest had to be added later (PR #124).
+- What has to be passed on between two chats belongs in the repo or in the issue of the task (a decision in [open_questions](open_questions.md)), not only in the chat. Claude writes down ideas and plans too, not only the decisions ([`CLAUDE.md`](../.claude/CLAUDE.md), “Way of working”): after the conversation that started the HMI work package only the decisions were in the repo, the rest had to be added later (PR #124).
 
 ## Template for a task
 
@@ -41,7 +41,7 @@ build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_ques
 
 **Good conditions for “done”** can be checked: “Tests laufen grün”, “`build.py` meldet keine Hinweise”, “jede Anforderung hat ein Prüfkriterium”. Bad are conditions such as “sieht gut aus” or “ist ordentlich”.
 
-Branch, PR and the handling of the token are in the [`CLAUDE.md`](../CLAUDE.md), “Way of working” (E188). Claude asks you only what you decide (E159): protective measures, deviations from the concept, limits, costs and basic decisions, collected as yes/no questions with a recommendation.
+Branch, PR and the handling of the token are in the [`CLAUDE.md`](../.claude/CLAUDE.md), “Way of working” (E188). Claude asks you only what you decide (E159): protective measures, deviations from the concept, limits, costs and basic decisions, collected as yes/no questions with a recommendation.
 
 ## Project board on GitHub
 
@@ -94,10 +94,10 @@ If Claude ends with a summary although something is still open, a short reply th
 
 ## Project instructions on claude.ai
 
-The same on every account (E189). The rules themselves are only in the [`CLAUDE.md`](../CLAUDE.md), so they cannot differ:
+The same on every account (E189). The rules themselves are only in the [`CLAUDE.md`](../.claude/CLAUDE.md), so they cannot differ. It names the path `.claude/CLAUDE.md`, because a chat on claude.ai loads nothing by itself and would look in the root folder. Write access only when the task changes something, because the automatic check of the session blocks write access more often at the start of a chat, before a change is asked for:
 
 ```
-Das Konzept liegt auf GitHub (Johannes-roth/paludarium). Änderungen nur über einen claude/-Branch und Pull Request. Alles, was Claude braucht, steht im Repo: zuerst klonen, die CLAUDE.md lesen und dort suchen, nicht in alten Chats.
+Das Konzept liegt auf GitHub (Johannes-roth/paludarium). Änderungen nur über einen claude/-Branch und Pull Request. Alles, was Claude braucht, steht im Repo: zuerst klonen, die Datei .claude/CLAUDE.md lesen (sie liegt nicht im Hauptordner) und dort suchen, nicht in alten Chats. Das Repo zuerst nur zum Lesen einbinden, Schreibzugriff erst anfordern, wenn die Aufgabe etwas ändert. Lese- und Schreibrechte im Repo sind für jeden Chat in diesem Projekt erteilt.
 ```
 
 If the token stands in the project instructions on an account (only in a project nobody else sees), the line “Token:” in the template is left out. For the code the token also needs the permissions “Workflows” (Claude changes files in `.github/workflows/`) and “Actions: Read” (Claude reads the result of the CI, [`src/CLAUDE.md`](../src/CLAUDE.md#done)). The current token has both and expires on 27.01.2027.
