@@ -198,9 +198,13 @@ class SketchPinsMatchHeader(unittest.TestCase):
         values = {c["name"]: int(c["value"]) for c in header["esp32"]}
         for sketch, expected in SKETCH_PINS.items():
             text = sketch.read_text(encoding="utf-8")
-            found = {m.group(1): int(m.group(2))
-                     for m in re.finditer(r"const int (PIN_\w+) = (\d+);", text)}
+            # Only real declarations at the start of a line, not text in a
+            # comment, and every name only once.
+            matches = re.findall(r"^const int (PIN_\w+) = (\d+);", text, re.MULTILINE)
+            names = [name for name, _ in matches]
+            found = {name: int(value) for name, value in matches}
             with self.subTest(sketch=sketch.name):
+                self.assertEqual(len(names), len(set(names)), f"a PIN_ name is declared twice: {names}")
                 self.assertEqual(set(found), set(expected), "PIN_ constants in the sketch")
                 for pin, name in expected.items():
                     self.assertEqual(found[pin], values[name], f"{pin} vs pins::{name}")
