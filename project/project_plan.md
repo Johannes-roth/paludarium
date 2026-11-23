@@ -26,7 +26,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 
 | Step | What | Status |
 |---|---|---|
-| 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here except the Pololu converters from Eckstein (user, 10.11.2026), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
+| 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here (user, 23.11.2026, the Pololu converters from Eckstein came last), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
 | 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Then the review of the way of working (E159, E188, E189) |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | **done except D1e:** D0 to D3 are done. D1e follows after the [HMI work package](#hmi-work-package) (user, 11.11.2026) |
 

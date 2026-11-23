@@ -14,7 +14,7 @@ The reference designators (U4, Q1, …) refer to the [connection table](../conne
 |---|---|---|---|---|
 | **DigiKey** | Power supply, sensors and modules, RTC, ICs, all small parts | approx. €322 gross | free (from €50) | arrived (user, 10.11.2026) |
 | **Amazon** | Board (clone), D4184 modules, sets, ribbon cable, stranded wire, coin cells, IEC power cord | €58.25 for the five parts with a known price, plus D4184 pack of 8 (reordered), pin header set, CR1220 and stranded wire 0.75 mm². The D4184 pack of 16 (€8.99) goes back | free (Prime) | arrived, also the reordered pack of 8 (user, 10.11.2026) |
-| **Eckstein** | three Pololu converters | €121.20 | from €6.50 | **not yet arrived** (user, 10.11.2026), according to the cart by 14.11. |
+| **Eckstein** | three Pololu converters | €121.20 | from €6.50 | arrived (user, 23.11.2026) |
 | **RS** | Encoder, fuse holders, covers | €43.61 net without covers | €14.95 net | arrived (user, 10.11.2026) |
 | **Total** | | **approx. €620** with shipping (covers and three Amazon parts estimated) | | |
 

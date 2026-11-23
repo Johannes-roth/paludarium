@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-11-23
+
+- **Changed** (user): all parts of Prio 1–4 are here, the Pololu converters came last ([order list](../hardware_design/procurement/order_list.md), [project_plan](project_plan.md), [overview](overview.md#where-the-project-stands)).
+
 ## 2026-11-20
 
 - **Changed** (user): the main `CLAUDE.md` is now [`.claude/CLAUDE.md`](../.claude/CLAUDE.md), which Claude Code loads as well; the project instructions in [working_with_claude](working_with_claude.md#project-instructions-on-claudeai) name the path and ask for write access only when a task changes something (E128, E189).
