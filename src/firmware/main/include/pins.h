@@ -3,8 +3,10 @@
 // connection table as of 13.11.2026. After a change to the table run
 // build.py, then gen_pins.py, and commit both (issue #237).
 //
-// Every constant names its row of the connection table and its priority.
-// A pin of a later priority is listed but must not be driven before its stage.
+// Every constant names its row of the connection table and its priority, the
+// stage from which its part is built. Functions whose parts are not built yet
+// are switched off (FW-H01). FW-S05 still sets every MCP23017 output to its off
+// value at every start, whatever its priority.
 
 #pragma once
 
@@ -64,7 +66,7 @@ inline constexpr int kFanPwm = 1;
 // G42 · Prio 6 · J3-9 · Fan tach
 inline constexpr int kFanTach = 39;
 
-// GPIOs without a connection, not to be used:
+// GPIOs without a connection (spare or not usable, as the table says):
 //   GPIO3: free (spare, strapping pin, E182)
 //   GPIO18: free (spare, High pulse at power-up, E182)
 //   GPIO19: USB D−

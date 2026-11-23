@@ -95,8 +95,15 @@ def clean(text):
 
 
 def connection_numbers(field):
-    """'B13, C06' -> ['B13', 'C06'], '–' -> []."""
-    return re.findall(r"\b[A-G]\d{2}\b", field)
+    """'B13, C06' -> ['B13', 'C06'], '–' -> []. Anything else stops the script."""
+    field = field.strip()
+    if field in ("", "–", "-"):
+        return []
+    numbers = [part.strip() for part in field.split(",")]
+    for number in numbers:
+        if not re.fullmatch(r"[A-Z]\d{2}", number):
+            raise NetlistError(f"unknown connection number {number!r} in {field!r}")
+    return numbers
 
 
 def esp32_pins(rows):
@@ -182,8 +189,10 @@ def render(netlist):
     w(f"// connection table as of {netlist.get('table_as_of', '?')}. After a change to the table run")
     w("// build.py, then gen_pins.py, and commit both (issue #237).")
     w("//")
-    w("// Every constant names its row of the connection table and its priority.")
-    w("// A pin of a later priority is listed but must not be driven before its stage.")
+    w("// Every constant names its row of the connection table and its priority, the")
+    w("// stage from which its part is built. Functions whose parts are not built yet")
+    w("// are switched off (FW-H01). FW-S05 still sets every MCP23017 output to its off")
+    w("// value at every start, whatever its priority.")
     w("")
     w("#pragma once")
     w("")
@@ -194,7 +203,7 @@ def render(netlist):
         w(f"// {p['no']} · Prio {p['prio']} · {p['board_pin']} · {p['function']}")
         w(f"inline constexpr int {ESP32_NAMES[p['no']]} = {p['gpio']};")
     w("")
-    w("// GPIOs without a connection, not to be used:")
+    w("// GPIOs without a connection (spare or not usable, as the table says):")
     for p in sorted(esp_other, key=lambda p: p["gpio"]):
         w(f"//   GPIO{p['gpio']}: {p['function']}")
     w("")
