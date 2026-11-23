@@ -14,7 +14,9 @@ It uses the library **ESP32-HUB75-MatrixPanel-DMA** (MIT), set up for this panel
 
 - Board package **esp32** by Espressif, version 3.x. Board **ESP32S3 Dev Module**.
 - Tools: **USB CDC On Boot: Enabled** (the output must go over the port “USB”, GPIO43 is matrix R1, FW-H02), **Flash Size: 16MB**, **PSRAM: OPI PSRAM**.
-- Library Manager: **ESP32 HUB75 LED MATRIX PANEL DMA Display** by MrCodetastic, and **Adafruit GFX Library** when the IDE asks for its dependencies.
+- Library Manager: **ESP32 HUB75 LED MATRIX PANEL DMA Display** by MrCodetastic, version **3.1.1** (in older versions the clock speeds are named differently), **and Adafruit GFX Library** by Adafruit. The IDE does not ask for the second one, but without it the sketch does not compile (`Adafruit_GFX.h: No such file or directory`).
+- **Antenna:** the key `w` switches Wi-Fi on. On the boards delivered, the built-in antenna is selected (issue #139, connection table group C, check (4)), so nothing needs to be attached.
+- **Do not press BOOT while the sketch runs:** GPIO0 is matrix G1 and is driven; the button would short it to GND.
 - Serial Monitor: 115200 baud. A key and Enter sends a command, `h` shows the list.
 
 ## Keys
@@ -27,19 +29,22 @@ It uses the library **ESP32-HUB75-MatrixPanel-DMA** (MIT), set up for this panel
 | `7` | four grayscale ramps (white, red, green, blue), 16 steps each |
 | `8` | a white column running left to right, then a row top to bottom |
 | `9` | a typical image, about 10 % of the pixels lit |
-| `+` `-` `l` `m` `x` | brightness up, down, lowest (1), middle (128), max (255). It starts at 16 |
+| `+` `-` `l` `m` `x` | brightness up, down, lowest (1), middle (128), max (255). It starts at 16 the first time, after that at the last value |
 | `w` | Wi-Fi load on/off: scans for networks all the time, connects to none |
-| `s` `c` | clock speed (8, 10, 16, 20 MHz) and clock phase, each saved and followed by a restart |
-| `r` `R` | shift the rows by one, if the image starts one row off |
+| `s` `c` `g` | clock speed (8, 10, 16, 20 MHz), clock phase and color depth (8, 6, 5, 4 bits), each saved and followed by a restart |
+| `r` `R` | shift the rows by one, if the image starts one row off (at once, no restart) |
 | `i` | info: flash, PSRAM, settings |
 | `z` | reset all settings |
 
-Brightness, clock speed, clock phase and row offset are kept over a restart.
+Brightness, clock speed, clock phase, color depth and row offset are kept over a restart.
 
 ## What to look for
 
 - **Image 6:** red at the top left (at the IN connector, on the side of the red core of the ribbon cable). If the corners are elsewhere, the mapping in `setPixel()` is wrong. If everything is one row off, `r`.
-- **Image 7:** 16 even steps per band. Missing steps or a jump mean the grayscale (BCM) does not work cleanly.
+- **Image 7:** First press `i` and look at the “transition bit”. To reach 200 Hz at 8 bits, the library lets the lowest bit planes light equally long (transition bit above 0), so the steps are **not** even at 8 bits, and a step may even look darker than the one before. That comes from the setting, not from the panel. With `g` lower the color depth until the transition bit is 0 (about 4 bits at 8 MHz): then 16 even steps are expected, and missing steps or jumps point to a real problem.
 - **Images 1, 5, 8:** flicker, sporadic wrong pixels or ghost rows. If so, first `s` (slower clock), then `c`.
 - **`w`:** does the image flicker while Wi-Fi scans?
+- **Start:** does a row flash briefly at power-on or after a restart with `s`, `c`, `g` or `z`? The firmware must not do that (FW-H05). The library hands OE to the DMA output before the stream runs, so it may.
 - **Current:** images 0, 1, 9 and 1 with `l`, measured in the +5 V line of the matrix. FW-H05 later caps the firmware at about 1 A, the sketch does not: it measures what the panel draws.
+
+Results under the Arduino core 3.x (ESP-IDF 5.x) do not carry over to the firmware (ESP-IDF 6.0.2) without checking: the library has its own code paths for ESP-IDF 6. Note the versions with the results in #138.

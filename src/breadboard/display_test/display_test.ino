@@ -54,12 +54,20 @@ Preferences prefs;
 uint8_t brightness = 16;   // 0-255, starts low on purpose
 uint8_t speedIndex = 0;    // index into SPEEDS
 bool clkPhase = true;      // clock edge of the library (clkphase)
+uint8_t depthIndex = 0;    // index into DEPTHS
 uint8_t rowOffset = 0;     // shifts the rows if the image starts one row off
 
 const HUB75_I2S_CFG::clk_speed SPEEDS[] = {HUB75_I2S_CFG::HZ_8M, HUB75_I2S_CFG::HZ_10M,
                                            HUB75_I2S_CFG::HZ_16M, HUB75_I2S_CFG::HZ_20M};
 const char *SPEED_NAMES[] = {"8 MHz", "10 MHz", "16 MHz", "20 MHz"};
 const uint8_t SPEED_COUNT = 4;
+
+// Color depth in bits. At 8 bits and 200 Hz the library lets the lowest bit
+// planes light equally long (lsbMsbTransitionBit > 0) to reach the refresh
+// rate, so grayscale steps are not even. With fewer bits the binary weighting
+// (BCM) is complete: the info shows the transition bit, 0 means clean BCM.
+const uint8_t DEPTHS[] = {8, 6, 5, 4};
+const uint8_t DEPTH_COUNT = 4;
 
 char currentImage = '0';
 bool wifiLoad = false;
@@ -188,7 +196,8 @@ void printHelp() {
   Serial.println("         8 running column/row   9 typical image (~10 % lit)");
   Serial.println("Brightness:  + brighter   - darker   l lowest (1)   m middle (128)   x max (255)");
   Serial.println("Wi-Fi load:  w on/off (scans networks continuously, no connection)");
-  Serial.println("Settings (restart): s clock speed   c clock phase   r row offset +1   R row offset -1");
+  Serial.println("Settings (restart): s clock speed   c clock phase   g color depth");
+  Serial.println("Settings (at once):  r row offset +1   R row offset -1");
   Serial.println("Other:  i info   h this help   z reset all settings");
   Serial.println();
 }
@@ -202,12 +211,15 @@ void printInfo() {
   Serial.printf("Image: %c   brightness: %u/255   Wi-Fi load: %s\n", currentImage, brightness, wifiLoad ? "on" : "off");
   Serial.printf("Clock: %s   clock phase: %s   row offset: %u\n", SPEED_NAMES[speedIndex],
                 clkPhase ? "true" : "false", rowOffset);
+  Serial.printf("Color depth: %u bits   transition bit: %d (0 = clean grayscale steps)\n",
+                DEPTHS[depthIndex], display->get_lsbMsbTransitionBit());
   Serial.println();
 }
 
 void saveAndRestart(const char *what) {
   prefs.putUChar("speed", speedIndex);
   prefs.putBool("phase", clkPhase);
+  prefs.putUChar("depth", depthIndex);
   Serial.printf("%s -> saved, restarting ...\n", what);
   Serial.flush();
   delay(200);
@@ -248,6 +260,13 @@ void handleKey(char key) {
       speedIndex = (speedIndex + 1) % SPEED_COUNT;
       saveAndRestart(SPEED_NAMES[speedIndex]);
       break;
+    case 'g': {
+      depthIndex = (depthIndex + 1) % DEPTH_COUNT;
+      char text[24];
+      snprintf(text, sizeof(text), "color depth %u bits", DEPTHS[depthIndex]);
+      saveAndRestart(text);
+      break;
+    }
     case 'c':
       clkPhase = !clkPhase;
       saveAndRestart(clkPhase ? "clock phase true" : "clock phase false");
@@ -282,6 +301,7 @@ void setup() {
   speedIndex = prefs.getUChar("speed", 0) % SPEED_COUNT;
   clkPhase = prefs.getBool("phase", true);
   rowOffset = prefs.getUChar("rowoff", 0) % PANEL_W;
+  depthIndex = prefs.getUChar("depth", 0) % DEPTH_COUNT;
 
   HUB75_I2S_CFG::i2s_pins pins = {
       PIN_B1, PIN_G1, PIN_R1,  // r1, g1, b1: red and blue swapped, see above
@@ -295,12 +315,18 @@ void setup() {
   cfg.i2sspeed = SPEEDS[speedIndex];
   cfg.clkphase = clkPhase;
   cfg.min_refresh_rate = 200;                // led_matrix.md: rather 200 Hz than 100 Hz
+  cfg.setPixelColorDepthBits(DEPTHS[depthIndex]);
 
   display = new MatrixPanel_I2S_DMA(cfg);
-  // FW-H05: OE is enabled only once the DMA stream runs. The library starts
-  // the stream in begin(), the brightness (OE) is set only after it.
+  // FW-H05 (no flash at start) is not guaranteed here: begin() hands OE to
+  // the LCD peripheral before the DMA stream runs. Whether a row flashes at
+  // start or after a restart (s, c, g, z) is one of the things to look for.
   if (!display->begin()) {
-    Serial.println("ERROR: display->begin() failed (not enough memory?). Matrix stays dark.");
+    Serial.println("ERROR: display->begin() failed (not enough memory?). OE set High, matrix dark.");
+    delete display;
+    display = nullptr;
+    pinMode(PIN_OE, OUTPUT);
+    digitalWrite(PIN_OE, HIGH);
     return;
   }
   display->setBrightness8(0);
