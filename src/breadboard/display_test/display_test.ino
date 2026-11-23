@@ -173,16 +173,23 @@ void drawImage(char key) {
 }
 
 // Image 8: a white column runs from left to right, then a white row from
-// top to bottom. Shows the order of the rows and flicker on movement.
-void stepAnimation() {
-  fillPanel(0, 0, 0);
-  if (animationStep < PANEL_W) {
-    for (int y = 0; y < PANEL_H; y++) setPixel(animationStep, y, 255, 255, 255);
+// top to bottom. Shows the order of the rows and flicker on movement. Only
+// the previous line is erased, so the sketch itself does not make the line
+// disappear for a moment.
+void drawLine(int step, uint8_t v) {
+  if (step < PANEL_W) {
+    for (int y = 0; y < PANEL_H; y++) setPixel(step, y, v, v, v);
   } else {
-    int y = animationStep - PANEL_W;
-    for (int x = 0; x < PANEL_W; x++) setPixel(x, y, 255, 255, 255);
+    int y = step - PANEL_W;
+    for (int x = 0; x < PANEL_W; x++) setPixel(x, y, v, v, v);
   }
-  animationStep = (animationStep + 1) % (PANEL_W + PANEL_H);
+}
+
+void stepAnimation() {
+  const int count = PANEL_W + PANEL_H;
+  drawLine((animationStep + count - 1) % count, 0);
+  drawLine(animationStep, 255);
+  animationStep = (animationStep + 1) % count;
 }
 
 // ---------------------------------------------------------------------------
@@ -206,13 +213,14 @@ void printInfo() {
   Serial.println();
   Serial.printf("Chip: %s rev %d, %d cores\n", ESP.getChipModel(), ESP.getChipRevision(), ESP.getChipCores());
   Serial.printf("Flash: %u MB\n", (unsigned)(ESP.getFlashChipSize() / (1024 * 1024)));
-  Serial.printf("PSRAM: %u KB (expected 8192 KB on the N16R8)\n", (unsigned)(ESP.getPsramSize() / 1024));
+  Serial.printf("PSRAM: %u KB (about 8 MB expected on the N16R8, a little less than 8192 KB is normal)\n",
+                (unsigned)(ESP.getPsramSize() / 1024));
   Serial.printf("Free RAM: %u KB\n", (unsigned)(ESP.getFreeHeap() / 1024));
   Serial.printf("Image: %c   brightness: %u/255   Wi-Fi load: %s\n", currentImage, brightness, wifiLoad ? "on" : "off");
   Serial.printf("Clock: %s   clock phase: %s   row offset: %u\n", SPEED_NAMES[speedIndex],
                 clkPhase ? "true" : "false", rowOffset);
-  Serial.printf("Color depth: %u bits   transition bit: %d (0 = clean grayscale steps)\n",
-                DEPTHS[depthIndex], display->get_lsbMsbTransitionBit());
+  Serial.printf("Color depth: %u bits   transition bit: %d (0 = full binary weighting)   latch blanking: %u\n",
+                DEPTHS[depthIndex], display->get_lsbMsbTransitionBit(), display->getCfg().latch_blanking);
   Serial.println();
 }
 
@@ -240,8 +248,8 @@ void handleKey(char key) {
       drawImage(key);
       Serial.printf("Image %c\n", key);
       break;
-    case '+': setBrightness(brightness < 8 ? brightness + 1 : brightness + 16); break;
-    case '-': setBrightness(brightness <= 8 ? brightness - 1 : brightness - 16); break;
+    case '+': setBrightness(brightness < 16 ? brightness + 1 : brightness + 16); break;
+    case '-': setBrightness(brightness > 16 ? brightness - 16 : (brightness > 1 ? brightness - 1 : 1)); break;
     case 'l': setBrightness(1); break;
     case 'm': setBrightness(128); break;
     case 'x': setBrightness(255); break;
@@ -313,6 +321,9 @@ void setup() {
   cfg.driver = HUB75_I2S_CFG::SHIFTREG;      // DP5125F: plain shifting, no start configuration
   cfg.line_decoder = HUB75_I2S_CFG::SM5368;  // A row clock, B blanking, C row data (RT5960)
   cfg.i2sspeed = SPEEDS[speedIndex];
+  // The constructor derived the latch blanking from its default clock; set it
+  // again for the clock chosen here, as the library does (8 above 10 MHz).
+  cfg.latch_blanking = (SPEEDS[speedIndex] > HUB75_I2S_CFG::HZ_10M) ? 8 : 4;
   cfg.clkphase = clkPhase;
   cfg.min_refresh_rate = 200;                // led_matrix.md: rather 200 Hz than 100 Hz
   cfg.setPixelColorDepthBits(DEPTHS[depthIndex]);
