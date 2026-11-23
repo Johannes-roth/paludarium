@@ -20,7 +20,8 @@
 
 // ---------------------------------------------------------------------------
 // Pins: connection table, group D, the same numbers as
-// src/firmware/main/include/pins.h. The library's "red" and "blue" outputs
+// src/firmware/main/include/pins.h. The test pins_header_test.py in
+// src/firmware/test compares every PIN_ constant here with pins.h. The library's "red" and "blue" outputs
 // are swapped on purpose, because R1 lights blue and B1 red on this panel
 // (led_matrix.md, "HUB75 pinout"): what the sketch calls red lights red.
 const int PIN_R1 = 43;   // D01, HUB75 R1, lights blue
@@ -57,10 +58,14 @@ bool clkPhase = true;      // clock edge of the library (clkphase)
 uint8_t depthIndex = 0;    // index into DEPTHS
 uint8_t rowOffset = 0;     // shifts the rows if the image starts one row off
 
-const HUB75_I2S_CFG::clk_speed SPEEDS[] = {HUB75_I2S_CFG::HZ_8M, HUB75_I2S_CFG::HZ_10M,
-                                           HUB75_I2S_CFG::HZ_16M, HUB75_I2S_CFG::HZ_20M};
-const char *SPEED_NAMES[] = {"8 MHz", "10 MHz", "16 MHz", "20 MHz"};
-const uint8_t SPEED_COUNT = 4;
+// On the ESP32-S3 the library knows only three clock dividers: up to 10 MHz
+// it runs at 10 MHz, below 20 MHz at 16 MHz, from 20 MHz at about 22.9 MHz
+// (gdma_lcd_parallel16.cpp). The names are the real clocks. 10 MHz is the
+// slowest the library offers without a build flag.
+const HUB75_I2S_CFG::clk_speed SPEEDS[] = {HUB75_I2S_CFG::HZ_10M, HUB75_I2S_CFG::HZ_16M,
+                                           HUB75_I2S_CFG::HZ_20M};
+const char *SPEED_NAMES[] = {"10 MHz", "16 MHz", "22.9 MHz"};
+const uint8_t SPEED_COUNT = 3;
 
 // Color depth in bits. At 8 bits and 200 Hz the library lets the lowest bit
 // planes light equally long (lsbMsbTransitionBit > 0) to reach the refresh
