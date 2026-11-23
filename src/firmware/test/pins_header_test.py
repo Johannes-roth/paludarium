@@ -16,6 +16,8 @@ Run by ctest (CMakeLists.txt in this folder), or alone:
    (exit code 2) on a GPIO or bit used twice, a missing or stale name and an
    unknown connection number, and --check to fail (exit code 1) on a stale
    header.
+4. SketchPinsMatchHeader checks that the pins written out in breadboard
+   sketches (src/breadboard/) equal those of pins.h.
 """
 
 import json
@@ -31,6 +33,15 @@ ROOT = Path(__file__).resolve().parents[3]
 NETLIST = ROOT / "hardware_design/assembly_plan/connections.json"
 HEADER = ROOT / "src/firmware/main/include/pins.h"
 GENERATOR = ROOT / "src/firmware/tools/gen_pins.py"
+# Breadboard sketches cannot include pins.h, they write their pins out. Each
+# PIN_<NAME> constant there must equal the constant of pins.h named here.
+SKETCH_PINS = {
+    ROOT / "src/breadboard/display_test/display_test.ino": {
+        "PIN_R1": "kMatrixR1", "PIN_G1": "kMatrixG1", "PIN_B1": "kMatrixB1",
+        "PIN_A": "kMatrixA", "PIN_B": "kMatrixB", "PIN_C": "kMatrixC",
+        "PIN_CLK": "kMatrixClk", "PIN_LAT": "kMatrixLat", "PIN_OE": "kMatrixOe",
+    },
+}
 
 # A word from the function of the row that each name must belong to. Kept here
 # on purpose, apart from the names in gen_pins.py.
@@ -177,6 +188,26 @@ def small_netlist():
                     "function": "CO2 valve, gate (M1)", "without_signal": "R38 → off"}],
         },
     }
+
+
+class SketchPinsMatchHeader(unittest.TestCase):
+    """The pins written out in breadboard sketches equal those of pins.h."""
+
+    def test_sketch_pins(self):
+        header = read_header()
+        values = {c["name"]: int(c["value"]) for c in header["esp32"]}
+        for sketch, expected in SKETCH_PINS.items():
+            text = sketch.read_text(encoding="utf-8")
+            # Only real declarations at the start of a line, not text in a
+            # comment, and every name only once.
+            matches = re.findall(r"^const int (PIN_\w+) = (\d+);", text, re.MULTILINE)
+            names = [name for name, _ in matches]
+            found = {name: int(value) for name, value in matches}
+            with self.subTest(sketch=sketch.name):
+                self.assertEqual(len(names), len(set(names)), f"a PIN_ name is declared twice: {names}")
+                self.assertEqual(set(found), set(expected), "PIN_ constants in the sketch")
+                for pin, name in expected.items():
+                    self.assertEqual(found[pin], values[name], f"{pin} vs pins::{name}")
 
 
 class GeneratorStops(unittest.TestCase):
