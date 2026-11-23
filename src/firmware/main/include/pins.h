@@ -5,8 +5,8 @@
 //
 // Every constant names its row of the connection table and its priority, the
 // stage from which its part is built. Functions whose parts are not built yet
-// are switched off (FW-H01). FW-S05 still sets every MCP23017 output to its off
-// value at every start, whatever its priority.
+// must be switched off (FW-H01). FW-S05 still writes every MCP23017 output Low
+// at every start, whatever its priority (all loads off, circulation pump on).
 
 #pragma once
 

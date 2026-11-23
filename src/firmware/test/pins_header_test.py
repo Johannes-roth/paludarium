@@ -147,6 +147,15 @@ class PinsHeaderAgainstConnectionRows(unittest.TestCase):
                     self.assertIn(no, in_header)
 
 
+    def test_every_mcp_row_is_in_the_header(self):
+        """Every connection row that starts or ends at a MCP23017 pin has its constant."""
+        in_header = {c["no"] for c in self.header["mcp"]}
+        for no, row in self.rows.items():
+            if pins_in_row(row, r"MCP23017 GP[AB][0-7]"):
+                with self.subTest(no=no):
+                    self.assertIn(no, in_header)
+
+
 class NamesMatchFunctions(unittest.TestCase):
     def test_every_name_belongs_to_its_function(self):
         header = read_header()
