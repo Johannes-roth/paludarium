@@ -1,12 +1,12 @@
 // GENERATED FILE, do not edit by hand.
-// Made by src/firmware/tools/gen_pins.py from hardware_design/assembly_plan/connections.json,
-// connection table as of 13.11.2026. After a change to the table run
-// build.py, then gen_pins.py, and commit both (issue #237).
+// Made by src/firmware/tools/gen_pins.py from hardware_design/assembly_plan/connections.json.
+// It carries no date, so that only a change to a pin, its priority or its
+// function makes it stale. After a change to the table run build.py, then gen_pins.py, and
+// commit both (issue #237).
 //
 // Every constant names its row of the connection table and its priority, the
-// stage from which its part is built. Functions whose parts are not built yet
-// must be switched off (FW-H01). FW-S05 still writes every MCP23017 output Low
-// at every start, whatever its priority (all loads off, circulation pump on).
+// stage from which its part is built. What applies to parts not built yet is
+// FW-H01, what applies to every MCP23017 output at every start is FW-S05.
 
 #pragma once
 

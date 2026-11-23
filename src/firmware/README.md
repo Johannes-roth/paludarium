@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests), the fixed format of the output on the serial console, and what the firmware does so far."
+description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py), the fixed format of the output on the serial console, and what the firmware does so far."
 decisions: [E114, E221, E225]
 ---
 # Firmware

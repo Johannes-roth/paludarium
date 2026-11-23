@@ -250,6 +250,13 @@ class GeneratorStops(unittest.TestCase):
         self.assertEqual(result.returncode, 2)
         self.assertIn("used twice", result.stderr)
 
+    def test_stops_on_gpio_with_two_connections(self):
+        netlist = small_netlist()
+        netlist["pins"]["U4"][0]["no"] = "B07, B10"
+        result = self.run_generator(netlist)
+        self.assertEqual(result.returncode, 2)
+        self.assertIn("more than one connection", result.stderr)
+
     def test_stops_on_connection_without_name(self):
         netlist = small_netlist()
         netlist["pins"]["U4"][0]["no"] = "B99"
