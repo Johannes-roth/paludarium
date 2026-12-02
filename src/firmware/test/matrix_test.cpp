@@ -100,6 +100,18 @@ TEST(MatrixDepth, E228_lit_share_rises_from_dark_to_full) {
   }
 }
 
+TEST(MatrixDepth, FW_H05_lit_share_gives_the_steps_of_the_library_at_4_bits) {
+  // Worked out by hand from the CIE 1931 formula of buildBrightnessLUT(),
+  // rounded to the nearest of 15 steps. 0, 17, 34 and 51 are the four black
+  // steps of image 7 (led_matrix.md). 254 must round up to full: a value
+  // estimated too low would let the limit allow too long a window.
+  const std::pair<int, int> steps[] = {{0, 0},   {17, 0},   {34, 0},   {51, 0},  {68, 1},
+                                       {128, 3}, {230, 12}, {254, 15}, {255, 15}};
+  for (const auto& [value, step] : steps) {
+    EXPECT_DOUBLE_EQ(lit_share(static_cast<std::uint8_t>(value), 4), step / 15.0) << "value " << value;
+  }
+}
+
 TEST(MatrixDepth, E228_lit_share_is_a_whole_step_of_the_depth) {
   for (int v = 0; v < 256; ++v) {
     const double steps = lit_share(static_cast<std::uint8_t>(v), 4) * 15.0;
@@ -143,7 +155,8 @@ TEST(MatrixCurrent, FW_H05_measurements_at_4_bits_are_not_assumed) {
 }
 
 TEST(MatrixCurrent, FW_H05_full_white_over_the_whole_row_would_exceed_1_a) {
-  // led_matrix.md, "Supply": about 1.2 A with the full lighting time.
+  // led_matrix.md, "Supply": about 1.2 A with the full lighting time at the
+  // color depth of the measurement, about 1.43 A at 4 bits in the model.
   EXPECT_GT(estimated_current_a(1.0, kRowClocks), kCurrentLimitA);
 }
 

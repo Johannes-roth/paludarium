@@ -33,8 +33,9 @@ Rgb apply_white_balance(Rgb color, WhiteBalance balance) {
 }
 
 double frame_load(const Frame& frame, int depth_bits) {
-  // The lit share per possible value, computed once per call.
-  double share[256];
+  // The lit share per possible value, computed once per call. Static: 2 KB
+  // do not belong on the stack of the caller (only one task shows frames).
+  static double share[256];
   for (int v = 0; v < 256; ++v) share[v] = lit_share(static_cast<std::uint8_t>(v), depth_bits);
 
   double sum_r = 0.0;
