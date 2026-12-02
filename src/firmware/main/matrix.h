@@ -1,0 +1,36 @@
+// Output layer of the LED matrix (FW-H05, E228): hands a frame to the
+// library ESP32-HUB75-MatrixPanel-DMA (components/hub75_dma), keeps the
+// matrix dark at start and caps its current.
+//
+// Only one task may call start() and show().
+#pragma once
+
+#include "logic/matrix_frame.h"
+#include "logic/matrix_power.h"
+
+namespace matrix {
+
+struct Status {
+  bool running = false;
+  int requested_oe_clocks = 0;
+  int oe_clocks = 0;  // after the current limit
+  double load = 0.0;
+  double current_a = 0.0;  // estimated
+  int transition_bit = -1;
+};
+
+// FW-H05: starts the DMA output with a black image and OE held High by the
+// GPIO, and hands OE to the DMA output only after several whole images have
+// run. The matrix stays dark until the first show(). Returns false when the
+// library could not start: OE then stays High and the matrix dark.
+bool start();
+
+// Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 24),
+// after the white balance and within the current limit (FW-H05). Does
+// nothing before a successful start().
+void show(const logic::matrix::Frame& frame, int oe_clocks,
+          logic::matrix::WhiteBalance balance = logic::matrix::kWhiteBalance);
+
+Status status();
+
+}  // namespace matrix

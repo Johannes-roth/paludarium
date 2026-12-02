@@ -1,0 +1,23 @@
+# Settings of the firmware's own, set in sdkconfig.local (README "Display
+# test"), never in sdkconfig.defaults.
+menu "Paludarium"
+
+    config PAL_DISPLAY_TEST
+        bool "Display test on the breadboard (issue #261)"
+        default n
+        select BT_ENABLED
+        help
+            Shows test images after the start and takes keys over the serial
+            console, with load from Wi-Fi, BLE and NVS. Not for the device.
+
+    config PAL_TEST_WIFI_SSID
+        string "Wi-Fi name for the load of the display test"
+        depends on PAL_DISPLAY_TEST
+        default ""
+
+    config PAL_TEST_WIFI_PASSWORD
+        string "Wi-Fi password for the load of the display test"
+        depends on PAL_DISPLAY_TEST
+        default ""
+
+endmenu
