@@ -239,9 +239,9 @@ TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks) {
   EXPECT_EQ(library_brightness(kMaxOeClocks + 5), 255);
 }
 
-// --- Test images ----------------------------------------------------------
+// --- Test images (the breadboard proof of FW-H05 shows them) ---------------
 
-TEST(MatrixTestImages, image_6_has_its_colored_corners_and_white_frame) {
+TEST(MatrixTestImages, FW_H05_breadboard_image_6_has_its_colored_corners_and_white_frame) {
   Frame f;
   ASSERT_TRUE(draw_test_image('6', f));
   EXPECT_EQ(f.get(3, 3), (Rgb{255, 0, 0}));      // top left red
@@ -255,7 +255,7 @@ TEST(MatrixTestImages, image_6_has_its_colored_corners_and_white_frame) {
   EXPECT_EQ(f.get(30, 15), (Rgb{0, 0, 0}));
 }
 
-TEST(MatrixTestImages, image_7_has_four_ramps_from_dark_to_bright) {
+TEST(MatrixTestImages, FW_H05_breadboard_image_7_has_four_ramps_from_dark_to_bright) {
   Frame f;
   ASSERT_TRUE(draw_test_image('7', f));
   EXPECT_EQ(f.get(0, 0), (Rgb{0, 0, 0}));
@@ -266,7 +266,7 @@ TEST(MatrixTestImages, image_7_has_four_ramps_from_dark_to_bright) {
   for (int x = 1; x < kWidth; ++x) EXPECT_GE(f.get(x, 0).r, f.get(x - 1, 0).r);
 }
 
-TEST(MatrixTestImages, running_line_is_one_line_and_unknown_key_changes_nothing) {
+TEST(MatrixTestImages, FW_H05_breadboard_running_line_is_one_line_and_unknown_key_changes_nothing) {
   Frame f;
   draw_running_line(5, f);
   int lit = 0;

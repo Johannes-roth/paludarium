@@ -31,6 +31,8 @@ inline constexpr int kRowsPerImage = 64;
 inline constexpr int kLatchBlanking = 4;
 // The longest OE window the library allows: 24 of 32 clocks at 10 MHz.
 inline constexpr int kMaxOeClocks = kRowClocks - 2 * kLatchBlanking;
+// The documentation and the display test name 1 to 24 clocks.
+static_assert(kMaxOeClocks == 24, "latch blanking changed: check README and led_matrix.md");
 
 // FW-H05: the matrix must never draw more than approx. 1 A.
 inline constexpr double kCurrentLimitA = 1.0;

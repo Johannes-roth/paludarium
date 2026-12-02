@@ -10,6 +10,7 @@
 #include "ESP32-HUB75-MatrixPanel-I2S-DMA.h"
 #include "driver/gpio.h"
 #include "esp_rom_gpio.h"
+#include "esp_system.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
@@ -43,6 +44,20 @@ static_assert(lm::kLatchBlanking <= MAX_LAT_BLANKING, "latch blanking out of ran
 
 MatrixPanel_I2S_DMA* panel = nullptr;
 Status state;
+
+// OE back to a plain GPIO, driven High (dark).
+void hold_oe_high() {
+  gpio_set_level(static_cast<gpio_num_t>(pins::kMatrixOe), 1);
+  esp_rom_gpio_connect_out_signal(pins::kMatrixOe, SIG_GPIO_OUT_IDX, false, false);
+  gpio_set_level(static_cast<gpio_num_t>(pins::kMatrixOe), 1);
+}
+
+// FW-H05: esp_restart() resets the DMA but neither the LCD peripheral nor
+// the routing of GPIO40. Without this, OE could stay on the stopped LCD
+// output, Low, until the next start() and light the last row 64 times
+// brighter than in operation (led_matrix.md, "Safe state on crash"). A
+// reset over EN or a brownout resets everything, R20 then holds OE High.
+void on_shutdown() { hold_oe_high(); }
 
 std::uint64_t uptime_ms() { return static_cast<std::uint64_t>(esp_timer_get_time() / 1000); }
 
@@ -107,6 +122,7 @@ bool start() {
 
   // FW-H05: the DMA stream runs, the registers of the panel are black. Only
   // now OE follows the stream.
+  esp_register_shutdown_handler(on_shutdown);
   esp_rom_gpio_connect_out_signal(pins::kMatrixOe, kOeSignal, false, false);
 
   panel = candidate;

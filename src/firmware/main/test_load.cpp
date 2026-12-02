@@ -183,11 +183,9 @@ void start_ble() {
 void start() {
   if (started) return;
   started = true;
-  esp_err_t err = nvs_flash_init();
-  if (err == ESP_ERR_NVS_NO_FREE_PAGES || err == ESP_ERR_NVS_NEW_VERSION_FOUND) {
-    nvs_flash_erase();
-    err = nvs_flash_init();
-  }
+  // A full or old NVS is not erased: on a device it holds the settings. The
+  // test then runs without the NVS load and says so.
+  const esp_err_t err = nvs_flash_init();
   if (err == ESP_OK) {
     xTaskCreate(nvs_task, "load_nvs", 3072, nullptr, 5, nullptr);
   } else {
