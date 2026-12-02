@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, the drive as determined in the test on the module, the setup of the library and the breadboard test with DMA output and currents, levels, supply, safe state and a checklist on the module.
-decisions: [E13, E38, E90, E108, E116, E182]
+decisions: [E13, E38, E90, E108, E116, E182, E228]
 ---
 # LED matrix (Houkem P1.25 64×32)
 
@@ -127,8 +127,9 @@ ESP32-HUB75-MatrixPanel-DMA expects the usual layout: two halves with their own 
 - **Clock phase `clkphase = false`.** With `true`, the library default, red and green land one step further in the column chain than blue: the colors are offset by one row, and the top row wraps to the bottom.
 - 10 MHz, the slowest step of the library on the S3, is enough (clock budget above).
 - The pixel order (“Pixel order and orientation”) is converted before `drawPixel`, as in `setPixel()` of the sketch [`src/breadboard/display_test/`](../../src/breadboard/display_test/README.md).
+- **OE stays with the firmware at start** (FW-H05): the library would hand OE to the DMA output before its stream runs, then the row last latched lights for a moment. So OE is not given to the library. The firmware holds it High as a GPIO, starts the stream with a black image and connects OE to the stream only after 50 ms, at least 10 whole images: by then every row has shifted black column bits and the row register has had 64 pulses `[estimate]`. A rest of the boot text on R1 (GPIO43) or of the image before a reset is gone before OE goes Low (#154).
 
-The output layer of the firmware with these settings is issue [#261](https://github.com/Johannes-roth/paludarium/issues/261).
+The firmware uses the library with these settings in its output layer ([firmware README](../../src/firmware/README.md#layout), issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)), with 4 bits per color and a white balance (E228).
 
 ### Tests on the module
 
@@ -145,7 +146,7 @@ Three modules were delivered. **Module 1** has missing or dark pixels in the top
 
 Where the voltage drops under load, in the power supply or in the cable, is not answered. The two measurements do not compare: the values above were taken at the panel with bit-banging (much less average current), the 4.84 V of the breadboard test at the screw terminals of another power supply at 0.91 A, without its no-load voltage and without the voltage at the panel (“Breadboard test with DMA output”).
 
-**White looks clearly reddish** on all modules, also at low brightness. So it probably does not come from the voltage drop: then white would have to get more neutral at low load, because green and blue need more voltage than red. Possible causes are the matching of the LEDs or of the driver currents (R-EXT) `[estimate]`. The R-EXT carry a different code for each color `[microscope]` (“Supply”), which is common for RGB panels and does not explain the tint by itself. Compensate in the firmware with a white balance (red weaker), now that there is grayscale (issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)). With on/off alone that does not work cleanly, because OE switches all three colors together.
+**White looks clearly reddish** on all modules, also at low brightness. So it probably does not come from the voltage drop: then white would have to get more neutral at low load, because green and blue need more voltage than red. Possible causes are the matching of the LEDs or of the driver currents (R-EXT) `[estimate]`. The R-EXT carry a different code for each color `[microscope]` (“Supply”), which is common for RGB panels and does not explain the tint by itself. Compensated in the firmware with a white balance (red weaker, E228), the value set by eye on the breadboard (issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)). With on/off alone that does not work cleanly, because OE switches all three colors together.
 
 ### Breadboard test with DMA output
 
@@ -159,11 +160,11 @@ Where the voltage drops under load, in the power supply or in the cable, is not 
 | Image 7, grayscale ramps at 4 bits (transition bit 0) | no step darker than its neighbor, no wrong color. The four darkest steps are black (correction for the eye in the library), the bright steps differ little to the eye at brightness 128 |
 | Image 8, running column and row | always exactly one line: row register and line C work |
 | Images 1, 5, 9 and Wi-Fi scan (`w`) | no flicker, no wrong pixels |
-| Start, 10 × reset | once a blue row flashed briefly. Probably the library hands OE to the DMA output before the first image `[estimate]`. Also possible: the boot text on GPIO43 (R1, blue) is still in the column register when OE is released (issue [#154](https://github.com/Johannes-roth/paludarium/issues/154)). Either way the firmware must keep the matrix dark (FW-H05, #261) |
+| Start, 10 × reset | once a blue row flashed briefly. Probably the library hands OE to the DMA output before the first image `[estimate]`. Also possible: the boot text on GPIO43 (R1, blue) is still in the column register when OE is released (issue [#154](https://github.com/Johannes-roth/paludarium/issues/154)). The firmware covers both (“Ready-made library?”, FW-H05) |
 | HUB75 cable off, then matrix supply on | stays dark (AA-12, issue [#197](https://github.com/Johannes-roth/paludarium/issues/197)) |
 | Lowest brightness (`l`, typical image) in the dark bedroom | good (user) |
 
-At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits. Which color depth the firmware uses is decided in #261.
+At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits. The firmware uses 4 bits (E228).
 
 **Current in the +5 V line of the matrix** (10 MHz, OE lights 24 of 32 clocks per row at full brightness):
 
@@ -201,7 +202,7 @@ On top of that comes the drivers' own consumption. For the DP5125D the LED curre
 
 **Consequences for the 5 V circuit** ([power_supply](../power_supply.md)): the ESP32, sensors and the circulation pump (up to 0.6 A) also hang on the 5 V buck (5.5 A). Full white would work, but would by far be the biggest consumer in the 5 V circuit. In planned operation (mostly off, dimmed, few icons) the consumption is a fraction of that. Safeguarded via:
 
-- **Current limiting in the firmware:** cap the sum of the brightness of all pixels, so that the matrix can never draw more than e.g. 1 A, whatever is shown.
+- **Current limiting in the firmware** (FW-H05, E228): the firmware estimates the current of every frame and shortens the OE window until the estimate is at most 1 A. The estimate is a straight line through the measurements of full white at 12 and 24 OE clocks, which also meets the one at 1 clock: 0.004 A + load × (0.026 A + 0.0367 A per OE clock). The load is the mean lit share of the most lit color, full white is 1. At 10 MHz the library lights at most 24 clocks, so full white stays at 0.91 A and the limit does not shorten anything yet. It does as soon as a setting lets OE light longer.
 - Power the matrix directly from the buck via the POWER1 socket, not via the ESP32 board. The 220 µF electrolytic capacitor on the board catches part of the scan current spikes.
 - Measure the real consumption: done, see above.
 
@@ -213,7 +214,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 - Each LED lights for only 1/64 of the time. The maximum brightness is therefore moderate, enough for indoors. In the bedroom that is more of an advantage `[estimate]`.
 - The full brightness has not been seen yet: in the test each row lit only 40 µs, while shifting with `digitalWrite` took much longer, and the matrix is dark during that time `[test]`. More brightness comes with the fast output via DMA. The 10 kΩ pull-up at OE does not limit the brightness, OE is only a control input (approx. 0.3 mA through the resistor).
-- What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. In the dark bedroom the lowest brightness of the test sketch (1 OE clock of 32) with a typical image is good `[breadboard]`.
+- What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. The firmware does the first, with 4 bits (E228). In the dark bedroom the lowest brightness of the test sketch (1 OE clock of 32) with a typical image is good `[breadboard]`.
 - Color supplements the breathing status pixels and the text, but does not replace them ([device_use](../../ux_design/device_use.md)). There is no separate status LED (E12).
 
 ## Installation
@@ -224,7 +225,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 ## Checklist on the module
 
-Results of the checks on the module. What is still open moved to the firmware, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261): white balance, color depth, flicker with Wi-Fi and Matter at the same time, dark start.
+Results of the checks on the module. What is still open moved to the firmware, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261): white balance and color depth (decided in E228, the value of the white balance by eye), flicker with Wi-Fi and Matter at the same time (with the real Matter: [#264](https://github.com/Johannes-roth/paludarium/issues/264)), dark start.
 
 - [x] V1.1 with HUB75: imprint P1.25-64x32-V1.1 on the back (user, 04.11.2026).
 - [x] **Before the first connection:** measure HUB75 pin 8 against GND. If it is GND, the jumper JP1 for E stays open (E90). Result (28.10.2026): pin 8 is GND, JP1 stays open. Measured with an Arduino Leonardo (input with pull-up, panel unpowered, pin 4 at GND). Cross-check: pin 7 (a signal) shows HIGH, pin 8 again LOW.
