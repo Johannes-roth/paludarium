@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-02
 
-- **Changed** (issues #138, #197): the results of the breadboard test with the level shifters and the DMA output are in [led_matrix](../hardware_design/display_and_controls/led_matrix.md#breadboard-test-with-dma-output): the library fits with clock phase `false`, currents up to 0.91 A at full white, imprints (the input buffer is a DP245D, not DP2450, also in the [hardware overview](../hardware_design/overview.md)), R-EXT per color; the pulled HUB75 cable leaves the panel dark ([failure_analysis](../hardware_design/failure_analysis.md), FD06). What is left goes to the firmware (#261).
+- **Changed** (issues #138, #197): the results of the breadboard test with the level shifters and the DMA output are in [led_matrix](../hardware_design/display_and_controls/led_matrix.md#breadboard-test-with-dma-output): the library fits with clock phase `false`, currents up to 0.91 A at full white, imprints (the input buffer is a DP245D, not DP2450, also in the [hardware overview](../hardware_design/overview.md)), R-EXT per color; the pulled HUB75 cable leaves the panel dark ([failure_analysis](../hardware_design/failure_analysis.md), FD06). What is left goes to the firmware (#261). After the review: the dark matrix while reset is held is marked as not observed, the full-white current is set against the FW-H05 limit, the cause of the voltage drop and of the reddish white stays open, AA-12 is done in [open_questions](open_questions.md) and Prio 1 in the [project_plan](project_plan.md).
 
 ## 2026-11-23
 
