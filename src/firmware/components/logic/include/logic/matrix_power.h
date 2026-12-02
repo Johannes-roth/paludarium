@@ -38,11 +38,20 @@ inline constexpr double kCurrentLimitA = 1.0;
 // Current model, from the measurements on the breadboard (led_matrix.md,
 // "Supply"): black 0.004 A, white at 1, 12 and 24 OE clocks 0.065 A,
 // 0.47 A and 0.91 A. A straight line through the two upper points meets the
-// third: I = idle + load x (lit offset + per clock x OE clocks), with
-// 0.004 A + 0.026 A + 0.0367 A x 24 = 0.91 A for white at 24 clocks.
+// third: I = idle + lit share x (0.026 A + 0.0367 A x OE clocks).
+//
+// The color depth of these measurements is not recorded. At 8 bits
+// (transition bit 4) the library shortens the OE window of the four lowest
+// bit planes, so full white lights only kMeasuredLitShare of the time it
+// lights at 4 bits. The model assumes this worse case: the lit part of the
+// line divided by that share. Measured with the firmware at 4 bits (#261),
+// the constants can come down.
 inline constexpr double kIdleCurrentA = 0.004;
-inline constexpr double kLitOffsetA = 0.026;
-inline constexpr double kCurrentPerOeClockA = 0.0367;
+// 8 bits, transition bit 4: per row 19 transmissions, of which the four
+// lowest bit planes light 1/16 + 1/8 + 1/4 + 1/2 of the window: 15.9375 / 19.
+inline constexpr double kMeasuredLitShare = 15.9375 / 19.0;
+inline constexpr double kLitOffsetA = 0.026 / kMeasuredLitShare;
+inline constexpr double kCurrentPerOeClockA = 0.0367 / kMeasuredLitShare;
 
 // The library's correction for the eye (CIE 1931) for one 8 bit value:
 // the share of the time the LED of this color lights, 0 to 1, after the
@@ -64,19 +73,23 @@ inline constexpr WhiteBalance kWhiteBalance{230, 255, 255};
 Rgb apply_white_balance(Rgb color, WhiteBalance balance);
 
 // The load of a frame: for each color the mean lit share over all pixels,
-// the largest of the three counts. Full white is 1. Using the largest color
-// instead of the sum keeps the estimate above the real current without
-// knowing how the current splits between the colors: no color draws more
-// than full white does.
+// the largest of the three counts. Full white is 1. Counting the largest
+// color as if it were white keeps the estimate on the safe side of the
+// unknown split of the current between the colors. At small loads the
+// estimate can be below the real current (led_matrix.md, "Supply"): that
+// does not matter for the limit, because no frame draws more than full
+// white with the same OE window.
 double frame_load(const Frame& frame, int depth_bits);
 
 // The estimated current of the matrix in amperes for a load and OE window.
 double estimated_current_a(double load, int oe_clocks);
 
 // FW-H05: the longest OE window, at most `requested` and at most
-// kMaxOeClocks, for which the estimated current stays within the limit.
-// 0 for a negative request.
-int capped_oe_clocks(double load, int requested);
+// `max_clocks`, for which the estimated current stays within `limit_a`.
+// 0 for a negative request. The parameters after `requested` exist for the
+// unit tests, the firmware uses the defaults.
+int capped_oe_clocks(double load, int requested, double limit_a = kCurrentLimitA,
+                     int max_clocks = kMaxOeClocks);
 
 // The library takes the brightness as 0-255 and lights
 // (kMaxOeClocks x brightness) / 255 clocks. Returns the smallest brightness

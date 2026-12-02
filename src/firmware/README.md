@@ -13,7 +13,7 @@ The firmware of the ESP32-S3, C++ on ESP-IDF v6.0.2 (E221). What it must do is i
 - `main/`: the hardware side, the only part that uses ESP-IDF. It reads inputs, calls the logic and drives outputs.
 - `components/logic/`: the logic in plain C++ without ESP-IDF headers. It builds in the firmware and on the computer (E225). For the LED matrix: `matrix_frame` (an image in panel coordinates and where each pixel goes in the library), `matrix_power` (color depth, white balance and the current limit, FW-H05, E228) and `matrix_test_images`.
 - `components/hub75_dma/`: the library ESP32-HUB75-MatrixPanel-DMA, copied with one patch ([its README](components/hub75_dma/README.md)). Only `main/matrix.cpp` uses it.
-- `main/matrix.cpp`: the output layer of the matrix. It starts the DMA output dark and hands OE to it only after 10 black images ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md#ready-made-library)), and before every frame it shortens the OE window to the current limit.
+- `main/matrix.cpp`: the output layer of the matrix. It starts the DMA output dark and hands OE to it only after at least 10 black images ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md#ready-made-library)), and before every frame it shortens the OE window to the current limit. `show()` returns only once the DMA output reads the new image and waits for it without a time limit: it must not be called from the control loop.
 - `main/include/pins.h`: the ESP32 GPIOs and the MCP23017 bits as constants, **generated** by `tools/gen_pins.py` from `hardware_design/assembly_plan/connections.json`, never edited by hand (issue #237). Each constant names its row and priority of the connection table. After a change to the table, `build.py` runs first, then `gen_pins.py` (how to call it is at the top of the script), and both results are committed. Every firmware build checks it and stops when it is not current. In `test/`, `pins_header_current` fails when the header is not current, and `pins_header_test.py` checks every constant against a second source, the pin named in its connection row, and every name against its function.
 - `test/`: unit tests of the logic with GoogleTest on the computer. Every test names the ID of its requirement in its name.
 - `sdkconfig.local`: settings of one computer, not in Git, e.g. the display test with its Wi-Fi ([below](#display-test)). `sdkconfig.local.example` shows its content. Like `sdkconfig.defaults` it counts only when `sdkconfig` is generated anew.
@@ -40,14 +40,14 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 
 | Line | When | Pairs |
 |---|---|---|
-| `boot start` | once at every start | `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
+| `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
 | `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `transition_bit` (0 = full binary weighting, E228) and `refresh_hz` |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `oe_clocks` requested OE window, `capped` after the current limit, `load_pct` load of the frame, `est_ma` estimated current, `wb_r`, `wb_g`, `wb_b` white balance |
 | `disptest restart` | display test only, on `q` | none |
 | `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start) |
 | `load wifi`, `load ble`, `load nvs` | display test only, when a load starts, connects or fails | `connected`, `configured` or `ok`, each 1 or 0 |
 
-Example: `PAL 312 boot start fw=0.1.0 reset=poweron`
+Example: `PAL 312 boot start fw=0.1.0 reset=poweron mode=normal`
 
 ## Display test
 

@@ -23,13 +23,14 @@ namespace lm = logic::matrix;
 
 namespace {
 
-// FW-H05: OE goes to the DMA output only after this time. At the minimum
+// FW-H05: OE goes to the DMA output only after this time. vTaskDelay waits
+// at least 50 ms of it (one tick of 10 ms less at worst). At the minimum
 // refresh rate of 200 Hz an image takes at most 5 ms, so at least 10 whole
-// black images have run: every row has shifted 32 black column bits, and the
+// black images have run (13 or more at the 325 Hz of E228): every row has shifted 32 black column bits, and the
 // row register has had 64 pulses with only one "1" (led_matrix.md, "Clear
 // the row register at start"). A rest of the boot text on R1 (GPIO43) or of
 // the image before a reset is gone before OE goes Low (#154).
-constexpr int kDarkStartMs = 50;
+constexpr int kDarkStartMs = 60;
 
 // The library sends OE as bit 7 of its 16 bit word (BIT_OE), which the LCD
 // peripheral outputs as LCD_DATA_OUT7.
@@ -60,6 +61,8 @@ bool start() {
   oe_config.mode = GPIO_MODE_OUTPUT;
   gpio_config(&oe_config);
   gpio_set_level(static_cast<gpio_num_t>(pins::kMatrixOe), 1);
+  // The same drive strength as the library gives its pins.
+  gpio_set_drive_capability(static_cast<gpio_num_t>(pins::kMatrixOe), GPIO_DRIVE_CAP_3);
 
   // The library's "red" and "blue" outputs are swapped on purpose: R1 lights
   // blue and B1 red on this panel (led_matrix.md, "HUB75 pinout"). OE is not

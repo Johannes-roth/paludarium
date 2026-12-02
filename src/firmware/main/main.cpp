@@ -12,6 +12,7 @@
 #include "esp_app_desc.h"
 #include "esp_system.h"
 #include "display_test.h"
+#include "sdkconfig.h"
 #include "esp_timer.h"
 #include "logic/console_line.h"
 #include "matrix.h"
@@ -62,6 +63,13 @@ extern "C" void app_main(void) {
     // Nothing is made up (E9): a reason without a word keeps its number.
     line.add("reset", static_cast<std::int64_t>(reason));
   }
+  // The display test never returns to the rest of app_main: the line says
+  // which firmware runs, so a forgotten sdkconfig.local is seen at once.
+#ifdef CONFIG_PAL_DISPLAY_TEST
+  line.add("mode", "disptest");
+#else
+  line.add("mode", "normal");
+#endif
   print_line(line);
 
   // FW-H05: the matrix stays dark until something is shown.

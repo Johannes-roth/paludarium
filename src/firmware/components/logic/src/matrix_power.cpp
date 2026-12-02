@@ -56,9 +56,9 @@ double estimated_current_a(double load, int oe_clocks) {
   return kIdleCurrentA + load * (kLitOffsetA + kCurrentPerOeClockA * oe_clocks);
 }
 
-int capped_oe_clocks(double load, int requested) {
-  int clocks = std::min(requested, kMaxOeClocks);
-  while (clocks > 0 && estimated_current_a(load, clocks) > kCurrentLimitA) --clocks;
+int capped_oe_clocks(double load, int requested, double limit_a, int max_clocks) {
+  int clocks = std::min(requested, max_clocks);
+  while (clocks > 0 && estimated_current_a(load, clocks) > limit_a) --clocks;
   return std::max(clocks, 0);
 }
 

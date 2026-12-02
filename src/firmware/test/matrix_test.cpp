@@ -127,11 +127,19 @@ TEST(MatrixWhiteBalance, E228_black_stays_black_and_full_factor_changes_nothing)
 // --- Current limit (FW-H05) -----------------------------------------------
 
 TEST(MatrixCurrent, FW_H05_model_meets_the_breadboard_measurements) {
-  // led_matrix.md, "Breadboard test with DMA output", 10 MHz.
-  EXPECT_NEAR(estimated_current_a(0.0, 24), 0.004, 0.001);   // black
-  EXPECT_NEAR(estimated_current_a(1.0, 24), 0.91, 0.01);     // white, max
-  EXPECT_NEAR(estimated_current_a(1.0, 12), 0.47, 0.01);     // white, 128
-  EXPECT_NEAR(estimated_current_a(1.0, 1), 0.065, 0.005);    // white, lowest
+  // led_matrix.md, "Breadboard test with DMA output", 10 MHz. The model
+  // assumes they were taken at 8 bits, where full white has the lit share
+  // kMeasuredLitShare.
+  EXPECT_NEAR(estimated_current_a(0.0, 24), 0.004, 0.001);                // black
+  EXPECT_NEAR(estimated_current_a(kMeasuredLitShare, 24), 0.91, 0.01);    // white, max
+  EXPECT_NEAR(estimated_current_a(kMeasuredLitShare, 12), 0.47, 0.01);    // white, 128
+  EXPECT_NEAR(estimated_current_a(kMeasuredLitShare, 1), 0.065, 0.005);   // white, lowest
+}
+
+TEST(MatrixCurrent, FW_H05_measurements_at_4_bits_are_not_assumed) {
+  // If the 0.91 A were taken at 8 bits, full white at 4 bits and 24 clocks
+  // draws about 1.08 A: the model must not estimate less.
+  EXPECT_GT(estimated_current_a(1.0, 24), 1.05);
 }
 
 TEST(MatrixCurrent, FW_H05_full_white_over_the_whole_row_would_exceed_1_a) {
@@ -160,6 +168,33 @@ TEST(MatrixCurrent, FW_H05_full_white_at_maximum_brightness_stays_within_1_a) {
   EXPECT_DOUBLE_EQ(load, 1.0);
   const int clocks = capped_oe_clocks(load, kMaxOeClocks);
   EXPECT_LE(estimated_current_a(load, clocks), kCurrentLimitA);
+  // The longest window within the limit: one clock more would exceed it.
+  EXPECT_LT(clocks, kMaxOeClocks);
+  EXPECT_GT(estimated_current_a(load, clocks + 1), kCurrentLimitA);
+}
+
+TEST(MatrixCurrent, FW_H05_limit_shortens_the_window_to_the_longest_that_fits) {
+  // With a limit of 0.5 A: 0.004 + 0.031 + 0.04375 x c <= 0.5 gives c = 10.
+  const int white = capped_oe_clocks(1.0, kMaxOeClocks, 0.5);
+  EXPECT_LE(estimated_current_a(1.0, white), 0.5);
+  EXPECT_GT(estimated_current_a(1.0, white + 1), 0.5);
+  EXPECT_EQ(white, 10);
+  // Half the load may light longer than full white.
+  const int half = capped_oe_clocks(0.5, kMaxOeClocks, 0.5);
+  EXPECT_GT(half, white);
+  EXPECT_LE(estimated_current_a(0.5, half), 0.5);
+  // A request within the limit stays as it is.
+  EXPECT_EQ(capped_oe_clocks(1.0, 3, 0.5), 3);
+}
+
+TEST(MatrixCurrent, FW_H05_whole_row_lit_is_capped_at_1_a) {
+  // If a setting let OE light the whole row (32 clocks), full white would be
+  // cut back, a dark frame not.
+  const int white = capped_oe_clocks(1.0, kRowClocks, kCurrentLimitA, kRowClocks);
+  EXPECT_LT(white, kRowClocks);
+  EXPECT_LE(estimated_current_a(1.0, white), kCurrentLimitA);
+  EXPECT_GT(estimated_current_a(1.0, white + 1), kCurrentLimitA);
+  EXPECT_EQ(capped_oe_clocks(0.05, kRowClocks, kCurrentLimitA, kRowClocks), kRowClocks);
 }
 
 TEST(MatrixCurrent, FW_H05_a_single_full_color_counts_like_white) {
