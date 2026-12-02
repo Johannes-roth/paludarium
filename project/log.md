@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-02
+
+- **Changed** (issues #138, #197): the results of the breadboard test with the level shifters and the DMA output are in [led_matrix](../hardware_design/display_and_controls/led_matrix.md#breadboard-test-with-dma-output): the library fits with clock phase `false`, currents up to 0.91 A at full white, imprints (the input buffer is a DP245D, not DP2450, also in the [hardware overview](../hardware_design/overview.md)), R-EXT per color; the pulled HUB75 cable leaves the panel dark ([failure_analysis](../hardware_design/failure_analysis.md), FD06). What is left goes to the firmware (#261).
+
 ## 2026-11-23
 
 - **Changed** (user): all parts of Prio 1–4 are here, the Pololu converters came last ([order list](../hardware_design/procurement/order_list.md), [project_plan](project_plan.md), [overview](overview.md#where-the-project-stands)).
