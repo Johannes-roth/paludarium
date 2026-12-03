@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py), the fixed format of the output on the serial console, and what the firmware does so far."
-decisions: [E114, E221, E225]
+description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py, the matrix library), the fixed format of the output on the serial console, what the firmware does so far, and the display test on the breadboard."
+decisions: [E114, E221, E225, E228]
 ---
 # Firmware
 
@@ -11,12 +11,15 @@ The firmware of the ESP32-S3, C++ on ESP-IDF v6.0.2 (E221). What it must do is i
 ## Layout
 
 - `main/`: the hardware side, the only part that uses ESP-IDF. It reads inputs, calls the logic and drives outputs.
-- `components/logic/`: the logic in plain C++ without ESP-IDF headers. It builds in the firmware and on the computer (E225).
+- `components/logic/`: the logic in plain C++ without ESP-IDF headers. It builds in the firmware and on the computer (E225). For the LED matrix: `matrix_frame` (an image in panel coordinates and where each pixel goes in the library), `matrix_power` (color depth, white balance and the current limit, FW-H05, E228) and `matrix_test_images`.
+- `components/hub75_dma/`: the library ESP32-HUB75-MatrixPanel-DMA, copied with one patch ([its README](components/hub75_dma/README.md)). Only `main/matrix.cpp` uses it.
+- `main/matrix.cpp`: the output layer of the matrix. It starts the DMA output dark and hands OE to it only after at least 10 black images ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md#ready-made-library)), and before every frame it shortens the OE window to the current limit. `show()` returns only once the DMA output reads the new image and waits for it without a time limit: it must not be called from the control loop.
 - `main/include/pins.h`: the ESP32 GPIOs and the MCP23017 bits as constants, **generated** by `tools/gen_pins.py` from `hardware_design/assembly_plan/connections.json`, never edited by hand (issue #237). Each constant names its row and priority of the connection table. After a change to the table, `build.py` runs first, then `gen_pins.py` (how to call it is at the top of the script), and both results are committed. Every firmware build checks it and stops when it is not current. In `test/`, `pins_header_current` fails when the header is not current, and `pins_header_test.py` checks every constant against a second source, the pin named in its connection row, and every name against its function.
 - `test/`: unit tests of the logic with GoogleTest on the computer. Every test names the ID of its requirement in its name.
+- `sdkconfig.local`: settings of one computer, not in Git, e.g. the display test with its Wi-Fi ([below](#display-test)). `sdkconfig.local.example` shows its content. Like `sdkconfig.defaults` it counts only when `sdkconfig` is generated anew.
 - `sdkconfig.defaults`: the settings that differ from ESP-IDF's defaults, each with its reason. The file `sdkconfig` is generated from it by the build and is not in Git. ESP-IDF generates it only when it is missing: a folder that was built before keeps its old `sdkconfig` when `sdkconfig.defaults` changes, while the CI always starts without one. So the check of the configuration (E225, first for [FW-S18](../../software_design/requirements/firmware.md#fw-s18)) must be a part of every build, also on the computer of the user, and stop it: the firmware that is flashed is built there, not in the CI.
 
-**What it does so far** (D3b): at the start it writes the line `boot start` with its version and the reason of the last reset, and then nothing. It drives no pin, so every load stays off by its hardware and the main switch stays off. esp-matter (E221) comes with the connection to Apple Home.
+**What it does so far:** at the start it writes the line `boot start` with its version and the reason of the last reset, then it starts the LED matrix dark (FW-H05) and shows nothing. It drives no other pin, so every load stays off by its hardware and the main switch stays off. GPIO0 is matrix G1 and is driven from then on: do not press BOOT while the firmware runs. esp-matter (E221) comes with the connection to Apple Home. In the display test it shows test images ([below](#display-test)).
 
 ## Output on the serial console
 
@@ -37,6 +40,30 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 
 | Line | When | Pairs |
 |---|---|---|
-| `boot start` | once at every start | `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
+| `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
+| `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `transition_bit` (0 = full binary weighting, E228) and `refresh_hz` |
+| `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `oe_clocks` requested OE window, `capped` after the current limit, `load_pct` load of the frame, `est_ma` estimated current, `wb_r`, `wb_g`, `wb_b` white balance |
+| `disptest restart` | display test only, on `q` | none |
+| `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start) |
+| `load wifi`, `load ble`, `load nvs` | display test only, when a load starts, connects or fails | `connected`, `configured` or `ok`, each 1 or 0 |
 
-Example: `PAL 312 boot start fw=0.1.0 reset=poweron`
+Example: `PAL 312 boot start fw=0.1.0 reset=poweron mode=normal`
+
+## Display test
+
+A mode of the firmware for the breadboard (issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)), not for the device. It shows the test images of the Arduino sketch [`src/breadboard/display_test/`](../breadboard/display_test/README.md) and takes single keys over the serial console. It drives only the matrix: no load, no main switch, no heartbeat. The ATtiny must not be in its socket (E114).
+
+**Switching it on:** copy `sdkconfig.local.example` to `sdkconfig.local`, put in the name and password of the Wi-Fi (without Wi-Fi the test runs without the Wi-Fi load), delete `sdkconfig`, build and flash ([`src/CLAUDE.md`](../CLAUDE.md#commands)). **Back to the normal firmware:** delete `sdkconfig.local` and `sdkconfig`, build and flash. `sdkconfig.local` is not in Git, so the password stays on the computer.
+
+At the start it shows image 6 at 4 OE clocks. Keys, in the monitor of `idf.py` ([`src/CLAUDE.md`](../CLAUDE.md#commands)), each without Enter:
+
+| Key | What |
+|---|---|
+| `0`–`9` | the images of the sketch: `0` black, `1` white, `2` red, `3` green, `4` blue, `5` checkerboard, `6` frame with colored corners, `7` grayscale ramps, `8` running column and row, `9` typical image |
+| `+` `-` `l` `m` `x` | OE window one clock longer or shorter, lowest (1), middle (12), maximum (24 of 32) |
+| `r` `R`, `g` `G`, `b` `B` | white balance of red, green, blue weaker or stronger by 5 (of 255) |
+| `w` | starts the load as Matter brings it: Wi-Fi connected with about 1.1 Mbit/s to the router, BLE advertising every 20 ms and scanning, one write to the NVS per second. Stays on until the next restart |
+| `i` | info: state of the matrix and counters of the load |
+| `q` | restart |
+
+Every key writes a line `disptest set` with the requested and the capped OE window, the estimated current and the white balance (table above). Settings are not kept over a restart: the white balance found by eye goes into `kWhiteBalance` in `matrix_power.h` (E228).

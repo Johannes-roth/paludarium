@@ -1,16 +1,21 @@
 // Entry point of the firmware. Only this side touches ESP-IDF and the
 // hardware, the logic is in components/logic (E225).
 //
-// This minimal program writes one line to the serial console and does
-// nothing else: it drives no pin, so every load stays off by its hardware
-// (guiding principle 3) and the main switch stays off without the heartbeat.
+// So far the program writes one line to the serial console and starts the
+// LED matrix dark (FW-H05). It drives no other pin, so every load stays off
+// by its hardware (guiding principle 3) and the main switch stays off
+// without the heartbeat. In the display test (CONFIG_PAL_DISPLAY_TEST) it
+// then shows test images on keys (README "Display test").
 
 #include <cstdio>
 
 #include "esp_app_desc.h"
 #include "esp_system.h"
+#include "display_test.h"
+#include "sdkconfig.h"
 #include "esp_timer.h"
 #include "logic/console_line.h"
+#include "matrix.h"
 
 namespace {
 
@@ -58,5 +63,16 @@ extern "C" void app_main(void) {
     // Nothing is made up (E9): a reason without a word keeps its number.
     line.add("reset", static_cast<std::int64_t>(reason));
   }
+  // The display test never returns to the rest of app_main: the line says
+  // which firmware runs, so a forgotten sdkconfig.local is seen at once.
+#ifdef CONFIG_PAL_DISPLAY_TEST
+  line.add("mode", "disptest");
+#else
+  line.add("mode", "normal");
+#endif
   print_line(line);
+
+  // FW-H05: the matrix stays dark until something is shown.
+  matrix::start();
+  display_test::run();
 }

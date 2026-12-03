@@ -1,6 +1,7 @@
 # The logic of the firmware: plain C++ without ESP-IDF, so that it also builds
 # on the computer for the unit tests in test/ (E225).
-set(LOGIC_SOURCES src/console_line.cpp)
+set(LOGIC_SOURCES src/console_line.cpp src/matrix_frame.cpp src/matrix_power.cpp
+                  src/matrix_test_images.cpp)
 
 if(ESP_PLATFORM)
   idf_component_register(SRCS ${LOGIC_SOURCES} INCLUDE_DIRS include)
