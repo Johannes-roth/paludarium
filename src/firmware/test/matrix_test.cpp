@@ -155,10 +155,15 @@ TEST(MatrixCurrent, FW_H05_measurements_at_4_bits_are_not_assumed) {
   EXPECT_GT(estimated_current_a(1.0, 24), 1.05);
 }
 
-TEST(MatrixCurrent, FW_H05_full_white_over_the_whole_row_would_exceed_1_a) {
+TEST(MatrixCurrent, FW_H05_full_white_over_the_whole_row_is_about_1_43_a) {
   // led_matrix.md, "Supply": about 1.2 A with the full lighting time at the
   // color depth of the measurement, about 1.43 A at 4 bits in the model.
-  EXPECT_GT(estimated_current_a(1.0, kRowClocks), kCurrentLimitA);
+  EXPECT_NEAR(estimated_current_a(1.0, kRowClocks), 1.43, 0.01);
+}
+
+TEST(MatrixCurrent, FW_H05_limit_is_1_5_a) {
+  // FW-H05, E231: approx. 1.5 A.
+  EXPECT_DOUBLE_EQ(kCurrentLimitA, 1.5);
 }
 
 TEST(MatrixCurrent, FW_H05_no_frame_and_no_request_exceeds_the_limit) {
@@ -175,16 +180,16 @@ TEST(MatrixCurrent, FW_H05_no_frame_and_no_request_exceeds_the_limit) {
   }
 }
 
-TEST(MatrixCurrent, FW_H05_full_white_at_maximum_brightness_stays_within_1_a) {
+TEST(MatrixCurrent, FW_H05_full_white_at_maximum_brightness_gets_all_24_clocks) {
+  // E231: with 1.5 A full white is no longer cut back (with 1 A it was cut
+  // to 22 clocks).
   Frame white;
   white.fill(Rgb{255, 255, 255});
   const double load = frame_load(white, kColorDepthBits);
   EXPECT_DOUBLE_EQ(load, 1.0);
   const int clocks = capped_oe_clocks(load, kMaxOeClocks);
+  EXPECT_EQ(clocks, kMaxOeClocks);
   EXPECT_LE(estimated_current_a(load, clocks), kCurrentLimitA);
-  // The longest window within the limit: one clock more would exceed it.
-  EXPECT_LT(clocks, kMaxOeClocks);
-  EXPECT_GT(estimated_current_a(load, clocks + 1), kCurrentLimitA);
 }
 
 TEST(MatrixCurrent, FW_H05_limit_shortens_the_window_to_the_longest_that_fits) {
@@ -201,14 +206,17 @@ TEST(MatrixCurrent, FW_H05_limit_shortens_the_window_to_the_longest_that_fits) {
   EXPECT_EQ(capped_oe_clocks(1.0, 3, 0.5), 3);
 }
 
-TEST(MatrixCurrent, FW_H05_whole_row_lit_is_capped_at_1_a) {
-  // If a setting let OE light the whole row (32 clocks), full white would be
-  // cut back, a dark frame not.
-  const int white = capped_oe_clocks(1.0, kRowClocks, kCurrentLimitA, kRowClocks);
-  EXPECT_LT(white, kRowClocks);
+TEST(MatrixCurrent, FW_H05_longer_window_is_capped_at_1_5_a) {
+  // If a setting let OE light longer than a row of 32 clocks, full white
+  // would be cut back at 1.5 A, a dark frame not. 0.004 + 0.031 + 0.04375 x c
+  // <= 1.5 gives c = 33.
+  const int white = capped_oe_clocks(1.0, 40, kCurrentLimitA, 40);
+  EXPECT_EQ(white, 33);
   EXPECT_LE(estimated_current_a(1.0, white), kCurrentLimitA);
   EXPECT_GT(estimated_current_a(1.0, white + 1), kCurrentLimitA);
-  EXPECT_EQ(capped_oe_clocks(0.05, kRowClocks, kCurrentLimitA, kRowClocks), kRowClocks);
+  EXPECT_EQ(capped_oe_clocks(0.05, 40, kCurrentLimitA, 40), 40);
+  // A whole lit row stays within the limit.
+  EXPECT_EQ(capped_oe_clocks(1.0, kRowClocks, kCurrentLimitA, kRowClocks), kRowClocks);
 }
 
 TEST(MatrixCurrent, FW_H05_a_single_full_color_counts_like_white) {
