@@ -150,7 +150,7 @@ Where the voltage drops under load, in the power supply or in the cable, is not 
 
 ### Breadboard test with DMA output
 
-**Setup** `[breadboard]`: group D of the [connection table](../connection_table.md) on the breadboard, both 74HCT245 and R20, the pins of the connection table. The matrix on its own 5 V power supply (3 A, USB-C → screw terminal → Dupont → JST), the breadboard on a second 5 V power supply (3.5 A), the ESP32 over USB. Sketch [`src/breadboard/display_test/`](../../src/breadboard/display_test/README.md) with the Arduino core esp32 3.3.12, ESP32-HUB75-MatrixPanel-DMA 3.1.3 and Adafruit GFX 2.0.0. Whether the results hold under ESP-IDF 6.0.2 is checked with the firmware (#261).
+**Setup** `[breadboard]`: group D of the [connection table](../connection_table.md) on the breadboard, both 74HCT245 and R20, the pins of the connection table. The matrix on its own 5 V power supply (3 A, USB-C → screw terminal → Dupont → JST), the breadboard on a second 5 V power supply (3.5 A), the ESP32 over USB. Sketch [`src/breadboard/display_test/`](../../src/breadboard/display_test/README.md) with the Arduino core esp32 3.3.12, ESP32-HUB75-MatrixPanel-DMA 3.1.3 and Adafruit GFX 2.0.0. Whether the results hold under ESP-IDF 6.0.2: “With the firmware” below.
 
 **First attempt:** a stable image only while the breadboard was pressed (loose contacts), and line C (GPIO2) had no cable. The all-white image did not prove the row addressing then: with C open, all rows can light at once. After C was connected and the chips were pressed in again, all checks below ran.
 
@@ -170,12 +170,12 @@ At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at
 
 | Check | Result |
 |---|---|
-| Images 6, 7, 8 | as with the sketch. In image 7 the white ramp shows groups of columns that are alternately bluish and reddish: with red scaled by the white balance, the three colors jump to their next of 16 steps at different places. Only gradients show it |
-| Start after flashing, 10 × restart (`q`) and 10 × reset (EN), each from full white at the maximum window, EN held for 3 s | dark until the first image, no flash. The firmware keeps OE High until the stream runs (FW-H05) |
-| Images 1, 5, 8, 9 at 1 and 24 OE clocks with the load of `w` (Wi-Fi connected, about 100 UDP packets/s, BLE advertising and scanning, one NVS write/s) | no flicker, no wrong pixels. Image 5: a very faint green in the dark pixels, maybe light of the lit neighbors. Image 8: when the line turns from column to row the old one seems to stay a moment, maybe the eye. Both are checked with the ghosting test of issue [#263](https://github.com/Johannes-roth/paludarium/issues/263) |
+| Images 6, 7, 8 | as with the sketch. In image 7 the white ramp shows groups of columns that are alternately bluish and reddish, probably because with red scaled by the white balance the three colors jump to their next of 16 steps at different places `[estimate]`. Only gradients show it |
+| Start after flashing; 10 × restart (`q`) and 10 × reset (EN), each from full white at the maximum window, EN held for 3 s | dark until the first image, no flash. The firmware keeps OE High until the stream runs (FW-H05) |
+| Images 1, 5, 8, 9 at 1 and 24 OE clocks with the load of `w` (Wi-Fi connected, about 100 UDP packets/s, BLE advertising and scanning, one NVS write/s), a stand-in for Matter, the real Matter in [#264](https://github.com/Johannes-roth/paludarium/issues/264) | no flicker, no wrong pixels. Image 5: a very faint green in the dark pixels, maybe light of the lit neighbors. Image 8: when the line turns from column to row the old one seems to stay a moment, maybe the eye. Both are checked with the ghosting test of issue [#263](https://github.com/Johannes-roth/paludarium/issues/263) |
 | White balance by eye (image 1 at 12 OE clocks) | neutral, slightly cool, at red 210 of 255, green and blue 255 (E228). The three UI values 255 / 194 / 122 (`s`) all look neutral, the steps between them small (issue [#269](https://github.com/Johannes-roth/paludarium/issues/269)) |
 | Current of full white at the maximum window | the firmware cuts it to 22 of 24 clocks (estimate 998 mA), measured **0.75 A** with red at 230 |
-| Power-on of the ESP32 (USB plugged in last) and unplugging it last | a few pixels light. On the breadboard the ESP32 runs on USB and the level shifters on their own supply, so for a moment one has power and the other not (“Switching off” below). Not representative for the device, where both hang on the same +5 V |
+| Power-on of the ESP32 (USB plugged in last) and unplugging it last, one round | a few pixels light when USB is plugged in and when it is unplugged. On the breadboard the ESP32 runs on USB and the level shifters on their own supply, so for a moment one has power and the other not (“Switching off” below). Whether the device, where both hang on the same +5 V, stays dark is not shown by this: the light at plug-in can also come from the start of the ESP32. Checked with one supply (#261, step 8, open question “OE without +3V3” in [open_questions](../../project/open_questions.md)) |
 
 **Current in the +5 V line of the matrix** (10 MHz, OE lights 24 of 32 clocks per row at full brightness):
 
@@ -189,7 +189,7 @@ At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at
 
 Voltage at the screw terminals of the matrix supply: 5.0 V at white with brightness 128, 4.84 V at maximum brightness. At the panel itself not measured, the RT5960 needs at least 4.5 V.
 
-**Switching off:** with the matrix supply first, a few pixels flash briefly while its voltage drops, which is harmless. With the supply of the level shifters first while the matrix still has power, the whole panel lights dimly red/orange, less than full white: an unpowered 74HCT245 probably pulls OE Low through its protection diodes. The user accepts this case (issue [#260](https://github.com/Johannes-roth/paludarium/issues/260)). With the level shifters powered and the ESP32 without power, R20 has no +3V3 and nothing holds OE High: a few pixels light, also with the matrix supply off, fed through the outputs of the level shifters `[breadboard]` (04.12.2026). The other way round, the ESP32 powered and the level shifters not, the outputs of the ESP32 feed level shifters and panel, and pixels light when the ESP32 goes off. On the breadboard, with three supplies, one of the two cases always occurs for a moment; order used: on matrix, level shifters, USB; off image black (`0`), matrix, level shifters, USB.
+**Switching off:** with the matrix supply first, a few pixels flash briefly while its voltage drops, which is harmless. With the supply of the level shifters first while the matrix still has power, the whole panel lights dimly red/orange, less than full white: an unpowered 74HCT245 probably pulls OE Low through its protection diodes. The user accepts this case (issue [#260](https://github.com/Johannes-roth/paludarium/issues/260)). With the level shifters powered and the ESP32 without power, R20 has no +3V3 and nothing holds OE High (as in E116, row D14 of the [connection table](../connection_table.md)). The other way round, the ESP32 powered and the level shifters not, the outputs of the ESP32 feed level shifters and panel: with USB unplugged last, matrix and level shifters already off, a few pixels lit when USB was pulled `[breadboard]` (04.12.2026). On the breadboard, with three supplies, one of the two cases always occurs for a moment; order used: on matrix, level shifters, USB; off image black (`0`), matrix, level shifters, USB.
 
 ## Levels: 3.3 V probably is not enough
 
@@ -236,7 +236,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 ## Checklist on the module
 
-Results of the checks on the module. What is still open moved to the firmware, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261): white balance and color depth (decided in E228, the value of the white balance by eye), flicker with Wi-Fi and Matter at the same time (with the real Matter: [#264](https://github.com/Johannes-roth/paludarium/issues/264)), dark start.
+Results of the checks on the module. What was still open moved to the firmware, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261), and is checked there (“With the firmware” under “Breadboard test with DMA output”): color depth (E228), white balance red 210 by eye, no flicker with the load of `w` as a stand-in for Matter, dark at restart and reset. Still open: power-on with one supply (#261, step 8) and flicker with the real Matter ([#264](https://github.com/Johannes-roth/paludarium/issues/264)).
 
 - [x] V1.1 with HUB75: imprint P1.25-64x32-V1.1 on the back (user, 04.11.2026).
 - [x] **Before the first connection:** measure HUB75 pin 8 against GND. If it is GND, the jumper JP1 for E stays open (E90). Result (28.10.2026): pin 8 is GND, JP1 stays open. Measured with an Arduino Leonardo (input with pull-up, panel unpowered, pin 4 at GND). Cross-check: pin 7 (a signal) shows HIGH, pin 8 again LOW.
@@ -249,7 +249,7 @@ Results of the checks on the module. What is still open moved to the firmware, i
 - [x] Current at black, full white, typical image and lowest brightness, voltage at the supply at full white (02.12.2026, “Breadboard test with DMA output”).
 - [x] Fast output with grayscale and DMA through the 74HCT245 on the pins of the connection table: the DP5125F runs without a start configuration, no flicker, no sporadic errors (02.12.2026).
 - [x] Lowest brightness in the dark bedroom: good (02.12.2026).
-- [x] Flicker during a Wi-Fi scan: none (02.12.2026). With Wi-Fi and Matter at the same time in #261.
+- [x] Flicker during a Wi-Fi scan: none (02.12.2026). With the firmware and the load of Wi-Fi, BLE and NVS as a stand-in for Matter: none (04.12.2026). With the real Matter in #264.
 
 ## Sources
 
