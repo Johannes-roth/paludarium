@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-04
+
+- **New** (user): open question on the color depth of the LED matrix for animations in [open_questions](open_questions.md) (4 bits until there are problems, fade test in #267).
+
 ## 2026-12-02
 
 - **New** (issue #261): the firmware drives the LED matrix with 4 bits per color, a white balance and a current limit (E228), dark at start; [led_matrix](../hardware_design/display_and_controls/led_matrix.md#ready-made-library) says how OE stays with the firmware at start, the [firmware README](../src/firmware/README.md#display-test) describes the display test with a load like Matter, the check with esp-matter is #264.
