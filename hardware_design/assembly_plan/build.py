@@ -128,17 +128,20 @@ def snap(v):
     return int(round(v / route.G) * route.G)
 
 
-def place(parts, layout, neighbors, warnings):
+def place(parts, layout, neighbors, warnings, extra=None):
     """Places zones and parts with fixed distances (issue #274): every board has the same margin
     “pad” inside, the parts of a board sit in a grid with equal gaps, the boards keep “zone_gap”
     between each other. The boards are arranged in bands from top to bottom like in the enclosure,
     the walls of the enclosure frame them, outside are the devices, each next to what it hangs on.
+    extra: more gap on a board, so that its small parts fit into their lines (issue #282).
     Returns zones, enclosure and canvas."""
+    extra = extra or {}
     sp = layout["spacing"]
     pad, gap, zg, title = sp["pad"], sp["gap"], sp["zone_gap"], sp["title"]
     box = {pid: route.part_box(n) for pid, n in parts.items()}
     bw = lambda pid: box[pid][2] - box[pid][0]
     bh = lambda pid: box[pid][3] - box[pid][1]
+    ch = lambda c, g: sum(bh(q) for q in c) + g * max(len(c) - 1, 0)   # height of a cell with parts on top of each other
 
     grids, natural = {}, {}
     for z, rows in layout["zones"].items():
@@ -146,13 +149,13 @@ def place(parts, layout, neighbors, warnings):
             if pid not in parts:
                 warnings.append(f"Zone {z} in the layout names {pid}, which is no part of the plan")
         rows = [[[q for q in (c if isinstance(c, list) else [c]) if q in parts] for c in r] for r in rows]
+        gz = gap + extra.get(z, 0)
         cw = lambda c: max((bw(q) for q in c), default=0)
-        ch = lambda c: sum(bh(q) for q in c) + gap * max(len(c) - 1, 0)
         ncols = max(len(r) for r in rows)
         colw = [max((cw(r[j]) for r in rows if j < len(r)), default=0) for j in range(ncols)]
-        rowh = [max((ch(c) for c in r), default=0) for r in rows]
-        grids[z] = (rows, colw, rowh)
-        natural[z] = (sum(colw) + gap * (ncols - 1) + 2 * pad, sum(rowh) + gap * (len(rows) - 1) + pad + title)
+        rowh = [max((ch(c, gz) for c in r), default=0) for r in rows]
+        grids[z] = (rows, colw, rowh, gz)
+        natural[z] = (sum(colw) + gz * (ncols - 1) + 2 * pad + gz - gap, sum(rowh) + gz * (len(rows) - 1) + pad + title + gz - gap)
 
     # bands from top to bottom, an item is a board or a stack of boards on top of each other
     zones = {}
@@ -185,26 +188,27 @@ def place(parts, layout, neighbors, warnings):
             warnings.append(f"Zone {z} is missing from “arrangement” in the layout")
 
     # parts in their grid: margin “pad” to the frame, equal gaps in between
-    for z, (rows, colw, rowh) in grids.items():
+    for z, (rows, colw, rowh, gz) in grids.items():
         if z not in zones:
             continue
         zz = zones[z]
-        inner_w, inner_h = zz["w"] - 2 * pad, zz["h"] - pad - title
+        # a board with more gap also keeps more margin to its frame, so that lines leave its parts with room
+        inner_w, inner_h = zz["w"] - 2 * pad - (gz - gap), zz["h"] - pad - title - (gz - gap)
         gx = (inner_w - sum(colw)) / (len(colw) - 1) if len(colw) > 1 else 0
         gy = (inner_h - sum(rowh)) / (len(rowh) - 1) if len(rowh) > 1 else 0
-        x0 = zz["x"] + pad + (0 if len(colw) > 1 else (inner_w - colw[0]) / 2)
-        y0 = zz["y"] + title + (0 if len(rowh) > 1 else (inner_h - rowh[0]) / 2)
+        x0 = zz["x"] + pad + (gz - gap) / 2 + (0 if len(colw) > 1 else (inner_w - colw[0]) / 2)
+        y0 = zz["y"] + title + (gz - gap) / 2 + (0 if len(rowh) > 1 else (inner_h - rowh[0]) / 2)
         cy = y0
         for r, h in zip(rows, rowh):
             cx = x0
             for j, w in enumerate(colw):
                 cell = r[j] if j < len(r) else []
-                qy = cy + (h - ch(cell)) / 2
+                qy = cy + (h - ch(cell, gz)) / 2
                 for pid in cell:
                     n = parts[pid]
                     n["x"] = snap(cx + (w - bw(pid)) / 2 - box[pid][0])
                     n["y"] = snap(qy - box[pid][1])
-                    qy += bh(pid) + gap
+                    qy += bh(pid) + gz
                 cx += w + gx
             cy += h + gy
 
@@ -277,6 +281,60 @@ def place(parts, layout, neighbors, warnings):
         zz["y"] = snap(zz["y"] + dy)
         zz["w"], zz["h"] = snap(zz["w"]), snap(zz["h"])
     return zones, enc, {"w": snap(x1 + dx + route.G), "h": snap(y1 + dy + route.G)}
+
+
+# ---- Room for the small parts on their lines (issue #282) ----
+ROUNDS = 5          # at most this many rounds of placing and routing
+SMALL_SLACK = 8     # px of room beyond what the labels need, for the rounded bends in the picture
+
+
+def small_fit(small_items, links, routes):
+    """Which boards have a line too short for the labels of its small parts, with the missing length.
+
+    The same walk as renderSmall() in template.html: from each end F px in, then per item the width of its
+    label on a horizontal stretch or 28 px on a vertical one, never within 13 px of a bend. Returns {board: px}."""
+    F, STEP_V, BEND = 24, 28, 13
+    label_w = lambda it: (len(it["ref"]) + 1 + len(it["value"])) * 4.9 + 14
+    by_link = {}
+    for it in small_items.values():
+        if it.get("link") and not it.get("emitter_of"):
+            by_link.setdefault(it["link"], []).append(it)
+    short = {}
+    for e in links:
+        its, pts = by_link.get(e["id"]), routes.get(e["id"])
+        if not its or not pts or e["kind"] == "gnd":
+            continue
+        segs, acc = [], 0.0
+        for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+            n = abs(x1 - x0) + abs(y1 - y0)
+            segs.append((acc, acc + n, abs(x1 - x0) >= abs(y1 - y0)))
+            acc += n
+        bends = [b for _, b, _ in segs[:-1]]
+        L = acc - 2.5 * len(bends)
+        horizontal = lambda s: next((h for a, b, h in segs if a <= s <= b), segs[-1][2])
+        near_bend = lambda s: any(abs(b - s) < BEND for b in bends)
+
+        def walk(lst, sign):
+            s, last = F, None
+            for it in lst:
+                for _ in range(8):
+                    if not near_bend(s if sign > 0 else L - s):
+                        break
+                    s += 4
+                last = s if sign > 0 else L - s
+                s += label_w(it) if horizontal(last) else STEP_V
+            return last
+
+        from_its = sorted([it for it in its if it["end"] == e["from"]], key=lambda it: it["dist"])
+        to_its = sorted([it for it in its if it["end"] != e["from"]], key=lambda it: it["dist"])
+        last1, last2 = walk(from_its, 1), walk(to_its, -1)
+        last1 = 0 if last1 is None else last1
+        last2 = L if last2 is None else last2
+        missing = max(last1 + 20 + SMALL_SLACK - last2, last1 - (L - 12) + SMALL_SLACK, 12 + SMALL_SLACK - last2)
+        if missing > 0:
+            b = its[0].get("board") or "?"
+            short[b] = max(short.get(b, 0), missing)
+    return short
 
 
 # ---- Small parts in their lines (issue #271) ----
@@ -1296,23 +1354,6 @@ def main():
             continue
         neighbors.setdefault(e["from"], set()).add(e["to"])
         neighbors.setdefault(e["to"], set()).add(e["from"])
-    zones, enclosure, canvas = place(parts, layout, neighbors, warnings)
-    for g, z in zones.items():
-        z["label"] = f"{g} · {boards.get(g, '')}"
-
-    def inside(n, z):
-        return z["x"] <= n["x"] and z["y"] <= n["y"] and n["x"] + n["w"] <= z["x"] + z["w"] and n["y"] + n["h"] <= z["y"] + z["h"]
-
-    def overlaps(n, z):
-        return n["x"] < z["x"] + z["w"] and z["x"] < n["x"] + n["w"] and n["y"] < z["y"] + z["h"] and z["y"] < n["y"] + n["h"]
-
-    for pid, n in parts.items():
-        z = zones.get(n["board"])
-        if z and not inside(n, z):
-            warnings.append(f"{pid} is on board {n['board']} but lies outside its zone in the layout")
-        for g, zz in zones.items():
-            if g != n["board"] and overlaps(n, zz):
-                warnings.append(f"{pid} (board {n['board']}) lies in the zone of board {g} in the layout")
 
     # ---- Orthogonal routing ----
     def is_supply(e):
@@ -1333,8 +1374,49 @@ def main():
     for e in link_list:
         e["supply"] = is_supply(e)
     t0 = time.time()
-    r_all = route.route_all(parts, routable, canvas, skip=set(), zones=zones)
+    # the small parts are known before the routing: where a line is too short for their labels, its board
+    # gets more gap and is routed again (issue #282), up to ROUNDS times
+    small_items = place_small_parts(connections, link_list, parts, parts_list, part_board, board_connectors,
+                                    owners, find_parts, warnings)
+    extra, rounds = {}, 0
+    while True:
+        w_round = []
+        for n in parts.values():   # every round places from scratch
+            n.pop("x", None)
+            n.pop("y", None)
+        zones, enclosure, canvas = place(parts, layout, neighbors, w_round, extra)
+        for g, z in zones.items():
+            z["label"] = f"{g} · {boards.get(g, '')}"
+        r_all = route.route_all(parts, routable, canvas, skip=set(), zones=zones)
+        short = small_fit(small_items, link_list, r_all)
+        rounds += 1
+        if not short or rounds >= ROUNDS:
+            break
+        for b, d in short.items():
+            extra[b] = extra.get(b, 0) + max(route.G, int(-(-d // route.G) * route.G))
     r_flag = route.route_all(parts, routable, canvas, skip={e["id"] for e in link_list if e["supply"]}, zones=zones)
+    short_flag = small_fit(small_items, [e for e in link_list if not e["supply"]], r_flag)
+    warnings += w_round
+    for b in sorted(set(short) | set(short_flag)):
+        warnings.append(f"Board {b}: a line is too short for the labels of its small parts, even with "
+                        f"{extra.get(b, 0)} px more gap (view “Small parts”)")
+    if extra:
+        print("More gap for the small parts: " + ", ".join(f"{b} +{v} px" for b, v in sorted(extra.items())) + f" ({rounds} rounds)")
+
+    def inside(n, z):
+        return z["x"] <= n["x"] and z["y"] <= n["y"] and n["x"] + n["w"] <= z["x"] + z["w"] and n["y"] + n["h"] <= z["y"] + z["h"]
+
+    def overlaps(n, z):
+        return n["x"] < z["x"] + z["w"] and z["x"] < n["x"] + n["w"] and n["y"] < z["y"] + z["h"] and z["y"] < n["y"] + n["h"]
+
+    for pid, n in parts.items():
+        z = zones.get(n["board"])
+        if z and not inside(n, z):
+            warnings.append(f"{pid} is on board {n['board']} but lies outside its zone in the layout")
+        for g, zz in zones.items():
+            if g != n["board"] and overlaps(n, zz):
+                warnings.append(f"{pid} (board {n['board']}) lies in the zone of board {g} in the layout")
+
     for e in link_list:
         e["route"] = r_all.get(e["id"])
         e["route_badges"] = r_flag.get(e["id"])
@@ -1393,9 +1475,6 @@ def main():
         if not n.get("prio"):
             ps = [conn["prio"] for conn in connections if pid in conn["parts"] and conn["prio"].isdigit()]
             n["prio"] = min(ps) if ps else ""
-
-    small_items = place_small_parts(connections, link_list, parts, parts_list, part_board, board_connectors,
-                                    owners, find_parts, warnings)
 
     warnings = sorted(set(warnings))
     data = {
