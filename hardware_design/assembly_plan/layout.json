@@ -394,7 +394,7 @@
       "color": "#1d1d1f"
     },
     "X11": {
-      "type": "header",
+      "type": "jst",
       "poles": 4,
       "sub": "Conductivity"
     },
@@ -794,7 +794,7 @@
     {
       "from": "X14",
       "to": "LEAK",
-      "label": "Cable to the backpack bottom",
+      "label": "Cable JST-XH ↔ Dupont socket 3-pin (S, +, −), to the backpack bottom",
       "prio": "4"
     },
     {
@@ -818,13 +818,13 @@
     {
       "from": "X18",
       "to": "ATO",
-      "label": "Adapter cable of the pump (D, +, −)",
+      "label": "Cable JST-XH ↔ PH2.0 3-pin (D, +, −)",
       "prio": "4"
     },
     {
       "from": "X19",
       "to": "FERT",
-      "label": "Adapter cable of the pump (D, +, −)",
+      "label": "Cable JST-XH ↔ PH2.0 3-pin (D, +, −)",
       "prio": "4"
     },
     {

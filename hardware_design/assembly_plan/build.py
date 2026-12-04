@@ -809,7 +809,7 @@ def main():
         connector = connectors.get(x)
         direct = any(re.search(rf"\b{x}\b", by_no[n]["from"] + " " + by_no[n]["to"]) for n in nos)
         if connector and direct:
-            label = f"{connector['to']}, {connector['poles']}-pin. Initial assembly: {connector['initial_assembly']}. Final assembly: {connector['final_assembly']}"
+            label = f"{connector['to']}, {connector['poles']}-pin: {connector['final_assembly']}"  # target state, the initial assembly is not drawn
         else:
             label = by_no[nos[0]]["wiring"]
         ps = [by_no[n]["prio"] for n in nos if by_no[n]["prio"].isdigit()]
