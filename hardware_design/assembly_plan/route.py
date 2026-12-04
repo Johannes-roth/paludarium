@@ -22,6 +22,8 @@ SIZES = {
     "to220": (64, 96), "to92": (56, 64), "boxheader": (88, 40), "panel": (128, 72), "knob": (80, 80),
     "piezo": (72, 72), "module": (128, 56), "d4184": (144, 64), "bts7960": (152, 72), "gnd": (168, 56),
 }
+BCONN_PITCH = 16    # pitch of the pins of a board connector half in the picture
+BCONN_DEPTH = 24    # its depth
 LABEL_BELOW = {"psu", "jack", "terminal", "fuse", "pololu", "to220", "to92", "header", "jst", "boxheader",
                "panel", "knob", "piezo", "module", "d4184", "bts7960"}
 LABEL_ABOVE = {"dip", "devkit"}
@@ -39,24 +41,48 @@ def part_size(n):
         return (208, DEVKIT_TOP + 21 * PITCH + 24)
     if t in ("header", "jst"):
         return (up8(n["poles"] * 12 + 30), 32)
+    if t == "bconn":
+        length = n["pins"] * BCONN_PITCH + BCONN_PITCH
+        return (length, BCONN_DEPTH) if n["side"] in "TB" else (BCONN_DEPTH, length)
     return SIZES.get(t, (144, 56))
 
 
+# Board connector half: the cable leaves at "side" (T, B, L, R), the pins face the opposite side.
+OPPOSITE = {"T": 1, "B": 3, "L": 0, "R": 2}   # side of the cable -> direction of the pins (DIRS)
+CABLE_DIR = {"T": 3, "B": 1, "L": 2, "R": 0}  # side of the cable -> direction of the cable
+
+
 def pin_pos(n, pin):
-    """Anchor point of a pin at the edge of the package and the direction outwards."""
+    """Anchor point of a pin at the edge of the package and the direction outwards (index in DIRS)."""
     if not pin:
         return None
     if n["type"] == "devkit":
         if not (pin.startswith("J1-") or pin.startswith("J3-")):
             return None
         i, left = int(pin[3:]), pin.startswith("J1")
-        return (n["x"] if left else n["x"] + n["w"], n["y"] + DEVKIT_TOP + (i - 1) * PITCH, -1 if left else 1)
+        return (n["x"] if left else n["x"] + n["w"], n["y"] + DEVKIT_TOP + (i - 1) * PITCH, 2 if left else 0)
     if n["type"] == "dip":
         k, half = int(pin), n["pins"] // 2
         if k <= half:
-            return (n["x"], n["y"] + DIP_TOP + (k - 1) * PITCH, -1)
-        return (n["x"] + n["w"], n["y"] + DIP_TOP + (n["pins"] - k) * PITCH, 1)
+            return (n["x"], n["y"] + DIP_TOP + (k - 1) * PITCH, 2)
+        return (n["x"] + n["w"], n["y"] + DIP_TOP + (n["pins"] - k) * PITCH, 0)
+    if n["type"] == "bconn":
+        if not pin.isdigit():
+            return None
+        off = int(pin) * BCONN_PITCH
+        d = OPPOSITE[n["side"]]
+        if n["side"] in "TB":
+            return (n["x"] + off, n["y"] + (n["h"] if d == 1 else 0), d)
+        return (n["x"] + (n["w"] if d == 0 else 0), n["y"] + off, d)
     return None
+
+
+def cable_pos(n):
+    """Where the cable leaves a board connector half: middle of its cable side."""
+    d = CABLE_DIR[n["side"]]
+    x = n["x"] + (n["w"] if d == 0 else 0 if d == 2 else n["w"] // 2)
+    y = n["y"] + (n["h"] if d == 1 else 0 if d == 3 else n["h"] // 2)
+    return (up8(x) if d in (1, 3) else x, up8(y) if d in (0, 2) else y, d)
 
 
 def obstacles(n):
@@ -64,11 +90,27 @@ def obstacles(n):
     x, y, w, h = n["x"], n["y"], n["w"], n["h"]
     side = 20 if n["type"] == "dip" else 6 if n["type"] == "devkit" else 0
     rects = [(x - side, y, x + w + side, y + h)]
+    if n["type"] == "bconn":
+        # label beside the body: right of a lying half, below a standing one
+        rects.append((x + w, y, x + w + 72, y + h) if n["side"] in "TB" else (x, y + h, x + 72, y + h + 34))
     if n["type"] in LABEL_BELOW:
         rects.append((x, y + h, x + w + 40, y + h + 34))
     if n["type"] in LABEL_ABOVE:
         rects.append((x, y - 34, x + max(w, 184), y))
     return rects
+
+
+def part_box(n):
+    """Space a part takes in the picture, relative to its corner: body, label, badges above."""
+    m = dict(n, x=0, y=0)
+    rs = obstacles(m)
+    x0, y0 = min(r[0] for r in rs), min(r[1] for r in rs)
+    x1, y1 = max(r[2] for r in rs), max(r[3] for r in rs)
+    if n["type"] not in LABEL_ABOVE and n["type"] != "bconn":
+        y0 = min(y0, -20)  # badges (ground, 5 V) sit above the part
+    if n["type"] in LABEL_ABOVE:
+        y1 = max(y1, n["h"] + 20)  # badges sit below
+    return (x0, y0, x1, y1)
 
 
 DIRS = [(1, 0), (0, 1), (-1, 0), (0, -1)]  # right, down, left, up
@@ -94,11 +136,16 @@ class Router:
         """Possible start cells: [(cell, direction, anchor point)]."""
         n = self.parts[pid]
         pp = pin_pos(n, pin)
+        if not pp and n["type"] == "bconn":
+            pp = cable_pos(n)
         if pp:
             px, py, d = pp
-            out = px + d * (26 if n["type"] == "dip" else 12)
-            gx = -(-out // G) if d > 0 else out // G
-            return [((gx, py // G), 0 if d > 0 else 2, (px, py))]
+            dx, dy = DIRS[d]
+            reach = 26 if n["type"] == "dip" else 12
+            ox, oy = px + dx * reach, py + dy * reach
+            gx = -(-ox // G) if dx > 0 else ox // G
+            gy = -(-oy // G) if dy > 0 else oy // G
+            return [((gx, gy), d, (px, py))]
         x, y, w, h = n["x"], n["y"], n["w"], n["h"]
         t = n["type"]
         sides = "LRT" if t in LABEL_BELOW else "LRB" if t in LABEL_ABOVE else "LRTB"
@@ -118,7 +165,8 @@ class Router:
         return [o for o in out if 0 <= o[0][0] < self.W and 0 <= o[0][1] < self.H]
 
     # ---- Search ----
-    def route(self, a, from_pin, b, to_pin, net):
+    def route(self, a, from_pin, b, to_pin, net, inside=None):
+        """inside: zone (x, y, w, h) of the board both ends sit on; leaving it costs extra."""
         sa, sb = self.ends(a, from_pin, b), self.ends(b, to_pin, a)
         if not sa or not sb:
             return None
@@ -128,6 +176,9 @@ class Router:
         W = self.W
         blocked, used = self.blocked, self.used
         endcells = {c for c, _, _ in sa} | set(targets)
+        if inside:
+            zx0, zy0 = inside[0] // G, inside[1] // G
+            zx1, zy1 = (inside[0] + inside[2]) // G, (inside[1] + inside[3]) // G
 
         def h(x, y):
             return (max(tx0 - x, 0, x - tx1) + max(ty0 - y, 0, y - ty1))
@@ -160,6 +211,8 @@ class Router:
                 if blocked[ny * W + nx] and cell not in endcells:
                     continue
                 cost = 1 + (6 if nd != d else 0)
+                if inside and not (zx0 <= nx <= zx1 and zy0 <= ny <= zy1):
+                    cost += 8   # a link inside one board stays on it
                 axis = nd % 2
                 for (ax, other) in used.get(cell, ()):
                     if other & net:
@@ -238,7 +291,10 @@ def route_all(parts, links, canvas, skip, zones=None):
                 net |= bit((part, e["kind"], e.get("volts")))
         if net == 0:
             net = bit(("solo", e["id"]))
-        pts = r.route(e["from"], e.get("from_pin"), e["to"], e.get("to_pin"), net)
+        ba, bb = parts[e["from"]].get("board"), parts[e["to"]].get("board")
+        z = (zones or {}).get(ba) if ba == bb else None
+        pts = r.route(e["from"], e.get("from_pin"), e["to"], e.get("to_pin"), net,
+                      (z["x"], z["y"], z["w"], z["h"]) if z else None)
         if pts:
             ids[e["id"]] = pts
     return ids

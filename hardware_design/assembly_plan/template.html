@@ -87,6 +87,7 @@ header.top {
 .sw { width: 18px; height: 0; border-top: 3px solid; display: inline-block; }
 .sw.dash { border-top-style: dashed; }
 .sw.dot { border-top-style: dotted; }
+.sw.thick { border-top-width: 6px; }
 
 main.stage { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) 380px; min-height: 0; }
 .canvas { position: relative; min-width: 0; min-height: 0; overflow: hidden; touch-action: none; cursor: grab; }
@@ -139,6 +140,8 @@ a { color: var(--accent); }
 /* SVG */
 .zone rect { fill: var(--zone); stroke: var(--line); stroke-width: 1.2; }
 .zone text { font-family: var(--f-display); font-weight: 600; font-size: 15px; letter-spacing: .06em; fill: var(--muted); text-transform: uppercase; }
+.enclosure rect { fill: none; stroke: var(--muted); stroke-width: 2.5; stroke-dasharray: 10 6; }
+.enclosure text { font-family: var(--f-display); font-weight: 600; font-size: 13px; letter-spacing: .06em; fill: var(--muted); text-transform: uppercase; }
 .link path.vis { fill: none; stroke-linecap: round; }
 .link path.hit { fill: none; stroke: transparent; stroke-width: 12; cursor: pointer; }
 /* From 1 A: link with a border in the warning color (“not via the breadboard”) */
@@ -218,7 +221,7 @@ a { color: var(--accent); }
   </div></div>
   <main class="stage">
     <div class="canvas" id="canvas">
-      <svg id="plan" role="img" aria-label="Assembly plan with all parts and links"><g id="world"><g id="zones"></g><g id="links"></g><g id="parts"></g></g></svg>
+      <svg id="plan" role="img" aria-label="Assembly plan with all parts and links"><g id="world"><g id="enclosure" class="enclosure"></g><g id="zones"></g><g id="links"></g><g id="parts"></g></g></svg>
       <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" class="wide" id="zfit">Whole plan</button></div>
     </div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -248,7 +251,7 @@ const STDPINS = {
 STDPINS.U7 = STDPINS.U6;
 
 /* ---------- Geometry: sizes and pin grid come from build.py/route.py ---------- */
-const DIP_TOP = 24, PITCH = 16, DEVKIT_TOP = 56;
+const DIP_TOP = 24, PITCH = 16, DEVKIT_TOP = 56, BCONN_PITCH = 16;
 function pinPos(n, pin) {
   if (!pin) return null;
   if (n.type === "devkit") {
@@ -261,7 +264,20 @@ function pinPos(n, pin) {
     if (k <= half) return { x: n.x, y: n.y + DIP_TOP + (k - 1) * PITCH, dx: -1, dy: 0 };
     return { x: n.x + n.w, y: n.y + DIP_TOP + (n.pins - k) * PITCH, dx: 1, dy: 0 };
   }
+  if (n.type === "bconn") {
+    const k = +pin; if (!k) return null;
+    const off = k * BCONN_PITCH;
+    if (n.side === "T") return { x: n.x + off, y: n.y + n.h, dx: 0, dy: 1 };
+    if (n.side === "B") return { x: n.x + off, y: n.y, dx: 0, dy: -1 };
+    if (n.side === "R") return { x: n.x, y: n.y + off, dx: -1, dy: 0 };
+    return { x: n.x + n.w, y: n.y + off, dx: 1, dy: 0 };
+  }
   return null;
+}
+/* where the cable leaves a board connector half */
+function cablePos(n) {
+  return { T: { x: n.x + n.w / 2, y: n.y, dx: 0, dy: -1 }, B: { x: n.x + n.w / 2, y: n.y + n.h, dx: 0, dy: 1 },
+           L: { x: n.x, y: n.y + n.h / 2, dx: -1, dy: 0 }, R: { x: n.x + n.w, y: n.y + n.h / 2, dx: 1, dy: 0 } }[n.side];
 }
 function sideAnchor(n, o) {
   const cx = n.x + n.w / 2, cy = n.y + n.h / 2, ox = o.x + o.w / 2, oy = o.y + o.h / 2;
@@ -282,10 +298,12 @@ function shortValue(n) {
 }
 const CONN = new Set(["header", "jst", "jack", "terminal", "boxheader"]);
 function titleOf(n) {
+  if (n.type === "bconn") return `${n.ref} ↔ ${n.other_board}`;
   if (!n.ref) return n.label;
   return `${n.ref} · ${CONN.has(n.type) && n.sub ? n.sub : shortValue(n) || n.label}`;
 }
 function captionOf(n) {
+  if (n.type === "bconn") return `${n.pins}-pin`;
   if (CONN.has(n.type)) return (n.value || "").replace(/^Breadboard: .*Board [A-Z]+: /, "").split(/[,(]/)[0].trim();
   return n.sub || n.part || "";
 }
@@ -348,6 +366,20 @@ function drawPart(n) {
       const pw = 12, x0 = (w - n.poles * pw) / 2;
       s = `<rect width="${w}" height="${h}" rx="4" fill="${n.type === "jst" ? "var(--plastic)" : "var(--pcb-black)"}" stroke="var(--metal-dark)"/>` +
         Array.from({length: n.poles}, (_, i) => `<rect x="${x0 + i*pw + 3}" y="${h/2 - 3}" width="6" height="6" fill="var(--metal)"/>`).join("") + below(n); break; }
+    case "bconn": {
+      // half of a board connector: pins toward the board, the cable leaves at n.side
+      const lying = n.side === "T" || n.side === "B";
+      s = `<rect width="${w}" height="${h}" rx="3" fill="var(--plastic)" stroke="var(--metal-dark)"/>`;
+      for (let k = 1; k <= n.pins; k++) {
+        const p = pinPos(n, String(k)), px = p.x - n.x, py = p.y - n.y;
+        s += lying ? `<rect x="${px - 3}" y="${h / 2 - 3}" width="6" height="6" fill="var(--metal)"/>` : `<rect x="${w / 2 - 3}" y="${py - 3}" width="6" height="6" fill="var(--metal)"/>`;
+      }
+      const c = cablePos(n), cx = c.x - n.x, cy = c.y - n.y;
+      s += lying ? `<rect x="${w / 2 - 14}" y="${n.side === "T" ? -5 : h}" width="28" height="5" fill="var(--metal-dark)"/>`
+                 : `<rect x="${n.side === "L" ? -5 : w}" y="${h / 2 - 14}" width="5" height="28" fill="var(--metal-dark)"/>`;
+      s += lying ? t(w + 6, 11, titleOf(n), "lbl") + t(w + 6, 24, captionOf(n), "lbl2")
+                 : t(0, h + 15, titleOf(n), "lbl") + t(0, h + 29, captionOf(n), "lbl2");
+      break; }
     case "boxheader":
       s = `<rect width="${w}" height="${h}" rx="3" fill="var(--pcb-black)"/><rect x="8" y="8" width="${w-16}" height="${h-16}" fill="var(--led)"/><rect x="${w/2-8}" y="${h-8}" width="16" height="8" fill="var(--pcb-black)"/>` +
         Array.from({length: 16}, (_, i) => `<rect x="${12 + (i % 8) * 7.8}" y="${i < 8 ? 12 : 22}" width="4" height="4" fill="var(--metal)"/>`).join("") + below(n); break;
@@ -399,13 +431,14 @@ function drawPart(n) {
 }
 
 /* ---------- Links ---------- */
-const colorOf = e => e.kind === "gnd" ? "var(--gnd)" : e.kind === "cable" ? "var(--cable)" : e.kind === "signal" ? "var(--sig)" :
+const colorOf = e => e.kind === "gnd" ? "var(--gnd)" : e.kind === "cable" || e.kind === "bcable" ? "var(--cable)" : e.kind === "signal" ? "var(--sig)" :
   ({24: "var(--w24)", 12: "var(--w12)", 6: "var(--w6)", 5: "var(--w5)", 3.3: "var(--w33)"}[e.volts] || "var(--gnd)");
-const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.cross_section_mm2 ? 1.2 + e.cross_section_mm2 * 1.1 : 2;
+const widthOf = e => e.kind === "signal" ? 1.4 : e.kind === "cable" ? 1.6 : e.kind === "bcable" ? 5 : e.cross_section_mm2 ? 1.2 + e.cross_section_mm2 * 1.1 : 2;
 const dashOf = e => e.kind === "switched" ? "7 4" : e.kind === "cable" ? "2 5" : "";
 const ALL_LINKS = DATA.links.map(e => ({ ...e, prio: minPrio(e.connections.map(no => CONNECTIONS[no].prio)) }));
 const LINKS = ALL_LINKS
-  .concat(DATA.cables.filter(c => !c.duplicate).map(c => ({ from: c.from, to: c.to, kind: "cable", connections: [], label: c.label, prio: c.prio, id: c.id, route: c.route, route_badges: c.route_badges, current: c.current, high_current: c.high_current })));
+  .concat(DATA.cables.filter(c => !c.duplicate).map(c => ({ from: c.from, to: c.to, kind: "cable", connections: [], label: c.label, prio: c.prio, id: c.id, route: c.route, route_badges: c.route_badges, current: c.current, high_current: c.high_current })))
+  .concat(DATA.board_cables.map(c => ({ ...c, kind: "bcable", connections: [] })));
 /* Ground and (optionally) supply as a sign on the part instead of a link */
 function badgesOf(id) {
   const out = [];
@@ -431,23 +464,26 @@ function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); ret
 /* ---------- State ---------- */
 const GROUPS = Object.keys(DATA.boards).filter(g => DATA.zones[g]);   // boards and plates with a zone (E229). Wall and outside have no button
 const boardOn = b => GROUPS.includes(b) ? S.groups[b] : GROUPS.every(x => S.groups[x]);
-let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "orthogonal", badges: false, highCurrent: true, wire3: true, sel: null };
+let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true, bcable: true }, mode: "fade", view: "orthogonal", badges: false, highCurrent: true, wire3: true, sel: null };
 try { const saved = JSON.parse(localStorage.getItem("assembly_plan") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
 const save = () => { try { localStorage.setItem("assembly_plan", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
 
 /* ---------- Build the SVG ---------- */
 const svg = document.getElementById("plan"), world = document.getElementById("world");
 function build() {
+  const en = DATA.enclosure;
+  document.getElementById("enclosure").innerHTML = `<rect x="${en.x}" y="${en.y}" width="${en.w}" height="${en.h}" rx="22"/><text x="${en.x + 18}" y="${en.y - 10}">Enclosure wall: inside the boards, outside the devices</text>`;
   document.getElementById("zones").innerHTML = Object.entries(DATA.zones).map(([g, z]) =>
     `<g class="zone" data-g="${g}"><rect x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}" rx="14"/><text x="${z.x + 14}" y="${z.y + 22}">${esc(z.label)}</text></g>`).join("");
   document.getElementById("parts").innerHTML = Object.values(N).map(n =>
     `<g class="part" data-id="${n.id}" transform="translate(${n.x},${n.y})" tabindex="0" role="button" aria-label="${esc(titleOf(n))}"><title>${esc(titleOf(n) + " – " + captionOf(n))}</title>${drawPart(n)}${drawBadges(n)}</g>`).join("");
   document.getElementById("links").innerHTML = LINKS.filter(e => !(S.badges && e.supply)).map(e => {
     const a = N[e.from], b = N[e.to];
-    const pa = pinPos(a, e.from_pin) || sideAnchor(a, b), pb = pinPos(b, e.to_pin) || sideAnchor(b, a);
+    const end = (n, pin, o) => pinPos(n, pin) || (n.type === "bconn" ? cablePos(n) : sideAnchor(n, o));
+    const pa = end(a, e.from_pin, b), pb = end(b, e.to_pin, a);
     const route = S.badges ? e.route_badges : e.route;
     const d = S.view === "orthogonal" && route ? orthoPath(route) : pathFor(pa, pb), sw = widthOf(e);
-    const tip = (e.kind === "cable" ? e.label : e.connections.map(no => `${no}: ${CONNECTIONS[no].signal}`).join("\n")) + (e.high_current ? "\n⚠ " + HIGH_CURRENT_TXT : "");
+    const tip = (e.kind === "cable" || e.kind === "bcable" ? e.label : e.connections.map(no => `${no}: ${CONNECTIONS[no].signal}`).join("\n")) + (e.high_current ? "\n⚠ " + HIGH_CURRENT_TXT : "");
     const over3 = (e.current || 0) >= WIRE_A;
     const border = e.high_current ? (over3 ? `<path class="border b3" d="${d}" stroke-width="${sw + 5}"/>` : "") +
       `<path class="border b1${over3 ? " over3" : ""}" d="${d}" stroke-width="${sw + 5}"/><path class="border inner${over3 ? "" : " under3"}" d="${d}" stroke-width="${sw + 1.6}"/>` : "";
@@ -544,7 +580,7 @@ function toolbar() {
     else { S.groups[g] = !S.groups[g]; if (!GROUPS.some(x => S.groups[x])) GROUPS.forEach(x => S.groups[x] = true); }
     apply();
   };
-  const kinds = [["power", "Supply", "var(--w12)", ""], ["switched", "Switched negative", "var(--w12)", "dash"], ["signal", "Signals", "var(--sig)", ""], ["gnd", "Ground as link", "var(--gnd)", ""], ["cable", "External cables", "var(--cable)", "dot"]];
+  const kinds = [["power", "Supply", "var(--w12)", ""], ["switched", "Switched negative", "var(--w12)", "dash"], ["signal", "Signals", "var(--sig)", ""], ["gnd", "Ground as link", "var(--gnd)", ""], ["bcable", "Board cables", "var(--cable)", "thick"], ["cable", "External cables", "var(--cable)", "dot"]];
   document.getElementById("kindTogs").innerHTML = kinds.map(([k, l, c, d]) => `<button type="button" class="tog" data-k="${k}"><span class="sw ${d}" style="border-color:${c}"></span>${l}</button>`).join("");
   document.getElementById("kindTogs").onclick = e => { const b = e.target.closest(".tog"); if (!b) return; S.kinds[b.dataset.k] = !S.kinds[b.dataset.k]; if (b.dataset.k === "gnd") build(); apply(); };
   document.getElementById("modeSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.mode = b.dataset.m; apply(); } };
@@ -591,6 +627,7 @@ function intro() {
     <span class="bdg">⏚</span><span>to ground (GND). With “Ground as link” you see every ground wire up to the star point instead</span>
     <span class="sw" style="border-color:var(--gnd)"></span><span>Ground wire</span>
     <span class="bdg v5">5 V</span><span>Badge instead of a 5 V link (switch “as badge”)</span>
+    <span class="sw thick" style="border-color:var(--cable)"></span><span>Cable between two boards: from one half of a board connector (X25, X26 …) to the other, with its number of pins. The links of a board end at its pins</span>
     <span class="sw dot" style="border-color:var(--cable)"></span><span>Cable to a device outside</span>
     <span class="sw border" style="border-color:var(--w12)"></span><span><b>Orange border: from approx. 1 A, not via the breadboard.</b> The contacts and jumpers of a breadboard usually carry only approx. 1 A. Wire these connections directly on the breadboard too (E86). Switch “mark from 1 A”</span>
     <span class="sw border b3" style="border-color:var(--w12)"></span><span><b>Red border: from approx. 3 A, as wire.</b> Not over a copper trace of a board and not over a board connector, but as wire with the cross-section of the connection from solder pad to solder pad (E229). Switch “wire from 3 A”</span>
@@ -611,6 +648,13 @@ function partHtml(n) {
   const small = [...new Set([...(n.owned || []), ...conns.flatMap(l => l.small_parts)])].filter(r => DATA.small_parts[r])
     .sort((a, b) => a[0].localeCompare(b[0]) || parseInt(a.slice(1)) - parseInt(b.slice(1)) || 0);
   let pins = "";
+  if (n.type === "bconn") {
+    const other = `${n.ref}@${n.other_board}`;
+    pins = `<dl class="facts"><dt>Carries</dt><dd>${md(n.carries)}</dd><dt>Plug pulled</dt><dd>${md(n.pulled)}</dd></dl>
+      <p>The other half sits on board ${esc(n.other_board)}: <a href="#" data-goto="${esc(other)}">${esc(n.ref)} ↔ ${esc(n.board)}</a></p>
+      <h3>Pins</h3><div style="overflow-x:auto"><table class="pins"><tbody>${n.pin_table.map(r =>
+      `<tr><td>${esc(r.pin)}</td><td>${md(r.signal)}</td><td>${esc(r.nos.join(", ") || "–")}</td></tr>`).join("")}</tbody></table></div>`;
+  }
   if (DATA.pins[n.id]?.length) {
     pins = `<h3>Pinout</h3><div style="overflow-x:auto"><table class="pins"><tbody>${DATA.pins[n.id].map(r =>
       `<tr class="${/not used|free|Spare|–/.test(r.function) && r.function.length < 40 ? "free" : ""}"><td>${esc(r.pin)}</td><td>${esc(r.name)}</td><td>${md(r.function)}</td></tr>`).join("")}</tbody></table></div>`;
@@ -631,6 +675,8 @@ function linkHtml(e) {
   const head = `<button class="back" type="button" onclick="select(null)">← Overview</button>
     <div class="eyebrow">Link</div><h2><a href="#" data-goto="${a.id}">${esc(a.ref || a.label)}</a> ↔ <a href="#" data-goto="${b.id}">${esc(b.ref || b.label)}</a></h2>
     <div class="sub">${esc(a.label)}${e.from_pin ? " (Pin " + esc(e.from_pin) + ")" : ""} and ${esc(b.label)}${e.to_pin ? " (Pin " + esc(e.to_pin) + ")" : ""}</div>`;
+  if (e.kind === "bcable") return `<button class="back" type="button" onclick="select(null)">← Overview</button>
+    <div class="eyebrow">Cable between two boards</div><h2>${esc(e.connector)} · <a href="#" data-goto="${a.id}">board ${esc(a.board)}</a> ↔ <a href="#" data-goto="${b.id}">board ${esc(b.board)}</a></h2>` + `<p>${md(e.label)}</p><p class="sub">Pre-crimped JST-XH cable (AWG 22). Pins and what a pulled plug does: tap one of the two halves.</p>`;
   if (e.kind === "cable") return head + (e.high_current ? `<div class="hiwarn"><b>Not via the breadboard.</b> Up to ${fmtA(e.current)} flow through this cable. Wire the terminal directly on the breadboard too (E86).</div>` : "") + `<p>${md(e.label)}</p>`;
   const conns = e.connections.map(no => CONNECTIONS[no]);
   return head + highCurrentBox(conns.filter(l => l.high_current).map(l => l.no)) + `<h3>From the connection table</h3><div class="connections">${conns.map(l => connectionHtml(l, conns.length < 3)).join("")}</div>` +
