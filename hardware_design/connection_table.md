@@ -423,8 +423,8 @@ All sensors except the level sensors run on `+3V3`, so that their levels match t
 | F04 | `+3V3`, GND, SCL, SDA | X9 → RTC Adafruit 5188 (VIN, GND, SCL, SDA) | I²C, address 0x68 | 3.3 V | GND | Socket header, module plugged in | 2 | E119 (changes E84). On the second I²C bus (C07, C08, E108). Insert the CR1220. Leave the other pins of the module (32K, SQW, RST, BAT) open. The pull-ups of the module are on VIN, i.e. on 3.3 V (E83), their value is included when measuring for R73/R74 (C07). Read the pin order on the part, wire X9 accordingly. The STEMMA QT sockets stay free. The ON LED of the module lights as long as 3.3 V are present (invisible in the enclosure) |
 | F05 | `+3V3`, GND, SCL, SDA | X10 → cable to the bridge → light sensor (VIN, GND, SCL, SDA) | I²C, address 0x10 | 3.3 V | GND | X10 (board C ↔ E), cable approx. 40 cm, U9 plugged into a socket header on board E | 2 | E93: Adafruit VEML7700 (4162). Pin 3Vo open. VIN via R72 (47 Ω, E103), R72 on board C at X10, so that it also limits a short in the cable (E229). On board E in the bridge, where the matrix is seen, behind the enclosure wall and optically separated from the matrix ([hardware_design/overview](overview.md)). Longest I²C cable, therefore on the second bus (C07, C08, E100, E108): a short in the cable does not take down the MCP23017. Not in a bundle with the HUB75 cable, SDA twisted with GND and SCL with `+3V3`, never SDA with SCL (E147) |
 | F06 | `+3V3`, GND, SDA, SCL | X11 → EZO-EC on isolated carrier board (VCC, GND, SDA/TX, SCL/RX) | I²C, address 0x64 | 3.3 V | GND | X11: JST-XH 4-pin on board C (GND, `+3V3`, SDA, SCL as X10), cable with 4 cores to a JST-XH 5-pin soldered into the carrier board (order there RX/SCL, TX/SDA, GND, OFF, VCC). Carrier board on the plate of the sensors (E229) | 5 | E69. On the second I²C bus (E108). The EZO comes in **UART mode** and must be switched to I²C once (command or jumper at power-up, instructions from Atlas). **Connect it to the bus only after switching:** in UART mode it transmits on the SDA line and disturbs the bus. Probe side galvanically isolated. **OFF stays open** (no core): Low would switch carrier board and EZO off (2.6 mA). The carrier board has 4.7 kΩ pull-ups on the non-isolated SDA and SCL to VCC, measured with R73/R74 (C07). Never connect the isolated and the non-isolated ground. With the EZO plugged in the carrier board draws approx. 80–100 mA (A10) |
-| F07 | `+5V`, GND | X12 → adapter U17 (VCC, GND) → level sensor 1 | Supply, approx. 15–25 mA | 5 V | GND | Pin header 3-pin (OUT, VCC, GND), Gravity cable | 4 | Adapter board of the SEN0205 on the plate of the sensors (E229), sensor cable 45 cm. VCC via R67 (47 Ω, 1 W): a short in the sensor cable gives at most approx. 0.1 A (E103). According to the manufacturer the sensor also works on 3.3 V, the voltage drop does no harm |
-| F08 | `+5V`, GND | X13 → adapter U18 (VCC, GND) → level sensor 2 | same as F07 | 5 V | GND | same as F07 | 4 | VCC via R68 (47 Ω) |
+| F07 | `+5V`, GND | X12 → adapter U17 → level sensor 1 | Supply, approx. 15–25 mA | 5 V | GND | Pin header 3-pin (OUT, VCC, GND), Gravity cable | 4 | Adapter board of the SEN0205 on the plate of the sensors (E229), sensor cable 45 cm. VCC via R67 (47 Ω, 1 W): a short in the sensor cable gives at most approx. 0.1 A (E103). According to the manufacturer the sensor also works on 3.3 V, the voltage drop does no harm |
+| F08 | `+5V`, GND | X13 → adapter U18 → level sensor 2 | same as F07 | 5 V | GND | same as F07 | 4 | VCC via R68 (47 Ω) |
 | F09 | Heat-sink sensor DS18B20 | U16 (screw terminals), 1-Wire bus of F02, parallel to probe no. 2 | 1-Wire | 3.3 V | GND | to the screw terminals of the adapter U16 | 6 | Stage 3. Form factor open (TO-92 glued on or sleeve) |
 | F10 | X12 OUT | D2 (BAT85, cathode to the sensor) → MCP23017 GPB0 | Level sensor 1, High = wet | 5 V → 3.3 V | GND | Pin header, soldered | 4 | R36 (10 kΩ) GPB0 → `+3V3`. Broken wire = wet (safe) |
 | F11 | X13 OUT | D3 (BAT85) → MCP23017 GPB1 | Level sensor 2, High = wet | 5 V → 3.3 V | GND | same as F10 | 4 | R37 (10 kΩ) → `+3V3`. Broken wire = wet = alarm |
@@ -438,7 +438,7 @@ All sensors except the level sensors run on `+3V3`, so that their levels match t
 | – | Temperature probe (2×) | DFRobot KIT0021 (DS18B20 with adapter U15, U16) | Kit | 4 | E70 |
 | U15, U16 | Adapter temperature probe | Adapter board of the KIT0021 (pull-up 4.7 kΩ, screw terminals for the probe), part of the kit | Module | 4 | On the plate of the sensors, the probe goes outside on its cable (E229) |
 | – | Heat-sink sensor | DS18B20 | TO-92 or sleeve | 6 | |
-| X7, X8 | Probe connector | Pin header 1 × 3 | THT | 4 | |
+| X7, X8 | Probe connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Gravity cable (section “Connectors”) |
 | U8 | RTC | Adafruit DS3231 Precision RTC, STEMMA QT (5188), with CR1220 | Module | 2 | E119. Replacement: Adafruit 3013 (same chip, same pins) |
 | X9 | RTC slot | Socket header matching the module | THT | 2 | |
 | U9 | Light sensor | Adafruit VEML7700 Lux Sensor (4162), plugged into a socket header 1 × 4 on board E | Module | 2 | E93, E229 |
@@ -446,11 +446,11 @@ All sensors except the level sensors run on `+3V3`, so that their levels match t
 | X11 | EZO connector | JST-XH pin header 4-pin on board C, JST-XH pin header 5-pin for the carrier board (soldered into its open holes), cable with 4 cores | THT | 5 | E229, F06 |
 | – | Level sensor (2×) | DFRobot SEN0205 (sensor with adapter U17, U18) | Kit | 4 | |
 | U17, U18 | Adapter level sensor | Adapter board of the SEN0205, part of the kit | Module | 4 | On the plate of the sensors, the sensor goes outside on its cable (E229) |
-| X12, X13 | Level sensor connector | Pin header 1 × 3 | THT | 4 | |
+| X12, X13 | Level sensor connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Gravity cable |
 | D2, D3 | Schottky diode | BAT85 (replacement BAT43) | DO-35 | 4 | E92 |
 | R36, R37 | Pull-up level sensor | 10 kΩ | 0.25 W | 4 | |
 | – | Leak sensor | Adafruit Simple Water Detection Sensor (4965). According to Adafruit the sensor has a 3-pin pin header 2.54 mm (−, +, S), no JST PH. Plus a female–female cable 3-pin (step 4, check when unpacking) | Module | 4 | E79 |
-| X14 | Leak connector | Pin header 1 × 3 | THT | 4 | |
+| X14 | Leak connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Dupont cable |
 | R67, R68 | Current limiting level sensor | 47 Ω | 1 W, metal film | 4 | E103. Withstands a short in the cable permanently (0.53 W) |
 | R69, R70 | Current limiting temperature probe | 47 Ω | 0.6 W | 4 | E103. 0.6 W instead of 0.25 W: a short dissipates 0.23 W |
 | R71 | Current limiting leak sensor | 47 Ω | 0.6 W | 4 | E103 |
@@ -551,7 +551,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R46, R52 | Base pull-down | 100 kΩ | 0.25 W | 4 | |
 | R47, R53 | Series resistor servo | 1 kΩ | 0.25 W | 4 | |
 | R48, R54 | Pull-down servo | 100 kΩ | 0.25 W | 4 | Step 3 of the review, value explained in G23 |
-| X18, X19 | Pump connector | Pin header 1 × 3 | THT | 4 | for the supplied adapter cable |
+| X18, X19 | Pump connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the supplied adapter cable |
 | X22 | Peltier | Screw terminal 2-pin, 5.08 mm | THT | 6 | 1.5 mm² |
 | X23 | Fan | Fan pin header 4-pin with guide (PC standard, 2.54 mm) | THT | 6 | E98 |
 | Q13 | Fan PWM | BC547 | TO-92 | 6 | |
@@ -587,6 +587,8 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 - **A pulled plug gives the safe state** (column “Plug pulled”). The pull-downs and pull-ups of a line sit on the board that receives it, the current limits of supply lines into the bridge (R29, R72, E103) on the board that sends them.
 - **At most 8 pins:** the pitch of JST-XH (2.50 mm) drifts by 0.04 mm per pin against the 2.54 mm grid.
 - **Swapped plug:** Every connector is labeled with its X number on both boards. A swapped plug is not considered, the plugs are plugged in by their label (user, 04.12.2026, E229).
+- **Ground in every cable:** each board connector carries its own GND pin next to its signals, even where a supply connector (X31, X27) runs between the same boards. Pulled, a plug takes the signals and their ground away together, and the return current runs next to the signals (short loop, GND next to CLK in X26).
+- **Rails of the perfboard:** of the two outer rails of a board one carries its supply (`+5V` or `+3V3`), the other signal ground. The GND pins of all board connectors of the board go to the ground rail. On board G the rail carries only signal ground, the grounds of the pumps, of C14 and of the fan run as wire to the power ground (G20, G26, G32, G47).
 - **No 12 V and nothing above approx. 3 A** over a board connector. The cables are pre-crimped JST-XH cables (AWG 22).
 
 | Connector | Pins | Between | Carries | Plug pulled |

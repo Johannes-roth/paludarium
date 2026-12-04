@@ -80,9 +80,9 @@ def prio_per_ref(refs, text):
     return {r: parse_prio(text) for r in refs}
 
 
-# From this current on, a connection does not belong on the breadboard: the contacts and
-# jumpers of a breadboard usually carry only approx. 1 A (E86, project/open_questions.md).
-BREADBOARD_A = 1.0
+# From this current on, a connection runs as wire, not over a copper trace of a perfboard or a
+# board connector (E86, E229). The plan shows the target state, not the breadboard of the tests.
+WIRE_A = 3.0
 CURRENT = re.compile(r"(\d+(?:\.\d+)?)\s?(mA|A)\b")
 
 
@@ -565,7 +565,7 @@ def main():
             "volts": volts,
             "cross_section_mm2": cross_section_mm2,
             "current": current,
-            "high_current": current is not None and current >= BREADBOARD_A,
+            "high_current": current is not None and current >= WIRE_A,
             "wiring_resolved": wiring,
         }
 
@@ -611,6 +611,93 @@ def main():
 
     linked_boards = {frozenset(c["between"]) for c in board_connectors.values()}
 
+    pin_names = {("U4", p.strip()): r["name"] for r in esp_pin_rows for p in r["pin"].split(",")}
+    pin_names.update({("U5", r["pin"]): r["name"] for r in mcp_pin_rows})
+    pin_names.update({("U2", r["pin"]): r["name"] for r in tiny_pin_rows})
+    gnd_pin = lambda pid, pin: pin_names.get((pid, pin), "") in ("G", "GND", "VSS")
+
+    def via_ground(a, ap, b, bp, conn, wiring):
+        """Signal ground of a part on another board than the star point runs over the GND pins of
+        the board connectors, board by board (E86, E229). Power ground (wire, mm²) stays a wire."""
+        if re.search(r"\bwires?\b|mm²", wiring, re.I):
+            return [(a, ap, b, bp)]
+        star, other = (a, b) if parts[a]["board"] == parts["GND"]["board"] else (b, a)
+        if star != "GND" and other != "GND":
+            return [(a, ap, b, bp)]
+        goal = parts["GND"]["board"]
+        cur, cur_pin = other, (bp if other == b else ap)
+        if parts[cur]["type"] in ("devkit", "dip") and cur_pin and not gnd_pin(cur, cur_pin):
+            cur_pin = None   # the ground of a chip, not the pin of the supply in the same row
+
+        def way(start):
+            """Shortest way over the boards to the star point, only over connectors with a GND pin."""
+            prev, todo = {start: None}, [start]
+            while todo and goal not in prev:
+                nxt = []
+                for bd in todo:
+                    for k, c in board_connectors.items():
+                        if bd in c["between"] and any(r["signal"] == "GND" for r in bconn_pins.get(k, [])):
+                            o = [x for x in c["between"] if x != bd][0]
+                            if o not in prev:
+                                prev[o] = (bd, k)
+                                nxt.append(o)
+                todo = nxt
+            return prev if goal in prev else None
+
+        prev = way(parts[cur]["board"])
+        pieces = []
+        if prev is None:
+            # a part on a plate without a connector (U13 on the plate of the loads): over the
+            # connector whose GND pin lists the connection, from its half farther from the star point
+            listed = [(k, r["pin"]) for k, rows in bconn_pins.items() if k in board_connectors
+                      for r in rows if r["signal"] == "GND" and conn["no"] in r["nos"]]
+            if len(listed) != 1:
+                return [(a, ap, b, bp)]
+            k, pin = listed[0]
+            ends = board_connectors[k]["between"]
+            def dist(e):
+                w, n, bd = way(e), 0, goal
+                if w is None:
+                    return 99
+                while w[bd]:
+                    bd, n = w[bd][0], n + 1
+                return n
+            dist = {e: dist(e) for e in ends}
+            far, near = sorted(ends, key=lambda e: -dist[e])
+            pieces.append((cur, cur_pin, f"{k}@{far}", pin))
+            cur, cur_pin = f"{k}@{near}", pin
+            prev = way(near)
+            if prev is None:
+                return [(a, ap, b, bp)]
+
+        def pick(b1, b2):
+            """Connector and GND pin for one step: listed by the connection, else the one that also
+            carries a supply (X31, X27, X10, X30), else the first."""
+            best = None
+            for k, c in board_connectors.items():
+                if set(c["between"]) != {b1, b2}:
+                    continue
+                for r in bconn_pins.get(k, []):
+                    if r["signal"] != "GND":
+                        continue
+                    score = (conn["no"] in r["nos"], "`+" in c["carries"] or "+5V" in c["carries"], -int(c["pins"]))
+                    if best is None or score > best[0]:
+                        best = (score, k, r["pin"])
+            return best[1], best[2]
+
+        steps, bd = [], goal
+        while prev[bd]:
+            b1, _ = prev[bd]
+            steps.append((b1, bd))
+            bd = b1
+        steps.reverse()   # from the board of the part to the star point
+        for b1, b2 in steps:
+            k, pin = pick(b1, b2)
+            pieces.append((cur, cur_pin, f"{k}@{b1}", pin))
+            cur, cur_pin = f"{k}@{b2}", pin
+        pieces.append((cur, cur_pin, "GND", None))
+        return pieces
+
     # ---- Resolve the connections ----
     links = {}
     for conn in connections:
@@ -653,7 +740,7 @@ def main():
                     kind = "gnd" if "GND" in (a[0], b[0]) else conn["kind"]
                     volts = None if kind == "gnd" else conn["volts"]
                     # ground is drawn to the star point directly (sign on the part or “Ground as link”)
-                    pieces = [(a[0], a[2] or a[1], b[0], b[1])] if kind == "gnd" else \
+                    pieces = via_ground(a[0], a[2] or a[1], b[0], b[1], conn, wiring_resolved) if kind == "gnd" else \
                         via_connector(a[0], a[2] or a[1], b[0], b[1], conn)
                     for (pa, from_pin, pb, to_pin) in pieces:
                         if pa == pb:
@@ -685,7 +772,7 @@ def main():
             warnings.append(f"{conn['no']}: no part recognized ({conn['from']} → {conn['to']})")
         if conn["kind"] != "signal" and re.search(r"\bwires?\b|mm²", wiring_resolved, re.I) and conn["current"] is None:
             warnings.append(f"{conn['no']}: power connection without a current in “Signal / current” "
-                            f"(needed for the mark “not via the breadboard”)")
+                            f"(needed for the mark “as wire”)")
 
     # ---- External cables ----
     # 1. Derived: every link from a connector X… to a part outside the boards
@@ -733,7 +820,7 @@ def main():
         x = c["from"] if is_conn(c["from"]) else c["to"]
         ss = [e["current"] for e in link_list if x in (e["from"], e["to"]) and e["current"] is not None]
         c["current"] = max(ss) if ss else None
-        c["high_current"] = c["current"] is not None and c["current"] >= BREADBOARD_A
+        c["high_current"] = c["current"] is not None and c["current"] >= WIRE_A
     have = {c["from"] for c in cables} | {c["to"] for c in cables}
     for x in connectors:
         if x not in have:

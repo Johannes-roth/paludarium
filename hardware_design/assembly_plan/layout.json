@@ -344,7 +344,7 @@
       "sub": "Piezo sounder"
     },
     "X7": {
-      "type": "header",
+      "type": "jst",
       "poles": 3,
       "sub": "Temp. 1"
     },
@@ -359,7 +359,7 @@
       "docs": "hardware_design/sensors/temperature.md"
     },
     "X8": {
-      "type": "header",
+      "type": "jst",
       "poles": 3,
       "sub": "Temp. 2"
     },
@@ -405,7 +405,7 @@
       "color": "#2b2b2b"
     },
     "X12": {
-      "type": "header",
+      "type": "jst",
       "poles": 3,
       "sub": "Level sensor 1"
     },
@@ -420,7 +420,7 @@
       "docs": "hardware_design/sensors/water_level.md"
     },
     "X13": {
-      "type": "header",
+      "type": "jst",
       "poles": 3,
       "sub": "Level sensor 2"
     },
@@ -435,7 +435,7 @@
       "docs": "hardware_design/sensors/water_level.md"
     },
     "X14": {
-      "type": "header",
+      "type": "jst",
       "poles": 3,
       "sub": "Leak"
     },
@@ -547,7 +547,7 @@
       "sub": "ATO switch"
     },
     "X18": {
-      "type": "header",
+      "type": "jst",
       "poles": 3,
       "sub": "ATO"
     },
@@ -566,7 +566,7 @@
       "sub": "Fertilizer switch"
     },
     "X19": {
-      "type": "header",
+      "type": "jst",
       "poles": 3,
       "sub": "Fertilizer"
     },
