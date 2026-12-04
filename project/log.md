@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-05
+
+- **Decided** (user, issue #272): [E231](decisions.md), the current limit of the matrix is approx. 1.5 A instead of 1 A ([FW-H05](../software_design/requirements/firmware.md#fw-h05), changes E228); [power_supply](../hardware_design/power_supply.md) (F1, F8, scenario “Summer, usual”), [led_matrix](../hardware_design/display_and_controls/led_matrix.md#supply) and D19 in the [connection table](../hardware_design/connection_table.md) follow. The code follows in its own PR.
+
 ## 2026-12-04
 
 - **Changed** (issue #261): [led_matrix](../hardware_design/display_and_controls/led_matrix.md#breadboard-test-with-dma-output) has the results of the breadboard test with the firmware (no flash at restart and reset, no flicker with the load, white balance red 210, 0.75 A at the capped window) and, under “Switching off”, what happens when level shifters and ESP32 do not have power at the same time; [open_questions](open_questions.md) has the new item “OE without +3V3 at power-on”. After the review: the item asks only about power-on and names E116 for the faults; the older sentences in led_matrix that said “checked in #261” point to the results, the load of `w` is named as a stand-in for Matter (real Matter in #264); under “Switching off” the light with the matrix supply off belongs to the case ESP32 powered, level shifters not; [E228](decisions.md) names the value 210.

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04",
+ "generated": "2026-12-05",
  "source": "hardware_design/connection_table.md",
  "table_as_of": "04.12.2026",
  "groups": {
@@ -9019,7 +9019,7 @@
    "group": "D",
    "from": "`+5V` distribution",
    "to": "F8 (2.5 A F) → X5 → matrix POWER1 (VCC, GND)",
-   "signal": "Matrix, up to 2 A (firmware caps at 1 A)",
+   "signal": "Matrix, up to 2 A (firmware caps at 1.5 A)",
    "voltage": "5 V",
    "relative_to": "GND",
    "wiring": "JST-XH 2-pin (E99). Panel cable: POWER1 plug on the panel, unterminated wires at the other end, a pre-crimped XH cable (AWG 22) soldered on there, heat-shrink tubing. X5 on the power board (E229), pin 1 GND, pin 2 `+5V` as X31. From X5 to the `+5V` distribution wire 0.75 mm². **Minus of X5 as its own wire 0.75 mm² directly to U1 GND**, not over the traces of the board (E86, step 4)",
