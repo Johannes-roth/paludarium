@@ -200,8 +200,9 @@ HMI.OverviewMap = class {
       const { sim, nav } = navs[c.variant];
       const m = c.matrix;
       m.look = live.look === "led" ? "flat" : live.look; // round dots are mush at 2 px per LED
-      m.grayBits = live.grayBits;
-      m.brightness = live.brightness;
+      m.depthBits = live.depthBits;
+      m.oeClocks = live.oeClocks;
+      m.adapted = live.adapted;
       m.diffusionMm = live.diffusionMm;
       m.roomLight = live.roomLight;
       m.clear();

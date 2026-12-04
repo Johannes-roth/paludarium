@@ -1,7 +1,7 @@
 // The matrix: a frame buffer of 64 x 32 RGB pixels and its drawing onto a canvas.
 // Screens draw into the buffer with set(); render() shows it like the real LEDs:
-// global brightness first, then rounding to the available gray levels, so that
-// dimming costs gray levels on screen as it does on the panel.
+// rounded to the steps of the panel, then dimmed by the OE window, as the
+// firmware does it (panel_light.js).
 "use strict";
 
 HMI.Matrix = class {
@@ -23,8 +23,10 @@ HMI.Matrix = class {
     this.offImg = this.offCtx.createImageData(this.w, this.h);
     this.sharp = document.createElement("canvas"); // the LEDs as sharp squares, full size
     this.sharpCtx = this.sharp.getContext("2d");
-    this.grayBits = c.GRAY_BITS;
-    this.brightness = c.BRIGHTNESS;
+    this.depthBits = c.COLOR_DEPTH_BITS; // bits per color, 4, 6 or 8
+    this.oeClocks = c.OE_CLOCKS;         // global brightness, 1..24 OE clocks per row
+    this.adapted = false;                // eye adapted: full white at this setting shown as white
+    this.lut = null; this.lutKey = "";
     this.cell = 10;              // CSS pixels per LED, set by setCellSize()
   }
 
@@ -43,11 +45,11 @@ HMI.Matrix = class {
     return [this.buf[i], this.buf[i + 1], this.buf[i + 2]];
   }
 
-  // Rounds a channel value 0..1 to the gray levels of the panel.
+  // The screen value 0..1 of a channel value 0..1, as the panel shows it.
   quantize(v) {
-    const max = Math.pow(2, this.grayBits) - 1;
-    const scaled = Math.max(0, Math.min(1, v * this.brightness));
-    return Math.round(scaled * max) / max;
+    const key = this.depthBits + "/" + this.oeClocks + "/" + this.adapted;
+    if (key !== this.lutKey) { this.lut = HMI.panelLight.table(this.depthBits, this.oeClocks, this.adapted); this.lutKey = key; }
+    return this.lut[Math.round(Math.max(0, Math.min(1, v)) * 255)];
   }
 
   // CSS pixels per LED. The canvas gets device pixels so that it stays sharp.

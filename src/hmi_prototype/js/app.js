@@ -100,13 +100,17 @@
 
   // ---- settings ---------------------------------------------------------------
   // Settings of the emulator, as they were left (store.js).
-  const em = Object.assign({ look: matrix.look, zoom: 10, realSize: false, diff: 5, room: 10, fps: c.FPS, bits: 8, bright: 100, wheel: input.wheelMode, sound: true, vol: 30 },
+  const em = Object.assign({ look: matrix.look, zoom: 10, realSize: false, diff: 5, room: 10, fps: c.FPS, depth: c.COLOR_DEPTH_BITS, oe: c.OE_CLOCKS, adapted: false, wheel: input.wheelMode, sound: true, vol: 30 },
     store.get("emulator") || {});
   const keepEm = (part) => store.save({ emulator: part });
   matrix.look = em.look;
   input.wheelMode = em.wheel;
   $("diff").value = em.diff; $("room").value = em.room; $("zoom").value = em.zoom;
-  $("bits").value = em.bits; $("bright").value = em.bright;
+  // The keys "bits" and "bright" of earlier versions (1-8 bits, brightness in
+  // percent) are no longer read: they described another model of the panel.
+  if (!HMI.panelLight.DEPTHS.includes(+em.depth)) em.depth = c.COLOR_DEPTH_BITS;
+  em.oe = Math.max(1, Math.min(HMI.panelLight.MAX_OE_CLOCKS, Math.round(+em.oe) || c.OE_CLOCKS));
+  $("oe").value = em.oe;
 
   const state = {
     fps: +em.fps,
@@ -131,7 +135,7 @@
   function summaries() {
     const look = { led: "LED", flat: "flat", diffused: "diffused" }[matrix.look];
     $("sum-matrix").textContent = look + " · " + (state.realSize ? "real size" : state.zoom + " px");
-    $("sum-limits").textContent = state.fps + " fps · " + matrix.grayBits + " bit · " + Math.round(matrix.brightness * 100) + " %";
+    $("sum-limits").textContent = state.fps + " fps · " + matrix.depthBits + " bit · " + matrix.oeClocks + " OE" + (matrix.adapted ? " · adapted" : "");
     $("sum-input").textContent = "wheel: " + input.wheelMode;
     $("sum-sound").textContent = em.sound ? Math.round(HMI.soundPlayer.volume * 100) + " %" : "off";
     $("sum-emulator").textContent = look + " · " + (state.realSize ? "real size" : state.zoom + " px");
@@ -187,17 +191,32 @@
   $("fps").appendChild(u.segmented([60, 30, 24, 15, 10].map((f) => ({ value: String(f), label: String(f) })),
     String(state.fps), (v) => { state.fps = +v; HMI.clock.setFps(state.fps); keepEm({ fps: state.fps }); summaries(); }));
   HMI.clock.setFps(state.fps);
-  function applyBits() {
-    matrix.grayBits = +$("bits").value;
-    $("bits-out").textContent = matrix.grayBits + " bit = " + Math.pow(2, matrix.grayBits) + " levels";
+  // Color depth and brightness as in the firmware (issue #267, panel_light.js).
+  matrix.depthBits = +em.depth;
+  matrix.adapted = !!em.adapted;
+  const depthSwitch = u.segmented(HMI.panelLight.DEPTHS.map((d) => ({
+    value: String(d), label: d + " bit",
+    title: (1 << d) + " values per color" + (d === c.COLOR_DEPTH_BITS ? ", as in the firmware (E228)" : ", to compare: the library shortens the lowest bit planes (transition bit " + HMI.panelLight.transitionBit(d) + ")"),
+  })), String(matrix.depthBits), (v) => { matrix.depthBits = +v; keepEm({ depth: +v }); summaries(); });
+  $("depth").appendChild(depthSwitch);
+  $("depth").appendChild(depthSwitch.desc);
+  const presets = u.segmented([
+    { value: "1", label: "Night", title: "1 OE clock, the lowest brightness (good in the dark bedroom)" },
+    { value: "24", label: "Day", title: "24 OE clocks, the highest the library allows at 10 MHz" },
+  ], String(em.oe), (v) => { $("oe").value = v; applyOe(); });
+  $("oe-preset").appendChild(presets);
+  $("oe-preset").appendChild(presets.desc);
+  function applyOe() {
+    matrix.oeClocks = +$("oe").value;
+    $("oe-out").textContent = matrix.oeClocks + " of " + HMI.panelLight.MAX_OE_CLOCKS + " OE clocks";
+    presets.set(String(matrix.oeClocks));
+    keepEm({ oe: matrix.oeClocks });
+    summaries();
   }
-  function applyBright() {
-    matrix.brightness = +$("bright").value / 100;
-    $("bright-out").textContent = $("bright").value + " %";
-  }
-  $("bits").addEventListener("input", () => { applyBits(); keepEm({ bits: +$("bits").value }); summaries(); });
-  $("bright").addEventListener("input", () => { applyBright(); keepEm({ bright: +$("bright").value }); summaries(); });
-  applyBits(); applyBright();
+  $("oe").addEventListener("input", applyOe);
+  matrix.oeClocks = +$("oe").value;
+  $("oe-out").textContent = matrix.oeClocks + " of " + HMI.panelLight.MAX_OE_CLOCKS + " OE clocks";
+  $("adapted-host").appendChild(u.toggle("Eye adapted to the brightness", matrix.adapted, (v) => { matrix.adapted = v; keepEm({ adapted: v }); summaries(); }));
 
   // Sound (step 7c): the sounds of the click-through on or off, and the
   // volume of the speakers. Not a design option: like the look of the panel.

@@ -1,7 +1,7 @@
 // Values of the real hardware that the emulator imitates.
 // Sources: hardware_design/display_and_controls/led_matrix.md and encoder.md.
-// FPS and GRAY_BITS are starting values until the test of the matrix with DMA
-// (Prio 1 in project/project_plan.md) gives the real ones.
+// FPS is a starting value. The color depth and the brightness are those of the
+// firmware (E228, panel_light.js).
 "use strict";
 
 window.HMI = window.HMI || {};
@@ -14,6 +14,6 @@ HMI.config = {
 
   // Adjustable in the right column of the tool, these are the defaults:
   FPS: 60,              // frames per second the emulator draws
-  GRAY_BITS: 8,         // brightness levels per color = 2^GRAY_BITS (product page: 8 bit)
-  BRIGHTNESS: 1.0,      // global brightness 0..1, applied before the gray levels
+  COLOR_DEPTH_BITS: 4,  // bits per color as in the firmware (E228): 16 values, 6 and 8 to compare
+  OE_CLOCKS: 24,        // global brightness: OE clocks per row, 1 (night) to 24 (day)
 };
