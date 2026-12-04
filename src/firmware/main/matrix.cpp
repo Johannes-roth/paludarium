@@ -66,7 +66,7 @@ void print_line(logic::ConsoleLine& line) { std::printf("%s\n", line.c_str()); }
 
 }  // namespace
 
-bool start(int depth_bits) {
+bool start(int depth_bits, int latch_blanking) {
   if (panel != nullptr) return true;
 
   // FW-H05: OE High (dark) by the GPIO before anything else. R20 holds it
@@ -99,7 +99,12 @@ bool start(int depth_bits) {
   cfg.line_decoder = HUB75_I2S_CFG::SM5368;  // A row clock, B blanking, C row data
   cfg.double_buff = true;                    // a new frame replaces the old one whole
   cfg.i2sspeed = HUB75_I2S_CFG::HZ_10M;
-  cfg.latch_blanking = lm::kLatchBlanking;
+  // The library's 4 clocks, others only in the display test (#263). A value
+  // the test does not offer starts with 4. The current limit below holds
+  // for every blanking: it caps the window by the current, not by the
+  // blanking.
+  if (!lm::is_test_latch_blanking(latch_blanking)) latch_blanking = lm::kLatchBlanking;
+  cfg.latch_blanking = static_cast<std::uint8_t>(latch_blanking);
   cfg.clkphase = false;  // with true, red and green land one step off
   cfg.min_refresh_rate = lm::kMinRefreshHz;
   // E228, other depths only in the display test (#269). A depth the test
@@ -139,8 +144,12 @@ bool start(int depth_bits) {
   state.running = true;
   state.transition_bit = panel->get_lsbMsbTransitionBit();
   state.depth_bits = cfg.getPixelColorDepthBits();
+  state.latch_blanking = latch_blanking;
+  state.max_oe_clocks = lm::max_oe_clocks(latch_blanking);
   line.add("ok", std::int64_t{1})
       .add("depth_bits", static_cast<std::int64_t>(state.depth_bits))
+      .add("latch_blanking", static_cast<std::int64_t>(state.latch_blanking))
+      .add("max_oe_clocks", static_cast<std::int64_t>(state.max_oe_clocks))
       .add("transition_bit", static_cast<std::int64_t>(state.transition_bit))
       .add("refresh_hz",
            static_cast<std::int64_t>(lm::refresh_rate_hz(state.depth_bits, state.transition_bit)));
@@ -159,12 +168,13 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
 
   // FW-H05: the current limit.
   const double load = lm::frame_load(balanced, state.depth_bits);
-  const int clocks = lm::capped_oe_clocks(load, oe_clocks);
+  const int clocks =
+      lm::capped_oe_clocks(load, oe_clocks, lm::kCurrentLimitA, state.max_oe_clocks);
 
   // The image on the panel never runs with a window longer than its own
   // limit allows: a shorter window first, a longer one only after the new
   // image is on.
-  if (clocks < state.oe_clocks) panel->setBrightness8(lm::library_brightness(clocks));
+  if (clocks < state.oe_clocks) panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
 
   for (int y = 0; y < lm::kHeight; ++y) {
     for (int x = 0; x < lm::kWidth; ++x) {
@@ -177,7 +187,7 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
   // Returns once the DMA output reads the new buffer.
   panel->flipDMABuffer();
 
-  if (clocks > state.oe_clocks) panel->setBrightness8(lm::library_brightness(clocks));
+  if (clocks > state.oe_clocks) panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
 
   state.requested_oe_clocks = oe_clocks;
   state.oe_clocks = clocks;

@@ -39,12 +39,14 @@ lm::Frame frame;
 char image = '6';
 int running_step = 0;
 std::uint64_t image_since = 0;  // ms, for the fades
-int oe_clocks = 4;  // starts low on purpose, 1 to 24
+int oe_clocks = 4;  // starts low on purpose, 1 to max_oe_clocks (24 at blanking 4)
 lm::WhiteBalance balance = lm::kWhiteBalance;
 
 // The color depth chosen with `d`, kept over the software restart in memory
 // that the start does not clear (lm::decode_saved_depth).
 RTC_NOINIT_ATTR std::uint32_t saved_depth;
+// The same for the latch blanking chosen with `k` (#263).
+RTC_NOINIT_ATTR std::uint32_t saved_blanking;
 
 std::uint64_t uptime_ms() { return static_cast<std::uint64_t>(esp_timer_get_time() / 1000); }
 
@@ -61,7 +63,8 @@ void print_state(const char* event) {
       .add("est_ma", static_cast<std::int64_t>(s.current_a * 1000.0 + 0.5))
       .add("wb_r", static_cast<std::int64_t>(balance.r))
       .add("wb_g", static_cast<std::int64_t>(balance.g))
-      .add("wb_b", static_cast<std::int64_t>(balance.b));
+      .add("wb_b", static_cast<std::int64_t>(balance.b))
+      .add("blank", static_cast<std::int64_t>(s.latch_blanking));
   print_line(line);
 }
 
@@ -89,6 +92,12 @@ void redraw() { matrix::show(frame, oe_clocks, balance); }
   esp_restart();
 }
 
+// The longest OE window at the running latch blanking (#263).
+int max_clocks() {
+  const int m = matrix::status().max_oe_clocks;
+  return m > 0 ? m : lm::kMaxOeClocks;
+}
+
 std::uint8_t step_factor(std::uint8_t value, int delta) {
   return static_cast<std::uint8_t>(std::clamp(static_cast<int>(value) + delta, 0, 255));
 }
@@ -103,11 +112,11 @@ void handle_key(char key) {
       running_step = 0;
       image_since = uptime_ms();
       break;
-    case '+': oe_clocks = std::min(oe_clocks + 1, lm::kMaxOeClocks); break;
+    case '+': oe_clocks = std::min(oe_clocks + 1, max_clocks()); break;
     case '-': oe_clocks = std::max(oe_clocks - 1, 1); break;
     case 'l': oe_clocks = 1; break;
-    case 'm': oe_clocks = lm::kMaxOeClocks / 2; break;
-    case 'x': oe_clocks = lm::kMaxOeClocks; break;
+    case 'm': oe_clocks = max_clocks() / 2; break;
+    case 'x': oe_clocks = max_clocks(); break;
     // White balance by eye: lower/upper case = weaker/stronger by 5.
     case 'r': balance.r = step_factor(balance.r, -5); break;
     case 'R': balance.r = step_factor(balance.r, 5); break;
@@ -127,6 +136,11 @@ void handle_key(char key) {
     case 'd':
       // #269: another color depth needs a new start of the library.
       saved_depth = lm::encode_saved_depth(lm::next_test_depth_bits(matrix::status().depth_bits));
+      restart();
+    case 'k':
+      // #263: the library takes the latch blanking only at its start.
+      saved_blanking = lm::encode_saved_latch_blanking(
+          lm::next_test_latch_blanking(matrix::status().latch_blanking));
       restart();
     case 'h': hang("task");
     case 'H': hang("irq");
@@ -177,6 +191,8 @@ void run() {
 
 int depth_bits() { return lm::decode_saved_depth(saved_depth, true); }
 
+int latch_blanking() { return lm::decode_saved_latch_blanking(saved_blanking, true); }
+
 }  // namespace display_test
 
 #else  // CONFIG_PAL_DISPLAY_TEST
@@ -184,6 +200,7 @@ int depth_bits() { return lm::decode_saved_depth(saved_depth, true); }
 namespace display_test {
 void run() {}
 int depth_bits() { return logic::matrix::decode_saved_depth(0, false); }
+int latch_blanking() { return logic::matrix::decode_saved_latch_blanking(0, false); }
 }  // namespace display_test
 
 #endif  // CONFIG_PAL_DISPLAY_TEST

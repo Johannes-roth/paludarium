@@ -248,6 +248,44 @@ TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks) {
   EXPECT_EQ(library_brightness(kMaxOeClocks + 5), 255);
 }
 
+TEST(MatrixCurrent, FW_H05_shorter_latch_blanking_gives_28_and_30_clocks) {
+  // #263: 32 clocks per row minus the blanking at both ends.
+  EXPECT_EQ(max_oe_clocks(kLatchBlanking), kMaxOeClocks);
+  EXPECT_EQ(max_oe_clocks(2), 28);
+  EXPECT_EQ(max_oe_clocks(1), 30);
+}
+
+TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks_at_every_test_blanking) {
+  for (int blanking : {4, 2, 1}) {
+    const int max_clocks = max_oe_clocks(blanking);
+    for (int c = 0; c <= max_clocks; ++c) {
+      const int b = library_brightness(c, max_clocks);
+      EXPECT_LE(b, 255);
+      // As setBrightnessOE() of the library computes the window.
+      EXPECT_EQ((max_clocks * b) / 255, c) << "blanking " << blanking << " clocks " << c;
+    }
+    EXPECT_EQ(library_brightness(-3, max_clocks), 0);
+    EXPECT_EQ(library_brightness(max_clocks + 5, max_clocks), 255);
+  }
+  EXPECT_EQ(library_brightness(5, 0), 0);
+}
+
+TEST(MatrixCurrent, FW_H05_limit_holds_at_every_test_blanking) {
+  for (int blanking : {4, 2, 1}) {
+    const int max_clocks = max_oe_clocks(blanking);
+    for (int i = 0; i <= 100; ++i) {
+      const double load = i / 100.0;
+      for (int requested = -1; requested <= kRowClocks + 8; ++requested) {
+        const int clocks = capped_oe_clocks(load, requested, kCurrentLimitA, max_clocks);
+        EXPECT_GE(clocks, 0);
+        EXPECT_LE(clocks, max_clocks);
+        EXPECT_LE(estimated_current_a(load, clocks), kCurrentLimitA)
+            << "blanking " << blanking << " load " << load << " requested " << requested;
+      }
+    }
+  }
+}
+
 // --- Test images (the breadboard proof of FW-H05 shows them) ---------------
 
 TEST(MatrixTestImages, FW_H05_breadboard_image_6_has_its_colored_corners_and_white_frame) {
@@ -376,6 +414,42 @@ TEST(MatrixDepth, E228_display_test_switches_between_4_6_and_8_bits) {
   EXPECT_FALSE(is_test_depth_bits(10));
   EXPECT_FALSE(is_test_depth_bits(12));
   EXPECT_FALSE(is_test_depth_bits(-1));
+}
+
+TEST(MatrixBlanking, FW_H05_display_test_switches_between_4_2_and_1_clocks) {
+  EXPECT_EQ(next_test_latch_blanking(4), 2);
+  EXPECT_EQ(next_test_latch_blanking(2), 1);
+  EXPECT_EQ(next_test_latch_blanking(1), 4);
+  EXPECT_EQ(next_test_latch_blanking(0), 4);
+  EXPECT_EQ(next_test_latch_blanking(8), 4);
+  EXPECT_TRUE(is_test_latch_blanking(kLatchBlanking));
+  EXPECT_TRUE(is_test_latch_blanking(2));
+  EXPECT_TRUE(is_test_latch_blanking(1));
+  EXPECT_FALSE(is_test_latch_blanking(0));
+  EXPECT_FALSE(is_test_latch_blanking(3));
+  EXPECT_FALSE(is_test_latch_blanking(8));
+  EXPECT_FALSE(is_test_latch_blanking(-1));
+}
+
+TEST(MatrixBlanking, FW_H05_saved_blanking_survives_the_restart_in_the_display_test) {
+  for (int b : {4, 2, 1}) EXPECT_EQ(decode_saved_latch_blanking(encode_saved_latch_blanking(b), true), b);
+  EXPECT_EQ(encode_saved_latch_blanking(2), 0x5A1B0002u);
+}
+
+TEST(MatrixBlanking, FW_H05_invalid_saved_blanking_starts_with_4_clocks) {
+  // After power-on the memory holds anything.
+  EXPECT_EQ(decode_saved_latch_blanking(0x00000000u, true), kLatchBlanking);
+  EXPECT_EQ(decode_saved_latch_blanking(0xFFFFFFFFu, true), kLatchBlanking);
+  EXPECT_EQ(decode_saved_latch_blanking(0x00000001u, true), kLatchBlanking);  // without mark
+  EXPECT_EQ(decode_saved_latch_blanking(0x5A1D0001u, true), kLatchBlanking);  // mark of the depth
+  EXPECT_EQ(decode_saved_latch_blanking(0x5A1B0000u, true), kLatchBlanking);
+  EXPECT_EQ(decode_saved_latch_blanking(0x5A1B0003u, true), kLatchBlanking);
+  EXPECT_EQ(decode_saved_latch_blanking(0x5A1B0101u, true), kLatchBlanking);  // stray bit
+}
+
+TEST(MatrixBlanking, FW_H05_normal_firmware_always_starts_with_4_clocks) {
+  for (int b : {4, 2, 1}) EXPECT_EQ(decode_saved_latch_blanking(encode_saved_latch_blanking(b), false), 4);
+  EXPECT_EQ(decode_saved_latch_blanking(0, false), kLatchBlanking);
 }
 
 TEST(MatrixDepth, E228_saved_depth_survives_the_restart_in_the_display_test) {

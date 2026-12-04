@@ -63,9 +63,12 @@ int capped_oe_clocks(double load, int requested, double limit_a, int max_clocks)
   return std::max(clocks, 0);
 }
 
-std::uint8_t library_brightness(int oe_clocks) {
-  const int clocks = std::clamp(oe_clocks, 0, kMaxOeClocks);
-  return static_cast<std::uint8_t>((clocks * 255 + kMaxOeClocks - 1) / kMaxOeClocks);
+int max_oe_clocks(int latch_blanking) { return kRowClocks - 2 * latch_blanking; }
+
+std::uint8_t library_brightness(int oe_clocks, int max_clocks) {
+  if (max_clocks <= 0) return 0;
+  const int clocks = std::clamp(oe_clocks, 0, max_clocks);
+  return static_cast<std::uint8_t>((clocks * 255 + max_clocks - 1) / max_clocks);
 }
 
 int refresh_rate_hz(int depth_bits, int transition_bit) {
