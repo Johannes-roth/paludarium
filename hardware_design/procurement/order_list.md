@@ -37,9 +37,9 @@ Uploaded from [`octopart/digikey_cart.csv`](octopart/digikey_cart.csv) (41 rows:
 | U5 | I/O expander (1 spare) | **MCP23017-E/SP** | 2 | €3.52 | MCP23017-E/SP-ND |
 | U6, U7 | Level shifter, **HCT** | TI **SN74HCT245N** | 3 | €3.18 | 296-1612-5-ND |
 | U3 | Regulator 3.3 V, watchdog | **MCP1702-3302E/TO** | 2 | €1.36 | MCP1702-3302E/TO-ND |
-| Q2–Q5, Q7, Q8, Q10, Q12 | NPN | **BC547B** | 20 | €1.83 | 4878-BC547BCT-ND |
-| Q6 | PNP (Option) | **BC557B** | 5 | €0.77 | 4878-BC557BCT-ND |
-| D1 | Schottky | **1N5819** | 5 | €1.67 | 1801-1N5819CT-ND |
+| Q2–Q5, Q8, Q10, Q12 | NPN | **BC547B** | 20 | €1.83 | 4878-BC547BCT-ND |
+| – | PNP, not used any more (E229) | **BC557B** | 5 | €0.77 | 4878-BC557BCT-ND |
+| – | Schottky, not used any more (E229) | **1N5819** | 5 | €1.67 | 1801-1N5819CT-ND |
 | D2, D3 | Schottky | **BAT85** | 5 | €2.62 | BAT85S-TAPCT-ND |
 | D4 | Flyback diode | **1N4007** | 5 | €1.25 | 1N4007-TPMSCT-ND |
 | X1 | Panel-mount socket, power supply | Kycon **KPJX-PM-4S** | 1 | €2.56 | 2092-KPJX-PM-4S-ND |

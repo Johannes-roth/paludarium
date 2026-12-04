@@ -371,7 +371,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Hiccup-Modus | hiccup mode | The power supply switches off briefly on overload or short circuit and then tries again |
 | High-side, low-side | high side, low side | High side switches the positive line, low side the ground line |
 | Kennzeichen | reference designator (Ref.) | R3, Q1, U4, … |
-| Kleinsignaltransistor | small-signal transistor | BC547, BC557 |
+| Kleinsignaltransistor | small-signal transistor | BC547 |
 | Kleinteile | small parts | Resistors, capacitors, diodes. The assembly plan shows them with the part they belong to |
 | Knopfzelle | coin cell | Battery of the RTC (CR1220) |
 | Kriechstrom | leakage current | Small current through a film of moisture or dirt on the board, e.g. between neighboring terminals (AA-17) |
