@@ -592,6 +592,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 - **Ground in every cable:** each board connector carries its own GND pin next to its signals, even where a supply connector (X31, X27) runs between the same boards. Pulled, a plug takes the signals and their ground away together, and the return current runs next to the signals (short loop, GND next to CLK in X26).
 - **Rails of the perfboard:** of the two outer rails of a board one carries its supply (`+5V` or `+3V3`), the other signal ground. The GND pins of all board connectors of the board go to the ground rail. On board G the rail carries only signal ground, the grounds of the pumps, of C14 and of the fan run as wire to the power ground (G20, G26, G32, G47).
 - **No 12 V and nothing above approx. 3 A** over a board connector. The cables are pre-crimped JST-XH cables (AWG 22).
+- **Cables 1:1:** pin 1 of one plug is pin 1 of the other, on every board connector and on the cables of X32, X33. Pre-crimped XH cables also come reversed (pin 1 to pin n), with them X31 would swap `+5V` and GND. Before plugging in a cable for the first time, measure continuity pin k to pin k.
 
 | Connector | Pins | Between | Carries | Plug pulled |
 |---|---|---|---|---|
@@ -693,14 +694,14 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | 7 | Fan PWM | GPIO1 | R60 → Q13 base, R61 → GND | G41 |
 | 8 | Fan tach | GPIO39, R62 → `+3V3`, C15 → GND | X23 pin 3 | G42 |
 
-**X30 · C ↔ G, 4-pin:** Pin order as X10 and X11. On board G the lines go on to X32 (U13) and X33 (U14), from each a short cable JST-XH 4-pin to its module on the plate of the loads (E230).
+**X30 · C ↔ G, 4-pin:** Pin order as X10 and X11. On board G the lines go on to X32 (U13) and X33 (U14), from each a short cable JST-XH 4-pin to its module on the plate of the loads (E230). X32 and X33 have a different pin order, on board G the lines cross ([pin table of X32, X33](#connectors-e99)).
 
 | Pin | Signal | Board C | Board G | No. |
 |---|---|---|---|---|
-| 1 | GND | GND | over X32, X33: U13, U14 GND | G49, G50 |
-| 2 | `+3V3` | `+3V3` | over X32, X33: U13, U14 VCC | G49, G50 |
-| 3 | SDA | GPIO4 (bus 2) | over X32, X33: U13, U14 SDA | C07 |
-| 4 | SCL | GPIO5 (bus 2) | over X32, X33: U13, U14 SCL | C08 |
+| 1 | GND | GND | X32, X33 pin 2: U13, U14 GND | G49, G50 |
+| 2 | `+3V3` | `+3V3` | X32, X33 pin 1: U13, U14 VCC | G49, G50 |
+| 3 | SDA | GPIO4 (bus 2) | X32, X33 pin 4: U13, U14 SDA | C07 |
+| 4 | SCL | GPIO5 (bus 2) | X32, X33 pin 3: U13, U14 SCL | C08 |
 
 **Ground across the boards (E86, E229):** The star point stays X2 minus on the power board.
 - **Signal ground:** from X2 minus as its own wire to U1 GND (A07). From U1 GND to the watchdog on the power board, as a wire to X5 minus (matrix, D19) and over X31 and X25 to board C. Board C passes it on to D (X26, X27), E (X6, X10), G (X28, X29, X30) and over the sensor cables to the plate of the sensors.
@@ -742,8 +743,17 @@ First build and test with the supplied cables (Dupont sockets on pin headers), t
 **Pin order, so that a swapped plug breaks nothing** (step 3 of the review): In the initial assembly loose Dupont sockets are plugged in, which can be twisted or put on the wrong connector.
 
 - **3-pin:** always signal, plus, minus as on the Gravity cables, i.e. plus in the middle. Plugged in twisted, only signal and GND are swapped, never the supply and GND. X18 (ATO pump) and X19 (fertilizer pump) can be mixed up with each other and nobody would notice it: label both (E211).
-- **4-pin:** GND on pin 1. X11 with the same pin order as the board connectors X10 and X30 (GND, `+3V3`, SDA, SCL): all are on the second I²C bus, swapping them does no harm. Exception X32, X33: their order follows the holes of the INA219 (VCC, GND, SCL, SDA). Swapped with X30 on board G the supply of the module would be reversed, not considered like every swapped plug (E229 (2), E230), plugged in by label.
+- **4-pin:** GND on pin 1. X11 with the same pin order as the board connectors X10 and X30 (GND, `+3V3`, SDA, SCL): all are on the second I²C bus, swapping them does no harm. Exception X32, X33: their order follows the holes of the INA219 (VCC, GND, SCL, SDA), pin table below. Swapped with X30 on board G the supply of the module would be reversed, not considered like every swapped plug (E229 (2), E230), plugged in by label.
 - **2-pin JST-XH (X5, X17):** XH cannot be plugged in with reversed polarity, but X5 and the board connector X31 on the power board can be mixed up with each other (same order, swapped they only exchange F8 and the 5 V without F8). Label them on their board. The pump cable (X17) comes through the cable gland and is routed separately from the other cables.
+
+**X32, X33 · board G → U13, U14, 4-pin:** The order follows the holes of the INA219, not X30: on board G the lines cross, pin 1 of X30 goes to pin 2 of X32 and X33, pin 2 to pin 1, pin 3 to pin 4, pin 4 to pin 3. The cable is 1:1, at the module pin 1 sits in the hole VCC (MA15).
+
+| Pin | Signal | Board G | Module | No. |
+|---|---|---|---|---|
+| 1 | `+3V3` | X30 pin 2 | U13, U14 VCC | G49, G50 |
+| 2 | GND | X30 pin 1 | U13, U14 GND | G49, G50 |
+| 3 | SCL | X30 pin 4 | U13, U14 SCL | C08 |
+| 4 | SDA | X30 pin 3 | U13, U14 SDA | C07 |
 
 For the order list: XH pin headers and pre-crimped XH cables (2- to 8-pin, black if possible), plus pre-crimped PH2.0 cables 3-pin for the DFRobot parts. The Adafruit 4965 has a pin header, there a 3-pin Dupont socket for the final assembly (step 4). XH (2.50 mm) fits up to 8 poles into the 2.54 mm perfboard (tried by the user, 04.12.2026). Not affected: power over screw terminals (E49), barrel connectors on the enclosure (E80), power supply (E81), HUB75 (E90), fan (E98) and modules that plug directly onto a board.
 
