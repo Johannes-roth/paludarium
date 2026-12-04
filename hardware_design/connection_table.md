@@ -496,7 +496,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G24 | `+6V_P` | Q9 source (Pin 3) | Supply ATO pump, up to 1.8 A (peak 2.5 A) | 6 V | GND | Wire 0.5 mm² | 4 | Own wire from U12 VOUT, not a common line for both pumps: together up to 3.6 A (E229) |
 | G25 | Q9 drain (Pin 2) | X18 Pin + | ATO pump, up to 1.8 A (peak 2.5 A) | 6 V | GND | Wire 0.5 mm² | 4 | The tab of Q9 is at drain, do not let it touch anything |
 | G26 | X18 Pin − | U12 GND (power ground) | Ground of the pump, **permanent**, return current up to 1.8 A (start-up 2.5 A) | – | – | Wire 0.75 mm² from the solder pad of X18 pin − directly to U12 GND | 4 | Not over the signal ground of board G: the motor current is pulsed and would disturb I²C and probes (E86, step 4). The servo line refers to the same ground |
-| G27 | MCP23017 GPB5 | X29 → Q12 base via R51 (10 kΩ) | Fertilizer pump power on, High = on | 3.3 V | GND | X29 | 4 | E108. R52 (100 kΩ) base → GND |
+| G27 | MCP23017 GPB5 | X29 → Q12 base via R51 (10 kΩ) | Fertilizer pump power on, High = on | 3.3 V | GND | X29 | 4 | E108. R52 (100 kΩ) base → GND. Q12 emitter to GND |
 | G28 | Q12 collector | R50 (1 kΩ) → Q11 gate | Gate drive | 6 V | `+6V_P` | soldered | 4 | R49 (10 kΩ) Q11 gate–source |
 | G29 | ESP32 GPIO7 | X29 → R53 (1 kΩ) → X19 Pin D | Servo signal fertilizer | 3.3 V | GND | same as G23 | 4 | R54 (100 kΩ) X19-D → GND. Label “FERT” on board G, on the cable and on the pump (E211) |
 | G30 | `+6V_P` | Q11 source | Supply fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | Own wire from U12 VOUT, as G24 |
@@ -510,7 +510,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G38 | F2 output → M5 VIN+, M5 OUT+ | X22 plus → Peltier | `+12V_F2`, 6.5 A | 12 V | GND | Wire 1.5 mm², screw terminal 2-pin 5.08 mm | 6 | Stage 3. A thermal switch of the original stays in series ([cooling](actuators/cooling.md)) |
 | G39 | MCP23017 GPA4 | X28 → M6 LPWM | Peltier heat (stage 4) | 3.3 V | GND | X28, cable | 6 | R58 (10 kΩ) at M6 → GND |
 | G40 | MCP23017 GPA5 | X28 → M6 R_EN and L_EN (bridged) | Enable H-bridge (stage 4) | 3.3 V | GND | X28, cable | 6 | R59 (10 kΩ) at M6 → GND. M6 needs 5 V signals, adaptation open (E83, issue [#205](https://github.com/Johannes-roth/paludarium/issues/205)) |
-| G41 | ESP32 GPIO1 | X29 → Q13 base via R60 (10 kΩ); Q13 collector → X23 Pin 4 | Fan PWM, 25 kHz, **inverted** | 3.3 V | GND | X29, fan connector on board G | 6 | E98. R61 (100 kΩ) base → GND. The fan pulls pin 4 internally to 3.3 or 5 V, Q13 only pulls it down (open collector) |
+| G41 | ESP32 GPIO1 | X29 → Q13 base via R60 (10 kΩ); Q13 collector → X23 Pin 4 | Fan PWM, 25 kHz, **inverted** | 3.3 V | GND | X29, fan connector on board G | 6 | E98. R61 (100 kΩ) base → GND, Q13 emitter to GND. The fan pulls pin 4 internally to 3.3 or 5 V, Q13 only pulls it down (open collector) |
 | G42 | X23 Pin 3 | X29 → ESP32 GPIO39 | Tach, 2 pulses per revolution | 3.3 V | GND | Fan connector, X29 | 6 | R62 (4.7 kΩ) → `+3V3`, C15 (100 nF) → GND, both on board C at GPIO39: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA |
 | G43 | X22 minus | M5 OUT− | `PELT−`, switched, 6.5 A | 12 V | switched | Wire 1.5 mm² | 6 | Stage 3 |
 | G44 | M5 VIN− | Power ground | Return, 6.5 A | – | – | Wire 1.5 mm² | 6 | |
