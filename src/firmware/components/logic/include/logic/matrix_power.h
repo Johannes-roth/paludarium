@@ -1,8 +1,8 @@
 // Color depth, white balance and the current limit of the LED matrix
-// (FW-H05, E228).
+// (FW-H05, E228, E231).
 //
 // The output layer (main/matrix.cpp) asks this file how long OE may light
-// for a given frame, so that the matrix never draws more than about 1 A.
+// for a given frame, so that the matrix never draws more than about 1.5 A.
 // This file is part of the logic: it uses no ESP-IDF header and builds on
 // the computer (E225).
 #pragma once
@@ -34,8 +34,10 @@ inline constexpr int kMaxOeClocks = kRowClocks - 2 * kLatchBlanking;
 // The documentation and the display test name 1 to 24 clocks.
 static_assert(kMaxOeClocks == 24, "latch blanking changed: check README and led_matrix.md");
 
-// FW-H05: the matrix must never draw more than approx. 1 A.
-inline constexpr double kCurrentLimitA = 1.0;
+// FW-H05, E231: the matrix must never draw more than approx. 1.5 A.
+// Full white at kMaxOeClocks stays below it (approx. 1.08 A in the model
+// below), so at 10 MHz the limit cuts nothing the library can light.
+inline constexpr double kCurrentLimitA = 1.5;
 
 // Current model, from the measurements on the breadboard (led_matrix.md,
 // "Supply"): black 0.004 A, white at 1, 12 and 24 OE clocks 0.065 A,

@@ -20,8 +20,8 @@
 //    clocks, is shown converted to sRGB, so that colors look as on the
 //    screen before and only the steps and the dimming show.
 // Not simulated: the white balance (E228, it corrects the reddish white of
-// this panel, a monitor is neutral) and the current limit (FW-H05, it shortens
-// the window of very bright frames by a few clocks).
+// this panel, a monitor is neutral) and the current limit (FW-H05, at 1.5 A it
+// cuts nothing the library can light at 10 MHz).
 "use strict";
 
 window.HMI = window.HMI || {};
