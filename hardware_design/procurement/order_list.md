@@ -77,7 +77,7 @@ As ordered, everything with “Fulfilled by Amazon” (Prime).
 |---|---|---|---|---|
 | U4 | **ESP32-S3-DevKitC-1 N16R8, clone** (diymore, pack of 2, variant “with antenna”, [Amazon B0FKBPJRQC](https://www.amazon.de/dp/B0FKBPJRQC)), two antennas included | 2 (1 spare) | €18.88 | Clone (E118): None of the shops had an original available (user, 31.10.). The photos in the listing show **two different boards** and a **solder jumper for the antenna** (PCB or socket). What that means and what to check when unpacking: connection table, group C. Without “V”, USB-C |
 | M1–M3 | D4184 module, **design with two MOSFETs without optocoupler** (E94): [Amazon B0GXDLXPW4](https://www.amazon.de/dp/B0GXDLXPW4), title “DC 5V-36V 400W FET Trigger Switch Drive Module Board Pack of 8” | pack of 8 (M4, M5 for Prio 6 at the same time, 3 spare) | not noted | **Reordered** (user, 31.10.): the listing checked in PR #29 against the product photos, two chips “D4184” with the logo of Alpha & Omega (AOD4184A), no optocoupler, back side “XY-MOS”. At first a pack of 16 from another listing was in the cart by mistake, it goes back |
-| X5, X17 and the board connectors X6, X10, X25–X31 (E229) | JST-XH set JTAREA, 600 pieces, 2- to 8-pin: pin headers straight and right-angle, socket housings, **loose crimp contacts** | 1 set | €9.99 | **No pre-crimped cables.** The cable side needs an XH crimping tool or ready-made cables (below, “Not ordered”) |
+| X5, X17, the board connectors X6, X10, X25–X31 (E229), X32, X33 at the current sensors (E230) and in the final assembly X7, X8, X12–X14, X18, X19 (E99) | JST-XH set JTAREA, 600 pieces, 2- to 8-pin: pin headers straight and right-angle, socket housings, **loose crimp contacts** | 1 set | €9.99 | **No pre-crimped cables.** The cable side needs an XH crimping tool or ready-made cables (below, “Not ordered”) |
 | X7, X8, X9, X12–X14, X18, X19, U4, U9, HUB75 adapter | **Set of pin headers and socket headers**, 2.54 mm | 1 set | | Single-row straight (HUB75 adapter, already for Prio 1) and right-angle (encoder breakout board), socket headers (2 × 22 for the DevKitC, X9 for the RTC, 1 × 4 for the light sensor on board E) |
 | W2 | **HUB75 ribbon cable** (sourcing map), 16-pin, 2.54 mm, 30 cm, socket–socket, “A Type” | 1 | €7.69 | Not supplied with the matrix (user, 30.10.). When unpacking, check pin 1 at both ends for continuity |
 | W1 and power paths | Automotive wire FLRY-B **2.5 mm²** (DCSk), red and black 5 m each | 1 set | €14.90 | |
@@ -163,7 +163,7 @@ According to the user (31.10.2026), these small items should be in the workshop.
 ## Later, not in this order
 
 - **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, heat-sink sensor, heater, Peltier, fan, stranded wire 1.5 mm²). Before Prio 6, decide the main switch again (E112, [open_questions](../../project/open_questions.md)).
-- **PH2.0 cables 3-pin** (6 pieces and spare) for the final assembly of X7, X8, X12, X13, X18 and X19: PH2.0 at the DFRobot parts, XH on board C or G (E99, connection table, section “Connectors”). Not needed for the assembly on the breadboard.
+- **PH2.0 cables 3-pin** (6 pieces and spare) for the final assembly of X7, X8, X12, X13, X18 and X19: PH2.0 at the DFRobot parts, XH at the other end for board C or G (E99, connection table, section “Connectors”). Not needed for the assembly on the breadboard.
 - **Reservoirs and hose** ([reservoirs](../../industrial_design/reservoirs.md)) for running ATO and fertilizer. For the pump test on the breadboard, a glass of water is enough.
 - **Enclosure and mounting:** enclosure, standoffs, screws, cable gland for the pump cable (G18), labels on the sockets (E80), space for the antenna of the board (E118). Not planned yet. To clarify with the enclosure: DC barrel sockets in a metal enclosure ([open_questions](../../project/open_questions.md)).
 - **Original board** for the finished device, as soon as available ([open_questions](../../project/open_questions.md)).
@@ -210,14 +210,14 @@ Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_rev
 | X4 → matrix (HUB75) | Ribbon cable W2 (Amazon). On the breadboard the self-built adapter, jumper wires from Dupont cables (on hand) |
 | X5 → matrix (power) | Power cable of the matrix (on hand, unterminated wires). XH housing and contacts from the JTAREA set (Amazon), crimped with an XH crimping tool, or pre-crimped XH cable AWG 22, both from the workshop (not checked yet) |
 | Board connectors X6, X10, X25–X31 (E229) | JST-XH headers and housings from the JTAREA set (Amazon), cables crimped or pre-crimped (workshop, above). On the breadboard the encoder on its breakout board with right-angle pin header and Dupont cables (on hand), the piezo with two soldered cores |
-| X7, X8 → temperature probe | Gravity cable from KIT0021 (check when unpacking). Final assembly: PH2.0 cable (later) |
+| X7, X8 → temperature probe | Gravity cable from KIT0021 (check when unpacking). Final assembly: own cable XH ↔ PH2.0 (later) |
 | X9 → RTC | Module plugged into socket header (set) |
-| X12, X13 → level sensor | Gravity cable from SEN0205 (check when unpacking). Final assembly: PH2.0 cable (later) |
-| X14 → leak sensor | Dupont cable socket–socket, 3 cores (on hand) |
+| X12, X13 → level sensor | Gravity cable from SEN0205 (check when unpacking). Final assembly: own cable XH ↔ PH2.0 (later) |
+| X14 → leak sensor | Dupont cable socket–socket, 3 cores (on hand). Final assembly: own cable, XH on board C, Dupont socket at the sensor (later) |
 | X15 → CO2 valve | DC barrel connector on the valve cable (according to [co2](../actuators/co2.md) measured on 27.10., set on hand since 01.11.) |
 | X16 → fogger | DC barrel connector on the Mistflow (on hand) |
 | X17 → circulation pump | Pump cable (on hand, the USB plug is cut off, E95), JST-XH like X5 |
-| X18, X19 → dosing pumps | Adapter cable from DFR0523 (check when unpacking). Final assembly: PH2.0 cable (later) |
+| X18, X19 → dosing pumps | Adapter cable from DFR0523 (check when unpacking). Final assembly: own cable XH ↔ PH2.0 (later) |
 | X11 → EZO-EC (Prio 5), heat-sink sensor at X8 and X20–X23 → heater, Peltier, fan (Prio 6) | later |
 | Board → PC | USB-C data cable (on hand) |
 | Arduino Uno → PC | USB cable (from the workshop) |

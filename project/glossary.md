@@ -359,7 +359,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Bilanz (der Pins) | pin budget | How many pins are used and how many are free |
 | Bootmodus, Strapping-Pin | boot mode, strapping pin | The level of a strapping pin of the ESP32 at start selects the boot mode |
 | Buck, Boost, Wandler, Regler | buck converter, boost converter, converter, regulator | Buck steps a voltage down, boost steps it up, both switching. A regulator here is linear |
-| Durchgang (Messung), Durchgangsprüfung | continuity, continuity check | Measuring with a multimeter whether two points are connected, e.g. VIN+ against SDA before the first start (E123). Not the pass of a review (Durchgang) |
+| Durchgang (Messung), Durchgangsprüfung | continuity, continuity check | Measuring with a multimeter whether two points are connected, e.g. VIN+ against SDA before the first start (E230). Not the pass of a review (Durchgang) |
 | Elko, Puffer-Elko | electrolytic capacitor, bulk capacitor | A bulk capacitor supplies current peaks (C1, C2, C14) |
 | Feinsicherung, träge, flink, auslösen | fuse, time-delay (T), fast-acting (F), blow | 5 × 20 mm fuses in holders |
 | Flanke | edge | Change of a signal from Low to High or back. The encoder counts 2 edges per detent (E120) |
@@ -437,7 +437,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Kaltgerätekabel | IEC power cord | Mains cable with an IEC C13 plug from the wall outlet to the power supply |
 | Kupferbahnen | copper traces | |
 | Lochraster | perfboard | |
-| Lötbrücke | solder jumper, solder bridge | Solder jumper: made on purpose, e.g. between USB and 5 V pin of the DevKitC (E118). Solder bridge: unwanted short between neighboring pads (E123) |
+| Lötbrücke | solder jumper, solder bridge | Solder jumper: made on purpose, e.g. between USB and 5 V pin of the DevKitC (E118). Solder bridge: unwanted short between neighboring pads (E230) |
 | Lötfahne | solder lug | Metal tab of a socket to which a wire is soldered, e.g. at the DC barrel sockets |
 | Lötpunkt, Lötstift | solder pad, solder pin | |
 | Lötstelle, kalte Lötstelle | solder joint, cold solder joint | The soldered connection itself, e.g. one that breaks or does not wet properly |

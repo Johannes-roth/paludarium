@@ -1,59 +1,232 @@
 {
-  "_note": "Display only: position, look and assignment of the parts in the assembly plan. The zones are the boards and plates of the section “Boards” in hardware_design/connection_table.md (E229), which board a part with a designator sits on comes from there. Parts without a designator name their board in \"board\". \"external\" = device outside the enclosure, \"on_cable\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in the connection table.",
-  "canvas": {
-    "w": 2312,
-    "h": 1728
+  "_note": "Display only: order and look of the parts in the assembly plan, no coordinates (build.py computes them with the distances in “spacing”, issue #274). “zones”: one grid per board or plate of the section “Boards” in hardware_design/connection_table.md (E229), rows top to bottom, a cell may hold a list of parts on top of each other. “arrangement”: the boards in bands from top to bottom, a list inside a band is a stack. “connector_sides”: side of each board connector half where its cable leaves (T, B, L, R). “wall” and “outside”: parts on the enclosure wall and devices outside, per side. Which board a part with a designator sits on comes from the table, parts without a designator name it in \"board\". \"external\" = device outside the enclosure, \"on_cable\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in the connection table.",
+  "spacing": {
+    "pad": 32,
+    "gap": 56,
+    "zone_gap": 64,
+    "title": 48
   },
+  "arrangement": [
+    [
+      "E",
+      "D",
+      "SP"
+    ],
+    [
+      "AB",
+      "C"
+    ],
+    [
+      "LP",
+      "G"
+    ]
+  ],
   "zones": {
-    "AB": {
-      "x": 24,
-      "y": 168,
-      "w": 536,
-      "h": 1536
-    },
-    "C": {
-      "x": 584,
-      "y": 24,
-      "w": 536,
-      "h": 1040
-    },
-    "D": {
-      "x": 1144,
-      "y": 128,
-      "w": 400,
-      "h": 536
-    },
-    "E": {
-      "x": 1144,
-      "y": 680,
-      "w": 400,
-      "h": 384
-    },
-    "SP": {
-      "x": 1968,
-      "y": 336,
-      "w": 200,
-      "h": 152
-    },
-    "LP": {
-      "x": 584,
-      "y": 1088,
-      "w": 640,
-      "h": 608
-    },
-    "G": {
-      "x": 1248,
-      "y": 1088,
-      "w": 528,
-      "h": 608
-    }
+    "E": [
+      [
+        "ENC",
+        "LS1",
+        "U9"
+      ],
+      [
+        "X6@E",
+        "X10@E",
+        null
+      ]
+    ],
+    "D": [
+      [
+        "X4",
+        null
+      ],
+      [
+        "U6",
+        "U7"
+      ],
+      [
+        "X26@D",
+        "X27@D"
+      ]
+    ],
+    "AB": [
+      [
+        "X2",
+        "GND",
+        "F1",
+        "F8",
+        "X5"
+      ],
+      [
+        "U1",
+        "F7",
+        "U3",
+        "U2",
+        "X31@AB"
+      ],
+      [
+        null,
+        "Q1",
+        null,
+        null,
+        "X25@AB"
+      ],
+      [
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6"
+      ]
+    ],
+    "C": [
+      [
+        "U8",
+        "X6@C",
+        "X10@C",
+        "X26@C",
+        "X27@C"
+      ],
+      [
+        [
+          "X31@C",
+          "X25@C"
+        ],
+        "U4",
+        "U5",
+        [
+          "X7",
+          "X8",
+          "X11"
+        ],
+        [
+          "X12",
+          "X13",
+          "X14"
+        ]
+      ],
+      [
+        null,
+        "X28@C",
+        "X29@C",
+        "X30@C",
+        null
+      ]
+    ],
+    "SP": [
+      [
+        "U15",
+        "U16"
+      ],
+      [
+        "U10",
+        null
+      ],
+      [
+        "U17",
+        "U18"
+      ]
+    ],
+    "LP": [
+      [
+        "U13",
+        "U14",
+        "M3",
+        "U12",
+        "M5"
+      ],
+      [
+        "M1",
+        "M2",
+        "U11",
+        "M4",
+        "M6"
+      ]
+    ],
+    "G": [
+      [
+        "X28@G",
+        "X29@G",
+        "X30@G",
+        "X32",
+        "X33"
+      ],
+      [
+        "Q8",
+        "Q9",
+        "Q11",
+        null,
+        null
+      ],
+      [
+        "X17",
+        "X18",
+        "X19",
+        "X22",
+        "X23"
+      ]
+    ]
+  },
+  "connector_sides": {
+    "X31@AB": "R",
+    "X25@AB": "R",
+    "X31@C": "L",
+    "X25@C": "L",
+    "X26@C": "T",
+    "X27@C": "T",
+    "X6@C": "T",
+    "X10@C": "T",
+    "X26@D": "B",
+    "X27@D": "B",
+    "X6@E": "B",
+    "X10@E": "B",
+    "X28@C": "B",
+    "X29@C": "B",
+    "X30@C": "B",
+    "X28@G": "T",
+    "X29@G": "T",
+    "X30@G": "T"
+  },
+  "wall": {
+    "left": [
+      "X1"
+    ],
+    "bottom": [
+      "X15",
+      "X16",
+      "X20",
+      "X21"
+    ]
+  },
+  "outside": {
+    "top": [
+      "PANEL"
+    ],
+    "left": [
+      "PSU"
+    ],
+    "right": [
+      "T1",
+      "T2",
+      "T3",
+      "L1",
+      "L2",
+      "LEAK"
+    ],
+    "bottom": [
+      "CO2V",
+      "MIST",
+      "CIRC",
+      "ATO",
+      "FERT",
+      "HEATER",
+      "PELT",
+      "FAN"
+    ]
   },
   "parts": {
     "PSU": {
       "type": "psu",
       "group": "A",
-      "x": 48,
-      "y": 40,
       "label": "Power supply",
       "sub": "Meanwell GST220A12, 12 V / 15 A",
       "prio": "1",
@@ -63,67 +236,43 @@
     },
     "X1": {
       "type": "jack",
-      "x": 288,
-      "y": 48,
       "sub": "Power supply socket"
     },
     "X2": {
       "type": "terminal",
-      "x": 432,
-      "y": 192,
       "sub": "Power input + star point"
     },
     "F1": {
-      "type": "fuse",
-      "x": 48,
-      "y": 248
+      "type": "fuse"
     },
     "U1": {
       "type": "pololu",
-      "x": 48,
-      "y": 336,
       "sub": "Buck 12 → 5 V"
     },
     "F8": {
-      "type": "fuse",
-      "x": 296,
-      "y": 352
+      "type": "fuse"
     },
     "F7": {
-      "type": "fuse",
-      "x": 296,
-      "y": 432
+      "type": "fuse"
     },
     "F2": {
-      "type": "fuse",
-      "x": 328,
-      "y": 936
+      "type": "fuse"
     },
     "F3": {
-      "type": "fuse",
-      "x": 328,
-      "y": 1024
+      "type": "fuse"
     },
     "F4": {
-      "type": "fuse",
-      "x": 328,
-      "y": 1120
+      "type": "fuse"
     },
     "F5": {
-      "type": "fuse",
-      "x": 328,
-      "y": 1208
+      "type": "fuse"
     },
     "F6": {
-      "type": "fuse",
-      "x": 328,
-      "y": 1296
+      "type": "fuse"
     },
     "GND": {
       "type": "gnd",
       "group": "A",
-      "x": 48,
-      "y": 1560,
       "label": "Ground (GND)",
       "sub": "Star point at X2 minus",
       "prio": "1",
@@ -132,67 +281,47 @@
     },
     "Q1": {
       "type": "to220",
-      "x": 440,
-      "y": 800,
       "sub": "Main switch (high side)"
     },
     "U3": {
       "type": "to92",
-      "x": 200,
-      "y": 656,
       "sub": "3.3 V watchdog"
     },
     "U2": {
       "type": "dip",
-      "x": 360,
-      "y": 640,
       "pins": 8,
       "sub": "Watchdog"
     },
     "U4": {
-      "type": "devkit",
-      "x": 608,
-      "y": 544
+      "type": "devkit"
     },
     "U5": {
       "type": "dip",
-      "x": 960,
-      "y": 576,
       "pins": 28,
       "sub": "I/O expander"
     },
     "U6": {
       "type": "dip",
-      "x": 1200,
-      "y": 200,
       "pins": 20,
       "sub": "Level shifter"
     },
     "U7": {
       "type": "dip",
-      "x": 1200,
-      "y": 472,
       "pins": 20,
       "sub": "Level shifter"
     },
     "X4": {
       "type": "boxheader",
-      "x": 1424,
-      "y": 288,
       "sub": "HUB75"
     },
     "X5": {
       "type": "jst",
-      "x": 464,
-      "y": 352,
       "poles": 2,
       "sub": "Matrix power"
     },
     "PANEL": {
       "type": "panel",
       "group": "D",
-      "x": 1576,
-      "y": 320,
       "label": "LED matrix",
       "sub": "Houkem P1.25 64×32",
       "prio": "1",
@@ -203,8 +332,6 @@
     "ENC": {
       "type": "knob",
       "group": "E",
-      "x": 1176,
-      "y": 728,
       "label": "Rotary encoder",
       "sub": "Elma E33-VT6C2, 32 detents",
       "prio": "2",
@@ -214,22 +341,16 @@
     },
     "LS1": {
       "type": "piezo",
-      "x": 1176,
-      "y": 880,
       "sub": "Piezo sounder"
     },
     "X7": {
-      "type": "header",
-      "x": 792,
-      "y": 72,
+      "type": "jst",
       "poles": 3,
       "sub": "Temp. 1"
     },
     "T1": {
       "type": "probe",
       "group": "F",
-      "x": 1992,
-      "y": 48,
       "label": "Temperature probe 1",
       "sub": "DS18B20 (KIT0021)",
       "prio": "4",
@@ -238,17 +359,13 @@
       "docs": "hardware_design/sensors/temperature.md"
     },
     "X8": {
-      "type": "header",
-      "x": 888,
-      "y": 72,
+      "type": "jst",
       "poles": 3,
       "sub": "Temp. 2"
     },
     "T2": {
       "type": "probe",
       "group": "F",
-      "x": 1992,
-      "y": 144,
       "label": "Temperature probe 2",
       "sub": "DS18B20 (KIT0021)",
       "prio": "4",
@@ -259,8 +376,6 @@
     "T3": {
       "type": "probe",
       "group": "F",
-      "x": 1992,
-      "y": 240,
       "label": "Heat-sink sensor",
       "sub": "DS18B20",
       "prio": "6",
@@ -270,45 +385,33 @@
     },
     "U8": {
       "type": "module",
-      "x": 616,
-      "y": 64,
       "sub": "RTC DS3231",
       "color": "#1f6fb2"
     },
     "U9": {
       "type": "module",
-      "x": 1352,
-      "y": 736,
       "sub": "Light sensor VEML7700",
       "color": "#1d1d1f"
     },
     "X11": {
-      "type": "header",
-      "x": 952,
-      "y": 200,
+      "type": "jst",
       "poles": 4,
       "sub": "Conductivity"
     },
     "U10": {
       "type": "module",
-      "x": 1992,
-      "y": 384,
       "sub": "Conductivity EZO-EC",
       "on_cable": true,
       "color": "#2b2b2b"
     },
     "X12": {
-      "type": "header",
-      "x": 616,
-      "y": 200,
+      "type": "jst",
       "poles": 3,
       "sub": "Level sensor 1"
     },
     "L1": {
       "type": "level",
       "group": "F",
-      "x": 1992,
-      "y": 528,
       "label": "Level sensor 1",
       "sub": "SEN0205, target level",
       "prio": "4",
@@ -317,17 +420,13 @@
       "docs": "hardware_design/sensors/water_level.md"
     },
     "X13": {
-      "type": "header",
-      "x": 728,
-      "y": 200,
+      "type": "jst",
       "poles": 3,
       "sub": "Level sensor 2"
     },
     "L2": {
       "type": "level",
       "group": "F",
-      "x": 1992,
-      "y": 624,
       "label": "Level sensor 2",
       "sub": "SEN0205, overfill protection",
       "prio": "4",
@@ -336,17 +435,13 @@
       "docs": "hardware_design/sensors/water_level.md"
     },
     "X14": {
-      "type": "header",
-      "x": 840,
-      "y": 200,
+      "type": "jst",
       "poles": 3,
       "sub": "Leak"
     },
     "LEAK": {
       "type": "leak",
       "group": "F",
-      "x": 1992,
-      "y": 720,
       "label": "Leak sensor",
       "sub": "Adafruit 4965",
       "prio": "4",
@@ -356,21 +451,15 @@
     },
     "M1": {
       "type": "d4184",
-      "x": 608,
-      "y": 1136,
       "sub": "CO2"
     },
     "X15": {
       "type": "jack",
-      "x": 1816,
-      "y": 1120,
       "sub": "“CO2”"
     },
     "CO2V": {
       "type": "valve",
       "group": "G",
-      "x": 1904,
-      "y": 1112,
       "label": "CO2 solenoid valve",
       "sub": "12 V, flyback diode D4",
       "prio": "2",
@@ -380,33 +469,24 @@
     },
     "M2": {
       "type": "d4184",
-      "x": 608,
-      "y": 1264,
       "sub": "Fogger"
     },
     "U13": {
       "type": "module",
-      "x": 832,
-      "y": 1136,
-      "sub": "Current fogger"
+      "sub": "Current fogger",
+      "on_cable": true
     },
     "U11": {
       "type": "pololu",
-      "x": 832,
-      "y": 1264,
       "sub": "Boost 12 → 24 V"
     },
     "X16": {
       "type": "jack",
-      "x": 1816,
-      "y": 1232,
       "sub": "“FOG 24 V”"
     },
     "MIST": {
       "type": "mist",
       "group": "G",
-      "x": 1904,
-      "y": 1224,
       "label": "Fogger",
       "sub": "DOOA Mistflow, 24 V",
       "prio": "3",
@@ -416,28 +496,21 @@
     },
     "M3": {
       "type": "d4184",
-      "x": 608,
-      "y": 1392,
       "sub": "Circulation pump"
     },
     "U14": {
       "type": "module",
-      "x": 832,
-      "y": 1392,
-      "sub": "Current pump"
+      "sub": "Current pump",
+      "on_cable": true
     },
     "X17": {
       "type": "jst",
-      "x": 1560,
-      "y": 1136,
       "poles": 2,
       "sub": "Pump"
     },
     "CIRC": {
       "type": "pump",
       "group": "G",
-      "x": 1904,
-      "y": 1336,
       "label": "Circulation pump",
       "sub": "5 V, safe state: on",
       "prio": "3",
@@ -447,27 +520,19 @@
     },
     "M4": {
       "type": "d4184",
-      "x": 608,
-      "y": 1520,
       "sub": "Heater"
     },
     "X20": {
       "type": "jack",
-      "x": 1816,
-      "y": 1448,
       "sub": "Heater 1"
     },
     "X21": {
       "type": "jack",
-      "x": 1816,
-      "y": 1544,
       "sub": "Heater 2"
     },
     "HEATER": {
       "type": "heater",
       "group": "G",
-      "x": 1904,
-      "y": 1472,
       "label": "Heater",
       "sub": "Nissō, 12 V",
       "prio": "6",
@@ -477,28 +542,20 @@
     },
     "U12": {
       "type": "pololu",
-      "x": 832,
-      "y": 1520,
       "sub": "Buck 12 → 6 V"
     },
     "Q9": {
       "type": "to220",
-      "x": 1280,
-      "y": 1136,
       "sub": "ATO switch"
     },
     "X18": {
-      "type": "header",
-      "x": 1392,
-      "y": 1168,
+      "type": "jst",
       "poles": 3,
       "sub": "ATO"
     },
     "ATO": {
       "type": "pump",
       "group": "G",
-      "x": 2120,
-      "y": 1112,
       "label": "ATO pump",
       "sub": "DFR0523, 6 V",
       "prio": "4",
@@ -508,22 +565,26 @@
     },
     "Q11": {
       "type": "to220",
-      "x": 1280,
-      "y": 1312,
       "sub": "Fertilizer switch"
     },
+    "X32": {
+      "type": "jst",
+      "poles": 4,
+      "sub": "Current fogger"
+    },
+    "X33": {
+      "type": "jst",
+      "poles": 4,
+      "sub": "Current pump"
+    },
     "X19": {
-      "type": "header",
-      "x": 1392,
-      "y": 1344,
+      "type": "jst",
       "poles": 3,
       "sub": "Fertilizer"
     },
     "FERT": {
       "type": "pump",
       "group": "G",
-      "x": 2120,
-      "y": 1224,
       "label": "Fertilizer pump",
       "sub": "DFR0523, 6 V",
       "prio": "4",
@@ -533,27 +594,19 @@
     },
     "M5": {
       "type": "d4184",
-      "x": 1040,
-      "y": 1264,
       "sub": "Peltier (stage 3)"
     },
     "M6": {
       "type": "bts7960",
-      "x": 1040,
-      "y": 1392,
       "sub": "H-bridge (stage 4)"
     },
     "X22": {
       "type": "terminal",
-      "x": 1560,
-      "y": 1312,
       "sub": "Peltier"
     },
     "PELT": {
       "type": "peltier",
       "group": "G",
-      "x": 2120,
-      "y": 1336,
       "label": "Peltier cooler",
       "sub": "DYT AQ-75C, converted",
       "prio": "6",
@@ -563,22 +616,46 @@
     },
     "X23": {
       "type": "header",
-      "x": 1560,
-      "y": 1488,
       "poles": 4,
       "sub": "Fan"
     },
     "FAN": {
       "type": "fan",
       "group": "G",
-      "x": 2120,
-      "y": 1472,
       "label": "Fan",
       "sub": "Noctua, 12 V PWM",
       "prio": "6",
       "external": true,
       "info": "Heat-sink fan of the Peltier. Ground permanently to GND, never to PELT− (E98).",
       "docs": "hardware_design/actuators/cooling.md"
+    },
+    "Q8": {
+      "type": "to92",
+      "sub": "Pump cut-off"
+    },
+    "U15": {
+      "type": "module",
+      "sub": "Adapter temp. 1",
+      "on_cable": true,
+      "color": "#2f6db5"
+    },
+    "U16": {
+      "type": "module",
+      "sub": "Adapter temp. 2",
+      "on_cable": true,
+      "color": "#2f6db5"
+    },
+    "U17": {
+      "type": "module",
+      "sub": "Adapter level 1",
+      "on_cable": true,
+      "color": "#2f6db5"
+    },
+    "U18": {
+      "type": "module",
+      "sub": "Adapter level 2",
+      "on_cable": true,
+      "color": "#2f6db5"
     }
   },
   "owners": {
@@ -588,7 +665,6 @@
     "Q5": "LS1",
     "Q6": "LS1",
     "Q7": "LS1",
-    "Q8": "M3",
     "Q10": "Q9",
     "Q12": "Q11",
     "Q13": "X23",
@@ -646,10 +722,6 @@
     [
       "DS18B20 no\\. 2",
       "T2"
-    ],
-    [
-      "Bus 2",
-      "X8"
     ],
     [
       "[Ll]evel sensor 1",
@@ -734,7 +806,7 @@
     {
       "from": "X14",
       "to": "LEAK",
-      "label": "Cable to the backpack bottom",
+      "label": "Cable JST-XH ↔ Dupont socket 3-pin (S, +, −), to the backpack bottom",
       "prio": "4"
     },
     {
@@ -758,13 +830,13 @@
     {
       "from": "X18",
       "to": "ATO",
-      "label": "Adapter cable of the pump (D, +, −)",
+      "label": "Cable JST-XH ↔ PH2.0 3-pin (D, +, −)",
       "prio": "4"
     },
     {
       "from": "X19",
       "to": "FERT",
-      "label": "Adapter cable of the pump (D, +, −)",
+      "label": "Cable JST-XH ↔ PH2.0 3-pin (D, +, −)",
       "prio": "4"
     },
     {
@@ -790,6 +862,36 @@
       "to": "FAN",
       "label": "Fan connector 4-pin",
       "prio": "6"
+    },
+    {
+      "from": "U15",
+      "to": "T1",
+      "label": "Probe cable of the KIT0021, to the screw terminals of the adapter",
+      "prio": "4"
+    },
+    {
+      "from": "U16",
+      "to": "T2",
+      "label": "Probe cable of the KIT0021, to the screw terminals of the adapter",
+      "prio": "4"
+    },
+    {
+      "from": "U16",
+      "to": "T3",
+      "label": "Cable of the heat-sink sensor, to the screw terminals of the adapter U16",
+      "prio": "6"
+    },
+    {
+      "from": "U17",
+      "to": "L1",
+      "label": "Sensor cable of the SEN0205",
+      "prio": "4"
+    },
+    {
+      "from": "U18",
+      "to": "L2",
+      "label": "Sensor cable of the SEN0205",
+      "prio": "4"
     }
   ]
 }
