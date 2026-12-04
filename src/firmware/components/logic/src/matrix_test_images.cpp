@@ -2,6 +2,8 @@
 
 #include <cstdint>
 
+#include "logic/matrix_power.h"
+
 namespace logic::matrix {
 
 namespace {
@@ -120,6 +122,17 @@ int next_test_depth_bits(int depth_bits) {
     case 6: return 8;
     default: return 4;
   }
+}
+
+std::uint32_t encode_saved_depth(int depth_bits) {
+  return kSavedDepthMark | (static_cast<std::uint32_t>(depth_bits) & 0xFFFFu);
+}
+
+int decode_saved_depth(std::uint32_t saved, bool display_test) {
+  if (!display_test) return kColorDepthBits;
+  if ((saved & 0xFFFF0000u) != kSavedDepthMark) return kColorDepthBits;
+  const int depth = static_cast<int>(saved & 0xFFFFu);
+  return is_test_depth_bits(depth) ? depth : kColorDepthBits;
 }
 
 void draw_running_line(int step, Frame& frame) {

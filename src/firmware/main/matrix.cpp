@@ -15,6 +15,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "logic/console_line.h"
+#include "logic/matrix_test_images.h"
 #include "pins.h"
 #include "soc/gpio_sig_map.h"
 
@@ -101,9 +102,15 @@ bool start(int depth_bits) {
   cfg.latch_blanking = lm::kLatchBlanking;
   cfg.clkphase = false;  // with true, red and green land one step off
   cfg.min_refresh_rate = lm::kMinRefreshHz;
-  // E228, other depths only in the display test (#269). At 6 or 8 bits the
-  // library shortens the lowest bit planes: no frame then lights longer than
-  // full white with the same window, and the model caps full white.
+  // E228, other depths only in the display test (#269). A depth the test
+  // does not offer starts with E228's 4 bits, never as a cast value.
+  //
+  // The current limit (FW-H05) holds at 6 and 8 bits as well: at the same
+  // depth and OE window no frame lights longer than full white, and full
+  // white lights only 15.75/17 = 0.926 (6 bits) or 15.9375/19 = 0.84
+  // (8 bits) as long as at 4 bits, because the library shortens the lowest
+  // bit planes. At 24 clocks that is at most about 1.00 A and 0.91 A.
+  if (!lm::is_test_depth_bits(depth_bits)) depth_bits = lm::kColorDepthBits;
   cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(depth_bits));
 
   auto* candidate = new (std::nothrow) MatrixPanel_I2S_DMA(cfg);

@@ -44,4 +44,16 @@ void draw_fades(std::uint32_t ms, Frame& frame);
 int next_test_depth_bits(int depth_bits);
 bool is_test_depth_bits(int depth_bits);
 
+// The depth chosen with the key `d` survives the software restart in memory
+// that the start does not clear (#269). After power-on that memory holds
+// anything: only a value with kSavedDepthMark in the upper 16 bits and a
+// depth of the test in the lower 16 bits counts.
+inline constexpr std::uint32_t kSavedDepthMark = 0x5A1D0000u;
+// The value to keep for `depth_bits`, which must be a depth of the test.
+std::uint32_t encode_saved_depth(int depth_bits);
+// The color depth for the start of the matrix: the saved one when the
+// display test is built in (`display_test`) and `saved` is valid, else
+// E228's kColorDepthBits. The normal firmware always gets 4 bits.
+int decode_saved_depth(std::uint32_t saved, bool display_test);
+
 }  // namespace logic::matrix
