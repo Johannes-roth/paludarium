@@ -3,6 +3,7 @@
 // current limit (FW-H05) and the test images of the display test.
 #include <gtest/gtest.h>
 
+#include <cstdint>
 #include <set>
 #include <utility>
 
@@ -367,4 +368,30 @@ TEST(MatrixDepth, E228_display_test_switches_between_4_6_and_8_bits) {
   EXPECT_FALSE(is_test_depth_bits(10));
   EXPECT_FALSE(is_test_depth_bits(12));
   EXPECT_FALSE(is_test_depth_bits(-1));
+}
+
+TEST(MatrixDepth, E228_saved_depth_survives_the_restart_in_the_display_test) {
+  for (int depth : {4, 6, 8}) EXPECT_EQ(decode_saved_depth(encode_saved_depth(depth), true), depth);
+  // The mark is in the value, so that power-on noise does not count.
+  EXPECT_EQ(encode_saved_depth(6), 0x5A1D0006u);
+}
+
+TEST(MatrixDepth, E228_invalid_saved_depth_starts_with_4_bits) {
+  // After power-on the memory holds anything.
+  EXPECT_EQ(decode_saved_depth(0x00000000u, true), kColorDepthBits);
+  EXPECT_EQ(decode_saved_depth(0xFFFFFFFFu, true), kColorDepthBits);
+  EXPECT_EQ(decode_saved_depth(0x00000008u, true), kColorDepthBits);  // depth without mark
+  EXPECT_EQ(decode_saved_depth(0x5A1E0008u, true), kColorDepthBits);  // mark off by one bit
+  // The mark with a depth the test does not offer.
+  EXPECT_EQ(decode_saved_depth(0x5A1D0000u, true), kColorDepthBits);
+  EXPECT_EQ(decode_saved_depth(0x5A1D0005u, true), kColorDepthBits);
+  EXPECT_EQ(decode_saved_depth(0x5A1D000Cu, true), kColorDepthBits);
+  EXPECT_EQ(decode_saved_depth(0x5A1DFFFFu, true), kColorDepthBits);
+  EXPECT_EQ(decode_saved_depth(0x5A1D0106u, true), kColorDepthBits);  // stray bit above the depth
+}
+
+TEST(MatrixDepth, E228_normal_firmware_always_starts_with_4_bits) {
+  EXPECT_EQ(kColorDepthBits, 4);
+  for (std::uint32_t saved : {0x00000000u, 0xFFFFFFFFu, 0x5A1D0004u, 0x5A1D0006u, 0x5A1D0008u})
+    EXPECT_EQ(decode_saved_depth(saved, false), 4);
 }

@@ -6,6 +6,7 @@
 #include "display_test.h"
 
 #include "logic/matrix_power.h"
+#include "logic/matrix_test_images.h"
 #include "sdkconfig.h"
 
 #ifdef CONFIG_PAL_DISPLAY_TEST
@@ -41,10 +42,8 @@ std::uint64_t image_since = 0;  // ms, for the fades
 int oe_clocks = 4;  // starts low on purpose, 1 to 24
 lm::WhiteBalance balance = lm::kWhiteBalance;
 
-// The color depth chosen with `d` survives the software restart in memory
-// that the start does not clear. After power-on that memory holds anything:
-// only a value with the mark and a depth of the test counts.
-constexpr std::uint32_t kDepthMark = 0x5A1D0000u;
+// The color depth chosen with `d`, kept over the software restart in memory
+// that the start does not clear (lm::decode_saved_depth).
 RTC_NOINIT_ATTR std::uint32_t saved_depth;
 
 std::uint64_t uptime_ms() { return static_cast<std::uint64_t>(esp_timer_get_time() / 1000); }
@@ -127,8 +126,7 @@ void handle_key(char key) {
       restart();
     case 'd':
       // #269: another color depth needs a new start of the library.
-      saved_depth = kDepthMark | static_cast<std::uint32_t>(
-                                     lm::next_test_depth_bits(matrix::status().depth_bits));
+      saved_depth = lm::encode_saved_depth(lm::next_test_depth_bits(matrix::status().depth_bits));
       restart();
     case 'h': hang("task");
     case 'H': hang("irq");
@@ -177,12 +175,7 @@ void run() {
   }
 }
 
-int depth_bits() {
-  const std::uint32_t saved = saved_depth;
-  const int depth = static_cast<int>(saved & 0xFFFFu);
-  if ((saved & 0xFFFF0000u) == kDepthMark && lm::is_test_depth_bits(depth)) return depth;
-  return lm::kColorDepthBits;
-}
+int depth_bits() { return lm::decode_saved_depth(saved_depth, true); }
 
 }  // namespace display_test
 
@@ -190,7 +183,7 @@ int depth_bits() {
 
 namespace display_test {
 void run() {}
-int depth_bits() { return logic::matrix::kColorDepthBits; }
+int depth_bits() { return logic::matrix::decode_saved_depth(0, false); }
 }  // namespace display_test
 
 #endif  // CONFIG_PAL_DISPLAY_TEST

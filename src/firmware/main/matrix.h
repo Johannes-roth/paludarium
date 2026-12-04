@@ -25,7 +25,7 @@ struct Status {
 // run. The matrix stays dark until the first show(). Returns false when the
 // library could not start: OE then stays High and the matrix dark.
 // `depth_bits` is E228's 4 bits; only the display test asks for 6 or 8 to
-// compare (#269).
+// compare (#269). Any other value starts with 4 bits.
 bool start(int depth_bits = logic::matrix::kColorDepthBits);
 
 // Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 24),
