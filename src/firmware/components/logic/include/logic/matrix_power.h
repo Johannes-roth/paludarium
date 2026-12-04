@@ -1,5 +1,5 @@
 // Color depth, white balance and the current limit of the LED matrix
-// (FW-H05, E228).
+// (FW-H05, E228, E231).
 //
 // The output layer (main/matrix.cpp) asks this file how long OE may light
 // for a given frame, so that the matrix never draws more than about 1.5 A.
