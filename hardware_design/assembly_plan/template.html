@@ -14,7 +14,7 @@
   --line: #d3d9d4;
   --accent: #0e6e78;
   --accent-soft: #dceff0;
-  --warn: #a35a00;
+  --warn: #a35a00; --wire3: #c62828;
   --warn-soft: #fdf0dc;
   --ok: #2b7a4b;
   /* Link colors by voltage */
@@ -30,13 +30,13 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --bg: #101518; --surface: #171e22; --zone: #141b1e; --ink: #e2e8e5; --muted: #95a29c; --line: #2a353a;
-  --accent: #52c1cb; --accent-soft: #163339; --warn: #f0a443; --warn-soft: #33270f; --ok: #5fc48a;
+  --accent: #52c1cb; --accent-soft: #163339; --warn: #f0a443; --warn-soft: #33270f; --wire3: #ff6b6b; --ok: #5fc48a;
   --w24: #c58ae4; --w12: #ff6a5e; --w6: #f39a4b; --w5: #f0c94a; --w33: #6ea8ff;
   --sig: #5bc88d; --gnd: #a9b0b4; --cable: #7b837f; --plastic: #c9c5bc; --glass: #9fb9c2;
   color-scheme: dark } }
 :root[data-theme="dark"] {
   --bg: #101518; --surface: #171e22; --zone: #141b1e; --ink: #e2e8e5; --muted: #95a29c; --line: #2a353a;
-  --accent: #52c1cb; --accent-soft: #163339; --warn: #f0a443; --warn-soft: #33270f; --ok: #5fc48a;
+  --accent: #52c1cb; --accent-soft: #163339; --warn: #f0a443; --warn-soft: #33270f; --wire3: #ff6b6b; --ok: #5fc48a;
   --w24: #c58ae4; --w12: #ff6a5e; --w6: #f39a4b; --w5: #f0c94a; --w33: #6ea8ff;
   --sig: #5bc88d; --gnd: #a9b0b4; --cable: #7b837f; --plastic: #c9c5bc; --glass: #9fb9c2;
   color-scheme: dark }
@@ -144,10 +144,17 @@ a { color: var(--accent); }
 /* From 1 A: link with a border in the warning color (“not via the breadboard”) */
 .link path.border { fill: none; stroke: var(--warn); stroke-linecap: round; stroke-linejoin: round; }
 .link path.border.inner { stroke: var(--zone); }
-.no-high-current .link path.border { display: none; }
+.no-high-current .link path.border.b1 { display: none; }
+/* From 3 A: border in red (“wire, not a copper trace or board connector”, E229). Replaces the 1 A border on these links */
+.link path.border.b3 { stroke: var(--wire3); }
+.no-wire3 .link path.border.b3 { display: none; }
+.wire3 .link path.border.b1.over3 { display: none; }
+.no-high-current.no-wire3 .link path.border.inner { display: none; }
+.no-high-current .link path.border.inner.under3 { display: none; }
 .badge.gnd.hi rect { stroke: var(--warn); stroke-width: 2.2; fill: var(--warn-soft); }
 .no-high-current .badge.gnd.hi rect { stroke: var(--gnd); stroke-width: 1.2; fill: var(--surface); }
 .sw.border { position: relative; border-top-width: 3px; box-shadow: 0 -3px 0 1px var(--zone), 0 -3px 0 3px var(--warn); margin-top: 4px; }
+.sw.border.b3 { box-shadow: 0 -3px 0 1px var(--zone), 0 -3px 0 3px var(--wire3); }
 .hi-pill { display: inline-block; font: 600 11px var(--f-mono); border-radius: 6px; padding: 1px 6px; background: var(--warn-soft); color: var(--warn); white-space: nowrap; }
 .hiwarn { margin: 12px 0 0; padding: 8px 10px; border-radius: 8px; background: var(--warn-soft); color: var(--ink); font-size: 13px; line-height: 1.5; }
 .hiwarn b { color: var(--warn); }
@@ -205,7 +212,8 @@ a { color: var(--accent); }
     <div class="tgroup"><span class="tlabel">Links</span><span id="kindTogs" class="tgroup"></span></div>
     <div class="tgroup"><span class="tlabel">Routing</span><div class="seg" id="viewSeg"><button type="button" data-v="orthogonal">orthogonal</button><button type="button" data-v="curved">curved</button></div>
       <button class="tog" id="badgesTog" type="button" title="Hide the 5 V and 3.3 V links and show them as a badge on the part">5 V / 3.3 V as badge</button>
-      <button class="tog" id="highCurrentTog" type="button" title="Mark links from approx. 1 A with a border: not via the breadboard, wire directly">mark from 1 A</button></div>
+      <button class="tog" id="highCurrentTog" type="button" title="Mark links from approx. 1 A with a border: not via the breadboard, wire directly">mark from 1 A</button>
+      <button class="tog" id="wire3Tog" type="button" title="Mark links from approx. 3 A with a red border: wire, not over a copper trace or a board connector (E229)">wire from 3 A</button></div>
     <div class="tgroup"><span class="tlabel">Filtered out</span><div class="seg" id="modeSeg"><button type="button" data-m="fade">dim</button><button type="button" data-m="hide">hide</button></div></div>
   </div></div>
   <main class="stage">
@@ -416,12 +424,14 @@ function badgesOf(id) {
   return out;
 }
 const fmtA = a => (a < 1 ? (a * 1000).toLocaleString("en-US", { maximumFractionDigits: 0 }) + " mA" : a.toLocaleString("en-US", { maximumFractionDigits: 2 }) + " A");
+const WIRE_A = 3;   // copper traces and board connectors up to approx. 3 A (E229)
 const HIGH_CURRENT_TXT = "Not via the breadboard: its contacts and jumpers usually carry only approx. 1 A. Wire directly, with the cross-section of the connection (E86)";
 function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); return d.length ? String(Math.min(...d)) : (ps.includes("Option") ? "Option" : ps.includes("Spare") ? "Spare" : ""); }
 
 /* ---------- State ---------- */
-const GROUPS = Object.keys(DATA.boards);   // boards and plates (E229), plus “Out”
-let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "orthogonal", badges: false, highCurrent: true, sel: null };
+const GROUPS = Object.keys(DATA.boards).filter(g => DATA.zones[g]);   // boards and plates with a zone (E229). Wall and outside have no button
+const boardOn = b => GROUPS.includes(b) ? S.groups[b] : GROUPS.every(x => S.groups[x]);
+let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "orthogonal", badges: false, highCurrent: true, wire3: true, sel: null };
 try { const saved = JSON.parse(localStorage.getItem("assembly_plan") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
 const save = () => { try { localStorage.setItem("assembly_plan", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
 
@@ -438,7 +448,9 @@ function build() {
     const route = S.badges ? e.route_badges : e.route;
     const d = S.view === "orthogonal" && route ? orthoPath(route) : pathFor(pa, pb), sw = widthOf(e);
     const tip = (e.kind === "cable" ? e.label : e.connections.map(no => `${no}: ${CONNECTIONS[no].signal}`).join("\n")) + (e.high_current ? "\n⚠ " + HIGH_CURRENT_TXT : "");
-    const border = e.high_current ? `<path class="border" d="${d}" stroke-width="${sw + 5}"/><path class="border inner" d="${d}" stroke-width="${sw + 1.6}"/>` : "";
+    const over3 = (e.current || 0) >= WIRE_A;
+    const border = e.high_current ? (over3 ? `<path class="border b3" d="${d}" stroke-width="${sw + 5}"/>` : "") +
+      `<path class="border b1${over3 ? " over3" : ""}" d="${d}" stroke-width="${sw + 5}"/><path class="border inner${over3 ? "" : " under3"}" d="${d}" stroke-width="${sw + 1.6}"/>` : "";
     const marks = [e.from_pin && pinPos(a, e.from_pin), e.to_pin && pinPos(b, e.to_pin)].filter(Boolean).map(p => `<circle class="pinmark" cx="${p.x}" cy="${p.y}" r="2.6"/>`).join("");
     return `<g class="link" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title>${border}<path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
   }).join("");
@@ -469,11 +481,11 @@ function drawBadges(n) {
 
 /* ---------- Filter ---------- */
 const prioOK = p => /^\d$/.test(p) ? +p <= S.prio : (p === "Option" || p === "Spare") ? S.option : true;
-const partOn = n => prioOK(n.prio || "") && S.groups[n.board];
+const partOn = n => prioOK(n.prio || "") && boardOn(n.board);
 function apply() {
   const linkOn = {}, touched = new Set();
   for (const e of LINKS) {
-    const on = S.kinds[e.kind] && !(S.badges && e.supply) && prioOK(e.prio) && (S.groups[N[e.from].board] || S.groups[N[e.to].board]) && prioOK(N[e.from].prio || "") && prioOK(N[e.to].prio || "");
+    const on = S.kinds[e.kind] && !(S.badges && e.supply) && prioOK(e.prio) && (boardOn(N[e.from].board) || boardOn(N[e.to].board)) && prioOK(N[e.from].prio || "") && prioOK(N[e.to].prio || "");
     linkOn[e.id] = on; if (on) { touched.add(e.from); touched.add(e.to); }
   }
   let focus = null;
@@ -507,6 +519,9 @@ function apply() {
   document.getElementById("badgesTog").classList.toggle("on", S.badges);
   document.getElementById("highCurrentTog").classList.toggle("on", S.highCurrent);
   document.body.classList.toggle("no-high-current", !S.highCurrent);
+  document.getElementById("wire3Tog").classList.toggle("on", S.wire3);
+  document.body.classList.toggle("wire3", S.wire3);
+  document.body.classList.toggle("no-wire3", !S.wire3);
   document.querySelectorAll(".badge").forEach(el => el.classList.toggle("faded", !prioOK(el.dataset.prio || "")));
   save();
 }
@@ -536,6 +551,7 @@ function toolbar() {
   document.getElementById("viewSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.view = b.dataset.v; build(); apply(); } };
   document.getElementById("badgesTog").onclick = () => { S.badges = !S.badges; build(); apply(); };
   document.getElementById("highCurrentTog").onclick = () => { S.highCurrent = !S.highCurrent; apply(); };
+  document.getElementById("wire3Tog").onclick = () => { S.wire3 = !S.wire3; apply(); };
 }
 
 /* ---------- Detail panel ---------- */
@@ -577,6 +593,7 @@ function intro() {
     <span class="bdg v5">5 V</span><span>Badge instead of a 5 V link (switch “as badge”)</span>
     <span class="sw dot" style="border-color:var(--cable)"></span><span>Cable to a device outside</span>
     <span class="sw border" style="border-color:var(--w12)"></span><span><b>Orange border: from approx. 1 A, not via the breadboard.</b> The contacts and jumpers of a breadboard usually carry only approx. 1 A. Wire these connections directly on the breadboard too (E86). Switch “mark from 1 A”</span>
+    <span class="sw border b3" style="border-color:var(--w12)"></span><span><b>Red border: from approx. 3 A, as wire.</b> Not over a copper trace of a board and not over a board connector, but as wire with the cross-section of the connection from solder pad to solder pad (E229). Switch “wire from 3 A”</span>
     <span class="bdg hi">⏚</span><span>Ground with approx. 1 A or more, also not via the breadboard</span></div>
   <p class="sub">Thick lines are power wires, the thickness follows the cross-section. A dot on a chip marks the pin. Where links run together for a stretch, they belong to the same net, e.g. the same pin or the 5 V distribution.</p>
   <h3>Build by prio</h3><p>The numbers at the top dim what is added only in later stages (project plan, file project/project_plan.md).</p>
