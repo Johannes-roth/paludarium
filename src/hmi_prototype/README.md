@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), the structures B and C, the scenarios with time lapse, the tasks with a protocol and the paths in every structure, the type tester with the pixel fonts and loading a font, the icon editor, the sound editor with RTTTL, saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
-decisions: [E56, E59, E60, E61, E62, E63, E64, E65, E220]
+description: "Click prototype of the operation on the device in the browser: its tabs, columns and the panel Emulator, how to operate it with the keys, what each file does, the looks of the matrix including the diffused one, the steps and the brightness of the panel as the firmware shows them with the fade preview, the overview map, zones, page templates and building blocks with their switches, the motion (transitions, easing, presets, slow motion and single frames), the structures B and C, the scenarios with time lapse, the tasks with a protocol and the paths in every structure, the type tester with the pixel fonts and loading a font, the icon editor, the sound editor with RTTTL, saved choices and the marks “decided”, how the tool is to be built in the next steps, and where the prototype chooses because the concept is silent."
+decisions: [E56, E59, E60, E61, E62, E63, E64, E65, E220, E228]
 ---
 # HMI prototype
 
@@ -28,7 +28,7 @@ The keys work even when a control on the side was used last: every control gives
 |---|---|
 | `index.html` | Page with the tabs, the three columns and the matrix, loads the scripts in order |
 | `style.css` | Look of the tool (not of the matrix) |
-| `js/config.js` | Values of the real hardware: resolution, LED pitch, detents, starting values for frame rate and gray levels |
+| `js/config.js` | Values of the real hardware: resolution, LED pitch, detents, starting values for frame rate, color depth and brightness |
 | `js/clock.js` | **The clock** the whole prototype runs on: follows the browser, or slower (slow motion), stands still (pause), moves on by one frame of the panel |
 | `js/ui.js` | Controls of the tool: segmented switch, on/off switch, slider with its value, sections that fold in and out and remember it |
 | `js/url_state.js` | Keeps the open tab and the chosen variants in the address after “#”, so that a link opens the same view |
@@ -37,9 +37,10 @@ The keys work even when a control on the side was used last: every control gives
 | `js/layout.js` | **Zones** (the 32 rows cut into status bar, top, middle, bottom, pagination) and **page templates** (which block sits in which zone) |
 | `js/blocks.js` | **Building blocks:** one drawing function per block, each in the variants of its switch, clipped to its zone. The firmware is to be built the same way later |
 | `js/motion.js` | **Motion:** the easing curves, the end stop, the breathing, and the transitions that put the old and the new page onto the matrix. No DOM, so that it can be tested without a browser |
-| `js/matrix.js` | Frame buffer of 64 × 32 RGB pixels and its drawing: LED look, flat or diffused, brightness and gray levels like the panel |
+| `js/panel_light.js` | The steps and the brightness of the panel as the firmware and its library show them: CIE table, bit planes, OE window, back to sRGB for the screen (#267) |
+| `js/matrix.js` | Frame buffer of 64 × 32 RGB pixels and its drawing: LED look, flat or diffused, with the steps and the brightness of `panel_light.js` |
 | `js/input.js` | Keys, click and mouse wheel become turn (+1/−1) and press |
-| `js/test_scene.js` | Test image: frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder. A view of its own to check the emulator and the hardware limits |
+| `js/test_scene.js` | Test image: frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder, and the fade preview. A view of its own to check the emulator and the hardware limits |
 | `js/fonts.js` | **The fonts:** the list of fonts, measuring, breaking into lines and drawing a text, reading a BDF file, writing a font as a font file. The format of a font is at the top of the file. No DOM, so that it can be tested without a browser |
 | `js/fonts/*.js` | **One file per font,** bitmap data the firmware can take over (E220): `placeholder_3x5.js` (the font since step 1) and the X11 fonts `fixed_4x6.js`, `fixed_5x7.js`, `fixed_5x8.js`, `fixed_6x10.js` ([Type tester](#type-tester)). A further font is a further file and a `<script>` line in `index.html` |
 | `js/font_loader.js` | “Load font” of the type tester: BDF, TTF, OTF, WOFF or a font file of the tool, kept in the browser, and “Save as font file” |
@@ -72,6 +73,7 @@ The keys work even when a control on the side was used last: every control gives
 | `tests/motion_test.js` | Tests of the motion: the curves, the moves of the navigator, slide, cut, level, glide, end stop, waking, the presets and the clock: `node src/hmi_prototype/tests/motion_test.js` |
 | `tests/icon_test.js` | Tests of the icons: the set of the repo, every icon a page names, the icon of a running action, picking the size, the set file written and read back, editing and back to the repo, a new size scaled, the icon on the status page: `node src/hmi_prototype/tests/icon_test.js` |
 | `tests/sound_test.js` | Tests of the sounds: the sets of the repo, the set file written and read back, an event for every sound of the navigator and the device, quiet and louder, detent back, RTTTL in and out, editing, the confirmation after a command: `node src/hmi_prototype/tests/sound_test.js` |
+| `tests/panel_test.js` | Tests of the steps and the brightness of the panel: the steps of the firmware at 4 bits, the transition bits at 6 and 8 bits, the OE window, the default of the matrix, the fade preview: `node src/hmi_prototype/tests/panel_test.js` |
 | `tests/type_test.js` | Tests of the fonts and the type tester: every font file, measuring and breaking, missing characters, reading BDF, a font file written and read back, `interface_texts.js` up to date, the switch “Font” on every page: `node src/hmi_prototype/tests/type_test.js` |
 
 ## Layout of the tool
@@ -84,7 +86,7 @@ The keys work even when a control on the side was used last: every control gives
 | **Overview map** | Every row and page of the structure ([below](#overview-map)). The keys keep operating the prototype here too, the frame on the map shows where the focus goes |
 | **Type & icons** | Two halves, switched at the top of the left column: **Type**, pixel fonts side by side with every interface text, the texts too long for one line in red ([Type tester](#type-tester)), and **Icons**, the icon editor ([Icon editor](#icon-editor)) |
 | **Sound** | The sounds of the piezo, one per event, in the sets A and B, with RTTTL ([below](#sound)). No matrix on this tab |
-| **Test image** | Frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder, to check the emulator and the hardware limits |
+| **Test image** | Frame, color bars, gray ramp, breathing pixel and a dot moved by the encoder, to check the emulator and the hardware limits. The switch *View › Fades* in the left column shows white, orange and blue as a ramp and fading to black in 2 s |
 
 **Three columns,** each column a stack of sections that fold in and out. A closed section shows its current values on the right of its title, the browser remembers which are open. The button “Design options” at the top right hides the right column, e.g. for a wide overview map. The right column is as wide as one drags it at its left edge, from 290 to 760 px, a double click sets it back to 360 px, the browser remembers the width. The window limits it: next to the left column the middle keeps 700 px, room for the matrix at 10 px per LED, so in a window of 1280 px the column is 310 px wide. A window made larger again gives the remembered width back (user, 15.11.2026: the design options were too tight). A row of choices that does not fit there wraps into a second line instead of cutting its labels off.
 
@@ -101,7 +103,11 @@ The keys work even when a control on the side was used last: every control gives
 **Emulator,** a panel under its button in the top bar: how the browser shows the panel, not the design, so not in the columns (user, 13.11.2026). The button shows the look and the size. It closes with Escape, the button or a click outside, the arrow keys keep turning the encoder while it is open.
 
 - **Matrix:** the look LED (round dots with gaps, an LED that is off stays a dark dot), flat (squares, for drawing) or **diffused**: the panel behind a translucent white plastic, the light spreads from round LEDs (user, 13.11.2026). Two sliders for diffused: **Diffusion** (how far the light of one LED spreads, in mm, starting value 0.5 mm) and **Room light** (how bright the plastic itself looks, 0 % is a dark room). An approximation to compare variants, the real look depends on the plastic and its distance to the LEDs and is checked on a sample. Then the size in pixels per LED, or **real size** 80 × 40 mm: calibrate once with a bank card against the screen, the browser keeps the value.
-- **Hardware limits:** frame rate, gray levels (1–8 bit per color) and brightness. Starting values until the test of the matrix with DMA ([led_matrix](../../hardware_design/display_and_controls/led_matrix.md)) gives the real ones. Brightness is applied before the gray levels, so dimming costs levels as on the panel.
+- **Hardware limits:** frame rate, color depth and brightness, as the firmware shows them (E228, issue #267, `js/panel_light.js`). Not the look of the LEDs, only which values exist, where the steps lie and what dimming does.
+  - **Color depth** 4 bits by default, as in the firmware: **16 values per color.** The library maps every 8 bit value through its CIE 1931 table and rounds to steps that are even in light: big jumps near black, hardly a difference between the bright steps, and **the darkest values are black** (8 bit values below 55). On the screen the light is shown converted back to sRGB, so colors stay as they are and only the steps show. 6 and 8 bits to compare (open question “Color depth for animations” in [open_questions](../../project/open_questions.md)): there the library shortens the OE window of the lowest bit planes (transition bit 2 and 4 at 10 MHz), rounded to whole clocks, and the prototype does the same. At 1 OE clock these planes light too long or not at all.
+  - **Brightness** as the OE window, 1 to 24 of 32 clocks per row, with *Night* (1 clock) and *Day* (24). It scales the light after the rounding and costs no steps. *Eye adapted to the brightness* shows full white of the setting as white, so that the steps at night can be seen on a monitor in a lit room.
+  - **For states use few, clearly different values,** e.g. 255 / 194 / 122 / 0 (steps 15 / 8 / 3 / 0). Whether a dim state is still visible at night is checked on the breadboard.
+  - Not simulated: the white balance (it corrects the reddish white of this panel, a monitor is already neutral) and the current limit (FW-H05, it shortens the window of very bright frames by a few clocks). Settings of earlier versions for gray levels and brightness are not taken over.
 - **Sound:** the sounds of the click-through on or off, and the volume of the speakers (starting value 30 %). Kept with the settings of the emulator.
 - **Input:** the keys at a glance and the mode of the mouse wheel.
 
@@ -150,7 +156,7 @@ Step 5: everything that moves on the matrix, in the section **Motion** in the ri
 - **Every card** has the same parts: its style, its duration in ms with the **frames of the panel** next to it (“200 ms · 12 frames” at 60 fps, it follows the frame rate of the emulator), its easing, and a **curve** of what the element does over its duration. While it moves on the matrix, a dot runs along the curve. The closed card shows its values and a small curve.
 - **Easing:** Linear, Out (fast start, soft stop), In-out, Expo (most of the way in the first frames, then a long soft stop) and Spring (overshoots by about 4 % and settles).
 - **Presets** at the top set the feel at once: **Snappy** is the starting value, **Calm** is slower and softer, **Cut** is what the prototype showed before step 5. They do not change “Movement” and “Breathes”, which are design options of their own. No preset pressed: own values.
-- **Movement:** *Whole LEDs* rounds every position to an LED, *Sub-pixel* shares the light of an LED between two positions: softer, but blurrier while moving. The panel can do both with its gray levels.
+- **Movement:** *Whole LEDs* rounds every position to an LED, *Sub-pixel* shares the light of an LED between two positions: softer, but blurrier while moving. The panel can do both with its steps of brightness.
 - **Only the page moves.** The status bar, the pagination, the maintenance indicator and the status pixels stay where they are and change at once.
 - **Playback under the matrix:** slow motion holds every frame of the panel longer instead of making up frames in between, so that the frame rate stays a limit of the panel; pause stops the whole prototype, the simulated device included; “Frame ›” moves on by exactly one frame of the panel. A turn while paused starts its transition, which then goes on frame by frame. Not saved: the tool always opens at 1×.
 - **How it is built** (`js/motion.js`): the page is drawn into a picture of its own, the transition puts the picture shown before (A) and the new page (B) onto the matrix with an offset and a brightness after the easing curve. A turn during a running transition starts the next one from what is shown at that moment.
@@ -282,7 +288,7 @@ Built in step 5, see [Motion](#motion). The ideas behind it:
 
 - The emulator draws frame by frame. A transition is a function “image A → image B over time”: page change, the bounce at the end stop (E60), the fade-out of the pagination, the breathing status pixels.
 - **Transitions are blocks with variants too** (open_questions, “Transitions”).
-- Slow motion and single frames for judging. Frame rate and gray levels stay limits, so the browser shows no more than the panel can.
+- Slow motion and single frames for judging. Frame rate, color depth and brightness stay limits, so the browser shows no more than the panel can.
 - **Later, still open:** the pagination dot gliding to its new place, a value that changes (e.g. the temperature) rolling to the new number, and a special page arriving (an alarm) with a motion of its own. They come when the user asks for them.
 
 ### Scenarios (step 6)
