@@ -580,7 +580,7 @@ def main():
         loads over X30 to board G) or is the only one that lists the connection. Without a No. a net in backticks (`+5V`) in the column “Signal”
         of the pin table counts, only between exactly these two boards."""
         ba, bb = parts[a]["board"], parts[b]["board"]
-        if ba == bb or conn["prio"] == "Option":
+        if ba == bb or conn["prio"] == "Option" or a == socket_of.get(b) or b == socket_of.get(a):  # cable of a socket (E230)
             return [(a, ap, b, bp)]
         nets = set(re.findall(r"`[^`]+`", conn["from"] + " " + conn["to"]))
         best = None
@@ -698,6 +698,33 @@ def main():
         pieces.append((cur, cur_pin, "GND", None))
         return pieces
 
+    # ---- Sockets of modules on a plate (E230) ----
+    # A row with “X32 → U13” (a JST connector, then a module on another board or plate) makes X32 the
+    # socket of U13: every link from the board of X32 to U13 runs over X32 and its cable, also in rows
+    # that name only U13 (C07: I²C bus over X30 to U13).
+    socket_of = {}
+    for conn in connections:
+        segs = (expand_ranges(conn["from"]) + " → " + expand_ranges(conn["to"])).split("→")
+        for s1, s2 in zip(segs, segs[1:]):
+            h1, h2 = find_parts(s1), find_parts(s2)
+            if not h1 or not h2:
+                continue
+            x, p = h1[-1][2], h2[0][2]
+            if parts[x].get("type") == "jst" and x not in board_connectors and parts[p]["board"] not in (OUT, parts[x]["board"]):
+                socket_of[p] = x
+
+    def via_socket(pieces):
+        out = []
+        for pa, ap, pb, bp in pieces:
+            xa, xb = socket_of.get(pa), socket_of.get(pb)
+            if xb and pa != xb and parts[pa]["board"] == parts[xb]["board"]:
+                out += [(pa, ap, xb, None), (xb, None, pb, bp)]
+            elif xa and pb != xa and parts[pb]["board"] == parts[xa]["board"]:
+                out += [(pa, ap, xa, None), (xa, None, pb, bp)]
+            else:
+                out.append((pa, ap, pb, bp))
+        return out
+
     # ---- Resolve the connections ----
     links = {}
     for conn in connections:
@@ -742,6 +769,7 @@ def main():
                     # ground is drawn to the star point directly (sign on the part or “Ground as link”)
                     pieces = via_ground(a[0], a[2] or a[1], b[0], b[1], conn, wiring_resolved) if kind == "gnd" else \
                         via_connector(a[0], a[2] or a[1], b[0], b[1], conn)
+                    pieces = via_socket(pieces)
                     for (pa, from_pin, pb, to_pin) in pieces:
                         if pa == pb:
                             continue

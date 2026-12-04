@@ -147,8 +147,8 @@
         "X28@G",
         "X29@G",
         "X30@G",
-        null,
-        null
+        "X32",
+        "X33"
       ],
       [
         "Q8",
@@ -473,7 +473,8 @@
     },
     "U13": {
       "type": "module",
-      "sub": "Current fogger"
+      "sub": "Current fogger",
+      "on_cable": true
     },
     "U11": {
       "type": "pololu",
@@ -499,7 +500,8 @@
     },
     "U14": {
       "type": "module",
-      "sub": "Current pump"
+      "sub": "Current pump",
+      "on_cable": true
     },
     "X17": {
       "type": "jst",
@@ -564,6 +566,16 @@
     "Q11": {
       "type": "to220",
       "sub": "Fertilizer switch"
+    },
+    "X32": {
+      "type": "jst",
+      "poles": 4,
+      "sub": "Current fogger"
+    },
+    "X33": {
+      "type": "jst",
+      "poles": 4,
+      "sub": "Current pump"
     },
     "X19": {
       "type": "jst",

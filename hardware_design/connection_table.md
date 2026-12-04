@@ -3,7 +3,7 @@ type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
 updated: 2026-12-04
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229]
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230]
 ---
 # Connection table
 
@@ -518,7 +518,8 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G46 | `+5V`, GND | M6 VCC, GND | Logic of the H-bridge | 5 V | GND | Pin header of the module (soldered on), cable with a Dupont socket housing 1 × 8 (E99, rule 4) | 6 | Stage 4. Where the 5 V for M6 come from on the plate of the loads is decided with issue [#205](https://github.com/Johannes-roth/paludarium/issues/205) |
 | G47 | `+12V_F2`, power ground | X23 Pin 2 (+12 V), Pin 1 (GND) | Fan, approx. 0.15 A | 12 V | GND | Wire 0.5 mm², fan connector 4-pin on board G | 6 | E98: **Ground permanently to GND, never to `PELT−`**, as a wire to the power ground, not to the signal ground of board G (E229): otherwise the current of the fan would flow over PWM and tach line into the ESP32 when the Peltier is off. Does not run at 0 % PWM ([Noctua](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)) |
 | G48 | `CO2−` (X15 sleeve) | R65 (27 kΩ) → X28 → MCP23017 GPA6 | Feedback CO2 switch: High = valve unpowered | 12 V → 3.3 V | GND | R65 soldered on board G, X28 | 2 | E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND, both on board C: a pulled X28 reads Low, i.e. alarm, and only the 27 kΩ of R65 hang on the connector (E229). With the main switch on: valve closed → High, valve open → Low. Low although it should be closed: M1 shorted, valve cable off or coil open, F6 blown. The firmware cannot tell the three cases apart → alarm, main switch off (during the CO2 period only at its end, E110). The check always runs, also with the CO2 function switched off (E102). With the main switch off always Low. The divider connects `CO2−` to GND via 37 kΩ, that is 0.3 mA, the valve stays closed |
-| G49 | `+3V3`, GND | X30 → U13 VCC, GND; U14 VCC, GND | Supply current sensors | 3.3 V | GND | X30 (board C ↔ G), from board G a short cable to the pin headers of U13 and U14 | 3 | E109. SDA and SCL on the second I²C bus (C07, C08). U13 address 0x40, U14 0x41 (solder jumper A0). No 47 Ω needed, both modules sit inside the enclosure |
+| G49 | `+3V3`, GND | X30 → X32 → U13 VCC, GND | Supply current sensor fogger | 3.3 V | GND | X30 (board C ↔ G), on board G X32, cable JST-XH 4-pin to U13 (E230) | 3 | E109. SDA and SCL on the second I²C bus (C07, C08), over the same cable. U13 address 0x40. No 47 Ω needed, both modules sit inside the enclosure |
+| G50 | `+3V3`, GND | X30 → X33 → U14 VCC, GND | Supply current sensor circulation pump | 3.3 V | GND | X30, on board G X33, cable JST-XH 4-pin to U14 (E230) | 3 | As G49. U14 address 0x41 (solder jumper A0) |
 
 ### Parts G
 
@@ -553,6 +554,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R48, R54 | Pull-down servo | 100 kΩ | 0.25 W | 4 | Step 3 of the review, value explained in G23 |
 | X18, X19 | Pump connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the supplied adapter cable |
 | X22 | Peltier | Screw terminal 2-pin, 5.08 mm | THT | 6 | 1.5 mm² |
+| X32, X33 | Connector current sensor fogger, circulation pump | JST-XH pin header 4-pin, straight, cable JST-XH 4-pin to U13, U14 | THT | 3 | E230. Pin order as the holes of the INA219 (VCC, GND, SCL, SDA) |
 | X23 | Fan | Fan pin header 4-pin with guide (PC standard, 2.54 mm) | THT | 6 | E98 |
 | Q13 | Fan PWM | BC547 | TO-92 | 6 | |
 | R60 | Base resistor | 10 kΩ | 0.25 W | 6 | |
@@ -562,7 +564,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R65 | Divider CO2 feedback, top | 27 kΩ | 0.25 W | 2 | E102 |
 | R66 | Divider CO2 feedback, bottom | 10 kΩ | 0.25 W | 2 | |
 | C17 | Filter CO2 feedback | 100 nF / 50 V, ceramic | radial | 2 | |
-| U13, U14 | Current sensor fogger, circulation pump | Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C | Module | 3 | E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order VCC, GND, SCL, SDA, VIN−, VIN+, read off on the board by the user, 09.11.2026). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal |
+| U13, U14 | Current sensor fogger, circulation pump | Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C | Module | 3 | E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Connector (E230):** instead of the supplied pin header a JST-XH pin header 4-pin in the holes VCC, GND, SCL, SDA (order on the board VCC, GND, SCL, SDA, VIN−, VIN+, read off by the user, 09.11.2026). The holes VIN− and VIN+ stay empty, the load current runs only over the screw terminal. Their pads sit directly next to SDA: watch for solder bridges, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC (MA15) |
 
 ---
 
@@ -576,7 +578,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | C | Controller board | ESP32, MCP23017, RTC (the clock of the ESP32), the sockets of all sensor cables, the parts on the receiving side of the board connectors, the current limits of the lines into the bridge | U4, U5, C8, R18, R19, R73, R74, R8, R64, C16, U8, X9, X7, X8, X11, X12, X13, X14, R36, R37, D2, D3, R67–R71, R72, R21–R26, C11–C13, D1, R29, Q6, Q7, R31–R35, R62, C15, R66, C17 |
 | D | Matrix board | Level shifters, HUB75 | U6, U7, C9, C10, R20, X4 |
 | E | HMI board | At the top of the enclosure in the bridge: encoder (soldered in, no part number), light sensor where the matrix is seen and optically separated from it, piezo with its transistor | U9, LS1, Q5, R27, R28, R30 |
-| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump switches, sockets of pumps, Peltier and fan, top of the CO2 feedback divider | Q8, R40, R41, R42, Q9, Q10, Q11, Q12, R43–R54, C14, X17, X18, X19, X22, X23, Q13, R60, R61, R65 |
+| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump switches, sockets of pumps, Peltier and fan, top of the CO2 feedback divider | Q8, R40, R41, R42, Q9, Q10, Q11, Q12, R43–R54, C14, X17, X18, X19, X22, X23, Q13, R60, R61, R65, X32, X33 |
 | LP | Plate of the loads | Screwed, no perfboard. The pull-downs sit in the screw terminal of their module | M1–M6, U11, U12, U13, U14, R38, R39, R55, R56, R57, R58, R59 |
 | SP | Plate of the sensors | Screwed, separate from the plate of the loads: adapters of the probes (KIT0021, 2×) and of the level sensors (SEN0205, 2×), the conductivity kit on its isolated carrier board. Each adapter gets one cable to its socket on board C, there is no sensor board. The probes and sensors go outside on their cables | U10, U15, U16, U17, U18 |
 | Wall | Enclosure wall | Power socket and output sockets, the flyback diode at the CO2 socket | X1, X15, X16, X20, X21, D4 |
@@ -691,14 +693,14 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | 7 | Fan PWM | GPIO1 | R60 → Q13 base, R61 → GND | G41 |
 | 8 | Fan tach | GPIO39, R62 → `+3V3`, C15 → GND | X23 pin 3 | G42 |
 
-**X30 · C ↔ G, 4-pin:** Pin order as X10 and X11. From board G a short cable to the pin headers of U13 and U14 on the plate of the loads.
+**X30 · C ↔ G, 4-pin:** Pin order as X10 and X11. On board G the lines go on to X32 (U13) and X33 (U14), from each a short cable JST-XH 4-pin to its module on the plate of the loads (E230).
 
 | Pin | Signal | Board C | Board G | No. |
 |---|---|---|---|---|
-| 1 | GND | GND | U13, U14 GND | G49 |
-| 2 | `+3V3` | `+3V3` | U13, U14 VCC | G49 |
-| 3 | SDA | GPIO4 (bus 2) | U13, U14 SDA | C07 |
-| 4 | SCL | GPIO5 (bus 2) | U13, U14 SCL | C08 |
+| 1 | GND | GND | over X32, X33: U13, U14 GND | G49, G50 |
+| 2 | `+3V3` | `+3V3` | over X32, X33: U13, U14 VCC | G49, G50 |
+| 3 | SDA | GPIO4 (bus 2) | over X32, X33: U13, U14 SDA | C07 |
+| 4 | SCL | GPIO5 (bus 2) | over X32, X33: U13, U14 SCL | C08 |
 
 **Ground across the boards (E86, E229):** The star point stays X2 minus on the power board.
 - **Signal ground:** from X2 minus as its own wire to U1 GND (A07). From U1 GND to the watchdog on the power board, as a wire to X5 minus (matrix, D19) and over X31 and X25 to board C. Board C passes it on to D (X26, X27), E (X6, X10), G (X28, X29, X30) and over the sensor cables to the plate of the sensors.
@@ -732,14 +734,15 @@ First build and test with the supplied cables (Dupont sockets on pin headers), t
 | X12, X13 | 3 | Level sensor (adapter SEN0205) | Gravity cable on pin header | XH on board C, own cable XH ↔ PH2.0 |
 | X18, X19 | 3 | Dosing pumps DFR0523 | Gravity cable on pin header | XH on board G, own cable XH ↔ PH2.0 |
 | X14 | 3 | Leak sensor Adafruit 4965 | Female–female cable (Dupont) on both pin headers | XH on board C, own cable XH ↔ Dupont socket at the sensor |
+| X32, X33 | 4 | Current sensors U13, U14 (plate of the loads) | JST-XH (4-pin on board G and in the module) | JST-XH on both ends, as in the initial assembly (E230) |
 | X11 | 4 | EZO-EC (carrier board on the plate of the sensors) | JST-XH (4-pin on board C, 5-pin soldered into the carrier board) | JST-XH on both ends, as in the initial assembly (E229) |
 
-**Dupont in the final assembly only where a part dictates a pin header** (E99, rule 4): at the leak sensor (X14, its pin header is soldered on) and at the logic of M6 (stage 4, G46). The fan keeps its PC fan plug (X23, E98), modules that plug directly onto a board sit in socket headers (DevKitC, RTC at X9, light sensor on board E). Everywhere else both ends of a cable are JST-XH, or XH and the PH2.0 socket of a DFRobot part. Still open: the cable from board G to the current sensors U13, U14 ([open_questions](../project/open_questions.md)).
+**Dupont in the final assembly only where a part dictates a pin header** (E99, rule 4): at the leak sensor (X14, its pin header is soldered on) and at the logic of M6 (stage 4, G46). The fan keeps its PC fan plug (X23, E98), modules that plug directly onto a board sit in socket headers (DevKitC, RTC at X9, light sensor on board E). Everywhere else both ends of a cable are JST-XH, or XH and the PH2.0 socket of a DFRobot part.
 
 **Pin order, so that a swapped plug breaks nothing** (step 3 of the review): In the initial assembly loose Dupont sockets are plugged in, which can be twisted or put on the wrong connector.
 
 - **3-pin:** always signal, plus, minus as on the Gravity cables, i.e. plus in the middle. Plugged in twisted, only signal and GND are swapped, never the supply and GND. X18 (ATO pump) and X19 (fertilizer pump) can be mixed up with each other and nobody would notice it: label both (E211).
-- **4-pin:** GND on pin 1. X11 with the same pin order as the board connectors X10 and X30 (GND, `+3V3`, SDA, SCL): all are on the second I²C bus, swapping them does no harm.
+- **4-pin:** GND on pin 1. X11 with the same pin order as the board connectors X10 and X30 (GND, `+3V3`, SDA, SCL): all are on the second I²C bus, swapping them does no harm. Exception X32, X33: their order follows the holes of the INA219 (VCC, GND, SCL, SDA). Swapped with X30 on board G the supply of the module would be reversed, not considered like every swapped plug (E229 (2), E230), plugged in by label.
 - **2-pin JST-XH (X5, X17):** XH cannot be plugged in with reversed polarity, but X5 and the board connector X31 on the power board can be mixed up with each other (same order, swapped they only exchange F8 and the 5 V without F8). Label them on their board. The pump cable (X17) comes through the cable gland and is routed separately from the other cables.
 
 For the order list: XH pin headers and pre-crimped XH cables (2- to 8-pin, black if possible), plus pre-crimped PH2.0 cables 3-pin for the DFRobot parts. The Adafruit 4965 has a pin header, there a 3-pin Dupont socket for the final assembly (step 4). XH (2.50 mm) fits up to 8 poles into the 2.54 mm perfboard (tried by the user, 04.12.2026). Not affected: power over screw terminals (E49), barrel connectors on the enclosure (E80), power supply (E81), HUB75 (E90), fan (E98) and modules that plug directly onto a board.

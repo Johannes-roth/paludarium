@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230]
 ---
 # Failure analysis
 
@@ -273,7 +273,7 @@ Every assembly group has a board of its own, JST-XH cables connect them ([connec
 | FG29 | U13, U14 | shows wrong values | false alarm or overlooked standstill | firmware: value does not change when switching on and off, current with the load switched off. Component test | – | ok |
 | FG30 | U13, U14 | holds the second I²C bus | RTC, light sensor, EZO-EC and both measurements unreadable | firmware, warning (FC12) | MCP23017 and loads unaffected (E108) | ok |
 | FG31 | U13, U14 | short circuit on the module (moisture) | F4 or F7 blows, the load stops | firmware (no answer or no current), alarm | F4, F7 | ok |
-| FG32 | U13, U14, pin header | solder bridge or plug offset by one pin between VIN+/VIN− and SDA (they are next to each other in the 2.54 mm pitch) | 12 V (U13) or 5 V (U14) on the second I²C bus: ESP32, RTC, light sensor and U14 can die | – | Before switching on for the first time, measure continuity of VIN+/VIN− against SDA, SCL and VCC, the load current runs through the screw terminal (E123, MA15) | accepted with build note (E123) |
+| FG32 | U13, U14, connector | solder bridge between the pad VIN− and SDA (next to each other in the 2.54 mm pitch). The JST-XH plug cannot be offset by one pin, VIN−, VIN+ have no pin (E230) | 12 V (U13) or 5 V (U14) on the second I²C bus: ESP32, RTC, light sensor and U14 can die | – | Before switching on for the first time, measure continuity of VIN+/VIN− against SDA, SCL and VCC, the load current runs through the screw terminal (E230, MA15) | accepted with build note (E230) |
 | FG33 | D4184 (M1–M5), power ground | VIN− of the module or the run A18 loose | With a single-core control line (E122) the load simply stays off. With a second core to signal ground, the whole load current (fogger 2.2 A, later Peltier 6.5 A) would flow through the thin control core: The load would keep running, the core would get hot | firmware: U13 (fogger), CO2 feedback (MA4), diagnosis of the load (heater, Peltier) | control line only TRIG, the GND terminal of the control input not connected to signal ground (MA14) | ok with MA14. Measuring in issue [#191](https://github.com/Johannes-roth/paludarium/issues/191) |
 | FG34 | Feedback divider R65/R66, C17 (GPA6) | R65 open or C17 shorted | GPA6 always reads Low, that is “energized” | firmware (MA4): The check runs in both directions, alarm | – | ok. At night the fault switches off the main switch (like G48, deliberately accepted) |
 | FG35 | C14 (electrolytic capacitor of the pumps) | open or short circuit | open: voltage dip at start-up, pump stutters. Short circuit: U12 delivers nothing, pumps stop | ATO: timeout. Fertilizer: nobody | – | accepted |
@@ -305,7 +305,7 @@ Every assembly group has a board of its own, JST-XH cables connect them ([connec
 | **MA12** | Stuck Peltier: If it is off, the fan also stops after the run-on. If the heat sink still gets hot, it runs unintentionally: main switch off, alarm. In heating mode (stage 4) correspondingly, if it gets clearly colder than the room (E106) | Firmware, from stage 3 | [FW-S37](../software_design/requirements/firmware.md#fw-s37) |
 | **MA13** | Overcurrent at the fogger: If U13 measures too much current for a few seconds, or a value at the top end of the measuring range, fogger off and alarm, locked until “Re-enable” on the device or in the web app | Firmware | E115, E192, [FW-S42](../software_design/requirements/firmware.md#fw-s42) |
 | **MA14** | Control line of the D4184 single-core (only TRIG), do not connect the GND terminal of the control input to signal ground | Assembly | E122, connection table group G |
-| **MA15** | INA219 modules: solder in the whole pin header, watch out for solder bridges, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC | Assembly | E123 |
+| **MA15** | INA219 modules: JST-XH 4-pin in VCC, GND, SCL, SDA, holes VIN−, VIN+ empty, watch out for solder bridges, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC | Assembly | E230 |
 | **MA16** | Matrix without 3.3 V: operating note (disconnect the device briefly, unplug X5, plug it back in, the circulation pump keeps running), plug in the DevKitC only when unpowered | accepted, operating note | E116, connection table D14 |
 
 After the measures, no dangerous consequence is left with “nobody”, except for the deliberately accepted cases: both temperature probes out of the water at the same time (FF02), CO2 valve mechanically open (FG02), watchdog fails between two starts (FB12), 5 V converter passes 12 V through (FA10), dosing pumps swapped at the connector or the hoses despite the labeling (FG39, FG40), heater without water in an almost empty tank (FG18, E216). The circulation pump (FG09) has been monitored since E109.

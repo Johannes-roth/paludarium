@@ -221,14 +221,14 @@
    "x": 496,
    "y": 1864,
    "w": 1256,
-   "h": 464,
+   "h": 528,
    "label": "LP · Plate of the loads"
   },
   "G": {
    "x": 1816,
    "y": 1864,
    "w": 1160,
-   "h": 464,
+   "h": 528,
    "label": "G · Small board G"
   }
  },
@@ -236,12 +236,12 @@
   "x": 432,
   "y": 320,
   "w": 2608,
-  "h": 2080
+  "h": 2136
  },
  "grid": 8,
  "canvas": {
   "w": 3384,
-  "h": 2728
+  "h": 2792
  },
  "parts": {
   "PSU": {
@@ -628,7 +628,8 @@
     "G45",
     "G46",
     "G47",
-    "G49"
+    "G49",
+    "G50"
    ],
    "high_current": [
     "A03",
@@ -801,7 +802,8 @@
     "G33",
     "G41",
     "G42",
-    "G49"
+    "G49",
+    "G50"
    ],
    "high_current": []
   },
@@ -1249,6 +1251,8 @@
    "y": 1568,
    "owned": [],
    "connections": [
+    "C07",
+    "C08",
     "F06",
     "Cable X11–U10"
    ],
@@ -1441,7 +1445,7 @@
    "w": 144,
    "h": 64,
    "x": 528,
-   "y": 2200,
+   "y": 2256,
    "owned": [],
    "connections": [
     "G01",
@@ -1469,7 +1473,7 @@
    "w": 56,
    "h": 48,
    "x": 1216,
-   "y": 2368,
+   "y": 2432,
    "owned": [],
    "connections": [
     "G02",
@@ -1494,7 +1498,7 @@
    "w": 144,
    "h": 56,
    "x": 1216,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "Cable X15–CO2V"
@@ -1517,7 +1521,7 @@
    "w": 144,
    "h": 64,
    "x": 776,
-   "y": 2200,
+   "y": 2256,
    "owned": [],
    "connections": [
     "G07",
@@ -1531,13 +1535,14 @@
   "U13": {
    "type": "module",
    "sub": "Current fogger",
+   "on_cable": true,
    "id": "U13",
    "label": "Current sensor fogger, circulation pump",
    "ref": "U13",
    "part": "Current sensor fogger, circulation pump",
    "value": "Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C",
    "form_factor": "Module",
-   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order VCC, GND, SCL, SDA, VIN−, VIN+, read off on the board by the user, 09.11.2026). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal",
+   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Connector (E230):** instead of the supplied pin header a JST-XH pin header 4-pin in the holes VCC, GND, SCL, SDA (order on the board VCC, GND, SCL, SDA, VIN−, VIN+, read off by the user, 09.11.2026). The holes VIN− and VIN+ stay empty, the load current runs only over the screw terminal. Their pads sit directly next to SDA: watch for solder bridges, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC (MA15)",
    "prio": "3",
    "group": "G",
    "board": "LP",
@@ -1550,7 +1555,8 @@
     "C07",
     "C08",
     "G07",
-    "G49"
+    "G49",
+    "Cable X32–U13"
    ],
    "high_current": []
   },
@@ -1570,7 +1576,7 @@
    "w": 120,
    "h": 72,
    "x": 1040,
-   "y": 2192,
+   "y": 2256,
    "owned": [],
    "connections": [
     "G08",
@@ -1596,7 +1602,7 @@
    "w": 56,
    "h": 48,
    "x": 1056,
-   "y": 2368,
+   "y": 2432,
    "owned": [],
    "connections": [
     "G12",
@@ -1619,7 +1625,7 @@
    "w": 144,
    "h": 56,
    "x": 1008,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "Cable X16–MIST"
@@ -1656,13 +1662,14 @@
   "U14": {
    "type": "module",
    "sub": "Current pump",
+   "on_cable": true,
    "id": "U14",
    "label": "Current sensor fogger, circulation pump",
    "ref": "U14",
    "part": "Current sensor fogger, circulation pump",
    "value": "Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C",
    "form_factor": "Module",
-   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Pin header (E123):** VIN+ and VIN− are also on the pin header, directly next to SDA (order VCC, GND, SCL, SDA, VIN−, VIN+, read off on the board by the user, 09.11.2026). Watch for solder bridges when soldering it in, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC. Load current only over the screw terminal",
+   "note": "E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Connector (E230):** instead of the supplied pin header a JST-XH pin header 4-pin in the holes VCC, GND, SCL, SDA (order on the board VCC, GND, SCL, SDA, VIN−, VIN+, read off by the user, 09.11.2026). The holes VIN− and VIN+ stay empty, the load current runs only over the screw terminal. Their pads sit directly next to SDA: watch for solder bridges, before switching on for the first time measure continuity of VIN+/VIN− against SDA, SCL and VCC (MA15)",
    "prio": "3",
    "group": "G",
    "board": "LP",
@@ -1675,7 +1682,8 @@
     "C07",
     "C08",
     "G14",
-    "G49"
+    "G50",
+    "Cable X33–U14"
    ],
    "high_current": []
   },
@@ -1696,9 +1704,10 @@
    "w": 56,
    "h": 32,
    "x": 1904,
-   "y": 2224,
+   "y": 2288,
    "owned": [],
    "connections": [
+    "G16",
     "G17",
     "G18",
     "Cable X17–CIRC"
@@ -1719,7 +1728,7 @@
    "w": 144,
    "h": 56,
    "x": 1856,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "Cable X17–CIRC"
@@ -1742,7 +1751,7 @@
    "w": 144,
    "h": 64,
    "x": 1280,
-   "y": 2200,
+   "y": 2256,
    "owned": [],
    "connections": [
     "G33",
@@ -1772,7 +1781,7 @@
    "w": 56,
    "h": 48,
    "x": 1360,
-   "y": 2368,
+   "y": 2432,
    "owned": [],
    "connections": [
     "G34",
@@ -1800,7 +1809,7 @@
    "w": 56,
    "h": 48,
    "x": 1520,
-   "y": 2368,
+   "y": 2432,
    "owned": [],
    "connections": [
     "G34",
@@ -1826,7 +1835,7 @@
    "w": 144,
    "h": 56,
    "x": 1408,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "Cable X20–HEATER",
@@ -1877,7 +1886,7 @@
    "w": 64,
    "h": 96,
    "x": 2184,
-   "y": 2016,
+   "y": 2072,
    "owned": [
     "Q10"
    ],
@@ -1906,7 +1915,7 @@
    "w": 72,
    "h": 32,
    "x": 2184,
-   "y": 2224,
+   "y": 2288,
    "owned": [],
    "connections": [
     "G23",
@@ -1930,7 +1939,7 @@
    "w": 144,
    "h": 56,
    "x": 2144,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "Cable X18–ATO"
@@ -1953,7 +1962,7 @@
    "w": 64,
    "h": 96,
    "x": 2432,
-   "y": 2016,
+   "y": 2072,
    "owned": [
     "Q12"
    ],
@@ -1962,6 +1971,60 @@
     "G28",
     "G30",
     "G31"
+   ],
+   "high_current": []
+  },
+  "X32": {
+   "type": "jst",
+   "poles": 4,
+   "sub": "Current fogger",
+   "id": "X32",
+   "label": "Connector current sensor fogger, circulation pump",
+   "ref": "X32",
+   "part": "Connector current sensor fogger, circulation pump",
+   "value": "JST-XH pin header 4-pin, straight, cable JST-XH 4-pin to U13, U14",
+   "form_factor": "THT",
+   "note": "E230. Pin order as the holes of the INA219 (VCC, GND, SCL, SDA)",
+   "prio": "3",
+   "group": "G",
+   "board": "G",
+   "w": 80,
+   "h": 32,
+   "x": 2632,
+   "y": 1936,
+   "owned": [],
+   "connections": [
+    "C07",
+    "C08",
+    "G49",
+    "Cable X32–U13"
+   ],
+   "high_current": []
+  },
+  "X33": {
+   "type": "jst",
+   "poles": 4,
+   "sub": "Current pump",
+   "id": "X33",
+   "label": "Connector current sensor fogger, circulation pump",
+   "ref": "X33",
+   "part": "Connector current sensor fogger, circulation pump",
+   "value": "JST-XH pin header 4-pin, straight, cable JST-XH 4-pin to U13, U14",
+   "form_factor": "THT",
+   "note": "E230. Pin order as the holes of the INA219 (VCC, GND, SCL, SDA)",
+   "prio": "3",
+   "group": "G",
+   "board": "G",
+   "w": 80,
+   "h": 32,
+   "x": 2824,
+   "y": 1936,
+   "owned": [],
+   "connections": [
+    "C07",
+    "C08",
+    "G50",
+    "Cable X33–U14"
    ],
    "high_current": []
   },
@@ -1982,10 +2045,13 @@
    "w": 72,
    "h": 32,
    "x": 2432,
-   "y": 2224,
+   "y": 2288,
    "owned": [],
    "connections": [
+    "G24",
+    "G26",
     "G29",
+    "G30",
     "G31",
     "G32",
     "Cable X19–FERT"
@@ -2006,7 +2072,7 @@
    "w": 144,
    "h": 56,
    "x": 2400,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "Cable X19–FERT"
@@ -2059,7 +2125,7 @@
    "w": 152,
    "h": 72,
    "x": 1528,
-   "y": 2192,
+   "y": 2256,
    "owned": [],
    "connections": [
     "G37",
@@ -2088,7 +2154,7 @@
    "w": 88,
    "h": 48,
    "x": 2632,
-   "y": 2216,
+   "y": 2280,
    "owned": [],
    "connections": [
     "G38",
@@ -2116,7 +2182,7 @@
    "w": 144,
    "h": 56,
    "x": 2608,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "G38",
@@ -2143,7 +2209,7 @@
    "w": 80,
    "h": 32,
    "x": 2824,
-   "y": 2224,
+   "y": 2288,
    "owned": [
     "Q13"
    ],
@@ -2169,7 +2235,7 @@
    "w": 144,
    "h": 56,
    "x": 2800,
-   "y": 2536,
+   "y": 2600,
    "owned": [],
    "connections": [
     "Cable X23–FAN"
@@ -2192,7 +2258,7 @@
    "w": 56,
    "h": 64,
    "x": 1904,
-   "y": 2032,
+   "y": 2088,
    "owned": [],
    "connections": [
     "G15",
@@ -2372,7 +2438,8 @@
     "F07",
     "F08",
     "F13",
-    "G49"
+    "G49",
+    "G50"
    ],
    "high_current": []
   },
@@ -2438,7 +2505,8 @@
     "F07",
     "F08",
     "F13",
-    "G49"
+    "G49",
+    "G50"
    ],
    "high_current": []
   },
@@ -3459,7 +3527,7 @@
    "w": 144,
    "h": 24,
    "x": 1848,
-   "y": 1912,
+   "y": 1944,
    "owned": [],
    "connections": [
     "G03",
@@ -3655,7 +3723,7 @@
    "w": 144,
    "h": 24,
    "x": 2128,
-   "y": 1912,
+   "y": 1944,
    "owned": [],
    "connections": [
     "G21",
@@ -3691,17 +3759,19 @@
      "pin": "1",
      "signal": "GND",
      "nos": [
-      "G49"
+      "G49",
+      "G50"
      ],
-     "text": "GND U13, U14 GND"
+     "text": "GND over X32, X33: U13, U14 GND"
     },
     {
      "pin": "2",
      "signal": "`+3V3`",
      "nos": [
-      "G49"
+      "G49",
+      "G50"
      ],
-     "text": "`+3V3` U13, U14 VCC"
+     "text": "`+3V3` over X32, X33: U13, U14 VCC"
     },
     {
      "pin": "3",
@@ -3709,7 +3779,7 @@
      "nos": [
       "C07"
      ],
-     "text": "GPIO4 (bus 2) U13, U14 SDA"
+     "text": "GPIO4 (bus 2) over X32, X33: U13, U14 SDA"
     },
     {
      "pin": "4",
@@ -3717,7 +3787,7 @@
      "nos": [
       "C08"
      ],
-     "text": "GPIO5 (bus 2) U13, U14 SCL"
+     "text": "GPIO5 (bus 2) over X32, X33: U13, U14 SCL"
     }
    ],
    "w": 80,
@@ -3728,7 +3798,8 @@
    "connections": [
     "C07",
     "C08",
-    "G49"
+    "G49",
+    "G50"
    ],
    "high_current": []
   },
@@ -3755,17 +3826,19 @@
      "pin": "1",
      "signal": "GND",
      "nos": [
-      "G49"
+      "G49",
+      "G50"
      ],
-     "text": "GND U13, U14 GND"
+     "text": "GND over X32, X33: U13, U14 GND"
     },
     {
      "pin": "2",
      "signal": "`+3V3`",
      "nos": [
-      "G49"
+      "G49",
+      "G50"
      ],
-     "text": "`+3V3` U13, U14 VCC"
+     "text": "`+3V3` over X32, X33: U13, U14 VCC"
     },
     {
      "pin": "3",
@@ -3773,7 +3846,7 @@
      "nos": [
       "C07"
      ],
-     "text": "GPIO4 (bus 2) U13, U14 SDA"
+     "text": "GPIO4 (bus 2) over X32, X33: U13, U14 SDA"
     },
     {
      "pin": "4",
@@ -3781,18 +3854,19 @@
      "nos": [
       "C08"
      ],
-     "text": "GPIO5 (bus 2) U13, U14 SCL"
+     "text": "GPIO5 (bus 2) over X32, X33: U13, U14 SCL"
     }
    ],
    "w": 80,
    "h": 24,
    "x": 2416,
-   "y": 1912,
+   "y": 1944,
    "owned": [],
    "connections": [
     "C07",
     "C08",
-    "G49"
+    "G49",
+    "G50"
    ],
    "high_current": []
   }
@@ -6339,8 +6413,11 @@
     "U9",
     "X10@C",
     "X10@E",
+    "X11",
     "X30@C",
-    "X30@G"
+    "X30@G",
+    "X32",
+    "X33"
    ],
    "small_parts": [
     "R73",
@@ -6355,11 +6432,14 @@
     "U4–U8",
     "U4–X10@C",
     "X10@E–U9",
-    "U4–U10",
+    "U4–X11",
+    "X11–U10",
     "U4–X30@C",
-    "X30@G–U13",
+    "X30@G–X32",
+    "X32–U13",
     "U4–X30@C",
-    "X30@G–U14"
+    "X30@G–X33",
+    "X33–U14"
    ]
   },
   {
@@ -6383,8 +6463,11 @@
     "U9",
     "X10@C",
     "X10@E",
+    "X11",
     "X30@C",
-    "X30@G"
+    "X30@G",
+    "X32",
+    "X33"
    ],
    "small_parts": [
     "R74"
@@ -6398,11 +6481,14 @@
     "U4–U8",
     "U4–X10@C",
     "X10@E–U9",
-    "U4–U10",
+    "U4–X11",
+    "X11–U10",
     "U4–X30@C",
-    "X30@G–U13",
+    "X30@G–X32",
+    "X32–U13",
     "U4–X30@C",
-    "X30@G–U14"
+    "X30@G–X33",
+    "X33–U14"
    ]
   },
   {
@@ -8234,7 +8320,8 @@
    "remarks": "R40 (1 kΩ) on board G from TRIG to the 5 V behind F7 (G14), before the shunt of U14, so that U14 does not measure its 5 mA. Not over a connector to board C: a pulled X28 keeps the pump running (E229). **No** pull-down on this module",
    "parts": [
     "M3",
-    "Q8"
+    "Q8",
+    "X17"
    ],
    "small_parts": [
     "R40"
@@ -8245,7 +8332,8 @@
    "current": null,
    "high_current": false,
    "links": [
-    "Q8–M3"
+    "Q8–X17",
+    "X17–M3"
    ]
   },
   {
@@ -8462,7 +8550,8 @@
    "remarks": "Own wire from U12 VOUT, not a common line for both pumps: together up to 3.6 A (E229)",
    "parts": [
     "Q9",
-    "U12"
+    "U12",
+    "X19"
    ],
    "small_parts": [],
    "kind": "power",
@@ -8471,7 +8560,8 @@
    "current": 2.5,
    "high_current": false,
    "links": [
-    "U12–Q9"
+    "U12–X19",
+    "X19–Q9"
    ]
   },
   {
@@ -8515,7 +8605,8 @@
    "parts": [
     "GND",
     "U12",
-    "X18"
+    "X18",
+    "X19"
    ],
    "small_parts": [],
    "kind": "power",
@@ -8524,7 +8615,8 @@
    "current": 2.5,
    "high_current": false,
    "links": [
-    "X18–U12",
+    "X18–X19",
+    "X19–U12",
     "X18–GND"
    ]
   },
@@ -8634,7 +8726,8 @@
    "remarks": "Own wire from U12 VOUT, as G24",
    "parts": [
     "Q11",
-    "U12"
+    "U12",
+    "X19"
    ],
    "small_parts": [],
    "kind": "power",
@@ -8643,7 +8736,8 @@
    "current": 1.8,
    "high_current": false,
    "links": [
-    "U12–Q11"
+    "U12–X19",
+    "X19–Q11"
    ]
   },
   {
@@ -9186,19 +9280,19 @@
    "no": "G49",
    "group": "G",
    "from": "`+3V3`, GND",
-   "to": "X30 → U13 VCC, GND; U14 VCC, GND",
-   "signal": "Supply current sensors",
+   "to": "X30 → X32 → U13 VCC, GND",
+   "signal": "Supply current sensor fogger",
    "voltage": "3.3 V",
    "relative_to": "GND",
-   "wiring": "X30 (board C ↔ G), from board G a short cable to the pin headers of U13 and U14",
+   "wiring": "X30 (board C ↔ G), on board G X32, cable JST-XH 4-pin to U13 (E230)",
    "prio": "3",
    "prio_text": "3",
-   "remarks": "E109. SDA and SCL on the second I²C bus (C07, C08). U13 address 0x40, U14 0x41 (solder jumper A0). No 47 Ω needed, both modules sit inside the enclosure",
+   "remarks": "E109. SDA and SCL on the second I²C bus (C07, C08), over the same cable. U13 address 0x40. No 47 Ω needed, both modules sit inside the enclosure",
    "parts": [
     "GND",
     "U13",
-    "U14",
     "U4",
+    "X32",
     "X30@C",
     "X30@G",
     "X31@C",
@@ -9212,15 +9306,52 @@
    "high_current": false,
    "links": [
     "U4–X30@C",
-    "X30@G–U13",
-    "U4–X31@C",
-    "X31@AB–GND",
-    "U4–X30@C",
-    "X30@G–U14",
-    "U13–X30@G",
+    "X30@G–X32",
+    "X32–X30@G",
     "X30@C–X31@C",
     "X31@AB–GND",
-    "U14–X30@G",
+    "X32–U13",
+    "X32–X30@G",
+    "X30@C–X31@C",
+    "X31@AB–GND"
+   ]
+  },
+  {
+   "no": "G50",
+   "group": "G",
+   "from": "`+3V3`, GND",
+   "to": "X30 → X33 → U14 VCC, GND",
+   "signal": "Supply current sensor circulation pump",
+   "voltage": "3.3 V",
+   "relative_to": "GND",
+   "wiring": "X30, on board G X33, cable JST-XH 4-pin to U14 (E230)",
+   "prio": "3",
+   "prio_text": "3",
+   "remarks": "As G49. U14 address 0x41 (solder jumper A0)",
+   "parts": [
+    "GND",
+    "U14",
+    "U4",
+    "X33",
+    "X30@C",
+    "X30@G",
+    "X31@C",
+    "X31@AB"
+   ],
+   "small_parts": [],
+   "kind": "power",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "current": null,
+   "high_current": false,
+   "links": [
+    "U4–X30@C",
+    "X30@G–X33",
+    "X33–X30@G",
+    "X30@C–X31@C",
+    "X31@AB–GND",
+    "X33–U14",
+    "X33–X30@G",
     "X30@C–X31@C",
     "X31@AB–GND"
    ]
@@ -11111,43 +11242,35 @@
    "supply": false,
    "route": [
     [
-     2264,
+     2344,
      1584
     ],
     [
-     2264,
-     1672
+     2344,
+     1600
     ],
     [
-     2232,
-     1672
+     2440,
+     1600
     ],
     [
-     2232,
-     1736
+     2440,
+     1360
     ],
     [
-     2224,
-     1736
+     2464,
+     1360
     ],
     [
-     2224,
-     1768
+     2464,
+     1160
     ],
     [
-     2184,
-     1768
+     1904,
+     1160
     ],
     [
-     2184,
-     1776
-    ],
-    [
-     1864,
-     1776
-    ],
-    [
-     1864,
+     1904,
      1320
     ],
     [
@@ -11170,11 +11293,11 @@
     ],
     [
      2504,
-     1152
+     1160
     ],
     [
      1928,
-     1152
+     1160
     ],
     [
      1928,
@@ -11220,7 +11343,8 @@
     "F07",
     "F08",
     "F13",
-    "G49"
+    "G49",
+    "G50"
    ],
    "current": 0.025,
    "high_current": false,
@@ -11530,7 +11654,7 @@
   {
    "from": "U4",
    "from_pin": "J1-4",
-   "to": "U10",
+   "to": "X11",
    "to_pin": null,
    "kind": "signal",
    "volts": 3.3,
@@ -11556,24 +11680,16 @@
      1168
     ],
     [
-     1904,
+     2520,
      1168
     ],
     [
-     1904,
-     1072
+     2520,
+     1576
     ],
     [
-     2320,
-     1072
-    ],
-    [
-     2320,
-     680
-    ],
-    [
-     2328,
-     680
+     2552,
+     1576
     ]
    ],
    "route_badges": [
@@ -11590,23 +11706,69 @@
      1168
     ],
     [
-     1904,
+     2528,
      1168
     ],
     [
-     1904,
-     1072
+     2528,
+     1576
     ],
     [
-     2320,
-     1072
+     2552,
+     1576
+    ]
+   ]
+  },
+  {
+   "from": "X11",
+   "from_pin": null,
+   "to": "U10",
+   "to_pin": null,
+   "kind": "signal",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
+    "C07",
+    "C08",
+    "F06"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e43",
+   "supply": false,
+   "route": [
+    [
+     2632,
+     1576
     ],
     [
-     2320,
+     2752,
+     1576
+    ],
+    [
+     2752,
      680
     ],
     [
-     2328,
+     2456,
+     680
+    ]
+   ],
+   "route_badges": [
+    [
+     2632,
+     1584
+    ],
+    [
+     2752,
+     1584
+    ],
+    [
+     2752,
+     680
+    ],
+    [
+     2456,
      680
     ]
    ]
@@ -11624,149 +11786,73 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e43",
-   "supply": false,
-   "route": [
-    [
-     1960,
-     1352
-    ],
-    [
-     1896,
-     1352
-    ],
-    [
-     1896,
-     1168
-    ],
-    [
-     2512,
-     1168
-    ],
-    [
-     2512,
-     1728
-    ],
-    [
-     2584,
-     1728
-    ],
-    [
-     2584,
-     1744
-    ]
-   ],
-   "route_badges": [
-    [
-     1960,
-     1352
-    ],
-    [
-     1896,
-     1352
-    ],
-    [
-     1896,
-     1168
-    ],
-    [
-     2520,
-     1168
-    ],
-    [
-     2520,
-     1728
-    ],
-    [
-     2584,
-     1728
-    ],
-    [
-     2584,
-     1744
-    ]
-   ]
-  },
-  {
-   "from": "X30@G",
-   "from_pin": "3",
-   "to": "U13",
-   "to_pin": null,
-   "kind": "signal",
-   "volts": 3.3,
-   "cross_section_mm2": null,
-   "connections": [
-    "C07"
-   ],
-   "current": null,
-   "high_current": false,
    "id": "e44",
    "supply": false,
    "route": [
     [
-     2464,
-     1936
+     1960,
+     1352
     ],
     [
-     2464,
-     1960
+     1896,
+     1352
     ],
     [
-     2376,
-     1960
+     1896,
+     1168
     ],
     [
-     2376,
-     1824
+     2520,
+     1168
     ],
     [
-     752,
-     1824
+     2520,
+     1728
     ],
     [
-     752,
-     1944
+     2584,
+     1728
     ],
     [
-     664,
-     1944
+     2584,
+     1744
     ]
    ],
    "route_badges": [
     [
-     2464,
-     1936
+     1960,
+     1352
     ],
     [
-     2464,
-     1960
+     1896,
+     1352
     ],
     [
-     2376,
-     1960
+     1896,
+     1168
     ],
     [
-     2376,
-     1824
+     2528,
+     1168
     ],
     [
-     752,
-     1824
+     2528,
+     1728
     ],
     [
-     752,
-     1944
+     2584,
+     1728
     ],
     [
-     664,
-     1944
+     2584,
+     1744
     ]
    ]
   },
   {
    "from": "X30@G",
    "from_pin": "3",
-   "to": "U14",
+   "to": "X32",
    "to_pin": null,
    "kind": "signal",
    "volts": 3.3,
@@ -11781,23 +11867,197 @@
    "route": [
     [
      2464,
-     1936
+     1968
     ],
     [
      2464,
+     1984
+    ],
+    [
+     2624,
+     1984
+    ],
+    [
+     2624,
      1960
     ],
     [
-     2352,
+     2632,
+     1960
+    ]
+   ],
+   "route_badges": [
+    [
+     2464,
+     1968
+    ],
+    [
+     2464,
+     1984
+    ],
+    [
+     2624,
+     1984
+    ],
+    [
+     2624,
      1960
     ],
     [
-     2352,
+     2632,
+     1960
+    ]
+   ]
+  },
+  {
+   "from": "X32",
+   "from_pin": null,
+   "to": "U13",
+   "to_pin": null,
+   "kind": "signal",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
+    "C07",
+    "C08"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e46",
+   "supply": false,
+   "route": [
+    [
+     2640,
+     1936
+    ],
+    [
+     2640,
      1848
+    ],
+    [
+     752,
+     1848
+    ],
+    [
+     752,
+     1944
+    ],
+    [
+     664,
+     1944
+    ]
+   ],
+   "route_badges": [
+    [
+     2640,
+     1936
+    ],
+    [
+     2640,
+     1848
+    ],
+    [
+     752,
+     1848
+    ],
+    [
+     752,
+     1944
+    ],
+    [
+     664,
+     1944
+    ]
+   ]
+  },
+  {
+   "from": "X30@G",
+   "from_pin": "3",
+   "to": "X33",
+   "to_pin": null,
+   "kind": "signal",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
+    "C07"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e47",
+   "supply": false,
+   "route": [
+    [
+     2464,
+     1968
+    ],
+    [
+     2464,
+     2008
+    ],
+    [
+     2816,
+     2008
+    ],
+    [
+     2816,
+     1960
+    ],
+    [
+     2824,
+     1960
+    ]
+   ],
+   "route_badges": [
+    [
+     2464,
+     1968
+    ],
+    [
+     2464,
+     2008
+    ],
+    [
+     2816,
+     2008
+    ],
+    [
+     2816,
+     1960
+    ],
+    [
+     2824,
+     1960
+    ]
+   ]
+  },
+  {
+   "from": "X33",
+   "from_pin": null,
+   "to": "U14",
+   "to_pin": null,
+   "kind": "signal",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
+    "C07",
+    "C08"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e48",
+   "supply": false,
+   "route": [
+    [
+     2832,
+     1936
+    ],
+    [
+     2832,
+     1904
     ],
     [
      904,
-     1848
+     1904
     ],
     [
      904,
@@ -11806,24 +12066,16 @@
    ],
    "route_badges": [
     [
-     2464,
+     2832,
      1936
     ],
     [
-     2464,
-     1960
-    ],
-    [
-     2352,
-     1960
-    ],
-    [
-     2352,
-     1848
+     2832,
+     1904
     ],
     [
      904,
-     1848
+     1904
     ],
     [
      904,
@@ -11844,7 +12096,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e46",
+   "id": "e49",
    "supply": false,
    "route": [
     [
@@ -11912,7 +12164,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e47",
+   "id": "e50",
    "supply": false,
    "route": [
     [
@@ -11972,7 +12224,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e48",
+   "id": "e51",
    "supply": false,
    "route": [
     [
@@ -12022,7 +12274,7 @@
   {
    "from": "U4",
    "from_pin": "J1-5",
-   "to": "U10",
+   "to": "X11",
    "to_pin": null,
    "kind": "signal",
    "volts": 3.3,
@@ -12032,7 +12284,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e49",
+   "id": "e52",
    "supply": false,
    "route": [
     [
@@ -12048,24 +12300,16 @@
      1176
     ],
     [
-     1912,
+     2512,
      1176
     ],
     [
-     1912,
-     1080
+     2512,
+     1584
     ],
     [
-     2312,
-     1080
-    ],
-    [
-     2312,
-     672
-    ],
-    [
-     2328,
-     672
+     2552,
+     1584
     ]
    ],
    "route_badges": [
@@ -12082,24 +12326,16 @@
      1176
     ],
     [
-     1912,
+     2520,
      1176
     ],
     [
-     1912,
-     1080
+     2520,
+     1584
     ],
     [
-     2312,
-     1080
-    ],
-    [
-     2312,
-     672
-    ],
-    [
-     2328,
-     672
+     2552,
+     1584
     ]
    ]
   },
@@ -12116,39 +12352,9 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e50",
+   "id": "e53",
    "supply": false,
    "route": [
-    [
-     1960,
-     1368
-    ],
-    [
-     1888,
-     1368
-    ],
-    [
-     1888,
-     1176
-    ],
-    [
-     2688,
-     1176
-    ],
-    [
-     2688,
-     1728
-    ],
-    [
-     2600,
-     1728
-    ],
-    [
-     2600,
-     1744
-    ]
-   ],
-   "route_badges": [
     [
      1960,
      1368
@@ -12177,12 +12383,42 @@
      2600,
      1744
     ]
+   ],
+   "route_badges": [
+    [
+     1960,
+     1368
+    ],
+    [
+     1888,
+     1368
+    ],
+    [
+     1888,
+     1176
+    ],
+    [
+     2520,
+     1176
+    ],
+    [
+     2520,
+     1736
+    ],
+    [
+     2600,
+     1736
+    ],
+    [
+     2600,
+     1744
+    ]
    ]
   },
   {
    "from": "X30@G",
    "from_pin": "4",
-   "to": "U13",
+   "to": "X32",
    "to_pin": null,
    "kind": "signal",
    "volts": 3.3,
@@ -12192,65 +12428,49 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e51",
+   "id": "e54",
    "supply": false,
    "route": [
     [
      2480,
-     1936
+     1968
     ],
     [
      2480,
-     1984
+     1992
     ],
     [
-     2360,
-     1984
+     2616,
+     1992
     ],
     [
-     2360,
-     1840
-    ],
-    [
-     760,
-     1840
-    ],
-    [
-     760,
+     2616,
      1952
     ],
     [
-     664,
+     2632,
      1952
     ]
    ],
    "route_badges": [
     [
      2480,
-     1936
+     1968
     ],
     [
      2480,
-     1984
+     1992
     ],
     [
-     2360,
-     1984
+     2616,
+     1992
     ],
     [
-     2360,
-     1840
-    ],
-    [
-     760,
-     1840
-    ],
-    [
-     760,
+     2616,
      1952
     ],
     [
-     664,
+     2632,
      1952
     ]
    ]
@@ -12258,7 +12478,7 @@
   {
    "from": "X30@G",
    "from_pin": "4",
-   "to": "U14",
+   "to": "X33",
    "to_pin": null,
    "kind": "signal",
    "volts": 3.3,
@@ -12268,57 +12488,57 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e52",
+   "id": "e55",
    "supply": false,
    "route": [
     [
      2480,
-     1936
+     1968
     ],
     [
      2480,
-     1968
+     1992
     ],
     [
-     2360,
-     1968
+     2616,
+     1992
     ],
     [
-     2360,
-     1840
+     2616,
+     1928
     ],
     [
-     896,
-     1840
+     2832,
+     1928
     ],
     [
-     896,
+     2832,
      1936
     ]
    ],
    "route_badges": [
     [
      2480,
-     1936
+     1968
     ],
     [
      2480,
-     1968
+     1992
     ],
     [
-     2360,
-     1968
+     2616,
+     1992
     ],
     [
-     2360,
-     1840
+     2616,
+     1928
     ],
     [
-     896,
-     1840
+     2832,
+     1928
     ],
     [
-     896,
+     2832,
      1936
     ]
    ]
@@ -12336,7 +12556,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e53",
+   "id": "e56",
    "supply": false,
    "route": [
     [
@@ -12396,7 +12616,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e54",
+   "id": "e57",
    "supply": false,
    "route": [
     [
@@ -12456,7 +12676,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e55",
+   "id": "e58",
    "supply": false,
    "route": [
     [
@@ -12508,7 +12728,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e56",
+   "id": "e59",
    "supply": false,
    "route": [
     [
@@ -12567,11 +12787,11 @@
     ],
     [
      2536,
-     1504
+     1640
     ],
     [
      2792,
-     1504
+     1640
     ],
     [
      2792,
@@ -12600,7 +12820,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e57",
+   "id": "e60",
    "supply": false,
    "route": [
     [
@@ -12676,7 +12896,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e58",
+   "id": "e61",
    "supply": false,
    "route": [
     [
@@ -12728,7 +12948,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e59",
+   "id": "e62",
    "supply": false,
    "route": [
     [
@@ -12787,11 +13007,11 @@
     ],
     [
      2232,
-     1640
+     1648
     ],
     [
      2920,
-     1640
+     1648
     ],
     [
      2920,
@@ -12820,7 +13040,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e60",
+   "id": "e63",
    "supply": false,
    "route": [
     [
@@ -12896,7 +13116,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e61",
+   "id": "e64",
    "supply": false,
    "route": [
     [
@@ -12951,7 +13171,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e62",
+   "id": "e65",
    "supply": false,
    "route": [
     [
@@ -13041,7 +13261,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e63",
+   "id": "e66",
    "supply": false,
    "route": [
     [
@@ -13053,19 +13273,11 @@
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -13080,11 +13292,19 @@
     ],
     [
      2808,
-     1152
+     1144
+    ],
+    [
+     2952,
+     1144
+    ],
+    [
+     2952,
+     1072
     ],
     [
      1928,
-     1152
+     1072
     ],
     [
      1928,
@@ -13117,7 +13337,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e64",
+   "id": "e67",
    "supply": false,
    "route": [
     [
@@ -13169,7 +13389,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e65",
+   "id": "e68",
    "supply": false,
    "route": [
     [
@@ -13229,7 +13449,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e66",
+   "id": "e69",
    "supply": false,
    "route": [
     [
@@ -13289,7 +13509,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e67",
+   "id": "e70",
    "supply": false,
    "route": [
     [
@@ -13373,7 +13593,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e68",
+   "id": "e71",
    "supply": false,
    "route": [
     [
@@ -13433,7 +13653,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e69",
+   "id": "e72",
    "supply": false,
    "route": [
     [
@@ -13501,7 +13721,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e70",
+   "id": "e73",
    "supply": false,
    "route": [
     [
@@ -13585,7 +13805,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e71",
+   "id": "e74",
    "supply": false,
    "route": [
     [
@@ -13645,7 +13865,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e72",
+   "id": "e75",
    "supply": false,
    "route": [
     [
@@ -13713,7 +13933,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e73",
+   "id": "e76",
    "supply": false,
    "route": [
     [
@@ -13789,7 +14009,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e74",
+   "id": "e77",
    "supply": false,
    "route": [
     [
@@ -13865,7 +14085,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e75",
+   "id": "e78",
    "supply": false,
    "route": [
     [
@@ -13944,7 +14164,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e76",
+   "id": "e79",
    "supply": false,
    "route": [
     [
@@ -13980,7 +14200,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e77",
+   "id": "e80",
    "supply": false,
    "route": [
     [
@@ -14048,7 +14268,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e78",
+   "id": "e81",
    "supply": false,
    "route": [
     [
@@ -14132,7 +14352,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e79",
+   "id": "e82",
    "supply": false,
    "route": [
     [
@@ -14192,7 +14412,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e80",
+   "id": "e83",
    "supply": false,
    "route": [
     [
@@ -14252,7 +14472,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e81",
+   "id": "e84",
    "supply": false,
    "route": [
     [
@@ -14352,7 +14572,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e82",
+   "id": "e85",
    "supply": false,
    "route": [
     [
@@ -14412,7 +14632,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e83",
+   "id": "e86",
    "supply": false,
    "route": [
     [
@@ -14480,7 +14700,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e84",
+   "id": "e87",
    "supply": false,
    "route": [
     [
@@ -14572,7 +14792,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e85",
+   "id": "e88",
    "supply": false,
    "route": [
     [
@@ -14648,7 +14868,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e86",
+   "id": "e89",
    "supply": false,
    "route": [
     [
@@ -14732,7 +14952,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e87",
+   "id": "e90",
    "supply": false,
    "route": [
     [
@@ -14856,7 +15076,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e88",
+   "id": "e91",
    "supply": false,
    "route": [
     [
@@ -14868,19 +15088,11 @@
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -14895,11 +15107,11 @@
     ],
     [
      2520,
-     1152
+     1160
     ],
     [
      1928,
-     1152
+     1160
     ],
     [
      1928,
@@ -14932,7 +15144,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e89",
+   "id": "e92",
    "supply": false,
    "route": [
     [
@@ -14991,11 +15203,11 @@
     ],
     [
      1944,
-     1088
+     1080
     ],
     [
      2760,
-     1088
+     1080
     ],
     [
      2760,
@@ -15024,7 +15236,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e90",
+   "id": "e93",
    "supply": false,
    "route": [
     [
@@ -15076,7 +15288,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e91",
+   "id": "e94",
    "supply": false,
    "route": [
     [
@@ -15136,7 +15348,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e92",
+   "id": "e95",
    "supply": false,
    "route": [
     [
@@ -15200,7 +15412,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e93",
+   "id": "e96",
    "supply": false,
    "route": [
     [
@@ -15259,11 +15471,11 @@
     ],
     [
      1944,
-     1088
+     1080
     ],
     [
      2760,
-     1088
+     1080
     ],
     [
      2760,
@@ -15292,7 +15504,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e94",
+   "id": "e97",
    "supply": false,
    "route": [
     [
@@ -15344,7 +15556,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e95",
+   "id": "e98",
    "supply": false,
    "route": [
     [
@@ -15404,7 +15616,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e96",
+   "id": "e99",
    "supply": false,
    "route": [
     [
@@ -15456,7 +15668,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e97",
+   "id": "e100",
    "supply": true,
    "route": [
     [
@@ -15495,7 +15707,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e98",
+   "id": "e101",
    "supply": false,
    "route": [
     [
@@ -15531,7 +15743,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e99",
+   "id": "e102",
    "supply": false,
    "route": [
     [
@@ -15583,7 +15795,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e100",
+   "id": "e103",
    "supply": false,
    "route": [
     [
@@ -15643,7 +15855,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e101",
+   "id": "e104",
    "supply": false,
    "route": [
     [
@@ -15703,7 +15915,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e102",
+   "id": "e105",
    "supply": false,
    "route": [
     [
@@ -15715,19 +15927,11 @@
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -15742,11 +15946,11 @@
     ],
     [
      1992,
-     1152
+     1160
     ],
     [
      1928,
-     1152
+     1160
     ],
     [
      1928,
@@ -15779,7 +15983,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e103",
+   "id": "e106",
    "supply": false,
    "route": [
     [
@@ -15839,7 +16043,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e104",
+   "id": "e107",
    "supply": false,
    "route": [
     [
@@ -15899,7 +16103,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e105",
+   "id": "e108",
    "supply": false,
    "route": [
     [
@@ -15959,7 +16163,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e106",
+   "id": "e109",
    "supply": false,
    "route": [
     [
@@ -16019,7 +16223,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e107",
+   "id": "e110",
    "supply": false,
    "route": [
     [
@@ -16079,7 +16283,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e108",
+   "id": "e111",
    "supply": false,
    "route": [
     [
@@ -16139,7 +16343,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e109",
+   "id": "e112",
    "supply": false,
    "route": [
     [
@@ -16215,7 +16419,7 @@
    ],
    "current": 0.05,
    "high_current": false,
-   "id": "e110",
+   "id": "e113",
    "supply": false,
    "route": [
     [
@@ -16283,7 +16487,7 @@
    ],
    "current": 0.05,
    "high_current": false,
-   "id": "e111",
+   "id": "e114",
    "supply": false,
    "route": [
     [
@@ -16343,7 +16547,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e112",
+   "id": "e115",
    "supply": false,
    "route": [
     [
@@ -16403,7 +16607,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e113",
+   "id": "e116",
    "supply": false,
    "route": [
     [
@@ -16463,7 +16667,7 @@
    ],
    "current": 0.06,
    "high_current": false,
-   "id": "e114",
+   "id": "e117",
    "supply": false,
    "route": [
     [
@@ -16507,7 +16711,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e115",
+   "id": "e118",
    "supply": false,
    "route": [
     [
@@ -16575,7 +16779,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e116",
+   "id": "e119",
    "supply": false,
    "route": [
     [
@@ -16643,7 +16847,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e117",
+   "id": "e120",
    "supply": false,
    "route": [
     [
@@ -16707,7 +16911,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e118",
+   "id": "e121",
    "supply": false,
    "route": [
     [
@@ -16767,7 +16971,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e119",
+   "id": "e122",
    "supply": false,
    "route": [
     [
@@ -16843,7 +17047,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e120",
+   "id": "e123",
    "supply": false,
    "route": [
     [
@@ -16869,20 +17073,24 @@
    ],
    "route_badges": [
     [
-     2632,
-     1440
+     2624,
+     1432
     ],
     [
-     2752,
-     1440
+     2624,
+     1360
     ],
     [
-     2752,
-     496
+     2960,
+     1360
     ],
     [
-     2776,
-     496
+     2960,
+     480
+    ],
+    [
+     2904,
+     480
     ]
    ]
   },
@@ -16899,7 +17107,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e121",
+   "id": "e124",
    "supply": false,
    "route": [
     [
@@ -16951,7 +17159,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e122",
+   "id": "e125",
    "supply": true,
    "route": [
     [
@@ -16994,7 +17202,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e123",
+   "id": "e126",
    "supply": true,
    "route": [
     [
@@ -17037,7 +17245,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e124",
+   "id": "e127",
    "supply": false,
    "route": [
     [
@@ -17049,19 +17257,11 @@
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -17076,11 +17276,11 @@
     ],
     [
      2576,
-     1152
+     1160
     ],
     [
      1928,
-     1152
+     1160
     ],
     [
      1928,
@@ -17113,7 +17313,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e125",
+   "id": "e128",
    "supply": false,
    "route": [
     [
@@ -17121,27 +17321,19 @@
      1440
     ],
     [
-     2696,
+     2688,
      1440
     ],
     [
-     2696,
+     2688,
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -17168,11 +17360,11 @@
     ],
     [
      2544,
-     1152
+     1160
     ],
     [
      1928,
-     1152
+     1160
     ],
     [
      1928,
@@ -17205,7 +17397,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e126",
+   "id": "e129",
    "supply": false,
    "route": [
     [
@@ -17273,7 +17465,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e127",
+   "id": "e130",
    "supply": false,
    "route": [
     [
@@ -17341,7 +17533,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e128",
+   "id": "e131",
    "supply": false,
    "route": [
     [
@@ -17409,7 +17601,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e129",
+   "id": "e132",
    "supply": false,
    "route": [
     [
@@ -17481,12 +17673,11 @@
    "volts": null,
    "cross_section_mm2": null,
    "connections": [
-    "F05",
-    "G49"
+    "F05"
    ],
    "current": null,
    "high_current": false,
-   "id": "e130",
+   "id": "e133",
    "supply": false,
    "route": [
     [
@@ -17538,7 +17729,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e131",
+   "id": "e134",
    "supply": false,
    "route": [
     [
@@ -17598,7 +17789,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e132",
+   "id": "e135",
    "supply": false,
    "route": [
     [
@@ -17610,19 +17801,11 @@
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -17637,11 +17820,11 @@
     ],
     [
      2280,
-     1152
+     1160
     ],
     [
      1928,
-     1152
+     1160
     ],
     [
      1928,
@@ -17674,7 +17857,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e133",
+   "id": "e136",
    "supply": false,
    "route": [
     [
@@ -17690,16 +17873,20 @@
      1184
     ],
     [
-     2520,
+     2552,
      1184
     ],
     [
-     2520,
-     1576
+     2552,
+     1560
     ],
     [
-     2552,
-     1576
+     2560,
+     1560
+    ],
+    [
+     2560,
+     1568
     ]
    ],
    "route_badges": [
@@ -17721,19 +17908,23 @@
     ],
     [
      1952,
-     1160
+     1088
     ],
     [
-     2528,
-     1160
+     2736,
+     1088
     ],
     [
-     2528,
-     1576
+     2736,
+     1560
     ],
     [
-     2552,
-     1576
+     2624,
+     1560
+    ],
+    [
+     2624,
+     1568
     ]
    ]
   },
@@ -17750,7 +17941,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e134",
+   "id": "e137",
    "supply": false,
    "route": [
     [
@@ -17762,27 +17953,19 @@
      1512
     ],
     [
-     2696,
+     2688,
      1512
     ],
     [
-     2696,
+     2688,
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -17791,21 +17974,33 @@
     ]
    ],
    "route_badges": [
+    [
+     2560,
+     1568
+    ],
+    [
+     2560,
+     1504
+    ],
     [
      2552,
-     1584
+     1504
     ],
     [
-     2504,
-     1584
+     2552,
+     1296
     ],
     [
-     2504,
-     1152
+     2544,
+     1296
+    ],
+    [
+     2544,
+     1160
     ],
     [
      1928,
-     1152
+     1160
     ],
     [
      1928,
@@ -17822,58 +18017,6 @@
     [
      1800,
      1320
-    ]
-   ]
-  },
-  {
-   "from": "X11",
-   "from_pin": null,
-   "to": "U10",
-   "to_pin": null,
-   "kind": "signal",
-   "volts": 3.3,
-   "cross_section_mm2": null,
-   "connections": [
-    "F06"
-   ],
-   "current": null,
-   "high_current": false,
-   "id": "e135",
-   "supply": false,
-   "route": [
-    [
-     2632,
-     1576
-    ],
-    [
-     2752,
-     1576
-    ],
-    [
-     2752,
-     680
-    ],
-    [
-     2456,
-     680
-    ]
-   ],
-   "route_badges": [
-    [
-     2632,
-     1584
-    ],
-    [
-     2744,
-     1584
-    ],
-    [
-     2744,
-     680
-    ],
-    [
-     2456,
-     680
     ]
    ]
   },
@@ -17890,7 +18033,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e136",
+   "id": "e138",
    "supply": false,
    "route": [
     [
@@ -17945,11 +18088,11 @@
     ],
     [
      1944,
-     1088
+     1080
     ],
     [
      2760,
-     1088
+     1080
     ],
     [
      2760,
@@ -17974,7 +18117,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e137",
+   "id": "e139",
    "supply": false,
    "route": [
     [
@@ -17982,27 +18125,19 @@
      1312
     ],
     [
-     2696,
+     2688,
      1312
     ],
     [
-     2696,
+     2688,
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -18012,20 +18147,20 @@
    ],
    "route_badges": [
     [
-     2800,
-     1304
+     2872,
+     1296
     ],
     [
-     2696,
-     1304
+     2952,
+     1296
     ],
     [
-     2696,
-     1152
+     2952,
+     1072
     ],
     [
      1928,
-     1152
+     1072
     ],
     [
      1928,
@@ -18058,7 +18193,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e138",
+   "id": "e140",
    "supply": false,
    "route": [
     [
@@ -18084,11 +18219,11 @@
      1296
     ],
     [
-     2736,
+     2744,
      1296
     ],
     [
-     2736,
+     2744,
      864
     ],
     [
@@ -18110,7 +18245,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e139",
+   "id": "e141",
    "supply": false,
    "route": [
     [
@@ -18162,7 +18297,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e140",
+   "id": "e142",
    "supply": false,
    "route": [
     [
@@ -18217,11 +18352,11 @@
     ],
     [
      1944,
-     1088
+     1080
     ],
     [
      2768,
-     1088
+     1080
     ],
     [
      2768,
@@ -18246,7 +18381,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e141",
+   "id": "e143",
    "supply": false,
    "route": [
     [
@@ -18254,27 +18389,19 @@
      1456
     ],
     [
-     2696,
+     2688,
      1456
     ],
     [
-     2696,
+     2688,
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -18284,20 +18411,20 @@
    ],
    "route_badges": [
     [
-     2800,
-     1456
+     2872,
+     1440
     ],
     [
-     2696,
-     1456
+     2952,
+     1440
     ],
     [
-     2696,
-     1152
+     2952,
+     1072
     ],
     [
      1928,
-     1152
+     1072
     ],
     [
      1928,
@@ -18330,7 +18457,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e142",
+   "id": "e144",
    "supply": false,
    "route": [
     [
@@ -18382,7 +18509,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e143",
+   "id": "e145",
    "supply": false,
    "route": [
     [
@@ -18434,7 +18561,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e144",
+   "id": "e146",
    "supply": false,
    "route": [
     [
@@ -18486,7 +18613,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e145",
+   "id": "e147",
    "supply": false,
    "route": [
     [
@@ -18546,7 +18673,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e146",
+   "id": "e148",
    "supply": false,
    "route": [
     [
@@ -18614,7 +18741,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e147",
+   "id": "e149",
    "supply": false,
    "route": [
     [
@@ -18726,7 +18853,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e148",
+   "id": "e150",
    "supply": true,
    "route": [
     [
@@ -18773,7 +18900,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e149",
+   "id": "e151",
    "supply": false,
    "route": [
     [
@@ -18781,27 +18908,19 @@
      1584
     ],
     [
-     2696,
+     2688,
      1584
     ],
     [
-     2696,
+     2688,
      1160
     ],
     [
-     1936,
+     1904,
      1160
     ],
     [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
+     1904,
      1320
     ],
     [
@@ -18811,24 +18930,20 @@
    ],
    "route_badges": [
     [
-     2808,
-     1568
+     2872,
+     1584
     ],
     [
-     2808,
-     1512
+     2952,
+     1584
     ],
     [
-     2696,
-     1512
-    ],
-    [
-     2696,
-     1152
+     2952,
+     1072
     ],
     [
      1928,
-     1152
+     1072
     ],
     [
      1928,
@@ -18861,7 +18976,7 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e150",
+   "id": "e152",
    "supply": false,
    "route": [
     [
@@ -18874,23 +18989,23 @@
     ],
     [
      1384,
-     1928
+     1920
     ],
     [
      968,
-     1928
+     1920
     ],
     [
      968,
-     2120
+     2232
     ],
     [
      656,
-     2120
+     2232
     ],
     [
      656,
-     2200
+     2256
     ]
    ],
    "route_badges": [
@@ -18904,23 +19019,23 @@
     ],
     [
      1384,
-     1928
+     1920
     ],
     [
      968,
-     1928
+     1920
     ],
     [
      968,
-     2120
+     2232
     ],
     [
      656,
-     2120
+     2232
     ],
     [
      656,
-     2200
+     2256
     ]
    ]
   },
@@ -18937,50 +19052,50 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e151",
+   "id": "e153",
    "supply": false,
    "route": [
     [
      672,
-     2256
+     2312
     ],
     [
      768,
-     2256
+     2312
     ],
     [
      768,
-     2360
+     2424
     ],
     [
      1224,
-     2360
+     2424
     ],
     [
      1224,
-     2368
+     2432
     ]
    ],
    "route_badges": [
     [
      672,
-     2256
+     2312
     ],
     [
      768,
-     2256
+     2312
     ],
     [
      768,
-     2360
+     2424
     ],
     [
      1224,
-     2360
+     2424
     ],
     [
      1224,
-     2368
+     2432
     ]
    ]
   },
@@ -18997,7 +19112,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e152",
+   "id": "e154",
    "supply": false,
    "route": [
     [
@@ -19073,42 +19188,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e153",
+   "id": "e155",
    "supply": false,
    "route": [
     [
      1880,
-     1936
+     1968
     ],
     [
      1880,
-     2112
+     2216
     ],
     [
      648,
-     2112
+     2216
     ],
     [
      648,
-     2200
+     2256
     ]
    ],
    "route_badges": [
     [
      1880,
-     1936
+     1968
     ],
     [
      1880,
-     2112
+     2216
     ],
     [
      648,
-     2112
+     2216
     ],
     [
      648,
-     2200
+     2256
     ]
    ]
   },
@@ -19125,42 +19240,42 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e154",
+   "id": "e156",
    "supply": false,
    "route": [
     [
      1224,
-     2368
+     2432
     ],
     [
      1224,
-     2184
+     2248
     ],
     [
      664,
-     2184
+     2248
     ],
     [
      664,
-     2200
+     2256
     ]
    ],
    "route_badges": [
     [
      1224,
-     2368
+     2432
     ],
     [
      1224,
-     2184
+     2248
     ],
     [
      664,
-     2184
+     2248
     ],
     [
      664,
-     2200
+     2256
     ]
    ]
   },
@@ -19177,19 +19292,19 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e155",
+   "id": "e157",
    "supply": false,
    "route": [
     [
      528,
-     2208
+     2264
     ],
     [
-     488,
-     2208
+     480,
+     2264
     ],
     [
-     488,
+     480,
      1168
     ],
     [
@@ -19204,11 +19319,11 @@
    "route_badges": [
     [
      528,
-     2208
+     2264
     ],
     [
      488,
-     2208
+     2264
     ],
     [
      488,
@@ -19237,7 +19352,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e156",
+   "id": "e158",
    "supply": false,
    "route": [
     [
@@ -19297,7 +19412,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e157",
+   "id": "e159",
    "supply": false,
    "route": [
     [
@@ -19310,11 +19425,11 @@
     ],
     [
      768,
-     2208
+     2264
     ],
     [
      776,
-     2208
+     2264
     ]
    ],
    "route_badges": [
@@ -19328,11 +19443,11 @@
     ],
     [
      768,
-     2208
+     2264
     ],
     [
      776,
-     2208
+     2264
     ]
    ]
   },
@@ -19349,26 +19464,26 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e158",
+   "id": "e160",
    "supply": false,
    "route": [
     [
      920,
-     2208
+     2264
     ],
     [
      1040,
-     2208
+     2264
     ]
    ],
    "route_badges": [
     [
      920,
-     2208
+     2264
     ],
     [
      1040,
-     2208
+     2264
     ]
    ]
   },
@@ -19385,7 +19500,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e159",
+   "id": "e161",
    "supply": false,
    "route": [
     [
@@ -19461,42 +19576,58 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e160",
+   "id": "e162",
    "supply": false,
    "route": [
     [
      1896,
-     1936
+     1968
     ],
     [
      1896,
-     2128
+     2040
+    ],
+    [
+     1456,
+     2040
+    ],
+    [
+     1456,
+     2240
     ],
     [
      912,
-     2128
+     2240
     ],
     [
      912,
-     2200
+     2256
     ]
    ],
    "route_badges": [
     [
      1896,
-     1936
+     1968
     ],
     [
      1896,
-     2128
+     2040
+    ],
+    [
+     1456,
+     2040
+    ],
+    [
+     1456,
+     2240
     ],
     [
      912,
-     2128
+     2240
     ],
     [
      912,
-     2200
+     2256
     ]
    ]
   },
@@ -19513,26 +19644,26 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e161",
+   "id": "e163",
    "supply": false,
    "route": [
     [
      1040,
-     2216
+     2272
     ],
     [
      920,
-     2216
+     2272
     ]
    ],
    "route_badges": [
     [
      1040,
-     2216
+     2272
     ],
     [
      920,
-     2216
+     2272
     ]
    ]
   },
@@ -19550,7 +19681,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e162",
+   "id": "e164",
    "supply": false,
    "route": [
     [
@@ -19562,20 +19693,20 @@
      1216
     ],
     [
-     488,
+     480,
      1216
     ],
     [
-     488,
-     2192
+     480,
+     2240
     ],
     [
      784,
-     2192
+     2240
     ],
     [
      784,
-     2200
+     2256
     ]
    ],
    "route_badges": [
@@ -19593,15 +19724,15 @@
     ],
     [
      488,
-     2192
+     2240
     ],
     [
      784,
-     2192
+     2240
     ],
     [
      784,
-     2200
+     2256
     ]
    ]
   },
@@ -19618,42 +19749,42 @@
    ],
    "current": 1.0,
    "high_current": false,
-   "id": "e163",
+   "id": "e165",
    "supply": false,
    "route": [
     [
      1040,
-     2256
+     2320
     ],
     [
      1032,
-     2256
+     2320
     ],
     [
      1032,
-     2376
+     2440
     ],
     [
      1056,
-     2376
+     2440
     ]
    ],
    "route_badges": [
     [
      1040,
-     2256
+     2320
     ],
     [
      1032,
-     2256
+     2320
     ],
     [
      1032,
-     2376
+     2440
     ],
     [
      1056,
-     2376
+     2440
     ]
    ]
   },
@@ -19670,42 +19801,42 @@
    ],
    "current": 1.0,
    "high_current": false,
-   "id": "e164",
+   "id": "e166",
    "supply": false,
    "route": [
     [
      1056,
-     2384
+     2448
     ],
     [
      1024,
-     2384
+     2448
     ],
     [
      1024,
-     2248
+     2312
     ],
     [
      1040,
-     2248
+     2312
     ]
    ],
    "route_badges": [
     [
      1056,
-     2384
+     2448
     ],
     [
      1024,
-     2384
+     2448
     ],
     [
      1024,
-     2248
+     2312
     ],
     [
      1040,
-     2248
+     2312
     ]
    ]
   },
@@ -19722,19 +19853,19 @@
    ],
    "current": 1.0,
    "high_current": false,
-   "id": "e165",
+   "id": "e167",
    "supply": false,
    "route": [
     [
      1056,
-     2392
+     2456
     ],
     [
-     488,
-     2392
+     480,
+     2456
     ],
     [
-     488,
+     480,
      1168
     ],
     [
@@ -19749,11 +19880,11 @@
    "route_badges": [
     [
      1056,
-     2392
+     2456
     ],
     [
      488,
-     2392
+     2456
     ],
     [
      488,
@@ -19782,7 +19913,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e166",
+   "id": "e168",
    "supply": true,
    "route": [
     [
@@ -19809,7 +19940,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e167",
+   "id": "e169",
    "supply": false,
    "route": [
     [
@@ -19877,7 +20008,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e168",
+   "id": "e170",
    "supply": false,
    "route": [
     [
@@ -19913,7 +20044,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e169",
+   "id": "e171",
    "supply": false,
    "route": [
     [
@@ -19989,31 +20120,83 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e170",
+   "id": "e172",
    "supply": false,
    "route": [
     [
      1912,
-     1936
+     1968
     ],
     [
      1912,
-     2032
+     2088
     ]
    ],
    "route_badges": [
     [
      1912,
-     1936
+     1968
     ],
     [
      1912,
-     2032
+     2088
     ]
    ]
   },
   {
    "from": "Q8",
+   "from_pin": null,
+   "to": "X17",
+   "to_pin": null,
+   "kind": "signal",
+   "volts": 5.0,
+   "cross_section_mm2": null,
+   "connections": [
+    "G16"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e173",
+   "supply": false,
+   "route": [
+    [
+     1904,
+     2144
+    ],
+    [
+     1896,
+     2144
+    ],
+    [
+     1896,
+     2296
+    ],
+    [
+     1904,
+     2296
+    ]
+   ],
+   "route_badges": [
+    [
+     1904,
+     2144
+    ],
+    [
+     1896,
+     2144
+    ],
+    [
+     1896,
+     2296
+    ],
+    [
+     1904,
+     2296
+    ]
+   ]
+  },
+  {
+   "from": "X17",
    "from_pin": null,
    "to": "M3",
    "to_pin": null,
@@ -20025,16 +20208,20 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e171",
+   "id": "e174",
    "supply": false,
    "route": [
     [
-     1904,
-     2048
+     1912,
+     2288
+    ],
+    [
+     1912,
+     2192
     ],
     [
      1216,
-     2048
+     2192
     ],
     [
      1216,
@@ -20047,12 +20234,16 @@
    ],
    "route_badges": [
     [
-     1904,
-     2048
+     1912,
+     2288
+    ],
+    [
+     1912,
+     2192
     ],
     [
      1216,
-     2048
+     2192
     ],
     [
      1216,
@@ -20077,7 +20268,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e172",
+   "id": "e175",
    "supply": false,
    "route": [
     [
@@ -20090,19 +20281,19 @@
     ],
     [
      1280,
-     2168
+     2248
     ],
     [
-     1896,
-     2168
+     1888,
+     2248
     ],
     [
-     1896,
-     2232
+     1888,
+     2304
     ],
     [
      1904,
-     2232
+     2304
     ]
    ],
    "route_badges": [
@@ -20116,19 +20307,19 @@
     ],
     [
      1280,
-     2168
+     2248
     ],
     [
-     1896,
-     2168
+     1888,
+     2248
     ],
     [
-     1896,
-     2232
+     1888,
+     2304
     ],
     [
      1904,
-     2232
+     2304
     ]
    ]
   },
@@ -20145,20 +20336,20 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e173",
+   "id": "e176",
    "supply": false,
    "route": [
     [
-     1912,
-     2224
+     1920,
+     2288
     ],
     [
-     1912,
-     2144
+     1920,
+     2200
     ],
     [
      1224,
-     2144
+     2200
     ],
     [
      1224,
@@ -20171,16 +20362,16 @@
    ],
    "route_badges": [
     [
-     1912,
-     2224
+     1920,
+     2288
     ],
     [
-     1912,
-     2144
+     1920,
+     2200
     ],
     [
      1224,
-     2144
+     2200
     ],
     [
      1224,
@@ -20205,7 +20396,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e174",
+   "id": "e177",
    "supply": false,
    "route": [
     [
@@ -20257,7 +20448,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e175",
+   "id": "e178",
    "supply": false,
    "route": [
     [
@@ -20301,7 +20492,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e176",
+   "id": "e179",
    "supply": false,
    "route": [
     [
@@ -20369,7 +20560,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e177",
+   "id": "e180",
    "supply": false,
    "route": [
     [
@@ -20429,34 +20620,34 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e178",
+   "id": "e181",
    "supply": false,
    "route": [
     [
      2160,
-     1936
+     1968
     ],
     [
      2160,
-     2024
+     2080
     ],
     [
      2184,
-     2024
+     2080
     ]
    ],
    "route_badges": [
     [
      2160,
-     1936
+     1968
     ],
     [
      2160,
-     2024
+     2080
     ],
     [
      2184,
-     2024
+     2080
     ]
    ]
   },
@@ -20473,7 +20664,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e179",
+   "id": "e182",
    "supply": false,
    "route": [
     [
@@ -20581,55 +20772,116 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e180",
+   "id": "e183",
    "supply": false,
    "route": [
     [
      2176,
-     1936
+     1968
     ],
     [
      2176,
-     2096
+     2152
     ],
     [
      2168,
-     2096
+     2152
     ],
     [
      2168,
-     2240
+     2304
     ],
     [
      2184,
-     2240
+     2304
     ]
    ],
    "route_badges": [
     [
      2176,
-     1936
+     1968
     ],
     [
      2176,
-     2096
+     2152
     ],
     [
      2168,
-     2096
+     2152
     ],
     [
      2168,
-     2240
+     2304
     ],
     [
      2184,
-     2240
+     2304
     ]
    ]
   },
   {
    "from": "U12",
+   "from_pin": null,
+   "to": "X19",
+   "to_pin": null,
+   "kind": "power",
+   "volts": 6.0,
+   "cross_section_mm2": 0.5,
+   "connections": [
+    "G24",
+    "G30"
+   ],
+   "current": 2.5,
+   "high_current": false,
+   "id": "e184",
+   "supply": false,
+   "route": [
+    [
+     1400,
+     1936
+    ],
+    [
+     1400,
+     1912
+    ],
+    [
+     2400,
+     1912
+    ],
+    [
+     2400,
+     2296
+    ],
+    [
+     2432,
+     2296
+    ]
+   ],
+   "route_badges": [
+    [
+     1400,
+     1936
+    ],
+    [
+     1400,
+     1912
+    ],
+    [
+     2400,
+     1912
+    ],
+    [
+     2400,
+     2296
+    ],
+    [
+     2432,
+     2296
+    ]
+   ]
+  },
+  {
+   "from": "X19",
    "from_pin": null,
    "to": "Q9",
    "to_pin": null,
@@ -20641,58 +20893,42 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e181",
+   "id": "e185",
    "supply": false,
    "route": [
     [
-     1400,
-     1936
+     2432,
+     2296
     ],
     [
-     1400,
-     1928
+     2296,
+     2296
     ],
     [
-     1840,
-     1928
+     2296,
+     2160
     ],
     [
-     1840,
-     1944
-    ],
-    [
-     2200,
-     1944
-    ],
-    [
-     2200,
-     2016
+     2248,
+     2160
     ]
    ],
    "route_badges": [
     [
-     1400,
-     1936
+     2432,
+     2296
     ],
     [
-     1400,
-     1928
+     2296,
+     2296
     ],
     [
-     1840,
-     1928
+     2296,
+     2160
     ],
     [
-     1840,
-     1944
-    ],
-    [
-     2200,
-     1944
-    ],
-    [
-     2200,
-     2016
+     2248,
+     2160
     ]
    ]
   },
@@ -20709,49 +20945,49 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e182",
+   "id": "e186",
    "supply": false,
    "route": [
     [
      2184,
-     2104
+     2160
     ],
     [
      2176,
-     2104
+     2160
     ],
     [
      2176,
-     2232
+     2296
     ],
     [
      2184,
-     2232
+     2296
     ]
    ],
    "route_badges": [
     [
      2184,
-     2104
+     2160
     ],
     [
      2176,
-     2104
+     2160
     ],
     [
      2176,
-     2232
+     2296
     ],
     [
      2184,
-     2232
+     2296
     ]
    ]
   },
   {
    "from": "X18",
    "from_pin": null,
-   "to": "U12",
+   "to": "X19",
    "to_pin": null,
    "kind": "power",
    "volts": null,
@@ -20761,23 +20997,64 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e183",
+   "id": "e187",
    "supply": false,
    "route": [
     [
-     2192,
-     2224
+     2256,
+     2304
     ],
     [
-     2192,
-     2152
+     2432,
+     2304
+    ]
+   ],
+   "route_badges": [
+    [
+     2256,
+     2304
     ],
     [
-     1456,
-     2152
+     2432,
+     2304
+    ]
+   ]
+  },
+  {
+   "from": "X19",
+   "from_pin": null,
+   "to": "U12",
+   "to_pin": null,
+   "kind": "power",
+   "volts": null,
+   "cross_section_mm2": 0.75,
+   "connections": [
+    "G26",
+    "G32"
+   ],
+   "current": 2.5,
+   "high_current": false,
+   "id": "e188",
+   "supply": false,
+   "route": [
+    [
+     2432,
+     2312
     ],
     [
-     1456,
+     2304,
+     2312
+    ],
+    [
+     2304,
+     2368
+    ],
+    [
+     1520,
+     2368
+    ],
+    [
+     1520,
      2000
     ],
     [
@@ -20787,19 +21064,23 @@
    ],
    "route_badges": [
     [
-     2192,
-     2224
+     2432,
+     2312
     ],
     [
-     2192,
-     2152
+     2304,
+     2312
     ],
     [
-     1456,
-     2152
+     2304,
+     2368
     ],
     [
-     1456,
+     1520,
+     2368
+    ],
+    [
+     1520,
      2000
     ],
     [
@@ -20821,24 +21102,24 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e184",
+   "id": "e189",
    "supply": false,
    "route": [
     [
      2184,
-     2248
+     2312
     ],
     [
      2072,
-     2248
+     2312
     ],
     [
      2072,
-     1776
+     1816
     ],
     [
      1608,
-     1776
+     1816
     ],
     [
      1608,
@@ -20856,11 +21137,11 @@
    "route_badges": [
     [
      2184,
-     2248
+     2312
     ],
     [
      2072,
-     2248
+     2312
     ],
     [
      2072,
@@ -20897,7 +21178,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e185",
+   "id": "e190",
    "supply": false,
    "route": [
     [
@@ -20957,42 +21238,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e186",
+   "id": "e191",
    "supply": false,
    "route": [
     [
      2192,
-     1936
+     1968
     ],
     [
      2192,
-     2008
+     2064
     ],
     [
      2440,
-     2008
+     2064
     ],
     [
      2440,
-     2016
+     2072
     ]
    ],
    "route_badges": [
     [
      2192,
-     1936
+     1968
     ],
     [
      2192,
-     2008
+     2064
     ],
     [
      2440,
-     2008
+     2064
     ],
     [
      2440,
-     2016
+     2072
     ]
    ]
   },
@@ -21009,7 +21290,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e187",
+   "id": "e192",
    "supply": false,
    "route": [
     [
@@ -21085,55 +21366,63 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e188",
+   "id": "e193",
    "supply": false,
    "route": [
     [
      2208,
-     1936
+     1968
     ],
     [
      2208,
-     2000
+     2056
     ],
     [
      2416,
-     2000
+     2056
     ],
     [
      2416,
-     2240
+     2280
     ],
     [
-     2432,
-     2240
+     2440,
+     2280
+    ],
+    [
+     2440,
+     2288
     ]
    ],
    "route_badges": [
     [
      2208,
-     1936
+     1968
     ],
     [
      2208,
-     2000
+     2056
     ],
     [
      2416,
-     2000
+     2056
     ],
     [
      2416,
-     2240
+     2280
     ],
     [
-     2432,
-     2240
+     2440,
+     2280
+    ],
+    [
+     2440,
+     2288
     ]
    ]
   },
   {
-   "from": "U12",
+   "from": "X19",
    "from_pin": null,
    "to": "Q11",
    "to_pin": null,
@@ -21141,174 +21430,47 @@
    "volts": 6.0,
    "cross_section_mm2": 0.5,
    "connections": [
-    "G30"
-   ],
-   "current": 1.8,
-   "high_current": false,
-   "id": "e189",
-   "supply": false,
-   "route": [
-    [
-     1400,
-     1936
-    ],
-    [
-     1400,
-     1928
-    ],
-    [
-     1840,
-     1928
-    ],
-    [
-     1840,
-     1944
-    ],
-    [
-     2448,
-     1944
-    ],
-    [
-     2448,
-     2016
-    ]
-   ],
-   "route_badges": [
-    [
-     1400,
-     1936
-    ],
-    [
-     1400,
-     1928
-    ],
-    [
-     1840,
-     1928
-    ],
-    [
-     1840,
-     1944
-    ],
-    [
-     2448,
-     1944
-    ],
-    [
-     2448,
-     2016
-    ]
-   ]
-  },
-  {
-   "from": "Q11",
-   "from_pin": null,
-   "to": "X19",
-   "to_pin": null,
-   "kind": "power",
-   "volts": 6.0,
-   "cross_section_mm2": 0.5,
-   "connections": [
+    "G30",
     "G31"
    ],
    "current": 1.8,
    "high_current": false,
-   "id": "e190",
+   "id": "e194",
    "supply": false,
    "route": [
     [
      2432,
-     2104
+     2296
     ],
     [
      2424,
-     2104
+     2296
     ],
     [
      2424,
-     2232
+     2160
     ],
     [
      2432,
-     2232
+     2160
     ]
    ],
    "route_badges": [
     [
      2432,
-     2104
+     2296
     ],
     [
      2424,
-     2104
+     2296
     ],
     [
      2424,
-     2232
+     2160
     ],
     [
      2432,
-     2232
-    ]
-   ]
-  },
-  {
-   "from": "X19",
-   "from_pin": null,
-   "to": "U12",
-   "to_pin": null,
-   "kind": "power",
-   "volts": null,
-   "cross_section_mm2": 0.75,
-   "connections": [
-    "G32"
-   ],
-   "current": 1.8,
-   "high_current": false,
-   "id": "e191",
-   "supply": false,
-   "route": [
-    [
-     2440,
-     2224
-    ],
-    [
-     2440,
-     2152
-    ],
-    [
-     1456,
-     2152
-    ],
-    [
-     1456,
-     2000
-    ],
-    [
-     1408,
-     2000
-    ]
-   ],
-   "route_badges": [
-    [
-     2440,
-     2224
-    ],
-    [
-     2440,
-     2152
-    ],
-    [
-     1456,
-     2152
-    ],
-    [
-     1456,
-     2000
-    ],
-    [
-     1408,
-     2000
+     2160
     ]
    ]
   },
@@ -21325,32 +21487,28 @@
    ],
    "current": 1.8,
    "high_current": false,
-   "id": "e192",
+   "id": "e195",
    "supply": false,
    "route": [
     [
-     2432,
-     2248
+     2440,
+     2288
     ],
     [
-     2264,
-     2248
-    ],
-    [
-     2264,
-     2160
+     2440,
+     2208
     ],
     [
      2072,
-     2160
+     2208
     ],
     [
      2072,
-     1776
+     1816
     ],
     [
      1608,
-     1776
+     1816
     ],
     [
      1608,
@@ -21367,20 +21525,16 @@
    ],
    "route_badges": [
     [
-     2432,
-     2248
+     2440,
+     2288
     ],
     [
-     2264,
-     2248
-    ],
-    [
-     2264,
-     2160
+     2440,
+     2208
     ],
     [
      2072,
-     2160
+     2208
     ],
     [
      2072,
@@ -21417,7 +21571,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e193",
+   "id": "e196",
    "supply": false,
    "route": [
     [
@@ -21477,58 +21631,74 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e194",
+   "id": "e197",
    "supply": false,
    "route": [
     [
      2224,
-     1936
+     1968
     ],
     [
      2224,
-     1992
+     1984
     ],
     [
-     2024,
-     1992
+     2216,
+     1984
     ],
     [
-     2024,
-     2176
+     2216,
+     1976
+    ],
+    [
+     1728,
+     1976
+    ],
+    [
+     1728,
+     2056
     ],
     [
      1416,
-     2176
+     2056
     ],
     [
      1416,
-     2200
+     2256
     ]
    ],
    "route_badges": [
     [
      2224,
-     1936
+     1968
     ],
     [
      2224,
-     1992
+     1984
     ],
     [
-     2024,
-     1992
+     2216,
+     1984
     ],
     [
-     2024,
-     2176
+     2216,
+     1976
+    ],
+    [
+     1728,
+     1976
+    ],
+    [
+     1728,
+     2056
     ],
     [
      1416,
-     2176
+     2056
     ],
     [
      1416,
-     2200
+     2256
     ]
    ]
   },
@@ -21545,7 +21715,7 @@
    ],
    "current": 3.3,
    "high_current": true,
-   "id": "e195",
+   "id": "e198",
    "supply": false,
    "route": [
     [
@@ -21558,19 +21728,19 @@
     ],
     [
      960,
-     2176
+     1928
     ],
     [
      1272,
-     2176
+     1928
     ],
     [
      1272,
-     2208
+     2264
     ],
     [
      1280,
-     2208
+     2264
     ]
    ],
    "route_badges": [
@@ -21584,19 +21754,19 @@
     ],
     [
      960,
-     2176
+     1928
     ],
     [
      1272,
-     2176
+     1928
     ],
     [
      1272,
-     2208
+     2264
     ],
     [
      1280,
-     2208
+     2264
     ]
    ]
   },
@@ -21613,50 +21783,50 @@
    ],
    "current": 3.3,
    "high_current": true,
-   "id": "e196",
+   "id": "e199",
    "supply": false,
    "route": [
     [
      1280,
-     2256
+     2312
     ],
     [
      1272,
-     2256
+     2312
     ],
     [
      1272,
-     2360
+     2424
     ],
     [
      1368,
-     2360
+     2424
     ],
     [
      1368,
-     2368
+     2432
     ]
    ],
    "route_badges": [
     [
      1280,
-     2256
+     2312
     ],
     [
      1272,
-     2256
+     2312
     ],
     [
      1272,
-     2360
+     2424
     ],
     [
      1368,
-     2360
+     2424
     ],
     [
      1368,
-     2368
+     2432
     ]
    ]
   },
@@ -21673,42 +21843,42 @@
    ],
    "current": 3.3,
    "high_current": true,
-   "id": "e197",
+   "id": "e200",
    "supply": false,
    "route": [
     [
      1424,
-     2248
+     2304
     ],
     [
      1512,
-     2248
+     2304
     ],
     [
      1512,
-     2376
+     2440
     ],
     [
      1520,
-     2376
+     2440
     ]
    ],
    "route_badges": [
     [
      1424,
-     2248
+     2304
     ],
     [
      1512,
-     2248
+     2304
     ],
     [
      1512,
-     2376
+     2440
     ],
     [
      1520,
-     2376
+     2440
     ]
    ]
   },
@@ -21725,42 +21895,42 @@
    ],
    "current": 3.3,
    "high_current": true,
-   "id": "e198",
+   "id": "e201",
    "supply": false,
    "route": [
     [
      1416,
-     2376
+     2440
     ],
     [
      1472,
-     2376
+     2440
     ],
     [
      1472,
-     2256
+     2312
     ],
     [
      1424,
-     2256
+     2312
     ]
    ],
    "route_badges": [
     [
      1416,
-     2376
+     2440
     ],
     [
      1472,
-     2376
+     2440
     ],
     [
      1472,
-     2256
+     2312
     ],
     [
      1424,
-     2256
+     2312
     ]
    ]
   },
@@ -21777,42 +21947,42 @@
    ],
    "current": 3.3,
    "high_current": true,
-   "id": "e199",
+   "id": "e202",
    "supply": false,
    "route": [
     [
      1520,
-     2376
+     2440
     ],
     [
      1480,
-     2376
+     2440
     ],
     [
      1480,
-     2240
+     2296
     ],
     [
      1424,
-     2240
+     2296
     ]
    ],
    "route_badges": [
     [
      1520,
-     2376
+     2440
     ],
     [
      1480,
-     2376
+     2440
     ],
     [
      1480,
-     2240
+     2296
     ],
     [
      1424,
-     2240
+     2296
     ]
    ]
   },
@@ -21829,16 +21999,16 @@
    ],
    "current": 3.3,
    "high_current": true,
-   "id": "e200",
+   "id": "e203",
    "supply": false,
    "route": [
     [
      1280,
-     2208
+     2264
     ],
     [
      1232,
-     2208
+     2264
     ],
     [
      1232,
@@ -21864,11 +22034,11 @@
    "route_badges": [
     [
      1280,
-     2208
+     2264
     ],
     [
      1232,
-     2208
+     2264
     ],
     [
      1232,
@@ -21905,7 +22075,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e201",
+   "id": "e204",
    "supply": false,
    "route": [
     [
@@ -21981,34 +22151,34 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e202",
+   "id": "e205",
    "supply": false,
    "route": [
     [
      1928,
-     1936
+     1968
     ],
     [
      1928,
-     1952
+     1984
     ],
     [
      1680,
-     1952
+     1984
     ]
    ],
    "route_badges": [
     [
      1928,
-     1936
+     1968
     ],
     [
      1928,
-     1952
+     1984
     ],
     [
      1680,
-     1952
+     1984
     ]
    ]
   },
@@ -22025,58 +22195,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e203",
+   "id": "e206",
    "supply": false,
    "route": [
     [
      1928,
-     1936
+     1968
     ],
     [
      1928,
-     2024
-    ],
-    [
-     1728,
-     2024
-    ],
-    [
-     1728,
-     2184
+     2080
     ],
     [
      1672,
-     2184
+     2080
     ],
     [
      1672,
-     2192
+     2256
     ]
    ],
    "route_badges": [
     [
      1928,
-     1936
+     1968
     ],
     [
      1928,
-     2024
-    ],
-    [
-     1728,
-     2024
-    ],
-    [
-     1728,
-     2184
+     2080
     ],
     [
      1672,
-     2184
+     2080
     ],
     [
      1672,
-     2192
+     2256
     ]
    ]
   },
@@ -22093,7 +22247,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e204",
+   "id": "e207",
    "supply": false,
    "route": [
     [
@@ -22161,50 +22315,74 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e205",
+   "id": "e208",
    "supply": false,
    "route": [
     [
-     1672,
+     1680,
+     1944
+    ],
+    [
+     1840,
+     1944
+    ],
+    [
+     1840,
      1936
     ],
     [
-     1672,
-     1864
+     2408,
+     1936
+    ],
+    [
+     2408,
+     2040
     ],
     [
      2624,
-     1864
+     2040
     ],
     [
      2624,
-     2224
+     2288
     ],
     [
      2632,
-     2224
+     2288
     ]
    ],
    "route_badges": [
     [
-     1672,
+     1680,
+     1944
+    ],
+    [
+     1840,
+     1944
+    ],
+    [
+     1840,
      1936
     ],
     [
-     1672,
-     1864
+     2408,
+     1936
+    ],
+    [
+     2408,
+     2040
     ],
     [
      2624,
-     1864
+     2040
     ],
     [
      2624,
-     2224
+     2288
     ],
     [
      2632,
-     2224
+     2288
     ]
    ]
   },
@@ -22221,34 +22399,34 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e206",
+   "id": "e209",
    "supply": false,
    "route": [
     [
      2632,
-     2256
+     2320
     ],
     [
      2624,
-     2256
+     2320
     ],
     [
      2624,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      2632,
-     2256
+     2320
     ],
     [
      2624,
-     2256
+     2320
     ],
     [
      2624,
-     2536
+     2600
     ]
    ]
   },
@@ -22265,7 +22443,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e207",
+   "id": "e210",
    "supply": false,
    "route": [
     [
@@ -22357,50 +22535,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e208",
+   "id": "e211",
    "supply": false,
    "route": [
     [
      1944,
-     1936
+     1968
     ],
     [
      1944,
-     2016
+     2072
     ],
     [
-     1736,
-     2016
+     1664,
+     2072
     ],
     [
-     1736,
-     2200
-    ],
-    [
-     1680,
-     2200
+     1664,
+     2256
     ]
    ],
    "route_badges": [
     [
      1944,
-     1936
+     1968
     ],
     [
      1944,
-     2016
+     2072
     ],
     [
-     1736,
-     2016
+     1664,
+     2072
     ],
     [
-     1736,
-     2200
-    ],
-    [
-     1680,
-     2200
+     1664,
+     2256
     ]
    ]
   },
@@ -22417,7 +22587,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e209",
+   "id": "e212",
    "supply": false,
    "route": [
     [
@@ -22509,50 +22679,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e210",
+   "id": "e213",
    "supply": false,
    "route": [
     [
      1960,
-     1936
+     1968
     ],
     [
      1960,
-     2024
+     2064
     ],
     [
-     2008,
-     2024
+     1656,
+     2064
     ],
     [
-     2008,
-     2208
-    ],
-    [
-     1680,
-     2208
+     1656,
+     2256
     ]
    ],
    "route_badges": [
     [
      1960,
-     1936
+     1968
     ],
     [
      1960,
-     2024
+     2064
     ],
     [
-     2008,
-     2024
+     1656,
+     2064
     ],
     [
-     2008,
-     2208
-    ],
-    [
-     1680,
-     2208
+     1656,
+     2256
     ]
    ]
   },
@@ -22569,7 +22731,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e211",
+   "id": "e214",
    "supply": false,
    "route": [
     [
@@ -22661,50 +22823,50 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e212",
+   "id": "e215",
    "supply": false,
    "route": [
     [
      2240,
-     1936
+     1968
     ],
     [
      2240,
-     1992
+     2048
     ],
     [
      2816,
-     1992
+     2048
     ],
     [
      2816,
-     2232
+     2296
     ],
     [
      2824,
-     2232
+     2296
     ]
    ],
    "route_badges": [
     [
      2240,
-     1936
+     1968
     ],
     [
      2240,
-     1992
+     2048
     ],
     [
      2816,
-     1992
+     2048
     ],
     [
      2816,
-     2232
+     2296
     ],
     [
      2824,
-     2232
+     2296
     ]
    ]
   },
@@ -22721,42 +22883,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e213",
+   "id": "e216",
    "supply": false,
    "route": [
     [
      2832,
-     2224
+     2288
     ],
     [
      2832,
-     1952
+     2024
     ],
     [
      2256,
-     1952
+     2024
     ],
     [
      2256,
-     1936
+     1968
     ]
    ],
    "route_badges": [
     [
      2832,
-     2224
+     2288
     ],
     [
      2832,
-     1952
+     2024
     ],
     [
      2256,
-     1952
+     2024
     ],
     [
      2256,
-     1936
+     1968
     ]
    ]
   },
@@ -22773,7 +22935,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e214",
+   "id": "e217",
    "supply": false,
    "route": [
     [
@@ -22865,41 +23027,57 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e215",
+   "id": "e218",
    "supply": false,
    "route": [
     [
      2640,
-     2216
+     2280
     ],
     [
      2640,
-     1856
+     2032
     ],
     [
-     1664,
-     1856
+     2352,
+     2032
     ],
     [
-     1664,
+     2352,
+     1920
+    ],
+    [
+     1672,
+     1920
+    ],
+    [
+     1672,
      1936
     ]
    ],
    "route_badges": [
     [
      2640,
-     2216
+     2280
     ],
     [
      2640,
-     1856
+     2032
     ],
     [
-     1664,
-     1856
+     2352,
+     2032
     ],
     [
-     1664,
+     2352,
+     1920
+    ],
+    [
+     1672,
+     1920
+    ],
+    [
+     1672,
      1936
     ]
    ]
@@ -22917,7 +23095,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e216",
+   "id": "e219",
    "supply": false,
    "route": [
     [
@@ -22969,74 +23147,50 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e217",
+   "id": "e220",
    "supply": false,
    "route": [
     [
-     648,
+     528,
      1728
     ],
     [
-     736,
+     496,
      1728
     ],
     [
-     736,
-     1856
+     496,
+     2224
     ],
     [
-     1016,
-     1856
+     1536,
+     2224
     ],
     [
-     1016,
-     2160
-    ],
-    [
-     1520,
-     2160
-    ],
-    [
-     1520,
-     2200
-    ],
-    [
-     1528,
-     2200
+     1536,
+     2256
     ]
    ],
    "route_badges": [
     [
-     648,
+     528,
      1728
     ],
     [
-     736,
+     496,
      1728
     ],
     [
-     736,
-     1856
+     496,
+     2224
     ],
     [
-     1016,
-     1856
+     1536,
+     2224
     ],
     [
-     1016,
-     2160
-    ],
-    [
-     1520,
-     2160
-    ],
-    [
-     1520,
-     2200
-    ],
-    [
-     1528,
-     2200
+     1536,
+     2256
     ]
    ]
   },
@@ -23054,7 +23208,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e218",
+   "id": "e221",
    "supply": false,
    "route": [
     [
@@ -23066,66 +23220,78 @@
      1216
     ],
     [
-     1608,
+     1480,
      1216
     ],
     [
-     1608,
-     1920
+     1480,
+     1688
     ],
     [
-     1520,
-     1920
+     1432,
+     1688
     ],
     [
-     1520,
-     2120
+     1432,
+     1992
     ],
     [
-     1544,
-     2120
+     1528,
+     1992
     ],
     [
-     1544,
-     2192
+     1528,
+     2184
+    ],
+    [
+     1552,
+     2184
+    ],
+    [
+     1552,
+     2256
     ]
    ],
    "route_badges": [
     [
-     912,
-     1136
+     904,
+     1144
     ],
     [
-     960,
-     1136
+     904,
+     1216
     ],
     [
-     960,
-     1552
+     1480,
+     1216
     ],
     [
-     1192,
-     1552
+     1480,
+     1688
     ],
     [
-     1192,
-     1968
+     1432,
+     1688
     ],
     [
-     1256,
-     1968
+     1432,
+     1992
     ],
     [
-     1256,
-     2184
+     1528,
+     1992
     ],
     [
-     1536,
-     2184
+     1528,
+     2208
     ],
     [
-     1536,
-     2192
+     1544,
+     2208
+    ],
+    [
+     1544,
+     2256
     ]
    ]
   },
@@ -23142,42 +23308,34 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e219",
+   "id": "e222",
    "supply": false,
    "route": [
     [
      1680,
-     2216
+     2272
     ],
     [
-     2624,
-     2216
+     2640,
+     2272
     ],
     [
-     2624,
-     2224
-    ],
-    [
-     2632,
-     2224
+     2640,
+     2280
     ]
    ],
    "route_badges": [
     [
      1680,
-     2216
+     2272
     ],
     [
-     2624,
-     2216
+     2640,
+     2272
     ],
     [
-     2624,
-     2224
-    ],
-    [
-     2632,
-     2224
+     2640,
+     2280
     ]
    ]
   },
@@ -23194,7 +23352,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e220",
+   "id": "e223",
    "supply": true,
    "route": [
     [
@@ -23202,28 +23360,20 @@
      1320
     ],
     [
-     496,
+     488,
      1320
     ],
     [
-     496,
-     2168
+     488,
+     2208
     ],
     [
-     1256,
-     2168
+     1544,
+     2208
     ],
     [
-     1256,
-     2184
-    ],
-    [
-     1536,
-     2184
-    ],
-    [
-     1536,
-     2192
+     1544,
+     2256
     ]
    ],
    "route_badges": null
@@ -23241,7 +23391,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e221",
+   "id": "e224",
    "supply": false,
    "route": [
     [
@@ -23254,49 +23404,53 @@
     ],
     [
      736,
-     1816
+     1832
     ],
     [
-     2176,
-     1816
+     2952,
+     1832
     ],
     [
-     2176,
-     1904
+     2952,
+     2280
     ],
     [
-     2840,
-     1904
+     2896,
+     2280
     ],
     [
-     2840,
-     2224
+     2896,
+     2288
     ]
    ],
    "route_badges": [
     [
-     528,
+     648,
      1728
     ],
     [
-     496,
+     736,
      1728
     ],
     [
-     496,
-     2304
+     736,
+     1832
     ],
     [
-     2808,
-     2304
+     2952,
+     1832
     ],
     [
-     2808,
-     2240
+     2952,
+     2280
     ],
     [
-     2824,
-     2240
+     2896,
+     2280
+    ],
+    [
+     2896,
+     2288
     ]
    ]
   },
@@ -23313,7 +23467,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e222",
+   "id": "e225",
    "supply": false,
    "route": [
     [
@@ -23365,32 +23519,36 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e223",
+   "id": "e226",
    "supply": false,
    "route": [
     [
      904,
-     1088
+     1144
     ],
     [
      904,
-     1000
+     1216
     ],
     [
-     2952,
-     1000
+     1696,
+     1216
     ],
     [
-     2952,
-     2216
+     1696,
+     1824
     ],
     [
-     2896,
-     2216
+     2960,
+     1824
     ],
     [
-     2896,
-     2224
+     2960,
+     2296
+    ],
+    [
+     2904,
+     2296
     ]
    ],
    "route_badges": [
@@ -23408,23 +23566,19 @@
     ],
     [
      1688,
-     1816
+     1824
     ],
     [
-     2176,
-     1816
+     2960,
+     1824
     ],
     [
-     2176,
-     1904
+     2960,
+     2296
     ],
     [
-     2840,
-     1904
-    ],
-    [
-     2840,
-     2224
+     2904,
+     2296
     ]
    ]
   },
@@ -23441,66 +23595,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e224",
+   "id": "e227",
    "supply": false,
    "route": [
     [
-     672,
-     2208
+     640,
+     2256
     ],
     [
-     760,
-     2208
-    ],
-    [
-     760,
-     2136
-    ],
-    [
-     2016,
-     2136
-    ],
-    [
-     2016,
-     1952
+     640,
+     2048
     ],
     [
      1976,
-     1952
+     2048
     ],
     [
      1976,
-     1936
+     1968
     ]
    ],
    "route_badges": [
     [
-     672,
-     2208
+     640,
+     2256
     ],
     [
-     760,
-     2208
-    ],
-    [
-     760,
-     2136
-    ],
-    [
-     2016,
-     2136
-    ],
-    [
-     2016,
-     1952
+     640,
+     2048
     ],
     [
      1976,
-     1952
+     2048
     ],
     [
      1976,
-     1936
+     1968
     ]
    ]
   },
@@ -23517,7 +23647,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e225",
+   "id": "e228",
    "supply": false,
    "route": [
     [
@@ -23609,58 +23739,42 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e226",
+   "id": "e229",
    "supply": false,
    "route": [
     [
      1264,
-     2368
+     2432
     ],
     [
      1264,
-     2136
-    ],
-    [
-     2016,
-     2136
-    ],
-    [
-     2016,
-     1952
+     2048
     ],
     [
      1976,
-     1952
+     2048
     ],
     [
      1976,
-     1936
+     1968
     ]
    ],
    "route_badges": [
     [
      1264,
-     2368
+     2432
     ],
     [
      1264,
-     2136
-    ],
-    [
-     2016,
-     2136
-    ],
-    [
-     2016,
-     1952
+     2048
     ],
     [
      1976,
-     1952
+     2048
     ],
     [
      1976,
-     1936
+     1968
     ]
    ]
   },
@@ -23673,11 +23787,12 @@
    "volts": 3.3,
    "cross_section_mm2": null,
    "connections": [
-    "G49"
+    "G49",
+    "G50"
    ],
    "current": null,
    "high_current": false,
-   "id": "e227",
+   "id": "e230",
    "supply": true,
    "route": [
     [
@@ -23693,11 +23808,19 @@
      1184
     ],
     [
-     2520,
+     2504,
      1184
     ],
     [
-     2520,
+     2504,
+     1248
+    ],
+    [
+     2528,
+     1248
+    ],
+    [
+     2528,
      1712
     ],
     [
@@ -23714,294 +23837,10 @@
   {
    "from": "X30@G",
    "from_pin": "2",
-   "to": "U13",
+   "to": "X32",
    "to_pin": null,
    "kind": "power",
    "volts": 3.3,
-   "cross_section_mm2": null,
-   "connections": [
-    "G49"
-   ],
-   "current": null,
-   "high_current": false,
-   "id": "e228",
-   "supply": false,
-   "route": [
-    [
-     2448,
-     1936
-    ],
-    [
-     2448,
-     1952
-    ],
-    [
-     2440,
-     1952
-    ],
-    [
-     2440,
-     1976
-    ],
-    [
-     2368,
-     1976
-    ],
-    [
-     2368,
-     1832
-    ],
-    [
-     768,
-     1832
-    ],
-    [
-     768,
-     1960
-    ],
-    [
-     664,
-     1960
-    ]
-   ],
-   "route_badges": [
-    [
-     2448,
-     1936
-    ],
-    [
-     2448,
-     1952
-    ],
-    [
-     2440,
-     1952
-    ],
-    [
-     2440,
-     1976
-    ],
-    [
-     2368,
-     1976
-    ],
-    [
-     2368,
-     1832
-    ],
-    [
-     768,
-     1832
-    ],
-    [
-     768,
-     1960
-    ],
-    [
-     664,
-     1960
-    ]
-   ]
-  },
-  {
-   "from": "X30@G",
-   "from_pin": "2",
-   "to": "U14",
-   "to_pin": null,
-   "kind": "power",
-   "volts": 3.3,
-   "cross_section_mm2": null,
-   "connections": [
-    "G49"
-   ],
-   "current": null,
-   "high_current": false,
-   "id": "e229",
-   "supply": false,
-   "route": [
-    [
-     2448,
-     1936
-    ],
-    [
-     2448,
-     1952
-    ],
-    [
-     2440,
-     1952
-    ],
-    [
-     2440,
-     1976
-    ],
-    [
-     2368,
-     1976
-    ],
-    [
-     2368,
-     1832
-    ],
-    [
-     888,
-     1832
-    ],
-    [
-     888,
-     1936
-    ]
-   ],
-   "route_badges": [
-    [
-     2448,
-     1936
-    ],
-    [
-     2448,
-     1952
-    ],
-    [
-     2440,
-     1952
-    ],
-    [
-     2440,
-     1976
-    ],
-    [
-     2368,
-     1976
-    ],
-    [
-     2368,
-     1832
-    ],
-    [
-     888,
-     1832
-    ],
-    [
-     888,
-     1936
-    ]
-   ]
-  },
-  {
-   "from": "U13",
-   "from_pin": null,
-   "to": "X30@G",
-   "to_pin": "1",
-   "kind": "gnd",
-   "volts": null,
-   "cross_section_mm2": null,
-   "connections": [
-    "G49"
-   ],
-   "current": null,
-   "high_current": false,
-   "id": "e230",
-   "supply": false,
-   "route": [
-    [
-     664,
-     1976
-    ],
-    [
-     776,
-     1976
-    ],
-    [
-     776,
-     2104
-    ],
-    [
-     1888,
-     2104
-    ],
-    [
-     1888,
-     2160
-    ],
-    [
-     2408,
-     2160
-    ],
-    [
-     2408,
-     2016
-    ],
-    [
-     2424,
-     2016
-    ],
-    [
-     2424,
-     2000
-    ],
-    [
-     2432,
-     2000
-    ],
-    [
-     2432,
-     1936
-    ]
-   ],
-   "route_badges": [
-    [
-     664,
-     1976
-    ],
-    [
-     776,
-     1976
-    ],
-    [
-     776,
-     2104
-    ],
-    [
-     1888,
-     2104
-    ],
-    [
-     1888,
-     2160
-    ],
-    [
-     2408,
-     2160
-    ],
-    [
-     2408,
-     2016
-    ],
-    [
-     2424,
-     2016
-    ],
-    [
-     2424,
-     2000
-    ],
-    [
-     2432,
-     2000
-    ],
-    [
-     2432,
-     1936
-    ]
-   ]
-  },
-  {
-   "from": "X30@C",
-   "from_pin": "1",
-   "to": "X31@C",
-   "to_pin": "1",
-   "kind": "gnd",
-   "volts": null,
    "cross_section_mm2": null,
    "connections": [
     "G49"
@@ -24012,91 +23851,67 @@
    "supply": false,
    "route": [
     [
-     2552,
-     1744
+     2448,
+     1968
     ],
     [
-     2552,
-     1656
+     2448,
+     1984
     ],
     [
-     2528,
-     1656
+     2456,
+     1984
     ],
     [
-     2528,
-     1224
+     2456,
+     1976
     ],
     [
-     2424,
-     1224
+     2608,
+     1976
     ],
     [
-     2424,
-     1088
+     2608,
+     1944
     ],
     [
-     1936,
-     1088
-    ],
-    [
-     1936,
-     1192
-    ],
-    [
-     1824,
-     1192
-    ],
-    [
-     1824,
-     1320
-    ],
-    [
-     1800,
-     1320
+     2632,
+     1944
     ]
    ],
    "route_badges": [
     [
-     2552,
-     1744
+     2448,
+     1968
     ],
     [
-     2552,
-     1648
+     2448,
+     1984
     ],
     [
-     2504,
-     1648
+     2456,
+     1984
     ],
     [
-     2504,
-     1152
+     2456,
+     1976
     ],
     [
-     1928,
-     1152
+     2608,
+     1976
     ],
     [
-     1928,
-     1192
+     2608,
+     1944
     ],
     [
-     1816,
-     1192
-    ],
-    [
-     1816,
-     1320
-    ],
-    [
-     1800,
-     1320
+     2632,
+     1944
     ]
    ]
   },
   {
-   "from": "U14",
+   "from": "X32",
    "from_pin": null,
    "to": "X30@G",
    "to_pin": "1",
@@ -24112,39 +23927,15 @@
    "supply": false,
    "route": [
     [
-     912,
-     1984
+     2632,
+     1960
     ],
     [
-     1008,
-     1984
+     2576,
+     1960
     ],
     [
-     1008,
-     2120
-    ],
-    [
-     1888,
-     2120
-    ],
-    [
-     1888,
-     2160
-    ],
-    [
-     2408,
-     2160
-    ],
-    [
-     2408,
-     2016
-    ],
-    [
-     2424,
-     2016
-    ],
-    [
-     2424,
+     2576,
      2000
     ],
     [
@@ -24153,52 +23944,361 @@
     ],
     [
      2432,
+     1968
+    ]
+   ],
+   "route_badges": [
+    [
+     2632,
+     1960
+    ],
+    [
+     2576,
+     1960
+    ],
+    [
+     2576,
+     2000
+    ],
+    [
+     2432,
+     2000
+    ],
+    [
+     2432,
+     1968
+    ]
+   ]
+  },
+  {
+   "from": "X30@C",
+   "from_pin": "1",
+   "to": "X31@C",
+   "to_pin": "1",
+   "kind": "gnd",
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
+    "G49",
+    "G50"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e233",
+   "supply": false,
+   "route": [
+    [
+     2552,
+     1744
+    ],
+    [
+     2552,
+     1656
+    ],
+    [
+     2688,
+     1656
+    ],
+    [
+     2688,
+     1160
+    ],
+    [
+     1904,
+     1160
+    ],
+    [
+     1904,
+     1320
+    ],
+    [
+     1800,
+     1320
+    ]
+   ],
+   "route_badges": [
+    [
+     2552,
+     1744
+    ],
+    [
+     2552,
+     1656
+    ],
+    [
+     2504,
+     1656
+    ],
+    [
+     2504,
+     1160
+    ],
+    [
+     1928,
+     1160
+    ],
+    [
+     1928,
+     1192
+    ],
+    [
+     1816,
+     1192
+    ],
+    [
+     1816,
+     1320
+    ],
+    [
+     1800,
+     1320
+    ]
+   ]
+  },
+  {
+   "from": "X32",
+   "from_pin": null,
+   "to": "U13",
+   "to_pin": null,
+   "kind": "power",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
+    "G49"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e234",
+   "supply": false,
+   "route": [
+    [
+     2648,
+     1936
+    ],
+    [
+     2648,
+     1840
+    ],
+    [
+     760,
+     1840
+    ],
+    [
+     760,
+     1952
+    ],
+    [
+     664,
+     1952
+    ]
+   ],
+   "route_badges": [
+    [
+     2648,
+     1936
+    ],
+    [
+     2648,
+     1840
+    ],
+    [
+     760,
+     1840
+    ],
+    [
+     760,
+     1952
+    ],
+    [
+     664,
+     1952
+    ]
+   ]
+  },
+  {
+   "from": "X30@G",
+   "from_pin": "2",
+   "to": "X33",
+   "to_pin": null,
+   "kind": "power",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
+    "G50"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e235",
+   "supply": false,
+   "route": [
+    [
+     2448,
+     1968
+    ],
+    [
+     2448,
+     2016
+    ],
+    [
+     2808,
+     2016
+    ],
+    [
+     2808,
+     1952
+    ],
+    [
+     2824,
+     1952
+    ]
+   ],
+   "route_badges": [
+    [
+     2448,
+     1968
+    ],
+    [
+     2448,
+     2016
+    ],
+    [
+     2808,
+     2016
+    ],
+    [
+     2808,
+     1952
+    ],
+    [
+     2824,
+     1952
+    ]
+   ]
+  },
+  {
+   "from": "X33",
+   "from_pin": null,
+   "to": "X30@G",
+   "to_pin": "1",
+   "kind": "gnd",
+   "volts": null,
+   "cross_section_mm2": null,
+   "connections": [
+    "G50"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e236",
+   "supply": false,
+   "route": [
+    [
+     2824,
+     1944
+    ],
+    [
+     2720,
+     1944
+    ],
+    [
+     2720,
+     1920
+    ],
+    [
+     2392,
+     1920
+    ],
+    [
+     2392,
+     1984
+    ],
+    [
+     2432,
+     1984
+    ],
+    [
+     2432,
+     1968
+    ]
+   ],
+   "route_badges": [
+    [
+     2824,
+     1944
+    ],
+    [
+     2720,
+     1944
+    ],
+    [
+     2720,
+     1920
+    ],
+    [
+     2392,
+     1920
+    ],
+    [
+     2392,
+     1984
+    ],
+    [
+     2432,
+     1984
+    ],
+    [
+     2432,
+     1968
+    ]
+   ]
+  },
+  {
+   "from": "X33",
+   "from_pin": null,
+   "to": "U14",
+   "to_pin": null,
+   "kind": "power",
+   "volts": 3.3,
+   "cross_section_mm2": null,
+   "connections": [
+    "G50"
+   ],
+   "current": null,
+   "high_current": false,
+   "id": "e237",
+   "supply": false,
+   "route": [
+    [
+     2840,
+     1936
+    ],
+    [
+     2840,
+     1864
+    ],
+    [
+     896,
+     1864
+    ],
+    [
+     896,
      1936
     ]
    ],
    "route_badges": [
     [
-     912,
-     1984
+     2840,
+     1936
     ],
     [
-     1008,
-     1984
+     2840,
+     1864
     ],
     [
-     1008,
-     2120
+     896,
+     1864
     ],
     [
-     1888,
-     2120
-    ],
-    [
-     1888,
-     2160
-    ],
-    [
-     2408,
-     2160
-    ],
-    [
-     2408,
-     2016
-    ],
-    [
-     2424,
-     2016
-    ],
-    [
-     2424,
-     2000
-    ],
-    [
-     2432,
-     2000
-    ],
-    [
-     2432,
+     896,
      1936
     ]
    ]
@@ -24310,37 +24410,37 @@
    "route": [
     [
      1216,
-     2408
+     2472
     ],
     [
      1208,
-     2408
+     2472
     ],
     [
      1208,
-     2544
+     2608
     ],
     [
      1216,
-     2544
+     2608
     ]
    ],
    "route_badges": [
     [
      1216,
-     2408
+     2472
     ],
     [
      1208,
-     2408
+     2472
     ],
     [
      1208,
-     2544
+     2608
     ],
     [
      1216,
-     2544
+     2608
     ]
    ]
   },
@@ -24358,29 +24458,29 @@
    "route": [
     [
      1056,
-     2408
+     2472
     ],
     [
      1048,
-     2408
+     2472
     ],
     [
      1048,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      1056,
-     2408
+     2472
     ],
     [
      1048,
-     2408
+     2472
     ],
     [
      1048,
-     2536
+     2600
     ]
    ]
   },
@@ -24398,29 +24498,29 @@
    "route": [
     [
      1904,
-     2248
+     2312
     ],
     [
      1896,
-     2248
+     2312
     ],
     [
      1896,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      1904,
-     2248
+     2312
     ],
     [
      1896,
-     2248
+     2312
     ],
     [
      1896,
-     2536
+     2600
     ]
    ]
   },
@@ -24438,29 +24538,29 @@
    "route": [
     [
      2184,
-     2248
+     2312
     ],
     [
      2176,
-     2248
+     2312
     ],
     [
      2176,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      2184,
-     2248
+     2312
     ],
     [
      2176,
-     2248
+     2312
     ],
     [
      2176,
-     2536
+     2600
     ]
    ]
   },
@@ -24473,34 +24573,34 @@
    "duplicate": false,
    "source": "layout",
    "id": "c6",
-   "current": 1.8,
+   "current": 2.5,
    "high_current": false,
    "route": [
     [
      2432,
-     2248
+     2312
     ],
     [
      2424,
-     2248
+     2312
     ],
     [
      2424,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      2432,
-     2248
+     2312
     ],
     [
      2424,
-     2248
+     2312
     ],
     [
      2424,
-     2536
+     2600
     ]
    ]
   },
@@ -24518,29 +24618,29 @@
    "route": [
     [
      1416,
-     2408
+     2472
     ],
     [
      1464,
-     2408
+     2472
     ],
     [
      1464,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      1416,
-     2408
+     2472
     ],
     [
      1464,
-     2408
+     2472
     ],
     [
      1464,
-     2536
+     2600
     ]
    ]
   },
@@ -24558,29 +24658,29 @@
    "route": [
     [
      1520,
-     2408
+     2472
     ],
     [
      1512,
-     2408
+     2472
     ],
     [
      1512,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      1520,
-     2408
+     2472
     ],
     [
      1512,
-     2408
+     2472
     ],
     [
      1512,
-     2536
+     2600
     ]
    ]
   },
@@ -24609,29 +24709,29 @@
    "route": [
     [
      2824,
-     2248
+     2312
     ],
     [
      2816,
-     2248
+     2312
     ],
     [
      2816,
-     2536
+     2600
     ]
    ],
    "route_badges": [
     [
      2824,
-     2248
+     2312
     ],
     [
      2816,
-     2248
+     2312
     ],
     [
      2816,
-     2536
+     2600
     ]
    ]
   },
@@ -24736,11 +24836,13 @@
    "from": "X11",
    "to": "U10",
    "label": "EZO-EC (carrier board on the plate of the sensors), 4-pin: JST-XH on both ends, as in the initial assembly (E229)",
-   "prio": "5",
+   "prio": "2",
    "kind": "cable",
    "duplicate": true,
    "source": "table",
    "connections": [
+    "C07",
+    "C08",
     "F06"
    ],
    "current": null,
@@ -24772,6 +24874,38 @@
     "F08"
    ],
    "current": 0.025,
+   "high_current": false
+  },
+  {
+   "from": "X32",
+   "to": "U13",
+   "label": "Current sensors U13, U14 (plate of the loads), 4-pin: JST-XH on both ends, as in the initial assembly (E230)",
+   "prio": "2",
+   "kind": "cable",
+   "duplicate": true,
+   "source": "table",
+   "connections": [
+    "C07",
+    "C08",
+    "G49"
+   ],
+   "current": null,
+   "high_current": false
+  },
+  {
+   "from": "X33",
+   "to": "U14",
+   "label": "Current sensors U13, U14 (plate of the loads), 4-pin: JST-XH on both ends, as in the initial assembly (E230)",
+   "prio": "2",
+   "kind": "cable",
+   "duplicate": true,
+   "source": "table",
+   "connections": [
+    "C07",
+    "C08",
+    "G50"
+   ],
+   "current": null,
    "high_current": false
   }
  ],
@@ -25061,15 +25195,15 @@
     ],
     [
      2032,
-     1904
+     1928
     ],
     [
      1920,
-     1904
+     1928
     ],
     [
      1920,
-     1912
+     1944
     ]
    ],
    "route_badges": [
@@ -25079,15 +25213,15 @@
     ],
     [
      2032,
-     1904
+     1928
     ],
     [
      1920,
-     1904
+     1928
     ],
     [
      1920,
-     1912
+     1944
     ]
    ]
   },
@@ -25106,15 +25240,15 @@
     ],
     [
      2304,
-     1896
+     1928
     ],
     [
      2200,
-     1896
+     1928
     ],
     [
      2200,
-     1912
+     1944
     ]
    ],
    "route_badges": [
@@ -25124,15 +25258,15 @@
     ],
     [
      2304,
-     1896
+     1928
     ],
     [
      2200,
-     1896
+     1928
     ],
     [
      2200,
-     1912
+     1944
     ]
    ]
   },
@@ -25151,15 +25285,15 @@
     ],
     [
      2576,
-     1896
+     1928
     ],
     [
      2456,
-     1896
+     1928
     ],
     [
      2456,
-     1912
+     1944
     ]
    ],
    "route_badges": [
@@ -25169,15 +25303,15 @@
     ],
     [
      2576,
-     1896
+     1928
     ],
     [
      2456,
-     1896
+     1928
     ],
     [
      2456,
-     1912
+     1944
     ]
    ]
   }
