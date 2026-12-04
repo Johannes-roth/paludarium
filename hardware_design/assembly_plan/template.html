@@ -176,6 +176,16 @@ a { color: var(--accent); }
 .badge text { font: 600 10px var(--f-mono); fill: var(--ink); }
 .badge.gnd text { font-size: 12px; }
 .badge.v5 rect { stroke: var(--w5); } .badge.v33 rect { stroke: var(--w33); }
+.small { cursor: pointer; }
+.small .body { fill: var(--surface); stroke-width: 1.4; }
+.small .lead { fill: none; stroke-width: 1.3; stroke-linecap: round; }
+.small .gs { stroke: var(--gnd); stroke-width: 1.4; stroke-linecap: round; }
+.small .dot { fill: var(--ink); }
+.small text { font: 600 8px var(--f-mono); fill: var(--ink); paint-order: stroke; stroke: var(--zone); stroke-width: 3px; stroke-linejoin: round; }
+.small text.v { font-weight: 400; fill: var(--muted); }
+.small .hit { fill: transparent; }
+.small .ring { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 3 2; opacity: 0; }
+.small:hover .ring { opacity: .6; } .small.selected .ring { opacity: 1; }
 .bdg { white-space: nowrap; font: 600 11px var(--f-mono); border: 1.2px solid var(--gnd); border-radius: 4px; padding: 0 4px; justify-self: start; }
 .bdg.v5 { border-color: var(--w5); }
 .bdg.hi { border-color: var(--wire3); background: var(--warn-soft); }
@@ -208,7 +218,8 @@ a { color: var(--accent); }
       <button class="tog" id="optTog" type="button" title="Prepared parts that are fitted only if needed">Options</button>
       <span class="prio-name" id="prioName"></span></div>
     <div class="tgroup"><span class="tlabel">Boards</span><span id="groupTogs" class="tgroup"></span></div>
-    <div class="tgroup"><span class="tlabel">Links</span><span id="kindTogs" class="tgroup"></span></div>
+    <div class="tgroup"><span class="tlabel">Links</span><span id="kindTogs" class="tgroup"></span>
+      <button class="tog" id="smallTog" type="button" title="Draw every resistor, capacitor, diode and small transistor in its line: in series or as a branch to GND or a supply">Small parts</button></div>
     <div class="tgroup"><span class="tlabel">Routing</span><div class="seg" id="viewSeg"><button type="button" data-v="orthogonal">orthogonal</button><button type="button" data-v="curved">curved</button></div>
       <button class="tog" id="badgesTog" type="button" title="Hide the 5 V and 3.3 V links and show them as a badge on the part">5 V / 3.3 V as badge</button>
       <button class="tog" id="wire3Tog" type="button" title="Mark links from approx. 3 A with a red border: wire, not over a copper trace or a board connector (E229)">wire from 3 A</button></div>
@@ -216,7 +227,7 @@ a { color: var(--accent); }
   </div></div>
   <main class="stage">
     <div class="canvas" id="canvas">
-      <svg id="plan" role="img" aria-label="Assembly plan with all parts and links"><g id="world"><g id="enclosure" class="enclosure"></g><g id="zones"></g><g id="links"></g><g id="parts"></g></g></svg>
+      <svg id="plan" role="img" aria-label="Assembly plan with all parts and links"><g id="world"><g id="enclosure" class="enclosure"></g><g id="zones"></g><g id="links"></g><g id="parts"></g><g id="small"></g></g></svg>
       <div class="zoom"><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="zout" aria-label="Zoom out">−</button><button type="button" class="wide" id="zfit">Whole plan</button></div>
     </div>
     <aside class="panel" id="panel" aria-live="polite"></aside>
@@ -466,7 +477,7 @@ function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); ret
 /* ---------- State ---------- */
 const GROUPS = Object.keys(DATA.boards).filter(g => DATA.zones[g]);   // boards and plates with a zone (E229). Wall and outside have no button
 const boardOn = b => GROUPS.includes(b) ? S.groups[b] : GROUPS.every(x => S.groups[x]);
-let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true, bcable: true }, mode: "fade", view: "orthogonal", badges: false, wire3: true, sel: null };
+let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true, bcable: true }, mode: "fade", view: "orthogonal", badges: false, wire3: true, small: false, sel: null };
 try { const saved = JSON.parse(localStorage.getItem("assembly_plan") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
 const save = () => { try { localStorage.setItem("assembly_plan", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
 
@@ -490,6 +501,201 @@ function build() {
     const marks = [e.from_pin && pinPos(a, e.from_pin), e.to_pin && pinPos(b, e.to_pin)].filter(Boolean).map(p => `<circle class="pinmark" cx="${p.x}" cy="${p.y}" r="2.6"/>`).join("");
     return `<g class="link" data-id="${e.id}" style="--sw:${sw}px"><title>${esc(tip)}</title>${border}<path class="vis" d="${d}" stroke="${colorOf(e)}" stroke-width="${sw}" ${dashOf(e) ? `stroke-dasharray="${dashOf(e)}"` : ""}/>${marks}<path class="hit" d="${d}"/></g>`;
   }).join("");
+  renderSmall();
+}
+
+/* ---------- Small parts in their lines (switch “Small parts”, issue #271) ----------
+   build.py says for every R, C, D and small Q on which link it sits, at which end and in which order
+   counted from there (dist). In series it lies on the line, a branch leaves the line as a short stub to
+   GND or a supply. Without a drawn link (inside a part, or a link shown as a badge) it sits next to its part. */
+const SMALL = DATA.small_items, SMALLPOS = {}, QENDS = {};   // QENDS: emitter and collector ends of transistors in series (B05)
+const isGnd = t => /^(GND|[Pp]ower ground|[Ss]ignal ground)$/.test(t);
+const symW = { R: 10, C: 7, D: 7, Q: 9 };
+function symbolOf(it, color, flip, flipY = false) {
+  // along the x-axis around 0, +x toward the end of the item (diode: cathode, transistor: collector, flip turns it
+  // around), transistor: base at -x, collector at -y, emitter with its arrow at +y (flipY turns that around)
+  switch (it.kind) {
+    case "R": return `<rect class="body" x="-9" y="-3.5" width="18" height="7" rx="1" stroke="${color}"/>`;
+    case "C": return `<rect x="-3.5" y="-3" width="7" height="6" fill="var(--zone)"/><path class="lead" d="M-2.5,-6.5V6.5M2.5,-6.5V6.5" stroke="${color}" stroke-width="2"/>` +
+      (it.polar ? `<path class="lead" d="M-9,-8H-5M-7,-10V-6" stroke="${color}"/>` : "");   // electrolytic: + on the side of the line (-x)
+    case "D": return `<rect x="-6" y="-3" width="12" height="6" fill="var(--zone)"/><g transform="scale(${flip ? -1 : 1},1)"><path class="body" d="M-5,-5L4,0L-5,5Z" stroke="${color}"/><path class="lead" d="M4.5,-5.5V5.5" stroke="${color}" stroke-width="2"/></g>`;
+    case "Q": {
+      // emitter arrow: NPN points out of the transistor, PNP (Q6) into it
+      const arrow = it.pnp ? "M-0.6,3.8L1.1,7.3L3.3,4.5Z" : "M3,6.5L-0.9,5.8L1.3,3Z";
+      return `<circle class="body" r="9" stroke="${color}"/><g transform="scale(${flip ? -1 : 1},${flipY ? -1 : 1})"><path class="lead" d="M-9,0H-3M-3,-5V5M-3,-2L3,-6.5M-3,2L3,6.5" stroke="${color}"/><path d="${arrow}" fill="${color}"/></g>`;
+    }
+  }
+  return "";
+}
+function gndSign(x, y, dx, dy) {
+  // three lines across the direction (dx, dy), at the end of a stub
+  const px = -dy, py = dx;
+  return [[6, 0], [4, 3], [2, 6]].map(([w, o]) => `<line class="gs" x1="${x + dx * o - px * w}" y1="${y + dy * o - py * w}" x2="${x + dx * o + px * w}" y2="${y + dy * o + py * w}"/>`).join("");
+}
+function labelAt(x, y, nx, ny, it, cls = "", extra = "") {
+  const anchor = Math.abs(nx) > 0.6 ? (nx > 0 ? "start" : "end") : "middle";
+  const dy = Math.abs(nx) > 0.6 ? 3 : (ny > 0 ? 8 : -2);
+  return `<text class="${cls}" x="${x}" y="${y + dy}" text-anchor="${anchor}">${esc(it.ref)} <tspan class="v">${esc(it.value)}${esc(extra)}</tspan></text>`;
+}
+function smallG(it, at, body, cx, cy) {
+  SMALLPOS[it.ref] = { x: cx, y: cy };
+  const tip = `${it.ref} · ${it.part}: ${it.value}\n${it.desc}${it.target && !it.desc.includes(it.target) ? " → " + it.target : ""}`;
+  return `<g class="small" data-ref="${it.ref}" data-at="${esc(at || "")}" data-prio="${it.prio}"><title>${esc(tip)}</title>${body}` +
+    `<circle class="ring" cx="${cx}" cy="${cy}" r="12"/><circle class="hit" cx="${cx}" cy="${cy}" r="12"/></g>`;
+}
+function drawOnLine(it, e, path, L, s, color, crowd) {
+  const p = path.getPointAtLength(s), a = path.getPointAtLength(Math.max(0, s - 2)), b = path.getPointAtLength(Math.min(L, s + 2));
+  let ux = b.x - a.x, uy = b.y - a.y; const len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
+  if (S.view === "orthogonal") [ux, uy] = Math.abs(ux) >= Math.abs(uy) ? [Math.sign(ux), 0] : [0, Math.sign(uy)];   // straight also in a bend
+  if (it.end === e.from) { ux = -ux; uy = -uy; }          // +x of the symbol toward the end of the item
+  let nx = -uy, ny = ux;                                   // across the line: up or left first, where there is room
+  if (ny > 0.01 || (Math.abs(ny) <= 0.01 && nx > 0)) { nx = -nx; ny = -ny; }
+  if (crowd(p.x + nx * 4, p.y + ny * 4, p.x + nx * 40, p.y + ny * 40, e.id) > crowd(p.x - nx * 4, p.y - ny * 4, p.x - nx * 40, p.y - ny * 40, e.id)) { nx = -nx; ny = -ny; }
+  const deg = Math.atan2(uy, ux) * 180 / Math.PI;
+  if (it.role === "branch") return drawStub(it, p, nx, ny, ux, uy, color);
+  return drawInLine(it, p, nx, ny, ux, uy, deg, color);
+}
+function drawStub(it, p, nx, ny, ux, uy, color) {
+  // a branch: a short stub from the point p across the line (nx, ny), the part on it, ground or the target at its end
+  const L2 = 40, cx = p.x + nx * L2 / 2, cy = p.y + ny * L2 / 2, ex = p.x + nx * L2, ey = p.y + ny * L2;
+  const sdeg = Math.atan2(ny, nx) * 180 / Math.PI;
+  const end = isGnd(it.target) ? gndSign(ex, ey, nx, ny)
+    : `<text x="${ex + nx * 4}" y="${ey + ny * 4 + (Math.abs(ny) > 0.6 ? (ny > 0 ? 7 : -1) : 3)}" text-anchor="${Math.abs(nx) > 0.6 ? (nx > 0 ? "start" : "end") : "middle"}">${esc(it.target.replace(/`/g, ""))}</text>`;
+  const body = `<circle class="dot" cx="${p.x}" cy="${p.y}" r="2.2"/><line class="lead" x1="${p.x}" y1="${p.y}" x2="${ex}" y2="${ey}" stroke="${color}"/>` +
+    `<g transform="translate(${cx},${cy}) rotate(${sdeg})">${symbolOf(it, color, it.cathode === "away")}</g>${end}` +
+    labelAt(cx - ux * 9, cy - uy * 9, -ux, -uy, it);   // away from the part at the end
+  return smallG(it, null, body, cx, cy);
+}
+function drawInLine(it, p, nx, ny, ux, uy, deg, color) {
+  // transistor: base toward the end if base_end (B12: Q4 base via R9 from U2), emitter on the side of the stubs
+  const fx = it.kind === "Q" && it.base_end ? -1 : 1, fy = (-uy * nx + ux * ny) < 0;
+  let body = `<g transform="translate(${p.x},${p.y}) rotate(${deg})">${it.kind === "Q" ? symbolOf(it, color, fx < 0, fy) : symbolOf(it, color, it.cathode === "away")}</g>`;
+  if (it.kind === "Q") {   // emitter to GND; to another transistor (B05: Q2 → Q3) or a part at the emitter (E09: R31) is drawn later
+    const x0 = p.x + ux * 3 * fx + nx * 6.5, y0 = p.y + uy * 3 * fx + ny * 6.5, x1 = x0 + nx * 9, y1 = y0 + ny * 9;
+    if (it.emitter_gnd) body += `<line class="lead" x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="${color}"/>` + gndSign(x1, y1, nx, ny);
+    QENDS[it.ref] = { ...(QENDS[it.ref] || {}), e: [x0, y0], n: [nx, ny], b: [-ux * fx, -uy * fx], color };
+  }
+  if (it.kind === "Q" && it.collector_to) {   // the collector does not go on along the line (B05: Q3 collector → Q2 emitter): a gap
+    const X = 3 * fx, Y = -6.5 * (fy ? -1 : 1);
+    body += `<g transform="translate(${p.x},${p.y}) rotate(${deg}) scale(${fx},${fy ? -1 : 1})"><rect x="9.5" y="-4.5" width="8" height="9" fill="var(--zone)"/></g>`;
+    QENDS[it.ref] = { ...(QENDS[it.ref] || {}), c: [p.x + X * ux - Y * uy, p.y + X * uy + Y * ux] };
+  }
+  // the label on the other side than the stubs
+  if (it.collector_to) {   // the other side is taken by the transistor in series (B05: Q2 below Q3): next to the emitter, toward the base
+    const bx = -ux * fx, by = -uy * fx;
+    body += labelAt(p.x + bx * 6 + nx * 14, p.y + by * 6 + ny * 14, bx, by, it);
+  } else body += labelAt(p.x - nx * (symW[it.kind] + 4), p.y - ny * (symW[it.kind] + 4), -nx, -ny, it);
+  return smallG(it, null, body, p.x, p.y);
+}
+function drawLocal(it, n, k, side) {
+  // next to its part, on its freest side: a short lead from the edge, the symbol, what it connects
+  const color = "var(--gnd)", left = side === "left";
+  const what = it.role === "branch" ? it.desc.replace(/^from /, "") : it.desc.replace(/^in series between /, "").replace(" and ", " – ");
+  const txt = `${esc(it.ref)} <tspan class="v">${esc(it.value)} · ${esc(what.replace(/`/g, ""))}</tspan>`;
+  let x, y, body;
+  if (side === "left" || side === "right") {
+    y = n.y + 10 + k * 20;
+    const edge = left ? n.x : n.x + n.w, sx = edge + (left ? -20 : 20);
+    body = `<line class="lead" x1="${edge}" y1="${y}" x2="${sx + (left ? 9 : -9)}" y2="${y}" stroke="${color}"/>` +
+      `<g transform="translate(${sx},${y})">${symbolOf(it, color, false)}</g>` +
+      `<text x="${sx + (left ? -13 : 13)}" y="${y + 3}" text-anchor="${left ? "end" : "start"}">${txt}</text>`;
+    x = sx;
+  } else {   // below the label of the part, one row each
+    x = n.x + 10; y = n.y + n.h + 44 + k * 18;
+    body = `<g transform="translate(${x},${y})">${symbolOf(it, color, false)}</g><text x="${x + 13}" y="${y + 3}">${txt}</text>`;
+  }
+  return smallG(it, n.id, body, x, y);
+}
+function localSide(n, count) {
+  // the side of the part with the fewest links and parts in the way
+  const h = count * 20 + 4, w = 230, segs = [];
+  for (const el of document.querySelectorAll("#links .link")) {
+    const e = LINKS.find(x => x.id === el.dataset.id), r = S.badges ? e.route_badges : e.route;
+    if (S.view === "orthogonal" && r) for (let i = 1; i < r.length; i++) segs.push([r[i - 1], r[i]]);
+  }
+  const boxes = { right: [n.x + n.w, n.y, n.x + n.w + w, n.y + h], left: [n.x - w, n.y, n.x, n.y + h], below: [n.x, n.y + n.h + 34, n.x + w, n.y + n.h + 38 + count * 18] };
+  const hits = b => segs.filter(([p, q]) => Math.max(p[0], q[0]) >= b[0] && Math.min(p[0], q[0]) <= b[2] && Math.max(p[1], q[1]) >= b[1] && Math.min(p[1], q[1]) <= b[3]).length +
+    5 * Object.values(N).filter(m => m !== n && m.x < b[2] && m.x + m.w > b[0] && m.y < b[3] && m.y + m.h + 30 > b[1]).length;
+  return Object.keys(boxes).map(k => [hits(boxes[k]), k]).sort((a, b) => a[0] - b[0])[0][1];
+}
+function renderSmall() {
+  const g = document.getElementById("small");
+  for (const k in SMALLPOS) delete SMALLPOS[k];
+  for (const k in QENDS) delete QENDS[k];
+  if (!S.small) { g.innerHTML = ""; return; }
+  // what a stub would cross: other links and parts
+  const segs = [];
+  for (const e of LINKS) {
+    const r = S.view === "orthogonal" ? (S.badges ? e.route_badges : e.route) : null;
+    if (r && document.querySelector(`.link[data-id="${e.id}"]`)) for (let i = 1; i < r.length; i++) segs.push([r[i - 1], r[i], e.id]);
+  }
+  const crowd = (x1, y1, x2, y2, own) => {
+    const b = [Math.min(x1, x2) - 2, Math.min(y1, y2) - 2, Math.max(x1, x2) + 2, Math.max(y1, y2) + 2];
+    return segs.filter(([p, q, id]) => id !== own && Math.max(p[0], q[0]) >= b[0] && Math.min(p[0], q[0]) <= b[2] && Math.max(p[1], q[1]) >= b[1] && Math.min(p[1], q[1]) <= b[3]).length +
+      5 * Object.values(N).filter(n => n.x - 4 < b[2] && n.x + n.w + 4 > b[0] && n.y - 4 < b[3] && n.y + n.h + 4 > b[1]).length;
+  };
+  const byLink = {}, local = {}, out = [];
+  const atEmitter = [];
+  for (const it of Object.values(SMALL)) {
+    if (it.emitter_of && it.link && document.querySelector(`.link[data-id="${it.link}"]`)) atEmitter.push(it);
+    else if (it.link && document.querySelector(`.link[data-id="${it.link}"]`)) (byLink[it.link] ||= []).push(it);
+    else (local[it.at || it.end] ||= []).push(it);
+  }
+  const placeLink = (id, its, pins = {}) => {
+    const e = LINKS.find(x => x.id === id), path = document.querySelector(`.link[data-id="${id}"] path.vis`), L = path.getTotalLength();
+    const fromIts = its.filter(it => it.end === e.from).sort((a, b) => a.dist - b.dist);
+    const toIts = its.filter(it => it.end !== e.from).sort((a, b) => a.dist - b.dist);
+    // from each end outward: on a horizontal stretch as far apart as the labels are wide;
+    // a pinned item (pins: distance from its end) goes there, if that is not nearer to the end than its place
+    const F = 24, labelW = it => (it.ref.length + 1 + it.value.length) * 4.9 + 14;
+    const across = s => { const a = path.getPointAtLength(Math.max(0, s - 2)), b = path.getPointAtLength(Math.min(L, s + 2)); return Math.abs(b.x - a.x) > Math.abs(b.y - a.y); };
+    const walk = (list, sign) => { let s = F; return list.map(it => { if (pins[it.ref] > s) s = pins[it.ref]; const at = sign > 0 ? s : L - s; s += across(at) ? labelW(it) : 28; return [it, at]; }); };
+    const a1 = walk(fromIts, 1), a2 = walk(toIts, -1), pos = [];
+    const last1 = a1.length ? a1[a1.length - 1][1] : 0, last2 = a2.length ? a2[a2.length - 1][1] : L;
+    if (last1 + 20 <= last2 && last1 <= L - 12 && last2 >= 12) pos.push(...a1, ...a2);
+    else {   // short link: spread evenly, the order stays
+      const all = fromIts.concat(toIts.slice().reverse());
+      all.forEach((it, k) => pos.push([it, L * (k + 1) / (all.length + 1)]));
+    }
+    return { e, path, L, pos };
+  };
+  const placed = {};
+  for (const [id, its] of Object.entries(byLink)) placed[id] = placeLink(id, its);
+  // transistors in series (B05: Q2 emitter → Q3 collector): the second one at the point of its line nearest to the first
+  for (const it of Object.values(SMALL)) {
+    const q = it.emitter_to && SMALL[it.emitter_to.split(" ")[0]];
+    if (!q || !placed[it.link] || !placed[q.link] || it.link === q.link) continue;
+    const A = placed[it.link], at = A.pos.find(([x]) => x === it)?.[1];
+    if (at === undefined) continue;
+    const pa = A.path.getPointAtLength(at), B = placed[q.link];
+    let best = 0, bd = Infinity;
+    for (let s = 0; s <= B.L; s += 1) { const pb = B.path.getPointAtLength(s), d = Math.hypot(pb.x - pa.x, pb.y - pa.y); if (d < bd) { bd = d; best = s; } }
+    placed[q.link] = placeLink(q.link, byLink[q.link], { [q.ref]: q.end === B.e.from ? best : B.L - best });
+  }
+  for (const { e, path, L, pos } of Object.values(placed)) for (const [it, s] of pos) out.push(drawOnLine(it, e, path, L, s, colorOf(e), crowd));
+  for (const [at, its] of Object.entries(local)) if (N[at]) { const side = localSide(N[at], its.length); its.forEach((it, k) => out.push(drawLocal(it, N[at], k, side))); }
+  for (const it of atEmitter) {   // a part at the emitter of a transistor (E09: R31 to `+12V_F1`): on a stub from the emitter
+    const q = QENDS[it.emitter_of];
+    // the label away from the base, where the parts of the base sit
+    if (q) { const [nx, ny] = q.n; out.push(drawStub(it, { x: q.e[0], y: q.e[1] }, nx, ny, q.b[0], q.b[1], q.color)); }
+  }
+  // emitter of one transistor to the collector of another (B05: Q2 → Q3 = AND) as a wire of its own;
+  // if one of them is not drawn, a text at the end that is
+  for (const it of Object.values(SMALL)) {
+    if (!it.emitter_to) continue;
+    const a = QENDS[it.ref] || {}, other = it.emitter_to.split(" ")[0], b = QENDS[other] || {};
+    if (a.e && b.c) {
+      const tip = `${it.ref} emitter → ${it.emitter_to}`;
+      out.push(`<g class="small qwire" data-ref="${it.ref}" data-at=""><title>${esc(tip)}</title><path class="lead" d="M${a.e[0]},${a.e[1]} L${a.e[0]},${b.c[1]} L${b.c[0]},${b.c[1]}" stroke="${a.color}" fill="none"/>` +
+        `<circle class="dot" cx="${a.e[0]}" cy="${a.e[1]}" r="1.6"/><circle class="dot" cx="${b.c[0]}" cy="${b.c[1]}" r="1.6"/></g>`);
+    } else if (a.e) {
+      const [nx, ny] = a.n;
+      out.push(`<g class="small" data-ref="${it.ref}" data-at=""><text x="${a.e[0] + nx * 13}" y="${a.e[1] + ny * 13 + (Math.abs(ny) > 0.6 ? (ny > 0 ? 7 : -1) : 3)}" text-anchor="${Math.abs(nx) > 0.6 ? (nx > 0 ? "start" : "end") : "middle"}">${esc(it.emitter_to)}</text></g>`);
+    } else if (b.c) {
+      out.push(`<g class="small" data-ref="${it.ref}" data-at=""><text x="${b.c[0]}" y="${b.c[1] - 4}" text-anchor="middle">${esc("C → " + it.ref + " emitter")}</text></g>`);
+    }
+  }
+  g.innerHTML = out.join("");
 }
 
 function orthoPath(p) {
@@ -597,6 +803,11 @@ function apply() {
     focus = new Set(ids); lit = new Set();
     LINKS.forEach(e => { if (linkOn[e.id] && (ids.has(e.from) || ids.has(e.to))) { focus.add(e.from); focus.add(e.to); lit.add(e.id); } });
   }
+  if (S.sel?.t === "small") {
+    const it = SMALL[S.sel.ref], e = it.link && LINKS.find(x => x.id === it.link);
+    lit = new Set(e ? [e.id] : []);
+    focus = new Set(e ? [e.from, e.to] : [it.at]);
+  }
   if (S.sel?.t === "link") {
     const w = wayOf(LINKS.find(x => x.id === S.sel.id));
     lit = new Set([...w.links, ...w.cables].map(e => e.id));
@@ -617,6 +828,15 @@ function apply() {
     if (!linkOn[id]) el.classList.add(off === "hidden" || !S.kinds[e.kind] ? "hidden" : "faded");
     else if (lit && !lit.has(id)) el.classList.add("faded");
   });
+  document.querySelectorAll(".small").forEach(el => {
+    const it = SMALL[el.dataset.ref], at = el.dataset.at;
+    const host = at ? partOn(N[at]) : linkOn[it.link];
+    el.classList.remove("faded", "hidden");
+    el.classList.toggle("selected", S.sel?.t === "small" && S.sel.ref === it.ref);
+    if (!host) el.classList.add(at ? off : "hidden");
+    else if (!prioOK(it.prio || "") || !boardOn(it.board)) el.classList.add(off);
+    else if (S.sel?.t === "small" ? S.sel.ref !== it.ref : (lit && !(at ? focus.has(at) : lit.has(it.link)))) el.classList.add("faded");
+  });
   document.querySelectorAll(".zone").forEach(el => el.classList.toggle("faded", !S.groups[el.dataset.g]));
   // Toolbar
   document.querySelectorAll("#prioSeg button").forEach(b => b.classList.toggle("on", +b.dataset.p === S.prio));
@@ -628,6 +848,7 @@ function apply() {
   document.querySelectorAll("#viewSeg button").forEach(b => b.classList.toggle("on", b.dataset.v === S.view));
   document.getElementById("badgesTog").classList.toggle("on", S.badges);
   document.getElementById("wire3Tog").classList.toggle("on", S.wire3);
+  document.getElementById("smallTog").classList.toggle("on", S.small);
   document.body.classList.toggle("no-wire3", !S.wire3);
   document.querySelectorAll(".badge").forEach(el => el.classList.toggle("faded", !prioOK(el.dataset.prio || "")));
   save();
@@ -658,6 +879,7 @@ function toolbar() {
   document.getElementById("viewSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.view = b.dataset.v; build(); apply(); } };
   document.getElementById("badgesTog").onclick = () => { S.badges = !S.badges; build(); apply(); };
   document.getElementById("wire3Tog").onclick = () => { S.wire3 = !S.wire3; apply(); };
+  document.getElementById("smallTog").onclick = () => { S.small = !S.small; if (S.sel?.t === "small" && !S.small) S.sel = null; build(); select(S.sel); };
 }
 
 /* ---------- Detail panel ---------- */
@@ -676,6 +898,7 @@ function partChips(refs) {
 }
 function bindChips() {
   panel.querySelectorAll(".part-chip").forEach(b => b.onclick = () => {
+    if (S.small && SMALL[b.dataset.r] && SMALLPOS[b.dataset.r]) { select({ t: "small", ref: b.dataset.r }); focusOn({ t: "small", ref: b.dataset.r }); return; }
     const p = DATA.small_parts[b.dataset.r]; const box = panel.querySelector("#part-info");
     box.innerHTML = p ? `<div class="part-info"><b>${esc(b.dataset.r)}</b> · ${md(p.part)}: ${md(p.value)} <span class="sub">(${md(p.form_factor)})</span> ${prioPill(p.prio)}${p.note ? `<div>${md(p.note)}</div>` : ""}</div>` : "";
   });
@@ -700,7 +923,8 @@ function intro() {
     <span class="sw thick" style="border-color:var(--cable)"></span><span>Cable between two boards: from one half of a board connector (X25, X26 …) to the other, with its number of pins. The links of a board end at its pins</span>
     <span class="sw dot" style="border-color:var(--cable)"></span><span>Cable to a device outside</span>
     <span class="sw border" style="border-color:var(--w12)"></span><span><b>Red border: from approx. 3 A, as wire.</b> Not over a copper trace of a board and not over a board connector, but as wire with the cross-section of the connection from solder pad to solder pad (E86, E229). Switch “wire from 3 A”</span>
-    <span class="bdg hi">⏚</span><span>Ground with approx. 3 A or more, also as wire</span></div>
+    <span class="bdg hi">⏚</span><span>Ground with approx. 3 A or more, also as wire</span>
+    <span class="bdg">R</span><span><b>Switch “Small parts”:</b> every resistor, capacitor, diode and small transistor in its line. On the line: in series, in the order in which it is soldered. On a short stub: a branch to GND (⏚), to a supply or to another pin. Next to a part: it sits between two pins of that part, without a line of its own</span></div>
   <p class="sub">The plan shows the target state of the device. A test setup (breadboard, supplied cables) is not drawn.</p>
   <p class="sub">Thick lines are power wires, the thickness follows the cross-section. A dot on a chip marks the pin. Where links run together for a stretch, they belong to the same net, e.g. the same pin or the 5 V distribution.</p>
   <h3>Build by prio</h3><p>The numbers at the top dim what is added only in later stages (project plan, file project/project_plan.md).</p>
@@ -751,10 +975,24 @@ function linkHtml(e) {
   return head + highCurrentBox(conns.filter(l => l.high_current).map(l => l.no)) + wayHtml(wayOf(e)) + `<h3>From the connection table</h3><div class="connections">${conns.map(l => connectionHtml(l, conns.length < 3)).join("")}</div>` +
     partChips([...new Set(conns.flatMap(l => l.small_parts))].filter(r => DATA.small_parts[r]));
 }
+function smallHtml(it) {
+  const p = DATA.small_parts[it.ref] || {}, e = it.link && LINKS.find(x => x.id === it.link);
+  const name = id => `<a href="#" data-goto="${esc(id)}">${esc(N[id].ref || N[id].label)}</a>`;
+  const sits = it.role === "q" ? `In the line to ${esc(it.desc)}, the part it switches${it.emitter_gnd ? ", emitter to GND" : ""}`
+    : it.role === "branch" ? `Branch ${md(it.desc)}` : md(it.desc.charAt(0).toUpperCase() + it.desc.slice(1));
+  const drawn = e ? `on the link ${name(e.from)} ↔ ${name(e.to)}, toward ${name(it.end)}` : it.at ? `next to ${name(it.at)}` : "–";
+  return `<button class="back" type="button" onclick="select(null)">← Overview</button>
+    <div class="eyebrow">${esc(it.ref)} · Board ${esc(it.board)} · small part</div><h2>${md(it.part || it.ref)}</h2>
+    <dl class="facts"><dt>Type</dt><dd>${md(p.value)}</dd>${p.form_factor ? `<dt>Form factor</dt><dd>${md(p.form_factor)}</dd>` : ""}
+      <dt>Needed from</dt><dd>${prioPill(it.prio) || "–"} <span class="sub">${esc(DATA.priorities[it.prio] || "")}</span></dd>
+      <dt>Sits</dt><dd>${sits}</dd><dt>Drawn</dt><dd>${drawn}</dd>${p.note ? `<dt>Note</dt><dd>${md(p.note)}</dd>` : ""}</dl>
+    <h3>Connections (${it.rows.length})</h3><div class="connections">${it.rows.map(no => connectionHtml(CONNECTIONS[no], no === it.row)).join("")}</div>`;
+}
 function select(sel) {
   S.sel = sel;
   if (!sel) panel.innerHTML = intro();
   else if (sel.t === "part") panel.innerHTML = partHtml(N[sel.id]);
+  else if (sel.t === "small") panel.innerHTML = smallHtml(SMALL[sel.ref]);
   else panel.innerHTML = linkHtml(LINKS.find(e => e.id === sel.id));
   panel.scrollTop = 0; panel.classList.remove("small");
   bindChips(); apply();
@@ -782,7 +1020,8 @@ function search(text) {
   for (const [r, p] of Object.entries(DATA.small_parts)) if (r.toLowerCase() === s) {
     const l = DATA.connections.find(x => x.small_parts.includes(r));
     const owner = l?.parts.find(b => b !== "GND") || null;
-    if (owner) out.push({ k: r, d: `${p.part}, ${p.value}`, go: { t: "part", id: owner }, rank: 1 });
+    if (S.small && SMALLPOS[r]) out.push({ k: r, d: `${p.part}, ${p.value}`, go: { t: "small", ref: r }, rank: 1 });
+    else if (owner) out.push({ k: r, d: `${p.part}, ${p.value}`, go: { t: "part", id: owner }, rank: 1 });
   }
   return out.sort((a, b) => a.rank - b.rank).slice(0, 8);
 }
@@ -811,8 +1050,9 @@ function fit(box) {
   V.x = (r.width - b.w * V.k) / 2 - b.x * V.k; V.y = (r.height - b.h * V.k) / 2 - b.y * V.k; setV();
 }
 function focusOn(go) {
-  const ids = go.t === "part" ? [go.id] : (e => [e.from, e.to])(LINKS.find(e => e.id === go.id));
+  const ids = go.t === "part" ? [go.id] : go.t === "small" ? [] : (e => [e.from, e.to])(LINKS.find(e => e.id === go.id));
   const ns = ids.map(i => N[i]);
+  if (go.t === "small") { const q = SMALLPOS[go.ref]; if (q) ns.push({ x: q.x - 40, y: q.y - 40, w: 80, h: 80 }); }
   const x0 = Math.min(...ns.map(n => n.x)) - 60, y0 = Math.min(...ns.map(n => n.y)) - 60;
   const x1 = Math.max(...ns.map(n => n.x + n.w)) + 60, y1 = Math.max(...ns.map(n => n.y + n.h)) + 60;
   const r = canvas.getBoundingClientRect(), k = Math.min(1.3, Math.max(V.k, 0.5));
@@ -836,8 +1076,9 @@ const up = e => {
   ptrs.delete(e.pointerId); if (ptrs.size < 2) pinch = null; canvas.classList.remove("drag");
   if (e.type === "pointerup" && moved < 5 && ptrs.size === 0) {
     const el = document.elementFromPoint(e.clientX, e.clientY);
-    const nd = el?.closest(".part"), ed = el?.closest(".link");
-    if (nd && !nd.classList.contains("hidden")) select({ t: "part", id: nd.dataset.id });
+    const nd = el?.closest(".part"), ed = el?.closest(".link"), sd = el?.closest(".small");
+    if (sd && !sd.classList.contains("hidden")) select({ t: "small", ref: sd.dataset.ref });
+    else if (nd && !nd.classList.contains("hidden")) select({ t: "part", id: nd.dataset.id });
     else if (ed && !ed.classList.contains("hidden")) select({ t: "link", id: ed.dataset.id });
     else if (S.sel) select(null);
   }

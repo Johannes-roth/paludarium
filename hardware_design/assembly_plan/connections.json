@@ -5182,6 +5182,1933 @@
    "group": "F"
   }
  ],
+ "small_items": {
+  "C1": {
+   "ref": "C1",
+   "kind": "C",
+   "value": "1000 µF",
+   "part": "Bulk capacitor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "A04"
+   ],
+   "row": "A04",
+   "role": "branch",
+   "desc": "from X2 plus to GND",
+   "target": "GND",
+   "link": "e1",
+   "end": "X2",
+   "dist": 0.5,
+   "polar": true
+  },
+  "C2": {
+   "ref": "C2",
+   "kind": "C",
+   "value": "470 µF",
+   "part": "Electrolytic capacitor 5 V circuit",
+   "board": "AB",
+   "prio": "1",
+   "rows": [
+    "A08",
+    "A19"
+   ],
+   "row": "A08",
+   "role": "branch",
+   "desc": "from U1 VOUT to GND",
+   "target": "GND",
+   "link": "e8",
+   "end": "U1",
+   "dist": 0.5,
+   "polar": true
+  },
+  "C3": {
+   "ref": "C3",
+   "kind": "C",
+   "value": "220 nF",
+   "part": "Gate–drain",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B03"
+   ],
+   "row": "B03",
+   "role": "series",
+   "desc": "in series between Q1 gate and Q1 drain",
+   "target": "",
+   "at": "Q1"
+  },
+  "C4": {
+   "ref": "C4",
+   "kind": "C",
+   "value": "3.3 µF",
+   "part": "Gate–source",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B02"
+   ],
+   "row": "B02",
+   "role": "series",
+   "desc": "in series between Q1 gate and Q1 source",
+   "target": "",
+   "at": "Q1"
+  },
+  "C5": {
+   "ref": "C5",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Decoupling capacitor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B16"
+   ],
+   "row": "B16",
+   "role": "branch",
+   "desc": "from VCC to GND",
+   "target": "GND",
+   "link": "e30",
+   "end": "U2",
+   "dist": 0.5
+  },
+  "C6": {
+   "ref": "C6",
+   "kind": "C",
+   "value": "1 µF",
+   "part": "Regulator capacitors",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B15"
+   ],
+   "row": "B15",
+   "role": "branch",
+   "desc": "from VIN to GND",
+   "target": "GND",
+   "link": "e29",
+   "end": "U3",
+   "dist": 0.5
+  },
+  "C7": {
+   "ref": "C7",
+   "kind": "C",
+   "value": "1 µF",
+   "part": "Regulator capacitors",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B16"
+   ],
+   "row": "B16",
+   "role": "branch",
+   "desc": "from VOUT to GND",
+   "target": "GND",
+   "link": "e30",
+   "end": "U3",
+   "dist": 0.5
+  },
+  "C8": {
+   "ref": "C8",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Decoupling capacitor",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "C01"
+   ],
+   "row": "C01",
+   "role": "branch",
+   "desc": "from VDD to GND",
+   "target": "GND",
+   "link": "e33",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "C9": {
+   "ref": "C9",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Decoupling capacitor",
+   "board": "D",
+   "prio": "1",
+   "rows": [
+    "D17"
+   ],
+   "row": "D17",
+   "role": "branch",
+   "desc": "from U6 VCC to GND",
+   "target": "GND",
+   "link": "e95",
+   "end": "U6",
+   "dist": 0.5
+  },
+  "C10": {
+   "ref": "C10",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Decoupling capacitor",
+   "board": "D",
+   "prio": "1",
+   "rows": [
+    "D17"
+   ],
+   "row": "D17",
+   "role": "branch",
+   "desc": "from U7 VCC to GND",
+   "target": "GND",
+   "link": "e96",
+   "end": "U7",
+   "dist": 0.5
+  },
+  "C11": {
+   "ref": "C11",
+   "kind": "C",
+   "value": "10 nF",
+   "part": "Filter",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E02"
+   ],
+   "row": "E02",
+   "role": "branch",
+   "desc": "from GPIO10 to GND",
+   "target": "GND",
+   "link": "e109",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "C12": {
+   "ref": "C12",
+   "kind": "C",
+   "value": "10 nF",
+   "part": "Filter",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E03"
+   ],
+   "row": "E03",
+   "role": "branch",
+   "desc": "from GPIO11 to GND",
+   "target": "GND",
+   "link": "e111",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "C13": {
+   "ref": "C13",
+   "kind": "C",
+   "value": "10 nF",
+   "part": "Filter",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E04"
+   ],
+   "row": "E04",
+   "role": "branch",
+   "desc": "from GPIO12 to GND",
+   "target": "GND",
+   "link": "e113",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "C14": {
+   "ref": "C14",
+   "kind": "C",
+   "value": "1000 µF",
+   "part": "Electrolytic capacitor pumps",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G20"
+   ],
+   "row": "G20",
+   "role": "branch",
+   "desc": "from `+6V_P` to power ground",
+   "target": "power ground",
+   "link": "e186",
+   "end": "X19",
+   "dist": 0.5,
+   "polar": true
+  },
+  "C15": {
+   "ref": "C15",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Filter tach",
+   "board": "C",
+   "prio": "6",
+   "rows": [
+    "G42"
+   ],
+   "row": "G42",
+   "role": "branch",
+   "desc": "from GPIO39 to GND",
+   "target": "GND",
+   "link": "e219",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "C16": {
+   "ref": "C16",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Filter feedback",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "B20"
+   ],
+   "row": "B20",
+   "role": "branch",
+   "desc": "from GPB6 to GND",
+   "target": "GND",
+   "link": "e32",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "C17": {
+   "ref": "C17",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Filter CO2 feedback",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "G48"
+   ],
+   "row": "G48",
+   "role": "branch",
+   "desc": "from GPA6 to GND",
+   "target": "GND",
+   "link": "e230",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "C18": {
+   "ref": "C18",
+   "kind": "C",
+   "value": "100 nF",
+   "part": "Reset filter ATtiny",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B14"
+   ],
+   "row": "B14",
+   "role": "branch",
+   "desc": "from RESET to GND",
+   "target": "GND",
+   "link": "e28",
+   "end": "U2",
+   "dist": 0.5
+  },
+  "D1": {
+   "ref": "D1",
+   "kind": "D",
+   "value": "1N5819",
+   "part": "Schottky diode",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E06",
+    "E09"
+   ],
+   "row": "E06",
+   "role": "series",
+   "desc": "in series between `+5V` and X6",
+   "target": "",
+   "link": "e115",
+   "end": "X6@C",
+   "dist": 2,
+   "cathode": "end"
+  },
+  "D2": {
+   "ref": "D2",
+   "kind": "D",
+   "value": "BAT85",
+   "part": "Schottky diode",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F10"
+   ],
+   "row": "F10",
+   "role": "series",
+   "desc": "in series between X12 OUT and MCP23017 GPB0",
+   "target": "",
+   "link": "e149",
+   "end": "U5",
+   "dist": 1,
+   "cathode": "away"
+  },
+  "D3": {
+   "ref": "D3",
+   "kind": "D",
+   "value": "BAT85",
+   "part": "Schottky diode",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F11"
+   ],
+   "row": "F11",
+   "role": "series",
+   "desc": "in series between X13 OUT and MCP23017 GPB1",
+   "target": "",
+   "link": "e150",
+   "end": "U5",
+   "dist": 1,
+   "cathode": "away"
+  },
+  "D4": {
+   "ref": "D4",
+   "kind": "D",
+   "value": "1N4007",
+   "part": "Flyback diode",
+   "board": "Wall",
+   "prio": "2",
+   "rows": [
+    "G06"
+   ],
+   "row": "G06",
+   "role": "branch",
+   "desc": "from X15 center to X15 sleeve",
+   "target": "X15 sleeve",
+   "link": "e155",
+   "end": "X15",
+   "dist": 0.5,
+   "cathode": "away"
+  },
+  "Q2": {
+   "ref": "Q2",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Small-signal transistor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B04",
+    "B05",
+    "B07"
+   ],
+   "row": "B07",
+   "role": "q",
+   "desc": "Q1 (Main switch)",
+   "target": "",
+   "link": "e17",
+   "end": "Q1",
+   "dist": 2,
+   "base_end": false,
+   "pnp": false,
+   "emitter_to": "Q3 collector",
+   "emitter_gnd": false
+  },
+  "Q3": {
+   "ref": "Q3",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Small-signal transistor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B05",
+    "B06",
+    "B08",
+    "B09"
+   ],
+   "row": "B08",
+   "role": "q",
+   "desc": "Q1 (Main switch)",
+   "target": "",
+   "link": "e18",
+   "end": "Q1",
+   "dist": 1,
+   "base_end": false,
+   "pnp": false,
+   "collector_to": "Q2 emitter",
+   "emitter_gnd": true
+  },
+  "Q4": {
+   "ref": "Q4",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Small-signal transistor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B12",
+    "B13"
+   ],
+   "row": "B13",
+   "role": "q",
+   "desc": "U2 (Watchdog)",
+   "target": "",
+   "link": "e25",
+   "end": "U2",
+   "dist": 2,
+   "base_end": true,
+   "pnp": false,
+   "emitter_gnd": true
+  },
+  "Q5": {
+   "ref": "Q5",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Piezo driver",
+   "board": "E",
+   "prio": "2",
+   "rows": [
+    "E07",
+    "E08"
+   ],
+   "row": "E08",
+   "role": "q",
+   "desc": "LS1 (Piezo)",
+   "target": "",
+   "link": "e118",
+   "end": "LS1",
+   "dist": 1,
+   "base_end": false,
+   "pnp": false,
+   "emitter_gnd": true
+  },
+  "Q6": {
+   "ref": "Q6",
+   "kind": "Q",
+   "value": "BC557",
+   "part": "12 V switch",
+   "board": "C",
+   "prio": "Option",
+   "rows": [
+    "E09",
+    "E10"
+   ],
+   "row": "E10",
+   "role": "q",
+   "desc": "LS1 (Piezo)",
+   "target": "",
+   "link": "e120",
+   "end": "U5",
+   "dist": 4,
+   "base_end": true,
+   "pnp": true,
+   "emitter_gnd": false
+  },
+  "Q7": {
+   "ref": "Q7",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Drive for Q6",
+   "board": "C",
+   "prio": "Option",
+   "rows": [
+    "E10",
+    "E11"
+   ],
+   "row": "E11",
+   "role": "q",
+   "desc": "LS1 (Piezo)",
+   "target": "",
+   "link": "e120",
+   "end": "U5",
+   "dist": 2,
+   "base_end": true,
+   "pnp": false,
+   "emitter_gnd": true
+  },
+  "Q10": {
+   "ref": "Q10",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Driver",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G21",
+    "G22"
+   ],
+   "row": "G21",
+   "role": "q",
+   "desc": "Q9 (Pump switch)",
+   "target": "",
+   "link": "e183",
+   "end": "Q9",
+   "dist": 2,
+   "base_end": false,
+   "pnp": false,
+   "emitter_gnd": true
+  },
+  "Q12": {
+   "ref": "Q12",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Driver",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G27",
+    "G28"
+   ],
+   "row": "G27",
+   "role": "q",
+   "desc": "Q11 (Pump switch)",
+   "target": "",
+   "link": "e193",
+   "end": "Q11",
+   "dist": 2,
+   "base_end": false,
+   "pnp": false,
+   "emitter_gnd": true
+  },
+  "Q13": {
+   "ref": "Q13",
+   "kind": "Q",
+   "value": "BC547",
+   "part": "Fan PWM",
+   "board": "G",
+   "prio": "6",
+   "rows": [
+    "G41"
+   ],
+   "row": "G41",
+   "role": "q",
+   "desc": "X23 (Fan)",
+   "target": "",
+   "link": "e217",
+   "end": "X23",
+   "dist": 1,
+   "base_end": false,
+   "pnp": false,
+   "emitter_gnd": true
+  },
+  "R1": {
+   "ref": "R1",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-up gate",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B01"
+   ],
+   "row": "B01",
+   "role": "series",
+   "desc": "in series between Q1 gate and Q1 source",
+   "target": "",
+   "at": "Q1"
+  },
+  "R2": {
+   "ref": "R2",
+   "kind": "R",
+   "value": "2.2 kΩ",
+   "part": "Gate resistor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B04"
+   ],
+   "row": "B04",
+   "role": "series",
+   "desc": "in series between Q1 gate and Q2",
+   "target": "",
+   "link": "e17",
+   "end": "Q1",
+   "dist": 1
+  },
+  "R3": {
+   "ref": "R3",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Base resistor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B07"
+   ],
+   "row": "B07",
+   "role": "series",
+   "desc": "in series between X25 and Q2",
+   "target": "",
+   "link": "e17",
+   "end": "Q1",
+   "dist": 3
+  },
+  "R4": {
+   "ref": "R4",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B07"
+   ],
+   "row": "B07",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e17",
+   "end": "Q1",
+   "dist": 2.5
+  },
+  "R5": {
+   "ref": "R5",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "Base resistor Q3",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B08",
+    "B09"
+   ],
+   "row": "B08",
+   "role": "series",
+   "desc": "in series between ATtiny PB3 and Q3",
+   "target": "",
+   "link": "e18",
+   "end": "Q1",
+   "dist": 2
+  },
+  "R6": {
+   "ref": "R6",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "Base pull-down Q3",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B08",
+    "B09"
+   ],
+   "row": "B08",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e18",
+   "end": "Q1",
+   "dist": 1.5
+  },
+  "R7": {
+   "ref": "R7",
+   "kind": "R",
+   "value": "47 kΩ",
+   "part": "Protection resistor feedback",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B09"
+   ],
+   "row": "B09",
+   "role": "series",
+   "desc": "in series between ATtiny PB3 and X25",
+   "target": "",
+   "link": "e19",
+   "end": "X25@AB",
+   "dist": 1
+  },
+  "R8": {
+   "ref": "R8",
+   "kind": "R",
+   "value": "470 kΩ",
+   "part": "Pull-down feedback",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "B09"
+   ],
+   "row": "B09",
+   "role": "branch",
+   "desc": "from GPB3 to GND",
+   "target": "GND",
+   "link": "e20",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "R9": {
+   "ref": "R9",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Base resistor",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B12"
+   ],
+   "row": "B12",
+   "role": "series",
+   "desc": "in series between ATtiny PB4 and Q4",
+   "target": "",
+   "link": "e25",
+   "end": "U2",
+   "dist": 1
+  },
+  "R10": {
+   "ref": "R10",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B12"
+   ],
+   "row": "B12",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e25",
+   "end": "U2",
+   "dist": 1.5
+  },
+  "R11": {
+   "ref": "R11",
+   "kind": "R",
+   "value": "220 Ω",
+   "part": "Collector resistor EN",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B13"
+   ],
+   "row": "B13",
+   "role": "series",
+   "desc": "in series between Q4 and X25",
+   "target": "",
+   "link": "e25",
+   "end": "X25@AB",
+   "dist": 1
+  },
+  "R12": {
+   "ref": "R12",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Protection resistor watchdog line",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B10"
+   ],
+   "row": "B10",
+   "role": "series",
+   "desc": "in series between X25 and ATtiny PB2",
+   "target": "",
+   "link": "e22",
+   "end": "U2",
+   "dist": 1
+  },
+  "R13": {
+   "ref": "R13",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Pull-down",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B10"
+   ],
+   "row": "B10",
+   "role": "branch",
+   "desc": "from PB2 to GND",
+   "target": "GND",
+   "link": "e22",
+   "end": "U2",
+   "dist": 0.5
+  },
+  "R14": {
+   "ref": "R14",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Protection resistor watchdog line",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B11"
+   ],
+   "row": "B11",
+   "role": "series",
+   "desc": "in series between X25 and ATtiny PB0",
+   "target": "",
+   "link": "e24",
+   "end": "U2",
+   "dist": 1
+  },
+  "R15": {
+   "ref": "R15",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Pull-down",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B11"
+   ],
+   "row": "B11",
+   "role": "branch",
+   "desc": "from PB0 to GND",
+   "target": "GND",
+   "link": "e24",
+   "end": "U2",
+   "dist": 0.5
+  },
+  "R16": {
+   "ref": "R16",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Reset pull-up",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B14"
+   ],
+   "row": "B14",
+   "role": "series",
+   "desc": "in series between ATtiny RESET and `+3V3_WD`",
+   "target": "",
+   "link": "e28",
+   "end": "U3",
+   "dist": 1
+  },
+  "R18": {
+   "ref": "R18",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "I²C pull-ups, first bus",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "C02"
+   ],
+   "row": "C02",
+   "role": "branch",
+   "desc": "from GPIO8 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e34",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "R19": {
+   "ref": "R19",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "I²C pull-ups, first bus",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "C03"
+   ],
+   "row": "C03",
+   "role": "branch",
+   "desc": "from GPIO9 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e35",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "R20": {
+   "ref": "R20",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-up OE",
+   "board": "D",
+   "prio": "1",
+   "rows": [
+    "D14"
+   ],
+   "row": "D14",
+   "role": "branch",
+   "desc": "from U7 pin 7 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e90",
+   "end": "U7",
+   "dist": 0.5
+  },
+  "R21": {
+   "ref": "R21",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-ups, series resistors",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E02"
+   ],
+   "row": "E02",
+   "role": "branch",
+   "desc": "from X6 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e109",
+   "end": "X6@C",
+   "dist": 0.5
+  },
+  "R22": {
+   "ref": "R22",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-ups, series resistors",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E03"
+   ],
+   "row": "E03",
+   "role": "branch",
+   "desc": "from X6 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e111",
+   "end": "X6@C",
+   "dist": 0.5
+  },
+  "R23": {
+   "ref": "R23",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-ups, series resistors",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E04"
+   ],
+   "row": "E04",
+   "role": "branch",
+   "desc": "from X6 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e113",
+   "end": "X6@C",
+   "dist": 0.5
+  },
+  "R24": {
+   "ref": "R24",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-ups, series resistors",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E02"
+   ],
+   "row": "E02",
+   "role": "series",
+   "desc": "in series between X6 and GPIO10",
+   "target": "",
+   "link": "e109",
+   "end": "U4",
+   "dist": 1
+  },
+  "R25": {
+   "ref": "R25",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-ups, series resistors",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E03"
+   ],
+   "row": "E03",
+   "role": "series",
+   "desc": "in series between X6 and GPIO11",
+   "target": "",
+   "link": "e111",
+   "end": "U4",
+   "dist": 1
+  },
+  "R26": {
+   "ref": "R26",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-ups, series resistors",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E04"
+   ],
+   "row": "E04",
+   "role": "series",
+   "desc": "in series between X6 and GPIO12",
+   "target": "",
+   "link": "e113",
+   "end": "U4",
+   "dist": 1
+  },
+  "R27": {
+   "ref": "R27",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "Base resistor",
+   "board": "E",
+   "prio": "2",
+   "rows": [
+    "E08"
+   ],
+   "row": "E08",
+   "role": "series",
+   "desc": "in series between X6 and Q5",
+   "target": "",
+   "link": "e118",
+   "end": "LS1",
+   "dist": 2
+  },
+  "R28": {
+   "ref": "R28",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "E",
+   "prio": "2",
+   "rows": [
+    "E08"
+   ],
+   "row": "E08",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e118",
+   "end": "LS1",
+   "dist": 1.5
+  },
+  "R29": {
+   "ref": "R29",
+   "kind": "R",
+   "value": "100 Ω",
+   "part": "Charging and short-circuit current",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "E06",
+    "E07",
+    "E09"
+   ],
+   "row": "E06",
+   "role": "series",
+   "desc": "in series between `+5V` and X6",
+   "target": "",
+   "link": "e115",
+   "end": "X6@C",
+   "dist": 1
+  },
+  "R30": {
+   "ref": "R30",
+   "kind": "R",
+   "value": "1 kΩ",
+   "part": "Discharge resistor",
+   "board": "E",
+   "prio": "2",
+   "rows": [
+    "E07"
+   ],
+   "row": "E07",
+   "role": "branch",
+   "desc": "from LS1 minus to LS1 plus",
+   "target": "LS1 plus",
+   "link": "e118",
+   "end": "LS1",
+   "dist": 0.5
+  },
+  "R31": {
+   "ref": "R31",
+   "kind": "R",
+   "value": "100 Ω",
+   "part": "Current limiting 12 V",
+   "board": "C",
+   "prio": "Option",
+   "rows": [
+    "E09"
+   ],
+   "row": "E09",
+   "role": "branch",
+   "desc": "from Q6 emitter to `+12V_F1`",
+   "target": "`+12V_F1`",
+   "link": "e120",
+   "end": "U5",
+   "dist": 4.5,
+   "emitter_of": "Q6"
+  },
+  "R32": {
+   "ref": "R32",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "",
+   "board": "C",
+   "prio": "Option",
+   "rows": [
+    "E10"
+   ],
+   "row": "E10",
+   "role": "series",
+   "desc": "in series between Q7 and Q6",
+   "target": "",
+   "link": "e120",
+   "end": "U5",
+   "dist": 3
+  },
+  "R33": {
+   "ref": "R33",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "",
+   "board": "C",
+   "prio": "Option",
+   "rows": [
+    "E09"
+   ],
+   "row": "E09",
+   "role": "branch",
+   "desc": "from Q6 base to Q6 emitter",
+   "target": "Q6 emitter",
+   "link": "e120",
+   "end": "U5",
+   "dist": 3.5
+  },
+  "R34": {
+   "ref": "R34",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "",
+   "board": "C",
+   "prio": "Option",
+   "rows": [
+    "E11"
+   ],
+   "row": "E11",
+   "role": "series",
+   "desc": "in series between MCP23017 GPA7 and Q7",
+   "target": "",
+   "link": "e120",
+   "end": "U5",
+   "dist": 1
+  },
+  "R35": {
+   "ref": "R35",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "C",
+   "prio": "Option",
+   "rows": [
+    "E11"
+   ],
+   "row": "E11",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e120",
+   "end": "U5",
+   "dist": 1.5
+  },
+  "R36": {
+   "ref": "R36",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-up level sensor",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F10"
+   ],
+   "row": "F10",
+   "role": "branch",
+   "desc": "from GPB0 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e149",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "R37": {
+   "ref": "R37",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-up level sensor",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F11"
+   ],
+   "row": "F11",
+   "role": "branch",
+   "desc": "from GPB1 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e150",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "R38": {
+   "ref": "R38",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-down at the module terminal",
+   "board": "LP",
+   "prio": "2",
+   "rows": [
+    "G03"
+   ],
+   "row": "G03",
+   "role": "branch",
+   "desc": "from TRIG to GND",
+   "target": "GND",
+   "link": "e157",
+   "end": "M1",
+   "dist": 0.5
+  },
+  "R39": {
+   "ref": "R39",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-down at the module terminal",
+   "board": "LP",
+   "prio": "3",
+   "rows": [
+    "G09"
+   ],
+   "row": "G09",
+   "role": "branch",
+   "desc": "from TRIG to GND",
+   "target": "GND",
+   "link": "e164",
+   "end": "M2",
+   "dist": 0.5
+  },
+  "R40": {
+   "ref": "R40",
+   "kind": "R",
+   "value": "1 kΩ",
+   "part": "Pull-up circulation pump",
+   "board": "G",
+   "prio": "3",
+   "rows": [
+    "G16"
+   ],
+   "row": "G16",
+   "role": "branch",
+   "desc": "from M3 TRIG to `+5V`",
+   "target": "`+5V`",
+   "link": "e176",
+   "end": "X17",
+   "dist": 0.5
+  },
+  "R41": {
+   "ref": "R41",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Base resistor",
+   "board": "G",
+   "prio": "3",
+   "rows": [
+    "G15"
+   ],
+   "row": "G15",
+   "role": "series",
+   "desc": "in series between X28 and Q8 base",
+   "target": "",
+   "link": "e174",
+   "end": "Q8",
+   "dist": 1
+  },
+  "R42": {
+   "ref": "R42",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "G",
+   "prio": "3",
+   "rows": [
+    "G15"
+   ],
+   "row": "G15",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e174",
+   "end": "Q8",
+   "dist": 0.5
+  },
+  "R43": {
+   "ref": "R43",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Gate–source",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G22"
+   ],
+   "row": "G22",
+   "role": "branch",
+   "desc": "from Q9 gate to Q9 source",
+   "target": "Q9 source",
+   "link": "e183",
+   "end": "Q9",
+   "dist": 0.5
+  },
+  "R44": {
+   "ref": "R44",
+   "kind": "R",
+   "value": "1 kΩ",
+   "part": "Gate resistor",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G22"
+   ],
+   "row": "G22",
+   "role": "series",
+   "desc": "in series between Q10 and Q9 gate",
+   "target": "",
+   "link": "e183",
+   "end": "Q9",
+   "dist": 1
+  },
+  "R45": {
+   "ref": "R45",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Base resistor",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G21"
+   ],
+   "row": "G21",
+   "role": "series",
+   "desc": "in series between X29 and Q10",
+   "target": "",
+   "link": "e183",
+   "end": "Q9",
+   "dist": 3
+  },
+  "R46": {
+   "ref": "R46",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G21"
+   ],
+   "row": "G21",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e183",
+   "end": "Q9",
+   "dist": 2.5
+  },
+  "R47": {
+   "ref": "R47",
+   "kind": "R",
+   "value": "1 kΩ",
+   "part": "Series resistor servo",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G23"
+   ],
+   "row": "G23",
+   "role": "series",
+   "desc": "in series between X29 and X18 Pin D",
+   "target": "",
+   "link": "e185",
+   "end": "X18",
+   "dist": 1
+  },
+  "R48": {
+   "ref": "R48",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Pull-down servo",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G23"
+   ],
+   "row": "G23",
+   "role": "branch",
+   "desc": "from X18-D to GND",
+   "target": "GND",
+   "link": "e185",
+   "end": "X18",
+   "dist": 0.5
+  },
+  "R49": {
+   "ref": "R49",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Gate–source",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G28"
+   ],
+   "row": "G28",
+   "role": "branch",
+   "desc": "from Q11 gate to Q11 source",
+   "target": "Q11 source",
+   "link": "e193",
+   "end": "Q11",
+   "dist": 0.5
+  },
+  "R50": {
+   "ref": "R50",
+   "kind": "R",
+   "value": "1 kΩ",
+   "part": "Gate resistor",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G28"
+   ],
+   "row": "G28",
+   "role": "series",
+   "desc": "in series between Q12 and Q11 gate",
+   "target": "",
+   "link": "e193",
+   "end": "Q11",
+   "dist": 1
+  },
+  "R51": {
+   "ref": "R51",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Base resistor",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G27"
+   ],
+   "row": "G27",
+   "role": "series",
+   "desc": "in series between X29 and Q12",
+   "target": "",
+   "link": "e193",
+   "end": "Q11",
+   "dist": 3
+  },
+  "R52": {
+   "ref": "R52",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G27"
+   ],
+   "row": "G27",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e193",
+   "end": "Q11",
+   "dist": 2.5
+  },
+  "R53": {
+   "ref": "R53",
+   "kind": "R",
+   "value": "1 kΩ",
+   "part": "Series resistor servo",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G29"
+   ],
+   "row": "G29",
+   "role": "series",
+   "desc": "in series between X29 and X19 Pin D",
+   "target": "",
+   "link": "e195",
+   "end": "X19",
+   "dist": 1
+  },
+  "R54": {
+   "ref": "R54",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Pull-down servo",
+   "board": "G",
+   "prio": "4",
+   "rows": [
+    "G29"
+   ],
+   "row": "G29",
+   "role": "branch",
+   "desc": "from X19-D to GND",
+   "target": "GND",
+   "link": "e195",
+   "end": "X19",
+   "dist": 0.5
+  },
+  "R55": {
+   "ref": "R55",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-down at the module terminal",
+   "board": "LP",
+   "prio": "6",
+   "rows": [
+    "G33"
+   ],
+   "row": "G33",
+   "role": "branch",
+   "desc": "from TRIG to GND",
+   "target": "GND",
+   "link": "e199",
+   "end": "M4",
+   "dist": 0.5
+  },
+  "R56": {
+   "ref": "R56",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-down at the module terminal",
+   "board": "LP",
+   "prio": "6",
+   "rows": [
+    "G37"
+   ],
+   "row": "G37",
+   "role": "branch",
+   "desc": "from M5 TRIG to GND",
+   "target": "GND",
+   "link": "e207",
+   "end": "M5",
+   "dist": 0.5
+  },
+  "R57": {
+   "ref": "R57",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-down H-bridge",
+   "board": "LP",
+   "prio": "6",
+   "rows": [
+    "G37"
+   ],
+   "row": "G37",
+   "role": "branch",
+   "desc": "from M6 RPWM to GND",
+   "target": "GND",
+   "link": "e208",
+   "end": "M6",
+   "dist": 0.5
+  },
+  "R58": {
+   "ref": "R58",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-down H-bridge",
+   "board": "LP",
+   "prio": "6",
+   "rows": [
+    "G39"
+   ],
+   "row": "G39",
+   "role": "branch",
+   "desc": "from M6 to GND",
+   "target": "GND",
+   "link": "e213",
+   "end": "M6",
+   "dist": 0.5
+  },
+  "R59": {
+   "ref": "R59",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Pull-down H-bridge",
+   "board": "LP",
+   "prio": "6",
+   "rows": [
+    "G40"
+   ],
+   "row": "G40",
+   "role": "branch",
+   "desc": "from M6 to GND",
+   "target": "GND",
+   "link": "e215",
+   "end": "M6",
+   "dist": 0.5
+  },
+  "R60": {
+   "ref": "R60",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Base resistor",
+   "board": "G",
+   "prio": "6",
+   "rows": [
+    "G41"
+   ],
+   "row": "G41",
+   "role": "series",
+   "desc": "in series between X29 and Q13",
+   "target": "",
+   "link": "e217",
+   "end": "X23",
+   "dist": 2
+  },
+  "R61": {
+   "ref": "R61",
+   "kind": "R",
+   "value": "100 kΩ",
+   "part": "Base pull-down",
+   "board": "G",
+   "prio": "6",
+   "rows": [
+    "G41"
+   ],
+   "row": "G41",
+   "role": "branch",
+   "desc": "from base to GND",
+   "target": "GND",
+   "link": "e217",
+   "end": "X23",
+   "dist": 1.5
+  },
+  "R62": {
+   "ref": "R62",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "Pull-up tach",
+   "board": "C",
+   "prio": "6",
+   "rows": [
+    "G42"
+   ],
+   "row": "G42",
+   "role": "branch",
+   "desc": "from GPIO39 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e219",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "R63": {
+   "ref": "R63",
+   "kind": "R",
+   "value": "27 kΩ",
+   "part": "Divider feedback, top",
+   "board": "AB",
+   "prio": "2",
+   "rows": [
+    "B20"
+   ],
+   "row": "B20",
+   "role": "series",
+   "desc": "in series between `+12V_SW` and X25",
+   "target": "",
+   "link": "e31",
+   "end": "X25@AB",
+   "dist": 1
+  },
+  "R64": {
+   "ref": "R64",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Divider feedback, bottom",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "B20"
+   ],
+   "row": "B20",
+   "role": "branch",
+   "desc": "from GPB6 to GND",
+   "target": "GND",
+   "link": "e32",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "R65": {
+   "ref": "R65",
+   "kind": "R",
+   "value": "27 kΩ",
+   "part": "Divider CO2 feedback, top",
+   "board": "G",
+   "prio": "2",
+   "rows": [
+    "G48"
+   ],
+   "row": "G48",
+   "role": "series",
+   "desc": "in series between `CO2−` and X28",
+   "target": "",
+   "link": "e229",
+   "end": "X28@G",
+   "dist": 1
+  },
+  "R66": {
+   "ref": "R66",
+   "kind": "R",
+   "value": "10 kΩ",
+   "part": "Divider CO2 feedback, bottom",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "G48"
+   ],
+   "row": "G48",
+   "role": "branch",
+   "desc": "from GPA6 to GND",
+   "target": "GND",
+   "link": "e230",
+   "end": "U5",
+   "dist": 0.5
+  },
+  "R67": {
+   "ref": "R67",
+   "kind": "R",
+   "value": "47 Ω",
+   "part": "Current limiting level sensor",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F07"
+   ],
+   "row": "F07",
+   "role": "series",
+   "desc": "in series in the line to X12",
+   "target": "",
+   "link": "e140",
+   "end": "X12",
+   "dist": 1
+  },
+  "R68": {
+   "ref": "R68",
+   "kind": "R",
+   "value": "47 Ω",
+   "part": "Current limiting level sensor",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F08"
+   ],
+   "row": "F08",
+   "role": "series",
+   "desc": "in series in the line to X13",
+   "target": "",
+   "link": "e144",
+   "end": "X13",
+   "dist": 1
+  },
+  "R69": {
+   "ref": "R69",
+   "kind": "R",
+   "value": "47 Ω",
+   "part": "Current limiting temperature probe",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F03"
+   ],
+   "row": "F03",
+   "role": "series",
+   "desc": "in series in the line to X7",
+   "target": "",
+   "link": "e127",
+   "end": "X7",
+   "dist": 1
+  },
+  "R70": {
+   "ref": "R70",
+   "kind": "R",
+   "value": "47 Ω",
+   "part": "Current limiting temperature probe",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F03"
+   ],
+   "row": "F03",
+   "role": "series",
+   "desc": "in series in the line to X8",
+   "target": "",
+   "link": "e128",
+   "end": "X8",
+   "dist": 1
+  },
+  "R71": {
+   "ref": "R71",
+   "kind": "R",
+   "value": "47 Ω",
+   "part": "Current limiting leak sensor",
+   "board": "C",
+   "prio": "4",
+   "rows": [
+    "F13"
+   ],
+   "row": "F13",
+   "role": "series",
+   "desc": "in series in the line to X14",
+   "target": "",
+   "link": "e152",
+   "end": "X14",
+   "dist": 1
+  },
+  "R72": {
+   "ref": "R72",
+   "kind": "R",
+   "value": "47 Ω",
+   "part": "Current limiting light sensor",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "F05"
+   ],
+   "row": "F05",
+   "role": "series",
+   "desc": "in series in the line to X10",
+   "target": "",
+   "link": "e133",
+   "end": "X10@C",
+   "dist": 1
+  },
+  "R73": {
+   "ref": "R73",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "I²C pull-ups, second bus",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "C07",
+    "F04",
+    "F06"
+   ],
+   "row": "C07",
+   "role": "branch",
+   "desc": "from GPIO4 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e39",
+   "end": "U4",
+   "dist": 0.5
+  },
+  "R74": {
+   "ref": "R74",
+   "kind": "R",
+   "value": "4.7 kΩ",
+   "part": "I²C pull-ups, second bus",
+   "board": "C",
+   "prio": "2",
+   "rows": [
+    "C07",
+    "C08",
+    "F04",
+    "F06"
+   ],
+   "row": "C08",
+   "role": "branch",
+   "desc": "from GPIO5 to `+3V3`",
+   "target": "`+3V3`",
+   "link": "e49",
+   "end": "U4",
+   "dist": 0.5
+  }
+ },
  "connections": [
   {
    "no": "A01",
@@ -6131,7 +8058,7 @@
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "C7 (1 µF) VOUT → GND, C5 (100 nF) directly at pin 8/pin 4",
+   "remarks": "C7 (1 µF) VOUT → GND, C5 (100 nF) VCC → GND directly at pin 8/pin 4",
    "parts": [
     "U2",
     "U3"
@@ -6241,7 +8168,7 @@
    "wiring": "soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "E83. C8 (100 nF) directly at pin 9/10. VSS (pin 10) to GND",
+   "remarks": "E83. C8 (100 nF) VDD → GND directly at pin 9/10. VSS (pin 10) to GND",
    "parts": [
     "U4",
     "U5"
@@ -6269,7 +8196,7 @@
    "wiring": "Pin header, soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R18 (4.7 kΩ) → `+3V3`. Only the MCP23017 is on the first bus (E100, E108)",
+   "remarks": "R18 (4.7 kΩ) GPIO8 → `+3V3`. Only the MCP23017 is on the first bus (E100, E108)",
    "parts": [
     "U4",
     "U5"
@@ -6297,7 +8224,7 @@
    "wiring": "Pin header, soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R19 (4.7 kΩ) → `+3V3`",
+   "remarks": "R19 (4.7 kΩ) GPIO9 → `+3V3`",
    "parts": [
     "U4",
     "U5"
@@ -6403,7 +8330,7 @@
    "wiring": "Pin header, soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R73 (4.7 kΩ) → `+3V3`. Second bus (E100, E108). GPIO4 has only a short Low pulse at start, harmless. With the pull-ups of the modules approx. 1.2 kΩ in the worst case, just under 3 mA. **Solder in R73, R74 only after measuring:** all modules plugged in, unpowered, measure the resistance SDA → `+3V3`. Below approx. 2 kΩ, R73 and R74 stay out. Leaves board C over X10 (light sensor), X11 (EZO-EC) and X30 (U13, U14), E229",
+   "remarks": "R73 (4.7 kΩ) GPIO4 → `+3V3`. Second bus (E100, E108). GPIO4 has only a short Low pulse at start, harmless. With the pull-ups of the modules approx. 1.2 kΩ in the worst case, just under 3 mA. **Solder in R73, R74 only after measuring:** all modules plugged in, unpowered, measure the resistance SDA → `+3V3`. Below approx. 2 kΩ, R73 and R74 stay out. Leaves board C over X10 (light sensor), X11 (EZO-EC) and X30 (U13, U14), E229",
    "parts": [
     "U10",
     "U13",
@@ -6453,7 +8380,7 @@
    "wiring": "Pin header, soldered",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R74 (4.7 kΩ) → `+3V3`, after measuring as in C07",
+   "remarks": "R74 (4.7 kΩ) GPIO5 → `+3V3`, after measuring as in C07",
    "parts": [
     "U10",
     "U13",
@@ -6918,7 +8845,7 @@
    "wiring": "same as D01",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "R20 (10 kΩ) from U7 pin 7 to `+3V3` (over X27 from board C): dark without signal, also with X26 pulled. **Build note:** plug in or pull the DevKitC only without power. If the 3.3 V are missing while the 5 V are present, R20 no longer holds OE High, and a row can light statically with the last loaded data. The same if the 3.3 V regulator of the DevKitC fails: R20 then hangs on a line near 0 V and even pulls OE down. Harmless for animals and plants, the panel can be damaged by lighting for a long time (1/64 scan). Accepted on purpose (E116). **Operating note:** if a row stays bright and nothing moves, briefly disconnect the device from power, open the enclosure, unplug X5, plug the device back in. This keeps the circulation pump running (E95), the matrix stays dark until it is repaired",
+   "remarks": "R20 (10 kΩ) U7 pin 7 → `+3V3` (over X27 from board C): dark without signal, also with X26 pulled. **Build note:** plug in or pull the DevKitC only without power. If the 3.3 V are missing while the 5 V are present, R20 no longer holds OE High, and a row can light statically with the last loaded data. The same if the 3.3 V regulator of the DevKitC fails: R20 then hangs on a line near 0 V and even pulls OE down. Harmless for animals and plants, the panel can be damaged by lighting for a long time (1/64 scan). Accepted on purpose (E116). **Operating note:** if a row stays bright and nothing moves, briefly disconnect the device from power, open the enclosure, unplug X5, plug the device back in. This keeps the circulation pump running (E95), the matrix stays dark until it is repaired",
    "parts": [
     "U4",
     "U7",
@@ -7015,7 +8942,7 @@
    "wiring": "X27, soldered on board D",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "GND to pin 10. C9, C10 (100 nF) each directly at pin 20/10",
+   "remarks": "GND to pin 10. C9 (100 nF) U6 VCC → GND, C10 (100 nF) U7 VCC → GND, each directly at pin 20/10",
    "parts": [
     "U1",
     "U6",
@@ -7195,7 +9122,7 @@
    "wiring": "X6",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R22, C12 as in E02",
+   "remarks": "R22 (10 kΩ) at X6 → `+3V3`, C12 (10 nF) at GPIO11 → GND, as in E02",
    "parts": [
     "ENC",
     "U4",
@@ -7228,7 +9155,7 @@
    "wiring": "X6",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R23, C13 as in E02. Trigger on the falling edge (E59)",
+   "remarks": "R23 (10 kΩ) at X6 → `+3V3`, C13 (10 nF) at GPIO12 → GND, as in E02. Trigger on the falling edge (E59)",
    "parts": [
     "ENC",
     "U4",
@@ -7322,7 +9249,7 @@
    "wiring": "soldered on board E",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "R30 (1 kΩ) directly in parallel with the piezo (plus–minus), behind R29",
+   "remarks": "R30 (1 kΩ) LS1 plus–minus, directly in parallel with the piezo, behind R29",
    "parts": [
     "LS1"
    ],
@@ -7531,7 +9458,7 @@
    "wiring": "same as F01",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "47 Ω in each supply (R69, R70): a wet probe cable then draws at most approx. 70 mA instead of overloading the 3.3 V regulator (E103)",
+   "remarks": "`+3V3` to X7 via R69 (47 Ω), to X8 via R70 (47 Ω): a wet probe cable then draws at most approx. 70 mA instead of overloading the 3.3 V regulator (E103)",
    "parts": [
     "GND",
     "U4",
@@ -7778,7 +9705,7 @@
    "no": "F10",
    "group": "F",
    "from": "X12 OUT",
-   "to": "D2 (BAT85, cathode to the sensor) → MCP23017 GPB0",
+   "to": "D2 (BAT85, cathode toward X12) → MCP23017 GPB0",
    "signal": "Level sensor 1, High = wet",
    "voltage": "5 V → 3.3 V",
    "relative_to": "GND",
@@ -7807,14 +9734,14 @@
    "no": "F11",
    "group": "F",
    "from": "X13 OUT",
-   "to": "D3 (BAT85) → MCP23017 GPB1",
+   "to": "D3 (BAT85, cathode toward X13) → MCP23017 GPB1",
    "signal": "Level sensor 2, High = wet",
    "voltage": "5 V → 3.3 V",
    "relative_to": "GND",
    "wiring": "same as F10",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "R37 (10 kΩ) → `+3V3`. Broken wire = wet = alarm",
+   "remarks": "R37 (10 kΩ) GPB1 → `+3V3`. Broken wire = wet = alarm",
    "parts": [
     "U5",
     "X13"
@@ -8037,7 +9964,7 @@
    "wiring": "soldered directly to the socket",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "1N4007, cathode to plus (E84)",
+   "remarks": "D4 (1N4007) X15 center–sleeve, cathode to plus (E84)",
    "parts": [
     "X15"
    ],
@@ -8317,7 +10244,7 @@
    "wiring": "one core to the module (E122)",
    "prio": "3",
    "prio_text": "3",
-   "remarks": "R40 (1 kΩ) on board G from TRIG to the 5 V behind F7 (G14), before the shunt of U14, so that U14 does not measure its 5 mA. Not over a connector to board C: a pulled X28 keeps the pump running (E229). **No** pull-down on this module",
+   "remarks": "R40 (1 kΩ) M3 TRIG → `+5V` behind F7 (G14), on board G, before the shunt of U14, so that U14 does not measure its 5 mA. Not over a connector to board C: a pulled X28 keeps the pump running (E229). **No** pull-down on this module",
    "parts": [
     "M3",
     "Q8",
@@ -8425,7 +10352,7 @@
    "wiring": "Wire 0.75 mm², both VOUT pins",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "C14 (1000 µF / 16 V) at `+6V_P` against dips at start-up ([dosing_pumps](actuators/dosing_pumps.md)). Ground permanently connected. C14 on board G, its minus by wire to U12 GND (power ground), not to the signal ground of board G (E229)",
+   "remarks": "C14 (1000 µF / 16 V) `+6V_P` → power ground, against dips at start-up ([dosing_pumps](actuators/dosing_pumps.md)). Ground permanently connected. C14 on board G, its minus by wire to U12 GND (power ground), not to the signal ground of board G (E229)",
    "parts": [
     "F5",
     "GND",
@@ -8631,7 +10558,7 @@
    "wiring": "X29",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "E108. R52 (100 kΩ) base → GND",
+   "remarks": "E108. R52 (100 kΩ) base → GND. Q12 emitter to GND",
    "parts": [
     "Q11",
     "U5",
@@ -8920,7 +10847,7 @@
    "wiring": "X28, one core to M5 (E122)",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R56 (10 kΩ) at M5, in stage 4 R57 (10 kΩ) at M6. Whether 3.3 V at the gate are enough for 6.5 A is open (issue [#206](https://github.com/Johannes-roth/paludarium/issues/206))",
+   "remarks": "R56 (10 kΩ) M5 TRIG → GND, in stage 4 R57 (10 kΩ) M6 RPWM → GND. Whether 3.3 V at the gate are enough for 6.5 A is open (issue [#206](https://github.com/Johannes-roth/paludarium/issues/206))",
    "parts": [
     "M5",
     "M6",
@@ -9047,7 +10974,7 @@
    "wiring": "X29, fan connector on board G",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "E98. R61 (100 kΩ) base → GND. The fan pulls pin 4 internally to 3.3 or 5 V, Q13 only pulls it down (open collector)",
+   "remarks": "E98. R61 (100 kΩ) base → GND, Q13 emitter to GND. The fan pulls pin 4 internally to 3.3 or 5 V, Q13 only pulls it down (open collector)",
    "parts": [
     "U4",
     "X23",
@@ -9080,7 +11007,7 @@
    "wiring": "Fan connector, X29",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R62 (4.7 kΩ) → `+3V3`, C15 (100 nF) → GND, both on board C at GPIO39: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA",
+   "remarks": "R62 (4.7 kΩ) GPIO39 → `+3V3`, C15 (100 nF) GPIO39 → GND, both on board C: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA",
    "parts": [
     "U4",
     "X23",
