@@ -65,7 +65,7 @@ void print_line(logic::ConsoleLine& line) { std::printf("%s\n", line.c_str()); }
 
 }  // namespace
 
-bool start() {
+bool start(int depth_bits) {
   if (panel != nullptr) return true;
 
   // FW-H05: OE High (dark) by the GPIO before anything else. R20 holds it
@@ -101,7 +101,10 @@ bool start() {
   cfg.latch_blanking = lm::kLatchBlanking;
   cfg.clkphase = false;  // with true, red and green land one step off
   cfg.min_refresh_rate = lm::kMinRefreshHz;
-  cfg.setPixelColorDepthBits(lm::kColorDepthBits);  // E228
+  // E228, other depths only in the display test (#269). At 6 or 8 bits the
+  // library shortens the lowest bit planes, so a frame lights less than the
+  // current model assumes: the limit stays on the safe side.
+  cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(depth_bits));
 
   auto* candidate = new (std::nothrow) MatrixPanel_I2S_DMA(cfg);
   const bool ok = candidate != nullptr && candidate->begin();
@@ -128,11 +131,12 @@ bool start() {
   panel = candidate;
   state.running = true;
   state.transition_bit = panel->get_lsbMsbTransitionBit();
+  state.depth_bits = cfg.getPixelColorDepthBits();
   line.add("ok", std::int64_t{1})
-      .add("depth_bits", std::int64_t{lm::kColorDepthBits})
+      .add("depth_bits", static_cast<std::int64_t>(state.depth_bits))
       .add("transition_bit", static_cast<std::int64_t>(state.transition_bit))
       .add("refresh_hz",
-           static_cast<std::int64_t>(lm::refresh_rate_hz(lm::kColorDepthBits, state.transition_bit)));
+           static_cast<std::int64_t>(lm::refresh_rate_hz(state.depth_bits, state.transition_bit)));
   print_line(line);
   return true;
 }
@@ -147,7 +151,7 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
       balanced.set(x, y, lm::apply_white_balance(frame.get(x, y), balance));
 
   // FW-H05: the current limit.
-  const double load = lm::frame_load(balanced, lm::kColorDepthBits);
+  const double load = lm::frame_load(balanced, state.depth_bits);
   const int clocks = lm::capped_oe_clocks(load, oe_clocks);
 
   // The image on the panel never runs with a window longer than its own

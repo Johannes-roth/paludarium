@@ -6,3 +6,9 @@ CONFIG_PAL_TEST_WIFI_SSID="name of the Wi-Fi"
 CONFIG_PAL_TEST_WIFI_PASSWORD="password"
 # BLE without a host stack: the test sends raw HCI commands.
 CONFIG_BT_CONTROLLER_ONLY=y
+# As FW-S18 sets them for the device, so that the keys h, H and p of #176
+# end as they will in the device: a panic halts the ESP32 instead of
+# restarting it, a timeout of the task watchdog is a panic. Delete these two
+# lines to see the restart after a panic instead.
+CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT=y
+CONFIG_ESP_TASK_WDT_PANIC=y

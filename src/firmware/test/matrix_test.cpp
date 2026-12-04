@@ -277,3 +277,88 @@ TEST(MatrixTestImages, FW_H05_breadboard_running_line_is_one_line_and_unknown_ke
   EXPECT_FALSE(draw_test_image('x', f));
   EXPECT_EQ(f.get(10, 10), (Rgb{7, 7, 7}));
 }
+
+// --- Images and depths for the fade test and the dim states (#269) -------
+
+TEST(MatrixTestImages, E228_breadboard_ui_states_show_the_three_values_on_black) {
+  Frame f;
+  ASSERT_TRUE(draw_test_image('s', f));
+  EXPECT_EQ(f.get(5, 5), (Rgb{255, 255, 255}));
+  EXPECT_EQ(f.get(26, 5), (Rgb{194, 194, 194}));
+  EXPECT_EQ(f.get(47, 5), (Rgb{122, 122, 122}));
+  EXPECT_EQ(f.get(5, 0), (Rgb{0, 0, 0}));
+  EXPECT_EQ(f.get(0, 5), (Rgb{0, 0, 0}));
+  // The strokes are one pixel wide with a dark pixel between them.
+  EXPECT_EQ(f.get(43, 18), (Rgb{122, 122, 122}));
+  EXPECT_EQ(f.get(44, 18), (Rgb{0, 0, 0}));
+  EXPECT_EQ(f.get(45, 18), (Rgb{122, 122, 122}));
+  // No other value than the three and black.
+  for (int x = 0; x < kWidth; ++x) {
+    for (int y = 0; y < kHeight; ++y) {
+      const Rgb c = f.get(x, y);
+      EXPECT_TRUE(c.r == 0 || c.r == 255 || c.r == 194 || c.r == 122);
+      EXPECT_EQ(c.r, c.g);
+      EXPECT_EQ(c.r, c.b);
+    }
+  }
+}
+
+TEST(MatrixTestImages, E228_breadboard_fades_ramp_from_full_on_the_left_to_black_on_the_right) {
+  Frame f;
+  draw_fades(0, f);
+  // White band rows 1-4, orange rows 11-14, blue rows 21-24.
+  EXPECT_EQ(f.get(0, 1), (Rgb{255, 255, 255}));
+  EXPECT_EQ(f.get(0, 11), (Rgb{255, 128, 0}));
+  EXPECT_EQ(f.get(0, 21), (Rgb{0, 0, 255}));
+  EXPECT_EQ(f.get(63, 1), (Rgb{0, 0, 0}));
+  EXPECT_EQ(f.get(63, 11), (Rgb{0, 0, 0}));
+  for (int x = 1; x < kWidth; ++x) {
+    EXPECT_LE(f.get(x, 1).r, f.get(x - 1, 1).r);
+    EXPECT_LE(f.get(x, 11).g, f.get(x - 1, 11).g);
+  }
+  // The gaps between the bands stay black.
+  EXPECT_EQ(f.get(0, 0), (Rgb{0, 0, 0}));
+  EXPECT_EQ(f.get(0, 9), (Rgb{0, 0, 0}));
+}
+
+TEST(MatrixTestImages, E228_breadboard_fades_hold_fade_in_2_s_and_stay_black) {
+  Frame f;
+  draw_fades(0, f);
+  EXPECT_EQ(f.get(40, 15), (Rgb{255, 128, 0}));  // orange, row in time
+  draw_fades(kFadeHoldMs - 1, f);
+  EXPECT_EQ(f.get(40, 15), (Rgb{255, 128, 0}));
+  draw_fades(kFadeHoldMs + kFadeMs / 2, f);
+  EXPECT_EQ(f.get(40, 15), (Rgb{128, 64, 0}));
+  EXPECT_EQ(f.get(40, 5), (Rgb{128, 128, 128}));
+  draw_fades(kFadeHoldMs + kFadeMs, f);
+  EXPECT_EQ(f.get(40, 15), (Rgb{0, 0, 0}));
+  EXPECT_EQ(f.get(40, 25), (Rgb{0, 0, 0}));
+  // Never brighter on the way down.
+  Rgb previous{255, 128, 0};
+  for (std::uint32_t ms = kFadeHoldMs; ms <= kFadeHoldMs + kFadeMs; ms += 10) {
+    draw_fades(ms, f);
+    const Rgb c = f.get(40, 15);
+    EXPECT_LE(c.r, previous.r);
+    EXPECT_LE(c.g, previous.g);
+    previous = c;
+  }
+  // Then it starts again full.
+  draw_fades(2 * kFadeHoldMs + kFadeMs, f);
+  EXPECT_EQ(f.get(40, 15), (Rgb{255, 128, 0}));
+  // The ramp in space does not move.
+  EXPECT_EQ(f.get(0, 11), (Rgb{255, 128, 0}));
+}
+
+TEST(MatrixDepth, E228_display_test_switches_between_4_6_and_8_bits) {
+  EXPECT_EQ(next_test_depth_bits(4), 6);
+  EXPECT_EQ(next_test_depth_bits(6), 8);
+  EXPECT_EQ(next_test_depth_bits(8), 4);
+  EXPECT_EQ(next_test_depth_bits(0), 4);
+  EXPECT_EQ(next_test_depth_bits(12), 4);
+  EXPECT_TRUE(is_test_depth_bits(kColorDepthBits));
+  EXPECT_TRUE(is_test_depth_bits(6));
+  EXPECT_TRUE(is_test_depth_bits(8));
+  EXPECT_FALSE(is_test_depth_bits(0));
+  EXPECT_FALSE(is_test_depth_bits(5));
+  EXPECT_FALSE(is_test_depth_bits(-1));
+}

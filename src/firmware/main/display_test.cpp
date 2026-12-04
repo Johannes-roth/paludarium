@@ -1,10 +1,11 @@
-// Display test on the breadboard (#261). The keys follow the Arduino sketch
-// src/breadboard/display_test/ where they mean the same, the list is in the
-// firmware README, "Display test". Every line it writes has the fixed
-// format of FW-L09.
+// Display test on the breadboard (#261, #269, #176). The keys follow the
+// Arduino sketch src/breadboard/display_test/ where they mean the same, the
+// list is in the firmware README, "Display test". Every line it writes has
+// the fixed format of FW-L09.
 
 #include "display_test.h"
 
+#include "logic/matrix_power.h"
 #include "sdkconfig.h"
 
 #ifdef CONFIG_PAL_DISPLAY_TEST
@@ -12,6 +13,9 @@
 #include <algorithm>
 #include <cstdint>
 #include <cstdio>
+#include <cstdlib>
+
+#include "esp_attr.h"
 
 #include "driver/usb_serial_jtag.h"
 #include "driver/usb_serial_jtag_vfs.h"
@@ -33,8 +37,15 @@ namespace {
 lm::Frame frame;
 char image = '6';
 int running_step = 0;
+std::uint64_t image_since = 0;  // ms, for the fades
 int oe_clocks = 4;  // starts low on purpose, 1 to 24
 lm::WhiteBalance balance = lm::kWhiteBalance;
+
+// The color depth chosen with `d` survives the software restart in memory
+// that the start does not clear. After power-on that memory holds anything:
+// only a value with the mark and a depth of the test counts.
+constexpr std::uint32_t kDepthMark = 0x5A1D0000u;
+RTC_NOINIT_ATTR std::uint32_t saved_depth;
 
 std::uint64_t uptime_ms() { return static_cast<std::uint64_t>(esp_timer_get_time() / 1000); }
 
@@ -44,6 +55,7 @@ void print_state(const char* event) {
   const matrix::Status s = matrix::status();
   logic::ConsoleLine line(uptime_ms(), "disptest", event);
   line.add("image", std::string_view(&image, 1))
+      .add("depth_bits", static_cast<std::int64_t>(s.depth_bits))
       .add("oe_clocks", static_cast<std::int64_t>(s.requested_oe_clocks))
       .add("capped", static_cast<std::int64_t>(s.oe_clocks))
       .add("load_pct", s.load * 100.0, 1)
@@ -56,6 +68,28 @@ void print_state(const char* event) {
 
 void redraw() { matrix::show(frame, oe_clocks, balance); }
 
+// #176: the firmware stops on purpose, the line says how. Each kind ends in
+// a different watchdog of ESP-IDF (README "Display test").
+[[noreturn]] void hang(const char* kind) {
+  logic::ConsoleLine line(uptime_ms(), "disptest", "hang");
+  line.add("kind", kind);
+  print_line(line);
+  std::fflush(stdout);
+  vTaskDelay(pdMS_TO_TICKS(100));  // the line leaves the USB port first
+  if (kind[0] == 'p') std::abort();  // "panic": a crash at once
+  if (kind[0] == 'i') portDISABLE_INTERRUPTS();  // "irq": nothing runs on this core
+  // "task" and "irq": a loop that never gives the core back.
+  for (;;) __asm__ __volatile__("nop");
+}
+
+[[noreturn]] void restart() {
+  logic::ConsoleLine line(uptime_ms(), "disptest", "restart");
+  print_line(line);
+  std::fflush(stdout);
+  vTaskDelay(pdMS_TO_TICKS(100));
+  esp_restart();
+}
+
 std::uint8_t step_factor(std::uint8_t value, int delta) {
   return static_cast<std::uint8_t>(std::clamp(static_cast<int>(value) + delta, 0, 255));
 }
@@ -64,9 +98,11 @@ void handle_key(char key) {
   switch (key) {
     case '0': case '1': case '2': case '3': case '4':
     case '5': case '6': case '7': case '8': case '9':
+    case 's': case 'f':
       lm::draw_test_image(key, frame);
       image = key;
       running_step = 0;
+      image_since = uptime_ms();
       break;
     case '+': oe_clocks = std::min(oe_clocks + 1, lm::kMaxOeClocks); break;
     case '-': oe_clocks = std::max(oe_clocks - 1, 1); break;
@@ -87,13 +123,16 @@ void handle_key(char key) {
       print_state("info");
       test_load::report();
       return;
-    case 'q': {
-      logic::ConsoleLine line(uptime_ms(), "disptest", "restart");
-      print_line(line);
-      std::fflush(stdout);
-      vTaskDelay(pdMS_TO_TICKS(100));
-      esp_restart();
-    }
+    case 'q':
+      restart();
+    case 'd':
+      // #269: another color depth needs a new start of the library.
+      saved_depth = kDepthMark | static_cast<std::uint32_t>(
+                                     lm::next_test_depth_bits(matrix::status().depth_bits));
+      restart();
+    case 'h': hang("task");
+    case 'H': hang("irq");
+    case 'p': hang("panic");
     default:
       return;  // line endings and other keys
   }
@@ -126,11 +165,23 @@ void run() {
       lm::draw_running_line(running_step, frame);
       redraw();
     }
+    if (image == 'f' && now - last_step >= 20) {
+      last_step = now;
+      lm::draw_fades(static_cast<std::uint32_t>(now - image_since), frame);
+      redraw();
+    }
     if (now - last_report >= 10000) {
       last_report = now;
       test_load::report();
     }
   }
+}
+
+int depth_bits() {
+  const std::uint32_t saved = saved_depth;
+  const int depth = static_cast<int>(saved & 0xFFFFu);
+  if ((saved & 0xFFFF0000u) == kDepthMark && lm::is_test_depth_bits(depth)) return depth;
+  return lm::kColorDepthBits;
 }
 
 }  // namespace display_test
@@ -139,6 +190,7 @@ void run() {
 
 namespace display_test {
 void run() {}
+int depth_bits() { return logic::matrix::kColorDepthBits; }
 }  // namespace display_test
 
 #endif  // CONFIG_PAL_DISPLAY_TEST

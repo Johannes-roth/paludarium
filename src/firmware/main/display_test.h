@@ -10,4 +10,9 @@ namespace display_test {
 // display test is not built in.
 void run();
 
+// The color depth for matrix::start(): the one chosen with the key `d`
+// before the last software restart, else E228's 4 bits. Always 4 bits when
+// the display test is not built in.
+int depth_bits();
+
 }  // namespace display_test

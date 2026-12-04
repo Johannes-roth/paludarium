@@ -56,7 +56,71 @@ void typical(Frame& f) {
   f.rect(54, 20, 6, 6, Rgb{255, 120, 0});
 }
 
+// Image 's': per value a column 20 pixels wide.
+void ui_states(Frame& f) {
+  f.fill(kBlack);
+  for (int i = 0; i < 3; ++i) {
+    const std::uint8_t v = kUiStateValues[i];
+    const Rgb c{v, v, v};
+    const int x0 = 1 + i * 21;
+    f.rect(x0, 2, 20, 10, c);  // a surface
+    // Strokes as in a 5 x 7 font: vertical lines with one pixel between
+    // them, a horizontal line through the middle.
+    for (int x = x0; x < x0 + 20; x += 2) f.rect(x, 16, 1, 7, c);
+    f.rect(x0, 25, 20, 1, c);
+    f.rect(x0, 27, 1, 3, c);
+    f.rect(x0 + 19, 27, 1, 3, c);
+  }
+}
+
+// value x num / den, rounded.
+std::uint8_t part(std::uint8_t value, std::uint32_t num, std::uint32_t den) {
+  return static_cast<std::uint8_t>((value * num + den / 2) / den);
+}
+
+constexpr Rgb kFadeColors[] = {{255, 255, 255}, {255, 128, 0}, {0, 0, 255}};
+
 }  // namespace
+
+void draw_fades(std::uint32_t ms, Frame& frame) {
+  frame.fill(kBlack);
+  // The share of the color in the rows that fade in time, as num / den.
+  constexpr std::uint32_t kCycle = kFadeHoldMs + kFadeMs + kFadeHoldMs;
+  const std::uint32_t t = ms % kCycle;
+  std::uint32_t num;
+  if (t < kFadeHoldMs) {
+    num = kFadeMs;
+  } else if (t < kFadeHoldMs + kFadeMs) {
+    num = kFadeMs - (t - kFadeHoldMs);
+  } else {
+    num = 0;
+  }
+  int band = 0;
+  for (const Rgb c : kFadeColors) {
+    const int y0 = 1 + band * 10;
+    for (int x = 0; x < kWidth; ++x) {
+      const auto left = static_cast<std::uint32_t>(kWidth - 1 - x);
+      const Rgb ramp{part(c.r, left, kWidth - 1), part(c.g, left, kWidth - 1),
+                     part(c.b, left, kWidth - 1)};
+      const Rgb now{part(c.r, num, kFadeMs), part(c.g, num, kFadeMs), part(c.b, num, kFadeMs)};
+      for (int y = y0; y < y0 + 4; ++y) frame.set(x, y, ramp);
+      for (int y = y0 + 4; y < y0 + 8; ++y) frame.set(x, y, now);
+    }
+    ++band;
+  }
+}
+
+bool is_test_depth_bits(int depth_bits) {
+  return depth_bits == 4 || depth_bits == 6 || depth_bits == 8;
+}
+
+int next_test_depth_bits(int depth_bits) {
+  switch (depth_bits) {
+    case 4: return 6;
+    case 6: return 8;
+    default: return 4;
+  }
+}
 
 void draw_running_line(int step, Frame& frame) {
   frame.fill(kBlack);
@@ -80,6 +144,8 @@ bool draw_test_image(char key, Frame& frame) {
     case '7': grayscale(frame); return true;
     case '8': draw_running_line(0, frame); return true;
     case '9': typical(frame); return true;
+    case 's': ui_states(frame); return true;
+    case 'f': draw_fades(0, frame); return true;
     default: return false;
   }
 }

@@ -42,8 +42,9 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 |---|---|---|
 | `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
 | `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `transition_bit` (0 = full binary weighting, E228) and `refresh_hz` |
-| `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `oe_clocks` requested OE window, `capped` after the current limit, `load_pct` load of the frame, `est_ma` estimated current, `wb_r`, `wb_g`, `wb_b` white balance |
-| `disptest restart` | display test only, on `q` | none |
+| `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` requested OE window, `capped` after the current limit, `load_pct` load of the frame, `est_ma` estimated current, `wb_r`, `wb_g`, `wb_b` white balance |
+| `disptest restart` | display test only, on `q` and `d` | none |
+| `disptest hang` | display test only, on `h`, `H`, `p`, just before the firmware stops | `kind` `task`, `irq` or `panic` |
 | `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start) |
 | `load wifi`, `load ble`, `load nvs` | display test only, when a load starts, connects or fails | `connected`, `configured` or `ok`, each 1 or 0 |
 
@@ -51,7 +52,7 @@ Example: `PAL 312 boot start fw=0.1.0 reset=poweron mode=normal`
 
 ## Display test
 
-A mode of the firmware for the breadboard (issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)), not for the device. It shows the test images of the Arduino sketch [`src/breadboard/display_test/`](../breadboard/display_test/README.md) and takes single keys over the serial console. It drives only the matrix: no load, no main switch, no heartbeat. The ATtiny must not be in its socket (E114).
+A mode of the firmware for the breadboard (issues [#261](https://github.com/Johannes-roth/paludarium/issues/261), [#269](https://github.com/Johannes-roth/paludarium/issues/269), [#176](https://github.com/Johannes-roth/paludarium/issues/176)), not for the device. It shows the test images of the Arduino sketch [`src/breadboard/display_test/`](../breadboard/display_test/README.md) and takes single keys over the serial console. It drives only the matrix: no load, no main switch, no heartbeat. The ATtiny must not be in its socket (E114).
 
 **Switching it on:** copy `sdkconfig.local.example` to `sdkconfig.local`, put in the name and password of the Wi-Fi (without Wi-Fi the test runs without the Wi-Fi load), delete `sdkconfig`, build and flash ([`src/CLAUDE.md`](../CLAUDE.md#commands)). **Back to the normal firmware:** delete `sdkconfig.local` and `sdkconfig`, build and flash. `sdkconfig.local` is not in Git, so the password stays on the computer.
 
@@ -60,10 +61,18 @@ At the start it shows image 6 at 4 OE clocks. Keys, in the monitor of `idf.py` (
 | Key | What |
 |---|---|
 | `0`–`9` | the images of the sketch: `0` black, `1` white, `2` red, `3` green, `4` blue, `5` checkerboard, `6` frame with colored corners, `7` grayscale ramps, `8` running column and row, `9` typical image |
+| `s` | dim UI states (#269): white at 255, 194 and 122 (steps 15, 8 and 3 at 4 bits) from left to right, above as blocks, below as strokes one pixel wide as in a font |
+| `f` | fades (#269), as *Test image › View › Fades* in the [click prototype](../hmi_prototype/README.md): bands of white, orange 255 / 128 / 0 and blue, the upper four rows a ramp from full on the left to 0 on the right, the lower four fading in time: 0.5 s full, 2 s to black, 0.5 s black, again |
+| `d` | next color depth, 4 → 6 → 8 → 4 bits (#269), with a restart: the library takes the depth only at its start. The line `matrix start` shows the depth and the transition bit. It stays until the power is off or until `d` again. The device always runs with 4 bits (E228) |
 | `+` `-` `l` `m` `x` | OE window one clock longer or shorter, lowest (1), middle (12), maximum (24 of 32) |
 | `r` `R`, `g` `G`, `b` `B` | white balance of red, green, blue weaker or stronger by 5 (of 255) |
 | `w` | starts the load as Matter brings it: Wi-Fi connected with about 1.1 Mbit/s to the router, BLE advertising every 20 ms and scanning, one write to the NVS per second. Stays on until the next restart |
 | `i` | info: state of the matrix and counters of the load |
 | `q` | restart |
+| `h` | the firmware hangs (#176): a loop that never gives the core back, interrupts on. The DMA output runs on by itself. After 5 s the task watchdog of ESP-IDF reports it, with the settings below as a panic |
+| `H` | the firmware hangs with interrupts off on its core (#176): after 0.3 s the interrupt watchdog of ESP-IDF triggers a panic |
+| `p` | panic at once (#176), as a crash |
+
+With the settings of `sdkconfig.local.example` (as FW-S18 sets them for the device) a panic halts the ESP32 and a timeout of the task watchdog is a panic, so `h`, `H` and `p` all end in a halted ESP32, as in the device. Without the ATtiny nothing restarts it: back with the reset button (EN). Without the two lines a panic restarts the ESP32.
 
 Every key writes a line `disptest set` with the requested and the capped OE window, the estimated current and the white balance (table above). Settings are not kept over a restart: the white balance found by eye goes into `kWhiteBalance` in `matrix_power.h` (E228).
