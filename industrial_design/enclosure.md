@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Constraints for the enclosure and cable routing: “backpack” form factor, lead-throughs, humidity, condensation, air routing, openings, build on plug-in boards and connectors."
-decisions: [E67, E78, E79, E86, E99]
+decisions: [E67, E78, E79, E86, E99, E229]
 ---
 # Enclosure and cable routing (notes)
 
@@ -20,11 +20,12 @@ The enclosure is designed iteratively. Only the constraints to be observed in th
 - **Mounting on the tank:** Clamping over the rim as on the original AQ-75C. Do not drill, do not glue ([paludarium](paludarium.md)). Consider weight and leverage on the 5 mm glass.
 - **Hoses:** CO2, ATO and fertilizer through the bridge (E78).
 - **Sensor cables:** 2× DS18B20, EC probe with 3 m SMA extension, 2× level sensor. Route SMA connectors dry (in the enclosure or safely above water and fog). Lead them from above into the filter chambers, with drip loops, lead-throughs in the enclosure with cable glands.
-- **Build on plug-in boards (EPLZON, 2.54 mm perfboard):** All parts live on these boards. Where possible, modules are **plugged in instead of soldered**, so that they can easily be swapped.
+- **Build on plug-in boards (EPLZON, 2.54 mm perfboard):** One board per assembly group (E229): power board, controller board, matrix board, HMI board, small board G. The modules of the loads and the adapters of the sensors are screwed to two mounting plates, separate from each other. Which part sits where: section “Boards” in the [connection table](../hardware_design/connection_table.md#boards-and-board-connectors-e229). Where possible, modules are **plugged in instead of soldered**, so that they can easily be swapped.
   - **Signals and small currents** (below approx. 3 A): via pin headers and socket headers in 2.54 mm pitch.
-  - **Connections above approx. 3 A:** **not** via pin or socket headers, they are mostly rated for only 3 A. Instead **screw terminals in 5.08 mm pitch** (exactly two holes of the main board). Applies to the 12 V input side (20 A), main switch, distribution to the fuses, H-bridge/Peltier, heater and the inputs of the converters. A module remains swappable anyway: loosen the screws, pull off the pin header for the signals.
-  - **Power paths as wire** (E86): For the copper traces of the boards no current rating is given. Everything above approx. 1 A runs as wire with the cross-section of the connection, directly from solder pad to solder pad.
+  - **Connections above approx. 3 A:** **not** via pin or socket headers, they are mostly rated for only 3 A. Instead **screw terminals in 5.08 mm pitch** (exactly two holes of a board). Applies to the 12 V input side (20 A), main switch, distribution to the fuses, H-bridge/Peltier, heater and the inputs of the converters. A module remains swappable anyway: loosen the screws, pull off the pin header for the signals.
+  - **Power paths as wire** (E86, E229): Copper traces carry up to approx. 3 A. Everything above that, and every power path between two boards or to a module, runs as wire with the cross-section of the connection, directly from solder pad to solder pad. No 12 V and no load current over a board connector.
   - Which connection is made in which way is in the [connection table](../hardware_design/connection_table.md).
 - **Connectors:** Where each cable and each mating connector comes from (ordered, on hand or from the workshop) is in the [order list](../hardware_design/procurement/order_list.md) under “External cables and mating connectors”.
-- **Connector rule (E99):** First build and test with the supplied cables, then convert every cable that leaves the main board permanently and carries under approx. 3 A to **JST-XH**. Nothing is cut off from purchased parts. Which connector gets what: section “Connectors” in the [connection table](../hardware_design/connection_table.md).
+- **Connector rule (E99, E229):** First build and test with the supplied cables, then convert every cable that leaves a board permanently for a part outside and carries under approx. 3 A to **JST-XH**. Between the boards JST-XH from the start. Nothing is cut off from purchased parts. Which connector gets what: section “Connectors” in the [connection table](../hardware_design/connection_table.md).
+- **Where the boards go (E229, open until the enclosure is designed):** HMI board in the bridge (encoder through the top, light sensor behind the diffuser, sound opening for the piezo). Matrix board close to the controller board, cable C ↔ D under approx. 15 cm. Small board G on the plate of the loads, close to the modules. Power board close to the power socket X1 (20 A wires W1, approx. 20 cm). Plate of the sensors away from the plate of the loads.
 - **Pluggable parts:** DIP chips (ATtiny85) in an IC socket so that they can be swapped and programmed separately. Fuses in fuse holders so that they can be swapped without soldering.

@@ -77,8 +77,8 @@ As ordered, everything with “Fulfilled by Amazon” (Prime).
 |---|---|---|---|---|
 | U4 | **ESP32-S3-DevKitC-1 N16R8, clone** (diymore, pack of 2, variant “with antenna”, [Amazon B0FKBPJRQC](https://www.amazon.de/dp/B0FKBPJRQC)), two antennas included | 2 (1 spare) | €18.88 | Clone (E118): None of the shops had an original available (user, 31.10.). The photos in the listing show **two different boards** and a **solder jumper for the antenna** (PCB or socket). What that means and what to check when unpacking: connection table, group C. Without “V”, USB-C |
 | M1–M3 | D4184 module, **design with two MOSFETs without optocoupler** (E94): [Amazon B0GXDLXPW4](https://www.amazon.de/dp/B0GXDLXPW4), title “DC 5V-36V 400W FET Trigger Switch Drive Module Board Pack of 8” | pack of 8 (M4, M5 for Prio 6 at the same time, 3 spare) | not noted | **Reordered** (user, 31.10.): the listing checked in PR #29 against the product photos, two chips “D4184” with the logo of Alpha & Omega (AOD4184A), no optocoupler, back side “XY-MOS”. At first a pack of 16 from another listing was in the cart by mistake, it goes back |
-| X5, X17, X24 (main board side) | JST-XH set JTAREA, 600 pieces, 2- to 8-pin: pin headers straight and right-angle, socket housings, **loose crimp contacts** | 1 set | €9.99 | **No pre-crimped cables.** The cable side needs an XH crimping tool or ready-made cables (below, “Not ordered”) |
-| X6–X8, X9, X10, X12–X14, X18, X19, X24, U4, HUB75 adapter | **Set of pin headers and socket headers**, 2.54 mm | 1 set | | Single-row straight (HUB75 adapter, already for Prio 1) and right-angle (encoder breakout board), socket headers (2 × 22 for the board, X9 for the RTC) |
+| X5, X17 and the board connectors X6, X10, X25–X31 (E229) | JST-XH set JTAREA, 600 pieces, 2- to 8-pin: pin headers straight and right-angle, socket housings, **loose crimp contacts** | 1 set | €9.99 | **No pre-crimped cables.** The cable side needs an XH crimping tool or ready-made cables (below, “Not ordered”) |
+| X7, X8, X9, X12–X14, X18, X19, U4, U9, HUB75 adapter | **Set of pin headers and socket headers**, 2.54 mm | 1 set | | Single-row straight (HUB75 adapter, already for Prio 1) and right-angle (encoder breakout board), socket headers (2 × 22 for the DevKitC, X9 for the RTC, 1 × 4 for the light sensor on board E) |
 | W2 | **HUB75 ribbon cable** (sourcing map), 16-pin, 2.54 mm, 30 cm, socket–socket, “A Type” | 1 | €7.69 | Not supplied with the matrix (user, 30.10.). When unpacking, check pin 1 at both ends for continuity |
 | W1 and power paths | Automotive wire FLRY-B **2.5 mm²** (DCSk), red and black 5 m each | 1 set | €14.90 | |
 | all wires with 0.75 or 0.5 mm² | Stranded wire **0.75 mm²**, red and black | 1 set | | Cross-sections in the connection table are minimum values, 0.75 mm² also covers 0.5 mm². 1.5 mm² only from Prio 6 on |
@@ -147,7 +147,7 @@ According to the user (31.10.2026), these small items should be in the workshop.
 
 | What | For what | From |
 |---|---|---|
-| **Crimping tool for JST-XH** (for the contacts from the JTAREA set) **or pre-crimped XH cables AWG 22**, 2-, 3- and 4-pin | X5 (matrix power), later X17, X24 and the switch to XH (E99). The crimping tool for ferrules does not fit | **Prio 1** |
+| **Crimping tool for JST-XH** (for the contacts from the JTAREA set) **or pre-crimped XH cables AWG 22**, 2- to 8-pin | X5 (matrix power), the board connectors from the first board on (E229), later X17 and the switch to XH (E99). The crimping tool for ferrules does not fit | **Prio 1** |
 | Side cutters, wire strippers, slotted screwdriver for the terminals, lighter or hot air for the heat-shrink tubing | Assembly in general (not asked so far, rule 4) | Prio 1 |
 | Drill bit approx. 1.5–2 mm or hand reamer | Retaining clips of the E33 in the perfboard ([encoder](../display_and_controls/encoder.md)), if needed also for the solder pins of power input terminal and fuse holders | Prio 1–2 |
 | Second breadboard | On a standard breadboard the DevKitC-1 leaves a row of holes free on only one side (from memory, not checked) | Prio 1 |
@@ -163,7 +163,7 @@ According to the user (31.10.2026), these small items should be in the workshop.
 ## Later, not in this order
 
 - **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, F3, M4–M6, X20–X23, Q13, R55–R62, C15, heat-sink sensor, heater, Peltier, fan, stranded wire 1.5 mm²). Before Prio 6, decide the main switch again (E112, [open_questions](../../project/open_questions.md)).
-- **PH2.0 cables 3-pin** (6 pieces and spare) for the final assembly of X7, X8, X12, X13, X18 and X19: PH2.0 at the DFRobot parts, XH at the main board (E99, connection table, section “Connectors”). Not needed for the assembly on the breadboard.
+- **PH2.0 cables 3-pin** (6 pieces and spare) for the final assembly of X7, X8, X12, X13, X18 and X19: PH2.0 at the DFRobot parts, XH on board C or G (E99, connection table, section “Connectors”). Not needed for the assembly on the breadboard.
 - **Reservoirs and hose** ([reservoirs](../../industrial_design/reservoirs.md)) for running ATO and fertilizer. For the pump test on the breadboard, a glass of water is enough.
 - **Enclosure and mounting:** enclosure, standoffs, screws, cable gland for the pump cable (G18), labels on the sockets (E80), space for the antenna of the board (E118). Not planned yet. To clarify with the enclosure: DC barrel sockets in a metal enclosure ([open_questions](../../project/open_questions.md)).
 - **Original board** for the finished device, as soon as available ([open_questions](../../project/open_questions.md)).
@@ -190,7 +190,7 @@ The checks are in issue [#139](https://github.com/Johannes-roth/paludarium/issue
 Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_review_protokoll.md), “Funde aus der Bestellung”), extended after the final check (“Schlusscheck der Bestellliste”). Go through it before every order and after every change to this list:
 
 1. **“On hand” only after checking.** A part is under “Already on hand” only if the user has seen it, with a date. “Usually included” does not count.
-2. **Every connection to the outside has two ends.** For every part outside the main board and every cable in the assembly plan (`assembly_plan/connections.json`, list “cables”), the table below states where cable and mating connector come from. If a connector is added, a row is added too. Since 31.10.2026 `build.py` generates the list “cables” from the connection table (every connection from a connector X… to a part outside) and from `layout.json`. If the cable is missing for a connector from the section “Connectors” of the connection table, the script reports a warning.
+2. **Every connection to the outside has two ends.** For every part outside the boards and every cable in the assembly plan (`assembly_plan/connections.json`, list “cables”), the table below states where cable and mating connector come from. If a connector is added, a row is added too. Since 31.10.2026 `build.py` generates the list “cables” from the connection table (every connection from a connector X… to a part outside) and from `layout.json`. If the cable is missing for a connector from the section “Connectors” of the connection table, the script reports a warning.
 3. **Accessories that are not supplied:** For every device with a mains or data connection, clarify what is in the box (power supply: no IEC power cord).
 4. **Ask about tools and consumables,** do not leave them as “if not on hand”.
 5. **Availability before selection:** Before a part comes into the concept, check life cycle (“End of Life”, “Last Time Buy”) and stock at at least two retailers for private customers (E131).
@@ -209,11 +209,9 @@ Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_rev
 | X1 → X2 and power paths | Stranded wire 2.5 mm² FLRY-B (Amazon), ferrules (on hand) |
 | X4 → matrix (HUB75) | Ribbon cable W2 (Amazon). On the breadboard the self-built adapter, jumper wires from Dupont cables (on hand) |
 | X5 → matrix (power) | Power cable of the matrix (on hand, unterminated wires). XH housing and contacts from the JTAREA set (Amazon), crimped with an XH crimping tool, or pre-crimped XH cable AWG 22, both from the workshop (not checked yet) |
-| X6 → encoder | Breakout board of perfboard with right-angle pin header (set), Dupont cables (on hand) |
-| X24 → piezo | Two cores (Dupont cable or stranded wire 0.75 mm²) soldered to the piezo, heat-shrink tubing |
+| Board connectors X6, X10, X25–X31 (E229) | JST-XH headers and housings from the JTAREA set (Amazon), cables crimped or pre-crimped (workshop, above). On the breadboard the encoder on its breakout board with right-angle pin header and Dupont cables (on hand), the piezo with two soldered cores |
 | X7, X8 → temperature probe | Gravity cable from KIT0021 (check when unpacking). Final assembly: PH2.0 cable (later) |
 | X9 → RTC | Module plugged into socket header (set) |
-| X10 → light sensor | Dupont cable socket–socket, 4 cores (on hand; 40 cm for the enclosure, on the breadboard shorter is enough) |
 | X12, X13 → level sensor | Gravity cable from SEN0205 (check when unpacking). Final assembly: PH2.0 cable (later) |
 | X14 → leak sensor | Dupont cable socket–socket, 3 cores (on hand) |
 | X15 → CO2 valve | DC barrel connector on the valve cable (according to [co2](../actuators/co2.md) measured on 27.10., set on hand since 01.11.) |

@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Sounder, piezo PUI Audio AT-2440-TWT-R, with the comparison to a loudspeaker, the volume and the plan with 5 V and an optional 12 V stage.
-decisions: [E12, E85, E121]
+decisions: [E12, E85, E121, E229]
 ---
 # Sounder
 
@@ -23,4 +23,4 @@ decisions: [E12, E85, E121]
 | **Duty cycle** (software) | Quieter, but the tone becomes thinner and more rasping, because the overtones become relatively stronger. Coarsely stepped, at very small values it tends to click instead |
 | **Drive voltage** (hardware) | Quieter with **the same sound**. Hence two voltage stages: low for interaction sounds on the device, 12 V for alarms |
 
-Plan (E85): **at first only 5 V.** The alarm runs at full duty cycle (cleanest sound), interaction sounds get quieter via the duty cycle. Test in the enclosure first: if the alarm is too quiet or sounds bad, the **12 V stage** is added (interaction sounds at 5 V, alarms at 12 V, switched via a pin reserved at the MCP23017, [hardware_design/overview](../overview.md)). The parts for it are ordered as well ([order list](../procurement/order_list.md)).
+Plan (E85): **at first only 5 V.** The alarm runs at full duty cycle (cleanest sound), interaction sounds get quieter via the duty cycle. Test in the enclosure first: if the alarm is too quiet or sounds bad, the **12 V stage** is added (interaction sounds at 5 V, alarms at 12 V, switched via a pin reserved at the MCP23017, [hardware_design/overview](../overview.md)). The parts for it are ordered as well ([order list](../procurement/order_list.md)). The build and the wiring between the boards are planned for 5 V: with the 12 V stage, 12 V would run over the board connector X6, so the wiring is adapted when it is fitted (E229 (6)).

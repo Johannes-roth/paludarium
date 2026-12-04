@@ -221,7 +221,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 - Board 80 × 60 × 9 mm with mounting holes, visible area 80 × 40 mm.
 - The two box headers and the power socket stick out on the back. Plan room for the ribbon cable and connector.
-- Power via the POWER1 socket, so pluggable. The supplied cable has the matching plug at the panel and unterminated wires at the other end (user, 28.10.2026). A JST-XH plug goes onto the cores (E99), socket X5 onto the main board ([connection table](../connection_table.md), D19).
+- Power via the POWER1 socket, so pluggable. The supplied cable has the matching plug at the panel and unterminated wires at the other end (user, 28.10.2026). A JST-XH plug goes onto the cores (E99), socket X5 onto the power board ([connection table](../connection_table.md), D19, E229).
 
 ## Checklist on the module
 

@@ -148,6 +148,9 @@ def main():
     esp_pin_rows, mcp_pin_rows, tiny_pin_rows = [], [], []
     nets = []
     connectors = {}  # section “Connectors”: connector -> row
+    boards = {}  # section “Boards” (E229): board -> name
+    part_board = {}  # designator -> board
+    board_connectors = {}  # connector between two boards -> row
 
     for t in tables:
         h = t["header"]
@@ -200,6 +203,19 @@ def main():
             for r in t["rows"]:
                 for k in split_refs(r[0]):
                     connectors[k] = {"poles": r[1], "to": r[2], "initial_assembly": r[3], "final_assembly": r[4]}
+        elif h[:4] == ["Board", "Name", "What sits on it", "Parts"]:
+            for r in t["rows"]:
+                boards[r[0]] = r[1]
+                for m in ANY_REF.finditer(expand_ranges(r[3])):
+                    k = m.group(0)
+                    if k in part_board and part_board[k] != r[0]:
+                        warnings.append(f"{k} is on two boards in the section “Boards” ({part_board[k]}, {r[0]})")
+                    part_board[k] = r[0]
+        elif h[:3] == ["Connector", "Pins", "Between"]:
+            for r in t["rows"]:
+                ends = [b.strip() for b in r[2].split("↔")]
+                for k in split_refs(r[0]):
+                    board_connectors[k] = {"pins": r[1], "between": ends, "carries": r[3], "pulled": r[4]}
 
     # Priorities from the project plan
     prio_names = {}
@@ -211,11 +227,33 @@ def main():
     except (IndexError, FileNotFoundError):
         warnings.append("Priorities not found in the project plan")
 
+    # ---- Boards (E229): every designator on exactly one board or a connector between two ----
+    if not boards:
+        warnings.append("No table of boards found in the section “Boards” of the connection table")
+    for k, p in parts_list.items():
+        if k == "_none" or k.startswith("W"):
+            continue
+        if k not in part_board and k not in board_connectors:
+            warnings.append(f"{k} ({p['part']}) is on no board in the section “Boards”")
+        if k in part_board and k in board_connectors:
+            warnings.append(f"{k} is both on a board and a board connector")
+    for k, b in part_board.items():
+        if k not in parts_list:
+            warnings.append(f"{k} is on board {b} in the section “Boards” but in no parts list")
+    for k, c in board_connectors.items():
+        if k not in parts_list:
+            warnings.append(f"Board connector {k} is in no parts list")
+        for b in c["between"]:
+            if b not in boards:
+                warnings.append(f"Board connector {k}: unknown board {b}")
+
     # ---- Parts of the plan ----
+    OUT = "Out"
     parts = {}
     for pid, n in layout["parts"].items():
         p = parts_list.get(pid)
         part = dict(n, id=pid)
+        is_ref = PART_REF.fullmatch(pid) is not None
         if p:
             part.setdefault("label", p["part"])
             part["ref"] = pid
@@ -224,18 +262,47 @@ def main():
             part["form_factor"] = p["form_factor"]
             part["note"] = p["note"]
             part["prio"] = p["prio"]
-        elif not n.get("external") and pid != "GND":
+            part["group"] = p["group"]
+        elif is_ref:
             warnings.append(f"{pid} is in the layout but missing from the parts lists")
+        if pid in part_board:
+            part["board"] = part_board[pid]
+        elif pid in board_connectors:
+            part["board"] = board_connectors[pid]["between"][0]
+        elif not is_ref and n.get("board"):
+            part["board"] = n["board"]
+        elif not is_ref and (n.get("external") or n.get("on_cable")):
+            part["board"] = OUT
+        else:
+            warnings.append(f"{pid} ({n.get('label', pid)}) has no board: section “Boards” or “board” in the layout")
+            part["board"] = OUT
+        part.setdefault("group", "")
         part.setdefault("label", pid)
         part["w"], part["h"] = route.part_size(part)
         parts[pid] = part
+    if any(n["board"] == OUT for n in parts.values()):
+        boards[OUT] = "Outside the enclosure"
 
-    # Names of the zones from the headings of the connection table, not a second time in the layout
+    # Names of the zones from the section “Boards” of the connection table, not a second time in the layout
     zones = {}
     for g, z in layout["zones"].items():
-        if g not in groups:
-            warnings.append(f"Zone {g} in the layout has no group in the connection table")
-        zones[g] = dict(z, label=f"{g} · {groups.get(g, '')}")
+        if g not in boards:
+            warnings.append(f"Zone {g} in the layout is no board of the section “Boards”")
+        zones[g] = dict(z, label=f"{g} · {boards.get(g, '')}")
+
+    def inside(n, z):
+        return z["x"] <= n["x"] and z["y"] <= n["y"] and n["x"] + n["w"] <= z["x"] + z["w"] and n["y"] + n["h"] <= z["y"] + z["h"]
+
+    def overlaps(n, z):
+        return n["x"] < z["x"] + z["w"] and z["x"] < n["x"] + n["w"] and n["y"] < z["y"] + z["h"] and z["y"] < n["y"] + n["h"]
+
+    for pid, n in parts.items():
+        z = zones.get(n["board"])
+        if z and not inside(n, z):
+            warnings.append(f"{pid} is on board {n['board']} but lies outside its zone in the layout")
+        for g, zz in zones.items():
+            if g != n["board"] and overlaps(n, zz):
+                warnings.append(f"{pid} (board {n['board']}) lies in the zone of board {g} in the layout")
 
     owners = layout["owners"]
     alias_res = [(re.compile(a), target) for a, target in layout["aliases"]]
@@ -399,7 +466,7 @@ def main():
                             f"(needed for the mark “not via the breadboard”)")
 
     # ---- External cables ----
-    # 1. Derived: every link from a connector X… to a part outside the main board
+    # 1. Derived: every link from a connector X… to a part outside the boards
     #    ("external" or "on_cable" in the layout).
     # 2. From the layout: cables that have no connection of their own in the table (e.g. X4 → matrix),
     #    and labels.
@@ -531,6 +598,8 @@ def main():
         "source": "hardware_design/connection_table.md",
         "table_as_of": as_of,
         "groups": groups,
+        "boards": boards,
+        "board_connectors": board_connectors,
         "priorities": prio_names,
         "nets": nets,
         "zones": zones,

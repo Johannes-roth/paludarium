@@ -122,17 +122,17 @@ Five pins in a row, pitch 2.54 mm, order **B · S · S · C · A**. Pins flat, 0
 
 ### Breakout board
 
-The encoder is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as with ready-made encoder modules:
+**In the device** the encoder sits on the HMI board E in the bridge, without parts of its own: C and one S to GND, A, B and the other S over the board connector X6 to the controller board (E229, pins in the [connection table](../connection_table.md#boards-and-board-connectors-e229)). **On the breadboard** it is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as with ready-made encoder modules. For both:
 
 - The pins fit directly into the 2.54 mm grid. Board thickness per the datasheet 1 to 1.5 mm.
 - The two retaining clips of the housing need larger holes (drilling plan on page 3 of the datasheet), probably need to be drilled out further in the perfboard. Solder the clips in too, they hold the encoder mechanically.
 - Hand soldering: at most 300 °C for 3 s per pin.
 - **Connect C and one of the two S pins,** both go to GND.
-- Angled **4-pin header**: GND, A, B, SW. From there a cable to the main board.
+- On the breadboard an angled **4-pin header**: GND, A, B, SW, from there jumper wires to the ESP32.
 
-In the enclosure, the encoder sits with the nut in the top, the small board hangs underneath it on the inside.
+In the enclosure, the encoder sits with the nut in the top, the HMI board hangs underneath it on the inside.
 
-### Circuit on the main board
+### Circuit on the controller board
 
 | Connection | Encoder pin | to | Circuit |
 |---|---|---|---|
@@ -141,7 +141,7 @@ In the enclosure, the encoder sits with the nut in the top, the small board hang
 | B | B | ESP32 GPIO11 | 10 kΩ pull-up to 3.3 V, RC filter 10 kΩ / 10 nF |
 | SW | other S | ESP32 GPIO12 | 10 kΩ pull-up to 3.3 V, RC filter 10 kΩ / 10 nF |
 
-This matches the interface recommended by Elma, without the Schmitt trigger (74HC14) it specifies: the inputs of the ESP32-S3 have their own hysteresis. The RC element (time constant 0.1 ms) smooths bounce without noticeably delaying the push button. Pull-ups and filter sit close to the ESP32, so the small board needs no 3.3 V line.
+This matches the interface recommended by Elma, without the Schmitt trigger (74HC14) it specifies: the inputs of the ESP32-S3 have their own hysteresis. The RC element (time constant 0.1 ms) smooths bounce without noticeably delaying the push button. Pull-ups and filter sit on the controller board close to the ESP32, so the encoder needs no 3.3 V line, and a pulled X6 reads “not operated”.
 
 Signals are **active low**: closed contact = 0 V.
 
