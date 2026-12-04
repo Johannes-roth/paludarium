@@ -69,8 +69,9 @@ struct WhiteBalance {
   std::uint8_t b = 255;
 };
 
-// E228: starting value, set by eye on the breadboard (#261).
-inline constexpr WhiteBalance kWhiteBalance{230, 255, 255};
+// E228: set by eye on the breadboard (#261, 04.12.2026): white neutral at
+// 210 for red, image 1 at 12 OE clocks.
+inline constexpr WhiteBalance kWhiteBalance{210, 255, 255};
 
 Rgb apply_white_balance(Rgb color, WhiteBalance balance);
 
