@@ -17,13 +17,16 @@ struct Status {
   double load = 0.0;
   double current_a = 0.0;  // estimated
   int transition_bit = -1;
+  int depth_bits = 0;
 };
 
 // FW-H05: starts the DMA output with a black image and OE held High by the
 // GPIO, and hands OE to the DMA output only after several whole images have
 // run. The matrix stays dark until the first show(). Returns false when the
 // library could not start: OE then stays High and the matrix dark.
-bool start();
+// `depth_bits` is E228's 4 bits; only the display test asks for 6 or 8 to
+// compare (#269).
+bool start(int depth_bits = logic::matrix::kColorDepthBits);
 
 // Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 24),
 // after the white balance and within the current limit (FW-H05). Does
