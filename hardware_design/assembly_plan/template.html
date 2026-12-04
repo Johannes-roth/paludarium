@@ -160,6 +160,9 @@ a { color: var(--accent); }
 .part .lbl2 { font-family: var(--f-body); font-size: 11px; fill: var(--muted); }
 .part .ptxt { font-family: var(--f-mono); font-size: 8.5px; fill: var(--on-part); }
 .part .ptxt.dim { opacity: .45; }
+.part .pnum { font-family: var(--f-mono); font-size: 8px; font-weight: 600; fill: var(--metal-dark); }
+.path { margin: 6px 0 0; padding-left: 20px; line-height: 1.6; }
+.path .via { color: var(--muted); }
 .part .pnum { font-family: var(--f-mono); font-size: 8px; fill: var(--muted); }
 .part .on { fill: var(--on-part); font-family: var(--f-mono); font-weight: 600; font-size: 11px; }
 .part .on2 { fill: var(--on-part); font-family: var(--f-body); font-size: 10px; opacity: .85; }
@@ -364,7 +367,14 @@ function drawPart(n) {
       s = `<rect width="${w}" height="${h}" rx="3" fill="var(--plastic)" stroke="var(--metal-dark)"/>`;
       for (let k = 1; k <= n.pins; k++) {
         const p = pinPos(n, String(k)), px = p.x - n.x, py = p.y - n.y;
-        s += lying ? `<rect x="${px - 3}" y="${h / 2 - 3}" width="6" height="6" fill="var(--metal)"/>` : `<rect x="${w / 2 - 3}" y="${py - 3}" width="6" height="6" fill="var(--metal)"/>`;
+        // the pin toward the board, its number toward the cable: pin k of one half is pin k of the other
+        if (lying) {
+          const sq = n.side === "T" ? h - 9 : 3, ty = n.side === "T" ? 9 : h - 3;
+          s += `<rect x="${px - 3}" y="${sq}" width="6" height="6" fill="var(--metal)"/>` + t(px, ty, k, "pnum", 'text-anchor="middle"');
+        } else {
+          const sq = n.side === "L" ? w - 9 : 3, tx = n.side === "L" ? 7 : w - 7;
+          s += `<rect x="${sq}" y="${py - 3}" width="6" height="6" fill="var(--metal)"/>` + t(tx, py + 3, k, "pnum", 'text-anchor="middle"');
+        }
       }
       const c = cablePos(n), cx = c.x - n.x, cy = c.y - n.y;
       s += lying ? `<rect x="${w / 2 - 14}" y="${n.side === "T" ? -5 : h}" width="28" height="5" fill="var(--metal-dark)"/>`
@@ -434,6 +444,7 @@ const LINKS = ALL_LINKS
 /* Ground and (optionally) supply as a sign on the part instead of a link */
 function badgesOf(id) {
   const out = [];
+  if (N[id].type === "bconn") return out;   // its GND pin is in its pin table
   const g = ALL_LINKS.filter(e => e.kind === "gnd" && (e.from === id || e.to === id) && id !== "GND");
   if (g.length && !S.kinds.gnd) {
     const hi = g.filter(e => e.high_current), a = Math.max(0, ...hi.map(e => e.current));
@@ -504,6 +515,71 @@ function drawBadges(n) {
   return out;
 }
 
+/* ---------- Way of a link over the board connectors ----------
+   Pin k of one half of a board connector continues as pin k of the other half. A link that ends at a
+   pin is followed through the connector, as long as the next link belongs to the same connection. */
+const partnerOf = n => `${n.ref}@${n.other_board}`;
+const atPin = (id, pin) => ALL_LINKS.filter(e => (e.from === id && e.from_pin === pin) || (e.to === id && e.to_pin === pin));
+function wayOf(e0) {
+  if (e0.kind === "bcable" || e0.kind === "cable") return { links: [e0], cables: [] };
+  const nos = new Set(e0.connections), seen = new Set([e0.id]), links = [e0], cables = new Set(), todo = [e0];
+  while (todo.length) {
+    const e = todo.pop();
+    for (const [id, pin] of [[e.from, e.from_pin], [e.to, e.to_pin]]) {
+      const n = N[id]; if (n.type !== "bconn" || !pin) continue;
+      const other = partnerOf(n);
+      for (const f of atPin(other, pin).concat(atPin(id, pin))) {
+        if (seen.has(f.id) || !f.connections.some(no => nos.has(no))) continue;
+        seen.add(f.id); links.push(f); todo.push(f);
+      }
+      const c = LINKS.find(x => x.kind === "bcable" && ((x.from === id && x.to === other) || (x.to === id && x.from === other)));
+      if (c && atPin(other, pin).some(f => seen.has(f.id))) cables.add(c);
+    }
+  }
+  return { links, cables: [...cables] };
+}
+function pinText(id, pin) {
+  const n = N[id];
+  if (n.type === "bconn") return `${n.ref} pin ${pin} on board ${n.board}`;
+  const name = n.ref || n.label;
+  if (!pin) return name;
+  const row = (DATA.pins[id] || []).find(r => r.pin.split(",").map(x => x.trim()).includes(pin));
+  return `${name} pin ${pin}${row ? " (" + row.name + ")" : ""}`;
+}
+/* the way as steps from one end to the other: part → half, cable, half → part */
+function wayHtml(way) {
+  if (way.links.length < 2) return "";
+  const key = (id, pin) => id + "|" + (pin || "");
+  const adj = new Map(), add = (a, b, txt) => { if (!adj.has(a)) adj.set(a, []); adj.get(a).push([b, txt]); };
+  for (const e of way.links) { add(key(e.from, e.from_pin), key(e.to, e.to_pin), null); add(key(e.to, e.to_pin), key(e.from, e.from_pin), null); }
+  for (const k of [...adj.keys()]) {
+    const [id, pin] = k.split("|"), n = N[id];
+    if (n.type === "bconn") { const o = key(partnerOf(n), pin); if (adj.has(o)) add(k, o, "cable"); }
+  }
+  const ends = [...adj.keys()].filter(k => N[k.split("|")[0]].type !== "bconn" && adj.get(k).length === 1);
+  const start = ends.sort((a, b) => (N[a.split("|")[0]].board === "AB" || a.startsWith("U4|") ? -1 : 0) - (N[b.split("|")[0]].board === "AB" || b.startsWith("U4|") ? -1 : 0))[0] || [...adj.keys()][0];
+  const seen = new Set(), steps = [];
+  (function walk(k) {
+    seen.add(k);
+    for (const [m, via] of adj.get(k)) {
+      if (seen.has(m)) continue;
+      const [a, ap] = k.split("|"), [b, bp] = m.split("|");
+      steps.push(via ? `<li class="via">Cable ${esc(N[a].ref)}: pin ${esc(ap)} on board ${esc(N[a].board)} = pin ${esc(bp)} on board ${esc(N[b].board)}</li>`
+                     : `<li><a href="#" data-goto="${esc(a)}">${esc(pinText(a, ap))}</a> → <a href="#" data-goto="${esc(b)}">${esc(pinText(b, bp))}</a></li>`);
+      walk(m);
+    }
+  })(start);
+  return `<h3>Way over the board connectors</h3><ol class="path">${steps.join("")}</ol>`;
+}
+/* pin table of a board connector: what each pin meets on both boards */
+function pinSidesHtml(n) {
+  const other = N[partnerOf(n)];
+  const meets = (id, pin, signal) => [...new Set(atPin(id, pin).map(e => { const [q, qp] = e.from === id ? [e.to, e.to_pin] : [e.from, e.from_pin]; return pinText(q, qp); }))].join(", ") ||
+    (signal === "GND" ? "ground rail of the board" : "–");
+  return `<h3>Pins: pin k on board ${esc(n.board)} is pin k on board ${esc(other.board)}</h3><div style="overflow-x:auto"><table class="pins"><thead><tr><th>Pin</th><th>Signal</th><th>Board ${esc(n.board)}</th><th>Board ${esc(other.board)}</th></tr></thead><tbody>${n.pin_table.map(r =>
+    `<tr><td>${esc(r.pin)}</td><td>${md(r.signal)}</td><td>${esc(meets(n.id, r.pin, r.signal))}</td><td>${esc(meets(other.id, r.pin, r.signal))}</td></tr>`).join("")}</tbody></table></div>`;
+}
+
 /* ---------- Filter ---------- */
 const prioOK = p => /^\d$/.test(p) ? +p <= S.prio : (p === "Option" || p === "Spare") ? S.option : true;
 const partOn = n => prioOK(n.prio || "") && boardOn(n.board);
@@ -514,8 +590,18 @@ function apply() {
     linkOn[e.id] = on; if (on) { touched.add(e.from); touched.add(e.to); }
   }
   let focus = null;
-  if (S.sel?.t === "part") { focus = new Set([S.sel.id]); LINKS.forEach(e => { if (linkOn[e.id] && (e.from === S.sel.id || e.to === S.sel.id)) { focus.add(e.from); focus.add(e.to); } }); }
-  if (S.sel?.t === "link") { const e = LINKS.find(x => x.id === S.sel.id); focus = new Set([e.from, e.to]); }
+  let lit = null;   // links that stay lit
+  if (S.sel?.t === "part") {
+    const n = N[S.sel.id], ids = new Set([S.sel.id]);
+    if (n.type === "bconn") ids.add(partnerOf(n));   // both halves of a connector
+    focus = new Set(ids); lit = new Set();
+    LINKS.forEach(e => { if (linkOn[e.id] && (ids.has(e.from) || ids.has(e.to))) { focus.add(e.from); focus.add(e.to); lit.add(e.id); } });
+  }
+  if (S.sel?.t === "link") {
+    const w = wayOf(LINKS.find(x => x.id === S.sel.id));
+    lit = new Set([...w.links, ...w.cables].map(e => e.id));
+    focus = new Set([...w.links, ...w.cables].flatMap(e => [e.from, e.to]));
+  }
   const off = S.mode === "hide" ? "hidden" : "faded";
   document.querySelectorAll(".part").forEach(el => {
     const id = el.dataset.id, n = N[id], on = partOn(n), ghost = !on && touched.has(id);
@@ -529,8 +615,7 @@ function apply() {
     const id = el.dataset.id, e = LINKS.find(x => x.id === id);
     el.classList.remove("faded", "hidden");
     if (!linkOn[id]) el.classList.add(off === "hidden" || !S.kinds[e.kind] ? "hidden" : "faded");
-    else if (S.sel?.t === "part" && e.from !== S.sel.id && e.to !== S.sel.id) el.classList.add("faded");
-    else if (S.sel?.t === "link" && S.sel.id !== id) el.classList.add("faded");
+    else if (lit && !lit.has(id)) el.classList.add("faded");
   });
   document.querySelectorAll(".zone").forEach(el => el.classList.toggle("faded", !S.groups[el.dataset.g]));
   // Toolbar
@@ -637,8 +722,7 @@ function partHtml(n) {
     const other = `${n.ref}@${n.other_board}`;
     pins = `<dl class="facts"><dt>Carries</dt><dd>${md(n.carries)}</dd><dt>Plug pulled</dt><dd>${md(n.pulled)}</dd></dl>
       <p>The other half sits on board ${esc(n.other_board)}: <a href="#" data-goto="${esc(other)}">${esc(n.ref)} ↔ ${esc(n.board)}</a></p>
-      <h3>Pins</h3><div style="overflow-x:auto"><table class="pins"><tbody>${n.pin_table.map(r =>
-      `<tr><td>${esc(r.pin)}</td><td>${md(r.signal)}</td><td>${esc(r.nos.join(", ") || "–")}</td></tr>`).join("")}</tbody></table></div>`;
+      ${pinSidesHtml(n)}`;
   }
   if (DATA.pins[n.id]?.length) {
     pins = `<h3>Pinout</h3><div style="overflow-x:auto"><table class="pins"><tbody>${DATA.pins[n.id].map(r =>
@@ -661,10 +745,10 @@ function linkHtml(e) {
     <div class="eyebrow">Link</div><h2><a href="#" data-goto="${a.id}">${esc(a.ref || a.label)}</a> ↔ <a href="#" data-goto="${b.id}">${esc(b.ref || b.label)}</a></h2>
     <div class="sub">${esc(a.label)}${e.from_pin ? " (Pin " + esc(e.from_pin) + ")" : ""} and ${esc(b.label)}${e.to_pin ? " (Pin " + esc(e.to_pin) + ")" : ""}</div>`;
   if (e.kind === "bcable") return `<button class="back" type="button" onclick="select(null)">← Overview</button>
-    <div class="eyebrow">Cable between two boards</div><h2>${esc(e.connector)} · <a href="#" data-goto="${a.id}">board ${esc(a.board)}</a> ↔ <a href="#" data-goto="${b.id}">board ${esc(b.board)}</a></h2>` + `<p>${md(e.label)}</p><p class="sub">Pre-crimped JST-XH cable (AWG 22). Pins and what a pulled plug does: tap one of the two halves.</p>`;
+    <div class="eyebrow">Cable between two boards</div><h2>${esc(e.connector)} · <a href="#" data-goto="${a.id}">board ${esc(a.board)}</a> ↔ <a href="#" data-goto="${b.id}">board ${esc(b.board)}</a></h2>` + `<p>${md(e.label)}</p><p class="sub">Pre-crimped JST-XH cable (AWG 22), straight through: pin 1 to pin 1 and so on. What a pulled plug does: tap one of the two halves.</p>` + pinSidesHtml(a);
   if (e.kind === "cable") return head + (e.high_current ? `<div class="hiwarn"><b>As wire.</b> Up to ${fmtA(e.current)} flow through this cable: its terminal on the board is wired, not over a copper trace (E86, E229).</div>` : "") + `<p>${md(e.label)}</p>`;
   const conns = e.connections.map(no => CONNECTIONS[no]);
-  return head + highCurrentBox(conns.filter(l => l.high_current).map(l => l.no)) + `<h3>From the connection table</h3><div class="connections">${conns.map(l => connectionHtml(l, conns.length < 3)).join("")}</div>` +
+  return head + highCurrentBox(conns.filter(l => l.high_current).map(l => l.no)) + wayHtml(wayOf(e)) + `<h3>From the connection table</h3><div class="connections">${conns.map(l => connectionHtml(l, conns.length < 3)).join("")}</div>` +
     partChips([...new Set(conns.flatMap(l => l.small_parts))].filter(r => DATA.small_parts[r]));
 }
 function select(sel) {
