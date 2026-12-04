@@ -428,7 +428,37 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
         if q not in items and owners[q] in parts:
             items[q] = {"at": owners[q], "row": "", "role": "q"}
 
+    def pin_after(tok):
+        """Pin word right after a small transistor in its line: 'base', 'emitter', 'collector' or ''."""
+        m = re.match(r"\s*(base|emitter|collector)\b", tok[2][tok[3] + len(tok[1]):])
+        return m.group(1) if m else ""
+
+    # On which side of a small transistor its base lies: base_end, if toward the end of its link (B12: Q4 base via
+    # R9 from the ATtiny, the link ends at U2). Read from the row that drives the base: the part before the base.
+    for q in small_q:
+        p = items.get(q)
+        if not p or "link" not in p:
+            continue
+        p["base_end"] = False
+        for conn in connections:
+            ch = chains[conn["no"]]
+            jq = next((j for j, t in enumerate(ch) if t[1] == q and pin_after(t) == "base"), None)
+            nb = next((t for t in ch[:jq][::-1] if t[0] != "small"), None) if jq is not None else None
+            if nb is None:
+                continue
+            o = items.get(nb[1])
+            if nb[0] == "q" and o and o.get("link") == p["link"] and o.get("end") == p["end"]:
+                p["base_end"] = o["dist"] < p["dist"]   # E10: Q7 → R32 → Q6 base, Q7 nearer to U5
+            else:
+                p["base_end"] = matches(p["end"], nb[1])
+            break
+
     # 2. resistors, capacitors, diodes
+    def side_of(p, at_base):
+        """Half a step from a small transistor p: toward its base, or toward collector and emitter."""
+        toward_end = p.get("base_end", False) == at_base
+        return -0.5 if toward_end else 0.5
+
     def near_q(conn, i):
         """In the line of a small transistor drawn nearby (rows without a link of their own: G22, B12, E10)."""
         ch = chains[conn["no"]]
@@ -439,12 +469,17 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
         q = ch[jq][1]
         p = items[q]
         if pieces[conn["no"]] and p["link"] not in {e["id"] for e in pieces[conn["no"]]}:
-            # a part of another line at the transistor (E09: R31 from Q6 emitter to `+12V_F1`): branch there
+            # a part of another line at the transistor (E09: R31 from Q6 emitter to `+12V_F1`): branch there,
+            # on the side of the base or of collector and emitter, as the pin in the line says
             step = 1 if i > jq else -1
             far = next((ch[j] for j in range(i + step, len(ch) if step > 0 else -1, step) if ch[j][0] == "part"), None)
             target = label(far) if far else ""
-            return {"link": p["link"], "end": p["end"], "dist": p["dist"] + 0.5, "role": "branch",
-                    "target": target, "desc": f"from {q} to {target}"}
+            pin = pin_after(ch[jq])
+            item = {"link": p["link"], "end": p["end"], "dist": p["dist"] + side_of(p, pin == "base"),
+                    "role": "branch", "target": target, "desc": f"from {q} {pin} to {target}".replace("  ", " ")}
+            if pin == "emitter":
+                item["emitter_of"] = q   # on a stub of its own from the emitter, not on the line (E09: R31)
+            return item
         jo = [j for j, t in enumerate(ch) if t[1] == p["end"]]
         if jo and p["end"] == owners[q]:   # between the switched part and the transistor
             return {"link": p["link"], "end": p["end"], "dist": abs(i - min(jo, key=lambda j: abs(j - i)))}
@@ -485,13 +520,16 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
                         return before[-1][1]
         return None
 
-    def branch(ref, conn, a):
+    def branch(ref, conn, a, where=""):
         """Item of a branch at a (part, board connector or small transistor)."""
         ch, b = chains[conn["no"]], board(ref)
         p = items.get(a)
-        if p and "link" in p:   # at a small transistor
-            inner = p["end"] == owners.get(a) and any(t[1] == p["end"] for t in ch)
-            return {"link": p["link"], "end": p["end"], "dist": p["dist"] + (-0.5 if inner else 0.5)}
+        if p and "link" in p:   # at a small transistor: at its base (R4 base → GND), else at collector/emitter
+            at_base = re.search(r"\bbase\b", where) is not None or not re.search(r"\b(emitter|collector)\b", where)
+            item = {"link": p["link"], "end": p["end"], "dist": p["dist"] + side_of(p, at_base)}
+            if re.search(r"\bemitter\b", where) and not at_base:
+                item["emitter_of"] = a
+            return item
         if a:
             ja = next((j for j, t in enumerate(ch) if t[1] == a), None)
             for e in pieces[conn["no"]]:
@@ -580,12 +618,22 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
                         end = e["from"] if parts[e["to"]].get("type") == "bconn" else e["to"]
                         item = {"link": e["id"], "end": end, "dist": 1}
                 if item:
-                    item.update(role="series", desc=f"in series: {sent[:pos].split(',')[-1].strip()} via {ref}".replace(":  via", ": via"))
+                    item.update(role="series", desc=f"in series in the line to {item['end'].split('@')[0]}")
             elif frag:
                 where, target = frag
-                item = branch(ref, conn, anchor_of(where, ch))
+                a = anchor_of(where, ch)
+                line = strip_parens(conn["from"] + " → " + conn["to"])
+                if a in parts and where and target in line and where not in line:
+                    where, target = target, where   # the line of the row is the other pin (E07: R30 at LS1 minus to LS1 plus)
+                item = branch(ref, conn, a, where)
                 if item:
                     item.update(role="branch", target=target, desc=f"from {where or 'the line'} to {target}")
+                    if ref[0] == "D":   # cathode toward the stub end or toward the line (G06: D4 cathode to X15 center)
+                        mc = re.search(rf"\b{ref}\b[^.;]*?cathode to ([^,.;]+)", conn["from"] + ". " + conn["to"] + ". " + conn["remarks"])
+                        if mc:
+                            item["cathode"] = "end" if strip_parens(mc.group(1)).strip() == target else "away"
+                        else:
+                            warnings.append(f"{ref} ({conn['no']}): the row does not say where its cathode goes (“{ref} cathode to …”)")
             elif i is not None and (prev or nxt):
                 a = (prev or nxt)[-1 if prev else 0]
                 item = branch(ref, conn, a[1])
@@ -608,10 +656,21 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
         e = {"ref": ref, "kind": ref[0], "value": short_value(p["value"]), "part": p["part"], "board": board(ref),
              "prio": p["prio"], "rows": rows, "row": item.get("row", ""), "role": item.get("role", "series"),
              "desc": item.get("desc", ""), "target": item.get("target", "")}
-        for k in ("link", "end", "dist", "at", "cathode"):
+        for k in ("link", "end", "dist", "at", "cathode", "base_end", "emitter_of"):
             if k in item:
                 e[k] = item[k]
+        if ref[0] == "C" and "µF" in p["value"] and not re.search(r"ceramic|film", p["value"], re.I):
+            e["polar"] = True   # electrolytic (C1, C2, C14): plus toward the line, minus toward ground
         if ref[0] == "Q":
+            e["pnp"] = re.match(r"BC55[6-9]|2N3906", p["value"]) is not None
+            # emitter of one transistor to the collector of another (B05: Q2 emitter → Q3 collector = AND)
+            for c in connections:
+                mf = re.fullmatch(r"(Q\d+) emitter", c["from"].strip())
+                mt = re.fullmatch(r"(Q\d+) collector", c["to"].strip())
+                if mf and mt and mf.group(1) == ref:
+                    e["emitter_to"] = f"{mt.group(1)} collector"
+                if mf and mt and mt.group(1) == ref:
+                    e["collector_to"] = f"{mf.group(1)} emitter"
             o = owners[ref]
             e["desc"] = f"{o} ({parts[o]['label']})" if o in parts and parts[o]["label"] != o else o
             txt = " ".join(c["from"] + " → " + c["to"] + " " + c["remarks"] for c in connections if ref in c["small_parts"])

@@ -5199,7 +5199,8 @@
    "target": "GND",
    "link": "e1",
    "end": "X2",
-   "dist": 0.5
+   "dist": 0.5,
+   "polar": true
   },
   "C2": {
    "ref": "C2",
@@ -5218,7 +5219,8 @@
    "target": "GND",
    "link": "e8",
    "end": "U1",
-   "dist": 0.5
+   "dist": 0.5,
+   "polar": true
   },
   "C3": {
    "ref": "C3",
@@ -5430,7 +5432,8 @@
    "target": "power ground",
    "link": "e186",
    "end": "X19",
-   "dist": 0.5
+   "dist": 0.5,
+   "polar": true
   },
   "C15": {
    "ref": "C15",
@@ -5578,7 +5581,8 @@
    "target": "X15 sleeve",
    "link": "e155",
    "end": "X15",
-   "dist": 0.5
+   "dist": 0.5,
+   "cathode": "away"
   },
   "Q2": {
    "ref": "Q2",
@@ -5599,6 +5603,9 @@
    "link": "e17",
    "end": "Q1",
    "dist": 2,
+   "base_end": false,
+   "pnp": false,
+   "emitter_to": "Q3 collector",
    "emitter_gnd": false
   },
   "Q3": {
@@ -5621,6 +5628,9 @@
    "link": "e18",
    "end": "Q1",
    "dist": 1,
+   "base_end": false,
+   "pnp": false,
+   "collector_to": "Q2 emitter",
    "emitter_gnd": true
   },
   "Q4": {
@@ -5641,6 +5651,8 @@
    "link": "e25",
    "end": "U2",
    "dist": 2,
+   "base_end": true,
+   "pnp": false,
    "emitter_gnd": true
   },
   "Q5": {
@@ -5661,6 +5673,8 @@
    "link": "e118",
    "end": "LS1",
    "dist": 1,
+   "base_end": false,
+   "pnp": false,
    "emitter_gnd": true
   },
   "Q6": {
@@ -5681,6 +5695,8 @@
    "link": "e120",
    "end": "U5",
    "dist": 4,
+   "base_end": true,
+   "pnp": true,
    "emitter_gnd": false
   },
   "Q7": {
@@ -5701,6 +5717,8 @@
    "link": "e120",
    "end": "U5",
    "dist": 2,
+   "base_end": true,
+   "pnp": false,
    "emitter_gnd": true
   },
   "Q10": {
@@ -5721,6 +5739,8 @@
    "link": "e183",
    "end": "Q9",
    "dist": 2,
+   "base_end": false,
+   "pnp": false,
    "emitter_gnd": true
   },
   "Q12": {
@@ -5741,6 +5761,8 @@
    "link": "e193",
    "end": "Q11",
    "dist": 2,
+   "base_end": false,
+   "pnp": false,
    "emitter_gnd": true
   },
   "Q13": {
@@ -5760,6 +5782,8 @@
    "link": "e217",
    "end": "X23",
    "dist": 1,
+   "base_end": false,
+   "pnp": false,
    "emitter_gnd": true
   },
   "R1": {
@@ -6280,8 +6304,8 @@
    ],
    "row": "E07",
    "role": "branch",
-   "desc": "from LS1 plus to LS1 minus",
-   "target": "LS1 minus",
+   "desc": "from LS1 minus to LS1 plus",
+   "target": "LS1 plus",
    "link": "e118",
    "end": "LS1",
    "dist": 0.5
@@ -6298,11 +6322,12 @@
    ],
    "row": "E09",
    "role": "branch",
-   "desc": "from Q6 to `+12V_F1`",
+   "desc": "from Q6 emitter to `+12V_F1`",
    "target": "`+12V_F1`",
    "link": "e120",
    "end": "U5",
-   "dist": 4.5
+   "dist": 4.5,
+   "emitter_of": "Q6"
   },
   "R32": {
    "ref": "R32",
@@ -6338,7 +6363,7 @@
    "target": "Q6 emitter",
    "link": "e120",
    "end": "U5",
-   "dist": 4.5
+   "dist": 3.5
   },
   "R34": {
    "ref": "R34",
@@ -6374,7 +6399,7 @@
    "target": "GND",
    "link": "e120",
    "end": "U5",
-   "dist": 2.5
+   "dist": 1.5
   },
   "R36": {
    "ref": "R36",
@@ -6842,7 +6867,7 @@
    "target": "GND",
    "link": "e217",
    "end": "X23",
-   "dist": 0.5
+   "dist": 1.5
   },
   "R62": {
    "ref": "R62",
@@ -6946,7 +6971,7 @@
    ],
    "row": "F07",
    "role": "series",
-   "desc": "in series: VCC via R67",
+   "desc": "in series in the line to X12",
    "target": "",
    "link": "e140",
    "end": "X12",
@@ -6964,7 +6989,7 @@
    ],
    "row": "F08",
    "role": "series",
-   "desc": "in series: VCC via R68",
+   "desc": "in series in the line to X13",
    "target": "",
    "link": "e144",
    "end": "X13",
@@ -6982,7 +7007,7 @@
    ],
    "row": "F03",
    "role": "series",
-   "desc": "in series: `+3V3` to X7 via R69",
+   "desc": "in series in the line to X7",
    "target": "",
    "link": "e127",
    "end": "X7",
@@ -7000,7 +7025,7 @@
    ],
    "row": "F03",
    "role": "series",
-   "desc": "in series: to X8 via R70",
+   "desc": "in series in the line to X8",
    "target": "",
    "link": "e128",
    "end": "X8",
@@ -7018,7 +7043,7 @@
    ],
    "row": "F13",
    "role": "series",
-   "desc": "in series: via R71",
+   "desc": "in series in the line to X14",
    "target": "",
    "link": "e152",
    "end": "X14",
@@ -7036,7 +7061,7 @@
    ],
    "row": "F05",
    "role": "series",
-   "desc": "in series: VIN via R72",
+   "desc": "in series in the line to X10",
    "target": "",
    "link": "e133",
    "end": "X10@C",
