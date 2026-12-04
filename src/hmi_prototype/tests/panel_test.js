@@ -75,6 +75,8 @@ test("the screen shows full white at day as white and black as black, night much
   near(night[255], P.toSrgb(1 / 24), "night white is 1/24 of the light");
   near(P.table(4, 1, true)[255], 1, "adapted eye: white at night shown as white");
   near(P.table(8, 24, true)[255], 1, "adapted eye at 8 bits");
+  assert.ok(Math.abs(P.toSrgb(0.5) - 0.7354) < 1e-4, "sRGB of half the light");
+  assert.ok(Math.abs(P.toSrgb(0.002) - 0.02584) < 1e-5, "sRGB in its linear part");
 });
 
 test("the matrix shows by default what the firmware would show: 4 bits, 24 OE clocks", () => {
