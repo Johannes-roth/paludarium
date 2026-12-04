@@ -73,7 +73,8 @@ extern "C" void app_main(void) {
   print_line(line);
 
   // FW-H05: the matrix stays dark until something is shown. The color depth
-  // is E228's, the display test may ask for another one (#269).
-  matrix::start(display_test::depth_bits());
+  // is E228's, the display test may ask for another one (#269), and so for
+  // the latch blanking (#263).
+  matrix::start(display_test::depth_bits(), display_test::latch_blanking());
   display_test::run();
 }

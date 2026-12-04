@@ -15,4 +15,9 @@ void run();
 // the display test is not built in.
 int depth_bits();
 
+// The latch blanking for matrix::start(): the one chosen with the key `k`
+// before the last software restart, else the library's 4 clocks (#263).
+// Always 4 when the display test is not built in.
+int latch_blanking();
+
 }  // namespace display_test

@@ -33,6 +33,9 @@ inline constexpr int kLatchBlanking = 4;
 inline constexpr int kMaxOeClocks = kRowClocks - 2 * kLatchBlanking;
 // The documentation and the display test name 1 to 24 clocks.
 static_assert(kMaxOeClocks == 24, "latch blanking changed: check README and led_matrix.md");
+// The longest OE window for another latch blanking, which only the display
+// test sets (#263): kRowClocks - 2 x latch_blanking.
+int max_oe_clocks(int latch_blanking);
 
 // FW-H05, E231: the matrix must never draw more than approx. 1.5 A.
 // Full white at kMaxOeClocks stays below it (approx. 1.08 A in the model
@@ -97,9 +100,10 @@ int capped_oe_clocks(double load, int requested, double limit_a = kCurrentLimitA
                      int max_clocks = kMaxOeClocks);
 
 // The library takes the brightness as 0-255 and lights
-// (kMaxOeClocks x brightness) / 255 clocks. Returns the smallest brightness
-// that gives exactly `oe_clocks` (clamped to 0..kMaxOeClocks).
-std::uint8_t library_brightness(int oe_clocks);
+// (max_clocks x brightness) / 255 clocks, max_clocks being the longest OE
+// window of its latch blanking. Returns the smallest brightness that gives
+// exactly `oe_clocks` (clamped to 0..max_clocks).
+std::uint8_t library_brightness(int oe_clocks, int max_clocks = kMaxOeClocks);
 
 // The refresh rate the library reaches, in images per second, with its way
 // of weighting the bit planes (transition bit 0 = full binary weighting).

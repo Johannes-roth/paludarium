@@ -135,6 +135,29 @@ int decode_saved_depth(std::uint32_t saved, bool display_test) {
   return is_test_depth_bits(depth) ? depth : kColorDepthBits;
 }
 
+bool is_test_latch_blanking(int latch_blanking) {
+  return latch_blanking == kLatchBlanking || latch_blanking == 2 || latch_blanking == 1;
+}
+
+int next_test_latch_blanking(int latch_blanking) {
+  switch (latch_blanking) {
+    case kLatchBlanking: return 2;
+    case 2: return 1;
+    default: return kLatchBlanking;
+  }
+}
+
+std::uint32_t encode_saved_latch_blanking(int latch_blanking) {
+  return kSavedBlankingMark | (static_cast<std::uint32_t>(latch_blanking) & 0xFFFFu);
+}
+
+int decode_saved_latch_blanking(std::uint32_t saved, bool display_test) {
+  if (!display_test) return kLatchBlanking;
+  if ((saved & 0xFFFF0000u) != kSavedBlankingMark) return kLatchBlanking;
+  const int blanking = static_cast<int>(saved & 0xFFFFu);
+  return is_test_latch_blanking(blanking) ? blanking : kLatchBlanking;
+}
+
 void draw_running_line(int step, Frame& frame) {
   frame.fill(kBlack);
   if (step < 0 || step >= kRunningLineSteps) return;

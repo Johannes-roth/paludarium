@@ -18,6 +18,8 @@ struct Status {
   double current_a = 0.0;  // estimated
   int transition_bit = -1;
   int depth_bits = 0;
+  int latch_blanking = 0;
+  int max_oe_clocks = 0;  // the longest OE window at this latch blanking
 };
 
 // FW-H05: starts the DMA output with a black image and OE held High by the
@@ -25,10 +27,14 @@ struct Status {
 // run. The matrix stays dark until the first show(). Returns false when the
 // library could not start: OE then stays High and the matrix dark.
 // `depth_bits` is E228's 4 bits; only the display test asks for 6 or 8 to
-// compare (#269). Any other value starts with 4 bits.
-bool start(int depth_bits = logic::matrix::kColorDepthBits);
+// compare (#269). Any other value starts with 4 bits. `latch_blanking` is
+// the library's 4 clocks (kLatchBlanking); only the display test asks for
+// 2 or 1 to compare (#263), any other value starts with 4.
+bool start(int depth_bits = logic::matrix::kColorDepthBits,
+           int latch_blanking = logic::matrix::kLatchBlanking);
 
-// Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 24),
+// Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 24, up
+// to Status::max_oe_clocks at a shorter latch blanking),
 // after the white balance and within the current limit (FW-H05). Does
 // nothing before a successful start().
 void show(const logic::matrix::Frame& frame, int oe_clocks,
