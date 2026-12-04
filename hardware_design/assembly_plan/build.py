@@ -860,7 +860,10 @@ def main():
         else:
             label = by_no[nos[0]]["wiring"]
         ps = [by_no[n]["prio"] for n in nos if by_no[n]["prio"].isdigit()]
-        cables.append({"from": x, "to": other, "label": label, "prio": min(ps) if ps else "",
+        # a cable is needed once both of its ends are there (X32 → U13 in Prio 3, although C07 is Prio 2)
+        ends = [str(parts.get(q, {}).get("prio", "")) for q in (x, other)]
+        prio = max([min(ps)] + [q for q in ends if q.isdigit()]) if ps else ""
+        cables.append({"from": x, "to": other, "label": label, "prio": prio,
                        "kind": "cable", "duplicate": True, "source": "table", "connections": nos})
     # current of a cable: highest current at its connector X…
     for c in cables:
