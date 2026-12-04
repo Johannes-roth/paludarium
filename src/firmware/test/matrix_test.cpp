@@ -321,9 +321,13 @@ TEST(MatrixTestImages, E228_breadboard_fades_ramp_from_full_on_the_left_to_black
   EXPECT_EQ(f.get(0, 9), (Rgb{0, 0, 0}));
 }
 
-TEST(MatrixTestImages, E228_breadboard_fades_hold_fade_in_2_s_and_stay_black) {
+TEST(MatrixTestImages, E228_breadboard_fades_hold_fade_out_in_2_s_and_stay_black) {
   Frame f;
-  draw_fades(0, f);
+  ASSERT_TRUE(draw_test_image('f', f));
+  Frame start;
+  draw_fades(0, start);
+  for (int x = 0; x < kWidth; ++x)
+    for (int y = 0; y < kHeight; ++y) EXPECT_EQ(f.get(x, y), start.get(x, y));
   EXPECT_EQ(f.get(40, 15), (Rgb{255, 128, 0}));  // orange, row in time
   draw_fades(kFadeHoldMs - 1, f);
   EXPECT_EQ(f.get(40, 15), (Rgb{255, 128, 0}));
@@ -360,5 +364,7 @@ TEST(MatrixDepth, E228_display_test_switches_between_4_6_and_8_bits) {
   EXPECT_TRUE(is_test_depth_bits(8));
   EXPECT_FALSE(is_test_depth_bits(0));
   EXPECT_FALSE(is_test_depth_bits(5));
+  EXPECT_FALSE(is_test_depth_bits(10));
+  EXPECT_FALSE(is_test_depth_bits(12));
   EXPECT_FALSE(is_test_depth_bits(-1));
 }

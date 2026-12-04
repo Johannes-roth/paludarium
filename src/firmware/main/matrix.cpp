@@ -102,8 +102,8 @@ bool start(int depth_bits) {
   cfg.clkphase = false;  // with true, red and green land one step off
   cfg.min_refresh_rate = lm::kMinRefreshHz;
   // E228, other depths only in the display test (#269). At 6 or 8 bits the
-  // library shortens the lowest bit planes, so a frame lights less than the
-  // current model assumes: the limit stays on the safe side.
+  // library shortens the lowest bit planes: no frame then lights longer than
+  // full white with the same window, and the model caps full white.
   cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(depth_bits));
 
   auto* candidate = new (std::nothrow) MatrixPanel_I2S_DMA(cfg);

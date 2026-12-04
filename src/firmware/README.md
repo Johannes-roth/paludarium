@@ -63,16 +63,16 @@ At the start it shows image 6 at 4 OE clocks. Keys, in the monitor of `idf.py` (
 | `0`–`9` | the images of the sketch: `0` black, `1` white, `2` red, `3` green, `4` blue, `5` checkerboard, `6` frame with colored corners, `7` grayscale ramps, `8` running column and row, `9` typical image |
 | `s` | dim UI states (#269): white at 255, 194 and 122 (steps 15, 8 and 3 at 4 bits) from left to right, above as blocks, below as strokes one pixel wide as in a font |
 | `f` | fades (#269), as *Test image › View › Fades* in the [click prototype](../hmi_prototype/README.md): bands of white, orange 255 / 128 / 0 and blue, the upper four rows a ramp from full on the left to 0 on the right, the lower four fading in time: 0.5 s full, 2 s to black, 0.5 s black, again |
-| `d` | next color depth, 4 → 6 → 8 → 4 bits (#269), with a restart: the library takes the depth only at its start. The line `matrix start` shows the depth and the transition bit. It stays until the power is off or until `d` again. The device always runs with 4 bits (E228) |
+| `d` | next color depth, 4 → 6 → 8 → 4 bits (#269), with a restart: the library takes the depth only at its start. The line `matrix start` shows the depth and the transition bit. It stays until the power is off or until `d` again (after a reset over EN: see `matrix start`). The device always runs with 4 bits (E228) |
 | `+` `-` `l` `m` `x` | OE window one clock longer or shorter, lowest (1), middle (12), maximum (24 of 32) |
 | `r` `R`, `g` `G`, `b` `B` | white balance of red, green, blue weaker or stronger by 5 (of 255) |
 | `w` | starts the load as Matter brings it: Wi-Fi connected with about 1.1 Mbit/s to the router, BLE advertising every 20 ms and scanning, one write to the NVS per second. Stays on until the next restart |
 | `i` | info: state of the matrix and counters of the load |
 | `q` | restart |
-| `h` | the firmware hangs (#176): a loop that never gives the core back, interrupts on. The DMA output runs on by itself. After 5 s the task watchdog of ESP-IDF reports it, with the settings below as a panic |
+| `h` | the firmware hangs (#176): a loop that never gives the core back, interrupts on. Whether the DMA output runs on by itself is what the test shows. After 5 s the task watchdog of ESP-IDF reports it, with the settings below as a panic |
 | `H` | the firmware hangs with interrupts off on its core (#176): after 0.3 s the interrupt watchdog of ESP-IDF triggers a panic |
 | `p` | panic at once (#176), as a crash |
 
-With the settings of `sdkconfig.local.example` (as FW-S18 sets them for the device) a panic halts the ESP32 and a timeout of the task watchdog is a panic, so `h`, `H` and `p` all end in a halted ESP32, as in the device. Without the ATtiny nothing restarts it: back with the reset button (EN). Without the two lines a panic restarts the ESP32.
+With the settings of `sdkconfig.local.example` (as FW-S18 sets them for the device) a panic halts the ESP32 and a timeout of the task watchdog is a panic, so `h`, `H` and `p` all end in a halted ESP32, as in the device. Without the ATtiny nothing restarts it: back with the reset button (EN). Without the two lines a panic restarts the ESP32. If a single row stays lit brightly after the key (64 times brighter than in operation, led_matrix.md "Safe state on crash"), press EN at once: start these keys at a small OE window.
 
-Every key writes a line `disptest set` with the requested and the capped OE window, the estimated current and the white balance (table above). Settings are not kept over a restart: the white balance found by eye goes into `kWhiteBalance` in `matrix_power.h` (E228).
+Every key writes a line `disptest set` with the requested and the capped OE window, the estimated current and the white balance (table above). Settings are not kept over a restart, except the color depth of `d`: the white balance found by eye goes into `kWhiteBalance` in `matrix_power.h` (E228).
