@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, the drive as determined in the test on the module, the setup of the library and the breadboard test with DMA output and currents, levels, supply, safe state and a checklist on the module.
+description: RGB matrix Houkem P1.25 64 × 32 with data, HUB75 pinout, the drive as determined in the test on the module, the setup of the library, the breadboard tests with DMA output (sketch and firmware) and currents, levels, supply, safe state and a checklist on the module.
 decisions: [E13, E38, E90, E108, E116, E182, E228]
 ---
 # LED matrix (Houkem P1.25 64×32)
@@ -166,6 +166,17 @@ Where the voltage drops under load, in the power supply or in the cable, is not 
 
 At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits. The firmware uses 4 bits (E228).
 
+**With the firmware** `[breadboard]` (04.12.2026, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)): the same setup, the display test of the firmware (ESP-IDF 6.0.2, 4 bits, 10 MHz) instead of the sketch, no ATtiny on the breadboard.
+
+| Check | Result |
+|---|---|
+| Images 6, 7, 8 | as with the sketch. In image 7 the white ramp shows groups of columns that are alternately bluish and reddish: with red scaled by the white balance, the three colors jump to their next of 16 steps at different places. Only gradients show it |
+| Start after flashing, 10 × restart (`q`) and 10 × reset (EN), each from full white at the maximum window, EN held for 3 s | dark until the first image, no flash. The firmware keeps OE High until the stream runs (FW-H05) |
+| Images 1, 5, 8, 9 at 1 and 24 OE clocks with the load of `w` (Wi-Fi connected, about 100 UDP packets/s, BLE advertising and scanning, one NVS write/s) | no flicker, no wrong pixels. Image 5: a very faint green in the dark pixels, maybe light of the lit neighbors. Image 8: when the line turns from column to row the old one seems to stay a moment, maybe the eye. Both are checked with the ghosting test of issue [#263](https://github.com/Johannes-roth/paludarium/issues/263) |
+| White balance by eye (image 1 at 12 OE clocks) | neutral, slightly cool, at red 210 of 255, green and blue 255 (E228). The three UI values 255 / 194 / 122 (`s`) all look neutral, the steps between them small (issue [#269](https://github.com/Johannes-roth/paludarium/issues/269)) |
+| Current of full white at the maximum window | the firmware cuts it to 22 of 24 clocks (estimate 998 mA), measured **0.75 A** with red at 230 |
+| Power-on of the ESP32 (USB plugged in last) and unplugging it last | a few pixels light. On the breadboard the ESP32 runs on USB and the level shifters on their own supply, so for a moment one has power and the other not (“Switching off” below). Not representative for the device, where both hang on the same +5 V |
+
 **Current in the +5 V line of the matrix** (10 MHz, OE lights 24 of 32 clocks per row at full brightness):
 
 | Image | Current |
@@ -178,7 +189,7 @@ At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at
 
 Voltage at the screw terminals of the matrix supply: 5.0 V at white with brightness 128, 4.84 V at maximum brightness. At the panel itself not measured, the RT5960 needs at least 4.5 V.
 
-**Switching off:** with the matrix supply first, a few pixels flash briefly while its voltage drops, which is harmless. With the supply of the level shifters first while the matrix still has power, the whole panel lights dimly red/orange, less than full white: an unpowered 74HCT245 probably pulls OE Low through its protection diodes. The user accepts this case (issue [#260](https://github.com/Johannes-roth/paludarium/issues/260)). On the breadboard the matrix supply is switched off first.
+**Switching off:** with the matrix supply first, a few pixels flash briefly while its voltage drops, which is harmless. With the supply of the level shifters first while the matrix still has power, the whole panel lights dimly red/orange, less than full white: an unpowered 74HCT245 probably pulls OE Low through its protection diodes. The user accepts this case (issue [#260](https://github.com/Johannes-roth/paludarium/issues/260)). With the level shifters powered and the ESP32 without power, R20 has no +3V3 and nothing holds OE High: a few pixels light, also with the matrix supply off, fed through the outputs of the level shifters `[breadboard]` (04.12.2026). The other way round, the ESP32 powered and the level shifters not, the outputs of the ESP32 feed level shifters and panel, and pixels light when the ESP32 goes off. On the breadboard, with three supplies, one of the two cases always occurs for a moment; order used: on matrix, level shifters, USB; off image black (`0`), matrix, level shifters, USB.
 
 ## Levels: 3.3 V probably is not enough
 
