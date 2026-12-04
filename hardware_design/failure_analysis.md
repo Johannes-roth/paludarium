@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229]
 ---
 # Failure analysis
 
@@ -122,8 +122,14 @@ Through the tank water all parts in the water are conductively connected: temper
 ### Heat and moisture in the enclosure (AA-16, AA-17)
 
 - **Heat:** Up to Prio 6 there is no fan. CO2 coil (approx. 5 W over the CO2 time), boost converter (approx. 3 W in fog sessions), U1, Q1, the shunt of U13 and the ESP32 bring roughly 8–12 W into the enclosure during the day. Part of it can go through the rear wall into the tank and in summer brings the upper limit of 27 °C (E105) closer. Measure enclosure air and humidity over a CO2 day with fog, lid closed (issue [#201](https://github.com/Johannes-roth/paludarium/issues/201)). Proposal AA-16, open, waits for this measurement: above approx. 45 °C ventilation slots.
-- **Moisture on the main board:** High-impedance inputs (leak at GPB2, GPB3, the inputs of the ATtiny) are sensitive to *leakage currents* through a film of moisture. A film to GND hides a real leak, one to 3.3 V reports one. Neighboring terminals with 12 V difference at the D4184 can be bridged over time. The leak signal counts only after a few seconds of a stable signal (E150, [FW-S44](../software_design/requirements/firmware.md#fw-s44)). Proposal AA-17 (conformal coating), open, waits for the measurement of enclosure air and humidity (E104).
+- **Moisture on the boards:** High-impedance inputs (leak at GPB2, GPB3, the inputs of the ATtiny) are sensitive to *leakage currents* through a film of moisture. A film to GND hides a real leak, one to 3.3 V reports one. Neighboring terminals with 12 V difference at the D4184 can be bridged over time. The leak signal counts only after a few seconds of a stable signal (E150, [FW-S44](../software_design/requirements/firmware.md#fw-s44)). Proposal AA-17 (conformal coating), open, waits for the measurement of enclosure air and humidity (E104).
 
+
+### Connectors between the boards (E229)
+
+Every assembly group has a board of its own, JST-XH cables connect them ([connection table](connection_table.md#boards-and-board-connectors-e229)). A pulled connector gives the safe state by design: the pull-downs and pull-ups of a line sit on the board that receives it. What each connector does when pulled is in the column “Plug pulled” there: loads off, circulation pump on, main switch off. **Who notices:** the firmware for X25 (main switch and watchdog feedback, MA3), X28 (CO2 feedback reads Low, G48), X29 (no tach pulses, from stage 3) and X10, X11, X30 (I²C error on bus 2, E197); a person for X26, X27 (matrix) and X6 (encoder does nothing, piezo silent like FE04). A **loose contact** acts like a flickering signal: the enable like FB19, I²C errors (MA1), display glitches. Before two boards are connected for the first time, every board connector is checked pin by pin (connection table, “Checks during assembly”).
+
+**Accepted (user, 02.12.2026, E229):** the level shifters without supply while the matrix has power (FD07). A loose connector between the boards means bigger problems anyway, the fix is to plug it in again.
 ---
 
 ## A · Supply and fusing
@@ -197,9 +203,10 @@ Through the tank water all parts in the water are conductively connected: temper
 | FD01 | Matrix, cable, 74HCT245 | dark | no local display | nobody (the device does not notice) | push and piezo remain | accepted ([device_use](../ux_design/device_use.md)) |
 | FD02 | Matrix | row stays on during a crash | 64 times the brightness on one row | watchdog: enable gone at once, restart only later ([WD-02](../software_design/requirements/watchdog.md#wd-02), [WD-03](../software_design/requirements/watchdog.md#wd-03)). If the ESP32 hangs with OE active at Low, the row can therefore light until that restart. The watchdogs in ESP-IDF restart earlier for most hangs | pull-up at OE (E90) | ok |
 | FD03 | Power cable of the matrix | short circuit (condensation in the bridge) | so far: whole 5 V circuit collapses, ESP32, watchdog and circulation pump off | so far the alive-signal monitor | with MA5: F8 disconnects only the matrix | Gap → MA5 |
-| FD04 | HUB75 pin 8 is GND | level shifter drives against ground | – | – | Measured on 28.10.2026: pin 8 is GND. The address line E and JP1 are dropped since E108, pin 8 is also connected to GND on the main board (D15) | ok |
+| FD04 | HUB75 pin 8 is GND | level shifter drives against ground | – | – | Measured on 28.10.2026: pin 8 is GND. The address line E and JP1 are dropped since E108, pin 8 is also connected to GND on board D (D15) | ok |
 | FD05 | Matrix without 3.3 V (3.3 V regulator off, or DevKitC pulled while powered) | R20 no longer holds OE high, the level shifters keep running at 5 V | One row lights brightly all the time, up to approx. 2 A. Light in the bedroom, the panel can be damaged if it lights for longer | a person. Silent in the device (the piezo is connected to the ESP32) | Operating note: disconnect the device from power briefly, unplug X5, plug it back in, the circulation pump keeps running (E116). Plug and unplug the DevKitC only when unpowered (D14) | accepted (E116) |
-| FD06 | Ribbon cable W2, plug X4 | disconnected or loose contact | OE pulled High by the pull-up on the panel (5.1 V measured), panel dark `[breadboard]` | a person | – | accepted (not dangerous for the animals). Checked on the breadboard (AA-12, issue [#197](https://github.com/Johannes-roth/paludarium/issues/197), 02.12.2026): with the cable pulled out of the IN connector of the panel it stays dark. Not tested: plug X4 pulled on the main board (cable hanging open at the panel) and a loose contact; dark there too is plausible, because the pull-up sits on the panel |
+| FD06 | Ribbon cable W2, plug X4 | disconnected or loose contact | OE pulled High by the pull-up on the panel (5.1 V measured), panel dark `[breadboard]` | a person | – | accepted (not dangerous for the animals). Checked on the breadboard (AA-12, issue [#197](https://github.com/Johannes-roth/paludarium/issues/197), 02.12.2026): with the cable pulled out of the IN connector of the panel it stays dark. Not tested: plug X4 pulled on board D (cable hanging open at the panel) and a loose contact; dark there too is plausible, because the pull-up sits on the panel |
+| FD07 | Plug X27 (supply of the level shifters) | pulled or loose while the matrix has power over X5 | The unpowered 74HCT245 pull OE Low through their protection diodes: the panel lights dim red/orange, no extra current `[breadboard]` | a person | – | accepted (user, 02.12.2026, E229): plug it in again. Seen on the breadboard on 02.12.2026 when the supply of the level shifters was switched off first ([#138](https://github.com/Johannes-roth/paludarium/issues/138)) |
 
 ## E · HMI
 
@@ -207,9 +214,9 @@ Through the tank water all parts in the water are conductively connected: temper
 |---|---|---|---|---|---|---|
 | FE01 | Encoder | bounces, reports turns without being operated | focus jumps | a person | A press triggers only the labeled button that has the focus (E61), risky functions only in maintenance (E51) | accepted |
 | FE02 | Encoder push button | stuck pressed | a single press is detected (edge) | a person | | accepted |
-| FE03 | Encoder cable | short circuit | signal line reports pressed or turned | a person | cable without supply | accepted |
+| FE03 | Encoder cable (X6, board C ↔ E) | short circuit | signal line reports pressed or turned | a person | cable without supply | accepted |
 | FE04 | Piezo | silent | no local alarm | nobody | push, matrix. Test alarm in the web app (E27) shows it | accepted |
-| FE05 | Piezo cable | short circuit | Piezo silent like FE04. R29 limits the current to approx. 50 mA, with the 12 V option to approx. 60 mA, the 5 V circuit stays unaffected | nobody | R29 in the positive line ([connection table](connection_table.md), E06–E09) | accepted (like FE04) |
+| FE05 | Cable X6 to the bridge, piezo supply | short circuit | Piezo silent like FE04. R29 limits the current to approx. 50 mA, with the 12 V option to approx. 60 mA, the 5 V circuit stays unaffected | nobody | R29 in the positive line, on board C before X6 (E229, [connection table](connection_table.md), E06–E09) | accepted (like FE04) |
 
 ## F · Sensors
 

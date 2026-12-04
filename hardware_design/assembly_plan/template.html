@@ -201,7 +201,7 @@ a { color: var(--accent); }
     <div class="tgroup"><span class="tlabel">Build up to prio</span><div class="seg" id="prioSeg"></div>
       <button class="tog" id="optTog" type="button" title="Prepared parts that are fitted only if needed">Options</button>
       <span class="prio-name" id="prioName"></span></div>
-    <div class="tgroup"><span class="tlabel">Groups</span><span id="groupTogs" class="tgroup"></span></div>
+    <div class="tgroup"><span class="tlabel">Boards</span><span id="groupTogs" class="tgroup"></span></div>
     <div class="tgroup"><span class="tlabel">Links</span><span id="kindTogs" class="tgroup"></span></div>
     <div class="tgroup"><span class="tlabel">Routing</span><div class="seg" id="viewSeg"><button type="button" data-v="orthogonal">orthogonal</button><button type="button" data-v="curved">curved</button></div>
       <button class="tog" id="badgesTog" type="button" title="Hide the 5 V and 3.3 V links and show them as a badge on the part">5 V / 3.3 V as badge</button>
@@ -278,7 +278,7 @@ function titleOf(n) {
   return `${n.ref} · ${CONN.has(n.type) && n.sub ? n.sub : shortValue(n) || n.label}`;
 }
 function captionOf(n) {
-  if (CONN.has(n.type)) return (n.value || "").replace(/^Breadboard: .*Main board: /, "").split(/[,(]/)[0].trim();
+  if (CONN.has(n.type)) return (n.value || "").replace(/^Breadboard: .*Board [A-Z]+: /, "").split(/[,(]/)[0].trim();
   return n.sub || n.part || "";
 }
 function fitText(s, n) { const max = Math.max(14, Math.floor((n.w + 44) / 7)); return s.length > max ? s.slice(0, max - 1) + "…" : s; }
@@ -420,7 +420,7 @@ const HIGH_CURRENT_TXT = "Not via the breadboard: its contacts and jumpers usual
 function minPrio(ps) { const d = ps.filter(p => /^\d$/.test(p)).map(Number); return d.length ? String(Math.min(...d)) : (ps.includes("Option") ? "Option" : ps.includes("Spare") ? "Spare" : ""); }
 
 /* ---------- State ---------- */
-const GROUPS = Object.keys(DATA.zones);
+const GROUPS = Object.keys(DATA.boards);   // boards and plates (E229), plus “Out”
 let S = { prio: 6, option: true, groups: Object.fromEntries(GROUPS.map(g => [g, true])), kinds: { power: true, switched: true, signal: true, gnd: false, cable: true }, mode: "fade", view: "orthogonal", badges: false, highCurrent: true, sel: null };
 try { const saved = JSON.parse(localStorage.getItem("assembly_plan") || "null"); if (saved) S = { ...S, ...saved, kinds: { ...S.kinds, ...(saved.kinds || {}) }, sel: null }; } catch (e) {}
 const save = () => { try { localStorage.setItem("assembly_plan", JSON.stringify({ ...S, sel: null })); } catch (e) {} };
@@ -469,11 +469,11 @@ function drawBadges(n) {
 
 /* ---------- Filter ---------- */
 const prioOK = p => /^\d$/.test(p) ? +p <= S.prio : (p === "Option" || p === "Spare") ? S.option : true;
-const partOn = n => prioOK(n.prio || "") && S.groups[n.group];
+const partOn = n => prioOK(n.prio || "") && S.groups[n.board];
 function apply() {
   const linkOn = {}, touched = new Set();
   for (const e of LINKS) {
-    const on = S.kinds[e.kind] && !(S.badges && e.supply) && prioOK(e.prio) && (S.groups[N[e.from].group] || S.groups[N[e.to].group]) && prioOK(N[e.from].prio || "") && prioOK(N[e.to].prio || "");
+    const on = S.kinds[e.kind] && !(S.badges && e.supply) && prioOK(e.prio) && (S.groups[N[e.from].board] || S.groups[N[e.to].board]) && prioOK(N[e.from].prio || "") && prioOK(N[e.to].prio || "");
     linkOn[e.id] = on; if (on) { touched.add(e.from); touched.add(e.to); }
   }
   let focus = null;
@@ -521,11 +521,11 @@ function toolbar() {
   document.getElementById("prioSeg").innerHTML = [1,2,3,4,5,6].map(p => `<button type="button" data-p="${p}" title="${esc(DATA.priorities[p] || "")}">${p}</button>`).join("");
   document.getElementById("prioSeg").onclick = e => { const b = e.target.closest("button"); if (b) { S.prio = +b.dataset.p; apply(); } };
   document.getElementById("optTog").onclick = () => { S.option = !S.option; apply(); };
-  document.getElementById("groupTogs").innerHTML = GROUPS.map(g => `<button type="button" class="tog" data-g="${g}" title="${esc(DATA.zones[g].label)}"><span class="g">${g}</span>${esc(DATA.groups[g] ? DATA.groups[g].split(" and ")[0] : "")}</button>`).join("");
+  document.getElementById("groupTogs").innerHTML = GROUPS.map(g => `<button type="button" class="tog" data-g="${g}" title="${esc(g + " · " + DATA.boards[g])}"><span class="g">${g}</span>${esc(DATA.boards[g])}</button>`).join("");
   document.getElementById("groupTogs").onclick = e => {
     const b = e.target.closest(".tog"); if (!b) return;
     const g = b.dataset.g, allOn = GROUPS.every(x => S.groups[x]);
-    if (allOn) GROUPS.forEach(x => S.groups[x] = x === g);   // first click: only this group
+    if (allOn) GROUPS.forEach(x => S.groups[x] = x === g);   // first click: only this board
     else { S.groups[g] = !S.groups[g]; if (!GROUPS.some(x => S.groups[x])) GROUPS.forEach(x => S.groups[x] = true); }
     apply();
   };
@@ -600,7 +600,7 @@ function partHtml(n) {
   }
   const docs = n.docs ? `<p><a href="${REPO}${n.docs}" target="_blank" rel="noopener">More in the concept</a></p>` : "";
   return `<button class="back" type="button" onclick="select(null)">← Overview</button>
-    <div class="eyebrow">${n.ref ? esc(n.ref) + " · " : ""}Group ${esc(n.group)}</div><h2>${esc(n.ref ? (n.part || n.label) : n.label)}</h2>${n.sub && n.sub !== n.part ? `<div class="sub">${esc(n.sub)}</div>` : ""}
+    <div class="eyebrow">${n.ref ? esc(n.ref) + " · " : ""}Board ${esc(n.board)}${n.group ? " · group " + esc(n.group) : ""}</div><h2>${esc(n.ref ? (n.part || n.label) : n.label)}</h2>${n.sub && n.sub !== n.part ? `<div class="sub">${esc(n.sub)}</div>` : ""}
     <dl class="facts">${n.value ? `<dt>Type</dt><dd>${md(n.value)}</dd>` : ""}${n.form_factor ? `<dt>Form factor</dt><dd>${md(n.form_factor)}</dd>` : ""}
       <dt>Needed from</dt><dd>${prioPill(n.prio) || "–"} <span class="sub">${esc(DATA.priorities[n.prio] || "")}</span></dd>
       ${n.note ? `<dt>Note</dt><dd>${md(n.note)}</dd>` : ""}${n.info ? `<dt>Role</dt><dd>${md(n.info)}</dd>` : ""}</dl>${highCurrentBox(n.high_current || [])}${docs}

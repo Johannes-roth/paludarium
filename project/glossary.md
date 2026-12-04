@@ -55,12 +55,12 @@ Two English words have several meanings here and are never used alone: “level�
 | RTC | RTC (*real-time clock*) | Clock with its own battery, keeps running without power and internet |
 | Rucksack, Rucksackboden | backpack, backpack bottom | The enclosure of the device that hangs beside the tank. The leak sensor lies on its bottom |
 | Schicht (Architektur) | layer | One of the three layers of the [architecture](../software_design/architecture.md): device, home network, cloud. Not the safety layers (Ebene der Sicherheit) |
-| Steuergerät | control unit | The whole device that controls the tank: main board with ESP32, watchdog and switches in the backpack. Not the ESP32 alone, the microcontroller that [decisions](decisions.md) calls “controller” (E4) |
+| Steuergerät | control unit | The whole device that controls the tank: the boards with ESP32, watchdog and switches in the backpack. Not the ESP32 alone, the microcontroller that [decisions](decisions.md) calls “controller” (E4) |
 | Strommesser | current sensor | INA219 module that measures the current of the fogger and the circulation pump |
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
 | Thermostat im Heizer | built-in heater thermostat | The heater switches itself off at approx. 26 °C, without our software. A coarse second limit against water that is too warm |
-| Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder |
+| Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder on the breadboard. In the device the encoder sits on the HMI board (E229) |
 | Überfüllschutz | overfill protection | Level sensor 2, mounted above the target level. Trips only if the target-level sensor fails |
 | Überfüllsensor | overfill sensor | Level sensor 2, the sensor of the overfill protection ([water_level](../hardware_design/sensors/water_level.md)) |
 | Umgebungslicht | ambient light | The light in the room, measured by the light sensor |
@@ -282,7 +282,7 @@ The tags in backticks that say where a value comes from, used at the end of a st
 | German | English | Meaning |
 |---|---|---|
 | Bezug (Bezugsquelle) | source | Where a part is bought, e.g. “Source DigiKey (668-1103-ND)” (E118–E121). Not the column “Relative to” (Bezug) |
-| Endausbau | final assembly | The permanent build: cables that leave the main board get JST-XH connectors (E99) |
+| Endausbau | final assembly | The permanent build: cables that leave a board for a part outside get JST-XH connectors (E99) |
 | Erstaufbau | initial assembly | The first build with the supplied cables on pin headers |
 | Nachbau | clone | Board by another maker built like the original, here the ESP32-S3-DevKitC-1 (E118) |
 | Option (Spalte Prio) | Option | Prepared, fitted only if needed |
@@ -345,7 +345,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | German | English | Meaning |
 |---|---|---|
 | Abblockkondensator | decoupling capacitor | 100 nF directly at the supply pins of a chip |
-| Abgang (nach außen) | outgoing external connection | Supply that leaves the main board to a part outside, e.g. a sensor in the water. Each one has its own fuse or resistor (E103) |
+| Abgang (nach außen) | outgoing external connection | Supply that leaves a board to a part outside, e.g. a sensor in the water. Each one has its own fuse or resistor (E103) |
 | Abschalter (Q8) | cut-off | Transistor that switches the circulation pump off. Without a signal the pump runs |
 | Absicherung | fusing | The fuses of a circuit, their values and their order, e.g. group A “Supply and fusing” |
 | Anschlag (des Messbereichs) | top end (of the measuring range) | Highest value a measurement can show, e.g. approx. 3.2 A at the INA219 (E115). Not the end stop of a row of pages (Anschlag) |
@@ -432,7 +432,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Hohlbuchse | DC barrel socket | Panel-mount socket for a DC barrel connector, e.g. X15, X16 |
 | Hohlstecker | DC barrel connector | |
 | IC-Sockel, Präzisionssockel, gedrehte Kontakte | IC socket, machined-pin socket, turned contacts | |
-| Kabel nach außen | external cable | Cable from a connector X… to a part outside the main board |
+| Kabel nach außen | external cable | Cable from a connector X… to a part outside the boards |
 | Kabelverschraubung | cable gland | |
 | Kaltgerätekabel | IEC power cord | Mains cable with an IEC C13 plug from the wall outlet to the power supply |
 | Kupferbahnen | copper traces | |
@@ -442,9 +442,11 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Lötpunkt, Lötstift | solder pad, solder pin | |
 | Lötstelle, kalte Lötstelle | solder joint, cold solder joint | The soldered connection itself, e.g. one that breaks or does not wet properly |
 | mechanische Verriegelung (Stecker, Tank) | locking, latch | Mechanical lock, e.g. of the power DIN plug or of a reservoir. Not the interlock in the firmware (Verriegelung) |
+| Montageplatte | mounting plate | Plate to which modules are screwed without perfboard: the plate of the loads and the plate of the sensors (E229) |
 | offene Adern | unterminated wires | Cable end without a plug or ferrules, e.g. the power cable of the matrix. Not “open” (that is offen as in not closed) |
 | Pfostenbuchse | IDC socket | |
-| Platine | main board | The perfboard that carries all parts. The ESP32 sits on its own board, the DevKitC |
+| Platine | board | One of the perfboards of the device, one per assembly group (E229): power board, controller board, matrix board, HMI board, small board G. The ESP32 sits on its own board, the DevKitC. There is no main board (E229) |
+| Platinenstecker | board connector | JST-XH connector with cable between two boards, e.g. X25 (E229) |
 | -polig (z. B. 4-polig) | -pin (e.g. 4-pin) | Number of contacts of a connector or pin header |
 | Rastermaß (RM) | pitch | |
 | Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |

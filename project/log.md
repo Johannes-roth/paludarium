@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-04
 
+- **Changed** (issue #260, E229): one perfboard per assembly group instead of the main board, JST-XH between the boards. The [connection table](../hardware_design/connection_table.md#boards-and-board-connectors-e229) names each board and plate with its parts and every board connector (X6, X10, X25–X31) with its pins and what a pulled plug does, its rows run over these connectors, copper traces carry up to 3 A and the star of the ground runs across the boards; the [assembly plan](../hardware_design/assembly_plan/README.md) shows one zone per board and checks that every part sits on exactly one; the [hardware overview](../hardware_design/overview.md), [enclosure](../industrial_design/enclosure.md), [failure_analysis](../hardware_design/failure_analysis.md) (board connectors, accepted case FD07), [encoder](../hardware_design/display_and_controls/encoder.md), [order list](../hardware_design/procurement/order_list.md), [glossary](glossary.md) and [open_questions](open_questions.md) (boards, new item “3.3 V for the EZO-EC”) follow. The piezo connector X24 is gone, the piezo sits on board E.
 - **New** (user): open question on the color depth of the LED matrix for animations in [open_questions](open_questions.md) (4 bits until there are problems, fade test in #267).
 
 ## 2026-12-02
