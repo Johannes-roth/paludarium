@@ -95,8 +95,8 @@ inline constexpr int kHBridgeHeat = 4;
 inline constexpr int kHBridgeEnable = 5;
 // G48 · Prio 2 · GPA6 · Input · Feedback CO2 switch: CO2− via divider, High = valve unpowered, without signal: R66 → Low
 inline constexpr int kCo2SwitchFeedback = 6;
-// E11 · Prio Spare · GPA7 · Output only · free (spare), without signal: –
-inline constexpr int kMcpSpare = 7;
+// E11 · Prio Option · GPA7 · Output only · Piezo 12 V stage (Q7), without signal: R35 → 5 V stage
+inline constexpr int kPiezo12V = 7;
 // F10 · Prio 4 · GPB0 · Input · Level sensor 1 (target level), High = wet, without signal: Pull-up → “wet”
 inline constexpr int kLevelSensor1 = 8;
 // F11 · Prio 4 · GPB1 · Input · Level sensor 2 (overfill protection), High = wet, without signal: Pull-up → “wet”

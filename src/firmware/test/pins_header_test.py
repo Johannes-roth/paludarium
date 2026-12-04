@@ -79,7 +79,7 @@ NAME_WORDS = {
     "kHBridgeHeat": "LPWM",
     "kHBridgeEnable": "R_EN",
     "kCo2SwitchFeedback": "Feedback CO2 switch",
-    "kMcpSpare": "free (spare)",
+    "kPiezo12V": "Piezo 12 V",
     "kLevelSensor1": "Level sensor 1",
     "kLevelSensor2": "Level sensor 2",
     "kLeakSensor": "Leak sensor",

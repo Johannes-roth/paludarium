@@ -69,7 +69,7 @@ MCP_NAMES = {
     "G39": "kHBridgeHeat",
     "G40": "kHBridgeEnable",
     "G48": "kCo2SwitchFeedback",
-    "E11": "kMcpSpare",
+    "E11": "kPiezo12V",
     "F10": "kLevelSensor1",
     "F11": "kLevelSensor2",
     "F12": "kLeakSensor",
