@@ -181,6 +181,7 @@ a { color: var(--accent); }
 .small .lead { fill: none; stroke-width: 1.3; stroke-linecap: round; }
 .small .gs { stroke: var(--gnd); stroke-width: 1.4; stroke-linecap: round; }
 .small .dot { fill: var(--ink); }
+.small .leader { stroke: var(--muted); stroke-width: .6; }
 .small text { font: 600 8px var(--f-mono); fill: var(--ink); paint-order: stroke; stroke: var(--zone); stroke-width: 3px; stroke-linejoin: round; }
 .small text.v { font-weight: 400; fill: var(--muted); }
 .small .hit { fill: transparent; }
@@ -509,6 +510,7 @@ function build() {
    counted from there (dist). In series it lies on the line, a branch leaves the line as a short stub to
    GND or a supply. Without a drawn link (inside a part, or a link shown as a badge) it sits next to its part. */
 const SMALL = DATA.small_items, SMALLPOS = {}, QENDS = {};   // QENDS: emitter and collector ends of transistors in series (B05)
+const TAKEN = [];   // boxes of the small parts drawn so far, so that the stub of a neighboring line takes the other side
 const isGnd = t => /^(GND|[Pp]ower ground|[Ss]ignal ground)$/.test(t);
 const symW = { R: 10, C: 7, D: 7, Q: 9 };
 function symbolOf(it, color, flip, flipY = false) {
@@ -532,10 +534,14 @@ function gndSign(x, y, dx, dy) {
   const px = -dy, py = dx;
   return [[6, 0], [4, 3], [2, 6]].map(([w, o]) => `<line class="gs" x1="${x + dx * o - px * w}" y1="${y + dy * o - py * w}" x2="${x + dx * o + px * w}" y2="${y + dy * o + py * w}"/>`).join("");
 }
+function labelPos(x, y, nx, ny) {
+  // a label at (x, y) that points away in the direction (nx, ny): where the text starts and how it is anchored
+  return { x, y: y + (Math.abs(nx) > 0.6 ? 3 : (ny > 0 ? 8 : -2)), anchor: Math.abs(nx) > 0.6 ? (nx > 0 ? "start" : "end") : "middle" };
+}
 function labelAt(x, y, nx, ny, it, cls = "", extra = "") {
-  const anchor = Math.abs(nx) > 0.6 ? (nx > 0 ? "start" : "end") : "middle";
-  const dy = Math.abs(nx) > 0.6 ? 3 : (ny > 0 ? 8 : -2);
-  return `<text class="${cls}" x="${x}" y="${y + dy}" text-anchor="${anchor}">${esc(it.ref)} <tspan class="v">${esc(it.value)}${esc(extra)}</tspan></text>`;
+  // class "lab": declutter() may move it, data-* keep the point and the direction it was placed with
+  const l = labelPos(x, y, nx, ny);
+  return `<text class="lab ${cls}" x="${l.x}" y="${l.y}" text-anchor="${l.anchor}" data-x="${x}" data-y="${y}" data-nx="${nx}" data-ny="${ny}">${esc(it.ref)} <tspan class="v">${esc(it.value)}${esc(extra)}</tspan></text>`;
 }
 function smallG(it, at, body, cx, cy) {
   SMALLPOS[it.ref] = { x: cx, y: cy };
@@ -544,20 +550,35 @@ function smallG(it, at, body, cx, cy) {
     `<circle class="ring" cx="${cx}" cy="${cy}" r="12"/><circle class="hit" cx="${cx}" cy="${cy}" r="12"/></g>`;
 }
 function drawOnLine(it, e, path, L, s, color, crowd) {
-  const p = path.getPointAtLength(s), a = path.getPointAtLength(Math.max(0, s - 2)), b = path.getPointAtLength(Math.min(L, s + 2));
-  let ux = b.x - a.x, uy = b.y - a.y; const len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
-  if (S.view === "orthogonal") [ux, uy] = Math.abs(ux) >= Math.abs(uy) ? [Math.sign(ux), 0] : [0, Math.sign(uy)];   // straight also in a bend
-  if (it.end === e.from) { ux = -ux; uy = -uy; }          // +x of the symbol toward the end of the item
-  let nx = -uy, ny = ux;                                   // across the line: up or left first, where there is room
-  if (ny > 0.01 || (Math.abs(ny) <= 0.01 && nx > 0)) { nx = -nx; ny = -ny; }
-  if (crowd(p.x + nx * 4, p.y + ny * 4, p.x + nx * 40, p.y + ny * 40, e.id) > crowd(p.x - nx * 4, p.y - ny * 4, p.x - nx * 40, p.y - ny * 40, e.id)) { nx = -nx; ny = -ny; }
-  const deg = Math.atan2(uy, ux) * 180 / Math.PI;
+  const at = s => {
+    const p = path.getPointAtLength(s), a = path.getPointAtLength(Math.max(0, s - 2)), b = path.getPointAtLength(Math.min(L, s + 2));
+    let ux = b.x - a.x, uy = b.y - a.y; const len = Math.hypot(ux, uy) || 1; ux /= len; uy /= len;
+    if (S.view === "orthogonal") [ux, uy] = Math.abs(ux) >= Math.abs(uy) ? [Math.sign(ux), 0] : [0, Math.sign(uy)];   // straight also in a bend
+    if (it.end === e.from) { ux = -ux; uy = -uy; }          // +x of the symbol toward the end of the item
+    let nx = -uy, ny = ux;                                   // across the line: up or left first, where there is room
+    if (ny > 0.01 || (Math.abs(ny) <= 0.01 && nx > 0)) { nx = -nx; ny = -ny; }
+    return { p, ux, uy, nx, ny };
+  };
+  // the freer side; a branch whose stub would still meet something may also move a little along its line
+  // (issue #282: stubs of parallel lines at the same height)
+  let best = null;
+  for (const ds of it.role === "branch" ? [0, 13, -13] : [0]) {
+    const s2 = Math.min(L - 8, Math.max(8, s + ds)), o = at(s2), { p, ux, uy } = o;
+    for (const side of [1, -1]) {
+      const nx = o.nx * side, ny = o.ny * side;
+      const v = crowd(p.x + nx * 4, p.y + ny * 4, p.x + nx * 40, p.y + ny * 40, e.id, p, ux, uy) + (ds ? 0.6 : 0) + (side < 0 ? 0.1 : 0);
+      if (!best || v < best.v) best = { v, p, ux, uy, nx, ny };
+    }
+    if (best.v < 0.5) break;
+  }
+  const { p, ux, uy, nx, ny } = best, deg = Math.atan2(uy, ux) * 180 / Math.PI;
   if (it.role === "branch") return drawStub(it, p, nx, ny, ux, uy, color);
   return drawInLine(it, p, nx, ny, ux, uy, deg, color);
 }
 function drawStub(it, p, nx, ny, ux, uy, color) {
   // a branch: a short stub from the point p across the line (nx, ny), the part on it, ground or the target at its end
   const L2 = 40, cx = p.x + nx * L2 / 2, cy = p.y + ny * L2 / 2, ex = p.x + nx * L2, ey = p.y + ny * L2;
+  TAKEN.push([Math.min(p.x + nx * 4, ex) - 6, Math.min(p.y + ny * 4, ey) - 6, Math.max(p.x + nx * 4, ex) + 6, Math.max(p.y + ny * 4, ey) + 6]);
   const sdeg = Math.atan2(ny, nx) * 180 / Math.PI;
   const end = isGnd(it.target) ? gndSign(ex, ey, nx, ny)
     : `<text x="${ex + nx * 4}" y="${ey + ny * 4 + (Math.abs(ny) > 0.6 ? (ny > 0 ? 7 : -1) : 3)}" text-anchor="${Math.abs(nx) > 0.6 ? (nx > 0 ? "start" : "end") : "middle"}">${esc(it.target.replace(/`/g, ""))}</text>`;
@@ -569,6 +590,7 @@ function drawStub(it, p, nx, ny, ux, uy, color) {
 function drawInLine(it, p, nx, ny, ux, uy, deg, color) {
   // transistor: base toward the end if base_end (B12: Q4 base via R9 from U2), emitter on the side of the stubs
   const fx = it.kind === "Q" && it.base_end ? -1 : 1, fy = (-uy * nx + ux * ny) < 0;
+  TAKEN.push([p.x - 10, p.y - 10, p.x + 10, p.y + 10]);
   let body = `<g transform="translate(${p.x},${p.y}) rotate(${deg})">${it.kind === "Q" ? symbolOf(it, color, fx < 0, fy) : symbolOf(it, color, it.cathode === "away")}</g>`;
   if (it.kind === "Q") {   // emitter to GND; to another transistor (B05: Q2 → Q3) or a part at the emitter (E09: R31) is drawn later
     const x0 = p.x + ux * 3 * fx + nx * 6.5, y0 = p.y + uy * 3 * fx + ny * 6.5, x1 = x0 + nx * 9, y1 = y0 + ny * 9;
@@ -622,6 +644,7 @@ function renderSmall() {
   const g = document.getElementById("small");
   for (const k in SMALLPOS) delete SMALLPOS[k];
   for (const k in QENDS) delete QENDS[k];
+  TAKEN.length = 0;
   if (!S.small) { g.innerHTML = ""; return; }
   // what a stub would cross: other links and parts
   const segs = [];
@@ -629,18 +652,25 @@ function renderSmall() {
     const r = S.view === "orthogonal" ? (S.badges ? e.route_badges : e.route) : null;
     if (r && document.querySelector(`.link[data-id="${e.id}"]`)) for (let i = 1; i < r.length; i++) segs.push([r[i - 1], r[i], e.id]);
   }
-  const crowd = (x1, y1, x2, y2, own) => {
-    const b = [Math.min(x1, x2) - 2, Math.min(y1, y2) - 2, Math.max(x1, x2) + 2, Math.max(y1, y2) + 2];
-    return segs.filter(([p, q, id]) => id !== own && Math.max(p[0], q[0]) >= b[0] && Math.min(p[0], q[0]) <= b[2] && Math.max(p[1], q[1]) >= b[1] && Math.min(p[1], q[1]) <= b[3]).length +
-      5 * Object.values(N).filter(n => n.x - 4 < b[2] && n.x + n.w + 4 > b[0] && n.y - 4 < b[3] && n.y + n.h + 4 > b[1]).length;
+  const crowd = (x1, y1, x2, y2, own, at, ux, uy) => {
+    // a stub (x1, y1) → (x2, y2) with the room of its symbol on both sides; the link's own segments count too
+    // (in a bend the stub would run along its own line, issue #282), except the one it starts on
+    const b = [Math.min(x1, x2) - 6, Math.min(y1, y2) - 6, Math.max(x1, x2) + 6, Math.max(y1, y2) + 6];
+    const startsOn = (p, q) => at && Math.abs(q[0] - p[0]) * Math.abs(uy) + Math.abs(q[1] - p[1]) * Math.abs(ux) < 0.5 &&   // parallel to the line at the item
+      at.x >= Math.min(p[0], q[0]) - 1 && at.x <= Math.max(p[0], q[0]) + 1 && at.y >= Math.min(p[1], q[1]) - 1 && at.y <= Math.max(p[1], q[1]) + 1;
+    return segs.filter(([p, q, id]) => !(id === own && startsOn(p, q)) && Math.max(p[0], q[0]) >= b[0] && Math.min(p[0], q[0]) <= b[2] && Math.max(p[1], q[1]) >= b[1] && Math.min(p[1], q[1]) <= b[3]).length +
+      5 * Object.values(N).filter(n => n.x - 4 < b[2] && n.x + n.w + 4 > b[0] && n.y - 4 < b[3] && n.y + n.h + 4 > b[1]).length +
+      5 * TAKEN.filter(t => t[0] < b[2] && t[2] > b[0] && t[1] < b[3] && t[3] > b[1]).length;
   };
-  const byLink = {}, local = {}, out = [];
+  const byLink = {}, local = {}, out = [], localAt = {};   // localAt: the part whose list an item is in
+  const toLocal = (it, at) => { localAt[it.ref] = at; (local[at] ||= []).push(it); };
   const atEmitter = [];
   for (const it of Object.values(SMALL)) {
     if (it.emitter_of && it.link && document.querySelector(`.link[data-id="${it.link}"]`)) atEmitter.push(it);
     else if (it.link && document.querySelector(`.link[data-id="${it.link}"]`)) (byLink[it.link] ||= []).push(it);
     else (local[it.at || it.end] ||= []).push(it);
   }
+  for (const [at, its] of Object.entries(local)) for (const it of its) localAt[it.ref] = at;
   const placeLink = (id, its, pins = {}) => {
     const e = LINKS.find(x => x.id === id), path = document.querySelector(`.link[data-id="${id}"] path.vis`), L = path.getTotalLength();
     const fromIts = its.filter(it => it.end === e.from).sort((a, b) => a.dist - b.dist);
@@ -649,15 +679,19 @@ function renderSmall() {
     // a pinned item (pins: distance from its end) goes there, if that is not nearer to the end than its place
     const F = 24, labelW = it => (it.ref.length + 1 + it.value.length) * 4.9 + 14;
     const across = s => { const a = path.getPointAtLength(Math.max(0, s - 2)), b = path.getPointAtLength(Math.min(L, s + 2)); return Math.abs(b.x - a.x) > Math.abs(b.y - a.y); };
-    const walk = (list, sign) => { let s = F; return list.map(it => { if (pins[it.ref] > s) s = pins[it.ref]; const at = sign > 0 ? s : L - s; s += across(at) ? labelW(it) : 28; return [it, at]; }); };
-    const a1 = walk(fromIts, 1), a2 = walk(toIts, -1), pos = [];
+    // not in a bend: there the symbol would lie on both pieces of the line (issue #282)
+    const r = S.view === "orthogonal" ? (S.badges ? e.route_badges : e.route) : null, bends = [];
+    if (r) { let acc = 0; for (let i = 1; i < r.length - 1; i++) { acc += Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]); bends.push(acc); } }
+    const nearBend = at => bends.some(c => Math.abs(c - at) < 13);
+    const walk = (list, sign) => { let s = F; return list.map(it => {
+      if (pins[it.ref] > s) s = pins[it.ref];
+      for (let k = 0; k < 8 && nearBend(sign > 0 ? s : L - s); k++) s += 4;
+      const at = sign > 0 ? s : L - s; s += across(at) ? labelW(it) : 28; return [it, at]; }); };
+    const a1 = walk(fromIts, 1), a2 = walk(toIts, -1);
     const last1 = a1.length ? a1[a1.length - 1][1] : 0, last2 = a2.length ? a2[a2.length - 1][1] : L;
-    if (last1 + 20 <= last2 && last1 <= L - 12 && last2 >= 12) pos.push(...a1, ...a2);
-    else {   // short link: spread evenly, the order stays
-      const all = fromIts.concat(toIts.slice().reverse());
-      all.forEach((it, k) => pos.push([it, L * (k + 1) / (all.length + 1)]));
-    }
-    return { e, path, L, pos };
+    // too short for the room of its labels (issue #282): the items go as a list next to the part
+    const fits = last1 + 20 <= last2 && last1 <= L - 12 && last2 >= 12;
+    return { e, path, L, pos: [...a1, ...a2], fits, order: fromIts.concat(toIts.slice().reverse()) };
   };
   const placed = {};
   for (const [id, its] of Object.entries(byLink)) placed[id] = placeLink(id, its);
@@ -672,12 +706,25 @@ function renderSmall() {
     for (let s = 0; s <= B.L; s += 1) { const pb = B.path.getPointAtLength(s), d = Math.hypot(pb.x - pa.x, pb.y - pa.y); if (d < bd) { bd = d; best = s; } }
     placed[q.link] = placeLink(q.link, byLink[q.link], { [q.ref]: q.end === B.e.from ? best : B.L - best });
   }
-  for (const { e, path, L, pos } of Object.values(placed)) for (const [it, s] of pos) out.push(drawOnLine(it, e, path, L, s, colorOf(e), crowd));
+  for (const [id, P] of Object.entries(placed)) if (!P.fits) {
+    // the list sits at the end most of its items are near, in the order of the line from the other end
+    const nTo = P.order.filter(it => it.end !== P.e.from).length, at = nTo * 2 >= P.order.length ? P.e.to : P.e.from;
+    (at === P.e.to ? P.order : P.order.slice().reverse()).forEach(it => toLocal(it, at));
+    delete placed[id];
+  }
+  // a part at the emitter of a transistor that stands in a list goes into the list too
+  for (const it of atEmitter) if (localAt[it.emitter_of]) toLocal(it, localAt[it.emitter_of]);
+  // the lists first, so that the stubs on the lines keep clear of them
   for (const [at, its] of Object.entries(local)) if (N[at]) { const side = localSide(N[at], its.length); its.forEach((it, k) => out.push(drawLocal(it, N[at], k, side))); }
+  g.innerHTML = out.join("");   // measured, so that the stubs on the lines keep clear of their rows
+  for (const el of g.querySelectorAll("g.small")) { const r = el.getBBox(); TAKEN.push([r.x - 2, r.y - 2, r.x + r.width + 2, r.y + r.height + 2]); }
+  // the parts in the lines first, then the branches: a stub keeps clear of what lies in a neighboring line
+  for (const branch of [false, true]) for (const { e, path, L, pos } of Object.values(placed))
+    for (const [it, s] of pos) if ((it.role === "branch") === branch) out.push(drawOnLine(it, e, path, L, s, colorOf(e), crowd));
   for (const it of atEmitter) {   // a part at the emitter of a transistor (E09: R31 to `+12V_F1`): on a stub from the emitter
     const q = QENDS[it.emitter_of];
     // the label away from the base, where the parts of the base sit
-    if (q) { const [nx, ny] = q.n; out.push(drawStub(it, { x: q.e[0], y: q.e[1] }, nx, ny, q.b[0], q.b[1], q.color)); }
+    if (q && !localAt[it.emitter_of]) { const [nx, ny] = q.n; out.push(drawStub(it, { x: q.e[0], y: q.e[1] }, nx, ny, q.b[0], q.b[1], q.color)); }
   }
   // emitter of one transistor to the collector of another (B05: Q2 → Q3 = AND) as a wire of its own;
   // if one of them is not drawn, a text at the end that is
@@ -696,6 +743,37 @@ function renderSmall() {
     }
   }
   g.innerHTML = out.join("");
+  declutter(g);
+}
+function declutter(g) {
+  // labels of neighboring lines must not cover each other or another symbol (issue #282): each label in turn
+  // stays where it is if that is free, otherwise it moves further out or to the other side of its symbol,
+  // to the place with the least overlap. A label moved further out gets a thin leader to its symbol.
+  const box = r => [r.x - 1, r.y - 1, r.x + r.width + 1, r.y + r.height + 1];
+  const ov = (a, b) => Math.max(0, Math.min(a[2], b[2]) - Math.max(a[0], b[0])) * Math.max(0, Math.min(a[3], b[3]) - Math.max(a[1], b[1]));
+  const fixed = [];   // what stays: symbols, parts, texts that are not labels (lists, targets of stubs)
+  for (const [ref, q] of Object.entries(SMALLPOS)) fixed.push({ ref, b: [q.x - 9, q.y - 9, q.x + 9, q.y + 9] });
+  for (const n of Object.values(N)) fixed.push({ b: [n.x, n.y, n.x + n.w, n.y + n.h] });
+  for (const t of g.querySelectorAll("g.small > text:not(.lab)")) fixed.push({ ref: t.parentNode.dataset.ref, b: box(t.getBBox()) });
+  const done = [];
+  for (const t of g.querySelectorAll("text.lab")) {
+    const ref = t.parentNode.dataset.ref, c = SMALLPOS[ref];
+    const cost = b => fixed.reduce((s, f) => s + (f.ref === ref ? 0 : ov(b, f.b)), 0) + done.reduce((s, d) => s + ov(b, d), 0);
+    const x = +t.dataset.x, y = +t.dataset.y, nx = +t.dataset.nx, ny = +t.dataset.ny;
+    const put = (px, py, dx, dy) => { const l = labelPos(px, py, dx, dy); t.setAttribute("x", l.x); t.setAttribute("y", l.y); t.setAttribute("text-anchor", l.anchor); return box(t.getBBox()); };
+    let best = null;
+    // further out (k), mirrored at the symbol (side -1: on the other side of the line or the stub), shifted sideways (m)
+    search: for (const m of [0, 11, -11, 22, -22]) for (const k of [0, 1, 2, 3]) for (const side of [1, -1]) {
+      const px = side > 0 ? x : 2 * c.x - x, py = side > 0 ? y : 2 * c.y - y, dx = nx * side, dy = ny * side;
+      const qx = px + dx * k * 9 - dy * m, qy = py + dy * k * 9 + dx * m;
+      const b = put(qx, qy, dx, dy), v = cost(b) + k * 2 + Math.abs(m) / 5 + (side < 0 ? 1 : 0);
+      if (!best || v < best.v) best = { v, qx, qy, dx, dy, moved: k || m, b };
+      if (v < 6) break search;   // free, apart from the penalty for moving
+    }
+    put(best.qx, best.qy, best.dx, best.dy);
+    if (best.moved) t.insertAdjacentHTML("beforebegin", `<line class="leader" x1="${c.x + best.dx * 9}" y1="${c.y + best.dy * 9}" x2="${best.qx}" y2="${best.qy}"/>`);
+    done.push(best.b);
+  }
 }
 
 function orthoPath(p) {
@@ -924,7 +1002,7 @@ function intro() {
     <span class="sw dot" style="border-color:var(--cable)"></span><span>Cable to a device outside</span>
     <span class="sw border" style="border-color:var(--w12)"></span><span><b>Red border: from approx. 3 A, as wire.</b> Not over a copper trace of a board and not over a board connector, but as wire with the cross-section of the connection from solder pad to solder pad (E86, E229). Switch “wire from 3 A”</span>
     <span class="bdg hi">⏚</span><span>Ground with approx. 3 A or more, also as wire</span>
-    <span class="bdg">R</span><span><b>Switch “Small parts”:</b> every resistor, capacitor, diode and small transistor in its line. On the line: in series, in the order in which it is soldered. On a short stub: a branch to GND (⏚), to a supply or to another pin. Next to a part: it sits between two pins of that part, without a line of its own</span></div>
+    <span class="bdg">R</span><span><b>Switch “Small parts”:</b> every resistor, capacitor, diode and small transistor in its line. On the line: in series, in the order in which it is soldered. On a short stub: a branch to GND (⏚), to a supply or to another pin. Next to a part, as a list: it sits between two pins of that part, without a line of its own, or its line is too short for the labels</span></div>
   <p class="sub">The plan shows the target state of the device. A test setup (breadboard, supplied cables) is not drawn.</p>
   <p class="sub">Thick lines are power wires, the thickness follows the cross-section. A dot on a chip marks the pin. Where links run together for a stretch, they belong to the same net, e.g. the same pin or the 5 V distribution.</p>
   <h3>Build by prio</h3><p>The numbers at the top dim what is added only in later stages (project plan, file project/project_plan.md).</p>
