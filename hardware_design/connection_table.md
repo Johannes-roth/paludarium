@@ -2,8 +2,8 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-12-04
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230]
+updated: 2026-12-05
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231]
 ---
 # Connection table
 
@@ -709,7 +709,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 - **Signal ground:** from X2 minus as its own wire to U1 GND (A07). From U1 GND to the watchdog on the power board, as a wire to X5 minus (matrix, D19) and over X31 and X25 to board C. Board C passes it on to D (X26, X27), E (X6, X10), G (X28, X29, X30) and over the sensor cables to the plate of the sensors.
 - **Power ground:** from X2 minus as wire 2.5 mm² to the plate of the loads, along the terminals of the modules (A18). The circulation pump returns by wire to U1 GND (G19). On board G the grounds of the pumps, of C14 and of the fan go by wire to U12 GND or to the power ground (G20, G26, G32, G47), never to the signal ground of board G.
 - **They meet only at X2 minus.** Board G carries both grounds, they are not connected on it.
-- **Above approx. 1 A** only X5 (matrix, up to 1.5 A after issue [#272](https://github.com/Johannes-roth/paludarium/issues/272)) and X18, X19 (pumps, up to 1.8 A, at start 2.5 A) carry current over JST-XH, all below 3 A. A board connector carries at most approx. 0.6 A (X31). A share of the matrix current flows back over the GND pins of the HUB75 cable, board D, X26, X27, board C and X31 to U1 instead of over X5 minus: the open question “Matrix current over the signal ground” in [open_questions](../project/open_questions.md).
+- **Above approx. 1 A** only X5 (matrix, up to approx. 1.5 A, E231) and X18, X19 (pumps, up to 1.8 A, at start 2.5 A) carry current over JST-XH, all below 3 A. A board connector carries at most approx. 0.6 A (X31). A share of the matrix current flows back over the GND pins of the HUB75 cable, board D, X26, X27, board C and X31 to U1 instead of over X5 minus: the open question “Matrix current over the signal ground” in [open_questions](../project/open_questions.md).
 
 ### Parts of the board connectors
 

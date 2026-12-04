@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-05
 
-- **Decided** (user, issue #272): [E231](decisions.md), the current limit of the matrix is approx. 1.5 A instead of 1 A ([FW-H05](../software_design/requirements/firmware.md#fw-h05), changes E228); [power_supply](../hardware_design/power_supply.md) (F1, F8, scenario “Summer, usual”), [led_matrix](../hardware_design/display_and_controls/led_matrix.md#supply) and D19 in the [connection table](../hardware_design/connection_table.md) follow. The code follows in its own PR.
+- **Decided** (user, issue #272): [E231](decisions.md), the current limit of the matrix is approx. 1.5 A instead of 1 A ([FW-H05](../software_design/requirements/firmware.md#fw-h05), changes E228); [power_supply](../hardware_design/power_supply.md) (F1, F8, scenario “Summer, usual”), [led_matrix](../hardware_design/display_and_controls/led_matrix.md#supply) and D19 in the [connection table](../hardware_design/connection_table.md) follow. The code follows in its own PR. After the review: the connection table has the new date, the reason of E231 says the 1 A matched E86, led_matrix dates the old limit by E231; [open_questions](open_questions.md) has two findings for the documentation review (criterion of FW-H05, “up to approx. 1 A” at the signal ground).
 
 ## 2026-12-04
 
