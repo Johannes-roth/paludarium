@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Operation on the device following Calm Tech: what you can do on the device, the three states of the display, the status pixels and the LED matrix."
-decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116, E176, E180, E186]
+decisions: [E12, E13, E14, E38, E50, E51, E53, E64, E116, E176, E180, E186, E233]
 ---
 # Operation on the device
 
@@ -61,7 +61,7 @@ On the device there is only what you need on site. In daily use the web app is t
 
 **No separate status LED** next to the matrix, for design reasons (E12). **Deliberately accepted:** If the matrix itself fails (panel, cable, driver), the device shows nothing at all locally any more and does not notice it either. Then push and the piezo (sounder, [sound_design](sound_design.md)) remain, and the alive-signal monitor in the cloud notices when the whole device goes silent. For debugging with the enclosure open, the RGB LED on the ESP32 board is enough.
 
-**Matrix when the firmware hangs:** What it then shows (frozen image or a stuck row) is checked on the prototype (issue [#176](https://github.com/Johannes-roth/paludarium/issues/176)). If the ESP32 holds OE (*Output Enable*, the signal that turns on the LEDs of the matrix), one row can light up brightly until the restart by the watchdog ([WD-03](../software_design/requirements/watchdog.md#wd-03), [led_matrix](../hardware_design/display_and_controls/led_matrix.md)).
+**Matrix when the firmware crashes:** The matrix goes dark. On every crash (panic) the firmware first drives OE (*Output Enable*, the signal that turns on the LEDs of the matrix) to “off”, before the ESP32 halts and waits for the restart by the watchdog (E233, [FW-S60](../software_design/requirements/firmware.md#fw-s60), [WD-03](../software_design/requirements/watchdog.md#wd-03)). Without it, one row lit brightly until the restart (breadboard, issue [#176](https://github.com/Johannes-roth/paludarium/issues/176), [led_matrix](../hardware_design/display_and_controls/led_matrix.md#safe-state-on-crash)).
 
 **Matrix without 3.3 V (E116):** If the 3.3 V regulator of the DevKitC fails or the DevKitC is pulled while powered, one row can light up permanently. This is deliberately accepted. **Operating note:** If one row is bright and nothing moves, briefly disconnect the device from power, open the enclosure, pull the matrix connector X5 and plug the device in again. The circulation pump then keeps running, the matrix stays dark until the repair.
 

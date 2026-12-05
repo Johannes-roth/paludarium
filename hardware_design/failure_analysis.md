@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233]
 ---
 # Failure analysis
 
@@ -201,7 +201,7 @@ Every assembly group has a board of its own, JST-XH cables connect them ([connec
 | No. | Part | Failure | Consequence in the tank | Who notices? | What protects? | Rating |
 |---|---|---|---|---|---|---|
 | FD01 | Matrix, cable, 74HCT245 | dark | no local display | nobody (the device does not notice) | push and piezo remain | accepted ([device_use](../ux_design/device_use.md)) |
-| FD02 | Matrix | row stays on during a crash | 64 times the brightness on one row | watchdog: enable gone at once, restart only later ([WD-02](../software_design/requirements/watchdog.md#wd-02), [WD-03](../software_design/requirements/watchdog.md#wd-03)). If the ESP32 hangs with OE active at Low, the row can therefore light until that restart. The watchdogs in ESP-IDF restart earlier for most hangs | pull-up at OE (E90) | ok |
+| FD02 | Matrix | row stays on during a crash | 64 times the brightness on one row | watchdog: enable gone at once, restart only later ([WD-02](../software_design/requirements/watchdog.md#wd-02), [WD-03](../software_design/requirements/watchdog.md#wd-03)). On a crash the ESP32 halts (E146), the task watchdog of ESP-IDF turns a hang into a panic | pull-up at OE (E90); on every panic the firmware drives OE High first (E233, [FW-S60](../software_design/requirements/firmware.md#fw-s60)). Open: a stream that stops without a panic ([open_questions](../project/open_questions.md#firmware-and-operation)) | ok |
 | FD03 | Power cable of the matrix | short circuit (condensation in the bridge) | so far: whole 5 V circuit collapses, ESP32, watchdog and circulation pump off | so far the alive-signal monitor | with MA5: F8 disconnects only the matrix | Gap → MA5 |
 | FD04 | HUB75 pin 8 is GND | level shifter drives against ground | – | – | Measured on 28.10.2026: pin 8 is GND. The address line E and JP1 are dropped since E108, pin 8 is also connected to GND on board D (D15) | ok |
 | FD05 | Matrix without 3.3 V (3.3 V regulator off, or DevKitC pulled while powered) | R20 no longer holds OE high, the level shifters keep running at 5 V | One row lights brightly all the time, up to approx. 2 A. Light in the bedroom, the panel can be damaged if it lights for longer | a person. Silent in the device (the piezo is connected to the ESP32) | Operating note: disconnect the device from power briefly, unplug X5, plug it back in, the circulation pump keeps running (E116). Plug and unplug the DevKitC only when unpowered (D14) | accepted (E116) |
