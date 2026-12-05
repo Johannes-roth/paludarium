@@ -7,7 +7,11 @@ target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
 
 # FW-S60 (E233): every call of esp_panic_handler goes first to
 # __wrap_esp_panic_handler in matrix.cpp, which switches the matrix dark.
-target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=esp_panic_handler")
+# -u keeps the wrapper in the link even if nothing calls it: without the
+# --wrap its call of __real_esp_panic_handler is then undefined and the build
+# fails, instead of dropping the hook without a word.
+target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=esp_panic_handler"
+                                                 "-Wl,-u,__wrap_esp_panic_handler")
 
 # Issue #237: pins.h must match the connection table. This check runs in every
 # build, also on the computer that builds the firmware to flash, and stops it

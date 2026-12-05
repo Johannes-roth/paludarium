@@ -73,10 +73,11 @@ void on_shutdown() { hold_oe_high(); }
 
 }  // namespace
 
-// FW-S60 (E233): OE High by the registers of the GPIO, from the panic. No
-// driver call and no code in flash: the panic may come while the flash
-// cache is off. The level is set before OE leaves the LCD output, so the pin
-// never passes through Low.
+// FW-S60 (E233): OE High by the registers of the GPIO, from the panic. Only
+// register writes, no driver call and no lock. It sits in IRAM so that it
+// still runs if a later setting moves the panic handler into IRAM
+// (CONFIG_ESP_PANIC_HANDLER_IRAM). The level is set before OE leaves the LCD
+// output, so the pin never passes through Low.
 IRAM_ATTR void hold_oe_high_on_panic() {
   if (!oe_is_output) return;
   constexpr std::uint32_t kBit = 1UL << (pins::kMatrixOe - 32);
@@ -234,8 +235,8 @@ Status status() { return state; }
 // here (main/CMakeLists.txt, --wrap). Every way into a panic passes it: an
 // exception, abort(), the task watchdog with CONFIG_ESP_TASK_WDT_PANIC and
 // the interrupt watchdog. It runs before the core dump and before ESP-IDF
-// resets the LCD peripheral and halts (FW-S18), which left one row lit at
-// 1.2 A (#176). The argument is ESP-IDF's panic_info_t, passed on unread.
+// resets the DMA and halts (FW-S18): the output stopped with OE Low and left
+// one row lit at 1.2 A (#176). The argument is ESP-IDF's panic_info_t, passed on unread.
 extern "C" void __real_esp_panic_handler(void* info);
 extern "C" IRAM_ATTR void __wrap_esp_panic_handler(void* info) {
   matrix::hold_oe_high_on_panic();
