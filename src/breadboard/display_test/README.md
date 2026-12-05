@@ -47,7 +47,7 @@ Brightness, clock speed, clock phase, color depth and row offset are kept over a
 - **`w`:** does the image flicker while Wi-Fi scans? A scan is mostly receiving: it answers the question of #138 (Wi-Fi and Matter at the same time) only in part, so that item stays open until the firmware runs with Wi-Fi and Matter.
 - **RGB LED of the board:** if it flickers in color while the matrix runs, it sits on GPIO48 (matrix B) and not on GPIO38: then the check (2) of group C in the connection table applies (#139).
 - **Start:** does a row flash briefly at power-on or after a restart with `s`, `c`, `g` or `z`? The firmware must not do that (FW-H05). The library hands OE to the DMA output before the stream runs, so it may.
-- **Row register:** at start, does a second row light up for a moment? An old “1” in the row register is shifted out within the first image (led_matrix.md, “As determined on the module”).
+- **Row register:** at start, does a second row light up for a moment? An old “1” in the row register is shifted out within the first image ([data sheet](../../../hardware_design/display_and_controls/houkem_p125_panel.md#drive), “Clear the row register at start”).
 - **Current:** images 0, 1, 9 and 1 with `l`, measured in the +5 V line of the matrix. Note the clock with every value: up to 10 MHz OE lights 24 of 32 clocks per row, from 16 MHz only 16 (longer latch blanking), so the current differs. FW-H05 caps the firmware at about 1.5 A (E231), the sketch does not: it measures what the panel draws.
 
 Results under the Arduino core 3.x (ESP-IDF 5.x) do not carry over to the firmware (ESP-IDF 6.0.2) without checking: the library has its own code paths for ESP-IDF 6. Note the versions with the results in #138.
