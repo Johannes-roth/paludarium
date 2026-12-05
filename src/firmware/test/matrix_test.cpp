@@ -157,8 +157,8 @@ TEST(MatrixCurrent, FW_H05_measurements_at_4_bits_are_not_assumed) {
 }
 
 TEST(MatrixCurrent, FW_H05_full_white_over_the_whole_row_is_about_1_43_a) {
-  // The model at 4 bits; measured, a straight line through the
-  // measurements gives about 0.95 A (data sheet houkem_p125_panel.md, "Supply").
+  // The model at 4 bits; extrapolated from the measurements about 0.95 A
+  // (data sheet houkem_p125_panel.md, "Supply").
   EXPECT_NEAR(estimated_current_a(1.0, kRowClocks), 1.43, 0.01);
 }
 
