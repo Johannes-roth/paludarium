@@ -42,4 +42,8 @@ void show(const logic::matrix::Frame& frame, int oe_clocks,
 
 Status status();
 
+// FW-S60 (E233): drives OE High (dark) by the registers of the GPIO. Safe in
+// the panic handler: in IRAM, no driver, no lock. Called only from there.
+void hold_oe_high_on_panic();
+
 }  // namespace matrix
