@@ -10,6 +10,7 @@
 
 #include "ESP32-HUB75-MatrixPanel-I2S-DMA.h"
 #include "driver/gpio.h"
+#include "esp_attr.h"
 #include "esp_rom_gpio.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -19,6 +20,7 @@
 #include "logic/matrix_test_images.h"
 #include "pins.h"
 #include "soc/gpio_sig_map.h"
+#include "soc/gpio_struct.h"
 
 namespace matrix {
 
@@ -48,6 +50,13 @@ static_assert(lm::kLatchBlanking <= MAX_LAT_BLANKING, "latch blanking out of ran
 MatrixPanel_I2S_DMA* panel = nullptr;
 Status state;
 
+// FW-S60: true once start() has made OE a GPIO output. Before that OE is an
+// input and R20 holds it High (E90), the panic hook leaves it alone.
+volatile bool oe_is_output = false;
+
+static_assert(pins::kMatrixOe >= 32 && pins::kMatrixOe < 49,
+              "the panic hook writes OE in the second bank of GPIO registers");
+
 // OE back to a plain GPIO, driven High (dark).
 void hold_oe_high() {
   gpio_set_level(static_cast<gpio_num_t>(pins::kMatrixOe), 1);
@@ -61,6 +70,24 @@ void hold_oe_high() {
 // brighter than in operation (led_matrix.md, "Safe state on crash"). A
 // reset over EN or a brownout resets everything, R20 then holds OE High.
 void on_shutdown() { hold_oe_high(); }
+
+}  // namespace
+
+// FW-S60 (E233): OE High by the registers of the GPIO, from the panic. No
+// driver call and no code in flash: the panic may come while the flash
+// cache is off. The level is set before OE leaves the LCD output, so the pin
+// never passes through Low.
+IRAM_ATTR void hold_oe_high_on_panic() {
+  if (!oe_is_output) return;
+  constexpr std::uint32_t kBit = 1UL << (pins::kMatrixOe - 32);
+  GPIO.out1_w1ts.val = kBit;
+  GPIO.enable1_w1ts.val = kBit;
+  GPIO.func_out_sel_cfg[pins::kMatrixOe].oen_sel = 1;  // enable from GPIO_ENABLE
+  GPIO.func_out_sel_cfg[pins::kMatrixOe].inv_sel = 0;
+  GPIO.func_out_sel_cfg[pins::kMatrixOe].func_sel = SIG_GPIO_OUT_IDX;
+}
+
+namespace {
 
 std::uint64_t uptime_ms() { return static_cast<std::uint64_t>(esp_timer_get_time() / 1000); }
 
@@ -81,6 +108,7 @@ bool start(int depth_bits, int latch_blanking) {
   gpio_set_level(static_cast<gpio_num_t>(pins::kMatrixOe), 1);
   // The same drive strength as the library gives its pins.
   gpio_set_drive_capability(static_cast<gpio_num_t>(pins::kMatrixOe), GPIO_DRIVE_CAP_3);
+  oe_is_output = true;
 
   // The library's "red" and "blue" outputs are swapped on purpose: R1 lights
   // blue and B1 red on this panel (data sheet houkem_p125_panel.md, "HUB75
@@ -201,3 +229,15 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
 Status status() { return state; }
 
 }  // namespace matrix
+
+// FW-S60 (E233): the linker sends every call of ESP-IDF's esp_panic_handler
+// here (main/CMakeLists.txt, --wrap). Every way into a panic passes it: an
+// exception, abort(), the task watchdog with CONFIG_ESP_TASK_WDT_PANIC and
+// the interrupt watchdog. It runs before the core dump and before ESP-IDF
+// resets the LCD peripheral and halts (FW-S18), which left one row lit at
+// 1.2 A (#176). The argument is ESP-IDF's panic_info_t, passed on unread.
+extern "C" void __real_esp_panic_handler(void* info);
+extern "C" IRAM_ATTR void __wrap_esp_panic_handler(void* info) {
+  matrix::hold_oe_high_on_panic();
+  __real_esp_panic_handler(info);
+}

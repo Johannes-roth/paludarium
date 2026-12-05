@@ -5,6 +5,10 @@ idf_component_register(SRCS "main.cpp" "matrix.cpp" "display_test.cpp" "test_loa
                                      esp_wifi esp_netif esp_event nvs_flash lwip bt)
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
 
+# FW-S60 (E233): every call of esp_panic_handler goes first to
+# __wrap_esp_panic_handler in matrix.cpp, which switches the matrix dark.
+target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=esp_panic_handler")
+
 # Issue #237: pins.h must match the connection table. This check runs in every
 # build, also on the computer that builds the firmware to flash, and stops it
 # when the header is not current (run src/firmware/tools/gen_pins.py).
