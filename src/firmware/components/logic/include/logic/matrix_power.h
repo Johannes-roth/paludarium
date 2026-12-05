@@ -47,8 +47,8 @@ inline constexpr double kCurrentLimitA = 1.5;
 
 // Current model, from the measurements on the breadboard (data sheet
 // houkem_p125_panel.md, "Supply"): black 0.004 A, white at 1, 12 and 24 OE
-// clocks 0.065 A, 0.47 A and 0.91 A. A straight line through the two upper points meets the
-// third: I = idle + lit share x (0.026 A + 0.0367 A x OE clocks).
+// clocks 0.065 A, 0.47 A and 0.91 A. A straight line through the two upper
+// points meets the third: I = idle + lit share x (0.026 A + 0.0367 A x OE clocks).
 //
 // The color depth of these measurements is not recorded. At 8 bits
 // (transition bit 4) the library shortens the OE window of the four lowest

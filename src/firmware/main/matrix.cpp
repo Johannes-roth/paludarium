@@ -29,10 +29,11 @@ namespace {
 // FW-H05: OE goes to the DMA output only after this time. vTaskDelay waits
 // at least 50 ms of it (one tick of 10 ms less at worst). At the minimum
 // refresh rate of 200 Hz an image takes at most 5 ms, so at least 10 whole
-// black images have run (13 or more at the 325 Hz of E228): every row has shifted 32 black column bits, and the
-// row register has had 64 pulses with only one "1" (data sheet
-// houkem_p125_panel.md, "Drive", "Clear the row register at start"). A rest of the boot text on R1 (GPIO43) or of
-// the image before a reset is gone before OE goes Low (#154).
+// black images have run (13 or more at the 325 Hz of E228): every row has
+// shifted 32 black column bits, and the row register has had 64 pulses with
+// only one "1" (data sheet houkem_p125_panel.md, "Drive", "Clear the row
+// register at start"). A rest of the boot text on R1 (GPIO43) or of the
+// image before a reset is gone before OE goes Low (#154).
 constexpr int kDarkStartMs = 60;
 
 // The library sends OE as bit 7 of its 16 bit word (BIT_OE), which the LCD
@@ -83,9 +84,9 @@ bool start(int depth_bits, int latch_blanking) {
 
   // The library's "red" and "blue" outputs are swapped on purpose: R1 lights
   // blue and B1 red on this panel (data sheet houkem_p125_panel.md, "HUB75
-  // pinout"). OE is not
-  // given to the library (-1): it would hand OE to the DMA output before
-  // the stream runs, which made a row flash on the breadboard.
+  // pinout"). OE is not given to the library (-1): it would hand OE to the
+  // DMA output before the stream runs, which made a row flash on the
+  // breadboard.
   HUB75_I2S_CFG::i2s_pins pin_map = {
       static_cast<int8_t>(pins::kMatrixB1), static_cast<int8_t>(pins::kMatrixG1),
       static_cast<int8_t>(pins::kMatrixR1),
