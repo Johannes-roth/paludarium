@@ -28,13 +28,13 @@ struct Status {
 // library could not start: OE then stays High and the matrix dark.
 // `depth_bits` is E228's 4 bits; only the display test asks for 6 or 8 to
 // compare (#269). Any other value starts with 4 bits. `latch_blanking` is
-// the library's 4 clocks (kLatchBlanking); only the display test asks for
-// 2 or 1 to compare (#263), any other value starts with 4.
+// 1 clock (E232, kLatchBlanking); only the display test asks for 2 or 4 to
+// compare (#263), any other value starts with 1.
 bool start(int depth_bits = logic::matrix::kColorDepthBits,
            int latch_blanking = logic::matrix::kLatchBlanking);
 
-// Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 24, up
-// to Status::max_oe_clocks at a shorter latch blanking),
+// Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 30, at a
+// longer latch blanking in the display test 1 to Status::max_oe_clocks),
 // after the white balance and within the current limit (FW-H05). Does
 // nothing before a successful start().
 void show(const logic::matrix::Frame& frame, int oe_clocks,

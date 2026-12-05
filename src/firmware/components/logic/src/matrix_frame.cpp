@@ -25,7 +25,7 @@ void Frame::rect(int x, int y, int w, int h, Rgb color) {
 
 bool to_library(int x, int y, LibraryPos& out) {
   if (!inside(x, y)) return false;
-  // led_matrix.md: s = 15 - y for y <= 15, s = 47 - y for y >= 16.
+  // Data sheet houkem_p125_panel.md, "Drive": s = 15 - y for y <= 15, s = 47 - y for y >= 16.
   const int step = (y <= 15) ? (15 - y) : (47 - y);
   out.x = (kLibraryWidth - 1) - step;
   out.y = x;

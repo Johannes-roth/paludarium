@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py, the matrix library), the fixed format of the output on the serial console, what the firmware does so far, and the display test on the breadboard."
-decisions: [E114, E221, E225, E228]
+decisions: [E114, E221, E225, E228, E232]
 ---
 # Firmware
 
@@ -41,7 +41,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | Line | When | Pairs |
 |---|---|---|
 | `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
-| `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `latch_blanking` (4, in the display test also 2 or 1), `max_oe_clocks` longest OE window at that blanking, `transition_bit` (0 = full binary weighting, E228) and `refresh_hz` |
+| `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228) and `refresh_hz` |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` requested OE window, `capped` after the current limit, `load_pct` load of the frame, `est_ma` estimated current, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
 | `disptest restart` | display test only, on `q`, `d` and `k` | none |
 | `disptest hang` | display test only, on `h`, `H`, `p`, just before the firmware stops | `kind` `task`, `irq` or `panic` |
@@ -64,8 +64,8 @@ At the start it shows image 6 at 4 OE clocks. Keys, in the monitor of `idf.py` (
 | `s` | dim UI states (#269): white at 255, 194 and 122 (steps 15, 8 and 3 at 4 bits) from left to right, above as blocks, below as strokes one pixel wide as in a font |
 | `f` | fades (#269), as *Test image › View › Fades* in the [click prototype](../hmi_prototype/README.md): bands of white, orange 255 / 128 / 0 and blue, the upper four rows a ramp from full on the left to 0 on the right, the lower four fading in time: 0.5 s full, 2 s to black, 0.5 s black, again |
 | `d` | next color depth, 4 → 6 → 8 → 4 bits (#269), with a restart: the library takes the depth only at its start. The line `matrix start` shows the depth and the transition bit. It stays until the power is off or until `d` again (after a reset over EN: see `matrix start`). The device always runs with 4 bits (E228) |
-| `k` | next latch blanking, 4 → 2 → 1 → 4 clocks at each end of a row (#263), with a restart like `d`: the library takes it only at its start. The line `matrix start` shows it with the longest OE window (24, 28 or 30 of 32), `disptest set` as `blank`. It stays until the power is off or until `k` again (after a reset over EN: see `matrix start`). The device always runs with 4 (`kLatchBlanking`) |
-| `+` `-` `l` `m` `x` | OE window one clock longer or shorter, lowest (1), middle (half the maximum), maximum (24 of 32 at blanking 4, 28 at 2, 30 at 1). The current limit (FW-H05) caps every window |
+| `k` | next latch blanking, 1 → 2 → 4 → 1 clocks at each end of a row (#263), for comparisons, with a restart like `d`: the library takes it only at its start. The line `matrix start` shows it with the longest OE window (30, 28 or 24 of 32), `disptest set` as `blank`. It stays until the power is off or until `k` again (after a reset over EN: see `matrix start`). The device always runs with 1 (E232, `kLatchBlanking`) |
+| `+` `-` `l` `m` `x` | OE window one clock longer or shorter, lowest (1), middle (half the maximum), maximum (30 of 32 at blanking 1, 28 at 2, 24 at 4). The current limit (FW-H05) caps every window |
 | `r` `R`, `g` `G`, `b` `B` | white balance of red, green, blue weaker or stronger by 5 (of 255) |
 | `w` | starts the load as Matter brings it: Wi-Fi connected with about 1.1 Mbit/s to the router, BLE advertising every 20 ms and scanning, one write to the NVS per second. Stays on until the next restart |
 | `i` | info: state of the matrix and counters of the load |

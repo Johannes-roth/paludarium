@@ -136,16 +136,17 @@ int decode_saved_depth(std::uint32_t saved, bool display_test) {
 }
 
 bool is_test_latch_blanking(int latch_blanking) {
-  return latch_blanking == kLatchBlanking || latch_blanking == 2 || latch_blanking == 1;
+  return latch_blanking == 1 || latch_blanking == 2 || latch_blanking == 4;
 }
 
 int next_test_latch_blanking(int latch_blanking) {
   switch (latch_blanking) {
-    case kLatchBlanking: return 2;
-    case 2: return 1;
-    default: return kLatchBlanking;
+    case 1: return 2;
+    case 2: return 4;
+    default: return 1;
   }
 }
+static_assert(kLatchBlanking == 1, "the cycle of the key k starts at kLatchBlanking");
 
 std::uint32_t encode_saved_latch_blanking(int latch_blanking) {
   return kSavedBlankingMark | (static_cast<std::uint32_t>(latch_blanking) & 0xFFFFu);
