@@ -17,7 +17,8 @@ namespace logic::matrix {
 // (transition bit 0) at every brightness, the refresh rate stays above
 // 200 Hz (refresh_rate_hz below).
 inline constexpr int kColorDepthBits = 4;
-// led_matrix.md "Ready-made library?": the library's slowest clock on the S3.
+// Data sheet houkem_p125_panel.md, "With ESP32-HUB75-MatrixPanel-DMA": the
+// library's slowest clock on the S3, enough for this panel.
 inline constexpr std::uint32_t kClockHz = 10'000'000;
 // led_matrix.md "For the finished device": rather 200 Hz than 100 Hz.
 inline constexpr int kMinRefreshHz = 200;
@@ -26,25 +27,27 @@ inline constexpr int kMinRefreshHz = 200;
 inline constexpr int kRowClocks = kLibraryWidth;
 // Rows per image: 1/64 scan.
 inline constexpr int kRowsPerImage = 64;
-// OE is kept High for this many clocks at each end of a row around the
-// latch, the library's choice up to 10 MHz.
-inline constexpr int kLatchBlanking = 4;
-// The longest OE window the library allows: 24 of 32 clocks at 10 MHz.
+// E232: OE is kept High for this many clocks at each end of a row around
+// the latch, 1 instead of the library's default of 4 up to 10 MHz. No
+// ghosting on the breadboard at 4, 2 and 1 (#263).
+inline constexpr int kLatchBlanking = 1;
+// The longest OE window the library allows: 30 of 32 clocks at 10 MHz.
 inline constexpr int kMaxOeClocks = kRowClocks - 2 * kLatchBlanking;
-// The documentation and the display test name 1 to 24 clocks.
-static_assert(kMaxOeClocks == 24, "latch blanking changed: check README and led_matrix.md");
+// The documentation and the display test name 1 to 30 clocks.
+static_assert(kMaxOeClocks == 30, "latch blanking changed: check README and led_matrix.md");
 // The longest OE window for another latch blanking, which only the display
 // test sets (#263): kRowClocks - 2 x latch_blanking.
 int max_oe_clocks(int latch_blanking);
 
 // FW-H05, E231: the matrix must never draw more than approx. 1.5 A.
-// Full white at kMaxOeClocks stays below it (approx. 1.08 A in the model
-// below), so at 10 MHz the limit cuts nothing the library can light.
+// Full white at kMaxOeClocks stays below it (approx. 1.35 A in the model
+// below, measured 0.89 A), so at 10 MHz the limit cuts nothing the library
+// can light.
 inline constexpr double kCurrentLimitA = 1.5;
 
-// Current model, from the measurements on the breadboard (led_matrix.md,
-// "Supply"): black 0.004 A, white at 1, 12 and 24 OE clocks 0.065 A,
-// 0.47 A and 0.91 A. A straight line through the two upper points meets the
+// Current model, from the measurements on the breadboard (data sheet
+// houkem_p125_panel.md, "Supply"): black 0.004 A, white at 1, 12 and 24 OE
+// clocks 0.065 A, 0.47 A and 0.91 A. A straight line through the two upper points meets the
 // third: I = idle + lit share x (0.026 A + 0.0367 A x OE clocks).
 //
 // The color depth of these measurements is not recorded. At 8 bits
@@ -67,7 +70,7 @@ double lit_share(std::uint8_t value, int depth_bits);
 
 // E228: white balance as a factor per color on the 8 bit value, 255 = 1.0.
 // Applied before the correction for the eye. White looks reddish on this
-// panel (led_matrix.md, "Tests on the module"), so red is weaker.
+// panel (data sheet houkem_p125_panel.md, "Image"), so red is weaker.
 struct WhiteBalance {
   std::uint8_t r = 255;
   std::uint8_t g = 255;
@@ -94,8 +97,8 @@ double estimated_current_a(double load, int oe_clocks);
 
 // FW-H05: the longest OE window, at most `requested` and at most
 // `max_clocks`, for which the estimated current stays within `limit_a`.
-// 0 for a negative request. The parameters after `requested` exist for the
-// unit tests, the firmware uses the defaults.
+// 0 for a negative request. matrix::show() passes `max_clocks` of the
+// running latch blanking, which the display test can change (#263).
 int capped_oe_clocks(double load, int requested, double limit_a = kCurrentLimitA,
                      int max_clocks = kMaxOeClocks);
 

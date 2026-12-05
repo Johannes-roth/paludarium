@@ -1,5 +1,5 @@
 // One image of the LED matrix and where each of its pixels goes in the
-// library (FW-H05, led_matrix.md "As determined on the module").
+// library (FW-H05, data sheet houkem_p125_panel.md "Drive").
 //
 // Graphics draw into a Frame in panel coordinates, the output layer
 // (main/matrix.cpp) hands it to the library. This file is part of the logic:
@@ -10,12 +10,14 @@
 
 namespace logic::matrix {
 
-// The panel in landscape (led_matrix.md, "Pixel order and orientation").
+// The panel in landscape (data sheet houkem_p125_panel.md, "Drive",
+// "Pixel order and orientation").
 inline constexpr int kWidth = 64;
 inline constexpr int kHeight = 32;
 
 // The panel as the library sees it: 32 wide x 128 high, the upper 64 rows
-// are ours (led_matrix.md, "Ready-made library?").
+// are ours (data sheet houkem_p125_panel.md, "With
+// ESP32-HUB75-MatrixPanel-DMA").
 inline constexpr int kLibraryWidth = 32;
 inline constexpr int kLibraryHeight = 128;
 

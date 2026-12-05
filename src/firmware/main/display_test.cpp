@@ -39,7 +39,7 @@ lm::Frame frame;
 char image = '6';
 int running_step = 0;
 std::uint64_t image_since = 0;  // ms, for the fades
-int oe_clocks = 4;  // starts low on purpose, 1 to max_oe_clocks (24 at blanking 4)
+int oe_clocks = 4;  // starts low on purpose, 1 to max_oe_clocks (30 at blanking 1)
 lm::WhiteBalance balance = lm::kWhiteBalance;
 
 // The color depth chosen with `d`, kept over the software restart in memory

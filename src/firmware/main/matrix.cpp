@@ -1,5 +1,6 @@
 // Output layer of the LED matrix (FW-H05, E228). The settings come from the
-// breadboard test (led_matrix.md, "Ready-made library?").
+// breadboard test (data sheet houkem_p125_panel.md, "With
+// ESP32-HUB75-MatrixPanel-DMA"; led_matrix.md, "Ready-made library?").
 
 #include "matrix.h"
 
@@ -29,8 +30,8 @@ namespace {
 // at least 50 ms of it (one tick of 10 ms less at worst). At the minimum
 // refresh rate of 200 Hz an image takes at most 5 ms, so at least 10 whole
 // black images have run (13 or more at the 325 Hz of E228): every row has shifted 32 black column bits, and the
-// row register has had 64 pulses with only one "1" (led_matrix.md, "Clear
-// the row register at start"). A rest of the boot text on R1 (GPIO43) or of
+// row register has had 64 pulses with only one "1" (data sheet
+// houkem_p125_panel.md, "Drive", "Clear the row register at start"). A rest of the boot text on R1 (GPIO43) or of
 // the image before a reset is gone before OE goes Low (#154).
 constexpr int kDarkStartMs = 60;
 
@@ -81,7 +82,8 @@ bool start(int depth_bits, int latch_blanking) {
   gpio_set_drive_capability(static_cast<gpio_num_t>(pins::kMatrixOe), GPIO_DRIVE_CAP_3);
 
   // The library's "red" and "blue" outputs are swapped on purpose: R1 lights
-  // blue and B1 red on this panel (led_matrix.md, "HUB75 pinout"). OE is not
+  // blue and B1 red on this panel (data sheet houkem_p125_panel.md, "HUB75
+  // pinout"). OE is not
   // given to the library (-1): it would hand OE to the DMA output before
   // the stream runs, which made a row flash on the breadboard.
   HUB75_I2S_CFG::i2s_pins pin_map = {
@@ -99,8 +101,8 @@ bool start(int depth_bits, int latch_blanking) {
   cfg.line_decoder = HUB75_I2S_CFG::SM5368;  // A row clock, B blanking, C row data
   cfg.double_buff = true;                    // a new frame replaces the old one whole
   cfg.i2sspeed = HUB75_I2S_CFG::HZ_10M;
-  // The library's 4 clocks, others only in the display test (#263). A value
-  // the test does not offer starts with 4. The current limit below holds
+  // E232: 1 clock, 2 and 4 only in the display test (#263). A value the
+  // test does not offer starts with 1. The current limit below holds
   // for every blanking: it caps the window by the current, not by the
   // blanking.
   if (!lm::is_test_latch_blanking(latch_blanking)) latch_blanking = lm::kLatchBlanking;
@@ -114,7 +116,7 @@ bool start(int depth_bits, int latch_blanking) {
   // depth and OE window no frame lights longer than full white, and full
   // white lights only 15.75/17 = 0.926 (6 bits) or 15.9375/19 = 0.84
   // (8 bits) as long as at 4 bits, because the library shortens the lowest
-  // bit planes. At 24 clocks that is at most about 1.00 A and 0.91 A.
+  // bit planes. At 30 clocks that is at most about 1.25 A and 1.13 A.
   if (!lm::is_test_depth_bits(depth_bits)) depth_bits = lm::kColorDepthBits;
   cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(depth_bits));
 

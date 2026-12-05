@@ -56,10 +56,11 @@ std::uint32_t encode_saved_depth(int depth_bits);
 // E228's kColorDepthBits. The normal firmware always gets 4 bits.
 int decode_saved_depth(std::uint32_t saved, bool display_test);
 
-// The latch blankings the display test can switch between (#263): 4 (the
-// library's choice up to 10 MHz, kLatchBlanking), 2 and 1 clocks at each
-// end of a row. The next one after `latch_blanking`, 4 after 1 and after
-// any value that is not one of them.
+// The latch blankings the display test can switch between (#263): 1 (E232,
+// kLatchBlanking), 2 and 4 (the library's default up to 10 MHz) clocks at
+// each end of a row, for later comparisons. The next one after
+// `latch_blanking`: 1 → 2 → 4 → 1, 1 after any value that is not one of
+// them.
 int next_test_latch_blanking(int latch_blanking);
 bool is_test_latch_blanking(int latch_blanking);
 

@@ -13,7 +13,7 @@
 
 using namespace logic::matrix;
 
-// --- Mapping (led_matrix.md, "Pixel order and orientation") ---------------
+// --- Mapping (data sheet houkem_p125_panel.md, "Pixel order and orientation")
 
 TEST(MatrixMap, FW_H05_steps_run_from_the_middle_outward_and_back) {
   LibraryPos p;
@@ -83,7 +83,8 @@ TEST(MatrixDepth, E228_four_bits_give_full_weighting_above_200_hz) {
 }
 
 TEST(MatrixDepth, E228_transition_bits_match_the_breadboard_at_10_mhz) {
-  // led_matrix.md: transition bit 4 at 8 bits, 2 at 6 bits, 0 at 4 bits.
+  // Data sheet houkem_p125_panel.md: transition bit 4 at 8 bits, 2 at 6
+  // bits, 0 at 4 bits.
   EXPECT_GE(refresh_rate_hz(8, 4), kMinRefreshHz);
   EXPECT_LT(refresh_rate_hz(8, 3), kMinRefreshHz);
   EXPECT_GE(refresh_rate_hz(6, 2), kMinRefreshHz);
@@ -104,7 +105,7 @@ TEST(MatrixDepth, E228_lit_share_rises_from_dark_to_full) {
 TEST(MatrixDepth, FW_H05_lit_share_gives_the_steps_of_the_library_at_4_bits) {
   // Worked out by hand from the CIE 1931 formula of buildBrightnessLUT(),
   // rounded to the nearest of 15 steps. 0, 17, 34 and 51 are the four black
-  // steps of image 7 (led_matrix.md). 254 must round up to full: a value
+  // steps of image 7 (led_matrix.md, "Breadboard test with DMA output"). 254 must round up to full: a value
   // estimated too low would let the limit allow too long a window.
   const std::pair<int, int> steps[] = {{0, 0},   {17, 0},   {34, 0},   {51, 0},  {68, 1},
                                        {128, 3}, {230, 12}, {254, 15}, {255, 15}};
@@ -140,7 +141,7 @@ TEST(MatrixWhiteBalance, E228_black_stays_black_and_full_factor_changes_nothing)
 // --- Current limit (FW-H05) -----------------------------------------------
 
 TEST(MatrixCurrent, FW_H05_model_meets_the_breadboard_measurements) {
-  // led_matrix.md, "Breadboard test with DMA output", 10 MHz. The model
+  // Data sheet houkem_p125_panel.md, "Supply", 10 MHz. The model
   // assumes they were taken at 8 bits, where full white has the lit share
   // kMeasuredLitShare.
   EXPECT_NEAR(estimated_current_a(0.0, 24), 0.004, 0.001);                // black
@@ -156,8 +157,8 @@ TEST(MatrixCurrent, FW_H05_measurements_at_4_bits_are_not_assumed) {
 }
 
 TEST(MatrixCurrent, FW_H05_full_white_over_the_whole_row_is_about_1_43_a) {
-  // led_matrix.md, "Supply": about 1.2 A with the full lighting time at the
-  // color depth of the measurement, about 1.43 A at 4 bits in the model.
+  // The model at 4 bits; measured, a straight line through the
+  // measurements gives about 0.95 A (data sheet houkem_p125_panel.md, "Supply").
   EXPECT_NEAR(estimated_current_a(1.0, kRowClocks), 1.43, 0.01);
 }
 
@@ -180,9 +181,10 @@ TEST(MatrixCurrent, FW_H05_no_frame_and_no_request_exceeds_the_limit) {
   }
 }
 
-TEST(MatrixCurrent, FW_H05_full_white_at_maximum_brightness_gets_all_24_clocks) {
-  // E231: with 1.5 A full white is no longer cut back (with 1 A it was cut
-  // to 22 clocks).
+TEST(MatrixCurrent, FW_H05_full_white_at_maximum_brightness_gets_all_30_clocks) {
+  // E231, E232: with 1.5 A full white is not cut back at the 30 clocks of
+  // latch blanking 1 (approx. 1.35 A in the model, measured 0.89 A).
+  EXPECT_EQ(kMaxOeClocks, 30);
   Frame white;
   white.fill(Rgb{255, 255, 255});
   const double load = frame_load(white, kColorDepthBits);
@@ -248,11 +250,12 @@ TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks) {
   EXPECT_EQ(library_brightness(kMaxOeClocks + 5), 255);
 }
 
-TEST(MatrixCurrent, FW_H05_shorter_latch_blanking_gives_28_and_30_clocks) {
+TEST(MatrixCurrent, FW_H05_latch_blanking_1_2_and_4_gives_30_28_and_24_clocks) {
   // #263: 32 clocks per row minus the blanking at both ends.
   EXPECT_EQ(max_oe_clocks(kLatchBlanking), kMaxOeClocks);
-  EXPECT_EQ(max_oe_clocks(2), 28);
   EXPECT_EQ(max_oe_clocks(1), 30);
+  EXPECT_EQ(max_oe_clocks(2), 28);
+  EXPECT_EQ(max_oe_clocks(4), 24);
 }
 
 TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks_at_every_test_blanking) {
@@ -416,15 +419,17 @@ TEST(MatrixDepth, E228_display_test_switches_between_4_6_and_8_bits) {
   EXPECT_FALSE(is_test_depth_bits(-1));
 }
 
-TEST(MatrixBlanking, FW_H05_display_test_switches_between_4_2_and_1_clocks) {
-  EXPECT_EQ(next_test_latch_blanking(4), 2);
-  EXPECT_EQ(next_test_latch_blanking(2), 1);
-  EXPECT_EQ(next_test_latch_blanking(1), 4);
-  EXPECT_EQ(next_test_latch_blanking(0), 4);
-  EXPECT_EQ(next_test_latch_blanking(8), 4);
+TEST(MatrixBlanking, FW_H05_display_test_switches_between_1_2_and_4_clocks) {
+  EXPECT_EQ(next_test_latch_blanking(1), 2);
+  EXPECT_EQ(next_test_latch_blanking(2), 4);
+  EXPECT_EQ(next_test_latch_blanking(4), 1);
+  EXPECT_EQ(next_test_latch_blanking(0), 1);
+  EXPECT_EQ(next_test_latch_blanking(8), 1);
+  EXPECT_EQ(next_test_latch_blanking(3), 1);
   EXPECT_TRUE(is_test_latch_blanking(kLatchBlanking));
   EXPECT_TRUE(is_test_latch_blanking(2));
   EXPECT_TRUE(is_test_latch_blanking(1));
+  EXPECT_TRUE(is_test_latch_blanking(4));
   EXPECT_FALSE(is_test_latch_blanking(0));
   EXPECT_FALSE(is_test_latch_blanking(3));
   EXPECT_FALSE(is_test_latch_blanking(8));
@@ -436,7 +441,8 @@ TEST(MatrixBlanking, FW_H05_saved_blanking_survives_the_restart_in_the_display_t
   EXPECT_EQ(encode_saved_latch_blanking(2), 0x5A1B0002u);
 }
 
-TEST(MatrixBlanking, FW_H05_invalid_saved_blanking_starts_with_4_clocks) {
+TEST(MatrixBlanking, FW_H05_invalid_saved_blanking_starts_with_1_clock) {
+  EXPECT_EQ(kLatchBlanking, 1);  // E232
   // After power-on the memory holds anything.
   EXPECT_EQ(decode_saved_latch_blanking(0x00000000u, true), kLatchBlanking);
   EXPECT_EQ(decode_saved_latch_blanking(0xFFFFFFFFu, true), kLatchBlanking);
@@ -447,8 +453,9 @@ TEST(MatrixBlanking, FW_H05_invalid_saved_blanking_starts_with_4_clocks) {
   EXPECT_EQ(decode_saved_latch_blanking(0x5A1B0101u, true), kLatchBlanking);  // stray bit
 }
 
-TEST(MatrixBlanking, FW_H05_normal_firmware_always_starts_with_4_clocks) {
-  for (int b : {4, 2, 1}) EXPECT_EQ(decode_saved_latch_blanking(encode_saved_latch_blanking(b), false), 4);
+TEST(MatrixBlanking, FW_H05_normal_firmware_always_starts_with_1_clock) {
+  // E232.
+  for (int b : {4, 2, 1}) EXPECT_EQ(decode_saved_latch_blanking(encode_saved_latch_blanking(b), false), 1);
   EXPECT_EQ(decode_saved_latch_blanking(0, false), kLatchBlanking);
 }
 
