@@ -1,6 +1,6 @@
 // Unit tests of the matrix logic: mapping to the library (FW-H05, drive as
 // determined on the module), color depth and white balance (E228), the
-// current limit (FW-H05) and the test images of the display test.
+// brightness (E232) and the test images of the display test.
 #include <gtest/gtest.h>
 
 #include <cstdint>
@@ -102,11 +102,10 @@ TEST(MatrixDepth, E228_lit_share_rises_from_dark_to_full) {
   }
 }
 
-TEST(MatrixDepth, FW_H05_lit_share_gives_the_steps_of_the_library_at_4_bits) {
+TEST(MatrixDepth, E228_lit_share_gives_the_steps_of_the_library_at_4_bits) {
   // Worked out by hand from the CIE 1931 formula of buildBrightnessLUT(),
   // rounded to the nearest of 15 steps. 0, 17, 34 and 51 are the four black
-  // steps of image 7 (led_matrix.md, "Breadboard test with DMA output"). 254 must round up to full: a value
-  // estimated too low would let the limit allow too long a window.
+  // steps of image 7 (led_matrix.md, "Breadboard test with DMA output").
   const std::pair<int, int> steps[] = {{0, 0},   {17, 0},   {34, 0},   {51, 0},  {68, 1},
                                        {128, 3}, {230, 12}, {254, 15}, {255, 15}};
   for (const auto& [value, step] : steps) {
@@ -148,123 +147,9 @@ TEST(MatrixWhiteBalance, E228_black_stays_black_and_full_factor_changes_nothing)
   EXPECT_EQ(apply_white_balance(c, WhiteBalance{}), c);
 }
 
-// --- Current limit (FW-H05) -----------------------------------------------
+// --- Brightness (E232) ---------------------------------------------------
 
-TEST(MatrixCurrent, FW_H05_model_meets_the_breadboard_measurements) {
-  // Data sheet houkem_p125_panel.md, "Supply", 10 MHz. The model
-  // assumes they were taken at 8 bits, where full white has the lit share
-  // kMeasuredLitShare.
-  EXPECT_NEAR(estimated_current_a(0.0, 24), 0.004, 0.001);                // black
-  EXPECT_NEAR(estimated_current_a(kMeasuredLitShare, 24), 0.91, 0.01);    // white, max
-  EXPECT_NEAR(estimated_current_a(kMeasuredLitShare, 12), 0.47, 0.01);    // white, 128
-  EXPECT_NEAR(estimated_current_a(kMeasuredLitShare, 1), 0.065, 0.005);   // white, lowest
-}
-
-TEST(MatrixCurrent, FW_H05_measurements_at_4_bits_are_not_assumed) {
-  // If the 0.91 A were taken at 8 bits, full white at 4 bits and 24 clocks
-  // draws about 1.08 A: the model must not estimate less.
-  EXPECT_GT(estimated_current_a(1.0, 24), 1.05);
-}
-
-TEST(MatrixCurrent, FW_H05_full_white_over_the_whole_row_is_about_1_43_a) {
-  // The model at 4 bits; extrapolated from the measurements about 0.95 A
-  // (data sheet houkem_p125_panel.md, "Supply").
-  EXPECT_NEAR(estimated_current_a(1.0, kRowClocks), 1.43, 0.01);
-}
-
-TEST(MatrixCurrent, FW_H05_limit_is_1_5_a) {
-  // FW-H05, E231: approx. 1.5 A.
-  EXPECT_DOUBLE_EQ(kCurrentLimitA, 1.5);
-}
-
-TEST(MatrixCurrent, FW_H05_no_frame_and_no_request_exceeds_the_limit) {
-  for (int i = 0; i <= 100; ++i) {
-    const double load = i / 100.0;
-    for (int requested = -1; requested <= kRowClocks + 8; ++requested) {
-      const int clocks = capped_oe_clocks(load, requested);
-      EXPECT_GE(clocks, 0);
-      EXPECT_LE(clocks, kMaxOeClocks);
-      EXPECT_LE(clocks, std::max(requested, 0));
-      EXPECT_LE(estimated_current_a(load, clocks), kCurrentLimitA)
-          << "load " << load << " requested " << requested;
-    }
-  }
-}
-
-TEST(MatrixCurrent, FW_H05_full_white_at_maximum_brightness_gets_all_30_clocks) {
-  // E231, E232: with 1.5 A full white is not cut back at the 30 clocks of
-  // latch blanking 1 (approx. 1.35 A in the model, measured 0.89 A).
-  EXPECT_EQ(kMaxOeClocks, 30);
-  Frame white;
-  white.fill(Rgb{255, 255, 255});
-  const double load = frame_load(white, kColorDepthBits);
-  EXPECT_DOUBLE_EQ(load, 1.0);
-  const int clocks = capped_oe_clocks(load, kMaxOeClocks);
-  EXPECT_EQ(clocks, kMaxOeClocks);
-  EXPECT_LE(estimated_current_a(load, clocks), kCurrentLimitA);
-}
-
-TEST(MatrixCurrent, FW_H05_limit_shortens_the_window_to_the_longest_that_fits) {
-  // With a limit of 0.5 A: 0.004 + 0.031 + 0.04375 x c <= 0.5 gives c = 10.
-  const int white = capped_oe_clocks(1.0, kMaxOeClocks, 0.5);
-  EXPECT_LE(estimated_current_a(1.0, white), 0.5);
-  EXPECT_GT(estimated_current_a(1.0, white + 1), 0.5);
-  EXPECT_EQ(white, 10);
-  // Half the load may light longer than full white.
-  const int half = capped_oe_clocks(0.5, kMaxOeClocks, 0.5);
-  EXPECT_GT(half, white);
-  EXPECT_LE(estimated_current_a(0.5, half), 0.5);
-  // A request within the limit stays as it is.
-  EXPECT_EQ(capped_oe_clocks(1.0, 3, 0.5), 3);
-}
-
-TEST(MatrixCurrent, FW_H05_shorter_window_before_the_image_longer_after_it) {
-  // A brighter image gets a shorter window: it must be set before the image,
-  // or the new image would run for a moment with the old, longer window.
-  EXPECT_EQ(oe_step(30, 12), OeStep::kBeforeImage);
-  EXPECT_EQ(oe_step(2, 1), OeStep::kBeforeImage);
-  EXPECT_EQ(oe_step(5, 0), OeStep::kBeforeImage);
-  // A darker image may get a longer window: only once it is on, or the old
-  // image would run for a moment with the new, longer window.
-  EXPECT_EQ(oe_step(12, 30), OeStep::kAfterImage);
-  // The first show() after start(): the library runs at brightness 0.
-  EXPECT_EQ(oe_step(0, 1), OeStep::kAfterImage);
-  EXPECT_EQ(oe_step(0, 0), OeStep::kNone);
-  EXPECT_EQ(oe_step(17, 17), OeStep::kNone);
-}
-
-TEST(MatrixCurrent, FW_H05_longer_window_is_capped_at_1_5_a) {
-  // If a setting let OE light longer than a row of 32 clocks, full white
-  // would be cut back at 1.5 A, a dark frame not. 0.004 + 0.031 + 0.04375 x c
-  // <= 1.5 gives c = 33.
-  const int white = capped_oe_clocks(1.0, 40, kCurrentLimitA, 40);
-  EXPECT_EQ(white, 33);
-  EXPECT_LE(estimated_current_a(1.0, white), kCurrentLimitA);
-  EXPECT_GT(estimated_current_a(1.0, white + 1), kCurrentLimitA);
-  EXPECT_EQ(capped_oe_clocks(0.05, 40, kCurrentLimitA, 40), 40);
-  // A whole lit row stays within the limit.
-  EXPECT_EQ(capped_oe_clocks(1.0, kRowClocks, kCurrentLimitA, kRowClocks), kRowClocks);
-}
-
-TEST(MatrixCurrent, FW_H05_a_single_full_color_counts_like_white) {
-  // The split of the current between the colors is not measured, so one
-  // full color is estimated as high as white (upper bound).
-  for (Rgb c : {Rgb{255, 0, 0}, Rgb{0, 255, 0}, Rgb{0, 0, 255}}) {
-    Frame f;
-    f.fill(c);
-    EXPECT_DOUBLE_EQ(frame_load(f, kColorDepthBits), 1.0);
-  }
-}
-
-TEST(MatrixCurrent, FW_H05_load_follows_the_lit_pixels) {
-  Frame f;
-  f.fill(Rgb{0, 0, 0});
-  EXPECT_DOUBLE_EQ(frame_load(f, kColorDepthBits), 0.0);
-  f.rect(0, 0, 32, 32, Rgb{255, 255, 255});  // half the panel
-  EXPECT_DOUBLE_EQ(frame_load(f, kColorDepthBits), 0.5);
-}
-
-TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks) {
+TEST(MatrixBrightness, E232_brightness_gives_exactly_the_oe_clocks) {
   for (int c = 0; c <= kMaxOeClocks; ++c) {
     const int b = library_brightness(c);
     EXPECT_LE(b, 255);
@@ -275,7 +160,21 @@ TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks) {
   EXPECT_EQ(library_brightness(kMaxOeClocks + 5), 255);
 }
 
-TEST(MatrixCurrent, FW_H05_latch_blanking_1_2_and_4_gives_30_28_and_24_clocks) {
+TEST(MatrixBrightness, E232_shorter_window_before_the_image_longer_after_it) {
+  // A shorter window must be set before the image, or the new image would
+  // run for a moment with the old, longer window (#266).
+  EXPECT_EQ(oe_step(30, 12), OeStep::kBeforeImage);
+  EXPECT_EQ(oe_step(2, 1), OeStep::kBeforeImage);
+  EXPECT_EQ(oe_step(5, 0), OeStep::kBeforeImage);
+  // A longer window only once the new image is on.
+  EXPECT_EQ(oe_step(12, 30), OeStep::kAfterImage);
+  // The first show() after start(): the library runs at brightness 0.
+  EXPECT_EQ(oe_step(0, 1), OeStep::kAfterImage);
+  EXPECT_EQ(oe_step(0, 0), OeStep::kNone);
+  EXPECT_EQ(oe_step(17, 17), OeStep::kNone);
+}
+
+TEST(MatrixBrightness, E232_latch_blanking_1_2_and_4_gives_30_28_and_24_clocks) {
   // #263: 32 clocks per row minus the blanking at both ends.
   EXPECT_EQ(max_oe_clocks(kLatchBlanking), kMaxOeClocks);
   EXPECT_EQ(max_oe_clocks(1), 30);
@@ -283,7 +182,7 @@ TEST(MatrixCurrent, FW_H05_latch_blanking_1_2_and_4_gives_30_28_and_24_clocks) {
   EXPECT_EQ(max_oe_clocks(4), 24);
 }
 
-TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks_at_every_test_blanking) {
+TEST(MatrixBrightness, E232_brightness_gives_exactly_the_oe_clocks_at_every_test_blanking) {
   for (int blanking : {4, 2, 1}) {
     const int max_clocks = max_oe_clocks(blanking);
     for (int c = 0; c <= max_clocks; ++c) {
@@ -296,22 +195,6 @@ TEST(MatrixCurrent, FW_H05_brightness_gives_exactly_the_oe_clocks_at_every_test_
     EXPECT_EQ(library_brightness(max_clocks + 5, max_clocks), 255);
   }
   EXPECT_EQ(library_brightness(5, 0), 0);
-}
-
-TEST(MatrixCurrent, FW_H05_limit_holds_at_every_test_blanking) {
-  for (int blanking : {4, 2, 1}) {
-    const int max_clocks = max_oe_clocks(blanking);
-    for (int i = 0; i <= 100; ++i) {
-      const double load = i / 100.0;
-      for (int requested = -1; requested <= kRowClocks + 8; ++requested) {
-        const int clocks = capped_oe_clocks(load, requested, kCurrentLimitA, max_clocks);
-        EXPECT_GE(clocks, 0);
-        EXPECT_LE(clocks, max_clocks);
-        EXPECT_LE(estimated_current_a(load, clocks), kCurrentLimitA)
-            << "blanking " << blanking << " load " << load << " requested " << requested;
-      }
-    }
-  }
 }
 
 // --- Test images (the breadboard proof of FW-H05 shows them) ---------------

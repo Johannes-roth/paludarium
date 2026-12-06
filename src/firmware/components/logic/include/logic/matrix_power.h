@@ -1,8 +1,8 @@
-// Color depth, white balance and the current limit of the LED matrix
-// (FW-H05, E228, E231).
+// Color depth, white balance and brightness of the LED matrix (E228, E232).
 //
-// The output layer (main/matrix.cpp) asks this file how long OE may light
-// for a given frame, so that the matrix never draws more than about 1.5 A.
+// The output layer (main/matrix.cpp) asks this file which brightness gives
+// an OE window. No current limit (E234): at the longest window the library
+// allows, full white draws 0.89 A (measured).
 // This file is part of the logic: it uses no ESP-IDF header and builds on
 // the computer (E225).
 #pragma once
@@ -39,30 +39,6 @@ static_assert(kMaxOeClocks == 30, "latch blanking changed: check README and led_
 // test sets (#263): kRowClocks - 2 x latch_blanking.
 int max_oe_clocks(int latch_blanking);
 
-// FW-H05, E231: the matrix must never draw more than approx. 1.5 A.
-// Full white at kMaxOeClocks stays below it (approx. 1.35 A in the model
-// below, measured 0.89 A), so at 10 MHz the limit cuts nothing the library
-// can light.
-inline constexpr double kCurrentLimitA = 1.5;
-
-// Current model, from the measurements on the breadboard (data sheet
-// houkem_p125_panel.md, "Supply"): black 0.004 A, white at 1, 12 and 24 OE
-// clocks 0.065 A, 0.47 A and 0.91 A. A straight line through the two upper
-// points meets the third: I = idle + lit share x (0.026 A + 0.0367 A x OE clocks).
-//
-// The color depth of these measurements is not recorded. At 8 bits
-// (transition bit 4) the library shortens the OE window of the four lowest
-// bit planes, so full white lights only kMeasuredLitShare of the time it
-// lights at 4 bits. The model assumes this worse case: the lit part of the
-// line divided by that share. Measured with the firmware at 4 bits (#261),
-// the constants can come down.
-inline constexpr double kIdleCurrentA = 0.004;
-// 8 bits, transition bit 4: per row 19 transmissions, of which the four
-// lowest bit planes light 1/16 + 1/8 + 1/4 + 1/2 of the window: 15.9375 / 19.
-inline constexpr double kMeasuredLitShare = 15.9375 / 19.0;
-inline constexpr double kLitOffsetA = 0.026 / kMeasuredLitShare;
-inline constexpr double kCurrentPerOeClockA = 0.0367 / kMeasuredLitShare;
-
 // The library's correction for the eye (CIE 1931) for one 8 bit value:
 // the share of the time the LED of this color lights, 0 to 1, after the
 // value is rounded to depth_bits as the library does.
@@ -83,29 +59,10 @@ inline constexpr WhiteBalance kWhiteBalance{210, 255, 255};
 
 Rgb apply_white_balance(Rgb color, WhiteBalance balance);
 
-// The load of a frame: for each color the mean lit share over all pixels,
-// the largest of the three counts. Full white is 1. Counting the largest
-// color as if it were white keeps the estimate on the safe side of the
-// unknown split of the current between the colors. At small loads the
-// estimate can be below the real current (led_matrix.md, "Supply"): that
-// does not matter for the limit, because no frame draws more than full
-// white with the same OE window.
-double frame_load(const Frame& frame, int depth_bits);
-
-// The estimated current of the matrix in amperes for a load and OE window.
-double estimated_current_a(double load, int oe_clocks);
-
-// FW-H05: the longest OE window, at most `requested` and at most
-// `max_clocks`, for which the estimated current stays within `limit_a`.
-// 0 for a negative request. matrix::show() passes `max_clocks` of the
-// running latch blanking, which the display test can change (#263).
-int capped_oe_clocks(double load, int requested, double limit_a = kCurrentLimitA,
-                     int max_clocks = kMaxOeClocks);
-
-// FW-H05: when matrix::show() sets the new OE window. The image on the
-// panel never runs with a window longer than its own limit allows: a
-// shorter window is set before the new image, a longer one only after the
-// new image is on, an equal one not at all (#266).
+// When matrix::show() sets the new OE window (#266). The new image never
+// runs with the longer window of the old one, so that switching from day to
+// night does not flash: a shorter window is set before the new image, a
+// longer one only after the new image is on, an equal one not at all.
 enum class OeStep { kNone, kBeforeImage, kAfterImage };
 OeStep oe_step(int running_clocks, int new_clocks);
 

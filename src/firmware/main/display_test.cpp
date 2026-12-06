@@ -57,10 +57,7 @@ void print_state(const char* event) {
   logic::ConsoleLine line(uptime_ms(), "disptest", event);
   line.add("image", std::string_view(&image, 1))
       .add("depth_bits", static_cast<std::int64_t>(s.depth_bits))
-      .add("oe_clocks", static_cast<std::int64_t>(s.requested_oe_clocks))
-      .add("capped", static_cast<std::int64_t>(s.oe_clocks))
-      .add("load_pct", s.load * 100.0, 1)
-      .add("est_ma", static_cast<std::int64_t>(s.current_a * 1000.0 + 0.5))
+      .add("oe_clocks", static_cast<std::int64_t>(s.oe_clocks))
       .add("wb_r", static_cast<std::int64_t>(balance.r))
       .add("wb_g", static_cast<std::int64_t>(balance.g))
       .add("wb_b", static_cast<std::int64_t>(balance.b))

@@ -1,6 +1,6 @@
 // Output layer of the LED matrix (FW-H05, E228): hands a frame to the
-// library ESP32-HUB75-MatrixPanel-DMA (components/hub75_dma), keeps the
-// matrix dark at start and caps its current.
+// library ESP32-HUB75-MatrixPanel-DMA (components/hub75_dma) and keeps the
+// matrix dark at start.
 //
 // Only one task may call start() and show().
 #pragma once
@@ -12,10 +12,7 @@ namespace matrix {
 
 struct Status {
   bool running = false;
-  int requested_oe_clocks = 0;
-  int oe_clocks = 0;  // after the current limit
-  double load = 0.0;
-  double current_a = 0.0;  // estimated
+  int oe_clocks = 0;
   int transition_bit = -1;
   int depth_bits = 0;
   int latch_blanking = 0;
@@ -35,8 +32,8 @@ bool start(int depth_bits = logic::matrix::kColorDepthBits,
 
 // Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 30, at a
 // longer latch blanking in the display test 1 to Status::max_oe_clocks),
-// after the white balance and within the current limit (FW-H05). Does
-// nothing before a successful start().
+// after the white balance. No current limit (E234). Does nothing before a
+// successful start().
 void show(const logic::matrix::Frame& frame, int oe_clocks,
           logic::matrix::WhiteBalance balance = logic::matrix::kWhiteBalance);
 
