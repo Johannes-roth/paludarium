@@ -1,5 +1,5 @@
 // Unit tests of the matrix logic: mapping to the library (FW-H05, drive as
-// determined on the module), color depth and white balance (E228), the
+// determined on the module), color depth (E235) and white balance (E228), the
 // brightness (E232) and the test images of the display test.
 #include <gtest/gtest.h>
 
@@ -72,7 +72,7 @@ TEST(MatrixFrame, FW_H05_pixels_outside_are_ignored_and_read_black) {
   EXPECT_EQ(f.get(63, 31), (Rgb{1, 2, 3}));
 }
 
-// --- Color depth (E228) ---------------------------------------------------
+// --- Color depth (E228, E235) ----------------------------------------------
 
 TEST(MatrixDepth, E235_eight_bits_stay_above_200_hz_with_transition_bit_4) {
   EXPECT_EQ(kColorDepthBits, 8);

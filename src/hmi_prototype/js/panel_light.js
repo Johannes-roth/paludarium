@@ -18,7 +18,9 @@
 //    windows these planes light too long, too short or not at all.
 // 4. The light share of the time, relative to full white at 4 bits and 30
 //    clocks, is shown converted to sRGB, so that colors look as on the
-//    screen before and only the steps and the dimming show.
+//    screen before and only the steps and the dimming show. At the 8 bits of
+//    the firmware (E235) full white lights 0.84 of that, on purpose: the
+//    shortened bit planes cost that much light.
 // Not simulated: the white balance (E228, it corrects the reddish white of
 // this panel, a monitor is neutral).
 "use strict";

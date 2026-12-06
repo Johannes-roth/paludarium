@@ -1,8 +1,9 @@
-// Color depth, white balance and brightness of the LED matrix (E228, E232).
+// Color depth, white balance and brightness of the LED matrix (E228, E232,
+// E235).
 //
 // The output layer (main/matrix.cpp) asks this file which brightness gives
 // an OE window. No current limit (E234): at the longest window the library
-// allows, full white draws 0.89 A (measured).
+// allows, full white draws 0.89 A (measured at 4 bits; 8 bits in #309).
 // This file is part of the logic: it uses no ESP-IDF header and builds on
 // the computer (E225).
 #pragma once
