@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Power supply with the external PSU, current demand of the 12 V rail and fusing of every branch with values, form factor and interaction with the PSU.
-decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231]
+decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234]
 ---
 # Power supply
 
@@ -44,7 +44,7 @@ Maximum values per branch, measured at the 12 V input:
 
 | Branch | Load | Current | Fuse |
 |---|---|---|---|
-| F1 · 5 V circuit | ESP32 (peak 0.35 A when transmitting over Wi-Fi), matrix (firmware caps at 1.5 A, E231, uncapped up to 2 A, [led_matrix](display_and_controls/led_matrix.md)), circulation pump (0.6 A), rest approx. 0.25 A (sensors, level shifter, watchdog, piezo). Together at 5 V: usually approx. 0.6 A, with cap up to 2.7 A, without cap up to 3.2 A. Efficiency of the buck approx. 90 % | usually 0.3 A, with cap 1.25 A, without cap 1.5 A | 3 A |
+| F1 · 5 V circuit | ESP32 (peak 0.35 A when transmitting over Wi-Fi), matrix (measured at most 0.89 A, approx. 0.95 A at all 32 OE clocks, no current limit in the firmware, E234; 2 A as the design value for a panel that draws more, [led_matrix](display_and_controls/led_matrix.md)), circulation pump (0.6 A), rest approx. 0.25 A (sensors, level shifter, watchdog, piezo). Together at 5 V: usually approx. 0.6 A, with the measured matrix up to approx. 2.2 A, with the design value up to 3.2 A. Efficiency of the buck approx. 90 % | usually 0.3 A, with the measured matrix approx. 1 A, with the design value 1.5 A | 3 A |
 | F2 · Peltier + fan | AQ-75C (75 W according to the nameplate) + Noctua | 6.5 A | 10 A |
 | F3 · Heater | 1–2× Nissō Super Mini 20 W (E71) | 1.7 / 3.3 A | 5 A |
 | F4 · Fogger | Mistflow 24 V / 1 A via boost, with converter loss approx. 27 W | 2.2 A | 4 A |
@@ -95,14 +95,14 @@ The branch fuses must sit **behind** the main switch. A single switch cannot swi
 
 | Fuse | Branch | Load | Value | Utilization |
 |---|---|---|---|---|
-| F1 | 5 V buck | usually approx. 0.3 A, with matrix cap up to 1.25 A, without cap up to 1.5 A | 3 A (or 3.15 A) | up to 50 % |
+| F1 | 5 V buck | usually approx. 0.3 A, with the measured matrix up to approx. 1 A, with the design value up to 1.5 A | 3 A (or 3.15 A) | up to 50 % |
 | F2 | Peltier + fan | 6.5 A | 10 A | 65 % |
 | F3 | Heater | 1.7 A (one), 3.3 A (two) | 5 A | 33–67 % |
 | F4 | Fogger | approx. 2.2 A | 4 A | 55 % |
 | F5 | Pump buck | one pump up to 1.0 A, both up to 2.0 A | 3 A (or 3.15 A) | up to 67 % |
 | F6 | CO2 valve | approx. 0.45 A | 2 A (after measurement possibly 1 A) | |
 | F7 | Circulation pump (5 V side) | up to 0.6 A | 1 A fast-acting | 60 % |
-| F8 | Matrix (5 V side) | capped 1.5 A, at most 2 A | 2.5 A fast-acting | 60–80 % |
+| F8 | Matrix (5 V side) | measured at most 0.89 A, design value 2 A | 2.5 A fast-acting | 60–80 % |
 
 - **F1 has 3 A:** The buck is rated for 5.5 A, with a full matrix plus the rest 2 A would be too tight.
 - **3 A or 3.15 A:** 5 × 20 mm fuses exist in both values, assortments mostly have 3.15 A. Both fit for F1 and F5.

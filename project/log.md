@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-06
 
+- **Decided** (user, 06.12.2026): [E234](decisions.md), the firmware has no current limit for the matrix any more (replaces E231 and E228 (3)): [FW-H05](../software_design/requirements/firmware.md#fw-h05) keeps only the dark start, [led_matrix](../hardware_design/display_and_controls/led_matrix.md#supply), [power_supply](../hardware_design/power_supply.md) and the [connection table](../hardware_design/connection_table.md) (D19, JST-XH currents) name the measured 0.89 A and the design value 2 A; the two items about FW-H05 and the matrix current in the review findings of [open_questions](open_questions.md) are settled by it.
 - **Changed** (issue #293): [led_matrix](../hardware_design/display_and_controls/led_matrix.md#supply) names the 30 OE clocks of the firmware (E232) for full white (approx. 1.35 A by the model, measured 0.89 A) instead of 24, [E231](decisions.md) has the note “Changed by E232”, the item “Up to approx. 1 A” in [open_questions](open_questions.md) names approx. 1.35 A.
 
 ## 2026-12-05

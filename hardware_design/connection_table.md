@@ -3,7 +3,7 @@ type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
 updated: 2026-12-05
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231]
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234]
 ---
 # Connection table
 
@@ -352,7 +352,7 @@ HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/le
 | D16 | U7 A7, A8 (Pins 8, 9) | GND | unused inputs | – | – | soldered | 1 | Never leave CMOS inputs open. The corresponding outputs stay free |
 | D17 | `+5V` | X27 → U6, U7 VCC (Pin 20) | Supply level shifters | 5 V | GND | X27, soldered on board D | 1 | GND to pin 10. C9 (100 nF) U6 VCC → GND, C10 (100 nF) U7 VCC → GND, each directly at pin 20/10 |
 | D18 | `+5V` / GND | U6, U7 DIR (Pin 1) to `+5V`, OE̅ (Pin 19) to GND | Direction A → B, always on | 5 V | GND | soldered | 1 | |
-| D19 | `+5V` distribution | F8 (2.5 A F) → X5 → matrix POWER1 (VCC, GND) | Matrix, up to 2 A (firmware caps at 1.5 A) | 5 V | GND | JST-XH 2-pin (E99). Panel cable: POWER1 plug on the panel, unterminated wires at the other end, a pre-crimped XH cable (AWG 22) soldered on there, heat-shrink tubing. X5 on the power board (E229), pin 1 GND, pin 2 `+5V` as X31. From X5 to the `+5V` distribution wire 0.75 mm². **Minus of X5 as its own wire 0.75 mm² directly to U1 GND**, not over the traces of the board (E86, step 4) | 1 | F8: a short circuit in the cable in the bridge disconnects only the matrix (E103). Directly from the buck, not via the DevKitC ([led_matrix](display_and_controls/led_matrix.md)) |
+| D19 | `+5V` distribution | F8 (2.5 A F) → X5 → matrix POWER1 (VCC, GND) | Matrix, up to 2 A (measured at most 0.89 A, E234) | 5 V | GND | JST-XH 2-pin (E99). Panel cable: POWER1 plug on the panel, unterminated wires at the other end, a pre-crimped XH cable (AWG 22) soldered on there, heat-shrink tubing. X5 on the power board (E229), pin 1 GND, pin 2 `+5V` as X31. From X5 to the `+5V` distribution wire 0.75 mm². **Minus of X5 as its own wire 0.75 mm² directly to U1 GND**, not over the traces of the board (E86, step 4) | 1 | F8: a short circuit in the cable in the bridge disconnects only the matrix (E103). Directly from the buck, not via the DevKitC ([led_matrix](display_and_controls/led_matrix.md)) |
 
 ### Parts D
 
@@ -709,7 +709,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 - **Signal ground:** from X2 minus as its own wire to U1 GND (A07). From U1 GND to the watchdog on the power board, as a wire to X5 minus (matrix, D19) and over X31 and X25 to board C. Board C passes it on to D (X26, X27), E (X6, X10), G (X28, X29, X30) and over the sensor cables to the plate of the sensors.
 - **Power ground:** from X2 minus as wire 2.5 mm² to the plate of the loads, along the terminals of the modules (A18). The circulation pump returns by wire to U1 GND (G19). On board G the grounds of the pumps, of C14 and of the fan go by wire to U12 GND or to the power ground (G20, G26, G32, G47), never to the signal ground of board G.
 - **They meet only at X2 minus.** Board G carries both grounds, they are not connected on it.
-- **Above approx. 1 A** only X5 (matrix, up to approx. 1.5 A, E231) and X18, X19 (pumps, up to 1.8 A, at start 2.5 A) carry current over JST-XH, all below 3 A. A board connector carries at most approx. 0.6 A (X31). A share of the matrix current flows back over the GND pins of the HUB75 cable, board D, X26, X27, board C and X31 to U1 instead of over X5 minus: the open question “Matrix current over the signal ground” in [open_questions](../project/open_questions.md).
+- **Above approx. 1 A** only X5 (matrix, measured at most 0.89 A, design value 2 A, E234) and X18, X19 (pumps, up to 1.8 A, at start 2.5 A) carry current over JST-XH, all below 3 A. A board connector carries at most approx. 0.6 A (X31). A share of the matrix current flows back over the GND pins of the HUB75 cable, board D, X26, X27, board C and X31 to U1 instead of over X5 minus: the open question “Matrix current over the signal ground” in [open_questions](../project/open_questions.md).
 
 ### Parts of the board connectors
 

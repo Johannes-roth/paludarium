@@ -2,7 +2,7 @@
 type: requirements
 status: current
 description: "Requirements for the firmware of the ESP32, each with ID, decision, criterion and stage: safety, control, daily rhythm and modes, diagnostics, alarms, log and data, and the drive of the hardware."
-decisions: [E9, E105, E111, E151, E163, E164, E167, E191, E192, E197, E202, E203, E204, E226, E233]
+decisions: [E9, E105, E111, E151, E163, E164, E167, E191, E192, E197, E202, E203, E204, E226, E233, E234]
 ---
 # Firmware requirements
 
@@ -240,4 +240,4 @@ What the circuit needs from the firmware beyond safety. The reasons are in the r
 | <a id="fw-h02"></a>FW-H02 | The output of the firmware must run over native USB (in ESP-IDF “USB Serial/JTAG”), not over UART0: GPIO43 is matrix R1. Only the bootloader writes briefly to GPIO43 at start, which is harmless | group C | Check of the configuration | SW 1 |
 | <a id="fw-h03"></a>FW-H03 | GPA2 High must switch the circulation pump off. The fan PWM must be output inverted, at 25 kHz | G15, G41 | Unit test of the output values | HW 3 |
 | <a id="fw-h04"></a>FW-H04 | One detent of the encoder must count as 2 edges (32 detents at 16 PPR). At rest A and B are both open or both closed | E120 | Breadboard: one turn of 32 detents gives 32 steps | HW 2 |
-| <a id="fw-h05"></a>FW-H05 | The firmware must enable OE only once the DMA stream runs, and cap the sum of the brightness at approx. 1.5 A. The drive as determined on the module is in the [data sheet of the matrix](../../hardware_design/display_and_controls/houkem_p125_panel.md#drive) | E90, E182, E231 | Breadboard: no flash at start, current with full white at most approx. 1.5 A | HW 1 |
+| <a id="fw-h05"></a>FW-H05 | The firmware must enable OE only once the DMA stream runs. It does not cap the current (E234). The drive as determined on the module is in the [data sheet of the matrix](../../hardware_design/display_and_controls/houkem_p125_panel.md#drive) | E90, E182, E234 | Breadboard: no flash at start | HW 1 |

@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "The LED matrix Houkem P1.25 64 × 32 in the paludarium: output on the ESP32-S3 with DMA, the library in the firmware, the breadboard tests with level shifters (sketch and firmware), level shifters, supply and current limit, safe state, Calm Tech, installation and the checklist on the module. The module itself is in its data sheet."
-decisions: [E13, E38, E90, E108, E116, E182, E228, E231, E232, E233]
+description: "The LED matrix Houkem P1.25 64 × 32 in the paludarium: output on the ESP32-S3 with DMA, the library in the firmware, the breadboard tests with level shifters (sketch and firmware), level shifters, supply, safe state, Calm Tech, installation and the checklist on the module. The module itself is in its data sheet."
+decisions: [E13, E38, E90, E108, E116, E182, E228, E231, E232, E233, E234]
 ---
 # LED matrix (Houkem P1.25 64×32)
 
@@ -81,11 +81,11 @@ So the finer steps help at full brightness, at night (1 clock) neither 6 nor 8 b
 
 ## Supply
 
-The manufacturer does not state a power figure. **Measured** (data sheet, [Supply](houkem_p125_panel.md#supply)): full white at 24 OE clocks draws 0.72 A (4 bits, red 210) to 0.91 A (8 bits, neutral), at the 30 clocks the firmware allows (E232) 0.89 A (4 bits, red 210), at all 32 clocks about 0.95 A `[estimate]`. The voltage at the screw terminal stays at 4.85 V. Well below the limit of about 1.5 A in FW-H05 (E231), which stays as a bound on the estimate in case a panel draws more.
+The manufacturer does not state a power figure. **Measured** (data sheet, [Supply](houkem_p125_panel.md#supply)): full white at 24 OE clocks draws 0.72 A (4 bits, red 210) to 0.91 A (8 bits, neutral), at the 30 clocks the firmware allows (E232) 0.89 A (4 bits, red 210), at all 32 clocks about 0.95 A `[estimate]`. The voltage at the screw terminal stays at 4.85 V. The library cannot light longer than 30 clocks, so the panel stays below about 1 A in operation and the firmware has no current limit (E234).
 
-**Consequences for the 5 V circuit** ([power_supply](../power_supply.md)): the ESP32, sensors and the circulation pump (up to 0.6 A) also hang on the 5 V buck (5.5 A). Full white would work, but would by far be the biggest consumer in the 5 V circuit. In planned operation (mostly off, dimmed, few icons) the consumption is a fraction of that. Safeguarded via:
+**Consequences for the 5 V circuit** ([power_supply](../power_supply.md)): the ESP32, sensors and the circulation pump (up to 0.6 A) also hang on the 5 V buck (5.5 A). Full white would work, but would by far be the biggest consumer in the 5 V circuit. In planned operation (mostly off, dimmed, few icons) the consumption is a fraction of that.
 
-- **Current limiting in the firmware** (FW-H05, E228): the firmware estimates the current of every frame and shortens the OE window until the estimate is at most 1.5 A (E231). The measurements of full white at 12 and 24 OE clocks lie on a straight line, which also meets the one at 1 clock: 0.004 A + 0.026 A + 0.0367 A per OE clock. With which color depth they were taken is not recorded. At 8 bits the library shortens the OE window of the four lowest bit planes, so full white lights only 84 % of the time it lights at 4 bits, and at 4 bits it would draw about 1.08 A at 24 clocks `[estimate]`. The firmware assumes this worse case: lit part ÷ 0.84, times the load, the mean lit share of the most lit color (full white 1). Full white gets the full 30 clocks the firmware allows (E232, approx. 1.35 A), even a whole lit row of 32 clocks would be approx. 1.43 A; until E231 (05.12.2026) the limit was 1 A and cut full white back to 22 of 24 clocks. At small loads the estimate is below the measured current (typical image at 12 clocks: 0.06 A estimated, 0.07 A measured), which does not matter for the limit: no image draws more than full white with the same OE window. The measurement with the firmware at 4 bits (05.12.2026) is about a third below the estimate (0.72 A at 24 clocks against 1.085 A, 0.891 A at 30 against 1.348 A): the model stays on the safe side.
+- **No current limit in the firmware** (E234, until 06.12.2026 E228 (3) and E231): the firmware estimated the current of every frame and shortened the OE window until the estimate was at most 1.5 A. The estimate never cut anything the library can light at 10 MHz, so it was removed. The fuse F8 (2.5 A) protects the cable to the matrix if a panel draws more.
 - Power the matrix directly from the buck via the POWER1 socket, not via the ESP32 board. The 220 µF electrolytic capacitor on the board catches part of the scan current spikes.
 
 ## Safe state on crash

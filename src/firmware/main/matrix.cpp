@@ -4,6 +4,7 @@
 
 #include "matrix.h"
 
+#include <algorithm>
 #include <cstdint>
 #include <cstdio>
 #include <new>
@@ -44,7 +45,7 @@ static_assert(BIT_OE == (1 << 7), "OE must be bit 7 of the DMA word");
 constexpr int kOeSignal = LCD_DATA_OUT7_IDX;
 
 static_assert(static_cast<std::uint32_t>(HUB75_I2S_CFG::HZ_10M) == lm::kClockHz,
-              "clock of the library and of the current model must match");
+              "clock of the library and of refresh_rate_hz() must match");
 static_assert(lm::kLatchBlanking <= MAX_LAT_BLANKING, "latch blanking out of range");
 
 MatrixPanel_I2S_DMA* panel = nullptr;
@@ -132,21 +133,13 @@ bool start(int depth_bits, int latch_blanking) {
   cfg.double_buff = true;                    // a new frame replaces the old one whole
   cfg.i2sspeed = HUB75_I2S_CFG::HZ_10M;
   // E232: 1 clock, 2 and 4 only in the display test (#263). A value the
-  // test does not offer starts with 1. The current limit below holds
-  // for every blanking: it caps the window by the current, not by the
-  // blanking.
+  // test does not offer starts with 1.
   if (!lm::is_test_latch_blanking(latch_blanking)) latch_blanking = lm::kLatchBlanking;
   cfg.latch_blanking = static_cast<std::uint8_t>(latch_blanking);
   cfg.clkphase = false;  // with true, red and green land one step off
   cfg.min_refresh_rate = lm::kMinRefreshHz;
   // E228, other depths only in the display test (#269). A depth the test
   // does not offer starts with E228's 4 bits, never as a cast value.
-  //
-  // The current limit (FW-H05) holds at 6 and 8 bits as well: at the same
-  // depth and OE window no frame lights longer than full white, and full
-  // white lights only 15.75/17 = 0.926 (6 bits) or 15.9375/19 = 0.84
-  // (8 bits) as long as at 4 bits, because the library shortens the lowest
-  // bit planes. At 30 clocks that is at most about 1.25 A and 1.13 A.
   cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(lm::start_depth_bits(depth_bits)));
 
   auto* candidate = new (std::nothrow) MatrixPanel_I2S_DMA(cfg);
@@ -191,40 +184,23 @@ bool start(int depth_bits, int latch_blanking) {
 void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
   if (panel == nullptr) return;
 
-  // Static: two frames of 6 KB do not belong on the stack of the caller.
-  static lm::Frame balanced;
-  for (int y = 0; y < lm::kHeight; ++y)
-    for (int x = 0; x < lm::kWidth; ++x)
-      balanced.set(x, y, lm::apply_white_balance(frame.get(x, y), balance));
-
-  // FW-H05: the current limit.
-  const double load = lm::frame_load(balanced, state.depth_bits);
-  const int clocks =
-      lm::capped_oe_clocks(load, oe_clocks, lm::kCurrentLimitA, state.max_oe_clocks);
-
-  // FW-H05: a shorter window before the new image, a longer one after it.
-  const lm::OeStep step = lm::oe_step(state.oe_clocks, clocks);
-  if (step == lm::OeStep::kBeforeImage)
-    panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
-
   for (int y = 0; y < lm::kHeight; ++y) {
     for (int x = 0; x < lm::kWidth; ++x) {
       lm::LibraryPos pos;
       if (!lm::to_library(x, y, pos)) continue;
-      const lm::Rgb c = balanced.get(x, y);
+      const lm::Rgb c = lm::apply_white_balance(frame.get(x, y), balance);
       panel->drawPixelRGB888(static_cast<int16_t>(pos.x), static_cast<int16_t>(pos.y), c.r, c.g, c.b);
     }
   }
   // Returns once the DMA output reads the new buffer.
   panel->flipDMABuffer();
 
-  if (step == lm::OeStep::kAfterImage)
+  // E234: no current limit, the window is only kept within the longest
+  // one of the running latch blanking.
+  const int clocks = std::clamp(oe_clocks, 0, state.max_oe_clocks);
+  if (clocks != state.oe_clocks)
     panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
-
-  state.requested_oe_clocks = oe_clocks;
   state.oe_clocks = clocks;
-  state.load = load;
-  state.current_a = lm::estimated_current_a(load, clocks);
 }
 
 Status status() { return state; }
