@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-06
+
+- **Changed** (issue #293): [led_matrix](../hardware_design/display_and_controls/led_matrix.md#supply) names the 30 OE clocks of the firmware (E232) for full white (approx. 1.35 A by the model, measured 0.89 A) instead of 24, [E231](decisions.md) has the note “Changed by E232”, the item “Up to approx. 1 A” in [open_questions](open_questions.md) names approx. 1.35 A.
+
 ## 2026-12-05
 
 - **New** (issue #269): breadboard test at night and of the color depth in [led_matrix](../hardware_design/display_and_controls/led_matrix.md#breadboard-test-with-dma-output) (the dimmest UI state is visible at 1 OE clock, the fade test at 4, 6 and 8 bits, full white 0.89 A with the firmware at 30 clocks, #290); [open_questions](open_questions.md) “Color depth for animations” takes the result and now waits only for concrete animations and the choice of the user; after the review led_matrix also says that the firmware uses latch blanking 1 since PR #294.
