@@ -62,7 +62,7 @@ inline constexpr WhiteBalance kWhiteBalance{210, 255, 255};
 
 Rgb apply_white_balance(Rgb color, WhiteBalance balance);
 
-// When matrix::show() sets the new OE window (#266). The new image never
+// When matrix::show() sets the new OE window (FW-H05, #266). The new image never
 // runs with the longer window of the old one, so that switching from day to
 // night does not flash: a shorter window is set before the new image, a
 // longer one only after the new image is on, an equal one not at all.

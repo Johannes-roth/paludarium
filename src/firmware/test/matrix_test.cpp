@@ -151,7 +151,7 @@ TEST(MatrixWhiteBalance, E228_black_stays_black_and_full_factor_changes_nothing)
   EXPECT_EQ(apply_white_balance(c, WhiteBalance{}), c);
 }
 
-// --- Brightness (E232) ---------------------------------------------------
+// --- Brightness (E232), order of the OE window (FW-H05) ------------------
 
 TEST(MatrixBrightness, E232_brightness_gives_exactly_the_oe_clocks) {
   for (int c = 0; c <= kMaxOeClocks; ++c) {
@@ -164,7 +164,7 @@ TEST(MatrixBrightness, E232_brightness_gives_exactly_the_oe_clocks) {
   EXPECT_EQ(library_brightness(kMaxOeClocks + 5), 255);
 }
 
-TEST(MatrixBrightness, E232_shorter_window_before_the_image_longer_after_it) {
+TEST(MatrixBrightness, FW_H05_shorter_window_before_the_image_longer_after_it) {
   // A shorter window must be set before the image, or the new image would
   // run for a moment with the old, longer window (#266).
   EXPECT_EQ(oe_step(30, 12), OeStep::kBeforeImage);
