@@ -429,6 +429,15 @@ TEST(MatrixDepth, E228_display_test_switches_between_4_6_and_8_bits) {
   EXPECT_FALSE(is_test_depth_bits(-1));
 }
 
+TEST(MatrixDepth, E228_start_takes_a_depth_of_the_test_and_else_4_bits) {
+  EXPECT_EQ(start_depth_bits(kColorDepthBits), kColorDepthBits);
+  EXPECT_EQ(start_depth_bits(6), 6);
+  EXPECT_EQ(start_depth_bits(8), 8);
+  // Not offered by the test: E228's 4 bits, not the value cast to uint8_t.
+  for (int bad : {-1, 0, 1, 3, 5, 7, 10, 12, 256, 260})
+    EXPECT_EQ(start_depth_bits(bad), kColorDepthBits) << "requested " << bad;
+}
+
 TEST(MatrixBlanking, FW_H05_display_test_switches_between_1_2_and_4_clocks) {
   EXPECT_EQ(next_test_latch_blanking(1), 2);
   EXPECT_EQ(next_test_latch_blanking(2), 4);

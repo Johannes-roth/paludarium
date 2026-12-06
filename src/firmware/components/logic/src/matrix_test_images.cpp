@@ -116,6 +116,10 @@ bool is_test_depth_bits(int depth_bits) {
   return depth_bits == 4 || depth_bits == 6 || depth_bits == 8;
 }
 
+int start_depth_bits(int depth_bits) {
+  return is_test_depth_bits(depth_bits) ? depth_bits : kColorDepthBits;
+}
+
 int next_test_depth_bits(int depth_bits) {
   switch (depth_bits) {
     case 4: return 6;

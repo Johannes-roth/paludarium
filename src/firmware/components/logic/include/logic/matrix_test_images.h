@@ -43,6 +43,10 @@ void draw_fades(std::uint32_t ms, Frame& frame);
 // that is not one of them.
 int next_test_depth_bits(int depth_bits);
 bool is_test_depth_bits(int depth_bits);
+// The color depth matrix::start() gives the library for a requested one
+// (#279): a depth of the test as it is, any other value E228's
+// kColorDepthBits, never a cast value.
+int start_depth_bits(int depth_bits);
 
 // The depth chosen with the key `d` survives the software restart in memory
 // that the start does not clear (#269). After power-on that memory holds
