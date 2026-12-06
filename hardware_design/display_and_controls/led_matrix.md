@@ -81,7 +81,7 @@ So the finer steps help at full brightness, at night (1 clock) neither 6 nor 8 b
 
 ## Supply
 
-The manufacturer does not state a power figure. **Measured** (data sheet, [Supply](houkem_p125_panel.md#supply)): full white at 24 OE clocks draws 0.72 A (4 bits, red 210) to 0.91 A (8 bits, neutral), at the 30 clocks the firmware allows (E232) 0.89 A (4 bits, red 210), at all 32 clocks about 0.95 A `[estimate]`. The voltage at the screw terminal stays at 4.85 V. The library cannot light longer than 30 clocks, so the panel stays below about 1 A in operation (measured at 4 bits, 8 bits in [#309](https://github.com/Johannes-roth/paludarium/issues/309)) and the firmware has no current limit (E234).
+The manufacturer does not state a power figure. **Measured** (data sheet, [Supply](houkem_p125_panel.md#supply)): full white at 24 OE clocks draws 0.72 A (4 bits, red 210) to 0.91 A (8 bits, neutral), at the 30 clocks the firmware allows (E232) 0.89 A (4 bits, red 210), at all 32 clocks about 0.95 A `[estimate]`. The voltage at the screw terminal stays at 4.85 V. The library cannot light longer than 30 clocks, so with the white balance of the firmware (red 210) the panel stays below about 1 A in operation (measured at 4 bits; at 8 bits and neutral white 0.91 A already at 24 clocks, 8 bits with the firmware in [#309](https://github.com/Johannes-roth/paludarium/issues/309)) and the firmware has no current limit (E234).
 
 **Consequences for the 5 V circuit** ([power_supply](../power_supply.md)): the ESP32, sensors and the circulation pump (up to 0.6 A) also hang on the 5 V buck (5.5 A). Full white would work, but would by far be the biggest consumer in the 5 V circuit. In planned operation (mostly off, dimmed, few icons) the consumption is a fraction of that.
 

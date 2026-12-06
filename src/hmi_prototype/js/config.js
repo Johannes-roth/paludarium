@@ -1,7 +1,7 @@
 // Values of the real hardware that the emulator imitates.
 // Sources: hardware_design/display_and_controls/led_matrix.md and encoder.md.
 // FPS is a starting value. The color depth and the brightness are those of the
-// firmware (E228, panel_light.js).
+// firmware (E228, E235, panel_light.js).
 "use strict";
 
 window.HMI = window.HMI || {};

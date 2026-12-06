@@ -73,7 +73,7 @@ The keys work even when a control on the side was used last: every control gives
 | `tests/motion_test.js` | Tests of the motion: the curves, the moves of the navigator, slide, cut, level, glide, end stop, waking, the presets and the clock: `node src/hmi_prototype/tests/motion_test.js` |
 | `tests/icon_test.js` | Tests of the icons: the set of the repo, every icon a page names, the icon of a running action, picking the size, the set file written and read back, editing and back to the repo, a new size scaled, the icon on the status page: `node src/hmi_prototype/tests/icon_test.js` |
 | `tests/sound_test.js` | Tests of the sounds: the sets of the repo, the set file written and read back, an event for every sound of the navigator and the device, quiet and louder, detent back, RTTTL in and out, editing, the confirmation after a command: `node src/hmi_prototype/tests/sound_test.js` |
-| `tests/panel_test.js` | Tests of the steps and the brightness of the panel: the steps of the firmware at 4 bits, the transition bits at 6 and 8 bits, the OE window, the default of the matrix, the fade preview: `node src/hmi_prototype/tests/panel_test.js` |
+| `tests/panel_test.js` | Tests of the steps and the brightness of the panel: the steps at 4 bits as `lit_share()` of the firmware, the transition bits at 6 and 8 bits (8 bits in the firmware, E235), the OE window, the default of the matrix, the fade preview: `node src/hmi_prototype/tests/panel_test.js` |
 | `tests/type_test.js` | Tests of the fonts and the type tester: every font file, measuring and breaking, missing characters, reading BDF, a font file written and read back, `interface_texts.js` up to date, the switch “Font” on every page: `node src/hmi_prototype/tests/type_test.js` |
 
 ## Layout of the tool
