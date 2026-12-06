@@ -164,7 +164,7 @@ TEST(MatrixBrightness, E232_brightness_gives_exactly_the_oe_clocks) {
   EXPECT_EQ(library_brightness(kMaxOeClocks + 5), 255);
 }
 
-TEST(MatrixBrightness, E232_shorter_window_before_the_image_longer_after_it) {
+TEST(MatrixBrightness, FW_H05_shorter_window_before_the_image_longer_after_it) {
   // A shorter window must be set before the image, or the new image would
   // run for a moment with the old, longer window (#266).
   EXPECT_EQ(oe_step(30, 12), OeStep::kBeforeImage);
