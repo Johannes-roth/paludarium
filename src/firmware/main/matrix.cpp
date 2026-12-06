@@ -147,8 +147,7 @@ bool start(int depth_bits, int latch_blanking) {
   // white lights only 15.75/17 = 0.926 (6 bits) or 15.9375/19 = 0.84
   // (8 bits) as long as at 4 bits, because the library shortens the lowest
   // bit planes. At 30 clocks that is at most about 1.25 A and 1.13 A.
-  if (!lm::is_test_depth_bits(depth_bits)) depth_bits = lm::kColorDepthBits;
-  cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(depth_bits));
+  cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(lm::start_depth_bits(depth_bits)));
 
   auto* candidate = new (std::nothrow) MatrixPanel_I2S_DMA(cfg);
   const bool ok = candidate != nullptr && candidate->begin();
