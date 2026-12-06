@@ -102,6 +102,13 @@ double estimated_current_a(double load, int oe_clocks);
 int capped_oe_clocks(double load, int requested, double limit_a = kCurrentLimitA,
                      int max_clocks = kMaxOeClocks);
 
+// FW-H05: when matrix::show() sets the new OE window. The image on the
+// panel never runs with a window longer than its own limit allows: a
+// shorter window is set before the new image, a longer one only after the
+// new image is on, an equal one not at all (#266).
+enum class OeStep { kNone, kBeforeImage, kAfterImage };
+OeStep oe_step(int running_clocks, int new_clocks);
+
 // The library takes the brightness as 0-255 and lights
 // (max_clocks x brightness) / 255 clocks, max_clocks being the longest OE
 // window of its latch blanking. Returns the smallest brightness that gives

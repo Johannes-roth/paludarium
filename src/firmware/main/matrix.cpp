@@ -203,10 +203,10 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
   const int clocks =
       lm::capped_oe_clocks(load, oe_clocks, lm::kCurrentLimitA, state.max_oe_clocks);
 
-  // The image on the panel never runs with a window longer than its own
-  // limit allows: a shorter window first, a longer one only after the new
-  // image is on.
-  if (clocks < state.oe_clocks) panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
+  // FW-H05: a shorter window before the new image, a longer one after it.
+  const lm::OeStep step = lm::oe_step(state.oe_clocks, clocks);
+  if (step == lm::OeStep::kBeforeImage)
+    panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
 
   for (int y = 0; y < lm::kHeight; ++y) {
     for (int x = 0; x < lm::kWidth; ++x) {
@@ -219,7 +219,8 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
   // Returns once the DMA output reads the new buffer.
   panel->flipDMABuffer();
 
-  if (clocks > state.oe_clocks) panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
+  if (step == lm::OeStep::kAfterImage)
+    panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
 
   state.requested_oe_clocks = oe_clocks;
   state.oe_clocks = clocks;
