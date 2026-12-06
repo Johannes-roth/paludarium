@@ -202,7 +202,7 @@
   $("depth").appendChild(depthSwitch.desc);
   const presets = u.segmented([
     { value: "1", label: "Night", title: "1 OE clock, the lowest brightness (good in the dark bedroom)" },
-    { value: "24", label: "Day", title: "24 OE clocks, the highest the library allows at 10 MHz" },
+    { value: "30", label: "Day", title: "30 OE clocks, the highest at 1 clock of latch blanking (E232)" },
   ], String(em.oe), (v) => { $("oe").value = v; applyOe(); });
   $("oe-preset").appendChild(presets);
   $("oe-preset").appendChild(presets.desc);
