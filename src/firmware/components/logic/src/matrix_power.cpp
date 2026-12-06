@@ -65,6 +65,12 @@ int capped_oe_clocks(double load, int requested, double limit_a, int max_clocks)
 
 int max_oe_clocks(int latch_blanking) { return kRowClocks - 2 * latch_blanking; }
 
+OeStep oe_step(int running_clocks, int new_clocks) {
+  if (new_clocks < running_clocks) return OeStep::kBeforeImage;
+  if (new_clocks > running_clocks) return OeStep::kAfterImage;
+  return OeStep::kNone;
+}
+
 std::uint8_t library_brightness(int oe_clocks, int max_clocks) {
   if (max_clocks <= 0) return 0;
   const int clocks = std::clamp(oe_clocks, 0, max_clocks);

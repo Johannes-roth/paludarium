@@ -218,6 +218,21 @@ TEST(MatrixCurrent, FW_H05_limit_shortens_the_window_to_the_longest_that_fits) {
   EXPECT_EQ(capped_oe_clocks(1.0, 3, 0.5), 3);
 }
 
+TEST(MatrixCurrent, FW_H05_shorter_window_before_the_image_longer_after_it) {
+  // A brighter image gets a shorter window: it must be set before the image,
+  // or the new image would run for a moment with the old, longer window.
+  EXPECT_EQ(oe_step(30, 12), OeStep::kBeforeImage);
+  EXPECT_EQ(oe_step(2, 1), OeStep::kBeforeImage);
+  EXPECT_EQ(oe_step(5, 0), OeStep::kBeforeImage);
+  // A darker image may get a longer window: only once it is on, or the old
+  // image would run for a moment with the new, longer window.
+  EXPECT_EQ(oe_step(12, 30), OeStep::kAfterImage);
+  // The first show() after start(): the library runs at brightness 0.
+  EXPECT_EQ(oe_step(0, 1), OeStep::kAfterImage);
+  EXPECT_EQ(oe_step(0, 0), OeStep::kNone);
+  EXPECT_EQ(oe_step(17, 17), OeStep::kNone);
+}
+
 TEST(MatrixCurrent, FW_H05_longer_window_is_capped_at_1_5_a) {
   // If a setting let OE light longer than a row of 32 clocks, full white
   // would be cut back at 1.5 A, a dark frame not. 0.004 + 0.031 + 0.04375 x c
