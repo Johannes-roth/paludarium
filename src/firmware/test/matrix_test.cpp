@@ -133,10 +133,10 @@ TEST(MatrixWhiteBalance, E228_red_is_weaker_than_green_and_blue) {
 }
 
 TEST(MatrixWhiteBalance, E228_full_red_keeps_a_third_of_the_steps_at_4_bits) {
-  // Plausibility, not the exact value (that is set by eye, #261, #286): the
+  // Plausibility, not the exact value (that is set by eye, #261): the
   // balance only tones red down, it must not make red elements black or
   // nearly black. Full red after the balance lights at least 5 of the 15
-  // steps at 4 bits; the value set by eye, red 210, lights 9.
+  // steps at 4 bits (#286).
   const Rgb red = apply_white_balance(Rgb{255, 0, 0}, kWhiteBalance);
   const double steps = lit_share(red.r, kColorDepthBits) * 15.0;
   EXPECT_GE(steps, 5.0 - 1e-9) << "kWhiteBalance.r = " << static_cast<int>(kWhiteBalance.r);
