@@ -196,7 +196,7 @@
   matrix.adapted = !!em.adapted;
   const depthSwitch = u.segmented(HMI.panelLight.DEPTHS.map((d) => ({
     value: String(d), label: d + " bit",
-    title: (1 << d) + " values per color" + (d === c.COLOR_DEPTH_BITS ? ", as in the firmware (E228)" : ", to compare: the library shortens the lowest bit planes (transition bit " + HMI.panelLight.transitionBit(d) + ")"),
+    title: (1 << d) + " values per color" + (d === c.COLOR_DEPTH_BITS ? ", as in the firmware (E235)" : ", to compare") + (HMI.panelLight.transitionBit(d) > 0 ? ": the library shortens the lowest bit planes (transition bit " + HMI.panelLight.transitionBit(d) + ")" : ""),
   })), String(matrix.depthBits), (v) => { matrix.depthBits = +v; keepEm({ depth: +v }); summaries(); });
   $("depth").appendChild(depthSwitch);
   $("depth").appendChild(depthSwitch.desc);

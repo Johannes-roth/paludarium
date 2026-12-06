@@ -1,4 +1,4 @@
-// Output layer of the LED matrix (FW-H05, E228): hands a frame to the
+// Output layer of the LED matrix (FW-H05, E228, E235): hands a frame to the
 // library ESP32-HUB75-MatrixPanel-DMA (components/hub75_dma) and keeps the
 // matrix dark at start.
 //
@@ -23,12 +23,10 @@ struct Status {
 // GPIO, and hands OE to the DMA output only after several whole images have
 // run. The matrix stays dark until the first show(). Returns false when the
 // library could not start: OE then stays High and the matrix dark.
-// `depth_bits` is E228's 4 bits; only the display test asks for 6 or 8 to
-// compare (#269). Any other value starts with 4 bits. `latch_blanking` is
-// 1 clock (E232, kLatchBlanking); only the display test asks for 2 or 4 to
-// compare (#263), any other value starts with 1.
-bool start(int depth_bits = logic::matrix::kColorDepthBits,
-           int latch_blanking = logic::matrix::kLatchBlanking);
+// Color depth kColorDepthBits (8 bits, E235). `latch_blanking` is 1 clock
+// (E232, kLatchBlanking); only the display test asks for 2 or 4 to compare
+// (#263), any other value starts with 1.
+bool start(int latch_blanking = logic::matrix::kLatchBlanking);
 
 // Shows a frame with an OE window of `oe_clocks` of 32 per row (1 to 30, at a
 // longer latch blanking in the display test 1 to Status::max_oe_clocks),

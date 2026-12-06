@@ -114,7 +114,7 @@ The library (MIT, versions 3.1.3 under the Arduino core esp32 3.3.12 and its por
 - **32 wide × 128 high:** one data line per color then drives 64 rows, the second half (R2, G2, B2) stays empty, its pins are set to −1. The panel coordinates are converted before `drawPixel` by the pixel order above; R1 and B1 are given swapped.
 - Row driver mode **`SM5368`** (C row data, one pulse on A per row, B shortly High at the end of the row), column driver **`SHIFTREG`**.
 - **Clock phase `clkphase = false`.** With `true`, the library default, red and green land one step further in the column chain than blue: the colors are offset by one row, and the top row wraps to the bottom.
-- **10 MHz**, the slowest clock of the library on the ESP32-S3, is enough: about 325 images per second at 4 bits per color. The transition bit of the library (below it the bit planes are no longer weighted binary) is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits.
+- **10 MHz**, the slowest clock of the library on the ESP32-S3, is enough: about 325 images per second at 4 bits per color, 256 at 8 bits. The transition bit of the library (below it the bit planes are no longer weighted binary) is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits.
 - **Latch blanking 1** works: OE then lights up to **30 of 32 clocks** per row instead of 24 with the library default of 4, about a quarter more light, without visible ghosting (“Ghosting”). The lowest brightness (1 clock) stays the same.
 - **OE at start:** the library hands OE to the DMA output before its stream runs, then the row last latched can flash once (seen once in 10 restarts) `[breadboard]`. Keeping OE High as a GPIO until a few black images have run avoids it.
 

@@ -1,5 +1,5 @@
 // Unit tests of the matrix logic: mapping to the library (FW-H05, drive as
-// determined on the module), color depth and white balance (E228), the
+// determined on the module), color depth (E235) and white balance (E228), the
 // brightness (E232) and the test images of the display test.
 #include <gtest/gtest.h>
 
@@ -72,14 +72,15 @@ TEST(MatrixFrame, FW_H05_pixels_outside_are_ignored_and_read_black) {
   EXPECT_EQ(f.get(63, 31), (Rgb{1, 2, 3}));
 }
 
-// --- Color depth (E228) ---------------------------------------------------
+// --- Color depth (E228, E235) ----------------------------------------------
 
-TEST(MatrixDepth, E228_four_bits_give_full_weighting_above_200_hz) {
-  EXPECT_EQ(kColorDepthBits, 4);
-  EXPECT_GE(refresh_rate_hz(kColorDepthBits, 0), kMinRefreshHz);
+TEST(MatrixDepth, E235_eight_bits_stay_above_200_hz_with_transition_bit_4) {
+  EXPECT_EQ(kColorDepthBits, 8);
+  // The library picks the lowest transition bit that reaches kMinRefreshHz.
+  EXPECT_GE(refresh_rate_hz(kColorDepthBits, 4), kMinRefreshHz);
+  EXPECT_LT(refresh_rate_hz(kColorDepthBits, 3), kMinRefreshHz);
+  EXPECT_EQ(refresh_rate_hz(kColorDepthBits, 4), 256);
   EXPECT_EQ(refresh_rate_hz(4, 0), 325);
-  // Five bits would need transition bit 1 for 200 Hz.
-  EXPECT_LT(refresh_rate_hz(5, 0), kMinRefreshHz);
 }
 
 TEST(MatrixDepth, E228_transition_bits_match_the_breadboard_at_10_mhz) {
@@ -131,14 +132,17 @@ TEST(MatrixWhiteBalance, E228_red_is_weaker_than_green_and_blue) {
   EXPECT_EQ(white.b, 255);
 }
 
-TEST(MatrixWhiteBalance, E228_full_red_keeps_a_third_of_the_steps_at_4_bits) {
+TEST(MatrixWhiteBalance, E228_full_red_keeps_a_third_of_the_light) {
   // Plausibility, not the exact value (that is set by eye, #261): the
   // balance only tones red down, it must not make red elements black or
-  // nearly black. Full red after the balance lights at least 5 of the 15
-  // steps at 4 bits (#286).
+  // nearly black. Full red after the balance lights at least a third of the
+  // time of full red, at 4 bits 5 of the 15 steps (#286), and at the 8 bits
+  // of E235.
   const Rgb red = apply_white_balance(Rgb{255, 0, 0}, kWhiteBalance);
-  const double steps = lit_share(red.r, kColorDepthBits) * 15.0;
-  EXPECT_GE(steps, 5.0 - 1e-9) << "kWhiteBalance.r = " << static_cast<int>(kWhiteBalance.r);
+  for (int depth : {4, kColorDepthBits}) {
+    EXPECT_GE(lit_share(red.r, depth), 1.0 / 3.0 - 1e-9)
+        << "depth " << depth << " kWhiteBalance.r = " << static_cast<int>(kWhiteBalance.r);
+  }
 }
 
 TEST(MatrixWhiteBalance, E228_black_stays_black_and_full_factor_changes_nothing) {
@@ -311,31 +315,6 @@ TEST(MatrixTestImages, E228_breadboard_fades_hold_fade_out_in_2_s_and_stay_black
   EXPECT_EQ(f.get(0, 11), (Rgb{255, 128, 0}));
 }
 
-TEST(MatrixDepth, E228_display_test_switches_between_4_6_and_8_bits) {
-  EXPECT_EQ(next_test_depth_bits(4), 6);
-  EXPECT_EQ(next_test_depth_bits(6), 8);
-  EXPECT_EQ(next_test_depth_bits(8), 4);
-  EXPECT_EQ(next_test_depth_bits(0), 4);
-  EXPECT_EQ(next_test_depth_bits(12), 4);
-  EXPECT_TRUE(is_test_depth_bits(kColorDepthBits));
-  EXPECT_TRUE(is_test_depth_bits(6));
-  EXPECT_TRUE(is_test_depth_bits(8));
-  EXPECT_FALSE(is_test_depth_bits(0));
-  EXPECT_FALSE(is_test_depth_bits(5));
-  EXPECT_FALSE(is_test_depth_bits(10));
-  EXPECT_FALSE(is_test_depth_bits(12));
-  EXPECT_FALSE(is_test_depth_bits(-1));
-}
-
-TEST(MatrixDepth, E228_start_takes_a_depth_of_the_test_and_else_4_bits) {
-  EXPECT_EQ(start_depth_bits(kColorDepthBits), kColorDepthBits);
-  EXPECT_EQ(start_depth_bits(6), 6);
-  EXPECT_EQ(start_depth_bits(8), 8);
-  // Not offered by the test: E228's 4 bits, not the value cast to uint8_t.
-  for (int bad : {-1, 0, 1, 3, 5, 7, 10, 12, 256, 260})
-    EXPECT_EQ(start_depth_bits(bad), kColorDepthBits) << "requested " << bad;
-}
-
 TEST(MatrixBlanking, FW_H05_display_test_switches_between_1_2_and_4_clocks) {
   EXPECT_EQ(next_test_latch_blanking(1), 2);
   EXPECT_EQ(next_test_latch_blanking(2), 4);
@@ -364,7 +343,7 @@ TEST(MatrixBlanking, FW_H05_invalid_saved_blanking_starts_with_1_clock) {
   EXPECT_EQ(decode_saved_latch_blanking(0x00000000u, true), kLatchBlanking);
   EXPECT_EQ(decode_saved_latch_blanking(0xFFFFFFFFu, true), kLatchBlanking);
   EXPECT_EQ(decode_saved_latch_blanking(0x00000001u, true), kLatchBlanking);  // without mark
-  EXPECT_EQ(decode_saved_latch_blanking(0x5A1D0001u, true), kLatchBlanking);  // mark of the depth
+  EXPECT_EQ(decode_saved_latch_blanking(0x5A1D0001u, true), kLatchBlanking);  // another mark
   EXPECT_EQ(decode_saved_latch_blanking(0x5A1B0000u, true), kLatchBlanking);
   EXPECT_EQ(decode_saved_latch_blanking(0x5A1B0003u, true), kLatchBlanking);
   EXPECT_EQ(decode_saved_latch_blanking(0x5A1B0101u, true), kLatchBlanking);  // stray bit
@@ -374,30 +353,4 @@ TEST(MatrixBlanking, FW_H05_normal_firmware_always_starts_with_1_clock) {
   // E232.
   for (int b : {4, 2, 1}) EXPECT_EQ(decode_saved_latch_blanking(encode_saved_latch_blanking(b), false), 1);
   EXPECT_EQ(decode_saved_latch_blanking(0, false), kLatchBlanking);
-}
-
-TEST(MatrixDepth, E228_saved_depth_survives_the_restart_in_the_display_test) {
-  for (int depth : {4, 6, 8}) EXPECT_EQ(decode_saved_depth(encode_saved_depth(depth), true), depth);
-  // The mark is in the value, so that power-on noise does not count.
-  EXPECT_EQ(encode_saved_depth(6), 0x5A1D0006u);
-}
-
-TEST(MatrixDepth, E228_invalid_saved_depth_starts_with_4_bits) {
-  // After power-on the memory holds anything.
-  EXPECT_EQ(decode_saved_depth(0x00000000u, true), kColorDepthBits);
-  EXPECT_EQ(decode_saved_depth(0xFFFFFFFFu, true), kColorDepthBits);
-  EXPECT_EQ(decode_saved_depth(0x00000008u, true), kColorDepthBits);  // depth without mark
-  EXPECT_EQ(decode_saved_depth(0x5A1E0008u, true), kColorDepthBits);  // mark off by one bit
-  // The mark with a depth the test does not offer.
-  EXPECT_EQ(decode_saved_depth(0x5A1D0000u, true), kColorDepthBits);
-  EXPECT_EQ(decode_saved_depth(0x5A1D0005u, true), kColorDepthBits);
-  EXPECT_EQ(decode_saved_depth(0x5A1D000Cu, true), kColorDepthBits);
-  EXPECT_EQ(decode_saved_depth(0x5A1DFFFFu, true), kColorDepthBits);
-  EXPECT_EQ(decode_saved_depth(0x5A1D0106u, true), kColorDepthBits);  // stray bit above the depth
-}
-
-TEST(MatrixDepth, E228_normal_firmware_always_starts_with_4_bits) {
-  EXPECT_EQ(kColorDepthBits, 4);
-  for (std::uint32_t saved : {0x00000000u, 0xFFFFFFFFu, 0x5A1D0004u, 0x5A1D0006u, 0x5A1D0008u})
-    EXPECT_EQ(decode_saved_depth(saved, false), 4);
 }

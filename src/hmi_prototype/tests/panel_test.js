@@ -68,7 +68,7 @@ test("8 bits at 1 OE clock: the four lowest bit planes do not keep their weights
   assert.ok(P.duty(v, 8, 30) > 0);
 });
 
-test("the screen shows full white at day as white and black as black, night much darker", () => {
+test("the screen shows full white at day at 4 bits as white and black as black, night much darker", () => {
   const P = load().panelLight;
   const day = P.table(4, 30, false), night = P.table(4, 1, false);
   near(day[255], 1, "day white"); near(day[0], 0, "black");
@@ -76,21 +76,22 @@ test("the screen shows full white at day as white and black as black, night much
   near(night[255], Math.fround(P.toSrgb(1 / 30)), "night white is 1/30 of the light");
   near(P.table(4, 1, true)[255], 1, "adapted eye: white at night shown as white");
   near(P.table(8, 30, true)[255], 1, "adapted eye at 8 bits");
+  assert.ok(Math.abs(P.table(8, 30, false)[255] - P.toSrgb(0.84)) < 0.01, "8 bits: full white lights 0.84 of 4 bits");
   assert.ok(Math.abs(P.toSrgb(0.5) - 0.7354) < 1e-4, "sRGB of half the light");
   assert.ok(Math.abs(P.toSrgb(0.002) - 0.02584) < 1e-5, "sRGB in its linear part");
 });
 
-test("the matrix shows by default what the firmware would show: 4 bits, 30 OE clocks (E232)", () => {
+test("the matrix shows by default what the firmware would show: 8 bits (E235), 30 OE clocks (E232)", () => {
   const HMI = load();
   const m = new HMI.Matrix({ getContext: () => ({}) });
-  assert.strictEqual(m.depthBits, 4);
+  assert.strictEqual(m.depthBits, 8);
   assert.strictEqual(m.oeClocks, 30);
-  assert.strictEqual(m.quantize(54 / 255), 0, "the darkest values are black");
-  near(m.quantize(1), 1);
   const mid = m.quantize(128 / 255);
-  m.depthBits = 8;
+  m.depthBits = 4;
   assert.notStrictEqual(m.quantize(128 / 255), mid, "the table follows the color depth");
-  m.depthBits = 4; m.oeClocks = 1;
+  assert.strictEqual(m.quantize(54 / 255), 0, "at 4 bits the darkest values are black");
+  near(m.quantize(1), 1);
+  m.oeClocks = 1;
   assert.ok(m.quantize(1) < 0.3, "the table follows the brightness");
 });
 

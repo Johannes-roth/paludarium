@@ -1,7 +1,7 @@
 // Values of the real hardware that the emulator imitates.
 // Sources: hardware_design/display_and_controls/led_matrix.md and encoder.md.
 // FPS is a starting value. The color depth and the brightness are those of the
-// firmware (E228, panel_light.js).
+// firmware (E228, E235, panel_light.js).
 "use strict";
 
 window.HMI = window.HMI || {};
@@ -14,6 +14,6 @@ HMI.config = {
 
   // Adjustable in the right column of the tool, these are the defaults:
   FPS: 60,              // frames per second the emulator draws
-  COLOR_DEPTH_BITS: 4,  // bits per color as in the firmware (E228): 16 values, 6 and 8 to compare
+  COLOR_DEPTH_BITS: 8,  // bits per color as in the firmware (E235): 256 values, 4 and 6 to compare
   OE_CLOCKS: 30,        // global brightness: OE clocks per row, 1 (night) to 30 (day, E232)
 };
