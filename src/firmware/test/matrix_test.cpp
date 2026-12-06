@@ -160,6 +160,20 @@ TEST(MatrixBrightness, E232_brightness_gives_exactly_the_oe_clocks) {
   EXPECT_EQ(library_brightness(kMaxOeClocks + 5), 255);
 }
 
+TEST(MatrixBrightness, E232_shorter_window_before_the_image_longer_after_it) {
+  // A shorter window must be set before the image, or the new image would
+  // run for a moment with the old, longer window (#266).
+  EXPECT_EQ(oe_step(30, 12), OeStep::kBeforeImage);
+  EXPECT_EQ(oe_step(2, 1), OeStep::kBeforeImage);
+  EXPECT_EQ(oe_step(5, 0), OeStep::kBeforeImage);
+  // A longer window only once the new image is on.
+  EXPECT_EQ(oe_step(12, 30), OeStep::kAfterImage);
+  // The first show() after start(): the library runs at brightness 0.
+  EXPECT_EQ(oe_step(0, 1), OeStep::kAfterImage);
+  EXPECT_EQ(oe_step(0, 0), OeStep::kNone);
+  EXPECT_EQ(oe_step(17, 17), OeStep::kNone);
+}
+
 TEST(MatrixBrightness, E232_latch_blanking_1_2_and_4_gives_30_28_and_24_clocks) {
   // #263: 32 clocks per row minus the blanking at both ends.
   EXPECT_EQ(max_oe_clocks(kLatchBlanking), kMaxOeClocks);

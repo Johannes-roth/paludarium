@@ -102,7 +102,7 @@ The branch fuses must sit **behind** the main switch. A single switch cannot swi
 | F5 | Pump buck | one pump up to 1.0 A, both up to 2.0 A | 3 A (or 3.15 A) | up to 67 % |
 | F6 | CO2 valve | approx. 0.45 A | 2 A (after measurement possibly 1 A) | |
 | F7 | Circulation pump (5 V side) | up to 0.6 A | 1 A fast-acting | 60 % |
-| F8 | Matrix (5 V side) | measured at most 0.89 A, design value 2 A | 2.5 A fast-acting | 60–80 % |
+| F8 | Matrix (5 V side) | measured at most 0.89 A, design value 2 A | 2.5 A fast-acting | 36 % measured, 80 % design value |
 
 - **F1 has 3 A:** The buck is rated for 5.5 A, with a full matrix plus the rest 2 A would be too tight.
 - **3 A or 3.15 A:** 5 × 20 mm fuses exist in both values, assortments mostly have 3.15 A. Both fit for F1 and F5.

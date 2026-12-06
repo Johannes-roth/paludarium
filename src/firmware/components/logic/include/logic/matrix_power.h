@@ -59,6 +59,13 @@ inline constexpr WhiteBalance kWhiteBalance{210, 255, 255};
 
 Rgb apply_white_balance(Rgb color, WhiteBalance balance);
 
+// When matrix::show() sets the new OE window (#266). The new image never
+// runs with the longer window of the old one, so that switching from day to
+// night does not flash: a shorter window is set before the new image, a
+// longer one only after the new image is on, an equal one not at all.
+enum class OeStep { kNone, kBeforeImage, kAfterImage };
+OeStep oe_step(int running_clocks, int new_clocks);
+
 // The library takes the brightness as 0-255 and lights
 // (max_clocks x brightness) / 255 clocks, max_clocks being the longest OE
 // window of its latch blanking. Returns the smallest brightness that gives

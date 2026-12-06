@@ -184,6 +184,14 @@ bool start(int depth_bits, int latch_blanking) {
 void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
   if (panel == nullptr) return;
 
+  // E234: no current limit, the window is only kept within the longest
+  // one of the running latch blanking.
+  const int clocks = std::clamp(oe_clocks, 0, state.max_oe_clocks);
+  // A shorter window before the new image, a longer one after it (#266).
+  const lm::OeStep step = lm::oe_step(state.oe_clocks, clocks);
+  if (step == lm::OeStep::kBeforeImage)
+    panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
+
   for (int y = 0; y < lm::kHeight; ++y) {
     for (int x = 0; x < lm::kWidth; ++x) {
       lm::LibraryPos pos;
@@ -195,10 +203,7 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
   // Returns once the DMA output reads the new buffer.
   panel->flipDMABuffer();
 
-  // E234: no current limit, the window is only kept within the longest
-  // one of the running latch blanking.
-  const int clocks = std::clamp(oe_clocks, 0, state.max_oe_clocks);
-  if (clocks != state.oe_clocks)
+  if (step == lm::OeStep::kAfterImage)
     panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
   state.oe_clocks = clocks;
 }

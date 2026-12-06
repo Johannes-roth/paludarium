@@ -32,6 +32,12 @@ Rgb apply_white_balance(Rgb color, WhiteBalance balance) {
   return Rgb{scale(color.r, balance.r), scale(color.g, balance.g), scale(color.b, balance.b)};
 }
 
+OeStep oe_step(int running_clocks, int new_clocks) {
+  if (new_clocks < running_clocks) return OeStep::kBeforeImage;
+  if (new_clocks > running_clocks) return OeStep::kAfterImage;
+  return OeStep::kNone;
+}
+
 int max_oe_clocks(int latch_blanking) { return kRowClocks - 2 * latch_blanking; }
 
 std::uint8_t library_brightness(int oe_clocks, int max_clocks) {

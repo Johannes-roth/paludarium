@@ -5,7 +5,7 @@ description: "Project-independent data sheet of the LED matrix Houkem P1.25 64 �
 ---
 # Data sheet: Houkem P1.25 64 × 32 (V1.1, HUB75)
 
-What the manufacturer does not state about this RGB matrix, found out on three modules bought by the user. It holds for any project with this module. What only the paludarium does with it (level shifters, OE pull-up, current limit, installation) is in [led_matrix](led_matrix.md).
+What the manufacturer does not state about this RGB matrix, found out on three modules bought by the user. It holds for any project with this module. What only the paludarium does with it (level shifters, OE pull-up, supply, installation) is in [led_matrix](led_matrix.md).
 
 **Source of the data:** `[manufacturer]` = product page or information from the manufacturer, `[manufacturer email]` = email from the manufacturer to the user from 29.10.2026 about the HUB75 pinout, `[photo V1.1]` = photo of the back of the current revision (received 22.10.2026, not in the repo), `[photo V1.0]` = earlier photo of the old revision, `[datasheet DP5125D]` = datasheet of the column driver DP5125D (Depuw, Rev 1.2, 2023), `[datasheet RT5960]` = datasheet of the row driver (Raffar), `[invoice]` = figure on the invoice, `[test]` = test with an ESP32 by bit-banging on 02. and 03.11.2026 (“Tests by bit-banging”), `[breadboard]` = tests with an ESP32-S3, two 74HCT245 as level shifters and the DMA output on 02., 04. and 05.12.2026 (setup in [led_matrix](led_matrix.md#breadboard-test-with-dma-output)), `[microscope]` = imprints read under the microscope on 02.12.2026, `[estimate]` = our own derivation.
 
