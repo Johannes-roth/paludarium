@@ -151,7 +151,7 @@ TEST(MatrixWhiteBalance, E228_black_stays_black_and_full_factor_changes_nothing)
   EXPECT_EQ(apply_white_balance(c, WhiteBalance{}), c);
 }
 
-// --- Brightness (E232) ---------------------------------------------------
+// --- Brightness (E232), order of the OE window (FW-H05) ------------------
 
 TEST(MatrixBrightness, E232_brightness_gives_exactly_the_oe_clocks) {
   for (int c = 0; c <= kMaxOeClocks; ++c) {

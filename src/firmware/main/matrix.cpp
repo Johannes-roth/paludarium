@@ -186,7 +186,7 @@ void show(const lm::Frame& frame, int oe_clocks, lm::WhiteBalance balance) {
   // E234: no current limit, the window is only kept within the longest
   // one of the running latch blanking.
   const int clocks = std::clamp(oe_clocks, 0, state.max_oe_clocks);
-  // A shorter window before the new image, a longer one after it (#266).
+  // A shorter window before the new image, a longer one after it (FW-H05, #266).
   const lm::OeStep step = lm::oe_step(state.oe_clocks, clocks);
   if (step == lm::OeStep::kBeforeImage)
     panel->setBrightness8(lm::library_brightness(clocks, state.max_oe_clocks));
