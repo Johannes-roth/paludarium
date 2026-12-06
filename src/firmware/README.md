@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py, the matrix library), the fixed format of the output on the serial console, what the firmware does so far, and the display test on the breadboard."
-decisions: [E114, E221, E225, E228, E232]
+decisions: [E114, E221, E225, E228, E232, E235]
 ---
 # Firmware
 
@@ -43,7 +43,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
 | `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228) and `refresh_hz` |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
-| `disptest restart` | display test only, on `q`, `d` and `k` | none |
+| `disptest restart` | display test only, on `q` and `k` | none |
 | `disptest hang` | display test only, on `h`, `H`, `p`, just before the firmware stops | `kind` `task`, `irq` or `panic` |
 | `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start) |
 | `load wifi`, `load ble`, `load nvs` | display test only, when a load starts, connects or fails | `connected`, `configured` or `ok`, each 1 or 0 |
@@ -61,10 +61,9 @@ At the start it shows image 6 at 4 OE clocks. Keys, in the monitor of `idf.py` (
 | Key | What |
 |---|---|
 | `0`–`9` | the images of the sketch: `0` black, `1` white, `2` red, `3` green, `4` blue, `5` checkerboard, `6` frame with colored corners, `7` grayscale ramps, `8` running column and row, `9` typical image |
-| `s` | dim UI states (#269): white at 255, 194 and 122 (steps 15, 8 and 3 at 4 bits) from left to right, above as blocks, below as strokes one pixel wide as in a font |
+| `s` | dim UI states (#269): white at 255, 194 and 122 (steps 15, 8 and 3 at 4 bits, chosen when the firmware had 4 bits) from left to right, above as blocks, below as strokes one pixel wide as in a font |
 | `f` | fades (#269), as *Test image › View › Fades* in the [click prototype](../hmi_prototype/README.md): bands of white, orange 255 / 128 / 0 and blue, the upper four rows a ramp from full on the left to 0 on the right, the lower four fading in time: 0.5 s full, 2 s to black, 0.5 s black, again |
-| `d` | next color depth, 4 → 6 → 8 → 4 bits (#269), with a restart: the library takes the depth only at its start. The line `matrix start` shows the depth and the transition bit. It stays until the power is off or until `d` again (after a reset over EN: see `matrix start`). The device always runs with 4 bits (E228) |
-| `k` | next latch blanking, 1 → 2 → 4 → 1 clocks at each end of a row (#263), for comparisons, with a restart like `d`: the library takes it only at its start. The line `matrix start` shows it with the longest OE window (30, 28 or 24 of 32), `disptest set` as `blank`. It stays until the power is off or until `k` again (after a reset over EN: see `matrix start`). The device always runs with 1 (E232, `kLatchBlanking`) |
+| `k` | next latch blanking, 1 → 2 → 4 → 1 clocks at each end of a row (#263), for comparisons, with a restart: the library takes it only at its start. The line `matrix start` shows it with the longest OE window (30, 28 or 24 of 32), `disptest set` as `blank`. It stays until the power is off or until `k` again (after a reset over EN: see `matrix start`). The device always runs with 1 (E232, `kLatchBlanking`) |
 | `+` `-` `l` `m` `x` | OE window one clock longer or shorter, lowest (1), middle (half the maximum), maximum (30 of 32 at blanking 1, 28 at 2, 24 at 4). No current limit (E234) |
 | `r` `R`, `g` `G`, `b` `B` | white balance of red, green, blue weaker or stronger by 5 (of 255) |
 | `w` | starts the load as Matter brings it: Wi-Fi connected with about 1.1 Mbit/s to the router, BLE advertising every 20 ms and scanning, one write to the NVS per second. Stays on until the next restart |
@@ -76,4 +75,4 @@ At the start it shows image 6 at 4 OE clocks. Keys, in the monitor of `idf.py` (
 
 With the settings of `sdkconfig.local.example` (as FW-S18 sets them for the device) a panic halts the ESP32 and a timeout of the task watchdog is a panic, so `h`, `H` and `p` all end in a halted ESP32, as in the device but without the core dump: FW-S18 also writes one to the flash before the halt, which needs a partition of its own, so the time until the halt can differ from the device. Without the ATtiny nothing restarts it: back with the reset button (EN). Without the two lines a panic restarts the ESP32. If a single row stays lit brightly after the key (64 times brighter than in operation, led_matrix.md "Safe state on crash"), press EN at once: start these keys at a small OE window. The halt holds for every panic of the display test, not only for these keys: for a long run that nobody watches (e.g. the load `w`), delete the two lines first, so that a crash restarts the ESP32 instead of leaving a row lit.
 
-Every key writes a line `disptest set` with the OE window and the white balance (table above). Settings are not kept over a restart, except the color depth of `d` and the latch blanking of `k`: the white balance found by eye goes into `kWhiteBalance` in `matrix_power.h` (E228).
+Every key writes a line `disptest set` with the OE window and the white balance (table above). Settings are not kept over a restart, except the latch blanking of `k`: the white balance found by eye goes into `kWhiteBalance` in `matrix_power.h` (E228).

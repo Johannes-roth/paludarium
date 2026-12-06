@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "The LED matrix Houkem P1.25 64 × 32 in the paludarium: output on the ESP32-S3 with DMA, the library in the firmware, the breadboard tests with level shifters (sketch and firmware), level shifters, supply, safe state, Calm Tech, installation and the checklist on the module. The module itself is in its data sheet."
-decisions: [E13, E38, E90, E108, E116, E182, E228, E231, E232, E233, E234]
+decisions: [E13, E38, E90, E108, E116, E182, E228, E231, E232, E233, E234, E235]
 ---
 # LED matrix (Houkem P1.25 64×32)
 
@@ -28,7 +28,7 @@ ESP32-HUB75-MatrixPanel-DMA drives the panel with 32 × 128, `SM5368`, `SHIFTREG
 
 - **OE stays with the firmware at start** (FW-H05): the library would hand OE to the DMA output before its stream runs, then the row last latched lights for a moment. So OE is not given to the library. The firmware holds it High as a GPIO, starts the stream with a black image and connects OE to the stream only after 50 ms, at least 10 whole images: by then every row has shifted black column bits and the row register has had 64 pulses `[estimate]`. A rest of the boot text on R1 (GPIO43) or of the image before a reset is gone before OE goes Low (#154). Before a software restart the firmware puts OE back to the GPIO, High: the restart resets the DMA, but neither the LCD peripheral nor the routing of GPIO40, so OE could otherwise stay Low on the stopped output.
 
-The firmware uses the library with these settings in its output layer ([firmware README](../../src/firmware/README.md#layout), issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)), with 4 bits per color and a white balance (E228).
+The firmware uses the library with these settings in its output layer ([firmware README](../../src/firmware/README.md#layout), issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)), with 8 bits per color (E235) and a white balance (E228).
 
 ### Breadboard test with DMA output
 
@@ -46,7 +46,7 @@ The firmware uses the library with these settings in its output layer ([firmware
 | HUB75 cable off, then matrix supply on | stays dark (AA-12, issue [#197](https://github.com/Johannes-roth/paludarium/issues/197)) |
 | Lowest brightness (`l`, typical image) in the dark bedroom | good (user) |
 
-At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits. The firmware uses 4 bits (E228).
+At 10 MHz the transition bit of the library is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits. The firmware uses 8 bits (E235), until 06.12.2026 4 bits (E228).
 
 **With the firmware** `[breadboard]` (04.12.2026, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261)): the same setup, the display test of the firmware (ESP-IDF 6.0.2, 4 bits, 10 MHz) instead of the sketch, no ATtiny on the breadboard.
 
@@ -95,7 +95,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 ## Brightness and Calm Tech
 
 - Each LED lights for only 1/64 of the time. A typical image at full brightness is bright in office room light but not dazzling `[breadboard]`; in the bedroom the moderate brightness is more of an advantage. **Not checked yet:** whether it is readable behind the enclosure wall (diffuser) with the tank light on from above, which needs the enclosure (issue [#291](https://github.com/Johannes-roth/paludarium/issues/291)). The 10 kΩ pull-up at OE does not limit the brightness, OE is only a control input (approx. 0.3 mA through the resistor).
-- What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. The firmware does the first, with 4 bits (E228). In the dark bedroom the lowest brightness of the test sketch (1 OE clock of 32) with a typical image is good `[breadboard]`.
+- What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. The firmware does the first, since E235 with 8 bits. In the dark bedroom the lowest brightness of the test sketch (1 OE clock of 32) with a typical image is good `[breadboard]`.
 - Color supplements the breathing status pixels and the text, but does not replace them ([device_use](../../ux_design/device_use.md)). There is no separate status LED (E12).
 
 ## Installation

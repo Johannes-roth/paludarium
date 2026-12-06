@@ -42,10 +42,8 @@ std::uint64_t image_since = 0;  // ms, for the fades
 int oe_clocks = 4;  // starts low on purpose, 1 to max_oe_clocks (30 at blanking 1)
 lm::WhiteBalance balance = lm::kWhiteBalance;
 
-// The color depth chosen with `d`, kept over the software restart in memory
-// that the start does not clear (lm::decode_saved_depth).
-RTC_NOINIT_ATTR std::uint32_t saved_depth;
-// The same for the latch blanking chosen with `k` (#263).
+// The latch blanking chosen with `k` (#263), kept over the software restart
+// in memory that the start does not clear (lm::decode_saved_latch_blanking).
 RTC_NOINIT_ATTR std::uint32_t saved_blanking;
 
 std::uint64_t uptime_ms() { return static_cast<std::uint64_t>(esp_timer_get_time() / 1000); }
@@ -130,10 +128,6 @@ void handle_key(char key) {
       return;
     case 'q':
       restart();
-    case 'd':
-      // #269: another color depth needs a new start of the library.
-      saved_depth = lm::encode_saved_depth(lm::next_test_depth_bits(matrix::status().depth_bits));
-      restart();
     case 'k':
       // #263: the library takes the latch blanking only at its start.
       saved_blanking = lm::encode_saved_latch_blanking(
@@ -186,8 +180,6 @@ void run() {
   }
 }
 
-int depth_bits() { return lm::decode_saved_depth(saved_depth, true); }
-
 int latch_blanking() { return lm::decode_saved_latch_blanking(saved_blanking, true); }
 
 }  // namespace display_test
@@ -196,7 +188,6 @@ int latch_blanking() { return lm::decode_saved_latch_blanking(saved_blanking, tr
 
 namespace display_test {
 void run() {}
-int depth_bits() { return logic::matrix::decode_saved_depth(0, false); }
 int latch_blanking() { return logic::matrix::decode_saved_latch_blanking(0, false); }
 }  // namespace display_test
 

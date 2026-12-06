@@ -112,33 +112,6 @@ void draw_fades(std::uint32_t ms, Frame& frame) {
   }
 }
 
-bool is_test_depth_bits(int depth_bits) {
-  return depth_bits == 4 || depth_bits == 6 || depth_bits == 8;
-}
-
-int start_depth_bits(int depth_bits) {
-  return is_test_depth_bits(depth_bits) ? depth_bits : kColorDepthBits;
-}
-
-int next_test_depth_bits(int depth_bits) {
-  switch (depth_bits) {
-    case 4: return 6;
-    case 6: return 8;
-    default: return 4;
-  }
-}
-
-std::uint32_t encode_saved_depth(int depth_bits) {
-  return kSavedDepthMark | (static_cast<std::uint32_t>(depth_bits) & 0xFFFFu);
-}
-
-int decode_saved_depth(std::uint32_t saved, bool display_test) {
-  if (!display_test) return kColorDepthBits;
-  if ((saved & 0xFFFF0000u) != kSavedDepthMark) return kColorDepthBits;
-  const int depth = static_cast<int>(saved & 0xFFFFu);
-  return is_test_depth_bits(depth) ? depth : kColorDepthBits;
-}
-
 bool is_test_latch_blanking(int latch_blanking) {
   return latch_blanking == 1 || latch_blanking == 2 || latch_blanking == 4;
 }

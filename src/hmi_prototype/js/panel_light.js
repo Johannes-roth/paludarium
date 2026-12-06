@@ -34,7 +34,7 @@ HMI.panelLight = (function () {
   const ROWS = 64;
   const MIN_REFRESH_HZ = 200;
   const MAX_OE_CLOCKS = 30; // 32 clocks less the latch blanking at both ends (E232)
-  const DEPTHS = [4, 6, 8]; // E228: 4 bits; 6 and 8 to compare (open question "Color depth for animations")
+  const DEPTHS = [4, 6, 8]; // E235: 8 bits; 4 and 6 to compare
 
   // calculateRefreshRateAndTransitionBit() of the library, in integers.
   function refreshHz(depth, tb) {

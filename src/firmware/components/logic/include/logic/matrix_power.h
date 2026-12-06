@@ -13,10 +13,10 @@
 
 namespace logic::matrix {
 
-// E228: 4 bits per color. At 10 MHz the binary weighting is complete
-// (transition bit 0) at every brightness, the refresh rate stays above
-// 200 Hz (refresh_rate_hz below).
-inline constexpr int kColorDepthBits = 4;
+// E235: 8 bits per color. At 10 MHz the library weights the four lowest
+// bit planes no longer binary (transition bit 4) to stay above 200 Hz
+// (refresh_rate_hz below: 256 Hz).
+inline constexpr int kColorDepthBits = 8;
 // Data sheet houkem_p125_panel.md, "With ESP32-HUB75-MatrixPanel-DMA": the
 // library's slowest clock on the S3, enough for this panel.
 inline constexpr std::uint32_t kClockHz = 10'000'000;
@@ -41,7 +41,9 @@ int max_oe_clocks(int latch_blanking);
 
 // The library's correction for the eye (CIE 1931) for one 8 bit value:
 // the share of the time the LED of this color lights, 0 to 1, after the
-// value is rounded to depth_bits as the library does.
+// value is rounded to depth_bits as the library does. Exact with full
+// binary weighting (transition bit 0); above it the library shortens the
+// lowest bit planes, so at 8 bits it is an approximation.
 double lit_share(std::uint8_t value, int depth_bits);
 
 // E228: white balance as a factor per color on the 8 bit value, 255 = 1.0.

@@ -80,17 +80,17 @@ test("the screen shows full white at day as white and black as black, night much
   assert.ok(Math.abs(P.toSrgb(0.002) - 0.02584) < 1e-5, "sRGB in its linear part");
 });
 
-test("the matrix shows by default what the firmware would show: 4 bits, 30 OE clocks (E232)", () => {
+test("the matrix shows by default what the firmware would show: 8 bits (E235), 30 OE clocks (E232)", () => {
   const HMI = load();
   const m = new HMI.Matrix({ getContext: () => ({}) });
-  assert.strictEqual(m.depthBits, 4);
+  assert.strictEqual(m.depthBits, 8);
   assert.strictEqual(m.oeClocks, 30);
-  assert.strictEqual(m.quantize(54 / 255), 0, "the darkest values are black");
-  near(m.quantize(1), 1);
   const mid = m.quantize(128 / 255);
-  m.depthBits = 8;
+  m.depthBits = 4;
   assert.notStrictEqual(m.quantize(128 / 255), mid, "the table follows the color depth");
-  m.depthBits = 4; m.oeClocks = 1;
+  assert.strictEqual(m.quantize(54 / 255), 0, "at 4 bits the darkest values are black");
+  near(m.quantize(1), 1);
+  m.oeClocks = 1;
   assert.ok(m.quantize(1) < 0.3, "the table follows the brightness");
 });
 

@@ -1,4 +1,4 @@
-// Output layer of the LED matrix (FW-H05, E228). The settings come from the
+// Output layer of the LED matrix (FW-H05, E228, E235). The settings come from the
 // breadboard test (data sheet houkem_p125_panel.md, "With
 // ESP32-HUB75-MatrixPanel-DMA"; led_matrix.md, "Ready-made library?").
 
@@ -32,7 +32,7 @@ namespace {
 // FW-H05: OE goes to the DMA output only after this time. vTaskDelay waits
 // at least 50 ms of it (one tick of 10 ms less at worst). At the minimum
 // refresh rate of 200 Hz an image takes at most 5 ms, so at least 10 whole
-// black images have run (13 or more at the 325 Hz of E228): every row has
+// black images have run (12 or more at the 256 Hz of E235): every row has
 // shifted 32 black column bits, and the row register has had 64 pulses with
 // only one "1" (data sheet houkem_p125_panel.md, "Drive", "Clear the row
 // register at start"). A rest of the boot text on R1 (GPIO43) or of the
@@ -97,7 +97,7 @@ void print_line(logic::ConsoleLine& line) { std::printf("%s\n", line.c_str()); }
 
 }  // namespace
 
-bool start(int depth_bits, int latch_blanking) {
+bool start(int latch_blanking) {
   if (panel != nullptr) return true;
 
   // FW-H05: OE High (dark) by the GPIO before anything else. R20 holds it
@@ -138,9 +138,8 @@ bool start(int depth_bits, int latch_blanking) {
   cfg.latch_blanking = static_cast<std::uint8_t>(latch_blanking);
   cfg.clkphase = false;  // with true, red and green land one step off
   cfg.min_refresh_rate = lm::kMinRefreshHz;
-  // E228, other depths only in the display test (#269). A depth the test
-  // does not offer starts with E228's 4 bits, never as a cast value.
-  cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(lm::start_depth_bits(depth_bits)));
+  // E235: 8 bits per color.
+  cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(lm::kColorDepthBits));
 
   auto* candidate = new (std::nothrow) MatrixPanel_I2S_DMA(cfg);
   const bool ok = candidate != nullptr && candidate->begin();
