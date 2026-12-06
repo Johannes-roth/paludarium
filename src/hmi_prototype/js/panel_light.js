@@ -11,12 +11,12 @@
 //    same as lit_share() in src/firmware/components/logic/ (matrix_power.h).
 // 3. The code lights by binary code modulation: bit plane p lights once or
 //    2^(p - transition bit) times per row, each time for the OE window. The
-//    global brightness is that window, 1 to 24 OE clocks, so it scales the
+//    global brightness is that window, 1 to 30 OE clocks, so it scales the
 //    light after the rounding and costs no codes. At 6 and 8 bits the library
 //    reaches its 200 Hz only with a transition bit above 0 and shortens the
 //    window of the bit planes below it, rounded to whole clocks: at small
 //    windows these planes light too long, too short or not at all.
-// 4. The light share of the time, relative to full white at 4 bits and 24
+// 4. The light share of the time, relative to full white at 4 bits and 30
 //    clocks, is shown converted to sRGB, so that colors look as on the
 //    screen before and only the steps and the dimming show.
 // Not simulated: the white balance (E228, it corrects the reddish white of
@@ -28,13 +28,13 @@ window.HMI = window.HMI || {};
 
 HMI.panelLight = (function () {
   // The timing of the firmware (matrix_power.h): 10 MHz, 32 clocks per row
-  // and bit plane, 1/64 scan, at least 200 Hz, 4 clocks of latch blanking at
+  // and bit plane, 1/64 scan, at least 200 Hz, 1 clock of latch blanking (E232) at
   // each end of a row.
   const CLOCK_HZ = 10000000;
   const ROW_CLOCKS = 32;
   const ROWS = 64;
   const MIN_REFRESH_HZ = 200;
-  const MAX_OE_CLOCKS = 24;
+  const MAX_OE_CLOCKS = 30; // 32 clocks less the latch blanking at both ends (E232)
   const DEPTHS = [4, 6, 8]; // E228: 4 bits; 6 and 8 to compare (open question "Color depth for animations")
 
   // calculateRefreshRateAndTransitionBit() of the library, in integers.
@@ -100,7 +100,7 @@ HMI.panelLight = (function () {
     return y <= 0.0031308 ? 12.92 * y : 1.055 * Math.pow(y, 1 / 2.4) - 0.055;
   }
 
-  const REF = duty(255, 4, MAX_OE_CLOCKS); // full white at 4 bits and 24 clocks = 1
+  const REF = duty(255, 4, MAX_OE_CLOCKS); // full white at 4 bits and 30 clocks = 1
 
   // The screen value 0..1 for each 8 bit value, for one setting.
   // adapted: the eye adapted to the brightness, full white at this setting

@@ -15,5 +15,5 @@ HMI.config = {
   // Adjustable in the right column of the tool, these are the defaults:
   FPS: 60,              // frames per second the emulator draws
   COLOR_DEPTH_BITS: 4,  // bits per color as in the firmware (E228): 16 values, 6 and 8 to compare
-  OE_CLOCKS: 24,        // global brightness: OE clocks per row, 1 (night) to 24 (day)
+  OE_CLOCKS: 30,        // global brightness: OE clocks per row, 1 (night) to 30 (day, E232)
 };

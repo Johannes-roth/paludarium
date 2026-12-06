@@ -52,38 +52,39 @@ test("the steps are even in light, not in value: big jumps near black, small one
 test("4 bits: brightness scales the light after the rounding, without losing steps", () => {
   const P = load().panelLight;
   for (const oe of [1, 3, 12]) {
-    for (let v = 0; v < 256; v += 5) near(P.duty(v, 4, oe), P.duty(v, 4, 24) * oe / 24, "value " + v + " at " + oe + " clocks");
+    for (let v = 0; v < 256; v += 5) near(P.duty(v, 4, oe), P.duty(v, 4, 30) * oe / 30, "value " + v + " at " + oe + " clocks");
   }
-  near(P.duty(255, 4, 24), 0.75, "full white lights 24 of 32 clocks");
+  near(P.duty(255, 4, 30), 30 / 32, "full white lights 30 of 32 clocks");
 });
 
 test("8 bits at 1 OE clock: the four lowest bit planes do not keep their weights", () => {
   const P = load().panelLight;
   // window / 16, / 8, / 4, / 2 rounded: 0, 0, 0 and 1 clock instead of 1/16 .. 1/2
   assert.deepStrictEqual([0, 1, 2, 3, 4].map((p) => P.planeWindow(p, 4, 1)), [0, 0, 0, 1, 1]);
-  assert.deepStrictEqual([0, 1, 2, 3].map((p) => P.planeWindow(p, 4, 24)), [2, 3, 6, 12]);
+  assert.deepStrictEqual([0, 1, 2, 3].map((p) => P.planeWindow(p, 4, 30)), [2, 4, 8, 15]);
   // A code that uses only bit plane 0 is black at night, at day it lights.
   let v = 0; while (P.code(v, 8) !== 1) v++;
   assert.strictEqual(P.duty(v, 8, 1), 0);
-  assert.ok(P.duty(v, 8, 24) > 0);
+  assert.ok(P.duty(v, 8, 30) > 0);
 });
 
 test("the screen shows full white at day as white and black as black, night much darker", () => {
   const P = load().panelLight;
-  const day = P.table(4, 24, false), night = P.table(4, 1, false);
+  const day = P.table(4, 30, false), night = P.table(4, 1, false);
   near(day[255], 1, "day white"); near(day[0], 0, "black");
-  near(night[255], P.toSrgb(1 / 24), "night white is 1/24 of the light");
+  // The table is a Float32Array: compare with the value rounded the same way.
+  near(night[255], Math.fround(P.toSrgb(1 / 30)), "night white is 1/30 of the light");
   near(P.table(4, 1, true)[255], 1, "adapted eye: white at night shown as white");
-  near(P.table(8, 24, true)[255], 1, "adapted eye at 8 bits");
+  near(P.table(8, 30, true)[255], 1, "adapted eye at 8 bits");
   assert.ok(Math.abs(P.toSrgb(0.5) - 0.7354) < 1e-4, "sRGB of half the light");
   assert.ok(Math.abs(P.toSrgb(0.002) - 0.02584) < 1e-5, "sRGB in its linear part");
 });
 
-test("the matrix shows by default what the firmware would show: 4 bits, 24 OE clocks", () => {
+test("the matrix shows by default what the firmware would show: 4 bits, 30 OE clocks (E232)", () => {
   const HMI = load();
   const m = new HMI.Matrix({ getContext: () => ({}) });
   assert.strictEqual(m.depthBits, 4);
-  assert.strictEqual(m.oeClocks, 24);
+  assert.strictEqual(m.oeClocks, 30);
   assert.strictEqual(m.quantize(54 / 255), 0, "the darkest values are black");
   near(m.quantize(1), 1);
   const mid = m.quantize(128 / 255);

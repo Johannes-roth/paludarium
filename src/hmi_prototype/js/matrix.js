@@ -24,7 +24,7 @@ HMI.Matrix = class {
     this.sharp = document.createElement("canvas"); // the LEDs as sharp squares, full size
     this.sharpCtx = this.sharp.getContext("2d");
     this.depthBits = c.COLOR_DEPTH_BITS; // bits per color, 4, 6 or 8
-    this.oeClocks = c.OE_CLOCKS;         // global brightness, 1..24 OE clocks per row
+    this.oeClocks = c.OE_CLOCKS;         // global brightness, 1..30 OE clocks per row
     this.adapted = false;                // eye adapted: full white at this setting shown as white
     this.lut = null; this.lutKey = "";
     this.cell = 10;              // CSS pixels per LED, set by setCellSize()
