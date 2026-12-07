@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-07
+
+- **Changed** (issue #312): [FW-H05](../software_design/requirements/firmware.md#fw-h05) also names the change of the OE window between two images (shorter before the new image, longer after it) with the unit test of `oe_step()` as its criterion.
+
 ## 2026-12-06
 
 - **Changed** (review of PR #310): the reason of [E235](decisions.md) names the odd hues in the darkest 10 % and no longer says the same twice; D19 and the JST-XH currents in the [connection table](../hardware_design/connection_table.md) say the 0.89 A were measured at 4 bits; the [data sheet](../hardware_design/display_and_controls/houkem_p125_panel.md) names 256 images per second at 8 bits.
