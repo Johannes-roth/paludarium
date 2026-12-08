@@ -1,6 +1,7 @@
-# CI: builds and tests firmware and watchdog and runs the tests of the click
-# prototype on every pull request and on main (D3b in project/project_plan.md,
-# issue #238). The job "ci" collects the result:
+# CI: builds and tests firmware and watchdog, runs the tests of the click
+# prototype and checks that the assembly plan is current, on every pull request
+# and on main (D3b in project/project_plan.md, issues #238, #255). The job "ci"
+# collects the result:
 # a PR is merged only when it passes (src/CLAUDE.md).
 name: CI
 
@@ -26,6 +27,7 @@ jobs:
       firmware: ${{ steps.paths.outputs.firmware }}
       watchdog: ${{ steps.paths.outputs.watchdog }}
       hmi: ${{ steps.paths.outputs.hmi }}
+      plan: ${{ steps.paths.outputs.plan }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,20 +41,30 @@ jobs:
             echo "firmware=true" >> "$GITHUB_OUTPUT"
             echo "watchdog=true" >> "$GITHUB_OUTPUT"
             echo "hmi=true" >> "$GITHUB_OUTPUT"
+            echo "plan=true" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           echo "$changed"
           workflow=$(echo "$changed" | grep -c '^\.github/workflows/' || true)
-          firmware=$(echo "$changed" | grep -c '^src/firmware/' || true)
+          # pins.h is generated from connections.json and the breadboard
+          # sketches are checked against pins.h (pins_header_test.py, #255).
+          firmware=$(echo "$changed" | grep -c -e '^src/firmware/' -e '^src/breadboard/' \
+                     -e '^hardware_design/assembly_plan/connections\.json$' || true)
           watchdog=$(echo "$changed" | grep -c '^src/watchdog/' || true)
           # tests/type_test.js reads the interface texts of the glossary.
           hmi=$(echo "$changed" | grep -c -e '^src/hmi_prototype/' -e '^project/glossary\.md$' || true)
+          # build.py reads the connection table and the priorities of the
+          # project plan and writes connections.json and assembly_plan.html.
+          plan=$(echo "$changed" | grep -c -e '^hardware_design/connection_table\.md$' \
+                 -e '^hardware_design/assembly_plan/' -e '^project/project_plan\.md$' || true)
           [ $((workflow + firmware)) -gt 0 ] && fw=true || fw=false
           [ $((workflow + watchdog)) -gt 0 ] && wd=true || wd=false
           echo "firmware=$fw" >> "$GITHUB_OUTPUT"
           [ $((workflow + hmi)) -gt 0 ] && hp=true || hp=false
           echo "watchdog=$wd" >> "$GITHUB_OUTPUT"
           echo "hmi=$hp" >> "$GITHUB_OUTPUT"
+          [ $((workflow + plan)) -gt 0 ] && ap=true || ap=false
+          echo "plan=$ap" >> "$GITHUB_OUTPUT"
 
   firmware-tests:
     needs: changes
@@ -123,12 +135,38 @@ jobs:
           [ "$count" -gt 0 ] || { echo "::error::no test file found"; failed=1; }
           exit "$failed"
 
+  # The assembly plan (hardware_design/assembly_plan/README.md, #255): build.py
+  # without warnings, and connections.json and assembly_plan.html as it writes
+  # them from the connection table. Otherwise a change to the table without
+  # build.py leaves connections.json old, and pins.h counts as current. Only
+  # the date "generated" may differ: it is the day build.py ran.
+  assembly-plan:
+    needs: changes
+    if: needs.changes.outputs.plan == 'true'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: build.py without warnings
+        run: python3 hardware_design/assembly_plan/build.py --check
+      - name: The generated files are current
+        run: |
+          failed=0
+          norm='s/"generated": "[0-9-]+"/"generated": "-"/'
+          for f in connections.json assembly_plan.html; do
+            p="hardware_design/assembly_plan/$f"
+            if ! diff -q <(git show "HEAD:$p" | sed -E "$norm") <(sed -E "$norm" "$p") > /dev/null; then
+              echo "::error::$p is not current: run python3 hardware_design/assembly_plan/build.py and commit it"
+              failed=1
+            fi
+          done
+          exit "$failed"
+
   # The check for the merge (src/CLAUDE.md). It passes only when the job
   # "changes" passed and every other job did what "changes" asked for: passed
   # when it had to run, skipped when not. Everything else fails, also a
   # result this script does not know.
   ci:
-    needs: [changes, firmware-tests, firmware-build, watchdog, hmi-prototype]
+    needs: [changes, firmware-tests, firmware-build, watchdog, hmi-prototype, assembly-plan]
     if: always()
     runs-on: ubuntu-24.04
     steps:
@@ -141,6 +179,8 @@ jobs:
           WATCHDOG_JOB: ${{ needs.watchdog.result }}
           HMI: ${{ needs.changes.outputs.hmi }}
           HMI_JOB: ${{ needs.hmi-prototype.result }}
+          PLAN: ${{ needs.changes.outputs.plan }}
+          PLAN_JOB: ${{ needs.assembly-plan.result }}
         run: |
           failed=0
           # name, result, whether the job had to run (true or false)
@@ -159,5 +199,6 @@ jobs:
           expect firmware-build "$FIRMWARE_BUILD" "$FIRMWARE"
           expect watchdog "$WATCHDOG_JOB" "$WATCHDOG"
           expect hmi-prototype "$HMI_JOB" "$HMI"
+          expect assembly-plan "$PLAN_JOB" "$PLAN"
           [ "$failed" -eq 0 ] || echo "A job did not do what was expected."
           exit "$failed"
