@@ -10,11 +10,17 @@ wrapper as a literal, the wrapper calls the hook with call8 and the real
 handler over a literal.
 """
 
+import os
+import re
+import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "tools"))
+FIRMWARE = Path(__file__).resolve().parent.parent
+SCRIPT = FIRMWARE / "tools" / "check_panic_hook.py"
+sys.path.insert(0, str(SCRIPT.parent))
 import check_panic_hook as cph  # noqa: E402
 
 DARK = "_ZN6matrix21hold_oe_high_on_panicEv"
@@ -94,6 +100,41 @@ class CheckPanicHook(unittest.TestCase):
         self.assertEqual(errors(DARK_FUNCTION, GOOD_WRAPPER, GOOD_CALLER, REAL_FUNCTION), [])
         self.assertNotIn("esp_panic_handler",
                          cph.references(REAL_FUNCTION)["esp_panic_handler"])
+
+
+class BuildStops(unittest.TestCase):
+    """The check must stop the build, not only print: its exit code, and its
+    place in the build of the firmware (CMakeLists.txt)."""
+
+    def run_script(self, disassembly):
+        with tempfile.TemporaryDirectory() as folder:
+            listing = Path(folder) / "listing.txt"
+            listing.write_text(disassembly)
+            objdump = Path(folder) / "objdump"
+            # A stand-in for objdump: prints the listing, whatever the arguments.
+            objdump.write_text(f"#!/bin/sh\ncat '{listing}'\n")
+            os.chmod(objdump, 0o755)
+            return subprocess.run([sys.executable, str(SCRIPT), str(objdump), "firmware.elf"],
+                                  capture_output=True, text=True)
+
+    def test_FW_S60_exit_code_good(self):
+        result = self.run_script(DARK_FUNCTION + GOOD_WRAPPER + GOOD_CALLER + REAL_FUNCTION)
+        self.assertEqual(result.returncode, 0, result.stderr)
+
+    def test_FW_S60_exit_code_bad(self):
+        wrapper = function("40376a80", "__wrap_esp_panic_handler", CALL_REAL, "callx8\ta8")
+        result = self.run_script(wrapper + GOOD_CALLER + REAL_FUNCTION)
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("does not call matrix::hold_oe_high_on_panic", result.stderr)
+
+    def test_FW_S60_check_runs_after_every_link(self):
+        cmake = (FIRMWARE / "CMakeLists.txt").read_text()
+        hook = re.search(r"add_custom_command\(TARGET \$\{CMAKE_PROJECT_NAME\}\.elf POST_BUILD"
+                         r"[^)]*tools/check_panic_hook\.py[^)]*\$<TARGET_FILE:", cmake)
+        self.assertIsNotNone(hook, "CMakeLists.txt must run check_panic_hook.py POST_BUILD "
+                                   "on the .elf")
+        linker = (FIRMWARE / "main" / "CMakeLists.txt").read_text()
+        self.assertIn("--wrap=esp_panic_handler", linker)
 
 
 if __name__ == "__main__":
