@@ -128,12 +128,13 @@ class BuildStops(unittest.TestCase):
         self.assertIn("does not call matrix::hold_oe_high_on_panic", result.stderr)
 
     def test_FW_S60_check_runs_after_every_link(self):
-        cmake = (FIRMWARE / "CMakeLists.txt").read_text()
+        # Without comments: a block that is commented out does not run.
+        cmake = re.sub(r"#[^\n]*", "", (FIRMWARE / "CMakeLists.txt").read_text())
         hook = re.search(r"add_custom_command\(TARGET \$\{CMAKE_PROJECT_NAME\}\.elf POST_BUILD"
                          r"[^)]*tools/check_panic_hook\.py[^)]*\$<TARGET_FILE:", cmake)
         self.assertIsNotNone(hook, "CMakeLists.txt must run check_panic_hook.py POST_BUILD "
                                    "on the .elf")
-        linker = (FIRMWARE / "main" / "CMakeLists.txt").read_text()
+        linker = re.sub(r"#[^\n]*", "", (FIRMWARE / "main" / "CMakeLists.txt").read_text())
         self.assertIn("--wrap=esp_panic_handler", linker)
 
 
