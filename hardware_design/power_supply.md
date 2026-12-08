@@ -44,7 +44,7 @@ Maximum values per branch, measured at the 12 V input:
 
 | Branch | Load | Current | Fuse |
 |---|---|---|---|
-| F1 · 5 V circuit | ESP32 (peak 0.35 A when transmitting over Wi-Fi), matrix (measured at most 0.89 A at 4 bits, 8 bits in [#309](https://github.com/Johannes-roth/paludarium/issues/309), approx. 0.95 A at all 32 OE clocks, no current limit in the firmware, E234; 2 A as the design value for a panel that draws more, [led_matrix](display_and_controls/led_matrix.md)), circulation pump (0.6 A), rest approx. 0.25 A (sensors, level shifter, watchdog, piezo). Together at 5 V: usually approx. 0.6 A, with the measured matrix up to approx. 2.2 A, with the design value up to 3.2 A. Efficiency of the buck approx. 90 % | usually 0.3 A, with the measured matrix approx. 1 A, with the design value 1.5 A | 3 A |
+| F1 · 5 V circuit | ESP32 (peak 0.35 A when transmitting over Wi-Fi), matrix (measured at most 0.89 A at 4 bits, 0.74 A at the 8 bits of the firmware, approx. 0.95 A at all 32 OE clocks, no current limit in the firmware, E234; 2 A as the design value for a panel that draws more, [led_matrix](display_and_controls/led_matrix.md)), circulation pump (0.6 A), rest approx. 0.25 A (sensors, level shifter, watchdog, piezo). Together at 5 V: usually approx. 0.6 A, with the measured matrix up to approx. 2.2 A, with the design value up to 3.2 A. Efficiency of the buck approx. 90 % | usually 0.3 A, with the measured matrix approx. 1 A, with the design value 1.5 A | 3 A |
 | F2 · Peltier + fan | AQ-75C (75 W according to the nameplate) + Noctua | 6.5 A | 10 A |
 | F3 · Heater | 1–2× Nissō Super Mini 20 W (E71) | 1.7 / 3.3 A | 5 A |
 | F4 · Fogger | Mistflow 24 V / 1 A via boost, with converter loss approx. 27 W | 2.2 A | 4 A |

@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-08
+
+- **Changed** (issues #309, #313, #301): [led_matrix](../hardware_design/display_and_controls/led_matrix.md#breadboard-test-with-dma-output) has the breadboard test “8 bits and one supply” (white balance red 210 stays, dim UI states and image 7 fine at 8 bits, full white 0.74 A, no flicker with the load, internal RAM with the load, matrix dark after `p`, `h`, `H`, dark at power-on with one supply, a few pixels at power-off accepted by the user); the [data sheet](../hardware_design/display_and_controls/houkem_p125_panel.md#supply) and [power_supply](../hardware_design/power_supply.md) (F1) name the 0.74 A at 8 bits; in [open_questions](open_questions.md) the item “OE without +3V3 at power-on” is settled by the test (power-on stays dark) and is deleted, the new item “White balance per brightness” is added.
+
 ## 2026-12-07
 
 - **Changed** (issue #312): [FW-H05](../software_design/requirements/firmware.md#fw-h05) also names the change of the OE window between two images (shorter before the new image, longer after it) with the unit test of `oe_step()` as its criterion.
