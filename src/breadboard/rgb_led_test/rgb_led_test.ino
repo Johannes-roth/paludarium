@@ -3,39 +3,39 @@
 // Not the firmware. Run it on the board alone, plugged in only over USB,
 // nothing else connected (GPIO48 is matrix B on the breadboard, E182).
 //
-// It sends the LED a color on one pin after the other, low brightness:
-//   GPIO38 -> red   for 3 s
-//   GPIO48 -> blue  for 3 s
-// with 1 s dark in between. The Serial Monitor (115200 baud) names the pin.
+// The pins are told apart by the number of blinks, not by the color:
+// the color order of WS2812 clones varies (GRB or RGB), white is white in
+// every order.
+//   GPIO38 -> 1 blink
+//   GPIO48 -> 2 blinks
+// with a long dark pause after each pin. The Serial Monitor (115200 baud)
+// names the pin.
 
 const uint8_t kPins[] = {38, 48};
-const char *kColors[] = {"red", "blue"};
 const uint8_t kLevel = 32;  // of 255, enough to see, not glaring
 
-void setColor(uint8_t pin, uint8_t idx, bool on) {
-  uint8_t v = on ? kLevel : 0;
-  if (idx == 0) {
-    rgbLedWrite(pin, v, 0, 0);  // red
-  } else {
-    rgbLedWrite(pin, 0, 0, v);  // blue
+void blink(uint8_t pin, uint8_t count) {
+  for (uint8_t n = 0; n < count; n++) {
+    rgbLedWrite(pin, kLevel, kLevel, kLevel);
+    delay(400);
+    rgbLedWrite(pin, 0, 0, 0);
+    delay(400);
   }
 }
 
 void setup() {
   Serial.begin(115200);
   delay(1500);  // time for the USB port to appear
-  Serial.println("RGB LED test: GPIO38 = red, GPIO48 = blue");
+  Serial.println("RGB LED test: GPIO38 = 1 blink, GPIO48 = 2 blinks");
   for (uint8_t i = 0; i < 2; i++) {
-    setColor(kPins[i], i, false);
+    rgbLedWrite(kPins[i], 0, 0, 0);
   }
 }
 
 void loop() {
   for (uint8_t i = 0; i < 2; i++) {
-    Serial.printf("GPIO%u: %s now\n", kPins[i], kColors[i]);
-    setColor(kPins[i], i, true);
-    delay(3000);
-    setColor(kPins[i], i, false);
-    delay(1000);
+    Serial.printf("GPIO%u: %u blink(s) now\n", kPins[i], i + 1);
+    blink(kPins[i], i + 1);
+    delay(2500);
   }
 }
