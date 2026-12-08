@@ -160,6 +160,10 @@ The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 
 - **Ghosting:** none visible at latch blanking 4, 2 and 1, checked with a running single row and column, a frame and a checkerboard, each at the highest and lowest brightness `[breadboard]` (05.12.2026). The checkerboard shows a very faint glow (green) in the dark fields, the same at blanking 4 and 1: probably light of the lit neighbors, not ghosting.
 - **Modules:** of three modules delivered, one has dark pixels in the top left corner; the other two passed 13 test images (full colors, black, checkerboard and inverse, frame, running lines, stripes, R2/G2/B2 and D as counter-checks) without pixel errors, stuck pixels or shorts, with the same orientation `[test]`.
 
+### Tests by bit-banging
+
+**Setup** `[test]`: the matrix on its own 5 V supply (3.1 A), an ESP32 over USB, common ground via the GND pins of the HUB75 connector, Dupont cables at the free end of the ribbon cable, no level shifter, 10 kΩ pull-up from OE to 3.3 V, all lines switched by the program (`digitalWrite`). Measured on module 3: 5.15 V at the panel at black, 4.80 V at white with 40 µs lighting time per row. With bit-banging the panel is dark while shifting, so it shows only a fraction of the brightness of the DMA output.
+
 ## Switching on and off
 
 `[breadboard]`:
@@ -167,10 +171,6 @@ The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 
 - **Controller, level shifters and panel on one 5 V supply** (10 times each, 08.12.2026): dark at power-on until the first image. At power-off the image stays about 5 s while the supply holds the voltage, then in about 3 of 10 cases a few pixels light briefly, then the panel is dark.
 - **On separate supplies** (04.12.2026, not repeated 10 times): if the panel supply drops first, a few pixels flash briefly. If the 74HCT245 lose their supply while the panel still has power, the whole panel lights dimly red/orange, less than full white: an unpowered 74HCT245 probably pulls OE Low through its protection diodes `[estimate]`. So feed the level shifters from the same supply as the panel, or switch the panel off first.
 - **Crash of the controller:** if the output stops with OE Low, one row stays lit permanently, about 64 times brighter than in operation (“Maximum current” under “Supply”). A pull-up at OE alone does not help, the controller actively holds OE Low. Drive OE High in the crash handler first.
-
-### Tests by bit-banging
-
-**Setup** `[test]`: the matrix on its own 5 V supply (3.1 A), an ESP32 over USB, common ground via the GND pins of the HUB75 connector, Dupont cables at the free end of the ribbon cable, no level shifter, 10 kΩ pull-up from OE to 3.3 V, all lines switched by the program (`digitalWrite`). Measured on module 3: 5.15 V at the panel at black, 4.80 V at white with 40 µs lighting time per row. With bit-banging the panel is dark while shifting, so it shows only a fraction of the brightness of the DMA output.
 
 ## Not checked
 
