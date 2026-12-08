@@ -41,11 +41,12 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | Line | When | Pairs |
 |---|---|---|
 | `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
-| `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228), `refresh_hz`, `heap_used_bytes` internal RAM the library took at its start (mostly its DMA buffers) and `heap_free_bytes` internal RAM free after it (#309) |
+| `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), `heap_free_bytes` internal RAM free after the start of the library, with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228), `refresh_hz` and `heap_used_bytes` internal RAM the library took at its start (mostly its DMA buffers, #309) |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
 | `disptest restart` | display test only, on `q` and `k` | none |
 | `disptest hang` | display test only, on `h`, `H`, `p`, just before the firmware stops | `kind` `task`, `irq` or `panic` |
-| `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start), `heap_free_bytes` internal RAM free now and `heap_min_bytes` the lowest since the start (#309) |
+| `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start) |
+| `load heap` | display test only, with every `load stats` | internal RAM (#309): `free_bytes` free now, `min_bytes` the lowest since the start, `block_bytes` the largest free block. It includes about 8 KB of RTC memory that cannot do DMA |
 | `load wifi`, `load ble`, `load nvs` | display test only, when a load starts, connects or fails | `connected`, `configured` or `ok`, each 1 or 0 |
 
 Example: `PAL 312 boot start fw=0.1.0 reset=poweron mode=normal`

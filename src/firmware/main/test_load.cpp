@@ -202,14 +202,19 @@ void report() {
       .add("wifi", static_cast<std::int64_t>(gateway.load() != 0))
       .add("udp_sent", static_cast<std::int64_t>(udp_sent.load()))
       .add("ble_events", static_cast<std::int64_t>(ble_events.load()))
-      .add("nvs_writes", static_cast<std::int64_t>(nvs_writes.load()))
-      // #309: the margin of the internal RAM next to the DMA buffer of the
-      // matrix, for the Matter step (#264). min: the lowest since the start.
-      .add("heap_free_bytes",
-           static_cast<std::int64_t>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL)))
-      .add("heap_min_bytes",
-           static_cast<std::int64_t>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL)));
+      .add("nvs_writes", static_cast<std::int64_t>(nvs_writes.load()));
   print_line(line);
+
+  // #309: the margin of the internal RAM next to the DMA buffer of the
+  // matrix, for the Matter step (#264). min: the lowest since the start;
+  // block: a large request of Matter can fail with enough free in sum.
+  logic::ConsoleLine heap(uptime_ms(), "load", "heap");
+  heap.add("free_bytes", static_cast<std::int64_t>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL)))
+      .add("min_bytes",
+           static_cast<std::int64_t>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL)))
+      .add("block_bytes",
+           static_cast<std::int64_t>(heap_caps_get_largest_free_block(MALLOC_CAP_INTERNAL)));
+  print_line(heap);
 }
 
 }  // namespace test_load
