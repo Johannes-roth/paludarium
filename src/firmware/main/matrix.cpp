@@ -5,6 +5,7 @@
 #include "matrix.h"
 
 #include <algorithm>
+#include <cstddef>
 #include <cstdint>
 #include <cstdio>
 #include <new>
@@ -12,6 +13,7 @@
 #include "ESP32-HUB75-MatrixPanel-I2S-DMA.h"
 #include "driver/gpio.h"
 #include "esp_attr.h"
+#include "esp_heap_caps.h"
 #include "esp_rom_gpio.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -141,14 +143,18 @@ bool start(int latch_blanking) {
   // E235: 8 bits per color.
   cfg.setPixelColorDepthBits(static_cast<std::uint8_t>(lm::kColorDepthBits));
 
+  // #309: how much internal RAM the library takes, mostly its DMA buffers.
+  const std::size_t heap_before = heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
   auto* candidate = new (std::nothrow) MatrixPanel_I2S_DMA(cfg);
   const bool ok = candidate != nullptr && candidate->begin();
 
+  const std::size_t heap_after = heap_caps_get_free_size(MALLOC_CAP_INTERNAL);
   logic::ConsoleLine line(uptime_ms(), "matrix", "start");
   if (!ok) {
     // OE was never handed over: it stays High and the matrix dark. The
     // object is left as it is, the library may hold parts of it.
-    line.add("ok", std::int64_t{0});
+    line.add("ok", std::int64_t{0})
+        .add("heap_free_bytes", static_cast<std::int64_t>(heap_after));
     print_line(line);
     return false;
   }
@@ -175,7 +181,10 @@ bool start(int latch_blanking) {
       .add("max_oe_clocks", static_cast<std::int64_t>(state.max_oe_clocks))
       .add("transition_bit", static_cast<std::int64_t>(state.transition_bit))
       .add("refresh_hz",
-           static_cast<std::int64_t>(lm::refresh_rate_hz(state.depth_bits, state.transition_bit)));
+           static_cast<std::int64_t>(lm::refresh_rate_hz(state.depth_bits, state.transition_bit)))
+      .add("heap_used_bytes",
+           static_cast<std::int64_t>(heap_before) - static_cast<std::int64_t>(heap_after))
+      .add("heap_free_bytes", static_cast<std::int64_t>(heap_after));
   print_line(line);
   return true;
 }
