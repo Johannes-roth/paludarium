@@ -22,3 +22,15 @@ add_custom_target(pins_header_check ALL
                   COMMENT "Checking that pins.h matches connections.json"
                   VERBATIM)
 add_dependencies(${COMPONENT_LIB} pins_header_check)
+
+# Issue #315: the check of the configuration of FW-S09, FW-S18 and FW-H02, on
+# the generated sdkconfig (also with a sdkconfig.local). It runs in every
+# build, before the firmware is compiled, and stops it when a setting, the
+# core dump partition is missing or a PWM driver names GPIO15.
+idf_build_get_property(sdkconfig SDKCONFIG)
+add_custom_target(config_check ALL
+                  COMMAND ${python} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/check_config.py
+                          ${sdkconfig} ${CMAKE_CURRENT_SOURCE_DIR}/..
+                  COMMENT "Checking the configuration (FW-S09, FW-S18, FW-H02)"
+                  VERBATIM)
+add_dependencies(${COMPONENT_LIB} config_check)

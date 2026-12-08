@@ -10,3 +10,20 @@ CONFIG_ESPTOOLPY_FLASHSIZE_16MB=y
 # transmit line of UART0, drives the matrix (connection table, "Rules for
 # choosing pins", E89).
 CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
+
+# FW-S09 (E145): the RTC clock stays internal, so that GPIO15 and GPIO16 never
+# oscillate as crystal pins. The default of ESP-IDF, written here so that the
+# check of the configuration (tools/check_config.py) has its source.
+CONFIG_RTC_CLK_SRC_INT_RC=y
+
+# FW-S18 (E146): a panic halts instead of restarting, a timeout of the task
+# watchdog is a panic, the core dump goes into the flash. So every crash
+# reaches the ATtiny, which removes the enable, resets later and counts.
+CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT=y
+CONFIG_ESP_TASK_WDT_PANIC=y
+CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
+
+# The core dump needs a partition of its own (partitions.csv): the tables of
+# ESP-IDF have none.
+CONFIG_PARTITION_TABLE_CUSTOM=y
+CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"

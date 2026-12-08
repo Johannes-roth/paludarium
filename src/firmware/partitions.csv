@@ -1,0 +1,10 @@
+# Partitions of the flash (16 MB). One app for now; the two app partitions
+# for updates (FW-S23) and the partition of Matter and Wi-Fi (AH-S02) come
+# with their functions and change this table.
+# The core dump of FW-S18 (E146) needs the partition "coredump":
+# tools/check_config.py stops the build without it.
+# Name,   Type, SubType,  Offset, Size
+nvs,      data, nvs,      ,       0x6000
+phy_init, data, phy,      ,       0x1000
+factory,  app,  factory,  ,       4M
+coredump, data, coredump, ,       64K
