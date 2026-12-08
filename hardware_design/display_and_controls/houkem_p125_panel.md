@@ -1,13 +1,15 @@
 ---
 type: topic
 status: current
-description: "Project-independent data sheet of the LED matrix Houkem P1.25 64 × 32 (V1.1, HUB75): what the manufacturer does not state, with chips, HUB75 pinout, drive and pixel order, setup of ESP32-HUB75-MatrixPanel-DMA, levels, measured currents and voltages, ghosting, brightness and what is not checked."
+description: "Project-independent data sheet of the LED matrix Houkem P1.25 64 × 32 (V1.1, HUB75): what the manufacturer does not state, with chips, HUB75 pinout, drive and pixel order, setup of ESP32-HUB75-MatrixPanel-DMA with color depth and RAM, levels, measured currents and voltages, maximum current (estimate, lower bound), switching on and off, ghosting, white balance, brightness and what a data sheet would state but is not known."
 ---
 # Data sheet: Houkem P1.25 64 × 32 (V1.1, HUB75)
 
 What the manufacturer does not state about this RGB matrix, found out on three modules bought by the user. It holds for any project with this module. What only the paludarium does with it (level shifters, OE pull-up, supply, installation) is in [led_matrix](led_matrix.md).
 
-**Source of the data:** `[manufacturer]` = product page or information from the manufacturer, `[manufacturer email]` = email from the manufacturer to the user from 29.10.2026 about the HUB75 pinout, `[photo V1.1]` = photo of the back of the current revision (received 22.10.2026, not in the repo), `[photo V1.0]` = earlier photo of the old revision, `[datasheet DP5125D]` = datasheet of the column driver DP5125D (Depuw, Rev 1.2, 2023), `[datasheet RT5960]` = datasheet of the row driver (Raffar), `[invoice]` = figure on the invoice, `[test]` = test with an ESP32 by bit-banging on 02. and 03.11.2026 (“Tests by bit-banging”), `[breadboard]` = tests with an ESP32-S3, two 74HCT245 as level shifters and the DMA output on 02., 04. and 05.12.2026 (setup in [led_matrix](led_matrix.md#breadboard-test-with-dma-output)), `[microscope]` = imprints read under the microscope on 02.12.2026, `[estimate]` = our own derivation.
+**What it is based on:** three modules V1.1, driven by an ESP32-S3 with the library ESP32-HUB75-MatrixPanel-DMA at 10 MHz through two 74HCT245 as level shifters. Every value has its source tag below. Values tagged `[estimate]` are our own derivation and **not measured**. What a manufacturer's data sheet would usually state and is not known is listed in “Not checked” at the end.
+
+**Source of the data:** `[manufacturer]` = product page or information from the manufacturer, `[manufacturer email]` = email from the manufacturer to the user from 29.10.2026 about the HUB75 pinout, `[photo V1.1]` = photo of the back of the current revision (received 22.10.2026, not in the repo), `[photo V1.0]` = earlier photo of the old revision, `[datasheet DP5125D]` = datasheet of the column driver DP5125D (Depuw, Rev 1.2, 2023), `[datasheet RT5960]` = datasheet of the row driver (Raffar), `[invoice]` = figure on the invoice, `[test]` = test with an ESP32 by bit-banging on 02. and 03.11.2026 (“Tests by bit-banging”), `[breadboard]` = tests with an ESP32-S3, two 74HCT245 as level shifters and the DMA output on 02., 04., 05. and 08.12.2026 (setup in [led_matrix](led_matrix.md#breadboard-test-with-dma-output)), `[microscope]` = imprints read under the microscope on 02.12.2026, `[estimate]` = our own derivation.
 
 ## The module
 
@@ -115,10 +117,13 @@ The library (MIT, versions 3.1.3 under the Arduino core esp32 3.3.12 and its por
 - Row driver mode **`SM5368`** (C row data, one pulse on A per row, B shortly High at the end of the row), column driver **`SHIFTREG`**.
 - **Clock phase `clkphase = false`.** With `true`, the library default, red and green land one step further in the column chain than blue: the colors are offset by one row, and the top row wraps to the bottom.
 - **10 MHz**, the slowest clock of the library on the ESP32-S3, is enough: about 325 images per second at 4 bits per color, 256 at 8 bits. The transition bit of the library (below it the bit planes are no longer weighted binary) is 4 at 8 bits, 2 at 6 bits and 0 at 4 bits.
+- **Color depth and light:** below the transition bit the library shows each bit plane only once and shortens its OE time instead of repeating it. These row times light only partly, so at the same OE window the panel gives less light: at 8 bits (transition bit 4) about 84 % of the light at 4 bits `[estimate]`, measured as full white 0.74 A instead of 0.89 A at 30 clocks (“Supply”). A faster clock leaves room for a lower transition bit and so more light at 8 bits: the next step, 16 MHz, already reaches transition bit 3 with about 94 % at about 229 images per second `[estimate]`. On the ESP32-S3 the library has only three clocks, 10, 16 and about 22.9 MHz: the setting `HZ_20M` gives about 22.9 MHz (divider 7 of 160 MHz), while the library computes its transition bit and refresh rate with the nominal 20 MHz `[estimate]`, from the source of version 3.1.3. Faster clocks than 10 MHz were not tried, and whether latch blanking 1 still gives 30 of 32 clocks there is not checked (without a setting the library uses 8 above 10 MHz).
+- **4, 6 or 8 bits by eye** (ramps and a fade to black in 2 s, each in white, orange 255 / 128 / 0 and blue) `[breadboard]`: at full brightness (30 clocks) 4 bits shows clear steps, the fade jerks toward dark and white changes its hue with the brightness; 6 bits has finer steps; 8 bits is smooth, only the darkest about 10 % have odd hues. At the lowest brightness (1 clock) 6 and 8 bits are hardly better than 4: the fade stops on the darkest step before it jumps to black, probably because the library shortens the lowest bit planes so much there `[estimate]`. Grayscale ramps at 8 bits: no step darker than its neighbor, at the dark end a slight orange or turquoise tint, less than at 4 and 6 bits. At 4 bits the four darkest steps of a ramp are black (gamma correction of the library).
+- **RAM:** at 8 bits the library takes 82 072 bytes of internal RAM at its start, 65 536 of them its DMA buffers `[breadboard]`; at 4 bits about half `[estimate]`.
 - **Latch blanking 1** works: OE then lights up to **30 of 32 clocks** per row instead of 24 with the library default of 4, about a quarter more light, without visible ghosting (“Ghosting”). The lowest brightness (1 clock) stays the same.
 - **OE at start:** the library hands OE to the DMA output before its stream runs, then the row last latched can flash once (seen once in 10 restarts) `[breadboard]`. Keeping OE High as a GPIO until a few black images have run avoids it.
 
-Images checked this way: frame with colored corners, grayscale ramps at 4 bits (no step darker than its neighbor), running column and row (always exactly one line), no flicker during Wi-Fi traffic `[breadboard]`.
+Images checked this way: frame with colored corners, grayscale ramps at 4 and 8 bits (no step darker than its neighbor), running column and row (always exactly one line), no flicker and no wrong pixels during Wi-Fi traffic, also with BLE and flash writes running at the same time `[breadboard]`.
 
 ## Levels
 
@@ -144,11 +149,13 @@ The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 
 - **Color depth of the first series:** the sketch can switch it (key `g`, 8, 6, 5 or 4 bits) and keeps it over a restart, and the color depth of these measurements was not recorded. Probably they ran at 8 bits, the default of the sketch `[estimate]`.
 - Why the second series (4 bits) draws less than the first (probably 8 bits) at 24 clocks is not clear: red at 210 explains only part of it, and at 8 bits the library shortens the OE window of the lowest bit planes, so 8 bits should draw less, not more. The third series (08.12.2026, the firmware at 8 bits with transition bit 4) does draw less: 0.74 A at 30 clocks instead of 0.89 A at 4 bits, so the light is about as much lower `[estimate]`. So the first series probably did not run with these settings of the library `[estimate]`.
 - **Voltage:** at the screw terminal of a 5 V supply, about 20 cm of cable before the panel: 5.18 V at black, 4.85 V at white with 30 clocks (0.89 A); 5.0 V at 0.47 A and 4.84 V at 0.91 A with another supply. With the DMA output the voltage was not measured at the panel itself; there about 4.8 V `[estimate]`, above the 4.5 V of the RT5960.
+- **Maximum current** `[estimate]`, **not measured as such:** the column drivers are constant-current outputs. Each of the 96 outputs (32 columns × 3 colors) draws a fixed current set by its R-EXT (below), no matter how many rows are on. So the panel cannot draw more than with all 96 outputs on permanently. Close to that case happened once by accident: a crash of the controller stopped the output with OE Low, one row stayed lit permanently, and the panel drew **1.2 A** `[breadboard]` (05.12.2026, issue #176, 4 bits, image full white with red 210 of 255 at 1 OE clock). The panel was fine afterwards. Which bit plane was latched in that row is not recorded: in it red may have been partly or fully off after the gamma correction of the library, so the 1.2 A are a **lower bound** for all 96 outputs on, not the maximum. **Estimate: at least about 1.2 A at 5 V**; if red was off in that row, all outputs on could draw up to about 1.6 to 1.8 A (red as a third of the current) `[estimate]`, plus the small current of the logic. With the library running (at most 30 of 32 clocks) the panel stays below about 0.95 A. Not tested: full white 255 / 255 / 255 with all outputs on permanently, and whether two rows lit at once draw the same as one (that would confirm the constant current). A 5 V supply of 2 A per module has room in operation; whether it also carries a stuck row with all outputs on depends on the open maximum.
 - **LED current (R-EXT):** next to each column driver sits a small resistor (RR…, RG…, RB…), probably R-EXT, which sets the LED current. For the DP5125D: I_OUT = 20 / R-EXT [Ω] × 1000 mA, e.g. 1 kΩ → 20 mA `[datasheet DP5125D]`. The codes differ per color `[microscope]`: red (RR2 at UR1) “302”, green (RG1 at UG2) “30x” or “80E”, not clearly readable, blue (RB1, RB2) “01B”. Not measured.
 
 ## Image
 
-- **White looks reddish** on all three modules, also at low brightness, so probably not from the voltage drop (then it would get more neutral at low load) `[test]`. Neutral by eye at red 210, green and blue 255 (of 255) `[breadboard]`. On/off alone cannot balance it, because OE switches all three colors together.
+- **White looks reddish** on all three modules, also at low brightness, so probably not from the voltage drop (then it would get more neutral at low load) `[test]`. Neutral by eye at red 210, green and blue 255 (of 255), at 4 and at 8 bits; at 8 bits red 205 looks too blue and 215 too red, steps of 5 are the finest that make sense by eye `[breadboard]`. On/off alone cannot balance it, because OE switches all three colors together.
+- **One white balance does not fit every brightness:** at 8 bits white looks bluer at a short OE window and redder at a long one, at 1 clock clearly blue `[breadboard]`.
 - **Brightness:** each LED lights 1/64 of the time. A typical image at full brightness (24 clocks) is bright in office room light but not dazzling; the lowest brightness (1 clock of 32) with a typical image is good in a dark bedroom `[breadboard]`.
 - **Ghosting:** none visible at latch blanking 4, 2 and 1, checked with a running single row and column, a frame and a checkerboard, each at the highest and lowest brightness `[breadboard]` (05.12.2026). The checkerboard shows a very faint glow (green) in the dark fields, the same at blanking 4 and 1: probably light of the lit neighbors, not ghosting.
 - **Modules:** of three modules delivered, one has dark pixels in the top left corner; the other two passed 13 test images (full colors, black, checkerboard and inverse, frame, running lines, stripes, R2/G2/B2 and D as counter-checks) without pixel errors, stuck pixels or shorts, with the same orientation `[test]`.
@@ -157,12 +164,31 @@ The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 
 
 **Setup** `[test]`: the matrix on its own 5 V supply (3.1 A), an ESP32 over USB, common ground via the GND pins of the HUB75 connector, Dupont cables at the free end of the ribbon cable, no level shifter, 10 kΩ pull-up from OE to 3.3 V, all lines switched by the program (`digitalWrite`). Measured on module 3: 5.15 V at the panel at black, 4.80 V at white with 40 µs lighting time per row. With bit-banging the panel is dark while shifting, so it shows only a fraction of the brightness of the DMA output.
 
+## Switching on and off
+
+`[breadboard]`:
+
+- **Controller, level shifters and panel on one 5 V supply** (10 times each, 08.12.2026): dark at power-on until the first image. At power-off the image stays about 5 s while the supply holds the voltage, then in about 3 of 10 cases a few pixels light briefly, then the panel is dark.
+- **On separate supplies** (04.12.2026, not repeated 10 times): if the panel supply drops first, a few pixels flash briefly. If the 74HCT245 lose their supply while the panel still has power, the whole panel lights dimly red/orange, less than full white: an unpowered 74HCT245 probably pulls OE Low through its protection diodes `[estimate]`. So feed the level shifters from the same supply as the panel, or switch the panel off first.
+- **Crash of the controller:** if the output stops with OE Low, one row stays lit permanently, about 64 times brighter than in operation (“Maximum current” under “Supply”). A pull-up at OE alone does not help, the controller actively holds OE Low. Drive OE High in the crash handler first.
+
 ## Not checked
 
+What a manufacturer's data sheet would usually state and what is not known for this module:
+
+- **Maximum current as a measurement:** only estimated (“Supply”), the 1.2 A of the stuck row are a lower bound because its bit plane is not known. Not tested: full white 255 / 255 / 255 with all outputs on permanently, and whether two lit rows draw the same as one.
 - The values of R-EXT, so the LED current per color.
-- The highest stable clock (only 10 MHz was used).
+- **Luminance** (cd/m²) of the panel and per color. The manufacturer states only 100–300 mcd per LED chip; the brightness here is judged by eye only.
+- **Color coordinates and white point:** only “white looks reddish” by eye, no instrument.
+- **Viewing angle.**
+- **Operating and storage temperature,** and how warm the panel gets at full white.
+- **Inrush current** at power-on (220 µF on the board).
+- The highest stable clock (only 10 MHz was used), and the OE window at latch blanking 1 above 10 MHz.
+- Whether the DP245D detect 3.3 V reliably at the fast output, i.e. whether the panel runs without level shifters (“Levels”).
 - The voltage at the panel itself under load, and the lowest supply voltage at which it still runs cleanly.
-- Which of the three modules ran in the tests with the DMA output (02., 04. and 05.12.2026), and whether all modules draw the same current and look the same.
+- **Positions and diameter of the mounting holes,** and the weight.
+- **Lifetime and pixel failures:** one of three modules came with dark pixels (“Image”), more is not known.
+- Which of the three modules ran in the tests with the DMA output (02., 04., 05. and 08.12.2026), and whether all modules draw the same current and look the same.
 - Why the series at 4 bits draws less than the one at probably 8 bits (“Supply”), and the color depth of that series.
 - Where on the panel the 5.15 V and 4.80 V of the bit-banging test were measured (“Tests by bit-banging”): the protocol says “at the panel”.
 - Chaining several modules over OUT.
@@ -175,4 +201,4 @@ The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 
 - DP5125D datasheet (Depuw, Rev 1.2, 2023): not publicly findable. The PDF is kept by the user, also in the tag `stand-2026-10-26`: [DP5125D_REV1.2_EN.pdf](https://github.com/Johannes-roth/paludarium/blob/stand-2026-10-26/docs/quellen/DP5125D_REV1.2_EN.pdf). The values used (V_IH, R-EXT) are tagged `[datasheet DP5125D]`
 - Email from the manufacturer to the user from 29.10.2026 with the HUB75 pinout: kept by the user. Pin numbers and names in “HUB75 pinout”
 - Test protocol of the user, 02. and 03.11.2026 (bit-banging, Fluke 115): kept by the user, not in the repo, results tagged `[test]`
-- Breadboard tests: issues [#138](https://github.com/Johannes-roth/paludarium/issues/138), [#261](https://github.com/Johannes-roth/paludarium/issues/261) and [#263](https://github.com/Johannes-roth/paludarium/issues/263), results tagged `[breadboard]`
+- Breadboard tests: issues [#138](https://github.com/Johannes-roth/paludarium/issues/138), [#261](https://github.com/Johannes-roth/paludarium/issues/261), [#263](https://github.com/Johannes-roth/paludarium/issues/263), [#176](https://github.com/Johannes-roth/paludarium/issues/176), [#269](https://github.com/Johannes-roth/paludarium/issues/269), [#309](https://github.com/Johannes-roth/paludarium/issues/309) and [#313](https://github.com/Johannes-roth/paludarium/issues/313), results tagged `[breadboard]`, the records in [led_matrix](led_matrix.md#breadboard-test-with-dma-output)

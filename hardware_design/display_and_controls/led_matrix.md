@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "The LED matrix Houkem P1.25 64 × 32 in the paludarium: output on the ESP32-S3 with DMA, the library in the firmware, the breadboard tests with level shifters (sketch and firmware), level shifters, supply, safe state, Calm Tech, installation and the checklist on the module. The module itself is in its data sheet."
-decisions: [E13, E38, E90, E108, E116, E182, E228, E231, E232, E233, E234, E235]
+decisions: [E13, E38, E90, E108, E116, E182, E228, E231, E232, E233, E234, E235, E238]
 ---
 # LED matrix (Houkem P1.25 64×32)
 
@@ -108,7 +108,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 ## Brightness and Calm Tech
 
-- Each LED lights for only 1/64 of the time. A typical image at full brightness is bright in office room light but not dazzling `[breadboard]`; in the bedroom the moderate brightness is more of an advantage. **Not checked yet:** whether it is readable behind the enclosure wall (diffuser) with the tank light on from above, which needs the enclosure (issue [#291](https://github.com/Johannes-roth/paludarium/issues/291)). The 10 kΩ pull-up at OE does not limit the brightness, OE is only a control input (approx. 0.3 mA through the resistor).
+- Each LED lights for only 1/64 of the time. A typical image at full brightness is bright in office room light but not dazzling `[breadboard]`; in the bedroom the moderate brightness is more of an advantage. **Not checked yet:** whether it is readable behind the enclosure wall (diffuser) with the tank light on from above, which needs the enclosure (issue [#291](https://github.com/Johannes-roth/paludarium/issues/291)). If it is too dark, the options with their pros and cons are in that issue. Until then the clock stays at 10 MHz (E238). The 10 kΩ pull-up at OE does not limit the brightness, OE is only a control input (approx. 0.3 mA through the resistor).
 - What matters is the **lowest** brightness: it can be lowered very far via the BCM depth and the OE pulse width. With 8 bit and gamma correction, though, only a few steps remain right at the bottom. Remedy: lower the base brightness via the OE pulse width and use the bit planes only for color, or use more bit planes. The firmware does the first, since E235 with 8 bits. In the dark bedroom the lowest brightness of the test sketch (1 OE clock of 32) with a typical image is good `[breadboard]`.
 - Color supplements the breathing status pixels and the text, but does not replace them ([device_use](../../ux_design/device_use.md)). There is no separate status LED (E12).
 
