@@ -6,7 +6,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 - **What the code must do:** the requirements in [`software_design/requirements/`](../software_design/requirements/), one file per folder here (`firmware.md` for `firmware/`, `watchdog.md` for `watchdog/`). The code names the ID at every constant and check, every test names it in its name (`FW_L09_…`, `WD_10_…`, E225).
 - **How and why:** the concept in [`software_design/`](../software_design/), pins only in the [connection table](../hardware_design/connection_table.md).
-- **Folders:** `firmware/` (ESP32-S3, ESP-IDF v6.0.2, E221), `watchdog/` (ATtiny85, avr-gcc, E222). In both the logic is separate from the hardware and builds on the computer: `firmware/components/logic/` and `watchdog/logic/` use no register and no ESP-IDF header, `firmware/main/` and `watchdog/main.c` connect them to the hardware (E225). `backend/`, `web/` and `shared/` follow with software Prio 3.
+- **Folders:** `firmware/` (ESP32-S3, ESP-IDF v6.0.2, E221), `watchdog/` (ATtiny85, avr-gcc, E222), `breadboard/` (test sketches for the breadboard, Arduino, e.g. [`display_test/`](breadboard/display_test/README.md)). In both the logic is separate from the hardware and builds on the computer: `firmware/components/logic/` and `watchdog/logic/` use no register and no ESP-IDF header, `firmware/main/` and `watchdog/main.c` connect them to the hardware (E225). `backend/`, `web/` and `shared/` follow with software Prio 3.
 - **Output on the serial console:** the fixed format is in the [firmware README](firmware/README.md#output-on-the-serial-console) (FW-L09).
 - **Safety rules for `firmware/` and `watchdog/`:** [`.claude/rules/safety.md`](../.claude/rules/safety.md). Claude Code loads the file by itself when a file in these folders is opened. It loads on reading a file there, not on creating one, and without Claude Code (claude.ai) not at all: if it is not in the context, read it before the first change there.
 
@@ -15,6 +15,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 | What | Where | Command |
 |---|---|---|
 | Unit tests of the firmware logic | `src/firmware/test` | `cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure` |
+| Pin header after a change to the connection table | root of the repo | `python3 src/firmware/tools/gen_pins.py` (after `hardware_design/assembly_plan/build.py`, commit both; `--check` only checks) |
 | Build the firmware | `src/firmware` | `idf.py build` (after `. $IDF_PATH/export.sh`) |
 | Flash the firmware and read the console | `src/firmware` | `idf.py -p <port> flash monitor` |
 | Build the watchdog | `src/watchdog` | `make` and `make size` |
@@ -28,7 +29,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 ## Done
 
-A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog, runs their unit tests and runs the tests of the click prototype in `hmi_prototype/tests/`. Each part runs only when the PR changes it (or the workflow, for the prototype also `project/glossary.md`), on `main` everything runs. Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.
+A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog, runs their unit tests and runs the tests of the click prototype in `hmi_prototype/tests/`. Each part runs only when the PR changes it (or the workflow, for the prototype also `project/glossary.md`, for the firmware also `breadboard/` and `connections.json` of the assembly plan), on `main` everything runs. A PR that changes the connection table or the assembly plan also runs `build.py --check` and checks that `connections.json` and `assembly_plan.html` are current (#255). Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.
 
 Claude reads the result itself before it reports “done”: `gh api "repos/Johannes-roth/paludarium/actions/runs?head_sha=<sha>"` shows the run of a commit, `…/actions/runs/<id>/jobs` its jobs and steps. The logs themselves are not reachable from claude.ai (the download leads to a host the sandbox does not allow): when a job fails there, repeat its commands from the table above in the sandbox.
 
