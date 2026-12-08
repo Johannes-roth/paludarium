@@ -4,16 +4,21 @@
 // So far the program writes one line to the serial console and starts the
 // LED matrix dark (FW-H05). It drives no other pin, so every load stays off
 // by its hardware (guiding principle 3) and the main switch stays off
-// without the heartbeat. In the display test (CONFIG_PAL_DISPLAY_TEST) it
+// without the heartbeat. A task writes the line of the start again when a
+// computer connects to the USB port later (#236). In the display test (CONFIG_PAL_DISPLAY_TEST) it
 // then shows test images on keys (README "Display test").
 
 #include <cstdio>
+#include <string_view>
 
+#include "driver/usb_serial_jtag.h"
 #include "esp_app_desc.h"
 #include "esp_system.h"
 #include "display_test.h"
 #include "sdkconfig.h"
 #include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
 #include "logic/console_line.h"
 #include "matrix.h"
 
@@ -50,10 +55,10 @@ std::uint64_t uptime_ms() {
 // FW-L09: our lines go to the console with printf, one per call.
 void print_line(logic::ConsoleLine& line) { std::printf("%s\n", line.c_str()); }
 
-}  // namespace
-
-extern "C" void app_main(void) {
-  logic::ConsoleLine line(uptime_ms(), "boot", "start");
+// The line of the start (FW-L09): source "boot", event "start" once at the
+// start, "repeat" when a computer connects later.
+void print_boot_line(std::string_view event) {
+  logic::ConsoleLine line(uptime_ms(), "boot", event);
   line.add("fw", esp_app_get_description()->version);
   const esp_reset_reason_t reason = esp_reset_reason();
   const char* reason_text = reset_reason_text(reason);
@@ -71,6 +76,46 @@ extern "C" void app_main(void) {
   line.add("mode", "normal");
 #endif
   print_line(line);
+}
+
+// #236: after a reset over EN and at power-on the computer signs the native
+// USB port on anew only after "boot start" is written, so the line is lost.
+// The firmware does not wait for the computer before the line, that would
+// delay the start and with it the first heartbeat (WD-05). Instead this task
+// writes the same pairs again as "boot repeat" each time a computer has been
+// connected for kRepeatAfterMs, long enough for idf.py monitor to open the
+// port again. It drives no pin.
+constexpr std::uint32_t kPollMs = 100;
+constexpr std::uint64_t kRepeatAfterMs = 2000;
+
+void boot_repeat_task(void* host_at_start) {
+  // A computer already connected at the start has read "boot start".
+  bool written = host_at_start != nullptr;
+  std::uint64_t connected_since_ms = uptime_ms();
+  for (;;) {
+    if (!usb_serial_jtag_is_connected()) {
+      written = false;
+      connected_since_ms = uptime_ms();
+    } else if (!written && uptime_ms() - connected_since_ms >= kRepeatAfterMs) {
+      // The computer may have caught the end of a line cut by the reconnect
+      // (seen on the breadboard): the empty line keeps "boot repeat" at the
+      // start of its own line, where grep '^PAL ' finds it.
+      std::printf("\n");
+      print_boot_line("repeat");
+      written = true;
+    }
+    vTaskDelay(pdMS_TO_TICKS(kPollMs));
+  }
+}
+
+}  // namespace
+
+extern "C" void app_main(void) {
+  const bool host_at_start = usb_serial_jtag_is_connected();
+  print_boot_line("start");
+  // Lowest priority above idle: the line can wait, nothing else may.
+  xTaskCreate(boot_repeat_task, "boot_repeat", 3072,
+              host_at_start ? reinterpret_cast<void*>(1) : nullptr, 1, nullptr);
 
   // FW-H05: the matrix stays dark until something is shown. The display
   // test may ask for another latch blanking (#263).

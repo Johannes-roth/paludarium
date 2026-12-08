@@ -22,7 +22,7 @@ The firmware of the ESP32-S3, C++ on ESP-IDF v6.0.2 (E221). What it must do is i
 - `sdkconfig.local`: settings of one computer, not in Git, e.g. the display test with its Wi-Fi ([below](#display-test)). `sdkconfig.local.example` shows its content. Like `sdkconfig.defaults` it counts only when `sdkconfig` is generated anew.
 - `sdkconfig.defaults`: the settings that differ from ESP-IDF's defaults, each with its reason. The file `sdkconfig` is generated from it by the build and is not in Git. ESP-IDF generates it only when it is missing: a folder that was built before keeps its old `sdkconfig` when `sdkconfig.defaults` changes, while the CI always starts without one. So the check of the configuration (`tools/check_config.py`, above) is a part of every build, also on the computer of the user, and stops it: the firmware that is flashed is built there, not in the CI.
 
-**What it does so far:** a panic halts the ESP32 and writes a core dump to the flash, a timeout of the task watchdog is a panic (FW-S18); without the ATtiny only the reset button (EN) starts it again. At the start it writes the line `boot start` with its version and the reason of the last reset, then it starts the LED matrix dark (FW-H05) and shows nothing. It drives no other pin, so every load stays off by its hardware and the main switch stays off. GPIO0 is matrix G1 and is driven from then on: do not press BOOT while the firmware runs. esp-matter (E221) comes with the connection to Apple Home. In the display test it shows test images ([below](#display-test)).
+**What it does so far:** a panic halts the ESP32 and writes a core dump to the flash, a timeout of the task watchdog is a panic (FW-S18); without the ATtiny only the reset button (EN) starts it again. At the start it writes the line `boot start` with its version and the reason of the last reset, and again as `boot repeat` when a computer connects to the USB port later (below), then it starts the LED matrix dark (FW-H05) and shows nothing. It drives no other pin, so every load stays off by its hardware and the main switch stays off. GPIO0 is matrix G1 and is driven from then on: do not press BOOT while the firmware runs. esp-matter (E221) comes with the connection to Apple Home. In the display test it shows test images ([below](#display-test)).
 
 ## Output on the serial console
 
@@ -44,6 +44,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | Line | When | Pairs |
 |---|---|---|
 | `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
+| `boot repeat` | each time a computer has been connected to the USB port for approx. 2 s, unless it was already connected at the start (#236) | the same as `boot start`, `<uptime_ms>` is the time of the repeat |
 | `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), `heap_free_bytes` internal RAM free after the start of the library, with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228), `refresh_hz` and `heap_used_bytes` internal RAM the library took at its start (mostly its DMA buffers, #309) |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
 | `disptest restart` | display test only, on `q` and `k` | none |
@@ -53,6 +54,8 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `load wifi`, `load ble`, `load nvs` | display test only, when a load starts, connects or fails | `connected`, `configured` or `ok`, each 1 or 0 |
 
 Example: `PAL 312 boot start fw=0.1.0 reset=poweron mode=normal`
+
+**Why `boot repeat`** (#236, tested on the breadboard 08.12.2026): after a reset over EN (the button RST, later the watchdog) and at power-on the native USB port signs on to the computer anew. `idf.py monitor` opens it again only after approx. 1–2 s, while the firmware writes `boot start` after approx. 0.1 s: the line is lost. The firmware does not wait for the computer, that would delay the first heartbeat (WD-05). It writes the line again once the computer is back and starts it with an empty line, because the computer may catch the end of a line cut by the reconnect. A reset over EN gives the reason `poweron` on the ESP32-S3, not `external` (E152). `idf.py monitor` without `--no-reset` restarts the ESP32 when it connects (reason `usb`), with `--no-reset` it only listens ([`src/CLAUDE.md`](../CLAUDE.md#commands)).
 
 ## Display test
 
