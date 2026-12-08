@@ -36,3 +36,7 @@ add_test(NAME pins_header_test
 # small disassemblies (check_panic_hook_test.py).
 add_test(NAME check_panic_hook_test
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_panic_hook_test.py)
+# #315: the check of the configuration (FW-S09, FW-S18, FW-H02) in every
+# firmware build, on small firmware folders (check_config_test.py).
+add_test(NAME check_config_test
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_config_test.py)
