@@ -9,12 +9,18 @@ only a breadboard test would find it (#301). This script runs after every
 link (CMakeLists.txt) and stops the build when, in the disassembly of the ELF:
 
 - the hook __wrap_esp_panic_handler is missing,
-- it does not call matrix::hold_oe_high_on_panic and the real esp_panic_handler,
+- it does not call matrix::hold_oe_high_on_panic, and that before the real
+  esp_panic_handler (which halts or restarts and never returns),
 - ESP-IDF's panic_handler does not call the hook,
 - anything other than the hook calls esp_panic_handler directly.
 
 It does not check what the hook writes to the registers: that the matrix gets
 dark is shown on the breadboard (FW-S60, key `p` of the display test).
+
+The order is that of the first reference of each symbol in the wrapper. If a
+later compiler inlines hold_oe_high_on_panic or loads the address of the real
+handler before the call of the hook, the check fails although the hook may
+be fine: then look at the disassembly and adapt the check, never drop it.
 
 Usage: check_panic_hook.py <objdump> <elf>
 """
@@ -36,19 +42,19 @@ REFERENCE = re.compile(r"[0-9a-f]+ <([^>+]+)>")
 
 
 def references(disassembly):
-    """Maps every function to the set of symbols its instructions name."""
+    """Maps every function to the symbols its instructions name, in order."""
     result = {}
     current = None
     for line in disassembly.splitlines():
         start = FUNCTION.match(line)
         if start:
             current = start.group(1)
-            result.setdefault(current, set())
+            result.setdefault(current, [])
             continue
         if current is None or ":\t" not in line:
             continue
         instruction = line.split(":\t", 1)[1]
-        result[current].update(REFERENCE.findall(instruction))
+        result[current].extend(REFERENCE.findall(instruction))
     return result
 
 
@@ -61,6 +67,9 @@ def check(refs):
         errors.append(f"{HOOK} does not call matrix::hold_oe_high_on_panic")
     if REAL not in refs[HOOK]:
         errors.append(f"{HOOK} does not call the real {REAL}")
+    if DARK in refs[HOOK] and REAL in refs[HOOK] and \
+            refs[HOOK].index(REAL) < refs[HOOK].index(DARK):
+        errors.append(f"{HOOK} calls the real {REAL} before the hook: the hook never runs")
     if CALLER not in refs:
         errors.append(f"{CALLER} of ESP-IDF not found: check where the panic starts now")
     elif HOOK not in refs[CALLER]:

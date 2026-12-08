@@ -78,9 +78,10 @@ void on_shutdown() { hold_oe_high(); }
 //
 // It acts only while OE follows the LCD output, and reads that from the
 // routing of the pin itself, not from a flag in RAM that a memory fault
-// behind the panic could have changed (#301). Before start() the routing is
-// still at its reset value, OE is an input and R20 holds it High (E90): the
-// hook leaves the pin alone. Before the handover in start() and after
+// behind the panic could have changed (#301). Before start() after a reset of
+// the GPIO matrix the routing is at its reset value, OE is an input and R20
+// holds it High (E90): the hook leaves the pin alone. If a restart left OE on
+// the LCD output, the hook takes it over even before start(), which is right. Before the handover in start() and after
 // on_shutdown() OE is a GPIO output driven High: nothing to do either.
 IRAM_ATTR void hold_oe_high_on_panic() {
   if (GPIO.func_out_sel_cfg[pins::kMatrixOe].func_sel != kOeSignal) return;
