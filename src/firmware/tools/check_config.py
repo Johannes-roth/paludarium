@@ -19,9 +19,12 @@ to flash, and stops the build when:
 The generated sdkconfig is the one to check, not sdkconfig.defaults: a
 sdkconfig.local (not in Git) or an old sdkconfig can change any setting.
 
-Limit of the PWM check: it reads the source text. A GPIO number that reaches a
-PWM driver through a variable from another file is not seen. That is why a
-PWM driver may only be called in a file that names its pins itself.
+Limit of the PWM check: it reads the source text and knows GPIO15 only as a
+name from pins.h, GPIO_NUM_15 or "gpio_num = 15". It does not see a GPIO
+number that reaches a PWM driver through a variable from another file, a cast
+such as (gpio_num_t)15, or PWM made another way (RMT, a signal routed with
+esp_rom_gpio_connect_out_signal). That is why a PWM driver may only be called
+in a file that names its pins itself, by their names from pins.h.
 
 Usage: check_config.py <sdkconfig> <firmware folder>
 """
@@ -41,9 +44,10 @@ REQUIRED = [
 ]
 # (requirement, setting): each must not be "=y".
 FORBIDDEN = [
-    # FW-H02: GPIO43, the transmit line of UART0, is matrix R1.
+    # FW-H02: GPIO43, the transmit line of UART0, is matrix R1. ESP-IDF sets
+    # this for every console on a UART (default or custom). The secondary
+    # console can only be none or USB Serial/JTAG (ESP-IDF v6.0.2).
     ("FW-H02", "CONFIG_ESP_CONSOLE_UART"),
-    ("FW-H02", "CONFIG_ESP_CONSOLE_SECONDARY_UART"),
 ]
 
 # Folders with the sources of the firmware, below the firmware folder.

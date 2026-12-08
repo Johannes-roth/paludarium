@@ -109,11 +109,11 @@ class Settings(unittest.TestCase):
         self.assertEqual(len(Folder(sdkconfig=sdkconfig).errors()), 1)
 
     def test_FW_H02_console_on_uart_fails(self):
-        for name in ["CONFIG_ESP_CONSOLE_UART", "CONFIG_ESP_CONSOLE_SECONDARY_UART"]:
-            with self.subTest(name=name):
-                errors = Folder(sdkconfig=GOOD_SDKCONFIG + f"{name}=y\n").errors()
-                self.assertEqual(len(errors), 1, errors)
-                self.assertIn("FW-H02", errors[0])
+        # CONFIG_ESP_CONSOLE_UART is set by ESP-IDF for every console on a UART
+        # (default or custom). The secondary console has no UART in v6.0.2.
+        errors = Folder(sdkconfig=GOOD_SDKCONFIG + "CONFIG_ESP_CONSOLE_UART=y\n").errors()
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("FW-H02", errors[0])
 
 
 class Partitions(unittest.TestCase):
@@ -183,6 +183,15 @@ class RealFiles(unittest.TestCase):
         self.assertRegex(cmake, r"add_custom_target\(config_check ALL")
         self.assertIn("check_config.py", cmake)
         self.assertRegex(cmake, r"add_dependencies\(\$\{COMPONENT_LIB\} config_check\)")
+
+    def test_check_reads_the_generated_sdkconfig(self):
+        # The generated sdkconfig, not sdkconfig.defaults: only it shows what a
+        # sdkconfig.local or an old sdkconfig changed. The CI never has one, so
+        # only this test notices when the build hands over another file.
+        cmake = (FIRMWARE / "main" / "CMakeLists.txt").read_text()
+        self.assertRegex(cmake, r"idf_build_get_property\(sdkconfig SDKCONFIG\)")
+        self.assertRegex(cmake, r"check_config\.py\s+\$\{sdkconfig\}\s")
+        self.assertNotIn("sdkconfig.defaults", cmake)
 
 
 class CommandLine(unittest.TestCase):
