@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-08",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "06.12.2026",
+ "table_as_of": "08.12.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -4557,7 +4557,7 @@
   "X9": {
    "ref_text": "X9",
    "part": "RTC slot",
-   "value": "Socket header matching the module",
+   "value": "Socket header with 8 poles, matching the module (all pins plugged so that it sits firmly)",
    "form_factor": "THT",
    "prio": "2",
    "prio_text": "2",
@@ -7331,7 +7331,7 @@
    "wiring": "X31 (board AB ↔ C), socket header for the DevKitC",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "The DevKitC has Schottky diodes between USB and 5V (check on the clone, group C): the USB cable may stay plugged in while the device runs. **Not the other way round:** without the power supply, a plugged-in USB cable powers the whole 5 V circuit through these diodes (1 A), including circulation pump and matrix. So program only with the power supply plugged in, and on the breadboard switch on the 5 V supply first",
+   "remarks": "The DevKitC has Schottky diodes between USB and 5V (check on the clone, group C): the USB cable may stay plugged in while the device runs. On the original, without the power supply a plugged-in USB cable powers the whole 5 V circuit through these diodes (1 A), including circulation pump and matrix. **On the delivered clone** USB does not reach the 5 V pin (0.4 V, group C (3)): without the power supply USB powers only the board. Feeding back from the power supply into the PC is not measured and accepted (group C (3))",
    "parts": [
     "U1",
     "U4",
@@ -8717,7 +8717,7 @@
    "wiring": "same as D01",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "E182. GPIO38 stays with the RGB LED of the board, nothing is taped over",
+   "remarks": "E182. GPIO38 stays free (E237), nothing is taped over",
    "parts": [
     "GND",
     "U7",
@@ -27468,7 +27468,7 @@
    {
     "pin": "J3-10",
     "name": "GPIO38",
-    "function": "**RGB LED of the board**, not used (E182)",
+    "function": "not used (RGB LED on the original board; on the delivered clones it sits on GPIO48, E182, E237)",
     "no": "–",
     "prio": "–"
    },
@@ -27510,7 +27510,7 @@
    {
     "pin": "J3-16",
     "name": "GPIO48",
-    "function": "Matrix B (rows off)",
+    "function": "Matrix B (rows off); on the delivered clones also the data input of the RGB LED (E237)",
     "no": "D08",
     "prio": "1"
    },
