@@ -21,7 +21,7 @@ As for the [display test](../display_test/README.md#setup-in-the-arduino-ide): b
 | The LED blinks | Then |
 |---|---|
 | **once** | LED on GPIO38, as planned. Nothing changes |
-| **twice** | LED on GPIO48 (board v1.0): GPIO38 and GPIO48 swap roles, matrix B goes to GPIO38 (connection table group C) |
+| **twice** | LED on GPIO48 (board v1.0): matrix B stays on GPIO48, GPIO38 is free (E237, connection table group C) |
 | not at all, **while the Serial Monitor shows the lines `GPIOxx: … now`** | LED disconnected (solder jumper “RGB” open) or no WS2812. Then neither pin is taken by it. If the Serial Monitor shows nothing, the sketch does not run (board setting, port, USB socket “COM” instead of “USB”): that says nothing about the LED |
 
 Note the result in issue [#139](https://github.com/Johannes-roth/paludarium/issues/139) and say which board it was: the two delivered boards may differ.

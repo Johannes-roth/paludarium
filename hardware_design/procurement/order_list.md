@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: What is ordered for Prio 1–4 from which retailer, what is already on hand or comes from the workshop, what to check when unpacking and how to check that nothing is missing.
-decisions: [E107, E117, E118, E119, E120, E121, E131]
+decisions: [E107, E117, E118, E119, E120, E121, E131, E237]
 ---
 # Order list Prio 1–4
 
@@ -191,7 +191,7 @@ The checks were in issue [#139](https://github.com/Johannes-roth/paludarium/issu
 - [x] **Level shifter** (23.11.2026): marking SN74HCT245N (HCT).
 - [x] **Encoder** (08.12.2026): marking E33-VT6C2-M45T.
 - [x] **Piezo** (08.12.2026): marking AT-2440-TWT-R, but no plus marking on the part. Sticker “Remove after washing” over the sound opening: take it off only after soldering and cleaning. Polarity: issue [#328](https://github.com/Johannes-roth/paludarium/issues/328).
-- [x] **RTC** (08.12.2026): pins in the order VIN, GND, SCL, SDA, VBAT, 32K, SQW, RST. F04 uses the first four, X9 a socket header with 8 poles so that the module sits firmly, the other four stay open.
+- [x] **RTC** (08.12.2026): pins in the order VIN, GND, SCL, SDA, VBAT, 32K, SQW, RST. F04 uses the first four, the other four stay open (X9 in the connection table).
 - [x] **IEC power cord** (08.12.2026): 0.9 m reaches the outlet.
 - [ ] **INA219 for U14, solder jumper A0:** at the assembly, issue [#326](https://github.com/Johannes-roth/paludarium/issues/326).
 - [ ] **Data of the fuse holder and 2.5 mm² in the solder cups of X1:** at the assembly, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327).

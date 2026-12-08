@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Overview of the device hardware with principles, components, system diagram, pin budget and passive protective measures.
-decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118, E229]
+decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118, E229, E237]
 ---
 # Hardware
 
@@ -88,7 +88,7 @@ All switching elements are driven by the ESP32, directly or via the MCP23017 (as
 
 *The exact assignment of every pin is in the [connection table](connection_table.md), group C. Here only the budget and the reasons for the split.*
 
-**Available:** GPIO0–21 and GPIO35–48, together 36 pins. Seven of them drop out on the DevKitC: GPIO19/20 (USB for programming), GPIO38 (RGB LED of the board, on v1.0 GPIO48, check on the clone at unpacking), GPIO44 (receive line of UART0, driven by the USB-UART converter) and GPIO35–37 (occupied by the octal PSRAM of the N16R8, E108). **29** remain.
+**Available:** GPIO0–21 and GPIO35–48, together 36 pins. Seven of them drop out on the DevKitC: GPIO19/20 (USB for programming), one pin for the RGB LED of the board (GPIO38 on the original; on the delivered clone GPIO48, which matrix B shares, so GPIO38 is free there, E237), GPIO44 (receive line of UART0, driven by the USB-UART converter) and GPIO35–37 (occupied by the octal PSRAM of the N16R8, E108). **29** remain.
 
 **Not every pin is good for everything:** Strapping pins (0, 3, 45, 46) set the boot mode at start, GPIO43 outputs text while booting, GPIO18 twitches High briefly at power-on, GPIO39 has a pull-up after reset. These pins get only the color data of the matrix (they go into high-impedance 74HCT245 inputs) or an input with a pull-up, or they stay free. Loads only on safe pins (E5, E89).
 
