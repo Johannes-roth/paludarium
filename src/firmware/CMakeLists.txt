@@ -13,3 +13,12 @@ endif()
 
 include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 project(paludarium)
+
+# FW-S60 (E233), #301: after every link the disassembly must show that every
+# panic passes the hook of the matrix (tools/check_panic_hook.py). If not, the
+# build stops before the image to flash is made.
+idf_build_get_property(python PYTHON)
+add_custom_command(TARGET ${CMAKE_PROJECT_NAME}.elf POST_BUILD
+                   COMMAND ${python} ${CMAKE_CURRENT_LIST_DIR}/tools/check_panic_hook.py
+                           ${CMAKE_OBJDUMP} $<TARGET_FILE:${CMAKE_PROJECT_NAME}.elf>
+                   VERBATIM)
