@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Arduino sketch for the display test on the breadboard (issue #138): fast output with DMA and grayscale through the level shifters, test images, brightness, Wi-Fi load and settings over the Serial Monitor, and what to look for."
-decisions: [E90, E182]
+decisions: [E90, E182, E237]
 ---
 # Display test (breadboard)
 
@@ -12,7 +12,7 @@ It uses the library **ESP32-HUB75-MatrixPanel-DMA** (MIT), set up for this panel
 
 ## Setup in the Arduino IDE
 
-- Board package **esp32** by Espressif, version 3.x. Board **ESP32S3 Dev Module**.
+- Board package **esp32** by Espressif, version 3.x. Board **ESP32S3 Dev Module**, **Flash Mode: QIO 80MHz** (with OPI the sketch uploads but does not start, connection table group C).
 - Tools: **USB CDC On Boot: Enabled** (the output must go over the port “USB”, GPIO43 is matrix R1, FW-H02), **Flash Size: 16MB**, **PSRAM: OPI PSRAM**.
 - Library Manager: **ESP32 HUB75 LED MATRIX PANEL DMA Display** by MrCodetastic, version **3.1.1** (older versions do not compile: the info uses a function that is new in 3.1.1). 3.1.1 came out on 23.11.2026: if the Library Manager offers only an older one, download the ZIP of tag 3.1.1 from GitHub and add it with “Sketch → Include Library → Add .ZIP Library”, **and Adafruit GFX Library** by Adafruit. The IDE does not ask for the second one, but without it the sketch does not compile (`Adafruit_GFX.h: No such file or directory`).
 - **Antenna:** the key `w` switches Wi-Fi on. On the boards delivered, the built-in antenna is selected (issue #139, connection table group C, check (4)), so nothing needs to be attached.
@@ -45,7 +45,7 @@ Brightness, clock speed, clock phase, color depth and row offset are kept over a
 - **Image 7:** First press `i` and look at the “transition bit”. To reach 200 Hz at 8 bits, the library lets the lowest bit planes light equally long (transition bit above 0), so the steps are **not** even at 8 bits, and a step may even look darker than the one before. That comes from the setting, not from the panel. With `g` lower the color depth until the transition bit is 0 (4 bits at 10 MHz, 5 bits at 16 and 22.9 MHz): then the binary weighting is complete. Even so the 16 steps are **not** 16 different brightnesses: the library corrects every value for the eye (CIE 1931 table), and the dark end of the ramp maps to the same low values. At 4 bits only about 11 different steps remain and the first four are black, at 5 bits about 13, at 6 bits about 15. **What counts:** from left to right no step may be darker than the one before it, and the right end must be clearly brightest. A step darker than its left neighbor at transition bit 0, or a band with a wrong color, points to a real problem.
 - **Images 1, 5, 8:** flicker, sporadic wrong pixels or ghost rows. If so, first `c` (clock phase), then compare the clocks with `s`. The sketch starts at 10 MHz, the slowest step: slower is not possible without changing the library.
 - **`w`:** does the image flicker while Wi-Fi scans? A scan is mostly receiving: it answers the question of #138 (Wi-Fi and Matter at the same time) only in part, so that item stays open until the firmware runs with Wi-Fi and Matter.
-- **RGB LED of the board:** if it flickers in color while the matrix runs, it sits on GPIO48 (matrix B) and not on GPIO38: then the check (2) of group C in the connection table applies (#139).
+- **RGB LED of the board:** it sits on GPIO48, next to matrix B (E237). It should stay dark. If it lights while the matrix runs, note it in the [connection table](../../../hardware_design/connection_table.md), group C: then the swap of GPIO38 and GPIO48 comes back.
 - **Start:** does a row flash briefly at power-on or after a restart with `s`, `c`, `g` or `z`? The firmware must not do that (FW-H05). The library hands OE to the DMA output before the stream runs, so it may.
 - **Row register:** at start, does a second row light up for a moment? An old “1” in the row register is shifted out within the first image ([data sheet](../../../hardware_design/display_and_controls/houkem_p125_panel.md#drive), “Clear the row register at start”).
 - **Current:** images 0, 1, 9 and 1 with `l`, measured in the +5 V line of the matrix. Note the clock with every value: up to 10 MHz OE lights 24 of 32 clocks per row, from 16 MHz only 16 (longer latch blanking), so the current differs. Neither the firmware (E234) nor the sketch caps the current: it measures what the panel draws.
