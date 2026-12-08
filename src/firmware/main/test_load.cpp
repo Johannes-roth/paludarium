@@ -16,6 +16,7 @@
 
 #include "esp_bt.h"
 #include "esp_event.h"
+#include "esp_heap_caps.h"
 #include "esp_netif.h"
 #include "esp_timer.h"
 #include "esp_wifi.h"
@@ -201,7 +202,13 @@ void report() {
       .add("wifi", static_cast<std::int64_t>(gateway.load() != 0))
       .add("udp_sent", static_cast<std::int64_t>(udp_sent.load()))
       .add("ble_events", static_cast<std::int64_t>(ble_events.load()))
-      .add("nvs_writes", static_cast<std::int64_t>(nvs_writes.load()));
+      .add("nvs_writes", static_cast<std::int64_t>(nvs_writes.load()))
+      // #309: the margin of the internal RAM next to the DMA buffer of the
+      // matrix, for the Matter step (#264). min: the lowest since the start.
+      .add("heap_free_bytes",
+           static_cast<std::int64_t>(heap_caps_get_free_size(MALLOC_CAP_INTERNAL)))
+      .add("heap_min_bytes",
+           static_cast<std::int64_t>(heap_caps_get_minimum_free_size(MALLOC_CAP_INTERNAL)));
   print_line(line);
 }
 

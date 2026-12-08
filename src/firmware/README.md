@@ -32,7 +32,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 - **`PAL`** marks the line as ours: `grep '^PAL '` shows only these lines.
 - **`<uptime_ms>`** is the time since the start in milliseconds. The device time is left out on purpose, because it is not always valid ([FW-S28](../../software_design/requirements/firmware.md#fw-s28)); where it matters it is a pair of its own.
 - **`<source>`** is the part that writes (e.g. `boot`, `co2`, `alarm`), **`<event>`** what happened (e.g. `start`, `on`, `raise`). Both, like the keys, are made of lowercase letters, digits and `_`.
-- **Pairs** `key=value` follow, separated by one space. A key carries its unit as an ending: `_ms`, `_s`, `_c` (°C), `_v`, `_ma`, `_pct`. Numbers have a decimal point. A value has no space and no `=`, an empty value is written as `-`.
+- **Pairs** `key=value` follow, separated by one space. A key carries its unit as an ending: `_ms`, `_s`, `_c` (°C), `_v`, `_ma`, `_pct`, `_bytes`. Numbers have a decimal point. A value has no space and no `=`, an empty value is written as `-`.
 - Characters that would break this form are replaced by `_`, words that are too long are cut. If a pair does not fit into the line, it and every pair after it are left out whole and the line ends with `trunc=1`: what is written is complete up to there. A number too large to write is `overflow`. The limits are in FW-L09.
 - Alarms and warnings appear as the source `alarm` (e.g. `PAL 81234 alarm raise level=warning id=…`): this is what the criteria of the requirements mean by “visible in the output on the serial console”. The names of the alarms come with the alarm catalog ([#212](https://github.com/Johannes-roth/paludarium/issues/212)).
 
@@ -41,11 +41,11 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | Line | When | Pairs |
 |---|---|---|
 | `boot start` | once at every start | `mode` `normal` or `disptest` (display test, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
-| `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228) and `refresh_hz` |
+| `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228), `refresh_hz`, `heap_used_bytes` internal RAM the library took at its start (mostly its DMA buffers) and `heap_free_bytes` internal RAM free after it (#309) |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
 | `disptest restart` | display test only, on `q` and `k` | none |
 | `disptest hang` | display test only, on `h`, `H`, `p`, just before the firmware stops | `kind` `task`, `irq` or `panic` |
-| `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start) |
+| `load stats` | display test only, every 10 s and on `i` | `started`, `wifi` 1 when connected, `udp_sent`, `ble_events`, `nvs_writes` (counters since the start), `heap_free_bytes` internal RAM free now and `heap_min_bytes` the lowest since the start (#309) |
 | `load wifi`, `load ble`, `load nvs` | display test only, when a load starts, connects or fails | `connected`, `configured` or `ok`, each 1 or 0 |
 
 Example: `PAL 312 boot start fw=0.1.0 reset=poweron mode=normal`
