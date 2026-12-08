@@ -120,7 +120,7 @@ If the output freezes (crash, reset), a single row can stay on permanently. It t
 
 ## Checklist on the module
 
-Results of the checks on the module. What was still open moved to the firmware, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261), and is checked there (“With the firmware” under “Breadboard test with DMA output”): color depth (E228), white balance red 210 by eye, no flicker with the load of `w` as a stand-in for Matter, dark at restart and reset. Still open: power-on with one supply (#261, step 8) and flicker with the real Matter ([#264](https://github.com/Johannes-roth/paludarium/issues/264)).
+Results of the checks on the module. What was still open moved to the firmware, issue [#261](https://github.com/Johannes-roth/paludarium/issues/261), and is checked there (“With the firmware” under “Breadboard test with DMA output”): color depth (E228), white balance red 210 by eye, no flicker with the load of `w` as a stand-in for Matter, dark at restart and reset. Power-on with one supply was checked later ([#313](https://github.com/Johannes-roth/paludarium/issues/313), “8 bits and one supply” above). Still open: flicker with the real Matter ([#264](https://github.com/Johannes-roth/paludarium/issues/264)).
 
 - [x] V1.1 with HUB75: imprint P1.25-64x32-V1.1 on the back (user, 04.11.2026).
 - [x] **Before the first connection:** measure HUB75 pin 8 against GND. If it is GND, the jumper JP1 for E stays open (E90). Result (28.10.2026): pin 8 is GND, JP1 stays open. Measured with an Arduino Leonardo (input with pull-up, panel unpowered, pin 4 at GND). Cross-check: pin 7 (a signal) shows HIGH, pin 8 again LOW.
