@@ -32,3 +32,7 @@ add_test(NAME pins_header_compiles COMMAND pins_header_compiles)
 # and the generator on small netlists (pins_header_test.py).
 add_test(NAME pins_header_test
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pins_header_test.py)
+# FW-S60, #301: the check of the panic hook after every firmware build, on
+# small disassemblies (check_panic_hook_test.py).
+add_test(NAME check_panic_hook_test
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_panic_hook_test.py)
