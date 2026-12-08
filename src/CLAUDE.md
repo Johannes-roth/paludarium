@@ -18,7 +18,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 | Pin header after a change to the connection table | root of the repo | `python3 src/firmware/tools/gen_pins.py` (after `hardware_design/assembly_plan/build.py`, commit both; `--check` only checks) |
 | Build the firmware | `src/firmware` | `idf.py build` (after `. $IDF_PATH/export.sh`) |
 | Flash the firmware and read the console | `src/firmware` | `idf.py -p <port> flash monitor` |
-| Read the console without restarting the ESP32 | `src/firmware` | `idf.py -p <port> monitor --no-reset`: without `--no-reset` the monitor restarts the ESP32 when it connects. Use it as soon as the ATtiny sits in its socket, where every restart switches the loads off and can count toward the lockout (WD-05, WD-06). After a reset the line `boot start` is often lost, `boot repeat` follows approx. 2 s later ([firmware README](firmware/README.md#output-on-the-serial-console), #236) |
+| Read the console without restarting the ESP32 | `src/firmware` | `idf.py -p <port> monitor --no-reset`: without `--no-reset` the monitor restarts the ESP32 when it connects. Use it as soon as the ATtiny sits in its socket, where every restart switches the loads off and can count toward the lockout (WD-05, WD-06). After a reset the line `boot start` is often lost, `boot repeat` follows approx. 4 s later ([firmware README](firmware/README.md#output-on-the-serial-console), #236) |
 | Build the watchdog | `src/watchdog` | `make` and `make size` |
 | Unit tests of the watchdog logic | `src/watchdog` | `make test` |
 | Tests of the click prototype | `src/hmi_prototype` | `for f in tests/*_test.js; do node "$f" \|\| break; done` (Node.js, no installation) |
