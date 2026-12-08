@@ -138,10 +138,11 @@ The inputs of the DP5125D and the RT5960 expect at least **3.5 V as High** at 5 
 | White | 24 | 4 bits, red 210 of 255 | 0.72 A |
 | White | 28 | 4 bits, red 210 of 255 | 0.836 A |
 | White | 30 | 4 bits, red 210 of 255 | 0.891 A |
+| White | 30 | 8 bits (transition bit 4, 256 Hz), red 205 of 255 | 0.74 A |
 
 - **Scaling:** at full white and 24 clocks about 0.45 mA per lit pixel (0.91 A / 2048), so 10 % of the pixels draw about 10 % of the current. Per OE clock about 0.029 A more (24 → 30 clocks), a straight line: about 0.95 A at all 32 clocks `[estimate]`. For one module as delivered a 5 V supply of 2 A has room.
 - **Color depth of the first series:** the sketch can switch it (key `g`, 8, 6, 5 or 4 bits) and keeps it over a restart, and the color depth of these measurements was not recorded. Probably they ran at 8 bits, the default of the sketch `[estimate]`.
-- Why the second series (4 bits) draws less than the first (probably 8 bits) at 24 clocks is not clear: red at 210 explains only part of it, and at 8 bits the library shortens the OE window of the lowest bit planes, so 8 bits should draw less, not more.
+- Why the second series (4 bits) draws less than the first (probably 8 bits) at 24 clocks is not clear: red at 210 explains only part of it, and at 8 bits the library shortens the OE window of the lowest bit planes, so 8 bits should draw less, not more. The third series (08.12.2026, the firmware at 8 bits with transition bit 4) does draw less: 0.74 A at 30 clocks instead of 0.89 A at 4 bits, so the light is about as much lower `[estimate]`. So the first series probably did not run with these settings of the library `[estimate]`.
 - **Voltage:** at the screw terminal of a 5 V supply, about 20 cm of cable before the panel: 5.18 V at black, 4.85 V at white with 30 clocks (0.89 A); 5.0 V at 0.47 A and 4.84 V at 0.91 A with another supply. With the DMA output the voltage was not measured at the panel itself; there about 4.8 V `[estimate]`, above the 4.5 V of the RT5960.
 - **LED current (R-EXT):** next to each column driver sits a small resistor (RR…, RG…, RB…), probably R-EXT, which sets the LED current. For the DP5125D: I_OUT = 20 / R-EXT [Ω] × 1000 mA, e.g. 1 kΩ → 20 mA `[datasheet DP5125D]`. The codes differ per color `[microscope]`: red (RR2 at UR1) “302”, green (RG1 at UG2) “30x” or “80E”, not clearly readable, blue (RB1, RB2) “01B”. Not measured.
 
