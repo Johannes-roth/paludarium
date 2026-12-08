@@ -181,9 +181,21 @@ According to the user (31.10.2026), these small items should be in the workshop.
 
 ## Check when unpacking
 
-The checks are in issue [#139](https://github.com/Johannes-roth/paludarium/issues/139), their results come here.
+The checks were in issue [#139](https://github.com/Johannes-roth/paludarium/issues/139) (closed 08.12.2026), the results are here.
 
 - [x] **Ribbon cable:** Check pin 1 at both ends for continuity. Result (03.11.2026): measured without power from the socket at the panel end through the cable to the GPIO at the ESP32, pin 1 is the red core, pins 1, 3, 5, 6, 7, 12 and the GND pins 4, 8, 16 are correct.
+- [x] **Board clone:** results in the [connection table](../connection_table.md), group C, “What was delivered” (RGB LED on GPIO48, E237).
+- [x] **Supplied items** (08.12.2026): Gravity cables with KIT0021, SEN0205 and DFR0523, screw terminal on the INA219 already soldered on with a pin header supplied, leak sensor 4965 with three right-angle pins soldered on. Pin headers for the Pololu and Adafruit modules: enough spares on hand. Nothing to reorder.
+- [x] **Fuses** (23.11.2026): markings and counts as ordered, T3.15A ×4, F2.5A ×2, F1A ×2, T4A ×2, T2A ×2, T1A ×2: F7 and F8 fast-acting, all others time-delay.
+- [x] **Perfboard** (23.11.2026): the pins of X2 (MKDS 3) and of the fuse holders fit a leftover piece without force, fuse and cover sit firmly, no drilling needed.
+- [x] **Level shifter** (23.11.2026): marking SN74HCT245N (HCT).
+- [x] **Encoder** (08.12.2026): marking E33-VT6C2-M45T.
+- [x] **Piezo** (08.12.2026): marking AT-2440-TWT-R, but no plus marking on the part. Sticker “Remove after washing” over the sound opening: take it off only after soldering and cleaning. Polarity: issue [#328](https://github.com/Johannes-roth/paludarium/issues/328).
+- [x] **RTC** (08.12.2026): pins in the order VIN, GND, SCL, SDA, VBAT, 32K, SQW, RST. F04 uses the first four, X9 a socket header with 8 poles so that the module sits firmly, the other four stay open.
+- [x] **IEC power cord** (08.12.2026): 0.9 m reaches the outlet.
+- [ ] **INA219 for U14, solder jumper A0:** at the assembly, issue [#326](https://github.com/Johannes-roth/paludarium/issues/326).
+- [ ] **Data of the fuse holder and 2.5 mm² in the solder cups of X1:** at the assembly, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327).
+- [ ] **D4184 modules:** measure and test under load, issues [#157](https://github.com/Johannes-roth/paludarium/issues/157) and [#158](https://github.com/Johannes-roth/paludarium/issues/158).
 
 ## So that nothing is missing
 

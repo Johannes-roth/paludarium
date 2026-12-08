@@ -2,8 +2,8 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-12-06
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234]
+updated: 2026-12-08
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237]
 ---
 # Connection table
 
@@ -197,7 +197,7 @@ The two outputs are on pins the ISP does not use (E88). The ATtiny is programmed
 
 From the datasheet of the ESP32-S3 (table 2-1: state of the pins at reset, table 2-2: short pulses at power-up) and the schematic of the DevKitC-1 v1.1:
 
-- **Not usable:** GPIO19/20 (USB for programming), **GPIO38** (RGB LED on the board, on v1.0 of the board it is GPIO48, E182) and **GPIO44** (receive line of UART0, actively driven by the USB-UART converter on the board). **Also GPIO35–37 (E108):** the modules N8R8 and N16R8 have octal PSRAM, which uses these three pins internally. That leaves **29 pins**.
+- **Not usable:** GPIO19/20 (USB for programming), **GPIO38** (RGB LED on the original board, kept free; on the delivered clones the LED sits on GPIO48 next to matrix B, E182, E237) and **GPIO44** (receive line of UART0, actively driven by the USB-UART converter on the board). **Also GPIO35–37 (E108):** the modules N8R8 and N16R8 have octal PSRAM, which uses these three pins internally. That leaves **29 pins**.
 - **Strapping pins** GPIO0, 3, 45, 46, plus **GPIO43** (prints text at boot) and **GPIO18** (short High pulse at power-up): only for the color data of the matrix. They go into high-impedance inputs of the 74HCT245 and draw nothing. As long as OE keeps the matrix dark, their twitching is invisible. Since E182 the matrix needs only three color lines, GPIO3, 18 and 46 are spare and keep this rule.
 - **Loads, main switch, heartbeat:** only pins without pull-up at reset and without High pulse. GPIO1–17 (including GPIO15 and 16, in the datasheet XTAL_32K_P/N) have a Low pulse of approx. 60 µs at power-up. That is harmless for a load with pull-down, Low means off anyway.
 - **GPIO39** has a weak pull-up after reset. It therefore gets an input that has a pull-up anyway (fan tach).
@@ -207,13 +207,13 @@ The ESP32 is programmed and read **only over the USB port “USB”** (GPIO19/20
 
 ### ESP32-S3-DevKitC-1, pinout
 
-**Check when unpacking:** variant (N16R8, none with “V” such as N32R16V, there GPIO47/48 work at 1.8 V) and revision of the board. On v1.0 the RGB LED sits on GPIO48: then GPIO38 and GPIO48 swap roles (matrix B on GPIO38).
+**Check when unpacking:** variant (N16R8, none with “V” such as N32R16V, there GPIO47/48 work at 1.8 V) and revision of the board. On v1.0 the RGB LED sits on GPIO48. On the delivered clones it does, and matrix B still stays on GPIO48 (E237).
 
 **In addition for the clone (E118),** before plugging it in for the first time: (1) **44 pins**, labeled in exactly the order of the table below (J1-1 3V3 to J1-22 G, J3-1 G to J3-22 G). Some clones have 42 pins or a different order, then do not build them in and decide again. (2) **RGB LED:** which GPIO it is connected to (38 or 48), then as above. If there is a solder jumper “RGB”, open it. (3) **Solder jumper between USB and the 5 V pin** (often labeled “IN-OUT” or “USB-OTG”): it must be open so that the 5 V pin is separated from USB by a diode as on the original (A09). If it is closed, the power supply feeds into the PC when a USB cable is plugged in. Check with the multimeter: there may be continuity between VBUS of the USB socket and J1-21 only in the forward direction of a diode. (4) **Antenna:** the variant bought has an antenna connector (addendum to E118). According to the listing photo, a 0 Ω resistor next to the connector selects between PCB antenna and connector. Look at how it is set: on “external”, screw on the supplied antenna before Wi-Fi runs for the first time. On “internal”, do not resolder anything. (5) **Flash and PSRAM:** at the first connection read with `esptool.py flash_id` or in the Arduino IDE (below): 16 MB flash and 8 MB built-in PSRAM. The pin assignment (GPIO35–37 taken, E108) assumes the octal PSRAM of the N16R8.
 
-**What was delivered** (user, photo of the board and first connection, 02.11.2026): (1) is checked, the pinout matches the table below. The listing had shown two different boards (one with 44 pins and the USB-serial converter CH343P, one with 42 pins in a different order and the regulator AMS1117). Delivered was a mix: **44 pins in the order of the original, with the 3.3 V regulator AMS1117**. The USB-serial converter was not read off. The module is labeled “ESP32-S3-N16R8”, “WiFi+BT Module”, without “WROOM”, so it is probably not a module from Espressif but a clone module with the ESP32-S3 chip. On the board: a PCB antenna and a small antenna connector (u.FL/IPEX) on the module, two USB-C sockets (which one is “USB” and which “UART” was not visible in the photo), the buttons RST and BOOT, an RGB LED (probably WS2812, labeled “RGB”), three small LEDs (the red one lights as soon as there is power), and the solder jumpers “RGB” next to the RGB LED and “IN-OUT” at the left pin row, probably between USB and the 5 V pin. Still open: (2) to (5), plus (6) **which USB-C socket is which** (the label is probably on the back) and (7) **does a port appear without the download mode** once our own firmware runs (below).
+**What was delivered** (user, photo of the board and first connection, 02.11.2026): (1) is checked, the pinout matches the table below. The listing had shown two different boards (one with 44 pins and the USB-serial converter CH343P, one with 42 pins in a different order and the regulator AMS1117). Delivered was a mix: **44 pins in the order of the original, with the 3.3 V regulator AMS1117**. The USB-serial converter was not read off. The module is labeled “ESP32-S3-N16R8”, “WiFi+BT Module”, without “WROOM”, so it is probably not a module from Espressif but a clone module with the ESP32-S3 chip. On the board: a PCB antenna and a small antenna connector (u.FL/IPEX) on the module, two USB-C sockets (which one is “USB” and which “UART” was not visible in the photo), the buttons RST and BOOT, an RGB LED (probably WS2812, labeled “RGB”), three small LEDs (the red one lights as soon as there is power), and the solder jumpers “RGB” next to the RGB LED and “IN-OUT” at the left pin row, probably between USB and the 5 V pin. **Results of (2) to (6)** (user, 23.11. to 08.12.2026, issue [#139](https://github.com/Johannes-roth/paludarium/issues/139), both boards labeled N16R8, measured on the spare): (2) the RGB LED sits on **GPIO48** (sketch [`rgb_led_test`](../src/breadboard/rgb_led_test/README.md)); no solder jumper “RGB” is recognizable as a bridge; in all display tests the LED stayed dark, matrix B stays on GPIO48 (E237). (3) IN-OUT is open; with USB at the socket “USB”, J1-21 shows 0.4 V: the diode feeds only from the 5 V pin into the board, not back. (4) The 0 Ω resistor stands upright to the left of the antenna connector, by the listing photo “internal”: the PCB antenna is active, nothing is attached. (5) 16 MB flash, 8 MB PSRAM (OPI), chip rev 2. (6) Left socket “USB” (native USB, GPIO19/20), right socket “COM” (CH343P). The three small LEDs: red lights with power; green and blue blink with the factory firmware and in the display test, probably the TX/RX LEDs of the CH343P at UART0 (GPIO43/44, not checked). Still open: (7) **does a port appear without the download mode** once our own firmware runs (below, issue #236).
 
-**First connection** (clone, Arduino IDE on the Mac, 02.11.2026): At first no port appeared at either USB-C socket. The download mode helped: hold BOOT, plug in the USB cable, release BOOT. Then upload, then press RST, only then the program starts. The port is called `/dev/cu.usbmodem…`, so it is the native USB of the ESP32 (GPIO19/20). Probably the preinstalled firmware had not enabled native USB, hence (7). Settings: board “ESP32S3 Dev Module”, USB CDC On Boot “Enabled”, flash size 16 MB. The serial monitor runs over the same socket. For (5) the output of the Arduino IDE when uploading shows the flash, the PSRAM a small program with “PSRAM: OPI PSRAM” that prints `ESP.getPsramSize()`.
+**First connection** (clone, Arduino IDE on the Mac, 02.11.2026): At first no port appeared at either USB-C socket. The download mode helped: hold BOOT, plug in the USB cable, release BOOT. Then upload, then press RST, only then the program starts. The port is called `/dev/cu.usbmodem…`, so it is the native USB of the ESP32 (GPIO19/20). Probably the preinstalled firmware had not enabled native USB, hence (7). Settings: board “ESP32S3 Dev Module”, USB CDC On Boot “Enabled”, flash size 16 MB, **Flash Mode “QIO 80MHz”** (with “OPI 80MHz”, the default of the board “ESP32S3 Dev Module Octal (WROOM2)”, a sketch uploads without error but does not start: the N16R8 has quad flash, only the PSRAM is octal, #139). The serial monitor runs over the same socket. For (5) the output of the Arduino IDE when uploading shows the flash, the PSRAM a small program with “PSRAM: OPI PSRAM” that prints `ESP.getPsramSize()`.
 
 | Pin | Name | Function | No. | Prio |
 |---|---|---|---|---|
@@ -247,13 +247,13 @@ The ESP32 is programmed and read **only over the USB port “USB”** (GPIO19/20
 | J3-7 | GPIO41 | Matrix LAT | D13 | 1 |
 | J3-8 | GPIO40 | Matrix OE | D14 | 1 |
 | J3-9 | GPIO39 | Fan tach | G42 | 6 |
-| J3-10 | GPIO38 | **RGB LED of the board**, not used (E182) | – | – |
+| J3-10 | GPIO38 | not used (RGB LED on the original board; on the delivered clones it sits on GPIO48, E182, E237) | – | – |
 | J3-11 | GPIO37 | **not usable** (octal PSRAM, E108) | – | – |
 | J3-12 | GPIO36 | **not usable** (octal PSRAM) | – | – |
 | J3-13 | GPIO35 | **not usable** (octal PSRAM) | – | – |
 | J3-14 | GPIO0 | Matrix G1 | D02 | 1 |
 | J3-15 | GPIO45 | Matrix B1 (red on this panel) | D03 | 1 |
-| J3-16 | GPIO48 | Matrix B (rows off) | D08 | 1 |
+| J3-16 | GPIO48 | Matrix B (rows off); on the delivered clones also the data input of the RGB LED (E237) | D08 | 1 |
 | J3-17 | GPIO47 | Matrix A (row clock) | D07 | 1 |
 | J3-18 | GPIO21 | Heater gate (M4) | G33 | 6 |
 | J3-19 | GPIO20 | USB D+ | – | – |
@@ -343,7 +343,7 @@ HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/le
 | D07 | ESP32 GPIO47 | X26 → U7 A1 (2) → B1 (18) → HUB75 Pin 9 | A (row clock) | 3.3 V → 5 V | GND | same as D01 | 1 | E108. No pulse at start |
 | D08 | ESP32 GPIO48 | X26 → U7 A2 (3) → B2 (17) → HUB75 Pin 10 | B (rows off, 1 = dark) | 3.3 V → 5 V | GND | same as D01 | 1 | E108. No pulse at start |
 | D09 | ESP32 GPIO2 | X26 → U7 A3 (4) → B3 (16) → HUB75 Pin 11 | C (row data) | 3.3 V → 5 V | GND | same as D01 | 1 | E108. Short Low pulse at start, harmless with a dark matrix |
-| D10 | GND | U7 A4 (5) → B4 (15) → HUB75 Pin 12 | D, held Low (no function on this panel) | 0 V | GND | same as D01 | 1 | E182. GPIO38 stays with the RGB LED of the board, nothing is taped over |
+| D10 | GND | U7 A4 (5) → B4 (15) → HUB75 Pin 12 | D, held Low (no function on this panel) | 0 V | GND | same as D01 | 1 | E182. GPIO38 stays free (E237), nothing is taped over |
 | D11 | U7 A5 (Pin 6) | GND | unused input | – | – | soldered | 1 | E is dropped: HUB75 pin 8 is GND (E90). Output B5 stays free |
 | D12 | ESP32 GPIO42 | X26 → U6 A7 (8) → B7 (12) → HUB75 Pin 13 | CLK (clock) | 3.3 V → 5 V | GND | same as D01 | 1 | Fastest line. If the image shows errors, add 33 Ω in series at the output |
 | D13 | ESP32 GPIO41 | X26 → U6 A8 (9) → B8 (11) → HUB75 Pin 14 | LAT (latch) | 3.3 V → 5 V | GND | same as D01 | 1 |  |

@@ -33,7 +33,7 @@ inline constexpr int kMatrixG1 = 0;
 inline constexpr int kMatrixB1 = 45;
 // D07 · Prio 1 · J3-17 · Matrix A (row clock)
 inline constexpr int kMatrixA = 47;
-// D08 · Prio 1 · J3-16 · Matrix B (rows off)
+// D08 · Prio 1 · J3-16 · Matrix B (rows off); on the delivered clones also the data input of the RGB LED (E237)
 inline constexpr int kMatrixB = 48;
 // D09 · Prio 1 · J3-5 · Matrix C (row data)
 inline constexpr int kMatrixC = 2;
@@ -74,7 +74,7 @@ inline constexpr int kFanTach = 39;
 //   GPIO35: not usable (octal PSRAM)
 //   GPIO36: not usable (octal PSRAM)
 //   GPIO37: not usable (octal PSRAM, E108)
-//   GPIO38: RGB LED of the board, not used (E182)
+//   GPIO38: not used (RGB LED on the original board; on the delivered clones it sits on GPIO48, E182, E237)
 //   GPIO44: not used (USB-UART converter)
 //   GPIO46: free (spare, strapping pin, no pull-up, E182)
 

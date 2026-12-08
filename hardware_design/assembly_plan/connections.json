@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-06",
+ "generated": "2026-12-08",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "06.12.2026",
+ "table_as_of": "08.12.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -8717,7 +8717,7 @@
    "wiring": "same as D01",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "E182. GPIO38 stays with the RGB LED of the board, nothing is taped over",
+   "remarks": "E182. GPIO38 stays free (E237), nothing is taped over",
    "parts": [
     "GND",
     "U7",
@@ -27468,7 +27468,7 @@
    {
     "pin": "J3-10",
     "name": "GPIO38",
-    "function": "**RGB LED of the board**, not used (E182)",
+    "function": "not used (RGB LED on the original board; on the delivered clones it sits on GPIO48, E182, E237)",
     "no": "–",
     "prio": "–"
    },
@@ -27510,7 +27510,7 @@
    {
     "pin": "J3-16",
     "name": "GPIO48",
-    "function": "Matrix B (rows off)",
+    "function": "Matrix B (rows off); on the delivered clones also the data input of the RGB LED (E237)",
     "no": "D08",
     "prio": "1"
    },
