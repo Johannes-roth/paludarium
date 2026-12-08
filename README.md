@@ -23,6 +23,7 @@ The folders ending in `_design` describe the design: what is built and why. The 
 |---|---|
 | [`firmware/`](src/firmware/README.md) | Firmware for the ESP32-S3, a skeleton since D3b |
 | `watchdog/` | Program for the ATtiny85 (external watchdog), a skeleton since D3b |
+| `breadboard/` | Test sketches for the breadboard (Arduino), e.g. the [display test](src/breadboard/display_test/README.md) |
 | [`backend/`](src/backend/README.md) | Backend of the platform, code from software Prio 3 |
 | [`web/`](src/web/README.md) | Web app (PWA), code from software Prio 3 |
 | [`shared/`](src/shared/README.md) | Interfaces between device, backend and web app (message formats, API), with the first code that sends a message |
