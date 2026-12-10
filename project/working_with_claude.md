@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, tasks from GitHub issues and the Project board, who reviews and merges a PR, model and effort, the project instructions on claude.ai and where Claude works."
+description: "How the user gives Claude tasks: one task per chat, a template with a condition for “done”, the kickoff at the start of a milestone, tasks from GitHub issues and the Project board, who reviews and merges a PR, model and effort, the project instructions on claude.ai and where Claude works."
 decisions: [E126, E134, E159, E188, E189, E190, E227]
 ---
 # Working with Claude
@@ -42,6 +42,24 @@ build.py ohne Hinweise, alle Links funktionieren, erledigter Punkt aus open_ques
 **Good conditions for “done”** can be checked: “Tests laufen grün”, “`build.py` meldet keine Hinweise”, “jede Anforderung hat ein Prüfkriterium”. Bad are conditions such as “sieht gut aus” or “ist ordentlich”.
 
 Branch, PR and the handling of the token are in the [`CLAUDE.md`](../.claude/CLAUDE.md), “Way of working” (E188). Claude asks you only what you decide (E159): protective measures, deviations from the concept, limits, costs and basic decisions, collected as yes/no questions with a recommendation.
+
+## Start of a milestone (kickoff)
+
+A milestone (a priority or stage of the [project plan](project_plan.md)) starts with a kickoff in a chat of its own, before its first task (M2: before its remaining tasks). The kickoff **decides the scope**, it does not collect everything that could be checked, and it may make the list shorter:
+
+1. **“Done” for the milestone:** one checkable sentence for the goal of the milestone, in its description on GitHub. Steps 2 and 3 are sorted by it.
+2. **Packages and order:** Claude divides the issues of the milestone into small packages that belong together technically (e.g. power path, watchdog, CO2 in M2) and proposes their order. Each package has its own condition for “done”, so that something is finished every few tasks. The priorities of the project plan stay as they are: equally important does not mean worked on together.
+3. **Scope:** Claude goes through the issues and thinks through once what a review could find later (cases of failure, measurements, dependencies). Every item, old or new, is sorted by one question: **must it be done for this milestone to reach its goal?** Yes: it is in the milestone. No: it goes to a named later milestone, or it is dropped and its issue closed with a reason. Never “sometime”. **Safety items stay:** an item that implements a requirement of section S of [firmware](../software_design/requirements/firmware.md) or of the [watchdog](../software_design/requirements/watchdog.md) for a load that switches in this milestone is always in it. Moving it is a question to you with its residual risk in one sentence (E159 (2), (5)). Whether a new protective measure comes at all is decided by the bar of E159 (1).
+
+Claude proposes the result as one list (“in the milestone”, “later, in …”, “drop”), each item with one sentence of reason. You answer yes or no, per line or for the whole list. The packages and their order go into the kickoff issue of the milestone (Claude creates it if there is none), the condition for “done” stays in the description of the milestone. Moved issues get their new milestone.
+
+**New items on the way** (from the work or a test) are sorted by the same question, with the same rule for safety items. Each one becomes an issue in this milestone or in a named later one and is named in the PR with one sentence of reason; if you disagree, say so. Dropping one needs your yes, as in the kickoff. An open decision is not an item: it goes to [open_questions](open_questions.md) as before. Errors in the PR and the findings of its [review](review.md#part-3--review-of-a-pr) are not sorted, they are handled in the PR as described there; a missing test for a requirement the PR implements counts as such a finding.
+
+```
+Kickoff für M2. Arbeite nach project/working_with_claude.md, „Start of a milestone“.
+```
+
+Why: tests that come up only in the review of the last step, after building and measuring, mean building and measuring again and move the end of a milestone again and again (the display in M1); deciding the scope at the start and giving every later item a named place gives a milestone a fixed end without leaving anything vague.
 
 ## Project board on GitHub
 
