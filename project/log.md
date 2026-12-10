@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-10
+
+- **New:** [working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff) has the kickoff at the start of a milestone (packages that belong together technically and their order, the scope sorted by “must it be done for this milestone?”, a condition for “done”) and the rule that every new item found on the way gets a named milestone; the [CLAUDE.md](../.claude/CLAUDE.md) and the [project plan](project_plan.md) point to it. The kickoff of M2 is issue #333.
+
 ## 2026-12-08
 
 - **Changed** (issues #154, #236): the [connection table](../hardware_design/connection_table.md#rules-for-choosing-pins-e89) has the breadboard test of the pins at booting (GPIO15, 16, 17, 6, 7, 21 and 1 show no visible High at power-on, after RST and while the firmware runs; a weak pull-up and pulses below approx. 1 ms are left to the datasheet); [src/CLAUDE.md](../src/CLAUDE.md#commands) has the command `idf.py monitor --no-reset` for reading the console without a restart. The line `boot repeat` of the firmware is PR #330. After the review: the breadboard criterion of [FW-L09](../software_design/requirements/firmware.md#fw-l09) accepts `boot repeat` when `boot start` is lost; [open_questions](open_questions.md) has the item “printf blocks while the USB port is not open” from its review.
