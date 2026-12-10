@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-10
 
-- **New:** [working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff) has the kickoff at the start of a milestone (packages that belong together technically and their order, the scope sorted by “must it be done for this milestone?”, a condition for “done”) and the rule that every new item found on the way gets a named milestone; the [CLAUDE.md](../.claude/CLAUDE.md) and the [project plan](project_plan.md) point to it. The kickoff of M2 is issue #333.
+- **New:** [working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff) has the kickoff at the start of a milestone (condition for “done”, packages, scope) and where new items go; [CLAUDE.md](../.claude/CLAUDE.md) and the [project plan](project_plan.md) point to it. Kickoff of M2: #333.
 
 ## 2026-12-08
 

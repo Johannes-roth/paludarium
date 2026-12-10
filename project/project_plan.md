@@ -16,7 +16,7 @@ The project is carried out in an **agile** way (E72): not starting with the perf
 - **Expensive imports come late:** The Peltier cooler (Taiwan or Singapore) and the heater (Japan or USA) are expensive to import. Heating and cooling therefore come last, with their own stage plan (see below).
 - Open questions about the plan are, like all open questions, in [open_questions](open_questions.md).
 - **Which connection belongs to which priority** is shown by the column “Prio” of the [connection table](../hardware_design/connection_table.md). The order list is made from it.
-- **Every priority and stage of this plan is a milestone on GitHub** (M0 foundation, M1 hardware Prio 1 and software Prio 1, M2–M5 hardware Prio 2–5, M6–M9 software Prio 2–5, T1–T4 the temperature stages, HMI the work package), its tasks are [issues](https://github.com/Johannes-roth/paludarium/milestones) (E134, rule 2 in [doc_rules](doc_rules.md)). Each milestone starts with a kickoff that divides it into packages and sets their order ([working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff)).
+- **Every priority and stage of this plan is a milestone on GitHub** (M0 foundation, M1 hardware Prio 1 and software Prio 1, M2–M5 hardware Prio 2–5, M6–M9 software Prio 2–5, T1–T4 the temperature stages, HMI the work package), its tasks are [issues](https://github.com/Johannes-roth/paludarium/milestones) (E134, rule 2 in [doc_rules](doc_rules.md)). From M2 on, each milestone starts with a kickoff that divides it into packages and sets their order; M1 was already running when the rule came (10.12.2026) ([working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff)).
 
 ## Path to the order
 
