@@ -60,7 +60,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
 | Thermostat im Heizer | built-in heater thermostat | The heater switches itself off at approx. 26 °C, without our software. A coarse second limit against water that is too warm |
-| Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder on the breadboard. In the device the encoder sits on the HMI board (E229) |
+| Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder, on the breadboard and in the device, where it plugs into the HMI board (E117, E248) |
 | Überfüllschutz | overfill protection | Level sensor 2, mounted above the target level. Trips only if the target-level sensor fails |
 | Überfüllsensor | overfill sensor | Level sensor 2, the sensor of the overfill protection ([water_level](../hardware_design/sensors/water_level.md)) |
 | Umgebungslicht | ambient light | The light in the room, measured by the light sensor |
