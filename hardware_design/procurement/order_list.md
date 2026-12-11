@@ -193,7 +193,7 @@ The checks were in issue [#139](https://github.com/Johannes-roth/paludarium/issu
 - [x] **RTC** (08.12.2026): pins in the order VIN, GND, SCL, SDA, VBAT, 32K, SQW, RST. F04 uses the first four, the other four stay open (X9 in the connection table).
 - [x] **IEC power cord** (08.12.2026): 0.9 m reaches the outlet.
 - [ ] **INA219 for U14, solder jumper A0:** at the assembly, issue [#326](https://github.com/Johannes-roth/paludarium/issues/326).
-- [ ] **Data of the fuse holder and 2.5 mm² in the solder cups of X1:** at the assembly, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327).
+- [x] **Fuse holder and X1** (11.12.2026, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)): fuse holder 696106003002 with two leads, no polarization pin, cover 696122003001, both as ordered; the values of 20 A to UL and 6.3 A to VDE come from the datasheet of this part number ([power_supply](../power_supply.md#sources)). A core of 2.5 mm² hardly fits a solder cup of X1: split into two halves, one per cup (point 4 of “X1, pins and polarity” in the [connection table](../connection_table.md#a--supply-and-fusing)). X1 soldered, polarity +12.22 V, no short to the tabs.
 - [ ] **D4184 modules:** measure and test under load, issues [#157](https://github.com/Johannes-roth/paludarium/issues/157) and [#158](https://github.com/Johannes-roth/paludarium/issues/158).
 
 ## So that nothing is missing
