@@ -56,7 +56,7 @@ SUFFIXES = {".c", ".cc", ".cpp", ".h", ".hpp"}
 # A call of a PWM driver of ESP-IDF: ledc_channel_config(...), mcpwm_...(...),
 # sdm_new_channel(...).
 PWM_CALL = re.compile(r"\b(ledc_\w+|mcpwm_\w+|sdm_\w+)\s*\(")
-PINS_HEADER = Path("main") / "include" / "pins.h"
+PINS_HEADER = Path("components") / "pins" / "include" / "pins.h"
 
 
 def read_sdkconfig(path):

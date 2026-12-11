@@ -1,5 +1,5 @@
 # Settings of the firmware's own, set in sdkconfig.local (README "Display
-# test"), never in sdkconfig.defaults.
+# test", "MCP23017 test"), never in sdkconfig.defaults.
 menu "Paludarium"
 
     config PAL_DISPLAY_TEST
@@ -19,5 +19,13 @@ menu "Paludarium"
         string "Wi-Fi password for the load of the display test"
         depends on PAL_DISPLAY_TEST
         default ""
+
+    config PAL_MCP23017_TEST
+        bool "MCP23017 test on the breadboard (issue #338)"
+        depends on !PAL_DISPLAY_TEST
+        default n
+        help
+            Switches the CO2 valve output of the MCP23017 on and restarts the
+            ESP32 by software, again and again (FW-S05). Not for the device.
 
 endmenu
