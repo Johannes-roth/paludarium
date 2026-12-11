@@ -139,6 +139,27 @@ TEST(ControlLoop, FW_S06_cycle_sets_the_outputs_every_time) {
   for (int pin : kOutputPins) EXPECT_FALSE(r.chip.drives_high(pin)) << pin;
 }
 
+TEST(ControlLoop, FW_S17_outputs_are_switched_off_also_after_a_failed_reading) {
+  // Off wins: switching off never waits for a good reading. An output
+  // register that turned over by itself (a load on) is written off in the
+  // same cycle that finds it, and so after a reading with an I²C error.
+  for (int pin : kOutputPins) {
+    SCOPED_TRACE(pin);
+    Rig r;
+    r.chip.disturb(pin < 8 ? OLATA : OLATB, static_cast<std::uint8_t>(1u << (pin % 8)));
+    ASSERT_TRUE(r.chip.drives_high(pin));
+    const Cycle cycle = r.loop.run_cycle();
+    EXPECT_EQ(cycle.incomplete, Incomplete::kMcp23017Reading);
+    EXPECT_FALSE(r.chip.drives_high(pin));
+  }
+  Rig r;
+  r.chip.disturb(OLATA, 0x01);  // the CO2 valve
+  r.chip.failing_transfers = {r.chip.transfers};  // the first transfer of the reading
+  const Cycle cycle = r.loop.run_cycle();
+  EXPECT_FALSE(cycle.reading.bus_ok);
+  for (int pin : kOutputPins) EXPECT_FALSE(r.chip.drives_high(pin)) << pin;
+}
+
 TEST(ControlLoop, FW_S06_time_alone_sends_no_heartbeat) {
   // Never by a timer: without a cycle no pulse, however much time passes.
   Rig r;
@@ -276,14 +297,20 @@ TEST(ControlLoop, FW_S06_heartbeat_comes_back_when_the_fault_is_gone) {
 }
 
 TEST(ControlLoop, FW_S06_pulse_that_is_not_taken_counts_as_none) {
+  // Time passes during the cycle, so that the start of the cycle and the
+  // moment of the pulse differ.
   Rig r;
+  r.bus.before_transfer = [&r] { r.clock.now += 1'000; };
+  r.clock.now = 1'000'000;
   r.pin.works = false;
-  const Cycle cycle = r.next();
+  const Cycle cycle = r.loop.run_cycle();
   EXPECT_TRUE(cycle.pulse_failed);
   EXPECT_FALSE(cycle.heartbeat);
-  // The next cycle tries again, without waiting for a heartbeat that never was.
+  // The next cycle waits from the start of this one, not from a heartbeat
+  // that never was, and then sends it.
+  EXPECT_EQ(r.loop.next_cycle_us(), 1'000'000u + kPeriodUs);
   r.pin.works = true;
-  r.clock.now += kPeriodUs;
+  r.clock.now = r.loop.next_cycle_us();
   EXPECT_TRUE(r.loop.run_cycle().heartbeat);
 }
 

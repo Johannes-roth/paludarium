@@ -75,6 +75,9 @@ std::uint64_t uptime_ms() { return the_clock.now_us() / 1000; }
 void print_heartbeat(std::string_view event, const char* reason = nullptr) {
   logic::ConsoleLine line(uptime_ms(), "heartbeat", event);
   if (reason != nullptr) line.add("reason", reason);
+  // The least free stack of this task so far, in bytes (ESP-IDF counts the
+  // stack in bytes). At "resume" it includes the lines printed at "stop".
+  line.add("stack_free_bytes", static_cast<std::int64_t>(uxTaskGetStackHighWaterMark(nullptr)));
   std::printf("%s\n", line.c_str());
 }
 
