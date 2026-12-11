@@ -207,7 +207,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | Peltier | Peltier | Page of the component test |
 | Rückmeldung defekt | Feedback faulty | Warning if GPB6 contradicts U13 (E144, E197) |
 | Selbsttest | Self-test | Page of the component test (E177) |
-| Selbsttest unvollständig | Self-test incomplete | Log entry after a software restart (E142) |
+| Selbsttest unvollständig | Self-test incomplete | Log entry when steps of the self-test are skipped, e.g. after a software restart (E142, E200) |
 | Sperre | Lockout | Special page of the watchdog lockout, its text is “Watchdog does not enable” (E195) |
 | Sperre aufheben | Clear lockout | Rejected menu entry (V45) and rejected physical button (V43) |
 | Starten | Start | Button on a menu entry, open whether it exists |
@@ -232,6 +232,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | Wartung starten | Start maintenance | Menu entry on the device and button in the web app. In a notification only with a native app (idea for later) |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Watchdog gibt nicht frei | Watchdog does not enable | Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195) |
+| Watchdog gibt ohne Herzschlag frei | Watchdog enables without heartbeats | Warning if GPB3 shows the enable before the first heartbeat after power-on, or in the full self-test (E249) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
 | Weiterschlafen | Sleep in | Shortcut on the iPhone that resets the day start (E209, [FW-O03](../software_design/requirements/firmware.md#fw-o03)) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
