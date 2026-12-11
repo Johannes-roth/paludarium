@@ -23,9 +23,11 @@ LFUSE := 0xE2
 HFUSE := 0xDD
 EFUSE := 0xFF
 
-# Arduino Leonardo as ISP (E239), sketch ArduinoISP: speaks STK500v1 at
-# 19200 baud like the Uno.
-PROGRAMMER := stk500v1
+# Arduino Leonardo as ISP (E239), sketch ArduinoISP at 19200 baud. Type
+# arduino, not stk500v1 as on the Uno: the USB port of the ATmega32U4 sends
+# only once DTR is set, and the type arduino sets it (as the Arduino IDE
+# does for "Arduino as ISP (ATmega32U4)").
+PROGRAMMER := arduino
 BAUD := 19200
 
 AVRDUDE = avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD)

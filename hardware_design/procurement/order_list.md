@@ -122,7 +122,8 @@ Only what the user has checked personally (date in brackets).
 - **Board** ESP32-S3-DevKitC-1 N16R8, clone, pack of 2 (02.11., pinout checked, the other checks in the connection table, group C).
 - **Calibration solution** for the conductivity (30.10.).
 - **CO2 set** with 12 V solenoid valve (01.11., [co2](../actuators/co2.md)).
-- **Without a date, enter at the next check:** DOOA Mistflow and circulation pump JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)), Arduino Leonardo (programmer for the ATtiny, E239).
+- **Without a date, enter at the next check:** DOOA Mistflow and circulation pump JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)).
+- **Arduino Leonardo** (programmer for the ATtiny, E239) **with Micro-USB data cable** (11.12.).
 - **Tools and consumables** (30.10.): breadboard, jumpers and jumper cables, **Dupont cables, “loads of them”** (answer to the question about socket–socket with at least 30 cm, for X10 and X14), perfboards, soldering iron and solder, multimeter (Fluke 115, 03.11.), heat-shrink tubing, USB-C data cable, ferrules with crimping tool. A 5 V power supply with 3.1 A for tests (03.11.).
 - **Resistors with 0.25 W** (30.10.): metal film assortment Quadrios 201711P002 (20 values, 1 %, probably 20 pieces per value: 1, 10, 47, 100, 150, 220, 330, 470 Ω, 1, 1.5, 2.2, 4.7, 10, 22, 33, 47, 100, 220, 470 kΩ, 1 MΩ, values checked by the user on 11.11.), Arduino starter kit (among others 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4.7 kΩ), plus resistors in the workshop:
 
@@ -152,7 +153,6 @@ According to the user (31.10.2026), these small items should be in the workshop.
 | Drill bit approx. 1.5–2 mm or hand reamer | Retaining clips of the E33 in the perfboard ([encoder](../display_and_controls/encoder.md)), if needed also for the solder pins of power input terminal and fuse holders | Prio 1–2 |
 | Second breadboard | On a standard breadboard the DevKitC-1 leaves a row of holes free on only one side (from memory, not checked) | Prio 1 |
 | Resistor 33 Ω (not in the assortment) | Only for image errors of the matrix (D12) | Prio 1, if needed |
-| Micro-USB data cable for the Arduino Leonardo | Programming the ATtiny (E239) | Prio 2 |
 | 27 kΩ (2 pieces, not in the assortment), count 100 kΩ again | Table above | Prio 2–4 |
 
 **If crimping tool and XH cables are missing at the first test:** For the breadboard test, the unterminated wires of the matrix power cable can for now be soldered directly in place of X5, the plug comes later.
@@ -231,5 +231,5 @@ Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_rev
 | X18, X19 → dosing pumps | Adapter cable from DFR0523 (check when unpacking). Final assembly: own cable XH ↔ PH2.0 (later) |
 | X11 → EZO-EC (Prio 5), heat-sink sensor at X8 and X20–X23 → heater, Peltier, fan (Prio 6) | later |
 | Board → PC | USB-C data cable (on hand) |
-| Arduino Leonardo → PC | Micro-USB data cable (above) |
-| ATtiny → Arduino Leonardo | Breadboard and jumpers (on hand), at the Leonardo to its ICSP header |
+| Arduino Leonardo → PC | Micro-USB data cable (on hand) |
+| ATtiny → Arduino Leonardo | Breadboard and jumpers (on hand). The ICSP header of the Leonardo has pins: 3 Dupont cables socket–plug for MOSI, MISO and SCK (check whether they are among the Dupont cables on hand, otherwise buy) |
