@@ -220,7 +220,7 @@ Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_rev
 | X1 → X2 and power paths | Stranded wire 2.5 mm² FLRY-B (Amazon), ferrules (on hand) |
 | X4 → matrix (HUB75) | Ribbon cable W2 (Amazon). On the breadboard the self-built adapter, jumper wires from Dupont cables (on hand) |
 | X5 → matrix (power) | Power cable of the matrix (on hand, unterminated wires). XH housing and contacts from the JTAREA set (Amazon), crimped with an XH crimping tool, or pre-crimped XH cable AWG 22, both from the workshop (not checked yet) |
-| Board connectors X6, X10, X25–X31 (E229) | JST-XH headers and housings from the JTAREA set (Amazon), cables crimped or pre-crimped (workshop, above). On the breadboard the encoder on its breakout board with right-angle pin header and Dupont cables (on hand), the piezo with two soldered cores |
+| Board connectors X6, X10, X25–X31 (E229) | JST-XH headers and housings from the JTAREA set (Amazon), cables crimped or pre-crimped (workshop, above). The encoder on its breakout board with right-angle pin header and Dupont cables (on hand), also in the device (E248), on the breadboard the piezo with two soldered cores |
 | X7, X8 → temperature probe | Gravity cable from KIT0021 (check when unpacking). Final assembly: own cable XH ↔ PH2.0 (later) |
 | X9 → RTC | Module plugged into socket header (set) |
 | X12, X13 → level sensor | Gravity cable from SEN0205 (check when unpacking). Final assembly: own cable XH ↔ PH2.0 (later) |

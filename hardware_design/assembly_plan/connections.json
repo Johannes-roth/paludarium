@@ -1009,7 +1009,7 @@
    "label": "Rotary encoder",
    "sub": "Elma E33-VT6C2, 32 detents",
    "prio": "2",
-   "info": "The only control: turn and press (E59–E68). Ordered as E33-VT6C2-M45T with 32 detents, one detent is half a signal cycle (E120, firmware implications in the connection table). In the device soldered on board E in the bridge (E229), on the breadboard the Elma E33 on its breakout board, passive, without supply (E117). Only as a fallback a KY-040 on 3.3 V (E05).",
+   "info": "The only control: turn and press (E59–E68). Ordered as E33-VT6C2-M45T with 32 detents, one detent is half a signal cycle (E120, firmware implications in the connection table). The Elma E33 sits on its breakout board, passive, without supply (E117), in the device plugged into board E in the bridge with female Dupont connectors (E248). Only as a fallback a KY-040 on 3.3 V (E05).",
    "docs": "hardware_design/display_and_controls/encoder.md",
    "board": "E",
    "id": "ENC",
@@ -5134,7 +5134,7 @@
   {
    "ref_text": "–",
    "part": "Encoder",
-   "value": "Elma E33-VT6C2-M45T (32 detents, 16 PPR, 1.5 Ncm), in the device soldered on board E (E229), on the breadboard on a perfboard breakout board approx. 2 × 2 cm with a pin header 4-pin right-angled (E117)",
+   "value": "Elma E33-VT6C2-M45T (32 detents, 16 PPR, 1.5 Ncm), on a perfboard breakout board approx. 2 × 2 cm with a pin header 4-pin right-angled (E117), in the device plugged into board E with female Dupont connectors (E248)",
    "form_factor": "THT",
    "prio": "2",
    "prio_text": "2",
