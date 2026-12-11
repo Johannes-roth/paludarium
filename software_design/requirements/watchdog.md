@@ -2,7 +2,7 @@
 type: requirements
 status: current
 description: Requirements for the program of the external watchdog (ATtiny85), each with ID, decision, criterion and stage.
-decisions: [E44, E45, E74, E75, E88, E111, E145, E169, E191, E199, E202]
+decisions: [E44, E45, E74, E75, E88, E111, E145, E169, E191, E199, E202, E240]
 ---
 # Watchdog requirements
 
@@ -12,7 +12,7 @@ The program only watches: it has no sensors and no limits of its own (V7), and i
 
 | ID | Requirement | Decision | Counts as met when … | Stage |
 |---|---|---|---|---|
-| <a id="wd-01"></a>WD-01 | The watchdog must count a pulse at PB2 as a heartbeat only if it is 2–20 ms long and comes at least 100 ms after the previous one (starting values). It counts only changes at the input: a pin stuck at High or Low is no heartbeat | E145, E169 | Breadboard: 5 ms every 250 ms counts. 1 ms long, 25 ms long, 50 ms spacing and a constant High do not | HW 2 |
+| <a id="wd-01"></a>WD-01 | The watchdog must count a pulse at PB2 as a heartbeat only if it is 2–20 ms long and comes at least 100 ms after the previous one (starting values), measured from the start of the previous pulse to its own start. The previous pulse is every pulse at PB2, also an invalid one or interference. It counts only changes at the input: a pin stuck at High or Low is no heartbeat | E145, E169, E240 | Breadboard: 5 ms every 250 ms counts. 1 ms long, 25 ms long, 50 ms spacing and a constant High do not, nor does a pulse of 5 ms that starts 50 ms after a pulse of 1 ms | HW 2 |
 | <a id="wd-02"></a>WD-02 | After approx. 3 s without a valid heartbeat the watchdog must remove the enable at PB3 at once (starting value). Every such outage counts as an intervention, also if it ends without a restart | E45, E111 | Breadboard: heartbeats stopped, PB3 goes Low after approx. 3 s, the counter rises by one | HW 2 |
 | <a id="wd-03"></a>WD-03 | After approx. 30 s without a valid heartbeat the watchdog must reset the ESP32 via PB4 (Q4 pulls EN Low): PB4 High for approx. 100 ms (starting value), then Low again. Pulses at PB2 during the reset do not count. If the heartbeats come back before that, there is no reset | E111, E202 | Breadboard: ESP32 halted after a deliberate panic, reset after approx. 30 s, on the logic analyzer PB4 is High for approx. 100 ms and Low again after it. Heartbeats back after 10 s, the enable comes back and there is no reset | HW 2 |
 | <a id="wd-04"></a>WD-04 | The watchdog must enable only after 3 valid heartbeats in a row: at its own start, after a reset of the ESP32, after a pause without a restart and after its lockout is cleared ([WD-08](#wd-08)). An invalid pulse ([WD-01](#wd-01)), a gap of more than approx. 1 s (starting value) and a reset of the ESP32 start the count again | E101, E169, E191, E202 | Breadboard: after power-on PB3 goes High only with the third valid heartbeat, the same after a reset via EN, after a pause of 5 s and after clearing a lockout. Two valid pulses, then one of 1 ms or a gap of 1.5 s, then two valid pulses do not enable, a third does | HW 2 |
