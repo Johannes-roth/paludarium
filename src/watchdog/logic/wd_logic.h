@@ -67,8 +67,10 @@ typedef struct {
 /* Sets the state after the start of the ATtiny. */
 void wd_init(wd_state_t *state);
 
-/* One tick: level is PB2 at its end, changes the number of changes at PB2
- * during it (a count that stopped at 2 is enough). */
+/* One tick: changes is the number of changes at PB2 during it (a count
+ * that stopped at 2 is enough), level the level of PB2 as read with the last
+ * of them. After interference the level may be old: the next tick then sees
+ * a level that changed without a change, which is interference again. */
 void wd_tick(wd_state_t *state, bool level, uint8_t changes);
 
 #ifdef __cplusplus

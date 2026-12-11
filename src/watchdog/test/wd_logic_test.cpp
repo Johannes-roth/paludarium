@@ -236,6 +236,33 @@ TEST(WdLogic, WD_01_three_changes_in_one_tick_are_no_rising_edge) {
   EXPECT_FALSE(wd.enable());
 }
 
+TEST(WdLogic, WD_01_E240_high_at_the_start_is_a_previous_pulse) {
+  // A pulse that starts 50 ms after the start of the ATtiny with PB2 High
+  // comes too close to that High.
+  Watchdog wd(true);
+  wd.run_ms(3);
+  wd.set(false);
+  wd.run_ms(47);
+  wd.pulse_ms(5);
+  wd.run_ms(200);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+}
+
+TEST(WdLogic, WD_01_E240_level_change_without_a_count_is_a_previous_pulse) {
+  // The level turns High without a counted change (as after the pin change
+  // interrupt switched itself off): interference, and the previous pulse.
+  wd_state_t state;
+  wd_init(&state);
+  wd_tick(&state, true, 0);
+  for (int i = 0; i < 12; i++) wd_tick(&state, true, 0);  // 3 ms High
+  wd_tick(&state, false, 1);
+  for (int i = 0; i < 4 * 47 - 1; i++) wd_tick(&state, false, 0);
+  wd_tick(&state, true, 1);  // 50 ms after the silent rise
+  for (int i = 0; i < 4 * 5 - 1; i++) wd_tick(&state, true, 0);
+  wd_tick(&state, false, 1);
+  EXPECT_EQ(state.valid_in_row, 0u);
+}
+
 TEST(WdLogic, WD_01_spike_in_a_pulse_makes_it_invalid) {
   Watchdog wd;
   wd.heartbeat();
@@ -424,7 +451,9 @@ TEST(WdLogic, WD_04_after_a_reset_enable_with_the_third_heartbeat) {
 }
 
 TEST(WdLogic, WD_04_reset_breaks_the_count) {
-  // Two valid heartbeats right before the reset do not carry over.
+  // A heartbeat before the reset does not carry over. The count is already
+  // 0 from the outage after 3 s (WD-02), so this checks the result, not
+  // which of the two sets it to 0.
   Watchdog wd;
   wd.run_ms(29500);
   wd.heartbeat();  // resets the 30 s, so wait again
