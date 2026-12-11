@@ -137,7 +137,8 @@ void print_reading(const logic::mcp23017::Reading& reading) {
     deviation.add("pin", logic::mcp23017::pin_name(pin))
         .add("level", static_cast<std::int64_t>(reading.level_deviates >> pin & 1))
         .add("direction", static_cast<std::int64_t>(reading.direction_deviates >> pin & 1))
-        .add("pull_up", static_cast<std::int64_t>(reading.pull_up_deviates >> pin & 1));
+        .add("pull_up", static_cast<std::int64_t>(reading.pull_up_deviates >> pin & 1))
+        .add("polarity", static_cast<std::int64_t>(reading.polarity_deviates >> pin & 1));
     print_line(deviation);
   }
 }
