@@ -1226,6 +1226,20 @@ TEST(WdLogic, WD_08_pattern_without_a_lockout_changes_nothing_else) {
   EXPECT_EQ(wd.interventions(), 1u);
 }
 
+TEST(WdLogic, WD_08_pattern_without_a_lockout_keeps_the_enable_off) {
+  // The pattern right after the start of the ATtiny, before any heartbeat
+  // and before the outage of WD-05: the enable stays off (WD-04).
+  Watchdog wd;
+  wd.tick();  // PB0 Low first, so the High below has a known start
+  wd.set_clear(true);
+  wd.run_ms(2600);
+  wd.set_clear(false);
+  wd.tick();
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 0u);
+  EXPECT_FALSE(wd.lockout());
+}
+
 TEST(WdLogic, WD_08_pattern_without_a_lockout_keeps_the_times) {
   // The times of WD-02 and WD-03 run from the last heartbeat, not from the
   // pattern, and an outage counts once (WD-02), also when the pattern ends
