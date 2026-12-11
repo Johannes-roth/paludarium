@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-11
 
-- **Changed** (issue #325): [led_matrix](../hardware_design/display_and_controls/led_matrix.md#safe-state-on-crash) has the breadboard test of FW-S60 with the core dump (matrix dark after `p`, `h`, `H`, 0.014 to 0.028 A, the image runs on unchanged in the approx. 5 s before the task watchdog, the level shifters are not in the measured current); the [firmware README](../src/firmware/README.md#layout) has the size of the core dump (approx. 20 KB of 64 KB with Wi-Fi and BLE, 13 tasks, the partition stays) and how to read it with `coredump-info`; in [open_questions](open_questions.md) the item “Matrix when the stream stops without a panic” no longer names the 5 s as not recorded, the new item “Matrix without its own supply” is added.
+- **Changed** (issue #325): [led_matrix](../hardware_design/display_and_controls/led_matrix.md#safe-state-on-crash) has the breadboard test of FW-S60 with the core dump (matrix dark after `p`, `h`, `H`, 0.014 to 0.028 A, the image runs on unchanged in the approx. 5 s before the task watchdog, the level shifters are not in the measured current); the [firmware README](../src/firmware/README.md#layout) has the size of the core dump (approx. 20 KB of 64 KB with Wi-Fi and BLE, 13 tasks, the partition stays) and how to read it with `coredump-info`; in [open_questions](open_questions.md) the item “Matrix when the stream stops without a panic” no longer names the 5 s as not recorded.
 
 ## 2026-12-10
 
