@@ -3,12 +3,12 @@
 //
 // So far the program sets up the MCP23017 with all loads off (FW-S05), writes
 // what it found to the serial console and starts the LED matrix dark (FW-H05).
-// It switches nothing on and drives no other pin, and the main switch stays
-// off without the heartbeat. The reading in every loop cycle (FW-S27) comes
-// with the control loop (#339). A task writes the line of the start again when
-// a computer connects to the USB port (#236). In the display test
-// (CONFIG_PAL_DISPLAY_TEST) it then shows test images on keys (README
-// "Display test"), in the MCP23017 test (CONFIG_PAL_MCP23017_TEST) it switches
+// Then the control loop runs: in every cycle it reads the MCP23017 (FW-S27),
+// keeps every load off and sends the heartbeat on GPIO16 (FW-S06). It
+// switches nothing on, and GPIO15, the main switch, stays off. A task writes
+// the line of the start again when a computer connects to the USB port
+// (#236). In the display test (CONFIG_PAL_DISPLAY_TEST) it then shows test
+// images on keys (README "Display test"), in the MCP23017 test (CONFIG_PAL_MCP23017_TEST) it switches
 // the output of the CO2 valve on and restarts (README "MCP23017 test").
 
 #include <cstdio>
@@ -22,6 +22,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
+#include "control_loop.h"
 #include "logic/console_line.h"
 #include "matrix.h"
 #include "mcp23017.h"
@@ -129,6 +130,14 @@ extern "C" void app_main(void) {
   print_boot_line("start");
   mcp23017::print_set_up(mcp23017_ok);
   mcp23017::print_reading(mcp23017::driver().read_and_compare());
+
+  // FW-S07: the loop and its heartbeat before everything that can take time
+  // (matrix, later Wi-Fi and Matter). Also in the display test, which uses
+  // its load to show FW-S08 (README). Not in the MCP23017 test: it uses the
+  // driver itself and restarts on purpose.
+#ifndef CONFIG_PAL_MCP23017_TEST
+  control_loop::start();
+#endif
 
   // Lowest priority above idle: the line can wait, nothing else may. The
   // stack is that of the main task (3584) with room to spare.
