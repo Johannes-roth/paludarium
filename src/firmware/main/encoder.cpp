@@ -131,12 +131,12 @@ void encoder_task(void*) {
 }  // namespace
 
 void start() {
-  const bool ok = set_up_pcnt() && set_up_button();
-  print_start(ok);
-  if (!ok) return;
   // Priority 1 as the line of the start: the operation can wait a tick,
-  // nothing that protects the animals may wait for it.
-  xTaskCreate(encoder_task, "encoder", 3072, nullptr, 1, nullptr);
+  // nothing that protects the animals may wait for it. The stack as for the
+  // line of the start (main.cpp), which also writes with printf.
+  const bool ok = set_up_pcnt() && set_up_button() &&
+                  xTaskCreate(encoder_task, "encoder", 4096, nullptr, 1, nullptr) == pdPASS;
+  print_start(ok);
 }
 
 }  // namespace encoder

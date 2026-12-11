@@ -23,6 +23,11 @@ inline constexpr int kDetentsPerTurn = 32;
 // start. A step is counted only when the count is a whole detent away from
 // the last step: a contact that bounces or a knob that wobbles in its detent
 // moves the count by one edge and back and gives no step.
+// Known limit: the detents are taken from the count at the start and never
+// checked again against the rest position (A == B). If an edge is lost, or
+// the knob is turned during the start, every step comes one edge early from
+// then on, and a wobble in a detent can give a step until the next start.
+// Whether edges are lost on the real encoder shows the hardware test #208.
 class Detents {
  public:
   // edges is the count of the PCNT, + for A before B (clockwise seen from
@@ -42,10 +47,12 @@ class Detents {
 
 // encoder.md, "Electrical data": the contacts bounce for less than 2 ms.
 // E59: the press counts when the button goes down, not when it is released.
-// A press counts once the input has been Low for kPressMs without a break,
-// so a single disturbance on the line gives no press; it then counts once
-// only and the next press needs the input High for kReleaseMs without a
-// break, longer than the bounce on release.
+// A press counts once every reading for kPressMs has been Low, so a single
+// disturbance seen in one reading gives no press; it then counts once only
+// and the next press needs every reading for kReleaseMs High, longer than
+// the bounce on release. The firmware reads every 10 ms (main/encoder.cpp):
+// two Low readings 10 ms apart, three High readings over 20 ms. What happens
+// between two readings it does not see.
 inline constexpr std::uint32_t kPressMs = 5;
 inline constexpr std::uint32_t kReleaseMs = 20;
 

@@ -168,8 +168,19 @@ TEST(EncoderButton, E59_released_shorter_than_kReleaseMs_is_still_the_same_press
   EXPECT_TRUE(b.update(true, 20));
   EXPECT_FALSE(b.update(false, 30));
   EXPECT_FALSE(b.update(false, 30 + kReleaseMs - 1));
-  EXPECT_FALSE(b.update(true, 30 + kReleaseMs - 1));
-  EXPECT_FALSE(b.update(true, 100));
+  // Down again before kReleaseMs: held for long, still no second event.
+  for (std::uint32_t t = 30 + kReleaseMs - 1; t < 200; t += 1) EXPECT_FALSE(b.update(true, t));
+}
+
+TEST(EncoderButton, E59_released_for_kReleaseMs_the_next_press_counts) {
+  PushButton b;
+  b.update(false, 0);
+  b.update(true, 10);
+  EXPECT_TRUE(b.update(true, 20));
+  EXPECT_FALSE(b.update(false, 30));
+  EXPECT_FALSE(b.update(false, 30 + kReleaseMs));
+  EXPECT_FALSE(b.update(true, 30 + kReleaseMs));
+  EXPECT_TRUE(b.update(true, 30 + kReleaseMs + kPressMs));
 }
 
 TEST(EncoderButton, E59_down_at_the_start_gives_no_event_until_released) {
