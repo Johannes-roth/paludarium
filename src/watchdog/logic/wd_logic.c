@@ -15,14 +15,12 @@ static void count_up16(uint16_t *ticks) {
 }
 
 /* WD-04, WD-05: after the own start and after a reset of the ESP32 the
- * count starts again and the times run from here. A pulse from before does
- * not count: neither as a heartbeat nor as the previous pulse (WD-03). */
+ * count starts again and the times run from here. A pulse that is still
+ * High here began before and does not count (WD-03). */
 static void start_watching(wd_state_t *state) {
   state->since_heartbeat = 0;
-  state->since_pulse_start = 0;
   state->pulse_ticks = 0;
   state->valid_in_row = 0;
-  state->had_pulse = false;
   state->pulse_active = false;
   state->pulse_invalid = false;
   state->outage_counted = false;
@@ -37,10 +35,13 @@ void wd_init(wd_state_t *state) {
   /* WD-10: external pull-down, the input idles Low. A High at the start is
    * no rising edge (WD-01: only changes count). */
   state->level = false;
+  state->since_pulse_start = 0;
+  state->had_pulse = false;
   start_watching(state);
 }
 
-/* WD-01, E240: every pulse is the previous one for the next, valid or not. */
+/* WD-01, E240: every pulse is the previous one for the next, valid or not,
+ * also one during the reset of the ESP32. */
 static bool spacing_ok_and_restart(wd_state_t *state) {
   bool ok = !state->had_pulse ||
             state->since_pulse_start >= WD_SPACING_MIN_TICKS;
@@ -96,9 +97,15 @@ static void pulse_ends(wd_state_t *state) {
 }
 
 void wd_tick(wd_state_t *state, bool level, uint8_t changes) {
+  count_up32(&state->since_pulse_start);
+
   if (state->reset_ticks > 0) {
-    /* WD-03: pulses during the reset do not count. The level is kept, so
-     * that a High that lasts beyond the reset is no rising edge. */
+    /* WD-03: pulses during the reset do not count as heartbeats, but every
+     * change there is the previous pulse for the next (E240). The level is
+     * kept, so that a High that lasts beyond the reset is no rising edge. */
+    if (changes != 0 || level != state->level) {
+      (void)spacing_ok_and_restart(state);
+    }
     state->level = level;
     state->reset_ticks--;
     if (state->reset_ticks == 0) {
@@ -109,7 +116,6 @@ void wd_tick(wd_state_t *state, bool level, uint8_t changes) {
   }
 
   count_up32(&state->since_heartbeat);
-  count_up32(&state->since_pulse_start);
   if (state->pulse_active) count_up16(&state->pulse_ticks);
 
   /* WD-01: only changes at the input count. One change that turns the level

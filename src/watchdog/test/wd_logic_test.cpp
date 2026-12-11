@@ -220,6 +220,22 @@ TEST(WdLogic, WD_01_E240_spike_shorter_than_a_tick_is_a_previous_pulse) {
   EXPECT_EQ(wd.valid_in_row(), 0u);
 }
 
+TEST(WdLogic, WD_01_three_changes_in_one_tick_are_no_rising_edge) {
+  // An odd number of changes leaves the level High like a clean rising edge,
+  // but it is interference: the pulse that ends 5 ms later does not count.
+  Watchdog wd;
+  wd.heartbeat();
+  wd.heartbeat();
+  wd.set(true);
+  wd.set(false);
+  wd.set(true);
+  wd.run_ms(5);
+  wd.set(false);
+  wd.run_ms(245);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+  EXPECT_FALSE(wd.enable());
+}
+
 TEST(WdLogic, WD_01_spike_in_a_pulse_makes_it_invalid) {
   Watchdog wd;
   wd.heartbeat();
@@ -364,6 +380,20 @@ TEST(WdLogic, WD_03_pulses_during_the_reset_do_not_count) {
   EXPECT_TRUE(wd.enable());
 }
 
+TEST(WdLogic, WD_03_E240_pulse_during_the_reset_is_a_previous_pulse) {
+  // A pulse 60 ms into the reset, a heartbeat 50 ms after its start: the
+  // heartbeat comes after the reset but too close to the previous pulse.
+  Watchdog wd;
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  wd.run_ms(60);
+  wd.pulse_ms(5);
+  wd.run_ms(45);
+  ASSERT_FALSE(wd.reset_esp());
+  wd.pulse_ms(5);
+  wd.run_ms(200);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+}
+
 // ---------------------------------------------------------------------------
 // WD-04: enable only after 3 valid heartbeats in a row, at the start, after a
 // reset and after a pause. An invalid pulse, a gap of more than approx. 1 s
@@ -430,6 +460,20 @@ TEST(WdLogic, WD_04_invalid_pulse_starts_the_count_again) {
   EXPECT_TRUE(wd.enable());
 }
 
+TEST(WdLogic, WD_04_spike_starts_the_count_again) {
+  // The spike is far enough from the next heartbeat (230 ms), so only the
+  // broken row keeps the enable off.
+  Watchdog wd;
+  wd.heartbeat();
+  wd.pulse_ms(5);
+  wd.run_ms(15);
+  wd.spike();
+  wd.run_ms(230);
+  wd.heartbeat();
+  EXPECT_EQ(wd.valid_in_row(), 1u);
+  EXPECT_FALSE(wd.enable());
+}
+
 TEST(WdLogic, WD_04_gap_of_1_5s_starts_the_count_again) {
   Watchdog wd;
   wd.heartbeat();
@@ -449,6 +493,26 @@ TEST(WdLogic, WD_04_gap_below_1s_keeps_the_count) {
   wd.run_ms(700);  // 950 ms from the end of one pulse to the end of the next
   wd.heartbeat();
   EXPECT_TRUE(wd.enable());
+}
+
+TEST(WdLogic, WD_04_limit_of_the_gap) {
+  // From the end of one heartbeat to the end of the next: 1 s keeps the
+  // count, one tick more starts it again.
+  for (uint32_t extra_ticks : {0u, 1u}) {
+    Watchdog wd;
+    wd.heartbeat();
+    wd.pulse_ms(5);
+    wd.tick();  // the end of the second heartbeat
+    const uint64_t fall_us = wd.last_fall_us();
+    // The third pulse is 5 ms long and its end is seen one tick after it.
+    wd.run_until_us(fall_us + 1000000 + extra_ticks * kTickUs - 5000 -
+                    kTickUs);
+    wd.pulse_ms(5);
+    wd.tick();
+    ASSERT_EQ(wd.last_fall_us() - fall_us,
+              1000000u + extra_ticks * kTickUs);
+    EXPECT_EQ(wd.enable(), extra_ticks == 0) << extra_ticks;
+  }
 }
 
 TEST(WdLogic, WD_04_invalid_pulse_while_enabled_keeps_the_enable) {

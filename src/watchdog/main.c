@@ -95,11 +95,16 @@ int main(void) {
     hb_changes = 0;
     if (PCMSK == 0) {
       /* Interference switched the interrupt off: listen again from here.
-       * The flag first, then the level, so that a change in between is
-       * counted in the next tick. */
+       * While PCMSK is 0 a change sets no flag, so first the mask, then
+       * clear an old flag, then read the level. A change after that sets
+       * the flag and is counted in the next tick. One within these few
+       * cycles is in the level without a count: the next tick sees a level
+       * that changed without a count, i.e. interference (WD-01), or the
+       * level of the next change does not differ, again interference.
+       * Either way nothing counts as a heartbeat that was not one. */
+      PCMSK = _BV(PIN_HEARTBEAT);
       GIFR = _BV(PCIF);
       hb_level = read_heartbeat_pin();
-      PCMSK = _BV(PIN_HEARTBEAT);
     }
     sei();
 
