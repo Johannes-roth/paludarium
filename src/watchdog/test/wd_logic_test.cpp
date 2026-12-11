@@ -1175,20 +1175,37 @@ TEST(WdLogic, WD_08_clearing_sets_the_counter_to_zero) {
   EXPECT_TRUE(wd.lockout());
 }
 
-TEST(WdLogic, WD_08_pattern_without_a_lockout_changes_nothing) {
+TEST(WdLogic, WD_08_pattern_without_a_lockout_sets_the_counter_to_zero) {
+  // E245: 4 interventions, the pattern without a lockout, then 4 more within
+  // 24 h do not lock out, the fifth does. Nothing else changes: the enable
+  // stays and nothing is written to the EEPROM.
   Watchdog wd;
   for (int i = 0; i < 4; i++) wd.intervention();
+  ASSERT_EQ(wd.interventions(), 4u);
+  ASSERT_FALSE(wd.lockout());
   enable_with_heartbeats(wd);
   wd.set_clear(true);
-  for (int i = 0; i < 12; i++) wd.heartbeat();
-  wd.set_clear(false);
   for (int i = 0; i < 12; i++) {
     wd.heartbeat();
     ASSERT_TRUE(wd.enable());
   }
-  EXPECT_EQ(wd.interventions(), 4u);
+  wd.set_clear(false);
+  wd.tick();
+  EXPECT_EQ(wd.interventions(), 0u);
+  for (int i = 0; i < 12; i++) {
+    wd.heartbeat();
+    ASSERT_TRUE(wd.enable());
+  }
+  EXPECT_FALSE(wd.lockout());
+  for (unsigned n = 1; n <= 4; n++) {
+    wd.intervention();
+    EXPECT_EQ(wd.interventions(), n);
+    EXPECT_FALSE(wd.lockout());
+  }
   wd.intervention();
   EXPECT_TRUE(wd.lockout());
+  EXPECT_LT(wd.now_us(), 24 * kHourUs);
+  EXPECT_EQ(wd.eeprom_writes(), std::vector<uint8_t>({0x00}));
 }
 
 TEST(WdLogic, WD_08_pattern_over_a_reset_of_the_esp32) {

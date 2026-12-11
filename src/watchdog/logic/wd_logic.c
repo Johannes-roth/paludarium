@@ -31,7 +31,7 @@ static void start_watching(wd_state_t *state) {
   state->outage_counted = false;
 }
 
-/* WD-08, E199: the counter of interventions is zero. */
+/* WD-08, E199, E245: the counter of interventions is zero. */
 static void forget_interventions(wd_state_t *state) {
   for (uint8_t i = 0; i < WD_LOCKOUT_INTERVENTIONS; i++) {
     state->since_intervention[i] = UINT32_MAX;
@@ -137,12 +137,12 @@ static void intervention(wd_state_t *state) {
   }
 }
 
-/* WD-08: the pattern has come. Without a lockout there is nothing to clear,
- * the counter of interventions stays too. */
+/* WD-08, E245: the pattern has come. It always sets the counter of
+ * interventions to zero. Without a lockout it changes nothing else. */
 static void clear_lockout(wd_state_t *state) {
+  forget_interventions(state);
   if (!state->lockout) return;
   state->lockout = false;
-  forget_interventions(state);
   /* WD-04: the enable comes only with the third valid heartbeat from here on.
    * A pulse that is still High began before and does not count. */
   state->valid_in_row = 0;
