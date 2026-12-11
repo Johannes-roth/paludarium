@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E242]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E242, E247]
 ---
 # Failure analysis
 
@@ -195,6 +195,7 @@ Every assembly group has a board of its own, JST-XH cables connect them ([connec
 | FC11 | Board clone (E118) | differs from the original: solder jumper between USB and 5 V pin closed, other 3.3 V regulator (AMS1117 on the delivered board), antenna set to “external” without an antenna, possibly a 32 kHz crystal at GPIO15/16 (FB21) | depending on the difference: power supply feeds into the PC, regulator gets hot, weak Wi-Fi | check items when unpacking ([connection table](connection_table.md), group C) | do not fit it if pins or solder jumper do not match (E118) | ok with check items. Feel the temperature of the 3.3 V regulator after 1 h of Wi-Fi in the enclosure (AA-10, issue [#195](https://github.com/Johannes-roth/paludarium/issues/195)) |
 | FC12 | second I²C bus | hangs | RTC, light sensor, EZO-EC, U13 and U14 unreadable, the loads keep running | firmware, warning (E197) | MCP23017 unaffected (MA2), freeing the bus and error counter (E147) | ok (noticed, see “Common causes”) |
 | FC13 | Sockets (ATtiny, MCP23017, 74HCT245) and socket headers (DevKitC, modules) | loose contact | depending on the pin: restarts, flickering enable (FB19), I²C errors (MA1), display glitches | firmware via the diagnosis in question | machined-pin socket for the ATtiny (E114, order list), replug while unpowered | accepted |
+| FC14 | MCP23017 | a bit of the polarity register IPOL flips (interference) | an input is read inverted, a wet leak or level sensor reads “dry” | firmware (checking the configuration in every loop cycle, MA6) | main switch off, set up again ([FW-S25](../software_design/requirements/firmware.md#fw-s25)) | ok with MA6 (E247) |
 
 ## D · Matrix
 
