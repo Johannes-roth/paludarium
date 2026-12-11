@@ -95,11 +95,11 @@ def expected_hfuse(requirements):
     need(wd09, "RESET must stay the reset pin", "WD-09",
          "RSTDISBL and DWEN not programmed, debugWIRE would take the pin")
     need(wd09, "programmable via ISP", "WD-09", "SPIEN programmed")
+    # A bit set here is unprogrammed (1). SPIEN (WD-09: programmable via ISP)
+    # and WDTON (WD-09, WD-13: watchdog timer always on) stay 0, programmed.
     fuse = int(levels[0], 2)
     fuse |= 1 << RSTDISBL   # WD-09: RESET stays the reset pin
     fuse |= 1 << DWEN       # WD-09: no debugWIRE on the RESET pin
-    fuse &= ~(1 << SPIEN)   # WD-09: programmable via ISP
-    fuse &= ~(1 << WDTON)   # WD-09, WD-13: watchdog timer always on
     fuse |= 1 << EESAVE     # E244: EESAVE stays unset
     return fuse
 
@@ -231,7 +231,7 @@ def check(objdump, elf, hfuse, requirements_path):
 
 
 # --- Self-test: the check on small disassemblies and rows (make test,
-# WD_13_check_build_self_test) ---
+# WD_09_WD_13_check_build_self_test) ---
 
 ROWS = (
     '| <a id="wd-09"></a>WD-09 | The fuses must be set to brown-out detection '
@@ -304,6 +304,12 @@ def self_test():
     if expected_hfuse(ROWS.replace("BODLEVEL 101", "BODLEVEL 110")) != 0xCE:
         failed += 1
         print("FAILED: BODLEVEL is not taken from the row")
+    if check_hfuse("0xCD", ROWS) or not check_hfuse("0xDD", ROWS):
+        failed += 1
+        print("FAILED: HFUSE is not compared with the row")
+    if expected_wdtcr(ROWS.replace("approx. 250 ms", "approx. 500 ms"))[1] != 0x0D:
+        failed += 1
+        print("FAILED: the time of WD-13 is not taken from the row")
     for bad in ("no BODLEVEL", "BODLEVEL 101 or BODLEVEL 110"):
         try:
             expected_hfuse(ROWS.replace("BODLEVEL 101", bad))
@@ -321,7 +327,7 @@ def self_test():
             continue
         failed += 1
         print('FAILED: a row without "%s" passes' % phrase)
-    print("check_build.py self-test: %d of %d failed" % (failed, len(cases) + 9))
+    print("check_build.py self-test: %d of %d failed" % (failed, len(cases) + 11))
     return 1 if failed else 0
 
 

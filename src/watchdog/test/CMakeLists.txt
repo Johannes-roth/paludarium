@@ -40,5 +40,5 @@ add_test(NAME WD_10_pins_header_test
 # with tools/check_build.py. Its self-test runs it on small disassemblies with
 # the breaks it must find (no wdr, two, one in an interrupt, another time,
 # WDIE instead of WDE) and on rows without the values it reads.
-add_test(NAME WD_13_check_build_self_test
+add_test(NAME WD_09_WD_13_check_build_self_test
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/check_build.py --self-test)
