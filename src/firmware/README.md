@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py, the check of the configuration, the partition table, the matrix library), the fixed format of the output on the serial console, what the firmware does so far, and the display test on the breadboard."
-decisions: [E114, E146, E221, E225, E228, E232, E235, E236]
+description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py, the check of the configuration, the partition table, the matrix library), the fixed format of the output on the serial console, what the firmware does so far (among it the driver of the MCP23017, which sets it up and compares its outputs and configuration), the display test and the MCP23017 test on the breadboard."
+decisions: [E114, E146, E221, E225, E228, E232, E235, E236, E247]
 ---
 # Firmware
 
@@ -49,7 +49,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `boot repeat` | once per connection of a computer to the USB port, when it has lasted approx. 4 s, the first connection after the start included: a computer connected the whole time sees `boot start` and `boot repeat` (#236) | the same as `boot start`, `<uptime_ms>` is the time of the repeat |
 | `mcp23017 set_up` | once at every start | `ok` 1 or 0 (0: an I²C error, e.g. no MCP23017 connected, it is not set up) |
 | `mcp23017 reading` | once at every start, in the MCP23017 test twice a second | `ok` 1 when it is set up, everything was read and nothing deviates (FW-S27), `bus` 0 on an I²C error, `set_up` 0 when the last set-up failed, `inputs` the levels of the inputs as a hexadecimal number, bit 0 = GPA0 to bit 15 = GPB7 (not written when they cannot be trusted) |
-| `mcp23017 deviation` | after `mcp23017 reading`, one line per pin that deviates (FW-S27) | `pin` its name, and 1 for what deviates: `level` (GPIO or OLAT), `direction` (IODIR), `pull_up` (GPPU). Or only `iocon=1` for the register IOCON |
+| `mcp23017 deviation` | after `mcp23017 reading`, one line per pin that deviates (FW-S27) | `pin` its name, and 1 for what deviates: `level` (GPIO or OLAT), `direction` (IODIR), `pull_up` (GPPU), `polarity` (IPOL, the input reads inverted, E247). Or only `iocon=1` for the register IOCON |
 | `mcptest co2_valve_on`, `mcptest restart` | MCP23017 test only, when it switches the output GPA0 on, and just before the software restart | `ok` 1 when the write was acknowledged, `co2_valve` 1 when the output is High |
 | `matrix start` | once at every start, after OE is handed to the DMA output | `ok` 1 or 0 (0: the library did not start, OE stays High, the matrix dark), `heap_free_bytes` internal RAM free after the start of the library, with 1 also `depth_bits`, `latch_blanking` (1, E232, in the display test also 2 or 4), `max_oe_clocks` longest OE window at that blanking (30 at 1), `transition_bit` (0 = full binary weighting, E228), `refresh_hz` and `heap_used_bytes` internal RAM the library took at its start (mostly its DMA buffers, #309) |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
