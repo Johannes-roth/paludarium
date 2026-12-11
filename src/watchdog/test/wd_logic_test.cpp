@@ -1191,6 +1191,7 @@ TEST(WdLogic, WD_08_pattern_without_a_lockout_sets_the_counter_to_zero) {
   }
   wd.set_clear(false);
   wd.tick();
+  EXPECT_TRUE(wd.enable());
   EXPECT_EQ(wd.interventions(), 0u);
   for (int i = 0; i < 12; i++) {
     wd.heartbeat();
@@ -1206,6 +1207,75 @@ TEST(WdLogic, WD_08_pattern_without_a_lockout_sets_the_counter_to_zero) {
   EXPECT_TRUE(wd.lockout());
   EXPECT_LT(wd.now_us(), 24 * kHourUs);
   EXPECT_EQ(wd.eeprom_writes(), std::vector<uint8_t>({0x00}));
+}
+
+TEST(WdLogic, WD_08_pattern_without_a_lockout_changes_nothing_else) {
+  // The count of heartbeats goes on over the pattern: two heartbeats after
+  // it are the fourth and fifth in a row, so the times of WD-02 run from the
+  // last of them.
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.clear_pattern();
+  ASSERT_TRUE(wd.enable());
+  wd.heartbeat();
+  wd.heartbeat();
+  wd.run_ms(2700);  // 2.945 s after the end of the last heartbeat
+  EXPECT_TRUE(wd.enable());
+  wd.run_ms(100);  // 3.045 s
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+}
+
+TEST(WdLogic, WD_08_wrong_pattern_without_a_lockout_keeps_the_counter) {
+  // Only the pattern sets the counter to zero (E245): a High that is too
+  // short, too long, not continuous, that stays or that was there at the
+  // start of the ATtiny keeps it.
+  enum Case { kShort, kLong, kBroken, kConstant };
+  for (Case c : {kShort, kLong, kBroken, kConstant}) {
+    Watchdog wd;
+    for (int i = 0; i < 4; i++) wd.intervention();
+    ASSERT_EQ(wd.interventions(), 4u) << c;
+    enable_with_heartbeats(wd);
+    switch (c) {
+      case kShort:
+        wd.clear_pattern(4);  // 1 s
+        break;
+      case kLong:
+        wd.clear_pattern(24);  // 6 s
+        break;
+      case kBroken:  // three times 1.5 s with a Low of one tick in between
+        for (int i = 0; i < 3; i++) {
+          wd.set_clear(true);
+          for (int j = 0; j < 6; j++) wd.heartbeat();
+          wd.set_clear(false);
+          wd.tick();
+        }
+        break;
+      case kConstant:
+        wd.set_clear(true);
+        for (int i = 0; i < 4 * 600; i++) wd.heartbeat();  // 10 min
+        break;
+    }
+    for (int i = 0; i < 4; i++) wd.heartbeat();
+    EXPECT_TRUE(wd.enable()) << c;
+    EXPECT_EQ(wd.interventions(), 4u) << c;
+    wd.intervention();
+    EXPECT_TRUE(wd.lockout()) << c;
+  }
+}
+
+TEST(WdLogic, WD_08_high_at_the_start_keeps_the_counter) {
+  // PB0 High from the start of the ATtiny for 3.5 s, a length that would
+  // clear if it had begun later. No heartbeat: the intervention of WD-05 is
+  // counted after approx. 3 s, and the Low at the end keeps it.
+  Watchdog wd;
+  wd.set_clear(true);
+  wd.power_cycle();
+  wd.run_ms(3500);
+  ASSERT_EQ(wd.interventions(), 1u);
+  wd.set_clear(false);
+  wd.run_ms(1);
+  EXPECT_EQ(wd.interventions(), 1u);
 }
 
 TEST(WdLogic, WD_08_pattern_over_a_reset_of_the_esp32) {
