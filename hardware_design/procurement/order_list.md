@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: What is ordered for Prio 1–4 from which retailer, what is already on hand or comes from the workshop, what to check when unpacking and how to check that nothing is missing.
-decisions: [E107, E117, E118, E119, E120, E121, E131, E237]
+decisions: [E107, E117, E118, E119, E120, E121, E131, E237, E239]
 ---
 # Order list Prio 1–4
 
@@ -122,7 +122,8 @@ Only what the user has checked personally (date in brackets).
 - **Board** ESP32-S3-DevKitC-1 N16R8, clone, pack of 2 (02.11., pinout checked, the other checks in the connection table, group C).
 - **Calibration solution** for the conductivity (30.10.).
 - **CO2 set** with 12 V solenoid valve (01.11., [co2](../actuators/co2.md)).
-- **Without a date, enter at the next check:** DOOA Mistflow and circulation pump JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)), Arduino Uno (programmer for the ATtiny, E85).
+- **Without a date, enter at the next check:** DOOA Mistflow and circulation pump JYC-D1022 ([paludarium](../../industrial_design/paludarium.md)).
+- **Arduino Leonardo** (programmer for the ATtiny, E239) **with Micro-USB data cable** (11.12.).
 - **Tools and consumables** (30.10.): breadboard, jumpers and jumper cables, **Dupont cables, “loads of them”** (answer to the question about socket–socket with at least 30 cm, for X10 and X14), perfboards, soldering iron and solder, multimeter (Fluke 115, 03.11.), heat-shrink tubing, USB-C data cable, ferrules with crimping tool. A 5 V power supply with 3.1 A for tests (03.11.).
 - **Resistors with 0.25 W** (30.10.): metal film assortment Quadrios 201711P002 (20 values, 1 %, probably 20 pieces per value: 1, 10, 47, 100, 150, 220, 330, 470 Ω, 1, 1.5, 2.2, 4.7, 10, 22, 33, 47, 100, 220, 470 kΩ, 1 MΩ, values checked by the user on 11.11.), Arduino starter kit (among others 20 × 220 Ω, 20 × 10 kΩ, 5 × 1 kΩ, 5 × 4.7 kΩ), plus resistors in the workshop:
 
@@ -152,8 +153,6 @@ According to the user (31.10.2026), these small items should be in the workshop.
 | Drill bit approx. 1.5–2 mm or hand reamer | Retaining clips of the E33 in the perfboard ([encoder](../display_and_controls/encoder.md)), if needed also for the solder pins of power input terminal and fuse holders | Prio 1–2 |
 | Second breadboard | On a standard breadboard the DevKitC-1 leaves a row of holes free on only one side (from memory, not checked) | Prio 1 |
 | Resistor 33 Ω (not in the assortment) | Only for image errors of the matrix (D12) | Prio 1, if needed |
-| Electrolytic capacitor 10 µF, from 16 V | Arduino Uno as ATtiny programmer (“Arduino as ISP”), between RESET and GND | Prio 2 |
-| USB cable for the Arduino Uno (USB-B on the Uno R3) | Programming the ATtiny | Prio 2 |
 | 27 kΩ (2 pieces, not in the assortment), count 100 kΩ again | Table above | Prio 2–4 |
 
 **If crimping tool and XH cables are missing at the first test:** For the breadboard test, the unterminated wires of the matrix power cable can for now be soldered directly in place of X5, the plug comes later.
@@ -206,7 +205,7 @@ Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_rev
 3. **Accessories that are not supplied:** For every device with a mains or data connection, clarify what is in the box (power supply: no IEC power cord).
 4. **Ask about tools and consumables,** do not leave them as “if not on hand”.
 5. **Availability before selection:** Before a part comes into the concept, check life cycle (“End of Life”, “Last Time Buy”) and stock at at least two retailers for private customers (E131).
-6. **What the assembly step needs in addition:** breadboard phase: HUB75 adapter (self-built, connection table D), programming the ATtiny with the Arduino Uno (“Arduino as ISP”): For it the Uno needs an electrolytic capacitor between RESET and GND, 10 µF is usual (from the workshop, above).
+6. **What the assembly step needs in addition:** breadboard phase: HUB75 adapter (self-built, connection table D), programming the ATtiny with the Arduino Leonardo (“Arduino as ISP”, E239), without a capacitor.
 7. **Cart against list:** After uploading, compare the number of rows. Missing rows are often parts that are not available. On 30.10., however, a row that was in stock was missing too (F3086-ND), so always count. Parts that are ordered from another retailer are listed there as a row of their own, never as “here or there”.
 8. **Part numbers instead of names** in parts lists (Octopart finds MKDS 3/2-5,08 only as 1711725), check every export with `octopart/check_exports.py`.
 9. **Every part with a concrete listing.** If only a generic name is in the list (e.g. “D4184 module”), choose a listing before the order, enter the link and check photos and description against the check rule in [`octopart/type_checks.csv`](octopart/type_checks.csv). Under one generic name, retailers often sell several designs.
@@ -232,5 +231,5 @@ Arose from the forgotten HUB75 cable ([15_review_protokoll](../../archive/15_rev
 | X18, X19 → dosing pumps | Adapter cable from DFR0523 (check when unpacking). Final assembly: own cable XH ↔ PH2.0 (later) |
 | X11 → EZO-EC (Prio 5), heat-sink sensor at X8 and X20–X23 → heater, Peltier, fan (Prio 6) | later |
 | Board → PC | USB-C data cable (on hand) |
-| Arduino Uno → PC | USB cable (from the workshop) |
-| ATtiny → Arduino Uno | Breadboard and jumpers (on hand), electrolytic capacitor 10 µF (from the workshop) |
+| Arduino Leonardo → PC | Micro-USB data cable (on hand) |
+| ATtiny → Arduino Leonardo | Breadboard and jumpers (on hand). The ICSP header of the Leonardo has pins: 3 Dupont cables socket–plug for MOSI, MISO and SCK (check whether they are among the Dupont cables on hand, otherwise buy) |
