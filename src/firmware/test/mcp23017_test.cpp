@@ -404,7 +404,9 @@ TEST(Mcp23017Reading, FW_S27_command_lost_to_a_disturbed_iocon_is_detected) {
         }
         const Reading reading = r.driver.read_and_compare();
         ASSERT_TRUE(reading.bus_ok);
-        if (!as_commanded || r.chip.reg(IOCON) != 0) EXPECT_FALSE(reading.ok());
+        if (!as_commanded || r.chip.reg(IOCON) != 0) {
+          EXPECT_FALSE(reading.ok());
+        }
       }
     }
   }
