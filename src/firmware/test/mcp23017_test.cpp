@@ -347,6 +347,7 @@ TEST(Mcp23017Reading, FW_S27_every_wrong_direction_is_named) {
     expect_no_i2c_error_and_inputs_unusable(reading);
     EXPECT_EQ(reading.direction_deviates, mask(pin));
     EXPECT_EQ(reading.pull_up_deviates, 0);
+    EXPECT_EQ(reading.polarity_deviates, 0);
     EXPECT_EQ(reading.deviating_pins(), mask(pin));
   }
 }
@@ -363,8 +364,46 @@ TEST(Mcp23017Reading, FW_S27_every_wrong_pull_up_is_named) {
     expect_no_i2c_error_and_inputs_unusable(reading);
     EXPECT_EQ(reading.pull_up_deviates, mask(pin));
     EXPECT_EQ(reading.direction_deviates, 0);
+    EXPECT_EQ(reading.polarity_deviates, 0);
     EXPECT_EQ(reading.deviating_pins(), mask(pin));
   }
+}
+
+TEST(Mcp23017Reading, FW_S27_every_inverted_pin_is_named) {
+  // E247: IPOL. The simulated chip inverts the reading of an output too, so
+  // an output may also be named for its level.
+  for (int pin = 0; pin < 16; ++pin) {
+    SCOPED_TRACE(pin_name(pin));
+    Running r;
+    const Register ipol = pin < 8 ? IPOLA : IPOLB;
+    r.chip.disturb(ipol, static_cast<std::uint8_t>(1u << (pin % 8)));
+    const Reading reading = r.driver.read_and_compare();
+    expect_no_i2c_error_and_inputs_unusable(reading);
+    EXPECT_EQ(reading.polarity_deviates, mask(pin));
+    EXPECT_EQ(reading.direction_deviates, 0);
+    EXPECT_EQ(reading.pull_up_deviates, 0);
+    EXPECT_FALSE(reading.iocon_deviates);
+    EXPECT_EQ(reading.deviating_pins(), mask(pin));
+  }
+}
+
+TEST(Mcp23017Reading, FW_S27_inverted_leak_sensor_never_reads_dry) {
+  // The row's example: the leak sensor at GPB2 is wet (High), IPOL turns it
+  // over. No reading may report it dry, in every loop cycle until the next
+  // set-up, and the set-up of FW-S25 makes it right.
+  Running r;
+  r.chip.set_outside(kGpb2, true);
+  ASSERT_EQ(r.driver.read_and_compare().inputs.value_or(0), mask(kGpb2));
+  r.chip.disturb(IPOLB, 0x04);
+  for (int cycle = 0; cycle < 3; ++cycle) {
+    const Reading reading = r.driver.read_and_compare();
+    expect_no_i2c_error_and_inputs_unusable(reading);
+    EXPECT_EQ(reading.polarity_deviates, mask(kGpb2));
+  }
+  ASSERT_TRUE(r.driver.set_up());
+  const Reading after = r.driver.read_and_compare();
+  EXPECT_TRUE(after.ok());
+  EXPECT_EQ(after.inputs.value_or(0), mask(kGpb2));
 }
 
 TEST(Mcp23017Reading, FW_S27_every_bit_of_iocon_is_detected) {
@@ -420,6 +459,7 @@ TEST(Mcp23017Reading, FW_S27_chip_that_reset_itself_is_detected) {
   expect_no_i2c_error_and_inputs_unusable(reading);
   EXPECT_EQ(reading.direction_deviates, kAllOutputs);
   EXPECT_EQ(reading.pull_up_deviates, 0x0700);
+  EXPECT_EQ(reading.polarity_deviates, 0);
 }
 
 TEST(Mcp23017Reading, FW_S27_several_deviations_are_all_named) {
@@ -427,12 +467,14 @@ TEST(Mcp23017Reading, FW_S27_several_deviations_are_all_named) {
   r.chip.force(kGpa0, true);
   r.chip.disturb(IODIRB, 0xCF);  // GPB7 as an input
   r.chip.disturb(GPPUB, 0x0F);   // pull-up on GPB3
+  r.chip.disturb(IPOLB, 0x04);   // GPB2 inverted
   const Reading reading = r.driver.read_and_compare();
   EXPECT_EQ(reading.level_deviates & mask(kGpa0), mask(kGpa0));
   EXPECT_EQ(reading.direction_deviates, mask(kGpb7));
   EXPECT_EQ(reading.pull_up_deviates, mask(kGpb3));
-  EXPECT_EQ(reading.deviating_pins() & (mask(kGpa0) | mask(kGpb3) | mask(kGpb7)),
-            mask(kGpa0) | mask(kGpb3) | mask(kGpb7));
+  EXPECT_EQ(reading.polarity_deviates, mask(kGpb2));
+  const std::uint16_t named = mask(kGpa0) | mask(kGpb2) | mask(kGpb3) | mask(kGpb7);
+  EXPECT_EQ(reading.deviating_pins() & named, named);
 }
 
 TEST(Mcp23017Reading, FW_S27_i2c_error_is_no_deviation_and_gives_no_inputs) {

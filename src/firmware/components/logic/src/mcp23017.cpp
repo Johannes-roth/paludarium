@@ -51,13 +51,16 @@ constexpr std::uint16_t kIodir = kInputs;
 // FW-S05: the internal pull-ups, on at GPB0, GPB1 and GPB2 and nowhere else.
 constexpr std::uint16_t kGppu = bit(pins::mcp::kLevelSensor1) | bit(pins::mcp::kLevelSensor2) |
                                 bit(pins::mcp::kLeakSensor);
+// FW-S05, E247: no input reads inverted.
+constexpr std::uint16_t kIpol = 0;
 // FW-S05: IOCON at its default.
 constexpr std::uint8_t kIoconDefault = 0x00;
 
 }  // namespace
 
 std::uint16_t Reading::deviating_pins() const {
-  return static_cast<std::uint16_t>(level_deviates | direction_deviates | pull_up_deviates);
+  return static_cast<std::uint16_t>(level_deviates | direction_deviates | pull_up_deviates |
+                                    polarity_deviates);
 }
 
 bool Reading::ok() const { return bus_ok && set_up && !iocon_deviates && deviating_pins() == 0; }
@@ -99,8 +102,8 @@ bool Mcp23017::set_up() {
       // High is High at every input (connection table), and INTA is unused
       // (FW-S05): both at their default, a software restart does not reset
       // them either.
-      {kIpolA, 0x00},
-      {kIpolB, 0x00},
+      {kIpolA, port_a(kIpol)},
+      {kIpolB, port_b(kIpol)},
       {kGpintenA, 0x00},
       {kGpintenB, 0x00},
   };
@@ -140,10 +143,11 @@ Reading Mcp23017::read_and_compare() {
   std::uint8_t iocon = 0;
   std::uint16_t iodir = 0;
   std::uint16_t gppu = 0;
+  std::uint16_t ipol = 0;
   std::uint16_t olat = 0;
   std::uint16_t gpio = 0;
   if (!read_byte(kIocon, iocon) || !read_ports(kIodirA, iodir) || !read_ports(kGppuA, gppu) ||
-      !read_ports(kOlatA, olat) || !read_ports(kGpioA, gpio)) {
+      !read_ports(kIpolA, ipol) || !read_ports(kOlatA, olat) || !read_ports(kGpioA, gpio)) {
     return result;
   }
   result.bus_ok = true;
@@ -153,11 +157,14 @@ Reading Mcp23017::read_and_compare() {
   result.iocon_deviates = iocon != kIoconDefault;
   result.direction_deviates = static_cast<std::uint16_t>(iodir ^ kIodir);
   result.pull_up_deviates = static_cast<std::uint16_t>(gppu ^ kGppu);
+  // E247: IPOL as well, on every pin. Behind an output a set bit does no harm
+  // today, but nothing but a disturbance sets it.
+  result.polarity_deviates = static_cast<std::uint16_t>(ipol ^ kIpol);
   result.level_deviates =
       static_cast<std::uint16_t>(((gpio ^ target_) | (olat ^ target_)) & kOutputs);
 
   const bool configuration_ok = set_up_ && !result.iocon_deviates && result.direction_deviates == 0 &&
-                                result.pull_up_deviates == 0;
+                                result.pull_up_deviates == 0 && result.polarity_deviates == 0;
   if (configuration_ok) result.inputs = static_cast<std::uint16_t>(gpio & kInputs);
   return result;
 }
