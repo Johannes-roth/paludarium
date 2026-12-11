@@ -56,8 +56,9 @@ extern "C" {
  * over 0x00 only from 0 to 1, so a write cut off by a power loss leaves the
  * old value, the new one or a mix of both. Every value except
  * WD_EEPROM_NO_LOCKOUT is a lockout: a lockout whose writing was cut off is
- * kept as soon as one bit is written, and it is cleared only when all of them
- * are (WD-08: only the pattern clears it, completely or not at all). */
+ * kept as soon as one bit reads 0, and it is cleared only when all of them
+ * read 1 (WD-08: only the pattern clears it, completely or not at all). This
+ * holds as long as the bits read the same at every start, see the README. */
 #define WD_EEPROM_NO_LOCKOUT 0xFFu
 #define WD_EEPROM_LOCKOUT 0x00u
 
