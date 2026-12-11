@@ -640,6 +640,37 @@ TEST(WdLogic, WD_04_invalid_pulse_while_enabled_keeps_the_enable) {
   EXPECT_TRUE(wd.enable());
 }
 
+TEST(WdLogic, WD_04_E243_start_of_an_outage_starts_the_count_again) {
+  // Enabled, then a pause: two valid heartbeats shortly before the approx.
+  // 3 s of WD-02 and one after them do not enable, only the third after the
+  // start of the outage does. The heartbeats are 250 ms apart, so without
+  // E243 the first one after the outage would be the third in a row.
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  const uint64_t row_us = wd.last_fall_us();
+  wd.run_until_us(row_us + 2600000);
+  wd.heartbeat();
+  wd.pulse_ms(5);  // ends at approx. 2.855 s
+  wd.run_until_us(row_us + 3000000 - kTickUs);
+  ASSERT_EQ(wd.valid_in_row(), 2u);
+  ASSERT_TRUE(wd.enable());
+  ASSERT_EQ(wd.interventions(), 0u);
+  wd.tick();  // the outage begins
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+  wd.run_until_us(row_us + 3100000);
+  wd.heartbeat();  // the first after the start of the outage
+  EXPECT_EQ(wd.valid_in_row(), 1u);
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();  // the second
+  EXPECT_EQ(wd.valid_in_row(), 2u);
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();  // the third
+  EXPECT_TRUE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+}
+
 // ---------------------------------------------------------------------------
 // WD-05: the times run from the last valid heartbeat that is at least the
 // third in a row (E241), or from the own start or the reset as long as no such
