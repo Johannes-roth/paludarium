@@ -20,7 +20,7 @@
 
 // ---------------------------------------------------------------------------
 // Pins: connection table, group D, the same numbers as
-// src/firmware/main/include/pins.h. The test pins_header_test.py in
+// src/firmware/components/pins/include/pins.h. The test pins_header_test.py in
 // src/firmware/test compares every PIN_ constant here with pins.h. The library's "red" and "blue" outputs
 // are swapped on purpose, because R1 lights blue and B1 red on this panel
 // (led_matrix.md, "HUB75 pinout"): what the sketch calls red lights red.

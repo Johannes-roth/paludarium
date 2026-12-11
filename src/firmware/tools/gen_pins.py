@@ -3,7 +3,7 @@
 
 The pins are only in the connection table (hardware_design/connection_table.md).
 build.py writes them to hardware_design/assembly_plan/connections.json, and this
-script turns that file into src/firmware/main/include/pins.h (ESP32 and
+script turns that file into src/firmware/components/pins/include/pins.h (ESP32 and
 MCP23017) and src/watchdog/pins.h (ATtiny85), so that the connection table and
 the code cannot differ. Nobody types a pin number by hand.
 
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 NETLIST = ROOT / "hardware_design/assembly_plan/connections.json"
-HEADER = ROOT / "src/firmware/main/include/pins.h"
+HEADER = ROOT / "src/firmware/components/pins/include/pins.h"
 WATCHDOG_HEADER = ROOT / "src/watchdog/pins.h"
 
 # Names of the ESP32 GPIOs, by connection number. Matrix lines are named after

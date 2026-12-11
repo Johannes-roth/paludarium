@@ -60,9 +60,10 @@ class Folder:
     def __init__(self, sdkconfig=GOOD_SDKCONFIG, partitions=GOOD_PARTITIONS, sources=None):
         self.tmp = tempfile.TemporaryDirectory()
         self.root = Path(self.tmp.name)
-        (self.root / "main" / "include").mkdir(parents=True)
-        (self.root / "components").mkdir()
-        (self.root / "main" / "include" / "pins.h").write_text(PINS)
+        (self.root / "main").mkdir()
+        include = self.root / "components" / "pins" / "include"
+        include.mkdir(parents=True)
+        (include / "pins.h").write_text(PINS)
         (self.root / "sdkconfig").write_text(sdkconfig)
         if partitions is not None:
             (self.root / "partitions.csv").write_text(partitions)

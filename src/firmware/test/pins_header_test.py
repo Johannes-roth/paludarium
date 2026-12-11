@@ -4,7 +4,7 @@
 Run by ctest (CMakeLists.txt in this folder), or alone:
     python3 src/firmware/test/pins_header_test.py
 
-1. PinsHeaderAgainstConnectionRows reads main/include/pins.h as text and checks
+1. PinsHeaderAgainstConnectionRows reads components/pins/include/pins.h as text and checks
    every constant against a second source that gen_pins.py does not use: the
    columns "From" and "To" of the connection rows, which name the pin itself
    ("ESP32 GPIO15", "MCP23017 GPA0"). A wrong offset, a swapped name or a
@@ -31,7 +31,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
 NETLIST = ROOT / "hardware_design/assembly_plan/connections.json"
-HEADER = ROOT / "src/firmware/main/include/pins.h"
+HEADER = ROOT / "src/firmware/components/pins/include/pins.h"
 GENERATOR = ROOT / "src/firmware/tools/gen_pins.py"
 # Breadboard sketches cannot include pins.h, they write their pins out. Each
 # PIN_<NAME> constant there must equal the constant of pins.h named here.
@@ -239,7 +239,7 @@ class GeneratorStops(unittest.TestCase):
 
     def test_small_netlist_is_written_and_current(self):
         self.assertEqual(self.run_generator(small_netlist()).returncode, 0)
-        header = (self.tmp / "src/firmware/main/include/pins.h").read_text(encoding="utf-8")
+        header = (self.tmp / "src/firmware/components/pins/include/pins.h").read_text(encoding="utf-8")
         self.assertIn("inline constexpr int kMainSwitchEnable = 15;", header)
         self.assertIn("inline constexpr int kCo2Valve = 0;", header)
         self.assertEqual(self.run_generator(small_netlist(), "--check").returncode, 0)
@@ -248,7 +248,7 @@ class GeneratorStops(unittest.TestCase):
         netlist = small_netlist()
         netlist["pins"]["U5"][0]["name"] = "GPB3"
         self.assertEqual(self.run_generator(netlist).returncode, 0)
-        header = (self.tmp / "src/firmware/main/include/pins.h").read_text(encoding="utf-8")
+        header = (self.tmp / "src/firmware/components/pins/include/pins.h").read_text(encoding="utf-8")
         self.assertIn("inline constexpr int kCo2Valve = 11;", header)
 
     def test_check_fails_on_stale_header(self):
