@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Encoder Elma E33-VT6C2-M45T with datasheet values, installation in the enclosure and connection.
-decisions: [E67, E68, E91, E117, E120]
+decisions: [E67, E68, E91, E117, E120, E248]
 ---
 # Encoder
 
@@ -57,7 +57,7 @@ What we looked for was an encoder with detents (one detent = one step, E60), a p
 
 ### Shaft type 45
 
-Stainless steel 1.4305. Length 5 mm from the top edge of the thread. At the end a driver of 4.5 mm across flats (per the drawing a square, `[check on the part]`) with **M2 internal thread, at least 4 mm deep**. The knob is pushed on and can be secured from above with an M2 screw.
+Stainless steel 1.4305. Length 5 mm from the top edge of the thread. At the end a driver: a square of 4.5 × 4.5 mm, 4.5 mm high, with chamfered (beveled) corners (checked on the part by the user, 11.12.2026), with **M2 internal thread, at least 4 mm deep**. The knob is pushed on and can be secured from above with an M2 screw.
 
 ### Push button
 
@@ -122,15 +122,14 @@ Five pins in a row, pitch 2.54 mm, order **B · S · S · C · A**. Pins flat, 0
 
 ### Breakout board
 
-**In the device** the encoder sits on the HMI board E in the bridge, without parts of its own: C and one S to GND, A, B and the other S over the board connector X6 to the controller board (E229, pins in the [connection table](../connection_table.md#boards-and-board-connectors-e229)). **On the breadboard** it is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as with ready-made encoder modules. For both:
+The encoder is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as with ready-made encoder modules, on the breadboard and in the device (E117, E248). Underneath it a straight **5-pin header** (2.54 mm) passes the five encoder pins through one to one, in their order B · S · S · C · A (built by the user, 11.12.2026). **On the breadboard** the board plugs directly into the breadboard, C and one S go to GND there, jumper wires run from A, B and the other S to the ESP32. **In the device** it plugs into a 5-pin socket header (female, 2.54 mm) on the HMI board E in the bridge, so that it can be swapped without soldering. Board E connects C and the S next to B (pins 4 and 2 of the header) to GND, and A, B and the other S run over the board connector X6 to the controller board (E229, pins in the [connection table](../connection_table.md#boards-and-board-connectors-e229)). A pulled plug reads “not operated”, pulling or plugging it can give phantom steps, never a press.
 
-- The pins fit directly into the 2.54 mm grid. Board thickness per the datasheet 1 to 1.5 mm.
-- The two retaining clips of the housing need larger holes (drilling plan on page 3 of the datasheet), probably need to be drilled out further in the perfboard. Solder the clips in too, they hold the encoder mechanically.
+- Board thickness per the datasheet 1 to 1.5 mm.
+- The five pins fit into the grid of the perfboard, the two retaining clips of the housing are too wide for its holes (checked on the part by the user, 11.12.2026): drill out the holes for the clips (drilling plan on page 3 of the datasheet). Solder the clips in too, they hold the encoder mechanically.
 - Hand soldering: at most 300 °C for 3 s per pin.
-- **Connect C and one of the two S pins,** both go to GND.
-- On the breadboard an angled **4-pin header**: GND, A, B, SW, from there jumper wires to the ESP32.
+- **C and one of the two S pins go to GND,** not on the breakout board but where it is plugged in (breadboard or board E).
 
-In the enclosure, the encoder sits with the nut in the top, the HMI board hangs underneath it on the inside.
+In the enclosure, the encoder sits with the nut in the top, its breakout board underneath it on the inside.
 
 ### Circuit on the controller board
 
@@ -148,6 +147,6 @@ Signals are **active low**: closed contact = 0 V.
 ### Notes for the firmware
 
 - Evaluate the rotation via the **PCNT** hardware counter of the ESP32-S3, with its glitch filter against bounce.
-- 16 PPR at 32 detents: **one detent = half a quadrature cycle = 2 edges** (E120). One step of operation is therefore 2 counted edges (with four-fold decoding). In the rest positions, A and B are alternately both open or both closed. The [connection table](../connection_table.md), “Firmware implications”, is authoritative.
+- 16 PPR at 32 detents: **one detent = half a quadrature cycle = 2 edges** (E120). One step of operation is therefore 2 counted edges (with four-fold decoding). In the rest positions, A and B are alternately both open or both closed (not measured on the part, the count and the rest position are checked by the breadboard test of [FW-H04](../../software_design/requirements/firmware.md#fw-h04), issue [#341](https://github.com/Johannes-roth/paludarium/issues/341)). The [connection table](../connection_table.md), “Firmware implications”, is authoritative.
 - A before B = clockwise (viewed from above). Which direction of rotation means “forward” is still open (issue [#151](https://github.com/Johannes-roth/paludarium/issues/151), E67), so keep it switchable in the firmware.
 - Push button: trigger on the falling edge (pressing down), not on release (E59).

@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Constraints for the enclosure and cable routing: “backpack” form factor, lead-throughs, humidity, condensation, air routing, openings, build on plug-in boards and connectors."
-decisions: [E67, E78, E79, E86, E99, E229]
+decisions: [E67, E78, E79, E86, E99, E229, E248]
 ---
 # Enclosure and cable routing (notes)
 
@@ -27,5 +27,5 @@ The enclosure is designed iteratively. Only the constraints to be observed in th
   - Which connection is made in which way is in the [connection table](../hardware_design/connection_table.md).
 - **Connectors:** Where each cable and each mating connector comes from (ordered, on hand or from the workshop) is in the [order list](../hardware_design/procurement/order_list.md) under “External cables and mating connectors”.
 - **Connector rule (E99, E229):** First build and test with the supplied cables, then convert every cable that leaves a board permanently for a part outside and carries under approx. 3 A to **JST-XH**. Between the boards JST-XH from the start. Nothing is cut off from purchased parts. Which connector gets what: section “Connectors” in the [connection table](../hardware_design/connection_table.md).
-- **Where the boards go (E229, open until the enclosure is designed):** HMI board in the bridge (encoder through the top, light sensor behind the diffuser, sound opening for the piezo). Matrix board close to the controller board, cable C ↔ D under approx. 15 cm. Small board G on the plate of the loads, close to the modules. Power board close to the power socket X1 (20 A wires W1, approx. 20 cm). Plate of the sensors away from the plate of the loads.
+- **Where the boards go (E229, open until the enclosure is designed):** HMI board in the bridge (encoder through the top on its own breakout board, plugged into the HMI board (E248), so the HMI board needs a holder of its own; light sensor behind the diffuser, sound opening for the piezo). Matrix board close to the controller board, cable C ↔ D under approx. 15 cm. Small board G on the plate of the loads, close to the modules. Power board close to the power socket X1 (20 A wires W1, approx. 20 cm). Plate of the sensors away from the plate of the loads.
 - **Pluggable parts:** DIP chips (ATtiny85) in an IC socket so that they can be swapped and programmed separately. Fuses in fuse holders so that they can be swapped without soldering.
