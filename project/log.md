@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-11
+
+- **Changed** (issue #325): [led_matrix](../hardware_design/display_and_controls/led_matrix.md#safe-state-on-crash) has the breadboard test of FW-S60 with the core dump (matrix dark after `p`, `h`, `H`, 0.014 to 0.028 A, the image runs on unchanged in the approx. 5 s before the task watchdog, the level shifters are not in the measured current); the [firmware README](../src/firmware/README.md#layout) has the size of the core dump (approx. 20 KB of 64 KB with Wi-Fi and BLE, 13 tasks, the partition stays) and how to read it with `coredump-info`; in [open_questions](open_questions.md) the item “Matrix when the stream stops without a panic” no longer names the 5 s as not recorded.
+
 ## 2026-12-10
 
 - **New:** [working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff) has the kickoff at the start of a milestone (condition for “done”, packages, scope) and where new items go; [CLAUDE.md](../.claude/CLAUDE.md), the [project plan](project_plan.md) and rule 2 of [doc_rules](doc_rules.md) point to it. Kickoff of M2: #333.
