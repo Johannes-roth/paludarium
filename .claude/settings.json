@@ -11,7 +11,8 @@
       "Bash(*openocd*)",
       "Bash(*idf.py *gdb*)",
       "Bash(*espefuse*)",
-      "Bash(*idf.py *efuse*)"
+      "Bash(*idf.py *efuse*)",
+      "Bash(*git push*main*)"
     ],
     "allow": [
       "mcp__terminal__read_terminal",
@@ -30,7 +31,13 @@
       "Bash(idf.py -B * build)",
       "Bash(cmake -S *)",
       "Bash(cmake --build *)",
-      "Bash(ctest *)"
+      "Bash(ctest *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push origin claude/*)",
+      "Bash(git push -q origin claude/*)",
+      "Bash(git push -u origin claude/*)",
+      "Bash(git push -q -u origin claude/*)"
     ]
   }
 }
