@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-08",
+ "generated": "2026-12-11",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "08.12.2026",
+ "table_as_of": "11.12.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -27737,7 +27737,7 @@
     "name": "PB1",
     "isp": "MISO",
     "function": "free (B18)",
-    "direction": "–"
+    "direction": "Output (Low)"
    },
    {
     "pin": "7",

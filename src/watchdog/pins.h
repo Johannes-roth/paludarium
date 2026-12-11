@@ -11,7 +11,7 @@
 
 /* B11 · Pin 5 · PB0 · Input · Clear the lockout (B11) */
 #define PIN_CLEAR_LOCKOUT 0
-/* B18 · Pin 6 · PB1 · – · free (B18) */
+/* B18 · Pin 6 · PB1 · Output (Low) · free (B18) */
 #define PIN_UNUSED 1
 /* B10 · Pin 7 · PB2 · Input · Heartbeat (B10) */
 #define PIN_HEARTBEAT 2
