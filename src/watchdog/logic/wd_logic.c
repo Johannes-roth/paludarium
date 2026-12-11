@@ -19,6 +19,7 @@ static void count_up16(uint16_t *ticks) {
  * High here began before and does not count (WD-03). */
 static void start_watching(wd_state_t *state) {
   state->since_heartbeat = 0;
+  state->since_valid = 0;
   state->pulse_ticks = 0;
   state->valid_in_row = 0;
   state->pulse_active = false;
@@ -71,14 +72,15 @@ static void interference(wd_state_t *state, bool level) {
 
 static void valid_heartbeat(wd_state_t *state) {
   /* WD-04: a gap of more than approx. 1 s starts the count again. */
-  if (state->since_heartbeat > WD_GAP_MAX_TICKS) state->valid_in_row = 0;
-  /* WD-05: the times run from the last valid heartbeat, and the next
-   * outage is a new one (WD-02). */
-  state->since_heartbeat = 0;
-  state->outage_counted = false;
+  if (state->since_valid > WD_GAP_MAX_TICKS) state->valid_in_row = 0;
+  state->since_valid = 0;
   if (state->valid_in_row < WD_HEARTBEATS_TO_ENABLE) state->valid_in_row++;
-  /* WD-04: enable with the third valid heartbeat in a row. */
+  /* WD-05, E241: only a heartbeat that is at least the third in a row
+   * restarts the times, and the next outage is a new one (WD-02). Single
+   * valid pulses and two in a row do not. WD-04: the third one enables. */
   if (state->valid_in_row >= WD_HEARTBEATS_TO_ENABLE) {
+    state->since_heartbeat = 0;
+    state->outage_counted = false;
     state->outputs.enable = true;
   }
 }
@@ -116,6 +118,7 @@ void wd_tick(wd_state_t *state, bool level, uint8_t changes) {
   }
 
   count_up32(&state->since_heartbeat);
+  count_up32(&state->since_valid);
   if (state->pulse_active) count_up16(&state->pulse_ticks);
 
   /* WD-01: only changes at the input count. One change that turns the level
@@ -131,19 +134,21 @@ void wd_tick(wd_state_t *state, bool level, uint8_t changes) {
     interference(state, level);
   }
 
-  /* WD-02, WD-05: enable off after approx. 3 s without a valid heartbeat,
-   * and the outage counts once. */
+  /* WD-02, WD-05: enable off after approx. 3 s without a valid heartbeat in
+   * a row, and the outage counts once. WD-04: a row begun before the outage
+   * starts again with it. Only once: a row that grows during the outage
+   * must be able to end it (E241). */
   if (state->since_heartbeat >= WD_DISABLE_AFTER_TICKS) {
     state->outputs.enable = false;
-    state->valid_in_row = 0;
     if (!state->outage_counted) {
       state->outage_counted = true;
+      state->valid_in_row = 0;
       if (state->interventions < UINT8_MAX) state->interventions++;
     }
   }
 
-  /* WD-03: reset of the ESP32 after approx. 30 s without a valid
-   * heartbeat. */
+  /* WD-03: reset of the ESP32 after approx. 30 s without a valid heartbeat
+   * in a row. */
   if (state->since_heartbeat >= WD_RESET_AFTER_TICKS) {
     state->outputs.enable = false;
     state->outputs.reset_esp = true;

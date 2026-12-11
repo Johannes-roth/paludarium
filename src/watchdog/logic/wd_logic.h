@@ -32,11 +32,12 @@ extern "C" {
 #define WD_HEARTBEATS_TO_ENABLE 3u
 #define WD_GAP_MAX_TICKS WD_MS_TO_TICKS(1000)
 
-/* WD-02: enable off after approx. 3 s without a valid heartbeat. */
+/* WD-02: enable off after approx. 3 s without a valid heartbeat in a row
+ * (WD-05). */
 #define WD_DISABLE_AFTER_TICKS WD_MS_TO_TICKS(3000)
 
-/* WD-03: reset of the ESP32 after approx. 30 s without a valid heartbeat,
- * PB4 High for approx. 100 ms. */
+/* WD-03: reset of the ESP32 after approx. 30 s without a valid heartbeat in
+ * a row (WD-05), PB4 High for approx. 100 ms. */
 #define WD_RESET_AFTER_TICKS WD_MS_TO_TICKS(30000)
 #define WD_RESET_PULSE_TICKS WD_MS_TO_TICKS(100)
 
@@ -48,9 +49,13 @@ typedef struct {
 
 typedef struct {
   wd_outputs_t outputs;
-  /* WD-05: ticks since the last valid heartbeat, or since the own start or
-   * the end of the reset as long as none has come yet. */
+  /* WD-05, E241: ticks since the last valid heartbeat that was at least the
+   * third in a row (WD-04), or since the own start or the end of the reset
+   * as long as no such row has come. */
   uint32_t since_heartbeat;
+  /* WD-04: ticks since the last valid heartbeat of any place in a row, for
+   * the gap of approx. 1 s. */
+  uint32_t since_valid;
   /* WD-01, E240: ticks since the start of the previous pulse. */
   uint32_t since_pulse_start;
   uint16_t pulse_ticks;    /* length of the pulse in progress */

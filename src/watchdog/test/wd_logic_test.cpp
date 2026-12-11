@@ -556,8 +556,9 @@ TEST(WdLogic, WD_04_invalid_pulse_while_enabled_keeps_the_enable) {
 }
 
 // ---------------------------------------------------------------------------
-// WD-05: the times run from the last valid heartbeat, or from the own start or
-// the reset as long as none has come yet.
+// WD-05: the times run from the last valid heartbeat that is at least the
+// third in a row (E241), or from the own start or the reset as long as no such
+// row has come yet.
 
 TEST(WdLogic, WD_05_no_heartbeat_after_power_on) {
   // The ESP32 is held in reset after power-on.
@@ -571,12 +572,32 @@ TEST(WdLogic, WD_05_no_heartbeat_after_power_on) {
   EXPECT_FALSE(wd.enable());
 }
 
-TEST(WdLogic, WD_05_first_heartbeat_within_3s_is_no_intervention) {
+TEST(WdLogic, WD_05_third_heartbeat_within_3s_is_no_intervention) {
+  // FW-S07: the first heartbeat within approx. 1.5 s, here even at 2 s: the
+  // third ends at 2.505 s.
   Watchdog wd;
   wd.run_ms(2000);  // the ESP32 boots
   for (int i = 0; i < 4 * 60; i++) wd.heartbeat();
   EXPECT_TRUE(wd.enable());
   EXPECT_EQ(wd.interventions(), 0u);
+}
+
+TEST(WdLogic, WD_05_E241_third_heartbeat_after_3s_is_an_intervention) {
+  // The first heartbeat at 2.6 s, the third ends at 3.105 s: the first two
+  // do not restart the times, the outage is counted at 3 s.
+  Watchdog wd;
+  wd.run_ms(2600);
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_EQ(wd.interventions(), 1u);
+  EXPECT_FALSE(wd.enable());
+  // The row begun before the outage starts again with it (WD-04).
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
 }
 
 TEST(WdLogic, WD_05_times_run_from_the_reset) {
@@ -606,13 +627,93 @@ TEST(WdLogic, WD_05_heartbeats_within_3s_after_the_reset) {
   EXPECT_EQ(wd.interventions(), 1u);  // only the outage before the reset
 }
 
-TEST(WdLogic, WD_05_single_valid_heartbeat_restarts_the_times) {
-  // A valid heartbeat at 29 s holds the reset off, even without enable.
+TEST(WdLogic, WD_05_E241_row_of_three_restarts_the_times) {
+  // A row at 29 s holds the reset off, even without enable before.
+  Watchdog wd;
+  wd.run_ms(29000);
+  for (int i = 0; i < 3; i++) wd.heartbeat();
+  const uint64_t row_us = wd.last_fall_us();
+  EXPECT_TRUE(wd.enable());
+  wd.run_until_us(row_us + 3000000 - kTickUs);
+  EXPECT_TRUE(wd.enable());
+  wd.tick();
+  EXPECT_FALSE(wd.enable());
+  ASSERT_TRUE(wd.run_until_reset_ms(28000));
+  EXPECT_EQ(wd.now_us() - row_us, 30000000u);
+}
+
+TEST(WdLogic, WD_05_E241_single_heartbeat_does_not_hold_off_the_reset) {
+  // Before: a single valid heartbeat at 29 s held the reset off.
   Watchdog wd;
   wd.run_ms(29000);
   wd.heartbeat();
-  EXPECT_FALSE(wd.run_until_reset_ms(29000));
-  EXPECT_TRUE(wd.run_until_reset_ms(2000));
+  ASSERT_TRUE(wd.run_until_reset_ms(1000));
+  EXPECT_EQ(wd.now_us(), 30000000u);
+}
+
+// Enable on, then pulses that each are valid on their own (WD-01) but never
+// form a row: every 2 s a group of `group` pulses of 5 ms, 250 ms apart. PB3
+// must go Low 3 s after the last row, the intervention must be counted once,
+// and the reset must come 30 s after the last row.
+static void single_pulses_do_not_keep_the_enable(int group) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  const uint64_t row_us = wd.last_fall_us();
+  // One tick, checked against WD-02 and WD-03; true once PB4 is High.
+  auto step = [&]() {
+    wd.tick();
+    if (wd.reset_esp()) return true;
+    EXPECT_EQ(wd.enable(), wd.now_us() < row_us + 3000000) << wd.now_us();
+    EXPECT_EQ(wd.interventions(), wd.now_us() < row_us + 3000000 ? 0u : 1u)
+        << wd.now_us();
+    return false;
+  };
+  // The pause comes first: a pulse 250 ms after the row would continue it.
+  // Between the groups the gap is more than 1 s, so each group starts a new
+  // row (WD-04) that never reaches three.
+  bool reset = false;
+  for (int i = 0; i < 20 && !reset; i++) {  // up to 40 s
+    for (int n = 0; n < 4 * (2000 - 250 * group) && !reset; n++) {
+      reset = step();
+    }
+    for (int k = 0; k < group && !reset; k++) {
+      wd.set(true);
+      for (int n = 0; n < 20 && !reset; n++) reset = step();  // 5 ms
+      wd.set(false);
+      for (int n = 0; n < 980 && !reset; n++) reset = step();  // 245 ms
+    }
+  }
+  ASSERT_TRUE(reset);
+  EXPECT_EQ(wd.now_us() - row_us, 30000000u);
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+}
+
+TEST(WdLogic, WD_05_E241_single_valid_pulses_every_2s_do_not_keep_the_enable) {
+  single_pulses_do_not_keep_the_enable(1);
+}
+
+TEST(WdLogic, WD_05_E241_pairs_of_valid_pulses_every_2s_do_not_keep_the_enable) {
+  single_pulses_do_not_keep_the_enable(2);
+}
+
+TEST(WdLogic, WD_05_E241_interference_that_keeps_breaking_the_row) {
+  // Heartbeats every 250 ms, but a pulse of 1 ms after every second one:
+  // never three valid in a row, so the enable goes off 3 s after the last
+  // row although valid heartbeats keep coming (E240, E241: in doubt too
+  // often, never too seldom).
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  const uint64_t row_us = wd.last_fall_us();
+  for (int i = 0; i < 6; i++) {  // 4.5 s
+    wd.heartbeat();
+    wd.heartbeat();
+    wd.pulse_ms(1);
+    wd.run_ms(249);
+  }
+  EXPECT_GE(wd.now_us(), row_us + 3000000);
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
 }
 
 // ---------------------------------------------------------------------------

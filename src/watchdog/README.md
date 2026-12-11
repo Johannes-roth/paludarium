@@ -27,6 +27,6 @@ Timer 0 gives a tick every 250 µs (`WD_TICK_US`). The pin change interrupt coun
 
 - **Heartbeat** (WD-01): a pulse of 2–20 ms that starts at least 100 ms after the start of the previous pulse of any kind counts. It counts at its end.
 - **Enable** (WD-04): PB3 goes High with the third valid heartbeat in a row. An invalid pulse, a gap of more than 1 s, a reset and the own start begin the count again.
-- **Outage** (WD-02, WD-05): 3 s after the last valid heartbeat, the own start or the end of the reset PB3 goes Low and the counter of interventions rises by one, once per outage.
+- **Outage** (WD-02, WD-05): 3 s after the last valid heartbeat that was at least the third in a row, the own start or the end of the reset PB3 goes Low and the counter of interventions rises by one, once per outage. Single valid pulses and two in a row do not restart this time (E241).
 - **Reset** (WD-03): 30 s after the same point PB4 is High for 100 ms. Pulses during it never count as heartbeats.
 - **Not yet:** the lockout after 5 interventions in 24 h, its EEPROM and clearing it at PB0 (WD-06 to WD-08, WD-12, #337). PB0 is an input that is not read yet.
