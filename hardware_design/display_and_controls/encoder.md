@@ -122,13 +122,12 @@ Five pins in a row, pitch 2.54 mm, order **B · S · S · C · A**. Pins flat, 0
 
 ### Breakout board
 
-The encoder is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as with ready-made encoder modules, on the breadboard and in the device (E117, E248). **On the breadboard** jumper wires run from its pin header to the ESP32. **In the device** it plugs into the HMI board E in the bridge with female Dupont connectors (2.54 mm), so that it can be swapped without soldering. From there A, B and the push button run over the board connector X6 to the controller board (E229, pins in the [connection table](../connection_table.md#boards-and-board-connectors-e229)). A pulled plug reads “not operated”.
+The encoder is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as with ready-made encoder modules, on the breadboard and in the device (E117, E248). Underneath it a straight **5-pin header** (2.54 mm) passes the five encoder pins through one to one, in their order B · S · S · C · A (built by the user, 11.12.2026). **On the breadboard** the board plugs directly into the breadboard, C and one S go to GND there, jumper wires run from A, B and the other S to the ESP32. **In the device** it plugs into a 5-pin socket header (female, 2.54 mm) on the HMI board E in the bridge, so that it can be swapped without soldering. Board E connects C and one S to GND, and A, B and the other S run over the board connector X6 to the controller board (E229, pins in the [connection table](../connection_table.md#boards-and-board-connectors-e229)). A pulled plug reads “not operated”.
 
 - Board thickness per the datasheet 1 to 1.5 mm.
 - The five pins fit into the grid of the perfboard, the two retaining clips of the housing are too wide for its holes (checked on the part by the user, 11.12.2026): drill out the holes for the clips (drilling plan on page 3 of the datasheet). Solder the clips in too, they hold the encoder mechanically.
 - Hand soldering: at most 300 °C for 3 s per pin.
-- **Connect C and one of the two S pins,** both go to GND.
-- An angled **4-pin header**: GND, A, B, SW.
+- **C and one of the two S pins go to GND,** not on the breakout board but where it is plugged in (breadboard or board E).
 
 In the enclosure, the encoder sits with the nut in the top, its breakout board underneath it on the inside.
 
