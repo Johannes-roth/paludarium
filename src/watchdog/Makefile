@@ -4,8 +4,8 @@
 #   make test       unit tests of the logic on the computer (E225) and the
 #                   check that pins.h is current (#256)
 #   make size       how much flash and RAM the program uses
-#   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09), first on a
-#                                          new ATtiny
+#   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09) and read
+#                                          them back, first on a new ATtiny
 #   make flash PORT=/dev/cu.usbmodemXXXX   write the program (Arduino as ISP,
 #                                          E85), only if the fuses match
 #
@@ -81,8 +81,12 @@ flash: $(BUILD)/watchdog.hex check-port
 	  || (echo "Not flashed: the fuses do not match WD-09 or the ATtiny does not answer. On a new ATtiny first: make fuses PORT=$(PORT)" && false)
 	$(AVRDUDE) -U flash:w:$<:i
 
+# WD-09: write the fuses, then read them back in a second run and compare.
 fuses: check-port
 	$(AVRDUDE) -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m -U efuse:w:$(EFUSE):m
+	$(AVRDUDE) -U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m \
+	  || (echo "The fuses read back do not match WD-09." && false)
+	@echo "Fuses read back and match WD-09: lfuse $(LFUSE), hfuse $(HFUSE), efuse $(EFUSE)."
 
 clean:
 	rm -rf $(BUILD)

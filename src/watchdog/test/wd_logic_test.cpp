@@ -1,7 +1,529 @@
-// Unit tests of the watchdog logic.
+// Unit tests of the watchdog logic with a simulated clock (E225). Each test
+// names the requirement in software_design/requirements/watchdog.md whose
+// criterion it checks.
 #include <gtest/gtest.h>
 
+#include <cstdint>
+
 #include "wd_logic.h"
+
+namespace {
+
+constexpr uint32_t kTickUs = WD_TICK_US;
+
+// The ATtiny around the logic: a pin with its level, the changes counted
+// since the last tick, and a clock in microseconds.
+class Watchdog {
+ public:
+  // initial_level: PB2 when the ATtiny starts, without a change before.
+  explicit Watchdog(bool initial_level = false) : level_(initial_level) {
+    wd_init(&state_);
+  }
+
+  // Runs whole ticks for at least the given time.
+  void run_us(uint64_t us) {
+    for (uint64_t t = 0; t < us; t += kTickUs) tick();
+  }
+  void run_ms(double ms) { run_us(static_cast<uint64_t>(ms * 1000.0)); }
+
+  // A change at PB2 between two ticks.
+  void set(bool level) {
+    if (level == level_) return;
+    level_ = level;
+    if (changes_ < 255) changes_++;
+    if (!level) fall_pending_ = true;
+  }
+
+  // A High pulse of the given length.
+  void pulse_ms(double ms) {
+    set(true);
+    run_ms(ms);
+    set(false);
+  }
+
+  // A pulse of 5 ms, then Low until 250 ms are over: the heartbeat of
+  // FW-S06.
+  void heartbeat() {
+    pulse_ms(5);
+    run_ms(245);
+  }
+
+  // Interference: two changes within one tick (a spike shorter than a tick).
+  void spike() {
+    set(!level_);
+    set(!level_);
+  }
+
+  bool enable() const { return state_.outputs.enable; }
+  bool reset_esp() const { return state_.outputs.reset_esp; }
+  unsigned valid_in_row() const { return state_.valid_in_row; }
+  unsigned interventions() const { return state_.interventions; }
+  uint64_t now_us() const { return now_us_; }
+  // End of the tick that saw the last falling edge.
+  uint64_t last_fall_us() const { return last_fall_us_; }
+  // Runs until the given time (end of a tick).
+  void run_until_us(uint64_t t_us) {
+    while (now_us_ < t_us) tick();
+  }
+
+  // Runs until PB4 goes High, at most the given time; returns whether it did.
+  bool run_until_reset_ms(double max_ms) {
+    for (uint64_t t = 0; t < static_cast<uint64_t>(max_ms * 1000.0);
+         t += kTickUs) {
+      tick();
+      if (reset_esp()) return true;
+    }
+    return false;
+  }
+
+  void tick() {
+    wd_tick(&state_, level_, changes_);
+    changes_ = 0;
+    now_us_ += kTickUs;
+    if (fall_pending_) {
+      fall_pending_ = false;
+      last_fall_us_ = now_us_;
+    }
+  }
+
+ private:
+  wd_state_t state_;
+  bool level_;
+  uint8_t changes_ = 0;
+  bool fall_pending_ = false;
+  uint64_t now_us_ = 0;
+  uint64_t last_fall_us_ = 0;
+};
+
+// Three heartbeats: enabled from the third on (WD-04).
+void enable_with_heartbeats(Watchdog &wd) {
+  for (int i = 0; i < 3; i++) wd.heartbeat();
+  ASSERT_TRUE(wd.enable());
+}
+
+}  // namespace
+
+// ---------------------------------------------------------------------------
+// WD-01: a heartbeat is a pulse of 2-20 ms, at least 100 ms after the start
+// of the previous pulse of any kind (E240), and only changes count.
+
+TEST(WdLogic, WD_01_pulse_of_5ms_every_250ms_counts) {
+  Watchdog wd;
+  for (unsigned i = 1; i <= 3; i++) {
+    wd.heartbeat();
+    EXPECT_EQ(wd.valid_in_row(), i);
+  }
+}
+
+TEST(WdLogic, WD_01_pulse_of_1ms_does_not_count) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.pulse_ms(1);
+  wd.run_ms(249);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+}
+
+TEST(WdLogic, WD_01_pulse_of_25ms_does_not_count) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.pulse_ms(25);
+  wd.run_ms(225);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+}
+
+TEST(WdLogic, WD_01_pulses_50ms_apart_do_not_count) {
+  Watchdog wd;
+  for (int i = 0; i < 40; i++) {
+    wd.pulse_ms(5);
+    wd.run_ms(45);
+    EXPECT_LE(wd.valid_in_row(), 1u);  // only the very first has no previous
+  }
+  EXPECT_FALSE(wd.enable());
+}
+
+TEST(WdLogic, WD_01_constant_high_is_no_heartbeat) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.set(true);
+  wd.run_ms(5000);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+  EXPECT_FALSE(wd.enable());
+}
+
+TEST(WdLogic, WD_01_constant_low_is_no_heartbeat) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.run_ms(5000);
+  EXPECT_FALSE(wd.enable());
+}
+
+TEST(WdLogic, WD_01_limits_of_length) {
+  // 2 ms and 20 ms count, a tick less or more does not.
+  const double tick_ms = kTickUs / 1000.0;
+  struct Case {
+    double ms;
+    bool counts;
+  } cases[] = {{2.0, true},
+               {20.0, true},
+               {2.0 - tick_ms, false},
+               {20.0 + tick_ms, false}};
+  for (const Case &c : cases) {
+    Watchdog wd;
+    wd.pulse_ms(c.ms);
+    wd.run_ms(200);
+    EXPECT_EQ(wd.valid_in_row(), c.counts ? 1u : 0u) << c.ms << " ms";
+  }
+}
+
+TEST(WdLogic, WD_01_limit_of_spacing_from_start_to_start) {
+  const double tick_ms = kTickUs / 1000.0;
+  // Starts exactly 100 ms apart: counts.
+  {
+    Watchdog wd;
+    wd.pulse_ms(5);
+    wd.run_ms(95);
+    wd.pulse_ms(5);
+    wd.run_ms(100);
+    EXPECT_EQ(wd.valid_in_row(), 2u);
+  }
+  // One tick less: the second does not count.
+  {
+    Watchdog wd;
+    wd.pulse_ms(5);
+    wd.run_ms(95 - tick_ms);
+    wd.pulse_ms(5);
+    wd.run_ms(100);
+    EXPECT_EQ(wd.valid_in_row(), 0u);
+  }
+}
+
+TEST(WdLogic, WD_01_E240_pulse_50ms_after_a_1ms_pulse_does_not_count) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.heartbeat();
+  wd.pulse_ms(1);  // interference, 250 ms after the last heartbeat
+  wd.run_ms(49);
+  wd.pulse_ms(5);  // would be a heartbeat on its own
+  wd.run_ms(200);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+  EXPECT_FALSE(wd.enable());
+}
+
+TEST(WdLogic, WD_01_E240_spike_shorter_than_a_tick_is_a_previous_pulse) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.run_ms(200);
+  wd.spike();  // two changes in one tick
+  wd.run_ms(50);
+  wd.pulse_ms(5);
+  wd.run_ms(100);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+}
+
+TEST(WdLogic, WD_01_spike_in_a_pulse_makes_it_invalid) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.set(true);
+  wd.run_ms(2);
+  wd.spike();  // Low and High again within one tick
+  wd.run_ms(3);
+  wd.set(false);
+  wd.run_ms(245);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+}
+
+TEST(WdLogic, WD_01_fast_interference_does_not_count) {
+  // A pulse train in the us range: many changes in every tick.
+  Watchdog wd;
+  for (int i = 0; i < 4 * 3000; i++) {  // 3 s
+    for (int k = 0; k < 10; k++) wd.set(k % 2 == 0);
+    wd.tick();
+  }
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+  EXPECT_FALSE(wd.enable());
+}
+
+TEST(WdLogic, WD_01_high_at_the_start_is_no_rising_edge) {
+  // The ATtiny starts in the middle of a pulse: its end is no heartbeat.
+  Watchdog wd(true);
+  wd.run_ms(3);
+  wd.set(false);
+  wd.run_ms(247);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+  // The next heartbeats count.
+  wd.heartbeat();
+  EXPECT_EQ(wd.valid_in_row(), 1u);
+}
+
+// ---------------------------------------------------------------------------
+// WD-02: enable off after approx. 3 s without a valid heartbeat, every outage
+// counts once.
+
+TEST(WdLogic, WD_02_enable_off_3s_after_the_last_heartbeat) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.run_until_us(wd.last_fall_us() + 3000000 - kTickUs);
+  EXPECT_TRUE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 0u);
+  wd.tick();
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+  EXPECT_FALSE(wd.reset_esp());
+}
+
+TEST(WdLogic, WD_02_outage_without_restart_counts_once) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.run_ms(10000);  // a pause of 10 s, less than 30 s
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+  for (int i = 0; i < 20; i++) wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+}
+
+TEST(WdLogic, WD_02_every_outage_counts) {
+  Watchdog wd;
+  for (unsigned n = 1; n <= 4; n++) {
+    enable_with_heartbeats(wd);
+    wd.run_ms(5000);
+    EXPECT_FALSE(wd.enable());
+    EXPECT_EQ(wd.interventions(), n);
+  }
+}
+
+TEST(WdLogic, WD_02_invalid_pulses_do_not_keep_the_enable) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  for (int i = 0; i < 16; i++) {  // 4 s of pulses of 1 ms
+    wd.pulse_ms(1);
+    wd.run_ms(249);
+  }
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);
+}
+
+TEST(WdLogic, WD_02_steady_heartbeats_keep_the_enable) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  for (int i = 0; i < 4 * 600; i++) {  // 10 min
+    wd.heartbeat();
+    ASSERT_TRUE(wd.enable());
+  }
+  EXPECT_EQ(wd.interventions(), 0u);
+  EXPECT_FALSE(wd.reset_esp());
+}
+
+// ---------------------------------------------------------------------------
+// WD-03: reset of the ESP32 after approx. 30 s without a valid heartbeat,
+// PB4 High for approx. 100 ms.
+
+TEST(WdLogic, WD_03_reset_after_30s_for_100ms) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  EXPECT_EQ(wd.now_us() - wd.last_fall_us(), 30000000u);
+  EXPECT_FALSE(wd.enable());
+  wd.run_ms(100 - kTickUs / 1000.0);
+  EXPECT_TRUE(wd.reset_esp());
+  wd.run_ms(kTickUs / 1000.0);
+  EXPECT_FALSE(wd.reset_esp());
+  EXPECT_FALSE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);  // the outage, not the reset itself
+}
+
+TEST(WdLogic, WD_03_heartbeats_back_after_10s_no_reset) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.run_ms(10000);
+  EXPECT_FALSE(wd.enable());
+  for (int i = 0; i < 4 * 60; i++) {  // 60 s of heartbeats
+    wd.heartbeat();
+    ASSERT_FALSE(wd.reset_esp());
+  }
+  EXPECT_TRUE(wd.enable());
+}
+
+TEST(WdLogic, WD_03_pulses_during_the_reset_do_not_count) {
+  Watchdog wd;
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  // During the 100 ms: two heartbeat pulses, the second still High at the
+  // end of the reset.
+  wd.pulse_ms(5);
+  wd.run_ms(45);
+  wd.set(true);
+  wd.run_ms(55);
+  ASSERT_FALSE(wd.reset_esp());
+  wd.set(false);  // end of the pulse that began during the reset
+  wd.run_ms(250);
+  EXPECT_EQ(wd.valid_in_row(), 0u);
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+// ---------------------------------------------------------------------------
+// WD-04: enable only after 3 valid heartbeats in a row, at the start, after a
+// reset and after a pause. An invalid pulse, a gap of more than approx. 1 s
+// and a reset start the count again.
+
+TEST(WdLogic, WD_04_after_power_on_enable_with_the_third_heartbeat) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.pulse_ms(5);
+  wd.tick();
+  EXPECT_TRUE(wd.enable());  // at the end of the third pulse
+}
+
+TEST(WdLogic, WD_04_after_a_reset_enable_with_the_third_heartbeat) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  wd.run_ms(100);
+  ASSERT_FALSE(wd.reset_esp());
+  wd.run_ms(1000);  // the ESP32 boots
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+TEST(WdLogic, WD_04_reset_breaks_the_count) {
+  // Two valid heartbeats right before the reset do not carry over.
+  Watchdog wd;
+  wd.run_ms(29500);
+  wd.heartbeat();  // resets the 30 s, so wait again
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  wd.run_ms(100);
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+}
+
+TEST(WdLogic, WD_04_after_a_pause_of_5s_enable_with_the_third_heartbeat) {
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.run_ms(5000);
+  ASSERT_FALSE(wd.enable());
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+TEST(WdLogic, WD_04_invalid_pulse_starts_the_count_again) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.heartbeat();
+  wd.pulse_ms(1);
+  wd.run_ms(249);
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+TEST(WdLogic, WD_04_gap_of_1_5s_starts_the_count_again) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.heartbeat();
+  wd.run_ms(1500);
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+TEST(WdLogic, WD_04_gap_below_1s_keeps_the_count) {
+  Watchdog wd;
+  wd.heartbeat();
+  wd.heartbeat();
+  wd.run_ms(700);  // 950 ms from the end of one pulse to the end of the next
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+TEST(WdLogic, WD_04_invalid_pulse_while_enabled_keeps_the_enable) {
+  // Only an outage of approx. 3 s removes the enable (WD-02).
+  Watchdog wd;
+  enable_with_heartbeats(wd);
+  wd.pulse_ms(1);
+  wd.run_ms(249);
+  EXPECT_TRUE(wd.enable());
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+// ---------------------------------------------------------------------------
+// WD-05: the times run from the last valid heartbeat, or from the own start or
+// the reset as long as none has come yet.
+
+TEST(WdLogic, WD_05_no_heartbeat_after_power_on) {
+  // The ESP32 is held in reset after power-on.
+  Watchdog wd;
+  wd.run_until_us(3000000 - kTickUs);
+  EXPECT_EQ(wd.interventions(), 0u);
+  wd.tick();
+  EXPECT_EQ(wd.interventions(), 1u);
+  ASSERT_TRUE(wd.run_until_reset_ms(28000));
+  EXPECT_EQ(wd.now_us(), 30000000u);
+  EXPECT_FALSE(wd.enable());
+}
+
+TEST(WdLogic, WD_05_first_heartbeat_within_3s_is_no_intervention) {
+  Watchdog wd;
+  wd.run_ms(2000);  // the ESP32 boots
+  for (int i = 0; i < 4 * 60; i++) wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 0u);
+}
+
+TEST(WdLogic, WD_05_times_run_from_the_reset) {
+  Watchdog wd;
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  EXPECT_EQ(wd.interventions(), 1u);
+  wd.run_ms(100);
+  ASSERT_FALSE(wd.reset_esp());
+  const uint64_t reset_end_us = wd.now_us();
+  // The ESP32 does not come back: a new intervention after 3 s ...
+  wd.run_until_us(reset_end_us + 3000000 - kTickUs);
+  EXPECT_EQ(wd.interventions(), 1u);
+  wd.tick();
+  EXPECT_EQ(wd.interventions(), 2u);
+  // ... and the next reset 30 s after the end of the first.
+  ASSERT_TRUE(wd.run_until_reset_ms(28000));
+  EXPECT_EQ(wd.now_us() - reset_end_us, 30000000u);
+}
+
+TEST(WdLogic, WD_05_heartbeats_within_3s_after_the_reset) {
+  Watchdog wd;
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  wd.run_ms(100);
+  wd.run_ms(2000);  // the ESP32 boots
+  for (int i = 0; i < 4 * 60; i++) wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+  EXPECT_EQ(wd.interventions(), 1u);  // only the outage before the reset
+}
+
+TEST(WdLogic, WD_05_single_valid_heartbeat_restarts_the_times) {
+  // A valid heartbeat at 29 s holds the reset off, even without enable.
+  Watchdog wd;
+  wd.run_ms(29000);
+  wd.heartbeat();
+  EXPECT_FALSE(wd.run_until_reset_ms(29000));
+  EXPECT_TRUE(wd.run_until_reset_ms(2000));
+}
+
+// ---------------------------------------------------------------------------
+// WD-10: both outputs Low from the start.
 
 TEST(WdLogic, WD_10_no_enable_and_no_reset_at_start) {
   wd_state_t state;
@@ -10,4 +532,13 @@ TEST(WdLogic, WD_10_no_enable_and_no_reset_at_start) {
   wd_init(&state);
   EXPECT_FALSE(state.outputs.enable);
   EXPECT_FALSE(state.outputs.reset_esp);
+}
+
+TEST(WdLogic, WD_10_outputs_low_after_power_on_without_heartbeats) {
+  Watchdog wd;
+  for (int i = 0; i < 4 * 29900; i++) {  // until shortly before the reset
+    wd.tick();
+    ASSERT_FALSE(wd.enable());
+    ASSERT_FALSE(wd.reset_esp());
+  }
 }
