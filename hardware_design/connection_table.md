@@ -60,9 +60,9 @@ From the power supply to the fuses. Everything before the branch fuses F2–F6 i
 
 | No. | From | To | Signal / current | Voltage | Relative to | Wiring | Prio | Remarks |
 |---|---|---|---|---|---|---|---|---|
-| A01 | Power supply GST220A12-R7B | X1 panel-mount socket KPJX-PM-4S | 12 V, up to 15 A (fault case 20 A) | 12 V (11.4–12.6 V) | GND | Power DIN plug, locking (E81) | 1 | Pins 1 and 4 plus, pins 2 and 3 minus. Minus = protective earth. Overvoltage protection of the power supply at 105–135 %, i.e. 12.6–16.2 V (datasheet). All parts here tolerate this, the gate of Q1 then sees at most approx. −13 V |
-| A02 | X1 Pin 1 + 4 | X2 plus | `+12V_IN`, 20 A | 12 V | GND | Wire 2.5 mm² (W1), soldered at X1, screwed at X2 | 1 | Connect both plus contacts of X1 at the socket, then one core |
-| A03 | X1 Pin 2 + 3 | X2 minus (star point) | `GND`, 20 A | – | – | Wire 2.5 mm² (W1) | 1 | same as A02 |
+| A01 | Power supply GST220A12-R7B | X1 panel-mount socket KPJX-PM-4S | 12 V, up to 15 A (fault case 20 A) | 12 V (11.4–12.6 V) | GND | Power DIN plug, locking (E81) | 1 | Plug of the power supply (numbers of Meanwell): pins 1 and 4 plus, 2 and 3 minus. **Socket X1 (numbers of Kycon): pins 2 and 4 plus, 1 and 3 minus**, see “X1, pins and polarity” in group A. Minus = protective earth. Overvoltage protection of the power supply at 105–135 %, i.e. 12.6–16.2 V (datasheet). All parts here tolerate this, the gate of Q1 then sees at most approx. −13 V |
+| A02 | X1 socket pins 2 + 4 | X2 plus | `+12V_IN`, 20 A | 12 V | GND | Wire 2.5 mm² (W1), soldered at X1, screwed at X2 | 1 | Socket numbers of Kycon, not those of the plug. **Measure the polarity at the four solder cups before soldering** (“X1, pins and polarity” in group A, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)). Connect both plus contacts of X1 at the socket, then one core |
+| A03 | X1 socket pins 1 + 3 | X2 minus (star point) | `GND`, 20 A | – | – | Wire 2.5 mm² (W1) | 1 | same as A02 |
 | A04 | X2 plus | C1 plus | Buffer | 12 V | GND | Leads directly on X2 | 2 | Bulk capacitor **before** the main switch (E48, E87). Absorbs the charging current of the capacitors behind Q1. Not needed for the display test (Prio 1) |
 | A05 | X2 plus | F1 input | `+12V_IN`, up to 1.5 A | 12 V | GND | Wire 2.5 mm², short | 1 | Sits **before** F1 and is therefore not fused: cross-section for 20 A (E49) |
 | A06 | F1 output | U1 VIN | `+12V_F1`, up to 1.5 A | 12 V | GND | Wire 0.75 mm² onto the pin header of the Pololu | 1 | D36V50F5: header pin 3 A, current on the 12 V side at most approx. 1.5 A |
@@ -81,6 +81,18 @@ From the power supply to the fuses. Everything before the branch fuses F2–F6 i
 | A19 | `+5V` distribution | C2 | Buffer 5 V circuit | 5 V | GND | Leads | 1 | against dips caused by matrix, Wi-Fi and circulation pump |
 
 **Build notes (failure analysis, MA11):** Always use ferrules on stranded wire in screw terminals. Retighten the terminals in the 20 A path after a few days of operation, a loose terminal gets hot without anyone noticing. Write the value of each fuse next to its holder. Check the polarity of the electrolytic capacitors and of the flyback diode before switching on for the first time.
+
+**X1, pins and polarity:** Meanwell (plug) and Kycon (socket) number the four pins differently. On the socket, pins 1 and 4 are diagonal: soldered together by the numbers of the plug they would connect plus to minus. Position of the solder cups by the drawings (“Sources” in [power_supply](power_supply.md#sources)):
+
+1. Look at the socket **from the front**, where the plug goes in, mounting holes at the top and bottom. The round opening has one straight edge, opposite it is the keying notch. Turn the socket so that the notch is on the **left**, and mark the upper mounting hole with a pen.
+2. Turn it around sideways, the marked hole stays at the top. **From the solder side** the cups are now:
+
+| Solder side | left | right |
+|---|---|---|
+| top, at the marked hole: **plus** | pin 4 | pin 2 |
+| bottom: **minus** | pin 3 | pin 1 |
+
+3. **Measure before soldering** (steps in issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)): 12 V between top and bottom, 0 V between the two cups of one pair. The measurement counts, not the drawing: if it differs, do not solder, correct this table first.
 
 **X2 is the distribution point:** The cable from X1 is screwed in at the top, the wires to C1, F1 and Q1 (A04, A05, A11) are soldered to the solder pins of X2 at the bottom. The same at the minus side: signal ground (A07) and power ground (A18) leave the solder pin separately.
 
