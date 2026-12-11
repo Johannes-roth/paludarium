@@ -15,12 +15,12 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 | What | Where | Command |
 |---|---|---|
 | Unit tests of the firmware logic | `src/firmware/test` | `cmake -S . -B build && cmake --build build && ctest --test-dir build --output-on-failure` |
-| Pin header after a change to the connection table | root of the repo | `python3 src/firmware/tools/gen_pins.py` (after `hardware_design/assembly_plan/build.py`, commit both; `--check` only checks) |
+| Pin headers of firmware and watchdog after a change to the connection table | root of the repo | `python3 src/firmware/tools/gen_pins.py` (after `hardware_design/assembly_plan/build.py`, commit both; `--check` only checks) |
 | Build the firmware | `src/firmware` | `idf.py build` (after `. $IDF_PATH/export.sh`) |
 | Flash the firmware and read the console | `src/firmware` | `idf.py -p <port> flash monitor` |
 | Read the console without restarting the ESP32 | `src/firmware` | `idf.py -p <port> monitor --no-reset`: without `--no-reset` the monitor restarts the ESP32 when it connects. Use it as soon as the ATtiny sits in its socket, where every restart switches the loads off and can count toward the lockout (WD-05, WD-06). After a reset over RST and at power-on the line `boot start` is lost (on the breadboard every time), `boot repeat` follows approx. 4 s after the computer has connected again ([firmware README](firmware/README.md#output-on-the-serial-console), #236) |
 | Build the watchdog | `src/watchdog` | `make` and `make size` |
-| Unit tests of the watchdog logic | `src/watchdog` | `make test` |
+| Unit tests of the watchdog logic and the check of its `pins.h` | `src/watchdog` | `make test` |
 | Tests of the click prototype | `src/hmi_prototype` | `for f in tests/*_test.js; do node "$f" \|\| break; done` (Node.js, no installation) |
 | Set the fuses of the watchdog, flash it | `src/watchdog` | `make fuses PORT=<port>` first on a new ATtiny, then `make flash PORT=<port>`: it flashes only if the fuses match (WD-09) |
 
@@ -30,7 +30,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 ## Done
 
-A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog, runs their unit tests and runs the tests of the click prototype in `hmi_prototype/tests/`. Each part runs only when the PR changes it (or the workflow, for the prototype also `project/glossary.md`, for the firmware also `breadboard/` and `connections.json` of the assembly plan), on `main` everything runs. A PR that changes the connection table or the assembly plan also runs `build.py --check` and checks that `connections.json` and `assembly_plan.html` are current (#255). Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.
+A change in `src/` is done when the CI on its PR passes (workflow `CI`, check `ci`): it builds firmware and watchdog, runs their unit tests and runs the tests of the click prototype in `hmi_prototype/tests/`. Each part runs only when the PR changes it (or the workflow, for the prototype also `project/glossary.md`, for the firmware also `breadboard/` and `connections.json` of the assembly plan, for the watchdog also `connections.json`, `firmware/tools/gen_pins.py` and its requirements `watchdog.md`), on `main` everything runs. A PR that changes the connection table or the assembly plan also runs `build.py --check` and checks that `connections.json` and `assembly_plan.html` are current (#255). Build warnings are errors. GitHub does not enforce this: the account has no branch protection for private repos, so the rule holds by itself: nothing goes to `main` directly, and no PR is merged before `ci` passes.
 
 Claude reads the result itself before it reports “done”: `gh api "repos/Johannes-roth/paludarium/actions/runs?head_sha=<sha>"` shows the run of a commit, `…/actions/runs/<id>/jobs` its jobs and steps. The logs themselves are not reachable from claude.ai (the download leads to a host the sandbox does not allow): when a job fails there, repeat its commands from the table above in the sandbox.
 

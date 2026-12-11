@@ -1,17 +1,19 @@
 #!/usr/bin/env python3
-"""Generate the pin header of the firmware from the netlist (issue #237).
+"""Generate the pin headers of firmware and watchdog from the netlist (#237, #256).
 
 The pins are only in the connection table (hardware_design/connection_table.md).
 build.py writes them to hardware_design/assembly_plan/connections.json, and this
-script turns that file into src/firmware/main/include/pins.h, so that the
-connection table and the code cannot differ. Nobody types a GPIO number by hand.
+script turns that file into src/firmware/main/include/pins.h (ESP32 and
+MCP23017) and src/watchdog/pins.h (ATtiny85), so that the connection table and
+the code cannot differ. Nobody types a pin number by hand.
 
-    python3 src/firmware/tools/gen_pins.py          write pins.h
-    python3 src/firmware/tools/gen_pins.py --check  exit 1 if pins.h is not current
+    python3 src/firmware/tools/gen_pins.py          write both headers
+    python3 src/firmware/tools/gen_pins.py --check  exit 1 if one is not current
 
 Only the names of the constants are kept here, keyed by the number of the
-connection in the table. The GPIO numbers, the MCP23017 bits, the priorities and
-the functions come from connections.json. If the table gets a pin with a
+connection in the table (for the ATtiny by the numbers its row of the pinout
+names in the column "Function"). The GPIO numbers, the MCP23017 bits, the
+ATtiny port bits, the priorities and the functions come from connections.json. If the table gets a pin with a
 connection number this list does not know, or a number here is no longer in the
 table, the script stops with an error: then the list is updated, never the
 header by hand.
@@ -28,6 +30,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 NETLIST = ROOT / "hardware_design/assembly_plan/connections.json"
 HEADER = ROOT / "src/firmware/main/include/pins.h"
+WATCHDOG_HEADER = ROOT / "src/watchdog/pins.h"
 
 # Names of the ESP32 GPIOs, by connection number. Matrix lines are named after
 # the HUB75 signal, the color on this panel is in the comment (D01, D03).
@@ -80,8 +83,19 @@ MCP_NAMES = {
     "B11": "kClearLockout",
 }
 
+# Names of the ATtiny85 pins (WD-10), by the connection numbers in the column
+# "Function" of its pinout. PB3 drives two rows (enable B08, feedback B09).
+WATCHDOG_NAMES = {
+    "B08, B09": "PIN_ENABLE",
+    "B10": "PIN_HEARTBEAT",
+    "B11": "PIN_CLEAR_LOCKOUT",
+    "B12": "PIN_RESET_ESP",
+    "B18": "PIN_UNUSED",
+}
+
 ESP32 = "U4"
 MCP = "U5"
+ATTINY = "U2"
 
 
 class NetlistError(Exception):
@@ -148,6 +162,28 @@ def mcp_pins(rows):
     return used
 
 
+def attiny_pins(rows):
+    """The PB pins of the ATtiny. Its pinout has no column "No.": the
+    connection numbers are those its column "Function" names, e.g.
+    "Enable main switch (B08) and feedback (B09)" -> "B08, B09"."""
+    used, other = [], []
+    for row in rows:
+        port = re.match(r"PB([0-5])\b", row["name"].strip())
+        if not port:
+            continue  # VCC, GND
+        numbers = re.findall(r"\b[A-Z]\d{2}\b", row["function"])
+        entry = {
+            "bit": int(port.group(1)),
+            "pin_name": row["name"].strip(),
+            "board_pin": row["pin"],
+            "no": ", ".join(numbers) if numbers else None,
+            "direction": clean(row.get("direction", "")),
+            "function": clean(row["function"]),
+        }
+        (used if numbers else other).append(entry)
+    return used, other
+
+
 def check_names(kind, pins, names):
     numbers = [p["no"] for p in pins]
     missing = sorted(set(numbers) - set(names))
@@ -168,6 +204,41 @@ def check_unique(kind, values):
         if value in seen:
             raise NetlistError(f"{kind}: {value} is used twice")
         seen.add(value)
+
+
+def render_watchdog(netlist):
+    pins = netlist.get("pins", {})
+    if ATTINY not in pins:
+        raise NetlistError(f"connections.json has no pinout of {ATTINY}")
+    used, other = attiny_pins(pins[ATTINY])
+    errors = check_names("ATtiny85", used, WATCHDOG_NAMES)
+    if errors:
+        raise NetlistError("\n".join(errors))
+    check_unique("ATtiny85 port bit", [p["bit"] for p in used])
+
+    out = []
+    w = out.append
+    w("/* GENERATED FILE, do not edit by hand.")
+    w(" * Made by src/firmware/tools/gen_pins.py from hardware_design/assembly_plan/connections.json")
+    w(" * (issue #256). After a change to the table run build.py, then gen_pins.py, and commit both.")
+    w(" *")
+    w(" * WD-10: the pins of the ATtiny85 as bit numbers of port B, after the connection table,")
+    w(" * group B, ATtiny85 pinout. Every constant names its connection rows, the pin of the")
+    w(" * chip, its direction and its function. Directions, levels and pull-ups are set in main.c. */")
+    w("")
+    w("#ifndef WATCHDOG_PINS_H")
+    w("#define WATCHDOG_PINS_H")
+    w("")
+    for p in sorted(used, key=lambda p: p["bit"]):
+        w(f"/* {p['no']} · Pin {p['board_pin']} · {p['pin_name']} · {p['direction']} · {p['function']} */")
+        w(f"#define {WATCHDOG_NAMES[p['no']]} {p['bit']}")
+    w("")
+    w("/* Port pins without a connection, as the table says: */")
+    for p in sorted(other, key=lambda p: p["bit"]):
+        w(f"/*   {p['pin_name']} (pin {p['board_pin']}): {p['function']} */")
+    w("")
+    w("#endif /* WATCHDOG_PINS_H */")
+    return "\n".join(out) + "\n"
 
 
 def render(netlist):
@@ -225,21 +296,25 @@ def main():
     parser.add_argument("--check", action="store_true", help="exit 1 if pins.h is not current")
     args = parser.parse_args()
     try:
-        text = render(json.loads(NETLIST.read_text(encoding="utf-8")))
+        netlist = json.loads(NETLIST.read_text(encoding="utf-8"))
+        headers = [(HEADER, render(netlist)), (WATCHDOG_HEADER, render_watchdog(netlist))]
     except (NetlistError, OSError, json.JSONDecodeError, KeyError) as error:
         print(f"gen_pins.py: {error}", file=sys.stderr)
         return 2
     if args.check:
-        current = HEADER.read_text(encoding="utf-8") if HEADER.exists() else ""
-        if current != text:
-            print(f"gen_pins.py: {HEADER.relative_to(ROOT)} is not current, run src/firmware/tools/gen_pins.py",
+        stale = [path for path, text in headers
+                 if (path.read_text(encoding="utf-8") if path.exists() else "") != text]
+        for path in stale:
+            print(f"gen_pins.py: {path.relative_to(ROOT)} is not current, run src/firmware/tools/gen_pins.py",
                   file=sys.stderr)
+        if stale:
             return 1
-        print("gen_pins.py: pins.h is current")
+        print("gen_pins.py: both pin headers are current")
         return 0
-    HEADER.parent.mkdir(parents=True, exist_ok=True)
-    HEADER.write_text(text, encoding="utf-8")
-    print(f"gen_pins.py: wrote {HEADER.relative_to(ROOT)}")
+    for path, text in headers:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(text, encoding="utf-8")
+        print(f"gen_pins.py: wrote {path.relative_to(ROOT)}")
     return 0
 
 

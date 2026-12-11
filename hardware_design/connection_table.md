@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-12-08
+updated: 2026-12-11
 decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237]
 ---
 # Connection table
@@ -151,7 +151,7 @@ Design and reasoning in [watchdog_main_switch](watchdog_main_switch.md). Here th
 | 3 | PB4 | – | **Reset of the ESP32** (B12) | Output |
 | 4 | GND | GND | GND | – |
 | 5 | PB0 | MOSI | Clear the lockout (B11) | Input |
-| 6 | PB1 | MISO | free (B18) | – |
+| 6 | PB1 | MISO | free (B18) | Output (Low) |
 | 7 | PB2 | SCK | Heartbeat (B10) | Input |
 | 8 | VCC | VCC | `+3V3_WD` | – |
 
