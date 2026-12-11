@@ -21,6 +21,6 @@
 #define PIN_RESET_ESP 4
 
 /* Port pins without a connection, as the table says: */
-/*   PB5 / RESET (pin 1): Reset, stays reset (otherwise no ISP on the Uno) */
+/*   PB5 / RESET (pin 1): Reset, stays reset (otherwise no ISP on the Leonardo) */
 
 #endif /* WATCHDOG_PINS_H */
