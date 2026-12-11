@@ -92,7 +92,7 @@ From the power supply to the fuses. Everything before the branch fuses F2–F6 i
 | top, at the marked hole: **plus** | pin 4 | pin 2 |
 | bottom: **minus** | pin 3 | pin 1 |
 
-3. **Measure before soldering** (steps in issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)): 12 V between top and bottom, 0 V between the two cups of one pair. The measurement counts, not the drawing: if it differs, do not solder, correct this table first.
+3. **Measure before soldering** (steps in issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)): black probe on the bottom right cup (pin 1), red probe on the three others in turn: top right and top left approx. **+12 V**, bottom left approx. 0 V. The sign counts: **−12 V means plus and minus are swapped.** The measurement counts, not the drawing: if anything differs, do not solder, correct this table first.
 
 **X2 is the distribution point:** The cable from X1 is screwed in at the top, the wires to C1, F1 and Q1 (A04, A05, A11) are soldered to the solder pins of X2 at the bottom. The same at the minus side: signal ground (A07) and power ground (A18) leave the solder pin separately.
 
@@ -116,7 +116,7 @@ The outputs of the fuses F2–F6 and the loads behind them are in group G.
 | F6 | Fuse | 2 A T (after measuring possibly 1 A T) | in holder | 2 | |
 | F7 | Fuse circulation pump (5 V side) | 1 A F (fast-acting) | in holder | 3 | E103 |
 | F8 | Fuse matrix (5 V side) | 2.5 A F (fast-acting) | in holder | 1 | E103 |
-| – | Fuse holder (8×) | 5 × 20 PCB mount, pitch 15 mm, with cover: Würth WR-FSH 696106003002, cover 696122003001 (according to Würth 20 A per UL, 6.3 A per VDE, for F2 the check in issue [#202](https://github.com/Johannes-roth/paludarium/issues/202)) | THT | 1 (F1, F8), 2 (F2–F7) | E49, E103. Solder in all positions at the latest with Prio 2. F7 and F8 fast-acting, all others time-delay: the 5 V converter limits a short circuit itself to a few amperes, a time-delay fuse would take too long for that |
+| – | Fuse holder (8×) | 5 × 20 PCB mount, pitch 15 mm, with cover: Würth WR-FSH 696106003002, cover 696122003001 (according to Würth 20 A per UL, 6.3 A per VDE, for F2 the check in issue [#202](https://github.com/Johannes-roth/paludarium/issues/202)) | THT | 1 (F1, F8), 2 (F2–F7) | E49, E103. Solder in all positions at the latest with Prio 2. F7 and F8 fast-acting, all others time-delay: how much current the 5 V converter delivers into a short circuit is not stated (“Sources”, test in issue [#163](https://github.com/Johannes-roth/paludarium/issues/163)), and with little overcurrent a time-delay fuse would take too long |
 | U1 | Buck 12 → 5 V | Pololu D36V50F5 (5.5 A) | Module, pin header | 1 | |
 | C2 | Electrolytic capacitor 5 V circuit | 470 µF / 16 V, 105 °C | radial | 1 | E86 |
 | – | Stranded wire | 0.75 mm², red and black | – | 1 | Bought with the first order, also for all connections with 0.5 mm² (cross-sections are minimum values). 2.5 mm² see W1 |
@@ -805,7 +805,7 @@ The checks for this table are GitHub issues with the label [`breadboard-test`](h
   - Two MOSFETs in parallel, the one meant: input 3.3–20 V, 5–36 V, 15 A, no flyback diode, ground of the input connected to VIN−. At 3.3 V stay below 10 A, at 3.0 V and 10 A the test module got 82 °C warm. [ProtoSupplies](https://protosupplies.com/product/high-power-dual-mosfet-switch-module/)
   - The same design with a schematic drawn from the module: 100 Ω to the gates, 100 kΩ to GND, LED with 1.8 kΩ. The resistors of the ordered modules are different according to the photo (group G), so the pull-down stays **unchecked** until it is measured (issue [#157](https://github.com/Johannes-roth/paludarium/issues/157)). [Codrey](https://www.codrey.com/electronics/dual-mosfet-switch-module/)
   - The listing of the ordered modules ([order list](procurement/order_list.md), section 2) could not be read again, Amazon refuses automatic access: **unchecked**.
-- Alpha & Omega AOD4184A, the MOSFET after which the modules are named, rev. 1.0 of 09/2023 (read on 11.12.2026; whether the modules carry the original is unchecked): threshold 1.7–2.6 V, at most 40 V and ±20 V at the gate, at most 9.5 mΩ at 4.5 V. **No on-resistance is stated below 4.5 V.** Typical curve at 25 °C: approx. 15–20 A at 3.3 V, only approx. 3 A at 3.0 V. [aosmd.com](https://www.aosmd.com/res/datasheets/AOD4184A.pdf)
+- Alpha & Omega AOD4184A, the MOSFET after which the modules are named, rev. 1.0 of 09/2023 (read on 11.12.2026; whether the modules carry the original is unchecked): threshold 1.7–2.6 V, at most 40 V and ±20 V at the gate, at most 9.5 mΩ at 4.5 V. **No on-resistance is stated below 4.5 V.** Typical curve at 25 °C with 5 V across the MOSFET, so not fully on and not a usable switching current: approx. 15–20 A at 3.3 V, only approx. 3 A at 3.0 V. [aosmd.com](https://www.aosmd.com/res/datasheets/AOD4184A.pdf)
 - Elma E33, datasheet 05|21, order code digit 5 (“C” = 32 detents, 16 PPR, 1.5 Ncm, E120): [onlinecomponents.com](https://onlinecomponents.com/upload/globalresourcefiles/elma%20-%20e33.pdf)
 - PUI Audio AT-2440-TWT-R datasheet (21 nF, 1–30 Vp-p, E121): [puiaudio.com](https://api.puiaudio.com/filename/AT-2440-TWT-R.pdf)
 - Adafruit DS3231 Precision RTC (pins, ON LED): [learn.adafruit.com](https://learn.adafruit.com/adafruit-ds3231-precision-rtc-breakout/pinouts)

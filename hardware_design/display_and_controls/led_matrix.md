@@ -139,4 +139,5 @@ Results of the checks on the module. What was still open moved to the firmware, 
 ## Sources
 
 - TI SN74HCT245 (U6, U7), SCLS020H of 12/2022 (read on 11.12.2026): supply 4.5–5.5 V, High at the input from 2.0 V, Low up to 0.8 V, so 3.3 V is a safe High. Output High at least 3.84 V at 4.5 V supply and 6 mA, above the 3.5 V the panel needs. Delay at most 28 ns at 50 pF. DIR High = A → B, OE̅ Low = on, unused inputs to VCC or GND. Inputs and outputs have clamp diodes to VCC (at most 20 mA), which fits the dim panel with unpowered level shifters (“Switching off”). [ti.com](https://www.ti.com/lit/ds/symlink/sn74hct245.pdf)
+
 The sources of the module (datasheets, manufacturer email, test protocols) are in the [data sheet](houkem_p125_panel.md#sources).
