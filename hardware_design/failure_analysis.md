@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E242]
 ---
 # Failure analysis
 
@@ -32,7 +32,7 @@ Gaps found where, without a measure, nobody would have noticed a dangerous fault
 | **Output of the MCP23017 stuck** | Like a shorted switch, but for every load on the expander | MA6 read back the outputs (firmware) |
 | **Wet cable at a 5 V outgoing external connection** (circulation pump, matrix, sensors) | A short circuit in the cable brings down the whole 5 V circuit, including ESP32 and alarm. The 12 V branches have their own fuses, the 5 V outgoing connections do not | MA5 own fuses and resistors (E103) |
 | **Wrong time of day** (coin cell empty, crystal stopped) | The day starts at the wrong time via the fallback time, CO2 can run at night | MA7 no day start via an invalid time (firmware) |
-| **Watchdog hangs with the enable on** (ATtiny) | Like a shorted main switch: silent until the ESP32 hangs once | MA3 (self-test at every start), in between accepted (MA9) |
+| **Watchdog hangs with the enable on** (ATtiny) | Like a shorted main switch: silent until the ESP32 hangs once | MA17 own watchdog timer of the ATtiny (E242) |
 | **Heater or fogger switch shorted** | The water gets warmer until the built-in heater thermostat steps in (in the worst case 28.5 °C), or, with the fogger switch, without limit | MA8 upper limit (E105) |
 | **Peltier switch shorted** (from stage 3) | The water cools all the time, in winter possibly below room temperature | MA12 heat-sink sensor (E106) |
 | **Fogger or circulation pump stopped** (fuse, converter, cable, switch, the device itself; since E104 the plants count) | Without fog the plants die within half a day to a whole day, without circulation animals and filter suffer | MA10 current measurement (E109) |
@@ -164,8 +164,8 @@ Every assembly group has a board of its own, JST-XH cables connect them ([connec
 | FB09 | C3 | short circuit | Gate connected to the drain: Q1 settles at a drain-source voltage near the threshold, is half on and gets hot (FB19). It can no longer be switched off via GPIO15 | firmware: bus voltage of U13 between approx. 1 and 10.5 V, as soon as a load draws current (E140, from Prio 3). GPB6 shows “on”, the self-test sees nothing | every load switch off individually, without load current Q1 does not heat (E140) | ok with E140. Film capacitor, more likely fails open. Until Prio 3 only the CO2 valve hangs behind Q1 (at most approx. 1.4 W) |
 | FB10 | C4 (gate–source) | short circuit | Q1 never turns on | firmware (MA3) | – | ok |
 | FB11 | ATtiny | unpowered, missing, regulator U3 off | main switch off | firmware (feedback GPB3, E75) | pull-down R6, also against GPB3 (E210), BOD (E74) | ok |
-| FB12 | ATtiny | hangs with the enable on | watchdog protection silently missing | at the next start the firmware (MA3, step 2; after a software restart the log entry “Self-test incomplete”, E142), in between nobody | the ESP32 itself switches off as long as it is alive | ok with MA3 at every start, in between accepted (MA9) |
-| FB13 | ATtiny | hangs with the enable off | main switch off | firmware (GPB3), shows lockout | – | ok |
+| FB12 | ATtiny | hangs with the enable on, or its output is stuck High | watchdog protection silently missing | hang: its own watchdog timer within a fraction of a second, then the firmware (GPB3, alarm) (MA17). Output stuck: at the next start the firmware (MA3, step 2; after a software restart the log entry “Self-test incomplete”, E142), in between nobody | hang: main switch off until the next heartbeats. Output stuck: the ESP32 itself switches off as long as it is alive | hang: ok with MA17 (E242). Output stuck: ok with MA3 at every start, in between accepted (MA9) |
+| FB13 | ATtiny | hangs with the enable off | main switch off, with the reset line active also the ESP32 in reset | firmware (GPB3), shows lockout, and its own watchdog timer resets the ATtiny (MA17) | – | ok |
 | FB14 | Heartbeat line (R12) | disconnected | Watchdog resets again and again, then lockout | firmware, alarm | lockout (E45) | ok |
 | FB15 | Feedback (R7) | disconnected | Device wrongly shows lockout | a person | – | accepted (safe) |
 | FB16 | Q4 (reset) | shorted | ESP32 permanently in reset: loads off, but no display, no alarm from the device | alive-signal monitor | main switch off | accepted |
@@ -307,8 +307,9 @@ Every assembly group has a board of its own, JST-XH cables connect them ([connec
 | **MA14** | Control line of the D4184 single-core (only TRIG), do not connect the GND terminal of the control input to signal ground | Assembly | E122, connection table group G |
 | **MA15** | INA219 modules: JST-XH 4-pin in VCC, GND, SCL, SDA with pin 1 in the hole VCC, holes VIN−, VIN+ empty, watch out for solder bridges. Before switching on for the first time, with the cable plugged in, measure continuity from X32 (U13) and X33 (U14) on board G to the holes of the module: pin 1 to VCC, 2 to GND, 3 to SCL, 4 to SDA, and none of the four to VIN− or VIN+. This finds a solder bridge, an offset or turned header and a wrong cable | Assembly | E230 |
 | **MA16** | Matrix without 3.3 V: operating note (disconnect the device briefly, unplug X5, plug it back in, the circulation pump keeps running), plug in the DevKitC only when unpowered | accepted, operating note | E116, connection table D14 |
+| **MA17** | The ATtiny resets itself when its own program hangs: internal watchdog timer, always on through a fuse | Program of the watchdog | E242, [WD-13](../software_design/requirements/watchdog.md#wd-13), [WD-09](../software_design/requirements/watchdog.md#wd-09) |
 
-After the measures, no dangerous consequence is left with “nobody”, except for the deliberately accepted cases: both temperature probes out of the water at the same time (FF02), CO2 valve mechanically open (FG02), watchdog fails between two starts (FB12), 5 V converter passes 12 V through (FA10), dosing pumps swapped at the connector or the hoses despite the labeling (FG39, FG40), heater without water in an almost empty tank (FG18, E216). The circulation pump (FG09) has been monitored since E109.
+After the measures, no dangerous consequence is left with “nobody”, except for the deliberately accepted cases: both temperature probes out of the water at the same time (FF02), CO2 valve mechanically open (FG02), output of the watchdog gets stuck between two starts (FB12), 5 V converter passes 12 V through (FA10), dosing pumps swapped at the connector or the hoses despite the labeling (FG39, FG40), heater without water in an almost empty tank (FG18, E216). The circulation pump (FG09) has been monitored since E109.
 
 **Still open, each waiting for a test or a measurement** (none of them “high”, [15_review_protokoll](../archive/15_review_protokoll.md)): small fuses and hiccup (FA02, AA-01), heat in the enclosure (AA-16), conformal coating (AA-17), leak sensor does not detect a drop (FF15, S4-09). The other proposals from the second look are decided (E140–E150).
 

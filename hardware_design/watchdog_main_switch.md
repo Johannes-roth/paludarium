@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
-decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239]
+decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239, E242]
 ---
 # Watchdog and main switch
 
@@ -125,6 +125,16 @@ That does not depend on the regulator, but on four details of the circuit (E74):
 | **Reset of the ESP32 (EN) via a BC547** (E82) | With it, the ATtiny can only actively pull EN low. Connected directly, an unpowered ATtiny would pull EN to approx. 0.6 V via its protection diode, and the ESP32 would hang in reset permanently: loads off, but also no alarm and no display |
 | **Brown-out detection (BOD) at 2.7 V** | A setting in the ATtiny (fuse BODLEVEL 101), set once during programming, no code. If the voltage falls below 2.7 V (datasheet 2.5–2.9 V, the reset comes before the ATtiny stops working correctly), it holds itself in reset. In reset all pins are open, and the pull-down takes effect. Also covers “supply is shaky”, not just “gone completely” |
 
+### If its own program hangs (E242)
+
+The program of the ATtiny can hang too, e.g. because interference has changed its memory. Its pins then keep their last level: with the enable on, the main switch would stay on although nobody watches the ESP32 any more. With the reset line active, the ESP32 would never start again. That is why the ATtiny has a dead man's switch of its own, its internal **watchdog timer (WDT)**: a counter with its own oscillator that the program has to set back (“feed”) again and again. If it runs out, it resets the ATtiny ([WD-13](../software_design/requirements/watchdog.md#wd-13)).
+
+- **After the reset** everything is as after power-on: all pins are open and the pull-downs switch the main switch off, the program starts and needs a few heartbeats before it enables ([WD-04](../software_design/requirements/watchdog.md#wd-04)). A stored lockout stays, the counter of interventions is lost.
+- **What the ESP32 does:** It sees at GPB3 that the enable is missing although its heartbeats run, switches the loads off and raises the alarm “Watchdog does not enable” ([FW-S11](../software_design/requirements/firmware.md#fw-s11)). It switches them on again by itself only after a while and only a few times a day, so an ATtiny that hangs again and again does not switch the loads on and off endlessly, although its own counter starts at zero each time.
+- **Always on:** The fuse WDTON switches the timer on in hardware, from every start on, and no program can switch it off ([WD-09](../software_design/requirements/watchdog.md#wd-09)). It starts with its shortest time, approx. 16 ms, until the program sets its own. That is the same after every kind of reset, so the start after a hang is the one that runs at every power-on.
+- **Where it is fed:** only in the main loop, after a tick of its time base has gone through the logic and the outputs are written. An interrupt can run on while the main loop hangs, and the main loop can run on while its time base has stopped. At this place both must work. Writing the EEPROM takes approx. 3.4 ms per byte, far less than the time of the timer.
+- **What it does not find:** a program that runs on but decides wrongly, and an ATtiny whose output is defective. For that there is the self-test (E101).
+
 ### Connections to the ESP32 (E74, E75)
 
 | Direction | Line | What happens |
@@ -202,3 +212,4 @@ Rejected are ready-made watchdog ICs in a DIP package such as DS1232, MAX813L an
 ## Sources
 
 - Capacitor at RESET: Microchip, [Connection of RESET Pin on AVR Devices](https://onlinedocs.microchip.com/pr/GUID-F626284A-58F0-4C25-A6F3-0EA5054F3E2B-en-US-6/GUID-B80B25FF-E9D7-4766-B562-DA197B8B938C.html) (from AVR042 “AVR Hardware Design Considerations”): pull-up to VCC, capacitor to GND as extra protection against noise, not with debugWIRE or PDI.
+- Watchdog timer of the ATtiny85: Microchip, [ATtiny25/45/85 datasheet](https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf) (2586Q): own oscillator with nominally 128 kHz, times from 16 ms to 8 s in steps of two, the register starts at 16 ms after every reset (8.4, 8.5). With WDTON programmed always on, the time changes only with a timed sequence (table 8-1). WDTON is bit 4 of the high fuse byte, programmed = 0 (table 20-4). Port pins are open as soon as a reset is active (10.2.1). An EEPROM byte takes 3.4 ms, a write in progress is completed even if a reset comes (chapter 5). The typical curves show 0.110–0.126 MHz (figures 22-38 and 22-39), so the 250 ms are really approx. 260–300 ms; the datasheet gives no limits.
