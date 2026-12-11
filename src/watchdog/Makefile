@@ -39,7 +39,8 @@ LDFLAGS := -mmcu=$(MCU) -Wl,--gc-sections
 SOURCES := main.c logic/wd_logic.c
 BUILD := build
 # pins.h is generated from the netlist (#256), the build stops when it is not
-# current: run src/firmware/tools/gen_pins.py.
+# current: run src/firmware/tools/gen_pins.py. Its --check covers the pin
+# header of the firmware too, so a stale one of either stops this build.
 GEN_PINS := ../firmware/tools/gen_pins.py
 NETLIST := ../../hardware_design/assembly_plan/connections.json
 
