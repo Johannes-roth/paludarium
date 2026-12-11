@@ -18,14 +18,14 @@ target_compile_options(logic_tests PRIVATE -Wall -Wextra -Werror)
 include(GoogleTest)
 gtest_discover_tests(logic_tests)
 
-# Issue #237: main/include/pins.h is generated from the netlist.
+# Issue #237: components/pins/include/pins.h is generated from the netlist.
 # pins_header_current fails when it is not current, pins_header_compiles
 # checks that it is valid C++.
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME pins_header_current
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/gen_pins.py --check)
 add_executable(pins_header_compiles pins_header_compiles.cpp)
-target_include_directories(pins_header_compiles PRIVATE ../main/include)
+target_include_directories(pins_header_compiles PRIVATE ../components/pins/include)
 target_compile_options(pins_header_compiles PRIVATE -Wall -Wextra -Werror)
 add_test(NAME pins_header_compiles COMMAND pins_header_compiles)
 # The header against the connection rows, the names against their functions,

@@ -385,6 +385,31 @@ TEST(Mcp23017Reading, FW_S27_every_bit_of_iocon_is_detected) {
   }
 }
 
+TEST(Mcp23017Reading, FW_S27_command_lost_to_a_disturbed_iocon_is_detected) {
+  // IOCON turns over between a reading and the next command. With BANK = 1 the
+  // command reaches other registers: "valve closed" never arrives at OLATA,
+  // and the value for port B sets BANK back, so that IOCON looks right again.
+  // The next reading must see either the valve or IOCON.
+  for (int iocon = 2; iocon < 256; iocon += 2) {
+    for (std::uint16_t before : {std::uint16_t{0}, kAllOutputs, mask(kGpa0)}) {
+      for (std::uint16_t command : {std::uint16_t{0}, kAllOutputs, mask(kGpa0)}) {
+        SCOPED_TRACE(iocon);
+        Running r;
+        ASSERT_TRUE(r.driver.write_outputs(before));
+        r.chip.disturb(IOCON, static_cast<std::uint8_t>(iocon));
+        ASSERT_TRUE(r.driver.write_outputs(command));
+        bool as_commanded = true;
+        for (int pin : kOutputPins) {
+          if (r.chip.drives_high(pin) != ((command >> pin & 1) != 0)) as_commanded = false;
+        }
+        const Reading reading = r.driver.read_and_compare();
+        ASSERT_TRUE(reading.bus_ok);
+        if (!as_commanded || r.chip.reg(IOCON) != 0) EXPECT_FALSE(reading.ok());
+      }
+    }
+  }
+}
+
 TEST(Mcp23017Reading, FW_S27_chip_that_reset_itself_is_detected) {
   // FC08: its outputs are inputs then, the loads off.
   Running r;

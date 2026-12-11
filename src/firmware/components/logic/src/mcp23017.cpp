@@ -116,8 +116,9 @@ Reading Mcp23017::read_and_compare() {
   result.set_up = set_up_;
 
   // IOCON first, because with IOCON.BANK = 1 every other address is wrong.
-  // With BANK = 0 the register read here is GPINTENB, which set_up() wrote
-  // to 0.
+  // With BANK = 0 the register read here is GPINTENB, which set_up() wrote to
+  // 0. If its bit 7 turned over instead, it is reported as IOCON all the same:
+  // the chip was disturbed and needs a new set-up either way.
   std::uint8_t iocon_if_bank_set = 0;
   if (!bus_.read(kIoconIfBankSet, &iocon_if_bank_set, 1)) return result;
   if ((iocon_if_bank_set & kBankBit) != 0) {
