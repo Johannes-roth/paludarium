@@ -37,8 +37,9 @@ struct Reading {
   // Every register was read. False: an I²C error, nothing else here counts.
   bool bus_ok = false;
 
-  // The last set_up() succeeded. False: nothing below can be trusted to be
-  // complete (e.g. IPOL is not read here), so the reading is never ok().
+  // The last set_up() succeeded. False: the registers may still hold old
+  // values that a reading cannot see all of (e.g. GPINTEN is not compared),
+  // so the reading is never ok().
   bool set_up = false;
 
   // IOCON is not at its default (FW-S05).
@@ -51,10 +52,14 @@ struct Reading {
   // Pins whose internal pull-up is on and must be off, or the other way
   // round (GPPU).
   std::uint16_t pull_up_deviates = 0;
+  // Pins whose input reads inverted (IPOL, E247): e.g. a wet leak sensor
+  // would read dry.
+  std::uint16_t polarity_deviates = 0;
 
   // The levels of the inputs, 1 = High, the bits of the outputs are 0. Empty
   // when they cannot be trusted: after an I²C error, without a complete
-  // set-up or with a wrong configuration (e.g. with a pull-up on GPB3 it can read "enabled", E210).
+  // set-up or with a wrong configuration (e.g. with a pull-up on GPB3 it can
+  // read "enabled", E210, with IPOL set at GPB2 a wet leak reads dry, E247).
   std::optional<std::uint16_t> inputs;
 
   // Every pin with a deviation, to name them in the alarm (FW-S27).
