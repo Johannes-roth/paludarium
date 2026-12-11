@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-12
 
-- **New** (issue #387): [FW-H06](../software_design/requirements/firmware.md#fw-h06), one event per press of the encoder push button, with its debounce and no press for a button down at the start, as the code of PR #388 does; [encoder](../hardware_design/display_and_controls/encoder.md) points to it.
+- **New** (issue #387): [FW-H06](../software_design/requirements/firmware.md#fw-h06) and [E251](decisions.md), one event per press of the encoder push button, with its debounce and no press for a button down at the start, as the code of PR #388 does; [encoder](../hardware_design/display_and_controls/encoder.md) points to it.
 
 ## 2026-12-11
 
