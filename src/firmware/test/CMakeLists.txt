@@ -11,7 +11,7 @@ enable_testing()
 
 add_subdirectory(../components/logic logic)
 
-add_executable(logic_tests console_line_test.cpp matrix_test.cpp mcp23017_test.cpp)
+add_executable(logic_tests console_line_test.cpp encoder_test.cpp matrix_test.cpp mcp23017_test.cpp)
 target_link_libraries(logic_tests PRIVATE logic GTest::gtest_main)
 target_compile_options(logic_tests PRIVATE -Wall -Wextra -Werror)
 
