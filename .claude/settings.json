@@ -11,7 +11,33 @@
       "Bash(*openocd*)",
       "Bash(*idf.py *gdb*)",
       "Bash(*espefuse*)",
-      "Bash(*idf.py *efuse*)"
+      "Bash(*idf.py *efuse*)",
+      "Bash(*git push*main*)"
+    ],
+    "allow": [
+      "mcp__terminal__read_terminal",
+      "Bash(python3 .github/tools/check_links.py)",
+      "Bash(python3 test/check_panic_hook_test.py)",
+      "mcp__ccd_pr__get_status",
+      "Bash(python3 src/firmware/tools/gen_pins.py --check)",
+      "Bash(python3 src/watchdog/test/pins_header_test.py)",
+      "Bash(python3 test/check_config_test.py)",
+      "mcp__Claude_Browser__read_console_messages",
+      "Bash(python3 hardware_design/assembly_plan/build.py)",
+      "Bash(python3 hardware_design/assembly_plan/build.py --check)",
+      "Bash(source ~/.espressif/tools/activate_idf_v6.0.2.sh)",
+      "Bash(source ~/.espressif/tools/activate_idf_v6.0.2.sh *)",
+      "Bash(idf.py build)",
+      "Bash(idf.py -B * build)",
+      "Bash(cmake -S *)",
+      "Bash(cmake --build *)",
+      "Bash(ctest *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push origin claude/*)",
+      "Bash(git push -q origin claude/*)",
+      "Bash(git push -u origin claude/*)",
+      "Bash(git push -q -u origin claude/*)"
     ]
   }
 }
