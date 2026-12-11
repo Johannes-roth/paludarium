@@ -139,14 +139,14 @@ Design and reasoning in [watchdog_main_switch](watchdog_main_switch.md). Here th
 | B15 | `+5V` | U3 VIN (Pin 2) | Supply watchdog, a few mA | 5 V | GND | soldered | 2 | C6 (1 µF) VIN → GND |
 | B16 | U3 VOUT (Pin 3) | ATtiny VCC (Pin 8) | `+3V3_WD` | 3.3 V | GND | soldered | 2 | C7 (1 µF) VOUT → GND, C5 (100 nF) VCC → GND directly at pin 8/pin 4 |
 | B17 | U3 GND (Pin 1), ATtiny GND (Pin 4) | GND | | – | – | soldered | 2 | |
-| B18 | ATtiny PB1 (Pin 6) | – | free | – | – | – | Spare | MISO when programming on the Uno. Set as output Low in the firmware |
+| B18 | ATtiny PB1 (Pin 6) | – | free | – | – | – | Spare | MISO when programming on the Leonardo (E239). Set as output Low in the firmware |
 | B20 | `+12V_SW` | R63 (27 kΩ) → X25 → MCP23017 GPB6 | Feedback: voltage behind the main switch, High = on | 12 V → 3.3 V | GND | X25 | 2 | E101. R64 (10 kΩ) GPB6 → GND, C16 (100 nF) GPB6 → GND, both on board C: a pulled X25 reads “off”, and only the 27 kΩ of R63 hang on the connector, never 12 V directly (E229). At 12.6 V the input sees 3.4 V, at 11.4 V still 3.1 V (threshold 2.64 V). Self-test in 5 steps ([failure analysis](failure_analysis.md), MA3). The divider discharges the capacitors behind Q1 within a few seconds after switch-off |
 
 **ATtiny85, pinout (E88):**
 
 | Pin | Name | ISP function | Function | Direction |
 |---|---|---|---|---|
-| 1 | PB5 / RESET | RESET | Reset, stays reset (otherwise no ISP on the Uno) | – |
+| 1 | PB5 / RESET | RESET | Reset, stays reset (otherwise no ISP on the Leonardo) | – |
 | 2 | PB3 | – | **Enable** main switch (B08) and feedback (B09) | Output |
 | 3 | PB4 | – | **Reset of the ESP32** (B12) | Output |
 | 4 | GND | GND | GND | – |
@@ -155,7 +155,7 @@ Design and reasoning in [watchdog_main_switch](watchdog_main_switch.md). Here th
 | 7 | PB2 | SCK | Heartbeat (B10) | Input |
 | 8 | VCC | VCC | `+3V3_WD` | – |
 
-The two outputs are on pins the ISP does not use (E88). The ATtiny is programmed only outside the circuit on the Arduino Uno, the power board has no ISP header (E85, E216). **Never connect the Uno (5 V) in the circuit.** Clock: internal oscillator, so PB3 and PB4 are free. Fuses: BOD 2.7 V (E74).
+The two outputs are on pins the ISP does not use (E88). The ATtiny is programmed only outside the circuit on the Arduino Leonardo (E239), the power board has no ISP header (E216). **Never connect the Leonardo (5 V) in the circuit.** Clock: internal oscillator, so PB3 and PB4 are free. Fuses: BOD 2.7 V (E74).
 
 **Build note flashing (E114):** Before every flashing or debugging of the ESP32 over USB, take the ATtiny out of its socket and put it back in afterwards. The same as long as the firmware does not send heartbeats yet. **Pull and insert the ATtiny only without power**, like the DevKitC (D14): under power the leads make contact in random order, and inserted the wrong way round, plus and minus are swapped. Flashing itself is done with the power supply plugged in (A09). Order: power supply off, pull the ATtiny, check that the minus line at X1 is firmly connected (A03, otherwise the return current flows unnoticed over the USB cable and the PC, E216), power supply on, flash, power supply off, insert the ATtiny (mind the notch, pin 1 is marked next to the socket on the power board, E158), power supply on. Without the ATtiny the main switch stays off (R6, also if a firmware error drives GPB3 High, E210) and there is no reset (R10). Loads can be tested only with the ATtiny inserted. OTA updates over Wi-Fi do not need this.
 

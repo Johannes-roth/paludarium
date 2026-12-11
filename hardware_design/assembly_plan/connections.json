@@ -8112,7 +8112,7 @@
    "wiring": "–",
    "prio": "Spare",
    "prio_text": "Spare",
-   "remarks": "MISO when programming on the Uno. Set as output Low in the firmware",
+   "remarks": "MISO when programming on the Leonardo (E239). Set as output Low in the firmware",
    "parts": [
     "U2"
    ],
@@ -27701,7 +27701,7 @@
     "pin": "1",
     "name": "PB5 / RESET",
     "isp": "RESET",
-    "function": "Reset, stays reset (otherwise no ISP on the Uno)",
+    "function": "Reset, stays reset (otherwise no ISP on the Leonardo)",
     "direction": "–"
    },
    {

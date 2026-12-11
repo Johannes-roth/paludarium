@@ -23,7 +23,8 @@ LFUSE := 0xE2
 HFUSE := 0xDD
 EFUSE := 0xFF
 
-# Arduino Uno as ISP (E85).
+# Arduino Leonardo as ISP (E239), sketch ArduinoISP: speaks STK500v1 at
+# 19200 baud like the Uno.
 PROGRAMMER := stk500v1
 BAUD := 19200
 
