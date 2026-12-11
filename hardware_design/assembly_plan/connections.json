@@ -7147,7 +7147,7 @@
    "wiring": "Wire 2.5 mm² (W1), soldered at X1, screwed at X2",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "Socket numbers of Kycon, not those of the plug. **Measure the polarity at the four solder cups before soldering** (“X1, pins and polarity” in group A, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)). Connect both plus contacts of X1 at the socket, then one core",
+   "remarks": "Socket numbers of Kycon, not those of the plug. **Measure the polarity at the four solder cups before soldering** (“X1, pins and polarity” in group A, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)). Connect both plus contacts of X1 at the socket, then one core: split core, point 4 in “X1, pins and polarity”",
    "parts": [
     "X1",
     "X2"
