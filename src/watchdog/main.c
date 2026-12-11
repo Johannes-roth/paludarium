@@ -2,13 +2,15 @@
  *
  * Only this file touches registers, the logic is in logic/ (E225): every
  * WD_TICK_US the main loop hands the level at PB2, the number of changes
- * there and the level at PB0 to wd_tick(), writes its outputs to PB3 and PB4
- * and stores the lockout in the EEPROM when it has changed. */
+ * there and the level at PB0 to wd_tick(), writes its outputs to PB3 and PB4,
+ * stores the lockout in the EEPROM when it has changed and feeds the
+ * watchdog timer of the ATtiny (WD-13). */
 
 #include <avr/eeprom.h>
 #include <avr/interrupt.h>
 #include <avr/io.h>
 #include <avr/sleep.h>
+#include <avr/wdt.h>
 #include <stdbool.h>
 #include <stdint.h>
 
@@ -53,6 +55,25 @@ ISR(TIMER0_COMPA_vect) {
   if (ticks_due < UINT8_MAX) ticks_due++;
 }
 
+/* WD-13, E242: the watchdog timer of the ATtiny resets it after approx.
+ * 250 ms (WDP2, nominal) without being fed, with a reset and never with its
+ * interrupt (WDIE 0). The fuse WDTON keeps it on from every start (WD-09),
+ * WDE 1 switches it on even if the fuse was forgotten. Changing the time
+ * needs the timed sequence of the datasheet: WDCE and WDE together, then
+ * within 4 cycles the new value without WDCE. Written here instead of
+ * wdt_enable() of avr-libc, which also feeds the timer: the program feeds it
+ * at one place only, in the main loop. Interrupts are still off after the
+ * start, the asm keeps both writes 1 cycle apart. */
+static void set_watchdog_time(void) {
+  __asm__ __volatile__(
+      "out %[wdtcr], %[change]\n\t"
+      "out %[wdtcr], %[value]\n\t"
+      :
+      : [wdtcr] "I"(_SFR_IO_ADDR(WDTCR)),
+        [change] "r"((uint8_t)(_BV(WDCE) | _BV(WDE))),
+        [value] "r"((uint8_t)(_BV(WDE) | _BV(WDP2))));
+}
+
 static void write_outputs(const wd_outputs_t *outputs) {
   uint8_t port = 0; /* WD-10: no internal pull-ups, PB1 Low */
   if (outputs->enable) port |= _BV(PIN_ENABLE);
@@ -60,7 +81,45 @@ static void write_outputs(const wd_outputs_t *outputs) {
   PORTB = port;
 }
 
+#ifdef WD_TEST_HANG
+/* Only in the test builds of WD-13 for the breadboard (make hang-test), never
+ * in build/watchdog.hex: the program hangs on purpose in the first tick in
+ * which PB0 is High after it was Low since the start, while PB3 or PB4 is
+ * High or the watchdog is locked out. The watchdog timer must then reset it.
+ * A High at PB0 that is already there at the start does not hang it again. */
+#define WD_HANG_LOOP 1  /* endless loop, the interrupts run on */
+#define WD_HANG_SLEEP 2 /* timer 0 stops, the main loop sleeps on */
+#if WD_TEST_HANG != WD_HANG_LOOP && WD_TEST_HANG != WD_HANG_SLEEP
+#error "WD_TEST_HANG is 1 (loop) or 2 (sleep)"
+#endif
+static void test_hang(const wd_state_t *state) {
+  static bool pb0_was_low;
+  bool pb0 = (PINB & _BV(PIN_CLEAR_LOCKOUT)) != 0;
+  if (!pb0) {
+    pb0_was_low = true;
+    return;
+  }
+  if (!pb0_was_low) return;
+  if (!state->outputs.enable && !state->outputs.reset_esp && !state->lockout)
+    return;
+#if WD_TEST_HANG == WD_HANG_LOOP
+  for (;;) {
+  }
+#else
+  TCCR0B = 0;
+  cli();
+  ticks_due = 0;
+  sei();
+#endif
+}
+#endif
+
 int main(void) {
+  /* WD-13: the time of the watchdog timer before everything else. With
+   * WDTON the timer runs with 16 ms from every reset on, the start code of
+   * avr-libc before main() needs a few us of it. */
+  set_watchdog_time();
+
   /* WD-10: the levels first, then the directions, so that no output is
    * High for a moment. */
   static const wd_outputs_t outputs_off = {.enable = false, .reset_esp = false};
@@ -129,5 +188,14 @@ int main(void) {
     if (wd_eeprom_write_due(&state, eeprom_is_ready(), &eeprom)) {
       eeprom_write_byte(&eeprom_lockout, eeprom);
     }
+
+#ifdef WD_TEST_HANG
+    test_hang(&state);
+#endif
+
+    /* WD-13: the only place that feeds the watchdog timer: once per tick,
+     * after the logic and the outputs. Waiting for the next tick above
+     * does not feed it, so a stopped time base resets the ATtiny too. */
+    wdt_reset();
   }
 }

@@ -8,6 +8,11 @@
 #                                          them back, first on a new ATtiny
 #   make flash PORT=/dev/cu.usbmodemXXXX   write the program (Arduino as ISP,
 #                                          E85), only if the fuses match
+#   make hang-test                         build the two test builds of WD-13
+#                                          that hang on purpose (README)
+#   make flash-hang-test HANG=loop PORT=/dev/cu.usbmodemXXXX
+#                                          write one of them (HANG=loop or
+#                                          sleep), only if the fuses match
 #
 # Flashing and fuses only with the ATtiny in the programmer, never in the
 # circuit (WD-11).
@@ -16,11 +21,13 @@ MCU := attiny85
 # WD-09: internal oscillator at 8 MHz.
 F_CPU := 8000000UL
 
-# WD-09: low 0xE2 = internal 8 MHz, CKDIV8 off. high 0xDD = BODLEVEL 101
-# (2.7 V), RESET stays the reset pin, ISP (SPIEN) on, EEPROM not kept on a
-# chip erase. extended 0xFF = no self-programming, no bootloader (WD-11).
+# WD-09: low 0xE2 = internal 8 MHz, CKDIV8 off. high 0xCD = BODLEVEL 101
+# (2.7 V), watchdog timer always on (WDTON programmed, WD-13, E242), EEPROM
+# not kept on a chip erase (EESAVE not programmed, E244), ISP (SPIEN) on,
+# debugWIRE off, RESET stays the reset pin. extended 0xFF = no
+# self-programming, no bootloader (WD-11).
 LFUSE := 0xE2
-HFUSE := 0xDD
+HFUSE := 0xCD
 EFUSE := 0xFF
 
 # Arduino Leonardo as ISP (E239), sketch ArduinoISP at 19200 baud. Type
@@ -47,9 +54,11 @@ BUILD := build
 GEN_PINS := ../firmware/tools/gen_pins.py
 NETLIST := ../../hardware_design/assembly_plan/connections.json
 
-.PHONY: all size test flash fuses clean check-port
+.PHONY: all size test flash fuses hang-test flash-hang-test clean check-port check-hang
 
-all: $(BUILD)/watchdog.hex
+# The test builds of WD-13 are built every time too, so that the CI builds
+# them with the same flags.
+all: $(BUILD)/watchdog.hex hang-test
 
 # The Makefile is a prerequisite: a change to F_CPU or the flags rebuilds.
 $(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h pins.h $(GEN_PINS) $(NETLIST) Makefile | $(BUILD)
@@ -57,6 +66,20 @@ $(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h pins.h $(GEN_PINS) $(NETLIST)
 	$(CC) $(CFLAGS) $(SOURCES) $(LDFLAGS) -o $@
 
 $(BUILD)/watchdog.hex: $(BUILD)/watchdog.elf
+	$(OBJCOPY) -O ihex -R .eeprom $< $@
+
+# WD-13: test builds for the breadboard that hang on purpose (README), each in
+# a file of its own, so that make flash never writes one of them.
+HANG_loop := 1
+HANG_sleep := 2
+hang-test: $(BUILD)/watchdog_hang_loop.hex $(BUILD)/watchdog_hang_sleep.hex
+.SECONDARY: $(BUILD)/watchdog_hang_loop.elf $(BUILD)/watchdog_hang_sleep.elf
+
+$(BUILD)/watchdog_hang_%.elf: $(SOURCES) logic/wd_logic.h pins.h $(GEN_PINS) $(NETLIST) Makefile | $(BUILD)
+	python3 $(GEN_PINS) --check
+	$(CC) $(CFLAGS) -DWD_TEST_HANG=$(HANG_$*) $(SOURCES) $(LDFLAGS) -o $@
+
+$(BUILD)/watchdog_hang_%.hex: $(BUILD)/watchdog_hang_%.elf
 	$(OBJCOPY) -O ihex -R .eeprom $< $@
 
 $(BUILD):
@@ -73,13 +96,25 @@ test:
 check-port:
 	@test -n "$(PORT)" || (echo "PORT is missing, e.g. make flash PORT=/dev/cu.usbmodem1101" && false)
 
+check-hang:
+	@test "$(HANG)" = loop -o "$(HANG)" = sleep || (echo "HANG is loop or sleep, e.g. make flash-hang-test HANG=loop PORT=/dev/cu.usbmodem1101" && false)
+
 # WD-09: the program is written only to an ATtiny whose fuses match. A new
 # ATtiny runs at 1 MHz (CKDIV8 on) and without brown-out detection: with the
 # program built for 8 MHz every time of the watchdog would be 8 times longer.
-flash: $(BUILD)/watchdog.hex check-port
-	$(AVRDUDE) -U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m \
+# An ATtiny with the fuses of before WD-13 (high 0xDD) does not match either.
+VERIFY_FUSES = $(AVRDUDE) -U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m \
 	  || (echo "Not flashed: the fuses do not match WD-09 or the ATtiny does not answer. On a new ATtiny first: make fuses PORT=$(PORT)" && false)
+
+flash: $(BUILD)/watchdog.hex check-port
+	$(VERIFY_FUSES)
 	$(AVRDUDE) -U flash:w:$<:i
+
+# WD-13: a test build, for the breadboard only. Afterwards make flash.
+flash-hang-test: check-hang check-port $(BUILD)/watchdog_hang_$(HANG).hex
+	$(VERIFY_FUSES)
+	$(AVRDUDE) -U flash:w:$(BUILD)/watchdog_hang_$(HANG).hex:i
+	@echo "Test build of WD-13 ($(HANG)) written. Write the program again afterwards: make flash PORT=$(PORT)"
 
 # WD-09: write the fuses, then read them back in a second run and compare.
 fuses: check-port

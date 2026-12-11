@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Program of the watchdog (ATtiny85) in code: how the folder is laid out (main.c with the registers, the logic without registers, unit tests with a simulated clock, the pin header generated from the connection table, fuses in the Makefile), how a tick works, how the lockout is stored in the EEPROM, and what the program does (heartbeat, enable, reset of the ESP32, lockout and clearing it)."
-decisions: [E45, E75, E145, E199, E222, E225, E240, E241, E244, E245, E246]
+description: "Program of the watchdog (ATtiny85) in code: how the folder is laid out (main.c with the registers, the logic without registers, unit tests with a simulated clock, the pin header generated from the connection table, fuses in the Makefile), how a tick works, how the lockout is stored in the EEPROM, how the internal watchdog timer guards the program and how its test builds for the breadboard work, and what the program does (heartbeat, enable, reset of the ESP32, lockout and clearing it)."
+decisions: [E45, E75, E145, E199, E222, E225, E240, E241, E242, E243, E244, E245, E246]
 ---
 # Watchdog
 
@@ -12,12 +12,12 @@ The program of the ATtiny85, plain C with avr-gcc and avr-libc, without an Ardui
 
 | File | What |
 |---|---|
-| `main.c` | The only file with registers: pins, timer 0, the pin change interrupt at PB2, the EEPROM, the main loop, sleeping in between (E225) |
+| `main.c` | The only file with registers: the watchdog timer of the ATtiny, pins, timer 0, the pin change interrupt at PB2, the EEPROM, the main loop, sleeping in between (E225) |
 | `logic/wd_logic.h`, `logic/wd_logic.c` | The logic without registers, also builds on the computer. Every constant and check names its requirement |
 | `test/wd_logic_test.cpp` | Unit tests of the logic with GoogleTest and a simulated clock, every test named after its requirement (`WD_01_…`) |
 | `test/pins_header_test.py` | Checks `pins.h` against the connection rows |
 | `pins.h` | Generated from the connection table by `src/firmware/tools/gen_pins.py` (#256), not edited by hand |
-| `Makefile` | Build, unit tests, size, and the fuses of WD-09 with writing, reading back and checking before flashing |
+| `Makefile` | Build, unit tests, size, the fuses of WD-09 with writing, reading back and checking before flashing, and the test builds of WD-13 |
 
 ## How a tick works
 
@@ -28,6 +28,37 @@ Timer 0 gives a tick every 250 µs (`WD_TICK_US`). The pin change interrupt coun
 One byte in the EEPROM holds the lockout (WD-07): 0xFF “no lockout”, which is also the erased state of a new ATtiny, 0x00 “locked out”. Every other value counts as a lockout: locking out only turns bits from 1 to 0 and clearing only from 0 to 1, so a write cut off by a power loss leaves the old value, the new one or a mix, and a mix reads as a lockout. It is as if the power had failed just before or just after the write. This holds as long as the bits read the same every time: a bit cut off halfway could be weak and read differently later, then a stored lockout could be lost at a later start. Until it is cleared, the program does not write such a byte again (WD-07: only when locking out and when clearing). The user has accepted this rare case, the code stays as it is (E246).
 
 After every tick `wd_eeprom_write_due()` says whether the byte has to be written, once per lockout and once per clearing. `main.c` only starts the write: it takes a few ms and runs by itself, while timer, interrupt and main loop go on, so no heartbeat is lost. `make flash` erases the EEPROM too and with it a lockout, because the fuse EESAVE is not set. The user has accepted that (E244).
+
+## The fuses
+
+`make fuses` writes them and reads them back, `make flash` writes the program only to an ATtiny whose fuses match (WD-09):
+
+| Fuse | Value | What |
+|---|---|---|
+| low | 0xE2 | internal oscillator at 8 MHz, CKDIV8 off |
+| high | 0xCD | brown-out detection at 2.7 V (BODLEVEL 101), watchdog timer always on (WDTON, WD-13), EEPROM not kept on a chip erase (EESAVE off, E244), ISP on, RESET stays the reset pin |
+| extended | 0xFF | no self-programming, no bootloader (WD-11) |
+
+An ATtiny that got the fuses before WD-13 (high 0xDD, without WDTON) no longer matches: `make flash` refuses it until `make fuses` has written them again.
+
+## The watchdog timer of the ATtiny
+
+If the program of the ATtiny itself hangs, its internal watchdog timer resets it after approx. 250 ms (WD-13, E242). The fuse WDTON keeps the timer on from every start, so no faulty program can switch it off. The first step of `main()` sets the time to 250 ms, with a reset and without its interrupt, and writes the bit WDE with it, so that the timer also runs on an ATtiny whose fuse was forgotten. It does not use `wdt_enable()` of avr-libc, which also feeds the timer.
+
+The timer is fed at one place only: at the end of the main loop, once per tick, after the logic, the outputs and the EEPROM. Waiting for the next tick does not feed it, so a time base that stopped resets the ATtiny as well as a loop that never ends. After the reset the ATtiny starts as after power-on: both outputs Low, the enable only after 3 valid heartbeats, a stored lockout stays, the counter of interventions is lost (it is in RAM, WD-07). The pull-down at the base of the transistor holds the main switch off while the pins are open (E74). Such a reset is not counted and not stored.
+
+## Test builds of WD-13
+
+WD-13 is proved on the breadboard with programs that hang on purpose. `make hang-test` builds two of them, each in a file of its own, `make flash` never writes one:
+
+| Build | How it hangs |
+|---|---|
+| `build/watchdog_hang_loop.hex` | an endless loop, the interrupts run on |
+| `build/watchdog_hang_sleep.hex` | timer 0 stops, the main loop sleeps on and wakes only for changes at PB2 |
+
+Both work like the program until the first tick in which PB0 is High, after it was Low since the start, and PB3 or PB4 is High or the watchdog is locked out: in that tick they hang, after the outputs are written. A High at PB0 that is already there at the start does not hang them again, so after the reset the test build runs normally until PB0 goes Low and High again. PB0 is the line that clears the lockout: on the breadboard a wire to 3.3 V instead of the MCP23017.
+
+`make flash-hang-test HANG=loop PORT=<port>` (or `HANG=sleep`) writes one of them, only if the fuses match. Afterwards `make flash PORT=<port>` writes the program again.
 
 ## What it does
 
