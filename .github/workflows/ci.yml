@@ -50,7 +50,10 @@ jobs:
           # sketches are checked against pins.h (pins_header_test.py, #255).
           firmware=$(echo "$changed" | grep -c -e '^src/firmware/' -e '^src/breadboard/' \
                      -e '^hardware_design/assembly_plan/connections\.json$' || true)
-          watchdog=$(echo "$changed" | grep -c '^src/watchdog/' || true)
+          # The pins.h of the watchdog is generated from connections.json by
+          # gen_pins.py of the firmware (#256).
+          watchdog=$(echo "$changed" | grep -c -e '^src/watchdog/' -e '^src/firmware/tools/gen_pins\.py$' \
+                     -e '^hardware_design/assembly_plan/connections\.json$' || true)
           # tests/type_test.js reads the interface texts of the glossary.
           hmi=$(echo "$changed" | grep -c -e '^src/hmi_prototype/' -e '^project/glossary\.md$' || true)
           # build.py reads the connection table and the priorities of the

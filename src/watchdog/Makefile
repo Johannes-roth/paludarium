@@ -1,7 +1,8 @@
 # Program of the watchdog, ATtiny85, plain C with avr-gcc (E222).
 #
 #   make            build build/watchdog.hex (warnings are errors)
-#   make test       unit tests of the logic on the computer (E225)
+#   make test       unit tests of the logic on the computer (E225) and the
+#                   check that pins.h is current (#256)
 #   make size       how much flash and RAM the program uses
 #   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09), first on a
 #                                          new ATtiny
@@ -37,13 +38,18 @@ LDFLAGS := -mmcu=$(MCU) -Wl,--gc-sections
 
 SOURCES := main.c logic/wd_logic.c
 BUILD := build
+# pins.h is generated from the netlist (#256), the build stops when it is not
+# current: run src/firmware/tools/gen_pins.py.
+GEN_PINS := ../firmware/tools/gen_pins.py
+NETLIST := ../../hardware_design/assembly_plan/connections.json
 
 .PHONY: all size test flash fuses clean check-port
 
 all: $(BUILD)/watchdog.hex
 
 # The Makefile is a prerequisite: a change to F_CPU or the flags rebuilds.
-$(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h Makefile | $(BUILD)
+$(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h pins.h $(GEN_PINS) $(NETLIST) Makefile | $(BUILD)
+	python3 $(GEN_PINS) --check
 	$(CC) $(CFLAGS) $(SOURCES) $(LDFLAGS) -o $@
 
 $(BUILD)/watchdog.hex: $(BUILD)/watchdog.elf

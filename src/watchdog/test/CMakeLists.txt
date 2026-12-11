@@ -20,3 +20,13 @@ target_compile_options(wd_logic_tests PRIVATE -Wall -Wextra -Werror)
 
 include(GoogleTest)
 gtest_discover_tests(wd_logic_tests)
+
+# Issue #256: pins.h is generated from the netlist. WD_10_pins_header_current
+# fails when it (or the pin header of the firmware) is not current,
+# WD_10_pins_header_test checks it against the connection rows and the
+# generator on small netlists.
+find_package(Python3 REQUIRED COMPONENTS Interpreter)
+add_test(NAME WD_10_pins_header_current
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/tools/gen_pins.py --check)
+add_test(NAME WD_10_pins_header_test
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pins_header_test.py)

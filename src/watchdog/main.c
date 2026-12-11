@@ -9,13 +9,11 @@
 #include <avr/sleep.h>
 
 #include "logic/wd_logic.h"
-
-/* WD-10: pins after the connection table, group B. */
-#define PIN_CLEAR_LOCKOUT PB0 /* input, external pull-down */
-#define PIN_UNUSED PB1        /* unused, output Low */
-#define PIN_HEARTBEAT PB2     /* input, external pull-down */
-#define PIN_ENABLE PB3        /* output: enable of the main switch */
-#define PIN_RESET_ESP PB4     /* output: reset of the ESP32 via Q4 */
+/* WD-10: the pins, generated from the connection table, group B (#256).
+ * PB0 clear the lockout and PB2 heartbeat are inputs with external
+ * pull-downs, PB3 enable and PB4 reset of the ESP32 are outputs, PB1 is
+ * unused and an output Low. */
+#include "pins.h"
 
 static void write_outputs(const wd_outputs_t *outputs) {
   uint8_t port = 0; /* WD-10: no internal pull-ups, PB1 Low */

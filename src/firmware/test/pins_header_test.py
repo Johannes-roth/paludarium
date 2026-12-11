@@ -186,6 +186,9 @@ def small_netlist():
             "U4": [{"pin": "J1-8", "name": "GPIO15", "no": "B07", "prio": "2", "function": "Main switch enable (Q2)"}],
             "U5": [{"pin": "21", "name": "GPA0", "no": "G03", "prio": "2", "direction": "Output",
                     "function": "CO2 valve, gate (M1)", "without_signal": "R38 → off"}],
+            # The watchdog header is generated too (#256), its tests are in
+            # src/watchdog/test/pins_header_test.py.
+            "U2": [{"pin": "7", "name": "PB2", "isp": "SCK", "function": "Heartbeat (B10)", "direction": "Input"}],
         },
     }
 
@@ -223,6 +226,7 @@ class GeneratorStops(unittest.TestCase):
         text = script.read_text(encoding="utf-8")
         text = re.sub(r"ESP32_NAMES = \{.*?\n\}", 'ESP32_NAMES = {"B07": "kMainSwitchEnable"}', text, flags=re.S)
         text = re.sub(r"MCP_NAMES = \{.*?\n\}", 'MCP_NAMES = {"G03": "kCo2Valve"}', text, flags=re.S)
+        text = re.sub(r"WATCHDOG_NAMES = \{.*?\n\}", 'WATCHDOG_NAMES = {"B10": "PIN_HEARTBEAT"}', text, flags=re.S)
         script.write_text(text, encoding="utf-8")
 
     def tearDown(self):
