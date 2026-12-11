@@ -7,9 +7,11 @@
 // keeps every load off and sends the heartbeat on GPIO16 (FW-S06). It
 // switches nothing on, and GPIO15, the main switch, stays off. A task writes
 // the line of the start again when a computer connects to the USB port
-// (#236). In the display test (CONFIG_PAL_DISPLAY_TEST) it then shows test
-// images on keys (README "Display test"), in the MCP23017 test (CONFIG_PAL_MCP23017_TEST) it switches
-// the output of the CO2 valve on and restarts (README "MCP23017 test").
+// (#236), another writes every step and press of the encoder (FW-H04, E59),
+// it only reads those pins. In the display test (CONFIG_PAL_DISPLAY_TEST) it
+// then shows test images on keys (README "Display test"), in the MCP23017
+// test (CONFIG_PAL_MCP23017_TEST) it switches the output of the CO2 valve on
+// and restarts (README "MCP23017 test").
 
 #include <cstdio>
 #include <string_view>
@@ -18,6 +20,7 @@
 #include "esp_app_desc.h"
 #include "esp_system.h"
 #include "display_test.h"
+#include "encoder.h"
 #include "sdkconfig.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -146,6 +149,7 @@ extern "C" void app_main(void) {
   // FW-H05: the matrix stays dark until something is shown. The display
   // test may ask for another latch blanking (#263).
   matrix::start(display_test::latch_blanking());
+  encoder::start();
   display_test::run();
   mcp23017_test::run();
 }
