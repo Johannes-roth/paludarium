@@ -1,8 +1,10 @@
 # Program of the watchdog, ATtiny85, plain C with avr-gcc (E222).
 #
-#   make            build build/watchdog.hex (warnings are errors)
-#   make test       unit tests of the logic on the computer (E225) and the
-#                   check that pins.h is current (#256)
+#   make            build build/watchdog.hex (warnings are errors), only if
+#                   the check of WD-09 and WD-13 on the built program passes
+#   make test       unit tests of the logic on the computer (E225), the
+#                   check that pins.h is current (#256) and the self-test of
+#                   the check of WD-09 and WD-13 (#378)
 #   make size       how much flash and RAM the program uses
 #   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09) and read
 #                                          them back, first on a new ATtiny
@@ -41,6 +43,7 @@ AVRDUDE = avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD)
 
 CC := avr-gcc
 OBJCOPY := avr-objcopy
+OBJDUMP := avr-objdump
 SIZE := avr-size
 CFLAGS := -mmcu=$(MCU) -DF_CPU=$(F_CPU) -Os -std=c11 -Wall -Wextra -Werror \
           -ffunction-sections -fdata-sections -I.
@@ -65,7 +68,19 @@ $(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h pins.h $(GEN_PINS) $(NETLIST)
 	python3 $(GEN_PINS) --check
 	$(CC) $(CFLAGS) $(SOURCES) $(LDFLAGS) -o $@
 
-$(BUILD)/watchdog.hex: $(BUILD)/watchdog.elf
+# Issue #378: the built program against the rows of WD-09 and WD-13, not
+# against the constants here: one wdr, in main(), WDTCR set first to the time
+# of WD-13 with a reset, HFUSE as WD-09 asks. Without the stamp there is no
+# hex, so make flash never writes a program that fails it, and the hex of an
+# earlier build is deleted first, so none is left lying around either.
+CHECK_BUILD := tools/check_build.py
+REQUIREMENTS := ../../software_design/requirements/watchdog.md
+$(BUILD)/watchdog.checked: $(BUILD)/watchdog.elf $(CHECK_BUILD) $(REQUIREMENTS) Makefile
+	rm -f $(BUILD)/watchdog.hex $@
+	python3 $(CHECK_BUILD) --objdump $(OBJDUMP) --elf $< --hfuse $(HFUSE) --requirements $(REQUIREMENTS)
+	touch $@
+
+$(BUILD)/watchdog.hex: $(BUILD)/watchdog.elf $(BUILD)/watchdog.checked
 	$(OBJCOPY) -O ihex -R .eeprom $< $@
 
 # WD-13: test builds for the breadboard that hang on purpose (README), each in
