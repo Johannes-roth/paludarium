@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Overview of the device hardware with principles, components, system diagram, pin budget and passive protective measures.
-decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118, E229, E237]
+decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118, E229, E237, E248]
 ---
 # Hardware
 

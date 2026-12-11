@@ -124,7 +124,7 @@ Five pins in a row, pitch 2.54 mm, order **B · S · S · C · A**. Pins flat, 0
 
 The encoder is soldered onto a small piece of perfboard (approx. 2 × 2 cm), as with ready-made encoder modules, on the breadboard and in the device (E117, E248). **On the breadboard** jumper wires run from its pin header to the ESP32. **In the device** it plugs into the HMI board E in the bridge with female Dupont connectors (2.54 mm), so that it can be swapped without soldering. From there A, B and the push button run over the board connector X6 to the controller board (E229, pins in the [connection table](../connection_table.md#boards-and-board-connectors-e229)). A pulled plug reads “not operated”.
 
-- The pins fit directly into the 2.54 mm grid. Board thickness per the datasheet 1 to 1.5 mm.
+- Board thickness per the datasheet 1 to 1.5 mm.
 - The five pins fit into the grid of the perfboard, the two retaining clips of the housing are too wide for its holes (checked on the part by the user, 11.12.2026): drill out the holes for the clips (drilling plan on page 3 of the datasheet). Solder the clips in too, they hold the encoder mechanically.
 - Hand soldering: at most 300 °C for 3 s per pin.
 - **Connect C and one of the two S pins,** both go to GND.
