@@ -4,6 +4,8 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
+#include <initializer_list>
+#include <vector>
 
 #include "wd_logic.h"
 
@@ -11,13 +13,26 @@ namespace {
 
 constexpr uint32_t kTickUs = WD_TICK_US;
 
-// The ATtiny around the logic: a pin with its level, the changes counted
-// since the last tick, and a clock in microseconds.
+// The byte of the EEPROM as in a new ATtiny: erased.
+constexpr uint8_t kErased = 0xFF;
+
+// The ATtiny around the logic: PB2 with its level and the changes counted
+// since the last tick, PB0, the EEPROM, and a clock in microseconds.
 class Watchdog {
  public:
   // initial_level: PB2 when the ATtiny starts, without a change before.
-  explicit Watchdog(bool initial_level = false) : level_(initial_level) {
-    wd_init(&state_);
+  // eeprom: what the EEPROM holds at the start.
+  explicit Watchdog(bool initial_level = false, uint8_t eeprom = kErased)
+      : level_(initial_level), eeprom_(eeprom) {
+    wd_init(&state_, eeprom_);
+  }
+
+  // Power off and on: only the EEPROM is kept.
+  void power_cycle() {
+    eeprom_busy_ticks_ = 0;
+    level_ = false;
+    changes_ = 0;
+    wd_init(&state_, eeprom_);
   }
 
   // Runs whole ticks for at least the given time.
@@ -54,10 +69,50 @@ class Watchdog {
     set(!level_);
   }
 
+  // PB0, the line that clears the lockout.
+  void set_clear(bool level) { clear_level_ = level; }
+
+  // PB0 High for the given time, in steps of 250 ms, then Low, while the
+  // heartbeats run on.
+  void clear_pattern(int quarters_of_a_second = 12) {
+    set_clear(true);
+    for (int i = 0; i < quarters_of_a_second; i++) heartbeat();
+    set_clear(false);
+    tick();
+  }
+
+  // Heartbeats, then a pause: the intervention is counted exactly at t_us
+  // (WD-02: 3 s after the last heartbeat).
+  void intervention_at(uint64_t t_us) {
+    const uint64_t last_row_us = t_us - 3000000 - 505000 - kTickUs;
+    while (now_us_ + 250000 <= last_row_us) heartbeat();
+    run_until_us(last_row_us);
+    heartbeat();
+    heartbeat();
+    pulse_ms(5);
+    run_until_us(t_us - kTickUs);
+    EXPECT_NE(state_.since_intervention[0], 0u);
+    tick();
+    EXPECT_EQ(state_.since_intervention[0], 0u);
+  }
+
+  // The next intervention approx. 5 s from now.
+  void intervention() { intervention_at(now_us_ + 5000000); }
+
+  bool lockout() const { return state_.lockout; }
+  uint8_t eeprom() const { return eeprom_; }
+  // The bytes written to the EEPROM since the first start, in order.
+  const std::vector<uint8_t> &eeprom_writes() const { return eeprom_writes_; }
+  // How long a write takes from now on (a few ms in the ATtiny).
+  void set_eeprom_write_ms(double ms) {
+    eeprom_write_ticks_ = static_cast<uint32_t>(ms * 1000.0 / kTickUs);
+  }
+  wd_state_t &state() { return state_; }
+
   bool enable() const { return state_.outputs.enable; }
   bool reset_esp() const { return state_.outputs.reset_esp; }
   unsigned valid_in_row() const { return state_.valid_in_row; }
-  unsigned interventions() const { return state_.interventions; }
+  unsigned interventions() const { return wd_interventions(&state_); }
   uint64_t now_us() const { return now_us_; }
   // End of the tick that saw the last falling edge.
   uint64_t last_fall_us() const { return last_fall_us_; }
@@ -77,8 +132,15 @@ class Watchdog {
   }
 
   void tick() {
-    wd_tick(&state_, level_, changes_);
+    if (eeprom_busy_ticks_ > 0) eeprom_busy_ticks_--;
+    wd_tick(&state_, level_, changes_, clear_level_);
     changes_ = 0;
+    uint8_t value = 0x55;
+    if (wd_eeprom_write_due(&state_, eeprom_busy_ticks_ == 0, &value)) {
+      eeprom_ = value;
+      eeprom_writes_.push_back(value);
+      eeprom_busy_ticks_ = eeprom_write_ticks_;
+    }
     now_us_ += kTickUs;
     if (fall_pending_) {
       fall_pending_ = false;
@@ -90,6 +152,11 @@ class Watchdog {
   wd_state_t state_;
   bool level_;
   uint8_t changes_ = 0;
+  bool clear_level_ = false;
+  uint8_t eeprom_;
+  std::vector<uint8_t> eeprom_writes_;
+  uint32_t eeprom_write_ticks_ = 14;  // 3.5 ms
+  uint32_t eeprom_busy_ticks_ = 0;
   bool fall_pending_ = false;
   uint64_t now_us_ = 0;
   uint64_t last_fall_us_ = 0;
@@ -99,6 +166,24 @@ class Watchdog {
 void enable_with_heartbeats(Watchdog &wd) {
   for (int i = 0; i < 3; i++) wd.heartbeat();
   ASSERT_TRUE(wd.enable());
+}
+
+constexpr uint64_t kMinuteUs = 60ull * 1000000;
+constexpr uint64_t kHourUs = 60 * kMinuteUs;
+
+// Five pauses of the heartbeats within a minute: locked out (WD-06).
+void lock_out(Watchdog &wd) {
+  for (int i = 0; i < 5; i++) wd.intervention();
+  ASSERT_TRUE(wd.lockout());
+  ASSERT_FALSE(wd.enable());
+}
+
+// Heartbeats for 10 s must not enable.
+void expect_heartbeats_do_not_enable(Watchdog &wd) {
+  for (int i = 0; i < 40; i++) {
+    wd.heartbeat();
+    ASSERT_FALSE(wd.enable());
+  }
 }
 
 }  // namespace
@@ -252,14 +337,14 @@ TEST(WdLogic, WD_01_E240_level_change_without_a_count_is_a_previous_pulse) {
   // The level turns High without a counted change (as after the pin change
   // interrupt switched itself off): interference, and the previous pulse.
   wd_state_t state;
-  wd_init(&state);
-  wd_tick(&state, true, 0);
-  for (int i = 0; i < 12; i++) wd_tick(&state, true, 0);  // 3 ms High
-  wd_tick(&state, false, 1);
-  for (int i = 0; i < 4 * 47 - 1; i++) wd_tick(&state, false, 0);
-  wd_tick(&state, true, 1);  // 50 ms after the silent rise
-  for (int i = 0; i < 4 * 5 - 1; i++) wd_tick(&state, true, 0);
-  wd_tick(&state, false, 1);
+  wd_init(&state, kErased);
+  wd_tick(&state, true, 0, false);
+  for (int i = 0; i < 12; i++) wd_tick(&state, true, 0, false);  // 3 ms High
+  wd_tick(&state, false, 1, false);
+  for (int i = 0; i < 4 * 47 - 1; i++) wd_tick(&state, false, 0, false);
+  wd_tick(&state, true, 1, false);  // 50 ms after the silent rise
+  for (int i = 0; i < 4 * 5 - 1; i++) wd_tick(&state, true, 0, false);
+  wd_tick(&state, false, 1, false);
   EXPECT_EQ(state.valid_in_row, 0u);
 }
 
@@ -717,13 +802,458 @@ TEST(WdLogic, WD_05_E241_interference_that_keeps_breaking_the_row) {
 }
 
 // ---------------------------------------------------------------------------
+// WD-04, last case: after the lockout is cleared the enable comes only with
+// the third valid heartbeat.
+
+TEST(WdLogic, WD_04_after_clearing_enable_with_the_third_heartbeat) {
+  // The heartbeats never pause, so that during the lockout far more than
+  // three in a row have come.
+  Watchdog wd;
+  lock_out(wd);
+  expect_heartbeats_do_not_enable(wd);
+  wd.clear_pattern();
+  ASSERT_FALSE(wd.lockout());
+  EXPECT_FALSE(wd.enable());
+  wd.run_ms(250);
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.pulse_ms(5);
+  EXPECT_FALSE(wd.enable());
+  wd.tick();
+  EXPECT_TRUE(wd.enable());  // at the end of the third pulse
+}
+
+TEST(WdLogic, WD_04_pulse_in_progress_while_clearing_does_not_count) {
+  Watchdog wd;
+  lock_out(wd);
+  wd.set_clear(true);
+  for (int i = 0; i < 12; i++) wd.heartbeat();
+  wd.set(true);
+  wd.run_ms(2);
+  wd.set_clear(false);
+  wd.run_ms(3);
+  wd.set(false);
+  ASSERT_FALSE(wd.lockout());
+  wd.run_ms(245);
+  wd.heartbeat();
+  wd.heartbeat();
+  EXPECT_FALSE(wd.enable());
+  wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+}
+
+// ---------------------------------------------------------------------------
+// WD-06: lockout after 5 interventions within any 24 h (sliding window).
+
+TEST(WdLogic, WD_06_five_pauses_within_minutes_lock_out) {
+  Watchdog wd;
+  for (unsigned n = 1; n <= 4; n++) {
+    wd.intervention();
+    EXPECT_EQ(wd.interventions(), n);
+    EXPECT_FALSE(wd.lockout());
+    for (int i = 0; i < 4; i++) wd.heartbeat();
+    EXPECT_TRUE(wd.enable());  // enabled again by itself
+  }
+  wd.intervention();
+  EXPECT_TRUE(wd.lockout());
+  EXPECT_FALSE(wd.enable());
+  for (int i = 0; i < 4 * 600; i++) {  // 10 min of valid heartbeats
+    wd.heartbeat();
+    ASSERT_FALSE(wd.enable());
+  }
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_06_hanging_esp32_locks_out) {
+  // No heartbeat at all: an intervention approx. 3 s after the start and
+  // after each reset.
+  Watchdog wd;
+  for (unsigned n = 1; n <= 4; n++) {
+    ASSERT_TRUE(wd.run_until_reset_ms(31000));
+    EXPECT_EQ(wd.interventions(), n);
+    EXPECT_FALSE(wd.lockout());
+    wd.run_ms(100);
+    ASSERT_FALSE(wd.reset_esp());
+  }
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_06_5_interventions_within_23h_lock_out) {
+  Watchdog wd;
+  const uint64_t first_us = kMinuteUs;
+  for (int hour : {0, 6, 12, 18}) {
+    wd.intervention_at(first_us + hour * kHourUs);
+    ASSERT_FALSE(wd.lockout());
+  }
+  wd.intervention_at(first_us + 23 * kHourUs);
+  EXPECT_TRUE(wd.lockout());
+  expect_heartbeats_do_not_enable(wd);
+}
+
+TEST(WdLogic, WD_06_5_interventions_whose_first_lies_25h_back_do_not) {
+  Watchdog wd;
+  const uint64_t first_us = kMinuteUs;
+  for (int hour : {0, 6, 12, 18, 25}) {
+    wd.intervention_at(first_us + hour * kHourUs);
+    ASSERT_FALSE(wd.lockout());
+  }
+  for (int i = 0; i < 3; i++) wd.heartbeat();
+  EXPECT_TRUE(wd.enable());
+  // Sliding window: the next one is the fifth since the second, 20 h back.
+  wd.intervention_at(first_us + 26 * kHourUs);
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_06_sliding_window_not_a_fixed_day) {
+  // Three before and two after a full day since the start, all within 2 h.
+  Watchdog wd;
+  for (int minutes : {23 * 60, 23 * 60 + 20, 23 * 60 + 40, 24 * 60 + 20}) {
+    wd.intervention_at(minutes * kMinuteUs);
+    ASSERT_FALSE(wd.lockout());
+  }
+  wd.intervention_at((24 * 60 + 40) * kMinuteUs);
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_06_limit_of_the_window) {
+  for (bool one_tick_more : {false, true}) {
+    Watchdog wd;
+    const uint64_t first_us = kMinuteUs;
+    for (int minute : {0, 1, 2, 3}) {
+      wd.intervention_at(first_us + minute * kMinuteUs);
+    }
+    wd.intervention_at(first_us + 24 * kHourUs + (one_tick_more ? kTickUs : 0));
+    EXPECT_EQ(wd.lockout(), !one_tick_more);
+  }
+}
+
+TEST(WdLogic, WD_06_window_runs_on_during_a_reset) {
+  Watchdog wd;
+  wd.intervention();
+  const uint64_t intervention_us = wd.now_us();
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  wd.run_ms(100);
+  ASSERT_FALSE(wd.reset_esp());
+  EXPECT_EQ(wd.state().since_intervention[0],
+            (wd.now_us() - intervention_us) / kTickUs);
+}
+
+TEST(WdLogic, WD_06_old_interventions_never_come_back) {
+  // 2^32 ticks are approx. 12.4 days: the times must stop there and not start
+  // again at zero. They are set shortly before it instead of simulated.
+  Watchdog wd;
+  for (int i = 0; i < 4; i++) wd.intervention();
+  for (uint32_t &since : wd.state().since_intervention) {
+    since = UINT32_MAX - 10;
+  }
+  wd.run_ms(1000);
+  EXPECT_EQ(wd.interventions(), 0u);
+  wd.intervention();
+  EXPECT_EQ(wd.interventions(), 1u);
+  EXPECT_FALSE(wd.lockout());
+}
+
+// ---------------------------------------------------------------------------
+// WD-07: the lockout is stored in the EEPROM and survives a power outage. The
+// EEPROM is written only when locking out and when clearing.
+
+TEST(WdLogic, WD_07_lockout_survives_a_power_outage) {
+  Watchdog wd;
+  lock_out(wd);
+  wd.power_cycle();
+  EXPECT_TRUE(wd.lockout());
+  expect_heartbeats_do_not_enable(wd);
+  // And it can be cleared there, for good.
+  wd.clear_pattern();
+  EXPECT_FALSE(wd.lockout());
+  wd.power_cycle();
+  EXPECT_FALSE(wd.lockout());
+  enable_with_heartbeats(wd);
+}
+
+TEST(WdLogic, WD_07_new_attiny_is_not_locked_out) {
+  Watchdog wd(false, kErased);
+  EXPECT_FALSE(wd.lockout());
+  enable_with_heartbeats(wd);
+}
+
+TEST(WdLogic, WD_07_eeprom_is_written_only_when_locking_out_and_clearing) {
+  Watchdog wd;
+  wd.clear_pattern();  // nothing to clear
+  for (int i = 0; i < 4; i++) wd.intervention();
+  EXPECT_TRUE(wd.eeprom_writes().empty());
+  wd.intervention();
+  ASSERT_TRUE(wd.lockout());
+  EXPECT_EQ(wd.eeprom_writes().size(), 1u);  // in the same tick
+  // During the lockout: heartbeats, more outages, resets, power off and on,
+  // Highs that are no pattern.
+  expect_heartbeats_do_not_enable(wd);
+  for (int i = 0; i < 7; i++) wd.intervention();
+  for (int i = 0; i < 3; i++) {
+    ASSERT_TRUE(wd.run_until_reset_ms(31000));
+    wd.run_ms(100);
+  }
+  wd.power_cycle();
+  wd.clear_pattern(4);
+  wd.clear_pattern(24);
+  EXPECT_EQ(wd.eeprom_writes().size(), 1u);
+  ASSERT_TRUE(wd.lockout());
+  wd.clear_pattern();
+  ASSERT_FALSE(wd.lockout());
+  EXPECT_EQ(wd.eeprom_writes().size(), 2u);
+  for (int i = 0; i < 40; i++) wd.heartbeat();
+  wd.clear_pattern();
+  wd.power_cycle();
+  wd.run_ms(1000);
+  EXPECT_EQ(wd.eeprom_writes().size(), 2u);
+  EXPECT_EQ(wd.eeprom(), kErased);
+}
+
+TEST(WdLogic, WD_07_counter_of_interventions_is_lost_in_a_power_outage) {
+  // Allowed by the row, and the only thing that must not happen is a lockout
+  // without 5 interventions.
+  Watchdog wd;
+  for (int i = 0; i < 4; i++) wd.intervention();
+  wd.power_cycle();
+  EXPECT_EQ(wd.interventions(), 0u);
+  for (int i = 0; i < 4; i++) wd.intervention();
+  EXPECT_FALSE(wd.lockout());
+}
+
+TEST(WdLogic, WD_07_power_loss_in_the_middle_of_a_write) {
+  // Locking out only turns bits from 1 to 0, clearing only from 0 to 1. Cut
+  // off, any mix of bits can be left. Only the complete "no lockout" is none:
+  // a lockout is never lost by half a write, and half a clearing is none.
+  Watchdog locked;
+  lock_out(locked);
+  EXPECT_EQ(locked.eeprom(), 0x00);
+  locked.clear_pattern();
+  EXPECT_EQ(locked.eeprom(), 0xFF);
+  for (int value = 0; value < 0xFF; value++) {
+    Watchdog wd(false, static_cast<uint8_t>(value));
+    ASSERT_TRUE(wd.lockout()) << value;
+    for (int i = 0; i < 4; i++) wd.heartbeat();
+    ASSERT_FALSE(wd.enable()) << value;
+    // The pattern clears it completely.
+    wd.clear_pattern();
+    ASSERT_FALSE(wd.lockout()) << value;
+    ASSERT_EQ(wd.eeprom(), kErased) << value;
+  }
+}
+
+TEST(WdLogic, WD_07_write_waits_until_the_eeprom_is_ready) {
+  // The write of the lockout still runs when the lockout is cleared: much
+  // longer than in the ATtiny. The second write comes when it is done, once.
+  Watchdog wd;
+  wd.set_eeprom_write_ms(60000);
+  lock_out(wd);
+  const uint64_t lockout_us = wd.now_us();
+  wd.clear_pattern();
+  ASSERT_FALSE(wd.lockout());
+  EXPECT_EQ(wd.eeprom_writes(), std::vector<uint8_t>({0x00}));
+  for (int i = 0; i < 4; i++) wd.heartbeat();
+  EXPECT_TRUE(wd.enable());  // the watchdog goes on meanwhile
+  while (wd.now_us() < lockout_us + 60 * 1000000) wd.heartbeat();
+  EXPECT_EQ(wd.eeprom_writes(), std::vector<uint8_t>({0x00, 0xFF}));
+  wd.run_ms(70000);
+  EXPECT_EQ(wd.eeprom_writes().size(), 2u);
+}
+
+// ---------------------------------------------------------------------------
+// WD-08: only the pattern at PB0 clears the lockout: continuously High for
+// 2.5-5 s, then Low.
+
+TEST(WdLogic, WD_08_only_high_for_3s_clears) {
+  for (int seconds : {1, 3, 6}) {
+    Watchdog wd;
+    lock_out(wd);
+    wd.clear_pattern(seconds * 4);
+    for (int i = 0; i < 40; i++) wd.heartbeat();
+    EXPECT_EQ(wd.lockout(), seconds != 3) << seconds;
+    EXPECT_EQ(wd.enable(), seconds == 3) << seconds;
+  }
+}
+
+TEST(WdLogic, WD_08_constant_high_does_not_clear) {
+  Watchdog wd;
+  lock_out(wd);
+  wd.set_clear(true);
+  for (int i = 0; i < 4 * 600; i++) {  // 10 min
+    wd.heartbeat();
+    ASSERT_TRUE(wd.lockout());
+  }
+  wd.set_clear(false);
+  wd.run_ms(1000);
+  EXPECT_TRUE(wd.lockout());
+  // After it the right pattern still works.
+  wd.clear_pattern();
+  EXPECT_FALSE(wd.lockout());
+}
+
+TEST(WdLogic, WD_08_clears_only_with_the_low_at_the_end) {
+  Watchdog wd;
+  lock_out(wd);
+  wd.set_clear(true);
+  for (int i = 0; i < 12; i++) wd.heartbeat();
+  EXPECT_TRUE(wd.lockout());
+  wd.set_clear(false);
+  wd.tick();
+  EXPECT_FALSE(wd.lockout());
+}
+
+TEST(WdLogic, WD_08_limits_of_the_pattern) {
+  struct {
+    uint64_t us;
+    bool clears;
+  } const cases[] = {{2500000 - kTickUs, false},
+                     {2500000, true},
+                     {5000000, true},
+                     {5000000 + kTickUs, false}};
+  for (const auto &c : cases) {
+    Watchdog wd;
+    lock_out(wd);
+    wd.set_clear(true);
+    wd.run_us(c.us);
+    wd.set_clear(false);
+    wd.run_ms(1);
+    EXPECT_EQ(wd.lockout(), !c.clears) << c.us;
+  }
+}
+
+TEST(WdLogic, WD_08_high_must_be_continuous) {
+  // Three Highs of 1.5 s with a Low of one tick in between: 4.5 s in all.
+  Watchdog wd;
+  lock_out(wd);
+  for (int i = 0; i < 3; i++) {
+    wd.set_clear(true);
+    wd.run_ms(1500);
+    wd.set_clear(false);
+    wd.tick();
+  }
+  wd.run_ms(1000);
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_08_high_at_the_start_does_not_clear) {
+  // Nobody knows how long PB0 was High before the start of the ATtiny.
+  Watchdog wd;
+  lock_out(wd);
+  wd.set_clear(true);
+  wd.power_cycle();
+  for (int i = 0; i < 12; i++) wd.heartbeat();
+  wd.set_clear(false);
+  wd.run_ms(1000);
+  EXPECT_TRUE(wd.lockout());
+  wd.clear_pattern();
+  EXPECT_FALSE(wd.lockout());
+}
+
+TEST(WdLogic, WD_08_restart_of_the_esp32_does_not_clear) {
+  // PB0 stays Low: the pull-down while the MCP23017 is held in reset.
+  Watchdog wd;
+  lock_out(wd);
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  wd.run_ms(100);
+  wd.run_ms(1500);  // the ESP32 boots
+  expect_heartbeats_do_not_enable(wd);
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_08_clearing_sets_the_counter_to_zero) {
+  Watchdog wd;
+  lock_out(wd);
+  wd.clear_pattern();
+  EXPECT_EQ(wd.interventions(), 0u);
+  for (unsigned n = 1; n <= 4; n++) {
+    wd.intervention();
+    EXPECT_EQ(wd.interventions(), n);
+    EXPECT_FALSE(wd.lockout());
+  }
+  wd.intervention();
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_08_pattern_without_a_lockout_changes_nothing) {
+  Watchdog wd;
+  for (int i = 0; i < 4; i++) wd.intervention();
+  enable_with_heartbeats(wd);
+  wd.set_clear(true);
+  for (int i = 0; i < 12; i++) wd.heartbeat();
+  wd.set_clear(false);
+  for (int i = 0; i < 12; i++) {
+    wd.heartbeat();
+    ASSERT_TRUE(wd.enable());
+  }
+  EXPECT_EQ(wd.interventions(), 4u);
+  wd.intervention();
+  EXPECT_TRUE(wd.lockout());
+}
+
+TEST(WdLogic, WD_08_pattern_over_a_reset_of_the_esp32) {
+  // The time at PB0 runs on during the 100 ms at PB4: 4.95 s before the reset
+  // and 100 ms in it are too long, 2.45 s and 100 ms are long enough.
+  struct {
+    double before_ms;
+    bool clears;
+  } const cases[] = {{4950, false}, {2450, true}};
+  for (const auto &c : cases) {
+    Watchdog wd;
+    lock_out(wd);  // 3 s after the last heartbeat, 27 s before the reset
+    wd.run_ms(27000 - c.before_ms);
+    wd.set_clear(true);
+    wd.run_ms(c.before_ms);
+    ASSERT_TRUE(wd.reset_esp());
+    wd.run_ms(100);
+    ASSERT_FALSE(wd.reset_esp());
+    wd.set_clear(false);
+    wd.run_ms(1);
+    EXPECT_EQ(wd.lockout(), !c.clears) << c.before_ms;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// WD-12: during a lockout a hanging ESP32 is still reset as in WD-03, the
+// lockout stays.
+
+TEST(WdLogic, WD_12_reset_during_a_lockout) {
+  Watchdog wd;
+  lock_out(wd);
+  for (int i = 0; i < 40; i++) wd.heartbeat();
+  const uint64_t last_us = wd.last_fall_us();
+  ASSERT_TRUE(wd.run_until_reset_ms(31000));
+  EXPECT_EQ(wd.now_us() - last_us, 30000000u);
+  EXPECT_TRUE(wd.lockout());
+  EXPECT_FALSE(wd.enable());
+  wd.run_ms(100 - kTickUs / 1000.0);
+  EXPECT_TRUE(wd.reset_esp());
+  wd.run_ms(kTickUs / 1000.0);
+  EXPECT_FALSE(wd.reset_esp());
+  // Still hanging: the next reset 30 s later.
+  ASSERT_TRUE(wd.run_until_reset_ms(30000));
+  wd.run_ms(100);
+  EXPECT_TRUE(wd.lockout());
+  expect_heartbeats_do_not_enable(wd);
+}
+
+TEST(WdLogic, WD_12_reset_during_a_lockout_after_a_power_outage) {
+  Watchdog wd;
+  lock_out(wd);
+  wd.power_cycle();
+  ASSERT_TRUE(wd.run_until_reset_ms(30000));
+  EXPECT_TRUE(wd.lockout());
+  EXPECT_FALSE(wd.enable());
+}
+
+// ---------------------------------------------------------------------------
 // WD-10: both outputs Low from the start.
 
 TEST(WdLogic, WD_10_no_enable_and_no_reset_at_start) {
   wd_state_t state;
   state.outputs.enable = true;  // whatever was in memory before
   state.outputs.reset_esp = true;
-  wd_init(&state);
+  wd_init(&state, kErased);
   EXPECT_FALSE(state.outputs.enable);
   EXPECT_FALSE(state.outputs.reset_esp);
 }

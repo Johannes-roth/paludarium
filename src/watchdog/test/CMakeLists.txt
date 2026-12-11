@@ -6,6 +6,11 @@ project(watchdog_tests C CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_C_STANDARD 11)
+# The tests of WD-06 simulate days in ticks of 250 us: optimized they take
+# seconds instead of minutes.
+if(NOT CMAKE_BUILD_TYPE)
+  set(CMAKE_BUILD_TYPE RelWithDebInfo)
+endif()
 
 find_package(GTest REQUIRED)
 enable_testing()

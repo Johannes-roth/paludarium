@@ -3,8 +3,8 @@
  * main.c reads the pins, calls this logic and writes its outputs.
  *
  * The logic runs in steps of WD_TICK_US: main.c calls wd_tick() once per
- * tick with the level at PB2 and the number of changes there since the last
- * tick. All times below are counted in ticks. */
+ * tick with the level at PB2, the number of changes there since the last tick
+ * and the level at PB0. All times below are counted in ticks. */
 #ifndef WD_LOGIC_H
 #define WD_LOGIC_H
 
@@ -20,6 +20,7 @@ extern "C" {
  * (E202 (8)). */
 #define WD_TICK_US 250u
 #define WD_MS_TO_TICKS(ms) ((uint32_t)(ms) * 1000u / WD_TICK_US)
+#define WD_HOURS_TO_TICKS(h) ((uint32_t)(h) * 3600u * WD_MS_TO_TICKS(1000))
 
 /* WD-01: a heartbeat is a pulse of 2-20 ms that starts at least 100 ms
  * after the start of the previous pulse of any kind (E240). */
@@ -41,6 +42,25 @@ extern "C" {
 #define WD_RESET_AFTER_TICKS WD_MS_TO_TICKS(30000)
 #define WD_RESET_PULSE_TICKS WD_MS_TO_TICKS(100)
 
+/* WD-06: lockout after 5 interventions within any 24 h. */
+#define WD_LOCKOUT_INTERVENTIONS 5u
+#define WD_LOCKOUT_WINDOW_TICKS WD_HOURS_TO_TICKS(24)
+
+/* WD-08: the pattern at PB0 that clears the lockout: 2.5-5 s High, then
+ * Low. */
+#define WD_CLEAR_MIN_TICKS WD_MS_TO_TICKS(2500)
+#define WD_CLEAR_MAX_TICKS WD_MS_TO_TICKS(5000)
+
+/* WD-07: the byte in the EEPROM. No lockout is the erased state, as in a new
+ * ATtiny. Writing 0x00 over 0xFF only turns bits from 1 to 0, writing 0xFF
+ * over 0x00 only from 0 to 1, so a write cut off by a power loss leaves the
+ * old value, the new one or a mix of both. Every value except
+ * WD_EEPROM_NO_LOCKOUT is a lockout: a lockout whose writing was cut off is
+ * kept as soon as one bit is written, and it is cleared only when all of them
+ * are (WD-08: only the pattern clears it, completely or not at all). */
+#define WD_EEPROM_NO_LOCKOUT 0xFFu
+#define WD_EEPROM_LOCKOUT 0x00u
+
 /* What the watchdog drives. */
 typedef struct {
   bool enable;    /* PB3: enable of the main switch */
@@ -58,25 +78,43 @@ typedef struct {
   uint32_t since_valid;
   /* WD-01, E240: ticks since the start of the previous pulse. */
   uint32_t since_pulse_start;
+  /* WD-06: ticks since each of the last interventions, the newest first. It
+   * stops at UINT32_MAX, which also stands for "none". */
+  uint32_t since_intervention[WD_LOCKOUT_INTERVENTIONS];
+  uint16_t clear_ticks;    /* WD-08: how long PB0 has been High */
   uint16_t pulse_ticks;    /* length of the pulse in progress */
   uint16_t reset_ticks;    /* ticks left of the reset pulse, 0: no reset */
   uint8_t valid_in_row;    /* WD-04: valid heartbeats in a row */
-  uint8_t interventions;   /* WD-02, WD-05: counter, the lockout uses it */
   bool level;              /* level at PB2 after the last tick */
   bool had_pulse;          /* a previous pulse exists (WD-01) */
   bool pulse_active;       /* a pulse is in progress */
   bool pulse_invalid;      /* the pulse in progress cannot be valid */
   bool outage_counted;     /* WD-02: this outage is already counted */
+  bool lockout;            /* WD-06: locked out, the enable stays off */
+  bool lockout_stored;     /* WD-07: what the EEPROM holds or is writing */
 } wd_state_t;
 
-/* Sets the state after the start of the ATtiny. */
-void wd_init(wd_state_t *state);
+/* Sets the state after the start of the ATtiny. eeprom is the byte read from
+ * the EEPROM (WD-07). */
+void wd_init(wd_state_t *state, uint8_t eeprom);
 
 /* One tick: changes is the number of changes at PB2 during it (a count
  * that stopped at 2 is enough), level the level of PB2 as read with the last
  * of them. After interference the level may be old: the next tick then sees
- * a level that changed without a change, which is interference again. */
-void wd_tick(wd_state_t *state, bool level, uint8_t changes);
+ * a level that changed without a change, which is interference again.
+ * clear_level is the level at PB0, read once per tick. */
+void wd_tick(wd_state_t *state, bool level, uint8_t changes, bool clear_level);
+
+/* WD-06: the counter of interventions, those of the last 24 h, at most
+ * WD_LOCKOUT_INTERVENTIONS. */
+uint8_t wd_interventions(const wd_state_t *state);
+
+/* WD-07: to be called after every wd_tick(). Returns true when the EEPROM has
+ * to be written now, then *eeprom is the byte: once for every lockout and
+ * once for every clearing. ready says whether the EEPROM can take a write:
+ * while an earlier one is still running the new one waits for a later tick,
+ * so that nobody has to wait for the EEPROM (WD-01). */
+bool wd_eeprom_write_due(wd_state_t *state, bool ready, uint8_t *eeprom);
 
 #ifdef __cplusplus
 }
