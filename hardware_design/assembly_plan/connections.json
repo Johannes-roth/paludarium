@@ -5058,7 +5058,7 @@
    "form_factor": "THT",
    "prio": "1",
    "prio_text": "1 (F1, F8), 2 (F2–F7)",
-   "note": "E49, E103. Solder in all positions at the latest with Prio 2. F7 and F8 fast-acting, all others time-delay: the 5 V converter limits a short circuit itself to a few amperes, a time-delay fuse would take too long for that",
+   "note": "E49, E103. Solder in all positions at the latest with Prio 2. F7 and F8 fast-acting, all others time-delay: how much current the 5 V converter delivers into a short circuit is not stated (“Sources”, test in issue [#163](https://github.com/Johannes-roth/paludarium/issues/163)), and with little overcurrent a time-delay fuse would take too long",
    "group": "A"
   },
   {
@@ -7121,7 +7121,7 @@
    "wiring": "Power DIN plug, locking (E81)",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "Pins 1 and 4 plus, pins 2 and 3 minus. Minus = protective earth. Overvoltage protection of the power supply at 105–135 %, i.e. 12.6–16.2 V (datasheet). All parts here tolerate this, the gate of Q1 then sees at most approx. −13 V",
+   "remarks": "Plug of the power supply (numbers of Meanwell): pins 1 and 4 plus, 2 and 3 minus. **Socket X1 (numbers of Kycon): pins 2 and 4 plus, 1 and 3 minus**, see “X1, pins and polarity” in group A. Minus = protective earth. Overvoltage protection of the power supply at 105–135 %, i.e. 12.6–16.2 V (datasheet). All parts here tolerate this, the gate of Q1 then sees at most approx. −13 V",
    "parts": [
     "PSU",
     "X1"
@@ -7139,7 +7139,7 @@
   {
    "no": "A02",
    "group": "A",
-   "from": "X1 Pin 1 + 4",
+   "from": "X1 socket pins 2 + 4",
    "to": "X2 plus",
    "signal": "`+12V_IN`, 20 A",
    "voltage": "12 V",
@@ -7147,7 +7147,7 @@
    "wiring": "Wire 2.5 mm² (W1), soldered at X1, screwed at X2",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "Connect both plus contacts of X1 at the socket, then one core",
+   "remarks": "Socket numbers of Kycon, not those of the plug. **Measure the polarity at the four solder cups before soldering** (“X1, pins and polarity” in group A, issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)). Connect both plus contacts of X1 at the socket, then one core",
    "parts": [
     "X1",
     "X2"
@@ -7165,7 +7165,7 @@
   {
    "no": "A03",
    "group": "A",
-   "from": "X1 Pin 2 + 3",
+   "from": "X1 socket pins 1 + 3",
    "to": "X2 minus (star point)",
    "signal": "`GND`, 20 A",
    "voltage": "–",
