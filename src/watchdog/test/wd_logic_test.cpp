@@ -1226,6 +1226,48 @@ TEST(WdLogic, WD_08_pattern_without_a_lockout_changes_nothing_else) {
   EXPECT_EQ(wd.interventions(), 1u);
 }
 
+TEST(WdLogic, WD_08_pattern_without_a_lockout_keeps_the_times) {
+  // The times of WD-02 and WD-03 run from the last heartbeat, not from the
+  // pattern, and an outage counts once (WD-02), also when the pattern ends
+  // in it. heartbeat() ends 245 ms after its valid pulse.
+  {
+    // The heartbeats stop 1 s before the end of a pattern of 2.755 s.
+    Watchdog wd;
+    enable_with_heartbeats(wd);
+    wd.set_clear(true);
+    for (int i = 0; i < 8; i++) wd.heartbeat();
+    const uint64_t last_us = wd.now_us() - 245000;
+    wd.run_ms(755);
+    wd.set_clear(false);  // 1 s after the last heartbeat
+    wd.run_ms(1900);      // 2.9 s
+    EXPECT_TRUE(wd.enable());
+    wd.run_ms(200);  // 3.1 s
+    EXPECT_FALSE(wd.enable());
+    EXPECT_EQ(wd.interventions(), 1u);
+    ASSERT_TRUE(wd.run_until_reset_ms(30000));
+    EXPECT_NEAR(static_cast<double>(wd.now_us() - last_us), 30e6, 1e3);
+    EXPECT_EQ(wd.interventions(), 1u);
+  }
+  {
+    // The pattern ends in the outage: the counter is zero and stays zero.
+    Watchdog wd;
+    enable_with_heartbeats(wd);
+    const uint64_t last_us = wd.now_us() - 245000;
+    wd.run_ms(2855);  // 3.1 s after the last heartbeat
+    ASSERT_FALSE(wd.enable());
+    ASSERT_EQ(wd.interventions(), 1u);
+    wd.set_clear(true);
+    wd.run_ms(3000);
+    wd.set_clear(false);
+    wd.run_ms(1);
+    EXPECT_EQ(wd.interventions(), 0u);
+    ASSERT_TRUE(wd.run_until_reset_ms(30000));
+    EXPECT_NEAR(static_cast<double>(wd.now_us() - last_us), 30e6, 1e3);
+    EXPECT_FALSE(wd.enable());
+    EXPECT_EQ(wd.interventions(), 0u);
+  }
+}
+
 TEST(WdLogic, WD_08_wrong_pattern_without_a_lockout_keeps_the_counter) {
   // Only the pattern sets the counter to zero (E245): a High that is too
   // short, too long, not continuous, that stays or that was there at the
