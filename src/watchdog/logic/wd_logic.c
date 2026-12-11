@@ -103,7 +103,8 @@ void wd_tick(wd_state_t *state, bool level, uint8_t changes) {
 
   if (state->reset_ticks > 0) {
     /* WD-03: pulses during the reset do not count as heartbeats, but every
-     * change there is the previous pulse for the next (E240). The level is
+     * change there is the previous pulse for the next (E240), also a falling
+     * edge: stricter than start to start, in doubt too often. The level is
      * kept, so that a High that lasts beyond the reset is no rising edge. */
     if (changes != 0 || level != state->level) {
       (void)spacing_ok_and_restart(state);
