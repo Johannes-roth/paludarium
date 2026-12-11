@@ -37,6 +37,10 @@ struct Reading {
   // Every register was read. False: an I²C error, nothing else here counts.
   bool bus_ok = false;
 
+  // The last set_up() succeeded. False: nothing below can be trusted to be
+  // complete (e.g. IPOL is not read here), so the reading is never ok().
+  bool set_up = false;
+
   // IOCON is not at its default (FW-S05).
   bool iocon_deviates = false;
   // Outputs that do not have the level the firmware last wrote: the pin
@@ -49,13 +53,13 @@ struct Reading {
   std::uint16_t pull_up_deviates = 0;
 
   // The levels of the inputs, 1 = High, the bits of the outputs are 0. Empty
-  // when they cannot be trusted: after an I²C error or with a wrong
-  // configuration (e.g. with a pull-up on GPB3 it can read "enabled", E210).
+  // when they cannot be trusted: after an I²C error, without a complete
+  // set-up or with a wrong configuration (e.g. with a pull-up on GPB3 it can read "enabled", E210).
   std::optional<std::uint16_t> inputs;
 
   // Every pin with a deviation, to name them in the alarm (FW-S27).
   std::uint16_t deviating_pins() const;
-  // Read completely and without a deviation.
+  // Set up, read completely and without a deviation.
   bool ok() const;
 };
 

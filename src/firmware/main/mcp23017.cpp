@@ -21,7 +21,9 @@ constexpr std::uint32_t kClockHz = 100'000;
 // The time limit of one transfer, so that a dead bus does not hold the caller.
 // The longest one here takes approx. 0.5 ms. ESP-IDF counts in ticks of 10 ms
 // and the first one can be almost over: 2 ticks are 10 to 20 ms, 1 tick could
-// end a good transfer at once.
+// end a good transfer at once. After a NACK or a timeout ESP-IDF waits for the
+// bus with limits of its own on top: by its source up to approx. 50 ms, not
+// measured.
 constexpr int kTransferTimeoutMs = 20;
 
 constexpr gpio_num_t kSda = static_cast<gpio_num_t>(pins::kI2c1Sda);
@@ -115,7 +117,8 @@ void print_set_up(bool ok) {
 void print_reading(const logic::mcp23017::Reading& reading) {
   logic::ConsoleLine line = new_line("reading");
   line.add("ok", static_cast<std::int64_t>(reading.ok()))
-      .add("bus", static_cast<std::int64_t>(reading.bus_ok));
+      .add("bus", static_cast<std::int64_t>(reading.bus_ok))
+      .add("set_up", static_cast<std::int64_t>(reading.set_up));
   if (reading.inputs.has_value()) {
     char inputs[8];
     std::snprintf(inputs, sizeof(inputs), "0x%04x", static_cast<unsigned>(*reading.inputs));

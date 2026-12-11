@@ -211,6 +211,32 @@ TEST(Mcp23017SetUp, FW_S05_failed_second_set_up_allows_no_output) {
   for (int pin : kOutputPins) EXPECT_FALSE(r.chip.drives_high(pin)) << pin;
 }
 
+TEST(Mcp23017SetUp, FW_S05_failed_set_up_is_never_read_as_fine) {
+  // After a software restart the registers can still be right from before.
+  // Without a complete set-up the reading must not look as if all were well:
+  // here IPOL turned over too, and the wet leak sensor (GPB2) would read dry.
+  for (int failing = 0; failing < 12; ++failing) {
+    SCOPED_TRACE(failing);
+    Running before;
+    SimulatedMcp23017& chip = before.chip;
+    chip.set_outside(kGpb2, true);
+    chip.disturb(IPOLB, 0x04);
+    chip.failing_transfers = {chip.transfers + failing};
+    Mcp23017 driver(chip);
+    ASSERT_FALSE(driver.set_up());
+    const Reading reading = driver.read_and_compare();
+    EXPECT_TRUE(reading.bus_ok);
+    EXPECT_FALSE(reading.set_up);
+    EXPECT_FALSE(reading.ok());
+    EXPECT_FALSE(reading.inputs.has_value());
+    // The next set-up makes it right.
+    ASSERT_TRUE(driver.set_up());
+    const Reading after = driver.read_and_compare();
+    EXPECT_TRUE(after.ok());
+    EXPECT_EQ(after.inputs.value_or(0), mask(kGpb2));
+  }
+}
+
 // --- The outputs ----------------------------------------------------------
 
 TEST(Mcp23017Outputs, FW_S27_every_output_is_set_alone_and_reads_back) {

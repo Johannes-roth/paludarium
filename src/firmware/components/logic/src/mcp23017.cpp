@@ -60,7 +60,7 @@ std::uint16_t Reading::deviating_pins() const {
   return static_cast<std::uint16_t>(level_deviates | direction_deviates | pull_up_deviates);
 }
 
-bool Reading::ok() const { return bus_ok && !iocon_deviates && deviating_pins() == 0; }
+bool Reading::ok() const { return bus_ok && set_up && !iocon_deviates && deviating_pins() == 0; }
 
 bool Mcp23017::write_output_registers() {
   // Both ports even if the first one fails: switching off on one port must
@@ -113,6 +113,7 @@ bool Mcp23017::set_up() {
 
 Reading Mcp23017::read_and_compare() {
   Reading result;
+  result.set_up = set_up_;
 
   // IOCON first, because with IOCON.BANK = 1 every other address is wrong.
   // With BANK = 0 the register read here is GPINTENB, which set_up() wrote
@@ -154,7 +155,7 @@ Reading Mcp23017::read_and_compare() {
   result.level_deviates =
       static_cast<std::uint16_t>(((gpio ^ target_) | (olat ^ target_)) & kOutputs);
 
-  const bool configuration_ok = !result.iocon_deviates && result.direction_deviates == 0 &&
+  const bool configuration_ok = set_up_ && !result.iocon_deviates && result.direction_deviates == 0 &&
                                 result.pull_up_deviates == 0;
   if (configuration_ok) result.inputs = static_cast<std::uint16_t>(gpio & kInputs);
   return result;
