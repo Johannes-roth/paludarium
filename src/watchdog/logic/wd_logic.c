@@ -5,6 +5,10 @@ _Static_assert(WD_RESET_AFTER_TICKS < UINT32_MAX, "since_heartbeat");
 _Static_assert(WD_PULSE_MAX_TICKS < UINT16_MAX, "pulse_ticks");
 _Static_assert(WD_RESET_PULSE_TICKS > 0 && WD_RESET_PULSE_TICKS <= UINT16_MAX,
                "reset_ticks");
+_Static_assert(WD_LOCKOUT_WINDOW_TICKS == 24ull * 3600 * 1000000 / WD_TICK_US,
+               "24 h must not overflow 32 bits");
+_Static_assert(WD_LOCKOUT_WINDOW_TICKS < UINT32_MAX, "since_intervention");
+_Static_assert(WD_CLEAR_MAX_TICKS < UINT16_MAX, "clear_ticks");
 
 static void count_up32(uint32_t *ticks) {
   if (*ticks < UINT32_MAX) (*ticks)++;
@@ -27,12 +31,26 @@ static void start_watching(wd_state_t *state) {
   state->outage_counted = false;
 }
 
-void wd_init(wd_state_t *state) {
+/* WD-08, E199: the counter of interventions is zero. */
+static void forget_interventions(wd_state_t *state) {
+  for (uint8_t i = 0; i < WD_LOCKOUT_INTERVENTIONS; i++) {
+    state->since_intervention[i] = UINT32_MAX;
+  }
+}
+
+void wd_init(wd_state_t *state, uint8_t eeprom) {
   /* WD-10: no enable and no reset from the start. */
   state->outputs.enable = false;
   state->outputs.reset_esp = false;
   state->reset_ticks = 0;
-  state->interventions = 0;
+  /* WD-07: the lockout survives a power outage, the counter does not. A
+   * value that only a cut-off write leaves is a lockout (wd_logic.h). */
+  state->lockout = eeprom != WD_EEPROM_NO_LOCKOUT;
+  state->lockout_stored = state->lockout;
+  forget_interventions(state);
+  /* WD-08: nobody knows how long a High at the start has lasted already, so
+   * it counts as too long. A Low sets this to 0 with the first tick. */
+  state->clear_ticks = UINT16_MAX;
   /* WD-10: external pull-down, the input idles Low. A High at the start is
    * no rising edge (WD-01: only changes count). */
   state->level = false;
@@ -77,11 +95,12 @@ static void valid_heartbeat(wd_state_t *state) {
   if (state->valid_in_row < WD_HEARTBEATS_TO_ENABLE) state->valid_in_row++;
   /* WD-05, E241: only a heartbeat that is at least the third in a row
    * restarts the times, and the next outage is a new one (WD-02). Single
-   * valid pulses and two in a row do not. WD-04: the third one enables. */
+   * valid pulses and two in a row do not. WD-04: the third one enables,
+   * WD-06: but not during a lockout. */
   if (state->valid_in_row >= WD_HEARTBEATS_TO_ENABLE) {
     state->since_heartbeat = 0;
     state->outage_counted = false;
-    state->outputs.enable = true;
+    state->outputs.enable = !state->lockout;
   }
 }
 
@@ -98,7 +117,65 @@ static void pulse_ends(wd_state_t *state) {
   }
 }
 
-void wd_tick(wd_state_t *state, bool level, uint8_t changes) {
+uint8_t wd_interventions(const wd_state_t *state) {
+  uint8_t count = 0;
+  for (uint8_t i = 0; i < WD_LOCKOUT_INTERVENTIONS; i++) {
+    if (state->since_intervention[i] <= WD_LOCKOUT_WINDOW_TICKS) count++;
+  }
+  return count;
+}
+
+/* WD-02, WD-05: an outage counts as an intervention. WD-06: the fifth within
+ * 24 h locks out. */
+static void intervention(wd_state_t *state) {
+  for (uint8_t i = WD_LOCKOUT_INTERVENTIONS - 1; i > 0; i--) {
+    state->since_intervention[i] = state->since_intervention[i - 1];
+  }
+  state->since_intervention[0] = 0;
+  if (wd_interventions(state) >= WD_LOCKOUT_INTERVENTIONS) {
+    state->lockout = true;
+  }
+}
+
+/* WD-08: the pattern has come. Without a lockout there is nothing to clear,
+ * the counter of interventions stays too. */
+static void clear_lockout(wd_state_t *state) {
+  if (!state->lockout) return;
+  state->lockout = false;
+  forget_interventions(state);
+  /* WD-04: the enable comes only with the third valid heartbeat from here on.
+   * A pulse that is still High began before and does not count. */
+  state->valid_in_row = 0;
+  state->pulse_active = false;
+}
+
+/* WD-08: PB0 High for 2.5-5 s, then Low. A High that stays never ends. */
+static void watch_clear_pattern(wd_state_t *state, bool clear_level) {
+  if (clear_level) {
+    count_up16(&state->clear_ticks);
+    return;
+  }
+  bool pattern = state->clear_ticks >= WD_CLEAR_MIN_TICKS &&
+                 state->clear_ticks <= WD_CLEAR_MAX_TICKS;
+  state->clear_ticks = 0;
+  if (pattern) clear_lockout(state);
+}
+
+bool wd_eeprom_write_due(wd_state_t *state, bool ready, uint8_t *eeprom) {
+  if (!ready || state->lockout == state->lockout_stored) return false;
+  state->lockout_stored = state->lockout;
+  *eeprom = state->lockout ? WD_EEPROM_LOCKOUT : WD_EEPROM_NO_LOCKOUT;
+  return true;
+}
+
+void wd_tick(wd_state_t *state, bool level, uint8_t changes,
+             bool clear_level) {
+  /* WD-06, WD-08: these times run on during a reset of the ESP32. */
+  for (uint8_t i = 0; i < WD_LOCKOUT_INTERVENTIONS; i++) {
+    count_up32(&state->since_intervention[i]);
+  }
+  watch_clear_pattern(state, clear_level);
+
   count_up32(&state->since_pulse_start);
 
   if (state->reset_ticks > 0) {
@@ -144,12 +221,12 @@ void wd_tick(wd_state_t *state, bool level, uint8_t changes) {
     if (!state->outage_counted) {
       state->outage_counted = true;
       state->valid_in_row = 0;
-      if (state->interventions < UINT8_MAX) state->interventions++;
+      intervention(state);
     }
   }
 
   /* WD-03: reset of the ESP32 after approx. 30 s without a valid heartbeat
-   * in a row. */
+   * in a row, WD-12: also during a lockout. */
   if (state->since_heartbeat >= WD_RESET_AFTER_TICKS) {
     state->outputs.enable = false;
     state->outputs.reset_esp = true;

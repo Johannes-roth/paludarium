@@ -1,10 +1,11 @@
 /* Program of the external watchdog, ATtiny85 (E222).
  *
  * Only this file touches registers, the logic is in logic/ (E225): every
- * WD_TICK_US the main loop hands the level at PB2 and the number of changes
- * there to wd_tick() and writes its outputs to PB3 and PB4. The lockout
- * (WD-06 to WD-08) follows in its own issue (#337). */
+ * WD_TICK_US the main loop hands the level at PB2, the number of changes
+ * there and the level at PB0 to wd_tick(), writes its outputs to PB3 and PB4
+ * and stores the lockout in the EEPROM when it has changed. */
 
+#include <avr/eeprom.h>
 #include <avr/interrupt.h>
 #include <avr/io.h>
 #include <avr/sleep.h>
@@ -23,6 +24,10 @@
 #define TIMER0_TOP ((F_CPU / 8UL / 1000000UL) * WD_TICK_US - 1UL)
 _Static_assert(F_CPU == 8000000UL, "WD-09: internal oscillator at 8 MHz");
 _Static_assert(TIMER0_TOP > 0 && TIMER0_TOP <= 255, "OCR0A is 8 bits");
+
+/* WD-07: the only byte used in the EEPROM. Its values are in wd_logic.h, it
+ * has no initial value here: the Makefile writes only the flash. */
+static uint8_t EEMEM eeprom_lockout;
 
 /* Set by the interrupts, read by the main loop with interrupts off. */
 static volatile uint8_t ticks_due;  /* ticks the logic has not seen yet */
@@ -56,13 +61,16 @@ static void write_outputs(const wd_outputs_t *outputs) {
 }
 
 int main(void) {
-  wd_state_t state;
-  wd_init(&state);
-
   /* WD-10: the levels first, then the directions, so that no output is
    * High for a moment. */
-  write_outputs(&state.outputs);
+  static const wd_outputs_t outputs_off = {.enable = false, .reset_esp = false};
+  write_outputs(&outputs_off);
   DDRB = _BV(PIN_ENABLE) | _BV(PIN_RESET_ESP) | _BV(PIN_UNUSED);
+
+  /* WD-07. eeprom_read_byte() first waits for a write that a reset of the
+   * ATtiny did not stop, a few ms with both outputs Low. */
+  wd_state_t state;
+  wd_init(&state, eeprom_read_byte(&eeprom_lockout));
 
   /* The tick. */
   TCCR0A = _BV(WGM01); /* CTC, TOP = OCR0A */
@@ -108,7 +116,18 @@ int main(void) {
     }
     sei();
 
-    wd_tick(&state, level, changes);
+    bool clear_level = (PINB & _BV(PIN_CLEAR_LOCKOUT)) != 0; /* WD-08 */
+
+    wd_tick(&state, level, changes, clear_level);
     write_outputs(&state.outputs);
+
+    /* WD-07: the write only starts here, after the outputs. It takes a few ms
+     * and runs by itself, while timer, interrupt and main loop go on: no
+     * heartbeat is lost (WD-01). Interrupts are off only for the few cycles
+     * that start it, a change at PB2 in them is not lost, only read later. */
+    uint8_t eeprom;
+    if (wd_eeprom_write_due(&state, eeprom_is_ready(), &eeprom)) {
+      eeprom_write_byte(&eeprom_lockout, eeprom);
+    }
   }
 }
