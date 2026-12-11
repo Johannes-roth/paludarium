@@ -57,7 +57,7 @@ BUILD := build
 GEN_PINS := ../firmware/tools/gen_pins.py
 NETLIST := ../../hardware_design/assembly_plan/connections.json
 
-.PHONY: all size test flash fuses hang-test flash-hang-test clean check-port check-hang
+.PHONY: all size test flash fuses hang-test flash-hang-test clean check-port check-hang check-hfuse
 
 # The test builds of WD-13 are built every time too, so that the CI builds
 # them with the same flags.
@@ -111,6 +111,9 @@ test:
 check-port:
 	@test -n "$(PORT)" || (echo "PORT is missing, e.g. make flash PORT=/dev/cu.usbmodem1101" && false)
 
+check-hfuse:
+	python3 $(CHECK_BUILD) --hfuse-only --hfuse $(HFUSE) --requirements $(REQUIREMENTS)
+
 check-hang:
 	@test "$(HANG)" = loop -o "$(HANG)" = sleep || (echo "HANG is loop or sleep, e.g. make flash-hang-test HANG=loop PORT=/dev/cu.usbmodem1101" && false)
 
@@ -132,7 +135,8 @@ flash-hang-test: check-hang check-port $(BUILD)/watchdog_hang_$(HANG).hex
 	@echo "Test build of WD-13 ($(HANG)) written. Write the program again afterwards: make flash PORT=$(PORT)"
 
 # WD-09: write the fuses, then read them back in a second run and compare.
-fuses: check-port
+# First HFUSE against the row of WD-09 (#378), not only against itself.
+fuses: check-port check-hfuse
 	$(AVRDUDE) -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m -U efuse:w:$(EFUSE):m
 	$(AVRDUDE) -U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m \
 	  || (echo "The fuses read back do not match WD-09." && false)

@@ -22,6 +22,8 @@ check only notices when the code or the fuse value breaks later.
 
   check_build.py --objdump avr-objdump --elf build/watchdog.elf \
                  --hfuse 0xCD --requirements .../watchdog.md
+  check_build.py --hfuse-only --hfuse 0xCD --requirements .../watchdog.md
+                 (before make fuses writes them)
   check_build.py --self-test
 """
 
@@ -205,14 +207,20 @@ def check_disassembly(text, wdtcr_values):
     return errors
 
 
+def check_hfuse(hfuse, requirements):
+    want = expected_hfuse(requirements)
+    if int(hfuse, 0) != want:
+        return ["WD-09: HFUSE of the Makefile is %s, the row asks for 0x%02X"
+                % (hfuse, want)]
+    return []
+
+
 def check(objdump, elf, hfuse, requirements_path):
     with open(requirements_path, encoding="utf-8") as f:
         requirements = f.read()
-    errors = []
-    want = expected_hfuse(requirements)
-    if int(hfuse, 0) != want:
-        errors.append("WD-09: HFUSE of the Makefile is %s, the row asks for 0x%02X"
-                      % (hfuse, want))
+    errors = check_hfuse(hfuse, requirements)
+    if elf is None:
+        return errors
     try:
         text = subprocess.run([objdump, "-d", elf], check=True,
                               capture_output=True, text=True).stdout
@@ -234,12 +242,15 @@ ROWS = (
     'with a reset, never with the interrupt of the timer instead. | E242 | x | HW 2 |\n')
 
 
-def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between=""):
+def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
+           after="", in_vector=""):
     lines = ["00000000 <__vectors>:", "   0:\t0e c0       \trjmp\t.+28"]
     for f in ("__vector_5",):
         lines += ["00000040 <%s>:" % f, "  40:\t1f 92       \tpush\tr1"]
         if f in wdr_in:
             lines.append("  42:\ta8 95       \twdr")
+        if in_vector:
+            lines.append(in_vector)
     lines += ["000000aa <main>:",
               "  b6:\tf8 94       \tcli",
               "  b8:\tde bf       \tout\t0x3e, r29\t; 62",
@@ -248,9 +259,13 @@ def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between=""):
               "  c0:\t9c e0       \tldi\tr25, 0x%02X\t; 2" % wdtcr[1]]
     if between:
         lines.append(between)
-    lines += ["  c2:\t81 bd       \tout\t0x21, r24\t; 33",
-              "  c4:\t91 bd       \tout\t0x21, r25\t; 33",
+    lines.append("  c2:\t81 bd       \tout\t0x21, r24\t; 33")
+    if mid:
+        lines.append(mid)
+    lines += ["  c4:\t91 bd       \tout\t0x21, r25\t; 33",
               "  c6:\t18 ba       \tout\t0x18, r1\t; 24"]
+    if after:
+        lines.append(after)
     lines += ["  d0:\ta8 95       \twdr"] * wdr_in.count("main")
     return "\n".join(lines) + "\n"
 
@@ -267,6 +282,15 @@ def self_test():
         ("no WDCE first", disasm(wdtcr=(0x08, 0x0C)), False),
         ("value not from ldi", disasm(between="  c1:\t89 2f       \tmov\tr24, r25"), False),
         ("other write first", disasm(between="  c1:\t18 ba       \tout\t0x17, r1\t; 23"), False),
+        # 4 cycles between them: past the 4 of the timed sequence.
+        ("four ldi between the two writes",
+         disasm(mid="\n".join(["  c3:\ta0 e0       \tldi\tr26, 0x00"] * 4)), False),
+        ("third write in main",
+         disasm(after="  c8:\t81 bd       \tout\t0x21, r24\t; 33"), False),
+        ("write in an interrupt",
+         disasm(in_vector="  44:\t81 bd       \tout\t0x21, r24\t; 33"), False),
+        ("write with sts",
+         disasm(after="  c8:\t80 93 41 00 \tsts\t0x0041, r24"), False),
     ]
     failed = 0
     for name, text, ok in cases:
@@ -280,7 +304,16 @@ def self_test():
     if expected_hfuse(ROWS.replace("BODLEVEL 101", "BODLEVEL 110")) != 0xCE:
         failed += 1
         print("FAILED: BODLEVEL is not taken from the row")
-    for phrase in ("WDTON programmed", "approx. 250 ms", "never with the interrupt"):
+    for bad in ("no BODLEVEL", "BODLEVEL 101 or BODLEVEL 110"):
+        try:
+            expected_hfuse(ROWS.replace("BODLEVEL 101", bad))
+        except CheckError:
+            continue
+        failed += 1
+        print('FAILED: a row with "%s" passes' % bad)
+    for phrase in ("WDTON programmed", "RESET must stay the reset pin",
+                   "programmable via ISP", "approx. 250 ms",
+                   "never with the interrupt"):
         try:
             expected_hfuse(ROWS.replace(phrase, "x"))
             expected_wdtcr(ROWS.replace(phrase, "x"))
@@ -288,7 +321,7 @@ def self_test():
             continue
         failed += 1
         print('FAILED: a row without "%s" passes' % phrase)
-    print("check_build.py self-test: %d of %d failed" % (failed, len(cases) + 5))
+    print("check_build.py self-test: %d of %d failed" % (failed, len(cases) + 9))
     return 1 if failed else 0
 
 
@@ -298,24 +331,36 @@ def main():
     parser.add_argument("--elf")
     parser.add_argument("--hfuse")
     parser.add_argument("--requirements")
+    parser.add_argument("--hfuse-only", action="store_true",
+                        help="only HFUSE against WD-09 (before make fuses)")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         return self_test()
-    if not all((args.objdump, args.elf, args.hfuse, args.requirements)):
-        parser.error("--objdump, --elf, --hfuse and --requirements are needed")
+    if not (args.hfuse and args.requirements):
+        parser.error("--hfuse and --requirements are needed")
+    if not args.hfuse_only and not (args.objdump and args.elf):
+        parser.error("--objdump and --elf are needed without --hfuse-only")
     try:
-        errors = check(args.objdump, args.elf, args.hfuse, args.requirements)
+        errors = check(args.objdump, None if args.hfuse_only else args.elf,
+                       args.hfuse, args.requirements)
     except CheckError as e:
         errors = [str(e)]
     if errors:
         for e in errors:
             print("check_build.py: " + e, file=sys.stderr)
-        print("check_build.py: %s does not match WD-09/WD-13, no hex written"
-              % args.elf, file=sys.stderr)
+        if args.hfuse_only:
+            print("check_build.py: HFUSE does not match WD-09, no fuses written",
+                  file=sys.stderr)
+        else:
+            print("check_build.py: %s does not match WD-09/WD-13, no hex written"
+                  % args.elf, file=sys.stderr)
         return 1
-    print("check_build.py: one wdr in main(), WDTCR set first, HFUSE %s as WD-09"
-          % args.hfuse)
+    if args.hfuse_only:
+        print("check_build.py: HFUSE %s as WD-09" % args.hfuse)
+    else:
+        print("check_build.py: one wdr in main(), WDTCR set first, HFUSE %s as WD-09"
+              % args.hfuse)
     return 0
 
 
