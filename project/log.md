@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-12
+
+- **New** (issue #387): [FW-H06](../software_design/requirements/firmware.md#fw-h06), the push button of the encoder gives exactly one event per press, on the way down (E59), with the debounce of approx. 5 ms Low and approx. 20 ms High and no press for a button already down at the start, as the code of PR #388 does; [encoder](../hardware_design/display_and_controls/encoder.md) points to it. The code names FW-H06 in a code PR after this one.
+
 ## 2026-12-11
 
 - **Changed** (issue #327): X1 soldered and checked, fuse holder and cover as ordered; [connection table](../hardware_design/connection_table.md#a--supply-and-fusing) has in “X1, pins and polarity” the measured polarity, how a core of 2.5 mm² goes onto two solder cups (point 4) and the check after soldering (point 5), the [order list](../hardware_design/procurement/order_list.md) has the result under “Check when unpacking”.
