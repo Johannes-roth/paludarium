@@ -21,9 +21,14 @@ class SimulatedBus final : public Transport {
   bool hang = false;
   bool free_clears_hang = false;
   int frees = 0;
+  // Reads from this one on (counted from 1) fail; 0: none.
+  int fail_from_read = 0;
+  int reads = 0;
 
   bool read(std::uint8_t address, std::uint8_t reg, std::uint8_t* data,
             std::size_t n) override {
+    ++reads;
+    if (fail_from_read != 0 && reads >= fail_from_read) return false;
     if (!ok(address) || reg + n > sizeof(regs)) return false;
     std::memcpy(data, regs + reg, n);
     return true;
@@ -182,6 +187,16 @@ TEST(Ds3231, FW_S28_impossible_registers_are_never_a_time) {
   EXPECT_TRUE(decode_time(feb, t));  // 29.02.2028
 }
 
+TEST(Ds3231, FW_S28_century_bit_of_the_month_is_ignored) {
+  std::uint8_t regs[kTimeBytes];
+  ASSERT_TRUE(encode_time(some_time(), regs));
+  regs[5] = 0x81;  // January with the century bit
+  DateTime t;
+  ASSERT_TRUE(decode_time(regs, t));
+  EXPECT_EQ(t.month, 1);
+  EXPECT_EQ(t.year, 2026);
+}
+
 TEST(Ds3231, FW_S28_31_12_decodes) {
   DateTime t = some_time();
   t.day = 31;
@@ -268,6 +283,23 @@ TEST(TimeState, FW_S28_hanging_second_bus_at_the_start_is_like_not_answering) {
   EXPECT_FALSE(state.reminder_active());
   EXPECT_EQ(bus.errors(), 1u);  // FW-S26
   EXPECT_TRUE(bus.take_warning());
+}
+
+TEST(TimeState, FW_S28_status_only_is_not_answering_no_reminder) {
+  SimulatedBus sim;
+  sim.set_time(some_time());
+  sim.regs[kRegStatus] = kStatusOsf;
+  sim.fail_from_read = 2;  // the status is read, the time is not
+  MemoryStore store;
+  TimeState state(store);
+  Bus2 bus(sim);
+  const Ds3231Reading r = read_ds3231(bus);
+  EXPECT_FALSE(r.answered);
+  EXPECT_FALSE(state.start(r));
+  EXPECT_FALSE(state.valid());
+  EXPECT_FALSE(state.reminder_active());
+  EXPECT_EQ(store.saves, 0);
+  EXPECT_EQ(bus.errors(), 1u);
 }
 
 TEST(TimeState, FW_S28_impossible_time_is_not_valid) {

@@ -79,8 +79,8 @@ bool decode_time(const std::uint8_t (&regs)[kTimeBytes], DateTime& out) {
   int year2 = 0;
   // Bit 7 of the month is the century, the years here are 2000-2099.
   if (!from_bcd(regs[0], t.second) || !from_bcd(regs[1], t.minute) ||
-      !from_bcd(regs[2], t.hour) || !from_bcd(regs[4], t.day) || !from_bcd(regs[5] & 0x7F, t.month) ||
-      !from_bcd(regs[6], year2)) {
+      !from_bcd(regs[2], t.hour) || !from_bcd(regs[4], t.day) ||
+      !from_bcd(regs[5] & 0x7F, t.month) || !from_bcd(regs[6], year2)) {
     return false;
   }
   t.year = 2000 + year2;
