@@ -48,6 +48,19 @@ inline constexpr std::uint64_t kOnAfterUs = 1'000'000;
 // the third.
 inline constexpr std::uint32_t kStep2MaxHeartbeatsSent = 1;
 
+// FW-S17: the cases that open the main switch, as bits of
+// Inputs::off_cases. Each comes with its own issue; the control loop sets
+// those that exist.
+enum OffCase : std::uint16_t {
+  kFwS25 = 1u << 0,  // error of the MCP23017 confirmed (FW-S27 included)
+  kFwS29 = 1u << 1,  // CO2 energized although it should be closed
+  kFwS33 = 1u << 2,
+  kFwS37 = 1u << 3,
+  kFwS16 = 1u << 4,  // main switch faulty (U13)
+  kFwS11 = 1u << 5,  // watchdog does not enable
+  kFwS19 = 1u << 6,  // failed starts at the enable of the main switch
+};
+
 // What one cycle gives the main switch.
 struct Inputs {
   std::uint64_t now_us = 0;
@@ -58,9 +71,9 @@ struct Inputs {
   // Heartbeats sent since the start, and the time of the first.
   std::uint32_t heartbeats_sent = 0;
   std::uint64_t first_heartbeat_us = 0;
-  // FW-S17: a case of its list keeps the main switch off in this cycle (so
-  // far FW-S25).
-  bool kept_off = false;
+  // FW-S17: the cases of its list that keep the main switch off in this
+  // cycle (bits of OffCase). So far the control loop gives FW-S25.
+  std::uint16_t off_cases = 0;
   // FW-S19, FW-S57: the main switch is locked (false until #344).
   bool locked = false;
 };
@@ -76,7 +89,8 @@ struct Events {
   // with the reset reason power-on: the warning "Watchdog enables without
   // heartbeats".
   bool enables_without_heartbeats = false;
-  // E9, E142, E200: the log entry "Self-test incomplete" (no notice).
+  // E9, E142, E200: the log entry "Self-test incomplete" (no notice), at
+  // most once per start.
   bool incomplete = false;
   // Steps judged in this call (bits of step_bit()).
   std::uint8_t passed = 0;
@@ -136,6 +150,7 @@ class MainSwitch {
   State state_ = State::kStep1;
   std::uint64_t since_us_ = 0;  // start of the wait in steps 3 and 5
   bool on_ = false;
+  bool incomplete_written_ = false;
   bool both_since_valid_ = false;
   std::uint64_t both_since_us_ = 0;
 };

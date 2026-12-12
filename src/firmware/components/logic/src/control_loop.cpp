@@ -27,8 +27,11 @@ void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step
   }
   in.heartbeats_sent = heartbeats_sent_;
   in.first_heartbeat_us = first_heartbeat_us_;
-  // FW-S17, FW-S25: a confirmed error of the MCP23017 keeps it off.
-  in.kept_off = cycle.mcp.main_switch_off || last.main_switch_off;
+  // FW-S17, FW-S25: a confirmed error of the MCP23017 keeps it off, also
+  // one confirmed only after a failed write (`last` is then after_write).
+  if (cycle.mcp.main_switch_off || last.main_switch_off) {
+    in.off_cases |= logic::main_switch::kFwS25;
+  }
   // FW-S19, FW-S57: the lock comes with #344.
   in.locked = false;
   const logic::main_switch::Output out = main_switch_->update(in);

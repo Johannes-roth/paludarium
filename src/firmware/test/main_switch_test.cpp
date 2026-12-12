@@ -265,6 +265,7 @@ TEST(MainSwitch, FW_S13_step_3_finds_q2_shorted) {
   r.run_until_done();
   EXPECT_TRUE(r.seen.failed & step_bit(3));
   // Step 5 fails too: with the enable on, a shorted Q2 holds Q1 on.
+  EXPECT_TRUE(r.seen.failed & step_bit(5));
   EXPECT_EQ(r.seen.failed & (step_bit(1) | step_bit(2) | step_bit(4)), 0);
 }
 
@@ -288,6 +289,9 @@ TEST(MainSwitch, FW_S13_step_4_finds_q1_open_as_alarm_and_operation_continues) {
   r.circuit.q1_open = true;
   r.run_until_done();
   EXPECT_EQ(r.seen.failed, step_bit(4));
+  // E9: +12V_SW was never up, step 5 tested nothing.
+  EXPECT_EQ(r.seen.skipped, step_bit(5));
+  EXPECT_FALSE(r.seen.passed & step_bit(5));
   r.run_for(kOneSecond);
   EXPECT_TRUE(r.circuit.gpio15);
 }
@@ -537,14 +541,14 @@ TEST(MainSwitch, FW_S17_main_switch_stays_off_while_fw_s25_keeps_it_off) {
     m.update(in);
   }
   ASSERT_TRUE(m.self_test_done());
-  in.kept_off = true;
+  in.off_cases = logic::main_switch::kFwS25;
   for (int i = 0; i < 20; ++i) {
     in.now_us += 250'000;
     EXPECT_FALSE(m.update(in).enable);
     EXPECT_FALSE(m.on());
   }
   // The return of FW-S25 with no other case: GPIO15 on again.
-  in.kept_off = false;
+  in.off_cases = 0;
   in.now_us += 250'000;
   EXPECT_TRUE(m.update(in).enable);
   // A locked main switch stays off also after the return (FW-S57).
@@ -563,7 +567,7 @@ TEST(MainSwitch, FW_S17_fw_s25_during_the_self_test_ends_it_with_the_log_entry_a
   in.now_us = 250'000;
   in.heartbeats_sent = 1;
   in.first_heartbeat_us = 1;
-  in.kept_off = true;
+  in.off_cases = logic::main_switch::kFwS25;
   out = m.update(in);
   EXPECT_FALSE(out.enable);
   EXPECT_TRUE(out.events.incomplete);
@@ -585,9 +589,11 @@ TEST(MainSwitch, FW_S17_never_enabled_while_kept_off_in_any_cycle) {
       in.first_heartbeat_us = 1;
       in.watchdog_enables = i >= 3;
       in.voltage_behind = (i % 7) == 4;
-      in.kept_off = i == start;
+      in.off_cases = i == start ? logic::main_switch::kFwS25 : 0;
       const auto out = m.update(in);
-      if (in.kept_off) EXPECT_FALSE(out.enable) << start << " " << i;
+      if (in.off_cases != 0) {
+        EXPECT_FALSE(out.enable) << start << " " << i;
+      }
     }
   }
 }
@@ -685,4 +691,183 @@ TEST(MainSwitch, FW_S13_enable_gone_in_step_4_ends_the_test_without_the_alarm_of
   EXPECT_EQ(out.events.skipped, step_bit(4) | step_bit(5));
   EXPECT_TRUE(out.events.incomplete);
   EXPECT_TRUE(out.events.done);
+}
+
+// --- Findings of the review of PR #415 ---------------------------------------
+
+namespace {
+
+// Runs a MainSwitch with a healthy circuit up to the given step: steps 1 and
+// 2 in the first cycles, the enable from the third heartbeat on.
+struct Driven {
+  MainSwitch m{/*after_power_on=*/true};
+  int i = 0;
+  logic::main_switch::Output step(bool enables, bool voltage, bool locked = false) {
+    logic::main_switch::Inputs in = reading(i, enables, voltage);
+    in.locked = locked;
+    ++i;
+    return m.update(in);
+  }
+};
+
+}  // namespace
+
+TEST(MainSwitch, FW_S13_E257_enable_gone_in_step_3_is_not_reported_as_passed) {
+  Driven d;
+  d.step(false, false);                       // step 1, step 2 on
+  d.step(false, false);                       // step 2 passed
+  d.step(false, false);
+  auto out = d.step(true, true);              // step 3 starts, +12V_SW still up
+  ASSERT_EQ(out.events.passed, 0);
+  out = d.step(false, false);                 // the enable is gone
+  EXPECT_FALSE(out.events.passed & step_bit(3));
+  EXPECT_EQ(out.events.skipped, step_bit(3) | step_bit(4) | step_bit(5));
+  EXPECT_EQ(out.events.failed, 0);
+  EXPECT_TRUE(out.events.done);
+}
+
+TEST(MainSwitch, FW_S13_E257_enable_gone_in_step_5_is_not_reported_as_passed) {
+  Driven d;
+  d.step(false, false);
+  d.step(false, false);
+  d.step(false, false);
+  auto out = d.step(true, false);             // step 3 passed, step 4 on
+  ASSERT_TRUE(out.events.passed & step_bit(3));
+  out = d.step(true, true);                   // step 4 passed, step 5: off
+  ASSERT_TRUE(out.events.passed & step_bit(4));
+  ASSERT_FALSE(out.enable);
+  out = d.step(false, false);                 // the enable is gone
+  EXPECT_FALSE(out.events.passed & step_bit(5));
+  EXPECT_EQ(out.events.skipped, step_bit(5));
+  EXPECT_TRUE(out.events.incomplete);
+}
+
+TEST(MainSwitch, FW_S57_lock_during_steps_3_to_5_keeps_gpio15_off) {
+  for (int locked_at = 3; locked_at <= 5; ++locked_at) {
+    Driven d;
+    d.step(false, false);
+    d.step(false, false);
+    d.step(false, false);
+    bool voltage = true;  // +12V_SW still up at the start of step 3
+    for (int k = 3; k < 12; ++k) {
+      const bool locked = k >= locked_at;
+      const auto out = d.step(true, voltage, locked);
+      if (locked) {
+        EXPECT_FALSE(out.enable) << locked_at << " " << k;
+      }
+      voltage = out.enable;
+    }
+  }
+}
+
+TEST(MainSwitch, FW_S17_every_case_of_the_list_opens_the_main_switch) {
+  using namespace logic::main_switch;
+  for (std::uint16_t c : {kFwS25, kFwS29, kFwS33, kFwS37, kFwS16, kFwS11, kFwS19}) {
+    MainSwitch m(/*after_power_on=*/true);
+    logic::main_switch::Inputs in = reading(3, true, true);
+    for (int i = 0; i < 100 && !m.self_test_done(); ++i) {
+      in.now_us = static_cast<std::uint64_t>(i) * 250'000;
+      m.update(in);
+    }
+    ASSERT_TRUE(m.self_test_done());
+    in.now_us += 250'000;
+    ASSERT_TRUE(m.update(in).enable);
+    in.off_cases = c;
+    in.now_us += 250'000;
+    EXPECT_FALSE(m.update(in).enable) << c;
+  }
+}
+
+TEST(MainSwitch, FW_S17_locked_after_fw_s29_return_of_fw_s33_and_fw_s11_leaves_it_off) {
+  using namespace logic::main_switch;
+  MainSwitch m(/*after_power_on=*/true);
+  logic::main_switch::Inputs in = reading(3, true, true);
+  for (int i = 0; i < 100 && !m.self_test_done(); ++i) {
+    in.now_us = static_cast<std::uint64_t>(i) * 250'000;
+    m.update(in);
+  }
+  in.off_cases = kFwS29 | kFwS33 | kFwS11;
+  in.locked = true;  // FW-S29 locks the main switch until "Re-enable"
+  in.now_us += 250'000;
+  EXPECT_FALSE(m.update(in).enable);
+  in.off_cases = 0;  // FW-S33 after one hour, FW-S11 after 60 s
+  in.now_us += 3'600'000'000ull;
+  EXPECT_FALSE(m.update(in).enable);
+  EXPECT_FALSE(m.on());
+}
+
+TEST(MainSwitch, FW_S17_fw_s25_confirmed_after_a_failed_write_keeps_gpio15_off) {
+  // The reading is fine, both writes of the outputs fail: FW-S25 confirms
+  // the error in after_write and switches the main switch off. The main
+  // switch must not come back in the same cycle.
+  Rig r;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.circuit.gpio15);
+  // Every transfer after the reading of the next cycle fails.
+  SimulatedMcp23017 probe;
+  Mcp23017 probe_driver(probe);
+  ASSERT_TRUE(probe_driver.set_up());
+  const int before = probe.transfers;
+  probe_driver.read_and_compare();
+  const int reading = probe.transfers - before;
+  for (int k = 0; k < 200; ++k) r.chip.failing_transfers.insert(r.chip.transfers + reading + k);
+  const Cycle c = r.next();
+  ASSERT_TRUE(c.write_failed);
+  ASSERT_TRUE(c.after_write.main_switch_off);
+  EXPECT_FALSE(c.enable);
+  EXPECT_FALSE(r.circuit.gpio15);
+}
+
+TEST(MainSwitch, FW_S14_unusable_reading_counts_as_a_break) {
+  Driven d;
+  bool gpio15 = false;
+  for (int k = 0; k < 40 && !d.m.self_test_done(); ++k) gpio15 = d.step(k >= 3, k >= 3 && gpio15).enable;
+  ASSERT_TRUE(d.m.self_test_done());
+  for (int k = 0; k < 6; ++k) d.step(true, true);  // 1.5 s
+  ASSERT_TRUE(d.m.on());
+  logic::main_switch::Inputs in = unusable(d.i++);
+  const auto out = d.m.update(in);
+  EXPECT_TRUE(out.events.turned_off);
+  EXPECT_FALSE(d.m.on());
+}
+
+TEST(MainSwitch, FW_S13_log_entry_self_test_incomplete_at_most_once_per_start) {
+  // Steps 1 and 2 skipped (software restart), then no enable: two skips,
+  // one log entry.
+  MainSwitch m(/*after_power_on=*/false);
+  int entries = 0;
+  for (int i = 0; i < 40; ++i) {
+    logic::main_switch::Inputs in = reading(i, i == 0, false);
+    in.first_heartbeat_us = 250'000;
+    entries += m.update(in).events.incomplete ? 1 : 0;
+  }
+  EXPECT_EQ(entries, 1);
+}
+
+TEST(MainSwitch, FW_S17_fw_s25_confirmed_and_set_up_again_keeps_gpio15_off_in_that_cycle) {
+  // IOCON deviates: the reading and its repeat are not ok, FW-S25 confirms,
+  // sets the MCP23017 up again and reads back fine. The write after it fails
+  // once and is fine at its repeat. The main switch stays off in this cycle
+  // (FW-S25), although the last step of the cycle is fine.
+  Rig r;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.circuit.gpio15);
+  SimulatedMcp23017 probe;
+  Mcp23017 probe_driver(probe);
+  int t = probe.transfers;
+  ASSERT_TRUE(probe_driver.set_up());
+  const int set_up = probe.transfers - t;
+  t = probe.transfers;
+  probe_driver.read_and_compare();
+  const int reading = probe.transfers - t;
+  r.chip.disturb(IOCON, 0x20);
+  r.chip.failing_transfers.insert(r.chip.transfers + 3 * reading + set_up);
+  const Cycle c = r.next();
+  ASSERT_TRUE(c.mcp.main_switch_off);
+  ASSERT_TRUE(c.write_failed);
+  ASSERT_FALSE(c.after_write.main_switch_off);
+  EXPECT_FALSE(c.enable);
+  EXPECT_FALSE(r.circuit.gpio15);
 }

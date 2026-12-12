@@ -24,13 +24,10 @@ void off() {
 }
 
 void set(bool on) {
-  if (!on) {
-    off();
-    return;
-  }
-  // Set up as an output, Low, before the first High.
+  // Set up as an output, Low, before the first level: once, not in every
+  // cycle.
   if (!is_output) off();
-  gpio_set_level(kPin, 1);
+  gpio_set_level(kPin, on ? 1 : 0);
 }
 
 }  // namespace main_switch

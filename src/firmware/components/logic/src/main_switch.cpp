@@ -34,11 +34,15 @@ Output MainSwitch::update(const Inputs& in) {
   const bool voltage = usable && *in.voltage_behind;
   bool enable = false;
 
-  // FW-S17 (off wins): while a case of its list keeps the main switch off,
-  // GPIO15 is off, and a step that needs GPIO15 or a reading cannot be
+  // FW-S17 (off wins): while a case of its list or a lock keeps the main
+  // switch off, GPIO15 is off, and a step that needs GPIO15 cannot be
   // judged. The self-test ends with the log entry, without a result of the
-  // steps left and without an alarm of the test (E257, E9).
-  if (in.kept_off) {
+  // steps left and without an alarm of the test (E257, E9). A lock before
+  // step 2 or before step 3 skips those steps below (FW-S57, E200).
+  const bool kept_off = in.off_cases != 0;
+  const bool locked_in_a_step = in.locked && (state_ == State::kStep2 || state_ == State::kStep3 ||
+                                              state_ == State::kStep4 || state_ == State::kStep5);
+  if (kept_off || locked_in_a_step) {
     switch (state_) {
       case State::kStep1: end(ev, kSteps1And2 | kSteps3To5); break;
       case State::kStep2: end(ev, step_bit(2) | kSteps3To5); break;
@@ -156,10 +160,15 @@ Output MainSwitch::update(const Inputs& in) {
         // the loads cannot run (alarm, E197).
         ev.failed |= step_bit(4);
       }
-      // FW-S13 step 5: GPIO15 off, +12V_SW off within approx. 10 s.
-      state_ = State::kStep5;
-      since_us_ = in.now_us;
-      enable = false;
+      if (voltage) {
+        // FW-S13 step 5: GPIO15 off, +12V_SW off within approx. 10 s.
+        state_ = State::kStep5;
+        since_us_ = in.now_us;
+        enable = false;
+      } else {
+        // E9: +12V_SW was never up, step 5 cannot test its removal.
+        end(ev, step_bit(5));
+      }
     }
   } else if (state_ == State::kStep5 && usable) {
     const bool timed_out = in.now_us - since_us_ >= kOffWithinUs;
@@ -172,11 +181,17 @@ Output MainSwitch::update(const Inputs& in) {
     }
   }
 
-  // FW-S57: a locked main switch stays off.
-  if (state_ == State::kOperation) enable = !in.locked;
-  // FW-S17 (off wins): never on while a case keeps it off, whatever the
-  // state.
-  if (in.kept_off) enable = false;
+  // Operation: GPIO15 on, unless the rule below keeps it off.
+  if (state_ == State::kOperation) enable = true;
+  // FW-S17 (off wins), FW-S57: never on while a case or a lock keeps it
+  // off, whatever the state.
+  if (kept_off || in.locked) enable = false;
+
+  // E142: the log entry at most once per start.
+  if (ev.incomplete) {
+    if (incomplete_written_) ev.incomplete = false;
+    incomplete_written_ = true;
+  }
 
   out.enable = enable;
   track_on(in, enable, ev);
