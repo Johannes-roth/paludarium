@@ -46,7 +46,11 @@ Cycle ControlLoop::run_cycle() {
     return cycle;
   }
   has_heartbeat_ = true;
-  last_heartbeat_us_ = now;
+  // #394: the time after send_pulse(), an upper bound for the start of the
+  // pulse. A task held up between reading the clock and starting the pulse
+  // (e.g. while the other core writes the flash) sent it later than `now`;
+  // counted from `now`, the next one could come closer than 100 ms (WD-01).
+  last_heartbeat_us_ = clock_.now_us();
   cycle.heartbeat = true;
   return cycle;
 }

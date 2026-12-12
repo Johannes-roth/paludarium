@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Checks the heartbeat output in main/control_loop.cpp (#389).
+"""Checks the heartbeat output in main/control_loop.cpp (#389, #394).
 
 Run by ctest (CMakeLists.txt in this folder), or alone:
     python3 src/firmware/test/heartbeat_rmt_test.py
 
-The hardware side has no unit test of its own, but three of its lines decide
+The hardware side has no unit test of its own, but a few of its lines decide
 whether a pulse can wait in the RMT driver and go out late, closer than
 100 ms to the next one (WD-01): then the row breaks (WD-04) and the watchdog
 intervenes for nothing. ESP-IDF itself suggests raising the depth of the
@@ -12,7 +12,8 @@ queue when a pulse is refused ("please consider increasing
 trans_queue_depth"). This test reads the source text and stops when:
 - the queue of the RMT channel holds more than one transaction,
 - the channel is opened anywhere but in the task of the loop (its interrupt
-  must run on the core of the loop),
+  must run on the core of the loop), or that task is not pinned to the
+  second core (#394),
 - send_pulse() reports a pulse as sent without rmt_transmit() returning
   ESP_OK, or rmt_transmit() may block or loop.
 It reads text, not the compiled code: it knows these lines only in the form
@@ -46,7 +47,7 @@ def function_body(text, signature):
 
 
 def check(text):
-    """The list of errors, empty when the three points hold."""
+    """The list of errors, empty when every point holds."""
     errors = []
     depths = re.findall(r"\btrans_queue_depth\s*=\s*(\w+)", text)
     if depths != ["1"]:
@@ -58,6 +59,13 @@ def check(text):
     if opens != 1 or loop_task is None or "the_heartbeat.open()" not in loop_task:
         errors.append("#389: the_heartbeat.open() must be called once, in loop_task(), "
                       "so that the interrupt of the channel runs on the core of the loop")
+
+    # #394: open() in loop_task helps only while that task runs on the second
+    # core, the one its interrupt is then bound to.
+    created = re.findall(r"xTaskCreatePinnedToCore\(\s*loop_task\s*,([^;]*?)\)\s*!=", text)
+    if len(created) != 1 or created[0].split(",")[-1].strip() != "1":
+        errors.append("#394: the task of the loop must be created once with "
+                      "xTaskCreatePinnedToCore(loop_task, ..., 1): pinned to the second core")
 
     send = function_body(text, "bool send_pulse() override")
     if send is None:
@@ -107,6 +115,13 @@ class HeartbeatRmtTest(unittest.TestCase):
         self.assertTrue(check(self.text.replace(send, fake, 1)))
         always = send.replace("if (!open_) return false;", "if (!open_) return true;", 1)
         self.assertTrue(check(self.text.replace(send, always, 1)))
+
+    def test_loop_task_not_pinned_to_the_second_core_is_found(self):
+        for other in ("tskNO_AFFINITY", "0"):
+            errors = self.broken("kPriority, nullptr, 1) !=", f"kPriority, nullptr, {other}) !=")
+            self.assertTrue(any("second core" in e for e in errors), other)
+        moved = self.text.replace("xTaskCreatePinnedToCore(loop_task", "xTaskCreate(loop_task", 1)
+        self.assertTrue(any("second core" in e for e in check(moved)))
 
     def test_blocking_or_looping_transmit_is_found(self):
         self.assertTrue(self.broken("queue_nonblocking = 1", "queue_nonblocking = 0"))
