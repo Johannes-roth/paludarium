@@ -227,8 +227,18 @@ void check_at_start() {
   // FW-S23: with rollback the bootloader turns "new" into "pending" before
   // it starts an update. Still "new": it cannot roll back.
   g_started_as_new = known && state == ESP_OTA_IMG_NEW;
-  // A display test or MCP23017 test sent as an update never marks itself:
-  // the next reset starts the old firmware again (E253).
+  // A display test or MCP23017 test sent as an update never stays (E253):
+  // it sends valid heartbeats, so the watchdog would not reset it. It marks
+  // itself invalid at once, before the loop starts; the bootloader starts
+  // the old firmware again. The heartbeat pauses only for the restart, the
+  // enable holds for the approx. 3 s of WD-02.
+  if (pending && !logic::update::may_mark_valid(kMode)) {
+    logic::ConsoleLine line(uptime_ms(), "update", "rollback");
+    line.add("reason", "test_firmware");
+    print_line(line);
+    esp_ota_mark_app_invalid_rollback_and_reboot();
+    // Only when it failed: the firmware stays pending and is never marked.
+  }
   g_validation = logic::update::Validation(pending && logic::update::may_mark_valid(kMode));
   g_pending = pending;
   bool mark_ok = true;
