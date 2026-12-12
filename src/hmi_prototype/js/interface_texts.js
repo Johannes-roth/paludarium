@@ -56,7 +56,7 @@ HMI.interfaceTexts = [
   {"text":"Fogger","where":"Page of the component test","rejected":false,"foreign":false},
   {"text":"Fogger stopped","where":"Example of an alarm from the current measurement (E113)","rejected":false,"foreign":false},
   {"text":"Stop fogger","where":"Button on the alarm page of the leak (E110) and in the web app (E212). The fogger then stays off until it is switched on again (E156)","rejected":false,"foreign":false},
-  {"text":"Restart","where":"Notice (level Info) after every unplanned restart, with the reason (crash, brownout, power outage or watchdog) and the downtime (E196, E204)","rejected":false,"foreign":false},
+  {"text":"Restart","where":"Notice (level Info) after every unplanned restart, with the reason (crash, I²C error, brownout, power outage or watchdog) and the downtime (E196, E200, E204, E255)","rejected":false,"foreign":false},
   {"text":"Restart (power outage or watchdog)","where":"Rejected as a notice of its own, now the reason “power outage or watchdog” in the notice “Restart” (E196)","rejected":true,"foreign":false},
   {"text":"Restart by the watchdog after a crash","where":"Rejected as a notice of its own, now the reason “crash” in the notice “Restart” (E196)","rejected":true,"foreign":false},
   {"text":"Peltier","where":"Page of the component test","rejected":false,"foreign":false},
