@@ -50,7 +50,8 @@ menu "Paludarium"
         string "Time zone of the clock times of the plan (FW-O13), POSIX form"
         default "CET-1CEST,M3.5.0,M10.5.0/3"
         help
-            Europe/Berlin with summer time. A form the firmware cannot read
-            gives no local time (rtc zone ok=0).
+            Europe/Berlin with summer time, the same text as kEuropeBerlin
+            in logic/local_time.h. A form the firmware cannot read gives no
+            local time (rtc zone ok=0).
 
 endmenu
