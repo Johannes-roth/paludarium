@@ -3,8 +3,11 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
+#include <functional>
 
+#include "logic/mcp23017.h"
 #include "logic/update.h"
+#include "simulated_mcp23017.h"
 
 using logic::control_loop::Cycle;
 using logic::update::kValidAfterEnableUs;
@@ -33,24 +36,104 @@ Cycle failed_cycle() {
   return c;
 }
 
+// The cycle with the time of its reading.
+Cycle at(Cycle c, std::uint64_t read_us) {
+  c.read_us = read_us;
+  return c;
+}
+
 // Runs cycles until `until_us` with the given cycle, returns the time at
 // which the firmware was to be marked (0: not at all).
 std::uint64_t run(Validation& v, std::uint64_t& now, std::uint64_t until_us, const Cycle& c) {
   std::uint64_t marked_at = 0;
   for (; now < until_us; now += kCycleUs) {
-    if (v.after_cycle(c, now) && marked_at == 0) marked_at = now;
+    if (v.after_cycle(at(c, now)) && marked_at == 0) marked_at = now;
   }
   return marked_at;
 }
 
+// The loop of logic/control_loop.h on a simulated MCP23017, as the hardware
+// side runs it: GPB3 is an input the test sets.
+class TestClock final : public logic::control_loop::Clock {
+ public:
+  std::uint64_t now_us() override { return now; }
+  std::uint64_t now = 0;
+};
+
+class TestPin final : public logic::control_loop::HeartbeatPin {
+ public:
+  bool send_pulse() override {
+    if (on_pulse) on_pulse();
+    return true;
+  }
+  // Called when the cycle sends its heartbeat, after its reading.
+  std::function<void()> on_pulse;
+};
+
+struct Rig {
+  SimulatedMcp23017 chip;
+  logic::mcp23017::Mcp23017 driver{chip};
+  TestClock clock;
+  TestPin pin;
+  logic::control_loop::ControlLoop loop{driver, clock, pin};
+  Validation validation{true};
+  Rig() { EXPECT_TRUE(driver.set_up()); }
+  void gpb3(bool high) { chip.set_outside(11, high); }
+  // Waits for the next cycle as the hardware side does, runs it and asks.
+  bool next() {
+    if (clock.now < loop.next_cycle_us()) clock.now = loop.next_cycle_us();
+    return validation.after_cycle(loop.run_cycle());
+  }
+};
+
 }  // namespace
+
+TEST(Update, FW_S23_with_the_loop_a_good_update_is_marked_after_approx_10_s) {
+  Rig r;
+  r.gpb3(true);
+  int cycles = 0;
+  while (!r.next()) {
+    ASSERT_LT(++cycles, 200);
+  }
+  // First heartbeat at 0, first reading that counts at 250 ms.
+  EXPECT_EQ(r.clock.now, 250'000u + kValidAfterEnableUs);
+}
+
+TEST(Update, FW_S23_a_cycle_that_hangs_after_its_reading_is_a_break) {
+  // The third cycle reads GPB3 High at 500 ms, then hangs for 10 s before
+  // its heartbeat; the watchdog removes the enable after approx. 3 s (WD-02)
+  // and gives it back only after three heartbeats in a row (WD-04). Counted
+  // by the end of the cycle, two readings 250 ms apart would look like 10 s
+  // of enable.
+  Rig r;
+  r.gpb3(true);
+  EXPECT_FALSE(r.next());  // first own heartbeat
+  EXPECT_FALSE(r.next());  // GPB3 High at 250 ms
+  r.pin.on_pulse = [&r] {
+    r.clock.now += 10'000'000;
+    r.gpb3(false);
+    r.pin.on_pulse = nullptr;
+  };
+  EXPECT_FALSE(r.next());  // reads High at 500 ms, ends at 10.5 s
+  for (int i = 0; i < 20; ++i) EXPECT_FALSE(r.next()) << i;  // GPB3 Low
+  EXPECT_TRUE(r.validation.pending());
+  // When the enable comes back, the 10 s start again from there.
+  r.gpb3(true);
+  EXPECT_FALSE(r.next());
+  const std::uint64_t again = r.clock.now;
+  int cycles = 0;
+  while (!r.next()) {
+    ASSERT_LT(++cycles, 200);
+  }
+  EXPECT_EQ(r.clock.now, again + kValidAfterEnableUs);
+}
 
 TEST(Update, FW_S23_good_update_is_marked_after_10_s_of_enable_since_the_first_heartbeat) {
   Validation v(true);
   std::uint64_t now = 0;
   // The first cycle sends the first own heartbeat; GPB3 shows the enable
   // from the next cycle on (at 250 ms).
-  ASSERT_FALSE(v.after_cycle(cycle(true), now));
+  ASSERT_FALSE(v.after_cycle(at(cycle(true), now)));
   now += kCycleUs;
   const std::uint64_t first_enabled = now;
   const std::uint64_t marked_at = run(v, now, 30'000'000, cycle(true));
@@ -63,7 +146,7 @@ TEST(Update, FW_S23_marked_exactly_once) {
   std::uint64_t now = 0;
   int marks = 0;
   for (; now < 60'000'000; now += kCycleUs) {
-    if (v.after_cycle(cycle(true), now)) ++marks;
+    if (v.after_cycle(at(cycle(true), now))) ++marks;
   }
   EXPECT_EQ(marks, 1);
 }
@@ -71,11 +154,11 @@ TEST(Update, FW_S23_marked_exactly_once) {
 TEST(Update, FW_S23_not_marked_before_10_s) {
   Validation v(true);
   std::uint64_t now = 0;
-  v.after_cycle(cycle(true), now);
+  v.after_cycle(at(cycle(true), now));
   now += kCycleUs;
   const std::uint64_t first_enabled = now;
   for (; now < first_enabled + kValidAfterEnableUs; now += kCycleUs) {
-    EXPECT_FALSE(v.after_cycle(cycle(true), now)) << now;
+    EXPECT_FALSE(v.after_cycle(at(cycle(true), now))) << now;
   }
   EXPECT_TRUE(v.pending());
 }
@@ -111,7 +194,7 @@ TEST(Update, FW_S23_enable_before_the_first_heartbeat_does_not_count) {
   Validation v(true);
   std::uint64_t now = 0;
   EXPECT_EQ(run(v, now, 9'000'000, cycle(true, false)), 0u);
-  v.after_cycle(cycle(true), now);  // first own heartbeat
+  v.after_cycle(at(cycle(true), now));  // first own heartbeat
   now += kCycleUs;
   const std::uint64_t first_enabled = now;
   EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), first_enabled + kValidAfterEnableUs);
@@ -122,7 +205,7 @@ TEST(Update, FW_S23_a_break_of_the_enable_starts_the_10_s_again) {
   std::uint64_t now = 0;
   EXPECT_EQ(run(v, now, 9'000'000, cycle(true)), 0u);
   // One cycle with GPB3 Low.
-  EXPECT_FALSE(v.after_cycle(cycle(false), now));
+  EXPECT_FALSE(v.after_cycle(at(cycle(false), now)));
   now += kCycleUs;
   const std::uint64_t again = now;
   EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), again + kValidAfterEnableUs);
@@ -132,7 +215,7 @@ TEST(Update, FW_S23_a_failed_reading_is_a_break_too) {
   Validation v(true);
   std::uint64_t now = 0;
   EXPECT_EQ(run(v, now, 9'000'000, cycle(true)), 0u);
-  EXPECT_FALSE(v.after_cycle(failed_cycle(), now));
+  EXPECT_FALSE(v.after_cycle(at(failed_cycle(), now)));
   now += kCycleUs;
   const std::uint64_t again = now;
   EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), again + kValidAfterEnableUs);

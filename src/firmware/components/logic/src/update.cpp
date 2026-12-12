@@ -12,7 +12,8 @@ bool enabled(const logic::mcp23017::Reading& reading) {
   return ((*reading.inputs >> pins::mcp::kWatchdogFeedback) & 1u) != 0;
 }
 
-bool Validation::after_cycle(const logic::control_loop::Cycle& cycle, std::uint64_t now_us) {
+bool Validation::after_cycle(const logic::control_loop::Cycle& cycle) {
+  const std::uint64_t now_us = cycle.read_us;
   if (!pending()) return false;
   // FW-S23: only readings after the first own heartbeat count. The reading
   // of the cycle that sends it was taken before it went out.

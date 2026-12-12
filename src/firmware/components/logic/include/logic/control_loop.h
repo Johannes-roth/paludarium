@@ -62,6 +62,9 @@ enum class Incomplete : std::uint8_t {
 // What one cycle did.
 struct Cycle {
   logic::mcp23017::Reading reading;
+  // When the cycle read the MCP23017 (its start). What the reading shows
+  // holds for this time, not for the end of the cycle (FW-S23).
+  std::uint64_t read_us = 0;
   Incomplete incomplete = Incomplete::kNo;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;

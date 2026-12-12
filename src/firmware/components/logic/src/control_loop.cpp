@@ -21,6 +21,7 @@ Cycle ControlLoop::run_cycle() {
   Cycle cycle;
   started_ = true;
   last_start_us_ = clock_.now_us();
+  cycle.read_us = last_start_us_;
 
   // FW-S06, FW-S27: read the inputs and read back the outputs.
   cycle.reading = mcp_.read_and_compare();

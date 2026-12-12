@@ -141,7 +141,7 @@ void loop_task(void*) {
     wait_until(loop.next_cycle_us());
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     // FW-S23: after an update, whether the new firmware may mark itself.
-    update::after_cycle(cycle, the_clock.now_us());
+    update::after_cycle(cycle);
     if (cycle.heartbeat) {
       if (!any_heartbeat) {
         first_heartbeat.store(true);

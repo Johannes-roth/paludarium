@@ -69,8 +69,8 @@ void check_at_start() {
   print_line(line);
 }
 
-void after_cycle(const logic::control_loop::Cycle& cycle, std::uint64_t now_us) {
-  if (g_validation.after_cycle(cycle, now_us) && g_mark_task != nullptr) {
+void after_cycle(const logic::control_loop::Cycle& cycle) {
+  if (g_validation.after_cycle(cycle) && g_mark_task != nullptr) {
     xTaskNotifyGive(g_mark_task);
   }
 }

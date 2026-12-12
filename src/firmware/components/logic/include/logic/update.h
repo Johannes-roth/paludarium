@@ -38,9 +38,12 @@ class Validation {
   // update). Otherwise nothing is ever marked.
   explicit Validation(bool pending) : pending_(pending) {}
 
-  // After every loop cycle, with what it did and the time it ended. True
-  // exactly once: when the firmware is to be marked as valid now.
-  bool after_cycle(const logic::control_loop::Cycle& cycle, std::uint64_t now_us);
+  // After every loop cycle, with what it did. It counts by the time of the
+  // reading (cycle.read_us), not by the end of the cycle: a cycle that hangs
+  // after its reading must not stretch an enable it saw (the watchdog may
+  // have removed it meanwhile; the next reading shows it). True exactly once:
+  // when the firmware is to be marked as valid now.
+  bool after_cycle(const logic::control_loop::Cycle& cycle);
 
   // The firmware still waits for its check.
   bool pending() const { return pending_ && !marked_; }

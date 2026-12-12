@@ -18,6 +18,6 @@ void check_at_start();
 // FW-S23: after every loop cycle, in the task of the loop. Only logic: the
 // mark in the flash is written by a task of its own on the first core, so
 // that the cycle does not wait for it.
-void after_cycle(const logic::control_loop::Cycle& cycle, std::uint64_t now_us);
+void after_cycle(const logic::control_loop::Cycle& cycle);
 
 }  // namespace update
