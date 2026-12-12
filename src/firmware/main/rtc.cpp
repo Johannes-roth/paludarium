@@ -1,0 +1,253 @@
+// The second I²C bus and the DS3231 on the hardware (FW-S26, FW-S28): the
+// transfers on GPIO4/5, the nine clocks on SCL, the NVS and the console
+// command. What they mean is decided in logic/rtc.h (E225).
+#include "rtc.h"
+
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+
+#include "driver/gpio.h"
+#include "driver/i2c_master.h"
+#include "driver/usb_serial_jtag.h"
+#include "driver/usb_serial_jtag_vfs.h"
+#include "esp_rom_sys.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "logic/console_line.h"
+#include "logic/rtc.h"
+#include "nvs.h"
+#include "nvs_flash.h"
+#include "pins.h"
+#include "sdkconfig.h"
+
+namespace rtc {
+
+namespace {
+
+namespace lr = logic::rtc;
+
+// Connection table C07, C08: the second bus at 100 kHz.
+constexpr std::uint32_t kClockHz = 100'000;
+// As on the first bus (main/mcp23017.cpp): 2 ticks of 10 ms, so that a dead
+// bus does not hold the caller.
+constexpr int kTransferTimeoutMs = 20;
+constexpr gpio_num_t kSda = static_cast<gpio_num_t>(pins::kI2c2Sda);
+constexpr gpio_num_t kScl = static_cast<gpio_num_t>(pins::kI2c2Scl);
+
+// FW-S28: where the reminder is kept.
+constexpr const char* kNvsNamespace = "rtc";
+constexpr const char* kNvsReminderKey = "coin_cell";
+// The console command for the entry "coin cell replaced" (WA-E02, until M7).
+constexpr const char* kCommand = "coin_cell_replaced";
+
+std::uint64_t uptime_ms() {
+  return static_cast<std::uint64_t>(esp_timer_get_time() / 1000);
+}
+
+void print_line(logic::ConsoleLine& line) { std::printf("%s\n", line.c_str()); }
+
+// FW-S26: as on the first bus (FW-S25, main/mcp23017.cpp): at most nine
+// clocks on SCL until the device lets go of SDA.
+void release_sda() {
+  constexpr std::uint32_t kHalfClockUs = 5;  // 100 kHz
+  gpio_set_level(kSda, 1);
+  gpio_set_level(kScl, 1);
+  gpio_config_t config = {};
+  config.pin_bit_mask = (1ULL << kSda) | (1ULL << kScl);
+  config.mode = GPIO_MODE_INPUT_OUTPUT_OD;
+  gpio_config(&config);
+  esp_rom_delay_us(kHalfClockUs);
+  for (int clock = 0; clock < 9 && gpio_get_level(kSda) == 0; ++clock) {
+    gpio_set_level(kScl, 0);
+    esp_rom_delay_us(kHalfClockUs);
+    gpio_set_level(kScl, 1);
+    esp_rom_delay_us(kHalfClockUs);
+  }
+}
+
+class I2cBus2 final : public lr::Transport {
+ public:
+  void open() {
+    release_sda();
+    i2c_master_bus_config_t bus_config = {};
+    bus_config.i2c_port = I2C_NUM_1;
+    bus_config.sda_io_num = kSda;
+    bus_config.scl_io_num = kScl;
+    bus_config.clk_source = I2C_CLK_SRC_DEFAULT;
+    bus_config.glitch_ignore_cnt = 7;
+    // The pull-ups are R73 and R74 and those of the modules (C07, C08).
+    bus_config.flags.enable_internal_pullup = false;
+    if (i2c_new_master_bus(&bus_config, &bus_) != ESP_OK) {
+      bus_ = nullptr;
+      return;
+    }
+    i2c_device_config_t device_config = {};
+    device_config.dev_addr_length = I2C_ADDR_BIT_LEN_7;
+    device_config.device_address = lr::kDs3231Address;
+    device_config.scl_speed_hz = kClockHz;
+    if (i2c_master_bus_add_device(bus_, &device_config, &ds3231_) != ESP_OK) ds3231_ = nullptr;
+  }
+
+  bool read(std::uint8_t address, std::uint8_t reg, std::uint8_t* data,
+            std::size_t n) override {
+    i2c_master_dev_handle_t dev = device(address);
+    if (dev == nullptr) return false;
+    return i2c_master_transmit_receive(dev, &reg, 1, data, n, kTransferTimeoutMs) == ESP_OK;
+  }
+
+  bool write(std::uint8_t address, std::uint8_t reg, const std::uint8_t* data,
+             std::size_t n) override {
+    i2c_master_dev_handle_t dev = device(address);
+    if (dev == nullptr || n > 16) return false;
+    std::uint8_t buffer[17];
+    buffer[0] = reg;
+    std::memcpy(buffer + 1, data, n);
+    return i2c_master_transmit(dev, buffer, n + 1, kTransferTimeoutMs) == ESP_OK;
+  }
+
+  // FW-S26: free the bus and set it up again.
+  void free_and_set_up() override {
+    if (ds3231_ != nullptr) i2c_master_bus_rm_device(ds3231_);
+    if (bus_ != nullptr) i2c_del_master_bus(bus_);
+    ds3231_ = nullptr;
+    bus_ = nullptr;
+    open();
+  }
+
+ private:
+  i2c_master_dev_handle_t device(std::uint8_t address) const {
+    return address == lr::kDs3231Address ? ds3231_ : nullptr;
+  }
+
+  i2c_master_bus_handle_t bus_ = nullptr;
+  i2c_master_dev_handle_t ds3231_ = nullptr;
+};
+
+class NvsStore final : public lr::ReminderStore {
+ public:
+  bool ok = false;
+
+  bool load() override {
+    nvs_handle_t handle;
+    if (nvs_open(kNvsNamespace, NVS_READONLY, &handle) != ESP_OK) return false;
+    std::uint8_t value = 0;
+    const bool found = nvs_get_u8(handle, kNvsReminderKey, &value) == ESP_OK;
+    nvs_close(handle);
+    return found && value != 0;
+  }
+
+  void save(bool active) override {
+    nvs_handle_t handle;
+    if (nvs_open(kNvsNamespace, NVS_READWRITE, &handle) != ESP_OK) {
+      ok = false;
+      return;
+    }
+    ok = nvs_set_u8(handle, kNvsReminderKey, active ? 1 : 0) == ESP_OK &&
+         nvs_commit(handle) == ESP_OK;
+    nvs_close(handle);
+  }
+};
+
+I2cBus2 g_transport;
+lr::Bus2 g_bus(g_transport);
+NvsStore g_store;
+lr::TimeState g_state(g_store);
+
+// FW-S26: one warning line per error.
+void report_bus_errors() {
+  if (!g_bus.take_warning()) return;
+  logic::ConsoleLine line(uptime_ms(), "alarm", "raise");
+  line.add("level", "warning").add("id", "i2c2_error").add("errors",
+                                                            static_cast<std::int64_t>(g_bus.errors()));
+  print_line(line);
+}
+
+void print_start(const lr::Ds3231Reading& reading, bool nvs_ok) {
+  logic::ConsoleLine line(uptime_ms(), "rtc", "start");
+  line.add("answered", static_cast<std::int64_t>(reading.answered));
+  if (reading.answered) {
+    line.add("osf", static_cast<std::int64_t>(reading.osf));
+    if (reading.time_plausible) {
+      char time[20];
+      std::snprintf(time, sizeof time, "%04d-%02d-%02dT%02d:%02d:%02d", reading.time.year,
+                    reading.time.month, reading.time.day, reading.time.hour, reading.time.minute,
+                    reading.time.second);
+      line.add("time", time);
+    } else {
+      // E9: registers that hold no possible time are not written as one.
+      line.add("time", "-");
+    }
+  }
+  line.add("valid", static_cast<std::int64_t>(g_state.valid()))
+      .add("reminder", static_cast<std::int64_t>(g_state.reminder_active()))
+      .add("nvs", static_cast<std::int64_t>(nvs_ok));
+  print_line(line);
+}
+
+void print_reminder_raised() {
+  logic::ConsoleLine line(uptime_ms(), "alarm", "raise");
+  line.add("level", "reminder").add("id", "coin_cell");
+  print_line(line);
+}
+
+#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+// WA-E02 until M7: the command ends the reminder. Other lines are ignored.
+void console_task(void*) {
+  char buffer[32];
+  std::size_t length = 0;
+  bool too_long = false;
+  for (;;) {
+    char c;
+    if (usb_serial_jtag_read_bytes(&c, 1, portMAX_DELAY) != 1) continue;
+    if (c != '\n' && c != '\r') {
+      if (length + 1 < sizeof buffer) {
+        buffer[length++] = c;
+      } else {
+        too_long = true;
+      }
+      continue;
+    }
+    buffer[length] = '\0';
+    if (!too_long && std::strcmp(buffer, kCommand) == 0) {
+      g_state.coin_cell_replaced();
+      logic::ConsoleLine line(uptime_ms(), "rtc", "coin_cell_replaced");
+      line.add("reminder", static_cast<std::int64_t>(g_state.reminder_active()))
+          .add("nvs", static_cast<std::int64_t>(g_store.ok));
+      print_line(line);
+    }
+    length = 0;
+    too_long = false;
+  }
+}
+
+void start_console() {
+  // Reading needs the driver of the USB port; the console output goes
+  // through it as well from here on, as in the display test (FW-H02).
+  usb_serial_jtag_driver_config_t usb_config = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
+  if (usb_serial_jtag_driver_install(&usb_config) != ESP_OK) return;
+  usb_serial_jtag_vfs_use_driver();
+  // Lowest priority above idle, as the line of the start.
+  xTaskCreate(console_task, "rtc_console", 3072, nullptr, 1, nullptr);
+}
+#else
+void start_console() {}
+#endif
+
+}  // namespace
+
+void start() {
+  // A full or old NVS is not erased: on a device it holds the settings.
+  const bool nvs_ok = nvs_flash_init() == ESP_OK;
+  g_store.ok = nvs_ok;
+  g_transport.open();
+  const lr::Ds3231Reading reading = lr::read_ds3231(g_bus);
+  const bool raised = g_state.start(reading);
+  print_start(reading, nvs_ok && g_store.ok);
+  report_bus_errors();
+  if (raised) print_reminder_raised();
+  start_console();
+}
+
+}  // namespace rtc

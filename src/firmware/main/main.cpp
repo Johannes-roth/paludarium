@@ -21,6 +21,7 @@
 #include "esp_system.h"
 #include "display_test.h"
 #include "encoder.h"
+#include "rtc.h"
 #include "sdkconfig.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -150,6 +151,8 @@ extern "C" void app_main(void) {
   // test may ask for another latch blanking (#263).
   matrix::start(display_test::latch_blanking());
   encoder::start();
+  // FW-S28: the DS3231 on the second bus, which never touches the loads.
+  rtc::start();
   display_test::run();
   mcp23017_test::run();
 }
