@@ -12,6 +12,7 @@
 #include "freertos/task.h"
 #include "logic/console_line.h"
 #include "logic/control_loop.h"
+#include "logic/main_switch.h"
 #include "logic/mcp23017_supervisor.h"
 #include "main_switch.h"
 #include "mcp23017.h"
@@ -109,7 +110,14 @@ class EspShutdown final : public logic::mcp23017::Shutdown {
   void ato_and_fertilizer_off() override {}
 };
 
+// FW-S13, FW-S14: GPIO15, driven only by the task of the loop.
+class EspEnablePin final : public logic::control_loop::EnablePin {
+ public:
+  void set(bool on) override { main_switch::set(on); }
+};
+
 EspClock the_clock;
+EspEnablePin the_enable_pin;
 RmtHeartbeat the_heartbeat;
 EspShutdown the_shutdown;
 
@@ -172,6 +180,60 @@ void print_mcp23017_step(const logic::mcp23017::Step& step) {
                                         logic::mcp23017::kRetryOutOfLoopUs / 1'000'000);
 }
 
+void print_alarm(const char* level, const char* id, int step = 0) {
+  logic::ConsoleLine line(uptime_ms(), "alarm", "raise");
+  line.add("level", level).add("id", id);
+  if (step != 0) line.add("step", static_cast<std::int64_t>(step));
+  std::printf("%s\n", line.c_str());
+}
+
+// FW-S13, FW-S14, E249: one line for each thing the main switch did in this
+// cycle. Only on a change: a quiet cycle writes nothing.
+void print_main_switch(const logic::control_loop::Cycle& cycle, bool& enable_before) {
+  using logic::main_switch::step_bit;
+  const logic::main_switch::Events& ev = cycle.main_switch;
+  if (ev.enables_without_heartbeats) {
+    print_alarm("warning", "watchdog_enables_without_heartbeats");
+  }
+  for (int step = 1; step <= 5; ++step) {
+    const char* result = nullptr;
+    if (ev.passed & step_bit(step)) result = "passed";
+    if (ev.failed & step_bit(step)) result = "failed";
+    if (ev.skipped & step_bit(step)) result = "skipped";
+    if (result == nullptr) continue;
+    logic::ConsoleLine line(uptime_ms(), "selftest", "step");
+    line.add("n", static_cast<std::int64_t>(step)).add("result", result);
+    std::printf("%s\n", line.c_str());
+    if (ev.failed & step_bit(step)) {
+      // E110, E197: step 4 (the main switch does not turn on) is an alarm,
+      // the others a warning.
+      if (step == 4) {
+        print_alarm("alarm", "main_switch_does_not_turn_on");
+      } else {
+        print_alarm("warning", "main_switch_self_test", step);
+      }
+    }
+  }
+  if (ev.incomplete) {
+    logic::ConsoleLine line(uptime_ms(), "selftest", "incomplete");
+    std::printf("%s\n", line.c_str());
+  }
+  if (ev.done) {
+    logic::ConsoleLine line(uptime_ms(), "selftest", "done");
+    std::printf("%s\n", line.c_str());
+  }
+  if (cycle.enable != enable_before) {
+    logic::ConsoleLine line(uptime_ms(), "main_switch", "enable");
+    line.add("on", static_cast<std::int64_t>(cycle.enable));
+    std::printf("%s\n", line.c_str());
+    enable_before = cycle.enable;
+  }
+  if (ev.turned_on || ev.turned_off) {
+    logic::ConsoleLine line(uptime_ms(), "main_switch", ev.turned_on ? "on" : "off");
+    std::printf("%s\n", line.c_str());
+  }
+}
+
 // Waits until `until_us`, never shorter: the logic sends no heartbeat in a
 // cycle that comes too early. vTaskDelay(n) can end up to one tick before n
 // ticks, so it checks again.
@@ -198,6 +260,8 @@ std::atomic<bool> first_heartbeat{false};
 // FW-S25: the note of a reset that FW-S25 asked for was there at this start
 // (main.cpp reads it). Set before the task is created, read only by it.
 bool started_after_restart = false;
+// E249: the reset reason of this start is power-on. Set like the one above.
+bool started_after_power_on = false;
 
 void loop_task(void*) {
   // #389: here, on the core of the loop. Without the output there is no
@@ -210,6 +274,13 @@ void loop_task(void*) {
                                          the_shutdown, restart_note::note(), after_restart);
   logic::control_loop::ControlLoop loop(mcp23017::driver(), supervisor, the_clock,
                                         the_heartbeat);
+  // FW-S13, FW-S14, FW-S17: the self-test at the start, then GPIO15 on.
+  // Not in the display test, which drives no main switch (README).
+#ifndef CONFIG_PAL_DISPLAY_TEST
+  logic::main_switch::MainSwitch main_switch(started_after_power_on);
+  loop.attach_main_switch(main_switch, the_enable_pin);
+#endif
+  bool enable_before = false;
   bool any_heartbeat = false;
   bool stopped = false;
   for (;;) {
@@ -217,6 +288,7 @@ void loop_task(void*) {
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
+    print_main_switch(cycle, enable_before);
     // FW-S23: after an update, whether the new firmware may mark itself.
     update::after_cycle(cycle);
     if (cycle.heartbeat) {
@@ -239,8 +311,9 @@ void loop_task(void*) {
 
 bool first_heartbeat_sent() { return first_heartbeat.load(); }
 
-void start(bool after_restart) {
+void start(bool after_restart, bool after_power_on) {
   started_after_restart = after_restart;
+  started_after_power_on = after_power_on;
   // Without the task there is no heartbeat, and the watchdog never enables
   // (WD-04): the safe side.
   // FW-S06, FW-S08: on the second core, above every task of the firmware and

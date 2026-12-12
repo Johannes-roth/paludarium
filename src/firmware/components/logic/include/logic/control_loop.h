@@ -19,6 +19,7 @@
 
 #include <cstdint>
 
+#include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
 
@@ -52,6 +53,16 @@ class HeartbeatPin {
   ~HeartbeatPin() = default;
 };
 
+// GPIO15, the enable of the ESP32 for the main switch (FW-S09: a simple
+// output).
+class EnablePin {
+ public:
+  virtual void set(bool on) = 0;
+
+ protected:
+  ~EnablePin() = default;
+};
+
 // Why a cycle was not complete (FW-S06).
 enum class Incomplete : std::uint8_t {
   kNo,
@@ -77,6 +88,10 @@ struct Cycle {
   std::uint64_t read_start_us = 0;
   std::uint64_t read_end_us = 0;
   Incomplete incomplete = Incomplete::kNo;
+  // FW-S13, FW-S14, FW-S17: what the main switch did in this cycle (only
+  // with attach_main_switch()).
+  logic::main_switch::Events main_switch;
+  bool enable = false;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
   // Complete, but the heartbeat pin did not take the pulse.
@@ -88,6 +103,14 @@ class ControlLoop {
   ControlLoop(logic::mcp23017::Mcp23017& mcp, logic::mcp23017::Supervisor& supervisor,
               Clock& clock, HeartbeatPin& heartbeat)
       : mcp_(mcp), supervisor_(supervisor), clock_(clock), heartbeat_(heartbeat) {}
+
+  // FW-S13, FW-S14: the main switch is evaluated in every cycle, after the
+  // MCP23017 and before the heartbeat, and GPIO15 is set before it. Without
+  // this call GPIO15 is never touched by the loop.
+  void attach_main_switch(logic::main_switch::MainSwitch& main_switch, EnablePin& pin) {
+    main_switch_ = &main_switch;
+    enable_pin_ = &pin;
+  }
 
   // When the next cycle may start: kHeartbeatPeriodUs after the start of the
   // last cycle or after the last heartbeat, whichever came later. 0 before
@@ -104,6 +127,11 @@ class ControlLoop {
   logic::mcp23017::Supervisor& supervisor_;
   Clock& clock_;
   HeartbeatPin& heartbeat_;
+  logic::main_switch::MainSwitch* main_switch_ = nullptr;
+  EnablePin* enable_pin_ = nullptr;
+  void evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last);
+  std::uint32_t heartbeats_sent_ = 0;
+  std::uint64_t first_heartbeat_us_ = 0;
   bool started_ = false;
   std::uint64_t last_start_us_ = 0;
   bool has_heartbeat_ = false;

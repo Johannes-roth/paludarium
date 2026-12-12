@@ -1,0 +1,231 @@
+#include "logic/main_switch.h"
+
+namespace logic::main_switch {
+
+namespace {
+
+constexpr std::uint8_t kSteps1And2 = step_bit(1) | step_bit(2);
+constexpr std::uint8_t kSteps3To5 = step_bit(3) | step_bit(4) | step_bit(5);
+
+}  // namespace
+
+void MainSwitch::skip_steps_1_and_2(Events& ev) {
+  // FW-S13, E142: steps 1 and 2 skipped, the log entry, no notice.
+  ev.skipped |= kSteps1And2;
+  ev.incomplete = true;
+  state_ = State::kAwaitEnable;
+}
+
+void MainSwitch::end(Events& ev, std::uint8_t skipped) {
+  if (skipped != 0) {
+    // FW-S13, E9: what did not run is not reported as passed.
+    ev.skipped |= skipped;
+    ev.incomplete = true;
+  }
+  ev.done = true;
+  state_ = State::kOperation;
+}
+
+Output MainSwitch::update(const Inputs& in) {
+  Output out;
+  Events& ev = out.events;
+  const bool usable = in.watchdog_enables.has_value() && in.voltage_behind.has_value();
+  const bool enabled = usable && *in.watchdog_enables;
+  const bool voltage = usable && *in.voltage_behind;
+  bool enable = false;
+
+  // FW-S17 (off wins): while a case of its list or a lock keeps the main
+  // switch off, GPIO15 is off, and a step that needs GPIO15 cannot be
+  // judged. The self-test ends with the log entry, without a result of the
+  // steps left and without an alarm of the test (E257, E9). A lock before
+  // step 2 or before step 3 skips those steps below (FW-S57, E200).
+  const bool kept_off = in.off_cases != 0;
+
+  // FW-S13, E249: "enabled" before the first own heartbeat after power-on is
+  // a fault, the watchdog needs three (WD-04). Checked before the abort of
+  // E257: the warning is not a step and comes also when FW-S25 ends the test
+  // in the first cycle. Once per start.
+  if (!e249_warned_ && enabled && in.heartbeats_sent == 0 && after_power_on_) {
+    ev.enables_without_heartbeats = true;
+    e249_warned_ = true;
+  }
+  const bool locked_in_a_step = in.locked && (state_ == State::kStep2 || state_ == State::kStep3 ||
+                                              state_ == State::kStep4 || state_ == State::kStep5);
+  if (kept_off || locked_in_a_step) {
+    switch (state_) {
+      case State::kStep1: end(ev, kSteps1And2 | kSteps3To5); break;
+      case State::kStep2: end(ev, step_bit(2) | kSteps3To5); break;
+      case State::kAwaitEnable: end(ev, kSteps3To5); break;
+      case State::kStep3: end(ev, kSteps3To5); break;
+      case State::kStep4: end(ev, step_bit(4) | step_bit(5)); break;
+      case State::kStep5: end(ev, step_bit(5)); break;
+      case State::kNoEnable:
+      case State::kOperation: break;
+    }
+  }
+
+  if (state_ == State::kStep1) {
+    if (!usable) {
+      // E256, WD-04: after the second heartbeat step 2 no longer fits
+      // before the third, with which the watchdog enables.
+      if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) skip_steps_1_and_2(ev);
+    } else if (enabled) {
+      // FW-S13, E142: steps 1 and 2 skipped with the log entry (the warning
+      // of E249 is set above).
+      skip_steps_1_and_2(ev);
+    } else if (!voltage) {
+      // FW-S13 step 1: GPIO15 off, the watchdog off, +12V_SW off.
+      ev.passed |= step_bit(1);
+      if (in.locked) {
+        // FW-S57, FW-S17: a locked main switch keeps GPIO15 off, step 2
+        // would switch it on.
+        ev.skipped |= step_bit(2);
+        ev.incomplete = true;
+        state_ = State::kAwaitEnable;
+      } else if (in.heartbeats_sent <= kStep2MaxHeartbeatsSent) {
+        // FW-S13 step 2, E256: GPIO15 on in a cycle that sends at most the
+        // second heartbeat (WD-04).
+        state_ = State::kStep2;
+        enable = true;
+      } else {
+        ev.skipped |= step_bit(2);
+        ev.incomplete = true;
+        state_ = State::kAwaitEnable;
+      }
+    } else if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) {
+      // FW-S13 step 1, E256: +12V_SW is still up when step 2 no longer
+      // fits: Q1 shorted, or Q2 and Q3 both (warning). Step 2 is left out,
+      // step 3 waits the approx. 10 s.
+      ev.failed |= step_bit(1);
+      ev.skipped |= step_bit(2);
+      ev.incomplete = true;
+      state_ = State::kAwaitEnable;
+    }
+  } else if (state_ == State::kStep2) {
+    // FW-S13 step 2: GPIO15 was on since the last cycle, off again now,
+    // before the heartbeat of this cycle. Without a usable reading step 2
+    // is left out (E258).
+    if (!usable) {
+      ev.skipped |= step_bit(2);
+      ev.incomplete = true;
+    } else if (voltage) {
+      // Q3 shorted, or the watchdog enables too early (warning).
+      ev.failed |= step_bit(2);
+    } else {
+      ev.passed |= step_bit(2);
+    }
+    state_ = State::kAwaitEnable;
+  }
+
+  if (state_ == State::kAwaitEnable) {
+    if (in.locked) {
+      // FW-S13, E200: with a locked main switch steps 3 to 5 are skipped,
+      // only the alarm of the cause comes (FW-S19).
+      end(ev, kSteps3To5);
+    } else if (enabled) {
+      state_ = State::kStep3;
+      since_us_ = in.now_us;
+    } else if (in.heartbeats_sent > 0 && in.now_us - in.first_heartbeat_us >= kEnableWithinUs) {
+      // FW-S13, E200: no enable within approx. 3 s: steps 3 to 5 skipped,
+      // GPIO15 stays off. The alarm "Watchdog does not enable" and its way
+      // back are FW-S11 (#343).
+      ev.skipped |= kSteps3To5;
+      ev.incomplete = true;
+      state_ = State::kNoEnable;
+    }
+  }
+
+  // E257: steps 3 to 5 need the enable at GPB3. Without it a step would
+  // judge a main switch the watchdog holds off: the test ends with the log
+  // entry, FW-S10 and FW-S11 take over.
+  if (usable && !enabled) {
+    if (state_ == State::kStep3) end(ev, kSteps3To5);
+    if (state_ == State::kStep4) end(ev, step_bit(4) | step_bit(5));
+    if (state_ == State::kStep5) end(ev, step_bit(5));
+  }
+
+  if (state_ == State::kStep3 && usable) {
+    // FW-S13 step 3: GPIO15 off, the watchdog on: +12V_SW off within
+    // approx. 10 s (it can still be falling after a software restart).
+    const bool timed_out = in.now_us - since_us_ >= kOffWithinUs;
+    if (!voltage || timed_out) {
+      if (voltage) {
+        ev.failed |= step_bit(3);  // Q2 shorted (warning)
+      } else {
+        ev.passed |= step_bit(3);
+      }
+      // FW-S13 step 4: GPIO15 on, judged in the next cycle.
+      state_ = State::kStep4;
+      enable = true;
+    }
+  } else if (state_ == State::kStep4) {
+    enable = true;
+    if (usable) {
+      if (voltage) {
+        ev.passed |= step_bit(4);
+      } else {
+        // Q1 open, R2 open, chain broken: the main switch does not turn on,
+        // the loads cannot run (alarm, E197).
+        ev.failed |= step_bit(4);
+      }
+      if (voltage) {
+        // FW-S13 step 5: GPIO15 off, +12V_SW off within approx. 10 s.
+        state_ = State::kStep5;
+        since_us_ = in.now_us;
+        enable = false;
+      } else {
+        // E258, E9: +12V_SW was never up, step 5 cannot test its removal.
+        end(ev, step_bit(5));
+      }
+    }
+  } else if (state_ == State::kStep5 && usable) {
+    const bool timed_out = in.now_us - since_us_ >= kOffWithinUs;
+    if (!voltage) {
+      ev.passed |= step_bit(5);
+      end(ev, 0);
+    } else if (timed_out) {
+      ev.failed |= step_bit(5);  // R1 open, Q1 stuck (warning)
+      end(ev, 0);
+    }
+  }
+
+  // Operation: GPIO15 on, unless the rule below keeps it off.
+  if (state_ == State::kOperation) enable = true;
+  // FW-S17 (off wins), FW-S57: never on while a case or a lock keeps it
+  // off, whatever the state.
+  if (kept_off || in.locked) enable = false;
+
+  // E142, E258: the log entry at most once per start.
+  if (ev.incomplete) {
+    if (incomplete_written_) ev.incomplete = false;
+    incomplete_written_ = true;
+  }
+
+  out.enable = enable;
+  track_on(in, enable, ev);
+  return out;
+}
+
+void MainSwitch::track_on(const Inputs& in, bool enable, Events& ev) {
+  // FW-S14: GPIO15 on and GPB3 "enabled", both without a break. A reading
+  // that cannot be used counts as a break (E258): whether the enable is there is
+  // not known then. Only after the self-test (FW-S13: before loads).
+  const bool both = state_ == State::kOperation && enable && in.watchdog_enables.has_value() &&
+                    *in.watchdog_enables;
+  if (!both) {
+    both_since_valid_ = false;
+    if (on_) ev.turned_off = true;
+    on_ = false;
+    return;
+  }
+  if (!both_since_valid_) {
+    both_since_valid_ = true;
+    both_since_us_ = in.now_us;
+  }
+  if (!on_ && in.now_us - both_since_us_ > kOnAfterUs) {
+    on_ = true;
+    ev.turned_on = true;
+  }
+}
+
+}  // namespace logic::main_switch
