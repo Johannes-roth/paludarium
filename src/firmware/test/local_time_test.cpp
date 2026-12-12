@@ -54,6 +54,11 @@ TEST(LocalTime, FW_O13_a_time_zone_that_cannot_be_read_is_never_guessed) {
     EXPECT_FALSE(parse(bad, tz)) << bad;
   }
   EXPECT_FALSE(parse(nullptr, tz));
+  // A "summer time" that puts the clock back (Europe/Dublin in tzdata) and
+  // one without a change are refused: the rules here would compute them
+  // wrong.
+  EXPECT_FALSE(parse("IST-1GMT0,M10.5.0,M3.5.0/1", tz));
+  EXPECT_FALSE(parse("CET-1CEST-1,M3.5.0,M10.5.0/3", tz));
   // Nothing written on a failure.
   EXPECT_EQ(tz.standard_offset, 4711);
 }

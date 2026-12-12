@@ -145,6 +145,11 @@ bool parse(const char* posix, TimeZone& out) {
     if (*p++ != ',' || !parse_rule(p, tz.summer_start)) return false;
     if (*p++ != ',' || !parse_rule(p, tz.summer_end)) return false;
     if (*p != '\0') return false;
+    // FW-O13: the rules here put the clock forward at summer_start. A zone
+    // whose "summer time" puts it back (Europe/Dublin as tzdata writes it:
+    // "IST-1GMT0,M10.5.0,M3.5.0/1") would be read and then computed wrong:
+    // it is not read at all (E9).
+    if (tz.summer_offset <= tz.standard_offset) return false;
   }
   out = tz;
   return true;

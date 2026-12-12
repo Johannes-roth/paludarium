@@ -283,13 +283,19 @@ void start() {
 }
 
 void network_time() {
-  // The DS3231 keeps whole seconds: wait for the next one (one tick more,
-  // so that it has begun), then set it. The DS3231 is then behind by less
-  // than a tick and the transfer.
+  // The DS3231 keeps whole seconds: wait for the next one, then set it.
+  // vTaskDelay(n) ends after n-1 to n ticks, so it waits again until the
+  // second has begun. The DS3231 is then behind by less than a tick and the
+  // transfer.
   timeval now = {};
   gettimeofday(&now, nullptr);
+  const time_t target = now.tv_sec + 1;
   vTaskDelay(pdMS_TO_TICKS((1'000'000 - now.tv_usec) / 1000) + 1);
   gettimeofday(&now, nullptr);
+  while (now.tv_sec < target) {
+    vTaskDelay(1);
+    gettimeofday(&now, nullptr);
+  }
   const logic::local_time::UtcSeconds utc = now.tv_sec;
   const logic::local_time::LocalTime fields = logic::local_time::utc_fields(utc);
   lr::DateTime time;

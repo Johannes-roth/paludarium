@@ -38,11 +38,14 @@ struct TimeZone {
   ChangeRule summer_end;
 };
 
-// FW-O13: the starting value, Europe/Berlin.
+// FW-O13: the starting value, Europe/Berlin. The default of
+// CONFIG_PAL_TIME_ZONE (main/Kconfig.projbuild) is the same text.
 inline constexpr const char* kEuropeBerlin = "CET-1CEST,M3.5.0,M10.5.0/3";
 
 // Reads a POSIX time zone of the form STDoffset[DST[offset],Mm.w.d[/time],
-// Mm.w.d[/time]]. False for anything else: then nothing is guessed (E9).
+// Mm.w.d[/time]]. The summer time must put the clock forward (a zone such as
+// "IST-1GMT0,M10.5.0,M3.5.0/1" is refused). False for anything else: then
+// nothing is guessed (E9).
 bool parse(const char* posix, TimeZone& out);
 
 // The offset to UTC at this instant, in seconds.
@@ -74,9 +77,11 @@ enum class WhenMissing : std::uint8_t {
   kAtEnd,
 };
 
-// FW-O13: the first instant after `after` (strictly later) at which the
-// local clock shows hour:minute. A clock time that occurs twice (the clock
-// is put back) counts once, at its first occurrence.
+// FW-O13: the first instant after `after` (strictly later: asked at the
+// instant itself, it gives the next day) at which the local clock shows
+// hour:minute. A clock time that occurs twice (the clock is put back) counts
+// once, at its first occurrence. hour 0-23 and minute 0-59 are not checked
+// here: the caller keeps them in range.
 UtcSeconds next_clock_time(const TimeZone& tz, int hour, int minute, WhenMissing when_missing,
                            UtcSeconds after);
 

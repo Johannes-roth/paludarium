@@ -68,10 +68,10 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `rtc coin_cell_replaced` | normal firmware only, after the console command `coin_cell_replaced` (typed in `idf.py monitor`, then Enter), which stands in for the entry of the web app (WA-E02) until M7 | `reminder` 0, `nvs` 0 when it could not be saved |
 | `rtc zone` | once at every start, after `rtc start` (FW-O13) | `ok` 0 when the time zone of the configuration (`CONFIG_PAL_TIME_ZONE`) cannot be read: then there is no local time; `tz` the time zone as configured |
 | `wifi off` | normal firmware only, once at the start when `sdkconfig.local` names no Wi-Fi: no Wi-Fi, no time from the network | none |
-| `wifi start` | normal firmware only, once, after the first heartbeat or approx. 3 s after the start when none came (FW-S07) | `ok` 0 when Wi-Fi or SNTP could not be set up, `heartbeat` 1 when the first heartbeat had gone out |
+| `wifi start` | normal firmware only, once, after the first heartbeat (FW-S07): without a heartbeat (e.g. no MCP23017) no Wi-Fi | `ok` 0 when Wi-Fi or SNTP could not be set up |
 | `wifi connected` | at every connection to the Wi-Fi, once it has an IP address. The time from the network follows within approx. 5 s | none |
 | `wifi disconnected` | when a connection is lost. The firmware connects again by itself, the failed attempts give no line | `reason` the number ESP-IDF gives (`wifi_err_reason_t`) |
-| `rtc network_time` | after every time from the network: at every connection and then every hour (FW-O13) | `time` the time set in the DS3231, in UTC, `local` the same in local time (`-` with `rtc zone ok=0`), `set` 0 when the DS3231 could not be set (then also `alarm raise … i2c2_error`; the time is valid all the same, the next time from the network tries again), `valid` 1 |
+| `rtc network_time` | after every time from the network: at every connection and then every hour (FW-O13) | `time` the time set in the DS3231, in UTC, `local` the same in local time (`-` with `rtc zone ok=0`), `set` 0 when the DS3231 was not set: after a bus error `alarm raise … i2c2_error` follows and the time is valid all the same (the next time from the network tries again); a time outside 2000-2099 is not taken at all (E9). `valid` 1 when the time counts as valid |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
 | `disptest restart` | display test only, on `q` and `k` | none |
 | `disptest hang` | display test only, on `h`, `H`, `p`, just before the firmware stops | `kind` `task`, `irq` or `panic` |
@@ -94,7 +94,7 @@ CONFIG_PAL_WIFI_PASSWORD="password"
 
 Then delete `sdkconfig`, build and flash ([`src/CLAUDE.md`](../CLAUDE.md#commands)). It excludes the display test and the MCP23017 test, which have their own `sdkconfig.local`.
 
-It starts Wi-Fi only after the first heartbeat (FW-S07), on the first core; the control loop runs on the second and waits for nothing of it (FW-S08). At every connection it takes the time by SNTP from `CONFIG_PAL_NTP_SERVER` (starting value `pool.ntp.org`) and then every hour (`CONFIG_LWIP_SNTP_UPDATE_DELAY`, the build stops above one day), sets the DS3231 with it in UTC and clears its oscillator-stop flag (FW-S28): the time is valid from then on, also after a restart without Wi-Fi. A wrong name or password gives `wifi start ok=1` and then no `wifi connected`.
+It starts Wi-Fi only after the first heartbeat (FW-S07), never without one, on the first core; the control loop runs on the second and waits for nothing of it (FW-S08). At every connection it takes the time by SNTP from `CONFIG_PAL_NTP_SERVER` (starting value `pool.ntp.org`) and then every hour (`CONFIG_LWIP_SNTP_UPDATE_DELAY`, the build stops above one day), sets the DS3231 with it in UTC and clears its oscillator-stop flag (FW-S28): the time is valid from then on, also after a restart without Wi-Fi. A wrong name or password gives `wifi start ok=1` and then no `wifi connected`.
 
 The clock times of the plan are local time of `CONFIG_PAL_TIME_ZONE`, in the POSIX form (starting value `CET-1CEST,M3.5.0,M10.5.0/3`, Europe/Berlin). The DS3231 and the log keep UTC.
 

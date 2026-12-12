@@ -30,10 +30,8 @@ namespace {
 
 #if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
 
-// FW-S07: how long the task waits for the first heartbeat. It comes within
-// approx. 1.5 s or not at all (no MCP23017, no output on GPIO16): Wi-Fi then
-// starts all the same, it does not stand in the way of the loop.
-constexpr std::uint64_t kHeartbeatWaitMs = 3000;
+// FW-S07: the task asks for the first heartbeat this often. Without one
+// (no MCP23017, no output on GPIO16) Wi-Fi never starts.
 constexpr std::uint32_t kPollMs = 10;
 
 TaskHandle_t g_task = nullptr;
@@ -100,14 +98,11 @@ bool start_wifi() {
 }
 
 void net_task(void*) {
-  const std::uint64_t since = uptime_ms();
-  while (!control_loop::first_heartbeat_sent() && uptime_ms() - since < kHeartbeatWaitMs) {
-    vTaskDelay(pdMS_TO_TICKS(kPollMs));
-  }
-  const bool heartbeat = control_loop::first_heartbeat_sent();
+  // FW-S07: Wi-Fi only after the first heartbeat.
+  while (!control_loop::first_heartbeat_sent()) vTaskDelay(pdMS_TO_TICKS(kPollMs));
   const bool ok = start_wifi();
   logic::ConsoleLine line(uptime_ms(), "wifi", "start");
-  line.add("ok", static_cast<std::int64_t>(ok)).add("heartbeat", static_cast<std::int64_t>(heartbeat));
+  line.add("ok", static_cast<std::int64_t>(ok));
   print_line(line);
   for (;;) {
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
@@ -130,7 +125,7 @@ void start() {
   // The stack holds the line, the set-up of Wi-Fi and rtc::network_time().
   if (xTaskCreatePinnedToCore(net_task, "net", 4096, nullptr, 2, &g_task, 0) != pdPASS) {
     logic::ConsoleLine line(uptime_ms(), "wifi", "start");
-    line.add("ok", std::int64_t{0}).add("heartbeat", std::int64_t{0});
+    line.add("ok", std::int64_t{0});
     print_line(line);
   }
 #endif

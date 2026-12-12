@@ -252,6 +252,21 @@ TEST(Ds3231, FW_O13_a_ds3231_30_s_ahead_is_right_after_the_next_connection) {
   EXPECT_EQ(r.time.second, 5);
 }
 
+TEST(Ds3231, FW_O13_a_network_time_the_ds3231_cannot_keep_is_not_taken) {
+  SimulatedBus sim;
+  sim.regs[kRegStatus] = kStatusOsf;
+  Bus2 bus(sim);
+  MemoryStore store;
+  TimeState state(store);
+  state.start(read_ds3231(bus));
+  DateTime late = some_time();
+  late.year = 2100;
+  EXPECT_FALSE(take_network_time(bus, state, late));
+  EXPECT_FALSE(state.valid());
+  EXPECT_EQ(sim.regs[kRegStatus], kStatusOsf);
+  EXPECT_FALSE(bus.take_warning());
+}
+
 TEST(Ds3231, FW_O13_network_time_is_valid_even_if_the_ds3231_cannot_be_set) {
   SimulatedBus sim;
   sim.regs[kRegStatus] = kStatusOsf;
