@@ -77,8 +77,7 @@ SELFPRGEN = 0
 # main() sets the stack pointer and SREG.
 FRAME_IO = {0x3D, 0x3E, 0x3F}  # SPL, SPH, SREG
 SREG_IO = 0x3F
-# What the frame of main() may run before the watchdog timer is set (#385):
-# nothing that jumps, calls, enables interrupts or writes elsewhere.
+# The registers of the frame pointer of main().
 FRAME_POINTER = {"r28", "r29"}
 
 
@@ -231,7 +230,8 @@ def written_registers(mnemonic, operands):
 
 def frame_instruction_ok(main, j):
     """Whether main[j], before the watchdog timer is set, is part of the
-    frame the compiler puts at the start of main()."""
+    frame the compiler puts at the start of main() (#385): nothing that jumps,
+    calls, enables interrupts or writes elsewhere."""
     _, _, mnemonic, operands = main[j]
     ops = [o.strip() for o in operands.split(",")]
     if mnemonic in ("push", "in", "ldi", "cli"):
@@ -551,6 +551,19 @@ def self_test():
          disasm(before="  bd:\t11 97       \tsbiw\tr26, 0x01"), False),
         ("SREG from a register main() has not written",
          disasm(before="  bd:\t8f bf       \tout\t0x3f, r24\t; 63"), False),
+        # The last instruction that writes the register counts, not the in.
+        ("SREG from r24 overwritten by ldi",
+         disasm(before="  bd:\t8f b7       \tin\tr24, 0x3f\t; 63\n"
+                       "  bd:\t80 e8       \tldi\tr24, 0x80\t; 128\n"
+                       "  bd:\t8f bf       \tout\t0x3f, r24\t; 63"), False),
+        ("SREG from r28 changed by subi",
+         disasm(before="  bd:\tcf b7       \tin\tr28, 0x3f\t; 63\n"
+                       "  bd:\tc0 58       \tsubi\tr28, 0x80\t; 128\n"
+                       "  bd:\tcf bf       \tout\t0x3f, r28\t; 63"), False),
+        ("SREG from r29 changed by sbci",
+         disasm(before="  bd:\tdf b7       \tin\tr29, 0x3f\t; 63\n"
+                       "  bd:\td0 48       \tsbci\tr29, 0x80\t; 128\n"
+                       "  bd:\tdf bf       \tout\t0x3f, r29\t; 63"), False),
         ("SREG from r29 after sbiw on the pair",
          disasm(before="  bd:\tdf b7       \tin\tr29, 0x3f\t; 63\n"
                        "  bd:\t21 97       \tsbiw\tr28, 0x01\n"
