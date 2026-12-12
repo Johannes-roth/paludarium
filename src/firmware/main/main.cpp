@@ -34,6 +34,7 @@
 #include "mcp23017.h"
 #include "mcp23017_test.h"
 #include "net.h"
+#include "update.h"
 
 namespace {
 
@@ -137,6 +138,10 @@ extern "C" void app_main(void) {
   print_boot_line("start");
   mcp23017::print_set_up(mcp23017_ok);
   mcp23017::print_reading(mcp23017::driver().read_and_compare());
+
+  // FW-S23: whether this firmware is new after an update and waits for its
+  // check. Before the loop, whose cycles decide it.
+  update::check_at_start();
 
   // FW-S07: the loop and its heartbeat before everything that can take time
   // (matrix, later Wi-Fi and Matter). Also in the display test, which uses

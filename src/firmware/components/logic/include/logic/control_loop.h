@@ -70,6 +70,12 @@ struct Cycle {
   // alarm raised and set up again before the write).
   bool write_failed = false;
   logic::mcp23017::Step after_write;
+  // FW-S23: the reading in `mcp` (or `after_write`) was taken between these
+  // two times: read_start_us before it (the start of the cycle), read_end_us
+  // after it. What the reading shows holds for this window, not for the end
+  // of the cycle.
+  std::uint64_t read_start_us = 0;
+  std::uint64_t read_end_us = 0;
   Incomplete incomplete = Incomplete::kNo;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
