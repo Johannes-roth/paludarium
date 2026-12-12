@@ -38,6 +38,7 @@
 #include "net.h"
 #include "restart_note.h"
 #include "restart_notice.h"
+#include "update.h"
 
 namespace {
 
@@ -145,6 +146,10 @@ extern "C" void app_main(void) {
   // FW-S25: the note of a reset that FW-S25 asked for, read once and
   // deleted, before the loop needs it. It counts in `heartbeat first`.
   [[maybe_unused]] const bool i2c_note = restart_note::take();
+
+  // FW-S23: whether this firmware is new after an update and waits for its
+  // check. Before the loop, whose cycles decide it.
+  update::check_at_start();
 
   // FW-S07: the loop and its heartbeat before everything that can take time
   // (matrix, later Wi-Fi and Matter). Also in the display test, which uses

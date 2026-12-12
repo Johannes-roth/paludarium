@@ -17,6 +17,7 @@
 #include "mcp23017.h"
 #include "pins.h"
 #include "restart_note.h"
+#include "update.h"
 
 namespace control_loop {
 
@@ -207,6 +208,8 @@ void loop_task(void*) {
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
+    // FW-S23: after an update, whether the new firmware may mark itself.
+    update::after_cycle(cycle);
     if (cycle.heartbeat) {
       if (!any_heartbeat) {
         first_heartbeat.store(true);

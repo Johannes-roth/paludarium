@@ -21,6 +21,7 @@ Cycle ControlLoop::run_cycle() {
   Cycle cycle;
   started_ = true;
   last_start_us_ = clock_.now_us();
+  cycle.read_start_us = last_start_us_;
 
   // FW-S06, FW-S27: read the inputs and read back the outputs, and FW-S25 for
   // an error or a deviation.
@@ -39,6 +40,9 @@ Cycle ControlLoop::run_cycle() {
           supervisor_.after_write_error(clock_.now_us(), kOutputsUntilTheRulesCome);
     }
   }
+
+  // FW-S23: the last reading of the cycle is in `last`, taken before now.
+  cycle.read_end_us = clock_.now_us();
 
   const logic::mcp23017::Step& last = cycle.write_failed ? cycle.after_write : cycle.mcp;
   if (!last.done) {
