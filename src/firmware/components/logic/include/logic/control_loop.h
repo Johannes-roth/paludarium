@@ -41,8 +41,9 @@ class Clock {
 // The heartbeat output on GPIO16.
 class HeartbeatPin {
  public:
-  // Sends one pulse of kHeartbeatPulseUs and returns at once. False when it
-  // could not be sent.
+  // Sends one pulse of kHeartbeatPulseUs and returns at once. When it returns
+  // true, the pulse has started (run_cycle() takes the time after it as an
+  // upper bound for its start, #394). False when it could not be sent.
   virtual bool send_pulse() = 0;
 
  protected:
