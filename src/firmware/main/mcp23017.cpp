@@ -66,14 +66,30 @@ class I2cBus final : public logic::mcp23017::RegisterBus {
     bus_config.glitch_ignore_cnt = 7;
     // The pull-ups are R18 and R19 (C02, C03).
     bus_config.flags.enable_internal_pullup = false;
-    i2c_master_bus_handle_t bus = nullptr;
-    if (i2c_new_master_bus(&bus_config, &bus) != ESP_OK) return false;
+    if (i2c_new_master_bus(&bus_config, &bus_) != ESP_OK) {
+      bus_ = nullptr;
+      return false;
+    }
 
     i2c_device_config_t device_config = {};
     device_config.dev_addr_length = I2C_ADDR_BIT_LEN_7;
     device_config.device_address = kAddress;
     device_config.scl_speed_hz = kClockHz;
-    return i2c_master_bus_add_device(bus, &device_config, &device_) == ESP_OK;
+    if (i2c_master_bus_add_device(bus_, &device_config, &device_) != ESP_OK) {
+      device_ = nullptr;
+      return false;
+    }
+    return true;
+  }
+
+  // FW-S25: free the bus and open it again. The driver of ESP-IDF lets go of
+  // the pins first, then release_sda() in open() gives the nine clocks.
+  bool reopen() {
+    if (device_ != nullptr) i2c_master_bus_rm_device(device_);
+    device_ = nullptr;
+    if (bus_ != nullptr) i2c_del_master_bus(bus_);
+    bus_ = nullptr;
+    return open();
   }
 
   bool write(std::uint8_t reg, std::uint8_t value) override {
@@ -89,11 +105,22 @@ class I2cBus final : public logic::mcp23017::RegisterBus {
   }
 
  private:
+  i2c_master_bus_handle_t bus_ = nullptr;
   i2c_master_dev_handle_t device_ = nullptr;
+};
+
+class I2cBusRecovery final : public logic::mcp23017::BusRecovery {
+ public:
+  explicit I2cBusRecovery(I2cBus& bus) : bus_(bus) {}
+  bool free_bus() override { return bus_.reopen(); }
+
+ private:
+  I2cBus& bus_;
 };
 
 I2cBus bus;
 logic::mcp23017::Mcp23017 the_driver(bus);
+I2cBusRecovery the_recovery(bus);
 
 logic::ConsoleLine new_line(const char* event) {
   return logic::ConsoleLine(static_cast<std::uint64_t>(esp_timer_get_time() / 1000), "mcp23017",
@@ -108,9 +135,12 @@ bool start() { return bus.open() && the_driver.set_up(); }
 
 logic::mcp23017::Mcp23017& driver() { return the_driver; }
 
-void print_set_up(bool ok) {
+logic::mcp23017::BusRecovery& bus_recovery() { return the_recovery; }
+
+void print_set_up(bool ok, bool again) {
   logic::ConsoleLine line = new_line("set_up");
   line.add("ok", static_cast<std::int64_t>(ok));
+  if (again) line.add("again", std::int64_t{1});
   print_line(line);
 }
 

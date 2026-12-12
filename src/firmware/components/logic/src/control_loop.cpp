@@ -22,20 +22,26 @@ Cycle ControlLoop::run_cycle() {
   started_ = true;
   last_start_us_ = clock_.now_us();
 
-  // FW-S06, FW-S27: read the inputs and read back the outputs.
-  cycle.reading = mcp_.read_and_compare();
-  const bool reading_done = cycle.reading.ok();
+  // FW-S06, FW-S27: read the inputs and read back the outputs, and FW-S25 for
+  // an error or a deviation.
+  cycle.mcp = supervisor_.run(last_start_us_);
 
   // FW-S06: evaluate the rules with the current values (none yet) and set the
-  // outputs. Written also after a failed reading: switching off never waits.
-  const bool written = mcp_.write_outputs(kOutputsUntilTheRulesCome);
-
-  if (!reading_done) {
-    cycle.incomplete = Incomplete::kMcp23017Reading;
-  } else if (!written) {
-    cycle.incomplete = Incomplete::kMcp23017Write;
+  // outputs. Only after a usable reading: after a confirmed error FW-S25 has
+  // already set every output off with the set-up, and a write behind a
+  // reading with IOCON.BANK = 1 would reach other registers.
+  if (cycle.mcp.usable) {
+    cycle.outputs_set = mcp_.write_outputs(kOutputsUntilTheRulesCome);
+    if (!cycle.outputs_set) {
+      // An I²C error: FW-S25 from its repeat on.
+      cycle.mcp = supervisor_.after_write_error(clock_.now_us());
+    }
   }
-  if (cycle.incomplete != Incomplete::kNo) return cycle;
+
+  if (!cycle.mcp.done) {
+    cycle.incomplete = Incomplete::kMcp23017Reset;
+    return cycle;
+  }
 
   // FW-S06: the heartbeat, last, and never closer to the previous one than
   // kHeartbeatPeriodUs (WD-01 counts none closer than 100 ms).

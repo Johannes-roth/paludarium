@@ -1,16 +1,17 @@
 // The control loop: one loop cycle reads the MCP23017 and compares it
 // (FW-S27), evaluates the rules, sets the outputs and only then sends the
 // heartbeat to the watchdog (FW-S06). Nothing else sends a heartbeat: a cycle
-// that hangs, or that leaves out the MCP23017, sends none, and the watchdog
-// removes the enable (WD-02).
+// that hangs, or that leaves out the MCP23017 while it is part of the cycle,
+// sends none, and the watchdog removes the enable (WD-02).
 //
 // What the rules of section S decide comes with their issues. Until then the
 // cycle keeps every load off and the circulation pump on, the state of the
 // set-up (FW-S05).
 //
-// The reaction to an I²C error or a deviation of the MCP23017 is FW-S25
-// (issue #340). Until it is there, such an error is not handled, so the cycle
-// is not complete and sends no heartbeat (FW-S06): the watchdog takes over.
+// An I²C error or a deviation of the MCP23017 goes through FW-S25
+// (logic/mcp23017_supervisor.h). Once it is handled the cycle counts as
+// complete (FW-S06). Only when FW-S25 stops the heartbeats on purpose does
+// the cycle send none: then the watchdog resets ESP32 and MCP23017.
 //
 // This file is part of the logic: it uses no ESP-IDF header and builds on the
 // computer (E225). The hardware side gives the clock and the pin.
@@ -19,6 +20,7 @@
 #include <cstdint>
 
 #include "logic/mcp23017.h"
+#include "logic/mcp23017_supervisor.h"
 
 namespace logic::control_loop {
 
@@ -52,16 +54,16 @@ class HeartbeatPin {
 // Why a cycle was not complete (FW-S06).
 enum class Incomplete : std::uint8_t {
   kNo,
-  // The reading of the MCP23017 failed or deviates (FW-S27). Not handled
-  // until FW-S25 is there.
-  kMcp23017Reading,
-  // The outputs could not be written.
-  kMcp23017Write,
+  // FW-S25 stops the heartbeats on purpose until the watchdog resets.
+  kMcp23017Reset,
 };
 
 // What one cycle did.
 struct Cycle {
-  logic::mcp23017::Reading reading;
+  // The MCP23017 part, with what FW-S25 did in this cycle.
+  logic::mcp23017::Step mcp;
+  // The outputs were set in this cycle (only after a usable reading).
+  bool outputs_set = false;
   Incomplete incomplete = Incomplete::kNo;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
@@ -71,8 +73,9 @@ struct Cycle {
 
 class ControlLoop {
  public:
-  ControlLoop(logic::mcp23017::Mcp23017& mcp, Clock& clock, HeartbeatPin& heartbeat)
-      : mcp_(mcp), clock_(clock), heartbeat_(heartbeat) {}
+  ControlLoop(logic::mcp23017::Mcp23017& mcp, logic::mcp23017::Supervisor& supervisor,
+              Clock& clock, HeartbeatPin& heartbeat)
+      : mcp_(mcp), supervisor_(supervisor), clock_(clock), heartbeat_(heartbeat) {}
 
   // When the next cycle may start: kHeartbeatPeriodUs after the start of the
   // last cycle or after the last heartbeat, whichever came later. 0 before
@@ -86,6 +89,7 @@ class ControlLoop {
 
  private:
   logic::mcp23017::Mcp23017& mcp_;
+  logic::mcp23017::Supervisor& supervisor_;
   Clock& clock_;
   HeartbeatPin& heartbeat_;
   bool started_ = false;
