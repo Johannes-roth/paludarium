@@ -34,11 +34,13 @@ Cycle ControlLoop::run_cycle() {
     cycle.outputs_set = mcp_.write_outputs(kOutputsUntilTheRulesCome);
     if (!cycle.outputs_set) {
       // An I²C error: FW-S25 from its repeat on.
-      cycle.mcp = supervisor_.after_write_error(clock_.now_us());
+      cycle.write_failed = true;
+      cycle.after_write = supervisor_.after_write_error(clock_.now_us());
     }
   }
 
-  if (!cycle.mcp.done) {
+  const logic::mcp23017::Step& last = cycle.write_failed ? cycle.after_write : cycle.mcp;
+  if (!last.done) {
     cycle.incomplete = Incomplete::kMcp23017Reset;
     return cycle;
   }

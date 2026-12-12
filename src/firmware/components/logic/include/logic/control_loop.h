@@ -64,6 +64,11 @@ struct Cycle {
   logic::mcp23017::Step mcp;
   // The outputs were set in this cycle (only after a usable reading).
   bool outputs_set = false;
+  // Writing the outputs failed: what FW-S25 did after it, from its repeat
+  // on. Its events come after those of `mcp`, which keeps its own (e.g. an
+  // alarm raised and set up again before the write).
+  bool write_failed = false;
+  logic::mcp23017::Step after_write;
   Incomplete incomplete = Incomplete::kNo;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;

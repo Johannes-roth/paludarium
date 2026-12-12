@@ -83,12 +83,18 @@ class I2cBus final : public logic::mcp23017::RegisterBus {
   }
 
   // FW-S25: free the bus and open it again. The driver of ESP-IDF lets go of
-  // the pins first, then release_sda() in open() gives the nine clocks.
+  // the pins first, then release_sda() in open() gives the nine clocks. A
+  // handle that ESP-IDF refuses to delete is kept, so that the next try (the
+  // next set-up of FW-S25) can delete it: false until then.
   bool reopen() {
-    if (device_ != nullptr) i2c_master_bus_rm_device(device_);
-    device_ = nullptr;
-    if (bus_ != nullptr) i2c_del_master_bus(bus_);
-    bus_ = nullptr;
+    if (device_ != nullptr) {
+      if (i2c_master_bus_rm_device(device_) != ESP_OK) return false;
+      device_ = nullptr;
+    }
+    if (bus_ != nullptr) {
+      if (i2c_del_master_bus(bus_) != ESP_OK) return false;
+      bus_ = nullptr;
+    }
     return open();
   }
 

@@ -539,6 +539,24 @@ TEST(Mcp23017Supervisor, FW_S25_good_start_after_the_restart_then_a_new_fault_re
   EXPECT_EQ(r.supervisor.state(), State::kAwaitingReset);
 }
 
+TEST(Mcp23017Supervisor, FW_S25_fault_after_the_restart_fixed_by_a_set_up_then_a_new_one_resets) {
+  // After the restart the first reading confirms an error, and setting up
+  // again fixes it: the restart is over. A new fault later is a new one, with
+  // the normal procedure and a reset via the watchdog, not out of the loop.
+  Rig r(/*after_restart=*/true);
+  r.chip.failing_transfers = {r.chip.transfers, r.chip.transfers + 1};
+  const Step first = r.cycle();
+  ASSERT_EQ(first.confirmed, Cause::kConnection);
+  ASSERT_TRUE(first.set_up_again_ok);
+  // Directly in the next cycle.
+  r.chip.dead = true;
+  const Step step = r.cycle();
+  EXPECT_TRUE(step.reset_requested);
+  EXPECT_FALSE(step.left_the_loop);
+  EXPECT_EQ(r.note.written, 1);
+  EXPECT_EQ(r.supervisor.state(), State::kAwaitingReset);
+}
+
 TEST(Mcp23017Supervisor, FW_S25_after_coming_back_every_new_error_counts_toward_three) {
   Rig r(/*after_restart=*/true);
   r.chip.dead = true;

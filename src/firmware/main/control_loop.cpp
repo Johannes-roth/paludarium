@@ -197,6 +197,7 @@ void loop_task(void*) {
     wait_until(loop.next_cycle_us());
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     print_mcp23017_step(cycle.mcp);
+    if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
     if (cycle.heartbeat) {
       if (!any_heartbeat) {
         first_heartbeat.store(true);

@@ -112,6 +112,15 @@ struct Rig {
   }
 };
 
+// The transfers of one set-up of FW-S05.
+int set_up_transfers() {
+  SimulatedMcp23017 chip;
+  Mcp23017 driver(chip);
+  const int before = chip.transfers;
+  EXPECT_TRUE(driver.set_up());
+  return chip.transfers - before;
+}
+
 // The transfers of one reading of FW-S27.
 int reading_transfers() {
   SimulatedMcp23017 chip;
@@ -271,9 +280,11 @@ TEST(ControlLoop, FW_S25_failed_write_of_the_outputs_is_checked_by_a_reading) {
     r.chip.failing_transfers = {r.chip.transfers + reading_transfers() + failing};
     const Cycle cycle = r.loop.run_cycle();
     EXPECT_FALSE(cycle.outputs_set);
-    EXPECT_TRUE(cycle.mcp.repeated);
-    EXPECT_TRUE(cycle.mcp.reading.ok());
-    EXPECT_EQ(cycle.mcp.confirmed, Cause::kNone);
+    EXPECT_FALSE(cycle.mcp.repeated);
+    EXPECT_TRUE(cycle.write_failed);
+    EXPECT_TRUE(cycle.after_write.repeated);
+    EXPECT_TRUE(cycle.after_write.reading.ok());
+    EXPECT_EQ(cycle.after_write.confirmed, Cause::kNone);
     EXPECT_TRUE(cycle.heartbeat);
   }
   // A write that fails and leaves loads on: the reading after it finds them,
@@ -285,12 +296,76 @@ TEST(ControlLoop, FW_S25_failed_write_of_the_outputs_is_checked_by_a_reading) {
     r.chip.failing_transfers = {r.chip.transfers + reading_transfers() + failing};
     const Cycle cycle = r.loop.run_cycle();
     EXPECT_FALSE(cycle.outputs_set);
-    EXPECT_EQ(cycle.mcp.confirmed, Cause::kOutput);
+    EXPECT_TRUE(cycle.write_failed);
+    EXPECT_EQ(cycle.after_write.confirmed, Cause::kOutput);
     EXPECT_EQ(r.shutdown.main_switch, 1);
-    EXPECT_TRUE(cycle.mcp.set_up_again_ok);
+    EXPECT_TRUE(cycle.after_write.set_up_again_ok);
     for (int pin : kOutputPins) EXPECT_FALSE(r.chip.drives_high(pin)) << pin;
     EXPECT_TRUE(cycle.heartbeat);
   }
+}
+
+TEST(ControlLoop, FW_S25_write_error_after_a_confirmed_error_keeps_both_steps) {
+  // The reading and its repeat fail (each at its first transfer): confirmed,
+  // set up again, read back fine. Then the write of OLATA fails, the reading
+  // after it is fine. The alarm and the set-up of the first part stay in the
+  // cycle, so that the console shows them.
+  Rig r;
+  const int t = r.chip.transfers;
+  r.chip.failing_transfers = {t, t + 1, t + 2 + set_up_transfers() + reading_transfers()};
+  const Cycle cycle = r.loop.run_cycle();
+  EXPECT_EQ(cycle.mcp.confirmed, Cause::kConnection);
+  EXPECT_TRUE(cycle.mcp.set_up_again_ok);
+  EXPECT_TRUE(cycle.mcp.alarm_ended);
+  EXPECT_TRUE(cycle.write_failed);
+  EXPECT_TRUE(cycle.after_write.repeated);
+  EXPECT_EQ(cycle.after_write.confirmed, Cause::kNone);
+  EXPECT_EQ(r.shutdown.main_switch, 1);
+  EXPECT_TRUE(cycle.heartbeat);
+}
+
+TEST(ControlLoop, FW_S25_write_error_with_a_dead_bus_after_it_stops_the_heartbeats) {
+  // The reading is fine, the bus dies at the write: the reading after it
+  // confirms, the set-up fails, FW-S25 waits for the reset. No heartbeat,
+  // although the first part of the cycle was fine.
+  Rig r;
+  r.next();
+  const int write_at = r.bus.transfers + reading_transfers();
+  r.bus.before_transfer = [&r, write_at] {
+    if (r.bus.transfers == write_at) r.chip.dead = true;
+  };
+  const Cycle cycle = r.next();
+  EXPECT_TRUE(cycle.mcp.done);
+  EXPECT_TRUE(cycle.write_failed);
+  EXPECT_EQ(cycle.after_write.confirmed, Cause::kConnection);
+  EXPECT_TRUE(cycle.after_write.reset_requested);
+  EXPECT_EQ(cycle.incomplete, Incomplete::kMcp23017Reset);
+  EXPECT_FALSE(cycle.heartbeat);
+  EXPECT_EQ(r.pin.pulses.size(), 1u);
+}
+
+TEST(ControlLoop, FW_S25_write_error_after_coming_back_keeps_the_end_of_the_alarm) {
+  // Out of the loop cycle after the restart, the retry works, then the write
+  // of OLATA fails and the reading after it is fine: the end of the alarm
+  // stays in the cycle.
+  Rig r(/*after_restart=*/true);
+  r.chip.dead = true;
+  ASSERT_TRUE(r.next().mcp.left_the_loop);
+  r.chip.dead = false;
+  // No transfer until the retry: its set-up, its reading back, then the write.
+  r.chip.failing_transfers = {r.chip.transfers + set_up_transfers() + reading_transfers()};
+  bool back = false;
+  for (int i = 0; i < 300 && !back; ++i) {
+    const Cycle cycle = r.next();
+    if (!cycle.mcp.alarm_ended) continue;
+    back = true;
+    EXPECT_TRUE(cycle.write_failed);
+    EXPECT_TRUE(cycle.after_write.repeated);
+    EXPECT_EQ(cycle.after_write.confirmed, Cause::kNone);
+    EXPECT_TRUE(cycle.heartbeat);
+  }
+  EXPECT_TRUE(back);
+  EXPECT_EQ(r.supervisor.state(), State::kRunning);
 }
 
 TEST(ControlLoop, FW_S25_deviation_that_a_set_up_fixes_keeps_the_heartbeat) {
