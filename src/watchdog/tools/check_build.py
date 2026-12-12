@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Check of the built watchdog against WD-09 and WD-13 (issue #378).
+"""Check of the built watchdog against WD-09 to WD-11 and WD-13 (#378, #383).
 
 The Makefile runs it after building build/watchdog.elf; without it there is no
 build/watchdog.hex. It reads the disassembly of avr-objdump and the rows of the
 requirements, not the constants of the code, so a change to the code or to the
-Makefile that breaks the watchdog timer or the high fuse stops the build:
+Makefile that breaks the watchdog timer or a fuse stops the build:
 
 - WD-13: exactly one `wdr` in the program, and it is in main() (never in an
   interrupt).
@@ -14,6 +14,10 @@ Makefile that breaks the watchdog timer or the high fuse stops the build:
   datasheet), then WDE with the time of WD-13 and without WDIE.
 - WD-09: HFUSE of the Makefile equals the high fuse built bit by bit from the
   row of WD-09 (and EESAVE from E244).
+- WD-09, WD-10: LFUSE equals the low fuse built from the rows: internal
+  oscillator at 8 MHz with CKDIV8 off (WD-09), no clock output on PB4, the
+  reset of the ESP32 (WD-10). SUT is in no row: the datasheet default.
+- WD-11: EFUSE equals the extended fuse without self-programming.
 
 Writes through a pointer (st) are not seen; main.c writes WDTCR with out.
 
@@ -21,9 +25,10 @@ A review of the code and the breadboard still prove WD-13 (its row), this
 check only notices when the code or the fuse value breaks later.
 
   check_build.py --objdump avr-objdump --elf build/watchdog.elf \
-                 --hfuse 0xCD --requirements .../watchdog.md
-  check_build.py --hfuse-only --hfuse 0xCD --requirements .../watchdog.md
-                 (before make fuses writes them)
+                 --lfuse 0xE2 --hfuse 0xCD --efuse 0xFF \
+                 --requirements .../watchdog.md
+  check_build.py --fuses-only --lfuse 0xE2 --hfuse 0xCD --efuse 0xFF \
+                 --requirements .../watchdog.md   (before the fuses are written)
   check_build.py --self-test
 """
 
@@ -49,6 +54,17 @@ DWEN = 6
 SPIEN = 5
 WDTON = 4
 EESAVE = 3
+
+# ATtiny85 datasheet, low fuse byte. 0 = programmed.
+CKDIV8 = 7
+CKOUT = 6
+SUT_SHIFT = 4
+CKSEL_INTERNAL_8MHZ = 0b0010
+SUT_DEFAULT = 0b10  # datasheet default: start-up 14 CK + 64 ms
+
+# ATtiny85 datasheet, extended fuse byte: only bit 0 is used, the others
+# read 1.
+SELFPRGEN = 0
 
 # Writes of the start of main() that are not the program's own: the frame of
 # main() sets the stack pointer and SREG.
@@ -102,6 +118,29 @@ def expected_hfuse(requirements):
     fuse |= 1 << DWEN       # WD-09: no debugWIRE on the RESET pin
     fuse |= 1 << EESAVE     # E244: EESAVE stays unset
     return fuse
+
+
+def expected_lfuse(requirements):
+    """The low fuse built from WD-09 and WD-10."""
+    wd09 = requirement_cell(requirements, "WD-09")
+    wd10 = requirement_cell(requirements, "WD-10")
+    need(wd09, "internal oscillator at 8 MHz", "WD-09",
+         "CKSEL internal 8 MHz, CKDIV8 not programmed")
+    need(wd10, "PB4 reset of the ESP32", "WD-10",
+         "CKOUT not programmed, it would put the clock on PB4")
+    # A bit set here is unprogrammed (1).
+    fuse = CKSEL_INTERNAL_8MHZ      # WD-09: internal oscillator at 8 MHz
+    fuse |= 1 << CKDIV8             # WD-09: at 8 MHz, not divided to 1 MHz
+    fuse |= 1 << CKOUT              # WD-10: PB4 is the reset of the ESP32
+    fuse |= SUT_DEFAULT << SUT_SHIFT  # in no row: the datasheet default
+    return fuse
+
+
+def expected_efuse(requirements):
+    """The extended fuse built from WD-11."""
+    wd11 = requirement_cell(requirements, "WD-11")
+    need(wd11, "no bootloader", "WD-11", "SELFPRGEN not programmed")
+    return 0xFE | 1 << SELFPRGEN  # WD-11: no self-programming
 
 
 def expected_wdtcr(requirements):
@@ -207,18 +246,22 @@ def check_disassembly(text, wdtcr_values):
     return errors
 
 
-def check_hfuse(hfuse, requirements):
-    want = expected_hfuse(requirements)
-    if int(hfuse, 0) != want:
-        return ["WD-09: HFUSE of the Makefile is %s, the row asks for 0x%02X"
-                % (hfuse, want)]
-    return []
+def check_fuses(lfuse, hfuse, efuse, requirements):
+    errors = []
+    for name, value, want, rows in (
+            ("LFUSE", lfuse, expected_lfuse(requirements), "WD-09, WD-10"),
+            ("HFUSE", hfuse, expected_hfuse(requirements), "WD-09"),
+            ("EFUSE", efuse, expected_efuse(requirements), "WD-11")):
+        if int(value, 0) != want:
+            errors.append("%s: %s of the Makefile is %s, the rows ask for 0x%02X"
+                          % (rows, name, value, want))
+    return errors
 
 
-def check(objdump, elf, hfuse, requirements_path):
+def check(objdump, elf, lfuse, hfuse, efuse, requirements_path):
     with open(requirements_path, encoding="utf-8") as f:
         requirements = f.read()
-    errors = check_hfuse(hfuse, requirements)
+    errors = check_fuses(lfuse, hfuse, efuse, requirements)
     if elf is None:
         return errors
     try:
@@ -231,13 +274,19 @@ def check(objdump, elf, hfuse, requirements_path):
 
 
 # --- Self-test: the check on small disassemblies and rows (make test,
-# WD_09_WD_13_check_build_self_test) ---
+# WD_09_to_13_check_build_self_test) ---
+
+FUSES = ("0xE2", "0xCD", "0xFF")
 
 ROWS = (
     '| <a id="wd-09"></a>WD-09 | The fuses must be set to brown-out detection '
     'at 2.7 V (BODLEVEL 101), the watchdog timer always on (WDTON programmed) '
     'and RESET must stay the reset pin, so that the ATtiny stays programmable '
-    'via ISP | E74 | x | HW 2 |\n'
+    'via ISP, and the internal oscillator at 8 MHz | E74 | x | HW 2 |\n'
+    '| <a id="wd-10"></a>WD-10 | Pins: PB3 enable (output), PB4 reset of the '
+    'ESP32 (output) | E88 | x | HW 2 |\n'
+    '| <a id="wd-11"></a>WD-11 | No way to be changed from the ESP32: no '
+    'bootloader, programmed only via ISP | E44 | x | HW 2 |\n'
     '| <a id="wd-13"></a>WD-13 | Reset after approx. 250 ms (nominal), always '
     'with a reset, never with the interrupt of the timer instead. | E242 | x | HW 2 |\n')
 
@@ -304,9 +353,19 @@ def self_test():
     if expected_hfuse(ROWS.replace("BODLEVEL 101", "BODLEVEL 110")) != 0xCE:
         failed += 1
         print("FAILED: BODLEVEL is not taken from the row")
-    if check_hfuse("0xCD", ROWS) or not check_hfuse("0xDD", ROWS):
+    if check_fuses(*FUSES, ROWS):
         failed += 1
-        print("FAILED: HFUSE is not compared with the row")
+        print("FAILED: the fuses of the rows do not pass")
+    # A wrong value of each fuse: WDTON off, CKDIV8 on, CKOUT on, CKSEL
+    # external clock, SUT shorter, self-programming on.
+    checks = 6
+    for wrong in (("0xE2", "0xDD", "0xFF"), ("0x62", "0xCD", "0xFF"),
+                  ("0xA2", "0xCD", "0xFF"), ("0xE0", "0xCD", "0xFF"),
+                  ("0xD2", "0xCD", "0xFF"), ("0xE2", "0xCD", "0xFE")):
+        checks += 1
+        if not check_fuses(*wrong, ROWS):
+            failed += 1
+            print("FAILED: the fuses %s pass" % (wrong,))
     if expected_wdtcr(ROWS.replace("approx. 250 ms", "approx. 500 ms"))[1] != 0x0D:
         failed += 1
         print("FAILED: the time of WD-13 is not taken from the row")
@@ -317,17 +376,21 @@ def self_test():
             continue
         failed += 1
         print('FAILED: a row with "%s" passes' % bad)
-    for phrase in ("WDTON programmed", "RESET must stay the reset pin",
-                   "programmable via ISP", "approx. 250 ms",
-                   "never with the interrupt"):
+    phrases = ("WDTON programmed", "RESET must stay the reset pin",
+               "programmable via ISP", "approx. 250 ms",
+               "never with the interrupt", "internal oscillator at 8 MHz",
+               "PB4 reset of the", "no bootloader")
+    for phrase in phrases:
+        rows = ROWS.replace(phrase, "x")
         try:
-            expected_hfuse(ROWS.replace(phrase, "x"))
-            expected_wdtcr(ROWS.replace(phrase, "x"))
+            check_fuses(*FUSES, rows)
+            expected_wdtcr(rows)
         except CheckError:
             continue
         failed += 1
         print('FAILED: a row without "%s" passes' % phrase)
-    print("check_build.py self-test: %d of %d failed" % (failed, len(cases) + 11))
+    total = len(cases) + checks + len(phrases)
+    print("check_build.py self-test: %d of %d failed" % (failed, total))
     return 1 if failed else 0
 
 
@@ -335,38 +398,41 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--objdump")
     parser.add_argument("--elf")
+    parser.add_argument("--lfuse")
     parser.add_argument("--hfuse")
+    parser.add_argument("--efuse")
     parser.add_argument("--requirements")
-    parser.add_argument("--hfuse-only", action="store_true",
-                        help="only HFUSE against WD-09 (before make fuses)")
+    parser.add_argument("--fuses-only", action="store_true",
+                        help="only the fuses (before they are written)")
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     if args.self_test:
         return self_test()
-    if not (args.hfuse and args.requirements):
-        parser.error("--hfuse and --requirements are needed")
-    if not args.hfuse_only and not (args.objdump and args.elf):
-        parser.error("--objdump and --elf are needed without --hfuse-only")
+    if not (args.lfuse and args.hfuse and args.efuse and args.requirements):
+        parser.error("--lfuse, --hfuse, --efuse and --requirements are needed")
+    if not args.fuses_only and not (args.objdump and args.elf):
+        parser.error("--objdump and --elf are needed without --fuses-only")
     try:
-        errors = check(args.objdump, None if args.hfuse_only else args.elf,
-                       args.hfuse, args.requirements)
+        errors = check(args.objdump, None if args.fuses_only else args.elf,
+                       args.lfuse, args.hfuse, args.efuse, args.requirements)
     except CheckError as e:
         errors = [str(e)]
     if errors:
         for e in errors:
             print("check_build.py: " + e, file=sys.stderr)
-        if args.hfuse_only:
-            print("check_build.py: HFUSE does not match WD-09, no fuses written",
+        if args.fuses_only:
+            print("check_build.py: the fuses do not match the rows, none written",
                   file=sys.stderr)
         else:
-            print("check_build.py: %s does not match WD-09/WD-13, no hex written"
+            print("check_build.py: %s does not match WD-09 to WD-13, no hex written"
                   % args.elf, file=sys.stderr)
         return 1
-    if args.hfuse_only:
-        print("check_build.py: HFUSE %s as WD-09" % args.hfuse)
+    fuses = "LFUSE %s, HFUSE %s, EFUSE %s as WD-09 to WD-11" % (
+        args.lfuse, args.hfuse, args.efuse)
+    if args.fuses_only:
+        print("check_build.py: " + fuses)
     else:
-        print("check_build.py: one wdr in main(), WDTCR set first, HFUSE %s as WD-09"
-              % args.hfuse)
+        print("check_build.py: one wdr in main(), WDTCR set first, " + fuses)
     return 0
 
 

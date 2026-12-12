@@ -1,10 +1,11 @@
 # Program of the watchdog, ATtiny85, plain C with avr-gcc (E222).
 #
 #   make            build build/watchdog.hex (warnings are errors), only if
-#                   the check of WD-09 and WD-13 on the built program passes
+#                   the check of the built program and the fuses against
+#                   WD-09 to WD-13 passes
 #   make test       unit tests of the logic on the computer (E225), the
 #                   check that pins.h is current (#256) and the self-test of
-#                   the check of WD-09 and WD-13 (#378)
+#                   the check of the program and the fuses (#378, #383)
 #   make size       how much flash and RAM the program uses
 #   make fuses PORT=/dev/cu.usbmodemXXXX   write the fuses (WD-09) and read
 #                                          them back, first on a new ATtiny
@@ -57,7 +58,7 @@ BUILD := build
 GEN_PINS := ../firmware/tools/gen_pins.py
 NETLIST := ../../hardware_design/assembly_plan/connections.json
 
-.PHONY: all size test flash fuses hang-test flash-hang-test clean check-port check-hang check-hfuse
+.PHONY: all size test flash fuses hang-test flash-hang-test clean check-port check-hang check-fuses
 
 # The test builds of WD-13 are built every time too, so that the CI builds
 # them with the same flags.
@@ -68,16 +69,18 @@ $(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h pins.h $(GEN_PINS) $(NETLIST)
 	python3 $(GEN_PINS) --check
 	$(CC) $(CFLAGS) $(SOURCES) $(LDFLAGS) -o $@
 
-# Issue #378: the built program against the rows of WD-09 and WD-13, not
-# against the constants here: one wdr, in main(), WDTCR set first to the time
-# of WD-13 with a reset, HFUSE as WD-09 asks. Without the stamp there is no
+# Issues #378, #383: the built program and the fuses against the rows of
+# WD-09 to WD-13, not against the constants here: one wdr, in main(), WDTCR set
+# first to the time of WD-13 with a reset, LFUSE, HFUSE and EFUSE as the rows
+# ask. Without the stamp there is no
 # hex, so make flash never writes a program that fails it, and the hex of an
 # earlier build is deleted first, so none is left lying around either.
 CHECK_BUILD := tools/check_build.py
+FUSE_ARGS = --lfuse $(LFUSE) --hfuse $(HFUSE) --efuse $(EFUSE)
 REQUIREMENTS := ../../software_design/requirements/watchdog.md
 $(BUILD)/watchdog.checked: $(BUILD)/watchdog.elf $(CHECK_BUILD) $(REQUIREMENTS) Makefile
 	rm -f $(BUILD)/watchdog.hex $@
-	python3 $(CHECK_BUILD) --objdump $(OBJDUMP) --elf $< --hfuse $(HFUSE) --requirements $(REQUIREMENTS)
+	python3 $(CHECK_BUILD) --objdump $(OBJDUMP) --elf $< $(FUSE_ARGS) --requirements $(REQUIREMENTS)
 	touch $@
 
 $(BUILD)/watchdog.hex: $(BUILD)/watchdog.elf $(BUILD)/watchdog.checked
@@ -111,8 +114,8 @@ test:
 check-port:
 	@test -n "$(PORT)" || (echo "PORT is missing, e.g. make flash PORT=/dev/cu.usbmodem1101" && false)
 
-check-hfuse:
-	python3 $(CHECK_BUILD) --hfuse-only --hfuse $(HFUSE) --requirements $(REQUIREMENTS)
+check-fuses:
+	python3 $(CHECK_BUILD) --fuses-only $(FUSE_ARGS) --requirements $(REQUIREMENTS)
 
 check-hang:
 	@test "$(HANG)" = loop -o "$(HANG)" = sleep || (echo "HANG is loop or sleep, e.g. make flash-hang-test HANG=loop PORT=/dev/cu.usbmodem1101" && false)
@@ -135,8 +138,9 @@ flash-hang-test: check-hang check-port $(BUILD)/watchdog_hang_$(HANG).hex
 	@echo "Test build of WD-13 ($(HANG)) written. Write the program again afterwards: make flash PORT=$(PORT)"
 
 # WD-09: write the fuses, then read them back in a second run and compare.
-# First HFUSE against the row of WD-09 (#378), not only against itself.
-fuses: check-port check-hfuse
+# First the fuses against the rows of WD-09 to WD-11 (#378, #383), not only
+# against themselves.
+fuses: check-port check-fuses
 	$(AVRDUDE) -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m -U efuse:w:$(EFUSE):m
 	$(AVRDUDE) -U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m \
 	  || (echo "The fuses read back do not match WD-09." && false)
