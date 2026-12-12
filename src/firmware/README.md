@@ -60,6 +60,10 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `encoder start` | once at every start, after `matrix start` | `ok` 1 or 0 (0: the pulse counter, the input of the push button or the task could not be set up, the encoder then gives no line) |
 | `encoder step` | for every detent the encoder is turned, read every 10 ms (FW-H04) | `steps` the detents since the last line, + clockwise (A before B, seen from above), − the other way, more than ±1 when turned fast; `position` the sum since the start. Which way is “forward” is open (#151) |
 | `encoder press` | once per press of the push button, on the way down (E59) | `position` as in `encoder step` |
+| `rtc start` | once at every start, after `encoder start` (FW-S28) | `answered` 1 when the DS3231 on the second bus gave its status and time, with 1 also `osf` 1 when its oscillator-stop flag is set and `time` its time (`-` when the registers hold no possible time); `valid` 1 when the time counts as valid, `reminder` 1 when the reminder to replace the coin cell is active, `nvs` 0 when the NVS could not be used |
+| `alarm raise level=warning id=i2c2_error` | after every error on the second I²C bus, once the bus is freed (FW-S26) | `errors` the errors since the start. The names of the alarms are provisional until the alarm catalog (#212) |
+| `alarm raise level=reminder id=coin_cell` | at the start when the flag of the DS3231 is set and the reminder was not active yet (FW-S28) | none |
+| `rtc coin_cell_replaced` | normal firmware only, after the console command `coin_cell_replaced` (typed in `idf.py monitor`, then Enter), which stands in for the entry of the web app (WA-E02) until M7 | `reminder` 0, `nvs` 0 when it could not be saved |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
 | `disptest restart` | display test only, on `q` and `k` | none |
 | `disptest hang` | display test only, on `h`, `H`, `p`, just before the firmware stops | `kind` `task`, `irq` or `panic` |
