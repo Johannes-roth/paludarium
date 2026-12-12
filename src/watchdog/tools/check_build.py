@@ -33,9 +33,11 @@ check only notices when the code or the fuse value breaks later.
 """
 
 import argparse
+import os
 import re
 import subprocess
 import sys
+import tempfile
 
 # ATtiny85 datasheet, WDTCR (I/O 0x21).
 WDTCR_IO = 0x21
@@ -319,6 +321,77 @@ def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
     return "\n".join(lines) + "\n"
 
 
+SCRIPT = os.path.abspath(__file__)
+MAKEFILE = os.path.join(os.path.dirname(SCRIPT), "..", "Makefile")
+
+
+def run_script(tmp, fuses, text=None):
+    """Exit code of this script as the Makefile calls it, on the rows of the
+    self-test: with --fuses-only, or with a stand-in for avr-objdump that
+    prints text."""
+    rows = os.path.join(tmp, "rows.md")
+    with open(rows, "w", encoding="utf-8") as f:
+        f.write(ROWS)
+    args = [sys.executable, SCRIPT, "--lfuse", fuses[0], "--hfuse", fuses[1],
+            "--efuse", fuses[2], "--requirements", rows]
+    if text is None:
+        args.append("--fuses-only")
+    else:
+        listing = os.path.join(tmp, "disasm.txt")
+        with open(listing, "w", encoding="utf-8") as f:
+            f.write(text)
+        objdump = os.path.join(tmp, "objdump")
+        with open(objdump, "w", encoding="utf-8") as f:
+            f.write("#!/bin/sh\ncat '%s'\n" % listing)
+        os.chmod(objdump, 0o755)
+        args += ["--objdump", objdump, "--elf", "unused.elf"]
+    return subprocess.run(args, capture_output=True).returncode
+
+
+def prerequisites(makefile, target):
+    """The prerequisites of target in the Makefile, as written there."""
+    for line in makefile.splitlines():
+        if line.startswith(target + ":"):
+            return line[len(target) + 1:].split()
+    return None
+
+
+def self_test_wiring():
+    """The script as a whole and its place in the Makefile: the exit code that
+    stops make, and the targets that wait for it."""
+    failed = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, fuses, text, ok in (
+                ("fuses only, clean", FUSES, None, True),
+                ("fuses only, LFUSE 0x62", ("0x62", "0xCD", "0xFF"), None, False),
+                ("fuses only, EFUSE 0xFE", ("0xE2", "0xCD", "0xFE"), None, False),
+                ("program, clean", FUSES, disasm(), True),
+                ("program, LFUSE 0x62", ("0x62", "0xCD", "0xFF"), disasm(), False),
+                ("program, no wdr", FUSES, disasm(wdr_in=()), False)):
+            if (run_script(tmp, fuses, text) == 0) != ok:
+                failed.append("exit code of the script: " + name)
+    with open(MAKEFILE, encoding="utf-8") as f:
+        makefile = f.read()
+    for target, needed in (
+            ("$(BUILD)/watchdog.hex", "$(BUILD)/watchdog.checked"),
+            ("fuses", "check-fuses"),
+            ("flash", "check-fuses"),
+            ("flash", "$(BUILD)/watchdog.hex"),
+            ("flash-hang-test", "check-fuses")):
+        if needed not in (prerequisites(makefile, target) or []):
+            failed.append("Makefile: %s does not wait for %s" % (target, needed))
+    recipes = {"$(BUILD)/watchdog.checked": "--objdump $(OBJDUMP) --elf $< $(FUSE_ARGS)",
+               "check-fuses": "--fuses-only $(FUSE_ARGS)"}
+    for target, call in recipes.items():
+        block = makefile.split("\n" + target + ":", 1)
+        if len(block) != 2 or "python3 $(CHECK_BUILD) " + call not in \
+                block[1].split("\n\n", 1)[0]:
+            failed.append("Makefile: %s does not run the check" % target)
+    if "FUSE_ARGS = --lfuse $(LFUSE) --hfuse $(HFUSE) --efuse $(EFUSE)" not in makefile:
+        failed.append("Makefile: FUSE_ARGS does not pass the three fuses")
+    return failed, 6 + 5 + 2 + 1
+
+
 def self_test():
     want = expected_wdtcr(ROWS)
     cases = [
@@ -389,7 +462,11 @@ def self_test():
             continue
         failed += 1
         print('FAILED: a row without "%s" passes' % phrase)
-    total = len(cases) + checks + len(phrases)
+    wiring, wiring_checks = self_test_wiring()
+    for e in wiring:
+        failed += 1
+        print("FAILED: " + e)
+    total = len(cases) + checks + len(phrases) + wiring_checks
     print("check_build.py self-test: %d of %d failed" % (failed, total))
     return 1 if failed else 0
 

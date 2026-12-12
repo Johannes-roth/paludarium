@@ -24,7 +24,9 @@ MCU := attiny85
 # WD-09: internal oscillator at 8 MHz.
 F_CPU := 8000000UL
 
-# WD-09: low 0xE2 = internal 8 MHz, CKDIV8 off. high 0xCD = BODLEVEL 101
+# WD-09: low 0xE2 = internal 8 MHz, CKDIV8 off, no clock output on PB4 (CKOUT
+# not programmed, PB4 is the reset of the ESP32, WD-10), start-up time SUT 10
+# (the datasheet default, in no row). high 0xCD = BODLEVEL 101
 # (2.7 V), watchdog timer always on (WDTON programmed, WD-13, E242), EEPROM
 # not kept on a chip erase (EESAVE not programmed, E244), ISP (SPIEN) on,
 # debugWIRE off, RESET stays the reset pin. extended 0xFF = no
@@ -120,19 +122,21 @@ check-fuses:
 check-hang:
 	@test "$(HANG)" = loop -o "$(HANG)" = sleep || (echo "HANG is loop or sleep, e.g. make flash-hang-test HANG=loop PORT=/dev/cu.usbmodem1101" && false)
 
-# WD-09: the program is written only to an ATtiny whose fuses match. A new
+# WD-09: the program is written only to an ATtiny whose fuses match, and only
+# with fuse values that match the rows (check-fuses, also when they are given
+# on the command line). A new
 # ATtiny runs at 1 MHz (CKDIV8 on) and without brown-out detection: with the
 # program built for 8 MHz every time of the watchdog would be 8 times longer.
 # An ATtiny with the fuses of before WD-13 (high 0xDD) does not match either.
 VERIFY_FUSES = $(AVRDUDE) -U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m \
 	  || (echo "Not flashed: the fuses do not match WD-09 or the ATtiny does not answer. On a new ATtiny first: make fuses PORT=$(PORT)" && false)
 
-flash: $(BUILD)/watchdog.hex check-port
+flash: $(BUILD)/watchdog.hex check-port check-fuses
 	$(VERIFY_FUSES)
 	$(AVRDUDE) -U flash:w:$<:i
 
 # WD-13: a test build, for the breadboard only. Afterwards make flash.
-flash-hang-test: check-hang check-port $(BUILD)/watchdog_hang_$(HANG).hex
+flash-hang-test: check-hang check-port check-fuses $(BUILD)/watchdog_hang_$(HANG).hex
 	$(VERIFY_FUSES)
 	$(AVRDUDE) -U flash:w:$(BUILD)/watchdog_hang_$(HANG).hex:i
 	@echo "Test build of WD-13 ($(HANG)) written. Write the program again afterwards: make flash PORT=$(PORT)"
