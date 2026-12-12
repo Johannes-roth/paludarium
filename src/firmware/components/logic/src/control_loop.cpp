@@ -1,5 +1,9 @@
 #include "logic/control_loop.h"
 
+#include <cstdint>
+
+#include "pins.h"
+
 namespace logic::control_loop {
 
 namespace {
@@ -9,6 +13,29 @@ namespace {
 constexpr std::uint16_t kOutputsUntilTheRulesCome = 0;
 
 }  // namespace
+
+void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last) {
+  if (main_switch_ == nullptr) return;
+  logic::main_switch::Inputs in;
+  in.now_us = clock_.now_us();
+  if (last.usable && last.reading.inputs) {
+    // Connection table B09 (GPB3, High = enabled) and B20 (GPB6, High =
+    // +12V_SW up).
+    const std::uint16_t inputs = *last.reading.inputs;
+    in.watchdog_enables = ((inputs >> pins::mcp::kWatchdogFeedback) & 1u) != 0;
+    in.voltage_behind = ((inputs >> pins::mcp::kMainSwitchFeedback) & 1u) != 0;
+  }
+  in.heartbeats_sent = heartbeats_sent_;
+  in.first_heartbeat_us = first_heartbeat_us_;
+  // FW-S17, FW-S25: a confirmed error of the MCP23017 keeps it off.
+  in.kept_off = cycle.mcp.main_switch_off || last.main_switch_off;
+  // FW-S19, FW-S57: the lock comes with #344.
+  in.locked = false;
+  const logic::main_switch::Output out = main_switch_->update(in);
+  enable_pin_->set(out.enable);
+  cycle.main_switch = out.events;
+  cycle.enable = out.enable;
+}
 
 std::uint64_t ControlLoop::next_cycle_us() const {
   if (!started_) return 0;
@@ -45,6 +72,9 @@ Cycle ControlLoop::run_cycle() {
   cycle.read_end_us = clock_.now_us();
 
   const logic::mcp23017::Step& last = cycle.write_failed ? cycle.after_write : cycle.mcp;
+  // FW-S13: GPIO15 is set before the heartbeat of this cycle (step 2 must be
+  // off again before the third, WD-04), also in a cycle without one.
+  evaluate_main_switch(cycle, last);
   if (!last.done) {
     cycle.incomplete = Incomplete::kMcp23017Reset;
     return cycle;
@@ -68,6 +98,8 @@ Cycle ControlLoop::run_cycle() {
   // holds for a hold-up of up to approx. 750 ms instead of 1 s. Either way
   // only the watchdog steps in, the safe side.
   last_heartbeat_us_ = clock_.now_us();
+  if (heartbeats_sent_ == 0) first_heartbeat_us_ = last_heartbeat_us_;
+  if (heartbeats_sent_ < UINT32_MAX) ++heartbeats_sent_;
   cycle.heartbeat = true;
   return cycle;
 }

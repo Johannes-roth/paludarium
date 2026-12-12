@@ -1,0 +1,687 @@
+// Unit tests of the main switch at the start (FW-S13 with E249, FW-S14,
+// FW-S17) in the control loop, against a simulated MCP23017, a simulated
+// clock and a simulated circuit of the main switch: Q1, the transistors Q2
+// (ESP32 side) and Q3 (watchdog side), the gate pull-up R1, and a watchdog
+// that enables with the third heartbeat (WD-04). The values are written out
+// from the rows and from MA3 of the failure analysis, not taken from
+// main_switch.h.
+#include <gtest/gtest.h>
+
+#include <cstdint>
+#include <vector>
+
+#include "fw_s25_doubles.h"
+#include "logic/control_loop.h"
+#include "logic/main_switch.h"
+#include "logic/mcp23017.h"
+#include "logic/mcp23017_supervisor.h"
+#include "simulated_mcp23017.h"
+
+using logic::control_loop::Clock;
+using logic::control_loop::ControlLoop;
+using logic::control_loop::Cycle;
+using logic::control_loop::EnablePin;
+using logic::control_loop::HeartbeatPin;
+using logic::main_switch::MainSwitch;
+using logic::mcp23017::Mcp23017;
+using logic::mcp23017::Supervisor;
+
+namespace {
+
+// Connection table B09 and B20: GPB3 (bit 11) the enable of the watchdog,
+// GPB6 (bit 14) the voltage behind the main switch.
+constexpr int kGpb3 = 11;
+constexpr int kGpb6 = 14;
+// FW-S13, MA3: +12V_SW off within approx. 10 s in steps 3 and 5.
+constexpr std::uint64_t kTenSeconds = 10'000'000;
+// FW-S13: steps 3 to 5 only with the enable within approx. 3 s.
+constexpr std::uint64_t kThreeSeconds = 3'000'000;
+// FW-S14: GPIO15 and GPB3 for longer than approx. 1 s: the main switch is on.
+constexpr std::uint64_t kOneSecond = 1'000'000;
+
+// The circuit of the main switch (connection table B, MA3). Q1 conducts when
+// Q2 (GPIO15) and Q3 (the watchdog) both pull its gate. A shorted transistor
+// always conducts, an open Q1 never. With R1 open the gate keeps its charge:
+// once on, Q1 stays on. Without load +12V_SW stays up for `discharge_us`
+// after Q1 goes off (FW-S14).
+struct Circuit {
+  bool q1_short = false;
+  bool q1_open = false;
+  bool q2_short = false;
+  bool q3_short = false;
+  bool r1_open = false;
+  // WD-04: the watchdog enables with this heartbeat. 0: it enables from the
+  // start (enable still on after a software restart, or a fault, E249).
+  // -1: never (ATtiny missing or locked out).
+  int enables_with_heartbeat = 3;
+  // GPB3 without the watchdog, e.g. a wire to +3V3 (breadboard of E249).
+  bool gpb3_wire = false;
+  std::uint64_t discharge_us = 100'000;
+
+  bool gpio15 = false;
+  bool q1_on = false;
+  bool voltage = false;
+  std::uint64_t off_since_us = 0;
+  std::size_t heartbeats = 0;
+
+  bool enable() const {
+    if (gpb3_wire) return true;
+    if (enables_with_heartbeat < 0) return false;
+    return heartbeats >= static_cast<std::size_t>(enables_with_heartbeat);
+  }
+
+  void settle(std::uint64_t now) {
+    const bool chain = (gpio15 || q2_short) && (enable() || q3_short);
+    const bool on = !q1_open && (q1_short || chain || (r1_open && q1_on));
+    if (on) {
+      voltage = true;
+    } else if (q1_on) {
+      off_since_us = now;
+    }
+    q1_on = on;
+    if (!on && voltage && now - off_since_us >= discharge_us) voltage = false;
+  }
+};
+
+class TestClock final : public Clock {
+ public:
+  std::uint64_t now_us() override { return now; }
+  std::uint64_t now = 0;
+};
+
+struct Rig;
+
+class TestHeartbeat final : public HeartbeatPin {
+ public:
+  explicit TestHeartbeat(Rig& r) : rig(r) {}
+  bool send_pulse() override;
+  Rig& rig;
+};
+
+class TestEnable final : public EnablePin {
+ public:
+  explicit TestEnable(Rig& r) : rig(r) {}
+  void set(bool on) override;
+  Rig& rig;
+};
+
+// What the whole start did, collected over the cycles.
+struct Seen {
+  std::uint8_t passed = 0;
+  std::uint8_t failed = 0;
+  std::uint8_t skipped = 0;
+  bool warning_e249 = false;
+  int incomplete = 0;
+  bool done = false;
+};
+
+struct Rig {
+  explicit Rig(bool after_power_on = true)
+      : supervisor(driver, recovery, shutdown, note, false), main_switch(after_power_on) {
+    EXPECT_TRUE(driver.set_up());
+    loop.attach_main_switch(main_switch, enable_pin);
+  }
+  SimulatedMcp23017 chip;
+  Mcp23017 driver{chip};
+  CallLog log;
+  TestBusRecovery recovery{log};
+  TestShutdown shutdown{log};
+  TestNote note{log};
+  Supervisor supervisor;
+  TestClock clock;
+  TestHeartbeat heartbeat{*this};
+  TestEnable enable_pin{*this};
+  ControlLoop loop{driver, supervisor, clock, heartbeat};
+  MainSwitch main_switch;
+  Circuit circuit;
+
+  // GPIO15 at every heartbeat, and every change of GPIO15 with the number
+  // of heartbeats sent before it.
+  std::vector<bool> gpio15_at_heartbeat;
+  struct Change {
+    bool on;
+    std::size_t heartbeats;
+  };
+  std::vector<Change> gpio15_changes;
+  // Whether +12V_SW came up before step 4 switched GPIO15 on with the
+  // enable.
+  Seen seen;
+
+  Cycle next() {
+    if (clock.now < loop.next_cycle_us()) clock.now = loop.next_cycle_us();
+    circuit.settle(clock.now);
+    chip.set_outside(kGpb3, circuit.enable());
+    chip.set_outside(kGpb6, circuit.voltage);
+    const Cycle cycle = loop.run_cycle();
+    const auto& ev = cycle.main_switch;
+    seen.passed |= ev.passed;
+    seen.failed |= ev.failed;
+    seen.skipped |= ev.skipped;
+    seen.warning_e249 |= ev.enables_without_heartbeats;
+    seen.incomplete += ev.incomplete ? 1 : 0;
+    seen.done |= ev.done;
+    return cycle;
+  }
+  void run_for(std::uint64_t us) {
+    const std::uint64_t until = clock.now + us;
+    while (clock.now < until) next();
+  }
+  void run_until_done(std::uint64_t at_most_us = 30'000'000) {
+    const std::uint64_t until = clock.now + at_most_us;
+    while (!main_switch.self_test_done() && clock.now < until) next();
+  }
+};
+
+bool TestHeartbeat::send_pulse() {
+  rig.gpio15_at_heartbeat.push_back(rig.circuit.gpio15);
+  ++rig.circuit.heartbeats;
+  rig.circuit.settle(rig.clock.now);
+  return true;
+}
+
+void TestEnable::set(bool on) {
+  if (on != rig.circuit.gpio15) rig.gpio15_changes.push_back({on, rig.circuit.heartbeats});
+  rig.circuit.gpio15 = on;
+  rig.circuit.settle(rig.clock.now);
+}
+
+using logic::main_switch::step_bit;
+constexpr std::uint8_t kAllSteps = 0x1F;
+
+}  // namespace
+
+// --- FW-S13: the five steps of MA3 -----------------------------------------
+
+TEST(MainSwitch, FW_S13_healthy_circuit_passes_all_five_steps_then_gpio15_stays_on) {
+  Rig r;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.passed, kAllSteps);
+  EXPECT_EQ(r.seen.failed, 0);
+  EXPECT_EQ(r.seen.skipped, 0);
+  EXPECT_EQ(r.seen.incomplete, 0);
+  EXPECT_FALSE(r.seen.warning_e249);
+  // The order of MA3: on (step 2), off, on (step 4), off (step 5), on.
+  ASSERT_EQ(r.gpio15_changes.size(), 5u);
+  for (std::size_t i = 0; i < 5; ++i) EXPECT_EQ(r.gpio15_changes[i].on, i % 2 == 0) << i;
+  r.run_for(5 * kOneSecond);
+  EXPECT_TRUE(r.circuit.gpio15);
+  EXPECT_TRUE(r.circuit.voltage);
+}
+
+TEST(MainSwitch, FW_S13_step_2_switches_gpio15_off_before_the_third_heartbeat) {
+  // WD-04: the watchdog enables with the third heartbeat. Step 2 is GPIO15
+  // on with the watchdog off: GPIO15 must be on with at most the second.
+  Rig r;
+  r.run_until_done();
+  ASSERT_GE(r.gpio15_changes.size(), 2u);
+  EXPECT_TRUE(r.gpio15_changes[0].on);
+  EXPECT_LE(r.gpio15_changes[0].heartbeats, 1u);
+  EXPECT_FALSE(r.gpio15_changes[1].on);
+  EXPECT_LE(r.gpio15_changes[1].heartbeats, 2u);
+  ASSERT_GE(r.gpio15_at_heartbeat.size(), 3u);
+  EXPECT_FALSE(r.gpio15_at_heartbeat[2]);
+}
+
+TEST(MainSwitch, FW_S13_step_1_finds_q1_shorted_warning_and_operation_continues) {
+  Rig r;
+  r.circuit.q1_short = true;
+  r.run_until_done();
+  EXPECT_TRUE(r.seen.failed & step_bit(1));
+  EXPECT_FALSE(r.seen.failed & step_bit(4));  // no alarm
+  EXPECT_TRUE(r.main_switch.self_test_done());
+  r.run_for(kOneSecond);
+  EXPECT_TRUE(r.circuit.gpio15);
+}
+
+TEST(MainSwitch, FW_S13_step_1_finds_q2_and_q3_both_shorted) {
+  Rig r;
+  r.circuit.q2_short = true;
+  r.circuit.q3_short = true;
+  r.run_until_done();
+  EXPECT_TRUE(r.seen.failed & step_bit(1));
+}
+
+TEST(MainSwitch, FW_S13_step_2_finds_q3_shorted) {
+  Rig r;
+  r.circuit.q3_short = true;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.failed, step_bit(2));
+  EXPECT_TRUE(r.seen.passed & step_bit(1));
+}
+
+TEST(MainSwitch, FW_S13_step_2_finds_a_watchdog_that_enables_too_early_without_e249_warning) {
+  // "Enabled" only after the first heartbeat gives no warning of E249.
+  Rig r;
+  r.circuit.enables_with_heartbeat = 1;
+  r.run_until_done();
+  EXPECT_TRUE(r.seen.failed & step_bit(2));
+  EXPECT_FALSE(r.seen.warning_e249);
+}
+
+TEST(MainSwitch, FW_S13_step_3_finds_q2_shorted) {
+  Rig r;
+  r.circuit.q2_short = true;
+  r.run_until_done();
+  EXPECT_TRUE(r.seen.failed & step_bit(3));
+  // Step 5 fails too: with the enable on, a shorted Q2 holds Q1 on.
+  EXPECT_EQ(r.seen.failed & (step_bit(1) | step_bit(2) | step_bit(4)), 0);
+}
+
+TEST(MainSwitch, FW_S13_step_3_waits_approx_10_s_before_it_fails) {
+  Rig r;
+  r.circuit.q2_short = true;
+  std::uint64_t failed_at = 0;
+  std::uint64_t enable_seen_at = 0;
+  while (!r.main_switch.self_test_done() && r.clock.now < 30'000'000) {
+    const Cycle c = r.next();
+    if (enable_seen_at == 0 && r.circuit.enable()) enable_seen_at = r.clock.now;
+    if (c.main_switch.failed & step_bit(3)) failed_at = r.clock.now;
+  }
+  ASSERT_NE(failed_at, 0u);
+  EXPECT_GE(failed_at - enable_seen_at, kTenSeconds - 250'000);
+  EXPECT_LE(failed_at - enable_seen_at, kTenSeconds + 500'000);
+}
+
+TEST(MainSwitch, FW_S13_step_4_finds_q1_open_as_alarm_and_operation_continues) {
+  Rig r;
+  r.circuit.q1_open = true;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.failed, step_bit(4));
+  r.run_for(kOneSecond);
+  EXPECT_TRUE(r.circuit.gpio15);
+}
+
+TEST(MainSwitch, FW_S13_step_5_finds_r1_open_after_approx_10_s) {
+  Rig r;
+  r.circuit.r1_open = true;
+  std::uint64_t step4_at = 0;
+  std::uint64_t failed_at = 0;
+  while (!r.main_switch.self_test_done() && r.clock.now < 30'000'000) {
+    const Cycle c = r.next();
+    if (c.main_switch.passed & step_bit(4)) step4_at = r.clock.now;
+    if (c.main_switch.failed & step_bit(5)) failed_at = r.clock.now;
+  }
+  EXPECT_EQ(r.seen.failed, step_bit(5));
+  ASSERT_NE(step4_at, 0u);
+  EXPECT_GE(failed_at - step4_at, kTenSeconds);
+  EXPECT_LE(failed_at - step4_at, kTenSeconds + 500'000);
+}
+
+TEST(MainSwitch, FW_S13_step_5_passes_while_12v_sw_falls_within_10_s) {
+  Rig r;
+  r.circuit.discharge_us = 6'000'000;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.passed, kAllSteps);
+  EXPECT_EQ(r.seen.failed, 0);
+}
+
+// --- FW-S13, E142, E249: the skip of steps 1 and 2 -------------------------
+
+TEST(MainSwitch, FW_S13_software_restart_with_enable_skips_steps_1_and_2_with_log_entry_only) {
+  // After a software restart the enable is still on (E111).
+  Rig r(/*after_power_on=*/false);
+  r.circuit.enables_with_heartbeat = 0;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.skipped, step_bit(1) | step_bit(2));
+  EXPECT_EQ(r.seen.incomplete, 1);
+  EXPECT_FALSE(r.seen.warning_e249);
+  EXPECT_EQ(r.seen.passed, step_bit(3) | step_bit(4) | step_bit(5));
+}
+
+TEST(MainSwitch, FW_S13_E249_enabled_before_first_heartbeat_after_power_on_gives_the_warning) {
+  Rig r(/*after_power_on=*/true);
+  r.circuit.gpb3_wire = true;
+  r.run_until_done();
+  EXPECT_TRUE(r.seen.warning_e249);
+  EXPECT_EQ(r.seen.incomplete, 1);  // and the log entry
+  EXPECT_EQ(r.seen.skipped, step_bit(1) | step_bit(2));
+  // GPIO15 stays off until step 4: the first change is the one of step 4,
+  // after step 3 passed.
+  ASSERT_FALSE(r.gpio15_changes.empty());
+  EXPECT_EQ(r.seen.passed, step_bit(3) | step_bit(4) | step_bit(5));
+  EXPECT_EQ(r.gpio15_changes.size(), 3u);  // on (4), off (5), on
+}
+
+TEST(MainSwitch, FW_S13_E249_other_reset_reason_gives_only_the_log_entry) {
+  Rig r(/*after_power_on=*/false);
+  r.circuit.gpb3_wire = true;
+  r.run_until_done();
+  EXPECT_FALSE(r.seen.warning_e249);
+  EXPECT_EQ(r.seen.incomplete, 1);
+  EXPECT_EQ(r.seen.skipped, step_bit(1) | step_bit(2));
+  EXPECT_EQ(r.gpio15_changes.size(), 3u);
+}
+
+TEST(MainSwitch, FW_S13_E249_with_a_locked_main_switch_gpio15_stays_off) {
+  // The lock itself comes with FW-S19 (#344): here the logic alone.
+  MainSwitch m(/*after_power_on=*/true);
+  logic::main_switch::Inputs in;
+  in.watchdog_enables = true;
+  in.voltage_behind = false;
+  in.locked = true;
+  bool warned = false;
+  for (int i = 0; i < 200; ++i) {
+    in.now_us = static_cast<std::uint64_t>(i) * 250'000;
+    in.heartbeats_sent = static_cast<std::uint32_t>(i);
+    in.first_heartbeat_us = 250'000;
+    const auto out = m.update(in);
+    warned |= out.events.enables_without_heartbeats;
+    EXPECT_FALSE(out.enable) << i;
+    EXPECT_EQ(out.events.failed, 0) << i;
+  }
+  EXPECT_TRUE(warned);
+  EXPECT_FALSE(m.on());
+}
+
+TEST(MainSwitch, FW_S13_E249_enabled_only_after_the_first_heartbeat_gives_no_warning) {
+  Rig r(/*after_power_on=*/true);
+  r.circuit.enables_with_heartbeat = 1;
+  r.run_until_done();
+  EXPECT_FALSE(r.seen.warning_e249);
+}
+
+// --- FW-S13, E200: steps 3 to 5 only with the enable and unlocked ----------
+
+TEST(MainSwitch, FW_S13_watchdog_that_does_not_enable_skips_steps_3_to_5_without_own_alarm) {
+  Rig r;
+  r.circuit.enables_with_heartbeat = -1;
+  r.run_for(kThreeSeconds + kOneSecond);
+  EXPECT_EQ(r.seen.skipped, step_bit(3) | step_bit(4) | step_bit(5));
+  EXPECT_EQ(r.seen.incomplete, 1);
+  EXPECT_EQ(r.seen.failed, 0);
+  EXPECT_EQ(r.seen.passed, step_bit(1) | step_bit(2));
+  r.run_for(10 * kOneSecond);
+  EXPECT_FALSE(r.circuit.gpio15);
+  EXPECT_FALSE(r.main_switch.on());
+}
+
+TEST(MainSwitch, FW_S13_enable_within_3_s_runs_steps_3_to_5) {
+  // The watchdog enables after approx. 2.5 s of heartbeats.
+  Rig r;
+  r.circuit.enables_with_heartbeat = 10;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.passed & (step_bit(3) | step_bit(4) | step_bit(5)),
+            step_bit(3) | step_bit(4) | step_bit(5));
+}
+
+TEST(MainSwitch, FW_S13_locked_main_switch_skips_steps_3_to_5_and_gpio15_never_goes_on) {
+  MainSwitch m(/*after_power_on=*/true);
+  logic::main_switch::Inputs in;
+  in.voltage_behind = false;
+  in.locked = true;
+  std::uint8_t skipped = 0;
+  for (int i = 0; i < 200; ++i) {
+    in.now_us = static_cast<std::uint64_t>(i) * 250'000;
+    in.heartbeats_sent = static_cast<std::uint32_t>(i);
+    in.first_heartbeat_us = 250'000;
+    in.watchdog_enables = i >= 3;
+    const auto out = m.update(in);
+    skipped |= out.events.skipped;
+    EXPECT_FALSE(out.enable) << i;
+    EXPECT_EQ(out.events.failed, 0) << i;
+  }
+  EXPECT_EQ(skipped, step_bit(2) | step_bit(3) | step_bit(4) | step_bit(5));
+}
+
+TEST(MainSwitch, FW_S13_after_software_restart_step_3_reports_nothing_while_12v_sw_falls) {
+  // Software restart with the loads off: the enable is still on, +12V_SW
+  // still falling and off after 8 s.
+  Rig r(/*after_power_on=*/false);
+  r.circuit.enables_with_heartbeat = 0;
+  r.circuit.voltage = true;
+  r.circuit.q1_on = true;
+  r.circuit.discharge_us = 8'000'000;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.failed, 0);
+  EXPECT_TRUE(r.seen.passed & step_bit(3));
+}
+
+TEST(MainSwitch, FW_S13_i2c_error_in_step_2_switches_gpio15_off_and_skips_it) {
+  MainSwitch m(/*after_power_on=*/true);
+  logic::main_switch::Inputs in;
+  in.watchdog_enables = false;
+  in.voltage_behind = false;
+  auto out = m.update(in);  // step 1 passes, step 2 switches on
+  EXPECT_TRUE(out.enable);
+  in.now_us = 250'000;
+  in.heartbeats_sent = 1;
+  in.first_heartbeat_us = 1;
+  in.watchdog_enables.reset();
+  in.voltage_behind.reset();
+  out = m.update(in);
+  EXPECT_FALSE(out.enable);
+  EXPECT_EQ(out.events.skipped, step_bit(2));
+  EXPECT_TRUE(out.events.incomplete);
+}
+
+// --- FW-S14: on only after GPIO15 and GPB3 for longer than approx. 1 s ------
+
+TEST(MainSwitch, FW_S14_counts_as_on_only_after_1_s_of_gpio15_and_enable) {
+  Rig r;
+  r.run_until_done();
+  EXPECT_FALSE(r.main_switch.on());
+  const std::uint64_t done_at = r.clock.now;
+  std::uint64_t on_at = 0;
+  while (on_at == 0 && r.clock.now < done_at + 3 * kOneSecond) {
+    r.next();
+    if (r.main_switch.on()) on_at = r.clock.now;
+  }
+  ASSERT_NE(on_at, 0u);
+  EXPECT_GT(on_at - done_at, kOneSecond);
+  EXPECT_LE(on_at - done_at, kOneSecond + 500'000);
+}
+
+TEST(MainSwitch, FW_S14_never_on_during_the_self_test) {
+  // Step 4 holds GPIO15 and the enable, but loads come only after the test.
+  Rig r;
+  while (!r.main_switch.self_test_done() && r.clock.now < 30'000'000) {
+    r.next();
+    EXPECT_FALSE(r.main_switch.on());
+  }
+}
+
+TEST(MainSwitch, FW_S14_enable_removed_while_gpio15_on_is_off_at_once_while_12v_sw_falls) {
+  Rig r;
+  r.circuit.discharge_us = 8'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+  r.circuit.enables_with_heartbeat = -1;  // GPB3 removed, GPIO15 stays on
+  const Cycle c = r.next();
+  EXPECT_TRUE(r.circuit.gpio15);
+  EXPECT_TRUE(r.circuit.voltage);  // still falling
+  EXPECT_FALSE(r.main_switch.on());
+  EXPECT_TRUE(c.main_switch.turned_off);
+}
+
+TEST(MainSwitch, FW_S14_a_break_of_the_enable_starts_the_1_s_again) {
+  Rig r;
+  r.run_until_done();
+  r.run_for(500'000);
+  r.circuit.gpb3_wire = false;
+  r.circuit.enables_with_heartbeat = -1;
+  r.next();
+  r.circuit.enables_with_heartbeat = 0;
+  r.run_for(750'000);
+  EXPECT_FALSE(r.main_switch.on());
+  r.run_for(750'000);
+  EXPECT_TRUE(r.main_switch.on());
+}
+
+// --- FW-S17: off wins --------------------------------------------------------
+
+TEST(MainSwitch, FW_S17_fw_s25_opens_the_main_switch_in_operation) {
+  Rig r;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.circuit.gpio15);
+  r.chip.dead = true;  // FW-S25: an I²C error, confirmed at once
+  const Cycle c = r.next();
+  EXPECT_TRUE(c.mcp.main_switch_off);
+  EXPECT_FALSE(c.enable);
+  EXPECT_FALSE(r.circuit.gpio15);
+  EXPECT_FALSE(r.main_switch.on());
+}
+
+TEST(MainSwitch, FW_S17_main_switch_stays_off_while_fw_s25_keeps_it_off) {
+  MainSwitch m(/*after_power_on=*/true);
+  logic::main_switch::Inputs in;
+  in.watchdog_enables = true;
+  in.voltage_behind = true;
+  in.heartbeats_sent = 3;
+  in.first_heartbeat_us = 1;
+  // Run into operation without the circuit.
+  for (int i = 0; i < 100 && !m.self_test_done(); ++i) {
+    in.now_us = static_cast<std::uint64_t>(i) * 250'000;
+    m.update(in);
+  }
+  ASSERT_TRUE(m.self_test_done());
+  in.kept_off = true;
+  for (int i = 0; i < 20; ++i) {
+    in.now_us += 250'000;
+    EXPECT_FALSE(m.update(in).enable);
+    EXPECT_FALSE(m.on());
+  }
+  // The return of FW-S25 with no other case: GPIO15 on again.
+  in.kept_off = false;
+  in.now_us += 250'000;
+  EXPECT_TRUE(m.update(in).enable);
+  // A locked main switch stays off also after the return (FW-S57).
+  in.locked = true;
+  in.now_us += 250'000;
+  EXPECT_FALSE(m.update(in).enable);
+}
+
+TEST(MainSwitch, FW_S17_fw_s25_during_the_self_test_ends_it_with_the_log_entry_and_gpio15_off) {
+  MainSwitch m(/*after_power_on=*/true);
+  logic::main_switch::Inputs in;
+  in.watchdog_enables = false;
+  in.voltage_behind = false;
+  auto out = m.update(in);  // step 2: GPIO15 on
+  ASSERT_TRUE(out.enable);
+  in.now_us = 250'000;
+  in.heartbeats_sent = 1;
+  in.first_heartbeat_us = 1;
+  in.kept_off = true;
+  out = m.update(in);
+  EXPECT_FALSE(out.enable);
+  EXPECT_TRUE(out.events.incomplete);
+  EXPECT_TRUE(out.events.done);
+  EXPECT_EQ(out.events.failed, 0);
+  EXPECT_EQ(out.events.skipped, step_bit(2) | step_bit(3) | step_bit(4) | step_bit(5));
+}
+
+TEST(MainSwitch, FW_S17_never_enabled_while_kept_off_in_any_cycle) {
+  // Every state of the test, every input: kept_off always means GPIO15 off.
+  for (int start = 0; start < 60; ++start) {
+    MainSwitch m(/*after_power_on=*/true);
+    logic::main_switch::Inputs in;
+    in.watchdog_enables = false;
+    in.voltage_behind = false;
+    for (int i = 0; i < 80; ++i) {
+      in.now_us = static_cast<std::uint64_t>(i) * 250'000;
+      in.heartbeats_sent = static_cast<std::uint32_t>(i);
+      in.first_heartbeat_us = 1;
+      in.watchdog_enables = i >= 3;
+      in.voltage_behind = (i % 7) == 4;
+      in.kept_off = i == start;
+      const auto out = m.update(in);
+      if (in.kept_off) EXPECT_FALSE(out.enable) << start << " " << i;
+    }
+  }
+}
+
+// --- FW-S13: readings that cannot be used, and the end of the enable --------
+
+namespace {
+
+logic::main_switch::Inputs unusable(int heartbeats) {
+  logic::main_switch::Inputs in;
+  in.now_us = static_cast<std::uint64_t>(heartbeats) * 250'000;
+  in.heartbeats_sent = static_cast<std::uint32_t>(heartbeats);
+  in.first_heartbeat_us = heartbeats > 0 ? 250'000 : 0;
+  return in;
+}
+
+logic::main_switch::Inputs reading(int heartbeats, bool enables, bool voltage) {
+  logic::main_switch::Inputs in = unusable(heartbeats);
+  in.watchdog_enables = enables;
+  in.voltage_behind = voltage;
+  return in;
+}
+
+}  // namespace
+
+TEST(MainSwitch, FW_S13_no_usable_reading_before_the_second_heartbeat_skips_steps_1_and_2) {
+  // WD-04: after the second heartbeat step 2 no longer fits before the third.
+  MainSwitch m(/*after_power_on=*/true);
+  EXPECT_FALSE(m.update(unusable(0)).enable);
+  EXPECT_FALSE(m.update(unusable(1)).events.incomplete);
+  const auto out = m.update(unusable(2));
+  EXPECT_FALSE(out.enable);
+  EXPECT_EQ(out.events.skipped, step_bit(1) | step_bit(2));
+  EXPECT_TRUE(out.events.incomplete);
+  const auto later = m.update(reading(3, false, false));
+  EXPECT_EQ(later.events.passed, 0);
+  EXPECT_FALSE(later.enable);
+}
+
+TEST(MainSwitch, FW_S13_step_2_does_not_switch_on_after_the_second_heartbeat) {
+  // Step 1 passes only with the second heartbeat sent: GPIO15 on now would
+  // still be on at the third, with which the watchdog enables (WD-04).
+  MainSwitch m(/*after_power_on=*/true);
+  m.update(unusable(0));
+  m.update(unusable(1));
+  const auto out = m.update(reading(2, false, false));
+  EXPECT_EQ(out.events.passed, step_bit(1));
+  EXPECT_EQ(out.events.skipped, step_bit(2));
+  EXPECT_FALSE(out.enable);
+}
+
+TEST(MainSwitch, FW_S13_step_2_switches_on_with_one_heartbeat_sent) {
+  MainSwitch m(/*after_power_on=*/true);
+  m.update(unusable(0));
+  const auto out = m.update(reading(1, false, false));
+  EXPECT_EQ(out.events.passed, step_bit(1));
+  EXPECT_TRUE(out.enable);
+}
+
+TEST(MainSwitch, FW_S13_E249_enabled_at_the_first_reading_after_a_heartbeat_gives_no_warning) {
+  // The first usable reading comes after the first heartbeat (an I²C error
+  // in the first cycle): "enabled" then is not before the first heartbeat.
+  MainSwitch m(/*after_power_on=*/true);
+  m.update(unusable(0));
+  const auto out = m.update(reading(1, true, false));
+  EXPECT_FALSE(out.events.enables_without_heartbeats);
+  EXPECT_EQ(out.events.skipped, step_bit(1) | step_bit(2));
+  EXPECT_TRUE(out.events.incomplete);
+}
+
+TEST(MainSwitch, FW_S13_step_5_switches_gpio15_off_in_the_cycle_that_judges_step_4) {
+  Rig r;
+  bool judged = false;
+  while (!r.main_switch.self_test_done() && r.clock.now < 30'000'000) {
+    const Cycle c = r.next();
+    if (c.main_switch.passed & step_bit(4)) {
+      judged = true;
+      EXPECT_FALSE(c.enable);
+    }
+  }
+  EXPECT_TRUE(judged);
+}
+
+TEST(MainSwitch, FW_S13_enable_gone_in_step_4_ends_the_test_without_the_alarm_of_step_4) {
+  // The watchdog removes the enable after step 3: step 4 cannot be judged,
+  // the main switch does not turn on because of the watchdog (FW-S10, FW-S11).
+  MainSwitch m(/*after_power_on=*/true);
+  m.update(reading(0, false, false));                // step 1, step 2 on
+  m.update(reading(1, false, false));                // step 2 passed
+  auto out = m.update(reading(3, true, false));      // step 3 passed, step 4 on
+  ASSERT_TRUE(out.events.passed & step_bit(3));
+  ASSERT_TRUE(out.enable);
+  out = m.update(reading(4, false, false));
+  EXPECT_EQ(out.events.failed, 0);
+  EXPECT_EQ(out.events.skipped, step_bit(4) | step_bit(5));
+  EXPECT_TRUE(out.events.incomplete);
+  EXPECT_TRUE(out.events.done);
+}

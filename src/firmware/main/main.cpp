@@ -4,8 +4,9 @@
 // So far the program sets up the MCP23017 with all loads off (FW-S05), writes
 // what it found to the serial console and starts the LED matrix dark (FW-H05).
 // Then the control loop runs: in every cycle it reads the MCP23017 (FW-S27),
-// keeps every load off and sends the heartbeat on GPIO16 (FW-S06). It
-// switches nothing on, and GPIO15, the main switch, stays off. A task writes
+// keeps every load off and sends the heartbeat on GPIO16 (FW-S06). At the
+// start it tests the main switch in the five steps of MA3 and then switches
+// GPIO15 on (FW-S13, FW-S14); no load is switched on yet. A task writes
 // the line of the start again when a computer connects to the USB port
 // (#236), another writes every step and press of the encoder (FW-H04, E59),
 // it only reads those pins. With a Wi-Fi in sdkconfig.local it connects after
@@ -166,7 +167,7 @@ extern "C" void app_main(void) {
   // its load to show FW-S08 (README). Not in the MCP23017 test: it uses the
   // driver itself and restarts on purpose.
 #ifndef CONFIG_PAL_MCP23017_TEST
-  control_loop::start(i2c_note);
+  control_loop::start(i2c_note, esp_reset_reason() == ESP_RST_POWERON);
 #endif
 
   // Lowest priority above idle: the line can wait, nothing else may. The
