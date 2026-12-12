@@ -146,6 +146,8 @@ On the breadboard only, with the ATtiny in its socket (FW-S23, WD-01): two firmw
 
 A good update (without these lines) shows `update start pending=1`, approx. 10 s after the first enable `update valid ok=1` and stays after the next reset. Delete the test line and `sdkconfig` afterwards.
 
+**Not guarded (like E236, user 12.12.2026, question 4 on [#347](https://github.com/Johannes-roth/paludarium/issues/347)):** a test line forgotten in `sdkconfig.local` and then flashed over USB gives a firmware that never enables: all loads stay off, with the ATtiny the lockout follows (WD-06). Only the line `boot start … mode=updtest_…` shows it.
+
 ## MCP23017 test
 
 A mode of the firmware for the breadboard (issue [#338](https://github.com/Johannes-roth/paludarium/issues/338)), not for the device: it shows that a software restart switches an output off that was on (FW-S05). The ATtiny must not be in its socket (E114), and no valve hangs on the output, only an LED with 1 kΩ from GPA0 to GND. The MCP23017 is wired as in rows C01 to C06 of the [connection table](../../hardware_design/connection_table.md#connections-c), with R18 and R19.

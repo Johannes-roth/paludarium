@@ -12,7 +12,8 @@
       "Bash(*idf.py *gdb*)",
       "Bash(*espefuse*)",
       "Bash(*idf.py *efuse*)",
-      "Bash(*git push*main*)"
+      "Bash(*git push*main*)",
+      "Bash(*curl*/update*)"
     ],
     "allow": [
       "mcp__terminal__read_terminal",

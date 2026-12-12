@@ -28,7 +28,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 **After a change to `sdkconfig.defaults`** delete `src/firmware/sdkconfig` before building: ESP-IDF generates it only when it is missing, an existing one keeps its old settings ([firmware README](firmware/README.md#layout)).
 
-**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11). Before every flash command Claude asks in the chat whether the ATtiny is out, or sits in the Arduino. Claude Code also asks for a confirmation of every such command by itself, and of debugging over USB (`openocd`, `idf.py gdb`) and of burning eFuses ([`.claude/settings.json`](../.claude/settings.json), `ask`).
+**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11). Before every flash command Claude asks in the chat whether the ATtiny is out, or sits in the Arduino. Claude Code also asks for a confirmation of every such command by itself, and of debugging over USB (`openocd`, `idf.py gdb`) and of burning eFuses and of every update over Wi-Fi (`curl … /update`) ([`.claude/settings.json`](../.claude/settings.json), `ask`).
 
 ## Done
 
