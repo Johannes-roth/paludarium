@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-12
 
-- **Decided** (user, 12.12.2026, issue #347, question 2): [E252](decisions.md), after an update a break of the enable at GPB3 starts the approx. 10 s of [FW-S23](../software_design/requirements/firmware.md#fw-s23) again, counted at the time of each reading; PR #397 brings with it the two app partitions and the check of a new firmware.
+- **New** (issue #387): [FW-H06](../software_design/requirements/firmware.md#fw-h06) and [E251](decisions.md), one event per press of the encoder push button, with its debounce and no press for a button down at the start, as the code of PR #388 does; [encoder](../hardware_design/display_and_controls/encoder.md) points to it.
 - **Decided** (user, 12.12.2026, issue #375, option 1): [E250](decisions.md), in the full self-test the firmware reads GPB3 approx. 5 s after its last heartbeat, the enable must be off (WD-02), otherwise the warning “Watchdog enables without heartbeats” after the restart, also when the reset does not come, a result “not read” gives the log entry “Self-test incomplete”; [FW-S15](../software_design/requirements/firmware.md#fw-s15) says so with unit test and breadboard check, FB12, MA3 and MA9 of the [failure analysis](../hardware_design/failure_analysis.md) name it, the open point there now names only the time between two full self-tests (issue #382, not accepted yet), [watchdog_main_switch](../hardware_design/watchdog_main_switch.md) and the [glossary](glossary.md) follow, E143 and E249 point to E250. The code comes with #342.
 
 ## 2026-12-11
