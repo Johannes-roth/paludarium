@@ -12,8 +12,11 @@
 #include "freertos/task.h"
 #include "logic/console_line.h"
 #include "logic/control_loop.h"
+#include "logic/mcp23017_supervisor.h"
+#include "main_switch.h"
 #include "mcp23017.h"
 #include "pins.h"
+#include "restart_note.h"
 
 namespace control_loop {
 
@@ -87,8 +90,18 @@ class RmtHeartbeat final : public logic::control_loop::HeartbeatPin {
   bool open_ = false;
 };
 
+// FW-S25: what goes off at once when an error is confirmed.
+class EspShutdown final : public logic::mcp23017::Shutdown {
+ public:
+  void main_switch_off() override { main_switch::off(); }
+  // ATO and fertilizer do not run yet (they come with their issues): their
+  // pumps at GPB4 and GPB5 stay off with every other load.
+  void ato_and_fertilizer_off() override {}
+};
+
 EspClock the_clock;
 RmtHeartbeat the_heartbeat;
+EspShutdown the_shutdown;
 
 std::uint64_t uptime_ms() { return the_clock.now_us() / 1000; }
 
@@ -104,11 +117,49 @@ void print_heartbeat(std::string_view event, const char* reason = nullptr) {
 const char* reason_text(const logic::control_loop::Cycle& cycle) {
   using logic::control_loop::Incomplete;
   switch (cycle.incomplete) {
-    case Incomplete::kMcp23017Reading: return "mcp23017_reading";
-    case Incomplete::kMcp23017Write: return "mcp23017_write";
+    case Incomplete::kMcp23017Reset: return "mcp23017_reset";
     case Incomplete::kNo: break;
   }
   return "pulse";
+}
+
+const char* cause_text(logic::mcp23017::Cause cause) {
+  using logic::mcp23017::Cause;
+  switch (cause) {
+    case Cause::kConnection: return "connection";
+    case Cause::kOutput: return "output";
+    case Cause::kConfiguration: return "configuration";
+    case Cause::kNone: break;
+  }
+  return "none";
+}
+
+void print_mcp23017(std::string_view event, const char* key, std::int64_t value) {
+  logic::ConsoleLine line(uptime_ms(), "mcp23017", event);
+  line.add(key, value);
+  std::printf("%s\n", line.c_str());
+}
+
+// FW-S25: one line for each thing that happened in this cycle, in the order
+// it happened. Only on an error: a good cycle writes nothing.
+void print_mcp23017_step(const logic::mcp23017::Step& step) {
+  const bool confirmed = step.confirmed != logic::mcp23017::Cause::kNone;
+  if (step.repeated) print_mcp23017("repeat", "ok", !confirmed);
+  if (confirmed) {
+    logic::ConsoleLine line(uptime_ms(), "alarm", "raise");
+    line.add("level", "alarm").add("id", "mcp23017").add("cause", cause_text(step.confirmed));
+    std::printf("%s\n", line.c_str());
+    mcp23017::print_reading(step.confirmed_reading);
+  }
+  if (step.set_up_again) mcp23017::print_set_up(step.set_up_again_ok, true);
+  if (step.alarm_ended) {
+    logic::ConsoleLine line(uptime_ms(), "alarm", "end");
+    line.add("id", "mcp23017");
+    std::printf("%s\n", line.c_str());
+  }
+  if (step.reset_requested) print_mcp23017("reset", "note", step.note_written);
+  if (step.left_the_loop) print_mcp23017("out_of_loop", "retry_s",
+                                        logic::mcp23017::kRetryOutOfLoopUs / 1'000'000);
 }
 
 // Waits until `until_us`, never shorter: the logic sends no heartbeat in a
@@ -139,12 +190,20 @@ void loop_task(void*) {
   // heartbeat, and the watchdog never enables (WD-04): the safe side. The
   // loop runs all the same and keeps the outputs off.
   if (!the_heartbeat.open()) print_failed("open");
-  logic::control_loop::ControlLoop loop(mcp23017::driver(), the_clock, the_heartbeat);
+  // FW-S25: the note of a reset that FW-S25 asked for, read once and deleted.
+  const bool after_restart = restart_note::take();
+  if (after_restart) print_mcp23017("restart_note", "found", 1);
+  logic::mcp23017::Supervisor supervisor(mcp23017::driver(), mcp23017::bus_recovery(),
+                                         the_shutdown, restart_note::note(), after_restart);
+  logic::control_loop::ControlLoop loop(mcp23017::driver(), supervisor, the_clock,
+                                        the_heartbeat);
   bool any_heartbeat = false;
   bool stopped = false;
   for (;;) {
     wait_until(loop.next_cycle_us());
     const logic::control_loop::Cycle cycle = loop.run_cycle();
+    print_mcp23017_step(cycle.mcp);
+    if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
     if (cycle.heartbeat) {
       if (!any_heartbeat) {
         first_heartbeat.store(true);
@@ -156,9 +215,6 @@ void loop_task(void*) {
     } else if (!stopped && (cycle.incomplete != logic::control_loop::Incomplete::kNo ||
                             cycle.pulse_failed)) {
       print_heartbeat("stop", reason_text(cycle));
-      if (cycle.incomplete == logic::control_loop::Incomplete::kMcp23017Reading) {
-        mcp23017::print_reading(cycle.reading);
-      }
       stopped = true;
     }
   }
@@ -175,8 +231,12 @@ void start() {
   // of lwIP (18), below the timer (22) and Wi-Fi (23) tasks of ESP-IDF, which
   // run on the first core.
   constexpr UBaseType_t kPriority = configMAX_PRIORITIES - 5;
-  if (xTaskCreatePinnedToCore(loop_task, "control_loop", 4096, nullptr, kPriority, nullptr, 1) !=
-      pdPASS) {
+  // The stack: 4096 bytes for the loop, plus room for the NVS (restart_note).
+  // Reading the note at the start counts in `heartbeat first`, its write
+  // (FW-S25) only comes on a fault.
+  constexpr std::uint32_t kStackBytes = 6144;
+  if (xTaskCreatePinnedToCore(loop_task, "control_loop", kStackBytes, nullptr,
+                              kPriority, nullptr, 1) != pdPASS) {
     print_failed("task");
   }
 }
