@@ -311,6 +311,21 @@ TEST(DayPlan, E9_stored_day_start_later_than_now_is_not_taken) {
   EXPECT_EQ(plan.signal(run.at(local(2027, 1, 14, 7, 30))).events.started, Start::kSignal);
 }
 
+TEST(DayPlan, E9_stored_day_start_later_than_now_counts_only_from_its_time) {
+  // Without a signal the stored day start in the future is taken once the
+  // clock reaches it: CO2 for its 7 h from then, not earlier.
+  TestStore store;
+  store.value = local(2027, 1, 14, 8, 0);
+  DayPlan plan(berlin(), store);
+  const TestRun run{local(2027, 1, 14, 7, 0)};
+  plan.start();
+  EXPECT_FALSE(plan.update(run.at(local(2027, 1, 14, 7, 59))).co2_open);
+  const State s = plan.update(run.at(local(2027, 1, 14, 8, 0)));
+  EXPECT_EQ(s.events.started, Start::kStored);
+  EXPECT_TRUE(s.co2_open);
+  EXPECT_FALSE(plan.update(run.at(local(2027, 1, 14, 15, 0))).co2_open);
+}
+
 // --- FW-S28, FW-O07: without a valid time
 
 TEST(DayPlan, FW_S28_without_a_valid_time_no_start_at_the_fallback_time) {
@@ -394,6 +409,8 @@ TEST(DayPlan, FW_O07_E260_time_from_the_network_after_1_h_the_plan_of_the_clock_
   EXPECT_FALSE(s.light_on);
   EXPECT_TRUE(s.events.co2_changed);
   EXPECT_TRUE(store.saves.empty());
+  // FW-L09: reported once, not again at the next call.
+  EXPECT_FALSE(plan.update(run.at(local(2027, 1, 14, 9, 1))).events.own_clock_ended);
   const State ten = plan.update(run.at(local(2027, 1, 14, 10, 0)));
   EXPECT_EQ(ten.events.started, Start::kFallback);
   EXPECT_TRUE(ten.co2_open);
