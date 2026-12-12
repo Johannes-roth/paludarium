@@ -73,17 +73,18 @@ bool decode_time(const std::uint8_t (&regs)[kTimeBytes], DateTime& out) {
   // Bit 7 of the seconds is always 0. Bit 6 of the hours is the 12 h mode,
   // which this firmware never writes: such registers are no time it set.
   if ((regs[0] & 0x80) != 0 || (regs[2] & 0x40) != 0) return false;
-  int weekday_reg = 0;
+  // The day of the week (0x03) is not checked: this firmware does not use it,
+  // and other tools write it differently (RTClib: Sunday 0). Only the date
+  // and the time must be possible.
   int year2 = 0;
   // Bit 7 of the month is the century, the years here are 2000-2099.
   if (!from_bcd(regs[0], t.second) || !from_bcd(regs[1], t.minute) ||
-      !from_bcd(regs[2], t.hour) || !from_bcd(regs[3], weekday_reg) ||
-      !from_bcd(regs[4], t.day) || !from_bcd(regs[5] & 0x7F, t.month) ||
+      !from_bcd(regs[2], t.hour) || !from_bcd(regs[4], t.day) || !from_bcd(regs[5] & 0x7F, t.month) ||
       !from_bcd(regs[6], year2)) {
     return false;
   }
   t.year = 2000 + year2;
-  if (weekday_reg < 1 || weekday_reg > 7 || !possible(t)) return false;
+  if (!possible(t)) return false;
   out = t;
   return true;
 }

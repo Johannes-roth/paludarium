@@ -10,7 +10,6 @@
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "driver/usb_serial_jtag.h"
-#include "driver/usb_serial_jtag_vfs.h"
 #include "esp_rom_sys.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -21,6 +20,7 @@
 #include "nvs_flash.h"
 #include "pins.h"
 #include "sdkconfig.h"
+#include "usb_console.h"
 
 namespace rtc {
 
@@ -223,13 +223,14 @@ void console_task(void*) {
 }
 
 void start_console() {
-  // Reading needs the driver of the USB port; the console output goes
-  // through it as well from here on, as in the display test (FW-H02).
-  usb_serial_jtag_driver_config_t usb_config = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
-  if (usb_serial_jtag_driver_install(&usb_config) != ESP_OK) return;
-  usb_serial_jtag_vfs_use_driver();
-  // Lowest priority above idle, as the line of the start.
-  xTaskCreate(console_task, "rtc_console", 3072, nullptr, 1, nullptr);
+  // Reading needs the driver of the USB port (usb_console.h). Lowest
+  // priority above idle, as the line of the start. Without the driver or the
+  // task the command cannot be read: the line says so.
+  const bool ok = usb_console::install_driver() &&
+                  xTaskCreate(console_task, "rtc_console", 3072, nullptr, 1, nullptr) == pdPASS;
+  logic::ConsoleLine line(uptime_ms(), "rtc", "console");
+  line.add("ok", static_cast<std::int64_t>(ok));
+  print_line(line);
 }
 #else
 void start_console() {}

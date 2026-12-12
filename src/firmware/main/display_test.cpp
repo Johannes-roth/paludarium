@@ -19,7 +19,6 @@
 #include "esp_attr.h"
 
 #include "driver/usb_serial_jtag.h"
-#include "driver/usb_serial_jtag_vfs.h"
 #include "esp_system.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -28,6 +27,7 @@
 #include "logic/matrix_test_images.h"
 #include "matrix.h"
 #include "test_load.h"
+#include "usb_console.h"
 
 namespace display_test {
 
@@ -148,8 +148,7 @@ void handle_key(char key) {
 void run() {
   // Reading keys needs the driver of the USB port; the console output goes
   // through it as well from here on (FW-H02).
-  usb_serial_jtag_driver_config_t usb_config = USB_SERIAL_JTAG_DRIVER_CONFIG_DEFAULT();
-  if (usb_serial_jtag_driver_install(&usb_config) == ESP_OK) usb_serial_jtag_vfs_use_driver();
+  usb_console::install_driver();
 
   lm::draw_test_image(image, frame);
   redraw();

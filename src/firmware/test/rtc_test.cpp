@@ -168,7 +168,8 @@ TEST(Ds3231, FW_S28_impossible_registers_are_never_a_time) {
   EXPECT_FALSE(with(0, 0x60));  // 60 s
   EXPECT_FALSE(with(2, 0x24));  // 24 h
   EXPECT_FALSE(with(2, 0x43));  // 12 h mode
-  EXPECT_FALSE(with(3, 0x00));  // day of the week 0
+  EXPECT_TRUE(with(3, 0x00));   // day of the week 0 (RTClib: Sunday)
+  EXPECT_TRUE(with(3, 0x7F));   // the day of the week is not checked
   EXPECT_FALSE(with(4, 0x32));  // day 32
   EXPECT_FALSE(with(5, 0x13));  // month 13
   std::uint8_t feb[kTimeBytes];
