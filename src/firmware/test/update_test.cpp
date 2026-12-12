@@ -40,8 +40,9 @@ Cycle cycle(bool enabled, bool heartbeat = true) {
   return c;
 }
 
-// A cycle whose reading failed (an I²C error, FW-S25 repeats it): no
-// heartbeat, the inputs cannot be trusted.
+// A cycle without a reading that can be trusted: FW-S25 confirmed an I²C
+// error and the set-up again failed too. Whether a heartbeat follows (out
+// of the loop) or not (waiting for the reset) does not matter here.
 Cycle failed_cycle() {
   Cycle c;
   c.mcp.repeated = true;
@@ -145,6 +146,56 @@ TEST(Update, FW_S23_a_cycle_that_hangs_after_its_reading_is_a_break) {
     ASSERT_LT(++cycles, 200);
   }
   EXPECT_EQ(r.clock.now, again + kValidAfterEnableUs);
+}
+
+TEST(Update, FW_S23_a_cycle_that_hangs_while_writing_the_outputs_is_a_break) {
+  // As above, but the cycle hangs between its reading and the write of the
+  // outputs (an I²C timeout, the flash held by the other core): the reading
+  // holds for the start of the cycle, not for the time after the write.
+  Rig r;
+  r.gpb3(true);
+  EXPECT_FALSE(r.next());  // first own heartbeat
+  EXPECT_FALSE(r.next());  // GPB3 High at 250 ms
+  bool hung = false;
+  r.chip.after_write = [&r, &hung] {
+    if (hung) return;
+    hung = true;
+    r.clock.now += 10'000'000;
+    r.gpb3(false);
+  };
+  EXPECT_FALSE(r.next());  // reads High at 500 ms, writes at 10.5 s
+  r.chip.after_write = nullptr;
+  for (int i = 0; i < 20; ++i) EXPECT_FALSE(r.next()) << i;  // GPB3 Low
+  EXPECT_TRUE(r.validation.pending());
+}
+
+TEST(Update, FW_S23_a_reading_after_a_failed_write_holds_from_its_own_time) {
+  // FW-S25: the write of the outputs fails, FW-S25 writes once more and reads
+  // again 3 s later in the same cycle; only that reading shows GPB3 High. The
+  // enable counts from the end of the cycle's MCP23017 part, not from the
+  // start of the cycle.
+  Rig r;
+  r.gpb3(false);
+  EXPECT_FALSE(r.next());  // first own heartbeat
+  EXPECT_FALSE(r.next());  // GPB3 Low at 250 ms
+  int writes = 0;
+  r.chip.after_write = [&r, &writes] {
+    ++writes;
+    if (writes == 1) r.chip.failing_transfers.insert(r.chip.transfers);  // OLATB fails
+    if (writes == 2) {  // the repeat of FW-S25
+      r.clock.now += 3'000'000;
+      r.gpb3(true);
+    }
+  };
+  EXPECT_FALSE(r.next());  // starts at 500 ms, reads High at 3.5 s
+  r.chip.after_write = nullptr;
+  ASSERT_EQ(writes, 3);
+  const std::uint64_t enabled_since = 3'500'000;
+  int cycles = 0;
+  while (!r.next()) {
+    ASSERT_LT(++cycles, 200);
+  }
+  EXPECT_EQ(r.clock.now, enabled_since + kValidAfterEnableUs);
 }
 
 TEST(Update, FW_S23_good_update_is_marked_after_10_s_of_enable_since_the_first_heartbeat) {
