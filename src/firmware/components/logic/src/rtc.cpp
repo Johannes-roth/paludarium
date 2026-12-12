@@ -147,4 +147,9 @@ bool TimeState::day_start_allowed(DayStart trigger) const {
   return valid_ || trigger != DayStart::kFallbackTime;
 }
 
+bool take_network_time(Bus2& bus, TimeState& state, const DateTime& utc) {
+  state.network_time();
+  return set_ds3231(bus, utc);
+}
+
 }  // namespace logic::rtc

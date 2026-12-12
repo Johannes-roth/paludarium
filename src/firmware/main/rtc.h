@@ -12,4 +12,11 @@ namespace rtc {
 // until M7. Switches nothing and does not touch the first bus.
 void start();
 
+// FW-O13: called by net.cpp after every time from the network (SNTP), which
+// has set the system time. Waits for the next full second, sets the DS3231
+// with it in UTC, clears its oscillator-stop flag and makes the time valid
+// (logic::rtc::take_network_time). Writes "rtc network_time". Not from an
+// interrupt or the task of lwIP: it waits up to 1 s and uses the bus.
+void network_time();
+
 }  // namespace rtc

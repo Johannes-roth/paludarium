@@ -230,6 +230,42 @@ TEST(Ds3231, FW_S28_setting_fails_on_a_hanging_bus_and_keeps_the_flag) {
   EXPECT_GE(bus.errors(), 1u);
 }
 
+TEST(Ds3231, FW_O13_a_ds3231_30_s_ahead_is_right_after_the_next_connection) {
+  SimulatedBus sim;
+  DateTime ahead = some_time();
+  ahead.second += 30;  // 03:04:35 instead of 03:04:05
+  sim.set_time(ahead);
+  sim.regs[kRegStatus] = kStatusOsf;
+  Bus2 bus(sim);
+  MemoryStore store;
+  TimeState state(store);
+  state.start(read_ds3231(bus));
+  ASSERT_FALSE(state.valid());
+  // The connection: SNTP gives the time.
+  EXPECT_TRUE(take_network_time(bus, state, some_time()));
+  EXPECT_TRUE(state.valid());
+  const Ds3231Reading r = read_ds3231(bus);
+  EXPECT_TRUE(r.answered);
+  EXPECT_FALSE(r.osf);
+  ASSERT_TRUE(r.time_plausible);
+  EXPECT_EQ(r.time.minute, 4);
+  EXPECT_EQ(r.time.second, 5);
+}
+
+TEST(Ds3231, FW_O13_network_time_is_valid_even_if_the_ds3231_cannot_be_set) {
+  SimulatedBus sim;
+  sim.regs[kRegStatus] = kStatusOsf;
+  Bus2 bus(sim);
+  MemoryStore store;
+  TimeState state(store);
+  state.start(read_ds3231(bus));
+  sim.hang = true;
+  EXPECT_FALSE(take_network_time(bus, state, some_time()));
+  EXPECT_TRUE(state.valid());
+  EXPECT_EQ(sim.regs[kRegStatus], kStatusOsf);
+  EXPECT_TRUE(bus.take_warning());
+}
+
 // --- Valid time and reminder (FW-S28)
 
 TEST(TimeState, FW_S28_answer_and_flag_clear_is_valid) {
