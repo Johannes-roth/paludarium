@@ -33,9 +33,10 @@ Cycle ControlLoop::run_cycle() {
   if (cycle.mcp.usable) {
     cycle.outputs_set = mcp_.write_outputs(kOutputsUntilTheRulesCome);
     if (!cycle.outputs_set) {
-      // An I²C error: FW-S25 from its repeat on.
+      // An I²C error: FW-S25 from its repeat on, with the same levels.
       cycle.write_failed = true;
-      cycle.after_write = supervisor_.after_write_error(clock_.now_us());
+      cycle.after_write =
+          supervisor_.after_write_error(clock_.now_us(), kOutputsUntilTheRulesCome);
     }
   }
 

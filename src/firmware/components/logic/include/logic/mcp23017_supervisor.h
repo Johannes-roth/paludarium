@@ -2,8 +2,9 @@
 // MCP23017, in every loop cycle. The driver (logic/mcp23017.h) only detects
 // and reports, this class reacts:
 //
-// 1. A reading that fails or deviates is repeated once at once. If the repeat
-//    is fine, it was a single error, and the cycle goes on.
+// 1. A reading that fails or deviates is repeated once at once, and so is a
+//    write of the outputs that fails, followed by a reading. If the repeat is
+//    fine, it was a single error, and the cycle goes on.
 // 2. If the error is confirmed: main switch off, ATO and fertilizer disabled,
 //    alarm with its cause. Then free the bus (nine clocks on SCL) and set up
 //    the MCP23017 again (FW-S05). If it answers and reads back correctly, the
@@ -118,7 +119,7 @@ struct Step {
   bool ato_and_fertilizer_off = false;
 
   // Events of this cycle, for the console.
-  // The first reading was not ok and was repeated.
+  // The first reading was not ok, or the write failed, and was repeated.
   bool repeated = false;
   // The error was confirmed in this cycle: the alarm is raised with this
   // cause (kNone: not in this cycle). `confirmed_reading` names the pins.
@@ -150,10 +151,13 @@ class Supervisor {
   // follows from it.
   Step run(std::uint64_t now_us);
 
-  // The outputs could not be written (an I²C error): the reading after it is
-  // the repeat. If it is fine, it was a single error, otherwise the error is
-  // confirmed (step 2). Called only in a cycle whose step was usable.
-  Step after_write_error(std::uint64_t now_us);
+  // The outputs could not be written (an I²C error). Step 1 as for a
+  // reading (#340): `levels` are written once more at once, then read back.
+  // If the write and the reading are fine, it was a single error. If the
+  // write fails again, the error is confirmed with the cause "connection",
+  // if the reading is not ok, with its cause (step 2). Called only in a cycle
+  // whose step was usable.
+  Step after_write_error(std::uint64_t now_us, std::uint16_t levels);
 
   State state() const { return state_; }
   // The alarm of FW-S25 is raised and its cause is not gone yet.

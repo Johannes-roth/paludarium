@@ -63,10 +63,12 @@ Step Supervisor::run(std::uint64_t now_us) {
   return step;
 }
 
-Step Supervisor::after_write_error(std::uint64_t now_us) {
+Step Supervisor::after_write_error(std::uint64_t now_us, std::uint16_t levels) {
   Step step;
+  // Step 1: once at once, then read back (#340). A write that fails again
+  // leaves the reading empty: its cause is the connection.
   step.repeated = true;
-  step.reading = mcp_.read_and_compare();
+  if (mcp_.write_outputs(levels)) step.reading = mcp_.read_and_compare();
   if (step.reading.ok()) {
     step.usable = true;
     step.done = true;

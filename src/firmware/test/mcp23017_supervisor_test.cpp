@@ -163,32 +163,93 @@ TEST(Mcp23017Supervisor, FW_S27_single_deviation_is_repeated_once_and_nothing_el
   expect_nothing_happened(step, r);
 }
 
-TEST(Mcp23017Supervisor, FW_S25_write_error_with_a_good_reading_after_it_is_a_single_error) {
-  // The reading after a failed write is the repeat (the loop calls it).
-  Rig r;
-  ASSERT_TRUE(r.cycle().usable);
-  const Step step = r.supervisor.after_write_error(r.now);
-  EXPECT_TRUE(step.repeated);
-  EXPECT_TRUE(step.usable);
-  EXPECT_TRUE(step.done);
-  EXPECT_EQ(r.count("read"), 2 * reading_transfers());
-  expect_nothing_happened(step, r);
-}
+// A write of the outputs that fails is handled as a reading that fails
+// (#340): once at once, the same levels written again, then read back.
 
-TEST(Mcp23017Supervisor, FW_S25_write_error_with_a_failed_reading_after_it_is_confirmed) {
+TEST(Mcp23017Supervisor, FW_S25_write_error_is_written_once_more_then_read) {
   Rig r;
   ASSERT_TRUE(r.cycle().usable);
   r.log.calls.clear();
-  r.chip.failing_transfers = {r.chip.transfers};
-  const Step step = r.supervisor.after_write_error(r.now);
+  const std::uint16_t levels = 1u << kGpa0;  // the CO2 valve on
+  const Step step = r.supervisor.after_write_error(r.now, levels);
+  EXPECT_TRUE(step.repeated);
+  EXPECT_TRUE(step.usable);
+  EXPECT_TRUE(step.done);
+  EXPECT_TRUE(step.reading.ok());
+  EXPECT_TRUE(r.chip.drives_high(kGpa0));
+  // OLATA and OLATB, then one reading, nothing else.
+  std::vector<std::string> expected = {"write", "write"};
+  expected.insert(expected.end(), reading_transfers(), "read");
+  EXPECT_EQ(r.log.calls, expected);
+  expect_nothing_happened(step, r);
+}
+
+TEST(Mcp23017Supervisor, FW_S25_write_error_that_comes_again_is_confirmed_as_connection) {
+  for (int failing = 0; failing < 2; ++failing) {  // OLATA, OLATB of the second write
+    SCOPED_TRACE(failing);
+    Rig r;
+    ASSERT_TRUE(r.cycle().usable);
+    r.log.calls.clear();
+    r.chip.failing_transfers = {r.chip.transfers + failing};
+    const Step step = r.supervisor.after_write_error(r.now, 0);
+    EXPECT_TRUE(step.repeated);
+    EXPECT_EQ(step.confirmed, Cause::kConnection);
+    EXPECT_FALSE(step.confirmed_reading.bus_ok);
+    // Confirmed at once: no reading between the second write and the
+    // main switch.
+    const std::vector<std::string> expected_start = {"write", "write", "main_switch_off",
+                                                     "ato_and_fertilizer_off", "free_bus"};
+    ASSERT_GE(r.log.calls.size(), expected_start.size());
+    EXPECT_EQ(std::vector<std::string>(r.log.calls.begin(), r.log.calls.begin() + 5),
+              expected_start);
+    EXPECT_EQ(r.shutdown.main_switch, 1);
+    EXPECT_EQ(r.recovery.count, 1);
+    EXPECT_TRUE(step.set_up_again_ok);
+    EXPECT_TRUE(step.alarm_ended);
+    EXPECT_TRUE(step.usable);
+    EXPECT_TRUE(step.done);
+    EXPECT_TRUE(r.all_outputs_off());
+  }
+}
+
+TEST(Mcp23017Supervisor, FW_S25_write_error_with_a_failed_reading_after_the_second_write_is_confirmed) {
+  // The second write arrives, the reading after it fails: that was the
+  // repeat, the error is confirmed without a further reading.
+  Rig r;
+  ASSERT_TRUE(r.cycle().usable);
+  r.log.calls.clear();
+  r.chip.failing_transfers = {r.chip.transfers + 2};  // the first transfer of the reading
+  const Step step = r.supervisor.after_write_error(r.now, 0);
   EXPECT_EQ(step.confirmed, Cause::kConnection);
-  EXPECT_EQ(r.log.calls.at(1), "main_switch_off");
+  const std::vector<std::string> expected_start = {"write", "write", "read", "main_switch_off"};
+  ASSERT_GE(r.log.calls.size(), expected_start.size());
+  EXPECT_EQ(std::vector<std::string>(r.log.calls.begin(), r.log.calls.begin() + 4),
+            expected_start);
   EXPECT_EQ(r.shutdown.main_switch, 1);
   EXPECT_EQ(r.recovery.count, 1);
   EXPECT_TRUE(step.set_up_again_ok);
   EXPECT_TRUE(step.alarm_ended);
   EXPECT_TRUE(step.usable);
   EXPECT_TRUE(step.done);
+}
+
+TEST(Mcp23017Supervisor, FW_S25_wrong_level_after_the_second_write_is_confirmed_as_output) {
+  // The second write arrives, but the pin does not follow it: the reading
+  // after it finds the deviation and confirms it (FW-S27). The set-up then
+  // switches the valve off, which the pin shows: the alarm ends.
+  Rig r;
+  ASSERT_TRUE(r.cycle().usable);
+  r.log.calls.clear();
+  r.chip.force(kGpa0, false);
+  const Step step = r.supervisor.after_write_error(r.now, 1u << kGpa0);
+  EXPECT_EQ(step.confirmed, Cause::kOutput);
+  EXPECT_NE(step.confirmed_reading.level_deviates & (1u << kGpa0), 0u);
+  EXPECT_EQ(r.count("read"), 2 * reading_transfers());  // after the write, after the set-up
+  EXPECT_EQ(r.shutdown.main_switch, 1);
+  EXPECT_EQ(r.recovery.count, 1);
+  EXPECT_TRUE(step.set_up_again_ok);
+  EXPECT_TRUE(step.alarm_ended);
+  EXPECT_TRUE(step.usable);
 }
 
 // --- A confirmed error ----------------------------------------------------

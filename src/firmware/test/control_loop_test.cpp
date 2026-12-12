@@ -271,13 +271,14 @@ TEST(ControlLoop, FW_S25_single_i2c_error_in_the_reading_still_sends_the_heartbe
   }
 }
 
-TEST(ControlLoop, FW_S25_failed_write_of_the_outputs_is_checked_by_a_reading) {
-  // The write comes after the reading. With the outputs already at their
-  // target the reading after it is fine: a single error, the heartbeat goes.
+TEST(ControlLoop, FW_S25_failed_write_of_the_outputs_is_written_again_then_read) {
+  // #340: the write comes after the reading. A write that fails is written
+  // once more and read back: a single error, the heartbeat goes.
   for (int failing = 0; failing < 2; ++failing) {  // OLATA, OLATB
     SCOPED_TRACE(failing);
     Rig r;
     r.chip.failing_transfers = {r.chip.transfers + reading_transfers() + failing};
+    const int before = r.bus.transfers;
     const Cycle cycle = r.loop.run_cycle();
     EXPECT_FALSE(cycle.outputs_set);
     EXPECT_FALSE(cycle.mcp.repeated);
@@ -285,24 +286,44 @@ TEST(ControlLoop, FW_S25_failed_write_of_the_outputs_is_checked_by_a_reading) {
     EXPECT_TRUE(cycle.after_write.repeated);
     EXPECT_TRUE(cycle.after_write.reading.ok());
     EXPECT_EQ(cycle.after_write.confirmed, Cause::kNone);
+    // The reading, two writes, two writes again, the reading after them.
+    EXPECT_EQ(r.bus.transfers - before, 2 * reading_transfers() + 4);
+    EXPECT_EQ(r.shutdown.main_switch, 0);
     EXPECT_TRUE(cycle.heartbeat);
   }
-  // A write that fails and leaves loads on: the reading after it finds them,
-  // FW-S25 switches off and sets up again, and then the heartbeat goes.
+  // A write that fails and leaves loads on: the second write switches them
+  // off, nothing else happens.
   for (int failing = 0; failing < 2; ++failing) {
     SCOPED_TRACE(failing);
     Rig r;
     ASSERT_TRUE(r.driver.write_outputs(0xFFFF));  // every load on
     r.chip.failing_transfers = {r.chip.transfers + reading_transfers() + failing};
     const Cycle cycle = r.loop.run_cycle();
-    EXPECT_FALSE(cycle.outputs_set);
     EXPECT_TRUE(cycle.write_failed);
-    EXPECT_EQ(cycle.after_write.confirmed, Cause::kOutput);
-    EXPECT_EQ(r.shutdown.main_switch, 1);
-    EXPECT_TRUE(cycle.after_write.set_up_again_ok);
+    EXPECT_EQ(cycle.after_write.confirmed, Cause::kNone);
+    EXPECT_EQ(r.shutdown.main_switch, 0);
     for (int pin : kOutputPins) EXPECT_FALSE(r.chip.drives_high(pin)) << pin;
     EXPECT_TRUE(cycle.heartbeat);
   }
+}
+
+TEST(ControlLoop, FW_S25_write_that_fails_twice_switches_off_and_sets_up_again) {
+  // The first and the second write fail (each at OLATA), with loads on from
+  // before: confirmed, cause connection, main switch off, set up again with
+  // every output off, then the heartbeat.
+  Rig r;
+  ASSERT_TRUE(r.driver.write_outputs(0xFFFF));  // every load on
+  const int write_at = r.chip.transfers + reading_transfers();
+  r.chip.failing_transfers = {write_at, write_at + 2};
+  const Cycle cycle = r.loop.run_cycle();
+  EXPECT_TRUE(cycle.write_failed);
+  EXPECT_EQ(cycle.after_write.confirmed, Cause::kConnection);
+  EXPECT_EQ(r.shutdown.main_switch, 1);
+  EXPECT_EQ(r.recovery.count, 1);
+  EXPECT_TRUE(cycle.after_write.set_up_again_ok);
+  EXPECT_TRUE(cycle.after_write.alarm_ended);
+  for (int pin : kOutputPins) EXPECT_FALSE(r.chip.drives_high(pin)) << pin;
+  EXPECT_TRUE(cycle.heartbeat);
 }
 
 TEST(ControlLoop, FW_S25_write_error_after_a_confirmed_error_keeps_both_steps) {

@@ -235,8 +235,8 @@ void start() {
   // Reading the note at the start counts in `heartbeat first`, its write
   // (FW-S25) only comes on a fault.
   constexpr std::uint32_t kStackBytes = 6144;
-  if (xTaskCreatePinnedToCore(loop_task, "control_loop", kStackBytes, nullptr, kPriority, nullptr,
-                              1) != pdPASS) {
+  if (xTaskCreatePinnedToCore(loop_task, "control_loop", kStackBytes, nullptr,
+                              kPriority, nullptr, 1) != pdPASS) {
     print_failed("task");
   }
 }
