@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Firmware of the ESP32-S3 in code: how the folder is laid out (hardware side, logic, unit tests, the pin header generated from the connection table by tools/gen_pins.py, the check of the configuration, the partition table, the matrix library), the fixed format of the output on the serial console, what the firmware does so far (among it the driver of the MCP23017, which sets it up and compares its outputs and configuration, and the control loop with the heartbeat to the watchdog), the display test and the MCP23017 test on the breadboard."
-decisions: [E114, E146, E221, E225, E228, E232, E235, E236, E247]
+decisions: [E114, E146, E221, E225, E228, E232, E235, E236, E247, E253]
 ---
 # Firmware
 
@@ -74,10 +74,10 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `wifi disconnected` | when a connection is lost. The firmware connects again by itself, the failed attempts give no line | `reason` the number ESP-IDF gives (`wifi_err_reason_t`) |
 | `update start` | once at every start, before the control loop starts (FW-S23) | `partition` the app partition that runs (`ota_0` or `ota_1`), `pending` 1 when it is new after an update and waits for its check, `rollback` 0 when the firmware was built without the rollback of the bootloader (`CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE`), `mark_task` 0 when the task that writes the mark could not be started (then the firmware is never marked, the next reset starts the old one) |
 | `update valid` | once after an update, approx. 10 s after the first reading of the enable after its first own heartbeat (FW-S23, E252) | `ok` 0 when the mark could not be written, `stack_free` the bytes of its task's stack that were never used |
-| `update receiver` | normal firmware only, once after `wifi start ok=1` (FW-S23, E253) | `ok` 1 when the receiver runs; 0 with `reason`: `no_rollback` (built without rollback), `bootloader` (the bootloader on the device cannot roll back: flash everything over USB once), `no_key`, `key_length` (not 16 to 64 characters), `unsigned` (the running firmware is not signed: flash a signed one over USB once) |
+| `update receiver` | normal firmware only, once after `wifi start ok=1` (FW-S23, E253) | `bootloader` the version of the bootloader in the flash (0: not read, 2 and more: with rollback); `ok` 1 when the receiver runs; 0 with `reason`: `no_rollback` (built without rollback), `bootloader` (the bootloader on the device is older than version 2 or cannot roll back: flash everything over USB once), `no_key`, `key_length` (not 16 to 64 characters), `unsigned` (the running firmware is not signed: flash a signed one over USB once) |
 | `update begin` | when an update is taken and the writing begins | `partition` the partition written, `bytes` the size of the file |
-| `update written` | when the new firmware is complete and checked; the restart follows after 0.5 s | `partition` the one the bootloader starts next |
-| `update refused` | when an update is not taken; the running firmware goes on | `reason`: `key`, `pending` (this firmware still waits for its check), `size`, `receive` (the computer stopped sending), `project` (not a firmware of this project), `image` (not a valid image or not signed with the key of the running firmware), `begin`, `write`, `partition`, `boot_partition` |
+| `update written` | when the new firmware is complete and checked; the restart follows after 0.5 s | `partition` the one the bootloader starts next, `stack_free` the bytes of the server task's stack never used |
+| `update refused` | when an update is not taken; the running firmware goes on | `reason`: `key`, `pending` (this firmware still waits for its check), `size`, `receive` (the computer stopped sending), `project` (not a firmware of this project), `image` (not a valid image or not signed with the key of the running firmware), `begin`, `write`, `partition`, `boot_partition`; `stack_free` as in `update written` |
 | `rtc network_time` | after every time from the network: at every connection and then every hour (FW-O13) | `time` the time set in the DS3231, in UTC, `local` the same in local time (`-` with `rtc zone ok=0`), `set` 0 when the DS3231 was not set: after a bus error `alarm raise … i2c2_error` follows and the time is valid all the same (the next time from the network tries again); a time outside 2000-2099 is not taken at all (E9). `valid` 1 when the time counts as valid |
 | `disptest start`, `disptest set`, `disptest info` | display test only: at its start, after every key, on `i` | `image` key of the image, `depth_bits` color depth, `oe_clocks` OE window, `wb_r`, `wb_g`, `wb_b` white balance, `blank` latch blanking |
 | `disptest restart` | display test only, on `q` and `k` | none |
@@ -113,28 +113,22 @@ How an update comes is [E253](../../project/decisions.md): the computer sends th
 
 **Once, to set it up** (on the computer that builds the firmware):
 
-1. A signing key outside the repo, e.g. in `~/paludarium-local/`: `espsecure generate-signing-key --version 2 --scheme rsa3072 ~/paludarium-local/update_signing_key.pem` (after the activation of ESP-IDF). Keep a copy on a second medium: without it, updates go only over USB again, with a new key.
+1. A signing key outside the repo, e.g. in `~/paludarium-local/` (command in [`src/CLAUDE.md`](../CLAUDE.md#commands)). Keep a copy on a second medium: without it, updates go only over USB again, with a new key.
 2. In `sdkconfig.local`, with the Wi-Fi ([above](#wi-fi-and-the-time-from-the-network)), never in Git:
    ```
    CONFIG_PAL_UPDATE_KEY="16 to 64 characters"
    CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
    CONFIG_SECURE_BOOT_SIGNING_KEY="/Users/<name>/paludarium-local/update_signing_key.pem"
    ```
-3. **Over USB** (ATtiny out, E114): delete `sdkconfig`, build and `idf.py -p <port> flash`. It writes the bootloader (with rollback, `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` from `sdkconfig.defaults`), the partition table and an empty `otadata`, so the firmware starts from `ota_0`; the NVS stays where it was. A firmware flashed over USB is never pending (`update start … pending=0`). `idf.py app-flash` would keep an old bootloader without rollback: after the next update the line `update receiver ok=0 reason=bootloader` says so.
+3. **Over USB** (ATtiny out, E114): delete `sdkconfig`, build and `idf.py -p <port> flash`, never only `app-flash`. It writes the bootloader (with rollback, `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` from `sdkconfig.defaults`), the partition table and an empty `otadata`, so the firmware starts from `ota_0`; the NVS stays where it was. A firmware flashed over USB is never pending (`update start … pending=0`). `idf.py app-flash` would keep an old bootloader without rollback: the receiver then does not start (`update receiver bootloader=1 ok=0 reason=bootloader`), it needs version 2 (`CONFIG_BOOTLOADER_PROJECT_VER`).
 
 The console then shows `wifi connected ip=…` and `update receiver ok=1`.
 
-**An update:** build (signed, as above), then
-
-```
-curl --data-binary @build/paludarium.bin -H "X-Update-Key: <the key>" http://<ip>/update
-```
-
-The answer is `ok, restarting` or `refused: <reason>` (as in `update refused`). The firmware writes it in pieces of 4 KB, each sector erased just before it, so the control loop stalls only briefly (FW-S08), and takes no second update while the new one is still pending. Only a firmware of this project is taken (its name in the image), never send the display test or the MCP23017 test: they have no receiver, after them updates go only over USB.
+**An update:** build (signed, as above) and send the file with the command in [`src/CLAUDE.md`](../CLAUDE.md#commands). The answer is `ok, restarting` or `refused: <reason>` (as in `update refused`). The firmware writes it in pieces of 4 KB, each sector erased just before it, so the control loop should stall only briefly (FW-S08, the longest gap between two heartbeats while writing is still to be measured on the breadboard), and takes no second update while the new one is still pending. Only a firmware of this project is taken (its name in the image). The display test and the MCP23017 test have the same name but no receiver: sent by mistake, they never mark themselves as valid, and the next reset (EN or power) starts the old firmware again.
 
 ### Update tests
 
-On the breadboard only, with the ATtiny in its socket (FW-S23, WD-01): two firmwares that must not stay. Build each with one extra line in `sdkconfig.local`, send it as an update and check that the old one runs again:
+On the breadboard only, with the ATtiny in its socket (FW-S23, WD-01): two firmwares that must not stay. Each test is one intervention of the watchdog and counts toward its lockout (WD-06): not more than a few in a row, with time between them. Build each with one extra line in `sdkconfig.local`, send it as an update and check that the old one runs again:
 
 | Line in `sdkconfig.local` | `boot start … mode=` | What must happen |
 |---|---|---|

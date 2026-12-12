@@ -25,6 +25,7 @@ ReceiverSetup good() {
   ReceiverSetup s;
   s.rollback_built = true;
   s.started_as_new = false;
+  s.bootloader_version = 2;
   s.key_length = 32;
   s.running_signed = true;
   return s;
@@ -67,6 +68,30 @@ TEST(UpdateReceiver, FW_S23_never_when_the_bootloader_cannot_roll_back) {
   ReceiverSetup s = good();
   s.started_as_new = true;
   EXPECT_EQ(receiver_off(s), ReceiverOff::kBootloader);
+}
+
+TEST(UpdateReceiver, FW_S23_never_with_a_bootloader_of_version_1_or_unread) {
+  // Version 1 is the starting value of ESP-IDF: the bootloader of #397,
+  // built without rollback, has it. 0: the description could not be read.
+  for (std::uint32_t version : {0u, 1u}) {
+    ReceiverSetup s = good();
+    s.bootloader_version = version;
+    EXPECT_EQ(receiver_off(s), ReceiverOff::kBootloader) << version;
+  }
+  ReceiverSetup s = good();
+  s.bootloader_version = 3;
+  EXPECT_EQ(receiver_off(s), ReceiverOff::kNone);
+}
+
+TEST(UpdateReceiver, FW_S23_E253_only_the_normal_firmware_and_the_update_tests_mark_themselves) {
+  using logic::update::FirmwareMode;
+  using logic::update::may_mark_valid;
+  EXPECT_TRUE(may_mark_valid(FirmwareMode::kNormal));
+  // The update tests never get the enable, but must not be kept out by mode.
+  EXPECT_TRUE(may_mark_valid(FirmwareMode::kUpdateTest));
+  // Same project name, no receiver: never valid, the next reset rolls back.
+  EXPECT_FALSE(may_mark_valid(FirmwareMode::kDisplayTest));
+  EXPECT_FALSE(may_mark_valid(FirmwareMode::kMcp23017Test));
 }
 
 TEST(UpdateReceiver, E253_never_without_a_key) {

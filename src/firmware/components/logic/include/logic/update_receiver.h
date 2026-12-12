@@ -6,7 +6,8 @@
 // ESP-IDF takes the new firmware only when it is signed with the same key as
 // the running one (RSA, Secure Boot V2 scheme, without eFuses: checked in
 // esp_ota_end). The receiver runs only when the way back exists (FW-S23):
-// the bootloader can roll back and the running firmware is no longer pending.
+// the bootloader on the device is the one built with rollback. While the
+// running firmware is still pending it refuses every update.
 //
 // Part of the logic: no ESP-IDF header, builds on the computer (E225). The
 // hardware side (main/update.cpp) runs the HTTP server, writes the flash and
@@ -24,11 +25,28 @@ namespace logic::update {
 inline constexpr std::size_t kMinKeyLength = 16;
 inline constexpr std::size_t kMaxKeyLength = 64;
 
+// FW-S23: the version in the description of the bootloader
+// (CONFIG_BOOTLOADER_PROJECT_VER) from which on it is built with rollback.
+// Bootloaders before it (version 1, the starting value of ESP-IDF) cannot
+// roll back. tools/check_config.py requires at least this value.
+inline constexpr std::uint32_t kBootloaderVersionWithRollback = 2;
+
+// Which firmware runs (boot start … mode=).
+enum class FirmwareMode { kNormal, kUpdateTest, kDisplayTest, kMcp23017Test };
+
+// FW-S23, E253: whether a firmware may mark itself as valid after an update.
+// A display test or MCP23017 test has no receiver: if it stayed, updates
+// would go only over USB again. Sent by mistake, it stays pending and the
+// next reset starts the old firmware again.
+bool may_mark_valid(FirmwareMode mode);
+
 // Why the receiver does not start (kNone: it starts).
 enum class ReceiverOff {
   kNone,
   kNoRollback,   // FW-S23: the firmware is built without rollback
   kBootloader,   // FW-S23: the bootloader on the device does not roll back
+                 // (version below kBootloaderVersionWithRollback, or a
+                 // firmware left "new" after an update)
   kNoKey,        // E253: no key in sdkconfig.local
   kKeyLength,    // E253: key shorter than 16 or longer than 64 characters
   kUnsigned,     // E253: the running firmware is not signed, so no update
@@ -42,6 +60,9 @@ struct ReceiverSetup {
   // The bootloader started this firmware after an update without marking it
   // as pending (its state is still "new"): it cannot roll back.
   bool started_as_new = false;
+  // The version in the description of the bootloader in the flash, 0 when
+  // it could not be read.
+  std::uint32_t bootloader_version = 0;
   std::size_t key_length = 0;
   // The running firmware has at least one signature block.
   bool running_signed = false;

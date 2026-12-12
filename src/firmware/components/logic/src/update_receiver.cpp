@@ -6,7 +6,9 @@ namespace logic::update {
 ReceiverOff receiver_off(const ReceiverSetup& setup) {
   // FW-S23: never an update without the way back.
   if (!setup.rollback_built) return ReceiverOff::kNoRollback;
-  if (setup.started_as_new) return ReceiverOff::kBootloader;
+  if (setup.started_as_new || setup.bootloader_version < kBootloaderVersionWithRollback) {
+    return ReceiverOff::kBootloader;
+  }
   // E253: the key, then the signature of the running firmware.
   if (setup.key_length == 0) return ReceiverOff::kNoKey;
   if (setup.key_length < kMinKeyLength || setup.key_length > kMaxKeyLength) {
@@ -14,6 +16,10 @@ ReceiverOff receiver_off(const ReceiverSetup& setup) {
   }
   if (!setup.running_signed) return ReceiverOff::kUnsigned;
   return ReceiverOff::kNone;
+}
+
+bool may_mark_valid(FirmwareMode mode) {
+  return mode == FirmwareMode::kNormal || mode == FirmwareMode::kUpdateTest;
 }
 
 std::string_view reason_word(ReceiverOff reason) {

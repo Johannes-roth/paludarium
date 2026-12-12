@@ -32,6 +32,11 @@ CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 # old one again when the new one has not marked itself as valid before the
 # next reset.
 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# FW-S23: the version of this bootloader. The receiver of updates starts only
+# when the bootloader in the flash has at least this version (logic/
+# update_receiver.h): version 1, the starting value of ESP-IDF, has no
+# rollback.
+CONFIG_BOOTLOADER_PROJECT_VER=2
 # E253 (#347): an update is taken only when it is signed with the key of the
 # running firmware (RSA, Secure Boot V2 scheme, without eFuses: no hardware
 # secure boot). The build here and in the CI does not sign; the computer

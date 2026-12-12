@@ -12,6 +12,7 @@
 
 #include "esp_app_desc.h"
 #include "esp_app_format.h"
+#include "esp_bootloader_desc.h"
 #include "esp_http_server.h"
 #include "esp_ota_ops.h"
 #include "esp_secure_boot.h"
@@ -27,6 +28,18 @@
 namespace update {
 
 namespace {
+
+// The firmware that runs, for logic::update::may_mark_valid.
+constexpr logic::update::FirmwareMode kMode =
+#if defined(CONFIG_PAL_DISPLAY_TEST)
+    logic::update::FirmwareMode::kDisplayTest;
+#elif defined(CONFIG_PAL_MCP23017_TEST)
+    logic::update::FirmwareMode::kMcp23017Test;
+#elif defined(CONFIG_PAL_UPDATE_TEST_HANG) || defined(CONFIG_PAL_UPDATE_TEST_PULSE_1MS)
+    logic::update::FirmwareMode::kUpdateTest;
+#else
+    logic::update::FirmwareMode::kNormal;
+#endif
 
 std::uint64_t uptime_ms() {
   return static_cast<std::uint64_t>(esp_timer_get_time() / 1000);
@@ -83,7 +96,9 @@ constexpr std::uint32_t kRestartDelayMs = 500;
 
 void print_refused(const char* reason) {
   logic::ConsoleLine line(uptime_ms(), "update", "refused");
-  line.add("reason", reason);
+  line.add("reason", reason)
+      // The stack of the server task (6144 bytes) is not measured otherwise.
+      .add("stack_free", static_cast<std::int64_t>(uxTaskGetStackHighWaterMark(nullptr)));
   print_line(line);
 }
 
@@ -173,7 +188,8 @@ esp_err_t on_update(httpd_req_t* req) {
   }
   {
     logic::ConsoleLine line(uptime_ms(), "update", "written");
-    line.add("partition", target->label);
+    line.add("partition", target->label)
+        .add("stack_free", static_cast<std::int64_t>(uxTaskGetStackHighWaterMark(nullptr)));
     print_line(line);
   }
   answer(req, "200 OK", "ok, restarting\n");
@@ -211,7 +227,9 @@ void check_at_start() {
   // FW-S23: with rollback the bootloader turns "new" into "pending" before
   // it starts an update. Still "new": it cannot roll back.
   g_started_as_new = known && state == ESP_OTA_IMG_NEW;
-  g_validation = logic::update::Validation(pending);
+  // A display test or MCP23017 test sent as an update never marks itself:
+  // the next reset starts the old firmware again (E253).
+  g_validation = logic::update::Validation(pending && logic::update::may_mark_valid(kMode));
   g_pending = pending;
   bool mark_ok = true;
   if (pending) {
@@ -246,10 +264,17 @@ void start_receiver() {
   setup.rollback_built = true;
 #endif
   setup.started_as_new = g_started_as_new;
+  // FW-S23: the bootloader in the flash, not the one this firmware was built
+  // with: after an app-flash over USB an old one without rollback may run.
+  esp_bootloader_desc_t bootloader = {};
+  if (esp_ota_get_bootloader_description(nullptr, &bootloader) == ESP_OK) {
+    setup.bootloader_version = bootloader.version;
+  }
   setup.key_length = std::strlen(CONFIG_PAL_UPDATE_KEY);
   setup.running_signed = running_signed();
   const logic::update::ReceiverOff off = logic::update::receiver_off(setup);
   logic::ConsoleLine line(uptime_ms(), "update", "receiver");
+  line.add("bootloader", static_cast<std::int64_t>(setup.bootloader_version));
   if (off != logic::update::ReceiverOff::kNone) {
     line.add("ok", std::int64_t{0}).add("reason", logic::update::reason_word(off));
     print_line(line);

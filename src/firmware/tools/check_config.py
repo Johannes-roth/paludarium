@@ -12,7 +12,8 @@ to flash, and stops the build when:
           CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH
   FW-H02  CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG, and no console on a UART
   FW-S23  CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (never an update without
-          the way back)
+          the way back), CONFIG_BOOTLOADER_PROJECT_VER at least 2 (the
+          receiver recognizes a bootloader with rollback by it)
   E253    CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT,
           CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME,
           CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT (an update only when
@@ -53,6 +54,8 @@ REQUIRED = [
     ("E253", "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME"),
     ("E253", "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT"),
 ]
+# FW-S23: kBootloaderVersionWithRollback in logic/update_receiver.h.
+MIN_BOOTLOADER_VERSION = 2
 # (requirement, setting): each must not be "=y".
 FORBIDDEN = [
     # FW-H02: GPIO43, the transmit line of UART0, is matrix R1. ESP-IDF sets
@@ -85,6 +88,13 @@ def setting_errors(values):
     for requirement, name in REQUIRED:
         if values.get(name) != "y":
             errors.append(f"{requirement}: {name}=y is missing from the sdkconfig")
+    try:
+        bootloader_version = int(values.get("CONFIG_BOOTLOADER_PROJECT_VER", "0"))
+    except ValueError:
+        bootloader_version = 0
+    if bootloader_version < MIN_BOOTLOADER_VERSION:
+        errors.append(f"FW-S23: CONFIG_BOOTLOADER_PROJECT_VER must be at least {MIN_BOOTLOADER_VERSION}: "
+                      "the receiver of updates recognizes a bootloader with rollback by it")
     for requirement, name in FORBIDDEN:
         if values.get(name) == "y":
             errors.append(f"{requirement}: {name}=y is set, the console must run only over USB Serial/JTAG")

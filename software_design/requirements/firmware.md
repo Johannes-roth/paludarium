@@ -2,7 +2,7 @@
 type: requirements
 status: current
 description: "Requirements for the firmware of the ESP32, each with ID, decision, criterion and stage: safety, control, daily rhythm and modes, diagnostics, alarms, log and data, and the drive of the hardware."
-decisions: [E9, E59, E105, E111, E151, E163, E164, E167, E191, E192, E197, E202, E203, E204, E226, E233, E234, E241, E247, E249, E250, E251, E253]
+decisions: [E9, E59, E105, E111, E151, E163, E164, E167, E191, E192, E197, E202, E203, E204, E226, E233, E234, E241, E247, E249, E250, E251]
 ---
 # Firmware requirements
 
