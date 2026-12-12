@@ -147,4 +147,12 @@ bool TimeState::day_start_allowed(DayStart trigger) const {
   return valid_ || trigger != DayStart::kFallbackTime;
 }
 
+bool take_network_time(Bus2& bus, TimeState& state, const DateTime& utc) {
+  // E9: a time the DS3231 cannot keep (outside 2000-2099) is not taken.
+  std::uint8_t regs[kTimeBytes];
+  if (!encode_time(utc, regs)) return false;
+  state.network_time();
+  return set_ds3231(bus, utc);
+}
+
 }  // namespace logic::rtc

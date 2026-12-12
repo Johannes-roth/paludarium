@@ -1,6 +1,7 @@
 # Copy to sdkconfig.local (not in Git), fill in the Wi-Fi, delete sdkconfig
 # and build again (README "Display test"). Delete sdkconfig.local and
-# sdkconfig again for the normal firmware.
+# sdkconfig again for the normal firmware; its own Wi-Fi then goes into a
+# new sdkconfig.local (README "Wi-Fi and the time from the network").
 CONFIG_PAL_DISPLAY_TEST=y
 CONFIG_PAL_TEST_WIFI_SSID="name of the Wi-Fi"
 CONFIG_PAL_TEST_WIFI_PASSWORD="password"

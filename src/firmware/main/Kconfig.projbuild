@@ -28,4 +28,30 @@ menu "Paludarium"
             Switches the CO2 valve output of the MCP23017 on and restarts the
             ESP32 by software, again and again (FW-S05). Not for the device.
 
+    config PAL_WIFI_SSID
+        string "Wi-Fi name of the normal firmware (FW-O13)"
+        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        default ""
+        help
+            Only in sdkconfig.local, never in Git. Empty: no Wi-Fi, no time
+            from the network (README "Wi-Fi and the time from the network").
+
+    config PAL_WIFI_PASSWORD
+        string "Wi-Fi password of the normal firmware"
+        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        default ""
+
+    config PAL_NTP_SERVER
+        string "Server for the time from the network (SNTP, FW-O13)"
+        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        default "pool.ntp.org"
+
+    config PAL_TIME_ZONE
+        string "Time zone of the clock times of the plan (FW-O13), POSIX form"
+        default "CET-1CEST,M3.5.0,M10.5.0/3"
+        help
+            Europe/Berlin with summer time, the same text as kEuropeBerlin
+            in logic/local_time.h. A form the firmware cannot read gives no
+            local time (rtc zone ok=0).
+
 endmenu

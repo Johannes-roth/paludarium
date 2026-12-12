@@ -1,5 +1,6 @@
 #include "control_loop.h"
 
+#include <atomic>
 #include <cstdint>
 #include <cstdio>
 #include <string_view>
@@ -124,6 +125,9 @@ void print_failed(std::string_view event) {
 // FW-S06, FW-S08: nothing in this task waits for Wi-Fi, the flash or the
 // matrix. The console lines come only when the state changes, so that they do
 // not hold up the cycles.
+// FW-S07: set by the task of the loop with the first heartbeat.
+std::atomic<bool> first_heartbeat{false};
+
 void loop_task(void*) {
   // #389: here, on the core of the loop. Without the output there is no
   // heartbeat, and the watchdog never enables (WD-04): the safe side. The
@@ -136,7 +140,10 @@ void loop_task(void*) {
     wait_until(loop.next_cycle_us());
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     if (cycle.heartbeat) {
-      if (!any_heartbeat) print_heartbeat("first");
+      if (!any_heartbeat) {
+        first_heartbeat.store(true);
+        print_heartbeat("first");
+      }
       else if (stopped) print_heartbeat("resume");
       any_heartbeat = true;
       stopped = false;
@@ -152,6 +159,8 @@ void loop_task(void*) {
 }
 
 }  // namespace
+
+bool first_heartbeat_sent() { return first_heartbeat.load(); }
 
 void start() {
   // Without the task there is no heartbeat, and the watchdog never enables

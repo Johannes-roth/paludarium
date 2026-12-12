@@ -8,7 +8,9 @@
 // switches nothing on, and GPIO15, the main switch, stays off. A task writes
 // the line of the start again when a computer connects to the USB port
 // (#236), another writes every step and press of the encoder (FW-H04, E59),
-// it only reads those pins. In the display test (CONFIG_PAL_DISPLAY_TEST) it
+// it only reads those pins. With a Wi-Fi in sdkconfig.local it connects after
+// the first heartbeat and sets the DS3231 with the time from the network
+// (FW-O13). In the display test (CONFIG_PAL_DISPLAY_TEST) it
 // then shows test images on keys (README "Display test"), in the MCP23017
 // test (CONFIG_PAL_MCP23017_TEST) it switches the output of the CO2 valve on
 // and restarts (README "MCP23017 test").
@@ -31,6 +33,7 @@
 #include "matrix.h"
 #include "mcp23017.h"
 #include "mcp23017_test.h"
+#include "net.h"
 
 namespace {
 
@@ -153,6 +156,9 @@ extern "C" void app_main(void) {
   encoder::start();
   // FW-S28: the DS3231 on the second bus, which never touches the loads.
   rtc::start();
+  // FW-O13: Wi-Fi and the time from the network, after the first heartbeat
+  // (FW-S07). Normal firmware only.
+  net::start();
   display_test::run();
   mcp23017_test::run();
 }

@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
+#include <sys/time.h>
 
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
@@ -13,8 +14,10 @@
 #include "esp_rom_sys.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
+#include "freertos/semphr.h"
 #include "freertos/task.h"
 #include "logic/console_line.h"
+#include "logic/local_time.h"
 #include "logic/rtc.h"
 #include "nvs.h"
 #include "nvs_flash.h"
@@ -154,14 +157,39 @@ I2cBus2 g_transport;
 lr::Bus2 g_bus(g_transport);
 NvsStore g_store;
 lr::TimeState g_state(g_store);
+// The console task and the task of net.cpp both use g_state, and later
+// tasks the bus: one at a time. Static, so that it cannot fail.
+StaticSemaphore_t g_lock_buffer;
+SemaphoreHandle_t g_lock = nullptr;
+
+class Locked {
+ public:
+  Locked() { xSemaphoreTake(g_lock, portMAX_DELAY); }
+  ~Locked() { xSemaphoreGive(g_lock); }
+  Locked(const Locked&) = delete;
+  Locked& operator=(const Locked&) = delete;
+};
+
+// FW-O13: the time zone of the plan, from the configuration.
+logic::local_time::TimeZone g_zone;
+bool g_zone_ok = false;
+
+// "YYYY-MM-DDTHH:MM:SS", as in "rtc start".
+void format_time(char (&out)[20], int year, int month, int day, int hour, int minute, int second) {
+  std::snprintf(out, sizeof out, "%04d-%02d-%02dT%02d:%02d:%02d", year, month, day, hour, minute,
+                second);
+}
 
 // FW-S26: one warning line per error.
-void report_bus_errors() {
-  if (!g_bus.take_warning()) return;
+void print_bus_warning(std::uint32_t errors) {
   logic::ConsoleLine line(uptime_ms(), "alarm", "raise");
   line.add("level", "warning").add("id", "i2c2_error").add("errors",
-                                                            static_cast<std::int64_t>(g_bus.errors()));
+                                                            static_cast<std::int64_t>(errors));
   print_line(line);
+}
+
+void report_bus_errors() {
+  if (g_bus.take_warning()) print_bus_warning(g_bus.errors());
 }
 
 void print_start(const lr::Ds3231Reading& reading, bool nvs_ok) {
@@ -171,9 +199,8 @@ void print_start(const lr::Ds3231Reading& reading, bool nvs_ok) {
     line.add("osf", static_cast<std::int64_t>(reading.osf));
     if (reading.time_plausible) {
       char time[20];
-      std::snprintf(time, sizeof time, "%04d-%02d-%02dT%02d:%02d:%02d", reading.time.year,
-                    reading.time.month, reading.time.day, reading.time.hour, reading.time.minute,
-                    reading.time.second);
+      format_time(time, reading.time.year, reading.time.month, reading.time.day, reading.time.hour,
+                  reading.time.minute, reading.time.second);
       line.add("time", time);
     } else {
       // E9: registers that hold no possible time are not written as one.
@@ -211,6 +238,7 @@ void console_task(void*) {
     }
     buffer[length] = '\0';
     if (!too_long && std::strcmp(buffer, kCommand) == 0) {
+      Locked locked;
       g_state.coin_cell_replaced();
       logic::ConsoleLine line(uptime_ms(), "rtc", "coin_cell_replaced");
       line.add("reminder", static_cast<std::int64_t>(g_state.reminder_active()))
@@ -239,6 +267,7 @@ void start_console() {}
 }  // namespace
 
 void start() {
+  g_lock = xSemaphoreCreateMutexStatic(&g_lock_buffer);
   // A full or old NVS is not erased: on a device it holds the settings.
   const bool nvs_ok = nvs_flash_init() == ESP_OK;
   g_store.ok = nvs_ok;
@@ -248,7 +277,65 @@ void start() {
   print_start(reading, nvs_ok && g_store.ok);
   report_bus_errors();
   if (raised) print_reminder_raised();
+  // FW-O13: a time zone the logic cannot read gives no local time (E9).
+  g_zone_ok = logic::local_time::parse(CONFIG_PAL_TIME_ZONE, g_zone);
+  logic::ConsoleLine zone(uptime_ms(), "rtc", "zone");
+  zone.add("ok", static_cast<std::int64_t>(g_zone_ok)).add("tz", CONFIG_PAL_TIME_ZONE);
+  print_line(zone);
   start_console();
+}
+
+void network_time() {
+  // The DS3231 keeps whole seconds: wait for the next one, then set it.
+  // vTaskDelay(n) ends after n-1 to n ticks, so it waits again until the
+  // second has begun. The DS3231 is then behind by less than a tick and the
+  // transfer.
+  timeval now = {};
+  gettimeofday(&now, nullptr);
+  const time_t target = now.tv_sec + 1;
+  vTaskDelay(pdMS_TO_TICKS((1'000'000 - now.tv_usec) / 1000) + 1);
+  gettimeofday(&now, nullptr);
+  while (now.tv_sec < target) {
+    vTaskDelay(1);
+    gettimeofday(&now, nullptr);
+  }
+  const logic::local_time::UtcSeconds utc = now.tv_sec;
+  const logic::local_time::LocalTime fields = logic::local_time::utc_fields(utc);
+  lr::DateTime time;
+  time.year = fields.year;
+  time.month = fields.month;
+  time.day = fields.day;
+  time.hour = fields.hour;
+  time.minute = fields.minute;
+  time.second = fields.second;
+  bool set = false;
+  bool valid = false;
+  bool warning = false;
+  std::uint32_t errors = 0;
+  {
+    // The warning is taken under the lock too: later tasks use the bus.
+    Locked locked;
+    set = lr::take_network_time(g_bus, g_state, time);
+    valid = g_state.valid();
+    warning = g_bus.take_warning();
+    errors = g_bus.errors();
+  }
+  char text[20];
+  format_time(text, fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second);
+  logic::ConsoleLine line(uptime_ms(), "rtc", "network_time");
+  line.add("time", text);
+  if (g_zone_ok) {
+    const logic::local_time::LocalTime local = logic::local_time::to_local(g_zone, utc);
+    char local_text[20];
+    format_time(local_text, local.year, local.month, local.day, local.hour, local.minute,
+                local.second);
+    line.add("local", local_text);
+  } else {
+    line.add("local", "-");
+  }
+  line.add("set", static_cast<std::int64_t>(set)).add("valid", static_cast<std::int64_t>(valid));
+  print_line(line);
+  if (warning) print_bus_warning(errors);
 }
 
 }  // namespace rtc

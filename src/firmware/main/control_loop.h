@@ -9,4 +9,8 @@ namespace control_loop {
 // once, so that the first heartbeat comes early (FW-S07).
 void start();
 
+// FW-S07: true once the first heartbeat has gone out. Wi-Fi waits for it
+// (net.cpp). Any task may ask.
+bool first_heartbeat_sent();
+
 }  // namespace control_loop

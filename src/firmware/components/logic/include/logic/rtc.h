@@ -153,4 +153,11 @@ class TimeState {
   bool reminder_ = false;
 };
 
+// FW-O13, FW-S28: a time from the network (SNTP), in UTC. It makes the time
+// valid and sets the DS3231, which clears its flag. The time stays valid
+// even if a transfer fails (the system clock has it from the network); the
+// next time from the network tries again. A time the DS3231 cannot keep
+// (outside 2000-2099) changes nothing (E9). False if the DS3231 was not set.
+bool take_network_time(Bus2& bus, TimeState& state, const DateTime& utc);
+
 }  // namespace logic::rtc
