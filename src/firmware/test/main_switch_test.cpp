@@ -754,6 +754,14 @@ TEST(MainSwitch, FW_S57_lock_during_steps_3_to_5_keeps_gpio15_off) {
       const auto out = d.step(true, voltage, locked);
       if (locked) {
         EXPECT_FALSE(out.enable) << locked_at << " " << k;
+        // FW-S13, E257: only the alarm of the cause, no step judged.
+        EXPECT_EQ(out.events.failed, 0) << locked_at << " " << k;
+        EXPECT_EQ(out.events.passed, 0) << locked_at << " " << k;
+        if (k == locked_at) {
+          EXPECT_TRUE(out.events.done) << locked_at;
+          EXPECT_NE(out.events.skipped, 0) << locked_at;
+          EXPECT_TRUE(out.events.incomplete) << locked_at;
+        }
       }
       voltage = out.enable;
     }
