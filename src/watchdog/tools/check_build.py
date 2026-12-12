@@ -299,13 +299,20 @@ def check_disassembly(text, wdtcr_values):
     return errors
 
 
+def fuse_value(name, value):
+    """A fuse value as the Makefile writes it: 0x and two hex digits."""
+    if not re.fullmatch(r"0x[0-9A-Fa-f]{2}", value):
+        raise CheckError("%s is %r, expected 0x and two hex digits" % (name, value))
+    return int(value, 16)
+
+
 def check_fuses(lfuse, hfuse, efuse, requirements):
     errors = []
     for name, value, want, rows in (
             ("LFUSE", lfuse, expected_lfuse(requirements), "WD-09, WD-10"),
             ("HFUSE", hfuse, expected_hfuse(requirements), "WD-09"),
             ("EFUSE", efuse, expected_efuse(requirements), "WD-11")):
-        if int(value, 0) != want:
+        if fuse_value(name, value) != want:
             errors.append("%s: %s of the Makefile is %s, the rows ask for 0x%02X"
                           % (rows, name, value, want))
     return errors
@@ -417,6 +424,37 @@ def prerequisites(makefile, target):
     return None
 
 
+def recipe(makefile, target):
+    """The lines of the recipe of target, as written there."""
+    lines = makefile.splitlines()
+    for i, line in enumerate(lines):
+        if line.startswith(target + ":"):
+            out = []
+            for rest in lines[i + 1:]:
+                if not rest.startswith("\t"):
+                    break
+                out.append(rest)
+            return out
+    return None
+
+
+# The recipes that check and write the fuses, line by line: no "-" that
+# ignores an error, no "|| true", no fixed value instead of the variables.
+RECIPES = {
+    "$(BUILD)/watchdog.checked": [
+        "\trm -f $(BUILD)/watchdog.hex $@",
+        "\tpython3 $(CHECK_BUILD) --objdump $(OBJDUMP) --elf $< $(FUSE_ARGS) "
+        "--requirements $(REQUIREMENTS)",
+        "\ttouch $@"],
+    "check-fuses": [
+        "\tpython3 $(CHECK_BUILD) --fuses-only $(FUSE_ARGS) "
+        "--requirements $(REQUIREMENTS)"],
+}
+FUSES_WRITE = ("\t$(AVRDUDE) -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m "
+               "-U efuse:w:$(EFUSE):m")
+FUSES_VERIFY = "-U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m"
+
+
 def self_test_wiring():
     """The script as a whole and its place in the Makefile: the exit code that
     stops make, and the targets that wait for it."""
@@ -426,6 +464,8 @@ def self_test_wiring():
                 ("fuses only, clean", FUSES, None, True),
                 ("fuses only, LFUSE 0x62", ("0x62", "0xCD", "0xFF"), None, False),
                 ("fuses only, EFUSE 0xFE", ("0xE2", "0xCD", "0xFE"), None, False),
+                ("fuses only, LFUSE E2 without 0x", ("E2", "0xCD", "0xFF"), None, False),
+                ("fuses only, LFUSE 0xE_2", ("0xE_2", "0xCD", "0xFF"), None, False),
                 ("program, clean", FUSES, disasm(), True),
                 ("program, LFUSE 0x62", ("0x62", "0xCD", "0xFF"), disasm(), False),
                 ("program, no wdr", FUSES, disasm(wdr_in=()), False)):
@@ -441,16 +481,22 @@ def self_test_wiring():
             ("flash-hang-test", "check-fuses")):
         if needed not in (prerequisites(makefile, target) or []):
             failed.append("Makefile: %s does not wait for %s" % (target, needed))
-    recipes = {"$(BUILD)/watchdog.checked": "--objdump $(OBJDUMP) --elf $< $(FUSE_ARGS)",
-               "check-fuses": "--fuses-only $(FUSE_ARGS)"}
-    for target, call in recipes.items():
-        block = makefile.split("\n" + target + ":", 1)
-        if len(block) != 2 or "python3 $(CHECK_BUILD) " + call not in \
-                block[1].split("\n\n", 1)[0]:
-            failed.append("Makefile: %s does not run the check" % target)
+    for target, lines in RECIPES.items():
+        if recipe(makefile, target) != lines:
+            failed.append("Makefile: the recipe of %s is not the check as "
+                          "written in RECIPES" % target)
+    fuses = recipe(makefile, "fuses") or []
+    if not fuses or fuses[0] != FUSES_WRITE or FUSES_VERIFY not in fuses[1]:
+        failed.append("Makefile: fuses does not write and read back "
+                      "$(LFUSE), $(HFUSE), $(EFUSE)")
+    if "VERIFY_FUSES = $(AVRDUDE) " + FUSES_VERIFY not in makefile:
+        failed.append("Makefile: VERIFY_FUSES does not compare "
+                      "$(LFUSE), $(HFUSE), $(EFUSE)")
+    if re.search(r"^\.IGNORE|MAKEFLAGS", makefile, re.M):
+        failed.append("Makefile: .IGNORE or MAKEFLAGS set")
     if "FUSE_ARGS = --lfuse $(LFUSE) --hfuse $(HFUSE) --efuse $(EFUSE)" not in makefile:
         failed.append("Makefile: FUSE_ARGS does not pass the three fuses")
-    return failed, 6 + 5 + 2 + 1
+    return failed, 8 + 5 + 2 + 3 + 1
 
 
 def self_test():
