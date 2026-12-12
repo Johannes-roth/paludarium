@@ -202,10 +202,11 @@ esp_err_t on_update(httpd_req_t* req) {
   return ESP_OK;
 }
 
-// E253: the running firmware carries a signature, so an update can be
-// checked against its key.
+// E253: the running firmware carries a signature and ESP-IDF checks every
+// update against its key. Without the check on update (settings from
+// sdkconfig.local, #416) a signature alone would let any image through.
 bool running_signed() {
-#if defined(CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME)
+#if defined(CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME) && defined(CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT)
   esp_image_sig_public_key_digests_t digests = {};
   return esp_secure_boot_get_signature_blocks_for_running_app(false, &digests) == ESP_OK &&
          digests.num_digests > 0;
