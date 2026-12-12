@@ -185,13 +185,16 @@ void print_failed(std::string_view event) {
 // FW-S07: set by the task of the loop with the first heartbeat.
 std::atomic<bool> first_heartbeat{false};
 
+// FW-S25: the note of a reset that FW-S25 asked for was there at this start
+// (main.cpp reads it). Set before the task is created, read only by it.
+bool started_after_restart = false;
+
 void loop_task(void*) {
   // #389: here, on the core of the loop. Without the output there is no
   // heartbeat, and the watchdog never enables (WD-04): the safe side. The
   // loop runs all the same and keeps the outputs off.
   if (!the_heartbeat.open()) print_failed("open");
-  // FW-S25: the note of a reset that FW-S25 asked for, read once and deleted.
-  const bool after_restart = restart_note::take();
+  const bool after_restart = started_after_restart;
   if (after_restart) print_mcp23017("restart_note", "found", 1);
   logic::mcp23017::Supervisor supervisor(mcp23017::driver(), mcp23017::bus_recovery(),
                                          the_shutdown, restart_note::note(), after_restart);
@@ -224,16 +227,16 @@ void loop_task(void*) {
 
 bool first_heartbeat_sent() { return first_heartbeat.load(); }
 
-void start() {
+void start(bool after_restart) {
+  started_after_restart = after_restart;
   // Without the task there is no heartbeat, and the watchdog never enables
   // (WD-04): the safe side.
   // FW-S06, FW-S08: on the second core, above every task of the firmware and
   // of lwIP (18), below the timer (22) and Wi-Fi (23) tasks of ESP-IDF, which
   // run on the first core.
   constexpr UBaseType_t kPriority = configMAX_PRIORITIES - 5;
-  // The stack: 4096 bytes for the loop, plus room for the NVS (restart_note).
-  // Reading the note at the start counts in `heartbeat first`, its write
-  // (FW-S25) only comes on a fault.
+  // The stack: 4096 bytes for the loop, plus room for the NVS: the note of
+  // FW-S25 (restart_note) is written in this task, only on a fault.
   constexpr std::uint32_t kStackBytes = 6144;
   if (xTaskCreatePinnedToCore(loop_task, "control_loop", kStackBytes, nullptr,
                               kPriority, nullptr, 1) != pdPASS) {

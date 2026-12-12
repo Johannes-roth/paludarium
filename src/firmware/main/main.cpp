@@ -10,7 +10,9 @@
 // (#236), another writes every step and press of the encoder (FW-H04, E59),
 // it only reads those pins. With a Wi-Fi in sdkconfig.local it connects after
 // the first heartbeat and sets the DS3231 with the time from the network
-// (FW-O13). In the display test (CONFIG_PAL_DISPLAY_TEST) it
+// (FW-O13). After the clock it writes the notice "Restart" with its reason
+// and the downtime and stores the time approx. every minute (FW-S21, FW-S04,
+// E255). In the display test (CONFIG_PAL_DISPLAY_TEST) it
 // then shows test images on keys (README "Display test"), in the MCP23017
 // test (CONFIG_PAL_MCP23017_TEST) it switches the output of the CO2 valve on
 // and restarts (README "MCP23017 test").
@@ -34,6 +36,8 @@
 #include "mcp23017.h"
 #include "mcp23017_test.h"
 #include "net.h"
+#include "restart_note.h"
+#include "restart_notice.h"
 
 namespace {
 
@@ -138,12 +142,16 @@ extern "C" void app_main(void) {
   mcp23017::print_set_up(mcp23017_ok);
   mcp23017::print_reading(mcp23017::driver().read_and_compare());
 
+  // FW-S25: the note of a reset that FW-S25 asked for, read once and
+  // deleted, before the loop needs it. It counts in `heartbeat first`.
+  [[maybe_unused]] const bool i2c_note = restart_note::take();
+
   // FW-S07: the loop and its heartbeat before everything that can take time
   // (matrix, later Wi-Fi and Matter). Also in the display test, which uses
   // its load to show FW-S08 (README). Not in the MCP23017 test: it uses the
   // driver itself and restarts on purpose.
 #ifndef CONFIG_PAL_MCP23017_TEST
-  control_loop::start();
+  control_loop::start(i2c_note);
 #endif
 
   // Lowest priority above idle: the line can wait, nothing else may. The
@@ -156,6 +164,12 @@ extern "C" void app_main(void) {
   encoder::start();
   // FW-S28: the DS3231 on the second bus, which never touches the loads.
   rtc::start();
+  // FW-S21, FW-S04: the notice "Restart" with the time of the DS3231, and the
+  // time stored approx. every minute (E255). Not in the MCP23017 test, which
+  // restarts on purpose every few seconds.
+#ifndef CONFIG_PAL_MCP23017_TEST
+  restart_notice::start(i2c_note);
+#endif
   // FW-O13: Wi-Fi and the time from the network, after the first heartbeat
   // (FW-S07). Normal firmware only.
   net::start();
