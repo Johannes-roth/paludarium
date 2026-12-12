@@ -14,12 +14,22 @@
 #include "logic/control_loop.h"
 #include "mcp23017.h"
 #include "pins.h"
+#include "sdkconfig.h"
+#include "update.h"
 
 namespace control_loop {
 
 namespace {
 
 using logic::control_loop::kHeartbeatPulseUs;
+
+#ifdef CONFIG_PAL_UPDATE_TEST_PULSE_1MS
+// FW-S23, breadboard only (README "Update tests"): pulses of 1 ms, which the
+// watchdog does not count (WD-01).
+constexpr std::uint32_t kPulseUs = 1'000;
+#else
+constexpr std::uint32_t kPulseUs = kHeartbeatPulseUs;
+#endif
 
 class EspClock final : public logic::control_loop::Clock {
  public:
@@ -72,10 +82,10 @@ class RmtHeartbeat final : public logic::control_loop::HeartbeatPin {
 
  private:
   static constexpr std::uint32_t kTicksPerSecond = 1'000'000;  // 1 tick = 1 µs
-  static_assert(kHeartbeatPulseUs < (1u << 15), "the length must fit into one RMT symbol");
+  static_assert(kPulseUs < (1u << 15), "the length must fit into one RMT symbol");
   // High for the pulse, then Low (one tick, the end level holds it). In RAM,
   // not in the flash: RMT reads it while the flash may be busy.
-  rmt_symbol_word_t pulse_ = {{static_cast<std::uint16_t>(kHeartbeatPulseUs), 1, 1, 0}};
+  rmt_symbol_word_t pulse_ = {{static_cast<std::uint16_t>(kPulseUs), 1, 1, 0}};
   rmt_channel_handle_t channel_ = nullptr;
   rmt_encoder_handle_t encoder_ = nullptr;
   bool open_ = false;
@@ -139,6 +149,8 @@ void loop_task(void*) {
   for (;;) {
     wait_until(loop.next_cycle_us());
     const logic::control_loop::Cycle cycle = loop.run_cycle();
+    // FW-S23: after an update, whether the new firmware may mark itself.
+    update::after_cycle(cycle, the_clock.now_us());
     if (cycle.heartbeat) {
       if (!any_heartbeat) {
         first_heartbeat.store(true);
