@@ -4,9 +4,10 @@
 // that hangs, or that leaves out the MCP23017 while it is part of the cycle,
 // sends none, and the watchdog removes the enable (WD-02).
 //
-// What the rules of section S decide comes with their issues. Until then the
-// cycle keeps every load off and the circulation pump on, the state of the
-// set-up (FW-S05).
+// What the rules of section S decide comes with their issues. So far the
+// cycle opens the CO2 valve within the CO2 time of the day plan (FW-O02)
+// while the main switch is on (FW-S14), and keeps every other load off and
+// the circulation pump on, the state of the set-up (FW-S05).
 //
 // An I²C error or a deviation of the MCP23017 goes through FW-S25
 // (logic/mcp23017_supervisor.h). Once it is handled the cycle counts as
@@ -63,6 +64,19 @@ class EnablePin {
   ~EnablePin() = default;
 };
 
+// FW-O02: the day plan (logic/day_plan.h), as the loop asks it. Another task
+// keeps it up to date; the loop only reads the end of the CO2 time.
+class Co2Plan {
+ public:
+  // The end of the CO2 time as a time since the start, in microseconds (the
+  // clock of Clock). The valve may be open only before it; 0 when it should
+  // be closed.
+  virtual std::uint64_t co2_open_until_us() = 0;
+
+ protected:
+  ~Co2Plan() = default;
+};
+
 // Why a cycle was not complete (FW-S06).
 enum class Incomplete : std::uint8_t {
   kNo,
@@ -92,6 +106,9 @@ struct Cycle {
   // with attach_main_switch()).
   logic::main_switch::Events main_switch;
   bool enable = false;
+  // FW-O02, FW-S14: the output of the CO2 valve (GPA0) was written High in
+  // this cycle: the valve should be open (the target of FW-S29).
+  bool co2_open = false;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
   // Complete, but the heartbeat pin did not take the pulse.
@@ -112,6 +129,10 @@ class ControlLoop {
     enable_pin_ = &pin;
   }
 
+  // FW-O02: the CO2 valve follows the plan. Without this call, and without
+  // attach_main_switch(), it stays closed.
+  void attach_co2(Co2Plan& plan) { co2_plan_ = &plan; }
+
   // When the next cycle may start: kHeartbeatPeriodUs after the start of the
   // last cycle or after the last heartbeat, whichever came later. 0 before
   // the first cycle.
@@ -129,7 +150,9 @@ class ControlLoop {
   HeartbeatPin& heartbeat_;
   logic::main_switch::MainSwitch* main_switch_ = nullptr;
   EnablePin* enable_pin_ = nullptr;
+  Co2Plan* co2_plan_ = nullptr;
   void evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last);
+  bool co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us);
   std::uint32_t heartbeats_sent_ = 0;
   std::uint64_t first_heartbeat_us_ = 0;
   bool started_ = false;
