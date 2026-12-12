@@ -96,7 +96,8 @@ Output MainSwitch::update(const Inputs& in) {
     }
   } else if (state_ == State::kStep2) {
     // FW-S13 step 2: GPIO15 was on since the last cycle, off again now,
-    // before the heartbeat of this cycle.
+    // before the heartbeat of this cycle. Without a usable reading step 2
+    // is left out (E258).
     if (!usable) {
       ev.skipped |= step_bit(2);
       ev.incomplete = true;
@@ -166,7 +167,7 @@ Output MainSwitch::update(const Inputs& in) {
         since_us_ = in.now_us;
         enable = false;
       } else {
-        // E9: +12V_SW was never up, step 5 cannot test its removal.
+        // E258, E9: +12V_SW was never up, step 5 cannot test its removal.
         end(ev, step_bit(5));
       }
     }
@@ -187,7 +188,7 @@ Output MainSwitch::update(const Inputs& in) {
   // off, whatever the state.
   if (kept_off || in.locked) enable = false;
 
-  // E142: the log entry at most once per start.
+  // E142, E258: the log entry at most once per start.
   if (ev.incomplete) {
     if (incomplete_written_) ev.incomplete = false;
     incomplete_written_ = true;
@@ -200,7 +201,7 @@ Output MainSwitch::update(const Inputs& in) {
 
 void MainSwitch::track_on(const Inputs& in, bool enable, Events& ev) {
   // FW-S14: GPIO15 on and GPB3 "enabled", both without a break. A reading
-  // that cannot be used counts as a break: whether the enable is there is
+  // that cannot be used counts as a break (E258): whether the enable is there is
   // not known then. Only after the self-test (FW-S13: before loads).
   const bool both = state_ == State::kOperation && enable && in.watchdog_enables.has_value() &&
                     *in.watchdog_enables;
