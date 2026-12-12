@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: "Program of the watchdog (ATtiny85) in code: how the folder is laid out (main.c with the registers, the logic without registers, unit tests with a simulated clock, the pin header generated from the connection table, fuses in the Makefile), how a tick works, how the lockout is stored in the EEPROM, how the internal watchdog timer guards the program and how its test builds for the breadboard work, and what the program does (heartbeat, enable, reset of the ESP32, lockout and clearing it)."
+description: "Program of the watchdog (ATtiny85) in code: how the folder is laid out (main.c with the registers, the logic without registers, unit tests with a simulated clock, the pin header generated from the connection table, fuses in the Makefile, the check of the built program against WD-09 and WD-13), how a tick works, how the lockout is stored in the EEPROM, how the internal watchdog timer guards the program and how its test builds for the breadboard work, and what the program does (heartbeat, enable, reset of the ESP32, lockout and clearing it)."
 decisions: [E45, E75, E145, E199, E222, E225, E240, E241, E242, E243, E244, E245, E246]
 ---
 # Watchdog
@@ -17,7 +17,8 @@ The program of the ATtiny85, plain C with avr-gcc and avr-libc, without an Ardui
 | `test/wd_logic_test.cpp` | Unit tests of the logic with GoogleTest and a simulated clock, every test named after its requirement (`WD_01_…`) |
 | `test/pins_header_test.py` | Checks `pins.h` against the connection rows |
 | `pins.h` | Generated from the connection table by `src/firmware/tools/gen_pins.py` (#256), not edited by hand |
-| `Makefile` | Build, unit tests, size, the fuses of WD-09 with writing, reading back and checking before flashing, and the test builds of WD-13 |
+| `tools/check_build.py` | Checks the built program against the rows of WD-09 and WD-13 before the hex is written (#378), with a self-test in `make test` |
+| `Makefile` | Build, the check of the built program, unit tests, size, the fuses of WD-09 with writing, reading back and checking before flashing, and the test builds of WD-13 |
 
 ## How a tick works
 
@@ -44,6 +45,8 @@ An ATtiny that got the fuses before WD-13 (high 0xDD, without WDTON) no longer m
 ## The watchdog timer of the ATtiny
 
 If the program of the ATtiny itself hangs, its internal watchdog timer resets it after approx. 250 ms (WD-13, E242). The fuse WDTON keeps the timer on from every start, so no faulty program can switch it off. The first step of `main()` sets the time to 250 ms, with a reset and without its interrupt, and writes the bit WDE with it, so that the timer also runs on an ATtiny whose fuse was forgotten. It does not use `wdt_enable()` of avr-libc, which also feeds the timer.
+
+`make` checks the built program before it writes `build/watchdog.hex` (#378): exactly one `wdr`, in `main()`, the first two writes of `main()` set WDTCR to WDCE | WDE and then to WDE with the time of WD-13 (0x18, 0x0C), and HFUSE of the Makefile equals the high fuse built from the row of WD-09. It reads the rows of the requirements, not the constants of the code, so a later change that breaks one of these points stops the build and `make flash` has nothing to write. `make fuses` checks HFUSE against the row of WD-09 before it writes the fuses. The check does not see where in `main()` the `wdr` sits (after the logic and the outputs, not while waiting): that and the rest of WD-13 are still proved by the review of the code and the breadboard.
 
 The timer is fed at one place only: at the end of the main loop, once per tick, after the logic, the outputs and the EEPROM. Waiting for the next tick does not feed it, so a time base that stopped resets the ATtiny as well as a loop that never ends. After the reset the ATtiny starts as after power-on: both outputs Low, the enable only after 3 valid heartbeats, a stored lockout stays, the counter of interventions is lost (it is in RAM, WD-07). The pull-down at the base of the transistor holds the main switch off while the pins are open (E74). Such a reset is not counted and not stored.
 

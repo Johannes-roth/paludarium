@@ -232,7 +232,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | Wartung starten | Start maintenance | Menu entry on the device and button in the web app. In a notification only with a native app (idea for later) |
 | Wasser im Gerät | Water in device | Example of an unambiguous label on the device (E113) |
 | Watchdog gibt nicht frei | Watchdog does not enable | Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195) |
-| Watchdog gibt ohne Herzschlag frei | Watchdog enables without heartbeats | Warning if GPB3 shows the enable before the first heartbeat after power-on, or in the full self-test (E249) |
+| Watchdog gibt ohne Herzschlag frei | Watchdog enables without heartbeats | Warning if GPB3 shows the enable before the first heartbeat after power-on, or in the full self-test before the first heartbeat or approx. 5 s into the pause of the heartbeats (E249, E250) |
 | Weiterlaufen | Keep running | Rejected button of the earlier popup (V41) |
 | Weiterschlafen | Sleep in | Shortcut on the iPhone that resets the day start (E209, [FW-O03](../software_design/requirements/firmware.md#fw-o03)) |
 | Zurück | Back | Entry at the left end stop of menu and component test |
