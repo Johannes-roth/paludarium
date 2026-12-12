@@ -218,11 +218,15 @@ def register_value(main, index):
                      "from an ldi right before it" % main[index][1])
 
 
-def written_register(mnemonic, operands):
-    """The register an instruction of the frame writes, or None."""
-    if mnemonic in ("in", "ldi", "sbiw", "subi", "sbci"):
-        return [o.strip() for o in operands.split(",")][0]
-    return None
+def written_registers(mnemonic, operands):
+    """The registers an instruction of the frame writes. sbiw writes the
+    pair: r28 and r29, with the carry into r29."""
+    reg = [o.strip() for o in operands.split(",")][0]
+    if mnemonic == "sbiw":
+        return {reg, "r%d" % (int(reg[1:]) + 1)}
+    if mnemonic in ("in", "ldi", "subi", "sbci"):
+        return {reg}
+    return set()
 
 
 def frame_instruction_ok(main, j):
@@ -242,9 +246,10 @@ def frame_instruction_ok(main, j):
             return True
         if io == SREG_IO:
             # Only the value read from SREG before: the frame puts back the
-            # interrupt flag as it was (off after a reset).
+            # interrupt flag as it was (off after a reset). A register main()
+            # has not written still holds what it held before a reset.
             for k in range(j - 1, -1, -1):
-                if written_register(main[k][2], main[k][3]) == ops[1]:
+                if ops[1] in written_registers(main[k][2], main[k][3]):
                     return (main[k][2] == "in"
                             and int(main[k][3].split(",")[1], 0) == SREG_IO)
             return False
@@ -544,6 +549,12 @@ def self_test():
                        "  bd:\t0f be       \tout\t0x3f, r0\t; 63"), False),
         ("sbiw on another register before the setup",
          disasm(before="  bd:\t11 97       \tsbiw\tr26, 0x01"), False),
+        ("SREG from a register main() has not written",
+         disasm(before="  bd:\t8f bf       \tout\t0x3f, r24\t; 63"), False),
+        ("SREG from r29 after sbiw on the pair",
+         disasm(before="  bd:\tdf b7       \tin\tr29, 0x3f\t; 63\n"
+                       "  bd:\t21 97       \tsbiw\tr28, 0x01\n"
+                       "  bd:\tdf bf       \tout\t0x3f, r29\t; 63"), False),
     ]
     failed = 0
     for name, text, ok in cases:
