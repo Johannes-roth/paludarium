@@ -129,10 +129,17 @@ bool store_time(std::int64_t utc_s) {
 
 // E255 (1): approx. every minute while the time is valid. A line only when a
 // store fails or works again, so that the console stays quiet.
+// The result of the store at the start, set before the task starts, so that
+// the first store that works after a failed one writes "ok=1".
+bool g_start_ok = true;
+
 void store_task(void*) {
-  bool ok = true;
+  bool ok = g_start_ok;
   for (;;) {
     vTaskDelay(pdMS_TO_TICKS(lr::kStoreIntervalS * 1000));
+    // The time from the DS3231, not from the crystal of the ESP32, which
+    // drifts without a network (E255 (1)).
+    rtc::refresh_from_ds3231();
     std::int64_t now = 0;
     if (!rtc::now_utc(now)) continue;
     const bool stored = store_time(now);
@@ -182,7 +189,8 @@ void start(bool i2c_note) {
 
   // E255 (1): once now, so that a restart within the next minute counts from
   // here, then approx. every minute.
-  if (found.time_valid && !store_time(found.now_utc_s)) print_failed("time_store");
+  g_start_ok = !found.time_valid || store_time(found.now_utc_s);
+  if (!g_start_ok) print_failed("time_store_start");
   // Lowest priority above idle, as the line of the found.
   if (xTaskCreate(store_task, "time_store", 3072, nullptr, 1, nullptr) != pdPASS) {
     print_failed("task");

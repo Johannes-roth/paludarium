@@ -150,6 +150,22 @@ TEST(RestartNotice, FW_S21_a_new_core_dump_after_a_reported_one_is_reported) {
   EXPECT_EQ(d.reported_checksum, kDumpB);
 }
 
+TEST(RestartNotice, FW_S21_core_dump_with_checksum_0_and_nothing_reported_is_reported) {
+  // No checksum in the NVS yet: its value 0 must not count as a reported
+  // core dump with the checksum 0.
+  Start s = plain();
+  s.core_dump = true;
+  s.core_dump_checksum = 0;
+  s.reported = false;
+  s.reported_checksum = 0;
+  const Notice n = decide(s);
+  EXPECT_TRUE(n.give);
+  EXPECT_EQ(n.reason, Reason::kCrash);
+  EXPECT_TRUE(n.from_core_dump);
+  EXPECT_TRUE(n.mark_reported);
+  EXPECT_EQ(n.checksum_to_mark, 0u);
+}
+
 // --- Planned restarts give none (E255 (3)) --------------------------------
 
 TEST(RestartNotice, FW_S21_update_and_full_self_test_give_none) {
