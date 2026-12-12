@@ -597,7 +597,13 @@ TEST(DayPlan, FW_O13_settings_outside_the_clock_are_not_taken) {
   minute.quiet_minute = 60;
   Settings negative;
   negative.fallback_minute = -1;
-  for (const Settings& s : {hour, minute, negative}) {
+  Settings no_light;
+  no_light.light_seconds = 0;
+  Settings co2_longer;
+  co2_longer.co2_before_light_off_seconds = co2_longer.light_seconds + 1;
+  Settings co2_negative;
+  co2_negative.co2_before_light_off_seconds = -1;
+  for (const Settings& s : {hour, minute, negative, no_light, co2_longer, co2_negative}) {
     DayPlan plan(berlin(), store, s);
     EXPECT_TRUE(plan.settings_rejected());
     // The starting values apply: the day starts at 10:00.

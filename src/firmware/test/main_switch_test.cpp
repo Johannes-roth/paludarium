@@ -1027,3 +1027,45 @@ TEST(MainSwitch, FW_O02_without_a_plan_the_co2_valve_stays_closed) {
     EXPECT_FALSE(chip.drives_high(kGpa0Co2));
   }
 }
+
+TEST(MainSwitch, FW_S17_FW_S25_confirmed_deviation_set_up_again_keeps_the_co2_valve_closed) {
+  // A deviation that its repeat confirms: FW-S25 switches the main switch
+  // off and sets the MCP23017 up again, the reading after it is usable and
+  // still shows the enable. The valve must stay closed in this cycle (off
+  // wins), although the main switch counted as on in the last one.
+  Rig r;
+  r.co2_plan.until_us = 3'600'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.next().co2_open);
+  r.chip.disturb(IODIRA, 0xFF);
+  const Cycle c = r.next();
+  ASSERT_TRUE(c.mcp.main_switch_off);
+  ASSERT_TRUE(c.mcp.usable);
+  EXPECT_FALSE(c.co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+}
+
+TEST(MainSwitch, FW_S25_co2_target_is_closed_after_a_write_that_fails_twice) {
+  // Both writes of the outputs fail: FW-S25 confirms the error and sets every
+  // output off. The cycle then reports the valve as closed (the target of
+  // FW-S29), as it is.
+  Rig r;
+  r.co2_plan.until_us = 3'600'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.next().co2_open);
+  SimulatedMcp23017 probe;
+  Mcp23017 probe_driver(probe);
+  ASSERT_TRUE(probe_driver.set_up());
+  const int t = probe.transfers;
+  probe_driver.read_and_compare();
+  const int reading = probe.transfers - t;
+  const int write_at = r.chip.transfers + reading;
+  r.chip.failing_transfers = {write_at, write_at + 2};
+  const Cycle c = r.next();
+  ASSERT_TRUE(c.write_failed);
+  ASSERT_TRUE(c.after_write.main_switch_off);
+  EXPECT_FALSE(c.co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+}

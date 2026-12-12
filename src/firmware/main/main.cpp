@@ -4,7 +4,7 @@
 // So far the program sets up the MCP23017 with all loads off (FW-S05), writes
 // what it found to the serial console and starts the LED matrix dark (FW-H05).
 // Then the control loop runs: in every cycle it reads the MCP23017 (FW-S27),
-// keeps every load off and sends the heartbeat on GPIO16 (FW-S06). At the
+// sets the outputs and sends the heartbeat on GPIO16 (FW-S06). At the
 // start it tests the main switch in the five steps of MA3 and then switches
 // GPIO15 on (FW-S13, FW-S14). The CO2 valve opens within the CO2 time of the
 // day plan while the main switch is on (FW-O01, FW-O02); no other load is
