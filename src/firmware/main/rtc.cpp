@@ -181,12 +181,15 @@ void format_time(char (&out)[20], int year, int month, int day, int hour, int mi
 }
 
 // FW-S26: one warning line per error.
-void report_bus_errors() {
-  if (!g_bus.take_warning()) return;
+void print_bus_warning(std::uint32_t errors) {
   logic::ConsoleLine line(uptime_ms(), "alarm", "raise");
   line.add("level", "warning").add("id", "i2c2_error").add("errors",
-                                                            static_cast<std::int64_t>(g_bus.errors()));
+                                                            static_cast<std::int64_t>(errors));
   print_line(line);
+}
+
+void report_bus_errors() {
+  if (g_bus.take_warning()) print_bus_warning(g_bus.errors());
 }
 
 void print_start(const lr::Ds3231Reading& reading, bool nvs_ok) {
@@ -307,10 +310,15 @@ void network_time() {
   time.second = fields.second;
   bool set = false;
   bool valid = false;
+  bool warning = false;
+  std::uint32_t errors = 0;
   {
+    // The warning is taken under the lock too: later tasks use the bus.
     Locked locked;
     set = lr::take_network_time(g_bus, g_state, time);
     valid = g_state.valid();
+    warning = g_bus.take_warning();
+    errors = g_bus.errors();
   }
   char text[20];
   format_time(text, fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second);
@@ -327,7 +335,7 @@ void network_time() {
   }
   line.add("set", static_cast<std::int64_t>(set)).add("valid", static_cast<std::int64_t>(valid));
   print_line(line);
-  report_bus_errors();
+  if (warning) print_bus_warning(errors);
 }
 
 }  // namespace rtc

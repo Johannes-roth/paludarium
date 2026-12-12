@@ -78,6 +78,25 @@ TEST(LocalTime, FW_O13_other_forms_of_posix) {
   EXPECT_EQ(offset_at(tz, utc(2027, 3, 14, 7, 0)), -4 * 3600);
 }
 
+TEST(LocalTime, FW_O13_summer_time_across_the_turn_of_the_year) {
+  // Sydney: summer time from the first Sunday of October (02:00 AEST) to
+  // the first Sunday of April (03:00 AEDT), over the turn of the year.
+  TimeZone tz;
+  ASSERT_TRUE(parse("AEST-10AEDT,M10.1.0,M4.1.0/3", tz));
+  EXPECT_EQ(offset_at(tz, utc(2027, 1, 15, 12, 0)), 11 * 3600);
+  EXPECT_EQ(offset_at(tz, utc(2027, 7, 1, 12, 0)), 10 * 3600);
+  // 04.04.2027 03:00 AEDT = 03.04.2027 16:00 UTC: back to AEST.
+  EXPECT_EQ(offset_at(tz, utc(2027, 4, 3, 16, 0) - 1), 11 * 3600);
+  EXPECT_EQ(offset_at(tz, utc(2027, 4, 3, 16, 0)), 10 * 3600);
+  // 03.10.2027 02:00 AEST = 02.10.2027 16:00 UTC: forward to AEDT.
+  EXPECT_EQ(offset_at(tz, utc(2027, 10, 2, 16, 0) - 1), 10 * 3600);
+  EXPECT_EQ(offset_at(tz, utc(2027, 10, 2, 16, 0)), 11 * 3600);
+  EXPECT_EQ(offset_at(tz, utc(2027, 12, 31, 20, 0)), 11 * 3600);
+  // 02:30 does not exist on 03.10.2027: at the end of the gap, 03:00 AEDT.
+  EXPECT_EQ(next_clock_time(tz, 2, 30, WhenMissing::kAtEnd, utc(2027, 10, 2, 15, 0)),
+            utc(2027, 10, 2, 16, 0));
+}
+
 TEST(LocalTime, FW_O13_utc_fields_and_back) {
   const UtcSeconds t = from_utc_fields(2027, 3, 28, 1, 2, 3);
   const LocalTime f = utc_fields(t);

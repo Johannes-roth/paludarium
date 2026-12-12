@@ -104,7 +104,7 @@ A mode of the firmware for the breadboard (issue [#338](https://github.com/Johan
 
 It runs without the control loop and sends no heartbeat: it uses the driver itself and restarts on purpose.
 
-**Switching it on:** a file `sdkconfig.local` with the single line `CONFIG_PAL_MCP23017_TEST=y`, then as in the display test: delete `sdkconfig`, build and flash. **Back:** delete both files, build and flash. It excludes the display test.
+**Switching it on:** a file `sdkconfig.local` with the single line `CONFIG_PAL_MCP23017_TEST=y`, then as in the display test: delete `sdkconfig`, build and flash. **Back:** delete both files, build and flash (with a Wi-Fi of the normal firmware in it: put its two lines back into `sdkconfig.local` instead of deleting it, [below](#wi-fi-and-the-time-from-the-network)). It excludes the display test.
 
 It repeats by itself: 3 s with GPA0 Low, 3 s with GPA0 High, then a software restart with GPA0 still High. The start sets up the MCP23017, waits 2 s (only in this test, so that the eye can tell the two apart) and goes on with `boot start`.
 
@@ -112,7 +112,7 @@ It repeats by itself: 3 s with GPA0 Low, 3 s with GPA0 High, then a software res
 
 A mode of the firmware for the breadboard (issues [#261](https://github.com/Johannes-roth/paludarium/issues/261), [#269](https://github.com/Johannes-roth/paludarium/issues/269), [#176](https://github.com/Johannes-roth/paludarium/issues/176)), not for the device. It shows the test images of the Arduino sketch [`src/breadboard/display_test/`](../breadboard/display_test/README.md) and takes single keys over the serial console. It drives the matrix and, as the normal firmware, the heartbeat (FW-S06), no load and no main switch. The MCP23017 is set up at the start as always, with all loads off (FW-S05), and read by the control loop. With the load `w` it shows on GPIO16 whether Wi-Fi, BLE and the writes to the NVS hold up the heartbeat (FW-S08, issue [#339](https://github.com/Johannes-roth/paludarium/issues/339)): a gap shows on a logic analyzer, an I²C error during a write to the flash as `heartbeat stop reason=mcp23017_reading`. The ATtiny must not be in its socket (E114).
 
-**Switching it on:** copy `sdkconfig.local.example` to `sdkconfig.local`, put in the name and password of the Wi-Fi (without Wi-Fi the test runs without the Wi-Fi load), delete `sdkconfig`, build and flash ([`src/CLAUDE.md`](../CLAUDE.md#commands)). **Back to the normal firmware:** delete `sdkconfig.local` and `sdkconfig`, build and flash. `sdkconfig.local` is not in Git, so the password stays on the computer.
+**Switching it on:** copy `sdkconfig.local.example` to `sdkconfig.local`, put in the name and password of the Wi-Fi (without Wi-Fi the test runs without the Wi-Fi load), delete `sdkconfig`, build and flash ([`src/CLAUDE.md`](../CLAUDE.md#commands)). **Back to the normal firmware:** delete `sdkconfig.local` and `sdkconfig`, build and flash; for its Wi-Fi write a new `sdkconfig.local` with only its two lines ([below](#wi-fi-and-the-time-from-the-network)). `sdkconfig.local` is not in Git, so the password stays on the computer.
 
 At the start it shows image 6 at 4 OE clocks. Keys, in the monitor of `idf.py` ([`src/CLAUDE.md`](../CLAUDE.md#commands)), each without Enter:
 
