@@ -12,6 +12,11 @@ Makefile that breaks the watchdog timer or a fuse stops the build:
   they are the first writes of main() to an I/O register apart from the stack
   pointer and SREG of its start: first WDCE | WDE (the timed sequence of the
   datasheet), then WDE with the time of WD-13 and without WDIE.
+- WD-13 "as its first step" (#385): before these two writes main() runs only
+  the frame the compiler puts at its start (push, in, sbiw/subi/sbci on the
+  frame pointer, cli, rcall .+0, ldi, out to SPL/SPH, and out to SREG of the
+  value read from it). Every call, jump, branch, sei or other write there
+  fails the check.
 - WD-09: HFUSE of the Makefile equals the high fuse built bit by bit from the
   row of WD-09 (and EESAVE from E244).
 - WD-09, WD-10: LFUSE equals the low fuse built from the rows: internal
@@ -71,6 +76,10 @@ SELFPRGEN = 0
 # Writes of the start of main() that are not the program's own: the frame of
 # main() sets the stack pointer and SREG.
 FRAME_IO = {0x3D, 0x3E, 0x3F}  # SPL, SPH, SREG
+SREG_IO = 0x3F
+# What the frame of main() may run before the watchdog timer is set (#385):
+# nothing that jumps, calls, enables interrupts or writes elsewhere.
+FRAME_POINTER = {"r28", "r29"}
 
 
 class CheckError(Exception):
@@ -209,6 +218,47 @@ def register_value(main, index):
                      "from an ldi right before it" % main[index][1])
 
 
+def written_register(mnemonic, operands):
+    """The register an instruction of the frame writes, or None."""
+    if mnemonic in ("in", "ldi", "sbiw", "subi", "sbci"):
+        return [o.strip() for o in operands.split(",")][0]
+    return None
+
+
+def frame_instruction_ok(main, j):
+    """Whether main[j], before the watchdog timer is set, is part of the
+    frame the compiler puts at the start of main()."""
+    _, _, mnemonic, operands = main[j]
+    ops = [o.strip() for o in operands.split(",")]
+    if mnemonic in ("push", "in", "ldi", "cli"):
+        return True
+    if mnemonic in ("sbiw", "subi", "sbci"):
+        return ops[0] in FRAME_POINTER
+    if mnemonic == "rcall":
+        return ops[0].split()[0] == ".+0"  # room on the stack, no call
+    if mnemonic == "out":
+        io = io_write(mnemonic, operands)
+        if io in (0x3D, 0x3E):
+            return True
+        if io == SREG_IO:
+            # Only the value read from SREG before: the frame puts back the
+            # interrupt flag as it was (off after a reset).
+            for k in range(j - 1, -1, -1):
+                if written_register(main[k][2], main[k][3]) == ops[1]:
+                    return (main[k][2] == "in"
+                            and int(main[k][3].split(",")[1], 0) == SREG_IO)
+            return False
+    return False
+
+
+def check_before_setup(main, first):
+    """WD-13 "as its first step": errors for what main() runs before its
+    first write to WDTCR, apart from its frame."""
+    return ["WD-13: main() runs \"%s\" at 0x%x before it sets the watchdog "
+            "timer" % (("%s %s" % main[j][2:4]).strip(), main[j][1])
+            for j in range(first) if not frame_instruction_ok(main, j)]
+
+
 def check_disassembly(text, wdtcr_values):
     insns = parse_disassembly(text)
     if not any(f == "main" for f, _, _, _ in insns):
@@ -236,6 +286,7 @@ def check_disassembly(text, wdtcr_values):
         errors.append("WD-13: the first two writes of main() to an I/O register "
                       "are not two outs to WDTCR right after each other")
     else:
+        errors += check_before_setup(main, first[0])
         try:
             values = [register_value(main, k) for k in first]
             if values != wdtcr_values:
@@ -294,7 +345,7 @@ ROWS = (
 
 
 def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
-           after="", in_vector=""):
+           after="", in_vector="", before=""):
     lines = ["00000000 <__vectors>:", "   0:\t0e c0       \trjmp\t.+28"]
     for f in ("__vector_5",):
         lines += ["00000040 <%s>:" % f, "  40:\t1f 92       \tpush\tr1"]
@@ -302,11 +353,21 @@ def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
             lines.append("  42:\ta8 95       \twdr")
         if in_vector:
             lines.append(in_vector)
+    # The start of main() as avr-gcc builds it: its frame.
     lines += ["000000aa <main>:",
+              "  aa:\tcf 93       \tpush\tr28",
+              "  ac:\tdf 93       \tpush\tr29",
+              "  ae:\tcd b7       \tin\tr28, 0x3d\t; 61",
+              "  b0:\tde b7       \tin\tr29, 0x3e\t; 62",
+              "  b2:\te1 97       \tsbiw\tr28, 0x31\t; 49",
+              "  b4:\t0f b6       \tin\tr0, 0x3f\t; 63",
               "  b6:\tf8 94       \tcli",
               "  b8:\tde bf       \tout\t0x3e, r29\t; 62",
-              "  bc:\tcd bf       \tout\t0x3d, r28\t; 61",
-              "  be:\t88 e1       \tldi\tr24, 0x%02X\t; 1" % wdtcr[0],
+              "  ba:\t0f be       \tout\t0x3f, r0\t; 63",
+              "  bc:\tcd bf       \tout\t0x3d, r28\t; 61"]
+    if before:
+        lines.append(before)
+    lines += ["  be:\t88 e1       \tldi\tr24, 0x%02X\t; 1" % wdtcr[0],
               "  c0:\t9c e0       \tldi\tr25, 0x%02X\t; 2" % wdtcr[1]]
     if between:
         lines.append(between)
@@ -413,6 +474,30 @@ def self_test():
          disasm(in_vector="  44:\t81 bd       \tout\t0x21, r24\t; 33"), False),
         ("write with sts",
          disasm(after="  c8:\t80 93 41 00 \tsts\t0x0041, r24"), False),
+        # #385: before the watchdog timer is set only the frame.
+        ("room on the stack with rcall .+0",
+         disasm(before="  bd:\t00 d0       \trcall\t.+0      \t; 0xc0 <main+0x16>"), True),
+        ("bigger frame with subi and sbci",
+         disasm(before="  bd:\tc0 56       \tsubi\tr28, 0x60\n"
+                       "  bd:\td0 40       \tsbci\tr29, 0x00"), True),
+        ("call before the setup",
+         disasm(before="  bd:\t37 d0       \trcall\t.+110    \t; 0x12c <helper>"), False),
+        ("long call before the setup",
+         disasm(before="  bd:\t0e 94 96 00 \tcall\t0x12c\t; 0x12c <helper>"), False),
+        ("jump before the setup",
+         disasm(before="  bd:\t01 c0       \trjmp\t.+2      \t; 0xc0 <main+0x16>"), False),
+        ("branch before the setup",
+         disasm(before="  bd:\te1 f7       \tbrne\t.-8      \t; 0xb6 <main+0xc>"), False),
+        ("sei before the setup", disasm(before="  bd:\t78 94       \tsei"), False),
+        ("st before the setup", disasm(before="  bd:\t1d 92       \tst\tX+, r1"), False),
+        ("SREG from ldi before the setup",
+         disasm(before="  bd:\t80 e8       \tldi\tr24, 0x80\t; 128\n"
+                       "  bd:\t8f bf       \tout\t0x3f, r24\t; 63"), False),
+        ("SREG from r0 read from another register",
+         disasm(before="  bd:\t0e b6       \tin\tr0, 0x3e\t; 62\n"
+                       "  bd:\t0f be       \tout\t0x3f, r0\t; 63"), False),
+        ("sbiw on another register before the setup",
+         disasm(before="  bd:\t11 97       \tsbiw\tr26, 0x01"), False),
     ]
     failed = 0
     for name, text, ok in cases:
