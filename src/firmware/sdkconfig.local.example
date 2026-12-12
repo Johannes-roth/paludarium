@@ -9,3 +9,7 @@ CONFIG_PAL_TEST_WIFI_PASSWORD="password"
 CONFIG_BT_CONTROLLER_ONLY=y
 # The settings of FW-S09, FW-S18 and FW-H02 come from sdkconfig.defaults and
 # must not be changed here: the build checks them (tools/check_config.py).
+# Updates over Wi-Fi (README "Updates over Wi-Fi", E253) need, in the
+# sdkconfig.local of the normal firmware: CONFIG_PAL_UPDATE_KEY,
+# CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y and CONFIG_SECURE_BOOT_SIGNING_KEY
+# with the path of the signing key outside the repo.

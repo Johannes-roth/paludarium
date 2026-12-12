@@ -18,6 +18,8 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 | Pin headers of firmware and watchdog after a change to the connection table | root of the repo | `python3 src/firmware/tools/gen_pins.py` (after `hardware_design/assembly_plan/build.py`, commit both; `--check` only checks) |
 | Build the firmware | `src/firmware` | `idf.py build` (after `. $IDF_PATH/export.sh`) |
 | Flash the firmware and read the console | `src/firmware` | `idf.py -p <port> flash monitor` |
+| Signing key for updates over Wi-Fi, once (E253) | anywhere, after the activation of ESP-IDF | `espsecure generate-signing-key --version 2 --scheme rsa3072 ~/paludarium-local/update_signing_key.pem`: outside the repo, keep a copy on a second medium ([firmware README](firmware/README.md#updates-over-wi-fi)) |
+| Update over Wi-Fi (E253, FW-S23) | `src/firmware` | after `idf.py build` with the signing lines in `sdkconfig.local`: `curl --data-binary @build/paludarium.bin -H "X-Update-Key: <key>" http://<ip>/update` (`<ip>` from the line `wifi connected`). Sends a new firmware with the ATtiny in its socket: only the user or with the user present, like flashing ([firmware README](firmware/README.md#updates-over-wi-fi)) |
 | Read the console without restarting the ESP32 | `src/firmware` | `idf.py -p <port> monitor --no-reset`: without `--no-reset` the monitor restarts the ESP32 when it connects. Use it as soon as the ATtiny sits in its socket, where every restart switches the loads off and can count toward the lockout (WD-05, WD-06). After a reset over RST and at power-on the line `boot start` is lost (on the breadboard every time), `boot repeat` follows approx. 4 s after the computer has connected again ([firmware README](firmware/README.md#output-on-the-serial-console), #236) |
 | Build the watchdog | `src/watchdog` | `make` and `make size` |
 | Unit tests of the watchdog logic and the check of its `pins.h` | `src/watchdog` | `make test` |
@@ -26,7 +28,7 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 
 **After a change to `sdkconfig.defaults`** delete `src/firmware/sdkconfig` before building: ESP-IDF generates it only when it is missing, an existing one keeps its old settings ([firmware README](firmware/README.md#layout)).
 
-**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11). Before every flash command Claude asks in the chat whether the ATtiny is out, or sits in the Arduino. Claude Code also asks for a confirmation of every such command by itself, and of debugging over USB (`openocd`, `idf.py gdb`) and of burning eFuses ([`.claude/settings.json`](../.claude/settings.json), `ask`).
+**Flashing** is done only by the user or with the user present: the ESP32 over USB only with the ATtiny out of its socket ([E114](../hardware_design/connection_table.md#b--main-switch-and-watchdog)), the ATtiny only in the Arduino as ISP, never in the circuit (WD-11). Before every flash command Claude asks in the chat whether the ATtiny is out, or sits in the Arduino. Claude Code also asks for a confirmation of every such command by itself, and of debugging over USB (`openocd`, `idf.py gdb`) and of burning eFuses and of every update over Wi-Fi (`curl … /update`) ([`.claude/settings.json`](../.claude/settings.json), `ask`).
 
 ## Done
 

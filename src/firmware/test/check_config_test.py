@@ -33,12 +33,19 @@ CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG=y
 CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+CONFIG_BOOTLOADER_PROJECT_VER=2
+CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
+CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
 """
 
 GOOD_PARTITIONS = """\
 # Name,   Type, SubType,  Offset, Size
 nvs,      data, nvs,      ,       0x6000
-factory,  app,  factory,  ,       4M
+otadata,  data, ota,      ,       0x2000
+ota_0,    app,  ota_0,    ,       4M
+ota_1,    app,  ota_1,    ,       4M
 coredump, data, coredump, ,       64K
 """
 
@@ -92,7 +99,11 @@ class Settings(unittest.TestCase):
                                   ("FW-S18", "CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT"),
                                   ("FW-S18", "CONFIG_ESP_TASK_WDT_PANIC"),
                                   ("FW-S18", "CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH"),
-                                  ("FW-H02", "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG")]:
+                                  ("FW-H02", "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG"),
+                                  ("FW-S23", "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE"),
+                                  ("E253", "CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT"),
+                                  ("E253", "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME"),
+                                  ("E253", "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT")]:
             with self.subTest(name=name):
                 errors = Folder(sdkconfig=without(f"{name}=y")).errors()
                 self.assertEqual(len(errors), 1, errors)
@@ -129,6 +140,26 @@ class Partitions(unittest.TestCase):
     def test_FW_S18_table_without_coredump_fails(self):
         partitions = GOOD_PARTITIONS.replace("coredump, data, coredump, ,       64K\n", "")
         self.assertIn("coredump", Folder(partitions=partitions).errors()[0])
+
+    def test_FW_S23_bootloader_version_below_2_fails(self):
+        for line in ["CONFIG_BOOTLOADER_PROJECT_VER=1\n", ""]:
+            with self.subTest(line=line):
+                sdkconfig = GOOD_SDKCONFIG.replace("CONFIG_BOOTLOADER_PROJECT_VER=2\n", line)
+                errors = Folder(sdkconfig=sdkconfig).errors()
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("CONFIG_BOOTLOADER_PROJECT_VER", errors[0])
+
+    def test_FW_S23_table_without_two_apps_or_otadata_fails(self):
+        for line in ["otadata,  data, ota,      ,       0x2000\n",
+                     "ota_0,    app,  ota_0,    ,       4M\n",
+                     "ota_1,    app,  ota_1,    ,       4M\n"]:
+            with self.subTest(line=line):
+                errors = Folder(partitions=GOOD_PARTITIONS.replace(line, "")).errors()
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("FW-S23", errors[0])
+        one_factory = GOOD_PARTITIONS.replace("ota_1,    app,  ota_1,    ,       4M\n",
+                                              "factory,  app,  factory,  ,       4M\n")
+        self.assertTrue(any("FW-S23" in e for e in Folder(partitions=one_factory).errors()))
 
     def test_FW_S18_coredump_only_in_a_comment_fails(self):
         partitions = GOOD_PARTITIONS.replace("coredump, data", "# coredump, data")

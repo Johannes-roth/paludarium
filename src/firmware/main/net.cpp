@@ -18,6 +18,7 @@
 #include "logic/console_line.h"
 #include "rtc.h"
 #include "sdkconfig.h"
+#include "update.h"
 
 // FW-O13: the time from the network at least once per day. ESP-IDF asks the
 // server again after this interval (starting value 1 h).
@@ -65,6 +66,11 @@ void on_event(void*, esp_event_base_t base, int32_t id, void* data) {
   } else if (base == IP_EVENT && id == IP_EVENT_STA_GOT_IP) {
     g_connected = true;
     logic::ConsoleLine line(uptime_ms(), "wifi", "connected");
+    const auto* got = static_cast<ip_event_got_ip_t*>(data);
+    char ip[16];
+    std::snprintf(ip, sizeof ip, IPSTR, IP2STR(&got->ip_info.ip));
+    // The address for updates (README "Updates over Wi-Fi").
+    line.add("ip", ip);
     print_line(line);
     // FW-O13: the time at every connection. Starting the client anew asks
     // the server at once (after the start delay of lwIP, at most 5 s).
@@ -104,6 +110,8 @@ void net_task(void*) {
   logic::ConsoleLine line(uptime_ms(), "wifi", "start");
   line.add("ok", static_cast<std::int64_t>(ok));
   print_line(line);
+  // FW-S23, E253: updates over this Wi-Fi.
+  if (ok) update::start_receiver();
   for (;;) {
     ulTaskNotifyTake(pdTRUE, portMAX_DELAY);
     rtc::network_time();
