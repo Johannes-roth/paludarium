@@ -35,3 +35,10 @@ add_test(NAME WD_10_pins_header_current
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../../firmware/tools/gen_pins.py --check)
 add_test(NAME WD_10_pins_header_test
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/pins_header_test.py)
+
+# Issue #378: the Makefile checks the built program against WD-09 and WD-13
+# with tools/check_build.py. Its self-test runs it on small disassemblies with
+# the breaks it must find (no wdr, two, one in an interrupt, another time,
+# WDIE instead of WDE) and on rows without the values it reads.
+add_test(NAME WD_09_WD_13_check_build_self_test
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/check_build.py --self-test)

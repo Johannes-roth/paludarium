@@ -42,9 +42,15 @@ class EspClock final : public logic::control_loop::Clock {
 // yet, and still returns ESP_OK. So the queue holds one transaction only: while
 // the previous one is not taken back by its interrupt, rmt_transmit() finds no
 // free one, sends nothing and returns an error, and the cycle counts no
-// heartbeat (pulse_failed). And open() runs in the task of the loop, so that
-// the interrupt runs on the same core as the loop and not behind the other
-// core, which can hold its interrupts off (e.g. while it writes the flash).
+// heartbeat (pulse_failed). And open() runs in the task of the loop, pinned to
+// the second core, so that the interrupt of the channel runs on the same core
+// as rmt_transmit() and the two never overlap: on two cores the interrupt
+// that ends one pulse (rmt_isr_handle_tx_done) could run in the few µs while
+// rmt_transmit() queues the next, and leave that one in the driver with
+// ESP_OK, never sent (rmt_tx.c, ESP-IDF v6.0.2). The core is not chosen
+// because of the flash: the interrupt is not in IRAM
+// (CONFIG_RMT_TX_ISR_CACHE_SAFE is off), and while the flash is written ESP-IDF
+// holds off such interrupts on both cores alike (cache_utils.c).
 class RmtHeartbeat final : public logic::control_loop::HeartbeatPin {
  public:
   bool open() {

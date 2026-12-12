@@ -87,7 +87,7 @@ HMI.interfaceTexts = [
   {"text":"Start maintenance","where":"Menu entry on the device and button in the web app. In a notification only with a native app (idea for later)","rejected":false,"foreign":false},
   {"text":"Water in device","where":"Example of an unambiguous label on the device (E113)","rejected":false,"foreign":false},
   {"text":"Watchdog does not enable","where":"Text of the lockout page if the watchdog does not enable although heartbeats run: locked out, unpowered, missing or a loose contact (E195)","rejected":false,"foreign":false},
-  {"text":"Watchdog enables without heartbeats","where":"Warning if GPB3 shows the enable before the first heartbeat after power-on, or in the full self-test (E249)","rejected":false,"foreign":false},
+  {"text":"Watchdog enables without heartbeats","where":"Warning if GPB3 shows the enable before the first heartbeat after power-on, or in the full self-test before the first heartbeat or approx. 5 s into the pause of the heartbeats (E249, E250)","rejected":false,"foreign":false},
   {"text":"Keep running","where":"Rejected button of the earlier popup (V41)","rejected":true,"foreign":false},
   {"text":"Sleep in","where":"Shortcut on the iPhone that resets the day start (E209, FW-O03)","rejected":false,"foreign":false},
   {"text":"Back","where":"Entry at the left end stop of menu and component test","rejected":false,"foreign":false},

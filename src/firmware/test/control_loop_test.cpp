@@ -554,6 +554,28 @@ TEST(ControlLoop, FW_S06_held_up_cycle_does_not_bring_two_heartbeats_close) {
   }
 }
 
+TEST(ControlLoop, FW_S06_held_up_start_of_the_pulse_does_not_bring_the_next_one_close) {
+  // #394: the task is held up after the cycle read the clock for its
+  // heartbeat and before the pulse starts (e.g. while the other core writes
+  // the flash). The pulse goes out late; the next one still keeps 250 ms
+  // from it, and so far more than the 100 ms of WD-01.
+  for (std::uint64_t stall : {1'000ull, 150'000ull, 200'000ull, 249'000ull, 600'000ull}) {
+    SCOPED_TRACE(stall);
+    Rig r;
+    r.next();
+    r.pin.on_pulse = [&r, stall] {
+      r.clock.now += stall;
+      r.pin.on_pulse = nullptr;
+    };
+    r.next();
+    r.next();
+    ASSERT_EQ(r.pin.pulses.size(), 3u);
+    EXPECT_GE(r.pin.pulses[1] - r.pin.pulses[0], kPeriodUs);
+    EXPECT_GE(r.pin.pulses[2] - r.pin.pulses[1], kPeriodUs);
+    EXPECT_GE(r.pin.pulses[2] - r.pin.pulses[1], kWd01MinSpacingUs);
+  }
+}
+
 TEST(ControlLoop, FW_S06_cycles_of_varying_length_keep_the_spacing) {
   // Each cycle takes between 0 and 50 ms. The spacing stays at least 250 ms
   // and the gap far below the 1 s of FW-S08.
