@@ -13,22 +13,31 @@ bool enabled(const logic::mcp23017::Reading& reading) {
 }
 
 bool Validation::after_cycle(const logic::control_loop::Cycle& cycle) {
-  const std::uint64_t now_us = cycle.read_us;
   if (!pending()) return false;
+  // The last reading of the cycle: after a failed write, the one FW-S25 took
+  // after it.
+  const logic::mcp23017::Reading& reading =
+      cycle.write_failed ? cycle.after_write.reading : cycle.mcp.reading;
   // FW-S23: only readings after the first own heartbeat count. The reading
   // of the cycle that sends it was taken before it went out.
   if (own_heartbeat_) {
-    if (enabled(cycle.reading)) {
+    if (enabled(reading)) {
       if (!enabled_) {
+        // The enable is known from the end of the window on (a later time
+        // only shortens the 10 s).
         enabled_ = true;
-        enabled_since_us_ = now_us;
+        enabled_since_us_ = cycle.read_end_us;
       }
     } else {
       enabled_ = false;
     }
   }
   if (cycle.heartbeat) own_heartbeat_ = true;
-  if (enabled_ && now_us - enabled_since_us_ >= kValidAfterEnableUs) {
+  // It held at least until the start of the window of this reading (an
+  // earlier time only shortens the 10 s). In the cycle that started the
+  // enable the start lies before enabled_since_us_: not yet.
+  if (enabled_ && cycle.read_start_us >= enabled_since_us_ &&
+      cycle.read_start_us - enabled_since_us_ >= kValidAfterEnableUs) {
     marked_ = true;
     return true;
   }

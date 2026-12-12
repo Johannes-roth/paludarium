@@ -5,7 +5,9 @@
 #include <cstdint>
 #include <functional>
 
+#include "fw_s25_doubles.h"
 #include "logic/mcp23017.h"
+#include "logic/mcp23017_supervisor.h"
 #include "logic/update.h"
 #include "simulated_mcp23017.h"
 
@@ -20,25 +22,37 @@ constexpr std::uint64_t kCycleUs = 250'000;
 constexpr std::uint16_t kEnabledBit = 1u << 11;
 
 // A cycle as the loop gives it: complete with its heartbeat, and GPB3 read.
+logic::mcp23017::Reading reading(bool enabled) {
+  logic::mcp23017::Reading r;
+  r.bus_ok = true;
+  r.set_up = true;
+  r.inputs = enabled ? kEnabledBit : std::uint16_t{0};
+  return r;
+}
+
 Cycle cycle(bool enabled, bool heartbeat = true) {
   Cycle c;
-  c.reading.bus_ok = true;
-  c.reading.set_up = true;
-  c.reading.inputs = enabled ? kEnabledBit : std::uint16_t{0};
+  c.mcp.reading = reading(enabled);
+  c.mcp.usable = true;
+  c.mcp.done = true;
+  c.outputs_set = true;
   c.heartbeat = heartbeat;
   return c;
 }
 
-// A cycle whose reading failed: no heartbeat, inputs cannot be trusted.
+// A cycle whose reading failed (an I²C error, FW-S25 repeats it): no
+// heartbeat, the inputs cannot be trusted.
 Cycle failed_cycle() {
   Cycle c;
-  c.incomplete = logic::control_loop::Incomplete::kMcp23017Reading;
+  c.mcp.repeated = true;
+  c.mcp.done = true;
   return c;
 }
 
-// The cycle with the time of its reading.
+// The cycle with its reading taken at read_us (a window of no length).
 Cycle at(Cycle c, std::uint64_t read_us) {
-  c.read_us = read_us;
+  c.read_start_us = read_us;
+  c.read_end_us = read_us;
   return c;
 }
 
@@ -71,13 +85,18 @@ class TestPin final : public logic::control_loop::HeartbeatPin {
 };
 
 struct Rig {
+  Rig() : supervisor(driver, recovery, shutdown, note, false) { EXPECT_TRUE(driver.set_up()); }
   SimulatedMcp23017 chip;
   logic::mcp23017::Mcp23017 driver{chip};
+  CallLog log;
+  TestBusRecovery recovery{log};
+  TestShutdown shutdown{log};
+  TestNote note{log};
+  logic::mcp23017::Supervisor supervisor;
   TestClock clock;
   TestPin pin;
-  logic::control_loop::ControlLoop loop{driver, clock, pin};
+  logic::control_loop::ControlLoop loop{driver, supervisor, clock, pin};
   Validation validation{true};
-  Rig() { EXPECT_TRUE(driver.set_up()); }
   void gpb3(bool high) { chip.set_outside(11, high); }
   // Waits for the next cycle as the hardware side does, runs it and asks.
   bool next() {
@@ -220,6 +239,50 @@ TEST(Update, FW_S23_a_failed_reading_is_a_break_too) {
   now += kCycleUs;
   const std::uint64_t again = now;
   EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), again + kValidAfterEnableUs);
+}
+
+TEST(Update, FW_S23_the_window_of_a_reading_only_ever_shortens_the_10_s) {
+  // FW-S25 can take the reading later in the cycle (after a repeat or a new
+  // set-up): its window runs from the start of the cycle to the end of the
+  // MCP23017 part. The enable counts from the end of the window of its
+  // first reading to the start of the window of the latest one.
+  Validation v(true);
+  EXPECT_FALSE(v.after_cycle(at(cycle(true), 0)));  // first own heartbeat
+  Cycle first = cycle(true);
+  first.read_start_us = 250'000;
+  first.read_end_us = 3'250'000;  // held up 3 s before the end of its window
+  EXPECT_FALSE(v.after_cycle(first));
+  // 10 s from the start of the first window, but not from its end.
+  std::uint64_t now = 500'000;
+  for (; now < 13'250'000; now += kCycleUs) {
+    Cycle c = cycle(true);
+    c.read_start_us = now;
+    c.read_end_us = now + 400'000;  // the end of a window never counts
+    EXPECT_FALSE(v.after_cycle(c)) << now;
+  }
+  EXPECT_TRUE(v.after_cycle(at(cycle(true), 13'250'000)));
+}
+
+TEST(Update, FW_S23_after_a_failed_write_the_reading_after_it_counts) {
+  // FW-S25: the write of the outputs failed; FW-S25 read again after it.
+  // That later reading decides, not the one before the write.
+  Validation v(true);
+  std::uint64_t now = 0;
+  EXPECT_EQ(run(v, now, 9'000'000, cycle(true)), 0u);
+  Cycle c = cycle(true);
+  c.write_failed = true;
+  c.after_write.reading = reading(false);
+  EXPECT_FALSE(v.after_cycle(at(c, now)));
+  now += kCycleUs;
+  const std::uint64_t again = now;
+  EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), again + kValidAfterEnableUs);
+  // And the other way round: enabled after the write counts.
+  Validation w(true);
+  now = 0;
+  Cycle d = cycle(false);
+  d.write_failed = true;
+  d.after_write.reading = reading(true);
+  EXPECT_EQ(run(w, now, 40'000'000, d), kCycleUs + kValidAfterEnableUs);
 }
 
 TEST(Update, FW_S23_enabled_needs_inputs_that_can_be_trusted_and_gpb3_high) {
