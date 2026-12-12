@@ -8,11 +8,27 @@ namespace logic::control_loop {
 
 namespace {
 
-// FW-S05, FW-S17 (off wins): no rule of section S switches anything on yet,
-// so every load is off and the circulation pump on (GPA2 Low).
-constexpr std::uint16_t kOutputsUntilTheRulesCome = 0;
+// FW-S05, FW-S17 (off wins): every load off and the circulation pump on
+// (GPA2 Low). The rules below switch single loads on from here.
+constexpr std::uint16_t kAllOff = 0;
 
 }  // namespace
+
+bool ControlLoop::co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us) {
+  if (co2_plan_ == nullptr || main_switch_ == nullptr) return false;
+  // FW-S14: loads only while the main switch counts as on (after the
+  // self-test, FW-S13). on() is from the last cycle: GPIO15 and the enable
+  // must hold in this reading too, so that a lost enable or a confirmed error
+  // of FW-S25 closes the valve in this cycle already (FW-S17, off wins).
+  if (!main_switch_->on()) return false;
+  if (!step.usable || !step.reading.inputs || step.main_switch_off) return false;
+  // Connection table B09: GPB3 High = the watchdog enables.
+  if (((*step.reading.inputs >> pins::mcp::kWatchdogFeedback) & 1u) == 0) return false;
+  // FW-O02: open only before the end of the CO2 time. A plan that is no
+  // longer asked cannot keep it open longer; the valve closes in the first
+  // cycle after the end, at most one cycle (approx. 250 ms) late.
+  return now_us < co2_plan_->co2_open_until_us();
+}
 
 void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last) {
   if (main_switch_ == nullptr) return;
@@ -57,17 +73,24 @@ Cycle ControlLoop::run_cycle() {
   // an error or a deviation.
   cycle.mcp = supervisor_.run(last_start_us_);
 
-  // FW-S06: evaluate the rules with the current values (none yet) and set the
-  // outputs. Only after a usable reading: after a confirmed error FW-S25 has
-  // already set every output off with the set-up, and a write behind a
-  // reading with IOCON.BANK = 1 would reach other registers.
+  // FW-S06: evaluate the rules with the current values and set the outputs.
+  // Only after a usable reading: after a confirmed error FW-S25 has already
+  // set every output off with the set-up, and a write behind a reading with
+  // IOCON.BANK = 1 would reach other registers.
   if (cycle.mcp.usable) {
-    cycle.outputs_set = mcp_.write_outputs(kOutputsUntilTheRulesCome);
+    std::uint16_t outputs = kAllOff;
+    // FW-O02, FW-S14: the CO2 valve (connection table G03, GPA0 High = on).
+    if (co2_allowed(cycle.mcp, last_start_us_)) {
+      outputs |= static_cast<std::uint16_t>(1u << pins::mcp::kCo2Valve);
+      cycle.co2_open = true;
+    }
+    cycle.outputs_set = mcp_.write_outputs(outputs);
     if (!cycle.outputs_set) {
       // An I²C error: FW-S25 from its repeat on, with the same levels.
       cycle.write_failed = true;
-      cycle.after_write =
-          supervisor_.after_write_error(clock_.now_us(), kOutputsUntilTheRulesCome);
+      cycle.after_write = supervisor_.after_write_error(clock_.now_us(), outputs);
+      // FW-S25: a confirmed error set every output off with the set-up.
+      if (cycle.after_write.main_switch_off) cycle.co2_open = false;
     }
   }
 

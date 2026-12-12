@@ -4,9 +4,11 @@
 // So far the program sets up the MCP23017 with all loads off (FW-S05), writes
 // what it found to the serial console and starts the LED matrix dark (FW-H05).
 // Then the control loop runs: in every cycle it reads the MCP23017 (FW-S27),
-// keeps every load off and sends the heartbeat on GPIO16 (FW-S06). At the
+// sets the outputs and sends the heartbeat on GPIO16 (FW-S06). At the
 // start it tests the main switch in the five steps of MA3 and then switches
-// GPIO15 on (FW-S13, FW-S14); no load is switched on yet. A task writes
+// GPIO15 on (FW-S13, FW-S14). The CO2 valve opens within the CO2 time of the
+// day plan while the main switch is on (FW-O01, FW-O02); no other load is
+// switched on yet. A task writes
 // the line of the start again when a computer connects to the USB port
 // (#236), another writes every step and press of the encoder (FW-H04, E59),
 // it only reads those pins. With a Wi-Fi in sdkconfig.local it connects after
@@ -32,6 +34,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
 #include "control_loop.h"
+#include "day_plan.h"
 #include "logic/console_line.h"
 #include "matrix.h"
 #include "mcp23017.h"
@@ -185,6 +188,11 @@ extern "C" void app_main(void) {
   // restarts on purpose every few seconds.
 #ifndef CONFIG_PAL_MCP23017_TEST
   restart_notice::start(i2c_note);
+#endif
+  // FW-O01, FW-O02: the day plan and with it the CO2 valve, after the clock.
+  // Normal firmware only: the tests drive no load by the plan.
+#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+  day_plan::start();
 #endif
   // FW-O13: Wi-Fi and the time from the network, after the first heartbeat
   // (FW-S07). Normal firmware only.

@@ -8,6 +8,7 @@
 #include <cstring>
 #include <sys/time.h>
 
+#include "day_plan.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
 #include "driver/usb_serial_jtag.h"
@@ -231,7 +232,9 @@ void print_reminder_raised() {
 }
 
 #if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
-// WA-E02 until M7: the command ends the reminder. Other lines are ignored.
+// WA-E02 until M7: the command ends the reminder. FW-O01 until M7 and M8:
+// "day_start" is the signal "Day starts" (day_plan.cpp). Other lines are
+// ignored.
 void console_task(void*) {
   char buffer[32];
   std::size_t length = 0;
@@ -255,6 +258,8 @@ void console_task(void*) {
       line.add("reminder", static_cast<std::int64_t>(g_state.reminder_active()))
           .add("nvs", static_cast<std::int64_t>(g_store.ok));
       print_line(line);
+    } else if (!too_long && std::strcmp(buffer, day_plan::kCommand) == 0) {
+      day_plan::signal();
     }
     length = 0;
     too_long = false;
@@ -383,6 +388,13 @@ void refresh_from_ds3231() {
     errors = g_bus.errors();
   }
   if (warning) print_bus_warning(errors);
+}
+
+bool zone(logic::local_time::TimeZone& out) {
+  // Set once in start(), read only after it.
+  if (!g_zone_ok) return false;
+  out = g_zone;
+  return true;
 }
 
 bool now_utc(std::int64_t& seconds) {

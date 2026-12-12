@@ -9,6 +9,7 @@
 #include "driver/rmt_tx.h"
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
+#include "day_plan.h"
 #include "freertos/task.h"
 #include "logic/console_line.h"
 #include "logic/control_loop.h"
@@ -279,8 +280,11 @@ void loop_task(void*) {
 #ifndef CONFIG_PAL_DISPLAY_TEST
   logic::main_switch::MainSwitch main_switch(started_after_power_on);
   loop.attach_main_switch(main_switch, the_enable_pin);
+  // FW-O02: the CO2 valve within the CO2 time of the day plan.
+  loop.attach_co2(day_plan::co2_plan());
 #endif
   bool enable_before = false;
+  bool co2_before = false;
   bool any_heartbeat = false;
   bool stopped = false;
   for (;;) {
@@ -289,6 +293,13 @@ void loop_task(void*) {
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
     print_main_switch(cycle, enable_before);
+    // FW-O02, FW-S14: the output of the CO2 valve, only on a change.
+    if (cycle.co2_open != co2_before) {
+      logic::ConsoleLine line(uptime_ms(), "co2", "valve");
+      line.add("open", static_cast<std::int64_t>(cycle.co2_open));
+      std::printf("%s\n", line.c_str());
+      co2_before = cycle.co2_open;
+    }
     // FW-S23: after an update, whether the new firmware may mark itself.
     update::after_cycle(cycle);
     if (cycle.heartbeat) {

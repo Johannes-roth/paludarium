@@ -1,5 +1,6 @@
 // Unit tests of the main switch at the start (FW-S13 with E249, FW-S14,
-// FW-S17) in the control loop, against a simulated MCP23017, a simulated
+// FW-S17) and of the first load behind it, the CO2 valve (FW-O02), in the
+// control loop, against a simulated MCP23017, a simulated
 // clock and a simulated circuit of the main switch: Q1, the transistors Q2
 // (ESP32 side) and Q3 (watchdog side), the gate pull-up R1, and a watchdog
 // that enables with the third heartbeat (WD-04). The values are written out
@@ -89,6 +90,16 @@ class TestClock final : public Clock {
   std::uint64_t now = 0;
 };
 
+// Connection table G03: the CO2 valve at GPA0.
+constexpr int kGpa0Co2 = 0;
+
+// FW-O02: the day plan as the loop sees it, the end of the CO2 time.
+class TestCo2Plan final : public logic::control_loop::Co2Plan {
+ public:
+  std::uint64_t co2_open_until_us() override { return until_us; }
+  std::uint64_t until_us = 0;
+};
+
 struct Rig;
 
 class TestHeartbeat final : public HeartbeatPin {
@@ -120,6 +131,7 @@ struct Rig {
       : supervisor(driver, recovery, shutdown, note, false), main_switch(after_power_on) {
     EXPECT_TRUE(driver.set_up());
     loop.attach_main_switch(main_switch, enable_pin);
+    loop.attach_co2(co2_plan);
   }
   SimulatedMcp23017 chip;
   Mcp23017 driver{chip};
@@ -134,6 +146,7 @@ struct Rig {
   ControlLoop loop{driver, supervisor, clock, heartbeat};
   MainSwitch main_switch;
   Circuit circuit;
+  TestCo2Plan co2_plan;
 
   // GPIO15 at every heartbeat, and every change of GPIO15 with the number
   // of heartbeats sent before it.
@@ -914,4 +927,145 @@ TEST(MainSwitch, FW_S13_E249_enabled_in_step_2_before_any_heartbeat_warns_once) 
     more += m.update(reading(0, true, true)).events.enables_without_heartbeats ? 1 : 0;
   }
   EXPECT_EQ(more, 0);
+}
+
+// --- FW-O02, FW-S14: the CO2 valve behind the main switch ------------------
+
+TEST(MainSwitch, FW_S14_FW_O02_co2_valve_opens_only_once_the_main_switch_is_on) {
+  Rig r;
+  r.co2_plan.until_us = 3'600'000'000;  // within the CO2 time for 1 h
+  // FW-S13, FW-S14: no load during the self-test, nor in the 1 s after it
+  // until the main switch counts as on.
+  bool on_seen = false;
+  while (r.clock.now < 30'000'000 && !on_seen) {
+    const Cycle c = r.next();
+    if (r.main_switch.on()) {
+      on_seen = true;
+      break;
+    }
+    EXPECT_FALSE(c.co2_open) << r.clock.now;
+    EXPECT_FALSE(r.chip.drives_high(kGpa0Co2)) << r.clock.now;
+  }
+  ASSERT_TRUE(on_seen);
+  EXPECT_EQ(r.seen.passed, kAllSteps);
+  const Cycle c = r.next();
+  EXPECT_TRUE(c.co2_open);
+  EXPECT_TRUE(r.chip.drives_high(kGpa0Co2));
+}
+
+TEST(MainSwitch, FW_O02_co2_valve_closes_at_the_end_of_the_co2_time_by_itself) {
+  // The plan is not asked again: the end it gave closes the valve.
+  Rig r;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+  r.co2_plan.until_us = r.clock.now + 2 * kOneSecond;
+  const std::uint64_t end = r.co2_plan.until_us;
+  EXPECT_TRUE(r.next().co2_open);
+  while (r.clock.now < end + kOneSecond) {
+    const Cycle c = r.next();
+    // Opened only in a cycle that starts before the end.
+    EXPECT_EQ(c.co2_open, c.read_start_us < end) << r.clock.now;
+    EXPECT_EQ(r.chip.drives_high(kGpa0Co2), c.read_start_us < end) << r.clock.now;
+  }
+}
+
+TEST(MainSwitch, FW_O02_outside_the_co2_time_the_valve_stays_closed) {
+  Rig r;
+  r.co2_plan.until_us = 0;
+  r.run_until_done();
+  for (int i = 0; i < 20; ++i) {
+    EXPECT_FALSE(r.next().co2_open);
+    EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+  }
+}
+
+TEST(MainSwitch, FW_S17_lost_enable_closes_the_co2_valve_in_the_same_cycle) {
+  Rig r;
+  r.co2_plan.until_us = 3'600'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.next().co2_open);
+  // GPB3 shows "not enabled" (watchdog out of its socket).
+  r.circuit.enables_with_heartbeat = -1;
+  const Cycle c = r.next();
+  EXPECT_FALSE(c.co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+  // It stays closed while the main switch is not on.
+  for (int i = 0; i < 8; ++i) EXPECT_FALSE(r.next().co2_open);
+}
+
+TEST(MainSwitch, FW_S17_FW_S25_unusable_reading_closes_the_co2_valve) {
+  Rig r;
+  r.co2_plan.until_us = 3'600'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.next().co2_open);
+  // The bus fails: no reading, no write, the valve is not commanded open.
+  r.chip.dead = true;
+  for (int i = 0; i < 8; ++i) EXPECT_FALSE(r.next().co2_open);
+}
+
+TEST(MainSwitch, FW_O02_without_a_plan_the_co2_valve_stays_closed) {
+  // The loop without attach_co2(): the valve is never opened.
+  SimulatedMcp23017 chip;
+  Mcp23017 driver{chip};
+  ASSERT_TRUE(driver.set_up());
+  CallLog log;
+  TestBusRecovery recovery{log};
+  TestShutdown shutdown{log};
+  TestNote note{log};
+  Supervisor supervisor(driver, recovery, shutdown, note, false);
+  TestClock clock;
+  struct Pin final : HeartbeatPin {
+    bool send_pulse() override { return true; }
+  } pin;
+  ControlLoop loop{driver, supervisor, clock, pin};
+  for (int i = 0; i < 40; ++i) {
+    clock.now = loop.next_cycle_us();
+    EXPECT_FALSE(loop.run_cycle().co2_open);
+    EXPECT_FALSE(chip.drives_high(kGpa0Co2));
+  }
+}
+
+TEST(MainSwitch, FW_S17_FW_S25_confirmed_deviation_set_up_again_keeps_the_co2_valve_closed) {
+  // A deviation that its repeat confirms: FW-S25 switches the main switch
+  // off and sets the MCP23017 up again, the reading after it is usable and
+  // still shows the enable. The valve must stay closed in this cycle (off
+  // wins), although the main switch counted as on in the last one.
+  Rig r;
+  r.co2_plan.until_us = 3'600'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.next().co2_open);
+  r.chip.disturb(IODIRA, 0xFF);
+  const Cycle c = r.next();
+  ASSERT_TRUE(c.mcp.main_switch_off);
+  ASSERT_TRUE(c.mcp.usable);
+  EXPECT_FALSE(c.co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+}
+
+TEST(MainSwitch, FW_S25_co2_target_is_closed_after_a_write_that_fails_twice) {
+  // Both writes of the outputs fail: FW-S25 confirms the error and sets every
+  // output off. The cycle then reports the valve as closed (the target of
+  // FW-S29), as it is.
+  Rig r;
+  r.co2_plan.until_us = 3'600'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.next().co2_open);
+  SimulatedMcp23017 probe;
+  Mcp23017 probe_driver(probe);
+  ASSERT_TRUE(probe_driver.set_up());
+  const int t = probe.transfers;
+  probe_driver.read_and_compare();
+  const int reading = probe.transfers - t;
+  const int write_at = r.chip.transfers + reading;
+  r.chip.failing_transfers = {write_at, write_at + 2};
+  const Cycle c = r.next();
+  ASSERT_TRUE(c.write_failed);
+  ASSERT_TRUE(c.after_write.main_switch_off);
+  EXPECT_FALSE(c.co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
 }
