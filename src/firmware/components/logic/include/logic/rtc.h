@@ -76,7 +76,9 @@ struct DateTime {
 
 // What the DS3231 gave at the start (FW-S28).
 struct Ds3231Reading {
-  // Both the status and the time could be read.
+  // Both the status and the time could be read. If only the status could,
+  // the DS3231 counts as not answering (FW-S28: no reminder for this start,
+  // even with the flag set; the time stays invalid, the safe side).
   bool answered = false;
   // The oscillator-stop flag is set.
   bool osf = false;
