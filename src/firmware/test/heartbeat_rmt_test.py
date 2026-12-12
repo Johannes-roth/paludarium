@@ -85,6 +85,14 @@ def check(text):
     return errors
 
 
+def open_in_start(text):
+    """Adds a call of open() at the top of start(), whatever its parameters."""
+    moved, count = re.subn(r"(void start\([^)]*\) \{)", r"\1\n  the_heartbeat.open();", text,
+                           count=1)
+    assert count == 1, "start() not found"
+    return moved
+
+
 class HeartbeatRmtTest(unittest.TestCase):
     def setUp(self):
         self.text = SOURCE.read_text(encoding="utf-8")
@@ -102,11 +110,11 @@ class HeartbeatRmtTest(unittest.TestCase):
 
     def test_open_outside_the_loop_task_is_found(self):
         moved = self.text.replace("if (!the_heartbeat.open()) print_failed(\"open\");", "", 1)
-        moved = moved.replace("void start() {", "void start() {\n  the_heartbeat.open();", 1)
+        moved = open_in_start(moved)
         self.assertTrue(any("loop_task" in e for e in check(moved)))
 
     def test_second_open_is_found(self):
-        doubled = self.text.replace("void start() {", "void start() {\n  the_heartbeat.open();", 1)
+        doubled = open_in_start(self.text)
         self.assertTrue(any("loop_task" in e for e in check(doubled)))
 
     def test_pulse_reported_without_rmt_is_found(self):

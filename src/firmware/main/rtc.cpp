@@ -170,6 +170,17 @@ class Locked {
   Locked& operator=(const Locked&) = delete;
 };
 
+// FW-S04: the valid time is this plus the time since the start (µs). Set at
+// the start from the DS3231 and with every time from the network, under
+// g_lock.
+std::int64_t g_anchor_us = 0;
+bool g_anchor = false;
+
+void set_anchor(std::int64_t utc_us) {
+  g_anchor_us = utc_us - esp_timer_get_time();
+  g_anchor = true;
+}
+
 // FW-O13: the time zone of the plan, from the configuration.
 logic::local_time::TimeZone g_zone;
 bool g_zone_ok = false;
@@ -274,6 +285,14 @@ void start() {
   g_transport.open();
   const lr::Ds3231Reading reading = lr::read_ds3231(g_bus);
   const bool raised = g_state.start(reading);
+  if (g_state.valid()) {
+    // Valid only with a possible time (FW-S28). The DS3231 keeps whole
+    // seconds: the time is behind by less than one.
+    set_anchor(logic::local_time::from_utc_fields(reading.time.year, reading.time.month,
+                                                  reading.time.day, reading.time.hour,
+                                                  reading.time.minute, reading.time.second) *
+               1'000'000);
+  }
   print_start(reading, nvs_ok && g_store.ok);
   report_bus_errors();
   if (raised) print_reminder_raised();
@@ -317,6 +336,12 @@ void network_time() {
     Locked locked;
     set = lr::take_network_time(g_bus, g_state, time);
     valid = g_state.valid();
+    if (valid) {
+      // The system clock has the time from the network, to the µs.
+      timeval system = {};
+      gettimeofday(&system, nullptr);
+      set_anchor(static_cast<std::int64_t>(system.tv_sec) * 1'000'000 + system.tv_usec);
+    }
     warning = g_bus.take_warning();
     errors = g_bus.errors();
   }
@@ -336,6 +361,36 @@ void network_time() {
   line.add("set", static_cast<std::int64_t>(set)).add("valid", static_cast<std::int64_t>(valid));
   print_line(line);
   if (warning) print_bus_warning(errors);
+}
+
+void refresh_from_ds3231() {
+  if (g_lock == nullptr) return;
+  bool warning = false;
+  std::uint32_t errors = 0;
+  {
+    Locked locked;
+    if (!g_state.valid()) return;
+    const lr::Ds3231Reading reading = lr::read_ds3231(g_bus);
+    // Only a time that FW-S28 would take at the start. Otherwise the time
+    // carries on from the last anchor.
+    if (reading.answered && !reading.osf && reading.time_plausible) {
+      set_anchor(logic::local_time::from_utc_fields(reading.time.year, reading.time.month,
+                                                    reading.time.day, reading.time.hour,
+                                                    reading.time.minute, reading.time.second) *
+                 1'000'000);
+    }
+    warning = g_bus.take_warning();
+    errors = g_bus.errors();
+  }
+  if (warning) print_bus_warning(errors);
+}
+
+bool now_utc(std::int64_t& seconds) {
+  if (g_lock == nullptr) return false;
+  Locked locked;
+  if (!g_state.valid() || !g_anchor) return false;
+  seconds = (g_anchor_us + esp_timer_get_time()) / 1'000'000;
+  return true;
 }
 
 }  // namespace rtc
