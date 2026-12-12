@@ -46,6 +46,12 @@ CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
 CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
 CONFIG_SECURE_BOOT_SIGNING_KEY="/home/x/update_signing_key.pem"
 """
+# E253 (#416): the four settings of a signed firmware that checks updates,
+# written here from the rule, not taken from check_config.SIGNED.
+SIGNED_NAMES = ["CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT",
+                "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME",
+                "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT",
+                "CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES"]
 GOOD_SIGNED_SDKCONFIG = GOOD_SDKCONFIG.replace('CONFIG_PAL_UPDATE_KEY=""',
                                                'CONFIG_PAL_UPDATE_KEY="0123456789abcdef"') + SIGNED_LINES
 
@@ -145,7 +151,7 @@ class Signature(unittest.TestCase):
     def test_E253_each_missing_signature_setting_fails(self):
         # Without signing (#416) ESP-IDF aborts at the start; without the check
         # on update any image would be taken.
-        for name in cc.SIGNED:
+        for name in SIGNED_NAMES:
             with self.subTest(name=name):
                 sdkconfig = GOOD_SIGNED_SDKCONFIG.replace(f"{name}=y\n", f"# {name} is not set\n")
                 errors = Folder(sdkconfig=sdkconfig).errors()
@@ -251,7 +257,7 @@ class RealFiles(unittest.TestCase):
         # A build without sdkconfig.local (the README, the CI) must start: with
         # the check on update but without a signing key ESP-IDF aborts (#416).
         defaults = (FIRMWARE / "sdkconfig.defaults").read_text()
-        for name in cc.SIGNED + ["CONFIG_SECURE_BOOT_SIGNING_KEY"]:
+        for name in SIGNED_NAMES + ["CONFIG_SECURE_BOOT_SIGNING_KEY"]:
             with self.subTest(name=name):
                 self.assertNotRegex(defaults, rf"(?m)^{name}=")
 

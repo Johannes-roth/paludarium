@@ -142,7 +142,7 @@ How an update comes is [E253](../../project/decisions.md): the computer sends th
    CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
    CONFIG_SECURE_BOOT_SIGNING_KEY="/Users/<name>/paludarium-local/update_signing_key.pem"
    ```
-   All five signature lines or none: the build checks it. A `sdkconfig.local` from before #416 with only the last two lines stops at `check_config` until the first three are added.
+   Write all five. The check of the configuration stops a build whose generated `sdkconfig` has only a part of the four settings `SECURE_SIGNED_APPS_NO_SECURE_BOOT`, `SECURE_SIGNED_APPS_RSA_SCHEME`, `SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT` and `SECURE_BOOT_BUILD_SIGNED_BINARIES`, or `CONFIG_PAL_UPDATE_KEY` without them; ESP-IDF itself stops when the signing key file is missing. A `sdkconfig.local` of the normal firmware from before #416, with only the last two lines, stops at `check_config` until the first three are added (in the display test and the MCP23017 test, without an update key, the two lines are dropped and the test firmware is built unsigned).
 3. **Over USB** (ATtiny out, E114): delete `sdkconfig`, build and `idf.py -p <port> flash`, never only `app-flash`. It writes the bootloader (with rollback, `CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE` from `sdkconfig.defaults`), the partition table and an empty `otadata`, so the firmware starts from `ota_0`; the NVS stays where it was. A firmware flashed over USB is never pending (`update start … pending=0`). `idf.py app-flash` would keep an old bootloader without rollback: the receiver then does not start (`update receiver bootloader=1 ok=0 reason=bootloader`), it needs version 2 (`CONFIG_BOOTLOADER_PROJECT_VER`).
 
 The console then shows `wifi connected ip=…` and `update receiver ok=1`.
