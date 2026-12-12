@@ -32,7 +32,7 @@
 
 namespace logic::main_switch {
 
-// FW-S13, MA3 step 5 (and steps 1 to 3, E202 (8)): how long +12V_SW may take
+// FW-S13, MA3 step 5 (and step 3, E256): how long +12V_SW may take
 // to go off after GPIO15 or the enable went off, approx. 10 s. The capacitors
 // behind Q1 discharge through the divider (starting value).
 inline constexpr std::uint64_t kOffWithinUs = 10'000'000;
@@ -42,7 +42,7 @@ inline constexpr std::uint64_t kEnableWithinUs = 3'000'000;
 // FW-S14: GPIO15 and the enable at GPB3 without a break for longer than
 // approx. 1 s: the main switch counts as on (starting value).
 inline constexpr std::uint64_t kOnAfterUs = 1'000'000;
-// FW-S13, WD-04: the watchdog enables with the third heartbeat in a row.
+// FW-S13, E256, WD-04: the watchdog enables with the third heartbeat in a row.
 // Step 2 switches GPIO15 on only while at most this many have been sent, so
 // that the cycle sends at most the second, and GPIO15 is off again before
 // the third.

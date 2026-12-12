@@ -37,7 +37,7 @@ Output MainSwitch::update(const Inputs& in) {
   // FW-S17 (off wins): while a case of its list keeps the main switch off,
   // GPIO15 is off, and a step that needs GPIO15 or a reading cannot be
   // judged. The self-test ends with the log entry, without a result of the
-  // steps left (E9).
+  // steps left and without an alarm of the test (E257, E9).
   if (in.kept_off) {
     switch (state_) {
       case State::kStep1: end(ev, kSteps1And2 | kSteps3To5); break;
@@ -53,8 +53,8 @@ Output MainSwitch::update(const Inputs& in) {
 
   if (state_ == State::kStep1) {
     if (!usable) {
-      // WD-04: after the second heartbeat step 2 no longer fits before the
-      // third, with which the watchdog enables.
+      // E256, WD-04: after the second heartbeat step 2 no longer fits
+      // before the third, with which the watchdog enables.
       if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) skip_steps_1_and_2(ev);
     } else if (enabled) {
       // FW-S13, E249: "enabled" before the first own heartbeat after
@@ -72,8 +72,8 @@ Output MainSwitch::update(const Inputs& in) {
         ev.incomplete = true;
         state_ = State::kAwaitEnable;
       } else if (in.heartbeats_sent <= kStep2MaxHeartbeatsSent) {
-        // FW-S13 step 2: GPIO15 on in a cycle that sends at most the second
-        // heartbeat (WD-04).
+        // FW-S13 step 2, E256: GPIO15 on in a cycle that sends at most the
+        // second heartbeat (WD-04).
         state_ = State::kStep2;
         enable = true;
       } else {
@@ -82,9 +82,9 @@ Output MainSwitch::update(const Inputs& in) {
         state_ = State::kAwaitEnable;
       }
     } else if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) {
-      // FW-S13 step 1: +12V_SW is still up when step 2 no longer fits:
-      // Q1 shorted, or Q2 and Q3 both (warning). Step 2 cannot be judged
-      // with +12V_SW up.
+      // FW-S13 step 1, E256: +12V_SW is still up when step 2 no longer
+      // fits: Q1 shorted, or Q2 and Q3 both (warning). Step 2 is left out,
+      // step 3 waits the approx. 10 s.
       ev.failed |= step_bit(1);
       ev.skipped |= step_bit(2);
       ev.incomplete = true;
@@ -123,9 +123,9 @@ Output MainSwitch::update(const Inputs& in) {
     }
   }
 
-  // Steps 3 to 5 need the enable at GPB3. Without it a step would judge a
-  // main switch the watchdog holds off: the test ends with the log entry,
-  // FW-S10 and FW-S11 take over.
+  // E257: steps 3 to 5 need the enable at GPB3. Without it a step would
+  // judge a main switch the watchdog holds off: the test ends with the log
+  // entry, FW-S10 and FW-S11 take over.
   if (usable && !enabled) {
     if (state_ == State::kStep3) end(ev, kSteps3To5);
     if (state_ == State::kStep4) end(ev, step_bit(4) | step_bit(5));

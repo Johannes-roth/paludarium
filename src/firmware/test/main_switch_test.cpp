@@ -223,6 +223,7 @@ TEST(MainSwitch, FW_S13_step_2_switches_gpio15_off_before_the_third_heartbeat) {
 }
 
 TEST(MainSwitch, FW_S13_step_1_finds_q1_shorted_warning_and_operation_continues) {
+  // E256: voltage at GPB6 when step 2 no longer fits fails step 1.
   Rig r;
   r.circuit.q1_short = true;
   r.run_until_done();
@@ -508,7 +509,7 @@ TEST(MainSwitch, FW_S14_a_break_of_the_enable_starts_the_1_s_again) {
   EXPECT_TRUE(r.main_switch.on());
 }
 
-// --- FW-S17: off wins --------------------------------------------------------
+// --- FW-S17: off wins (E257 for a case during the self-test) --------------------------------------------------------
 
 TEST(MainSwitch, FW_S17_fw_s25_opens_the_main_switch_in_operation) {
   Rig r;
