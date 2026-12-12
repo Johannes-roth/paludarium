@@ -25,7 +25,8 @@ bool i2c_error_in(const logic::control_loop::Cycle& cycle) {
 bool Validation::after_cycle(const logic::control_loop::Cycle& cycle) {
   if (!pending()) return false;
   // The last reading of the cycle: after a failed write, the one FW-S25 took
-  // after it.
+  // after it. Since E252 a cycle with a failed write is a break anyway, so
+  // the choice only keeps the reading consistent with the loop.
   const logic::mcp23017::Reading& reading =
       cycle.write_failed ? cycle.after_write.reading : cycle.mcp.reading;
   // FW-S23: only readings after the first own heartbeat count. The reading
