@@ -39,10 +39,10 @@ CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 CONFIG_BOOTLOADER_PROJECT_VER=2
 # E253 (#347): an update is taken only when it is signed with the key of the
 # running firmware (RSA, Secure Boot V2 scheme, without eFuses: no hardware
-# secure boot). The build here and in the CI does not sign; the computer
-# that builds a firmware to flash signs it with its key in sdkconfig.local
-# (README "Updates over Wi-Fi").
-CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
-CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
-CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
-# CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES is not set
+# secure boot). The settings of the signature are not here but in the
+# sdkconfig.local of the computer that signs, with its key (README "Updates
+# over Wi-Fi"): with them ESP-IDF aborts at the start of a firmware that is
+# not signed itself (#416), and the build here and in the CI has no key.
+# Without them the firmware starts and takes no update. tools/check_config.py
+# stops a build that has only a part of them, or the key of updates without
+# them.

@@ -5,7 +5,7 @@ Run by ctest (CMakeLists.txt in this folder), or alone:
     python3 src/firmware/test/check_config_test.py
 
 One case per setting of FW-S09, FW-S18 and FW-H02 that may be missing, the
-partition table, the PWM check of FW-S09, the real files of this folder and
+settings of the signature (E253, #416), the partition table, the PWM check of FW-S09, the real files of this folder and
 the place of the check in the build.
 """
 
@@ -35,10 +35,25 @@ CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
 CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
 CONFIG_BOOTLOADER_PROJECT_VER=2
+CONFIG_PAL_UPDATE_KEY=""
+"""
+
+# E253: the lines a signing computer adds in its sdkconfig.local.
+SIGNED_LINES = """\
 CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
 CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
 CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
+CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y
+CONFIG_SECURE_BOOT_SIGNING_KEY="/home/x/update_signing_key.pem"
 """
+# E253 (#416): the four settings of a signed firmware that checks updates,
+# written here from the rule, not taken from check_config.SIGNED.
+SIGNED_NAMES = ["CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT",
+                "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME",
+                "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT",
+                "CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES"]
+GOOD_SIGNED_SDKCONFIG = GOOD_SDKCONFIG.replace('CONFIG_PAL_UPDATE_KEY=""',
+                                               'CONFIG_PAL_UPDATE_KEY="0123456789abcdef"') + SIGNED_LINES
 
 GOOD_PARTITIONS = """\
 # Name,   Type, SubType,  Offset, Size
@@ -100,10 +115,7 @@ class Settings(unittest.TestCase):
                                   ("FW-S18", "CONFIG_ESP_TASK_WDT_PANIC"),
                                   ("FW-S18", "CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH"),
                                   ("FW-H02", "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG"),
-                                  ("FW-S23", "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE"),
-                                  ("E253", "CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT"),
-                                  ("E253", "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME"),
-                                  ("E253", "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT")]:
+                                  ("FW-S23", "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE")]:
             with self.subTest(name=name):
                 errors = Folder(sdkconfig=without(f"{name}=y")).errors()
                 self.assertEqual(len(errors), 1, errors)
@@ -126,6 +138,47 @@ class Settings(unittest.TestCase):
         errors = Folder(sdkconfig=GOOD_SDKCONFIG + "CONFIG_ESP_CONSOLE_UART=y\n").errors()
         self.assertEqual(len(errors), 1, errors)
         self.assertIn("FW-H02", errors[0])
+
+
+class Signature(unittest.TestCase):
+    def test_E253_unsigned_without_key_passes(self):
+        # #416: a build without a signing key must start; it takes no update.
+        self.assertEqual(Folder().errors(), [])
+
+    def test_E253_signed_with_key_passes(self):
+        self.assertEqual(Folder(sdkconfig=GOOD_SIGNED_SDKCONFIG).errors(), [])
+
+    def test_E253_each_missing_signature_setting_fails(self):
+        # Without signing (#416) ESP-IDF aborts at the start; without the check
+        # on update any image would be taken.
+        for name in SIGNED_NAMES:
+            with self.subTest(name=name):
+                sdkconfig = GOOD_SIGNED_SDKCONFIG.replace(f"{name}=y\n", f"# {name} is not set\n")
+                errors = Folder(sdkconfig=sdkconfig).errors()
+                self.assertEqual(len(errors), 1, errors)
+                self.assertIn("E253", errors[0])
+                self.assertIn(name, errors[0])
+
+    def test_E253_416_check_on_update_without_signing_fails(self):
+        # The state of #416: sdkconfig.defaults with the check, no signing key.
+        sdkconfig = GOOD_SDKCONFIG + SIGNED_LINES.replace(
+            "CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES=y\n", "").replace(
+            'CONFIG_SECURE_BOOT_SIGNING_KEY="/home/x/update_signing_key.pem"\n', "")
+        errors = Folder(sdkconfig=sdkconfig).errors()
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES", errors[0])
+
+    def test_E253_update_key_without_signature_fails(self):
+        sdkconfig = GOOD_SDKCONFIG.replace('CONFIG_PAL_UPDATE_KEY=""',
+                                           'CONFIG_PAL_UPDATE_KEY="0123456789abcdef"')
+        errors = Folder(sdkconfig=sdkconfig).errors()
+        self.assertEqual(len(errors), 1, errors)
+        self.assertIn("CONFIG_PAL_UPDATE_KEY", errors[0])
+
+    def test_E253_update_key_missing_in_test_firmware_passes(self):
+        # Display test and MCP23017 test have no CONFIG_PAL_UPDATE_KEY at all.
+        sdkconfig = GOOD_SDKCONFIG.replace('CONFIG_PAL_UPDATE_KEY=""\n', "")
+        self.assertEqual(Folder(sdkconfig=sdkconfig).errors(), [])
 
 
 class Partitions(unittest.TestCase):
@@ -199,6 +252,14 @@ class RealFiles(unittest.TestCase):
         for _, name in cc.REQUIRED:
             with self.subTest(name=name):
                 self.assertRegex(defaults, rf"(?m)^{name}=y$")
+
+    def test_E253_416_sdkconfig_defaults_has_no_signature_setting(self):
+        # A build without sdkconfig.local (the README, the CI) must start: with
+        # the check on update but without a signing key ESP-IDF aborts (#416).
+        defaults = (FIRMWARE / "sdkconfig.defaults").read_text()
+        for name in SIGNED_NAMES + ["CONFIG_SECURE_BOOT_SIGNING_KEY"]:
+            with self.subTest(name=name):
+                self.assertNotRegex(defaults, rf"(?m)^{name}=")
 
     def test_defaults_and_real_partitions_pass(self):
         values = cc.read_sdkconfig(FIRMWARE / "sdkconfig.defaults")
