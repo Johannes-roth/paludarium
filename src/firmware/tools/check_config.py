@@ -14,10 +14,17 @@ to flash, and stops the build when:
   FW-S23  CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (never an update without
           the way back), CONFIG_BOOTLOADER_PROJECT_VER at least 2 (the
           receiver recognizes a bootloader with rollback by it)
+- the settings of the signature (E253) are set only in part, or the key of
+  updates is set without them:
   E253    CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT,
           CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME,
           CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT (an update only when
-          it is signed with the key of the running firmware)
+          it is signed with the key of the running firmware),
+          CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES (the build signs the
+          firmware: with the check on update set, ESP-IDF aborts at the start
+          of a firmware that is not signed itself, #416)
+          all four or none; CONFIG_PAL_UPDATE_KEY only with all four (a key
+          without them gives a firmware that takes no update)
 - the partition table has no partition for the core dump (FW-S18: without
   one ESP-IDF writes no core dump, without a word in the build), or not the
   two app partitions ota_0 and ota_1 and otadata (FW-S23),
@@ -50,9 +57,15 @@ REQUIRED = [
     ("FW-S18", "CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH"),
     ("FW-H02", "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG"),
     ("FW-S23", "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE"),
-    ("E253", "CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT"),
-    ("E253", "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME"),
-    ("E253", "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT"),
+]
+# E253: the settings of a signed firmware that checks updates. They come from
+# the sdkconfig.local of the computer that signs, all four or none: a build
+# without them starts and takes no update (#416).
+SIGNED = [
+    "CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT",
+    "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME",
+    "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT",
+    "CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES",
 ]
 # FW-S23: kBootloaderVersionWithRollback in logic/update_receiver.h.
 MIN_BOOTLOADER_VERSION = 2
@@ -95,10 +108,26 @@ def setting_errors(values):
     if bootloader_version < MIN_BOOTLOADER_VERSION:
         errors.append(f"FW-S23: CONFIG_BOOTLOADER_PROJECT_VER must be at least {MIN_BOOTLOADER_VERSION}: "
                       "the receiver of updates recognizes a bootloader with rollback by it")
+    errors += signature_errors(values)
     for requirement, name in FORBIDDEN:
         if values.get(name) == "y":
             errors.append(f"{requirement}: {name}=y is set, the console must run only over USB Serial/JTAG")
     return errors
+
+
+def signature_errors(values):
+    """E253: the settings of the signature all or none, the key only with them."""
+    missing = [name for name in SIGNED if values.get(name) != "y"]
+    if not missing:
+        return []
+    if len(missing) < len(SIGNED):
+        return [f"E253: the settings of the signature are set only in part, {', '.join(missing)}=y "
+                "is missing from the sdkconfig: all four or none (README \"Updates over Wi-Fi\", #416)"]
+    if values.get("CONFIG_PAL_UPDATE_KEY", ""):
+        return ["E253: CONFIG_PAL_UPDATE_KEY is set without the settings of the signature "
+                f"({', '.join(SIGNED)}): the firmware would take no update "
+                "(README \"Updates over Wi-Fi\")"]
+    return []
 
 
 def partition_errors(values, firmware):
@@ -173,7 +202,8 @@ def main(argv):
     for error in errors:
         print(f"check_config: {error}", file=sys.stderr)
     if errors:
-        print("check_config: the firmware is not built (#315). The settings are in sdkconfig.defaults: "
+        print("check_config: the firmware is not built (#315). The settings are in sdkconfig.defaults, "
+              "those of the signature in sdkconfig.local (README \"Updates over Wi-Fi\"): "
               "check sdkconfig.local, delete sdkconfig and build again.", file=sys.stderr)
         return 1
     print("check_config: FW-S09, FW-S18, FW-H02, FW-S23, E253 OK")
