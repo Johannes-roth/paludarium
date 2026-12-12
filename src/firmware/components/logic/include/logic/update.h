@@ -12,8 +12,9 @@
 // lasts at most the approx. 3 s of WD-02 after the restart of the update, so
 // an enable of 10 s comes from the new heartbeats. A reading of GPB3 before
 // the first own heartbeat does not count, and every cycle without a
-// trustworthy "enabled" (GPB3 Low, an I²C error, a reading that cannot be
-// trusted) starts the 10 s again (E252): a firmware with a break can still
+// trustworthy "enabled" (GPB3 Low, an I²C error, also one that FW-S25
+// repaired in the same cycle, a reading that cannot be trusted) starts the
+// 10 s again (E252): a firmware with a break can still
 // become valid later, until then it stays pending and the next reset starts
 // the old one.
 //
@@ -64,5 +65,11 @@ class Validation {
 // GPB3 shows "enabled" in this reading (High, connection table B09), and the
 // reading can be trusted.
 bool enabled(const logic::mcp23017::Reading& reading);
+
+// E252: the cycle had an I²C error (FW-S25: a repeat, a failed write, a
+// confirmed error or a new set-up), even if FW-S25 repaired it in the same
+// cycle. Such a cycle is a break of the enable whatever its last reading
+// shows.
+bool i2c_error_in(const logic::control_loop::Cycle& cycle);
 
 }  // namespace logic::update

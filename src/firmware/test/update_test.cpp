@@ -169,11 +169,11 @@ TEST(Update, FW_S23_a_cycle_that_hangs_while_writing_the_outputs_is_a_break) {
   EXPECT_TRUE(r.validation.pending());
 }
 
-TEST(Update, FW_S23_a_reading_after_a_failed_write_holds_from_its_own_time) {
+TEST(Update, FW_S23_E252_a_failed_write_is_a_break_even_with_a_good_reading_after_it) {
   // FW-S25: the write of the outputs fails, FW-S25 writes once more and reads
-  // again 3 s later in the same cycle; only that reading shows GPB3 High. The
-  // enable counts from the end of the cycle's MCP23017 part, not from the
-  // start of the cycle.
+  // again 3 s later in the same cycle; that reading shows GPB3 High. E252:
+  // the I²C error is a break all the same, the 10 s start with the next
+  // reading that shows the enable.
   Rig r;
   r.gpb3(false);
   EXPECT_FALSE(r.next());  // first own heartbeat
@@ -190,12 +190,42 @@ TEST(Update, FW_S23_a_reading_after_a_failed_write_holds_from_its_own_time) {
   EXPECT_FALSE(r.next());  // starts at 500 ms, reads High at 3.5 s
   r.chip.after_write = nullptr;
   ASSERT_EQ(writes, 3);
-  const std::uint64_t enabled_since = 3'500'000;
+  EXPECT_FALSE(r.next());  // the next reading with GPB3 High
+  const std::uint64_t enabled_since = r.clock.now;
   int cycles = 0;
   while (!r.next()) {
     ASSERT_LT(++cycles, 200);
   }
   EXPECT_EQ(r.clock.now, enabled_since + kValidAfterEnableUs);
+}
+
+TEST(Update, FW_S23_E252_a_reading_repeated_in_the_same_cycle_is_a_break) {
+  // FW-S25: the reading fails once, the repeat at once reads GPB3 High.
+  // E252: an I²C error is a break even when the repeat repairs it.
+  Rig r;
+  r.gpb3(true);
+  EXPECT_FALSE(r.next());  // first own heartbeat
+  int cycles = 0;
+  while (r.clock.now < 9'000'000) {  // 8.75 s of enable
+    EXPECT_FALSE(r.next());
+    ASSERT_LT(++cycles, 200);
+  }
+  r.chip.failing_transfers.insert(r.chip.transfers);  // the reading fails
+  r.clock.now = r.loop.next_cycle_us();
+  const Cycle repaired = r.loop.run_cycle();
+  ASSERT_TRUE(repaired.mcp.repeated);
+  ASSERT_FALSE(repaired.write_failed);
+  ASSERT_EQ(repaired.mcp.confirmed, logic::mcp23017::Cause::kNone);
+  ASSERT_TRUE(logic::update::enabled(repaired.mcp.reading));  // the repeat reads High
+  EXPECT_FALSE(r.validation.after_cycle(repaired));
+  EXPECT_TRUE(r.validation.pending());
+  EXPECT_FALSE(r.next());  // the next reading with GPB3 High
+  const std::uint64_t again = r.clock.now;
+  cycles = 0;
+  while (!r.next()) {
+    ASSERT_LT(++cycles, 200);
+  }
+  EXPECT_EQ(r.clock.now, again + kValidAfterEnableUs);
 }
 
 TEST(Update, FW_S23_good_update_is_marked_after_10_s_of_enable_since_the_first_heartbeat) {
@@ -327,13 +357,39 @@ TEST(Update, FW_S23_after_a_failed_write_the_reading_after_it_counts) {
   now += kCycleUs;
   const std::uint64_t again = now;
   EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), again + kValidAfterEnableUs);
-  // And the other way round: enabled after the write counts.
+  // E252: enabled after a failed write is still a break, every time.
   Validation w(true);
   now = 0;
   Cycle d = cycle(false);
   d.write_failed = true;
   d.after_write.reading = reading(true);
-  EXPECT_EQ(run(w, now, 40'000'000, d), kCycleUs + kValidAfterEnableUs);
+  d.after_write.usable = true;
+  d.after_write.done = true;
+  EXPECT_EQ(run(w, now, 40'000'000, d), 0u);
+}
+
+TEST(Update, FW_S23_E252_every_i2c_error_of_the_cycle_is_a_break) {
+  // A repeat, a confirmed error or a new set-up in the reading or after the
+  // write: the cycle is a break even with GPB3 High in its last reading.
+  const std::function<void(Cycle&)> errors[] = {
+      [](Cycle& c) { c.mcp.repeated = true; },
+      [](Cycle& c) { c.mcp.confirmed = logic::mcp23017::Cause::kConnection; },
+      [](Cycle& c) { c.mcp.set_up_again = true; c.mcp.set_up_again_ok = true; },
+      [](Cycle& c) { c.after_write.repeated = true; },
+  };
+  for (const auto& error : errors) {
+    Validation v(true);
+    std::uint64_t now = 0;
+    EXPECT_EQ(run(v, now, 9'000'000, cycle(true)), 0u);
+    Cycle c = cycle(true);
+    error(c);
+    EXPECT_TRUE(logic::update::i2c_error_in(c));
+    EXPECT_FALSE(v.after_cycle(at(c, now)));
+    now += kCycleUs;
+    const std::uint64_t again = now;
+    EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), again + kValidAfterEnableUs);
+  }
+  EXPECT_FALSE(logic::update::i2c_error_in(cycle(true)));
 }
 
 TEST(Update, FW_S23_enabled_needs_inputs_that_can_be_trusted_and_gpb3_high) {
