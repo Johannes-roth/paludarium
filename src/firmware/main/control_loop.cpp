@@ -30,6 +30,17 @@ class EspClock final : public logic::control_loop::Clock {
 // is none. The hardware holds its length also while the flash stalls the CPUs
 // (FW-S08): a pulse timed by the CPU would grow longer then, and WD-01 counts
 // none longer than 20 ms. Idle and at the end the line is Low.
+//
+// Issue #389: a pulse must never wait in the driver and go out later than the
+// cycle that started it, or it could come closer than 100 ms to the next one
+// (WD-01), the row breaks (WD-04) and the watchdog intervenes for nothing.
+// ESP-IDF queues a pulse while the interrupt of the previous one has not run
+// yet, and still returns ESP_OK. So the queue holds one transaction only: while
+// the previous one is not taken back by its interrupt, rmt_transmit() finds no
+// free one, sends nothing and returns an error, and the cycle counts no
+// heartbeat (pulse_failed). And open() runs in the task of the loop, so that
+// the interrupt runs on the same core as the loop and not behind the other
+// core, which can hold its interrupts off (e.g. while it writes the flash).
 class RmtHeartbeat final : public logic::control_loop::HeartbeatPin {
  public:
   bool open() {
@@ -38,7 +49,7 @@ class RmtHeartbeat final : public logic::control_loop::HeartbeatPin {
     channel_config.clk_src = RMT_CLK_SRC_DEFAULT;
     channel_config.resolution_hz = kTicksPerSecond;
     channel_config.mem_block_symbols = 48;  // the least one channel has
-    channel_config.trans_queue_depth = 2;
+    channel_config.trans_queue_depth = 1;  // #389: nothing waits in a queue
     if (rmt_new_tx_channel(&channel_config, &channel_) != ESP_OK) return false;
     rmt_copy_encoder_config_t encoder_config = {};
     if (rmt_new_copy_encoder(&encoder_config, &encoder_) != ESP_OK) return false;
@@ -53,6 +64,8 @@ class RmtHeartbeat final : public logic::control_loop::HeartbeatPin {
     transmit_config.loop_count = 0;              // once
     transmit_config.flags.eot_level = 0;         // Low after the pulse
     transmit_config.flags.queue_nonblocking = 1;  // never holds up the cycle
+    // ESP_ERR_INVALID_STATE (no free transaction, #389) or another error: no
+    // pulse was sent.
     return rmt_transmit(channel_, encoder_, &pulse_, sizeof(pulse_), &transmit_config) == ESP_OK;
   }
 
@@ -102,10 +115,20 @@ void wait_until(std::uint64_t until_us) {
   }
 }
 
+void print_failed(std::string_view event) {
+  logic::ConsoleLine line(uptime_ms(), "heartbeat", event);
+  line.add("ok", std::int64_t{0});
+  std::printf("%s\n", line.c_str());
+}
+
 // FW-S06, FW-S08: nothing in this task waits for Wi-Fi, the flash or the
 // matrix. The console lines come only when the state changes, so that they do
 // not hold up the cycles.
 void loop_task(void*) {
+  // #389: here, on the core of the loop. Without the output there is no
+  // heartbeat, and the watchdog never enables (WD-04): the safe side. The
+  // loop runs all the same and keeps the outputs off.
+  if (!the_heartbeat.open()) print_failed("open");
   logic::control_loop::ControlLoop loop(mcp23017::driver(), the_clock, the_heartbeat);
   bool any_heartbeat = false;
   bool stopped = false;
@@ -128,19 +151,11 @@ void loop_task(void*) {
   }
 }
 
-void print_failed(std::string_view event) {
-  logic::ConsoleLine line(uptime_ms(), "heartbeat", event);
-  line.add("ok", std::int64_t{0});
-  std::printf("%s\n", line.c_str());
-}
-
 }  // namespace
 
 void start() {
-  // Without the output or the task there is no heartbeat, and the watchdog
-  // never enables (WD-04): the safe side. Without the output the loop runs
-  // all the same and keeps the outputs off.
-  if (!the_heartbeat.open()) print_failed("open");
+  // Without the task there is no heartbeat, and the watchdog never enables
+  // (WD-04): the safe side.
   // FW-S06, FW-S08: on the second core, above every task of the firmware and
   // of lwIP (18), below the timer (22) and Wi-Fi (23) tasks of ESP-IDF, which
   // run on the first core.
