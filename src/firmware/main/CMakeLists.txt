@@ -1,7 +1,9 @@
 idf_component_register(SRCS "main.cpp" "matrix.cpp" "display_test.cpp" "test_load.cpp"
-                            "mcp23017.cpp" "mcp23017_test.cpp" "encoder.cpp"
+                            "mcp23017.cpp" "mcp23017_test.cpp" "encoder.cpp" "rtc.cpp" "usb_console.cpp" "control_loop.cpp"
+                            "net.cpp"
                        PRIV_REQUIRES logic pins hub75_dma esp_timer esp_system esp_app_format
-                                     esp_driver_gpio esp_driver_i2c esp_driver_pcnt esp_rom esp_driver_usb_serial_jtag
+                                     esp_driver_gpio esp_driver_i2c esp_driver_pcnt esp_driver_rmt esp_rom
+                                     esp_driver_usb_serial_jtag
                                      esp_wifi esp_netif esp_event nvs_flash lwip bt)
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
 

@@ -1,0 +1,22 @@
+// The second I²C bus and the clock DS3231 on the hardware (FW-S26, FW-S28).
+// The logic is in components/logic (logic/rtc.h).
+#pragma once
+
+namespace rtc {
+
+// Sets up the second bus, reads the DS3231 once and decides whether the time
+// is valid and whether the reminder to replace the coin cell comes (FW-S28).
+// Writes what it found to the console (README, "Output on the serial
+// console"). In the normal firmware it then reads the console command
+// "coin_cell_replaced", which stands in for the entry of the web app (WA-E02)
+// until M7. Switches nothing and does not touch the first bus.
+void start();
+
+// FW-O13: called by net.cpp after every time from the network (SNTP), which
+// has set the system time. Waits for the next full second, sets the DS3231
+// with it in UTC, clears its oscillator-stop flag and makes the time valid
+// (logic::rtc::take_network_time). Writes "rtc network_time". Not from an
+// interrupt or the task of lwIP: it waits up to 1 s and uses the bus.
+void network_time();
+
+}  // namespace rtc

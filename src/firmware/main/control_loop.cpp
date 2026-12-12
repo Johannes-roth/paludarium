@@ -1,0 +1,184 @@
+#include "control_loop.h"
+
+#include <atomic>
+#include <cstdint>
+#include <cstdio>
+#include <string_view>
+
+#include "driver/rmt_encoder.h"
+#include "driver/rmt_tx.h"
+#include "esp_timer.h"
+#include "freertos/FreeRTOS.h"
+#include "freertos/task.h"
+#include "logic/console_line.h"
+#include "logic/control_loop.h"
+#include "mcp23017.h"
+#include "pins.h"
+
+namespace control_loop {
+
+namespace {
+
+using logic::control_loop::kHeartbeatPulseUs;
+
+class EspClock final : public logic::control_loop::Clock {
+ public:
+  std::uint64_t now_us() override { return static_cast<std::uint64_t>(esp_timer_get_time()); }
+};
+
+// FW-S06: the RMT peripheral shapes the pulse, the loop cycle starts it. Each
+// call sends exactly one pulse, no loop and no timer, so without a cycle there
+// is none. The hardware holds its length also while the flash stalls the CPUs
+// (FW-S08): a pulse timed by the CPU would grow longer then, and WD-01 counts
+// none longer than 20 ms. Idle and at the end the line is Low.
+//
+// Issue #389: a pulse must never wait in the driver and go out later than the
+// cycle that started it, or it could come closer than 100 ms to the next one
+// (WD-01), the row breaks (WD-04) and the watchdog intervenes for nothing.
+// ESP-IDF queues a pulse while the interrupt of the previous one has not run
+// yet, and still returns ESP_OK. So the queue holds one transaction only: while
+// the previous one is not taken back by its interrupt, rmt_transmit() finds no
+// free one, sends nothing and returns an error, and the cycle counts no
+// heartbeat (pulse_failed). And open() runs in the task of the loop, pinned to
+// the second core, so that the interrupt of the channel runs on the same core
+// as rmt_transmit() and the two never overlap: on two cores the interrupt
+// that ends one pulse (rmt_isr_handle_tx_done) could run in the few µs while
+// rmt_transmit() queues the next, and leave that one in the driver with
+// ESP_OK, never sent (rmt_tx.c, ESP-IDF v6.0.2). The core is not chosen
+// because of the flash: the interrupt is not in IRAM
+// (CONFIG_RMT_TX_ISR_CACHE_SAFE is off), and while the flash is written ESP-IDF
+// holds off such interrupts on both cores alike (cache_utils.c).
+class RmtHeartbeat final : public logic::control_loop::HeartbeatPin {
+ public:
+  bool open() {
+    rmt_tx_channel_config_t channel_config = {};
+    channel_config.gpio_num = static_cast<gpio_num_t>(pins::kWatchdogHeartbeat);
+    channel_config.clk_src = RMT_CLK_SRC_DEFAULT;
+    channel_config.resolution_hz = kTicksPerSecond;
+    channel_config.mem_block_symbols = 48;  // the least one channel has
+    channel_config.trans_queue_depth = 1;  // #389: nothing waits in a queue
+    if (rmt_new_tx_channel(&channel_config, &channel_) != ESP_OK) return false;
+    rmt_copy_encoder_config_t encoder_config = {};
+    if (rmt_new_copy_encoder(&encoder_config, &encoder_) != ESP_OK) return false;
+    if (rmt_enable(channel_) != ESP_OK) return false;
+    open_ = true;
+    return true;
+  }
+
+  bool send_pulse() override {
+    if (!open_) return false;
+    rmt_transmit_config_t transmit_config = {};
+    transmit_config.loop_count = 0;              // once
+    transmit_config.flags.eot_level = 0;         // Low after the pulse
+    transmit_config.flags.queue_nonblocking = 1;  // never holds up the cycle
+    // ESP_ERR_INVALID_STATE (no free transaction, #389) or another error: no
+    // pulse was sent.
+    return rmt_transmit(channel_, encoder_, &pulse_, sizeof(pulse_), &transmit_config) == ESP_OK;
+  }
+
+ private:
+  static constexpr std::uint32_t kTicksPerSecond = 1'000'000;  // 1 tick = 1 µs
+  static_assert(kHeartbeatPulseUs < (1u << 15), "the length must fit into one RMT symbol");
+  // High for the pulse, then Low (one tick, the end level holds it). In RAM,
+  // not in the flash: RMT reads it while the flash may be busy.
+  rmt_symbol_word_t pulse_ = {{static_cast<std::uint16_t>(kHeartbeatPulseUs), 1, 1, 0}};
+  rmt_channel_handle_t channel_ = nullptr;
+  rmt_encoder_handle_t encoder_ = nullptr;
+  bool open_ = false;
+};
+
+EspClock the_clock;
+RmtHeartbeat the_heartbeat;
+
+std::uint64_t uptime_ms() { return the_clock.now_us() / 1000; }
+
+void print_heartbeat(std::string_view event, const char* reason = nullptr) {
+  logic::ConsoleLine line(uptime_ms(), "heartbeat", event);
+  if (reason != nullptr) line.add("reason", reason);
+  // The least free stack of this task so far, in bytes (ESP-IDF counts the
+  // stack in bytes). At "resume" it includes the lines printed at "stop".
+  line.add("stack_free_bytes", static_cast<std::int64_t>(uxTaskGetStackHighWaterMark(nullptr)));
+  std::printf("%s\n", line.c_str());
+}
+
+const char* reason_text(const logic::control_loop::Cycle& cycle) {
+  using logic::control_loop::Incomplete;
+  switch (cycle.incomplete) {
+    case Incomplete::kMcp23017Reading: return "mcp23017_reading";
+    case Incomplete::kMcp23017Write: return "mcp23017_write";
+    case Incomplete::kNo: break;
+  }
+  return "pulse";
+}
+
+// Waits until `until_us`, never shorter: the logic sends no heartbeat in a
+// cycle that comes too early. vTaskDelay(n) can end up to one tick before n
+// ticks, so it checks again.
+void wait_until(std::uint64_t until_us) {
+  constexpr std::uint64_t kTickUs = static_cast<std::uint64_t>(portTICK_PERIOD_MS) * 1000;
+  for (std::uint64_t now = the_clock.now_us(); now < until_us; now = the_clock.now_us()) {
+    const std::uint64_t ticks = (until_us - now + kTickUs - 1) / kTickUs;
+    vTaskDelay(static_cast<TickType_t>(ticks));
+  }
+}
+
+void print_failed(std::string_view event) {
+  logic::ConsoleLine line(uptime_ms(), "heartbeat", event);
+  line.add("ok", std::int64_t{0});
+  std::printf("%s\n", line.c_str());
+}
+
+// FW-S06, FW-S08: nothing in this task waits for Wi-Fi, the flash or the
+// matrix. The console lines come only when the state changes, so that they do
+// not hold up the cycles.
+// FW-S07: set by the task of the loop with the first heartbeat.
+std::atomic<bool> first_heartbeat{false};
+
+void loop_task(void*) {
+  // #389: here, on the core of the loop. Without the output there is no
+  // heartbeat, and the watchdog never enables (WD-04): the safe side. The
+  // loop runs all the same and keeps the outputs off.
+  if (!the_heartbeat.open()) print_failed("open");
+  logic::control_loop::ControlLoop loop(mcp23017::driver(), the_clock, the_heartbeat);
+  bool any_heartbeat = false;
+  bool stopped = false;
+  for (;;) {
+    wait_until(loop.next_cycle_us());
+    const logic::control_loop::Cycle cycle = loop.run_cycle();
+    if (cycle.heartbeat) {
+      if (!any_heartbeat) {
+        first_heartbeat.store(true);
+        print_heartbeat("first");
+      }
+      else if (stopped) print_heartbeat("resume");
+      any_heartbeat = true;
+      stopped = false;
+    } else if (!stopped && (cycle.incomplete != logic::control_loop::Incomplete::kNo ||
+                            cycle.pulse_failed)) {
+      print_heartbeat("stop", reason_text(cycle));
+      if (cycle.incomplete == logic::control_loop::Incomplete::kMcp23017Reading) {
+        mcp23017::print_reading(cycle.reading);
+      }
+      stopped = true;
+    }
+  }
+}
+
+}  // namespace
+
+bool first_heartbeat_sent() { return first_heartbeat.load(); }
+
+void start() {
+  // Without the task there is no heartbeat, and the watchdog never enables
+  // (WD-04): the safe side.
+  // FW-S06, FW-S08: on the second core, above every task of the firmware and
+  // of lwIP (18), below the timer (22) and Wi-Fi (23) tasks of ESP-IDF, which
+  // run on the first core.
+  constexpr UBaseType_t kPriority = configMAX_PRIORITIES - 5;
+  if (xTaskCreatePinnedToCore(loop_task, "control_loop", 4096, nullptr, kPriority, nullptr, 1) !=
+      pdPASS) {
+    print_failed("task");
+  }
+}
+
+}  // namespace control_loop

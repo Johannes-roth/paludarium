@@ -11,7 +11,9 @@ enable_testing()
 
 add_subdirectory(../components/logic logic)
 
-add_executable(logic_tests console_line_test.cpp encoder_test.cpp matrix_test.cpp mcp23017_test.cpp)
+add_executable(logic_tests console_line_test.cpp control_loop_test.cpp encoder_test.cpp local_time_test.cpp
+                           matrix_test.cpp
+                           mcp23017_test.cpp rtc_test.cpp)
 target_link_libraries(logic_tests PRIVATE logic GTest::gtest_main)
 target_compile_options(logic_tests PRIVATE -Wall -Wextra -Werror)
 
@@ -40,3 +42,8 @@ add_test(NAME check_panic_hook_test
 # firmware build, on small firmware folders (check_config_test.py).
 add_test(NAME check_config_test
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_config_test.py)
+# #389: the heartbeat output in main/control_loop.cpp, read as text: one
+# transaction in the queue of the RMT channel, opened in the task of the loop
+# (heartbeat_rmt_test.py).
+add_test(NAME heartbeat_rmt_test
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/heartbeat_rmt_test.py)
