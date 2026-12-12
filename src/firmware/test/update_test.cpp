@@ -80,10 +80,9 @@ TEST(Update, FW_S23_not_marked_before_10_s) {
   EXPECT_TRUE(v.pending());
 }
 
-TEST(Update, FW_S23_firmware_that_hangs_before_its_first_loop_cycle_is_never_marked) {
-  // No cycle ever runs: nothing calls after_cycle, and nothing is marked.
-  Validation v(true);
-  EXPECT_TRUE(v.pending());
+TEST(Update, FW_S23_the_enable_must_last_approx_10_s) {
+  // The starting value of FW-S23.
+  EXPECT_EQ(kValidAfterEnableUs, 10'000'000u);
 }
 
 TEST(Update, FW_S23_no_own_heartbeat_never_marked_even_with_the_enable_shown) {
@@ -139,9 +138,10 @@ TEST(Update, FW_S23_a_failed_reading_is_a_break_too) {
   EXPECT_EQ(run(v, now, 40'000'000, cycle(true)), again + kValidAfterEnableUs);
 }
 
-TEST(Update, FW_S23_a_reading_that_cannot_be_trusted_is_not_enabled) {
-  // E210: with a pull-up on GPB3 the reading says "enabled": the reading has
-  // no inputs then, and that is no enable.
+TEST(Update, FW_S23_enabled_needs_inputs_that_can_be_trusted_and_gpb3_high) {
+  // E210: with a pull-up on GPB3 the reading says "enabled". The reading of
+  // the MCP23017 then gives no inputs (tested in mcp23017_test.cpp); here:
+  // no inputs is no enable.
   logic::mcp23017::Reading r;
   r.bus_ok = true;
   r.set_up = true;

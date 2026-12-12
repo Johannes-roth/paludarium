@@ -5,7 +5,7 @@ idf_component_register(SRCS "main.cpp" "matrix.cpp" "display_test.cpp" "test_loa
                                      esp_driver_gpio esp_driver_i2c esp_driver_pcnt esp_driver_rmt esp_rom
                                      esp_driver_usb_serial_jtag
                                      esp_wifi esp_netif esp_event nvs_flash lwip bt
-                                     app_update esp_http_server)
+                                     app_update)
 target_compile_options(${COMPONENT_LIB} PRIVATE -Wall -Wextra -Werror)
 
 # FW-S60 (E233): every call of esp_panic_handler goes first to
