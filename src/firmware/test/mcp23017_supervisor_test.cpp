@@ -403,9 +403,12 @@ TEST(Mcp23017Supervisor, FW_S25_three_errors_in_one_hour_are_set_up_again) {
 TEST(Mcp23017Supervisor, FW_S25_fourth_error_in_one_hour_resets_via_the_watchdog) {
   Rig r;
   for (std::uint64_t at : {1 * kMinute, 20 * kMinute, 40 * kMinute}) confirm_at(r, at);
+  ASSERT_TRUE(r.driver.write_outputs(0xFFFF));  // every load on
+  const int recoveries = r.recovery.count;
   const Step fourth = confirm_at(r, 60 * kMinute);  // 59 min after the first
   // Set up again all the same, every output off, but then the reset.
   EXPECT_TRUE(fourth.set_up_again);
+  EXPECT_EQ(r.recovery.count, recoveries + 1);
   EXPECT_TRUE(r.all_outputs_off());
   EXPECT_TRUE(fourth.reset_requested);
   EXPECT_EQ(r.note.written, 1);
@@ -423,6 +426,18 @@ TEST(Mcp23017Supervisor, FW_S25_four_errors_over_more_than_one_hour_do_not_reset
   // (20, 40, 62) and resets.
   const Step fifth = confirm_at(r, 63 * kMinute);
   EXPECT_TRUE(fifth.reset_requested);
+}
+
+TEST(Mcp23017Supervisor, FW_S25_window_slides_over_more_than_three_errors) {
+  // Errors at 0, 10, 20, 61, 72 and 75 min: at 75 min the three before it in
+  // the last hour are 20, 61 and 72, so the sixth resets. Each error before it
+  // has at most two in the hour before it.
+  Rig r;
+  for (std::uint64_t at : {1u, 10u, 20u, 61u, 72u}) {
+    SCOPED_TRACE(at);
+    EXPECT_FALSE(confirm_at(r, at * kMinute + kSecond).reset_requested);
+  }
+  EXPECT_TRUE(confirm_at(r, 75 * kMinute + kSecond).reset_requested);
 }
 
 TEST(Mcp23017Supervisor, FW_S25_single_errors_do_not_count) {
