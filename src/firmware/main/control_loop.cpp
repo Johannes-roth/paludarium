@@ -115,15 +115,15 @@ void wait_until(std::uint64_t until_us) {
   }
 }
 
-// FW-S06, FW-S08: nothing in this task waits for Wi-Fi, the flash or the
-// matrix. The console lines come only when the state changes, so that they do
-// not hold up the cycles.
 void print_failed(std::string_view event) {
   logic::ConsoleLine line(uptime_ms(), "heartbeat", event);
   line.add("ok", std::int64_t{0});
   std::printf("%s\n", line.c_str());
 }
 
+// FW-S06, FW-S08: nothing in this task waits for Wi-Fi, the flash or the
+// matrix. The console lines come only when the state changes, so that they do
+// not hold up the cycles.
 void loop_task(void*) {
   // #389: here, on the core of the loop. Without the output there is no
   // heartbeat, and the watchdog never enables (WD-04): the safe side. The

@@ -41,3 +41,8 @@ add_test(NAME check_panic_hook_test
 # firmware build, on small firmware folders (check_config_test.py).
 add_test(NAME check_config_test
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/check_config_test.py)
+# #389: the heartbeat output in main/control_loop.cpp, read as text: one
+# transaction in the queue of the RMT channel, opened in the task of the loop
+# (heartbeat_rmt_test.py).
+add_test(NAME heartbeat_rmt_test
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/heartbeat_rmt_test.py)
