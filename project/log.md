@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-12
+
+- **Decided** (user, 12.12.2026, issue #375, option 1): [E250](decisions.md), in the full self-test the firmware reads GPB3 approx. 5 s after its last heartbeat, the enable must be off (WD-02), otherwise the warning “Watchdog enables without heartbeats” after the restart, also when the reset does not come, a result “not read” gives the log entry “Self-test incomplete”; [FW-S15](../software_design/requirements/firmware.md#fw-s15) says so with unit test and breadboard check, FB12, MA3 and MA9 of the [failure analysis](../hardware_design/failure_analysis.md) name it, the open point there now names only the time between two full self-tests (issue #382, not accepted yet), [watchdog_main_switch](../hardware_design/watchdog_main_switch.md) and the [glossary](glossary.md) follow, E143 and E249 point to E250. The code comes with #342.
+
 ## 2026-12-11
 
 - **Changed** (issue #327): X1 soldered and checked, fuse holder and cover as ordered; [connection table](../hardware_design/connection_table.md#a--supply-and-fusing) has in “X1, pins and polarity” the measured polarity, how a core of 2.5 mm² goes onto two solder cups (point 4) and the check after soldering (point 5), the [order list](../hardware_design/procurement/order_list.md) has the result under “Check when unpacking”.
