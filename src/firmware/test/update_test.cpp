@@ -201,6 +201,7 @@ TEST(Update, FW_S23_enable_before_the_first_heartbeat_does_not_count) {
 }
 
 TEST(Update, FW_S23_a_break_of_the_enable_starts_the_10_s_again) {
+  // E252: after a break the 10 s start again, the update is not rejected.
   Validation v(true);
   std::uint64_t now = 0;
   EXPECT_EQ(run(v, now, 9'000'000, cycle(true)), 0u);

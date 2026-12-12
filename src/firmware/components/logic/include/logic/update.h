@@ -13,7 +13,9 @@
 // an enable of 10 s comes from the new heartbeats. A reading of GPB3 before
 // the first own heartbeat does not count, and every cycle without a
 // trustworthy "enabled" (GPB3 Low, an I²C error, a reading that cannot be
-// trusted) starts the 10 s again.
+// trusted) starts the 10 s again (E252): a firmware with a break can still
+// become valid later, until then it stays pending and the next reset starts
+// the old one.
 //
 // Part of the logic: no ESP-IDF header, builds on the computer (E225). The
 // hardware side (main/update.cpp) asks the bootloader whether the firmware
