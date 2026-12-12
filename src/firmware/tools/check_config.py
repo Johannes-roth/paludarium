@@ -11,8 +11,15 @@ to flash, and stops the build when:
   FW-S18  CONFIG_ESP_SYSTEM_PANIC_PRINT_HALT, CONFIG_ESP_TASK_WDT_PANIC,
           CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH
   FW-H02  CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG, and no console on a UART
+  FW-S23  CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE (never an update without
+          the way back)
+  E253    CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT,
+          CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME,
+          CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT (an update only when
+          it is signed with the key of the running firmware)
 - the partition table has no partition for the core dump (FW-S18: without
-  one ESP-IDF writes no core dump, without a word in the build),
+  one ESP-IDF writes no core dump, without a word in the build), or not the
+  two app partitions ota_0 and ota_1 and otadata (FW-S23),
 - a source file of the firmware that calls a PWM driver of ESP-IDF (LEDC,
   MCPWM, sigma-delta) names GPIO15 (FW-S09: GPIO15 only ever a simple output).
 
@@ -41,6 +48,10 @@ REQUIRED = [
     ("FW-S18", "CONFIG_ESP_TASK_WDT_PANIC"),
     ("FW-S18", "CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH"),
     ("FW-H02", "CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG"),
+    ("FW-S23", "CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE"),
+    ("E253", "CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT"),
+    ("E253", "CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME"),
+    ("E253", "CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT"),
 ]
 # (requirement, setting): each must not be "=y".
 FORBIDDEN = [
@@ -81,7 +92,8 @@ def setting_errors(values):
 
 
 def partition_errors(values, firmware):
-    """FW-S18: the custom partition table must have a core dump partition."""
+    """FW-S18: the custom partition table must have a core dump partition.
+    FW-S23: and two app partitions for updates (ota_0, ota_1) with otadata."""
     if values.get("CONFIG_PARTITION_TABLE_CUSTOM") != "y":
         return ["FW-S18: no custom partition table (CONFIG_PARTITION_TABLE_CUSTOM), "
                 "the tables of ESP-IDF have no partition for the core dump"]
@@ -91,9 +103,17 @@ def partition_errors(values, firmware):
         return [f"FW-S18: partition table {name or '(no name)'} not found in {firmware}"]
     rows = [r for r in csv.reader(table.read_text(encoding="utf-8").splitlines())
             if r and not r[0].lstrip().startswith("#")]
-    if not any(len(r) > 2 and r[1].strip() == "data" and r[2].strip() == "coredump" for r in rows):
-        return [f"FW-S18: {name} has no partition of type data, subtype coredump"]
-    return []
+    def has(kind, subtype):
+        return any(len(r) > 2 and r[1].strip() == kind and r[2].strip() == subtype for r in rows)
+
+    errors = []
+    if not has("data", "coredump"):
+        errors.append(f"FW-S18: {name} has no partition of type data, subtype coredump")
+    for kind, subtype in [("app", "ota_0"), ("app", "ota_1"), ("data", "ota")]:
+        if not has(kind, subtype):
+            errors.append(f"FW-S23: {name} has no partition of type {kind}, subtype {subtype}: "
+                          "updates need two app partitions and otadata")
+    return errors
 
 
 def gpio15_names(firmware):
@@ -146,7 +166,7 @@ def main(argv):
         print("check_config: the firmware is not built (#315). The settings are in sdkconfig.defaults: "
               "check sdkconfig.local, delete sdkconfig and build again.", file=sys.stderr)
         return 1
-    print("check_config: FW-S09, FW-S18, FW-H02 OK")
+    print("check_config: FW-S09, FW-S18, FW-H02, FW-S23, E253 OK")
     return 0
 
 

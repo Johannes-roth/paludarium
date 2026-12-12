@@ -27,3 +27,17 @@ CONFIG_ESP_COREDUMP_ENABLE_TO_FLASH=y
 # ESP-IDF have none.
 CONFIG_PARTITION_TABLE_CUSTOM=y
 CONFIG_PARTITION_TABLE_CUSTOM_FILENAME="partitions.csv"
+
+# FW-S23 (#347): the bootloader marks a new firmware as pending and starts the
+# old one again when the new one has not marked itself as valid before the
+# next reset.
+CONFIG_BOOTLOADER_APP_ROLLBACK_ENABLE=y
+# E253 (#347): an update is taken only when it is signed with the key of the
+# running firmware (RSA, Secure Boot V2 scheme, without eFuses: no hardware
+# secure boot). The build here and in the CI does not sign; the computer
+# that builds a firmware to flash signs it with its key in sdkconfig.local
+# (README "Updates over Wi-Fi").
+CONFIG_SECURE_SIGNED_APPS_NO_SECURE_BOOT=y
+CONFIG_SECURE_SIGNED_APPS_RSA_SCHEME=y
+CONFIG_SECURE_SIGNED_ON_UPDATE_NO_SECURE_BOOT=y
+# CONFIG_SECURE_BOOT_BUILD_SIGNED_BINARIES is not set

@@ -2,7 +2,8 @@
 # on the computer for the unit tests in test/ (E225).
 set(LOGIC_SOURCES src/console_line.cpp src/control_loop.cpp src/encoder.cpp src/local_time.cpp
                   src/matrix_frame.cpp
-                  src/matrix_power.cpp src/matrix_test_images.cpp src/mcp23017.cpp src/rtc.cpp src/update.cpp)
+                  src/matrix_power.cpp src/matrix_test_images.cpp src/mcp23017.cpp src/rtc.cpp src/update.cpp
+                  src/update_receiver.cpp)
 
 if(ESP_PLATFORM)
   idf_component_register(SRCS ${LOGIC_SOURCES} INCLUDE_DIRS include

@@ -1,7 +1,6 @@
-// Updates with automatic rollback on the hardware (FW-S23): the state of
-// the running firmware and its mark "valid". When it marks itself is
-// decided in logic/update.h. The receiver of updates over Wi-Fi follows with
-// issue #347.
+// Updates over Wi-Fi with automatic rollback on the hardware (FW-S23, E253,
+// FW-S08). When the firmware marks itself as valid is decided in
+// logic/update.h, when the receiver runs in logic/update_receiver.h.
 #pragma once
 
 #include <cstdint>
@@ -19,5 +18,11 @@ void check_at_start();
 // mark in the flash is written by a task of its own on the first core, so
 // that the cycle does not wait for it.
 void after_cycle(const logic::control_loop::Cycle& cycle);
+
+// Normal firmware only, after Wi-Fi is set up: starts the receiver of
+// updates (README "Updates over Wi-Fi") when the bootloader can roll back,
+// sdkconfig.local holds a key and the running firmware is signed. Otherwise
+// it writes why not and receives nothing.
+void start_receiver();
 
 }  // namespace update

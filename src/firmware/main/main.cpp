@@ -88,6 +88,10 @@ void print_boot_line(std::string_view event) {
   line.add("mode", "disptest");
 #elif defined(CONFIG_PAL_MCP23017_TEST)
   line.add("mode", "mcptest");
+#elif defined(CONFIG_PAL_UPDATE_TEST_HANG)
+  line.add("mode", "updtest_hang");
+#elif defined(CONFIG_PAL_UPDATE_TEST_PULSE_1MS)
+  line.add("mode", "updtest_pulse");
 #else
   line.add("mode", "normal");
 #endif
@@ -142,6 +146,12 @@ extern "C" void app_main(void) {
   // FW-S23: whether this firmware is new after an update and waits for its
   // check. Before the loop, whose cycles decide it.
   update::check_at_start();
+#ifdef CONFIG_PAL_UPDATE_TEST_HANG
+  // FW-S23, breadboard only (README "Update tests"): hangs before the first
+  // loop cycle. The watchdog resets the ESP32, the bootloader starts the old
+  // firmware again.
+  for (;;) vTaskDelay(portMAX_DELAY);
+#endif
 
   // FW-S07: the loop and its heartbeat before everything that can take time
   // (matrix, later Wi-Fi and Matter). Also in the display test, which uses

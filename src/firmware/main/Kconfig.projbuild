@@ -46,6 +46,32 @@ menu "Paludarium"
         depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
         default "pool.ntp.org"
 
+    config PAL_UPDATE_KEY
+        string "Key for updates over Wi-Fi (FW-S23, E253)"
+        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        default ""
+        help
+            Only in sdkconfig.local, never in Git, 16-64 characters. Empty:
+            the firmware receives no update (README "Updates over Wi-Fi").
+
+    config PAL_UPDATE_TEST_HANG
+        bool "Update test: hang before the first loop cycle (FW-S23)"
+        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        default n
+        help
+            For the breadboard only (README "Update tests"): the firmware
+            sends no heartbeat, the watchdog resets it and the bootloader
+            starts the old firmware again. Not for the device.
+
+    config PAL_UPDATE_TEST_PULSE_1MS
+        bool "Update test: heartbeats of 1 ms (FW-S23, WD-01)"
+        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST && !PAL_UPDATE_TEST_HANG
+        default n
+        help
+            For the breadboard only (README "Update tests"): the loop runs,
+            but its pulses are 1 ms long, which the watchdog does not count.
+            Not for the device.
+
     config PAL_TIME_ZONE
         string "Time zone of the clock times of the plan (FW-O13), POSIX form"
         default "CET-1CEST,M3.5.0,M10.5.0/3"
