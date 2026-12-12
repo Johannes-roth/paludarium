@@ -40,6 +40,15 @@ Output MainSwitch::update(const Inputs& in) {
   // steps left and without an alarm of the test (E257, E9). A lock before
   // step 2 or before step 3 skips those steps below (FW-S57, E200).
   const bool kept_off = in.off_cases != 0;
+
+  // FW-S13, E249: "enabled" before the first own heartbeat after power-on is
+  // a fault, the watchdog needs three (WD-04). Checked before the abort of
+  // E257: the warning is not a step and comes also when FW-S25 ends the test
+  // in the first cycle. Once per start.
+  if (!e249_warned_ && enabled && in.heartbeats_sent == 0 && after_power_on_) {
+    ev.enables_without_heartbeats = true;
+    e249_warned_ = true;
+  }
   const bool locked_in_a_step = in.locked && (state_ == State::kStep2 || state_ == State::kStep3 ||
                                               state_ == State::kStep4 || state_ == State::kStep5);
   if (kept_off || locked_in_a_step) {
@@ -61,10 +70,8 @@ Output MainSwitch::update(const Inputs& in) {
       // before the third, with which the watchdog enables.
       if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) skip_steps_1_and_2(ev);
     } else if (enabled) {
-      // FW-S13, E249: "enabled" before the first own heartbeat after
-      // power-on is a fault, the watchdog needs three (WD-04). After any
-      // other reset, or after the first heartbeat, only the log entry.
-      if (in.heartbeats_sent == 0 && after_power_on_) ev.enables_without_heartbeats = true;
+      // FW-S13, E142: steps 1 and 2 skipped with the log entry (the warning
+      // of E249 is set above).
       skip_steps_1_and_2(ev);
     } else if (!voltage) {
       // FW-S13 step 1: GPIO15 off, the watchdog off, +12V_SW off.

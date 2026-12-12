@@ -879,3 +879,39 @@ TEST(MainSwitch, FW_S17_fw_s25_confirmed_and_set_up_again_keeps_gpio15_off_in_th
   EXPECT_FALSE(c.enable);
   EXPECT_FALSE(r.circuit.gpio15);
 }
+
+TEST(MainSwitch, FW_S13_E249_warning_also_when_fw_s25_ends_the_test_in_the_first_cycle) {
+  // FW-S25 confirms an I²C error in the first cycle and sets the MCP23017 up
+  // again: the reading after it is usable and shows "enabled" before the
+  // first heartbeat. The test ends (E257), the warning still comes.
+  MainSwitch m(/*after_power_on=*/true);
+  logic::main_switch::Inputs in = reading(0, true, false);
+  in.off_cases = logic::main_switch::kFwS25;
+  const auto out = m.update(in);
+  EXPECT_TRUE(out.events.enables_without_heartbeats);
+  EXPECT_TRUE(out.events.done);
+  EXPECT_FALSE(out.enable);
+}
+
+TEST(MainSwitch, FW_S13_E249_no_warning_when_fw_s25_ends_the_test_after_another_reset) {
+  MainSwitch m(/*after_power_on=*/false);
+  logic::main_switch::Inputs in = reading(0, true, false);
+  in.off_cases = logic::main_switch::kFwS25;
+  EXPECT_FALSE(m.update(in).events.enables_without_heartbeats);
+}
+
+TEST(MainSwitch, FW_S13_E249_enabled_in_step_2_before_any_heartbeat_warns_once) {
+  // The first heartbeat did not go out (pulse failed): GPB3 "enabled" in
+  // step 2 is still before the first own heartbeat.
+  MainSwitch m(/*after_power_on=*/true);
+  auto out = m.update(reading(0, false, false));  // step 1, step 2 on
+  ASSERT_TRUE(out.enable);
+  EXPECT_FALSE(out.events.enables_without_heartbeats);
+  out = m.update(reading(0, true, true));
+  EXPECT_TRUE(out.events.enables_without_heartbeats);
+  int more = 0;
+  for (int i = 0; i < 5; ++i) {
+    more += m.update(reading(0, true, true)).events.enables_without_heartbeats ? 1 : 0;
+  }
+  EXPECT_EQ(more, 0);
+}

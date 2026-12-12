@@ -151,6 +151,7 @@ class MainSwitch {
   std::uint64_t since_us_ = 0;  // start of the wait in steps 3 and 5
   bool on_ = false;
   bool incomplete_written_ = false;
+  bool e249_warned_ = false;
   bool both_since_valid_ = false;
   std::uint64_t both_since_us_ = 0;
 };
