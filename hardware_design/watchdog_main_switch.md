@@ -197,7 +197,7 @@ If a short circuit behind the main switch persists (e.g. in the Peltier branch, 
 
 - Before the enable of the main switch and before the first switch-on of each load after a start, the firmware writes a short note in the NVS (flash of the ESP32) with the name of this element. These first switch-ons run one after the other, so that the note names only one element.
 - A start at which the note is still there counts as **failed** for this element. After a few failed starts in a row exactly this element stays locked out, with an alarm that names it: a load stays disabled, the main switch stays locked out only if the note names it. Cleared only on the device (E53). Rule and values: [FW-S19](../software_design/requirements/firmware.md#fw-s19).
-- **A brownout is a failed start only if the note is still there**, that is shortly after a switch-on, otherwise a notice ([FW-S20](../software_design/requirements/firmware.md#fw-s20)). A brownout loop at the start of Wi-Fi (FC05) would not stop through a lockout either.
+- **A brownout is a failed start only if the note is still there**, that is shortly after a switch-on, otherwise a notice ([FW-S19](../software_design/requirements/firmware.md#fw-s19)). A brownout loop at the start of Wi-Fi (FC05) would not stop through a lockout either.
 
 This way a wet CO2 cable locks out only the CO2 valve, fogger and heater keep running. **Flickering power** locks nothing out, there is no degraded mode of its own (E153). After every start the Peltier switches on only after its dead time ([FW-S36](../software_design/requirements/firmware.md#fw-s36)).
 
