@@ -19,6 +19,8 @@ From the guiding principles in [`project/overview.md`](../project/overview.md#th
 3. **Safe states in hardware.** Without an active signal all loads are off. The only exception: the circulation pump, its safe state is “on” (E5, E58).
 4. **After a fault, nothing is made up** (E9).
 5. **Calm Tech:** dark and quiet is the normal state.
+6. **As few services as possible.** Every account, subscription and third-party service is an additional source of error.
+7. **Stay reasonable.** Catch the realistic faults, do not build a nuclear power plant. Whoever proposes a protective measure, reports a finding or asks a question weighs it by this first: a case that needs several unlikely faults at once is not worth its cost.
 
 Whoever writes or changes code in `src/firmware/` or `src/watchdog/` checks it against these rules and against the safety requirements in [`software_design/requirements/firmware.md`](../software_design/requirements/firmware.md) (section S) and [`watchdog.md`](../software_design/requirements/watchdog.md), by the safety rules in [`.claude/rules/safety.md`](rules/safety.md). When in doubt, ask instead of assuming.
 
