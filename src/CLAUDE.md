@@ -24,7 +24,9 @@ Project context for Claude in `src/`, the code. Claude Code loads this file when
 | Build the watchdog | `src/watchdog` | `make` and `make size` |
 | Unit tests of the watchdog logic and the check of its `pins.h` | `src/watchdog` | `make test` |
 | Tests of the click prototype | `src/hmi_prototype` | `for f in tests/*_test.js; do node "$f" \|\| break; done` (Node.js, no installation) |
-| Set the fuses of the watchdog, flash it | `src/watchdog` | `make fuses PORT=<port>` first on a new ATtiny, then `make flash PORT=<port>`: it flashes only if the fuses match (WD-09) |
+| Set the fuses of the watchdog, flash it | `src/watchdog` | `make fuses PORT=<port>` first on a new ATtiny, then `make flash PORT=<port>`: it flashes only if the fuses match (WD-09). Then unplug the Leonardo at once or take the ATtiny out: powered for more than approx. 2 min without heartbeats it locks itself (WD-03, WD-06, WD-07), the pattern at PB0 (WD-08) or a new `make flash` (E244) clears it ([watchdog README](watchdog/README.md#flashing)) |
+
+**avr-gcc and avrdude on the Mac** are not in the `PATH`: they come with the Arduino IDE, in `~/Library/Arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino7/bin` and `~/Library/Arduino15/packages/arduino/tools/avrdude/8.0.0-arduino1/bin` (the version folders can change with an update of the IDE). Put both in front of the `PATH` before `make`, e.g. `export PATH=<both folders>:$PATH`.
 
 **After a change to `sdkconfig.defaults`** delete `src/firmware/sdkconfig` before building: ESP-IDF generates it only when it is missing, an existing one keeps its old settings ([firmware README](firmware/README.md#layout)).
 

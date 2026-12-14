@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-14
+
+- **Decided** (Claude within the concept, issues #420 and #422, breadboard 12.12.2026): [E262](decisions.md), `make fuses` and `make flash` use the avrdude type `stk500v1` for the Leonardo, with `arduino` it does not answer, E239 points to E262; [src/CLAUDE.md](../src/CLAUDE.md#commands) names where avr-gcc and avrdude are on the Mac and, like the [watchdog README](../src/watchdog/README.md#flashing), that the Leonardo is unplugged right after flashing, because the ATtiny otherwise locks out after approx. 2.5 min without heartbeats (WD-06, cleared by WD-08 or E244).
+
 ## 2026-12-12
 
 - **Decided** (issue #349): [E259](decisions.md) (Claude within the concept), a fallback time that passed without a day start (e.g. during a power outage) started the day at that time, CO2 then runs until its normal end; [E260](decisions.md) (user, 12.12.2026), the quiet hours end light and CO2, CO2 is open only while “Light should be on”, and a day start by a signal without a valid time no longer counts once the time is valid; [FW-O01](../software_design/requirements/firmware.md#fw-o01), [FW-O02](../software_design/requirements/firmware.md#fw-o02) and [FW-O07](../software_design/requirements/firmware.md#fw-o07) say so and have the cases in their criteria; [open_questions](open_questions.md) has the day start when the NVS fails (review of PR #419).
