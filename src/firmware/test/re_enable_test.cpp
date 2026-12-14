@@ -81,12 +81,15 @@ TEST(ReEnable, FW_S12_a_second_press_while_the_pattern_runs_does_not_make_it_lon
   std::uint64_t length = 0;
   bool high = false;
   for (std::uint64_t t = 0; length == 0 && t < 20'000'000; t += kCycle) {
-    if (t == 2'000'000) EXPECT_FALSE(re.press(Source::kDevice, true).pattern);
+    if (t == 2'000'000) {
+      EXPECT_FALSE(re.press(Source::kDevice, true).pattern);
+    }
     const bool level = re.gpb7(t);
     if (level && !high) from = t;
     if (!level && high) length = t - from;
     high = level;
   }
+  EXPECT_GE(length, 3'500'000u);
   EXPECT_LE(length, 4'000'000u);
 }
 
