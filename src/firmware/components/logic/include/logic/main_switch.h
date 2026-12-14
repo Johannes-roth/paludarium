@@ -14,14 +14,16 @@
 //   5    | off    | on              | off, within approx. 10 s
 //
 // Then GPIO15 stays on (operation). Steps 1 and 2 need a watchdog that does
-// not enable yet: it enables only with the third heartbeat (WD-04), so step 2
-// holds GPIO15 on only in a cycle that sends at most the second heartbeat,
-// and switches it off in the next cycle before its heartbeat.
+// not enable yet: it enables only with the third heartbeat (WD-04), so step 1
+// is decided before the second heartbeat goes out, step 2 holds GPIO15 on
+// while the second goes out, reads GPB6 in the next cycle and switches it
+// off there before its heartbeat, the third (E263).
 //
 // After the reset of the full self-test (FW-S15, E249, E250) the start mode
-// "full test" runs step 1 always, also when GPB3 shows "enabled": then step
-// 2 is left out and the warning "Watchdog enables without heartbeats" comes
-// with every reset reason, in place of the log entry. The result of the note
+// "full test" runs step 1 always, also when GPB3 shows "enabled" before the
+// first heartbeat: then step 2 is left out and the warning "Watchdog enables
+// without heartbeats" comes with every reset reason, in place of the log
+// entry. "Enabled" only after the first heartbeat leaves out nothing (E263). The result of the note
 // gives the warning ("enabled") or the log entry ("not read", no result) in
 // the first call. The pause before the reset is logic/full_self_test.h.
 //
