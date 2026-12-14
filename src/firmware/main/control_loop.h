@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "logic/full_self_test.h"
+#include "logic/re_enable.h"
 
 namespace control_loop {
 
@@ -32,9 +33,10 @@ void request_full_self_test();
 // on: it does nothing on that page.
 void encoder_press();
 
-// E269: the page with "Re-enable" is shown (the alarm of FW-S11 stands), as
-// of the last cycle. Any task may ask.
-bool re_enable_page_shown();
+// E269: which cause the page with "Re-enable" names (the alarm of FW-S11 or
+// a lock of FW-S57), kNone while it is not shown, as of the last cycle. Any
+// task may ask.
+logic::re_enable::Page re_enable_page();
 
 // FW-S07: true once the first heartbeat has gone out. Wi-Fi waits for it
 // (net.cpp). Any task may ask.

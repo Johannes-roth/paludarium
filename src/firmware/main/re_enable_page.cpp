@@ -26,21 +26,30 @@ constexpr int kOeClocks = 12;
 
 logic::matrix::Frame frame;
 
+const char* cause_text(logic::re_enable::Page page) {
+  switch (page) {
+    case logic::re_enable::Page::kNone: return "-";
+    case logic::re_enable::Page::kWatchdog: return "no_enable";
+    case logic::re_enable::Page::kMainSwitchLocked: return "main_switch_locked";
+    case logic::re_enable::Page::kCo2ValveLocked: return "co2_valve_locked";
+  }
+  return "-";
+}
+
 void page_task(void*) {
-  bool shown = false;
+  using logic::re_enable::Page;
+  Page shown = Page::kNone;
   for (;;) {
-    const bool now_shown = control_loop::re_enable_page_shown();
-    if (now_shown != shown) {
-      shown = now_shown;
-      if (shown) {
-        logic::re_enable::draw_page(frame);
-      } else {
-        frame.fill({0, 0, 0});
-      }
+    const Page now = control_loop::re_enable_page();
+    if (now != shown) {
+      shown = now;
+      // kNone draws black.
+      logic::re_enable::draw_page(shown, frame);
       matrix::show(frame, kOeClocks);
       logic::ConsoleLine line(static_cast<std::uint64_t>(esp_timer_get_time() / 1000), "page",
                               "re_enable");
-      line.add("shown", static_cast<std::int64_t>(shown));
+      line.add("shown", static_cast<std::int64_t>(shown != Page::kNone));
+      if (shown != Page::kNone) line.add("cause", cause_text(shown));
       std::printf("%s\n", line.c_str());
     }
     vTaskDelay(pdMS_TO_TICKS(kPollMs));

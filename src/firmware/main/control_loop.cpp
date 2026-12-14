@@ -17,7 +17,9 @@
 #include "logic/control_loop.h"
 #include "logic/main_switch.h"
 #include "logic/mcp23017_supervisor.h"
+#include "logic/locks.h"
 #include "logic/re_enable.h"
+#include "lock_store.h"
 #include "main_switch.h"
 #include "mcp23017.h"
 #include "pins.h"
@@ -328,9 +330,63 @@ std::atomic<bool> full_test_requested{false};
 // E269: a short press of the encoder, set by the encoder task, taken by the
 // loop, which checks the page itself (it may have gone in between).
 std::atomic<bool> encoder_pressed{false};
-// E269: the page with "Re-enable" is shown, set by the loop after every
-// cycle, read by the task of the page (re_enable_page.cpp).
-std::atomic<bool> page_shown{false};
+// E269: the page with "Re-enable" (logic::re_enable::Page), set by the loop
+// after every cycle, read by the task of the page (re_enable_page.cpp).
+std::atomic<std::uint8_t> page{0};
+
+const char* element_text(logic::locks::Element e) {
+  switch (e) {
+    case logic::locks::Element::kMainSwitch: return "main_switch";
+    case logic::locks::Element::kCo2Valve: return "co2_valve";
+  }
+  return "-";
+}
+
+// FW-S19, FW-S57: the alarm of a lock names its element. The name is
+// provisional until the alarm catalog (#212).
+void print_lock_alarm(std::string_view event, logic::locks::Element e) {
+  logic::ConsoleLine line(uptime_ms(), "alarm", event);
+  if (event == "raise") line.add("level", "alarm");
+  line.add("id", "failed_starts").add("element", element_text(e));
+  std::printf("%s\n", line.c_str());
+}
+
+// FW-S19, FW-S57, E268 (4): what the start found in the store, and the
+// alarm of every lock that stands.
+void print_locks_start(const logic::locks::Start& st, const logic::locks::Locks& locks) {
+  if (st.unreadable) {
+    logic::ConsoleLine line(uptime_ms(), "locks", "read");
+    line.add("ok", std::int64_t{0});
+    std::printf("%s\n", line.c_str());
+  }
+  if (st.failed_start) {
+    logic::ConsoleLine line(uptime_ms(), "locks", "failed_start");
+    line.add("element", element_text(*st.failed_start))
+        .add("count", static_cast<std::int64_t>(st.failed_count))
+        .add("stored", static_cast<std::int64_t>(!st.write_failed));
+    std::printf("%s\n", line.c_str());
+  }
+  for (const auto e : {logic::locks::Element::kMainSwitch, logic::locks::Element::kCo2Valve}) {
+    if ((locks.causes(e) & logic::locks::kFailedStarts) != 0) print_lock_alarm("raise", e);
+  }
+}
+
+// FW-S19: the notes of the first switch-ons, only when one is written or
+// deleted.
+void print_locks_cycle(const logic::locks::Cycle& ev) {
+  if (ev.note_written) {
+    logic::ConsoleLine line(uptime_ms(), "locks", "note");
+    line.add("element", element_text(*ev.note_written))
+        .add("ok", static_cast<std::int64_t>(ev.note_written_ok));
+    std::printf("%s\n", line.c_str());
+  }
+  if (ev.note_deleted) {
+    logic::ConsoleLine line(uptime_ms(), "locks", "note_deleted");
+    line.add("element", element_text(*ev.note_deleted))
+        .add("ok", static_cast<std::int64_t>(ev.note_deleted_ok));
+    std::printf("%s\n", line.c_str());
+  }
+}
 
 void loop_task(void*) {
   // #389: here, on the core of the loop. Without the output there is no
@@ -365,6 +421,10 @@ void loop_task(void*) {
   // FW-S12, E269: "Re-enable" on GPB7.
   logic::re_enable::ReEnable re_enable;
   loop.attach_re_enable(re_enable);
+  // FW-S19, FW-S57: the locks from the NVS, before the first cycle.
+  logic::locks::Locks locks(lock_store::store());
+  print_locks_start(locks.start(), locks);
+  loop.attach_locks(locks);
 #endif
   bool enable_before = false;
   bool co2_before = false;
@@ -379,16 +439,25 @@ void loop_task(void*) {
     // E269: the press, only on the device (FW-S12). Without the page it does
     // nothing (logic/re_enable.h).
     if (encoder_pressed.exchange(false)) {
-      const logic::re_enable::Pressed pressed =
-          loop.press_re_enable(logic::re_enable::Source::kDevice);
-      if (pressed.lift_locks) {
+      const auto press = loop.press_re_enable(logic::re_enable::Source::kDevice);
+      if (press.pressed.lift_locks) {
         logic::ConsoleLine line(uptime_ms(), "watchdog", "re_enable");
-        line.add("pattern", static_cast<std::int64_t>(pressed.pattern));
+        line.add("pattern", static_cast<std::int64_t>(press.pressed.pattern));
         std::printf("%s\n", line.c_str());
+      }
+      // FW-S57: every lock lifted at once.
+      if (press.lifted != 0) {
+        logic::ConsoleLine line(uptime_ms(), "locks", "lift");
+        line.add("stored", static_cast<std::int64_t>(press.lifted_stored));
+        std::printf("%s\n", line.c_str());
+        for (const auto e : {logic::locks::Element::kMainSwitch, logic::locks::Element::kCo2Valve}) {
+          if (press.lifted & logic::locks::bit(e)) print_lock_alarm("end", e);
+        }
       }
     }
     const logic::control_loop::Cycle cycle = loop.run_cycle();
-    page_shown.store(loop.re_enable_page_shown());
+    page.store(static_cast<std::uint8_t>(loop.re_enable_page()));
+    print_locks_cycle(cycle.locks);
     // FW-S12: the output GPB7, only on a change.
     if (cycle.gpb7 != gpb7_before) {
       logic::ConsoleLine line(uptime_ms(), "watchdog", "gpb7");
@@ -433,7 +502,9 @@ void request_full_self_test() { full_test_requested.store(true); }
 
 void encoder_press() { encoder_pressed.store(true); }
 
-bool re_enable_page_shown() { return page_shown.load(); }
+logic::re_enable::Page re_enable_page() {
+  return static_cast<logic::re_enable::Page>(page.load());
+}
 
 void start(bool after_restart, bool after_power_on,
            std::optional<logic::full_self_test::Result> full_test, bool full_test_note_deleted) {

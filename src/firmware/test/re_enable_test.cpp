@@ -108,7 +108,7 @@ TEST(ReEnable, E269_page_shown_while_the_alarm_of_fw_s11_or_a_lock_stands) {
 TEST(ReEnable, E269_page_shows_the_cause_in_red_and_the_focused_button_in_white) {
   logic::matrix::Frame frame;
   frame.fill({1, 2, 3});
-  logic::re_enable::draw_page(frame);
+  logic::re_enable::draw_page(logic::re_enable::Page::kWatchdog, frame);
   int red = 0;
   int white = 0;
   int other = 0;

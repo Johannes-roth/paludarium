@@ -11,7 +11,7 @@ enable_testing()
 
 add_subdirectory(../components/logic logic)
 
-add_executable(logic_tests console_line_test.cpp control_loop_test.cpp day_plan_test.cpp encoder_test.cpp local_time_test.cpp main_switch_test.cpp
+add_executable(logic_tests console_line_test.cpp control_loop_test.cpp day_plan_test.cpp encoder_test.cpp local_time_test.cpp locks_test.cpp main_switch_test.cpp
                            matrix_test.cpp
                            mcp23017_supervisor_test.cpp mcp23017_test.cpp re_enable_test.cpp restart_notice_test.cpp rtc_test.cpp
                            update_test.cpp update_receiver_test.cpp)
