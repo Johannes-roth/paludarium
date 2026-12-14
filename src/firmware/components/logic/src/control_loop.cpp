@@ -218,9 +218,11 @@ Cycle ControlLoop::run_cycle() {
   // until the next start.
   if (co2_energized_now_) {
     using logic::locks::Element;
-    const bool co2 = locks_->lock(Element::kCo2Valve, logic::locks::kCo2Energized);
+    // The main switch first: a restart between the two writes leaves it
+    // locked.
     const bool main = locks_->lock(Element::kMainSwitch, logic::locks::kCo2Energized);
-    cycle.co2_energized_stored = co2 && main;
+    const bool co2 = locks_->lock(Element::kCo2Valve, logic::locks::kCo2Energized);
+    cycle.co2_energized_stored = main && co2;
   }
   // FW-S15, E250: the full self-test, in every cycle, also while FW-S25
   // holds the heartbeats (its times count from the last heartbeat).

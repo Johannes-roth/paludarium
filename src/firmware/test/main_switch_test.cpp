@@ -2562,3 +2562,31 @@ TEST(Co2Feedback, FW_S29_E267_gpb3_lost_after_1_75_s_of_energized_is_a_break) {
   EXPECT_EQ(f.energized + after.energized, 0);
   EXPECT_FALSE(r.locks->any());
 }
+
+TEST(Co2Feedback, FW_S29_FW_S57_a_lock_the_nvs_does_not_take_holds_until_the_next_start) {
+  SimulatedLockStore s;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  start_with_feedback(r, /*co2_time=*/false);
+  s.write_fails = true;
+  r.circuit.co2_switch_short = true;
+  bool stored = true;
+  int energized = 0;
+  const std::uint64_t until = r.clock.now + 5 * kOneSecond;
+  while (r.clock.now < until) {
+    const Cycle c = r.next();
+    if (c.co2_feedback.energized) {
+      ++energized;
+      stored = c.co2_energized_stored;
+    }
+  }
+  ASSERT_EQ(energized, 1);
+  EXPECT_FALSE(stored);
+  // Locked in RAM: the main switch and CO2 stay off, also with the fault gone.
+  r.circuit.co2_switch_short = false;
+  r.co2_plan.until_us = kAllDay;
+  r.run_for(20 * kOneSecond);
+  EXPECT_FALSE(r.circuit.gpio15);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+  EXPECT_TRUE(r.locks->causes(Element::kMainSwitch) & logic::locks::kCo2Energized);
+  EXPECT_TRUE(r.locks->causes(Element::kCo2Valve) & logic::locks::kCo2Energized);
+}
