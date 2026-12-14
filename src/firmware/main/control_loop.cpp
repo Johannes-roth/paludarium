@@ -3,6 +3,7 @@
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
+#include <optional>
 #include <string_view>
 
 #include "driver/rmt_encoder.h"
@@ -11,6 +12,7 @@
 #include "freertos/FreeRTOS.h"
 #include "day_plan.h"
 #include "freertos/task.h"
+#include "full_self_test_note.h"
 #include "logic/console_line.h"
 #include "logic/control_loop.h"
 #include "logic/main_switch.h"
@@ -137,6 +139,7 @@ const char* reason_text(const logic::control_loop::Cycle& cycle) {
   using logic::control_loop::Incomplete;
   switch (cycle.incomplete) {
     case Incomplete::kMcp23017Reset: return "mcp23017_reset";
+    case Incomplete::kFullSelfTest: return "full_self_test";
     case Incomplete::kNo: break;
   }
   return "pulse";
@@ -188,6 +191,12 @@ void print_alarm(const char* level, const char* id, int step = 0) {
   std::printf("%s\n", line.c_str());
 }
 
+// E142: the log entry "Self-test incomplete".
+void print_selftest_incomplete() {
+  logic::ConsoleLine line(uptime_ms(), "selftest", "incomplete");
+  std::printf("%s\n", line.c_str());
+}
+
 // FW-S13, FW-S14, E249: one line for each thing the main switch did in this
 // cycle. Only on a change: a quiet cycle writes nothing.
 void print_main_switch(const logic::control_loop::Cycle& cycle, bool& enable_before) {
@@ -215,10 +224,7 @@ void print_main_switch(const logic::control_loop::Cycle& cycle, bool& enable_bef
       }
     }
   }
-  if (ev.incomplete) {
-    logic::ConsoleLine line(uptime_ms(), "selftest", "incomplete");
-    std::printf("%s\n", line.c_str());
-  }
+  if (ev.incomplete) print_selftest_incomplete();
   if (ev.done) {
     logic::ConsoleLine line(uptime_ms(), "selftest", "done");
     std::printf("%s\n", line.c_str());
@@ -232,6 +238,43 @@ void print_main_switch(const logic::control_loop::Cycle& cycle, bool& enable_bef
   if (ev.turned_on || ev.turned_off) {
     logic::ConsoleLine line(uptime_ms(), "main_switch", ev.turned_on ? "on" : "off");
     std::printf("%s\n", line.c_str());
+  }
+}
+
+const char* result_text(logic::full_self_test::Result result) {
+  using logic::full_self_test::Result;
+  switch (result) {
+    case Result::kNotEnabled: return "not_enabled";
+    case Result::kEnabled: return "enabled";
+    case Result::kNotRead: return "not_read";
+    case Result::kNone: break;
+  }
+  return "-";
+}
+
+// FW-S15, E250: one line for each thing the full self-test did in this
+// cycle. Only on a change.
+void print_full_self_test(const logic::full_self_test::Step& s) {
+  if (s.started || s.start_failed) {
+    logic::ConsoleLine line(uptime_ms(), "fullselftest", "start");
+    line.add("ok", static_cast<std::int64_t>(s.started));
+    std::printf("%s\n", line.c_str());
+  }
+  if (s.read) {
+    logic::ConsoleLine line(uptime_ms(), "fullselftest", "read");
+    line.add("result", result_text(s.result))
+        .add("note", static_cast<std::int64_t>(s.result_written));
+    std::printf("%s\n", line.c_str());
+  }
+  if (s.gave_up) {
+    logic::ConsoleLine line(uptime_ms(), "fullselftest", "give_up");
+    line.add("result", result_text(s.result))
+        .add("note_deleted", static_cast<std::int64_t>(s.note_deleted));
+    std::printf("%s\n", line.c_str());
+    // FW-S15: the reset via Q4 did not come within approx. 45 s.
+    print_alarm("warning", "watchdog_cannot_restart_esp32");
+    if (s.enables_without_heartbeats) print_alarm("warning", "watchdog_enables_without_heartbeats");
+    if (s.incomplete) print_selftest_incomplete();
   }
 }
 
@@ -263,6 +306,12 @@ std::atomic<bool> first_heartbeat{false};
 bool started_after_restart = false;
 // E249: the reset reason of this start is power-on. Set like the one above.
 bool started_after_power_on = false;
+// FW-S15: the note of the full self-test at this start. Set like the ones
+// above.
+std::optional<logic::full_self_test::Result> started_full_test;
+bool started_full_test_note_deleted = false;
+// FW-S15: the trigger, set by the console task, taken by the loop.
+std::atomic<bool> full_test_requested{false};
 
 void loop_task(void*) {
   // #389: here, on the core of the loop. Without the output there is no
@@ -278,10 +327,22 @@ void loop_task(void*) {
   // FW-S13, FW-S14, FW-S17: the self-test at the start, then GPIO15 on.
   // Not in the display test, which drives no main switch (README).
 #ifndef CONFIG_PAL_DISPLAY_TEST
-  logic::main_switch::MainSwitch main_switch(started_after_power_on);
+  // FW-S15: after the reset of the full self-test the start runs the full
+  // test, with the result of its note (E249, E250).
+  const std::optional<logic::full_self_test::Result> full_test = started_full_test;
+  if (full_test) {
+    logic::ConsoleLine line(uptime_ms(), "fullselftest", "note");
+    line.add("result", result_text(*full_test))
+        .add("deleted", static_cast<std::int64_t>(started_full_test_note_deleted));
+    std::printf("%s\n", line.c_str());
+  }
+  logic::main_switch::MainSwitch main_switch(started_after_power_on, full_test);
   loop.attach_main_switch(main_switch, the_enable_pin);
   // FW-O02: the CO2 valve within the CO2 time of the day plan.
   loop.attach_co2(day_plan::co2_plan());
+  // FW-S15: the pause of the heartbeats of the full self-test.
+  logic::full_self_test::FullSelfTest full_self_test(full_self_test_note::note());
+  loop.attach_full_self_test(full_self_test);
 #endif
   bool enable_before = false;
   bool co2_before = false;
@@ -289,10 +350,14 @@ void loop_task(void*) {
   bool stopped = false;
   for (;;) {
     wait_until(loop.next_cycle_us());
+#ifndef CONFIG_PAL_DISPLAY_TEST
+    if (full_test_requested.exchange(false)) full_self_test.request();
+#endif
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
     print_main_switch(cycle, enable_before);
+    print_full_self_test(cycle.full_self_test);
     // FW-O02, FW-S14: the output of the CO2 valve, only on a change.
     if (cycle.co2_open != co2_before) {
       logic::ConsoleLine line(uptime_ms(), "co2", "valve");
@@ -322,9 +387,14 @@ void loop_task(void*) {
 
 bool first_heartbeat_sent() { return first_heartbeat.load(); }
 
-void start(bool after_restart, bool after_power_on) {
+void request_full_self_test() { full_test_requested.store(true); }
+
+void start(bool after_restart, bool after_power_on,
+           std::optional<logic::full_self_test::Result> full_test, bool full_test_note_deleted) {
   started_after_restart = after_restart;
   started_after_power_on = after_power_on;
+  started_full_test = full_test;
+  started_full_test_note_deleted = full_test_note_deleted;
   // Without the task there is no heartbeat, and the watchdog never enables
   // (WD-04): the safe side.
   // FW-S06, FW-S08: on the second core, above every task of the firmware and
@@ -332,7 +402,8 @@ void start(bool after_restart, bool after_power_on) {
   // run on the first core.
   constexpr UBaseType_t kPriority = configMAX_PRIORITIES - 5;
   // The stack: 4096 bytes for the loop, plus room for the NVS: the note of
-  // FW-S25 (restart_note) is written in this task, only on a fault.
+  // FW-S25 (restart_note) is written in this task, only on a fault, and the
+  // note of the full self-test (FW-S15), only in its pause.
   constexpr std::uint32_t kStackBytes = 6144;
   if (xTaskCreatePinnedToCore(loop_task, "control_loop", kStackBytes, nullptr,
                               kPriority, nullptr, 1) != pdPASS) {

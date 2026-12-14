@@ -11,8 +11,9 @@
 //
 // An I²C error or a deviation of the MCP23017 goes through FW-S25
 // (logic/mcp23017_supervisor.h). Once it is handled the cycle counts as
-// complete (FW-S06). Only when FW-S25 stops the heartbeats on purpose does
-// the cycle send none: then the watchdog resets ESP32 and MCP23017.
+// complete (FW-S06). Only when FW-S25 stops the heartbeats on purpose, or the
+// full self-test holds them back (FW-S15), does the cycle send none: then the
+// watchdog resets ESP32 and MCP23017.
 //
 // This file is part of the logic: it uses no ESP-IDF header and builds on the
 // computer (E225). The hardware side gives the clock and the pin.
@@ -20,6 +21,7 @@
 
 #include <cstdint>
 
+#include "logic/full_self_test.h"
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
@@ -82,6 +84,9 @@ enum class Incomplete : std::uint8_t {
   kNo,
   // FW-S25 stops the heartbeats on purpose until the watchdog resets.
   kMcp23017Reset,
+  // FW-S15: the full self-test holds back the heartbeats on purpose, so
+  // that the watchdog resets the ESP32 via Q4.
+  kFullSelfTest,
 };
 
 // What one cycle did.
@@ -106,6 +111,9 @@ struct Cycle {
   // with attach_main_switch()).
   logic::main_switch::Events main_switch;
   bool enable = false;
+  // FW-S15, E250: what the full self-test did in this cycle (only with
+  // attach_full_self_test()).
+  logic::full_self_test::Step full_self_test;
   // FW-O02, FW-S14: the output of the CO2 valve (GPA0) was written High in
   // this cycle: the valve should be open (the target of FW-S29).
   bool co2_open = false;
@@ -133,6 +141,12 @@ class ControlLoop {
   // attach_main_switch(), it stays closed.
   void attach_co2(Co2Plan& plan) { co2_plan_ = &plan; }
 
+  // FW-S15: the full self-test runs in every cycle, after the main switch
+  // and before the heartbeat, and holds it back while it pauses.
+  void attach_full_self_test(logic::full_self_test::FullSelfTest& test) {
+    full_self_test_ = &test;
+  }
+
   // When the next cycle may start: kHeartbeatPeriodUs after the start of the
   // last cycle or after the last heartbeat, whichever came later. 0 before
   // the first cycle.
@@ -151,6 +165,7 @@ class ControlLoop {
   logic::main_switch::MainSwitch* main_switch_ = nullptr;
   EnablePin* enable_pin_ = nullptr;
   Co2Plan* co2_plan_ = nullptr;
+  logic::full_self_test::FullSelfTest* full_self_test_ = nullptr;
   void evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last);
   bool co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us);
   std::uint32_t heartbeats_sent_ = 0;

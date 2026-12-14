@@ -1,6 +1,7 @@
 #include "logic/control_loop.h"
 
 #include <cstdint>
+#include <optional>
 
 #include "pins.h"
 
@@ -101,8 +102,27 @@ Cycle ControlLoop::run_cycle() {
   // FW-S13: GPIO15 is set before the heartbeat of this cycle (step 2 must be
   // off again before the third, WD-04), also in a cycle without one.
   evaluate_main_switch(cycle, last);
+  // FW-S15, E250: the full self-test, in every cycle, also while FW-S25
+  // holds the heartbeats (its times count from the last heartbeat).
+  if (full_self_test_ != nullptr) {
+    std::optional<bool> gpb3;
+    // Connection table B09: GPB3 High = the watchdog enables.
+    if (last.usable && last.reading.inputs) {
+      gpb3 = ((*last.reading.inputs >> pins::mcp::kWatchdogFeedback) & 1u) != 0;
+    }
+    std::optional<std::uint64_t> last_heartbeat;
+    if (has_heartbeat_) last_heartbeat = last_heartbeat_us_;
+    // The start of the cycle, before the reading of GPB3: "not earlier than
+    // approx. 5 s" holds for the reading itself (E250).
+    cycle.full_self_test = full_self_test_->cycle(cycle.read_start_us, last_heartbeat, gpb3);
+  }
   if (!last.done) {
     cycle.incomplete = Incomplete::kMcp23017Reset;
+    return cycle;
+  }
+  if (cycle.full_self_test.hold) {
+    // FW-S15: no heartbeat while the full self-test pauses.
+    cycle.incomplete = Incomplete::kFullSelfTest;
     return cycle;
   }
 

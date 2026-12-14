@@ -154,11 +154,12 @@ void store_task(void*) {
 
 }  // namespace
 
-void start(bool i2c_note) {
+void start(bool i2c_note, bool full_test_note) {
   lr::Start found;
   found.reset = reset_kind(esp_reset_reason());
   found.i2c_note = i2c_note;
-  found.planned = new_firmware_pending();
+  // E255 (3): an update (FW-S23) or the full self-test (FW-S15).
+  found.planned = full_test_note || new_firmware_pending();
   found.core_dump = core_dump(found.core_dump_checksum);
 
   // A NVS that cannot be opened: nothing reported and no time stored (E9).

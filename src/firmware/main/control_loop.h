@@ -1,7 +1,12 @@
 // The control loop on the hardware: a task that runs the loop cycles of
 // logic/control_loop.h, the heartbeat output on GPIO16 (FW-S06) and the main
-// switch at GPIO15 with its self-test at the start (FW-S13, FW-S14).
+// switch at GPIO15 with its self-test at the start (FW-S13, FW-S14) and the
+// full self-test by hand (FW-S15).
 #pragma once
+
+#include <optional>
+
+#include "logic/full_self_test.h"
 
 namespace control_loop {
 
@@ -10,7 +15,16 @@ namespace control_loop {
 // once, so that the first heartbeat comes early (FW-S07). `after_restart`:
 // the note of FW-S25 was there at this start (restart_note::take()).
 // `after_power_on`: the reset reason is ESP_RST_POWERON (E249, FW-S13).
-void start(bool after_restart, bool after_power_on);
+// `full_test`: the note of the full self-test with its result
+// (full_self_test_note::take(), FW-S15), empty without it, and
+// `full_test_note_deleted` whether it was deleted again.
+void start(bool after_restart, bool after_power_on,
+           std::optional<logic::full_self_test::Result> full_test, bool full_test_note_deleted);
+
+// FW-S15: the trigger of the full self-test, until its page in the component
+// test: the console command `full_self_test`. Any task may call it; the loop
+// starts the test with its next cycle.
+void request_full_self_test();
 
 // FW-S07: true once the first heartbeat has gone out. Wi-Fi waits for it
 // (net.cpp). Any task may ask.

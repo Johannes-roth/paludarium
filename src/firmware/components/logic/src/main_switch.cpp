@@ -41,13 +41,37 @@ Output MainSwitch::update(const Inputs& in) {
   // step 2 or before step 3 skips those steps below (FW-S57, E200).
   const bool kept_off = in.off_cases != 0;
 
+  const bool full = full_test_.has_value();
+  if (first_update_) {
+    first_update_ = false;
+    // FW-S15, E250: the result of the note. "enabled": the watchdog kept the
+    // enable in the pause of the heartbeats (warning). "not read" or no
+    // result: WD-02 was not checked (the log entry, E9).
+    if (full && *full_test_ == full_self_test::Result::kEnabled) {
+      ev.enables_without_heartbeats = true;
+      e249_warned_ = true;
+    } else if (full && (*full_test_ == full_self_test::Result::kNotRead ||
+                        *full_test_ == full_self_test::Result::kNone)) {
+      ev.incomplete = true;
+    }
+  }
+
   // FW-S13, E249: "enabled" before the first own heartbeat after power-on is
-  // a fault, the watchdog needs three (WD-04). Checked before the abort of
-  // E257: the warning is not a step and comes also when FW-S25 ends the test
-  // in the first cycle. Once per start.
-  if (!e249_warned_ && enabled && in.heartbeats_sent == 0 && after_power_on_) {
+  // a fault, the watchdog needs three (WD-04). In the full test (FW-S15)
+  // with every reset reason. Checked before the abort of E257: the warning
+  // is not a step and comes also when FW-S25 ends the test in the first
+  // cycle. Once per start, also together with the result of the note.
+  const bool enabled_early = enabled && in.heartbeats_sent == 0;
+  if (!e249_warned_ && enabled_early && (after_power_on_ || full)) {
     ev.enables_without_heartbeats = true;
     e249_warned_ = true;
+  }
+  if (full && state_ == State::kStep1 && enabled) {
+    // FW-S15, E249: step 2 would switch on the main switch like step 4, also
+    // when it is locked (E200, E141): it is left out. Before the first
+    // heartbeat the warning stands in for the log entry.
+    full_no_step2_ = true;
+    if (enabled_early) full_warning_stands_in_ = true;
   }
   const bool locked_in_a_step = in.locked && (state_ == State::kStep2 || state_ == State::kStep3 ||
                                               state_ == State::kStep4 || state_ == State::kStep5);
@@ -69,18 +93,24 @@ Output MainSwitch::update(const Inputs& in) {
       // E256, WD-04: after the second heartbeat step 2 no longer fits
       // before the third, with which the watchdog enables.
       if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) skip_steps_1_and_2(ev);
-    } else if (enabled) {
+    } else if (enabled && !full) {
       // FW-S13, E142: steps 1 and 2 skipped with the log entry (the warning
-      // of E249 is set above).
+      // of E249 is set above). In the full test step 1 always runs (FW-S15).
       skip_steps_1_and_2(ev);
     } else if (!voltage) {
-      // FW-S13 step 1: GPIO15 off, the watchdog off, +12V_SW off.
+      // FW-S13 step 1: GPIO15 off, the watchdog off, +12V_SW off. In the
+      // full test with "enabled": GPIO15 off, +12V_SW off.
       ev.passed |= step_bit(1);
       if (in.locked) {
         // FW-S57, FW-S17: a locked main switch keeps GPIO15 off, step 2
         // would switch it on.
         ev.skipped |= step_bit(2);
         ev.incomplete = true;
+        state_ = State::kAwaitEnable;
+      } else if (full_no_step2_) {
+        // FW-S15, E249: step 2 left out (above).
+        ev.skipped |= step_bit(2);
+        if (!full_warning_stands_in_) ev.incomplete = true;
         state_ = State::kAwaitEnable;
       } else if (in.heartbeats_sent <= kStep2MaxHeartbeatsSent) {
         // FW-S13 step 2, E256: GPIO15 on in a cycle that sends at most the
@@ -98,7 +128,9 @@ Output MainSwitch::update(const Inputs& in) {
       // step 3 waits the approx. 10 s.
       ev.failed |= step_bit(1);
       ev.skipped |= step_bit(2);
-      ev.incomplete = true;
+      // FW-S15, E249: in the full test with "enabled" before the first
+      // heartbeat the warning stands in for the log entry.
+      if (!full_warning_stands_in_) ev.incomplete = true;
       state_ = State::kAwaitEnable;
     }
   } else if (state_ == State::kStep2) {
