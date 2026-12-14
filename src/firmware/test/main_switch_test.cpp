@@ -9,10 +9,12 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
+#include <optional>
 #include <vector>
 
 #include "fw_s25_doubles.h"
 #include "logic/control_loop.h"
+#include "logic/locks.h"
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
@@ -33,6 +35,8 @@ namespace {
 // GPB6 (bit 14) the voltage behind the main switch.
 constexpr int kGpb3 = 11;
 constexpr int kGpb6 = 14;
+// Connection table G48: GPA6 (bit 6), the feedback of the CO2 switch.
+constexpr int kGpa6 = 6;
 // FW-S13, MA3: +12V_SW off within approx. 10 s in steps 3 and 5.
 constexpr std::uint64_t kTenSeconds = 10'000'000;
 // FW-S13: steps 3 to 5 only with the enable within approx. 3 s.
@@ -57,6 +61,12 @@ struct Circuit {
   int enables_with_heartbeat = 3;
   // GPB3 without the watchdog, e.g. a wire to +3V3 (breadboard of E249).
   bool gpb3_wire = false;
+  // Connection table G48: the CO2 switch shorted (M1), or the valve cable
+  // pulled (or the coil open, F6 blown). Both read Low at GPA6.
+  bool co2_switch_short = false;
+  bool co2_cable_pulled = false;
+  // The CO2 switch does not switch on (e.g. a D4184 at 3.3 V, #158).
+  bool co2_switch_open = false;
   std::uint64_t discharge_us = 100'000;
 
   bool gpio15 = false;
@@ -69,6 +79,14 @@ struct Circuit {
     if (gpb3_wire) return true;
     if (enables_with_heartbeat < 0) return false;
     return heartbeats >= static_cast<std::size_t>(enables_with_heartbeat);
+  }
+
+  // Connection table G48: GPA6 High only while +12V_SW is up and pulls
+  // `CO2−` up through the unpowered coil. Energized (`CO2−` at GND), a
+  // pulled cable (R66 to GND) or the main switch off: Low.
+  bool gpa6(bool gpa0_high) const {
+    const bool energized = (gpa0_high && !co2_switch_open) || co2_switch_short;
+    return voltage && !energized && !co2_cable_pulled;
   }
 
   void settle(std::uint64_t now) {
@@ -100,6 +118,26 @@ class TestCo2Plan final : public logic::control_loop::Co2Plan {
   std::uint64_t until_us = 0;
 };
 
+// FW-S57: a simulated NVS for the locks. It outlives a Rig, so that a new
+// Rig on it is a restart.
+class TestLockStore final : public logic::locks::Store {
+ public:
+  bool load(std::uint16_t& bits) override {
+    if (!stored) return false;
+    bits = *stored;
+    return true;
+  }
+  bool save(std::uint16_t bits) override {
+    ++saves;
+    if (!works) return false;
+    stored = bits;
+    return true;
+  }
+  std::optional<std::uint16_t> stored;
+  bool works = true;
+  int saves = 0;
+};
+
 struct Rig;
 
 class TestHeartbeat final : public HeartbeatPin {
@@ -127,11 +165,16 @@ struct Seen {
 };
 
 struct Rig {
-  explicit Rig(bool after_power_on = true)
-      : supervisor(driver, recovery, shutdown, note, false), main_switch(after_power_on) {
+  // `store`: the NVS of the locks, shared across a restart; without one the
+  // Rig has its own.
+  explicit Rig(bool after_power_on = true, TestLockStore* store = nullptr)
+      : supervisor(driver, recovery, shutdown, note, false),
+        main_switch(after_power_on),
+        locks(store != nullptr ? *store : own_store) {
     EXPECT_TRUE(driver.set_up());
+    locks.start();
     loop.attach_main_switch(main_switch, enable_pin);
-    loop.attach_co2(co2_plan);
+    loop.attach_co2(co2_plan, locks);
   }
   SimulatedMcp23017 chip;
   Mcp23017 driver{chip};
@@ -145,6 +188,8 @@ struct Rig {
   TestEnable enable_pin{*this};
   ControlLoop loop{driver, supervisor, clock, heartbeat};
   MainSwitch main_switch;
+  TestLockStore own_store;
+  logic::locks::Locks locks;
   Circuit circuit;
   TestCo2Plan co2_plan;
 
@@ -165,6 +210,7 @@ struct Rig {
     circuit.settle(clock.now);
     chip.set_outside(kGpb3, circuit.enable());
     chip.set_outside(kGpb6, circuit.voltage);
+    chip.set_outside(kGpa6, circuit.gpa6(chip.drives_high(kGpa0Co2)));
     const Cycle cycle = loop.run_cycle();
     const auto& ev = cycle.main_switch;
     seen.passed |= ev.passed;
@@ -1068,4 +1114,241 @@ TEST(MainSwitch, FW_S25_co2_target_is_closed_after_a_write_that_fails_twice) {
   ASSERT_TRUE(c.after_write.main_switch_off);
   EXPECT_FALSE(c.co2_open);
   EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+}
+
+// --- FW-S29: the feedback of the CO2 switch in the loop --------------------
+
+namespace {
+
+// FW-S29: a mismatch counts after approx. 2 s; 1.5 s gives nothing.
+constexpr std::uint64_t kTwoSeconds = 2'000'000;
+constexpr std::uint64_t kOneAndAHalfSeconds = 1'500'000;
+// FW-S06: one loop cycle every approx. 250 ms.
+constexpr std::uint64_t kPeriodUs = 250'000;
+
+// What FW-S29 did over the cycles.
+struct Feedback {
+  int unpowered = 0;
+  int energized = 0;
+  int waits = 0;
+  // The time of the first alarm or warning, of the first cycle that set
+  // GPIO15 off after it, and whether the lock was stored.
+  std::optional<std::uint64_t> raised_at;
+  std::optional<std::uint64_t> gpio15_off_at;
+  std::optional<bool> saved;
+};
+
+// Runs `us` and collects what FW-S29 did.
+void run_feedback(Rig& r, std::uint64_t us, Feedback& f) {
+  const std::uint64_t until = r.clock.now + us;
+  while (r.clock.now < until) {
+    const Cycle c = r.next();
+    const auto& ev = c.co2_feedback;
+    f.unpowered += ev.unpowered ? 1 : 0;
+    f.energized += ev.energized ? 1 : 0;
+    f.waits += ev.waits_for_co2_end ? 1 : 0;
+    if ((ev.unpowered || ev.energized) && !f.raised_at) f.raised_at = c.read_start_us;
+    if (c.locks_saved && !f.saved) f.saved = c.locks_saved;
+    if (f.raised_at && !c.enable && !f.gpio15_off_at) f.gpio15_off_at = c.read_start_us;
+  }
+}
+
+// The self-test, then the main switch on for 2 s.
+void to_operation(Rig& r) {
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+}
+
+}  // namespace
+
+TEST(MainSwitch, FW_S29_healthy_valve_gives_nothing_inside_and_outside_the_co2_time) {
+  Rig r;
+  to_operation(r);
+  Feedback f;
+  r.co2_plan.until_us = r.clock.now + 30 * kOneSecond;
+  run_feedback(r, 60 * kOneSecond, f);
+  EXPECT_EQ(f.unpowered + f.energized, 0);
+  EXPECT_EQ(r.locks.bits(), 0);
+  EXPECT_TRUE(r.main_switch.on());
+}
+
+TEST(MainSwitch, FW_S29_valve_cable_pulled_while_closed_opens_the_main_switch_after_2_s) {
+  // The breadboard case: outside the CO2 time.
+  Rig r;
+  r.co2_plan.until_us = 0;
+  to_operation(r);
+  r.circuit.co2_cable_pulled = true;
+  const std::uint64_t pulled = r.clock.now;
+  Feedback f;
+  run_feedback(r, 10 * kOneSecond, f);
+  // The alarm once, after approx. 2 s (within one cycle), not before.
+  EXPECT_EQ(f.energized, 1);
+  EXPECT_EQ(f.waits, 0);
+  ASSERT_TRUE(f.raised_at);
+  EXPECT_GE(*f.raised_at - pulled, kTwoSeconds);
+  EXPECT_LT(*f.raised_at - pulled, kTwoSeconds + 300'000);
+  // GPIO15 off in the same cycle, CO2 and the main switch locked and stored.
+  ASSERT_TRUE(f.gpio15_off_at);
+  EXPECT_EQ(*f.gpio15_off_at, *f.raised_at);
+  EXPECT_TRUE(r.locks.held(logic::locks::kCo2Feedback));
+  EXPECT_TRUE(r.locks.held(logic::locks::kMainSwitchAfterCo2));
+  EXPECT_EQ(f.saved, std::optional<bool>(true));
+  EXPECT_EQ(r.own_store.stored,
+            std::optional<std::uint16_t>(logic::locks::kCo2Feedback |
+                                         logic::locks::kMainSwitchAfterCo2));
+  // FW-S57: it stays off, also with the cable plugged in again.
+  r.circuit.co2_cable_pulled = false;
+  for (int i = 0; i < 400; ++i) EXPECT_FALSE(r.next().enable);
+}
+
+TEST(MainSwitch, FW_S29_valve_cable_pulled_within_the_co2_time_opens_the_main_switch_at_its_end) {
+  // Within the CO2 time the valve is open: a pulled cable reads Low as
+  // "energized" and matches. At the end the valve should close: from there
+  // GPA6 still shows "energized", the main switch goes off.
+  Rig r;
+  to_operation(r);
+  r.co2_plan.until_us = r.clock.now + 20 * kOneSecond;
+  const std::uint64_t end = r.co2_plan.until_us;
+  ASSERT_TRUE(r.next().co2_open);
+  r.circuit.co2_cable_pulled = true;
+  Feedback f;
+  run_feedback(r, 30 * kOneSecond, f);
+  ASSERT_TRUE(f.gpio15_off_at);
+  EXPECT_GE(*f.gpio15_off_at, end);
+  EXPECT_LT(*f.gpio15_off_at, end + kTwoSeconds + 300'000);
+  EXPECT_TRUE(r.locks.held(logic::locks::kMainSwitchAfterCo2));
+}
+
+TEST(MainSwitch, FW_S29_shorted_switch_with_co2_locked_within_the_co2_time_waits_for_its_end) {
+  // CO2 locked from before (stored): the valve should be closed within the
+  // CO2 time too. A shorted switch: the alarm after approx. 2 s, the main
+  // switch off only at the end of the CO2 time, in the first cycle after it.
+  TestLockStore store;
+  store.stored = logic::locks::kCo2Feedback;
+  Rig r(true, &store);
+  to_operation(r);
+  r.co2_plan.until_us = r.clock.now + 20 * kOneSecond;
+  const std::uint64_t end = r.co2_plan.until_us;
+  EXPECT_FALSE(r.next().co2_open);
+  r.circuit.co2_switch_short = true;
+  const std::uint64_t shorted = r.clock.now;
+  Feedback f;
+  run_feedback(r, 30 * kOneSecond, f);
+  EXPECT_EQ(f.energized, 1);
+  EXPECT_EQ(f.waits, 1);
+  ASSERT_TRUE(f.raised_at);
+  EXPECT_GE(*f.raised_at - shorted, kTwoSeconds);
+  EXPECT_LT(*f.raised_at - shorted, kTwoSeconds + 300'000);
+  ASSERT_TRUE(f.gpio15_off_at);
+  EXPECT_GE(*f.gpio15_off_at, end);
+  EXPECT_LT(*f.gpio15_off_at, end + 300'000);
+  EXPECT_TRUE(r.locks.held(logic::locks::kMainSwitchAfterCo2));
+}
+
+TEST(MainSwitch, FW_S29_switch_that_does_not_switch_on_gives_the_warning_and_locks_co2) {
+  Rig r;
+  r.circuit.co2_switch_open = true;
+  to_operation(r);
+  r.co2_plan.until_us = r.clock.now + 60 * kOneSecond;
+  // The cycle that writes GPA0 High; the reading of the next one is the
+  // first that compares GPA6 with it.
+  ASSERT_TRUE(r.next().co2_open);
+  const std::uint64_t opened = r.clock.now + kPeriodUs;
+  Feedback f;
+  run_feedback(r, 10 * kOneSecond, f);
+  EXPECT_EQ(f.unpowered, 1);
+  EXPECT_EQ(f.energized, 0);
+  ASSERT_TRUE(f.raised_at);
+  EXPECT_GE(*f.raised_at - opened, kTwoSeconds);
+  EXPECT_LT(*f.raised_at - opened, kTwoSeconds + 300'000);
+  // CO2 locked: the valve closed, the main switch stays on (E197).
+  EXPECT_TRUE(r.locks.held(logic::locks::kCo2Feedback));
+  EXPECT_FALSE(r.locks.held(logic::locks::kMainSwitchAfterCo2));
+  EXPECT_FALSE(f.gpio15_off_at);
+  EXPECT_FALSE(r.next().co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+  EXPECT_TRUE(r.main_switch.on());
+}
+
+TEST(MainSwitch, FW_S29_a_mismatch_of_1_5_s_gives_nothing) {
+  Rig r;
+  r.co2_plan.until_us = 0;
+  to_operation(r);
+  Feedback f;
+  for (int i = 0; i < 10; ++i) {
+    r.circuit.co2_cable_pulled = true;
+    run_feedback(r, kOneAndAHalfSeconds, f);
+    r.circuit.co2_cable_pulled = false;
+    run_feedback(r, kOneSecond, f);
+  }
+  EXPECT_EQ(f.unpowered + f.energized, 0);
+  EXPECT_EQ(r.locks.bits(), 0);
+  EXPECT_TRUE(r.main_switch.on());
+}
+
+TEST(MainSwitch, FW_S29_after_energized_the_main_switch_stays_off_across_a_restart_until_reenable) {
+  TestLockStore store;
+  {
+    Rig r(true, &store);
+    r.co2_plan.until_us = 0;
+    to_operation(r);
+    r.circuit.co2_switch_short = true;
+    Feedback f;
+    run_feedback(r, 5 * kOneSecond, f);
+    ASSERT_TRUE(f.gpio15_off_at);
+  }
+  // The restart, with the fault repaired: GPIO15 never on, the self-test
+  // skips steps 2 to 5, the valve stays closed also within the CO2 time.
+  Rig r(true, &store);
+  r.co2_plan.until_us = 3'600'000'000;
+  for (int i = 0; i < 200; ++i) {
+    const Cycle c = r.next();
+    EXPECT_FALSE(c.enable) << r.clock.now;
+    EXPECT_FALSE(c.co2_open) << r.clock.now;
+  }
+  EXPECT_FALSE(r.circuit.voltage);
+  EXPECT_FALSE(r.main_switch.on());
+  // "Re-enable": GPIO15 on, the main switch counts as on after approx. 1 s,
+  // and the valve opens within the CO2 time.
+  const auto lifted = r.locks.reenable();
+  EXPECT_EQ(lifted.lifted, logic::locks::kCo2Feedback | logic::locks::kMainSwitchAfterCo2);
+  EXPECT_EQ(store.stored, std::optional<std::uint16_t>(0));
+  r.run_for(2 * kOneSecond);
+  EXPECT_TRUE(r.main_switch.on());
+  EXPECT_TRUE(r.next().co2_open);
+}
+
+TEST(MainSwitch, FW_S29_gpb3_removed_while_the_valve_should_be_closed_gives_nothing) {
+  // FW-S14: GPB3 shows "not enabled" while GPIO15 stays on, +12V_SW falls
+  // slowly and GPA6 goes Low with it: neither "energized" nor a lock.
+  Rig r;
+  r.co2_plan.until_us = 0;
+  r.circuit.discharge_us = 5 * kOneSecond;
+  to_operation(r);
+  r.circuit.enables_with_heartbeat = -1;
+  Feedback f;
+  run_feedback(r, 20 * kOneSecond, f);
+  ASSERT_FALSE(r.circuit.voltage);
+  ASSERT_TRUE(r.circuit.gpio15);
+  // The enable comes back: +12V_SW up again, still nothing.
+  r.circuit.enables_with_heartbeat = 0;
+  run_feedback(r, 20 * kOneSecond, f);
+  EXPECT_EQ(f.unpowered + f.energized, 0);
+  EXPECT_EQ(r.locks.bits(), 0);
+  EXPECT_TRUE(r.main_switch.on());
+}
+
+TEST(MainSwitch, FW_S29_lock_that_cannot_be_stored_still_keeps_the_main_switch_off) {
+  TestLockStore store;
+  store.works = false;
+  Rig r(true, &store);
+  r.co2_plan.until_us = 0;
+  to_operation(r);
+  r.circuit.co2_cable_pulled = true;
+  Feedback f;
+  run_feedback(r, 10 * kOneSecond, f);
+  EXPECT_EQ(f.saved, std::optional<bool>(false));
+  ASSERT_TRUE(f.gpio15_off_at);
+  for (int i = 0; i < 40; ++i) EXPECT_FALSE(r.next().enable);
 }

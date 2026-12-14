@@ -6,8 +6,10 @@
 //
 // What the rules of section S decide comes with their issues. So far the
 // cycle opens the CO2 valve within the CO2 time of the day plan (FW-O02)
-// while the main switch is on (FW-S14), and keeps every other load off and
-// the circulation pump on, the state of the set-up (FW-S05).
+// while the main switch is on (FW-S14) and CO2 is not locked (FW-S57),
+// checks the feedback of the CO2 switch against it (FW-S29), and keeps every
+// other load off and the circulation pump on, the state of the set-up
+// (FW-S05).
 //
 // An I²C error or a deviation of the MCP23017 goes through FW-S25
 // (logic/mcp23017_supervisor.h). Once it is handled the cycle counts as
@@ -19,7 +21,10 @@
 #pragma once
 
 #include <cstdint>
+#include <optional>
 
+#include "logic/co2_feedback.h"
+#include "logic/locks.h"
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
@@ -107,8 +112,15 @@ struct Cycle {
   logic::main_switch::Events main_switch;
   bool enable = false;
   // FW-O02, FW-S14: the output of the CO2 valve (GPA0) was written High in
-  // this cycle: the valve should be open (the target of FW-S29).
+  // this cycle: the valve should be open (the target of FW-S29 in the next
+  // reading).
   bool co2_open = false;
+  // FW-S29: what the check of the feedback did in this cycle (only with
+  // attach_co2()).
+  logic::co2_feedback::Events co2_feedback;
+  // FW-S57: locks were set in this cycle and stored after GPIO15 was set:
+  // whether storing worked. Empty when none was set.
+  std::optional<bool> locks_saved;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
   // Complete, but the heartbeat pin did not take the pulse.
@@ -130,8 +142,16 @@ class ControlLoop {
   }
 
   // FW-O02: the CO2 valve follows the plan. Without this call, and without
-  // attach_main_switch(), it stays closed.
-  void attach_co2(Co2Plan& plan) { co2_plan_ = &plan; }
+  // attach_main_switch(), it stays closed. FW-S29: with it the feedback is
+  // checked in every cycle, so the valve never opens without the check, and
+  // its locks (FW-S57) are kept in `locks`, which start() has loaded: CO2
+  // stays closed while kCo2Feedback holds, the main switch off while
+  // kMainSwitchAfterCo2 holds.
+  void attach_co2(Co2Plan& plan, logic::locks::Locks& locks) {
+    co2_plan_ = &plan;
+    locks_ = &locks;
+    co2_feedback_.emplace(locks);
+  }
 
   // When the next cycle may start: kHeartbeatPeriodUs after the start of the
   // last cycle or after the last heartbeat, whichever came later. 0 before
@@ -151,7 +171,13 @@ class ControlLoop {
   logic::main_switch::MainSwitch* main_switch_ = nullptr;
   EnablePin* enable_pin_ = nullptr;
   Co2Plan* co2_plan_ = nullptr;
+  logic::locks::Locks* locks_ = nullptr;
+  std::optional<logic::co2_feedback::Co2Feedback> co2_feedback_;
+  // FW-S29, FW-S17: the check kept the main switch off in this cycle.
+  bool fw_s29_off_ = false;
   void evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last);
+  bool main_switch_on_at(const logic::mcp23017::Step& step) const;
+  void check_co2_feedback(Cycle& cycle, std::uint64_t now_us, std::uint16_t target);
   bool co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us);
   std::uint32_t heartbeats_sent_ = 0;
   std::uint64_t first_heartbeat_us_ = 0;

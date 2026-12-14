@@ -11,6 +11,9 @@
 #include "freertos/FreeRTOS.h"
 #include "day_plan.h"
 #include "freertos/task.h"
+#include "locks.h"
+#include "logic/co2_feedback.h"
+#include "logic/locks.h"
 #include "logic/console_line.h"
 #include "logic/control_loop.h"
 #include "logic/main_switch.h"
@@ -235,6 +238,36 @@ void print_main_switch(const logic::control_loop::Cycle& cycle, bool& enable_bef
   }
 }
 
+// Not used in the display test, which has no CO2 valve.
+[[maybe_unused]] void print_lock(std::string_view event, const char* key, std::int64_t value, const char* key2,
+                std::int64_t value2) {
+  logic::ConsoleLine line(uptime_ms(), "lock", event);
+  line.add(key, value).add(key2, value2);
+  std::printf("%s\n", line.c_str());
+}
+
+// FW-S29, FW-S57: the warning or alarm of the feedback, and the locks set in
+// this cycle. Only on a change.
+[[maybe_unused]] void print_co2_feedback(const logic::control_loop::Cycle& cycle, std::uint16_t lock_bits) {
+  const logic::co2_feedback::Events& ev = cycle.co2_feedback;
+  if (ev.unpowered) print_alarm("warning", "co2_unpowered");
+  if (ev.energized) {
+    logic::ConsoleLine line(uptime_ms(), "alarm", "raise");
+    line.add("level", "alarm").add("id", "co2_energized");
+    // E110: within the CO2 time the main switch goes off only at its end.
+    line.add("main_switch", ev.waits_for_co2_end ? "co2_end" : "now");
+    std::printf("%s\n", line.c_str());
+  }
+  if (ev.main_switch_locked && !ev.energized) {
+    // E110: at the end of the CO2 time, after the alarm above.
+    logic::ConsoleLine line(uptime_ms(), "co2", "main_switch_off");
+    std::printf("%s\n", line.c_str());
+  }
+  if (cycle.locks_saved) {
+    print_lock("set", "bits", lock_bits, "ok", static_cast<std::int64_t>(*cycle.locks_saved));
+  }
+}
+
 // Waits until `until_us`, never shorter: the logic sends no heartbeat in a
 // cycle that comes too early. vTaskDelay(n) can end up to one tick before n
 // ticks, so it checks again.
@@ -280,8 +313,17 @@ void loop_task(void*) {
 #ifndef CONFIG_PAL_DISPLAY_TEST
   logic::main_switch::MainSwitch main_switch(started_after_power_on);
   loop.attach_main_switch(main_switch, the_enable_pin);
-  // FW-O02: the CO2 valve within the CO2 time of the day plan.
-  loop.attach_co2(day_plan::co2_plan());
+  // FW-S57: the stored locks hold from the first cycle on.
+  logic::locks::Locks lock_state(locks::store());
+  const std::uint16_t found = lock_state.start();
+  if (found != 0) {
+    logic::ConsoleLine line(uptime_ms(), "lock", "found");
+    line.add("bits", static_cast<std::int64_t>(found));
+    std::printf("%s\n", line.c_str());
+  }
+  // FW-O02: the CO2 valve within the CO2 time of the day plan, FW-S29 its
+  // feedback in every cycle.
+  loop.attach_co2(day_plan::co2_plan(), lock_state);
 #endif
   bool enable_before = false;
   bool co2_before = false;
@@ -289,9 +331,20 @@ void loop_task(void*) {
   bool stopped = false;
   for (;;) {
     wait_until(loop.next_cycle_us());
+#ifndef CONFIG_PAL_DISPLAY_TEST
+    // FW-S57: "Re-enable" from the console, in this task, between two
+    // cycles.
+    if (locks::take_reenable()) {
+      const logic::locks::Reenabled r = lock_state.reenable();
+      print_lock("reenable", "lifted", r.lifted, "ok", static_cast<std::int64_t>(r.save_ok));
+    }
+#endif
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
+#ifndef CONFIG_PAL_DISPLAY_TEST
+    print_co2_feedback(cycle, lock_state.bits());
+#endif
     print_main_switch(cycle, enable_before);
     // FW-O02, FW-S14: the output of the CO2 valve, only on a change.
     if (cycle.co2_open != co2_before) {

@@ -1,6 +1,6 @@
 # The logic of the firmware: plain C++ without ESP-IDF, so that it also builds
 # on the computer for the unit tests in test/ (E225).
-set(LOGIC_SOURCES src/console_line.cpp src/control_loop.cpp src/day_plan.cpp src/encoder.cpp src/local_time.cpp
+set(LOGIC_SOURCES src/co2_feedback.cpp src/console_line.cpp src/control_loop.cpp src/day_plan.cpp src/encoder.cpp src/local_time.cpp src/locks.cpp
                   src/matrix_frame.cpp
                   src/matrix_power.cpp src/matrix_test_images.cpp src/main_switch.cpp src/mcp23017.cpp
                   src/mcp23017_supervisor.cpp src/restart_notice.cpp src/rtc.cpp src/update.cpp
