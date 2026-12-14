@@ -2552,7 +2552,9 @@ TEST(Co2Feedback, FW_S29_E267_gpb3_lost_after_1_75_s_of_energized_is_a_break) {
   start_with_feedback(r, /*co2_time=*/false);
   r.circuit.discharge_us = 4 * kOneSecond;
   r.circuit.co2_switch_short = true;
-  Feedback f = watch(r, 1'750'000);
+  // The first reading with the mismatch is one cycle in: after these 2 s of
+  // cycles it has lasted approx. 1.75 s, one more cycle would reach 2 s.
+  Feedback f = watch(r, 2'000'000);
   r.circuit.enables_with_heartbeat = -1;
   const Feedback after = watch(r, 10 * kOneSecond);
   EXPECT_EQ(f.energized + after.energized, 0);
