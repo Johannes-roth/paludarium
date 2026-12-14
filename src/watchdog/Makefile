@@ -36,10 +36,9 @@ HFUSE := 0xCD
 EFUSE := 0xFF
 
 # Arduino Leonardo as ISP (E239), sketch ArduinoISP at 19200 baud. Type
-# arduino, not stk500v1 as on the Uno: the USB port of the ATmega32U4 sends
-# only once DTR is set, and the type arduino sets it (as the Arduino IDE
-# does for "Arduino as ISP (ATmega32U4)").
-PROGRAMMER := arduino
+# stk500v1 (E262): with the type arduino the Leonardo does not answer
+# ("not in sync: resp=0x00"), with stk500v1 it does (breadboard, 12.12.2026).
+PROGRAMMER := stk500v1
 BAUD := 19200
 
 AVRDUDE = avrdude -p $(MCU) -c $(PROGRAMMER) -P $(PORT) -b $(BAUD)

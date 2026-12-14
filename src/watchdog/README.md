@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: "Program of the watchdog (ATtiny85) in code: how the folder is laid out (main.c with the registers, the logic without registers, unit tests with a simulated clock, the pin header generated from the connection table, fuses in the Makefile, the check of the built program and the fuses against WD-09 to WD-13), how a tick works, how the lockout is stored in the EEPROM, how the internal watchdog timer guards the program and how its test builds for the breadboard work, and what the program does (heartbeat, enable, reset of the ESP32, lockout and clearing it)."
-decisions: [E45, E75, E145, E199, E222, E225, E240, E241, E242, E243, E244, E245, E246]
+description: "Program of the watchdog (ATtiny85) in code: how the folder is laid out (main.c with the registers, the logic without registers, unit tests with a simulated clock, the pin header generated from the connection table, fuses in the Makefile, the check of the built program and the fuses against WD-09 to WD-13), how a tick works, why the Leonardo is unplugged right after flashing, how the lockout is stored in the EEPROM, how the internal watchdog timer guards the program and how its test builds for the breadboard work, and what the program does (heartbeat, enable, reset of the ESP32, lockout and clearing it)."
+decisions: [E45, E75, E145, E199, E222, E225, E240, E241, E242, E243, E244, E245, E246, E262]
 ---
 # Watchdog
 
@@ -41,6 +41,10 @@ After every tick `wd_eeprom_write_due()` says whether the byte has to be written
 | extended | 0xFF | no self-programming, no bootloader (WD-11) |
 
 An ATtiny that got the fuses before WD-13 (high 0xDD, without WDTON) no longer matches: `make flash` refuses it until `make fuses` has written them again.
+
+## Flashing
+
+On the Leonardo with the sketch ArduinoISP (E239), avrdude type `stk500v1` (E262), commands in [`src/CLAUDE.md`](../CLAUDE.md#commands). After the last `make flash` or `make flash-hang-test` unplug the Leonardo at once or take the ATtiny out of it: there the ATtiny has power but no heartbeats, so it pulses the reset of the ESP32 at PB4 about every 30 s (WD-03), every outage counts as an intervention (WD-02), and after the fifth, approx. 2 min after the flashing, it locks out and stores the lockout (WD-06, WD-07). That is intended, not a fault: the lockout is cleared by the pattern at PB0 (WD-08) or by a new `make flash`, which erases the EEPROM (E244).
 
 ## The watchdog timer of the ATtiny
 
