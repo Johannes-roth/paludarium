@@ -160,7 +160,7 @@ Output MainSwitch::update(const Inputs& in) {
     } else if (in.heartbeats_sent > 0 && in.now_us - in.first_heartbeat_us >= kEnableWithinUs) {
       // FW-S13, E200: no enable within approx. 3 s: steps 3 to 5 skipped,
       // GPIO15 stays off. The alarm "Watchdog does not enable" and its way
-      // back are FW-S11 (#343).
+      // back follow in way_back() (FW-S11).
       ev.skipped |= kSteps3To5;
       ev.incomplete = true;
       state_ = State::kNoEnable;
@@ -221,8 +221,11 @@ Output MainSwitch::update(const Inputs& in) {
     }
   }
 
-  // Operation: GPIO15 on, unless the rule below keeps it off.
-  if (state_ == State::kOperation) enable = true;
+  // FW-S10, FW-S11 (E266): GPB3 "not enabled" after the self-test.
+  way_back(in, usable, enabled, ev);
+
+  // Operation: GPIO15 on, unless FW-S11 or the rule below keeps it off.
+  if (state_ == State::kOperation && wait_ != Wait::kStableEnable) enable = true;
   // FW-S17 (off wins), FW-S57: never on while a case or a lock keeps it
   // off, whatever the state.
   if (kept_off || in.locked) enable = false;
@@ -236,6 +239,61 @@ Output MainSwitch::update(const Inputs& in) {
   out.enable = enable;
   track_on(in, enable, ev);
   return out;
+}
+
+void MainSwitch::way_back(const Inputs& in, bool usable, bool enabled, Events& ev) {
+  if (state_ != State::kOperation && state_ != State::kNoEnable) return;
+  if (state_ == State::kNoEnable && wait_ == Wait::kNone) {
+    // FW-S11 at the start: no enable within approx. 3 s of heartbeats
+    // (above). GPIO15 stays off, the alarm.
+    wait_ = Wait::kStableEnable;
+    stable_since_valid_ = false;
+    ev.no_enable_raised = true;
+  }
+  if (!usable) {
+    // E258, E9: whether the enable is there is not known: a break of the
+    // approx. 60 s. No new reaction: FW-S25 handles the reading.
+    stable_since_valid_ = false;
+    return;
+  }
+  if (!enabled) {
+    stable_since_valid_ = false;
+    // FW-S11: "not enabled" although the heartbeats ran without a gap for
+    // approx. 3 s. Also an intervention whose enable does not come back
+    // within that time, and every dropout of a GPB3 that flickers.
+    const bool heartbeats_ran = in.gapless_since_us.has_value() &&
+                                in.now_us - *in.gapless_since_us >= kEnableWithinUs;
+    if (heartbeats_ran) {
+      if (wait_ != Wait::kStableEnable) {
+        wait_ = Wait::kStableEnable;
+        ev.no_enable_raised = true;
+      }
+    } else if (wait_ == Wait::kNone) {
+      // FW-S10: after a gap in the own heartbeats: an intervention without a
+      // restart, the notice. GPIO15 stays on, the loads are off (FW-S14).
+      wait_ = Wait::kNewEnable;
+      ev.intervention = true;
+    }
+    return;
+  }
+  // GPB3 shows the enable.
+  if (wait_ == Wait::kNewEnable) {
+    // FW-S10: the new enable. The loads follow FW-S14 (track_on()).
+    wait_ = Wait::kNone;
+  } else if (wait_ == Wait::kStableEnable) {
+    if (!stable_since_valid_) {
+      stable_since_valid_ = true;
+      stable_since_us_ = in.now_us;
+    }
+    if (in.now_us - stable_since_us_ >= kStableEnableUs) {
+      // FW-S11, E266: approx. 60 s of stable enable: GPIO15 on again, the
+      // alarm ends, every time. The loads follow FW-S14 as after FW-S10.
+      wait_ = Wait::kNone;
+      stable_since_valid_ = false;
+      ev.no_enable_ended = true;
+      state_ = State::kOperation;
+    }
+  }
 }
 
 void MainSwitch::track_on(const Inputs& in, bool enable, Events& ev) {

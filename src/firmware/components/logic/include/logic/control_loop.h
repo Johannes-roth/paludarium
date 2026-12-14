@@ -7,7 +7,8 @@
 // What the rules of section S decide comes with their issues. So far the
 // cycle opens the CO2 valve within the CO2 time of the day plan (FW-O02)
 // while the main switch is on (FW-S14), and keeps every other load off and
-// the circulation pump on, the state of the set-up (FW-S05).
+// the circulation pump on, the state of the set-up (FW-S05). GPB7 carries
+// the pattern of "Re-enable" (FW-S12, logic/re_enable.h).
 //
 // An I²C error or a deviation of the MCP23017 goes through FW-S25
 // (logic/mcp23017_supervisor.h). Once it is handled the cycle counts as
@@ -25,6 +26,7 @@
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
+#include "logic/re_enable.h"
 
 namespace logic::control_loop {
 
@@ -117,6 +119,9 @@ struct Cycle {
   // FW-O02, FW-S14: the output of the CO2 valve (GPA0) was written High in
   // this cycle: the valve should be open (the target of FW-S29).
   bool co2_open = false;
+  // FW-S12: the output GPB7 (the pattern of "Re-enable") was written High
+  // in this cycle.
+  bool gpb7 = false;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
   // Complete, but the heartbeat pin did not take the pulse.
@@ -147,6 +152,18 @@ class ControlLoop {
     full_self_test_ = &test;
   }
 
+  // FW-S12, E269: "Re-enable". Without this call GPB7 stays Low.
+  void attach_re_enable(logic::re_enable::ReEnable& re_enable) { re_enable_ = &re_enable; }
+
+  // E269: the page with "Re-enable" is shown: the alarm of FW-S11 stands (or,
+  // with #344, a lock of FW-S57). False without attach_main_switch().
+  bool re_enable_page_shown() const;
+
+  // FW-S12, E269: a press on the page, from `source`, taken in the task of
+  // the loop before run_cycle(). The pattern starts in the next cycle. Does
+  // nothing without attach_re_enable().
+  logic::re_enable::Pressed press_re_enable(logic::re_enable::Source source);
+
   // When the next cycle may start: kHeartbeatPeriodUs after the start of the
   // last cycle or after the last heartbeat, whichever came later. 0 before
   // the first cycle.
@@ -166,6 +183,9 @@ class ControlLoop {
   EnablePin* enable_pin_ = nullptr;
   Co2Plan* co2_plan_ = nullptr;
   logic::full_self_test::FullSelfTest* full_self_test_ = nullptr;
+  logic::re_enable::ReEnable* re_enable_ = nullptr;
+  // FW-S10, FW-S11: the first heartbeat of the run without a gap.
+  std::uint64_t gapless_since_us_ = 0;
   void evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last);
   bool co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us);
   std::uint32_t heartbeats_sent_ = 0;

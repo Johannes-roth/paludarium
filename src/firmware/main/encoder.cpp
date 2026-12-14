@@ -6,6 +6,7 @@
 #include <cstdint>
 #include <cstdio>
 
+#include "control_loop.h"
 #include "driver/gpio.h"
 #include "driver/pulse_cnt.h"
 #include "esp_err.h"
@@ -123,6 +124,9 @@ void encoder_task(void*) {
       logic::ConsoleLine line(uptime_ms(), "encoder", "press");
       line.add("position", position);
       std::printf("%s\n", line.c_str());
+      // E269: the press goes to the page with "Re-enable"; the loop decides
+      // whether it is shown. Steps go nowhere (E269 (2)).
+      control_loop::encoder_press();
     }
     vTaskDelay(pdMS_TO_TICKS(kPollMs));
   }

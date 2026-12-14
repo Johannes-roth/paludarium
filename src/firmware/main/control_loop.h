@@ -26,6 +26,16 @@ void start(bool after_restart, bool after_power_on,
 // starts the test with its next cycle.
 void request_full_self_test();
 
+// E269: a short press of the encoder (E59), from the encoder task. The loop
+// takes it before its next cycle: on the page with "Re-enable" it starts the
+// pattern on GPB7 (FW-S12), elsewhere it does nothing. Turning is not passed
+// on: it does nothing on that page.
+void encoder_press();
+
+// E269: the page with "Re-enable" is shown (the alarm of FW-S11 stands), as
+// of the last cycle. Any task may ask.
+bool re_enable_page_shown();
+
 // FW-S07: true once the first heartbeat has gone out. Wi-Fi waits for it
 // (net.cpp). Any task may ask.
 bool first_heartbeat_sent();

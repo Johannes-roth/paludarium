@@ -17,6 +17,7 @@
 #include "logic/control_loop.h"
 #include "logic/main_switch.h"
 #include "logic/mcp23017_supervisor.h"
+#include "logic/re_enable.h"
 #include "main_switch.h"
 #include "mcp23017.h"
 #include "pins.h"
@@ -239,6 +240,18 @@ void print_main_switch(const logic::control_loop::Cycle& cycle, bool& enable_bef
     logic::ConsoleLine line(uptime_ms(), "main_switch", ev.turned_on ? "on" : "off");
     std::printf("%s\n", line.c_str());
   }
+  // FW-S10: the notice of an intervention without a restart.
+  if (ev.intervention) {
+    logic::ConsoleLine line(uptime_ms(), "watchdog", "intervention");
+    std::printf("%s\n", line.c_str());
+  }
+  // FW-S11: the alarm "Watchdog does not enable", with the page of E269.
+  if (ev.no_enable_raised) print_alarm("alarm", "watchdog_does_not_enable");
+  if (ev.no_enable_ended) {
+    logic::ConsoleLine line(uptime_ms(), "alarm", "end");
+    line.add("id", "watchdog_does_not_enable");
+    std::printf("%s\n", line.c_str());
+  }
 }
 
 const char* result_text(logic::full_self_test::Result result) {
@@ -312,6 +325,12 @@ std::optional<logic::full_self_test::Result> started_full_test;
 bool started_full_test_note_deleted = false;
 // FW-S15: the trigger, set by the console task, taken by the loop.
 std::atomic<bool> full_test_requested{false};
+// E269: a short press of the encoder, set by the encoder task, taken by the
+// loop, which checks the page itself (it may have gone in between).
+std::atomic<bool> encoder_pressed{false};
+// E269: the page with "Re-enable" is shown, set by the loop after every
+// cycle, read by the task of the page (re_enable_page.cpp).
+std::atomic<bool> page_shown{false};
 
 void loop_task(void*) {
   // #389: here, on the core of the loop. Without the output there is no
@@ -343,9 +362,13 @@ void loop_task(void*) {
   // FW-S15: the pause of the heartbeats of the full self-test.
   logic::full_self_test::FullSelfTest full_self_test(full_self_test_note::note());
   loop.attach_full_self_test(full_self_test);
+  // FW-S12, E269: "Re-enable" on GPB7.
+  logic::re_enable::ReEnable re_enable;
+  loop.attach_re_enable(re_enable);
 #endif
   bool enable_before = false;
   bool co2_before = false;
+  bool gpb7_before = false;
   bool any_heartbeat = false;
   bool stopped = false;
   for (;;) {
@@ -353,7 +376,26 @@ void loop_task(void*) {
 #ifndef CONFIG_PAL_DISPLAY_TEST
     if (full_test_requested.exchange(false)) full_self_test.request();
 #endif
+    // E269: the press, only on the device (FW-S12). Without the page it does
+    // nothing (logic/re_enable.h).
+    if (encoder_pressed.exchange(false)) {
+      const logic::re_enable::Pressed pressed =
+          loop.press_re_enable(logic::re_enable::Source::kDevice);
+      if (pressed.lift_locks) {
+        logic::ConsoleLine line(uptime_ms(), "watchdog", "re_enable");
+        line.add("pattern", static_cast<std::int64_t>(pressed.pattern));
+        std::printf("%s\n", line.c_str());
+      }
+    }
     const logic::control_loop::Cycle cycle = loop.run_cycle();
+    page_shown.store(loop.re_enable_page_shown());
+    // FW-S12: the output GPB7, only on a change.
+    if (cycle.gpb7 != gpb7_before) {
+      logic::ConsoleLine line(uptime_ms(), "watchdog", "gpb7");
+      line.add("high", static_cast<std::int64_t>(cycle.gpb7));
+      std::printf("%s\n", line.c_str());
+      gpb7_before = cycle.gpb7;
+    }
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
     print_main_switch(cycle, enable_before);
@@ -388,6 +430,10 @@ void loop_task(void*) {
 bool first_heartbeat_sent() { return first_heartbeat.load(); }
 
 void request_full_self_test() { full_test_requested.store(true); }
+
+void encoder_press() { encoder_pressed.store(true); }
+
+bool re_enable_page_shown() { return page_shown.load(); }
 
 void start(bool after_restart, bool after_power_on,
            std::optional<logic::full_self_test::Result> full_test, bool full_test_note_deleted) {

@@ -19,6 +19,7 @@
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
+#include "logic/re_enable.h"
 #include "simulated_mcp23017.h"
 
 using logic::control_loop::Clock;
@@ -167,6 +168,7 @@ struct Rig {
     loop.attach_main_switch(main_switch, enable_pin);
     loop.attach_co2(co2_plan);
     loop.attach_full_self_test(full_test_logic);
+    loop.attach_re_enable(re_enable);
   }
   SimulatedMcp23017 chip;
   Mcp23017 driver{chip};
@@ -184,6 +186,22 @@ struct Rig {
   TestCo2Plan co2_plan;
   TestFullNote full_note;
   logic::full_self_test::FullSelfTest full_test_logic{full_note};
+  // FW-S12: "Re-enable", attached as in the firmware.
+  logic::re_enable::ReEnable re_enable;
+  // FW-S10: the heartbeat pin takes no pulse while this is set (a gap in the
+  // own heartbeats without a restart).
+  bool hold_heartbeats = false;
+  // WD-08 as the watchdog sees GPB7 (connection table B11): a High of
+  // 2.5-5 s, then Low, clears the lockout; with WD-04 it enables with the
+  // third heartbeat after it. Off unless a test sets it.
+  bool watchdog_reads_gpb7 = false;
+  bool gpb7_high = false;
+  std::uint64_t gpb7_high_since_us = 0;
+  int lockouts_cleared = 0;
+  // The events of the way back (FW-S10, FW-S11), collected over the cycles.
+  int interventions = 0;
+  int no_enable_raised = 0;
+  int no_enable_ended = 0;
   // FW-S15: the cycles in which the full self-test read GPB3 or gave up,
   // with their time.
   std::vector<std::pair<std::uint64_t, logic::full_self_test::Step>> full_events;
@@ -215,6 +233,22 @@ struct Rig {
     seen.warnings_e249 += ev.enables_without_heartbeats ? 1 : 0;
     seen.incomplete += ev.incomplete ? 1 : 0;
     seen.done |= ev.done;
+    interventions += ev.intervention ? 1 : 0;
+    no_enable_raised += ev.no_enable_raised ? 1 : 0;
+    no_enable_ended += ev.no_enable_ended ? 1 : 0;
+    // WD-08: the watchdog judges the High on GPB7 when it ends.
+    const bool gpb7 = chip.drives_high(15);
+    if (watchdog_reads_gpb7) {
+      if (gpb7 && !gpb7_high) gpb7_high_since_us = clock.now;
+      if (!gpb7 && gpb7_high) {
+        const std::uint64_t high_us = clock.now - gpb7_high_since_us;
+        if (high_us >= 2'500'000 && high_us <= 5'000'000) {
+          circuit.enables_with_heartbeat = static_cast<int>(circuit.heartbeats) + 3;
+          ++lockouts_cleared;
+        }
+      }
+    }
+    gpb7_high = gpb7;
     const auto& full = cycle.full_self_test;
     if (full.started || full.start_failed || full.read || full.gave_up) {
       full_events.emplace_back(clock.now, full);
@@ -233,6 +267,7 @@ struct Rig {
 };
 
 bool TestHeartbeat::send_pulse() {
+  if (rig.hold_heartbeats) return false;
   rig.gpio15_at_heartbeat.push_back(rig.circuit.gpio15);
   ++rig.circuit.heartbeats;
   rig.circuit.settle(rig.clock.now);
@@ -546,14 +581,35 @@ TEST(MainSwitch, FW_S14_never_on_during_the_self_test) {
 }
 
 TEST(MainSwitch, FW_S14_enable_removed_while_gpio15_on_is_off_at_once_while_12v_sw_falls) {
+  // GPIO15 stays on when the watchdog removes the enable after a gap in the
+  // own heartbeats (FW-S10, WD-02 after approx. 3 s).
   Rig r;
   r.circuit.discharge_us = 8'000'000;
   r.run_until_done();
   r.run_for(2 * kOneSecond);
   ASSERT_TRUE(r.main_switch.on());
-  r.circuit.enables_with_heartbeat = -1;  // GPB3 removed, GPIO15 stays on
+  r.hold_heartbeats = true;
+  r.run_for(kThreeSeconds);
+  ASSERT_TRUE(r.main_switch.on());
+  r.circuit.enables_with_heartbeat = -1;  // GPB3 removed (WD-02)
   const Cycle c = r.next();
   EXPECT_TRUE(r.circuit.gpio15);
+  EXPECT_TRUE(r.circuit.voltage);  // still falling
+  EXPECT_FALSE(r.main_switch.on());
+  EXPECT_TRUE(c.main_switch.turned_off);
+}
+
+TEST(MainSwitch, FW_S14_FW_S11_enable_removed_while_heartbeats_run_is_off_at_once_while_12v_sw_falls) {
+  // FW-S11 switches GPIO15 off too; +12V_SW still falls slowly and the main
+  // switch counts as off in the same cycle.
+  Rig r;
+  r.circuit.discharge_us = 8'000'000;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+  r.circuit.enables_with_heartbeat = -1;
+  const Cycle c = r.next();
+  EXPECT_FALSE(r.circuit.gpio15);
   EXPECT_TRUE(r.circuit.voltage);  // still falling
   EXPECT_FALSE(r.main_switch.on());
   EXPECT_TRUE(c.main_switch.turned_off);
@@ -1473,4 +1529,394 @@ TEST(FullSelfTest, FW_S15_enabled_after_the_first_heartbeat_leaves_out_step_2_wi
   // With the enable step 3 follows at once (it passes in the same call), and
   // GPIO15 goes on only for step 4.
   EXPECT_TRUE(out.events.passed & step_bit(3));
+}
+
+// --- FW-S10, FW-S11 (E266): one way back after GPB3 "not enabled" ---------
+
+namespace {
+
+using logic::re_enable::Source;
+
+// FW-O02: a CO2 time longer than every test.
+constexpr std::uint64_t kAllDay = 100ULL * 3600 * 1'000'000;
+// FW-S11: approx. 60 s of stable enable bring GPIO15 and the loads back.
+constexpr std::uint64_t kSixtySeconds = 60'000'000;
+// Connection table G15 (GPA2 High = circulation pump off) and B11 (GPB7,
+// clear the lockout).
+constexpr int kGpa2PumpOff = 2;
+constexpr int kGpb7 = 15;
+
+// In operation, the main switch on and the CO2 valve open.
+void start_on(Rig& r) {
+  r.co2_plan.until_us = kAllDay;
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+  ASSERT_TRUE(r.next().co2_open);
+}
+
+// FW-S10: the heartbeats held for `pause_us`. WD-02 removes the enable after
+// approx. 3 s of them; WD-04 gives it back with the third heartbeat after
+// the pause, or never when the watchdog locks out (WD-06).
+void pause_heartbeats(Rig& r, std::uint64_t pause_us, bool locks_out = false) {
+  r.hold_heartbeats = true;
+  const std::uint64_t until = r.clock.now + pause_us;
+  const std::uint64_t removed_at = r.clock.now + kThreeSeconds;
+  while (r.clock.now < until) {
+    if (r.clock.now >= removed_at) {
+      r.circuit.enables_with_heartbeat =
+          locks_out ? -1 : static_cast<int>(r.circuit.heartbeats) + 3;
+    }
+    r.next();
+  }
+  r.hold_heartbeats = false;
+}
+
+// When the enable, the main switch "on" (FW-S14) and the CO2 valve came
+// back after a way back, as times of the cycle.
+struct Return {
+  std::uint64_t enable = 0;
+  std::uint64_t gpio15 = 0;
+  std::uint64_t on = 0;
+  std::uint64_t co2 = 0;
+};
+
+Return run_until_co2_open(Rig& r, std::uint64_t at_most_us) {
+  Return back;
+  const std::uint64_t until = r.clock.now + at_most_us;
+  while (back.co2 == 0 && r.clock.now < until) {
+    const Cycle c = r.next();
+    if (back.enable == 0 && r.circuit.enable()) back.enable = r.clock.now;
+    if (back.gpio15 == 0 && c.enable) back.gpio15 = r.clock.now;
+    if (back.on == 0 && r.main_switch.on()) back.on = r.clock.now;
+    if (c.co2_open) back.co2 = r.clock.now;
+  }
+  return back;
+}
+
+}  // namespace
+
+TEST(WayBack, FW_S10_heartbeats_held_5_s_loads_off_and_back_only_after_the_new_enable_with_one_notice) {
+  Rig r;
+  start_on(r);
+  pause_heartbeats(r, 5 * kOneSecond);
+  // The loads are off individually, GPIO15 stays on, the circulation pump
+  // runs; one notice, no alarm.
+  EXPECT_EQ(r.interventions, 1);
+  EXPECT_EQ(r.no_enable_raised, 0);
+  EXPECT_TRUE(r.circuit.gpio15);
+  EXPECT_FALSE(r.main_switch.on());
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+  EXPECT_FALSE(r.chip.drives_high(kGpa2PumpOff));
+  EXPECT_FALSE(r.loop.re_enable_page_shown());
+  const std::uint64_t resumed = r.clock.now;
+  const Return back = run_until_co2_open(r, 10 * kOneSecond);
+  ASSERT_NE(back.co2, 0u);
+  ASSERT_NE(back.enable, 0u);
+  // FW-S14: the valve only once the main switch counts as on, more than
+  // approx. 1 s after the new enable; without the 60 s of FW-S11.
+  EXPECT_GT(back.on - back.enable, kOneSecond);
+  EXPECT_GE(back.co2, back.on);
+  EXPECT_LT(back.co2 - resumed, 5 * kOneSecond);
+  EXPECT_EQ(r.interventions, 1);
+  EXPECT_EQ(r.no_enable_raised, 0);
+  EXPECT_EQ(r.seen.failed, 0);
+}
+
+TEST(WayBack, FW_S10_short_gap_without_intervention_gives_no_notice) {
+  // WD-02 removes the enable only after approx. 3 s: a gap of 2 s leaves it.
+  Rig r;
+  start_on(r);
+  pause_heartbeats(r, 2 * kOneSecond);
+  r.run_for(5 * kOneSecond);
+  EXPECT_EQ(r.interventions, 0);
+  EXPECT_EQ(r.no_enable_raised, 0);
+  EXPECT_TRUE(r.next().co2_open);
+}
+
+TEST(WayBack, FW_S10_FW_S11_enable_not_back_within_3_s_of_heartbeats_becomes_the_alarm) {
+  // The intervention was the one that locks out (WD-06): the enable does
+  // not come back, and after approx. 3 s of heartbeats without a gap FW-S11
+  // takes over on the same way back.
+  Rig r;
+  start_on(r);
+  pause_heartbeats(r, 5 * kOneSecond, /*locks_out=*/true);
+  EXPECT_EQ(r.interventions, 1);
+  EXPECT_TRUE(r.circuit.gpio15);
+  r.run_for(2'500'000);
+  EXPECT_EQ(r.no_enable_raised, 0);
+  EXPECT_TRUE(r.circuit.gpio15);
+  r.run_for(kOneSecond);
+  EXPECT_EQ(r.no_enable_raised, 1);
+  EXPECT_FALSE(r.circuit.gpio15);
+  EXPECT_TRUE(r.main_switch.no_enable_alarm());
+  EXPECT_TRUE(r.loop.re_enable_page_shown());
+  EXPECT_EQ(r.interventions, 1);
+}
+
+TEST(WayBack, FW_S11_gpb3_lost_while_heartbeats_run_gpio15_and_loads_off_in_that_cycle_with_the_alarm) {
+  Rig r;
+  start_on(r);
+  r.circuit.enables_with_heartbeat = -1;  // ATtiny out of its socket
+  const Cycle c = r.next();
+  EXPECT_TRUE(c.main_switch.no_enable_raised);
+  EXPECT_FALSE(c.main_switch.intervention);
+  EXPECT_FALSE(c.enable);
+  EXPECT_FALSE(r.circuit.gpio15);
+  EXPECT_FALSE(c.co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+  EXPECT_FALSE(r.chip.drives_high(kGpa2PumpOff));  // the pump keeps running
+  EXPECT_TRUE(r.loop.re_enable_page_shown());
+  r.run_for(30 * kOneSecond);
+  EXPECT_EQ(r.no_enable_raised, 1);
+  EXPECT_EQ(r.no_enable_ended, 0);
+  EXPECT_FALSE(r.circuit.gpio15);
+  EXPECT_EQ(r.seen.failed, 0);
+}
+
+TEST(WayBack, FW_S11_loads_come_back_after_60_s_of_stable_enable_and_not_after_59_s) {
+  Rig r;
+  start_on(r);
+  r.circuit.enables_with_heartbeat = -1;
+  r.run_for(5 * kOneSecond);
+  r.circuit.enables_with_heartbeat = 0;  // the enable is back
+  r.next();                              // the first reading with it
+  const std::uint64_t t0 = r.clock.now;
+  while (r.clock.now < t0 + 59 * kOneSecond + 3 * kCycle) {
+    const Cycle c = r.next();
+    EXPECT_FALSE(c.enable) << r.clock.now - t0;
+    EXPECT_FALSE(c.co2_open) << r.clock.now - t0;
+  }
+  EXPECT_TRUE(r.main_switch.no_enable_alarm());
+  EXPECT_EQ(r.no_enable_ended, 0);
+  const Cycle at60 = r.next();
+  EXPECT_EQ(r.clock.now - t0, kSixtySeconds);
+  EXPECT_TRUE(at60.enable);
+  EXPECT_TRUE(at60.main_switch.no_enable_ended);
+  EXPECT_FALSE(r.main_switch.no_enable_alarm());
+  EXPECT_FALSE(r.loop.re_enable_page_shown());
+  // FW-S14 as after FW-S10: the valve once GPIO15 and the enable held for
+  // more than approx. 1 s.
+  const Return back = run_until_co2_open(r, 5 * kOneSecond);
+  ASSERT_NE(back.co2, 0u);
+  EXPECT_GT(back.on - t0, kSixtySeconds + kOneSecond);
+  EXPECT_GE(back.co2, back.on);
+  EXPECT_EQ(r.no_enable_raised, 1);
+  EXPECT_EQ(r.no_enable_ended, 1);
+}
+
+TEST(WayBack, FW_S11_flickering_gpb3_while_heartbeats_run_gives_the_same_reaction) {
+  // A loose contact: GPB3 drops for 250 ms every 750 ms for 10 s.
+  Rig r;
+  start_on(r);
+  for (int i = 0; i < 40; ++i) {
+    r.circuit.enables_with_heartbeat = (i % 3 == 0) ? -1 : 0;
+    const Cycle c = r.next();
+    EXPECT_FALSE(c.enable) << i;
+    EXPECT_FALSE(c.co2_open) << i;
+    EXPECT_FALSE(r.main_switch.on()) << i;
+  }
+  // The same reaction as without the ATtiny: one alarm for the episode, no
+  // notice, no alarm of the self-test (no "Main switch faulty" either: that
+  // comes only from U13, FW-S16).
+  EXPECT_EQ(r.no_enable_raised, 1);
+  EXPECT_EQ(r.interventions, 0);
+  EXPECT_EQ(r.seen.failed, 0);
+  // Back after approx. 60 s of stable enable from the last dropout.
+  r.circuit.enables_with_heartbeat = 0;
+  const std::uint64_t stable_from = r.clock.now;
+  const Return back = run_until_co2_open(r, 70 * kOneSecond);
+  ASSERT_NE(back.co2, 0u);
+  EXPECT_GE(back.gpio15 - stable_from, kSixtySeconds);
+  EXPECT_LE(back.gpio15 - stable_from, kSixtySeconds + 2 * kCycle);
+  EXPECT_EQ(r.no_enable_ended, 1);
+}
+
+TEST(WayBack, FW_S11_loads_come_back_every_time_also_the_fourth_time_within_24_h) {
+  // E266: no count on the ESP32, the watchdog counts (WD-06).
+  Rig r;
+  start_on(r);
+  for (int k = 1; k <= 4; ++k) {
+    r.circuit.enables_with_heartbeat = -1;
+    r.run_for(10 * kOneSecond);
+    EXPECT_FALSE(r.circuit.gpio15) << k;
+    r.circuit.enables_with_heartbeat = 0;
+    const Return back = run_until_co2_open(r, 70 * kOneSecond);
+    EXPECT_NE(back.co2, 0u) << k;
+    EXPECT_TRUE(r.main_switch.on()) << k;
+    EXPECT_EQ(r.no_enable_raised, k);
+    EXPECT_EQ(r.no_enable_ended, k);
+    r.run_for(3600 * kOneSecond);  // an hour later, the next time
+  }
+  EXPECT_LT(r.clock.now, 24 * 3600 * kOneSecond);
+}
+
+TEST(WayBack, FW_S11_without_the_watchdog_the_alarm_comes_approx_3_s_after_the_first_heartbeat) {
+  Rig r;
+  r.co2_plan.until_us = kAllDay;
+  r.circuit.enables_with_heartbeat = -1;  // ATtiny out of its socket
+  bool first_seen = false;
+  std::uint64_t first = 0;
+  std::uint64_t raised_at = 0;
+  while (raised_at == 0 && r.clock.now < 10 * kOneSecond) {
+    const Cycle c = r.next();
+    if (c.heartbeat && !first_seen) {
+      first_seen = true;
+      first = r.clock.now;
+    }
+    if (c.main_switch.no_enable_raised) raised_at = r.clock.now;
+  }
+  ASSERT_NE(raised_at, 0u);
+  EXPECT_GE(raised_at - first, kThreeSeconds);
+  EXPECT_LE(raised_at - first, kThreeSeconds + kCycle);
+  EXPECT_FALSE(r.circuit.gpio15);
+  EXPECT_TRUE(r.loop.re_enable_page_shown());
+  // The ATtiny back in its socket: it enables with the third heartbeat, the
+  // main switch follows after approx. 60 s of stable enable.
+  r.circuit.enables_with_heartbeat = static_cast<int>(r.circuit.heartbeats) + 3;
+  const Return back = run_until_co2_open(r, 70 * kOneSecond);
+  ASSERT_NE(back.co2, 0u);
+  EXPECT_GE(back.gpio15 - back.enable, kSixtySeconds);
+  EXPECT_EQ(r.no_enable_raised, 1);
+  EXPECT_EQ(r.no_enable_ended, 1);
+}
+
+namespace {
+
+// The main switch alone, in operation after a software restart with the
+// enable (steps 1 and 2 skipped), with the heartbeats running without a gap
+// since 0. The voltage behind follows GPIO15 of the call before.
+struct Operating {
+  MainSwitch m{/*after_power_on=*/false};
+  logic::main_switch::Inputs in;
+  bool gpio15 = false;
+  int i = 0;
+  Operating() {
+    in.gapless_since_us = 0;
+    while (!m.self_test_done() && i < 100) step(true);
+    for (int k = 0; k < 20; ++k) step(true);  // 5 s
+  }
+  logic::main_switch::Output step(std::optional<bool> enables) {
+    in.now_us = static_cast<std::uint64_t>(i) * kCycle;
+    in.heartbeats_sent = static_cast<std::uint32_t>(i);
+    in.watchdog_enables = enables;
+    in.voltage_behind = enables.has_value() ? std::optional<bool>(gpio15 && *enables) : std::nullopt;
+    ++i;
+    const auto out = m.update(in);
+    gpio15 = out.enable;
+    return out;
+  }
+};
+
+}  // namespace
+
+TEST(WayBack, FW_S11_E258_unusable_reading_starts_the_60_s_again) {
+  Operating o;
+  ASSERT_TRUE(o.m.on());
+  EXPECT_TRUE(o.step(false).events.no_enable_raised);
+  for (int k = 0; k < 120; ++k) EXPECT_FALSE(o.step(true).enable);  // 30 s
+  EXPECT_FALSE(o.step(std::nullopt).enable);
+  // 60 s from the first usable reading after it, not from the first enable.
+  for (int k = 0; k < 240; ++k) EXPECT_FALSE(o.step(true).enable) << k;  // 0-59.75 s
+  const auto out = o.step(true);
+  EXPECT_TRUE(out.enable);
+  EXPECT_TRUE(out.events.no_enable_ended);
+}
+
+TEST(WayBack, FW_S10_without_heartbeats_dropout_is_an_intervention_not_the_alarm) {
+  // FW-S10: GPB3 "not enabled" while the last heartbeat is more than approx.
+  // 1 s ago.
+  Operating o;
+  o.in.gapless_since_us.reset();
+  const auto out = o.step(false);
+  EXPECT_TRUE(out.events.intervention);
+  EXPECT_FALSE(out.events.no_enable_raised);
+  EXPECT_TRUE(out.enable);  // GPIO15 stays on
+  EXPECT_FALSE(o.m.on());   // the loads are off
+}
+
+// --- FW-S12, E269: "Re-enable" ---------------------------------------------
+
+TEST(ReEnable, FW_S12_press_on_the_page_gives_gpb7_high_in_the_middle_of_the_window_of_wd_08) {
+  Rig r;
+  start_on(r);
+  r.circuit.enables_with_heartbeat = -1;
+  r.next();
+  ASSERT_TRUE(r.loop.re_enable_page_shown());
+  const auto pressed = r.loop.press_re_enable(Source::kDevice);
+  EXPECT_TRUE(pressed.pattern);
+  EXPECT_TRUE(pressed.lift_locks);  // FW-S57, the hook for #344
+  std::uint64_t high_from = 0;
+  std::uint64_t low_at = 0;
+  const std::uint64_t until = r.clock.now + 10 * kOneSecond;
+  while (low_at == 0 && r.clock.now < until) {
+    const Cycle c = r.next();
+    EXPECT_EQ(c.gpb7, r.chip.drives_high(kGpb7));
+    if (c.gpb7 && high_from == 0) high_from = r.clock.now;
+    if (!c.gpb7 && high_from != 0) low_at = r.clock.now;
+  }
+  ASSERT_NE(low_at, 0u);
+  // WD-08: 2.5-5 s; the middle is 3.75 s.
+  EXPECT_GE(low_at - high_from, 3'500'000u);
+  EXPECT_LE(low_at - high_from, 4'000'000u);
+  for (int k = 0; k < 40; ++k) EXPECT_FALSE(r.next().gpb7);
+}
+
+TEST(ReEnable, FW_S12_no_command_from_the_web_app_produces_the_pattern) {
+  Rig r;
+  start_on(r);
+  r.circuit.enables_with_heartbeat = -1;
+  r.next();
+  ASSERT_TRUE(r.loop.re_enable_page_shown());
+  EXPECT_FALSE(r.loop.press_re_enable(Source::kWebApp).pattern);
+  for (int k = 0; k < 40; ++k) {
+    EXPECT_FALSE(r.next().gpb7);
+    EXPECT_FALSE(r.chip.drives_high(kGpb7));
+  }
+}
+
+TEST(ReEnable, E269_press_without_the_page_does_nothing) {
+  Rig r;
+  start_on(r);
+  // In operation, and during an intervention (a notice, no page).
+  EXPECT_FALSE(r.loop.press_re_enable(Source::kDevice).pattern);
+  pause_heartbeats(r, 3 * kOneSecond + kCycle);
+  ASSERT_EQ(r.interventions, 1);
+  EXPECT_FALSE(r.loop.re_enable_page_shown());
+  EXPECT_FALSE(r.loop.press_re_enable(Source::kDevice).pattern);
+  for (int k = 0; k < 40; ++k) EXPECT_FALSE(r.next().gpb7);
+}
+
+TEST(ReEnable, FW_S12_without_the_enable_after_the_pattern_the_alarm_stays_and_no_second_alarm) {
+  // The watchdog is unpowered: the pattern changes nothing (E266 (3)).
+  Rig r;
+  start_on(r);
+  r.circuit.enables_with_heartbeat = -1;
+  r.next();
+  ASSERT_TRUE(r.loop.press_re_enable(Source::kDevice).pattern);
+  const auto failed_before = r.seen.failed;
+  r.run_for(30 * kOneSecond);
+  EXPECT_EQ(r.no_enable_raised, 1);
+  EXPECT_EQ(r.no_enable_ended, 0);
+  EXPECT_EQ(r.interventions, 0);
+  EXPECT_EQ(r.seen.failed, failed_before);
+  EXPECT_TRUE(r.main_switch.no_enable_alarm());
+  EXPECT_TRUE(r.loop.re_enable_page_shown());
+  EXPECT_FALSE(r.circuit.gpio15);
+}
+
+TEST(ReEnable, FW_S12_locked_out_watchdog_enables_after_re_enable_and_the_loads_follow) {
+  Rig r;
+  start_on(r);
+  r.watchdog_reads_gpb7 = true;
+  r.circuit.enables_with_heartbeat = -1;  // locked out (WD-06)
+  r.next();
+  ASSERT_TRUE(r.loop.press_re_enable(Source::kDevice).pattern);
+  r.run_for(5 * kOneSecond);
+  EXPECT_EQ(r.lockouts_cleared, 1);
+  EXPECT_TRUE(r.circuit.enable());
+  const Return back = run_until_co2_open(r, 70 * kOneSecond);
+  ASSERT_NE(back.co2, 0u);
+  EXPECT_EQ(r.no_enable_raised, 1);
+  EXPECT_EQ(r.no_enable_ended, 1);
 }

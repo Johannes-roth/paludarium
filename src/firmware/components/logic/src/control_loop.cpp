@@ -44,6 +44,11 @@ void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step
   }
   in.heartbeats_sent = heartbeats_sent_;
   in.first_heartbeat_us = first_heartbeat_us_;
+  // FW-S10, FW-S11: the run without a gap goes on only while the last
+  // heartbeat is at most kHeartbeatGapUs ago.
+  if (has_heartbeat_ && in.now_us - last_heartbeat_us_ <= logic::main_switch::kHeartbeatGapUs) {
+    in.gapless_since_us = gapless_since_us_;
+  }
   // FW-S17, FW-S25: a confirmed error of the MCP23017 keeps it off, also
   // one confirmed only after a failed write (`last` is then after_write).
   if (cycle.mcp.main_switch_off || last.main_switch_off) {
@@ -55,6 +60,17 @@ void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step
   enable_pin_->set(out.enable);
   cycle.main_switch = out.events;
   cycle.enable = out.enable;
+}
+
+bool ControlLoop::re_enable_page_shown() const {
+  if (main_switch_ == nullptr) return false;
+  // E269 (1): the locks of FW-S57 come with #344.
+  return logic::re_enable::page_shown(main_switch_->no_enable_alarm(), /*any_lock=*/false);
+}
+
+logic::re_enable::Pressed ControlLoop::press_re_enable(logic::re_enable::Source source) {
+  if (re_enable_ == nullptr) return {};
+  return re_enable_->press(source, re_enable_page_shown());
 }
 
 std::uint64_t ControlLoop::next_cycle_us() const {
@@ -85,13 +101,22 @@ Cycle ControlLoop::run_cycle() {
       outputs |= static_cast<std::uint16_t>(1u << pins::mcp::kCo2Valve);
       cycle.co2_open = true;
     }
+    // FW-S12, WD-08: the pattern of "Re-enable" (connection table B11, GPB7
+    // High = clear the lockout).
+    if (re_enable_ != nullptr && re_enable_->gpb7(last_start_us_)) {
+      outputs |= static_cast<std::uint16_t>(1u << pins::mcp::kClearLockout);
+      cycle.gpb7 = true;
+    }
     cycle.outputs_set = mcp_.write_outputs(outputs);
     if (!cycle.outputs_set) {
       // An I²C error: FW-S25 from its repeat on, with the same levels.
       cycle.write_failed = true;
       cycle.after_write = supervisor_.after_write_error(clock_.now_us(), outputs);
       // FW-S25: a confirmed error set every output off with the set-up.
-      if (cycle.after_write.main_switch_off) cycle.co2_open = false;
+      if (cycle.after_write.main_switch_off) {
+        cycle.co2_open = false;
+        cycle.gpb7 = false;
+      }
     }
   }
 
@@ -143,7 +168,12 @@ Cycle ControlLoop::run_cycle() {
   // delays the next one by that time too, so the gap of FW-S08 (below 1 s)
   // holds for a hold-up of up to approx. 750 ms instead of 1 s. Either way
   // only the watchdog steps in, the safe side.
-  last_heartbeat_us_ = clock_.now_us();
+  const std::uint64_t sent_us = clock_.now_us();
+  // FW-S10, FW-S11: a gap of more than kHeartbeatGapUs starts a new run.
+  if (heartbeats_sent_ == 0 || sent_us - last_heartbeat_us_ > logic::main_switch::kHeartbeatGapUs) {
+    gapless_since_us_ = sent_us;
+  }
+  last_heartbeat_us_ = sent_us;
   if (heartbeats_sent_ == 0) first_heartbeat_us_ = last_heartbeat_us_;
   if (heartbeats_sent_ < UINT32_MAX) ++heartbeats_sent_;
   cycle.heartbeat = true;

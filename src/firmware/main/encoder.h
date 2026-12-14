@@ -7,7 +7,8 @@ namespace encoder {
 // Sets up the PCNT and the input of the push button and starts a task that
 // writes every step and every press to the console (README, "Output on the
 // serial console"). Writes "encoder start ok=0" and does nothing more if the
-// PCNT cannot be set up. What a step or a press does comes with M6.
+// PCNT cannot be set up. Until M6 a press goes only to the page with
+// "Re-enable" (E269, control_loop::encoder_press()), a step nowhere.
 void start();
 
 }  // namespace encoder
