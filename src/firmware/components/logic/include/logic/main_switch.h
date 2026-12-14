@@ -23,9 +23,9 @@
 // "full test" runs step 1 always, also when GPB3 shows "enabled" before the
 // first heartbeat: then step 2 is left out and the warning "Watchdog enables
 // without heartbeats" comes with every reset reason, in place of the log
-// entry. "Enabled" only after the first heartbeat leaves out nothing (E263). The result of the note
-// gives the warning ("enabled") or the log entry ("not read", no result) in
-// the first call. The pause before the reset is logic/full_self_test.h.
+// entry. "Enabled" only after the first heartbeat leaves out nothing (E263).
+// The result of the note gives the warning ("enabled") or the log entry
+// ("not read", no result) in the first call. The pause before the reset is logic/full_self_test.h.
 //
 // After the self-test (and when the watchdog does not enable within approx.
 // 3 s at the start) GPB3 "not enabled" takes one way back (E266): an

@@ -67,7 +67,9 @@ void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step
   // FW-S19: the note before the first enable of the main switch: GPIO15 on
   // while GPB3 shows the enable, so that Q1 can conduct (step 4 of the
   // self-test, or the first GPIO15 in operation when the steps are
-  // skipped). Written before GPIO15 goes on. The main switch is always the
+  // skipped). With a watchdog that enables too early that is already step 2
+  // (E263: GPIO15 on until the second heartbeat): Q1 conducts there too.
+  // Written before GPIO15 goes on. The main switch is always the
   // first element, and its lock is the input above: switch_on() cannot
   // refuse it here.
   if (locks_ != nullptr && out.enable && in.watchdog_enables.value_or(false)) {
