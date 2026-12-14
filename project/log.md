@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-14
 
-- **Decided** (Claude within the concept, issues #420 and #422, breadboard 12.12.2026): [E262](decisions.md), `make fuses` and `make flash` use the avrdude type `stk500v1` for the Leonardo, with `arduino` it does not answer, E239 points to E262; [src/CLAUDE.md](../src/CLAUDE.md#commands) names where avr-gcc and avrdude are on the Mac and, like the [watchdog README](../src/watchdog/README.md#flashing), that the Leonardo is unplugged right after flashing, because the ATtiny otherwise locks out after approx. 2.5 min without heartbeats (WD-06, cleared by WD-08 or E244).
+- **Decided** (Claude within the concept, issues #420 and #422, breadboard 12.12.2026): [E262](decisions.md), `make fuses` and `make flash` use the avrdude type `stk500v1` for the Leonardo, with `arduino` it does not answer, E239 points to E262; [src/CLAUDE.md](../src/CLAUDE.md#commands) names where avr-gcc and avrdude are on the Mac and, like the [watchdog README](../src/watchdog/README.md#flashing), that the Leonardo is unplugged right after flashing, because the ATtiny otherwise locks out after approx. 2 min without heartbeats (WD-06, cleared by WD-08 or E244).
 
 ## 2026-12-12
 

@@ -44,7 +44,7 @@ An ATtiny that got the fuses before WD-13 (high 0xDD, without WDTON) no longer m
 
 ## Flashing
 
-On the Leonardo with the sketch ArduinoISP (E239), avrdude type `stk500v1` (E262), commands in [`src/CLAUDE.md`](../CLAUDE.md#commands). After `make fuses` or `make flash` unplug the Leonardo at once or take the ATtiny out of it: there the ATtiny has power but no heartbeats, so it resets about every 30 s (WD-03), every outage counts as an intervention (WD-02), and after the fifth, approx. 2.5 min after the flashing, it locks out and stores the lockout (WD-06, WD-07). That is intended, not a fault: the lockout is cleared by the pattern at PB0 (WD-08) or by a new `make flash`, which erases the EEPROM (E244).
+On the Leonardo with the sketch ArduinoISP (E239), avrdude type `stk500v1` (E262), commands in [`src/CLAUDE.md`](../CLAUDE.md#commands). After `make fuses` or `make flash` unplug the Leonardo at once or take the ATtiny out of it: there the ATtiny has power but no heartbeats, so it resets about every 30 s (WD-03), every outage counts as an intervention (WD-02), and after the fifth, approx. 2 min after the flashing, it locks out and stores the lockout (WD-06, WD-07). That is intended, not a fault: the lockout is cleared by the pattern at PB0 (WD-08) or by a new `make flash`, which erases the EEPROM (E244).
 
 ## The watchdog timer of the ATtiny
 
