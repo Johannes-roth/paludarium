@@ -14,16 +14,18 @@
 //   5    | off    | on              | off, within approx. 10 s
 //
 // Then GPIO15 stays on (operation). Steps 1 and 2 need a watchdog that does
-// not enable yet: it enables only with the third heartbeat (WD-04), so step 2
-// holds GPIO15 on only in a cycle that sends at most the second heartbeat,
-// and switches it off in the next cycle before its heartbeat.
+// not enable yet: it enables only with the third heartbeat (WD-04), so step 1
+// is decided before the second heartbeat goes out, step 2 holds GPIO15 on
+// while the second goes out, reads GPB6 in the next cycle and switches it
+// off there before its heartbeat, the third (E263).
 //
 // After the reset of the full self-test (FW-S15, E249, E250) the start mode
-// "full test" runs step 1 always, also when GPB3 shows "enabled": then step
-// 2 is left out and the warning "Watchdog enables without heartbeats" comes
-// with every reset reason, in place of the log entry. The result of the note
-// gives the warning ("enabled") or the log entry ("not read", no result) in
-// the first call. The pause before the reset is logic/full_self_test.h.
+// "full test" runs step 1 always, also when GPB3 shows "enabled" before the
+// first heartbeat: then step 2 is left out and the warning "Watchdog enables
+// without heartbeats" comes with every reset reason, in place of the log
+// entry. "Enabled" only after the first heartbeat leaves out nothing (E263).
+// The result of the note gives the warning ("enabled") or the log entry
+// ("not read", no result) in the first call. The pause before the reset is logic/full_self_test.h.
 //
 // After the self-test (and when the watchdog does not enable within approx.
 // 3 s at the start) GPB3 "not enabled" takes one way back (E266): an
@@ -61,11 +63,15 @@ inline constexpr std::uint64_t kEnableWithinUs = 3'000'000;
 // FW-S14: GPIO15 and the enable at GPB3 without a break for longer than
 // approx. 1 s: the main switch counts as on (starting value).
 inline constexpr std::uint64_t kOnAfterUs = 1'000'000;
-// FW-S13, E256, WD-04: the watchdog enables with the third heartbeat in a row.
-// Step 2 switches GPIO15 on only while at most this many have been sent, so
-// that the cycle sends at most the second, and GPIO15 is off again before
-// the third.
-inline constexpr std::uint32_t kStep2MaxHeartbeatsSent = 1;
+// FW-S13, E263, WD-04: the watchdog enables with the third heartbeat in a
+// row. Step 1 is decided before the second heartbeat goes out: step 2
+// switches GPIO15 on only while at most this many have been sent, so that
+// the second goes out while it is on.
+inline constexpr std::uint32_t kStep1MaxHeartbeatsSent = 1;
+// FW-S13, E263: step 2 reads GPB6 only once this many have been sent, in the
+// cycle after the second (approx. 250 ms later, time for the watchdog to
+// react to it), and switches GPIO15 off in that cycle, before the third.
+inline constexpr std::uint32_t kStep2ReadWithHeartbeatsSent = 2;
 // FW-S10, FW-S11: a gap in the own heartbeats is more than approx. 1 s
 // between two of them, the gap after which the watchdog starts its count of
 // three again (WD-04), and the longest the heartbeat may pause in normal
@@ -179,7 +185,7 @@ class MainSwitch {
  private:
   enum class State : std::uint8_t {
     kStep1,         // also before the first usable reading
-    kStep2,         // GPIO15 on since the last call
+    kStep2,         // GPIO15 on, until the reading after the second heartbeat
     kAwaitEnable,   // before step 3
     kStep3,
     kStep4,         // GPIO15 on since the last call
@@ -204,11 +210,11 @@ class MainSwitch {
   bool after_power_on_;
   std::optional<full_self_test::Result> full_test_;
   bool first_update_ = true;
-  // FW-S15, E249: in the full test GPB3 showed "enabled" in step 1, so step
-  // 2 is left out; `full_warning_stands_in_` when that was before the first
-  // heartbeat, where the warning stands in for the log entry.
+  // FW-S15, E249: in the full test GPB3 showed "enabled" in step 1 before the
+  // first heartbeat, so step 2 is left out and the warning stands in for the
+  // log entry. "Enabled" only after the first heartbeat leaves out nothing
+  // (E263).
   bool full_no_step2_ = false;
-  bool full_warning_stands_in_ = false;
   State state_ = State::kStep1;
   std::uint64_t since_us_ = 0;  // start of the wait in steps 3 and 5
   bool on_ = false;
