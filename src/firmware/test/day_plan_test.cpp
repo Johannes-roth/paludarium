@@ -1300,6 +1300,48 @@ TEST(DayPlan, FW_S59_light_later_set_shorter_than_the_co2_duration_ends_the_co2_
   }
 }
 
+TEST(DayPlan, FW_S59_FW_O07_light_set_shorter_ends_the_co2_with_the_light_by_the_own_clock) {
+  // The same without a valid time: the control loop gets the end of the
+  // light as the end of the CO2 time, not 7 h from the day start.
+  TestStore store;
+  DayPlan plan(berlin(), store);
+  ASSERT_EQ(plan.set_durations(Durations{6 * kHour, std::nullopt}), Bound::kNone);
+  TestRun run{local(2027, 1, 14, 5, 0)};
+  run.time_valid = false;
+  plan.start();
+  const State s = plan.signal(run.at(local(2027, 1, 14, 7, 0)));
+  EXPECT_EQ(s.events.started, Start::kSignal);
+  EXPECT_EQ(s.co2_until_uptime_us,
+            static_cast<std::uint64_t>(local(2027, 1, 14, 13, 0) - run.started) * kUs);
+  for (UtcSeconds t = local(2027, 1, 14, 7, 0); t < local(2027, 1, 14, 15, 0); t += kMinute) {
+    const State u = plan.update(run.at(t));
+    EXPECT_EQ(u.light_on, t < local(2027, 1, 14, 13, 0)) << t;
+    EXPECT_EQ(u.co2_open, t < local(2027, 1, 14, 13, 0)) << t;
+    if (u.co2_open) {
+      EXPECT_EQ(u.co2_until_uptime_us,
+                static_cast<std::uint64_t>(local(2027, 1, 14, 13, 0) - run.started) * kUs)
+          << t;
+    }
+  }
+}
+
+TEST(DayPlan, FW_O03_reset_in_the_second_of_the_fallback_time_does_not_start_the_day_again) {
+  TestStore store;
+  DayPlan plan(berlin(), store);
+  const TestRun run{local(2027, 1, 14, 5, 0)};
+  plan.start();
+  EXPECT_EQ(plan.update(run.at(local(2027, 1, 14, 9, 59))).events.started, Start::kNone);
+  const State r = plan.reset(run.at(local(2027, 1, 14, 10, 0)));
+  EXPECT_EQ(r.events.started, Start::kFallback);
+  EXPECT_EQ(r.events.ended, End::kReset);
+  EXPECT_FALSE(r.light_on);
+  for (UtcSeconds t = local(2027, 1, 14, 10, 0) + 1; t < local(2027, 1, 14, 10, 5); ++t) {
+    const State s = plan.update(run.at(t));
+    EXPECT_EQ(s.events.started, Start::kNone) << t;
+    EXPECT_FALSE(s.light_on) << t;
+  }
+}
+
 TEST(DayPlan, FW_S59_co2_duration_0_h_keeps_the_valve_closed) {
   TestStore store;
   DayPlan plan(berlin(), store);
