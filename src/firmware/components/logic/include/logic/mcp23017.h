@@ -88,6 +88,12 @@ class Mcp23017 {
   // the next reading reports every output that does not have its new level.
   bool write_outputs(std::uint16_t levels);
 
+  // The levels the outputs should have (1 = High, the bits of the inputs are
+  // 0): the last write_outputs(), every load off after set_up(). A usable
+  // reading shows them at the pins (FW-S27), e.g. the target of the CO2
+  // valve for FW-S29.
+  std::uint16_t target() const { return target_; }
+
  private:
   bool write_output_registers();
 

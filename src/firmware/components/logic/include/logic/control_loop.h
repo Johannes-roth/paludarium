@@ -20,8 +20,10 @@
 // computer (E225). The hardware side gives the clock and the pin.
 #pragma once
 
+#include <array>
 #include <cstdint>
 
+#include "logic/co2_feedback.h"
 #include "logic/full_self_test.h"
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
@@ -126,6 +128,12 @@ struct Cycle {
   // FW-S19: what the notes "enable in progress" did in this cycle (only
   // with attach_locks()).
   logic::locks::Cycle locks;
+  // FW-S29: what the check of the feedback of the CO2 switch did in this
+  // cycle (only with attach_co2() and attach_locks()). With `energized` CO2
+  // and the main switch were locked after GPIO15 went off, and
+  // `co2_energized_stored` says whether the NVS took both locks.
+  logic::co2_feedback::Events co2_feedback;
+  bool co2_energized_stored = true;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
   // Complete, but the heartbeat pin did not take the pulse.
@@ -147,7 +155,9 @@ class ControlLoop {
   }
 
   // FW-O02: the CO2 valve follows the plan. Without this call, and without
-  // attach_main_switch(), it stays closed.
+  // attach_main_switch(), it stays closed. FW-S29: with attach_locks() too,
+  // the feedback of the CO2 switch is checked in every cycle; the firmware
+  // attaches both.
   void attach_co2(Co2Plan& plan) { co2_plan_ = &plan; }
 
   // FW-S15: the full self-test runs in every cycle, after the main switch
@@ -178,6 +188,9 @@ class ControlLoop {
     // logic::locks::bit()), and whether the NVS took it.
     std::uint8_t lifted = 0;
     bool lifted_stored = true;
+    // The causes each element was locked for (logic::locks::Cause), before
+    // the lift, by Element, for the end of their alarms.
+    std::array<std::uint8_t, logic::locks::kElementCount> lifted_causes{};
   };
 
   // FW-S12, E269: a press on the page, from `source`, taken in the task of
@@ -208,7 +221,13 @@ class ControlLoop {
   logic::locks::Locks* locks_ = nullptr;
   // FW-S10, FW-S11: the first heartbeat of the run without a gap.
   std::uint64_t gapless_since_us_ = 0;
+  // FW-S29: the check of the feedback, and that it found "energized" in this
+  // cycle: the main switch and the valve are off in this cycle already.
+  logic::co2_feedback::Co2Feedback co2_feedback_;
+  bool co2_energized_now_ = false;
   void evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last);
+  bool main_switch_on_at(const logic::mcp23017::Step& step) const;
+  void check_co2_feedback(Cycle& cycle);
   bool co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us, Cycle& cycle);
   std::uint32_t heartbeats_sent_ = 0;
   std::uint64_t first_heartbeat_us_ = 0;

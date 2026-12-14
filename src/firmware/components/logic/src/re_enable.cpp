@@ -55,8 +55,10 @@ int centered(std::string_view text) {
 
 }  // namespace
 
-Page page_of(bool no_enable_alarm, bool main_switch_locked, bool co2_valve_locked) {
+Page page_of(bool no_enable_alarm, bool co2_energized, bool main_switch_locked,
+             bool co2_valve_locked) {
   if (no_enable_alarm) return Page::kWatchdog;
+  if (co2_energized) return Page::kCo2Energized;
   if (main_switch_locked) return Page::kMainSwitchLocked;
   if (co2_valve_locked) return Page::kCo2ValveLocked;
   return Page::kNone;
@@ -70,6 +72,7 @@ void draw_page(Page page, lm::Frame& frame) {
     case Page::kWatchdog: title = "Watchdog"; text = "does not enable"; break;
     case Page::kMainSwitchLocked: title = "Main switch"; text = "locked"; break;
     case Page::kCo2ValveLocked: title = "CO2 valve"; text = "locked"; break;
+    case Page::kCo2Energized: title = "CO2"; text = "energized"; break;
     case Page::kNone: return;
   }
   lm::draw_text(kFont, title, centered(title), 1, kRed, frame);

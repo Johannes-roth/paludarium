@@ -1,5 +1,6 @@
 #include "control_loop.h"
 
+#include <array>
 #include <atomic>
 #include <cstdint>
 #include <cstdio>
@@ -351,6 +352,46 @@ void print_lock_alarm(std::string_view event, logic::locks::Element e) {
   std::printf("%s\n", line.c_str());
 }
 
+// FW-S29, E267: the alarm "CO2 energized", once for both locks it sets.
+void print_co2_energized(std::string_view event) {
+  logic::ConsoleLine line(uptime_ms(), "alarm", event);
+  if (event == "raise") line.add("level", "alarm");
+  line.add("id", "co2_energized");
+  std::printf("%s\n", line.c_str());
+}
+
+// FW-S57: the alarm of every cause in `causes` (by Element), at the start
+// or at the lift.
+void print_lock_alarms(std::string_view event,
+                       const std::array<std::uint8_t, logic::locks::kElementCount>& causes) {
+  using logic::locks::Element;
+  for (const auto e : {Element::kMainSwitch, Element::kCo2Valve}) {
+    if ((causes[static_cast<std::size_t>(e)] & logic::locks::kFailedStarts) != 0) {
+      print_lock_alarm(event, e);
+    }
+  }
+  if (((causes[0] | causes[1]) & logic::locks::kCo2Energized) != 0) print_co2_energized(event);
+}
+
+// FW-S29: the check of the feedback of the CO2 switch, only when it did
+// something.
+void print_co2_feedback(const logic::control_loop::Cycle& cycle) {
+  const auto& ev = cycle.co2_feedback;
+  if (ev.unpowered_raised) print_alarm("warning", "co2_unpowered");
+  if (ev.unpowered_ended) {
+    logic::ConsoleLine line(uptime_ms(), "alarm", "end");
+    line.add("id", "co2_unpowered");
+    std::printf("%s\n", line.c_str());
+  }
+  if (ev.energized) {
+    print_co2_energized("raise");
+    logic::ConsoleLine line(uptime_ms(), "locks", "lock");
+    line.add("cause", "co2_energized")
+        .add("stored", static_cast<std::int64_t>(cycle.co2_energized_stored));
+    std::printf("%s\n", line.c_str());
+  }
+}
+
 // FW-S19, FW-S57, E268 (4): what the start found in the store, and the
 // alarm of every lock that stands.
 void print_locks_start(const logic::locks::Start& st, const logic::locks::Locks& locks) {
@@ -366,9 +407,8 @@ void print_locks_start(const logic::locks::Start& st, const logic::locks::Locks&
         .add("stored", static_cast<std::int64_t>(!st.write_failed));
     std::printf("%s\n", line.c_str());
   }
-  for (const auto e : {logic::locks::Element::kMainSwitch, logic::locks::Element::kCo2Valve}) {
-    if ((locks.causes(e) & logic::locks::kFailedStarts) != 0) print_lock_alarm("raise", e);
-  }
+  print_lock_alarms("raise", {locks.causes(logic::locks::Element::kMainSwitch),
+                              locks.causes(logic::locks::Element::kCo2Valve)});
 }
 
 // FW-S19: the notes of the first switch-ons, only when one is written or
@@ -450,9 +490,7 @@ void loop_task(void*) {
         logic::ConsoleLine line(uptime_ms(), "locks", "lift");
         line.add("stored", static_cast<std::int64_t>(press.lifted_stored));
         std::printf("%s\n", line.c_str());
-        for (const auto e : {logic::locks::Element::kMainSwitch, logic::locks::Element::kCo2Valve}) {
-          if (press.lifted & logic::locks::bit(e)) print_lock_alarm("end", e);
-        }
+        print_lock_alarms("end", press.lifted_causes);
       }
     }
     const logic::control_loop::Cycle cycle = loop.run_cycle();
@@ -468,6 +506,8 @@ void loop_task(void*) {
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
     print_main_switch(cycle, enable_before);
+    // FW-S29: after `main_switch enable on=0`, which went off first.
+    print_co2_feedback(cycle);
     print_full_self_test(cycle.full_self_test);
     // FW-O02, FW-S14: the output of the CO2 valve, only on a change.
     if (cycle.co2_open != co2_before) {

@@ -32,6 +32,7 @@ const char* cause_text(logic::re_enable::Page page) {
     case logic::re_enable::Page::kWatchdog: return "no_enable";
     case logic::re_enable::Page::kMainSwitchLocked: return "main_switch_locked";
     case logic::re_enable::Page::kCo2ValveLocked: return "co2_valve_locked";
+    case logic::re_enable::Page::kCo2Energized: return "co2_energized";
   }
   return "-";
 }
