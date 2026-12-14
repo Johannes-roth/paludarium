@@ -105,10 +105,57 @@ TEST(ReEnable, E269_page_shown_while_the_alarm_of_fw_s11_or_a_lock_stands) {
   EXPECT_TRUE(logic::re_enable::page_shown(false, true));
 }
 
-TEST(ReEnable, E269_page_shows_the_cause_in_red_and_the_focused_button_in_white) {
+TEST(ReEnable, E269_the_page_names_one_cause_fw_s11_first_then_the_main_switch_then_co2) {
+  using logic::re_enable::Page;
+  using logic::re_enable::page_of;
+  EXPECT_EQ(page_of(false, false, false), Page::kNone);
+  EXPECT_EQ(page_of(true, false, false), Page::kWatchdog);
+  EXPECT_EQ(page_of(true, true, true), Page::kWatchdog);
+  EXPECT_EQ(page_of(false, true, false), Page::kMainSwitchLocked);
+  EXPECT_EQ(page_of(false, true, true), Page::kMainSwitchLocked);
+  EXPECT_EQ(page_of(false, false, true), Page::kCo2ValveLocked);
+}
+
+TEST(ReEnable, E269_each_cause_draws_its_own_text_and_none_draws_black) {
+  using logic::re_enable::Page;
+  const Page pages[] = {Page::kWatchdog, Page::kMainSwitchLocked, Page::kCo2ValveLocked};
+  logic::matrix::Frame frames[3];
+  for (int i = 0; i < 3; ++i) logic::re_enable::draw_page(pages[i], frames[i]);
+  for (int i = 0; i < 3; ++i) {
+    for (int j = i + 1; j < 3; ++j) {
+      int differ = 0;
+      for (int y = 0; y < logic::matrix::kHeight; ++y) {
+        for (int x = 0; x < logic::matrix::kWidth; ++x) {
+          if (!(frames[i].get(x, y) == frames[j].get(x, y))) {
+            ++differ;
+            EXPECT_LT(y, 18) << i << j;  // only the cause differs, the button stays
+          }
+        }
+      }
+      EXPECT_GT(differ, 0) << i << j;
+    }
+  }
   logic::matrix::Frame frame;
   frame.fill({1, 2, 3});
-  logic::re_enable::draw_page(frame);
+  logic::re_enable::draw_page(Page::kNone, frame);
+  for (int y = 0; y < logic::matrix::kHeight; ++y) {
+    for (int x = 0; x < logic::matrix::kWidth; ++x) {
+      EXPECT_TRUE(frame.get(x, y) == (logic::matrix::Rgb{0, 0, 0})) << x << "," << y;
+    }
+  }
+}
+
+class ReEnablePage : public ::testing::TestWithParam<logic::re_enable::Page> {};
+
+INSTANTIATE_TEST_SUITE_P(EachCause, ReEnablePage,
+                         ::testing::Values(logic::re_enable::Page::kWatchdog,
+                                           logic::re_enable::Page::kMainSwitchLocked,
+                                           logic::re_enable::Page::kCo2ValveLocked));
+
+TEST_P(ReEnablePage, E269_page_shows_the_cause_in_red_and_the_focused_button_in_white) {
+  logic::matrix::Frame frame;
+  frame.fill({1, 2, 3});
+  logic::re_enable::draw_page(GetParam(), frame);
   int red = 0;
   int white = 0;
   int other = 0;

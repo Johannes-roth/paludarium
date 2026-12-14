@@ -38,14 +38,25 @@ enum class Source : std::uint8_t {
 struct Pressed {
   // FW-S12: the pattern on GPB7 starts in this cycle.
   bool pattern = false;
-  // FW-S12, FW-S57: the same press lifts every lock at once. The locks come
-  // with #344, which takes this flag; nothing reads it yet.
+  // FW-S12, FW-S57: the same press lifts every lock at once
+  // (logic/locks.h, in ControlLoop::press_re_enable()).
   bool lift_locks = false;
 };
 
 // E269 (1): the page is shown while the alarm of FW-S11 or a lock of FW-S57
-// stands. `any_lock` is false until the locks come (#344).
+// stands.
 inline bool page_shown(bool no_enable_alarm, bool any_lock) { return no_enable_alarm || any_lock; }
+
+// E269 (1): which cause the one page names. One "Re-enable" lifts all of
+// them (FW-S12, FW-S57), so the page names one: the alarm of FW-S11 first,
+// then the lock of the main switch, then that of the CO2 valve.
+enum class Page : std::uint8_t {
+  kNone,
+  kWatchdog,         // FW-S11: "Watchdog does not enable"
+  kMainSwitchLocked, // FW-S57
+  kCo2ValveLocked,   // FW-S57
+};
+Page page_of(bool no_enable_alarm, bool main_switch_locked, bool co2_valve_locked);
 
 class ReEnable {
  public:
@@ -67,11 +78,13 @@ class ReEnable {
   std::uint64_t since_us_ = 0;
 };
 
-// E269 (1): draws the page: the cause "Watchdog does not enable" in red and
-// the button "Re-enable" in white with the focus frame around it, its only
-// station. The look follows the template "text" of the click prototype
-// (title, text, buttons, src/hmi_prototype/js/layout.js) in its smallest
-// form; the pages of M6 take it over (E269 (4)).
-void draw_page(logic::matrix::Frame& frame);
+// E269 (1): draws the page: the cause in red ("Watchdog does not enable",
+// or the locked element with "locked", FW-S57: the details are on the
+// console and later in the web app) and the button "Re-enable" in white
+// with the focus frame around it, its only station. The look follows the
+// template "text" of the click prototype (title, text, buttons,
+// src/hmi_prototype/js/layout.js) in its smallest form; the pages of M6 take
+// it over (E269 (4)). kNone draws black.
+void draw_page(Page page, logic::matrix::Frame& frame);
 
 }  // namespace logic::re_enable

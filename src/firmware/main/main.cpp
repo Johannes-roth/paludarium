@@ -11,8 +11,11 @@
 // day plan while the main switch is on (FW-O01, FW-O02); no other load is
 // switched on yet. GPB3 "not enabled" after the self-test takes the way
 // back of FW-S10 and FW-S11 (E266); while the alarm "Watchdog does not
-// enable" stands the matrix shows the page with "Re-enable", and a short
-// press of the encoder sends the pattern on GPB7 (FW-S12, E269). A task writes
+// enable" or a lock stands the matrix shows the page with "Re-enable", and a
+// short press of the encoder sends the pattern on GPB7 and lifts every lock
+// (FW-S12, FW-S57, E269). Before the first switch-on of the main switch and
+// of the CO2 valve the note "enable in progress" goes to the NVS, 3 failed
+// starts in a row lock that element (FW-S19). A task writes
 // the line of the start again when a computer connects to the USB port
 // (#236), another writes every step and press of the encoder (FW-H04, E59),
 // it only reads those pins. With a Wi-Fi in sdkconfig.local it connects after
@@ -192,7 +195,8 @@ extern "C" void app_main(void) {
   // test may ask for another latch blanking (#263).
   matrix::start(display_test::latch_blanking());
   encoder::start();
-  // E269: the page with "Re-enable" while the alarm of FW-S11 stands. Not in
+  // E269: the page with "Re-enable" while the alarm of FW-S11 or a lock of
+  // FW-S57 stands. Not in
   // the tests: the display test shows its own images, the MCP23017 test runs
   // no control loop.
 #if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)

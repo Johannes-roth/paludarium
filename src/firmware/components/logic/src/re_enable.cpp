@@ -47,8 +47,6 @@ constexpr lm::Rgb kRed{255, 0, 0};
 constexpr lm::Rgb kWhite{255, 255, 255};
 constexpr lm::Rgb kBlack{0, 0, 0};
 
-constexpr std::string_view kTitle = "Watchdog";
-constexpr std::string_view kText = "does not enable";
 constexpr std::string_view kButton = "Re-enable";
 
 int centered(std::string_view text) {
@@ -57,10 +55,25 @@ int centered(std::string_view text) {
 
 }  // namespace
 
-void draw_page(lm::Frame& frame) {
+Page page_of(bool no_enable_alarm, bool main_switch_locked, bool co2_valve_locked) {
+  if (no_enable_alarm) return Page::kWatchdog;
+  if (main_switch_locked) return Page::kMainSwitchLocked;
+  if (co2_valve_locked) return Page::kCo2ValveLocked;
+  return Page::kNone;
+}
+
+void draw_page(Page page, lm::Frame& frame) {
   frame.fill(kBlack);
-  lm::draw_text(kFont, kTitle, centered(kTitle), 1, kRed, frame);
-  lm::draw_text(kFont, kText, centered(kText), 9, kRed, frame);
+  std::string_view title;
+  std::string_view text;
+  switch (page) {
+    case Page::kWatchdog: title = "Watchdog"; text = "does not enable"; break;
+    case Page::kMainSwitchLocked: title = "Main switch"; text = "locked"; break;
+    case Page::kCo2ValveLocked: title = "CO2 valve"; text = "locked"; break;
+    case Page::kNone: return;
+  }
+  lm::draw_text(kFont, title, centered(title), 1, kRed, frame);
+  lm::draw_text(kFont, text, centered(text), 9, kRed, frame);
   // The button with the focus frame, one pixel of space around the text.
   const int x = centered(kButton);
   const int y = 21;

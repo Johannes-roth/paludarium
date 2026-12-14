@@ -1,5 +1,6 @@
 // The page with "Re-enable" on the LED matrix (E269): shown while the alarm
-// "Watchdog does not enable" (FW-S11) stands, dark otherwise (Calm Tech).
+// "Watchdog does not enable" (FW-S11) or a lock (FW-S57) stands, with its
+// cause, dark otherwise (Calm Tech).
 // The logic draws it (logic/re_enable.h), the control loop decides when it
 // is shown and takes the press (control_loop.h).
 #pragma once

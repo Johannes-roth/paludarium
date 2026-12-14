@@ -27,7 +27,7 @@ enum class ResetKind : std::uint8_t {
   kOther,
   // A panic or a watchdog of the ESP32 itself (FW-S21).
   kCrash,
-  // FW-S20: brownout.
+  // FW-S21: brownout (ESP_RST_BROWNOUT).
   kBrownout,
 };
 

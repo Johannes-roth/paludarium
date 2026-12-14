@@ -19,7 +19,9 @@
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
+#include "logic/locks.h"
 #include "logic/re_enable.h"
+#include "simulated_lock_store.h"
 #include "simulated_mcp23017.h"
 
 using logic::control_loop::Clock;
@@ -161,15 +163,33 @@ class TestFullNote final : public logic::full_self_test::Note {
 struct Rig {
   // `full_test`: the start after the reset of the full self-test, with the
   // result of its note (FW-S15).
-  explicit Rig(bool after_power_on = true, std::optional<Result> full_test = std::nullopt)
+  // `lock_store`: the NVS of the locks (FW-S19, FW-S57); without it no
+  // locks are attached.
+  explicit Rig(bool after_power_on = true, std::optional<Result> full_test = std::nullopt,
+               SimulatedLockStore* lock_store = nullptr)
       : supervisor(driver, recovery, shutdown, note, false),
         main_switch(after_power_on, full_test) {
+    lock_store_ = lock_store;
     EXPECT_TRUE(driver.set_up());
     loop.attach_main_switch(main_switch, enable_pin);
     loop.attach_co2(co2_plan);
     loop.attach_full_self_test(full_test_logic);
     loop.attach_re_enable(re_enable);
+    if (lock_store != nullptr) {
+      locks.emplace(*lock_store);
+      locks_started = locks->start();
+      loop.attach_locks(*locks);
+    }
   }
+  SimulatedLockStore* lock_store_ = nullptr;
+  std::optional<logic::locks::Locks> locks;
+  logic::locks::Start locks_started;
+  // FW-S19: the note in the NVS at every switch-on of GPIO15 with the
+  // enable (Q1 can conduct).
+  std::vector<std::optional<logic::locks::Element>> note_at_enable;
+  // The same at every switch-on of GPIO15 without the enable (step 2: Q1
+  // cannot conduct).
+  std::vector<std::optional<logic::locks::Element>> note_without_enable;
   SimulatedMcp23017 chip;
   Mcp23017 driver{chip};
   CallLog log;
@@ -276,6 +296,10 @@ bool TestHeartbeat::send_pulse() {
 
 void TestEnable::set(bool on) {
   if (on != rig.circuit.gpio15) rig.gpio15_changes.push_back({on, rig.circuit.heartbeats});
+  if (on && !rig.circuit.gpio15 && rig.lock_store_ != nullptr) {
+    (rig.circuit.enable() ? rig.note_at_enable : rig.note_without_enable)
+        .push_back(rig.lock_store_->held_note());
+  }
   rig.circuit.gpio15 = on;
   rig.circuit.settle(rig.clock.now);
 }
@@ -1843,7 +1867,7 @@ TEST(ReEnable, FW_S12_press_on_the_page_gives_gpb7_high_in_the_middle_of_the_win
   r.circuit.enables_with_heartbeat = -1;
   r.next();
   ASSERT_TRUE(r.loop.re_enable_page_shown());
-  const auto pressed = r.loop.press_re_enable(Source::kDevice);
+  const auto pressed = r.loop.press_re_enable(Source::kDevice).pressed;
   EXPECT_TRUE(pressed.pattern);
   EXPECT_TRUE(pressed.lift_locks);  // FW-S57, the hook for #344
   std::uint64_t high_from = 0;
@@ -1868,7 +1892,7 @@ TEST(ReEnable, FW_S12_no_command_from_the_web_app_produces_the_pattern) {
   r.circuit.enables_with_heartbeat = -1;
   r.next();
   ASSERT_TRUE(r.loop.re_enable_page_shown());
-  EXPECT_FALSE(r.loop.press_re_enable(Source::kWebApp).pattern);
+  EXPECT_FALSE(r.loop.press_re_enable(Source::kWebApp).pressed.pattern);
   for (int k = 0; k < 40; ++k) {
     EXPECT_FALSE(r.next().gpb7);
     EXPECT_FALSE(r.chip.drives_high(kGpb7));
@@ -1879,11 +1903,11 @@ TEST(ReEnable, E269_press_without_the_page_does_nothing) {
   Rig r;
   start_on(r);
   // In operation, and during an intervention (a notice, no page).
-  EXPECT_FALSE(r.loop.press_re_enable(Source::kDevice).pattern);
+  EXPECT_FALSE(r.loop.press_re_enable(Source::kDevice).pressed.pattern);
   pause_heartbeats(r, 3 * kOneSecond + kCycle);
   ASSERT_EQ(r.interventions, 1);
   EXPECT_FALSE(r.loop.re_enable_page_shown());
-  EXPECT_FALSE(r.loop.press_re_enable(Source::kDevice).pattern);
+  EXPECT_FALSE(r.loop.press_re_enable(Source::kDevice).pressed.pattern);
   for (int k = 0; k < 40; ++k) EXPECT_FALSE(r.next().gpb7);
 }
 
@@ -1893,7 +1917,7 @@ TEST(ReEnable, FW_S12_without_the_enable_after_the_pattern_the_alarm_stays_and_n
   start_on(r);
   r.circuit.enables_with_heartbeat = -1;
   r.next();
-  ASSERT_TRUE(r.loop.press_re_enable(Source::kDevice).pattern);
+  ASSERT_TRUE(r.loop.press_re_enable(Source::kDevice).pressed.pattern);
   const auto failed_before = r.seen.failed;
   r.run_for(30 * kOneSecond);
   EXPECT_EQ(r.no_enable_raised, 1);
@@ -1911,7 +1935,7 @@ TEST(ReEnable, FW_S12_locked_out_watchdog_enables_after_re_enable_and_the_loads_
   r.watchdog_reads_gpb7 = true;
   r.circuit.enables_with_heartbeat = -1;  // locked out (WD-06)
   r.next();
-  ASSERT_TRUE(r.loop.press_re_enable(Source::kDevice).pattern);
+  ASSERT_TRUE(r.loop.press_re_enable(Source::kDevice).pressed.pattern);
   r.run_for(5 * kOneSecond);
   EXPECT_EQ(r.lockouts_cleared, 1);
   EXPECT_TRUE(r.circuit.enable());
@@ -1919,4 +1943,189 @@ TEST(ReEnable, FW_S12_locked_out_watchdog_enables_after_re_enable_and_the_loads_
   ASSERT_NE(back.co2, 0u);
   EXPECT_EQ(r.no_enable_raised, 1);
   EXPECT_EQ(r.no_enable_ended, 1);
+}
+
+// --- FW-S19, FW-S57 (E268): failed starts and locks in the control loop ----
+
+namespace {
+
+using logic::locks::Element;
+using logic::re_enable::Page;
+
+// FW-S57: a store that holds the locks of `elements` (bits), as after an
+// earlier start.
+void store_locks(SimulatedLockStore& s, std::uint8_t elements) {
+  logic::locks::Locks l(s);
+  l.start();
+  if (elements & logic::locks::bit(Element::kMainSwitch)) {
+    l.lock(Element::kMainSwitch, logic::locks::kFailedStarts);
+  }
+  if (elements & logic::locks::bit(Element::kCo2Valve)) {
+    l.lock(Element::kCo2Valve, logic::locks::kFailedStarts);
+  }
+}
+
+// FW-S19, E268 (2): a start of the device that ends with the power pulled
+// while the note of `e` is in the NVS (within the approx. 2 s after its
+// switch-on).
+void start_and_pull_power_at(SimulatedLockStore& s, Element e) {
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.co2_plan.until_us = kAllDay;
+  while (s.held_note() != e && r.clock.now < 30 * kOneSecond) r.next();
+  ASSERT_EQ(s.held_note(), e);
+}
+
+}  // namespace
+
+TEST(Locks, FW_S19_the_note_of_the_main_switch_is_in_the_nvs_before_gpio15_goes_on_with_the_enable) {
+  SimulatedLockStore s;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.co2_plan.until_us = kAllDay;
+  r.run_until_done();
+  r.run_for(5 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+  // Step 4 and the switch-on for the operation after step 5: both with the
+  // note, both within the approx. 2 s.
+  ASSERT_EQ(r.note_at_enable.size(), 2u);
+  for (const auto& note : r.note_at_enable) EXPECT_EQ(note, Element::kMainSwitch);
+  EXPECT_NE(s.held_note(), Element::kMainSwitch);  // deleted again
+}
+
+TEST(Locks, FW_S19_FW_S13_a_late_enable_still_has_the_note_and_step_2_writes_none) {
+  // FW-S13: the enable may come up to approx. 3 s after the first
+  // heartbeat, here with the 12th (approx. 2.75 s), more than 2 s after
+  // step 2. A note written in step 2 would be deleted as "successful"
+  // before Q1 ever conducts, and step 4 would run without it.
+  SimulatedLockStore s;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.circuit.enables_with_heartbeat = 12;
+  r.run_for(10 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+  ASSERT_FALSE(r.note_without_enable.empty());  // step 2 ran
+  for (const auto& note : r.note_without_enable) EXPECT_FALSE(note.has_value());
+  ASSERT_FALSE(r.note_at_enable.empty());
+  for (const auto& note : r.note_at_enable) EXPECT_EQ(note, Element::kMainSwitch);
+}
+
+TEST(Locks, FW_S19_the_co2_valve_opens_first_after_the_note_of_the_main_switch_with_its_own_note) {
+  SimulatedLockStore s;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.co2_plan.until_us = kAllDay;
+  bool main_deleted = false;
+  bool opened = false;
+  while (!opened && r.clock.now < 20 * kOneSecond) {
+    const Cycle c = r.next();
+    if (c.locks.note_deleted == Element::kMainSwitch) main_deleted = true;
+    if (c.co2_open) {
+      opened = true;
+      EXPECT_TRUE(main_deleted);
+      EXPECT_EQ(c.locks.note_written, Element::kCo2Valve);
+      EXPECT_EQ(s.held_note(), Element::kCo2Valve);
+    }
+  }
+  ASSERT_TRUE(opened);
+  r.run_for(3 * kOneSecond);
+  EXPECT_FALSE(s.held_note().has_value());
+  EXPECT_TRUE(r.next().co2_open);
+}
+
+TEST(Locks, FW_S19_three_failed_starts_at_the_co2_valve_lock_only_the_co2_valve) {
+  SimulatedLockStore s;
+  for (int k = 0; k < 3; ++k) start_and_pull_power_at(s, Element::kCo2Valve);
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  EXPECT_EQ(r.locks_started.failed_start, Element::kCo2Valve);
+  EXPECT_EQ(r.locks_started.newly_locked, logic::locks::bit(Element::kCo2Valve));
+  r.co2_plan.until_us = kAllDay;
+  r.run_until_done();
+  r.run_for(10 * kOneSecond);
+  EXPECT_TRUE(r.main_switch.on());  // the main switch runs
+  EXPECT_FALSE(r.next().co2_open);
+  EXPECT_EQ(r.loop.re_enable_page(), Page::kCo2ValveLocked);
+}
+
+TEST(Locks, FW_S19_three_failed_starts_at_the_enable_lock_only_the_main_switch) {
+  SimulatedLockStore s;
+  for (int k = 0; k < 3; ++k) start_and_pull_power_at(s, Element::kMainSwitch);
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  EXPECT_EQ(r.locks_started.failed_start, Element::kMainSwitch);
+  EXPECT_EQ(r.locks_started.newly_locked, logic::locks::bit(Element::kMainSwitch));
+  EXPECT_FALSE(r.locks->locked(Element::kCo2Valve));
+  EXPECT_EQ(r.loop.re_enable_page(), Page::kMainSwitchLocked);
+}
+
+TEST(Locks, FW_S57_locked_main_switch_keeps_gpio15_and_the_loads_off_and_shows_the_page) {
+  SimulatedLockStore s;
+  store_locks(s, logic::locks::bit(Element::kMainSwitch));
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.co2_plan.until_us = kAllDay;
+  while (r.clock.now < 20 * kOneSecond) {
+    const Cycle c = r.next();
+    EXPECT_FALSE(c.enable);
+    EXPECT_FALSE(c.co2_open);
+    EXPECT_FALSE(r.circuit.gpio15);
+  }
+  EXPECT_FALSE(r.main_switch.on());
+  EXPECT_TRUE(r.loop.re_enable_page_shown());
+  EXPECT_EQ(r.loop.re_enable_page(), Page::kMainSwitchLocked);
+  EXPECT_FALSE(s.held_note().has_value());  // nothing switched on, no note
+  EXPECT_EQ(r.seen.failed, 0);              // only the alarm of the cause (E200)
+}
+
+TEST(Locks, FW_S57_locked_co2_valve_stays_closed_while_the_main_switch_runs) {
+  SimulatedLockStore s;
+  store_locks(s, logic::locks::bit(Element::kCo2Valve));
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.co2_plan.until_us = kAllDay;
+  r.run_until_done();
+  for (int k = 0; k < 40; ++k) EXPECT_FALSE(r.next().co2_open);
+  EXPECT_TRUE(r.main_switch.on());
+  EXPECT_EQ(r.loop.re_enable_page(), Page::kCo2ValveLocked);
+}
+
+TEST(Locks, FW_S12_FW_S57_one_re_enable_on_the_device_lifts_every_lock_and_sends_the_pattern) {
+  SimulatedLockStore s;
+  store_locks(s, logic::locks::bit(Element::kMainSwitch) | logic::locks::bit(Element::kCo2Valve));
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.co2_plan.until_us = kAllDay;
+  r.run_for(10 * kOneSecond);
+  ASSERT_EQ(r.loop.re_enable_page(), Page::kMainSwitchLocked);
+  const auto press = r.loop.press_re_enable(Source::kDevice);
+  EXPECT_TRUE(press.pressed.pattern);
+  EXPECT_EQ(press.lifted,
+            logic::locks::bit(Element::kMainSwitch) | logic::locks::bit(Element::kCo2Valve));
+  EXPECT_TRUE(press.lifted_stored);
+  EXPECT_FALSE(r.locks->any());
+  EXPECT_EQ(r.loop.re_enable_page(), Page::kNone);
+  EXPECT_TRUE(r.next().gpb7);  // the pattern of FW-S12
+  // The main switch comes on with its note, then the CO2 valve with its own.
+  const Return back = run_until_co2_open(r, 10 * kOneSecond);
+  ASSERT_NE(back.co2, 0u);
+  ASSERT_FALSE(r.note_at_enable.empty());
+  EXPECT_EQ(r.note_at_enable.front(), Element::kMainSwitch);
+  // Lifted in the NVS too: the next start has no lock.
+  Rig after(/*after_power_on=*/true, std::nullopt, &s);
+  EXPECT_FALSE(after.locks->any());
+}
+
+TEST(Locks, FW_S12_FW_S57_a_press_from_the_web_app_lifts_no_lock_of_failed_starts) {
+  SimulatedLockStore s;
+  store_locks(s, logic::locks::bit(Element::kMainSwitch));
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.run_for(5 * kOneSecond);
+  const auto press = r.loop.press_re_enable(Source::kWebApp);
+  EXPECT_FALSE(press.pressed.pattern);
+  EXPECT_EQ(press.lifted, 0);
+  EXPECT_TRUE(r.locks->locked(Element::kMainSwitch));
+}
+
+TEST(Locks, FW_S57_E268_unreadable_store_the_device_runs_without_a_lock) {
+  SimulatedLockStore s;
+  store_locks(s, logic::locks::bit(Element::kMainSwitch));
+  s.read_fails = true;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  EXPECT_TRUE(r.locks_started.unreadable);
+  r.co2_plan.until_us = kAllDay;
+  const Return back = run_until_co2_open(r, 20 * kOneSecond);
+  EXPECT_NE(back.co2, 0u);
+  EXPECT_FALSE(r.loop.re_enable_page_shown());
 }

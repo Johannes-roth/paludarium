@@ -26,6 +26,7 @@
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
+#include "logic/locks.h"
 #include "logic/re_enable.h"
 
 namespace logic::control_loop {
@@ -122,6 +123,9 @@ struct Cycle {
   // FW-S12: the output GPB7 (the pattern of "Re-enable") was written High
   // in this cycle.
   bool gpb7 = false;
+  // FW-S19: what the notes "enable in progress" did in this cycle (only
+  // with attach_locks()).
+  logic::locks::Cycle locks;
   // A heartbeat was sent at the end of this cycle.
   bool heartbeat = false;
   // Complete, but the heartbeat pin did not take the pulse.
@@ -155,14 +159,31 @@ class ControlLoop {
   // FW-S12, E269: "Re-enable". Without this call GPB7 stays Low.
   void attach_re_enable(logic::re_enable::ReEnable& re_enable) { re_enable_ = &re_enable; }
 
-  // E269: the page with "Re-enable" is shown: the alarm of FW-S11 stands (or,
-  // with #344, a lock of FW-S57). False without attach_main_switch().
+  // FW-S19, FW-S57: the locks of the main switch and the CO2 valve, and the
+  // note "enable in progress" before their first switch-on. Locks::start()
+  // runs before the first cycle. Without this call nothing is locked and
+  // no note is written.
+  void attach_locks(logic::locks::Locks& locks) { locks_ = &locks; }
+
+  // E269: the page with "Re-enable" is shown: the alarm of FW-S11 or a lock
+  // of FW-S57 stands. False without attach_main_switch().
   bool re_enable_page_shown() const;
+  // E269: which cause the page names (kNone: not shown).
+  logic::re_enable::Page re_enable_page() const;
+
+  // What a press on the page did.
+  struct ReEnablePress {
+    logic::re_enable::Pressed pressed;
+    // FW-S57: the elements whose lock was lifted (bits of
+    // logic::locks::bit()), and whether the NVS took it.
+    std::uint8_t lifted = 0;
+    bool lifted_stored = true;
+  };
 
   // FW-S12, E269: a press on the page, from `source`, taken in the task of
-  // the loop before run_cycle(). The pattern starts in the next cycle. Does
-  // nothing without attach_re_enable().
-  logic::re_enable::Pressed press_re_enable(logic::re_enable::Source source);
+  // the loop before run_cycle(). The pattern starts in the next cycle, every
+  // lock is lifted at once (FW-S57). Does nothing without the page.
+  ReEnablePress press_re_enable(logic::re_enable::Source source);
 
   // When the next cycle may start: kHeartbeatPeriodUs after the start of the
   // last cycle or after the last heartbeat, whichever came later. 0 before
@@ -184,10 +205,11 @@ class ControlLoop {
   Co2Plan* co2_plan_ = nullptr;
   logic::full_self_test::FullSelfTest* full_self_test_ = nullptr;
   logic::re_enable::ReEnable* re_enable_ = nullptr;
+  logic::locks::Locks* locks_ = nullptr;
   // FW-S10, FW-S11: the first heartbeat of the run without a gap.
   std::uint64_t gapless_since_us_ = 0;
   void evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last);
-  bool co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us);
+  bool co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us, Cycle& cycle);
   std::uint32_t heartbeats_sent_ = 0;
   std::uint64_t first_heartbeat_us_ = 0;
   bool started_ = false;

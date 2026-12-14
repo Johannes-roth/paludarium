@@ -15,7 +15,8 @@ constexpr std::uint16_t kAllOff = 0;
 
 }  // namespace
 
-bool ControlLoop::co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us) {
+bool ControlLoop::co2_allowed(const logic::mcp23017::Step& step, std::uint64_t now_us,
+                              Cycle& cycle) {
   if (co2_plan_ == nullptr || main_switch_ == nullptr) return false;
   // FW-S14: loads only while the main switch counts as on (after the
   // self-test, FW-S13). on() is from the last cycle: GPIO15 and the enable
@@ -28,7 +29,13 @@ bool ControlLoop::co2_allowed(const logic::mcp23017::Step& step, std::uint64_t n
   // FW-O02: open only before the end of the CO2 time. A plan that is no
   // longer asked cannot keep it open longer; the valve closes in the first
   // cycle after the end, at most one cycle (approx. 250 ms) late.
-  return now_us < co2_plan_->co2_open_until_us();
+  if (now_us >= co2_plan_->co2_open_until_us()) return false;
+  // FW-S57: not while it is locked. FW-S19: the note before its first
+  // switch-on, only after that of the main switch is gone.
+  if (locks_ != nullptr) {
+    return locks_->switch_on(logic::locks::Element::kCo2Valve, now_us, cycle.locks);
+  }
+  return true;
 }
 
 void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step& last) {
@@ -54,9 +61,18 @@ void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step
   if (cycle.mcp.main_switch_off || last.main_switch_off) {
     in.off_cases |= logic::main_switch::kFwS25;
   }
-  // FW-S19, FW-S57: the lock comes with #344.
-  in.locked = false;
+  // FW-S19, FW-S57: a locked main switch keeps GPIO15 and the loads off.
+  in.locked = locks_ != nullptr && locks_->locked(logic::locks::Element::kMainSwitch);
   const logic::main_switch::Output out = main_switch_->update(in);
+  // FW-S19: the note before the first enable of the main switch: GPIO15 on
+  // while GPB3 shows the enable, so that Q1 can conduct (step 4 of the
+  // self-test, or the first GPIO15 in operation when the steps are
+  // skipped). Written before GPIO15 goes on. The main switch is always the
+  // first element, and its lock is the input above: switch_on() cannot
+  // refuse it here.
+  if (locks_ != nullptr && out.enable && in.watchdog_enables.value_or(false)) {
+    locks_->switch_on(logic::locks::Element::kMainSwitch, in.now_us, cycle.locks);
+  }
   enable_pin_->set(out.enable);
   cycle.main_switch = out.events;
   cycle.enable = out.enable;
@@ -64,13 +80,26 @@ void ControlLoop::evaluate_main_switch(Cycle& cycle, const logic::mcp23017::Step
 
 bool ControlLoop::re_enable_page_shown() const {
   if (main_switch_ == nullptr) return false;
-  // E269 (1): the locks of FW-S57 come with #344.
-  return logic::re_enable::page_shown(main_switch_->no_enable_alarm(), /*any_lock=*/false);
+  // E269 (1): the alarm of FW-S11 or a lock of FW-S57.
+  return logic::re_enable::page_shown(main_switch_->no_enable_alarm(),
+                                      locks_ != nullptr && locks_->any());
 }
 
-logic::re_enable::Pressed ControlLoop::press_re_enable(logic::re_enable::Source source) {
-  if (re_enable_ == nullptr) return {};
-  return re_enable_->press(source, re_enable_page_shown());
+logic::re_enable::Page ControlLoop::re_enable_page() const {
+  if (main_switch_ == nullptr) return logic::re_enable::Page::kNone;
+  using logic::locks::Element;
+  return logic::re_enable::page_of(main_switch_->no_enable_alarm(),
+                                   locks_ != nullptr && locks_->locked(Element::kMainSwitch),
+                                   locks_ != nullptr && locks_->locked(Element::kCo2Valve));
+}
+
+ControlLoop::ReEnablePress ControlLoop::press_re_enable(logic::re_enable::Source source) {
+  ReEnablePress out;
+  if (re_enable_ == nullptr) return out;
+  out.pressed = re_enable_->press(source, re_enable_page_shown());
+  // FW-S12, FW-S57: the same press lifts every lock at once.
+  if (out.pressed.lift_locks && locks_ != nullptr) out.lifted = locks_->lift_all(out.lifted_stored);
+  return out;
 }
 
 std::uint64_t ControlLoop::next_cycle_us() const {
@@ -85,6 +114,8 @@ Cycle ControlLoop::run_cycle() {
   started_ = true;
   last_start_us_ = clock_.now_us();
   cycle.read_start_us = last_start_us_;
+  // FW-S19: the note goes approx. 2 s after the switch-on of its element.
+  if (locks_ != nullptr) locks_->begin_cycle(last_start_us_, cycle.locks);
 
   // FW-S06, FW-S27: read the inputs and read back the outputs, and FW-S25 for
   // an error or a deviation.
@@ -97,7 +128,7 @@ Cycle ControlLoop::run_cycle() {
   if (cycle.mcp.usable) {
     std::uint16_t outputs = kAllOff;
     // FW-O02, FW-S14: the CO2 valve (connection table G03, GPA0 High = on).
-    if (co2_allowed(cycle.mcp, last_start_us_)) {
+    if (co2_allowed(cycle.mcp, last_start_us_, cycle)) {
       outputs |= static_cast<std::uint16_t>(1u << pins::mcp::kCo2Valve);
       cycle.co2_open = true;
     }
