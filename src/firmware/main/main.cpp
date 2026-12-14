@@ -9,7 +9,10 @@
 // GPIO15 on (FW-S13, FW-S14); the console command `full_self_test` starts
 // the full self-test with the reset by the watchdog (FW-S15). The CO2 valve opens within the CO2 time of the
 // day plan while the main switch is on (FW-O01, FW-O02); no other load is
-// switched on yet. A task writes
+// switched on yet. GPB3 "not enabled" after the self-test takes the way
+// back of FW-S10 and FW-S11 (E266); while the alarm "Watchdog does not
+// enable" stands the matrix shows the page with "Re-enable", and a short
+// press of the encoder sends the pattern on GPB7 (FW-S12, E269). A task writes
 // the line of the start again when a computer connects to the USB port
 // (#236), another writes every step and press of the encoder (FW-H04, E59),
 // it only reads those pins. With a Wi-Fi in sdkconfig.local it connects after
@@ -42,6 +45,7 @@
 #include "mcp23017.h"
 #include "mcp23017_test.h"
 #include "net.h"
+#include "re_enable_page.h"
 #include "restart_note.h"
 #include "restart_notice.h"
 #include "update.h"
@@ -188,6 +192,12 @@ extern "C" void app_main(void) {
   // test may ask for another latch blanking (#263).
   matrix::start(display_test::latch_blanking());
   encoder::start();
+  // E269: the page with "Re-enable" while the alarm of FW-S11 stands. Not in
+  // the tests: the display test shows its own images, the MCP23017 test runs
+  // no control loop.
+#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+  re_enable_page::start();
+#endif
   // FW-S28: the DS3231 on the second bus, which never touches the loads.
   rtc::start();
   // FW-S21, FW-S04: the notice "Restart" with the time of the DS3231, and the

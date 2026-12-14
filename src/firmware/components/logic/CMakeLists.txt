@@ -3,7 +3,7 @@
 set(LOGIC_SOURCES src/console_line.cpp src/control_loop.cpp src/day_plan.cpp src/encoder.cpp src/full_self_test.cpp src/local_time.cpp
                   src/matrix_frame.cpp
                   src/matrix_power.cpp src/matrix_test_images.cpp src/main_switch.cpp src/mcp23017.cpp
-                  src/mcp23017_supervisor.cpp src/restart_notice.cpp src/rtc.cpp src/update.cpp
+                  src/mcp23017_supervisor.cpp src/re_enable.cpp src/restart_notice.cpp src/rtc.cpp src/update.cpp
                   src/update_receiver.cpp)
 
 if(ESP_PLATFORM)

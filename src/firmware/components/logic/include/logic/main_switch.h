@@ -25,10 +25,20 @@
 // gives the warning ("enabled") or the log entry ("not read", no result) in
 // the first call. The pause before the reset is logic/full_self_test.h.
 //
-// Not here yet: the alarm
-// and the way back of "Watchdog does not enable" (FW-S11, #343), the note
-// "enable in progress" and the lock (FW-S19, FW-S57, #344): `locked` is an
-// input that is false until then.
+// After the self-test (and when the watchdog does not enable within approx.
+// 3 s at the start) GPB3 "not enabled" takes one way back (E266): an
+// intervention without a restart (FW-S10, after a gap in the own heartbeats)
+// gives the notice, keeps GPIO15 on and waits for the new enable; "Watchdog
+// does not enable" (FW-S11, GPB3 "not enabled" although the heartbeats ran
+// without a gap for approx. 3 s) gives the alarm, switches GPIO15 off and
+// waits for approx. 60 s of stable enable, every time, without a count. In
+// both cases the main switch no longer counts as on (FW-S14), so every load
+// goes off individually in the same cycle and comes back in the order of
+// FW-S14. An intervention that does not end within approx. 3 s of heartbeats
+// without a gap becomes FW-S11.
+//
+// Not here yet: the note "enable in progress" and the lock (FW-S19, FW-S57,
+// #344): `locked` is an input that is false until then.
 //
 // This file is part of the logic: it uses no ESP-IDF header and builds on the
 // computer (E225).
@@ -56,6 +66,15 @@ inline constexpr std::uint64_t kOnAfterUs = 1'000'000;
 // that the cycle sends at most the second, and GPIO15 is off again before
 // the third.
 inline constexpr std::uint32_t kStep2MaxHeartbeatsSent = 1;
+// FW-S10, FW-S11: a gap in the own heartbeats is more than approx. 1 s
+// between two of them, the gap after which the watchdog starts its count of
+// three again (WD-04), and the longest the heartbeat may pause in normal
+// operation (FW-S08). The control loop gives the start of the run of
+// heartbeats without such a gap (Inputs::gapless_since_us).
+inline constexpr std::uint64_t kHeartbeatGapUs = 1'000'000;
+// FW-S11: the enable at GPB3 without a break for approx. 60 s brings GPIO15
+// and the loads back (starting value), every time (E266).
+inline constexpr std::uint64_t kStableEnableUs = 60'000'000;
 
 // FW-S17: the cases that open the main switch, as bits of
 // Inputs::off_cases. Each comes with its own issue; the control loop sets
@@ -80,6 +99,10 @@ struct Inputs {
   // Heartbeats sent since the start, and the time of the first.
   std::uint32_t heartbeats_sent = 0;
   std::uint64_t first_heartbeat_us = 0;
+  // FW-S10, FW-S11: the time of the first heartbeat of the run without a gap
+  // (kHeartbeatGapUs) that still goes on. Empty before the first heartbeat
+  // and while the last one is longer than kHeartbeatGapUs ago.
+  std::optional<std::uint64_t> gapless_since_us;
   // FW-S17: the cases of its list that keep the main switch off in this
   // cycle (bits of OffCase). So far the control loop gives FW-S25.
   std::uint16_t off_cases = 0;
@@ -112,10 +135,17 @@ struct Events {
   // FW-S14: the main switch counts as on from this call on, or no longer.
   bool turned_on = false;
   bool turned_off = false;
+  // FW-S10: the notice of an intervention without a restart.
+  bool intervention = false;
+  // FW-S11: the alarm "Watchdog does not enable" is raised in this call, or
+  // ends (approx. 60 s of stable enable, GPIO15 on again).
+  bool no_enable_raised = false;
+  bool no_enable_ended = false;
 
   bool any() const {
     return enables_without_heartbeats || incomplete || passed != 0 || failed != 0 ||
-           skipped != 0 || done || turned_on || turned_off;
+           skipped != 0 || done || turned_on || turned_off || intervention ||
+           no_enable_raised || no_enable_ended;
   }
 };
 
@@ -142,6 +172,9 @@ class MainSwitch {
   bool on() const { return on_; }
   // The self-test is over, GPIO15 is on unless a case keeps it off.
   bool self_test_done() const { return state_ == State::kOperation; }
+  // FW-S11: the alarm "Watchdog does not enable" stands (from its raise to
+  // its end). The page with "Re-enable" is shown while it stands (E269).
+  bool no_enable_alarm() const { return wait_ == Wait::kStableEnable; }
 
  private:
   enum class State : std::uint8_t {
@@ -151,12 +184,21 @@ class MainSwitch {
     kStep3,
     kStep4,         // GPIO15 on since the last call
     kStep5,
-    kNoEnable,      // no enable within kEnableWithinUs: GPIO15 stays off (FW-S11 with #343)
+    kNoEnable,      // no enable within kEnableWithinUs: FW-S11, then operation
     kOperation,
+  };
+
+  // E266: the way back after GPB3 "not enabled", the same for FW-S10 and
+  // FW-S11; they differ only in what they wait for.
+  enum class Wait : std::uint8_t {
+    kNone,
+    kNewEnable,     // FW-S10: GPIO15 stays on, the loads wait for the enable
+    kStableEnable,  // FW-S11: GPIO15 off, the alarm, kStableEnableUs of enable
   };
 
   void skip_steps_1_and_2(Events& ev);
   void end(Events& ev, std::uint8_t skipped);
+  void way_back(const Inputs& in, bool usable, bool enabled, Events& ev);
   void track_on(const Inputs& in, bool enable, Events& ev);
 
   bool after_power_on_;
@@ -174,6 +216,10 @@ class MainSwitch {
   bool e249_warned_ = false;
   bool both_since_valid_ = false;
   std::uint64_t both_since_us_ = 0;
+  Wait wait_ = Wait::kNone;
+  // FW-S11: since when GPB3 shows the enable without a break.
+  bool stable_since_valid_ = false;
+  std::uint64_t stable_since_us_ = 0;
 };
 
 }  // namespace logic::main_switch
