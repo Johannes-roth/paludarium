@@ -2511,3 +2511,50 @@ TEST(Co2Feedback, FW_S29_the_check_does_not_run_during_the_self_test) {
   ASSERT_TRUE(r.main_switch.self_test_done());
   EXPECT_EQ(events, 0);
 }
+
+TEST(Co2Feedback, FW_S29_FW_S17_the_valve_stays_closed_in_the_cycle_that_finds_energized) {
+  // Off wins (FW-S17): the CO2 time starts in exactly the cycle in which
+  // "energized" counts. The valve must not open in that cycle. A first run
+  // finds that cycle, a second one starts the CO2 time there.
+  std::uint64_t event_at = 0;
+  {
+    SimulatedLockStore s;
+    Rig r(/*after_power_on=*/true, std::nullopt, &s);
+    start_with_feedback(r, /*co2_time=*/false);
+    r.circuit.co2_switch_short = true;
+    event_at = watch(r, 5 * kOneSecond).energized_at;
+    ASSERT_NE(event_at, 0u);
+  }
+  SimulatedLockStore s;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  start_with_feedback(r, /*co2_time=*/false);
+  r.circuit.co2_switch_short = true;
+  bool found = false;
+  while (!found && r.clock.now < event_at + kOneSecond) {
+    if (r.loop.next_cycle_us() >= event_at) r.co2_plan.until_us = kAllDay;
+    const Cycle c = r.next();
+    if (c.co2_feedback.energized) {
+      found = true;
+      EXPECT_FALSE(c.co2_open);
+      EXPECT_FALSE(c.enable);
+    }
+  }
+  EXPECT_TRUE(found);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+}
+
+TEST(Co2Feedback, FW_S29_E267_gpb3_lost_after_1_75_s_of_energized_is_a_break) {
+  // A mismatch of approx. 1.75 s, then the reading shows GPB3 "not enabled"
+  // (FW-S11, GPIO15 goes off): the main switch is not on in that reading,
+  // the check pauses there, and the 2 s are never reached.
+  SimulatedLockStore s;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  start_with_feedback(r, /*co2_time=*/false);
+  r.circuit.discharge_us = 4 * kOneSecond;
+  r.circuit.co2_switch_short = true;
+  Feedback f = watch(r, 1'750'000);
+  r.circuit.enables_with_heartbeat = -1;
+  const Feedback after = watch(r, 10 * kOneSecond);
+  EXPECT_EQ(f.energized + after.energized, 0);
+  EXPECT_FALSE(r.locks->any());
+}
