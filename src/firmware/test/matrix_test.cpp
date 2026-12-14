@@ -1,6 +1,7 @@
 // Unit tests of the matrix logic: mapping to the library (FW-H05, drive as
 // determined on the module), color depth (E235) and white balance (E228), the
-// brightness (E232) and the test images of the display test.
+// brightness (E232) and the test images of the display test, the text test
+// included (#291).
 #include <gtest/gtest.h>
 
 #include <cstdint>
@@ -10,6 +11,7 @@
 #include "logic/matrix_frame.h"
 #include "logic/matrix_power.h"
 #include "logic/matrix_test_images.h"
+#include "logic/matrix_text_fonts.h"
 
 using namespace logic::matrix;
 
@@ -353,4 +355,129 @@ TEST(MatrixBlanking, FW_H05_normal_firmware_always_starts_with_1_clock) {
   // E232.
   for (int b : {4, 2, 1}) EXPECT_EQ(decode_saved_latch_blanking(encode_saved_latch_blanking(b), false), 1);
   EXPECT_EQ(decode_saved_latch_blanking(0, false), kLatchBlanking);
+}
+
+// --- Text test (#291) -------------------------------------------------------
+
+namespace {
+
+// Pixels of a glyph as the click prototype has them: "#" lit, "." dark.
+bool glyph_lit(const TextGlyph& g, int col, int row) { return (g.rows[row] & (0x80 >> col)) != 0; }
+
+int lit_count(const Frame& f) {
+  int n = 0;
+  for (int x = 0; x < kWidth; ++x)
+    for (int y = 0; y < kHeight; ++y)
+      if (!(f.get(x, y) == Rgb{0, 0, 0})) ++n;
+  return n;
+}
+
+}  // namespace
+
+TEST(MatrixTextTest, Issue291_fonts_keep_the_glyphs_of_the_prototype) {
+  // Fixed 5x7, "T" in js/fonts/fixed_5x7.js: ".###.|..#..|..#..|..#..|..#..|..#..|.....".
+  const TextFont& f = kTextFonts[2];
+  EXPECT_STREQ(f.name, "fixed_5x7");
+  EXPECT_EQ(f.height, 7);
+  const TextGlyph& t = f.glyphs['T' - 32];
+  EXPECT_EQ(t.width, 5);
+  const char* rows[] = {".###.", "..#..", "..#..", "..#..", "..#..", "..#..", "....."};
+  for (int row = 0; row < 7; ++row)
+    for (int col = 0; col < 5; ++col) EXPECT_EQ(glyph_lit(t, col, row), rows[row][col] == '#') << col << "," << row;
+}
+
+TEST(MatrixTextTest, Issue291_text_is_drawn_glyph_by_glyph_from_its_corner) {
+  Frame f;
+  const Rgb white{255, 255, 255};
+  const TextGlyph& t = kTextFonts[2].glyphs['T' - 32];
+  const TextGlyph& a = kTextFonts[2].glyphs['a' - 32];
+  EXPECT_EQ(draw_text(2, "Ta", 10, 3, white, f), 10 + t.width + a.width);
+  for (int row = 0; row < 7; ++row) {
+    for (int col = 0; col < t.width; ++col)
+      EXPECT_EQ(f.get(10 + col, 3 + row) == white, glyph_lit(t, col, row)) << col << "," << row;
+    for (int col = 0; col < a.width; ++col)
+      EXPECT_EQ(f.get(10 + t.width + col, 3 + row) == white, glyph_lit(a, col, row)) << col << "," << row;
+  }
+}
+
+TEST(MatrixTextTest, Issue291_unknown_characters_are_a_question_mark_and_degree_has_its_glyph) {
+  // The placeholder font has no "#": it is drawn as "?", as a control byte.
+  ASSERT_EQ(kTextFonts[0].glyphs['#' - 32].width, 0);
+  Frame hash, control, question;
+  draw_text(0, "#", 0, 0, Rgb{255, 255, 255}, hash);
+  draw_text(0, "\x01", 0, 0, Rgb{255, 255, 255}, control);
+  draw_text(0, "?", 0, 0, Rgb{255, 255, 255}, question);
+  for (int x = 0; x < 8; ++x)
+    for (int y = 0; y < 8; ++y) {
+      EXPECT_EQ(hash.get(x, y), question.get(x, y));
+      EXPECT_EQ(control.get(x, y), question.get(x, y));
+    }
+  // A font without small letters draws them as capitals (js/fonts.js, glyph).
+  Frame lower, upper;
+  draw_text(0, "abz", 0, 0, Rgb{255, 255, 255}, lower);
+  draw_text(0, "ABZ", 0, 0, Rgb{255, 255, 255}, upper);
+  for (int x = 0; x < kWidth; ++x)
+    for (int y = 0; y < 8; ++y) EXPECT_EQ(lower.get(x, y), upper.get(x, y));
+  // UTF-8 "°" is one character with the degree glyph, not two unknown ones.
+  Frame degree;
+  const TextGlyph& g = kTextFonts[2].glyphs[kTextDegreeIndex];
+  ASSERT_GT(g.width, 0);
+  EXPECT_EQ(draw_text(2, "\xc2\xb0", 0, 0, Rgb{255, 255, 255}, degree), g.width);
+  EXPECT_EQ(degree.get(1, 0) == (Rgb{255, 255, 255}), glyph_lit(g, 1, 0));
+}
+
+TEST(MatrixTextTest, Issue291_text_outside_the_frame_is_left_out) {
+  Frame f;
+  draw_text(4, "WWWWWWWWWWWWWWWW", 0, 28, Rgb{255, 255, 255}, f);  // wider and lower than the frame
+  EXPECT_GT(lit_count(f), 0);
+}
+
+TEST(MatrixTextTest, E228_text_test_uses_the_three_ui_states_of_the_prototype) {
+  for (int level = 0; level < 3; ++level) {
+    Frame f;
+    draw_text_test(0, 0, level, f);  // white
+    ASSERT_GT(lit_count(f), 0);
+    for (int x = 0; x < kWidth; ++x)
+      for (int y = 0; y < kHeight; ++y) {
+        const Rgb c = f.get(x, y);
+        if (c == Rgb{0, 0, 0}) continue;
+        EXPECT_EQ(c, (Rgb{kUiStateValues[level], kUiStateValues[level], kUiStateValues[level]}));
+      }
+  }
+  // Level 3: line by line 255, 194, 122, then again. Fixed 5x7: lines 8 rows
+  // apart from y = 1, the fourth (y = 25 to 31) just fits.
+  Frame f;
+  draw_text_test(2, 0, 3, f);
+  for (int line = 0; line < 4; ++line) {
+    std::set<std::uint8_t> values;
+    for (int y = 1 + 8 * line; y < 1 + 8 * line + 7; ++y)
+      for (int x = 0; x < kWidth; ++x)
+        if (f.get(x, y).r != 0) values.insert(f.get(x, y).r);
+    EXPECT_EQ(values, std::set<std::uint8_t>{kUiStateValues[line % 3]}) << "line " << line;
+  }
+}
+
+TEST(MatrixTextTest, Issue291_text_test_colors_are_scaled_by_the_ui_state) {
+  Frame f;
+  draw_text_test(2, 1, 1, f);  // orange 255 / 128 / 0 at 194
+  bool seen = false;
+  for (int x = 0; x < kWidth; ++x)
+    for (int y = 0; y < kHeight; ++y) {
+      const Rgb c = f.get(x, y);
+      if (c == Rgb{0, 0, 0}) continue;
+      seen = true;
+      EXPECT_EQ(c, (Rgb{194, 128 * 194 / 255, 0}));
+    }
+  EXPECT_TRUE(seen);
+  // Every font fits its lines into the frame and draws something; indices wrap.
+  for (int font = 0; font < kTextFontCount; ++font) {
+    Frame g;
+    draw_text_test(font, 0, 0, g);
+    EXPECT_GT(lit_count(g), 0) << kTextFonts[font].name;
+  }
+  Frame wrapped, first;
+  draw_text_test(kTextFontCount, kTextTestColorCount, kTextTestLevelCount, wrapped);
+  draw_text_test(0, 0, 0, first);
+  for (int x = 0; x < kWidth; ++x)
+    for (int y = 0; y < kHeight; ++y) EXPECT_EQ(wrapped.get(x, y), first.get(x, y));
 }
