@@ -66,12 +66,13 @@ Output MainSwitch::update(const Inputs& in) {
     ev.enables_without_heartbeats = true;
     e249_warned_ = true;
   }
-  if (full && state_ == State::kStep1 && enabled) {
-    // FW-S15, E249: step 2 would switch on the main switch like step 4, also
-    // when it is locked (E200, E141): it is left out. Before the first
-    // heartbeat the warning stands in for the log entry.
+  if (full && state_ == State::kStep1 && enabled_early) {
+    // FW-S15, E249: "enabled" before the first heartbeat: step 2 would switch
+    // on the main switch like step 4, also when it is locked (E200, E141): it
+    // is left out, the warning stands in for the log entry. "Enabled" only
+    // after the first heartbeat leaves out nothing: steps 1 and 2 run as at
+    // every start (FW-S13, E263).
     full_no_step2_ = true;
-    if (enabled_early) full_warning_stands_in_ = true;
   }
   const bool locked_in_a_step = in.locked && (state_ == State::kStep2 || state_ == State::kStep3 ||
                                               state_ == State::kStep4 || state_ == State::kStep5);
@@ -90,12 +91,15 @@ Output MainSwitch::update(const Inputs& in) {
 
   if (state_ == State::kStep1) {
     if (!usable) {
-      // E256, WD-04: after the second heartbeat step 2 no longer fits
-      // before the third, with which the watchdog enables.
-      if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) skip_steps_1_and_2(ev);
-    } else if (enabled && !full) {
-      // FW-S13, E142: steps 1 and 2 skipped with the log entry (the warning
-      // of E249 is set above). In the full test step 1 always runs (FW-S15).
+      // E263, WD-04: once the second heartbeat has gone out, step 2 no
+      // longer fits: it must be on while the second goes out.
+      if (in.heartbeats_sent > kStep1MaxHeartbeatsSent) skip_steps_1_and_2(ev);
+    } else if (enabled_early && !full) {
+      // FW-S13, E142: "enabled" before the first own heartbeat: steps 1 and
+      // 2 skipped with the log entry (the warning of E249 is set above). In
+      // the full test step 1 always runs (FW-S15). "Enabled" only after the
+      // first heartbeat skips nothing (E263): step 2 then finds a watchdog
+      // that enables too early.
       skip_steps_1_and_2(ev);
     } else if (!voltage) {
       // FW-S13 step 1: GPIO15 off, the watchdog off, +12V_SW off. In the
@@ -108,13 +112,13 @@ Output MainSwitch::update(const Inputs& in) {
         ev.incomplete = true;
         state_ = State::kAwaitEnable;
       } else if (full_no_step2_) {
-        // FW-S15, E249: step 2 left out (above).
+        // FW-S15, E249: step 2 left out, the warning stands in for the log
+        // entry (above).
         ev.skipped |= step_bit(2);
-        if (!full_warning_stands_in_) ev.incomplete = true;
         state_ = State::kAwaitEnable;
-      } else if (in.heartbeats_sent <= kStep2MaxHeartbeatsSent) {
-        // FW-S13 step 2, E256: GPIO15 on in a cycle that sends at most the
-        // second heartbeat (WD-04).
+      } else if (in.heartbeats_sent <= kStep1MaxHeartbeatsSent) {
+        // FW-S13 step 2, E263: GPIO15 on, so that the second heartbeat goes
+        // out while it is on (WD-04).
         state_ = State::kStep2;
         enable = true;
       } else {
@@ -122,31 +126,40 @@ Output MainSwitch::update(const Inputs& in) {
         ev.incomplete = true;
         state_ = State::kAwaitEnable;
       }
-    } else if (in.heartbeats_sent > kStep2MaxHeartbeatsSent) {
-      // FW-S13 step 1, E256: +12V_SW is still up when step 2 no longer
-      // fits: Q1 shorted, or Q2 and Q3 both (warning). Step 2 is left out,
-      // step 3 waits the approx. 10 s.
+    } else if (in.heartbeats_sent >= kStep1MaxHeartbeatsSent) {
+      // FW-S13 step 1, E256, E263: +12V_SW is still up in the last cycle
+      // before the second heartbeat, step 2 can no longer start: Q1
+      // shorted, or Q2 and Q3 both (warning). Step 2 is left out, step 3
+      // waits the approx. 10 s.
       ev.failed |= step_bit(1);
       ev.skipped |= step_bit(2);
       // FW-S15, E249: in the full test with "enabled" before the first
       // heartbeat the warning stands in for the log entry.
-      if (!full_warning_stands_in_) ev.incomplete = true;
+      if (!full_no_step2_) ev.incomplete = true;
       state_ = State::kAwaitEnable;
     }
   } else if (state_ == State::kStep2) {
-    // FW-S13 step 2: GPIO15 was on since the last cycle, off again now,
-    // before the heartbeat of this cycle. Without a usable reading step 2
-    // is left out (E258).
+    // FW-S13 step 2, E263: GPIO15 stays on until the second heartbeat has
+    // gone out, also when GPB3 shows "enabled" by then; GPB6 is read in the
+    // cycle after it and GPIO15 goes off again in that cycle, before its
+    // heartbeat, the third. Without a usable reading GPIO15 goes off at once
+    // and step 2 is left out (E258).
     if (!usable) {
       ev.skipped |= step_bit(2);
       ev.incomplete = true;
-    } else if (voltage) {
-      // Q3 shorted, or the watchdog enables too early (warning).
-      ev.failed |= step_bit(2);
+      state_ = State::kAwaitEnable;
+    } else if (in.heartbeats_sent < kStep2ReadWithHeartbeatsSent) {
+      enable = true;
     } else {
-      ev.passed |= step_bit(2);
+      if (voltage) {
+        // Q3 shorted, or the watchdog enables with the first or the second
+        // heartbeat (warning).
+        ev.failed |= step_bit(2);
+      } else {
+        ev.passed |= step_bit(2);
+      }
+      state_ = State::kAwaitEnable;
     }
-    state_ = State::kAwaitEnable;
   }
 
   if (state_ == State::kAwaitEnable) {
