@@ -1,7 +1,7 @@
 {
- "generated": "2026-12-11",
+ "generated": "2026-12-14",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "11.12.2026",
+ "table_as_of": "14.12.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -11178,7 +11178,7 @@
    "wiring": "R65 soldered on board G, X28",
    "prio": "2",
    "prio_text": "2",
-   "remarks": "E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND, both on board C: a pulled X28 reads Low, i.e. alarm, and only the 27 kΩ of R65 hang on the connector (E229). With the main switch on: valve closed → High, valve open → Low. Low although it should be closed: M1 shorted, valve cable off or coil open, F6 blown. The firmware cannot tell the three cases apart → alarm, main switch off (during the CO2 period only at its end, E110). The check always runs, also with the CO2 function switched off (E102). With the main switch off always Low. The divider connects `CO2−` to GND via 37 kΩ, that is 0.3 mA, the valve stays closed",
+   "remarks": "E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND, both on board C: a pulled X28 reads Low, i.e. alarm, and only the 27 kΩ of R65 hang on the connector (E229). With the main switch on: valve closed → High, valve open → Low. Low although it should be closed: M1 shorted, valve cable off or coil open, F6 blown. The firmware cannot tell the three cases apart → alarm, main switch off at once (E267). The check always runs, also with the CO2 function switched off (E102). With the main switch off always Low. The divider connects `CO2−` to GND via 37 kΩ, that is 0.3 mA, the valve stays closed",
    "parts": [
     "M1",
     "U5",
