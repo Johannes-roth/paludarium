@@ -31,7 +31,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 
 **Circulation pump after a restart (E58, E154):** If the firmware hangs in the middle of a water change, the watchdog restarts it. Maintenance survives the restart ([FW-S24](../requirements/firmware.md#fw-s24)), but during booting the circulation pump runs for a few seconds, because its safe state is “on”.
 
-**Feedback of the CO2 switch (E102, E110):** If the feedback of the CO2 switch shows “powered” outside the CO2 time, the main switch goes off ([FW-S29](../requirements/firmware.md#fw-s29)), and with it fogger and heater. This also happens with harmless causes (valve cable off, coil open, F6 blown), the firmware cannot tell them apart from the shorted switch ([connection table](../../hardware_design/connection_table.md), G48).
+**Feedback of the CO2 switch (E102, E267):** If the feedback of the CO2 switch shows “powered” while the valve should be closed, also within the CO2 time, the main switch goes off at once ([FW-S29](../requirements/firmware.md#fw-s29)), and with it fogger, heater and Peltier. This also happens with harmless causes (valve cable off, coil open, F6 blown), the firmware cannot tell them apart from the shorted switch ([connection table](../../hardware_design/connection_table.md), G48).
 
 **Matrix without 3.3 V (E116):** If the 3.3 V regulator of the DevKitC fails or the DevKitC is pulled out while powered, one row of the matrix can light up brightly permanently. Harmless for animals and plants, the circulation pump keeps running. Operating note in [device_use](../../ux_design/device_use.md).
 
