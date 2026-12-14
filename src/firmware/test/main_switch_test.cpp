@@ -2500,10 +2500,12 @@ TEST(Co2Feedback, FW_S29_FW_S11_gpb3_removed_while_heartbeats_run_gives_nothing)
 
 TEST(Co2Feedback, FW_S29_the_check_does_not_run_during_the_self_test) {
   // Steps 1 to 5 switch GPIO15 and the enable with the valve closed and
-  // +12V_SW off at times: GPA6 Low then is no fault.
+  // +12V_SW off at times: GPA6 Low then is no fault. With the valve cable
+  // pulled GPA6 reads Low all the time, also in the steps with GPB3 on.
   SimulatedLockStore s;
   Rig r(/*after_power_on=*/true, std::nullopt, &s);
   r.circuit.discharge_us = 3 * kOneSecond;
+  r.circuit.co2_cable_pulled = true;
   int events = 0;
   while (!r.main_switch.self_test_done() && r.clock.now < 60 * kOneSecond) {
     events += r.next().co2_feedback.any() ? 1 : 0;

@@ -496,7 +496,6 @@ void loop_task(void*) {
     const logic::control_loop::Cycle cycle = loop.run_cycle();
     page.store(static_cast<std::uint8_t>(loop.re_enable_page()));
     print_locks_cycle(cycle.locks);
-    print_co2_feedback(cycle);
     // FW-S12: the output GPB7, only on a change.
     if (cycle.gpb7 != gpb7_before) {
       logic::ConsoleLine line(uptime_ms(), "watchdog", "gpb7");
@@ -507,6 +506,8 @@ void loop_task(void*) {
     print_mcp23017_step(cycle.mcp);
     if (cycle.write_failed) print_mcp23017_step(cycle.after_write);
     print_main_switch(cycle, enable_before);
+    // FW-S29: after `main_switch enable on=0`, which went off first.
+    print_co2_feedback(cycle);
     print_full_self_test(cycle.full_self_test);
     // FW-O02, FW-S14: the output of the CO2 valve, only on a change.
     if (cycle.co2_open != co2_before) {
