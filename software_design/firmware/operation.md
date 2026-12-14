@@ -14,7 +14,7 @@ The day of the tank begins when you get up (E18).
 
 - **A single event from outside:** “The day starts now” ([FW-O01](../requirements/firmware.md#fw-o01)). It comes from the iPhone wake-up trigger, which runs the shortcut “Start day”, or is triggered by hand, in the web app or additionally with the shortcut (E50, E209, [apple_home](../apple_home.md#shortcuts-for-the-day)).
 - **The device calculates everything else itself:** light on, light off after the light duration, CO2 times ([FW-O02](../requirements/firmware.md#fw-o02), E164).
-- **Fixed light and CO2 duration** (starting values 8 h and 7 h, adjustable in the web app), only the starting point shifts, as long as the day ends before the quiet hours. A day started late ends with the quiet hours and gets less light and CO2 ([FW-O02](../requirements/firmware.md#fw-o02), E260). The quiet hours begin at a fixed clock time, independent of the day start, earlier only after “Day ends” or a reset of the day start ([FW-O06](../requirements/firmware.md#fw-o06), E164).
+- **Fixed light and CO2 duration** (adjustable in the web app), only the starting point shifts, as long as the day ends before the quiet hours. A day started late ends with the quiet hours and gets less light and CO2 ([FW-O02](../requirements/firmware.md#fw-o02), E260). The quiet hours begin at a fixed clock time, independent of the day start, earlier only after “Day ends” or a reset of the day start ([FW-O06](../requirements/firmware.md#fw-o06), E164).
 - **Fog** in short sessions at fixed clock times, around the clock, also in the quiet hours: the plants need it at night too ([FW-O05](../requirements/firmware.md#fw-o05), E164, V91).
 - **Fertilizer:** the daily dose once per day at the start of the day, together with the light. You enter it in ml in the web app, the device converts it into a run time with the calibrated flow. Without an entered dose there is no fertilizing, also not as an action or in the component test, only the calibration run of the pump runs ([FW-S52](../requirements/firmware.md#fw-s52), E215). A dose that cannot run then (maintenance, a stop after a leak, a fault) is dropped (E187, [FW-S03](../requirements/firmware.md#fw-s03)).
 - **No time window** for the start (V37). Instead the **day start can be reset**, in the web app and additionally with the shortcut “Sleep in” ([FW-O03](../requirements/firmware.md#fw-o03)). Example: The day was started by mistake at 5 a.m. After the reset the quiet hours apply again, and the device waits for the wake-up signal or the fallback time. A reset and “Day ends” survive a restart (E261).
@@ -23,7 +23,7 @@ The day of the tank begins when you get up (E18).
 
 Rationale: A shift of a few hours is unproblematic for most inhabitants of a paludarium. The fewer signals from outside are needed, the less can go wrong.
 
-**CO2** starts with the day start without lead time and runs for its duration, on a normal day it ends approx. 1 h before light off, at the latest with the quiet hours, then without a gap to the light ([FW-O02](../requirements/firmware.md#fw-o02), E39, E260).
+**CO2** starts with the day start without lead time and runs for its duration, on a normal day it ends before light off, at the latest with the quiet hours ([FW-O02](../requirements/firmware.md#fw-o02), E39, E260).
 
 ## Modes
 
