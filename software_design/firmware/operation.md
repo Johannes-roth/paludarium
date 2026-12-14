@@ -23,7 +23,7 @@ The day of the tank begins when you get up (E18).
 
 Rationale: A shift of a few hours is unproblematic for most inhabitants of a paludarium. The fewer signals from outside are needed, the less can go wrong.
 
-**CO2** starts with the day start without lead time and runs for its duration, on a normal day it ends before light off, at the latest with the quiet hours ([FW-O02](../requirements/firmware.md#fw-o02), E39, E260).
+**CO2** starts with the day start without lead time and runs for its duration, with the starting values it ends before light off, at the latest with the quiet hours ([FW-O02](../requirements/firmware.md#fw-o02), E39, E260).
 
 ## Modes
 
