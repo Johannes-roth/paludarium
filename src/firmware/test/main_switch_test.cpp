@@ -187,6 +187,9 @@ struct Rig {
   // FW-S19: the note in the NVS at every switch-on of GPIO15 with the
   // enable (Q1 can conduct).
   std::vector<std::optional<logic::locks::Element>> note_at_enable;
+  // The same at every switch-on of GPIO15 without the enable (step 2: Q1
+  // cannot conduct).
+  std::vector<std::optional<logic::locks::Element>> note_without_enable;
   SimulatedMcp23017 chip;
   Mcp23017 driver{chip};
   CallLog log;
@@ -293,8 +296,9 @@ bool TestHeartbeat::send_pulse() {
 
 void TestEnable::set(bool on) {
   if (on != rig.circuit.gpio15) rig.gpio15_changes.push_back({on, rig.circuit.heartbeats});
-  if (on && !rig.circuit.gpio15 && rig.circuit.enable() && rig.lock_store_ != nullptr) {
-    rig.note_at_enable.push_back(rig.lock_store_->held_note());
+  if (on && !rig.circuit.gpio15 && rig.lock_store_ != nullptr) {
+    (rig.circuit.enable() ? rig.note_at_enable : rig.note_without_enable)
+        .push_back(rig.lock_store_->held_note());
   }
   rig.circuit.gpio15 = on;
   rig.circuit.settle(rig.clock.now);
@@ -1985,6 +1989,22 @@ TEST(Locks, FW_S19_the_note_of_the_main_switch_is_in_the_nvs_before_gpio15_goes_
   ASSERT_EQ(r.note_at_enable.size(), 2u);
   for (const auto& note : r.note_at_enable) EXPECT_EQ(note, Element::kMainSwitch);
   EXPECT_NE(s.held_note(), Element::kMainSwitch);  // deleted again
+}
+
+TEST(Locks, FW_S19_FW_S13_a_late_enable_still_has_the_note_and_step_2_writes_none) {
+  // FW-S13: the enable may come up to approx. 3 s after the first
+  // heartbeat, here with the 12th (approx. 2.75 s), more than 2 s after
+  // step 2. A note written in step 2 would be deleted as "successful"
+  // before Q1 ever conducts, and step 4 would run without it.
+  SimulatedLockStore s;
+  Rig r(/*after_power_on=*/true, std::nullopt, &s);
+  r.circuit.enables_with_heartbeat = 12;
+  r.run_for(10 * kOneSecond);
+  ASSERT_TRUE(r.main_switch.on());
+  ASSERT_FALSE(r.note_without_enable.empty());  // step 2 ran
+  for (const auto& note : r.note_without_enable) EXPECT_FALSE(note.has_value());
+  ASSERT_FALSE(r.note_at_enable.empty());
+  for (const auto& note : r.note_at_enable) EXPECT_EQ(note, Element::kMainSwitch);
 }
 
 TEST(Locks, FW_S19_the_co2_valve_opens_first_after_the_note_of_the_main_switch_with_its_own_note) {
