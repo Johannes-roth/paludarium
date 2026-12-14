@@ -1,8 +1,10 @@
 #include "logic/matrix_test_images.h"
 
+#include <cstddef>
 #include <cstdint>
 
 #include "logic/matrix_power.h"
+#include "logic/matrix_text_fonts.h"
 
 namespace logic::matrix {
 
@@ -161,6 +163,51 @@ bool draw_test_image(char key, Frame& frame) {
     case 's': ui_states(frame); return true;
     case 'f': draw_fades(0, frame); return true;
     default: return false;
+  }
+}
+
+namespace {
+
+int positive_mod(int value, int count) { return ((value % count) + count) % count; }
+
+}  // namespace
+
+int draw_text(int font, std::string_view text, int x, int y, Rgb color, Frame& frame) {
+  const TextFont& f = kTextFonts[positive_mod(font, kTextFontCount)];
+  const TextGlyph& unknown = f.glyphs['?' - 32];
+  for (std::size_t i = 0; i < text.size(); ++i) {
+    const auto byte = static_cast<unsigned char>(text[i]);
+    const TextGlyph* g = &unknown;
+    if (byte >= 32 && byte <= 126) {
+      g = &f.glyphs[byte - 32];
+    } else if (byte == 0xc2 && i + 1 < text.size() && static_cast<unsigned char>(text[i + 1]) == 0xb0) {
+      g = &f.glyphs[kTextDegreeIndex];
+      ++i;
+    }
+    if (g->width == 0) g = &unknown;
+    for (int row = 0; row < f.height; ++row)
+      for (int col = 0; col < g->width; ++col)
+        if (g->rows[row] & (0x80 >> col)) frame.set(x + col, y + row, color);
+    x += g->width;
+  }
+  return x;
+}
+
+void draw_text_test(int font, int color, int level, Frame& frame) {
+  const TextFont& f = kTextFonts[positive_mod(font, kTextFontCount)];
+  const Rgb c = kTextTestColors[positive_mod(color, kTextTestColorCount)];
+  level = positive_mod(level, kTextTestLevelCount);
+  frame.fill(kBlack);
+  int y = 1;
+  int line = 0;
+  for (std::string_view text : kTextTestLines) {
+    if (y + f.height > kHeight) break;
+    const int value = kUiStateValues[level < 3 ? level : line % 3];
+    const Rgb scaled{static_cast<std::uint8_t>(c.r * value / 255), static_cast<std::uint8_t>(c.g * value / 255),
+                     static_cast<std::uint8_t>(c.b * value / 255)};
+    draw_text(font, text, 1, y, scaled, frame);
+    y += f.height + f.line_gap;
+    ++line;
   }
 }
 

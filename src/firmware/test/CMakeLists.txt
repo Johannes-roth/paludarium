@@ -27,6 +27,10 @@ gtest_discover_tests(logic_tests)
 find_package(Python3 REQUIRED COMPONENTS Interpreter)
 add_test(NAME pins_header_current
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/gen_pins.py --check)
+# Issue #291: the fonts of the text test are generated from the click
+# prototype; text_fonts_current fails when the header is not current.
+add_test(NAME text_fonts_current
+         COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/gen_text_fonts.py --check)
 add_executable(pins_header_compiles pins_header_compiles.cpp)
 target_include_directories(pins_header_compiles PRIVATE ../components/pins/include)
 target_compile_options(pins_header_compiles PRIVATE -Wall -Wextra -Werror)

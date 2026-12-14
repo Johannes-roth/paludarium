@@ -7,6 +7,7 @@
 
 #include "logic/matrix_power.h"
 #include "logic/matrix_test_images.h"
+#include "logic/matrix_text_fonts.h"
 #include "sdkconfig.h"
 
 #ifdef CONFIG_PAL_DISPLAY_TEST
@@ -39,6 +40,9 @@ lm::Frame frame;
 char image = '6';
 int running_step = 0;
 std::uint64_t image_since = 0;  // ms, for the fades
+int text_font = 0;   // #291: the text test, keys t, c, v
+int text_color = 0;
+int text_level = 0;
 int oe_clocks = 4;  // starts low on purpose, 1 to max_oe_clocks (30 at blanking 1)
 lm::WhiteBalance balance = lm::kWhiteBalance;
 
@@ -60,6 +64,12 @@ void print_state(const char* event) {
       .add("wb_g", static_cast<std::int64_t>(balance.g))
       .add("wb_b", static_cast<std::int64_t>(balance.b))
       .add("blank", static_cast<std::int64_t>(s.latch_blanking));
+  if (image == 't') {
+    line.add("font", std::string_view(lm::kTextFonts[text_font].name))
+        .add("color", static_cast<std::int64_t>(text_color))
+        .add("level", text_level < 3 ? std::string_view(text_level == 0 ? "255" : text_level == 1 ? "194" : "122")
+                                     : std::string_view("lines"));
+  }
   print_line(line);
 }
 
@@ -106,6 +116,20 @@ void handle_key(char key) {
       image = key;
       running_step = 0;
       image_since = uptime_ms();
+      break;
+    // #291: t shows the text in the font last chosen, a second t the next
+    // font; c and v change color and UI state of the text.
+    case 't':
+    case 'c':
+    case 'v':
+      if (key == 't' && image == 't') ++text_font;
+      if (key == 'c' && image == 't') ++text_color;
+      if (key == 'v' && image == 't') ++text_level;
+      text_font %= lm::kTextFontCount;
+      text_color %= lm::kTextTestColorCount;
+      text_level %= lm::kTextTestLevelCount;
+      lm::draw_text_test(text_font, text_color, text_level, frame);
+      image = 't';
       break;
     case '+': oe_clocks = std::min(oe_clocks + 1, max_clocks()); break;
     case '-': oe_clocks = std::max(oe_clocks - 1, 1); break;
