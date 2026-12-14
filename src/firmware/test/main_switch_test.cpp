@@ -1297,7 +1297,7 @@ TEST(FullSelfTest, FW_S15_reads_exactly_once) {
   EXPECT_EQ(note.writes.size(), 2u);
 }
 
-TEST(FullSelfTest, FW_S15_note_that_cannot_be_written_starts_no_pause) {
+TEST(FullSelfTest, E265_a_note_that_cannot_be_written_starts_no_pause) {
   TestFullNote note;
   note.write_fails = true;
   FullSelfTest t(note);
@@ -1324,7 +1324,7 @@ TEST(FullSelfTest, FW_S15_result_that_cannot_be_written_leaves_the_note_without_
   EXPECT_TRUE(t.cycle(750'000 + kFiveSeconds + kCycle, 750'000, false).hold);
 }
 
-TEST(FullSelfTest, FW_S15_trigger_while_running_is_ignored) {
+TEST(FullSelfTest, E265_b_trigger_while_running_is_ignored) {
   TestFullNote note;
   FullSelfTest t(note);
   t.request();
@@ -1344,7 +1344,7 @@ TEST(FullSelfTest, FW_S15_trigger_while_running_is_ignored) {
   EXPECT_EQ(note.erases, 1);
 }
 
-TEST(FullSelfTest, FW_S15_note_that_cannot_be_deleted_is_reported) {
+TEST(FullSelfTest, E265_c_note_that_cannot_be_deleted_is_reported) {
   TestFullNote note;
   note.erase_fails = true;
   FullSelfTest t(note);

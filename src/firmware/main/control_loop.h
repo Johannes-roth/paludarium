@@ -16,9 +16,10 @@ namespace control_loop {
 // the note of FW-S25 was there at this start (restart_note::take()).
 // `after_power_on`: the reset reason is ESP_RST_POWERON (E249, FW-S13).
 // `full_test`: the note of the full self-test with its result
-// (full_self_test_note::take(), FW-S15), empty without it.
+// (full_self_test_note::take(), FW-S15), empty without it, and
+// `full_test_note_deleted` whether it was deleted again.
 void start(bool after_restart, bool after_power_on,
-           std::optional<logic::full_self_test::Result> full_test);
+           std::optional<logic::full_self_test::Result> full_test, bool full_test_note_deleted);
 
 // FW-S15: the trigger of the full self-test, until its page in the component
 // test: the console command `full_self_test`. Any task may call it; the loop

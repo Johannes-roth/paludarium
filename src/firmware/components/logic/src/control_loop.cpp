@@ -112,7 +112,9 @@ Cycle ControlLoop::run_cycle() {
     }
     std::optional<std::uint64_t> last_heartbeat;
     if (has_heartbeat_) last_heartbeat = last_heartbeat_us_;
-    cycle.full_self_test = full_self_test_->cycle(clock_.now_us(), last_heartbeat, gpb3);
+    // The start of the cycle, before the reading of GPB3: "not earlier than
+    // approx. 5 s" holds for the reading itself (E250).
+    cycle.full_self_test = full_self_test_->cycle(cycle.read_start_us, last_heartbeat, gpb3);
   }
   if (!last.done) {
     cycle.incomplete = Incomplete::kMcp23017Reset;

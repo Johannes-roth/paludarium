@@ -74,18 +74,17 @@ NvsNote the_note;
 
 }  // namespace
 
-std::optional<Result> take() {
+Found take() {
+  Found found;
   nvs_handle_t handle;
-  if (!open(handle)) return std::nullopt;
+  if (!open(handle)) return found;
   std::uint8_t value = 0;
-  const bool found = nvs_get_u8(handle, kKey, &value) == ESP_OK;
-  if (found) {
-    nvs_erase_key(handle, kKey);
-    nvs_commit(handle);
+  if (nvs_get_u8(handle, kKey, &value) == ESP_OK) {
+    found.result = result_of(value);
+    found.deleted = nvs_erase_key(handle, kKey) == ESP_OK && nvs_commit(handle) == ESP_OK;
   }
   nvs_close(handle);
-  if (!found) return std::nullopt;
-  return result_of(value);
+  return found;
 }
 
 logic::full_self_test::Note& note() { return the_note; }

@@ -22,7 +22,6 @@
 // and restarts (README "MCP23017 test").
 
 #include <cstdio>
-#include <optional>
 #include <string_view>
 
 #include "driver/usb_serial_jtag.h"
@@ -160,8 +159,7 @@ extern "C" void app_main(void) {
   // FW-S15: the note of the full self-test, read once and deleted: the
   // start after its reset runs the full test, and the restart is planned
   // (FW-S21, E255 (3)).
-  [[maybe_unused]] const std::optional<logic::full_self_test::Result> full_test_note =
-      full_self_test_note::take();
+  [[maybe_unused]] const full_self_test_note::Found full_test_note = full_self_test_note::take();
 
   // FW-S23: whether this firmware is new after an update and waits for its
   // check. Before the loop, whose cycles decide it.
@@ -178,7 +176,8 @@ extern "C" void app_main(void) {
   // its load to show FW-S08 (README). Not in the MCP23017 test: it uses the
   // driver itself and restarts on purpose.
 #ifndef CONFIG_PAL_MCP23017_TEST
-  control_loop::start(i2c_note, esp_reset_reason() == ESP_RST_POWERON, full_test_note);
+  control_loop::start(i2c_note, esp_reset_reason() == ESP_RST_POWERON, full_test_note.result,
+                      full_test_note.deleted);
 #endif
 
   // Lowest priority above idle: the line can wait, nothing else may. The
@@ -195,7 +194,7 @@ extern "C" void app_main(void) {
   // time stored approx. every minute (E255). Not in the MCP23017 test, which
   // restarts on purpose every few seconds.
 #ifndef CONFIG_PAL_MCP23017_TEST
-  restart_notice::start(i2c_note, full_test_note.has_value());
+  restart_notice::start(i2c_note, full_test_note.result.has_value());
 #endif
   // FW-O01, FW-O02: the day plan and with it the CO2 valve, after the clock.
   // Normal firmware only: the tests drive no load by the plan.

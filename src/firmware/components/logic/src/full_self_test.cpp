@@ -8,8 +8,9 @@ Step FullSelfTest::cycle(std::uint64_t now_us, std::optional<std::uint64_t> last
   if (!running_) {
     if (!requested_) return s;
     requested_ = false;
-    // FW-S15: the note first. Without it the reset by the watchdog would be
-    // an unplanned restart without the full test after it: then no pause.
+    // FW-S15: the note first. E265 (a): without it the reset by the
+    // watchdog would be an unplanned restart without the full test after
+    // it: then no pause, the heartbeats go on.
     if (!note_.write(Result::kNone)) {
       s.start_failed = true;
       return s;
@@ -26,7 +27,7 @@ Step FullSelfTest::cycle(std::uint64_t now_us, std::optional<std::uint64_t> last
     s.hold = true;
     return s;
   }
-  // Ignored while a test runs.
+  // E265 (b): a trigger while a test runs is ignored.
   requested_ = false;
 
   const std::uint64_t elapsed = now_us - since_us_;
@@ -48,7 +49,8 @@ Step FullSelfTest::cycle(std::uint64_t now_us, std::optional<std::uint64_t> last
   if (elapsed >= kGiveUpAfterUs) {
     // FW-S15: the reset via Q4 did not come. Heartbeats again from this
     // cycle on, the note deleted, so that a later restart is not taken as
-    // planned (E255 (3)).
+    // planned (E255 (3)). E265 (c): a note that cannot be deleted is only
+    // reported, no second try (FW-S08).
     running_ = false;
     s.gave_up = true;
     s.result = result_;

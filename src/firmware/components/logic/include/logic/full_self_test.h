@@ -66,7 +66,8 @@ struct Step {
   // FW-S15: no heartbeat in this cycle.
   bool hold = false;
   // The test started in this cycle (the note was written), or could not
-  // start because the note could not be written: then it holds nothing.
+  // start because the note could not be written: then it holds nothing
+  // (E265 (a)).
   bool started = false;
   bool start_failed = false;
   // E250: GPB3 was read in this cycle, with this result, and whether the
@@ -75,7 +76,8 @@ struct Step {
   Result result = Result::kNone;
   bool result_written = false;
   // FW-S15: no reset within kGiveUpAfterUs. The test ended, heartbeats
-  // again from this cycle on, the note deleted (or not, note_deleted).
+  // again from this cycle on, the note deleted (or not, note_deleted, then
+  // only reported, E265 (c)).
   bool gave_up = false;
   bool note_deleted = false;
   // With gave_up: the warning "Watchdog cannot restart the ESP32" is always
@@ -90,7 +92,8 @@ class FullSelfTest {
  public:
   explicit FullSelfTest(Note& note) : note_(note) {}
 
-  // The trigger. Starts with the next cycle; ignored while a test runs.
+  // The trigger. Starts with the next cycle; ignored while a test runs
+  // (E265 (b)).
   void request() { requested_ = true; }
 
   // One cycle. `now_us` the time of this cycle, `last_heartbeat_us` the

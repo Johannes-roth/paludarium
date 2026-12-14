@@ -309,6 +309,7 @@ bool started_after_power_on = false;
 // FW-S15: the note of the full self-test at this start. Set like the ones
 // above.
 std::optional<logic::full_self_test::Result> started_full_test;
+bool started_full_test_note_deleted = false;
 // FW-S15: the trigger, set by the console task, taken by the loop.
 std::atomic<bool> full_test_requested{false};
 
@@ -331,7 +332,8 @@ void loop_task(void*) {
   const std::optional<logic::full_self_test::Result> full_test = started_full_test;
   if (full_test) {
     logic::ConsoleLine line(uptime_ms(), "fullselftest", "note");
-    line.add("result", result_text(*full_test));
+    line.add("result", result_text(*full_test))
+        .add("deleted", static_cast<std::int64_t>(started_full_test_note_deleted));
     std::printf("%s\n", line.c_str());
   }
   logic::main_switch::MainSwitch main_switch(started_after_power_on, full_test);
@@ -388,10 +390,11 @@ bool first_heartbeat_sent() { return first_heartbeat.load(); }
 void request_full_self_test() { full_test_requested.store(true); }
 
 void start(bool after_restart, bool after_power_on,
-           std::optional<logic::full_self_test::Result> full_test) {
+           std::optional<logic::full_self_test::Result> full_test, bool full_test_note_deleted) {
   started_after_restart = after_restart;
   started_after_power_on = after_power_on;
   started_full_test = full_test;
+  started_full_test_note_deleted = full_test_note_deleted;
   // Without the task there is no heartbeat, and the watchdog never enables
   // (WD-04): the safe side.
   // FW-S06, FW-S08: on the second core, above every task of the firmware and
