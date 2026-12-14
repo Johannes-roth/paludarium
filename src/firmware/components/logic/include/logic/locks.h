@@ -48,8 +48,9 @@ inline constexpr std::uint8_t bit(Element e) {
 // FW-S57: the causes of a lock, as bits (stored in the NVS).
 enum Cause : std::uint8_t {
   kFailedStarts = 1u << 0,  // FW-S19
+  kCo2Energized = 1u << 1,  // FW-S29: CO2 valve and main switch
 };
-inline constexpr std::uint8_t kKnownCauses = kFailedStarts;
+inline constexpr std::uint8_t kKnownCauses = kFailedStarts | kCo2Energized;
 // FW-S57, E141, E192: the causes that only the device may lift.
 inline constexpr std::uint8_t kOnlyOnDevice = kFailedStarts;
 

@@ -49,14 +49,17 @@ inline bool page_shown(bool no_enable_alarm, bool any_lock) { return no_enable_a
 
 // E269 (1): which cause the one page names. One "Re-enable" lifts all of
 // them (FW-S12, FW-S57), so the page names one: the alarm of FW-S11 first,
-// then the lock of the main switch, then that of the CO2 valve.
+// then a lock after "CO2 energized" (FW-S29, it locks both), then the lock
+// of the main switch, then that of the CO2 valve (failed starts, FW-S19).
 enum class Page : std::uint8_t {
   kNone,
   kWatchdog,         // FW-S11: "Watchdog does not enable"
   kMainSwitchLocked, // FW-S57
   kCo2ValveLocked,   // FW-S57
+  kCo2Energized,     // FW-S29, FW-S57: "CO2 energized"
 };
-Page page_of(bool no_enable_alarm, bool main_switch_locked, bool co2_valve_locked);
+Page page_of(bool no_enable_alarm, bool co2_energized, bool main_switch_locked,
+             bool co2_valve_locked);
 
 class ReEnable {
  public:
