@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
-decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239, E242, E249, E250]
+decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239, E241, E242, E249, E250]
 ---
 # Watchdog and main switch
 
