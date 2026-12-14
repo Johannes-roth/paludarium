@@ -67,7 +67,9 @@ bool Locks::any() const {
 }
 
 bool Locks::lock(Element e, std::uint8_t cause) {
-  stored_.locks[index(e)] |= cause;
+  // Only the causes decode() knows: an unknown bit would make the whole
+  // block unreadable at the next start and lose every lock with it.
+  stored_.locks[index(e)] |= cause & kKnownCauses;
   return store_.write(stored_);
 }
 

@@ -250,6 +250,21 @@ TEST(Locks, FW_S57_a_lock_survives_every_restart_and_goes_only_with_re_enable) {
   EXPECT_TRUE(d.co2_on);
 }
 
+TEST(Locks, FW_S57_E9_an_unknown_cause_does_not_make_the_stored_locks_unreadable) {
+  SimulatedLockStore s;
+  {
+    Locks l(s);
+    l.start();
+    ASSERT_TRUE(l.lock(kCo2, logic::locks::kFailedStarts));
+    // A cause a later change forgot to add to kKnownCauses.
+    l.lock(kMain, 1u << 7);
+  }
+  Locks l(s);
+  const Start st = l.start();
+  EXPECT_FALSE(st.unreadable);
+  EXPECT_TRUE(l.locked(kCo2));  // the lock stored before is still there
+}
+
 TEST(Locks, FW_S57_one_re_enable_lifts_every_lock_at_once) {
   SimulatedLockStore s;
   Locks l(s);

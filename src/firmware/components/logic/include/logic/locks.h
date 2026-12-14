@@ -70,7 +70,10 @@ struct Stored {
 
 // The form in the NVS: one block, so that a write changes everything at
 // once. Byte 0 the version, 1 the note (0 none, 1 + element), then the
-// counts and the causes per element.
+// counts and the causes per element. The size follows kElementCount: the
+// change that adds an element (the next load) must raise kVersion and still
+// read version 1, so that a lock stored before the update survives it
+// (FW-S57). Otherwise the old block counts as unreadable and its locks go.
 inline constexpr std::uint8_t kVersion = 1;
 inline constexpr std::size_t kEncodedSize = 2 + 2 * kElementCount;
 using Encoded = std::array<std::uint8_t, kEncodedSize>;
@@ -139,7 +142,8 @@ class Locks {
   bool only_on_device(Element e) const { return (causes(e) & kOnlyOnDevice) != 0; }
 
   // FW-S57 (for #350): locks `e` for `cause`, stored at once. False when the
-  // NVS did not take it: the lock then holds until the next start.
+  // NVS did not take it: the lock then holds until the next start. A cause
+  // not in kKnownCauses is left out: add every new cause there.
   bool lock(Element e, std::uint8_t cause);
 
   // FW-S12, FW-S57: "Re-enable" on the device lifts every lock at once.
