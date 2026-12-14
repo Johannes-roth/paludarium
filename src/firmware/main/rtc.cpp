@@ -232,9 +232,9 @@ void print_reminder_raised() {
 }
 
 #if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
-// WA-E02 until M7: the command ends the reminder. FW-O01 until M7 and M8:
-// "day_start" is the signal "Day starts" (day_plan.cpp). Other lines are
-// ignored.
+// WA-E02 until M7: the command ends the reminder. FW-O01, FW-O03, FW-O04
+// until M7 and M8: "day_start", "day_reset", "day_end" and "day_resume" are
+// the signals of the day plan (day_plan.cpp). Other lines are ignored.
 void console_task(void*) {
   char buffer[32];
   std::size_t length = 0;
@@ -258,8 +258,8 @@ void console_task(void*) {
       line.add("reminder", static_cast<std::int64_t>(g_state.reminder_active()))
           .add("nvs", static_cast<std::int64_t>(g_store.ok));
       print_line(line);
-    } else if (!too_long && std::strcmp(buffer, day_plan::kCommand) == 0) {
-      day_plan::signal();
+    } else if (!too_long) {
+      day_plan::command(buffer);
     }
     length = 0;
     too_long = false;
