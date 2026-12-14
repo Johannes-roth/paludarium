@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: CO2 system (mini disposable set with 12 V solenoid valve), with parts, gas chain, electrics, control logic, cartridges, remaining amount and a checklist for the set.
-decisions: [E33, E39, E84, E94, E102, E110, E155, E172]
+description: CO2 system (mini disposable set WYIN AQUA WY10-02S PRO with 12 V solenoid valve), with parts, gas chain, electrics, control logic, cartridges, remaining amount and a checklist for the set.
+decisions: [E33, E39, E84, E94, E102, E110, E155, E172, E260]
 ---
 # CO2 system
 
@@ -12,7 +12,7 @@ decisions: [E33, E39, E84, E94, E102, E110, E155, E172]
 
 | Part | Details |
 |---|---|
-| Set | Mini disposable CO2 set (AliExpress, imprint “WYIN AQUA”), aluminum, gray, **variant with solenoid valve** |
+| Set | **WYIN AQUA WY10-02S PRO**, mini set for disposable CO2 bottles of 12–95 g (AliExpress), aluminum, gray, **variant with solenoid valve**, with both threads **3/8"-24 UNF and 5/8" UNF** and a bubble counter (threads, bubble counter and solenoid valve confirmed by the user, 12.12.2026, [sources](#sources)) |
 | Cartridges | Disposable **16 g**, thread **3/8"-24 UNF** (bicycle standard), sit in a sleeve on the base |
 | Pressure regulator | With needle valve (knurled knob on the side) |
 | Pressure gauge | Analog, psi. Shows the **cylinder pressure**, not the working pressure |
@@ -47,7 +47,7 @@ Cartridge ─► Pressure regulator (gauge: cylinder pressure) ─► Needle val
 ## Control logic
 
 - **Purely time-controlled** (E33), no feedback via pH.
-- **CO2 starts with the start of the day, no lead time.** Off before lights-out, never at night ([FW-O02](../../software_design/requirements/firmware.md#fw-o02)).
+- **CO2 starts with the start of the day, no lead time.** It runs for a fixed time (adjustable in the web app), with the starting values it ends before lights-out, at the latest with the quiet hours, never at night ([FW-O02](../../software_design/requirements/firmware.md#fw-o02), E260).
 - Background: the rule of thumb from the aquarium hobby is CO2 approx. 1 h before lights-on, because the concentration first has to build up. But the start of the day follows waking up (E18, E19), so the device only knows the time with the event. A lead time would complicate the logic and brings little here: at approx. 12 L of water ([paludarium](../../industrial_design/paludarium.md)) the target concentration is presumably reached within roughly 45–60 min `[estimate]`, the daily curve with the pH handheld meter shows it (issue [#166](https://github.com/Johannes-roth/paludarium/issues/166)), and the emersed plants are not affected by it at all. **Deliberately accepted:** in the first hour of light there is still little CO2 in the water. Re-evaluate if there are algae problems.
 - **The shrimp (Caridina) take priority over plant growth.** They react sensitively to too much CO2 and to pH swings. So: dose low (Easy), do not reduce surface movement, no CO2 overnight. Warning signs: shrimp gather at the surface or become sluggish → close the valve, turn the needle valve down.
 - **Safe state: valve closed.** Nothing is made up after a fault (E9).
@@ -65,7 +65,7 @@ Basis: Tropica table for 10 L, converted to 16 g (16 / 95 = 0.168) and corrected
 
 - The table applies to fully submersed planting. **Emersed plants in the paludarium get their CO2 from the air**, so the real demand is more likely below that. Start with Easy to Medium, fine-tune via the weekly pH value (E33).
 - Cost: 16 g cartridges in a multipack approx. €0.80–1.20 each (approx. 6 ct/g), about half as expensive per gram as 95 g cartridges.
-- **95 g need 5/8" UNF.** Switching to the large cartridges requires the matching adapter, and the sleeve holds at most 40 × 180 mm.
+- **95 g need 5/8" UNF.** The set has this thread too, the sleeve holds at most 40 × 180 mm.
 
 ## Remaining amount and monitoring
 
@@ -80,3 +80,8 @@ Basis: Tropica table for 10 L, converted to 16 g (16 / 95 = 0.168) and corrected
 Results of the checks on the set. The open checks are in issue [#140](https://github.com/Johannes-roth/paludarium/issues/140), their results come here.
 
 - [x] Barrel connector: 5.5 × 2.1 mm (measured 27.10.2026, same as the Mistflow)
+
+## Sources
+
+- Manufacturer page of the set: [WY10-02S PRO at WYIN AQUA](https://www.wyin-aqua.com/wy10-02s-pro-the-set-used-for-12g-95g-disposable-co2-bottle-product/) (bottles 12–95 g).
+- Offer at the retailer: [AliExpress](https://de.aliexpress.com/item/1005008741064279.html).
