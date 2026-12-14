@@ -9,10 +9,13 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
+#include <optional>
+#include <utility>
 #include <vector>
 
 #include "fw_s25_doubles.h"
 #include "logic/control_loop.h"
+#include "logic/full_self_test.h"
 #include "logic/main_switch.h"
 #include "logic/mcp23017.h"
 #include "logic/mcp23017_supervisor.h"
@@ -23,6 +26,7 @@ using logic::control_loop::ControlLoop;
 using logic::control_loop::Cycle;
 using logic::control_loop::EnablePin;
 using logic::control_loop::HeartbeatPin;
+using logic::full_self_test::Result;
 using logic::main_switch::MainSwitch;
 using logic::mcp23017::Mcp23017;
 using logic::mcp23017::Supervisor;
@@ -57,6 +61,9 @@ struct Circuit {
   int enables_with_heartbeat = 3;
   // GPB3 without the watchdog, e.g. a wire to +3V3 (breadboard of E249).
   bool gpb3_wire = false;
+  // FW-S15: the enable as the test sets it in the pause of the heartbeats
+  // (WD-02 removes it after approx. 3 s, a faulty program keeps it).
+  std::optional<bool> watchdog_forced;
   std::uint64_t discharge_us = 100'000;
 
   bool gpio15 = false;
@@ -67,6 +74,7 @@ struct Circuit {
 
   bool enable() const {
     if (gpb3_wire) return true;
+    if (watchdog_forced.has_value()) return *watchdog_forced;
     if (enables_with_heartbeat < 0) return false;
     return heartbeats >= static_cast<std::size_t>(enables_with_heartbeat);
   }
@@ -122,16 +130,43 @@ struct Seen {
   std::uint8_t failed = 0;
   std::uint8_t skipped = 0;
   bool warning_e249 = false;
+  int warnings_e249 = 0;
   int incomplete = 0;
   bool done = false;
 };
 
+// FW-S15: the note of the full self-test in the NVS.
+class TestFullNote final : public logic::full_self_test::Note {
+ public:
+  bool write(Result result) override {
+    writes.push_back(result);
+    if (write_fails) return false;
+    stored = result;
+    return true;
+  }
+  bool erase() override {
+    ++erases;
+    if (erase_fails) return false;
+    stored.reset();
+    return true;
+  }
+  std::optional<Result> stored;
+  std::vector<Result> writes;
+  int erases = 0;
+  bool write_fails = false;
+  bool erase_fails = false;
+};
+
 struct Rig {
-  explicit Rig(bool after_power_on = true)
-      : supervisor(driver, recovery, shutdown, note, false), main_switch(after_power_on) {
+  // `full_test`: the start after the reset of the full self-test, with the
+  // result of its note (FW-S15).
+  explicit Rig(bool after_power_on = true, std::optional<Result> full_test = std::nullopt)
+      : supervisor(driver, recovery, shutdown, note, false),
+        main_switch(after_power_on, full_test) {
     EXPECT_TRUE(driver.set_up());
     loop.attach_main_switch(main_switch, enable_pin);
     loop.attach_co2(co2_plan);
+    loop.attach_full_self_test(full_test_logic);
   }
   SimulatedMcp23017 chip;
   Mcp23017 driver{chip};
@@ -147,6 +182,12 @@ struct Rig {
   MainSwitch main_switch;
   Circuit circuit;
   TestCo2Plan co2_plan;
+  TestFullNote full_note;
+  logic::full_self_test::FullSelfTest full_test_logic{full_note};
+  // FW-S15: the cycles in which the full self-test read GPB3 or gave up,
+  // with their time.
+  std::vector<std::pair<std::uint64_t, logic::full_self_test::Step>> full_events;
+  std::uint64_t last_heartbeat_us = 0;
 
   // GPIO15 at every heartbeat, and every change of GPIO15 with the number
   // of heartbeats sent before it.
@@ -171,8 +212,14 @@ struct Rig {
     seen.failed |= ev.failed;
     seen.skipped |= ev.skipped;
     seen.warning_e249 |= ev.enables_without_heartbeats;
+    seen.warnings_e249 += ev.enables_without_heartbeats ? 1 : 0;
     seen.incomplete += ev.incomplete ? 1 : 0;
     seen.done |= ev.done;
+    const auto& full = cycle.full_self_test;
+    if (full.started || full.start_failed || full.read || full.gave_up) {
+      full_events.emplace_back(clock.now, full);
+    }
+    if (cycle.heartbeat) last_heartbeat_us = clock.now;
     return cycle;
   }
   void run_for(std::uint64_t us) {
@@ -1068,4 +1115,362 @@ TEST(MainSwitch, FW_S25_co2_target_is_closed_after_a_write_that_fails_twice) {
   ASSERT_TRUE(c.after_write.main_switch_off);
   EXPECT_FALSE(c.co2_open);
   EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+}
+
+// --- FW-S15, E250: the pause of the full self-test ---------------------------
+
+namespace {
+
+using logic::full_self_test::FullSelfTest;
+
+// FW-S15, E250: GPB3 is read approx. 5 s after the last heartbeat (WD-02,
+// approx. 3 s, plus approx. 2 s).
+constexpr std::uint64_t kFiveSeconds = 5'000'000;
+// FW-S15: without a reset within approx. 45 s the firmware gives up.
+constexpr std::uint64_t kFortyFiveSeconds = 45'000'000;
+// FW-S06: one cycle, approx. 250 ms.
+constexpr std::uint64_t kCycle = 250'000;
+
+// The device in operation, the main switch on, then the trigger. From the
+// trigger on the enable stays there until the test changes it. Returns the
+// time of the last heartbeat before the pause.
+std::uint64_t start_pause(Rig& r) {
+  r.run_until_done();
+  r.run_for(2 * kOneSecond);
+  EXPECT_TRUE(r.main_switch.on());
+  r.circuit.watchdog_forced = true;
+  r.full_test_logic.request();
+  const Cycle c = r.next();
+  EXPECT_TRUE(c.full_self_test.started);
+  EXPECT_FALSE(c.heartbeat);
+  EXPECT_EQ(c.incomplete, logic::control_loop::Incomplete::kFullSelfTest);
+  return r.last_heartbeat_us;
+}
+
+int reads(const Rig& r) {
+  int n = 0;
+  for (const auto& e : r.full_events) n += e.second.read ? 1 : 0;
+  return n;
+}
+
+const logic::full_self_test::Step* find(const Rig& r, bool gave_up) {
+  for (const auto& e : r.full_events) {
+    if (gave_up ? e.second.gave_up : e.second.read) return &e.second;
+  }
+  return nullptr;
+}
+
+std::uint64_t time_of(const Rig& r, bool gave_up) {
+  for (const auto& e : r.full_events) {
+    if (gave_up ? e.second.gave_up : e.second.read) return e.first;
+  }
+  return 0;
+}
+
+}  // namespace
+
+TEST(FullSelfTest, FW_S15_gpb3_is_read_once_approx_5_s_after_the_last_heartbeat_not_earlier) {
+  Rig r;
+  const std::uint64_t last = start_pause(r);
+  const std::size_t sent = r.circuit.heartbeats;
+  // The enable is still there up to 4.9 s into the pause: no read, no
+  // warning before the time.
+  while (r.loop.next_cycle_us() < last + kFiveSeconds - 100'000) {
+    const Cycle c = r.next();
+    EXPECT_FALSE(c.full_self_test.read) << r.clock.now;
+    EXPECT_FALSE(c.heartbeat);
+    EXPECT_FALSE(c.main_switch.enables_without_heartbeats);
+  }
+  r.circuit.watchdog_forced = false;
+  r.run_for(10 * kOneSecond);
+  EXPECT_EQ(reads(r), 1);
+  EXPECT_GE(time_of(r, false), last + kFiveSeconds);
+  EXPECT_LE(time_of(r, false), last + kFiveSeconds + kCycle);
+  ASSERT_NE(find(r, false), nullptr);
+  EXPECT_EQ(find(r, false)->result, Result::kNotEnabled);
+  EXPECT_TRUE(find(r, false)->result_written);
+  EXPECT_EQ(r.full_note.writes, (std::vector<Result>{Result::kNone, Result::kNotEnabled}));
+  EXPECT_EQ(r.circuit.heartbeats, sent);  // the heartbeats stay held back
+  EXPECT_EQ(r.seen.warnings_e249, 0);
+}
+
+TEST(FullSelfTest, FW_S15_enabled_at_the_read_goes_into_the_note_and_heartbeats_stay_held) {
+  Rig r;
+  // A program that keeps the enable (E250): start_pause() holds it.
+  const std::uint64_t last = start_pause(r);
+  const std::size_t sent = r.circuit.heartbeats;
+  while (r.clock.now < last + kFortyFiveSeconds - kOneSecond) r.next();
+  EXPECT_EQ(reads(r), 1);
+  EXPECT_EQ(r.full_note.stored, Result::kEnabled);
+  EXPECT_EQ(r.circuit.heartbeats, sent);
+  EXPECT_EQ(find(r, true), nullptr);
+  // In the pause itself no warning: it comes after the restart.
+  EXPECT_EQ(r.seen.warnings_e249, 0);
+}
+
+TEST(FullSelfTest, FW_S15_no_reset_within_45_s_with_enabled_gives_both_warnings) {
+  Rig r;
+  const std::uint64_t last = start_pause(r);
+  const std::size_t sent = r.circuit.heartbeats;
+  r.run_for(kFortyFiveSeconds + kOneSecond);
+  const auto* gave_up = find(r, true);
+  ASSERT_NE(gave_up, nullptr);
+  EXPECT_GE(time_of(r, true), last + kFortyFiveSeconds);
+  EXPECT_LE(time_of(r, true), last + kFortyFiveSeconds + kCycle);
+  EXPECT_TRUE(gave_up->enables_without_heartbeats);
+  EXPECT_FALSE(gave_up->incomplete);
+  EXPECT_TRUE(gave_up->note_deleted);
+  EXPECT_FALSE(r.full_note.stored.has_value());
+  // Heartbeats again from the cycle that gives up on.
+  EXPECT_GT(r.circuit.heartbeats, sent);
+  EXPECT_FALSE(r.full_test_logic.running());
+}
+
+TEST(FullSelfTest, FW_S15_no_reset_with_not_read_gives_the_warning_and_the_log_entry) {
+  // Without the enable before the pause (here: a watchdog that never
+  // enables) WD-02 cannot be checked.
+  Rig r;
+  r.circuit.enables_with_heartbeat = -1;
+  r.run_for(4 * kOneSecond);
+  r.full_test_logic.request();
+  r.run_for(kFortyFiveSeconds + 2 * kOneSecond);
+  ASSERT_NE(find(r, false), nullptr);
+  EXPECT_EQ(find(r, false)->result, Result::kNotRead);
+  const auto* gave_up = find(r, true);
+  ASSERT_NE(gave_up, nullptr);
+  EXPECT_FALSE(gave_up->enables_without_heartbeats);
+  EXPECT_TRUE(gave_up->incomplete);
+}
+
+TEST(FullSelfTest, FW_S15_no_reset_with_not_enabled_gives_only_the_warning) {
+  Rig r;
+  start_pause(r);
+  r.run_for(3 * kOneSecond);
+  r.circuit.watchdog_forced = false;  // WD-02: off after approx. 3 s
+  r.run_for(kFortyFiveSeconds);
+  const auto* gave_up = find(r, true);
+  ASSERT_NE(gave_up, nullptr);
+  EXPECT_EQ(gave_up->result, Result::kNotEnabled);
+  EXPECT_FALSE(gave_up->enables_without_heartbeats);
+  EXPECT_FALSE(gave_up->incomplete);
+}
+
+TEST(FullSelfTest, FW_S15_i2c_error_at_the_read_gives_not_read) {
+  TestFullNote note;
+  FullSelfTest t(note);
+  t.request();
+  const std::uint64_t last = 750'000;
+  EXPECT_TRUE(t.cycle(1'000'000, last, true).started);
+  for (std::uint64_t now = 1'250'000; now < last + kFiveSeconds; now += kCycle) {
+    const auto s = t.cycle(now, last, true);
+    EXPECT_TRUE(s.hold);
+    EXPECT_FALSE(s.read);
+  }
+  const auto s = t.cycle(last + kFiveSeconds, last, std::nullopt);
+  EXPECT_TRUE(s.read);
+  EXPECT_EQ(s.result, Result::kNotRead);
+  EXPECT_EQ(note.stored, Result::kNotRead);
+}
+
+TEST(FullSelfTest, FW_S15_gpb3_not_enabled_before_the_pause_gives_not_read) {
+  for (const std::optional<bool> before : {std::optional<bool>(false), std::optional<bool>()}) {
+    TestFullNote note;
+    FullSelfTest t(note);
+    t.request();
+    t.cycle(1'000'000, 750'000, before);
+    const auto s = t.cycle(750'000 + kFiveSeconds, 750'000, false);
+    EXPECT_TRUE(s.read);
+    EXPECT_EQ(s.result, Result::kNotRead) << before.has_value();
+  }
+}
+
+TEST(FullSelfTest, FW_S15_reads_exactly_once) {
+  TestFullNote note;
+  FullSelfTest t(note);
+  t.request();
+  t.cycle(1'000'000, 750'000, true);
+  int n = 0;
+  for (std::uint64_t now = 1'250'000; now < 40'000'000; now += kCycle) {
+    n += t.cycle(now, 750'000, (now / kCycle) % 2 == 0).read ? 1 : 0;
+  }
+  EXPECT_EQ(n, 1);
+  EXPECT_EQ(note.writes.size(), 2u);
+}
+
+TEST(FullSelfTest, FW_S15_note_that_cannot_be_written_starts_no_pause) {
+  TestFullNote note;
+  note.write_fails = true;
+  FullSelfTest t(note);
+  t.request();
+  const auto s = t.cycle(1'000'000, 750'000, true);
+  EXPECT_TRUE(s.start_failed);
+  EXPECT_FALSE(s.started);
+  EXPECT_FALSE(s.hold);
+  EXPECT_FALSE(t.running());
+  // Nothing more without a new trigger.
+  EXPECT_FALSE(t.cycle(1'250'000, 750'000, true).start_failed);
+}
+
+TEST(FullSelfTest, FW_S15_result_that_cannot_be_written_leaves_the_note_without_result) {
+  TestFullNote note;
+  FullSelfTest t(note);
+  t.request();
+  t.cycle(1'000'000, 750'000, true);
+  note.write_fails = true;
+  const auto s = t.cycle(750'000 + kFiveSeconds, 750'000, false);
+  EXPECT_TRUE(s.read);
+  EXPECT_FALSE(s.result_written);
+  EXPECT_EQ(note.stored, Result::kNone);
+  EXPECT_TRUE(t.cycle(750'000 + kFiveSeconds + kCycle, 750'000, false).hold);
+}
+
+TEST(FullSelfTest, FW_S15_trigger_while_running_is_ignored) {
+  TestFullNote note;
+  FullSelfTest t(note);
+  t.request();
+  t.cycle(1'000'000, 750'000, true);
+  t.request();
+  std::uint64_t now = 1'250'000;
+  int started = 0;
+  bool gave_up = false;
+  for (; !gave_up; now += kCycle) {
+    const auto s = t.cycle(now, 750'000, false);
+    started += s.started ? 1 : 0;
+    gave_up = s.gave_up;
+  }
+  EXPECT_EQ(started, 0);
+  EXPECT_FALSE(t.running());
+  EXPECT_FALSE(t.cycle(now, now - kCycle, true).started);
+  EXPECT_EQ(note.erases, 1);
+}
+
+TEST(FullSelfTest, FW_S15_note_that_cannot_be_deleted_is_reported) {
+  TestFullNote note;
+  note.erase_fails = true;
+  FullSelfTest t(note);
+  t.request();
+  t.cycle(1'000'000, 750'000, true);
+  t.cycle(750'000 + kFiveSeconds, 750'000, false);
+  const auto s = t.cycle(750'000 + kFortyFiveSeconds, 750'000, false);
+  EXPECT_TRUE(s.gave_up);
+  EXPECT_FALSE(s.note_deleted);
+  EXPECT_FALSE(s.hold);
+}
+
+TEST(FullSelfTest, FW_S15_without_a_heartbeat_yet_counts_from_the_start) {
+  TestFullNote note;
+  FullSelfTest t(note);
+  t.request();
+  t.cycle(2'000'000, std::nullopt, true);
+  EXPECT_FALSE(t.cycle(2'000'000 + kFiveSeconds - kCycle, std::nullopt, false).read);
+  EXPECT_TRUE(t.cycle(2'000'000 + kFiveSeconds, std::nullopt, false).read);
+}
+
+// --- FW-S15, E249, E250: the start after the reset ---------------------------
+
+TEST(FullSelfTest, FW_S15_note_enabled_gives_the_warning_after_the_restart_without_log_entry) {
+  Rig r(/*after_power_on=*/true, Result::kEnabled);
+  r.run_until_done();
+  EXPECT_EQ(r.seen.warnings_e249, 1);
+  EXPECT_EQ(r.seen.incomplete, 0);
+  EXPECT_EQ(r.seen.passed, kAllSteps);  // all five steps run
+}
+
+TEST(FullSelfTest, FW_S15_note_not_enabled_gives_no_warning) {
+  Rig r(/*after_power_on=*/true, Result::kNotEnabled);
+  r.run_until_done();
+  EXPECT_EQ(r.seen.warnings_e249, 0);
+  EXPECT_EQ(r.seen.incomplete, 0);
+  EXPECT_EQ(r.seen.passed, kAllSteps);
+}
+
+TEST(FullSelfTest, FW_S15_note_not_read_or_without_result_gives_the_log_entry) {
+  for (const Result result : {Result::kNotRead, Result::kNone}) {
+    Rig r(/*after_power_on=*/true, result);
+    r.run_until_done();
+    EXPECT_EQ(r.seen.warnings_e249, 0);
+    EXPECT_EQ(r.seen.incomplete, 1);
+    EXPECT_EQ(r.seen.passed, kAllSteps);
+  }
+}
+
+TEST(FullSelfTest, FW_S15_enabled_in_the_pause_and_before_the_first_heartbeat_warn_once) {
+  for (const bool power_on : {true, false}) {
+    Rig r(power_on, Result::kEnabled);
+    r.circuit.enables_with_heartbeat = 0;
+    r.run_until_done();
+    EXPECT_EQ(r.seen.warnings_e249, 1) << power_on;
+    EXPECT_EQ(r.seen.incomplete, 0) << power_on;
+  }
+}
+
+TEST(FullSelfTest, FW_S15_enabled_before_the_first_heartbeat_runs_step_1_not_step_2) {
+  // The reset reason is not power-on: the warning comes all the same.
+  Rig r(/*after_power_on=*/false, Result::kNotEnabled);
+  r.circuit.enables_with_heartbeat = 0;
+  r.run_until_done();
+  EXPECT_EQ(r.seen.warnings_e249, 1);
+  EXPECT_EQ(r.seen.incomplete, 0);  // the warning stands in for it
+  EXPECT_EQ(r.seen.passed, kAllSteps & ~step_bit(2));
+  EXPECT_EQ(r.seen.skipped, step_bit(2));
+  // GPIO15 stays off until step 4: on (4), off (5), on.
+  ASSERT_EQ(r.gpio15_changes.size(), 3u);
+  EXPECT_TRUE(r.gpio15_changes[0].on);
+}
+
+TEST(FullSelfTest, FW_S15_enabled_before_the_first_heartbeat_step_1_finds_q2_shorted) {
+  // GPIO15 off with the watchdog enabling: +12V_SW up means Q2 (or Q1)
+  // shorted. Step 1 fails, step 2 is left out without the log entry.
+  Rig r(/*after_power_on=*/false, Result::kNotEnabled);
+  r.circuit.enables_with_heartbeat = 0;
+  r.circuit.q2_short = true;
+  r.run_until_done();
+  EXPECT_TRUE(r.seen.failed & step_bit(1));
+  EXPECT_EQ(r.seen.skipped, step_bit(2));
+  EXPECT_EQ(r.seen.warnings_e249, 1);
+  EXPECT_EQ(r.seen.incomplete, 0);
+}
+
+TEST(FullSelfTest, FW_S15_without_enable_step_2_runs_as_usual) {
+  Rig r(/*after_power_on=*/true, Result::kNotEnabled);
+  r.run_until_done();
+  ASSERT_EQ(r.gpio15_changes.size(), 5u);
+  EXPECT_LE(r.gpio15_changes[0].heartbeats, 1u);
+}
+
+TEST(FullSelfTest, FW_S15_enabled_before_the_first_heartbeat_with_a_locked_main_switch_gpio15_stays_off) {
+  MainSwitch m(/*after_power_on=*/false, Result::kNotEnabled);
+  logic::main_switch::Inputs in;
+  in.watchdog_enables = true;
+  in.voltage_behind = false;
+  in.locked = true;
+  int warnings = 0;
+  std::uint8_t passed = 0;
+  for (int i = 0; i < 200; ++i) {
+    in.now_us = static_cast<std::uint64_t>(i) * 250'000;
+    in.heartbeats_sent = static_cast<std::uint32_t>(i);
+    in.first_heartbeat_us = 250'000;
+    const auto out = m.update(in);
+    warnings += out.events.enables_without_heartbeats ? 1 : 0;
+    passed |= out.events.passed;
+    EXPECT_FALSE(out.enable) << i;
+  }
+  EXPECT_EQ(warnings, 1);
+  EXPECT_EQ(passed, step_bit(1));  // step 1 runs
+  EXPECT_FALSE(m.on());
+}
+
+TEST(FullSelfTest, FW_S15_enabled_after_the_first_heartbeat_leaves_out_step_2_with_the_log_entry) {
+  // Step 1 always runs; step 2 would switch the main switch on with an
+  // enabling watchdog. No warning: not before the first heartbeat.
+  MainSwitch m(/*after_power_on=*/true, Result::kNotEnabled);
+  m.update(unusable(0));
+  const auto out = m.update(reading(1, true, false));
+  EXPECT_FALSE(out.events.enables_without_heartbeats);
+  EXPECT_TRUE(out.events.passed & step_bit(1));
+  EXPECT_EQ(out.events.skipped, step_bit(2));
+  EXPECT_TRUE(out.events.incomplete);
+  // With the enable step 3 follows at once (it passes in the same call), and
+  // GPIO15 goes on only for step 4.
+  EXPECT_TRUE(out.events.passed & step_bit(3));
 }

@@ -8,6 +8,7 @@
 #include <cstring>
 #include <sys/time.h>
 
+#include "control_loop.h"
 #include "day_plan.h"
 #include "driver/gpio.h"
 #include "driver/i2c_master.h"
@@ -45,6 +46,9 @@ constexpr const char* kNvsNamespace = "rtc";
 constexpr const char* kNvsReminderKey = "coin_cell";
 // The console command for the entry "coin cell replaced" (WA-E02, until M7).
 constexpr const char* kCommand = "coin_cell_replaced";
+// FW-S15: the console command that starts the full self-test (until its page
+// in the component test, E143).
+constexpr const char* kFullSelfTestCommand = "full_self_test";
 
 std::uint64_t uptime_ms() {
   return static_cast<std::uint64_t>(esp_timer_get_time() / 1000);
@@ -257,6 +261,12 @@ void console_task(void*) {
       logic::ConsoleLine line(uptime_ms(), "rtc", "coin_cell_replaced");
       line.add("reminder", static_cast<std::int64_t>(g_state.reminder_active()))
           .add("nvs", static_cast<std::int64_t>(g_store.ok));
+      print_line(line);
+    } else if (!too_long && std::strcmp(buffer, kFullSelfTestCommand) == 0) {
+      // FW-S15: the trigger of the full self-test until its page in the
+      // component test. The loop starts it with its next cycle.
+      control_loop::request_full_self_test();
+      logic::ConsoleLine line(uptime_ms(), "fullselftest", "request");
       print_line(line);
     } else if (!too_long) {
       day_plan::command(buffer);

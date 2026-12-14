@@ -18,7 +18,14 @@
 // holds GPIO15 on only in a cycle that sends at most the second heartbeat,
 // and switches it off in the next cycle before its heartbeat.
 //
-// Not here yet: the full self-test (FW-S15, E250, #342 part 2), the alarm
+// After the reset of the full self-test (FW-S15, E249, E250) the start mode
+// "full test" runs step 1 always, also when GPB3 shows "enabled": then step
+// 2 is left out and the warning "Watchdog enables without heartbeats" comes
+// with every reset reason, in place of the log entry. The result of the note
+// gives the warning ("enabled") or the log entry ("not read", no result) in
+// the first call. The pause before the reset is logic/full_self_test.h.
+//
+// Not here yet: the alarm
 // and the way back of "Watchdog does not enable" (FW-S11, #343), the note
 // "enable in progress" and the lock (FW-S19, FW-S57, #344): `locked` is an
 // input that is false until then.
@@ -29,6 +36,8 @@
 
 #include <cstdint>
 #include <optional>
+
+#include "logic/full_self_test.h"
 
 namespace logic::main_switch {
 
@@ -119,8 +128,12 @@ struct Output {
 class MainSwitch {
  public:
   // `after_power_on`: the reset reason of this start is power-on
-  // (ESP_RST_POWERON, E152, E249).
-  explicit MainSwitch(bool after_power_on) : after_power_on_(after_power_on) {}
+  // (ESP_RST_POWERON, E152, E249). `full_test`: the note of the full
+  // self-test was there at this start, with its result (FW-S15, E250); empty
+  // for a start without it.
+  explicit MainSwitch(bool after_power_on,
+                      std::optional<full_self_test::Result> full_test = std::nullopt)
+      : after_power_on_(after_power_on), full_test_(full_test) {}
 
   Output update(const Inputs& in);
 
@@ -147,6 +160,13 @@ class MainSwitch {
   void track_on(const Inputs& in, bool enable, Events& ev);
 
   bool after_power_on_;
+  std::optional<full_self_test::Result> full_test_;
+  bool first_update_ = true;
+  // FW-S15, E249: in the full test GPB3 showed "enabled" in step 1, so step
+  // 2 is left out; `full_warning_stands_in_` when that was before the first
+  // heartbeat, where the warning stands in for the log entry.
+  bool full_no_step2_ = false;
+  bool full_warning_stands_in_ = false;
   State state_ = State::kStep1;
   std::uint64_t since_us_ = 0;  // start of the wait in steps 3 and 5
   bool on_ = false;

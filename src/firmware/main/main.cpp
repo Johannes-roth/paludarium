@@ -6,7 +6,8 @@
 // Then the control loop runs: in every cycle it reads the MCP23017 (FW-S27),
 // sets the outputs and sends the heartbeat on GPIO16 (FW-S06). At the
 // start it tests the main switch in the five steps of MA3 and then switches
-// GPIO15 on (FW-S13, FW-S14). The CO2 valve opens within the CO2 time of the
+// GPIO15 on (FW-S13, FW-S14); the console command `full_self_test` starts
+// the full self-test with the reset by the watchdog (FW-S15). The CO2 valve opens within the CO2 time of the
 // day plan while the main switch is on (FW-O01, FW-O02); no other load is
 // switched on yet. A task writes
 // the line of the start again when a computer connects to the USB port
@@ -21,6 +22,7 @@
 // and restarts (README "MCP23017 test").
 
 #include <cstdio>
+#include <optional>
 #include <string_view>
 
 #include "driver/usb_serial_jtag.h"
@@ -35,6 +37,7 @@
 #include "freertos/task.h"
 #include "control_loop.h"
 #include "day_plan.h"
+#include "full_self_test_note.h"
 #include "logic/console_line.h"
 #include "matrix.h"
 #include "mcp23017.h"
@@ -154,6 +157,11 @@ extern "C" void app_main(void) {
   // FW-S25: the note of a reset that FW-S25 asked for, read once and
   // deleted, before the loop needs it. It counts in `heartbeat first`.
   [[maybe_unused]] const bool i2c_note = restart_note::take();
+  // FW-S15: the note of the full self-test, read once and deleted: the
+  // start after its reset runs the full test, and the restart is planned
+  // (FW-S21, E255 (3)).
+  [[maybe_unused]] const std::optional<logic::full_self_test::Result> full_test_note =
+      full_self_test_note::take();
 
   // FW-S23: whether this firmware is new after an update and waits for its
   // check. Before the loop, whose cycles decide it.
@@ -170,7 +178,7 @@ extern "C" void app_main(void) {
   // its load to show FW-S08 (README). Not in the MCP23017 test: it uses the
   // driver itself and restarts on purpose.
 #ifndef CONFIG_PAL_MCP23017_TEST
-  control_loop::start(i2c_note, esp_reset_reason() == ESP_RST_POWERON);
+  control_loop::start(i2c_note, esp_reset_reason() == ESP_RST_POWERON, full_test_note);
 #endif
 
   // Lowest priority above idle: the line can wait, nothing else may. The
@@ -187,7 +195,7 @@ extern "C" void app_main(void) {
   // time stored approx. every minute (E255). Not in the MCP23017 test, which
   // restarts on purpose every few seconds.
 #ifndef CONFIG_PAL_MCP23017_TEST
-  restart_notice::start(i2c_note);
+  restart_notice::start(i2c_note, full_test_note.has_value());
 #endif
   // FW-O01, FW-O02: the day plan and with it the CO2 valve, after the clock.
   // Normal firmware only: the tests drive no load by the plan.
