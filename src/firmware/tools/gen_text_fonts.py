@@ -11,8 +11,9 @@ by hand.
     python3 src/firmware/tools/gen_text_fonts.py          write the header
     python3 src/firmware/tools/gen_text_fonts.py --check  exit 1 if it is not current
 
-Kept are printable ASCII (32 to 126) and the degree sign; a character a font
-does not have is drawn as "?" by the firmware.
+Kept are printable ASCII (32 to 126) and the degree sign. A font without small
+letters gets its capitals in their place, as in js/fonts.js; any other
+character a font does not have is drawn as "?" by the firmware.
 
 Standard library only, runs from any folder.
 """
@@ -58,6 +59,11 @@ def read_font(path):
         if len({len(r) for r in rows}) != 1:
             sys.exit(f"{path.name}: {ch!r} has rows of different width")
         widths.add(len(rows[0]))
+    # As js/fonts.js (glyph): a font without small letters draws them as capitals.
+    if not any(chr(c) in glyphs for c in range(ord("a"), ord("z") + 1)):
+        for c in range(ord("a"), ord("z") + 1):
+            if chr(c).upper() in glyphs:
+                glyphs[chr(c)] = glyphs[chr(c).upper()]
     if max(widths) > 8:
         sys.exit(f"{path.name}: a glyph is wider than 8 pixels")
     return meta, glyphs

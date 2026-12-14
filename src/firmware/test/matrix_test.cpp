@@ -412,6 +412,12 @@ TEST(MatrixTextTest, Issue291_unknown_characters_are_a_question_mark_and_degree_
       EXPECT_EQ(hash.get(x, y), question.get(x, y));
       EXPECT_EQ(control.get(x, y), question.get(x, y));
     }
+  // A font without small letters draws them as capitals (js/fonts.js, glyph).
+  Frame lower, upper;
+  draw_text(0, "abz", 0, 0, Rgb{255, 255, 255}, lower);
+  draw_text(0, "ABZ", 0, 0, Rgb{255, 255, 255}, upper);
+  for (int x = 0; x < kWidth; ++x)
+    for (int y = 0; y < 8; ++y) EXPECT_EQ(lower.get(x, y), upper.get(x, y));
   // UTF-8 "°" is one character with the degree glyph, not two unknown ones.
   Frame degree;
   const TextGlyph& g = kTextFonts[2].glyphs[kTextDegreeIndex];
@@ -438,15 +444,16 @@ TEST(MatrixTextTest, E228_text_test_uses_the_three_ui_states_of_the_prototype) {
         EXPECT_EQ(c, (Rgb{kUiStateValues[level], kUiStateValues[level], kUiStateValues[level]}));
       }
   }
-  // Level 3: line by line 255, 194, 122. Fixed 5x7: lines 8 rows apart from y = 1.
+  // Level 3: line by line 255, 194, 122, then again. Fixed 5x7: lines 8 rows
+  // apart from y = 1, the fourth (y = 25 to 31) just fits.
   Frame f;
   draw_text_test(2, 0, 3, f);
-  for (int line = 0; line < 3; ++line) {
+  for (int line = 0; line < 4; ++line) {
     std::set<std::uint8_t> values;
     for (int y = 1 + 8 * line; y < 1 + 8 * line + 7; ++y)
       for (int x = 0; x < kWidth; ++x)
         if (f.get(x, y).r != 0) values.insert(f.get(x, y).r);
-    EXPECT_EQ(values, std::set<std::uint8_t>{kUiStateValues[line]}) << "line " << line;
+    EXPECT_EQ(values, std::set<std::uint8_t>{kUiStateValues[line % 3]}) << "line " << line;
   }
 }
 
