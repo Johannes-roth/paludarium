@@ -28,6 +28,6 @@ Change nothing: no edit in the checkout, no commit, no push, no merge, no commen
 In German, short, without praise and without a summary of the PR:
 
 - **Urteil:** “Merge: ja” or “Merge: nein”. “Ja” only without a finding a) or b).
-- **Funde,** sorted by a) must be fixed before the merge, b) should be fixed, c) remark only. Each with file and line, what is wrong (for code: which input or sequence leads to which wrong behavior), a proposal, and “sicher” or “unsicher”. Report uncertain findings too, marked as such: leaving one out costs more than checking it. A finding that reopens a decided point names the new reason (E159 (3)).
+- **Funde,** sorted by a) must be fixed before the merge, b) should be fixed, c) remark only. Each with file and line, what is wrong (for code: which input or sequence leads to which wrong behavior), a proposal, and “sicher” or “unsicher”. Report uncertain findings too, marked as such: leaving one out costs more than checking it. A finding that reopens a decided point names the new reason (E159 (3)). Weigh each finding by guiding principle 7 in `project/overview.md` (“Stay reasonable”): a case that needs several unlikely faults at once, or has a safe outcome, is at most c); say so.
 - **Geprüft:** the requirement rows you read, the commands you ran with their results, the breaks of step 6 and which test caught each.
 - **Nicht geprüft:** what you could not check, and why.
