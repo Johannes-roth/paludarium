@@ -193,8 +193,7 @@
     "bottom": [
       "X15",
       "X16",
-      "X20",
-      "X21"
+      "X20"
     ]
   },
   "outside": {
@@ -524,11 +523,7 @@
     },
     "X20": {
       "type": "jack",
-      "sub": "Heater 1"
-    },
-    "X21": {
-      "type": "jack",
-      "sub": "Heater 2"
+      "sub": "Heater"
     },
     "HEATER": {
       "type": "heater",
@@ -537,7 +532,7 @@
       "sub": "Nissō, 12 V",
       "prio": "6",
       "external": true,
-      "info": "Stage 2 of the temperature plan. One gate for both heaters (E97).",
+      "info": "Stage 2 of the temperature plan. One heater (E270).",
       "docs": "hardware_design/actuators/heating.md"
     },
     "U12": {
@@ -841,12 +836,6 @@
     },
     {
       "from": "X20",
-      "to": "HEATER",
-      "label": "Barrel connector, size per the Nissō",
-      "prio": "6"
-    },
-    {
-      "from": "X21",
       "to": "HEATER",
       "label": "Barrel connector, size per the Nissō",
       "prio": "6"

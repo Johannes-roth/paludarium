@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-15
+
+- **Decided** (user, 15.12.2026, issue #217, stage 1 of the temperature plan): [E270](decisions.md), one Nissō instead of 1–2 (a second one as the spare), output socket X21 dropped, F3 3.15 A time-delay instead of 5 A from the spares of F1 and F5; the result of the test heater is in [heating](../hardware_design/actuators/heating.md#result-of-stage-1), the [project plan](project_plan.md) marks stage 1 as done; [connection table](../hardware_design/connection_table.md) (A14, F3, G33–G36, X20), the [assembly plan](../hardware_design/assembly_plan/README.md), [power_supply](../hardware_design/power_supply.md), [overview](../hardware_design/overview.md), [watchdog_main_switch](../hardware_design/watchdog_main_switch.md), [FW-C03](../software_design/requirements/firmware.md#fw-c03), [control](../software_design/firmware/control.md), the [glossary](glossary.md) and the [order list](../hardware_design/procurement/order_list.md) (Prio 6 without F3 and X21) follow, E71 and E97 note the change; the items “One or two heaters?” and “Stage 1, test heater” are gone from [open_questions](open_questions.md).
+
 ## 2026-12-14
 
 - **Decided** (Claude within the concept, issue #343): [E269](decisions.md), until M6 “Re-enable” is triggered by a short press of the encoder while the page with the cause and the button “Re-enable” is shown, no long press (V42), not from the web app or the console; [FW-S12](../software_design/requirements/firmware.md#fw-s12) names it.

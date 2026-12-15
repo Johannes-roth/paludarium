@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Power supply with the external PSU, current demand of the 12 V rail and fusing of every branch with values, form factor and interaction with the PSU.
-decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234]
+decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234, E270]
 ---
 # Power supply
 
@@ -47,7 +47,7 @@ Maximum values per branch, measured at the 12 V input:
 |---|---|---|---|
 | F1 · 5 V circuit | ESP32 (peak 0.35 A when transmitting over Wi-Fi), matrix (measured at most 0.89 A at 4 bits, 0.74 A at the 8 bits of the firmware, approx. 0.95 A at all 32 OE clocks, no current limit in the firmware, E234; 2 A as the design value for a panel that draws more, [led_matrix](display_and_controls/led_matrix.md)), circulation pump (0.6 A), rest approx. 0.25 A (sensors, level shifter, watchdog, piezo). Together at 5 V: usually approx. 0.6 A, with the measured matrix up to approx. 2.2 A, with the design value up to 3.2 A. Efficiency of the buck approx. 90 % | usually 0.3 A, with the measured matrix approx. 1 A, with the design value 1.5 A | 3 A |
 | F2 · Peltier + fan | AQ-75C (75 W according to the nameplate) + Noctua | 6.5 A | 10 A |
-| F3 · Heater | 1–2× Nissō Super Mini 20 W (E71) | 1.7 / 3.3 A | 5 A |
+| F3 · Heater | one Nissō Super Mini 20 W (E71, E270) | 1.7 A | 3.15 A |
 | F4 · Fogger | Mistflow 24 V / 1 A via boost, with converter loss approx. 27 W | 2.2 A | 4 A |
 | F5 · Pump buck | DFR0523: motor 5 W at 6 V, driver up to 1.8 A (datasheet). Per pump usually approx. 0.5 A, at most 1.0 A | one 1.0 A, both 2.0 A | 3.15 A |
 | F6 · CO2 valve | estimated, measured with the checklist in [co2](actuators/co2.md) | 0.45 A | 2 A |
@@ -56,7 +56,7 @@ Maximum values per branch, measured at the 12 V input:
 |---|---|---|---|
 | **Summer, worst case** | Peltier, fogger, CO2, both pumps, 5 V circuit without cap | **approx. 12.7 A** (84 % of 15 A) | approx. 11.2 A |
 | Summer, usual | Peltier, CO2, 5 V circuit with cap, fogger at times | approx. 8.2 A, with fogger 10.4 A | approx. 7.0 / 9.2 A |
-| Winter, worst case | 2 heaters, fogger, CO2, both pumps, 5 V circuit without cap | approx. 9.5 A | approx. 8.0 A |
+| Winter, worst case | heater, fogger, CO2, both pumps, 5 V circuit without cap | approx. 7.9 A | approx. 6.4 A |
 
 - **Heater and Peltier never run at the same time** (interlock, [control](../software_design/firmware/control.md)). Peltier heating (stage 4) draws as much as cooling.
 - **The power supply is enough without load management:** Even the worst case stays below the rated current of 15 A (approx. 2.3 A reserve) and all the more below the overload limit of 105 % (15.75 A). It is also unlikely, because both dosing pumps rarely run at the same time as a fog session.
@@ -82,7 +82,7 @@ Input socket (wiring up to here and up to the branch fuses for 20 A)
    │               └─ F8 2.5 A F ► matrix
    └─ Main switch SUP53P06-20-E3
          ├─ F2 10 A ──► D4184 (stage 3), BTS7960 (from stage 4) → Peltier + fan
-         ├─ F3  5 A ──► D4184 → heater (1–2×)
+         ├─ F3  3 A ──► D4184 → heater
          ├─ F4  4 A ──► U13 → D4184 → boost 24 V → fogger
          ├─ F5  3 A ──► pump buck → ATO / fertilizer
          └─ F6  2 A ──► D4184 → CO2 valve
@@ -98,7 +98,7 @@ The branch fuses must sit **behind** the main switch. A single switch cannot swi
 |---|---|---|---|---|
 | F1 | 5 V buck | usually approx. 0.3 A, with the measured matrix up to approx. 1 A, with the design value up to 1.5 A | 3 A (or 3.15 A) | up to 50 % |
 | F2 | Peltier + fan | 6.5 A | 10 A | 65 % |
-| F3 | Heater | 1.7 A (one), 3.3 A (two) | 5 A | 33–67 % |
+| F3 | Heater | 1.7 A | 3.15 A (E270) | 54 % |
 | F4 | Fogger | approx. 2.2 A | 4 A | 55 % |
 | F5 | Pump buck | one pump up to 1.0 A, both up to 2.0 A | 3 A (or 3.15 A) | up to 67 % |
 | F6 | CO2 valve | approx. 0.45 A | 2 A (after measurement possibly 1 A) | |

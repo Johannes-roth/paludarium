@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189]
+decisions: [E72, E97, E270, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189]
 ---
 # Project plan
 
@@ -86,21 +86,19 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 
 | Stage | Cooling | Heating | What it clarifies |
 |---|---|---|---|
-| **1** | none | a normal, low-cost 20 W heater (230 V, approx. €10), independent of the device | Are 20 W enough? |
-| **2** | none | 1 or 2 Nissō Super Mini 20 W, switched by the device (E71) | Heating in the target design |
+| **1** | none | a normal, low-cost 20 W heater (230 V), independent of the device | Are 20 W enough? **Done:** yes (E270) |
+| **2** | none | one Nissō Super Mini 20 W, switched by the device (E71, E270) | Heating in the target design |
 | **3** | Peltier cooler (AQ-75C), converted, cooling only | Nissō, alternating with the cooler | Cooling in summer |
 | **4** | Peltier with H-bridge | Peltier heating by reversing the polarity, to be tested | Does Peltier heating replace the Nissō? |
 
-### Stage 1: Test with a low-cost heater
+### Stage 1: Test with a low-cost heater (done)
 
-- A normal 230 V aquarium heater with approx. 20 W, adjustable if possible. It is **not** connected to the device, but controls itself.
-- It sits where the Nissō will sit later (passage between K1 and K2), if it fits in.
-- **Measure:** the water temperature with a thermometer, from hardware Prio 4 on also with the DS18B20 of the device. A plug-in energy meter helps: consumption per day divided by 24 hours gives the mean heat demand in watts.
-- **Result:** If it holds the tank even on cold days and after a water change in a reasonable time, **one** Nissō is enough. Otherwise it will be two. The estimate in [heating](../hardware_design/actuators/heating.md) expects a demand of approx. 10–13 W in continuous operation.
+- **Done** (user, 15.12.2026, issue [#217](https://github.com/Johannes-roth/paludarium/issues/217)): a 230 V heater with 20 W held the tank at 23 °C in the cool bedroom. **One** Nissō is enough (E270). Heater, measurement and what follows are in [heating](../hardware_design/actuators/heating.md#result-of-stage-1).
+- Later the on-time from the log shows the real heat demand ([control](../software_design/firmware/control.md)).
 
 ### Stage 2: Install the Nissō
 
-- 1 or 2 Nissō Super Mini 20 W (or the identical MINEHO), depending on the result of stage 1. Best order two, otherwise the second one is the spare.
+- One Nissō Super Mini 20 W (or the identical MINEHO), E270. Order two, the second one is the spare.
 - **Requires “Control the temperature” (hardware Prio 6):** Without the device, the Nissō would heat to its fixed 26 °C, which is too warm for the Caridina (the shrimp in the tank). The device therefore switches it via D4184 and controls to approx. 22 °C.
 - From here on the interlocks from [control](../software_design/firmware/control.md) apply: heating only while the circulation pump runs, heating disabled when the temperature probes disagree, on-time logged.
 
@@ -108,7 +106,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 
 - Convert the AQ-75C following the conversion plan in [cooling](../hardware_design/actuators/cooling.md#plan): before that, run it once in its original state as a reference, original controller out, Noctua fan in, cold block and heat sink into our own enclosure.
 - **Still without H-bridge, so cooling only.** The Peltier is switched on and off in one direction, via a D4184 on F2 (E97). Whether 3.3 V at the gate is enough is open ([open_questions](open_questions.md)).
-- The cooler cools in summer, the Nissō heat in winter. Both work alternately and never at the same time.
+- The cooler cools in summer, the Nissō heats in winter. Both work alternately and never at the same time.
 - Fan control, heat-sink sensor and tach monitoring already belong to this stage ([cooling](../hardware_design/actuators/cooling.md), “Electrics”).
 
 ### Stage 4: Heating by reversing the polarity (optional)
@@ -118,6 +116,6 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 - **Probably the riskiest topic in the project:**
   - There is no manufacturer approval for heating mode.
   - Condensation can form on the heat sink, right next to the electronics.
-  - Above all: **The Peltier has no thermostat of its own.** If it gets stuck in heating mode, it brings more heat into the water than the 75 W it draws, and only the firmware and the main switch stop it (V6). With the Nissō, their fixed thermostat also takes effect (E71).
-  - If the Nissō go, this second limit therefore goes too. Weigh this up in the decision after stage 4.
+  - Above all: **The Peltier has no thermostat of its own.** If it gets stuck in heating mode, it brings more heat into the water than the 75 W it draws, and only the firmware and the main switch stop it (V6). With the Nissō, its fixed thermostat also takes effect (E71).
+  - If the Nissō goes, this second limit therefore goes too. Weigh this up in the decision after stage 4.
   - DYT names two conditions for a conversion of one's own with heating: robust overtemperature protection and enough flow at the pipes ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)). Open points on this are in [open_questions](open_questions.md).
