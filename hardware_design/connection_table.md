@@ -519,9 +519,9 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G31 | Q11 drain | X19 Pin + | Fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | |
 | G32 | X19 Pin − | U12 GND (power ground) | Ground, permanent, return current up to 1.8 A | – | – | same as G26 | 4 | same as G26 |
 | G33 | ESP32 GPIO21 | X29 → M4 TRIG | Heater on, High = on | 3.3 V | GND | X29, one core (E122) | 6 | R55 (10 kΩ) TRIG–GND at the module terminal. One heater (E270) |
-| G34 | F3 output → M4 VIN+, M4 OUT+ | X20 center | Heater plus, up to 1.7 A | 12 V | GND | Wire 0.75 mm² | 6 | Stage 2 |
-| G35 | X20 sleeve | M4 OUT− | `HEATER−`, switched, up to 1.7 A | 12 V | switched | Wire 0.75 mm² | 6 | X20 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80) |
-| G36 | M4 VIN− | Power ground | Return, up to 1.7 A | – | – | Wire 0.75 mm² | 6 | |
+| G34 | F3 output → M4 VIN+, M4 OUT+ | X20 center | Heater plus, up to 1.7 A | 12 V | GND | Wire 0.5 mm² | 6 | Stage 2 |
+| G35 | X20 sleeve | M4 OUT− | `HEATER−`, switched, up to 1.7 A | 12 V | switched | Wire 0.5 mm² | 6 | X20 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80) |
+| G36 | M4 VIN− | Power ground | Return, up to 1.7 A | – | – | Wire 0.5 mm² | 6 | |
 | G37 | MCP23017 GPA3 | X28 → M5 TRIG (stage 3), later M6 RPWM (stage 4) | Peltier cool, High = on | 3.3 V | GND | X28, one core to M5 (E122) | 6 | R56 (10 kΩ) M5 TRIG → GND, in stage 4 R57 (10 kΩ) M6 RPWM → GND. Whether 3.3 V at the gate are enough for 6.5 A is open (issue [#206](https://github.com/Johannes-roth/paludarium/issues/206)) |
 | G38 | F2 output → M5 VIN+, M5 OUT+ | X22 plus → Peltier | `+12V_F2`, 6.5 A | 12 V | GND | Wire 1.5 mm², screw terminal 2-pin 5.08 mm | 6 | Stage 3. A thermal switch of the original stays in series ([cooling](actuators/cooling.md)) |
 | G39 | MCP23017 GPA4 | X28 → M6 LPWM | Peltier heat (stage 4) | 3.3 V | GND | X28, cable | 6 | R58 (10 kΩ) at M6 → GND |
