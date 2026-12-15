@@ -371,9 +371,12 @@ function drawPart(n) {
       s += t(0, -22, titleOf(n), "lbl") + t(0, -8, "Controller, pins J1 left, J3 right", "lbl2");
       break; }
     case "header": case "jst": {
-      const pw = 12, x0 = (w - n.poles * pw) / 2;
+      // numbered pins like a board connector half; at a left or right edge the connector stands (side L, R)
+      const pw = 12, up = n.side === "L" || n.side === "R", x0 = ((up ? h : w) - n.poles * pw) / 2;
       s = `<rect width="${w}" height="${h}" rx="4" fill="${n.type === "jst" ? "var(--plastic)" : "var(--pcb-black)"}" stroke="var(--metal-dark)"/>` +
-        Array.from({length: n.poles}, (_, i) => `<rect x="${x0 + i*pw + 3}" y="${h/2 - 3}" width="6" height="6" fill="var(--metal)"/>`).join("") + below(n); break; }
+        Array.from({length: n.poles}, (_, i) => up
+          ? `<rect x="${n.side === "L" ? w - 11 : 5}" y="${x0 + i*pw + 3}" width="6" height="6" fill="var(--metal)"/>` + t(n.side === "L" ? 9 : w - 9, x0 + i*pw + 9, i + 1, "pnum", 'text-anchor="middle"')
+          : `<rect x="${x0 + i*pw + 3}" y="${h/2 - 7}" width="6" height="6" fill="var(--metal)"/>` + t(x0 + i*pw + 6, h/2 + 10, i + 1, "pnum", 'text-anchor="middle"')).join("") + below(n); break; }
     case "bconn": {
       // half of a board connector: pins toward the board, the cable leaves at n.side
       const lying = n.side === "T" || n.side === "B";

@@ -1050,6 +1050,10 @@ def main():
         ba, bb = parts[a]["board"], parts[b]["board"]
         if ba == bb or conn["prio"] == "Option" or a == socket_of.get(b) or b == socket_of.get(a):  # cable of a socket (E230)
             return [(a, ap, b, bp)]
+        # a module with its socket on the board of the other end (U13 with X32 on board C, E271): no board
+        # connector, via_socket puts the socket in between
+        if any(socket_of.get(q) and parts[socket_of[q]]["board"] == other for q, other in ((b, ba), (a, bb))):
+            return [(a, ap, b, bp)]
         nets = set(re.findall(r"`[^`]+`", conn["from"] + " " + conn["to"]))
         best = None
         for k, r in pin_rows:

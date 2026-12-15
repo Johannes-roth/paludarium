@@ -1,5 +1,5 @@
 {
-  "_note": "Display only: order and look of the parts in the assembly plan, no coordinates (build.py computes them with the distances in “spacing”, issue #274). “zones”: one grid per board or plate of the section “Boards” in hardware_design/connection_table.md (E229), rows top to bottom, a cell may hold a list of parts on top of each other. “arrangement”: the boards in bands from top to bottom, a list inside a band is a stack. “connector_sides”: side of each board connector half where its cable leaves (T, B, L, R). “wall” and “outside”: parts on the enclosure wall and devices outside, per side. Which board a part with a designator sits on comes from the table, parts without a designator name it in \"board\". \"external\" = device outside the enclosure, \"on_cable\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in the connection table.",
+  "_note": "Display only: order and look of the parts in the assembly plan, no coordinates (build.py computes them with the distances in “spacing”, issue #274). “zones”: one grid per board or plate of the section “Boards” in hardware_design/connection_table.md (E229), rows top to bottom, a cell may hold a list of parts on top of each other. “arrangement”: the boards in bands from top to bottom, a list inside a band is a stack. “connector_sides”: side of each board connector half where its cable leaves (T, B, L, R). A JST or pin header at a left or right edge names it in “side” of its part (L, R) and is drawn standing. “wall” and “outside”: parts on the enclosure wall and devices outside, per side. Which board a part with a designator sits on comes from the table, parts without a designator name it in \"board\". \"external\" = device outside the enclosure, \"on_cable\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in the connection table.",
   "spacing": {
     "pad": 32,
     "gap": 56,
@@ -87,11 +87,11 @@
     ],
     "C": [
       [
-        "U8",
         "X6@C",
         "X10@C",
         "X26@C",
-        "X27@C"
+        "X27@C",
+        "U8"
       ],
       [
         [
@@ -100,12 +100,11 @@
         ],
         "U4",
         "U5",
+        null,
         [
           "X7",
           "X8",
-          "X11"
-        ],
-        [
+          "X11",
           "X12",
           "X13",
           "X14"
@@ -151,10 +150,10 @@
     ],
     "G": [
       [
-        null,
+        "X35@G",
         "X28@G",
         "X29@G",
-        "X35@G",
+        null,
         null
       ],
       [
@@ -190,7 +189,7 @@
     "X29@C": "B",
     "X28@G": "T",
     "X29@G": "T",
-    "X35@AB": "B",
+    "X35@AB": "R",
     "X35@G": "T"
   },
   "wall": {
@@ -353,7 +352,8 @@
     "X7": {
       "type": "jst",
       "poles": 3,
-      "sub": "Temp. 1"
+      "sub": "Temp. 1",
+      "side": "R"
     },
     "T1": {
       "type": "probe",
@@ -368,7 +368,8 @@
     "X8": {
       "type": "jst",
       "poles": 3,
-      "sub": "Temp. 2"
+      "sub": "Temp. 2",
+      "side": "R"
     },
     "T2": {
       "type": "probe",
@@ -403,7 +404,8 @@
     "X11": {
       "type": "jst",
       "poles": 4,
-      "sub": "Conductivity"
+      "sub": "Conductivity",
+      "side": "R"
     },
     "U10": {
       "type": "module",
@@ -414,7 +416,8 @@
     "X12": {
       "type": "jst",
       "poles": 3,
-      "sub": "Level sensor 1"
+      "sub": "Level sensor 1",
+      "side": "R"
     },
     "L1": {
       "type": "level",
@@ -429,7 +432,8 @@
     "X13": {
       "type": "jst",
       "poles": 3,
-      "sub": "Level sensor 2"
+      "sub": "Level sensor 2",
+      "side": "R"
     },
     "L2": {
       "type": "level",
@@ -444,7 +448,8 @@
     "X14": {
       "type": "jst",
       "poles": 3,
-      "sub": "Leak"
+      "sub": "Leak",
+      "side": "R"
     },
     "LEAK": {
       "type": "leak",
@@ -663,12 +668,14 @@
     "X36": {
       "type": "jst",
       "poles": 5,
-      "sub": "Control cores"
+      "sub": "Control cores",
+      "side": "L"
     },
     "X37": {
       "type": "jst",
       "poles": 4,
-      "sub": "Peltier control"
+      "sub": "Peltier control",
+      "side": "L"
     },
     "U19": {
       "type": "to92",

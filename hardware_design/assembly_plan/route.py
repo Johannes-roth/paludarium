@@ -40,7 +40,8 @@ def part_size(n):
     if t == "devkit":
         return (208, DEVKIT_TOP + 21 * PITCH + 24)
     if t in ("header", "jst"):
-        return (up8(n["poles"] * 12 + 30), 32)
+        length = up8(n["poles"] * 12 + 30)
+        return (32, length) if n.get("side") in ("L", "R") else (length, 32)   # standing at a left or right edge
     if t == "terminal" and n.get("poles", 2) > 2:   # pluggable terminal with more poles (X34, E271)
         return (up8(n["poles"] * 22 + 12), 48)
     if t == "bconn":
@@ -167,8 +168,9 @@ class Router:
         return [o for o in out if 0 <= o[0][0] < self.W and 0 <= o[0][1] < self.H]
 
     # ---- Search ----
-    def route(self, a, from_pin, b, to_pin, net, inside=None):
-        """inside: zone (x, y, w, h) of the board both ends sit on; leaving it costs extra."""
+    def route(self, a, from_pin, b, to_pin, net, inside=None, foreign=()):
+        """inside: zone (x, y, w, h) of the board both ends sit on; leaving it costs extra.
+        foreign: zones of boards neither end sits on; running over them costs extra."""
         sa, sb = self.ends(a, from_pin, b), self.ends(b, to_pin, a)
         if not sa or not sb:
             return None
@@ -178,6 +180,7 @@ class Router:
         W = self.W
         blocked, used = self.blocked, self.used
         endcells = {c for c, _, _ in sa} | set(targets)
+        far = [(z[0] // G, z[1] // G, (z[0] + z[2]) // G, (z[1] + z[3]) // G) for z in foreign]
         if inside:
             zx0, zy0 = inside[0] // G, inside[1] // G
             zx1, zy1 = (inside[0] + inside[2]) // G, (inside[1] + inside[3]) // G
@@ -215,6 +218,8 @@ class Router:
                 cost = 1 + (6 if nd != d else 0)
                 if inside and not (zx0 <= nx <= zx1 and zy0 <= ny <= zy1):
                     cost += 8   # a link inside one board stays on it
+                if any(x0 <= nx <= x1 and y0 <= ny <= y1 for x0, y0, x1, y1 in far):
+                    cost += 20  # a cable between two boards runs around the others, in the gap between them
                 axis = nd % 2
                 for (ax, other) in used.get(cell, ()):
                     if other & net:
@@ -295,8 +300,9 @@ def route_all(parts, links, canvas, skip, zones=None):
             net = bit(("solo", e["id"]))
         ba, bb = parts[e["from"]].get("board"), parts[e["to"]].get("board")
         z = (zones or {}).get(ba) if ba == bb else None
+        far = [(f["x"], f["y"], f["w"], f["h"]) for g, f in (zones or {}).items() if g not in (ba, bb)]
         pts = r.route(e["from"], e.get("from_pin"), e["to"], e.get("to_pin"), net,
-                      (z["x"], z["y"], z["w"], z["h"]) if z else None)
+                      (z["x"], z["y"], z["w"], z["h"]) if z else None, far)
         if pts:
             ids[e["id"]] = pts
     return ids
