@@ -386,10 +386,12 @@ function drawPart(n) {
         // the pin toward the board, its number toward the cable: pin k of one half is pin k of the other
         if (lying) {
           const sq = n.side === "T" ? h - 9 : 3, ty = n.side === "T" ? 9 : h - 3;
-          s += `<rect x="${px - 3}" y="${sq}" width="6" height="6" fill="var(--metal)"/>` + t(px, ty, k, "pnum", 'text-anchor="middle"');
+          s += (n.pluggable ? `<circle cx="${px}" cy="${sq + 3}" r="5" fill="var(--metal)"/><rect x="${px - 3.5}" y="${sq + 2.25}" width="7" height="1.5" fill="var(--metal-dark)"/>`   // a screw per pole like X34
+                            : `<rect x="${px - 3}" y="${sq}" width="6" height="6" fill="var(--metal)"/>`) + t(px, ty, k, "pnum", 'text-anchor="middle"');
         } else {
           const sq = n.side === "L" ? w - 9 : 3, tx = n.side === "L" ? 7 : w - 7;
-          s += `<rect x="${sq}" y="${py - 3}" width="6" height="6" fill="var(--metal)"/>` + t(tx, py + 3, k, "pnum", 'text-anchor="middle"');
+          s += (n.pluggable ? `<circle cx="${sq + 3}" cy="${py}" r="5" fill="var(--metal)"/><rect x="${sq - 0.5}" y="${py - 0.75}" width="7" height="1.5" fill="var(--metal-dark)"/>`
+                            : `<rect x="${sq}" y="${py - 3}" width="6" height="6" fill="var(--metal)"/>`) + t(tx, py + 3, k, "pnum", 'text-anchor="middle"');
         }
       }
       const c = cablePos(n), cx = c.x - n.x, cy = c.y - n.y;

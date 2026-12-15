@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: Next order after E271, the pluggable terminals X2, X34, X35 (all plugged in from the side), the output socket of the circulation pump X17 and the small parts still open from the first order (27 kΩ, 33 Ω), why these Phoenix variants, what is already on hand and what the first order list says differently now.
+description: Next order after E271, the pluggable terminals X2, X34, X35 (all plugged in from the side), the output socket of the circulation pump X17 the small parts still open from the first order (27 kΩ, 33 Ω) and the fuses used up while building the power supply (T2A, T3.15A), why these Phoenix variants, what is already on hand and what the first order list says differently now.
 decisions: [E131, E271]
 ---
 # Order: connections of the boards (E271)
@@ -31,8 +31,10 @@ A new order, separate from the [order list Prio 1–4](order_list.md): that list
 | R63, R65 | Divider resistor, top | 27 kΩ, 0.25 W, metal film 1 % | 4 | 2 | Two needed, two spare. Open since the first order: not in the assortment, the workshop was not checked (order list, “Already on hand”). Until they arrive: 22 kΩ + 4.7 kΩ in series (order list) |
 | – | Series resistor matrix, only if needed | 33 Ω, 0.25 W, metal film 1 % | 2 | 1 | For image errors of the matrix (D12), not in the assortment. Cheap, so it comes along |
 | – | Barrel plug for the pump cable | Barrel plug 5.5 × 2.1 mm to solder, matching X17 | 1 | 3 | After the USB plug is cut off (G18) |
+| F6 | Fuse 2 A **time-delay**, 5 × 20 mm, 250 V | Littelfuse **0213002.MXP** (DigiKey F3085-ND) | 2 | 1 | One of the two ordered was used up while building the power supply (user, 15.12.2026): the one left is in F6, no spare |
+| F1, F3, F5 | Fuse 3.15 A **time-delay**, 5 × 20 mm, 250 V | Littelfuse **02133.15MXP** (DigiKey F3086-ND) | 2 | 1 | One of the four ordered was used up (user, 15.12.2026): the three left are in F1, F5 and, from Prio 6 on, F3 (E270), no spare. The two spares for F3 in the later priorities of the order list stay |
 
-Order numbers and ratings of the plug–header pairs: check in the cart against the datasheet of Phoenix Contact (the angled header, not the one with “V”), also that each part is available at two retailers (E131, e.g. DigiKey and RS).
+Fuses again of the Littelfuse series 213, as the first order: fuses of other makers blow somewhat faster or slower, another maker also works as long as it is time-delay (T), 5 × 20 mm and 250 V. Order numbers and ratings of the plug–header pairs: check in the cart against the datasheet of Phoenix Contact (the angled header, not the one with “V”), also that each part is available at two retailers (E131, e.g. DigiKey and RS).
 
 ## Already on hand or from the workshop
 
