@@ -12,7 +12,7 @@ This is where everything about the heater is: the chosen model, installation, sa
 
 E71. Not ordered yet: temperature comes last according to the project plan, in stages ([project_plan](../../project/project_plan.md)).
 
-**Target:** **one Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, model NHA-110) or the apparently identical model from **MINEHO** (also 12 V / 20 W, the same marketing claims; that it is the same device is an assumption). A ready-made aquarium heater that runs directly on 12 V. **One** is enough (E270, [result of stage 1](#result-of-stage-1)). Two are ordered, the second one is the spare and is not connected.
+**Target:** **one Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, model NHA-110) or the apparently identical model from **MINEHO** (also 12 V / 20 W, the same marketing claims; that it is the same device is an assumption). A ready-made aquarium heater that runs directly on 12 V. **One** is enough (E270, [result of stage 1](#result-of-stage-1)). Two are to be ordered (Prio 6), the second one is the spare and is not connected.
 
 | Property | Value |
 |---|---|
@@ -85,7 +85,7 @@ Rough estimate for water at 22 °C with approx. 18 °C room temperature (4 °C d
 - **Evaporation is the biggest item.** The cascade over the wet mats and the fogger drive it up. A closed cube tank with 8 L loses markedly less.
 - **That balances out:** the Nissō is built for 26 °C, its figure “up to approx. 8 L” probably applies to 8–10 °C above room temperature. We only need approx. 4 °C, and the heat loss grows roughly with this difference. A 20 W heater therefore has roughly double the reserve.
 - **Our tank holds approx. 12 L** ([paludarium](../../industrial_design/paludarium.md)), more than the 8 L of the manufacturer figure. The estimate above hardly depends on it: the losses come from surfaces and evaporation, the deficit after a water change from the changed water. More water only makes every change of temperature slower `[estimate]`.
-- **After a water change:** 2.5 L of tap water at 15 °C bring a deficit of approx. 73 kJ. By the measurement of stage 1 the tank loses at most approx. 8 W at 4 °C difference, so at least approx. 12 W remain: catching up takes at most about 1.7 hours.
+- **After a water change:** 2.5 L of tap water at 15 °C bring a deficit of approx. 73 kJ. By the rough derivation from stage 1 the tank loses approx. 8 W at 4 °C difference, so approx. 12 W remain: catching up takes about 1.7 hours `[estimate]`.
 - **Later the firmware logs the on-time** ([control](../../software_design/firmware/control.md)): if the heater runs half the time, the tank loses 10 W.
 
 ## Result of stage 1
@@ -95,7 +95,8 @@ Test heater of stage 1 ([project_plan](../../project/project_plan.md)), measured
 - **Heater:** Hygger Alertness Nano Heater 20 W (HG142), 230 V, adjustable, with an external controller and display ([Hygger](https://www.hygger-online.com/product/hygger-alertness-nano-heater/)). Not connected to the device. At the bottom of the middle filter chamber (K2), not in the passage where the Nissō will sit.
 - **Everyday operation:** in the cool bedroom it held the tank at 23 °C without problems `[measured]`.
 - **Short test:** window open, room air approx. 14 °C, heater set to 27 °C, for approx. 1 hour. Its controller reported 27 °C reached, the analog ADA thermometer in the front tank showed 24 °C `[measured]`. One hour is not a steady state (heating 12 L by 10 °C takes approx. 7 hours at 20 W), so the short test only supports the everyday result.
-- **What follows (E270):** 20 W are enough, one Nissō. At 4 °C difference the tank loses at most approx. 8 W, less than the estimate above (10–13 W).
+- **What follows (E270):** 20 W are enough, one Nissō. Certain is only: at the temperature of the bedroom (not measured) the tank loses less than 20 W. **Rough derivation:** in the short test 20 W still raised the tank at approx. 10 °C difference, so it lost less than 20 W there; scaled to 4 °C that is approx. 8 W, less than the estimate above (10–13 W) `[estimate]`. Only rough, because after one hour glass and surroundings are still warm and the evaporation, the biggest item, does not grow with the difference alone. The logged on-time later gives the real value.
+- **Cold nights:** in a very cold room (window open for long) the one heater may run at its limit and the tank may stay somewhat below its target. That harms nothing: Caridina tolerate a few degrees cooler, and the logged on-time shows it.
 - **The 3 °C between controller and front tank:** probably mostly the sensor of the Hygger, which sits in or at the heater rod and measures its own heat, plus the tolerances of both thermometers. With the circulation running the real difference in the water should be well below 1 °C: 20 W warm a flow of 100 L/h by only approx. 0.2 °C `[estimate]`. **It matters for the Nissō:** its fixed thermostat trips in the worst case at 23.5 °C, measured at its own place (safety requirement 4). If it is several degrees warmer there than in the front tank, the Nissō switches off before the tank reaches its target. Checked on the part with issue [#216](https://github.com/Johannes-roth/paludarium/issues/216), by comparing the water next to the heater with the front tank.
 
 ## Ready-made low-voltage heaters

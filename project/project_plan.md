@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E270, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189, E270]
 ---
 # Project plan
 
