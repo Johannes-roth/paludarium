@@ -30,7 +30,7 @@ Several pumps were tried. This one was the **quietest** (important in the bedroo
 **Manufacturer according to the packaging:** Shenzhen Xing Jia Yi Ke Ji You Xian Gong Si (China, Shenzhen). EU representative: Buren Sp. z o.o., Warsaw (info@buren.pl). UK representative: Legaltank Ltd, London. The pump carries the brand name Jiayaocheng, sold as flintronic: it is the same pump, the packaging gives the retailer name, the pump itself the manufacturer name.
 
 **On the confusing information:**
-- “**3W USB**” on the packaging means: a 5 V pump with a USB plug (USB supplies 5 V). The pump itself needs no USB protocol, just 5 V DC. **Connection (E95, E99):** cut off the plug, run the cable through the cable gland, then solder on a JST-XH connector. The USB plug does not fit through the cable gland, and its metal housing must not touch the switched negative.
+- “**3W USB**” on the packaging means: a 5 V pump with a USB plug (USB supplies 5 V). The pump itself needs no USB protocol, just 5 V DC. **Connection (E95, E271):** cut off the USB plug and solder on a barrel plug that fits the output socket X17 in the enclosure wall, center plus, labeled “PUMP 5 V” like the other outputs (E80). The metal housing of the USB plug must not touch the switched negative.
 - “**1–3 W**” is the range it works in depending on back pressure. For the power planning the maximum value of 3 W counts (approx. 0.6 A, [power_supply](../power_supply.md)).
 - “**Hmax 120 cm**” and “**Qmax 150 L/h**” are maximum values that are not reached at the same time. In the Terra 30, lift height and flow rate controller act as brakes, so the real flow is lower `[estimate]`.
 
