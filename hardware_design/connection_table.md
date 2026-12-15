@@ -556,8 +556,8 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R41 | Base resistor | 10 kΩ | 0.25 W | 3 | |
 | R42 | Base pull-down | 100 kΩ | 0.25 W | 3 | |
 | D4 | Flyback diode | 1N4007 | DO-41 | 2 | E84 |
-| X15, X16 | Output socket CO2, fogger | Panel-mount socket barrel connector 5.5 × 2.1 mm, plastic: Switchcraft 721A | Enclosure wall | 2, 3 | E80 |
-| X17 | Output socket circulation pump | Panel-mount socket barrel connector, plastic, as X15, with a matching barrel plug for the pump cable | Enclosure wall | 3 | E80, E95, E271. Label “PUMP 5 V” |
+| X15, X16 | Output socket CO2, fogger | Panel-mount socket barrel connector 5.5 × 2.1 mm: Goobay 11135 (body zinc alloy, insulation ABS, 12 V, 5 A, third lug = switch contact stays free) | Enclosure wall | 2, 3 | E80, E271. The two Switchcraft 721A on hand stay as spares. Body of metal: two sockets must not touch each other or metal (open question “Enclosure material and DC barrel sockets”) |
+| X17 | Output socket circulation pump | Panel-mount socket barrel connector as X15 (Goobay 11135), with a matching barrel plug for the pump cable | Enclosure wall | 3 | E80, E95, E271. Label “PUMP 5 V” |
 | X20 | Output socket heater (X21 dropped, E270) | Panel-mount socket barrel connector, plastic, size per the Nissō | Enclosure wall | 6 | |
 | U11 | Boost 12 → 24 V | Pololu U3V50F24 | Module | 3 | E73 |
 | U12 | Buck 12 → 6 V | Pololu D36V50F6, pin header, plugged into a socket header on board G | Module, pin header | 4 | E271 |

@@ -30,14 +30,12 @@ Everything at Reichelt (user, 15.12.2026), article names and prices of Reichelt 
 | X34 | Header 8-pin, angled | Phoenix Contact MSTBA 2,5/8-G-5,08 (1757307) | MSTBA 8-G 5,08, €1.99 | 1 | 2 | |
 | X35 | Power board ↔ board G, plug 3-pin, 5.08 mm | Phoenix Contact MSTB 2,5/3-ST-5,08 (1757022) | MSTB 3-ST 5,08, €1.99 | 2 | 4 | One plug at each end of the cable |
 | X35 | Header 3-pin, angled | Phoenix Contact MSTBA 2,5/3-G-5,08 (1757255) | MSTBA 3-G 5,08, €0.92 | 2 | 4 | One header on each board |
-| X17 | Output socket circulation pump | Panel-mount socket barrel connector 5.5 × 2.1 mm, as X15 | GOOBAY 11135, €1.30 | 1 | 3 | Switchcraft 721A (as X15) is not at Reichelt. Goobay 11135: mounted with a nut, solder lugs, 5 A, third pole (switch contact) stays free. Whether its body is plastic is not on the page: check on delivery. Label “PUMP 5 V” (E80) |
+| X15, X16, X17 | Output sockets CO2, fogger, circulation pump | Panel-mount socket barrel connector 5.5 × 2.1 mm, Goobay 11135 | GOOBAY 11135, €1.30 | 4 | 2 | One spare. Replaces the Switchcraft 721A of the order list at X15, X16 (user, 15.12.2026), the two 721A stay as spares. Body zinc alloy, insulation ABS, 12 V, 5 A, mounted with a nut, solder lugs, third lug (switch contact) stays free. After delivery measure whether the body is connected to the outer contact (open question “Enclosure material and DC barrel sockets”). Label X17 “PUMP 5 V” (E80) |
 | – | Barrel plug for the pump cable | Barrel plug 5.5 × 2.1 mm to solder, with strain relief sleeve | GOOBAY 11114, €0.43 | 1 | 3 | After the USB plug is cut off (G18). 1.0 A, the pump draws up to 0.6 A |
 | R63, R65 | Divider resistor, top | 27 kΩ, metal film 1 %, 0207 | METALL 27,0K, €0.07 | 4 | 2 | Two needed, two spare. Open since the first order (order list, “Already on hand”). 0.6 W instead of 0.25 W, same size |
 | – | Series resistor matrix, only if needed | 33 Ω, metal film 1 %, 0207 | METALL 33,0, €0.07 | 2 | 1 | For image errors of the matrix (D12), not in the assortment. Cheap, so it comes along |
 | F6 | Fuse 2 A **time-delay**, 5 × 20 mm, 250 V, glass | ESKA 522.020 | ESKA 522.020, €0.41 | 2 | 1 | One of the two ordered was used up while building the power supply (user, 15.12.2026): the one left is in F6, no spare |
 | F1, F3, F5 | Fuse 3.15 A **time-delay**, 5 × 20 mm, 250 V, glass | Littelfuse 02183.15MXP | LITT 02183.15MXP, €0.68 | 2 | 1 | One of the four ordered was used up (user, 15.12.2026): the three left are in F1, F5 and, from Prio 6 on, F3 (E270), no spare. The two spares for F3 in the later priorities of the order list stay |
-| – | Ferrules 0.34 mm², insulated, 8 mm, pack of 100 | Cimco 187205 | CIMCO 187205, €4.50 | 1 | 2 | For the cores of X36, X37 (AWG 22) in the screw terminals of the modules (MA11) |
-| R65 | Heat-shrink tubing 2.4 → 1.2 mm | – | SDH 2,4 BL, €0.28 | 1 | 2 | Over the solder joint of R65 and the core of X36 (G48). Covers the joint, not the body of the resistor |
 
 Littelfuse 213 (as the first order) is not at Reichelt: fuses of other makers blow somewhat faster or slower, another maker works as long as it is time-delay (T), 5 × 20 mm and 250 V. The Phoenix order numbers of the plug–header pairs come from the product pages at Reichelt (15.12.2026): check in the cart that each one is named there. MSTB 2,5 is a standard series of Phoenix Contact, also at DigiKey and Mouser (E131).
 
@@ -45,6 +43,7 @@ Littelfuse 213 (as the first order) is not at Reichelt: fuses of other makers bl
 
 ## Already on hand or from the workshop
 
+- **Ferrules 0.34 mm²** for the cores of X36, X37 (AWG 22) in the screw terminals of the modules (MA11) and **heat-shrink tubing** for the joint of R65 and the core of X36 (G48): on hand (user, 15.12.2026). Check that the ferrules for 0.34 mm² (usually turquoise) are among them, else Reichelt CIMCO 187205.
 - **Crimping tool for JST-XH:** on hand (user, 15.12.2026).
 - **JST-XH** for X36 (5-pin), X37 (4-pin) and X32, X33 (now on board C): from the JTAREA set ([order list](order_list.md)).
 - **Socket header for U12** on board G, as U1 on the power board: from the pin header set. Check that a socket header of the right length is in it.
@@ -56,5 +55,6 @@ Not needed any more: the **10 µF capacitor** for the Arduino Uno as programmer,
 
 The order of the order list stays unchanged, these points of it no longer apply since E271:
 
+- **X15, X16** are Goobay 11135 instead of Switchcraft 721A (above), the 721A stay as spares.
 - **X17** is no JST-XH plug any more (rows “Crimping tool for JST-XH” and “External cables and mating connectors”), but the barrel socket above.
 - **X22** (in “External cables and mating connectors”) is dropped: the Peltier cable goes directly into the terminals of M5 or M6.
