@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: Next order after E271, the pluggable terminals X2, X34, X35 (all plugged in from the side) and the output socket of the circulation pump X17, why these Phoenix variants, what is already on hand and what the first order list says differently now.
+description: Next order after E271, the pluggable terminals X2, X34, X35 (all plugged in from the side), the output socket of the circulation pump X17 and the small parts still open from the first order (27 kΩ, 33 Ω), why these Phoenix variants, what is already on hand and what the first order list says differently now.
 decisions: [E131, E271]
 ---
 # Order: connections of the boards (E271)
@@ -28,17 +28,22 @@ A new order, separate from the [order list Prio 1–4](order_list.md): that list
 | X34 | Power to the plate of the loads, plug and header 8-pin, 5.08 mm | Phoenix Contact MSTB 2,5/8-STF-5,08 and MSTB 2,5/8-GF-5,08 | 1 each | 2 | 12 A per pole, up to 2.5 mm² |
 | X35 | Power board ↔ board G, plug and header 3-pin, 5.08 mm | Phoenix Contact MSTB 2,5/3-STF-5,08 and MSTB 2,5/3-GF-5,08 | 2 each | 4 | One header on each board, one plug at each end of the cable |
 | X17 | Output socket circulation pump | Panel-mount socket barrel connector, plastic, as X15 (Switchcraft 721A, 5.5 × 2.1 mm) | 1 | 3 | Label “PUMP 5 V” (E80) |
+| R63, R65 | Divider resistor, top | 27 kΩ, 0.25 W, metal film 1 % | 4 | 2 | Two needed, two spare. Open since the first order: not in the assortment, the workshop was not checked (order list, “Already on hand”). Until they arrive: 22 kΩ + 4.7 kΩ in series (order list) |
+| – | Series resistor matrix, only if needed | 33 Ω, 0.25 W, metal film 1 % | 2 | 1 | For image errors of the matrix (D12), not in the assortment. Cheap, so it comes along |
 | – | Barrel plug for the pump cable | Barrel plug 5.5 × 2.1 mm to solder, matching X17 | 1 | 3 | After the USB plug is cut off (G18) |
 
 Order numbers and ratings of the plug–header pairs: check in the cart against the datasheet of Phoenix Contact (the angled header, not the one with “V”), also that each part is available at two retailers (E131, e.g. DigiKey and RS).
 
 ## Already on hand or from the workshop
 
+- **Crimping tool for JST-XH:** on hand (user, 15.12.2026).
 - **JST-XH** for X36 (5-pin), X37 (4-pin) and X32, X33 (now on board C): from the JTAREA set ([order list](order_list.md)).
 - **Socket header for U12** on board G, as U1 on the power board: from the pin header set. Check that a socket header of the right length is in it.
 - **Ferrules** for every stranded wire in a terminal (MA11): on hand (order list, “External cables and mating connectors”). Check that there are enough for 0.5 mm² up to 2.5 mm².
 
 ## What the order list says differently now
+
+Not needed any more: the **10 µF capacitor** for the Arduino Uno as programmer, dropped with the Leonardo (E239).
 
 The order of the order list stays unchanged, these points of it no longer apply since E271:
 
