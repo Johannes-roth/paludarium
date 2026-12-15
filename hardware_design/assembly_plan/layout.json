@@ -64,9 +64,9 @@
         "X31@AB"
       ],
       [
-        null,
+        "X34",
         "Q1",
-        null,
+        "X35@AB",
         null,
         "X25@AB"
       ],
@@ -108,8 +108,8 @@
         null,
         "X28@C",
         "X29@C",
-        "X30@C",
-        null
+        "X32",
+        "X33"
       ]
     ],
     "SP": [
@@ -131,7 +131,7 @@
         "U13",
         "U14",
         "M3",
-        "U12",
+        null,
         "M5"
       ],
       [
@@ -146,23 +146,23 @@
       [
         "X28@G",
         "X29@G",
-        "X30@G",
-        "X32",
-        "X33"
+        "X35@G",
+        "X36",
+        "X37"
       ],
       [
         "Q8",
+        "U12",
         "Q9",
         "Q11",
-        null,
-        null
+        "U19"
       ],
       [
-        "X17",
         "X18",
         "X19",
-        "X22",
-        "X23"
+        "X23",
+        null,
+        null
       ]
     ]
   },
@@ -181,10 +181,10 @@
     "X10@E": "B",
     "X28@C": "B",
     "X29@C": "B",
-    "X30@C": "B",
     "X28@G": "T",
     "X29@G": "T",
-    "X30@G": "T"
+    "X35@AB": "B",
+    "X35@G": "T"
   },
   "wall": {
     "left": [
@@ -193,6 +193,7 @@
     "bottom": [
       "X15",
       "X16",
+      "X17",
       "X20"
     ]
   },
@@ -503,9 +504,8 @@
       "on_cable": true
     },
     "X17": {
-      "type": "jst",
-      "poles": 2,
-      "sub": "Pump"
+      "type": "jack",
+      "sub": "“PUMP 5 V”"
     },
     "CIRC": {
       "type": "pump",
@@ -595,10 +595,6 @@
       "type": "bts7960",
       "sub": "H-bridge (stage 4)"
     },
-    "X22": {
-      "type": "terminal",
-      "sub": "Peltier"
-    },
     "PELT": {
       "type": "peltier",
       "group": "G",
@@ -651,6 +647,24 @@
       "sub": "Adapter level 2",
       "on_cable": true,
       "color": "#2f6db5"
+    },
+    "X34": {
+      "type": "terminal",
+      "sub": "Power to the plate of the loads"
+    },
+    "X36": {
+      "type": "jst",
+      "poles": 5,
+      "sub": "Control cores"
+    },
+    "X37": {
+      "type": "jst",
+      "poles": 4,
+      "sub": "Peltier control"
+    },
+    "U19": {
+      "type": "to92",
+      "sub": "Logic H-bridge"
     }
   },
   "owners": {
@@ -819,7 +833,7 @@
     {
       "from": "X17",
       "to": "CIRC",
-      "label": "JST-XH 2-pin",
+      "label": "Barrel connector, center plus, label “PUMP 5 V”",
       "prio": "3"
     },
     {
@@ -841,9 +855,9 @@
       "prio": "6"
     },
     {
-      "from": "X22",
+      "from": "M5",
       "to": "PELT",
-      "label": "1.5 mm², thermal switch of the original in series",
+      "label": "1.5 mm², directly in the terminals of M5 (stage 4 M6), thermal switch of the original in series",
       "prio": "6"
     },
     {

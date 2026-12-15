@@ -2,8 +2,8 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-12-14
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270]
+updated: 2026-12-15
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270, E271]
 ---
 # Connection table
 
@@ -20,7 +20,7 @@ This table lists **every connection of the device** in the target design: from w
 | Signal / current | What the connection carries, for loads the highest continuous current |
 | Voltage | Highest voltage present in operation |
 | Relative to | Which ground the voltage refers to. Almost always GND. For loads behind a D4184 the negative terminal is **switched** (see Nets) |
-| Wiring | Pin header (signals, below approx. 3 A), screw terminal 5.08 mm (power), wire (soldered) or connector (E49). “Breadboard” appears only where the first build looks different from the boards. For cables from a board to a part outside, the column shows the final assembly with JST-XH, the supplied cables of the initial assembly are in “Connectors” below (E99). An X number between two boards (e.g. X25) is a board connector, JST-XH from the start (E229, “Boards” below). **Cross-sections are minimum values**, thicker is allowed if it fits the terminal. Which cross-sections are bought, the user decides later (29.10.2026) |
+| Wiring | Pin header (signals, below approx. 3 A), screw terminal 5.08 mm (power), wire (soldered) or connector (E49). “Breadboard” appears only where the first build looks different from the boards. For cables from a board to a part outside, the column shows the final assembly with JST-XH, the supplied cables of the initial assembly are in “Connectors” below (E99). An X number between two boards (e.g. X25) is a board connector, JST-XH from the start (E229, “Boards” below), with 12 V or above approx. 3 A a pluggable terminal (X34, X35, E271). **Cross-sections are minimum values**, thicker is allowed if it fits the terminal. Which cross-sections are bought, the user decides later (29.10.2026) |
 | Prio | Hardware priority from the [project_plan](../project/project_plan.md) in which the connection is needed (1–6). “Option”: prepared, fitted only if needed. “Spare”: kept free |
 | Remarks | Pull-up, pull-down, safe state, special points |
 
@@ -56,7 +56,7 @@ A *net* is everything that is electrically connected and therefore gets one comm
 
 From the power supply to the fuses. Everything before the branch fuses F2–F6 is rated for 20 A (E49). Order and values of the fuses: “Fusing” in [power_supply](power_supply.md) (E48).
 
-**Power paths as wire (E86, E229):** The copper traces of the EPLZON boards carry up to approx. 3 A (E229). Every connection above that, and every power path from one board to another or to a module, runs as wire with the cross-section of the connection, soldered directly from solder pad to solder pad (at the terminal, fuse holder, main switch), not over the traces. Wire stays allowed below 3 A too. At the first test under full load feel the traces above 1 A after approx. 30 min, hand-warm is fine.
+**Power paths as wire (E86, E229):** The copper traces of the EPLZON boards carry up to approx. 3 A (E229). Every connection above that, and every power path from one board to another or to a module, runs as wire with the cross-section of the connection, soldered directly from solder pad to solder pad (at the terminal, fuse holder, main switch), not over the traces. Where it leaves the board, it runs over a pluggable terminal (X34 to the plate of the loads, X35 to board G, E271). Wire stays allowed below 3 A too. At the first test under full load feel the traces above 1 A after approx. 30 min, hand-warm is fine.
 
 | No. | From | To | Signal / current | Voltage | Relative to | Wiring | Prio | Remarks |
 |---|---|---|---|---|---|---|---|---|
@@ -77,10 +77,10 @@ From the power supply to the fuses. Everything before the branch fuses F2–F6 i
 | A15 | `+12V_SW` | F4 input | Fogger, up to 2.2 A | 12 V | GND | Wire 2.5 mm² | 3 | Holder Prio 2, fuse 4 A T |
 | A16 | `+12V_SW` | F5 input | Pump buck, up to 2 A | 12 V | GND | Wire 2.5 mm² | 4 | Holder Prio 2, fuse 3.15 A T |
 | A17 | `+12V_SW` | F6 input | CO2 valve, approx. 0.45 A | 12 V | GND | Wire 2.5 mm² | 2 | Fuse 2 A T |
-| A18 | X2 minus | Power ground (run along the load terminals) | `GND`, up to 11.2 A | – | – | Wire 2.5 mm² | 2 | Return of all load branches. Separate from the signal ground A07 up to the star point |
+| A18 | X2 minus | X34 (two poles) → power ground (run along the load terminals); X35 → power ground of board G | `GND`, up to 11.2 A | – | – | Wire 2.5 mm² from X2 to X34, from X34 on the plate of the loads wire 2.5 mm² | 2 | Return of all load branches. Separate from the signal ground A07 up to the star point. Two poles of X34 in parallel, 12 A each (E271) |
 | A19 | `+5V` distribution | C2 | Buffer 5 V circuit | 5 V | GND | Leads | 1 | against dips caused by matrix, Wi-Fi and circulation pump |
 
-**Build notes (failure analysis, MA11):** Always use ferrules on stranded wire in screw terminals. Retighten the terminals in the 20 A path after a few days of operation, a loose terminal gets hot without anyone noticing. Write the value of each fuse next to its holder. Check the polarity of the electrolytic capacitors and of the flyback diode before switching on for the first time. X1: measure the polarity before soldering and keep plus away from the ground tabs (“X1, pins and polarity” below, FA13, FA14).
+**Build notes (failure analysis, MA11):** Always use ferrules on stranded wire in screw terminals. Retighten the terminals in the 20 A path after a few days of operation, a loose terminal gets hot without anyone noticing. The same for the screws of the pluggable terminals X2, X34, X35, and screw their plugs tight with the screw flange. Write the value of each fuse next to its holder. Check the polarity of the electrolytic capacitors and of the flyback diode before switching on for the first time. X1: measure the polarity before soldering and keep plus away from the ground tabs (“X1, pins and polarity” below, FA13, FA14).
 
 **X1, pins and polarity:** Meanwell (plug) and Kycon (socket) number the four pins differently. On the socket, pins 1 and 4 are diagonal: soldered together by the numbers of the plug they would connect plus to minus. The cups are named here by their position, as on the bench: **plus left, plus right, minus left, minus right, tab**. Position by the drawings (“Sources” in [power_supply](power_supply.md#sources)); the pairs of cups and the tabs were checked by resistance on 11.12.2026 (issue [#327](https://github.com/Johannes-roth/paludarium/issues/327)), the polarity was measured before soldering on 11.12.2026 and matches the table (point 2):
 
@@ -96,7 +96,7 @@ From the power supply to the fuses. Everything before the branch fuses F2–F6 i
 4. **Solder one core 2.5 mm² to both cups of a pole** (done 11.12.2026, [#327](https://github.com/Johannes-roth/paludarium/issues/327)): a whole core hardly fits one cup. Split the stripped end (approx. 5 mm) into two halves, twist each half tightly so that no strand sticks out, tin it and solder one half into each cup of the pole, red to plus left and plus right, black to minus left and minus right. Keep the fork where the halves part short and lead the core straight back, away from the top tab. Slide the heat shrink onto the red core before soldering; afterwards it covers both plus cups and the fork. Using only one cup per pole is not allowed: 7.5 A per contact (E81).
 5. **Check after soldering:** plug out, continuity plus against minus and plus against each tab: no beep. Plug in, power supply not in the outlet, plus against minus: no continuous beep (a short chirp while the capacitors of the power supply charge is normal; a half on a wrong cup would connect plus and minus through the cable of the plug). Then, with the free ends of the cores apart so that they cannot touch, the power supply in the outlet, black probe on the black core, red on the red core: approx. +12 V (measured 11.12.2026: +12.22 V). Afterwards the power supply out of the outlet again.
 
-**X2 is the distribution point:** The cable from X1 is screwed in at the top, the wires to C1, F1 and Q1 (A04, A05, A11) are soldered to the solder pins of X2 at the bottom. The same at the minus side: signal ground (A07) and power ground (A18) leave the solder pin separately.
+**X2 is the distribution point:** The cable from X1 is screwed into the plug of X2, the wires to C1, F1 and Q1 (A04, A05, A11) are soldered to the solder pins of its header at the bottom (E271). The same at the minus side: signal ground (A07) and power ground (A18) leave the solder pin separately.
 
 The outputs of the fuses F2–F6 and the loads behind them are in group G.
 
@@ -108,7 +108,8 @@ The outputs of the fuses F2–F6 and the loads behind them are in group G.
 |---|---|---|---|---|---|
 | X1 | Power supply panel-mount socket | Kycon KPJX-PM-4S | Enclosure wall | 1 | E81 |
 | W1 | Stranded wire | 2.5 mm², red and black, approx. 20 cm each | – | 1 | E81 |
-| X2 | Power input terminal | Screw terminal 2-pin, 5.08 mm, **at least 20 A**, e.g. Phoenix Contact MKDS 3/2-5,08 (24 A, up to 2.5 mm²) | THT | 1 | E86. Cheap terminals (often 8–16 A) are not enough here |
+| X2 | Power input terminal | Pluggable terminal 2-pin, 7.62 mm, **at least 20 A**: Phoenix Contact plug PC 5/2-STF1-7,62 (1777833, 41 A) with header PC 5/2-GF-7,62 (1720796, 32 A), screw flange | THT | 1 | E86, E271. Cheap terminals (often 8–16 A) are not enough here. Rating of the pair and availability at two retailers checked with the order (E131) |
+| X34 | Power to the plate of the loads | Pluggable terminal 8-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/8-STF-5,08 with header MSTB 2,5/8-GF-5,08, screw flange, 12 A per pole, up to 2.5 mm² | THT | 2 | E271, pin table in “Boards” |
 | C1 | Bulk capacitor | 1000 µF / 25 V, 105 °C, low ESR, pitch 5 mm | radial | 2 | E87 |
 | F1 | Fuse | 3.15 A T (5 × 20 mm; 3 A T also works) | in holder | 1 | E48 |
 | F2 | Fuse | 10 A T per UL, ceramic | in holder | 6 | E49, only with the Peltier |
@@ -123,6 +124,7 @@ The outputs of the fuses F2–F6 and the loads behind them are in group G.
 | C2 | Electrolytic capacitor 5 V circuit | 470 µF / 16 V, 105 °C | radial | 1 | E86 |
 | – | Stranded wire | 0.75 mm², red and black | – | 1 | Bought with the first order, also for all connections with 0.5 mm² (cross-sections are minimum values). 2.5 mm² see W1 |
 | – | Stranded wire | 1.5 mm² | – | 6 | Only the Peltier branch (G38, G43–G45), not bought yet |
+| – | Ferrules | for 0.5–2.5 mm², with crimping tool | – | 1 | MA11, for every stranded wire in a screw terminal or pluggable terminal |
 
 ---
 
@@ -319,7 +321,7 @@ Address 0x20 (A0–A2 to GND). After a reset all pins are inputs and high-impeda
 | C04 | U5 A0, A1, A2 (Pins 15–17) | GND | Address 0x20 | – | – | soldered | 2 | First bus: MCP23017 0x20. Second bus: VEML7700 0x10, INA219 0x40 and 0x41, EZO-EC 0x64, DS3231 0x68 |
 | C05 | U5 INTA (Pin 20) | – | free | – | – | – | Spare | E108: unused, the ESP32 polls the MCP23017. Leave INTA and INTB (pin 19) open, they are outputs |
 | C06 | U5 RESET (Pin 18) | ESP32 EN (J1-3) | Reset together with the ESP32 | 3.3 V | GND | soldered | 2 | Resets the MCP when EN is Low (power-up, watchdog). **A software restart of the ESP32 does not reset it**, see “Firmware implications” |
-| C07 | ESP32 GPIO4 | I²C-2 SDA: RTC, light sensor, EZO-EC, U13, U14 | Data, 100 kHz | 3.3 V | GND | Pin header, soldered | 2 | R73 (4.7 kΩ) GPIO4 → `+3V3`. Second bus (E100, E108). GPIO4 has only a short Low pulse at start, harmless. With the pull-ups of the modules approx. 1.2 kΩ in the worst case, just under 3 mA. **Solder in R73, R74 only after measuring:** all modules plugged in, unpowered, measure the resistance SDA → `+3V3`. Below approx. 2 kΩ, R73 and R74 stay out. Leaves board C over X10 (light sensor), X11 (EZO-EC) and X30 (U13, U14), E229 |
+| C07 | ESP32 GPIO4 | I²C-2 SDA: RTC, light sensor, EZO-EC, U13, U14 | Data, 100 kHz | 3.3 V | GND | Pin header, soldered | 2 | R73 (4.7 kΩ) GPIO4 → `+3V3`. Second bus (E100, E108). GPIO4 has only a short Low pulse at start, harmless. With the pull-ups of the modules approx. 1.2 kΩ in the worst case, just under 3 mA. **Solder in R73, R74 only after measuring:** all modules plugged in, unpowered, measure the resistance SDA → `+3V3`. Below approx. 2 kΩ, R73 and R74 stay out. Leaves board C over X10 (light sensor), X11 (EZO-EC), X32 (U13) and X33 (U14), E229, E271 |
 | C08 | ESP32 GPIO5 | I²C-2 SCL: RTC, light sensor, EZO-EC, U13, U14 | Clock, 100 kHz | 3.3 V | GND | Pin header, soldered | 2 | R74 (4.7 kΩ) GPIO5 → `+3V3`, after measuring as in C07 |
 
 ### Parts C
@@ -486,30 +488,30 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 
 | No. | From | To | Signal / current | Voltage | Relative to | Wiring | Prio | Remarks |
 |---|---|---|---|---|---|---|---|---|
-| G01 | F6 output | M1 VIN+ | `+12V_F6`, approx. 0.45 A | 12 V | GND | Wire 0.5 mm², screw terminal of the module | 2 | |
+| G01 | F6 output | X34 → M1 VIN+ | `+12V_F6`, approx. 0.45 A | 12 V | GND | X34 (E271), wire 0.5 mm², screw terminal of the module | 2 | |
 | G02 | M1 OUT+ | X15 center (plus) | CO2 valve plus, approx. 0.45 A | 12 V | GND | Wire 0.5 mm² | 2 | Center = plus as on the original power supply (measure the polarity when unpacking, [co2](actuators/co2.md)) |
-| G03 | MCP23017 GPA0 | X28 → M1 TRIG | CO2 open, High = open | 3.3 V | GND | X28 (board C ↔ G), from board G **one core** to the module (E122) | 2 | R38 (10 kΩ) TRIG–GND at the module terminal. Safe state: closed |
+| G03 | MCP23017 GPA0 | X28 → X36 → M1 TRIG | CO2 open, High = open | 3.3 V | GND | X28 (board C ↔ G), from board G over X36 **one core** to the module (E122, E271) | 2 | R38 (10 kΩ) TRIG–GND at the module terminal. Safe state: closed |
 | G04 | X15 sleeve (minus) | M1 OUT− | `CO2−`, switched, approx. 0.45 A | 12 V | switched | Wire 0.5 mm² | 2 | X15 made of plastic, sleeve nowhere at GND. Label “CO2” (E80) |
 | G05 | M1 VIN− | Power ground | Return, approx. 0.45 A | – | – | Wire 0.5 mm² | 2 | |
 | G06 | D4 cathode to X15 center, anode to X15 sleeve | | Flyback | 12 V | – | soldered directly to the socket | 2 | D4 (1N4007) X15 center–sleeve, cathode to plus (E84) |
-| G07 | F4 output → U13 VIN+, U13 VIN− | M2 VIN+ | `+12V_F4`, up to 2.2 A | 12 V | GND | Wire 0.75 mm², screw terminals of the module | 3 | U13 measures the current of the fogger (E109) |
+| G07 | F4 output → X34 → U13 VIN+, U13 VIN− | M2 VIN+ | `+12V_F4`, up to 2.2 A | 12 V | GND | X34 (E271), wire 0.75 mm², screw terminals of the modules | 3 | U13 measures the current of the fogger (E109) |
 | G08 | M2 OUT+ | U11 VIN | Boost input, up to 2.2 A | 12 V | `FOG_GND` | Wire 0.75 mm² | 3 | The input is switched, ENABLE stays open (E73) |
-| G09 | MCP23017 GPA1 | X28 → M2 TRIG | Fogger on, High = on | 3.3 V | GND | X28, one core (E122) | 3 | R39 (10 kΩ) TRIG–GND at the module terminal. Behind the main switch (E46) |
+| G09 | MCP23017 GPA1 | X28 → X36 → M2 TRIG | Fogger on, High = on | 3.3 V | GND | X28, X36, one core (E122) | 3 | R39 (10 kΩ) TRIG–GND at the module terminal. Behind the main switch (E46) |
 | G10 | U11 GND | M2 OUT− | `FOG_GND`, switched, up to 2.2 A | 12 V | switched | Wire 0.75 mm² | 3 | Input and output ground of the boost are the same: the whole boost and the Mistflow hang on the switched ground. Mount the boost insulated |
 | G11 | M2 VIN− | Power ground | Return, up to 2.2 A | – | – | Wire 0.75 mm² | 3 | |
 | G12 | U11 VOUT | X16 center (plus) | `+24V_FOG`, up to 1 A | 24 V | `FOG_GND` | Wire 0.5 mm² | 3 | Mistflow center plus ([fogger](actuators/fogger.md)) |
 | G13 | X16 sleeve | U11 GND | `FOG_GND`, up to 1 A | – | switched | Wire 0.5 mm² | 3 | X16 made of plastic. Label “FOG 24 V” (E80) |
-| G14 | `+5V` | F7 (1 A F) → U14 VIN+, U14 VIN− → M3 VIN+ | Circulation pump, up to 0.6 A | 5 V | GND | Wire 0.5 mm² from F7 on the power board over a solder pad on board G (R40, G16) to the screw terminals of U14 | 3 | U14 measures the current of the pump (E109). Before the main switch (E58). F7: a short in the pump cable (in the water) disconnects only the pump. The device may restart once, after that ESP32 and alarm keep running without the pump (E103). **Check on the breadboard:** switch the pump on and off approx. 50 times with F7 inserted. Nobody knows the inrush current of the circulation pump ([circulation_pump](actuators/circulation_pump.md)), and repeated current surges can make a fast-acting fuse blow over time (step 4). U14 would report that |
+| G14 | `+5V` | F7 (1 A F) → X34 → U14 VIN+, U14 VIN− → M3 VIN+ | Circulation pump, up to 0.6 A | 5 V | GND | X34 (E271), wire 0.5 mm² from X34 directly to the screw terminal VIN+ of U14, R40 in the same terminal (G16) | 3 | U14 measures the current of the pump (E109). Before the main switch (E58). F7: a short in the pump cable (in the water) disconnects only the pump. The device may restart once, after that ESP32 and alarm keep running without the pump (E103). **Check on the breadboard:** switch the pump on and off approx. 50 times with F7 inserted. Nobody knows the inrush current of the circulation pump ([circulation_pump](actuators/circulation_pump.md)), and repeated current surges can make a fast-acting fuse blow over time (step 4). U14 would report that |
 | G15 | MCP23017 GPA2 | X28 → Q8 base via R41 (10 kΩ) | Pump **off**, High = off | 3.3 V | GND | X28 | 3 | R42 (100 kΩ) base → GND: without signal the pump runs. Q8 emitter to GND |
-| G16 | Q8 collector | M3 TRIG | Gate drive | 5 V | GND | one core to the module (E122) | 3 | R40 (1 kΩ) M3 TRIG → `+5V` behind F7 (G14), on board G, before the shunt of U14, so that U14 does not measure its 5 mA. Not over a connector to board C: a pulled X28 keeps the pump running (E229). **No** pull-down on this module |
-| G17 | M3 OUT+ | X17 plus | Pump plus, up to 0.6 A | 5 V | GND | Wire 0.5 mm² | 3 | |
-| G18 | X17 minus | M3 OUT− | `CIRC−`, switched, up to 0.6 A | 5 V | switched | Wire 0.5 mm² | 3 | E95: cut off the USB plug of the pump, run the cable through the cable gland, then solder on a JST-XH plug (pre-crimped cable, E99). Measure and mark the polarity first. The plastic plug cannot bypass the switch, a metal housing could have |
-| G19 | M3 VIN− | GND at the 5 V buck | Return, up to 0.6 A | – | – | Wire 0.5 mm² | 3 | |
-| G20 | F5 output | U12 VIN; U12 GND to power ground; U12 VOUT to `+6V_P` | Pump buck, 12 V side up to 2 A | 12 V → 6 V | GND | Wire 0.75 mm², both VOUT pins | 4 | C14 (1000 µF / 16 V) `+6V_P` → power ground, against dips at start-up ([dosing_pumps](actuators/dosing_pumps.md)). Ground permanently connected. C14 on board G, its minus by wire to U12 GND (power ground), not to the signal ground of board G (E229) |
+| G16 | Q8 collector | X36 → M3 TRIG | Gate drive | 5 V | GND | X36, one core to the module (E122) | 3 | R40 (1 kΩ) M3 TRIG → `+5V` behind F7 (G14), on the plate of the loads: one lead in the terminal VIN+ of U14, before its shunt, so that U14 does not measure its 5 mA, a short core from the other lead to M3 TRIG (E271). On the side that receives the line: a pulled X28 or X36 keeps the pump running (E229). **No** pull-down on this module |
+| G17 | M3 OUT+ | X17 center (plus) | Pump plus, up to 0.6 A | 5 V | GND | Wire 0.5 mm² | 3 | |
+| G18 | X17 sleeve | M3 OUT− | `CIRC−`, switched, up to 0.6 A | 5 V | switched | Wire 0.5 mm² | 3 | E95, E271: cut off the USB plug of the pump and solder on a barrel plug matching X17, center plus. Measure and mark the polarity first. X17 made of plastic, sleeve nowhere at GND. Label “PUMP 5 V” (E80) |
+| G19 | M3 VIN− | X34 → GND at the 5 V buck | Return, up to 0.6 A | – | – | X34 (E271), wire 0.5 mm² | 3 | On the power board from X34 by wire to U1 GND, not to the power ground |
+| G20 | F5 output | X35 → U12 VIN; U12 GND to power ground (X35); U12 VOUT to `+6V_P` | Pump buck, 12 V side up to 2 A | 12 V → 6 V | GND | X35 (board AB ↔ G, E271), on board G wire 0.75 mm², U12 plugged into a socket header, both VOUT pins | 4 | C14 (1000 µF / 16 V) `+6V_P` → power ground, against dips at start-up ([dosing_pumps](actuators/dosing_pumps.md)). Ground permanently connected. U12 and C14 on board G, their ground by wire to the power ground of X35, not to the signal ground of board G (E229) |
 | G21 | MCP23017 GPB4 | X29 → Q10 base via R45 (10 kΩ) | ATO pump power on, High = on | 3.3 V | GND | X29 | 4 | E108. R46 (100 kΩ) base → GND: off after a reset of the MCP23017. Q10 emitter to GND |
 | G22 | Q10 collector | R44 (1 kΩ) → Q9 gate | Gate drive | 6 V | `+6V_P` | soldered | 4 | R43 (10 kΩ) Q9 gate–source: off without signal |
 | G23 | ESP32 GPIO6 | X29 → R47 (1 kΩ) → X18 Pin D | Servo signal ATO | 3.3 V | GND | X29 to board G, there X18 JST-XH 3-pin (D, +, −), cable XH ↔ PH2.0 to the Gravity socket of the pump | 4 | R48 (100 kΩ) X18-D → GND. 100 instead of 10 kΩ: together with R47 this gives 3.27 V instead of 3.0 V. Does the pump reliably detect 3.3 V? Check (issue [#161](https://github.com/Johannes-roth/paludarium/issues/161)). Label “ATO” on board G, on the cable and on the pump (E211) |
-| G24 | `+6V_P` | Q9 source (Pin 3) | Supply ATO pump, up to 1.8 A (peak 2.5 A) | 6 V | GND | Wire 0.5 mm² | 4 | Own wire from U12 VOUT, not a common line for both pumps: together up to 3.6 A (E229) |
+| G24 | `+6V_P` | Q9 source (Pin 3) | Supply ATO pump, up to 1.8 A (peak 2.5 A) | 6 V | GND | Wire 0.5 mm² on board G | 4 | Own wire from U12 VOUT, not a common line for both pumps: together up to 3.6 A (E229) |
 | G25 | Q9 drain (Pin 2) | X18 Pin + | ATO pump, up to 1.8 A (peak 2.5 A) | 6 V | GND | Wire 0.5 mm² | 4 | The tab of Q9 is at drain, do not let it touch anything |
 | G26 | X18 Pin − | U12 GND (power ground) | Ground of the pump, **permanent**, return current up to 1.8 A (start-up 2.5 A) | – | – | Wire 0.75 mm² from the solder pad of X18 pin − directly to U12 GND | 4 | Not over the signal ground of board G: the motor current is pulsed and would disturb I²C and probes (E86, step 4). The servo line refers to the same ground |
 | G27 | MCP23017 GPB5 | X29 → Q12 base via R51 (10 kΩ) | Fertilizer pump power on, High = on | 3.3 V | GND | X29 | 4 | E108. R52 (100 kΩ) base → GND. Q12 emitter to GND |
@@ -518,24 +520,24 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G30 | `+6V_P` | Q11 source | Supply fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | Own wire from U12 VOUT, as G24 |
 | G31 | Q11 drain | X19 Pin + | Fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | |
 | G32 | X19 Pin − | U12 GND (power ground) | Ground, permanent, return current up to 1.8 A | – | – | same as G26 | 4 | same as G26 |
-| G33 | ESP32 GPIO21 | X29 → M4 TRIG | Heater on, High = on | 3.3 V | GND | X29, one core (E122) | 6 | R55 (10 kΩ) TRIG–GND at the module terminal. One heater (E270) |
-| G34 | F3 output → M4 VIN+, M4 OUT+ | X20 center | Heater plus, up to 1.7 A | 12 V | GND | Wire 0.5 mm² | 6 | Stage 2 |
+| G33 | ESP32 GPIO21 | X29 → X36 → M4 TRIG | Heater on, High = on | 3.3 V | GND | X29, X36, one core (E122) | 6 | R55 (10 kΩ) TRIG–GND at the module terminal. One heater (E270) |
+| G34 | F3 output → X34 → M4 VIN+, M4 OUT+ | X20 center | Heater plus, up to 1.7 A | 12 V | GND | X34 (E271), wire 0.5 mm² | 6 | Stage 2 |
 | G35 | X20 sleeve | M4 OUT− | `HEATER−`, switched, up to 1.7 A | 12 V | switched | Wire 0.5 mm² | 6 | X20 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80) |
 | G36 | M4 VIN− | Power ground | Return, up to 1.7 A | – | – | Wire 0.5 mm² | 6 | |
-| G37 | MCP23017 GPA3 | X28 → M5 TRIG (stage 3), later M6 RPWM (stage 4) | Peltier cool, High = on | 3.3 V | GND | X28, one core to M5 (E122) | 6 | R56 (10 kΩ) M5 TRIG → GND, in stage 4 R57 (10 kΩ) M6 RPWM → GND. Whether 3.3 V at the gate are enough for 6.5 A is open (issue [#206](https://github.com/Johannes-roth/paludarium/issues/206)) |
-| G38 | F2 output → M5 VIN+, M5 OUT+ | X22 plus → Peltier | `+12V_F2`, 6.5 A | 12 V | GND | Wire 1.5 mm², screw terminal 2-pin 5.08 mm | 6 | Stage 3. A thermal switch of the original stays in series ([cooling](actuators/cooling.md)) |
-| G39 | MCP23017 GPA4 | X28 → M6 LPWM | Peltier heat (stage 4) | 3.3 V | GND | X28, cable | 6 | R58 (10 kΩ) at M6 → GND |
-| G40 | MCP23017 GPA5 | X28 → M6 R_EN and L_EN (bridged) | Enable H-bridge (stage 4) | 3.3 V | GND | X28, cable | 6 | R59 (10 kΩ) at M6 → GND. M6 needs 5 V signals, adaptation open (E83, issue [#205](https://github.com/Johannes-roth/paludarium/issues/205)) |
+| G37 | MCP23017 GPA3 | X28 → X37 → M5 TRIG (stage 3), later M6 RPWM (stage 4) | Peltier cool, High = on | 3.3 V | GND | X28, X37, one core to M5 (E122) | 6 | R56 (10 kΩ) M5 TRIG → GND, in stage 4 R57 (10 kΩ) M6 RPWM → GND. Whether 3.3 V at the gate are enough for 6.5 A is open (issue [#206](https://github.com/Johannes-roth/paludarium/issues/206)) |
+| G38 | F2 output → X34 → M5 VIN+, M5 OUT+ | Peltier plus | `+12V_F2`, 6.5 A | 12 V | GND | X34 (E271), wire 1.5 mm², the Peltier cable directly in the terminal OUT+ of M5 | 6 | Stage 3, no socket of its own (E271). A thermal switch of the original stays in series ([cooling](actuators/cooling.md)) |
+| G39 | MCP23017 GPA4 | X28 → X37 → M6 LPWM | Peltier heat (stage 4) | 3.3 V | GND | X28, X37 | 6 | R58 (10 kΩ) at M6 → GND |
+| G40 | MCP23017 GPA5 | X28 → X37 → M6 R_EN and L_EN (bridged) | Enable H-bridge (stage 4) | 3.3 V | GND | X28, X37 | 6 | R59 (10 kΩ) at M6 → GND. Whether M6 takes the 3.3 V signals with its logic on 3.3 V or needs 5 V is open (E83, issue [#205](https://github.com/Johannes-roth/paludarium/issues/205), G46) |
 | G41 | ESP32 GPIO1 | X29 → Q13 base via R60 (10 kΩ); Q13 collector → X23 Pin 4 | Fan PWM, 25 kHz, **inverted** | 3.3 V | GND | X29, fan connector on board G | 6 | E98. R61 (100 kΩ) base → GND, Q13 emitter to GND. The fan pulls pin 4 internally to 3.3 or 5 V, Q13 only pulls it down (open collector) |
 | G42 | X23 Pin 3 | X29 → ESP32 GPIO39 | Tach, 2 pulses per revolution | 3.3 V | GND | Fan connector, X29 | 6 | R62 (4.7 kΩ) GPIO39 → `+3V3`, C15 (100 nF) GPIO39 → GND, both on board C: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA |
-| G43 | X22 minus | M5 OUT− | `PELT−`, switched, 6.5 A | 12 V | switched | Wire 1.5 mm² | 6 | Stage 3 |
+| G43 | Peltier minus | M5 OUT− | `PELT−`, switched, 6.5 A | 12 V | switched | the Peltier cable directly in the terminal OUT− of M5 | 6 | Stage 3 |
 | G44 | M5 VIN− | Power ground | Return, 6.5 A | – | – | Wire 1.5 mm² | 6 | |
-| G45 | `+12V_F2`, power ground | M6 B+, B−; M6 M+/M− → X22 | H-bridge replaces M5 (stage 4), 6.5 A | 12 V | GND | Wire 1.5 mm², screw terminals | 6 | The Peltier then sits between M+ and M−, no switched negative any more. R_IS, L_IS open |
-| G46 | `+5V`, GND | M6 VCC, GND | Logic of the H-bridge | 5 V | GND | Pin header of the module (soldered on), cable with a Dupont socket housing 1 × 8 (E99, rule 4) | 6 | Stage 4. Where the 5 V for M6 come from on the plate of the loads is decided with issue [#205](https://github.com/Johannes-roth/paludarium/issues/205) |
-| G47 | `+12V_F2`, power ground | X23 Pin 2 (+12 V), Pin 1 (GND) | Fan, approx. 0.15 A | 12 V | GND | Wire 0.5 mm², fan connector 4-pin on board G | 6 | E98: **Ground permanently to GND, never to `PELT−`**, as a wire to the power ground, not to the signal ground of board G (E229): otherwise the current of the fan would flow over PWM and tach line into the ESP32 when the Peltier is off. Does not run at 0 % PWM ([Noctua](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)) |
-| G48 | `CO2−` (X15 sleeve) | R65 (27 kΩ) → X28 → MCP23017 GPA6 | Feedback CO2 switch: High = valve unpowered | 12 V → 3.3 V | GND | R65 soldered on board G, X28 | 2 | E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND, both on board C: a pulled X28 reads Low, i.e. alarm, and only the 27 kΩ of R65 hang on the connector (E229). With the main switch on: valve closed → High, valve open → Low. Low although it should be closed: M1 shorted, valve cable off or coil open, F6 blown. The firmware cannot tell the three cases apart → alarm, main switch off at once (E267). The check always runs, also with the CO2 function switched off (E102). With the main switch off always Low. The divider connects `CO2−` to GND via 37 kΩ, that is 0.3 mA, the valve stays closed |
-| G49 | `+3V3`, GND | X30 → X32 → U13 VCC, GND | Supply current sensor fogger | 3.3 V | GND | X30 (board C ↔ G), on board G X32, cable JST-XH 4-pin to U13 (E230) | 3 | E109. SDA and SCL on the second I²C bus (C07, C08), over the same cable. U13 address 0x40. No 47 Ω needed, both modules sit inside the enclosure |
-| G50 | `+3V3`, GND | X30 → X33 → U14 VCC, GND | Supply current sensor circulation pump | 3.3 V | GND | X30, on board G X33, cable JST-XH 4-pin to U14 (E230) | 3 | As G49. U14 address 0x41 (solder jumper A0) |
+| G45 | `+12V_F2`, power ground | M6 B+, B−; M6 M+/M− → Peltier | H-bridge replaces M5 (stage 4), 6.5 A | 12 V | GND | Wire 1.5 mm², screw terminals | 6 | The Peltier then sits between M+ and M−, no switched negative any more. R_IS, L_IS open |
+| G46 | `+12V_F2` (X35) | U19 VIN; U19 VOUT → X37 → M6 VCC | Logic of the H-bridge, a few mA | 12 V → 3.3 V or 5 V | GND | U19 on board G, X37, at M6 its pin header (soldered on) with a Dupont socket housing 1 × 8 (E99, rule 4) | 6 | Stage 4 (E271). C19 (330 nF) U19 VIN → power ground, C20 (100 nF) U19 VOUT → power ground, U19 GND to the power ground of X35. 78L33 or 78L05 after the test in issue [#205](https://github.com/Johannes-roth/paludarium/issues/205), same pinout. No GND core to M6: its logic ground is B− (E122). Up to 16.2 V at VIN when the power supply limits an overvoltage (A01), the 78L takes 30 V. Measure the current of the logic of M6 at the test |
+| G47 | `+12V_F2`, power ground | X35 → X23 Pin 2 (+12 V), Pin 1 (GND) | Fan, approx. 0.15 A | 12 V | GND | X35 (board AB ↔ G, E271), wire 0.5 mm², fan connector 4-pin on board G | 6 | E98: **Ground permanently to GND, never to `PELT−`**, as a wire to the power ground, not to the signal ground of board G (E229): otherwise the current of the fan would flow over PWM and tach line into the ESP32 when the Peltier is off. Does not run at 0 % PWM ([Noctua](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring)) |
+| G48 | `CO2−` (M1 OUT−) | R65 (27 kΩ) → X36 → X28 → MCP23017 GPA6 | Feedback CO2 switch: High = valve unpowered | 12 V → 3.3 V | GND | R65 with one lead in the terminal OUT− of M1 on the plate of the loads (E271), X36, X28 | 2 | E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND, both on board C: a pulled X28 or X36 reads Low, i.e. alarm, and only the 27 kΩ of R65 hang on the cable (E229). With the main switch on: valve closed → High, valve open → Low. Low although it should be closed: M1 shorted, valve cable off or coil open, F6 blown. The firmware cannot tell the three cases apart → alarm, main switch off at once (E267). The check always runs, also with the CO2 function switched off (E102). With the main switch off always Low. The divider connects `CO2−` to GND via 37 kΩ, that is 0.3 mA, the valve stays closed |
+| G49 | `+3V3`, GND | X32 → U13 VCC, GND | Supply current sensor fogger | 3.3 V | GND | X32 on board C, cable JST-XH 4-pin to U13 (E230, E271) | 3 | E109. SDA and SCL on the second I²C bus (C07, C08), over the same cable. U13 address 0x40. No 47 Ω needed, both modules sit inside the enclosure |
+| G50 | `+3V3`, GND | X33 → U14 VCC, GND | Supply current sensor circulation pump | 3.3 V | GND | X33 on board C, cable JST-XH 4-pin to U14 (E230, E271) | 3 | As G49. U14 address 0x41 (solder jumper A0) |
 
 ### Parts G
 
@@ -549,16 +551,16 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | M6 | H-bridge (stage 4) | BTS7960 module | Module | 6 | replaces M5 |
 | R38, R39, R55, R56 | Pull-down at the module terminal | 10 kΩ | 0.25 W | 2, 3, 6, 6 | E94 |
 | R57, R58, R59 | Pull-down H-bridge | 10 kΩ | 0.25 W | 6 | |
-| R40 | Pull-up circulation pump | 1 kΩ | 0.25 W | 3 | E95, on board G (G16) |
+| R40 | Pull-up circulation pump | 1 kΩ | 0.25 W | 3 | E95, in the terminal VIN+ of U14 (G16, E271) |
 | Q8 | Cut-off circulation pump | BC547 | TO-92 | 3 | |
 | R41 | Base resistor | 10 kΩ | 0.25 W | 3 | |
 | R42 | Base pull-down | 100 kΩ | 0.25 W | 3 | |
 | D4 | Flyback diode | 1N4007 | DO-41 | 2 | E84 |
 | X15, X16 | Output socket CO2, fogger | Panel-mount socket barrel connector 5.5 × 2.1 mm, plastic: Switchcraft 721A | Enclosure wall | 2, 3 | E80 |
+| X17 | Output socket circulation pump | Panel-mount socket barrel connector, plastic, as X15, with a matching barrel plug for the pump cable | Enclosure wall | 3 | E80, E95, E271. Label “PUMP 5 V” |
 | X20 | Output socket heater (X21 dropped, E270) | Panel-mount socket barrel connector, plastic, size per the Nissō | Enclosure wall | 6 | |
 | U11 | Boost 12 → 24 V | Pololu U3V50F24 | Module | 3 | E73 |
-| X17 | Circulation pump | JST-XH pin header 2-pin, straight, with mating connector | THT | 3 | E95, E99 |
-| U12 | Buck 12 → 6 V | Pololu D36V50F6 | Module | 4 | |
+| U12 | Buck 12 → 6 V | Pololu D36V50F6, pin header, plugged into a socket header on board G | Module, pin header | 4 | E271 |
 | C14 | Electrolytic capacitor pumps | 1000 µF / 16 V, 105 °C | radial | 4 | |
 | Q9, Q11 | Pump switch | Vishay SUP53P06-20-E3 (25 mΩ at −4.5 V) | TO-220 | 4 | E96, E112, same type as Q1. At 1.8 A a few mW |
 | Q10, Q12 | Driver | BC547 | TO-92 | 4 | |
@@ -569,15 +571,19 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R47, R53 | Series resistor servo | 1 kΩ | 0.25 W | 4 | |
 | R48, R54 | Pull-down servo | 100 kΩ | 0.25 W | 4 | Step 3 of the review, value explained in G23 |
 | X18, X19 | Pump connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the supplied adapter cable |
-| X22 | Peltier | Screw terminal 2-pin, 5.08 mm | THT | 6 | 1.5 mm² |
-| X32, X33 | Connector current sensor fogger, circulation pump | JST-XH pin header 4-pin, straight, cable JST-XH 4-pin to U13, U14 | THT | 3 | E230. Pin order as the holes of the INA219 (VCC, GND, SCL, SDA) |
+| X32, X33 | Connector current sensor fogger, circulation pump | JST-XH pin header 4-pin, straight, on board C, cable JST-XH 4-pin to U13, U14 | THT | 3 | E230, E271. Pin order as the holes of the INA219 (VCC, GND, SCL, SDA) |
+| X36 | Control lines to the plate of the loads | JST-XH pin header 5-pin on board G, cable with 5 cores, their ends in the screw terminals of the modules | THT | 2 | E271 |
+| X37 | Peltier control to the plate of the loads | JST-XH pin header 4-pin on board G, cores to M5 TRIG (stage 3), Dupont socket housing 1 × 8 at M6 (stage 4) | THT | 6 | E271 |
+| U19 | Regulator logic H-bridge | 78L33 or 78L05 (e.g. ST L78L33ACZ, L78L05ACZ), 100 mA, VIN up to 30 V | TO-92 | 6 | E271, G46, which one after issue [#205](https://github.com/Johannes-roth/paludarium/issues/205) |
+| C19 | Input capacitor U19 | 330 nF / 50 V, ceramic | radial | 6 | |
+| C20 | Output capacitor U19 | 100 nF / 50 V, ceramic | radial | 6 | |
 | X23 | Fan | Fan pin header 4-pin with guide (PC standard, 2.54 mm) | THT | 6 | E98 |
 | Q13 | Fan PWM | BC547 | TO-92 | 6 | |
 | R60 | Base resistor | 10 kΩ | 0.25 W | 6 | |
 | R61 | Base pull-down | 100 kΩ | 0.25 W | 6 | |
 | R62 | Pull-up tach | 4.7 kΩ | 0.25 W | 6 | |
 | C15 | Filter tach | 100 nF / 50 V, ceramic | radial | 6 | |
-| R65 | Divider CO2 feedback, top | 27 kΩ | 0.25 W | 2 | E102 |
+| R65 | Divider CO2 feedback, top | 27 kΩ | 0.25 W | 2 | E102, in the terminal OUT− of M1 (G48, E271) |
 | R66 | Divider CO2 feedback, bottom | 10 kΩ | 0.25 W | 2 | |
 | C17 | Filter CO2 feedback | 100 nF / 50 V, ceramic | radial | 2 | |
 | U13, U14 | Current sensor fogger, circulation pump | Adafruit INA219 (904), shunt 0.1 Ω, up to 3.2 A and 26 V, I²C | Module | 3 | E109, E115 (overcurrent at the fogger switches off, protects the shunt). In the positive line behind F4 or F7. Also measures the bus voltage at VIN− against GND (datasheet): U13 sees `+12V_SW` behind F4, also with the fogger switched off. U14 with address 0x41 (close the solder jumper A0). **Connector (E230):** instead of the supplied pin header a JST-XH pin header 4-pin in the holes VCC, GND, SCL, SDA, it fits next to the parts of the module (checked by the user, 04.12.2026) (order on the board VCC, GND, SCL, SDA, VIN−, VIN+, read off by the user, 09.11.2026). The holes VIN− and VIN+ stay empty, the load current runs only over the screw terminal. Their pads sit directly next to SDA: pin 1 of the header in the hole VCC, watch for solder bridges, before switching on for the first time measure continuity through the cable from X32/X33 (MA15) |
@@ -586,33 +592,65 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 
 ## Boards and board connectors (E229)
 
-Instead of one main board every assembly group has a perfboard of its own (EPLZON, 2.54 mm). The modules of the loads and the adapters of the sensors are screwed to two mounting plates. Cables with JST-XH connect the boards. Where the plates sit in the enclosure stays open until the enclosure is designed ([enclosure](../industrial_design/enclosure.md)), the cable C ↔ D stays under approx. 15 cm. The column “Parts” is the only place that says which part sits where, `build.py` checks that every designator of the parts lists is on exactly one board or is a board connector.
+Instead of one main board every assembly group has a perfboard of its own (EPLZON, 2.54 mm). The modules of the loads and the adapters of the sensors are screwed to two mounting plates. Cables with JST-XH connect the boards, 12 V and power run over pluggable terminals (E271). Where the plates sit in the enclosure stays open until the enclosure is designed ([enclosure](../industrial_design/enclosure.md)), the cable C ↔ D stays under approx. 15 cm. The column “Parts” is the only place that says which part sits where, `build.py` checks that every designator of the parts lists is on exactly one board or is a board connector.
 
 | Board | Name | What sits on it | Parts |
 |---|---|---|---|
-| AB | Power board | Power input and star point, fuses with holders, 5 V buck, main switch with its enable chain, watchdog, feedback divider (top), matrix power | X2, C1, F1–F8, U1, C2, Q1, R1, R2, C3, C4, Q2, Q3, R3, R4, R5, R6, U2, U3, Q4, R7, R9–R16, C5, C6, C7, C18, R63, X5 |
-| C | Controller board | ESP32, MCP23017, RTC (the clock of the ESP32), the sockets of all sensor cables, the parts on the receiving side of the board connectors, the current limits of the lines into the bridge | U4, U5, C8, R18, R19, R73, R74, R8, R64, C16, U8, X9, X7, X8, X11, X12, X13, X14, R36, R37, D2, D3, R67–R71, R72, R21–R26, C11–C13, D1, R29, Q6, Q7, R31–R35, R62, C15, R66, C17 |
+| AB | Power board | Power input and star point, fuses with holders, 5 V buck, main switch with its enable chain, watchdog, feedback divider (top), matrix power | X2, C1, F1–F8, U1, C2, Q1, R1, R2, C3, C4, Q2, Q3, R3, R4, R5, R6, U2, U3, Q4, R7, R9–R16, C5, C6, C7, C18, R63, X5, X34 |
+| C | Controller board | ESP32, MCP23017, RTC (the clock of the ESP32), the sockets of all sensor cables, the parts on the receiving side of the board connectors, the current limits of the lines into the bridge | U4, U5, C8, R18, R19, R73, R74, R8, R64, C16, U8, X9, X7, X8, X11, X12, X13, X14, X32, X33, R36, R37, D2, D3, R67–R71, R72, R21–R26, C11–C13, D1, R29, Q6, Q7, R31–R35, R62, C15, R66, C17 |
 | D | Matrix board | Level shifters, HUB75 | U6, U7, C9, C10, R20, X4 |
 | E | HMI board | At the top of the enclosure in the bridge: encoder (on its breakout board, plugged into a socket header 1 × 5, no part number, E248), light sensor where the matrix is seen and optically separated from it, piezo with its transistor | U9, LS1, Q5, R27, R28, R30 |
-| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump switches, sockets of pumps, Peltier and fan, top of the CO2 feedback divider | Q8, R40, R41, R42, Q9, Q10, Q11, Q12, R43–R54, C14, X17, X18, X19, X22, X23, Q13, R60, R61, R65, X32, X33 |
-| LP | Plate of the loads | Screwed, no perfboard. The pull-downs sit in the screw terminal of their module | M1–M6, U11, U12, U13, U14, R38, R39, R55, R56, R57, R58, R59 |
+| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm (to check with U12 on it): circulation pump cut-off, pump buck with the pump switches and sockets, fan socket, regulator of the logic of the H-bridge, sockets of the control cables to the modules | Q8, R41, R42, U12, Q9, Q10, Q11, Q12, R43–R54, C14, X18, X19, X23, Q13, R60, R61, U19, C19, C20, X36, X37 |
+| LP | Plate of the loads | Screwed, no perfboard. The cables from the boards end in the screw terminals of the modules (E271). The pull-downs, the pull-up R40 and R65 sit with their leads in the screw terminal of a module | M1–M6, U11, U13, U14, R38, R39, R55, R56, R57, R58, R59, R40, R65 |
 | SP | Plate of the sensors | Screwed, separate from the plate of the loads: adapters of the probes (KIT0021, 2×) and of the level sensors (SEN0205, 2×), the conductivity kit on its isolated carrier board. Each adapter gets one cable to its socket on board C, there is no sensor board. The probes and sensors go outside on their cables | U10, U15, U16, U17, U18 |
-| Wall | Enclosure wall | Power socket and output sockets, the flyback diode at the CO2 socket | X1, X15, X16, X20, D4 |
+| Wall | Enclosure wall | Power socket and output sockets, the flyback diode at the CO2 socket | X1, X15, X16, X17, X20, D4 |
 
-**Between the power board and the plate of the loads** run only wires, soldered on the power board at the fuse holder or the terminal, screwed or soldered at the module (E49): G01, G07, G14, G20, G34, G38, G47 and the grounds A18, G19. No 12 V and no load current runs over a board connector.
+**Between the power board, board G and the plate of the loads (E271):** 12 V and power run over pluggable terminals (Phoenix Contact COMBICON: header soldered on the board, plug with screws for the wires and a screw flange). **X34** (8 poles) on the power board carries the branches to the plate of the loads and the 5 V of the circulation pump: G01, G07, G14, G19, G34, G38 and the power ground A18 on two poles. **X35** (3 poles) carries `+12V_F5`, `+12V_F2` and power ground from the power board to board G (G20, G46, G47). The cores of a cable stay bundled up to the plate of the loads and split only there into the screw terminals of the modules. From board G the control cores go the same way over X36 and X37 (E122). Different numbers of poles: X2, X34 and X35 cannot be swapped. **X34 pulled:** all loads on the plate of the loads are without power, also the circulation pump: U14 reports no current (E109). A plug is pulled only for maintenance, with the power supply out.
+
+**X34 · power board → plate of the loads, 8-pin:** the 5 V and their return side by side, the power ground on two poles at the end (12 A each).
+
+| Pin | Signal | Power board | Plate of the loads | No. |
+|---|---|---|---|---|
+| 1 | `+12V_F2` (Peltier) | F2 output | M5 VIN+ (stage 4 M6 B+) | G38, G45 |
+| 2 | `+12V_F3` (heater) | F3 output | M4 VIN+ | G34 |
+| 3 | `+12V_F4` (fogger) | F4 output | U13 VIN+ | G07 |
+| 4 | `+12V_F6` (CO2) | F6 output | M1 VIN+ | G01 |
+| 5 | `+5V` behind F7 (circulation pump) | F7 output | U14 VIN+ with R40 | G14 |
+| 6 | Return circulation pump | U1 GND (by wire, signal ground side) | M3 VIN− | G19 |
+| 7 | Power ground | X2 minus | power ground along the load terminals | A18 |
+| 8 | Power ground | X2 minus | as pin 7 | A18 |
+
+**X36 · board G → plate of the loads, 5-pin:** control cores, no GND (E122).
+
+| Pin | Signal | Board G | Plate of the loads | No. |
+|---|---|---|---|---|
+| 1 | CO2 feedback | X28 pin 8 | R65 → M1 OUT− | G48 |
+| 2 | CO2 | X28 pin 2 | M1 TRIG, R38 | G03 |
+| 3 | Fogger | X28 pin 3 | M2 TRIG, R39 | G09 |
+| 4 | Circulation pump | Q8 collector | M3 TRIG, R40 | G16 |
+| 5 | Heater | X29 pin 6 | M4 TRIG, R55 | G33 |
+
+**X37 · board G → plate of the loads, 4-pin:** only the Peltier. In stage 3 only pin 1 and pin 2 are used.
+
+| Pin | Signal | Board G | Plate of the loads | No. |
+|---|---|---|---|---|
+| 1 | Peltier cool | X28 pin 5 | M5 TRIG, R56 (stage 4 M6 RPWM, R57) | G37 |
+| 2 | Enable H-bridge | X28 pin 7 | stage 4 M6 R_EN and L_EN, R59 | G40 |
+| 3 | Peltier heat | X28 pin 6 | stage 4 M6 LPWM, R58 | G39 |
+| 4 | Logic supply M6 | U19 VOUT | stage 4 M6 VCC | G46 |
 
 **Rules for the board connectors (E229):**
 - **A pulled plug gives the safe state** (column “Plug pulled”). The pull-downs and pull-ups of a line sit on the board that receives it, the current limits of supply lines into the bridge (R29, R72, E103) on the board that sends them.
 - **At most 8 pins:** the pitch of JST-XH (2.50 mm) drifts by 0.04 mm per pin against the 2.54 mm grid.
 - **Swapped plug:** Every connector is labeled with its X number on both boards. A swapped plug is not considered, the plugs are plugged in by their label (user, 04.12.2026, E229).
 - **Ground in every cable:** each board connector carries its own GND pin next to its signals, even where a supply connector (X31, X27) runs between the same boards. Pulled, a plug takes the signals and their ground away together, and the return current runs next to the signals (short loop, GND next to CLK in X26).
-- **Rails of the perfboard:** of the two outer rails of a board one carries the supply that most of its parts use, the other signal ground. A second supply on the same board runs as a trace of its own: on board C the rail carries `+3V3` (pull-ups, MCP23017, probes, leak sensor, X10, X11, X27, X30), `+5V` comes in over X31 and runs as a trace to X27, X6, X12, X13 and the 5V pin of the DevKitC. The GND pins of all board connectors of the board go to the ground rail. On board G the rail carries only signal ground, the grounds of the pumps, of C14 and of the fan run as wire to the power ground (G20, G26, G32, G47).
-- **No 12 V and nothing above approx. 3 A** over a board connector. The cables are pre-crimped JST-XH cables (AWG 22).
+- **Rails of the perfboard:** of the two outer rails of a board one carries the supply that most of its parts use, the other signal ground. A second supply on the same board runs as a trace of its own: on board C the rail carries `+3V3` (pull-ups, MCP23017, probes, leak sensor, X10, X11, X27, X32, X33), `+5V` comes in over X31 and runs as a trace to X27, X6, X12, X13 and the 5V pin of the DevKitC. The GND pins of all board connectors of the board go to the ground rail. On board G the rail carries only signal ground, the grounds of U12, the pumps, C14, U19 and the fan run as wire to the power ground of X35 (G20, G26, G32, G46, G47).
+- **No 12 V and nothing above approx. 3 A** over JST-XH, they run over a pluggable terminal (X34, X35, E271). The JST cables are pre-crimped JST-XH cables (AWG 22).
 - **Cables 1:1:** pin 1 of one plug is pin 1 of the other, on every board connector and on the cables of X32, X33. Pre-crimped XH cables also come reversed (pin 1 to pin n), with them X31 would swap `+5V` and GND. Before plugging in a cable for the first time, measure continuity pin k to pin k.
 
 | Connector | Pins | Between | Carries | Plug pulled |
 |---|---|---|---|---|
-| X31 | 2 | AB ↔ C | `+5V` and signal ground for board C and from there for D, E and the level sensors, up to approx. 0.6 A | Boards C, D, E without power: main switch off (R4, R6), circulation pump keeps running (its 5 V come over F7, its switch has R42 and R40 on board G). The matrix keeps its power over X5: the panel lights dim red like with X27 pulled (FD07) |
+| X31 | 2 | AB ↔ C | `+5V` and signal ground for board C and from there for D, E and the level sensors, up to approx. 0.6 A | Boards C, D, E without power: main switch off (R4, R6), circulation pump keeps running (its 5 V come over F7 and X34, its switch has R42 on board G and R40 at U14). The matrix keeps its power over X5: the panel lights dim red like with X27 pulled (FD07) |
 | X25 | 7 | AB ↔ C | Enable, heartbeat, reset, feedbacks of watchdog and main switch, clearing the lockout | R4 holds Q2 off: main switch off. R8 reads “watchdog does not enable”, R64 “main switch off”. R13 and R15 hold the inputs of the ATtiny Low, without heartbeat it removes its enable too |
 | X26 | 8 | C ↔ D | CLK, LAT, OE, A, B, C, R1 of the matrix, GND | R20 holds OE High: matrix dark (02.12.2026 on the breadboard) |
 | X27 | 5 | C ↔ D | `+5V` for U6, U7, `+3V3` for R20, G1, B1, GND | Level shifters without supply while the matrix has power: the panel lights dim red. Accepted (E229) |
@@ -620,7 +658,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | X10 | 4 | C ↔ E | Bus 2 and `+3V3` (over R72) for the light sensor U9 | Light sensor not found, the rest of bus 2 keeps working |
 | X28 | 8 | C ↔ G | MCP23017 port A: CO2, fogger, circulation pump off, Peltier (three lines), CO2 feedback | Pull-downs at the modules: CO2, fogger, Peltier off. R42: circulation pump on. R66 reads the CO2 feedback Low: alarm, main switch off (G48) |
 | X29 | 8 | C ↔ G | ATO and fertilizer pump (switch and servo signal each), heater, fan PWM and tach | R46, R52: pumps off. R48, R54: servo lines Low. R55: heater off. R61: Q13 off, the fan runs at full speed while the main switch is on. R62 reads no tach pulses |
-| X30 | 4 | C ↔ G | Bus 2 and `+3V3` for U13, U14 | Current sensors not found, warning (E197) |
+| X35 | 3 | AB ↔ G | `+12V_F5` for U12, `+12V_F2` for the fan and U19, power ground (pluggable terminal, E271) | Dosing pumps off (no 6 V), fan stops, M6 without logic: off. In stage 3 the Peltier on M5 can keep running without the fan, the thermal switch of the original stays in series (G38), R62 reads no tach pulses |
 
 **X31 · AB ↔ C, 2-pin:**
 
@@ -675,7 +713,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | 5 | Push button | R23 → `+3V3`, R26 → GPIO12 | encoder S | E04 |
 | 6 | Piezo PWM | GPIO17 | R27 → Q5 base, R28 → GND | E08 |
 
-**X10 · C ↔ E, 4-pin:** Pin order as X11 and X30. In the cable SDA twisted with GND, SCL with `+3V3`, never SDA with SCL (E147).
+**X10 · C ↔ E, 4-pin:** Pin order as X11. In the cable SDA twisted with GND, SCL with `+3V3`, never SDA with SCL (E147).
 
 | Pin | Signal | Board C | Board E | No. |
 |---|---|---|---|---|
@@ -710,18 +748,17 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | 7 | Fan PWM | GPIO1 | R60 → Q13 base, R61 → GND | G41 |
 | 8 | Fan tach | GPIO39, R62 → `+3V3`, C15 → GND | X23 pin 3 | G42 |
 
-**X30 · C ↔ G, 4-pin:** Pin order as X10 and X11. On board G the lines go on to X32 (U13) and X33 (U14), from each a short cable JST-XH 4-pin to its module on the plate of the loads (E230). X32 and X33 have a different pin order, on board G the lines cross ([pin table of X32, X33](#connectors-e99)).
+**X35 · AB ↔ G, 3-pin, pluggable terminal (E271):** header and plug as X34, series MSTB 2.5. The ground is the power ground, not the signal ground: on board G it does not touch the ground rail.
 
-| Pin | Signal | Board C | Board G | No. |
+| Pin | Signal | Power board | Board G | No. |
 |---|---|---|---|---|
-| 1 | GND | GND | X32, X33 pin 2: U13, U14 GND | G49, G50 |
-| 2 | `+3V3` | `+3V3` | X32, X33 pin 1: U13, U14 VCC | G49, G50 |
-| 3 | SDA | GPIO4 (bus 2) | X32, X33 pin 4: U13, U14 SDA | C07 |
-| 4 | SCL | GPIO5 (bus 2) | X32, X33 pin 3: U13, U14 SCL | C08 |
+| 1 | Power ground | X2 minus | U12 GND, C14 minus, X18, X19 pin −, U19 GND, X23 pin 1 | A18, G20, G26, G32, G46, G47 |
+| 2 | `+12V_F5` | F5 output | U12 VIN | G20 |
+| 3 | `+12V_F2` | F2 output | X23 pin 2, U19 VIN | G46, G47 |
 
 **Ground across the boards (E86, E229):** The star point stays X2 minus on the power board.
-- **Signal ground:** from X2 minus as its own wire to U1 GND (A07). From U1 GND to the watchdog on the power board, as a wire to X5 minus (matrix, D19) and over X31 and X25 to board C. Board C passes it on to D (X26, X27), E (X6, X10), G (X28, X29, X30) and over the sensor cables to the plate of the sensors.
-- **Power ground:** from X2 minus as wire 2.5 mm² to the plate of the loads, along the terminals of the modules (A18). The circulation pump returns by wire to U1 GND (G19). On board G the grounds of the pumps, of C14 and of the fan go by wire to U12 GND or to the power ground (G20, G26, G32, G47), never to the signal ground of board G.
+- **Signal ground:** from X2 minus as its own wire to U1 GND (A07). From U1 GND to the watchdog on the power board, as a wire to X5 minus (matrix, D19) and over X31 and X25 to board C. Board C passes it on to D (X26, X27), E (X6, X10), G (X28, X29), to U13 and U14 (X32, X33) and over the sensor cables to the plate of the sensors.
+- **Power ground:** from X2 minus as wire 2.5 mm² over two poles of X34 to the plate of the loads, along the terminals of the modules, and over X35 to board G (A18). The circulation pump returns over X34 by wire to U1 GND (G19). On board G the grounds of U12, the pumps, C14, U19 and the fan go by wire to the power ground of X35 (G20, G26, G32, G46, G47), never to the signal ground of board G.
 - **They meet only at X2 minus.** Board G carries both grounds, they are not connected on it.
 - **Above approx. 1 A** only X5 (matrix, measured at most 0.89 A at 4 bits, design value 2 A, E234) and X18, X19 (pumps, up to 1.8 A, at start 2.5 A) carry current over JST-XH, all below 3 A. A board connector carries at most approx. 0.6 A (X31). A share of the matrix current flows back over the GND pins of the HUB75 cable, board D, X26, X27, board C and X31 to U1 instead of over X5 minus: the open question “Matrix current over the signal ground” in [open_questions](../project/open_questions.md).
 
@@ -737,42 +774,41 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | X10 | Light sensor C ↔ E | JST-XH 4-pin, as X31, cable approx. 40 cm | THT | 2 | E229, E147 |
 | X28 | MCP23017 port A C ↔ G | JST-XH 8-pin, as X31 | THT | 2 | E229 |
 | X29 | Pumps, heater, fan C ↔ G | JST-XH 8-pin, as X31 | THT | 4 | E229 |
-| X30 | Current sensors C ↔ G | JST-XH 4-pin, as X31 | THT | 3 | E229 |
+| X35 | Power AB ↔ G | Pluggable terminal 3-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/3-STF-5,08 with header MSTB 2,5/3-GF-5,08 on both boards, screw flange, 12 A per pole | THT | 4 | E271 |
 
 ## Connectors (E99)
 
-First build and test with the supplied cables (Dupont sockets on pin headers), then convert the cables that permanently leave a board for a part outside to **JST-XH**. The assembly plan and the column “Wiring” show the final assembly. The cables between the boards are JST-XH from the start (“Boards” above, E229). Nothing is cut off bought parts: parts with their own socket get their own cable, the original stays. The conversion is issue [#203](https://github.com/Johannes-roth/paludarium/issues/203).
+First build and test with the supplied cables (Dupont sockets on pin headers), then convert the cables that permanently leave a board for a part outside to **JST-XH**. The assembly plan and the column “Wiring” show the final assembly. The cables between the boards are JST-XH from the start, 12 V and power over pluggable terminals (“Boards” above, E229, E271). Nothing is cut off bought parts: parts with their own socket get their own cable, the original stays. The conversion is issue [#203](https://github.com/Johannes-roth/paludarium/issues/203).
 
 | Connector | Poles | To | Initial assembly | Final assembly |
 |---|---|---|---|---|
 | X5 | 2 | Matrix power | JST-XH | JST-XH (cable AWG 22) |
-| X17 | 2 | Circulation pump | JST-XH | JST-XH |
 | X7, X8 | 3 | Temperature probe (adapter KIT0021) | Gravity cable on pin header | XH on board C, own cable XH ↔ PH2.0 |
 | X12, X13 | 3 | Level sensor (adapter SEN0205) | Gravity cable on pin header | XH on board C, own cable XH ↔ PH2.0 |
 | X18, X19 | 3 | Dosing pumps DFR0523 | Gravity cable on pin header | XH on board G, own cable XH ↔ PH2.0 |
 | X14 | 3 | Leak sensor Adafruit 4965 | Female–female cable (Dupont) on both pin headers | XH on board C, own cable XH ↔ Dupont socket at the sensor |
-| X32, X33 | 4 | Current sensors U13, U14 (plate of the loads) | JST-XH (4-pin on board G and in the module) | JST-XH on both ends, as in the initial assembly (E230) |
+| X32, X33 | 4 | Current sensors U13, U14 (plate of the loads) | JST-XH (4-pin on board C and in the module) | JST-XH on both ends, as in the initial assembly (E230, E271) |
 | X11 | 4 | EZO-EC (carrier board on the plate of the sensors) | JST-XH (4-pin on board C, 5-pin soldered into the carrier board) | JST-XH on both ends, as in the initial assembly (E229) |
 
-**Dupont in the final assembly only where a part dictates a pin header** (E99, rule 4): at the leak sensor (X14, its pin header is soldered on) and at the logic of M6 (stage 4, G46). The fan keeps its PC fan plug (X23, E98), modules that plug directly onto a board sit in socket headers (DevKitC, RTC at X9, light sensor and the breakout board of the encoder on board E, E248). Everywhere else both ends of a cable are JST-XH, or XH and the PH2.0 socket of a DFRobot part.
+**Dupont in the final assembly only where a part dictates a pin header** (E99, rule 4): at the leak sensor (X14, its pin header is soldered on) and at the logic of M6 (stage 4, X37, G46). The fan keeps its PC fan plug (X23, E98), modules that plug directly onto a board sit in socket headers (DevKitC, RTC at X9, light sensor and the breakout board of the encoder on board E, E248). Everywhere else both ends of a cable are JST-XH, or XH and the PH2.0 socket of a DFRobot part, or XH and the screw terminals of the modules (X36, X37).
 
 **Pin order, so that a swapped plug breaks nothing** (step 3 of the review): In the initial assembly loose Dupont sockets are plugged in, which can be twisted or put on the wrong connector.
 
 - **3-pin:** always signal, plus, minus as on the Gravity cables, i.e. plus in the middle. Plugged in twisted, only signal and GND are swapped, never the supply and GND. X18 (ATO pump) and X19 (fertilizer pump) can be mixed up with each other and nobody would notice it: label both (E211).
-- **4-pin:** GND on pin 1. X11 with the same pin order as the board connectors X10 and X30 (GND, `+3V3`, SDA, SCL): all are on the second I²C bus, swapping them does no harm. Exception X32, X33: their order follows the holes of the INA219 (VCC, GND, SCL, SDA), pin table below. Swapped with X30 on board G, the cable from board C would put `+3V3` on the signal ground of board G and short the 3.3 V over X28, X29 (the ESP32 fails), not considered like every swapped plug (E229 (2), E230), plugged in by label.
+- **4-pin:** GND on pin 1. X11 with the same pin order as the board connector X10 (GND, `+3V3`, SDA, SCL): both are on the second I²C bus, swapping them does no harm. Exception X32, X33: their order follows the holes of the INA219 (VCC, GND, SCL, SDA), pin table below. All four sit on board C: the cable of X10 or X11 in X32 or X33 would put `+3V3` on GND and short the 3.3 V (the ESP32 fails), not considered like every swapped plug (E229 (2), E230), plugged in by label.
 - **Encoder on board E (E248):** socket header 1 × 5 in the order of the encoder pins, B · S · S · C · A. Board E connects pins 2 (S) and 4 (C) to GND, pin 3 (the other S) is the push button. The layout is mirror-symmetric except for A and B: plugged in turned around, C and one S still sit on GND and the other S on the push button line, only A and B swap, so the direction of rotation is reversed. Nothing is damaged, the header carries no supply; plugged in offset by one pin, the pull-ups R21–R23 (10 kΩ) limit the current.
-- **2-pin JST-XH (X5, X17):** XH cannot be plugged in with reversed polarity, but X5 and the board connector X31 on the power board can be mixed up with each other (same order, swapped they only exchange F8 and the 5 V without F8). Label them on their board. The pump cable (X17) comes through the cable gland and is routed separately from the other cables.
+- **2-pin JST-XH (X5):** XH cannot be plugged in with reversed polarity, but X5 and the board connector X31 on the power board can be mixed up with each other (same order, swapped they only exchange F8 and the 5 V without F8). Label them on their board.
 
-**X32, X33 · board G → U13, U14, 4-pin:** The order follows the holes of the INA219, not X30: on board G the lines cross, pin 1 of X30 goes to pin 2 of X32 and X33, pin 2 to pin 1, pin 3 to pin 4, pin 4 to pin 3. The cable is 1:1, at the module pin 1 sits in the hole VCC (MA15).
+**X32, X33 · board C → U13, U14, 4-pin:** The order follows the holes of the INA219, not X10 and X11 (E230, E271). The cable is 1:1, at the module pin 1 sits in the hole VCC (MA15).
 
-| Pin | Signal | Board G | Module | No. |
+| Pin | Signal | Board C | Module | No. |
 |---|---|---|---|---|
-| 1 | `+3V3` | X30 pin 2 | U13, U14 VCC | G49, G50 |
-| 2 | GND | X30 pin 1 | U13, U14 GND | G49, G50 |
-| 3 | SCL | X30 pin 4 | U13, U14 SCL | C08 |
-| 4 | SDA | X30 pin 3 | U13, U14 SDA | C07 |
+| 1 | `+3V3` | `+3V3` | U13, U14 VCC | G49, G50 |
+| 2 | GND | GND | U13, U14 GND | G49, G50 |
+| 3 | SCL | GPIO5 (bus 2) | U13, U14 SCL | C08 |
+| 4 | SDA | GPIO4 (bus 2) | U13, U14 SDA | C07 |
 
-For the order list: XH pin headers and pre-crimped XH cables (2- to 8-pin, black if possible), plus pre-crimped PH2.0 cables 3-pin for the DFRobot parts. The Adafruit 4965 has a pin header, there a 3-pin Dupont socket for the final assembly (step 4). XH (2.50 mm) fits up to 8 poles into the 2.54 mm perfboard (tried by the user, 04.12.2026). Not affected: power over screw terminals (E49), barrel connectors on the enclosure (E80), power supply (E81), HUB75 (E90), fan (E98) and modules that plug directly onto a board.
+For the order list: XH pin headers and pre-crimped XH cables (2- to 8-pin, black if possible), plus pre-crimped PH2.0 cables 3-pin for the DFRobot parts. The Adafruit 4965 has a pin header, there a 3-pin Dupont socket for the final assembly (step 4). XH (2.50 mm) fits up to 8 poles into the 2.54 mm perfboard (tried by the user, 04.12.2026). Not affected: power over pluggable terminals (E49, E271), barrel connectors on the enclosure (E80), power supply (E81), HUB75 (E90), fan (E98) and modules that plug directly onto a board.
 
 ## Current budget
 
