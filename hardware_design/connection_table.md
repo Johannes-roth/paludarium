@@ -108,8 +108,8 @@ The outputs of the fuses F2–F6 and the loads behind them are in group G.
 |---|---|---|---|---|---|
 | X1 | Power supply panel-mount socket | Kycon KPJX-PM-4S | Enclosure wall | 1 | E81 |
 | W1 | Stranded wire | 2.5 mm², red and black, approx. 20 cm each | – | 1 | E81 |
-| X2 | Power input terminal | Pluggable terminal 2-pin, 7.62 mm, **at least 20 A**: Phoenix Contact plug PC 5/2-STF1-7,62 (1777833, 41 A) with header PC 5/2-GF-7,62 (1720796, 32 A), screw flange | THT | 1 | E86, E271. Cheap terminals (often 8–16 A) are not enough here. Rating of the pair and availability at two retailers checked with the order (E131) |
-| X34 | Power to the plate of the loads | Pluggable terminal 8-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/8-STF-5,08 with header MSTB 2,5/8-GF-5,08, screw flange, 12 A per pole, up to 2.5 mm² | THT | 2 | E271, pin table in “Boards” |
+| X2 | Power input terminal | Pluggable terminal 2-pin, 7.62 mm, **at least 20 A**: Phoenix Contact plug PC 5/2-STF1-7,62 (1777833, 41 A) with header PC 5/2-GF-7,62 (1720796, 32 A, angled: plugged in from the side), screw flange | THT | 1 | E86, E271. Cheap terminals (often 8–16 A) are not enough here. Rating of the pair and availability at two retailers checked with the order (E131) |
+| X34 | Power to the plate of the loads | Pluggable terminal 8-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/8-STF-5,08 with header MSTB 2,5/8-GF-5,08 (angled: plugged in from the side), screw flange, 12 A per pole, up to 2.5 mm² | THT | 2 | E271, pin table in “Boards” |
 | C1 | Bulk capacitor | 1000 µF / 25 V, 105 °C, low ESR, pitch 5 mm | radial | 2 | E87 |
 | F1 | Fuse | 3.15 A T (5 × 20 mm; 3 A T also works) | in holder | 1 | E48 |
 | F2 | Fuse | 10 A T per UL, ceramic | in holder | 6 | E49, only with the Peltier |
@@ -600,7 +600,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | C | Controller board | ESP32, MCP23017, RTC (the clock of the ESP32), the sockets of all sensor cables, the parts on the receiving side of the board connectors, the current limits of the lines into the bridge | U4, U5, C8, R18, R19, R73, R74, R8, R64, C16, U8, X9, X7, X8, X11, X12, X13, X14, X32, X33, R36, R37, D2, D3, R67–R71, R72, R21–R26, C11–C13, D1, R29, Q6, Q7, R31–R35, R62, C15, R66, C17 |
 | D | Matrix board | Level shifters, HUB75 | U6, U7, C9, C10, R20, X4 |
 | E | HMI board | At the top of the enclosure in the bridge: encoder (on its breakout board, plugged into a socket header 1 × 5, no part number, E248), light sensor where the matrix is seen and optically separated from it, piezo with its transistor | U9, LS1, Q5, R27, R28, R30 |
-| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm (to check with U12 on it): circulation pump cut-off, pump buck with the pump switches and sockets, fan socket, regulator of the logic of the H-bridge, sockets of the control cables to the modules | Q8, R41, R42, U12, Q9, Q10, Q11, Q12, R43–R54, C14, X18, X19, X23, Q13, R60, R61, U19, C19, C20, X36, X37 |
+| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump buck with the pump switches and sockets, fan socket, regulator of the logic of the H-bridge, sockets of the control cables to the modules | Q8, R41, R42, U12, Q9, Q10, Q11, Q12, R43–R54, C14, X18, X19, X23, Q13, R60, R61, U19, C19, C20, X36, X37 |
 | LP | Plate of the loads | Screwed, no perfboard. The cables from the boards end in the screw terminals of the modules (E271). The pull-downs, the pull-up R40 and R65 sit with their leads in the screw terminal of a module | M1–M6, U11, U13, U14, R38, R39, R55, R56, R57, R58, R59, R40, R65 |
 | SP | Plate of the sensors | Screwed, separate from the plate of the loads: adapters of the probes (KIT0021, 2×) and of the level sensors (SEN0205, 2×), the conductivity kit on its isolated carrier board. Each adapter gets one cable to its socket on board C, there is no sensor board. The probes and sensors go outside on their cables | U10, U15, U16, U17, U18 |
 | Wall | Enclosure wall | Power socket and output sockets, the flyback diode at the CO2 socket | X1, X15, X16, X17, X20, D4 |
@@ -774,7 +774,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | X10 | Light sensor C ↔ E | JST-XH 4-pin, as X31, cable approx. 40 cm | THT | 2 | E229, E147 |
 | X28 | MCP23017 port A C ↔ G | JST-XH 8-pin, as X31 | THT | 2 | E229 |
 | X29 | Pumps, heater, fan C ↔ G | JST-XH 8-pin, as X31 | THT | 4 | E229 |
-| X35 | Power AB ↔ G | Pluggable terminal 3-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/3-STF-5,08 with header MSTB 2,5/3-GF-5,08 on both boards, screw flange, 12 A per pole | THT | 4 | E271 |
+| X35 | Power AB ↔ G | Pluggable terminal 3-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/3-STF-5,08 with header MSTB 2,5/3-GF-5,08 (angled: plugged in from the side) on both boards, screw flange, 12 A per pole | THT | 4 | E271 |
 
 ## Connectors (E99)
 

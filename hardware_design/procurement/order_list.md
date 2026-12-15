@@ -161,10 +161,10 @@ According to the user (31.10.2026), these small items should be in the workshop.
 
 ## Later, not in this order
 
-- **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, M4–M6, X20, X22, X23, Q13, R55–R62, C15, heat-sink sensor, heater, Peltier, fan, stranded wire 1.5 mm², 2× fuse 3.15 A T as spares because F3 takes one of the spares of F1 and F5, E270). Before Prio 6, decide the main switch again (E112, [open_questions](../../project/open_questions.md)).
+- **Prio 5** (Atlas Mini Conductivity K 1.0 Kit, X11), **Prio 6** (F2, M4–M6, X20, X23, Q13, R55–R62, C15, U19 as 78L33 and 78L05 with C19, C20 (which regulator is fitted decides issue [#205](https://github.com/Johannes-roth/paludarium/issues/205), the other is the spare, E271), heat-sink sensor, heater, Peltier, fan, stranded wire 1.5 mm², 2× fuse 3.15 A T as spares because F3 takes one of the spares of F1 and F5, E270). Before Prio 6, decide the main switch again (E112, [open_questions](../../project/open_questions.md)).
 - **PH2.0 cables 3-pin** (6 pieces and spare) for the final assembly of X7, X8, X12, X13, X18 and X19: PH2.0 at the DFRobot parts, XH at the other end for board C or G (E99, connection table, section “Connectors”). Not needed for the assembly on the breadboard.
 - **Reservoirs and hose** ([reservoirs](../../industrial_design/reservoirs.md)) for running ATO and fertilizer. For the pump test on the breadboard, a glass of water is enough.
-- **Enclosure and mounting:** enclosure, standoffs, screws, cable gland for the pump cable (G18), labels on the sockets (E80), space for the antenna of the board (E118). Not planned yet. To clarify with the enclosure: DC barrel sockets in a metal enclosure ([open_questions](../../project/open_questions.md)).
+- **Enclosure and mounting:** enclosure, standoffs, screws, labels on the sockets (E80), space for the antenna of the board (E118). Not planned yet. To clarify with the enclosure: DC barrel sockets in a metal enclosure ([open_questions](../../project/open_questions.md)).
 - **Original board** for the finished device, as soon as available ([open_questions](../../project/open_questions.md)).
 - **Deliberately not ordered, because only an option:** KY-040 (fallback if the E33 is missing, E117).
 
