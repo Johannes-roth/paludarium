@@ -925,7 +925,8 @@ def main():
                  "other_board": other, "label": f"{k} to board {other}", "sub": p.get("part", ""),
                  "part": p.get("part", ""), "value": p.get("value", ""), "form_factor": p.get("form_factor", ""),
                  "note": p.get("note", ""), "prio": p.get("prio", ""), "group": "",
-                 "carries": c["carries"], "pulled": c["pulled"], "pin_table": bconn_pins.get(k, [])}
+                 "carries": c["carries"], "pulled": c["pulled"], "pin_table": bconn_pins.get(k, []),
+                 "pluggable": "pluggable terminal" in p.get("value", "").lower()}   # X35: drawn as a terminal (E271)
             n["w"], n["h"] = route.part_size(n)
             parts[hid] = n
     for hid in layout["connector_sides"]:
@@ -1044,13 +1045,17 @@ def main():
         a → half on the board of a, half on the other board → b. Returns [(a, ap, b, bp)].
         The connector is the one whose pin table lists the connection (its No.) and joins the two
         boards, or joins one of them and names the part on the other side (U13 on the plate of the
-        loads over X30 to board G) or is the only one that lists the connection. Without a No. a net in backticks (`+5V`) in the column “Signal”
+        loads over X32 from board C) or is the only one that lists the connection. Without a No. a net in backticks (`+5V`) in the column “Signal”
         of the pin table counts, only between exactly these two boards."""
         ba, bb = parts[a]["board"], parts[b]["board"]
         if ba == bb or conn["prio"] == "Option" or a == socket_of.get(b) or b == socket_of.get(a):  # cable of a socket (E230)
             return [(a, ap, b, bp)]
+        # a module with its socket on the board of the other end (U13 with X32 on board C, E271): no board
+        # connector, via_socket puts the socket in between
+        if any(socket_of.get(q) and parts[socket_of[q]]["board"] == other for q, other in ((b, ba), (a, bb))):
+            return [(a, ap, b, bp)]
         nets = set(re.findall(r"`[^`]+`", conn["from"] + " " + conn["to"]))
-        best = None
+        best, tied = None, []
         for k, r in pin_rows:
             ends = board_connectors[k]["between"]
             if k in used or (ba not in ends and bb not in ends):
@@ -1065,8 +1070,14 @@ def main():
             score = (exact, names, by_no, by_net)
             if best is None or score > best[0]:
                 best = (score, k, r["pin"])
+                tied = []
+            elif score == best[0]:
+                tied.append(f"{k} pin {r['pin']}")
         if best is None:
             return [(a, ap, b, bp)]
+        if tied:  # two pins fit equally well: the first one would win silently
+            warnings.append(f"{conn['no']} ({a} – {b}) fits {best[1]} pin {best[2]} and {', '.join(tied)} "
+                            f"equally well: name the connection in the column “No.” of one pin only")
         _, k, pin = best
         ends = board_connectors[k]["between"]
         used = set(used) | {k}
@@ -1139,7 +1150,7 @@ def main():
 
         def pick(b1, b2):
             """Connector and GND pin for one step: listed by the connection, else the one that also
-            carries a supply (X31, X27, X10, X30), else the first."""
+            carries a supply (X31, X27, X10), else the first."""
             best = None
             for k, c in board_connectors.items():
                 if set(c["between"]) != {b1, b2}:
@@ -1168,7 +1179,7 @@ def main():
     # ---- Sockets of modules on a plate (E230) ----
     # A row with “X32 → U13” (a JST connector, then a module on another board or plate) makes X32 the
     # socket of U13: every link from the board of X32 to U13 runs over X32 and its cable, also in rows
-    # that name only U13 (C07: I²C bus over X30 to U13).
+    # that name only U13 (C07: I²C bus over X32 to U13).
     socket_of = {}
     for conn in connections:
         segs = (expand_ranges(conn["from"]) + " → " + expand_ranges(conn["to"])).split("→")
@@ -1204,7 +1215,7 @@ def main():
                 out += [(pa, ap, xa, xp), (xa, xp, pb, bp)]
             else:
                 out.append((pa, ap, pb, bp))
-        # a row that names the socket itself (G49: X30 → X32 → U13)
+        # a row that names the socket itself (G49: X32 → U13)
         return [(pa, ap or (socket_pin(pa, conn, kind) if pa in socket_pins else None),
                  pb, bp or (socket_pin(pb, conn, kind) if pb in socket_pins else None)) for pa, ap, pb, bp in out]
 

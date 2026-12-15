@@ -447,11 +447,13 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | offene Adern | unterminated wires | Cable end without a plug or ferrules, e.g. the power cable of the matrix. Not “open” (that is offen as in not closed) |
 | Pfostenbuchse | IDC socket | |
 | Platine | board | One of the perfboards of the device, one per assembly group (E229): power board, controller board, matrix board, HMI board, small board G. The ESP32 sits on its own board, the DevKitC. There is no main board (E229) |
-| Platinenstecker | board connector | JST-XH connector with cable between two boards, e.g. X25 (E229) |
+| Platinenstecker | board connector | Connector with cable between two boards: JST-XH, e.g. X25 (E229), or for 12 V and power a pluggable terminal, X35 (E271) |
 | -polig (z. B. 4-polig) | -pin (e.g. 4-pin) | Number of contacts of a connector or pin header |
 | Rastermaß (RM) | pitch | |
+| Schraubflansch | screw flange | Two small screws that hold the plug of a pluggable terminal on its header. Not used: X34, X35 hold by strain relief (E271) |
 | Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |
 | Schrumpfschlauch | heat-shrink tubing | |
+| steckbare Schraubklemme | pluggable terminal (block) | Header soldered on the board, plug with screws for the wires, pulled off as a whole: X34, X35 (Phoenix Contact COMBICON, E271) |
 | Steckplatine | plug-in board | The EPLZON board (2.54 mm perfboard) that modules are plugged into with pin headers and socket headers (E49) |
 | Stiftleiste | pin header | |
 | vorgecrimpt | pre-crimped | |

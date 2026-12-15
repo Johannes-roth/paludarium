@@ -1,5 +1,5 @@
 {
-  "_note": "Display only: order and look of the parts in the assembly plan, no coordinates (build.py computes them with the distances in “spacing”, issue #274). “zones”: one grid per board or plate of the section “Boards” in hardware_design/connection_table.md (E229), rows top to bottom, a cell may hold a list of parts on top of each other. “arrangement”: the boards in bands from top to bottom, a list inside a band is a stack. “connector_sides”: side of each board connector half where its cable leaves (T, B, L, R). “wall” and “outside”: parts on the enclosure wall and devices outside, per side. Which board a part with a designator sits on comes from the table, parts without a designator name it in \"board\". \"external\" = device outside the enclosure, \"on_cable\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in the connection table.",
+  "_note": "Display only: order and look of the parts in the assembly plan, no coordinates (build.py computes them with the distances in “spacing”, issue #274). “zones”: one grid per board or plate of the section “Boards” in hardware_design/connection_table.md (E229), rows top to bottom, a cell may hold a list of parts on top of each other. “arrangement”: the boards in bands from top to bottom, a list inside a band is a stack. “connector_sides”: side of each board connector half where its cable leaves (T, B, L, R). A JST or pin header at a left or right edge names it in “side” of its part (L, R) and is drawn standing. “wall” and “outside”: parts on the enclosure wall and devices outside, per side. Which board a part with a designator sits on comes from the table, parts without a designator name it in \"board\". \"external\" = device outside the enclosure, \"on_cable\" = module in the plan, but connected via a cable: for both, build.py derives the external cables. Connections, pins and part values are only in the connection table.",
   "spacing": {
     "pad": 32,
     "gap": 56,
@@ -76,15 +76,22 @@
         "F4",
         "F5",
         "F6"
+      ],
+      [
+        "X34",
+        null,
+        null,
+        null,
+        "X35@AB"
       ]
     ],
     "C": [
       [
-        "U8",
         "X6@C",
         "X10@C",
         "X26@C",
-        "X27@C"
+        "X27@C",
+        "U8"
       ],
       [
         [
@@ -93,12 +100,11 @@
         ],
         "U4",
         "U5",
+        null,
         [
           "X7",
           "X8",
-          "X11"
-        ],
-        [
+          "X11",
           "X12",
           "X13",
           "X14"
@@ -108,8 +114,8 @@
         null,
         "X28@C",
         "X29@C",
-        "X30@C",
-        null
+        "X32",
+        "X33"
       ]
     ],
     "SP": [
@@ -131,7 +137,7 @@
         "U13",
         "U14",
         "M3",
-        "U12",
+        null,
         "M5"
       ],
       [
@@ -144,24 +150,24 @@
     ],
     "G": [
       [
+        "X35@G",
         "X28@G",
         "X29@G",
-        "X30@G",
-        "X32",
-        "X33"
-      ],
-      [
-        "Q8",
-        "Q9",
-        "Q11",
         null,
         null
       ],
       [
-        "X17",
+        "X36",
+        "Q8",
+        "U12",
+        "Q9",
+        "Q11"
+      ],
+      [
+        "X37",
+        "U19",
         "X18",
         "X19",
-        "X22",
         "X23"
       ]
     ]
@@ -181,10 +187,10 @@
     "X10@E": "B",
     "X28@C": "B",
     "X29@C": "B",
-    "X30@C": "B",
     "X28@G": "T",
     "X29@G": "T",
-    "X30@G": "T"
+    "X35@AB": "R",
+    "X35@G": "T"
   },
   "wall": {
     "left": [
@@ -193,6 +199,7 @@
     "bottom": [
       "X15",
       "X16",
+      "X17",
       "X20"
     ]
   },
@@ -345,7 +352,8 @@
     "X7": {
       "type": "jst",
       "poles": 3,
-      "sub": "Temp. 1"
+      "sub": "Temp. 1",
+      "side": "R"
     },
     "T1": {
       "type": "probe",
@@ -360,7 +368,8 @@
     "X8": {
       "type": "jst",
       "poles": 3,
-      "sub": "Temp. 2"
+      "sub": "Temp. 2",
+      "side": "R"
     },
     "T2": {
       "type": "probe",
@@ -395,7 +404,8 @@
     "X11": {
       "type": "jst",
       "poles": 4,
-      "sub": "Conductivity"
+      "sub": "Conductivity",
+      "side": "R"
     },
     "U10": {
       "type": "module",
@@ -406,7 +416,8 @@
     "X12": {
       "type": "jst",
       "poles": 3,
-      "sub": "Level sensor 1"
+      "sub": "Level sensor 1",
+      "side": "R"
     },
     "L1": {
       "type": "level",
@@ -421,7 +432,8 @@
     "X13": {
       "type": "jst",
       "poles": 3,
-      "sub": "Level sensor 2"
+      "sub": "Level sensor 2",
+      "side": "R"
     },
     "L2": {
       "type": "level",
@@ -436,7 +448,8 @@
     "X14": {
       "type": "jst",
       "poles": 3,
-      "sub": "Leak"
+      "sub": "Leak",
+      "side": "R"
     },
     "LEAK": {
       "type": "leak",
@@ -503,9 +516,8 @@
       "on_cable": true
     },
     "X17": {
-      "type": "jst",
-      "poles": 2,
-      "sub": "Pump"
+      "type": "jack",
+      "sub": "“PUMP 5 V”"
     },
     "CIRC": {
       "type": "pump",
@@ -595,10 +607,6 @@
       "type": "bts7960",
       "sub": "H-bridge (stage 4)"
     },
-    "X22": {
-      "type": "terminal",
-      "sub": "Peltier"
-    },
     "PELT": {
       "type": "peltier",
       "group": "G",
@@ -651,6 +659,27 @@
       "sub": "Adapter level 2",
       "on_cable": true,
       "color": "#2f6db5"
+    },
+    "X34": {
+      "type": "terminal",
+      "poles": 8,
+      "sub": "Power to the plate of the loads"
+    },
+    "X36": {
+      "type": "jst",
+      "poles": 5,
+      "sub": "Control cores",
+      "side": "L"
+    },
+    "X37": {
+      "type": "jst",
+      "poles": 4,
+      "sub": "Peltier control",
+      "side": "L"
+    },
+    "U19": {
+      "type": "to92",
+      "sub": "Logic H-bridge"
     }
   },
   "owners": {
@@ -819,7 +848,7 @@
     {
       "from": "X17",
       "to": "CIRC",
-      "label": "JST-XH 2-pin",
+      "label": "Barrel connector, center plus, label “PUMP 5 V”",
       "prio": "3"
     },
     {
@@ -841,9 +870,9 @@
       "prio": "6"
     },
     {
-      "from": "X22",
+      "from": "M5",
       "to": "PELT",
-      "label": "1.5 mm², thermal switch of the original in series",
+      "label": "1.5 mm², directly in the terminals of M5 (stage 4 M6), thermal switch of the original in series",
       "prio": "6"
     },
     {
