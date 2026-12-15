@@ -1055,7 +1055,7 @@ def main():
         if any(socket_of.get(q) and parts[socket_of[q]]["board"] == other for q, other in ((b, ba), (a, bb))):
             return [(a, ap, b, bp)]
         nets = set(re.findall(r"`[^`]+`", conn["from"] + " " + conn["to"]))
-        best = None
+        best, tied = None, []
         for k, r in pin_rows:
             ends = board_connectors[k]["between"]
             if k in used or (ba not in ends and bb not in ends):
@@ -1070,8 +1070,14 @@ def main():
             score = (exact, names, by_no, by_net)
             if best is None or score > best[0]:
                 best = (score, k, r["pin"])
+                tied = []
+            elif score == best[0]:
+                tied.append(f"{k} pin {r['pin']}")
         if best is None:
             return [(a, ap, b, bp)]
+        if tied:  # two pins fit equally well: the first one would win silently
+            warnings.append(f"{conn['no']} ({a} – {b}) fits {best[1]} pin {best[2]} and {', '.join(tied)} "
+                            f"equally well: name the connection in the column “No.” of one pin only")
         _, k, pin = best
         ends = board_connectors[k]["between"]
         used = set(used) | {k}
