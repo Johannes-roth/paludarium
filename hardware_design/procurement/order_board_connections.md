@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: Next order after E271, the pluggable terminals X2, X34, X35 (all plugged in from the side), the output socket of the circulation pump X17 the small parts still open from the first order (27 kΩ, 33 Ω) and the fuses used up while building the power supply (T2A, T3.15A), why these Phoenix variants, what is already on hand and what the first order list says differently now.
+description: Next order after E271, all at Reichelt, the pluggable terminals X34, X35 (both plugged in from the side, X2 stays the screw terminal on hand), the output socket of the circulation pump X17 the small parts still open from the first order (27 kΩ, 33 Ω) and the fuses used up while building the power supply (T2A, T3.15A), why these Phoenix variants, what is already on hand and what the first order list says differently now.
 decisions: [E131, E271]
 ---
 # Order: connections of the boards (E271)
@@ -14,27 +14,34 @@ A new order, separate from the [order list Prio 1–4](order_list.md): that list
 
 | Choice | Options | Taken | Why |
 |---|---|---|---|
-| Series (size) | MC 1,5 (3.81 mm, 8 A), **MSTB 2,5** (5.08 mm, 12 A, up to 2.5 mm²), PC 4 (7.62 mm, 20 A), **PC 5** (7.62 mm, plug 41 A, header 32 A, up to 6 mm²) | MSTB 2,5 for X34, X35, PC 5 for X2 | 5.08 mm and 7.62 mm are exactly two and three holes of the perfboard. 12 A per pole is enough behind the fuses (at most 6.5 A, the power ground on two poles). X2 must carry 20 A: PC 4 has exactly 20 A and no reserve, PC 5 has |
-| Direction of plugging | without “V”: **from the side**, plug parallel to the board, the header has angled pins. With “V” (MSTBV, PCV): from the top | **from the side** (MSTB …-GF, PC 5/…-GF) | wish of the user (15.12.2026): the cable leaves flat to the side, the screws of the plug face up and stay reachable |
-| Locking | -ST plain, **-STF** plug with two flange screws, the header then **-GF** with the threads for them | STF with GF | the flange screws hold the plug, a loose plug at 6.5 A gets hot (MA11). For PC 5 the plug is called STF1, the datasheet of the header names the pair |
-| Wire connection | **screw**, or FKC/FKCS with a push-in spring | screw | same as every terminal of the device, ferrules (MA11) |
-| Not needed | DFK (feed-through through a panel), I… (inverted: pins in the plug), EX, colors | – | |
+| Series (size) | MC 1,5 (3.81 mm, 8 A), **MSTB 2,5** (5.08 mm, 12 A, up to 2.5 mm²), PC 4 (7.62 mm, 20 A), PC 5 (7.62 mm, up to 41 A) | MSTB 2,5 for X34, X35. X2 stays the screw terminal MKDS 3/2-5,08 (24 A), on hand | Only 5.08 mm and 7.62 mm are exactly two and three holes of the perfboard, 3.5 mm and 3.81 mm do not fit the 2.54 mm grid. 12 A per pole is enough behind the fuses (at most 6.5 A, the power ground on two poles). PC 5 and PC 4 are not available at Reichelt, X2 is pulled only when the power board comes out (user, 15.12.2026) |
+| Direction of plugging | without “V”: **from the side**, plug parallel to the board, the header (MSTBA) has angled pins. With “V” (MSTBVA): from the top | **from the side** (MSTBA …-G) | wish of the user (15.12.2026): the cable leaves flat to the side, the screws of the plug face up and stay reachable |
+| Locking | **-ST** plain, -STF plug with two flange screws, the header then -GF with the threads for them | **ST** with G, no flange | Reichelt has no flange variant (user, 15.12.2026). Instead the plug is pushed in fully and the cable tied down next to it (strain relief, build notes in the connection table) |
+| Wire connection | **screw**, or FKC/FKCS/FK-MCP with a push-in spring | screw | Push-in in 5.08 mm is not at Reichelt. Same as every terminal of the device, ferrules (MA11) |
+| Not needed | DFK (feed-through through a panel), IC (inverted: pins in the plug, the header has the sockets, does not mate with MSTBA), EX, colors | – | |
 
 ## To order
 
-| Ref. | What | Type | Qty | Prio | Note |
-|---|---|---|---|---|---|
-| X2 | Power input, plug and header 2-pin, 7.62 mm | Phoenix Contact PC 5/2-STF1-7,62 (1777833, 41 A) and PC 5/2-GF-7,62 (1720796, 32 A) | 1 each | 1 | Replaces the screw terminal MKDS 3/2-5,08 of the order list (not soldered in, user, 15.12.2026). Up to 6 mm² per pole, the 2.5 mm² of W1 fit |
-| X34 | Power to the plate of the loads, plug and header 8-pin, 5.08 mm | Phoenix Contact MSTB 2,5/8-STF-5,08 and MSTB 2,5/8-GF-5,08 | 1 each | 2 | 12 A per pole, up to 2.5 mm² |
-| X35 | Power board ↔ board G, plug and header 3-pin, 5.08 mm | Phoenix Contact MSTB 2,5/3-STF-5,08 and MSTB 2,5/3-GF-5,08 | 2 each | 4 | One header on each board, one plug at each end of the cable |
-| X17 | Output socket circulation pump | Panel-mount socket barrel connector, plastic, as X15 (Switchcraft 721A, 5.5 × 2.1 mm) | 1 | 3 | Label “PUMP 5 V” (E80) |
-| R63, R65 | Divider resistor, top | 27 kΩ, 0.25 W, metal film 1 % | 4 | 2 | Two needed, two spare. Open since the first order: not in the assortment, the workshop was not checked (order list, “Already on hand”). Until they arrive: 22 kΩ + 4.7 kΩ in series (order list) |
-| – | Series resistor matrix, only if needed | 33 Ω, 0.25 W, metal film 1 % | 2 | 1 | For image errors of the matrix (D12), not in the assortment. Cheap, so it comes along |
-| – | Barrel plug for the pump cable | Barrel plug 5.5 × 2.1 mm to solder, matching X17 | 1 | 3 | After the USB plug is cut off (G18) |
-| F6 | Fuse 2 A **time-delay**, 5 × 20 mm, 250 V | Littelfuse **0213002.MXP** (DigiKey F3085-ND) | 2 | 1 | One of the two ordered was used up while building the power supply (user, 15.12.2026): the one left is in F6, no spare |
-| F1, F3, F5 | Fuse 3.15 A **time-delay**, 5 × 20 mm, 250 V | Littelfuse **02133.15MXP** (DigiKey F3086-ND) | 2 | 1 | One of the four ordered was used up (user, 15.12.2026): the three left are in F1, F5 and, from Prio 6 on, F3 (E270), no spare. The two spares for F3 in the later priorities of the order list stay |
+Everything at Reichelt (user, 15.12.2026), article names and prices of Reichelt as of 15.12.2026, incl. VAT, plus shipping.
 
-Fuses again of the Littelfuse series 213, as the first order: fuses of other makers blow somewhat faster or slower, another maker also works as long as it is time-delay (T), 5 × 20 mm and 250 V. Order numbers and ratings of the plug–header pairs: check in the cart against the datasheet of Phoenix Contact (the angled header, not the one with “V”), also that each part is available at two retailers (E131, e.g. DigiKey and RS).
+| Ref. | What | Type | Reichelt | Qty | Prio | Note |
+|---|---|---|---|---|---|---|
+| X34 | Power to the plate of the loads, plug 8-pin, 5.08 mm | Phoenix Contact MSTB 2,5/8-ST-5,08 (1757077) | MSTB 8-ST 5,08, €5.20 | 1 | 2 | 12 A per pole, up to 2.5 mm² |
+| X34 | Header 8-pin, angled | Phoenix Contact MSTBA 2,5/8-G-5,08 (1757307) | MSTBA 8-G 5,08, €1.99 | 1 | 2 | |
+| X35 | Power board ↔ board G, plug 3-pin, 5.08 mm | Phoenix Contact MSTB 2,5/3-ST-5,08 (1757022) | MSTB 3-ST 5,08, €1.99 | 2 | 4 | One plug at each end of the cable |
+| X35 | Header 3-pin, angled | Phoenix Contact MSTBA 2,5/3-G-5,08 (1757255) | MSTBA 3-G 5,08, €0.92 | 2 | 4 | One header on each board |
+| X17 | Output socket circulation pump | Panel-mount socket barrel connector 5.5 × 2.1 mm, as X15 | GOOBAY 11135, €1.30 | 1 | 3 | Switchcraft 721A (as X15) is not at Reichelt. Goobay 11135: mounted with a nut, solder lugs, 5 A, third pole (switch contact) stays free. Whether its body is plastic is not on the page: check on delivery. Label “PUMP 5 V” (E80) |
+| – | Barrel plug for the pump cable | Barrel plug 5.5 × 2.1 mm to solder, with strain relief sleeve | GOOBAY 11114, €0.43 | 1 | 3 | After the USB plug is cut off (G18). 1.0 A, the pump draws up to 0.6 A |
+| R63, R65 | Divider resistor, top | 27 kΩ, metal film 1 %, 0207 | METALL 27,0K, €0.07 | 4 | 2 | Two needed, two spare. Open since the first order (order list, “Already on hand”). 0.6 W instead of 0.25 W, same size |
+| – | Series resistor matrix, only if needed | 33 Ω, metal film 1 %, 0207 | METALL 33,0, €0.07 | 2 | 1 | For image errors of the matrix (D12), not in the assortment. Cheap, so it comes along |
+| F6 | Fuse 2 A **time-delay**, 5 × 20 mm, 250 V, glass | ESKA 522.020 | ESKA 522.020, €0.41 | 2 | 1 | One of the two ordered was used up while building the power supply (user, 15.12.2026): the one left is in F6, no spare |
+| F1, F3, F5 | Fuse 3.15 A **time-delay**, 5 × 20 mm, 250 V, glass | Littelfuse 02183.15MXP | LITT 02183.15MXP, €0.68 | 2 | 1 | One of the four ordered was used up (user, 15.12.2026): the three left are in F1, F5 and, from Prio 6 on, F3 (E270), no spare. The two spares for F3 in the later priorities of the order list stay |
+| – | Ferrules 0.34 mm², insulated, 8 mm, pack of 100 | Cimco 187205 | CIMCO 187205, €4.50 | 1 | 2 | For the cores of X36, X37 (AWG 22) in the screw terminals of the modules (MA11) |
+| R65 | Heat-shrink tubing 2.4 → 1.2 mm | – | SDH 2,4 BL, €0.28 | 1 | 2 | Over the solder joint of R65 and the core of X36 (G48). Covers the joint, not the body of the resistor |
+
+Littelfuse 213 (as the first order) is not at Reichelt: fuses of other makers blow somewhat faster or slower, another maker works as long as it is time-delay (T), 5 × 20 mm and 250 V. The Phoenix order numbers of the plug–header pairs come from the product pages at Reichelt (15.12.2026): check in the cart that each one is named there. MSTB 2,5 is a standard series of Phoenix Contact, also at DigiKey and Mouser (E131).
+
+**Before soldering the headers:** the pins of MSTBA are 1 × 1 mm, Phoenix gives a hole of 1.4 mm (datasheet MSTBA 2,5/3-G-5,08): they do not go into the holes of the perfboard. Drill the holes of the headers open to 1.4–1.5 mm (drill bit in the order list, “Tools”). The header is somewhat longer than poles × 5.08 mm, leave room at both ends.
 
 ## Already on hand or from the workshop
 
@@ -51,4 +58,3 @@ The order of the order list stays unchanged, these points of it no longer apply 
 
 - **X17** is no JST-XH plug any more (rows “Crimping tool for JST-XH” and “External cables and mating connectors”), but the barrel socket above.
 - **X22** (in “External cables and mating connectors”) is dropped: the Peltier cable goes directly into the terminals of M5 or M6.
-- **X2** as MKDS 3/2-5,08: replaced by the pluggable terminal above.

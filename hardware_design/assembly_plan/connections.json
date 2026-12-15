@@ -305,9 +305,9 @@
    "label": "Power input terminal",
    "ref": "X2",
    "part": "Power input terminal",
-   "value": "Pluggable terminal 2-pin, 7.62 mm, **at least 20 A**: Phoenix Contact plug PC 5/2-STF1-7,62 (1777833, 41 A) with header PC 5/2-GF-7,62 (1720796, 32 A, angled: plugged in from the side), screw flange",
+   "value": "Screw terminal 2-pin, 5.08 mm, **at least 20 A**: Phoenix Contact MKDS 3/2-5,08 (1711725, 24 A, up to 2.5 mm²), on hand from the first order",
    "form_factor": "THT",
-   "note": "E86, E271. Cheap terminals (often 8–16 A) are not enough here. Rating of the pair and availability at two retailers checked with the order (E131)",
+   "note": "E86. Stays a screw terminal, not pluggable: the pluggable PC 5 is not available at Reichelt, the terminal is on hand (user, 15.12.2026, E271). Cheap terminals (often 8–16 A) are not enough here",
    "prio": "1",
    "group": "A",
    "board": "AB",
@@ -2320,7 +2320,7 @@
    "label": "Power to the plate of the loads",
    "ref": "X34",
    "part": "Power to the plate of the loads",
-   "value": "Pluggable terminal 8-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/8-STF-5,08 with header MSTB 2,5/8-GF-5,08 (angled: plugged in from the side), screw flange, 12 A per pole, up to 2.5 mm²",
+   "value": "Pluggable terminal 8-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/8-ST-5,08 (1757077) with header MSTBA 2,5/8-G-5,08 (1757307, angled: plugged in from the side), no flange, 12 A per pole, up to 2.5 mm²",
    "form_factor": "THT",
    "note": "E271, pin table in “Boards”",
    "prio": "2",
@@ -3814,7 +3814,7 @@
    "label": "X35 to board G",
    "sub": "Power AB ↔ G",
    "part": "Power AB ↔ G",
-   "value": "Pluggable terminal 3-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/3-STF-5,08 with header MSTB 2,5/3-GF-5,08 (angled: plugged in from the side) on both boards, screw flange, 12 A per pole",
+   "value": "Pluggable terminal 3-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/3-ST-5,08 (1757022) with header MSTBA 2,5/3-G-5,08 (1757255, angled: plugged in from the side) on both boards, no flange, 12 A per pole, cable 1.5 mm²",
    "form_factor": "THT",
    "note": "E271",
    "prio": "4",
@@ -3824,24 +3824,21 @@
    "pin_table": [
     {
      "pin": "1",
-     "signal": "Power ground",
-     "nos": [
-      "A18",
-      "G20",
-      "G26",
-      "G32",
-      "G46",
-      "G47"
-     ],
-     "text": "X2 minus U12 GND, C14 minus, X18, X19 pin −, U19 GND, X23 pin 1"
-    },
-    {
-     "pin": "2",
      "signal": "`+12V_F5`",
      "nos": [
       "G20"
      ],
      "text": "F5 output U12 VIN"
+    },
+    {
+     "pin": "2",
+     "signal": "Power ground",
+     "nos": [
+      "A18",
+      "G26",
+      "G32"
+     ],
+     "text": "X2 minus U12 GND, C14 minus, X18, X19 pin −, U19 GND, X23 pin 1"
     },
     {
      "pin": "3",
@@ -3877,7 +3874,7 @@
    "label": "X35 to board AB",
    "sub": "Power AB ↔ G",
    "part": "Power AB ↔ G",
-   "value": "Pluggable terminal 3-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/3-STF-5,08 with header MSTB 2,5/3-GF-5,08 (angled: plugged in from the side) on both boards, screw flange, 12 A per pole",
+   "value": "Pluggable terminal 3-pin, 5.08 mm, Phoenix Contact plug MSTB 2,5/3-ST-5,08 (1757022) with header MSTBA 2,5/3-G-5,08 (1757255, angled: plugged in from the side) on both boards, no flange, 12 A per pole, cable 1.5 mm²",
    "form_factor": "THT",
    "note": "E271",
    "prio": "4",
@@ -3887,24 +3884,21 @@
    "pin_table": [
     {
      "pin": "1",
-     "signal": "Power ground",
-     "nos": [
-      "A18",
-      "G20",
-      "G26",
-      "G32",
-      "G46",
-      "G47"
-     ],
-     "text": "X2 minus U12 GND, C14 minus, X18, X19 pin −, U19 GND, X23 pin 1"
-    },
-    {
-     "pin": "2",
      "signal": "`+12V_F5`",
      "nos": [
       "G20"
      ],
      "text": "F5 output U12 VIN"
+    },
+    {
+     "pin": "2",
+     "signal": "Power ground",
+     "nos": [
+      "A18",
+      "G26",
+      "G32"
+     ],
+     "text": "X2 minus U12 GND, C14 minus, X18, X19 pin −, U19 GND, X23 pin 1"
     },
     {
      "pin": "3",
@@ -7697,7 +7691,7 @@
    "signal": "`GND`, up to 11.2 A",
    "voltage": "–",
    "relative_to": "–",
-   "wiring": "Wire 2.5 mm² from X2 to X34, from X34 on the plate of the loads wire 2.5 mm²",
+   "wiring": "Wire 2.5 mm² from X2 to X34, from X34 on the plate of the loads wire 2.5 mm²; to X35 and in its cable 1.5 mm²",
    "prio": "2",
    "prio_text": "2",
    "remarks": "Return of all load branches. Separate from the signal ground A07 up to the star point. Two poles of X34 in parallel, 12 A each (E271)",
@@ -11289,7 +11283,7 @@
    "signal": "Fan, approx. 0.15 A",
    "voltage": "12 V",
    "relative_to": "GND",
-   "wiring": "X35 (board AB ↔ G, E271), wire 0.5 mm², fan connector 4-pin on board G",
+   "wiring": "X35 (board AB ↔ G, E271), on board G wire 1.5 mm² from X35 to X23 (behind F2 10 A, rule in group G), fan connector 4-pin on board G",
    "prio": "6",
    "prio_text": "6",
    "remarks": "E98: **Ground permanently to GND, never to `PELT−`**, as a wire to the power ground, not to the signal ground of board G (E229): otherwise the current of the fan would flow over PWM and tach line into the ESP32 when the Peltier is off. Does not run at 0 % PWM ([Noctua](https://www.noctua.at/en/support/faqs/microcontroller-guide-pwm-setup-and-rpm-monitoring))",
@@ -11303,7 +11297,7 @@
    "small_parts": [],
    "kind": "power",
    "volts": 12.0,
-   "cross_section_mm2": 0.5,
+   "cross_section_mm2": 1.5,
    "current": 0.15,
    "high_current": false,
    "links": [
@@ -11321,7 +11315,7 @@
    "signal": "Feedback CO2 switch: High = valve unpowered",
    "voltage": "12 V → 3.3 V",
    "relative_to": "GND",
-   "wiring": "R65 with one lead in the terminal OUT− of M1 on the plate of the loads (E271), X36, X28",
+   "wiring": "R65 with one lead in the terminal OUT− of M1 on the plate of the loads (E271), the core of X36 soldered to its other lead, the joint covered with heat-shrink tubing, X36, X28",
    "prio": "2",
    "prio_text": "2",
    "remarks": "E102. R66 (10 kΩ) GPA6 → GND, C17 (100 nF) GPA6 → GND, both on board C: a pulled X28 or X36 reads Low, i.e. alarm, and only the 27 kΩ of R65 hang on the cable (E229). With the main switch on: valve closed → High, valve open → Low. Low although it should be closed: M1 shorted, valve cable off or coil open, F6 blown. The firmware cannot tell the three cases apart → alarm, main switch off at once (E267). The check always runs, also with the CO2 function switched off (E102). With the main switch off always Low. The divider connects `CO2−` to GND via 37 kΩ, that is 0.3 mA, the valve stays closed",
@@ -25232,7 +25226,7 @@
    "to_pin": "3",
    "kind": "power",
    "volts": 12.0,
-   "cross_section_mm2": 0.5,
+   "cross_section_mm2": 1.5,
    "connections": [
     "G46",
     "G47"
@@ -25449,7 +25443,7 @@
    "to_pin": null,
    "kind": "power",
    "volts": 12.0,
-   "cross_section_mm2": 0.5,
+   "cross_section_mm2": 1.5,
    "connections": [
     "G47"
    ],
@@ -25533,7 +25527,7 @@
    "to_pin": null,
    "kind": "gnd",
    "volts": null,
-   "cross_section_mm2": 0.5,
+   "cross_section_mm2": 1.5,
    "connections": [
     "G47"
    ],
@@ -25585,7 +25579,7 @@
    "to_pin": null,
    "kind": "gnd",
    "volts": null,
-   "cross_section_mm2": 0.5,
+   "cross_section_mm2": 1.5,
    "connections": [
     "G47"
    ],
