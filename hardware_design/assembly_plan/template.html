@@ -325,10 +325,11 @@ function drawPart(n) {
         t(54, 26, "12 V ⎓ 15 A", "on") + t(54, 44, "GST220A12", "on2") + t(0, h + 15, n.label, "lbl") + t(0, h + 29, "external, IEC power cord", "lbl2"); break;
     case "jack":
       s = `<rect width="${w}" height="${h}" rx="6" fill="var(--plastic)" stroke="var(--metal-dark)"/><circle cx="${w/2}" cy="${h/2}" r="13" fill="var(--pcb-black)"/><circle cx="${w/2}" cy="${h/2}" r="4" fill="var(--metal)"/>` + below(n); break;
-    case "terminal":
+    case "terminal": {
+      const np = n.poles || 2, pw = w / np, r = np > 2 ? 8 : 11;   // X2: 2 poles with + and −, X34: one screw per pole (E271)
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--clamp)"/>` +
-        [0,1].map(i => `<circle cx="${w/4 + i*w/2}" cy="${h/2}" r="11" fill="var(--metal)"/><rect x="${w/4 + i*w/2 - 8}" y="${h/2-1.5}" width="16" height="3" fill="var(--metal-dark)"/>`).join("") +
-        t(6, 12, "+", "on") + t(w - 12, 12, "−", "on") + below(n); break;
+        Array.from({length: np}, (_, i) => `<circle cx="${pw/2 + i*pw}" cy="${h/2}" r="${r}" fill="var(--metal)"/><rect x="${pw/2 + i*pw - r + 3}" y="${h/2-1.5}" width="${2*r - 6}" height="3" fill="var(--metal-dark)"/>`).join("") +
+        (np === 2 ? t(6, 12, "+", "on") + t(w - 12, 12, "−", "on") : "") + below(n); break; }
     case "fuse":
       s = `<rect width="${w}" height="${h}" rx="5" fill="var(--pcb-black)"/><rect x="18" y="7" width="${w-36}" height="${h-14}" rx="7" fill="var(--glass)" stroke="var(--metal)" stroke-width="3"/><line x1="24" y1="${h/2}" x2="${w-24}" y2="${h/2}" stroke="var(--metal-dark)" stroke-width="1.4"/>` +
         t(0, h + 15, `${n.ref} · ${(n.value || "").split(" (")[0].split(" per")[0]}`, "lbl") + t(0, h + 29, captionOf(n), "lbl2"); break;
@@ -376,7 +377,7 @@ function drawPart(n) {
     case "bconn": {
       // half of a board connector: pins toward the board, the cable leaves at n.side
       const lying = n.side === "T" || n.side === "B";
-      s = `<rect width="${w}" height="${h}" rx="3" fill="var(--plastic)" stroke="var(--metal-dark)"/>`;
+      s = `<rect width="${w}" height="${h}" rx="3" fill="${n.pluggable ? "var(--clamp)" : "var(--plastic)"}" stroke="var(--metal-dark)"/>`;   // pluggable terminal (X35, E271) green like X2
       for (let k = 1; k <= n.pins; k++) {
         const p = pinPos(n, String(k)), px = p.x - n.x, py = p.y - n.y;
         // the pin toward the board, its number toward the cable: pin k of one half is pin k of the other

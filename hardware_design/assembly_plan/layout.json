@@ -64,9 +64,9 @@
         "X31@AB"
       ],
       [
-        "X34",
+        null,
         "Q1",
-        "X35@AB",
+        null,
         null,
         "X25@AB"
       ],
@@ -76,6 +76,13 @@
         "F4",
         "F5",
         "F6"
+      ],
+      [
+        "X34",
+        null,
+        null,
+        null,
+        "X35@AB"
       ]
     ],
     "C": [
@@ -144,25 +151,25 @@
     ],
     "G": [
       [
+        null,
         "X28@G",
         "X29@G",
         "X35@G",
-        "X36",
-        "X37"
+        null
       ],
       [
+        "X36",
         "Q8",
         "U12",
         "Q9",
-        "Q11",
-        "U19"
+        "Q11"
       ],
       [
+        "X37",
+        "U19",
         "X18",
         "X19",
-        "X23",
-        null,
-        null
+        "X23"
       ]
     ]
   },
@@ -650,6 +657,7 @@
     },
     "X34": {
       "type": "terminal",
+      "poles": 8,
       "sub": "Power to the plate of the loads"
     },
     "X36": {

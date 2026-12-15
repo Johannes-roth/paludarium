@@ -41,6 +41,8 @@ def part_size(n):
         return (208, DEVKIT_TOP + 21 * PITCH + 24)
     if t in ("header", "jst"):
         return (up8(n["poles"] * 12 + 30), 32)
+    if t == "terminal" and n.get("poles", 2) > 2:   # pluggable terminal with more poles (X34, E271)
+        return (up8(n["poles"] * 22 + 12), 48)
     if t == "bconn":
         length = n["pins"] * BCONN_PITCH + BCONN_PITCH
         return (length, BCONN_DEPTH) if n["side"] in "TB" else (BCONN_DEPTH, length)

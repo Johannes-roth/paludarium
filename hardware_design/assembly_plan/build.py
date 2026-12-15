@@ -925,7 +925,8 @@ def main():
                  "other_board": other, "label": f"{k} to board {other}", "sub": p.get("part", ""),
                  "part": p.get("part", ""), "value": p.get("value", ""), "form_factor": p.get("form_factor", ""),
                  "note": p.get("note", ""), "prio": p.get("prio", ""), "group": "",
-                 "carries": c["carries"], "pulled": c["pulled"], "pin_table": bconn_pins.get(k, [])}
+                 "carries": c["carries"], "pulled": c["pulled"], "pin_table": bconn_pins.get(k, []),
+                 "pluggable": "pluggable terminal" in p.get("value", "").lower()}   # X35: drawn as a terminal (E271)
             n["w"], n["h"] = route.part_size(n)
             parts[hid] = n
     for hid in layout["connector_sides"]:
