@@ -178,7 +178,7 @@ Texts on the matrix, in the web app, in Apple Home and of the shortcuts are Engl
 | Hauptschalter defekt | Main switch faulty | Alarm if Q1 is half on (E140) |
 | Hauptschalter geht nicht an | Main switch does not turn on | Report of the self-test if GPB6 always reads Low (FB20 in the [failure analysis](../hardware_design/failure_analysis.md)) |
 | Heizer | Heater | Page of the component test |
-| HEIZER | HEATER | Label on the sockets X20, X21 (E80) |
+| HEIZER | HEATER | Label on the socket X20 (E80) |
 | Heizung an, aber kein Strom | Heating on, but no current | Example of a load current diagnosis (V30) |
 | Heizung wirkt nicht | Heating has no effect | Diagnosis |
 | Info | Info | Menu entry |

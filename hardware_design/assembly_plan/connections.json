@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-14",
+ "generated": "2026-12-15",
  "source": "hardware_design/connection_table.md",
  "table_as_of": "14.12.2026",
  "groups": {
@@ -477,7 +477,7 @@
    "label": "Fuse",
    "ref": "F3",
    "part": "Fuse",
-   "value": "5 A T",
+   "value": "3.15 A T (E270), from the spares of F1 and F5",
    "form_factor": "in holder",
    "note": "",
    "prio": "6",
@@ -494,9 +494,7 @@
     "G34"
    ],
    "high_current": [
-    "A12",
-    "A14",
-    "G34"
+    "A12"
    ]
   },
   "F4": {
@@ -635,7 +633,6 @@
     "A03",
     "A07",
     "A18",
-    "G36",
     "G44",
     "G45"
    ]
@@ -682,8 +679,7 @@
    "high_current": [
     "A11",
     "A12",
-    "A13",
-    "A14"
+    "A13"
    ]
   },
   "U3": {
@@ -1759,19 +1755,15 @@
     "G35",
     "G36"
    ],
-   "high_current": [
-    "G34",
-    "G35",
-    "G36"
-   ]
+   "high_current": []
   },
   "X20": {
    "type": "jack",
-   "sub": "Heater 1",
+   "sub": "Heater",
    "id": "X20",
-   "label": "Output socket heater",
+   "label": "Output socket heater (X21 dropped, E270)",
    "ref": "X20",
-   "part": "Output socket heater",
+   "part": "Output socket heater (X21 dropped, E270)",
    "value": "Panel-mount socket barrel connector, plastic, size per the Nissō",
    "form_factor": "Enclosure wall",
    "note": "",
@@ -1788,38 +1780,7 @@
     "G35",
     "Cable X20–HEATER"
    ],
-   "high_current": [
-    "G34",
-    "G35"
-   ]
-  },
-  "X21": {
-   "type": "jack",
-   "sub": "Heater 2",
-   "id": "X21",
-   "label": "Output socket heater",
-   "ref": "X21",
-   "part": "Output socket heater",
-   "value": "Panel-mount socket barrel connector, plastic, size per the Nissō",
-   "form_factor": "Enclosure wall",
-   "note": "",
-   "prio": "6",
-   "group": "G",
-   "board": "Wall",
-   "w": 56,
-   "h": 48,
-   "x": 1504,
-   "y": 2576,
-   "owned": [],
-   "connections": [
-    "G34",
-    "G35",
-    "Cable X21–HEATER"
-   ],
-   "high_current": [
-    "G34",
-    "G35"
-   ]
+   "high_current": []
   },
   "HEATER": {
    "type": "heater",
@@ -1828,7 +1789,7 @@
    "sub": "Nissō, 12 V",
    "prio": "6",
    "external": true,
-   "info": "Stage 2 of the temperature plan. One gate for both heaters (E97).",
+   "info": "Stage 2 of the temperature plan. One heater (E270).",
    "docs": "hardware_design/actuators/heating.md",
    "id": "HEATER",
    "board": "Out",
@@ -1838,8 +1799,7 @@
    "y": 2744,
    "owned": [],
    "connections": [
-    "Cable X20–HEATER",
-    "Cable X21–HEATER"
+    "Cable X20–HEATER"
    ],
    "high_current": []
   },
@@ -5449,7 +5409,7 @@
    "role": "branch",
    "desc": "from GPIO39 to GND",
    "target": "GND",
-   "link": "e219",
+   "link": "e217",
    "end": "U4",
    "dist": 0.5
   },
@@ -5485,7 +5445,7 @@
    "role": "branch",
    "desc": "from GPA6 to GND",
    "target": "GND",
-   "link": "e230",
+   "link": "e228",
    "end": "U5",
    "dist": 0.5
   },
@@ -5779,7 +5739,7 @@
    "role": "q",
    "desc": "X23 (Fan)",
    "target": "",
-   "link": "e217",
+   "link": "e215",
    "end": "X23",
    "dist": 1,
    "base_end": false,
@@ -6775,7 +6735,7 @@
    "role": "branch",
    "desc": "from M5 TRIG to GND",
    "target": "GND",
-   "link": "e207",
+   "link": "e205",
    "end": "M5",
    "dist": 0.5
   },
@@ -6793,7 +6753,7 @@
    "role": "branch",
    "desc": "from M6 RPWM to GND",
    "target": "GND",
-   "link": "e208",
+   "link": "e206",
    "end": "M6",
    "dist": 0.5
   },
@@ -6811,7 +6771,7 @@
    "role": "branch",
    "desc": "from M6 to GND",
    "target": "GND",
-   "link": "e213",
+   "link": "e211",
    "end": "M6",
    "dist": 0.5
   },
@@ -6829,7 +6789,7 @@
    "role": "branch",
    "desc": "from M6 to GND",
    "target": "GND",
-   "link": "e215",
+   "link": "e213",
    "end": "M6",
    "dist": 0.5
   },
@@ -6847,7 +6807,7 @@
    "role": "series",
    "desc": "in series between X29 and Q13",
    "target": "",
-   "link": "e217",
+   "link": "e215",
    "end": "X23",
    "dist": 2
   },
@@ -6865,7 +6825,7 @@
    "role": "branch",
    "desc": "from base to GND",
    "target": "GND",
-   "link": "e217",
+   "link": "e215",
    "end": "X23",
    "dist": 1.5
   },
@@ -6883,7 +6843,7 @@
    "role": "branch",
    "desc": "from GPIO39 to `+3V3`",
    "target": "`+3V3`",
-   "link": "e219",
+   "link": "e217",
    "end": "U4",
    "dist": 0.5
   },
@@ -6937,7 +6897,7 @@
    "role": "series",
    "desc": "in series between `CO2−` and X28",
    "target": "",
-   "link": "e229",
+   "link": "e227",
    "end": "X28@G",
    "dist": 1
   },
@@ -6955,7 +6915,7 @@
    "role": "branch",
    "desc": "from GPA6 to GND",
    "target": "GND",
-   "link": "e230",
+   "link": "e228",
    "end": "U5",
    "dist": 0.5
   },
@@ -7463,13 +7423,13 @@
    "group": "A",
    "from": "`+12V_SW`",
    "to": "F3 input",
-   "signal": "Heater, together up to 3.3 A",
+   "signal": "Heater, up to 1.7 A",
    "voltage": "12 V",
    "relative_to": "GND",
    "wiring": "Wire 2.5 mm²",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "Holder Prio 2, fuse 5 A T with stage 2",
+   "remarks": "Holder Prio 2, fuse 3.15 A T with stage 2 (E270)",
    "parts": [
     "F3",
     "Q1"
@@ -7478,8 +7438,8 @@
    "kind": "power",
    "volts": 12.0,
    "cross_section_mm2": 2.5,
-   "current": 3.3,
-   "high_current": true,
+   "current": 1.7,
+   "high_current": false,
    "links": [
     "Q1–F3"
    ]
@@ -10732,7 +10692,7 @@
    "wiring": "X29, one core (E122)",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R55 (10 kΩ) TRIG–GND at the module terminal. One gate for both heaters (E97)",
+   "remarks": "R55 (10 kΩ) TRIG–GND at the module terminal. One heater (E270)",
    "parts": [
     "M4",
     "U4",
@@ -10756,58 +10716,54 @@
    "no": "G34",
    "group": "G",
    "from": "F3 output → M4 VIN+, M4 OUT+",
-   "to": "X20 center, X21 center",
-   "signal": "Heater plus, together up to 3.3 A",
+   "to": "X20 center",
+   "signal": "Heater plus, up to 1.7 A",
    "voltage": "12 V",
    "relative_to": "GND",
-   "wiring": "Wire 0.75 mm²",
+   "wiring": "Wire 0.5 mm²",
    "prio": "6",
    "prio_text": "6",
    "remarks": "Stage 2",
    "parts": [
     "F3",
     "M4",
-    "X20",
-    "X21"
+    "X20"
    ],
    "small_parts": [],
    "kind": "power",
    "volts": 12.0,
-   "cross_section_mm2": 0.75,
-   "current": 3.3,
-   "high_current": true,
+   "cross_section_mm2": 0.5,
+   "current": 1.7,
+   "high_current": false,
    "links": [
     "F3–M4",
-    "M4–X20",
-    "M4–X21"
+    "M4–X20"
    ]
   },
   {
    "no": "G35",
    "group": "G",
-   "from": "X20 sleeve, X21 sleeve",
+   "from": "X20 sleeve",
    "to": "M4 OUT−",
-   "signal": "`HEATER−`, switched, together up to 3.3 A",
+   "signal": "`HEATER−`, switched, up to 1.7 A",
    "voltage": "12 V",
    "relative_to": "switched",
-   "wiring": "Wire 0.75 mm²",
+   "wiring": "Wire 0.5 mm²",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "X20, X21 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80)",
+   "remarks": "X20 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80)",
    "parts": [
     "M4",
-    "X20",
-    "X21"
+    "X20"
    ],
    "small_parts": [],
    "kind": "switched",
    "volts": 12.0,
-   "cross_section_mm2": 0.75,
-   "current": 3.3,
-   "high_current": true,
+   "cross_section_mm2": 0.5,
+   "current": 1.7,
+   "high_current": false,
    "links": [
-    "X20–M4",
-    "X21–M4"
+    "X20–M4"
    ]
   },
   {
@@ -10815,10 +10771,10 @@
    "group": "G",
    "from": "M4 VIN−",
    "to": "Power ground",
-   "signal": "Return, up to 3.3 A",
+   "signal": "Return, up to 1.7 A",
    "voltage": "–",
    "relative_to": "–",
-   "wiring": "Wire 0.75 mm²",
+   "wiring": "Wire 0.5 mm²",
    "prio": "6",
    "prio_text": "6",
    "remarks": "",
@@ -10829,9 +10785,9 @@
    "small_parts": [],
    "kind": "power",
    "volts": null,
-   "cross_section_mm2": 0.75,
-   "current": 3.3,
-   "high_current": true,
+   "cross_section_mm2": 0.5,
+   "current": 1.7,
+   "high_current": false,
    "links": [
     "M4–GND"
    ]
@@ -21285,11 +21241,11 @@
      2408
     ],
     [
-     488,
+     496,
      2408
     ],
     [
-     488,
+     496,
      1168
     ],
     [
@@ -21662,16 +21618,16 @@
      1216
     ],
     [
-     488,
+     496,
      1216
     ],
     [
-     488,
-     2376
+     496,
+     2384
     ],
     [
      776,
-     2376
+     2384
     ],
     [
      776,
@@ -21830,11 +21786,11 @@
      2600
     ],
     [
-     488,
+     496,
      2600
     ],
     [
-     488,
+     496,
      1168
     ],
     [
@@ -22293,19 +22249,23 @@
    "supply": false,
    "route": [
     [
-     1904,
-     2408
+     1888,
+     2432
     ],
     [
-     1904,
-     2272
+     1688,
+     2432
     ],
     [
-     1208,
-     2272
+     1688,
+     2512
     ],
     [
-     1208,
+     1216,
+     2512
+    ],
+    [
+     1216,
      1976
     ],
     [
@@ -22315,19 +22275,23 @@
    ],
    "route_badges": [
     [
-     1904,
-     2408
+     1888,
+     2432
     ],
     [
-     1904,
-     2272
+     1688,
+     2432
     ],
     [
-     1208,
-     2272
+     1688,
+     2512
     ],
     [
-     1208,
+     1216,
+     2512
+    ],
+    [
+     1216,
      1976
     ],
     [
@@ -23011,24 +22975,16 @@
      2424
     ],
     [
-     2328,
+     2288,
      2424
     ],
     [
-     2328,
-     2000
-    ],
-    [
-     1688,
-     2000
-    ],
-    [
-     1688,
-     2040
+     2288,
+     2280
     ],
     [
      1432,
-     2040
+     2280
     ],
     [
      1432,
@@ -23045,24 +23001,16 @@
      2424
     ],
     [
-     2328,
+     2288,
      2424
     ],
     [
-     2328,
-     2000
-    ],
-    [
-     1688,
-     2000
-    ],
-    [
-     1688,
-     2040
+     2288,
+     2280
     ],
     [
      1432,
-     2040
+     2280
     ],
     [
      1432,
@@ -23496,19 +23444,11 @@
      2432
     ],
     [
-     2288,
+     2376,
      2432
     ],
     [
-     2288,
-     2280
-    ],
-    [
-     2056,
-     2280
-    ],
-    [
-     2056,
+     2376,
      1816
     ],
     [
@@ -23534,19 +23474,11 @@
      2432
     ],
     [
-     2288,
+     2376,
      2432
     ],
     [
-     2288,
-     2280
-    ],
-    [
-     2056,
-     2280
-    ],
-    [
-     2056,
+     2376,
      1816
     ],
     [
@@ -23686,12 +23618,12 @@
    "to_pin": null,
    "kind": "power",
    "volts": 12.0,
-   "cross_section_mm2": 0.75,
+   "cross_section_mm2": 0.5,
    "connections": [
     "G34"
    ],
-   "current": 3.3,
-   "high_current": true,
+   "current": 1.7,
+   "high_current": false,
    "id": "e200",
    "supply": false,
    "route": [
@@ -23746,12 +23678,12 @@
    "to_pin": null,
    "kind": "power",
    "volts": 12.0,
-   "cross_section_mm2": 0.75,
+   "cross_section_mm2": 0.5,
    "connections": [
     "G34"
    ],
-   "current": 3.3,
-   "high_current": true,
+   "current": 1.7,
+   "high_current": false,
    "id": "e201",
    "supply": false,
    "route": [
@@ -23800,71 +23732,19 @@
    ]
   },
   {
-   "from": "M4",
-   "from_pin": null,
-   "to": "X21",
-   "to_pin": null,
-   "kind": "power",
-   "volts": 12.0,
-   "cross_section_mm2": 0.75,
-   "connections": [
-    "G34"
-   ],
-   "current": 3.3,
-   "high_current": true,
-   "id": "e202",
-   "supply": false,
-   "route": [
-    [
-     1392,
-     2440
-    ],
-    [
-     1480,
-     2440
-    ],
-    [
-     1480,
-     2584
-    ],
-    [
-     1504,
-     2584
-    ]
-   ],
-   "route_badges": [
-    [
-     1392,
-     2440
-    ],
-    [
-     1480,
-     2440
-    ],
-    [
-     1480,
-     2584
-    ],
-    [
-     1504,
-     2584
-    ]
-   ]
-  },
-  {
    "from": "X20",
    "from_pin": null,
    "to": "M4",
    "to_pin": null,
    "kind": "switched",
    "volts": 12.0,
-   "cross_section_mm2": 0.75,
+   "cross_section_mm2": 0.5,
    "connections": [
     "G35"
    ],
-   "current": 3.3,
-   "high_current": true,
-   "id": "e203",
+   "current": 1.7,
+   "high_current": false,
+   "id": "e202",
    "supply": false,
    "route": [
     [
@@ -23900,58 +23780,6 @@
     [
      1392,
      2448
-    ]
-   ]
-  },
-  {
-   "from": "X21",
-   "from_pin": null,
-   "to": "M4",
-   "to_pin": null,
-   "kind": "switched",
-   "volts": 12.0,
-   "cross_section_mm2": 0.75,
-   "connections": [
-    "G35"
-   ],
-   "current": 3.3,
-   "high_current": true,
-   "id": "e204",
-   "supply": false,
-   "route": [
-    [
-     1504,
-     2592
-    ],
-    [
-     1456,
-     2592
-    ],
-    [
-     1456,
-     2432
-    ],
-    [
-     1392,
-     2432
-    ]
-   ],
-   "route_badges": [
-    [
-     1504,
-     2592
-    ],
-    [
-     1456,
-     2592
-    ],
-    [
-     1456,
-     2432
-    ],
-    [
-     1392,
-     2432
     ]
    ]
   },
@@ -23962,13 +23790,13 @@
    "to_pin": null,
    "kind": "gnd",
    "volts": null,
-   "cross_section_mm2": 0.75,
+   "cross_section_mm2": 0.5,
    "connections": [
     "G36"
    ],
-   "current": 3.3,
-   "high_current": true,
-   "id": "e205",
+   "current": 1.7,
+   "high_current": false,
+   "id": "e203",
    "supply": false,
    "route": [
     [
@@ -23976,11 +23804,19 @@
      2408
     ],
     [
-     1216,
+     1224,
      2408
     ],
     [
-     1216,
+     1224,
+     1504
+    ],
+    [
+     936,
+     1504
+    ],
+    [
+     936,
      1152
     ],
     [
@@ -23998,11 +23834,19 @@
      2408
     ],
     [
-     1216,
+     1224,
      2408
     ],
     [
-     1216,
+     1224,
+     1504
+    ],
+    [
+     936,
+     1504
+    ],
+    [
+     936,
      1152
     ],
     [
@@ -24028,7 +23872,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e206",
+   "id": "e204",
    "supply": false,
    "route": [
     [
@@ -24104,7 +23948,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e207",
+   "id": "e205",
    "supply": false,
    "route": [
     [
@@ -24164,7 +24008,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e208",
+   "id": "e206",
    "supply": false,
    "route": [
     [
@@ -24216,7 +24060,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e209",
+   "id": "e207",
    "supply": false,
    "route": [
     [
@@ -24284,7 +24128,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e210",
+   "id": "e208",
    "supply": false,
    "route": [
     [
@@ -24352,7 +24196,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e211",
+   "id": "e209",
    "supply": false,
    "route": [
     [
@@ -24396,7 +24240,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e212",
+   "id": "e210",
    "supply": false,
    "route": [
     [
@@ -24504,7 +24348,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e213",
+   "id": "e211",
    "supply": false,
    "route": [
     [
@@ -24556,7 +24400,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e214",
+   "id": "e212",
    "supply": false,
    "route": [
     [
@@ -24648,7 +24492,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e215",
+   "id": "e213",
    "supply": false,
    "route": [
     [
@@ -24700,7 +24544,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e216",
+   "id": "e214",
    "supply": false,
    "route": [
     [
@@ -24800,7 +24644,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e217",
+   "id": "e215",
    "supply": false,
    "route": [
     [
@@ -24860,7 +24704,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e218",
+   "id": "e216",
    "supply": false,
    "route": [
     [
@@ -24912,7 +24756,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e219",
+   "id": "e217",
    "supply": false,
    "route": [
     [
@@ -24988,7 +24832,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e220",
+   "id": "e218",
    "supply": false,
    "route": [
     [
@@ -25000,16 +24844,24 @@
      2056
     ],
     [
-     2376,
+     2272,
      2056
     ],
     [
-     2376,
-     1944
+     2272,
+     2000
+    ],
+    [
+     1688,
+     2000
+    ],
+    [
+     1688,
+     1984
     ],
     [
      1632,
-     1944
+     1984
     ]
    ],
    "route_badges": [
@@ -25022,16 +24874,24 @@
      2056
     ],
     [
-     2376,
+     2272,
      2056
     ],
     [
-     2376,
-     1944
+     2272,
+     2000
+    ],
+    [
+     1688,
+     2000
+    ],
+    [
+     1688,
+     1984
     ],
     [
      1632,
-     1944
+     1984
     ]
    ]
   },
@@ -25048,7 +24908,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e221",
+   "id": "e219",
    "supply": false,
    "route": [
     [
@@ -25116,7 +24976,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e222",
+   "id": "e220",
    "supply": false,
    "route": [
     [
@@ -25185,7 +25045,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e223",
+   "id": "e221",
    "supply": false,
    "route": [
     [
@@ -25253,7 +25113,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e224",
+   "id": "e222",
    "supply": false,
    "route": [
     [
@@ -25305,24 +25165,24 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e225",
+   "id": "e223",
    "supply": true,
    "route": [
     [
-     528,
+     648,
      1320
     ],
     [
-     496,
+     744,
      1320
     ],
     [
-     496,
-     2384
+     744,
+     1688
     ],
     [
      1248,
-     2384
+     1688
     ],
     [
      1248,
@@ -25352,7 +25212,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e226",
+   "id": "e224",
    "supply": false,
    "route": [
     [
@@ -25365,11 +25225,11 @@
     ],
     [
      760,
-     1840
+     1848
     ],
     [
      3088,
-     1840
+     1848
     ],
     [
      3088,
@@ -25395,11 +25255,11 @@
     ],
     [
      760,
-     1840
+     1848
     ],
     [
      3088,
-     1840
+     1848
     ],
     [
      3088,
@@ -25428,7 +25288,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e227",
+   "id": "e225",
    "supply": false,
    "route": [
     [
@@ -25436,11 +25296,11 @@
      1712
     ],
     [
-     744,
+     736,
      1712
     ],
     [
-     744,
+     736,
      1136
     ],
     [
@@ -25480,7 +25340,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e228",
+   "id": "e226",
    "supply": false,
    "route": [
     [
@@ -25497,11 +25357,11 @@
     ],
     [
      1848,
-     1832
+     1840
     ],
     [
      3096,
-     1832
+     1840
     ],
     [
      3096,
@@ -25527,11 +25387,11 @@
     ],
     [
      1848,
-     1832
+     1840
     ],
     [
      3096,
-     1832
+     1840
     ],
     [
      3096,
@@ -25556,7 +25416,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e229",
+   "id": "e227",
    "supply": false,
    "route": [
     [
@@ -25608,7 +25468,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e230",
+   "id": "e228",
    "supply": false,
    "route": [
     [
@@ -25684,7 +25544,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e231",
+   "id": "e229",
    "supply": false,
    "route": [
     [
@@ -25737,7 +25597,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e232",
+   "id": "e230",
    "supply": true,
    "route": [
     [
@@ -25784,7 +25644,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e233",
+   "id": "e231",
    "supply": false,
    "route": [
     [
@@ -25844,7 +25704,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e234",
+   "id": "e232",
    "supply": false,
    "route": [
     [
@@ -25905,7 +25765,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e235",
+   "id": "e233",
    "supply": false,
    "route": [
     [
@@ -26005,58 +25865,66 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e236",
+   "id": "e234",
    "supply": false,
    "route": [
     [
-     2760,
+     2744,
      1952
     ],
     [
-     2760,
-     1848
+     2744,
+     1944
     ],
     [
-     784,
-     1848
+     1696,
+     1944
     ],
     [
-     784,
-     1904
+     1696,
+     2056
     ],
     [
-     640,
-     1904
+     768,
+     2056
     ],
     [
-     640,
-     1936
+     768,
+     1976
+    ],
+    [
+     664,
+     1976
     ]
    ],
    "route_badges": [
     [
-     2760,
+     2744,
      1952
     ],
     [
-     2760,
-     1848
+     2744,
+     1944
     ],
     [
-     784,
-     1848
+     1696,
+     1944
     ],
     [
-     784,
-     1904
+     1696,
+     2056
     ],
     [
-     640,
-     1904
+     768,
+     2056
     ],
     [
-     640,
-     1936
+     768,
+     1976
+    ],
+    [
+     664,
+     1976
     ]
    ]
   },
@@ -26073,7 +25941,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e237",
+   "id": "e235",
    "supply": false,
    "route": [
     [
@@ -26133,20 +26001,24 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e238",
+   "id": "e236",
    "supply": false,
    "route": [
     [
-     2968,
-     1952
+     2960,
+     1960
     ],
     [
-     2968,
-     1944
+     2952,
+     1960
+    ],
+    [
+     2952,
+     1936
     ],
     [
      2632,
-     1944
+     1936
     ],
     [
      2632,
@@ -26163,16 +26035,20 @@
    ],
    "route_badges": [
     [
-     2968,
-     1952
+     2960,
+     1960
     ],
     [
-     2968,
-     1944
+     2952,
+     1960
+    ],
+    [
+     2952,
+     1936
     ],
     [
      2632,
-     1944
+     1936
     ],
     [
      2632,
@@ -26201,7 +26077,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e239",
+   "id": "e237",
    "supply": false,
    "route": [
     [
@@ -26550,8 +26426,8 @@
    "duplicate": false,
    "source": "layout",
    "id": "c7",
-   "current": 3.3,
-   "high_current": true,
+   "current": 1.7,
+   "high_current": false,
    "route": [
     [
      1416,
@@ -26577,46 +26453,6 @@
     ],
     [
      1464,
-     2744
-    ]
-   ]
-  },
-  {
-   "from": "X21",
-   "to": "HEATER",
-   "label": "Barrel connector, size per the Nissō",
-   "prio": "6",
-   "kind": "cable",
-   "duplicate": false,
-   "source": "layout",
-   "id": "c8",
-   "current": 3.3,
-   "high_current": true,
-   "route": [
-    [
-     1504,
-     2616
-    ],
-    [
-     1496,
-     2616
-    ],
-    [
-     1496,
-     2744
-    ]
-   ],
-   "route_badges": [
-    [
-     1504,
-     2616
-    ],
-    [
-     1496,
-     2616
-    ],
-    [
-     1496,
      2744
     ]
    ]
@@ -26640,7 +26476,7 @@
    "kind": "cable",
    "duplicate": false,
    "source": "layout",
-   "id": "c9",
+   "id": "c8",
    "current": 0.15,
    "high_current": false,
    "route": [

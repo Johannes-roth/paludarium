@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Overview of the device hardware with principles, components, system diagram, pin budget and passive protective measures.
-decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118, E229, E237, E248]
+decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118, E229, E237, E248, E270]
 ---
 # Hardware
 
@@ -36,7 +36,7 @@ decisions: [E29, E48, E58, E78, E86, E89, E95, E97, E108, E118, E229, E237, E248
 | Boost converter | 12 V → 24 V fixed, **Pololu U3V50F24** (E73) (48 × 15 × 10.5 mm, 7.5 g) | Only for the fogger; switched on the input side via a D4184. Manages about 2 A at 12 V input, the Mistflow needs at most 1 A (original power supply 24 V / 1 A, [fogger](actuators/fogger.md)): double reserve, stays cool. **ENABLE stays unconnected:** switched off through it, the converter passes the input voltage through to the output, and the fogger would then get approx. 11 V. That is why it is switched on the input side |
 | Fogger | **DOOA Mistflow** (on hand), 24 V DC, max. 1 A | Ultrasonic, sits in filter chamber 1. Is powered by the boost, its own power supply is not needed. Own dry-run protection, warms the water slightly, the vibration plate is a wear part. Details in [fogger](actuators/fogger.md) |
 | Cooling/heating | **DYT AQ-75C** (Peltier chiller, 12 V / 75 W), **converted** (E40): original controller out, Peltier directly on the H-bridge, mechanics into our own enclosure. Comes only before summer, with Prio 6 (stage 3 in the [project_plan](../project/project_plan.md)) | Cold via 4 stainless steel pipes directly in the tank water (filter chamber 2), no hose, no pump. Details in [cooling](actuators/cooling.md) |
-| Heater | **1–2× Nissō NEW Protect Auto Super Mini 20 W** or the identical MINEHO (E71): 12 V DC, 20 W (approx. 1.7 A), fixed thermostat 26 °C ± 2.5 °C, in the passage between filter chambers 1 and 2 | Ready-made aquarium heater, runs directly at 12 V, no self-made sealing. Own thermostat as a coarse second limit. Details, installation and safety requirements in [heating](actuators/heating.md) |
+| Heater | **One Nissō NEW Protect Auto Super Mini 20 W** or the identical MINEHO (E71, E270): 12 V DC, 20 W (approx. 1.7 A), fixed thermostat 26 °C ± 2.5 °C, in the passage between filter chambers 1 and 2 | Ready-made aquarium heater, runs directly at 12 V, no self-made sealing. Own thermostat as a coarse second limit. Details, installation and safety requirements in [heating](actuators/heating.md) |
 | Fan | Noctua, replaces the original fan of the AQ-75C. At 120 mm: **NF-A12x25 PWM** (check the size when opening) | Practically inaudible at 600–800 rpm, PWM via hardware PWM of the ESP32. The speed signal (tach) is monitored |
 | Temperature | 2× DS18B20, waterproof, **DFRobot KIT0021** (stainless steel 6 × 35 mm, 90 cm, approx. $7.50) | **Each on its own GPIO**, so that a bus fault does not cost both values. One-time offset calibration at commissioning. No. 1 also supplies the temperature compensation for conductivity. Mounted at different places (E70). Details in [temperature](sensors/temperature.md) |
 | Conductivity | **1×** (E35), **Atlas Mini Conductivity K 1.0 Kit** (E69): EZO-EC on an isolated carrier board, mini probe K 1.0, approx. €200 | Continuous operation according to the datasheet, finished values over I²C, galvanically isolated. Supply **3.3 V** (I²C level of the ESP32). Details in [conductivity](sensors/conductivity.md) |
@@ -77,7 +77,7 @@ The **tank lighting** is not part of the device: the existing DOOA Sol Stand G h
    ├─► F6 2 A ──► D4184 ─────────────────► CO2 solenoid valve (+ flyback diode)             │  critical
    ├─► F5 3 A ──► Buck 12→6 V ──┬─ P-MOSFET ► ATO pump DFR0523 (servo signal)               │  loads
    │                            └─ P-MOSFET ► fertilizer pump DFR0523 (servo signal)        │  + fogger
-   ├─► F3 5 A ──► D4184 ─────────────────► heater 1–2× 20 W (own thermostat 26 °C)          │
+   ├─► F3 3 A ──► D4184 ─────────────────► heater 20 W (own thermostat 26 °C)               │
    └─► F4 4 A ──► U13 ► D4184 + boost 24 V ► fogger                                         │
    ─────────────────────────────────────────────────────────────────────────────────────────┘
 ```
@@ -97,7 +97,7 @@ All switching elements are driven by the ESP32, directly or via the MCP23017 (as
 | Matrix HUB75 (3 color, 3 row lines, CLK, LAT, OE, E182) | 9 |
 | Encoder (A, B, press) | 3 |
 | Main switch enable, watchdog heartbeat | 2 |
-| Heater gate (one for both heaters, E97) | 1 |
+| Heater gate (E97) | 1 |
 | ATO pump and fertilizer pump: one servo signal each | 2 |
 | Fan (PWM, tach) | 2 |
 | Piezo (PWM) | 1 |
@@ -114,7 +114,7 @@ All switching elements are driven by the ESP32, directly or via the MCP23017 (as
 - **What runs via the expander:** slow things. The Peltier is only switched on and off (V20), so the H-bridge needs no PWM. The circulation pump too: for it a hanging bus is even harmless, because the output stays in its last state, in normal operation that is “on” (E58). **Dosing pumps (E108):** the switch hangs on the MCP23017, the servo signal on the ESP32. Every pump needs both signals, a stuck output alone does not make any pump run.
 - **Risk:** If the first I²C bus hangs, the expander outputs stay in their last state. The firmware detects I²C faults and opens the main switch (MA1 in the [failure analysis](failure_analysis.md), V68). Only the MCP23017 hangs on the first bus (E108): RTC, light sensor, EZO-EC and current sensors on the second bus cannot block it. If the ESP32 itself hangs, the watchdog takes effect.
 - **Probes:** DS18B20 no. 2 and the heat-sink sensor share a bus. If it fails, only DS18B20 no. 1 remains, and heating is disabled ([control](../software_design/firmware/control.md)).
-- **Small reserve (E108, E182):** 26 of 29 pins are used. The matrix test showed that the panel needs only three color lines and the row lines A, B, C, address line E and D are not needed ([led_matrix](display_and_controls/led_matrix.md)). The three spare pins (GPIO3, 18, 46) are strapping pins or twitch at power-up, so they do not suit a load. There is no suitable pin free for a second heater gate (E97). More inputs and outputs come from a second MCP23017 on the first bus (address 0x21). The interrupt line of the MCP23017 is not used, the firmware polls it in every loop cycle (E108).
+- **Small reserve (E108, E182):** 26 of 29 pins are used. The matrix test showed that the panel needs only three color lines and the row lines A, B, C, address line E and D are not needed ([led_matrix](display_and_controls/led_matrix.md)). The three spare pins (GPIO3, 18, 46) are strapping pins or twitch at power-up, so they do not suit a load. More inputs and outputs come from a second MCP23017 on the first bus (address 0x21). The interrupt line of the MCP23017 is not used, the firmware polls it in every loop cycle (E108).
 
 ## Passive protective measures
 

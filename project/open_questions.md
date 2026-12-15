@@ -50,11 +50,9 @@ These questions are decided in the HMI work package ([project_plan](project_plan
   - **Are the pipes in filter chamber 2 in the flow** of the circulation pump, or in the calm area behind the sponges?
 
 ### Heating (E71, see [heating](../hardware_design/actuators/heating.md))
-- [ ] **One or two heaters?** The estimate says: one is probably enough in continuous operation, two bring a reserve for water changes and cold nights. Clarified by stage 1 of the temperature stage plan ([project_plan](project_plan.md)), later by the logged on-time ([control](../software_design/firmware/control.md)). *Waits for:* stage 1 of the temperature stage plan.
-- [ ] **Sourcing:** Nissō from Japan (retailer with international shipping or a proxy buying service) or MINEHO from the USA. Best to order two at once, otherwise the second one is the spare. Include shipping and import VAT. *Waits for:* the order of Prio 6.
+- [ ] **Sourcing:** Nissō from Japan (retailer with international shipping or a proxy buying service) or MINEHO from the USA. Order two at once, the second one is the spare (E270). Include shipping and import VAT. *Waits for:* the order of Prio 6.
 
 ### Project plan (E72, see [project_plan](project_plan.md))
-- [ ] **Stage 1, test heater:** Which model (approx. 20–25 W, 230 V, adjustable if possible, as short as possible: the front tank is only 12.5 cm high inside)? Candidate from step 2 of the documentation review: Marina Mini 25 W (15 cm, 20–28 °C, approx. €23, [testbericht.de](https://www.testbericht.de/produkte/hagen-marina-heizer-25w-mini)). How to measure is in the [project_plan](project_plan.md#stage-1-test-with-a-low-cost-heater). *Waits for:* stage 1, the user does not want to commit yet.
 
 ### Existing hardware (see [paludarium](../industrial_design/paludarium.md))
 - [ ] **Set the target level of the ATO:** How far below the filling limit (2 mm below the rim)? The distance determines the buffer until overflowing and with it the permissible size of the RO reservoir (1 cm ≈ 0.6 L ≈ 2 days). At the same time the level must fit the Mistflow (approx. 1 cm of water above its sensor). *Waits for:* the measurements at the tank (area of the filter chambers [#220](https://github.com/Johannes-roth/paludarium/issues/220), level difference to K3 [#222](https://github.com/Johannes-roth/paludarium/issues/222), Mistflow [#184](https://github.com/Johannes-roth/paludarium/issues/184)).

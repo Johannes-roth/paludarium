@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: Heating with the chosen heater Nissō Super Mini 20 W, installation, safety, the supplied power supply and heat demand.
-decisions: [E7, E71, E97, E216]
+description: Heating with the chosen heater Nissō Super Mini 20 W (one piece), installation, safety, the supplied power supply, heat demand and the result of the test heater (stage 1).
+decisions: [E7, E71, E97, E216, E270]
 ---
 # Heating
 
@@ -12,7 +12,7 @@ This is where everything about the heater is: the chosen model, installation, sa
 
 E71. Not ordered yet: temperature comes last according to the project plan, in stages ([project_plan](../../project/project_plan.md)).
 
-**Target:** 1–2× **Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, model NHA-110) or the apparently identical model from **MINEHO** (also 12 V / 20 W, the same marketing claims; that it is the same device is an assumption). A ready-made aquarium heater that runs directly on 12 V.
+**Target:** **one Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, model NHA-110) or the apparently identical model from **MINEHO** (also 12 V / 20 W, the same marketing claims; that it is the same device is an assumption). A ready-made aquarium heater that runs directly on 12 V. **One** is enough (E270, [result of stage 1](#result-of-stage-1)). Two are to be ordered (Prio 6), the second one is the spare and is not connected.
 
 | Property | Value |
 |---|---|
@@ -26,9 +26,9 @@ E71. Not ordered yet: temperature comes last according to the project plan, in s
 | Connector | 12 V DC barrel connector, center plus, size open (see “Supplied power supply”) |
 | Not confirmed | Dry-run protection, cable length |
 
-**Installation location:** in the passage at the bottom between filter chambers 1 and 2, measured **200 × 75 × 60 mm**. Two heaters fit stacked (2 × 16 mm). Water flows through this passage from K1 to K2, so it must not be blocked. The heater has to be inserted from above through the shaft, whose dimensions are still open (issue [#214](https://github.com/Johannes-roth/paludarium/issues/214)).
+**Installation location:** in the passage at the bottom between filter chambers 1 and 2, measured **200 × 75 × 60 mm**. Water flows through this passage from K1 to K2, so it must not be blocked. The heater has to be inserted from above through the shaft, whose dimensions are still open (issue [#214](https://github.com/Johannes-roth/paludarium/issues/214)).
 
-**Electrically:** its own D4184 module, 5 A fuse (F3), the same hysteresis logic as the Peltier element. Two heaters draw 3.3 A together. Both hang on **one shared D4184** with a separate output socket for each heater (E97). Connections in the [connection table](../connection_table.md), group G.
+**Electrically:** its own D4184 module, fuse F3 with 3.15 A time-delay (E270), the same hysteresis logic as the Peltier element. One output socket X20, approx. 1.7 A. Connections in the [connection table](../connection_table.md), group G.
 
 **Why a ready-made heater** (E71):
 - **No self-built sealing.** A dip sleeve with epoxy or a cable gland is a leak risk (V51).
@@ -45,7 +45,7 @@ E71. Not ordered yet: temperature comes last according to the project plan, in s
 4. **Target temperature well below 23.5 °C**, otherwise the heater's own thermostat switches off (tolerance ± 2.5 °C), see [control](../../software_design/firmware/control.md).
 5. **Limit of the thermostat itself:** in the worst case it only kicks in at 28.5 °C. For the Caridina that is already dangerously warm. It is an emergency brake, not a substitute for our own control.
 
-**How much power?** Roughly estimated, the tank continuously needs approx. 10–13 W, the range runs from 8 to 25 W (calculation [below](#heat-demand-estimate)). One heater is probably enough, two give a reserve for water changes and cold nights. Stage 1 of the stage plan settles that.
+**How much power?** One 20 W heater is enough, measured with the test heater of stage 1 ([below](#result-of-stage-1), E270).
 
 ## Supplied power supply
 
@@ -60,13 +60,13 @@ According to the nameplate (screenshot from a YouTube review, see [Sources](#sou
 
 **What this means:**
 - **Confirms 12 V DC.** The device powers the heater directly, the power supply is not used (as with the Mistflow and the AQ-75C).
-- **2 A is the power supply's rating, not the heater's consumption.** 20 W at 12 V is approx. 1.7 A, so the power supply has around 20% reserve. Probably also for a brief inrush current, in case the ceramic element draws a bit more when cold. That does not change anything about F3 (5 A, time-delay), not even with two heaters.
+- **2 A is the power supply's rating, not the heater's consumption.** 20 W at 12 V is approx. 1.7 A, so the power supply has around 20% reserve. Probably also for a brief inrush current, in case the ceramic element draws a bit more when cold. F3 (3.15 A, time-delay) carries that.
 - **Barrel connector center plus:** the size (5.5 × 2.1 or 5.5 × 2.5 mm) is still open (issue [#215](https://github.com/Johannes-roth/paludarium/issues/215)). So, like the CO2 valve, the heater ends in a 12 V barrel connector. **Protection against mix-ups through labeling (E80):** if swapped, the CO2 valve would open whenever heating happens, also at night, and the heater would run on the CO2 schedule ([power_supply](../power_supply.md)).
 - **100–240 V:** with a travel adapter for type A, the power supply also works in Germany. This lets a heater be tested on its own right after arrival, e.g. in a bucket with a thermometer, to see where its thermostat really switches off. Keep the power supply (IP20) away from the water while doing so. At the tank with shrimp this is not continuous operation: on its own the heater heats up to its 26 °C.
 
 ## Requirement
 
-- **12 V** (our power supply), together approx. 20–40 W.
+- **12 V** (our power supply), approx. 20 W.
 - **Fits in the passage** between filter chambers 1 and 2 (measured 200 × 75 × 60 mm) and can be inserted from above through the shaft.
 - **Made for continuous operation under water.** No self-built sleeve or sealing (V51).
 - **Only shrimp-safe materials in the water:** stainless steel (316 better than 304), glass, silicone, PTFE, plastics for aquariums. **No copper, brass or nickel.**
@@ -85,9 +85,19 @@ Rough estimate for water at 22 °C with approx. 18 °C room temperature (4 °C d
 - **Evaporation is the biggest item.** The cascade over the wet mats and the fogger drive it up. A closed cube tank with 8 L loses markedly less.
 - **That balances out:** the Nissō is built for 26 °C, its figure “up to approx. 8 L” probably applies to 8–10 °C above room temperature. We only need approx. 4 °C, and the heat loss grows roughly with this difference. A 20 W heater therefore has roughly double the reserve.
 - **Our tank holds approx. 12 L** ([paludarium](../../industrial_design/paludarium.md)), more than the 8 L of the manufacturer figure. The estimate above hardly depends on it: the losses come from surfaces and evaporation, the deficit after a water change from the changed water. More water only makes every change of temperature slower `[estimate]`.
-- **It gets tight after a water change:** 2.5 L of tap water at 15 °C bring a deficit of approx. 73 kJ. With one heater, approx. 8 W remain after subtracting the losses, catching up takes about 2.5 hours. With two heaters, about 45 minutes.
-- **And on cold nights:** at 15 °C in the room (e.g. window open) the demand rises to approx. 18–20 W. One heater then runs at its limit.
-- **Measure instead of calculate:** stage 1 of the stage plan ([project_plan](../../project/project_plan.md)) checks the performance with an inexpensive 20 W heater. Later the firmware logs the on-time ([control](../../software_design/firmware/control.md)): if a 20 W heater runs half the time, the tank loses 10 W.
+- **After a water change:** 2.5 L of tap water at 15 °C bring a deficit of approx. 73 kJ. By the rough derivation from stage 1 the tank loses approx. 8 W at 4 °C difference, so approx. 12 W remain: catching up takes about 1.7 hours `[estimate]`.
+- **Later the firmware logs the on-time** ([control](../../software_design/firmware/control.md)): if the heater runs half the time, the tank loses 10 W.
+
+## Result of stage 1
+
+Test heater of stage 1 ([project_plan](../../project/project_plan.md)), measured by the user (15.12.2026, issue [#217](https://github.com/Johannes-roth/paludarium/issues/217)):
+
+- **Heater:** Hygger Alertness Nano Heater 20 W (HG142), 230 V, adjustable, with an external controller and display ([Hygger](https://www.hygger-online.com/product/hygger-alertness-nano-heater/)). Not connected to the device. At the bottom of the middle filter chamber (K2), not in the passage where the Nissō will sit.
+- **Everyday operation:** in the cool bedroom it held the tank at 23 °C without problems `[measured]`.
+- **Short test:** window open, room air approx. 14 °C, heater set to 27 °C, for approx. 1 hour. Its controller reported 27 °C reached, the analog ADA thermometer in the front tank showed 24 °C `[measured]`. One hour is not a steady state (heating 12 L by 10 °C takes approx. 7 hours at 20 W), so the short test only supports the everyday result.
+- **What follows (E270):** 20 W are enough, one Nissō. Certain is only: at the temperature of the bedroom (not measured) the tank loses less than 20 W. **Rough derivation:** in the short test 20 W still raised the tank at approx. 10 °C difference, so it lost less than 20 W there; scaled to 4 °C that is approx. 8 W, less than the estimate above (10–13 W) `[estimate]`. Only rough, because after one hour glass and surroundings are still warm and the evaporation, the biggest item, does not grow with the difference alone. The logged on-time later gives the real value.
+- **Cold nights:** in a very cold room (window open for long) the one heater may run at its limit and the tank may stay somewhat below its target. That harms nothing: Caridina tolerate a few degrees cooler, and the logged on-time shows it.
+- **The 3 °C between controller and front tank:** probably mostly the sensor of the Hygger, which sits in or at the heater rod and measures its own heat, plus the tolerances of both thermometers. With the circulation running the real difference in the water should be well below 1 °C: 20 W warm a flow of 100 L/h by only approx. 0.2 °C `[estimate]`. **It matters for the Nissō:** its fixed thermostat trips in the worst case at 23.5 °C, measured at its own place (safety requirement 4). If it is several degrees warmer there than in the front tank, the Nissō switches off before the tank reaches its target. Checked on the part with issue [#216](https://github.com/Johannes-roth/paludarium/issues/216), by comparing the water next to the heater with the front tank.
 
 ## Ready-made low-voltage heaters
 

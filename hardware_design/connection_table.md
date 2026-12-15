@@ -3,7 +3,7 @@ type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
 updated: 2026-12-14
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248]
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270]
 ---
 # Connection table
 
@@ -73,7 +73,7 @@ From the power supply to the fuses. Everything before the branch fuses F2–F6 i
 | A11 | X2 plus | Q1 source (Pin 3) | `+12V_IN`, up to 11.2 A (20 A fault) | 12 V | GND | Wire 2.5 mm², soldered to the lead | 2 | Main switch see group B |
 | A12 | Q1 drain (Pin 2, metal tab) | Distribution to F2–F6 | `+12V_SW`, up to 11.2 A (20 A fault) | 12 V | GND | Wire 2.5 mm², one run along all five holders | 2 | The tab is at `+12V_SW` and must not touch anything (E77) |
 | A13 | `+12V_SW` | F2 input | Peltier and fan, up to approx. 6.7 A | 12 V | GND | Wire 2.5 mm² | 6 | Solder in the holder with Prio 2, fuse 10 A T (UL, ceramic) only with the Peltier (stage 3) |
-| A14 | `+12V_SW` | F3 input | Heater, together up to 3.3 A | 12 V | GND | Wire 2.5 mm² | 6 | Holder Prio 2, fuse 5 A T with stage 2 |
+| A14 | `+12V_SW` | F3 input | Heater, up to 1.7 A | 12 V | GND | Wire 2.5 mm² | 6 | Holder Prio 2, fuse 3.15 A T with stage 2 (E270) |
 | A15 | `+12V_SW` | F4 input | Fogger, up to 2.2 A | 12 V | GND | Wire 2.5 mm² | 3 | Holder Prio 2, fuse 4 A T |
 | A16 | `+12V_SW` | F5 input | Pump buck, up to 2 A | 12 V | GND | Wire 2.5 mm² | 4 | Holder Prio 2, fuse 3.15 A T |
 | A17 | `+12V_SW` | F6 input | CO2 valve, approx. 0.45 A | 12 V | GND | Wire 2.5 mm² | 2 | Fuse 2 A T |
@@ -112,7 +112,7 @@ The outputs of the fuses F2–F6 and the loads behind them are in group G.
 | C1 | Bulk capacitor | 1000 µF / 25 V, 105 °C, low ESR, pitch 5 mm | radial | 2 | E87 |
 | F1 | Fuse | 3.15 A T (5 × 20 mm; 3 A T also works) | in holder | 1 | E48 |
 | F2 | Fuse | 10 A T per UL, ceramic | in holder | 6 | E49, only with the Peltier |
-| F3 | Fuse | 5 A T | in holder | 6 | |
+| F3 | Fuse | 3.15 A T (E270), from the spares of F1 and F5 | in holder | 6 | |
 | F4 | Fuse | 4 A T | in holder | 3 | |
 | F5 | Fuse | 3.15 A T | in holder | 4 | |
 | F6 | Fuse | 2 A T (after measuring possibly 1 A T) | in holder | 2 | |
@@ -282,7 +282,7 @@ The ESP32 is programmed and read **only over the USB port “USB”** (GPIO19/20
 - The switches of the dosing pumps sit on the MCP23017 (GPB4, GPB5), the servo signals stay on the ESP32.
 - The interrupt line of the MCP23017 (INTA) is dropped, the firmware polls it in every loop cycle (MA6).
 
-For a second heater gate (E97) no suitable pin is free, the spare pins do not suit a load. If more inputs or outputs are needed later: a second MCP23017 on the first bus (address 0x21).
+The spare pins do not suit a load. If more inputs or outputs are needed later: a second MCP23017 on the first bus (address 0x21).
 
 ### MCP23017, pinout
 
@@ -518,10 +518,10 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G30 | `+6V_P` | Q11 source | Supply fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | Own wire from U12 VOUT, as G24 |
 | G31 | Q11 drain | X19 Pin + | Fertilizer pump, up to 1.8 A | 6 V | GND | Wire 0.5 mm² | 4 | |
 | G32 | X19 Pin − | U12 GND (power ground) | Ground, permanent, return current up to 1.8 A | – | – | same as G26 | 4 | same as G26 |
-| G33 | ESP32 GPIO21 | X29 → M4 TRIG | Heater on, High = on | 3.3 V | GND | X29, one core (E122) | 6 | R55 (10 kΩ) TRIG–GND at the module terminal. One gate for both heaters (E97) |
-| G34 | F3 output → M4 VIN+, M4 OUT+ | X20 center, X21 center | Heater plus, together up to 3.3 A | 12 V | GND | Wire 0.75 mm² | 6 | Stage 2 |
-| G35 | X20 sleeve, X21 sleeve | M4 OUT− | `HEATER−`, switched, together up to 3.3 A | 12 V | switched | Wire 0.75 mm² | 6 | X20, X21 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80) |
-| G36 | M4 VIN− | Power ground | Return, up to 3.3 A | – | – | Wire 0.75 mm² | 6 | |
+| G33 | ESP32 GPIO21 | X29 → M4 TRIG | Heater on, High = on | 3.3 V | GND | X29, one core (E122) | 6 | R55 (10 kΩ) TRIG–GND at the module terminal. One heater (E270) |
+| G34 | F3 output → M4 VIN+, M4 OUT+ | X20 center | Heater plus, up to 1.7 A | 12 V | GND | Wire 0.5 mm² | 6 | Stage 2 |
+| G35 | X20 sleeve | M4 OUT− | `HEATER−`, switched, up to 1.7 A | 12 V | switched | Wire 0.5 mm² | 6 | X20 made of plastic, size matching the plug of the Nissō (still open, [heating](actuators/heating.md)). Label “HEATER” (E80) |
+| G36 | M4 VIN− | Power ground | Return, up to 1.7 A | – | – | Wire 0.5 mm² | 6 | |
 | G37 | MCP23017 GPA3 | X28 → M5 TRIG (stage 3), later M6 RPWM (stage 4) | Peltier cool, High = on | 3.3 V | GND | X28, one core to M5 (E122) | 6 | R56 (10 kΩ) M5 TRIG → GND, in stage 4 R57 (10 kΩ) M6 RPWM → GND. Whether 3.3 V at the gate are enough for 6.5 A is open (issue [#206](https://github.com/Johannes-roth/paludarium/issues/206)) |
 | G38 | F2 output → M5 VIN+, M5 OUT+ | X22 plus → Peltier | `+12V_F2`, 6.5 A | 12 V | GND | Wire 1.5 mm², screw terminal 2-pin 5.08 mm | 6 | Stage 3. A thermal switch of the original stays in series ([cooling](actuators/cooling.md)) |
 | G39 | MCP23017 GPA4 | X28 → M6 LPWM | Peltier heat (stage 4) | 3.3 V | GND | X28, cable | 6 | R58 (10 kΩ) at M6 → GND |
@@ -555,7 +555,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R42 | Base pull-down | 100 kΩ | 0.25 W | 3 | |
 | D4 | Flyback diode | 1N4007 | DO-41 | 2 | E84 |
 | X15, X16 | Output socket CO2, fogger | Panel-mount socket barrel connector 5.5 × 2.1 mm, plastic: Switchcraft 721A | Enclosure wall | 2, 3 | E80 |
-| X20, X21 | Output socket heater | Panel-mount socket barrel connector, plastic, size per the Nissō | Enclosure wall | 6 | |
+| X20 | Output socket heater (X21 dropped, E270) | Panel-mount socket barrel connector, plastic, size per the Nissō | Enclosure wall | 6 | |
 | U11 | Boost 12 → 24 V | Pololu U3V50F24 | Module | 3 | E73 |
 | X17 | Circulation pump | JST-XH pin header 2-pin, straight, with mating connector | THT | 3 | E95, E99 |
 | U12 | Buck 12 → 6 V | Pololu D36V50F6 | Module | 4 | |
@@ -597,7 +597,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump switches, sockets of pumps, Peltier and fan, top of the CO2 feedback divider | Q8, R40, R41, R42, Q9, Q10, Q11, Q12, R43–R54, C14, X17, X18, X19, X22, X23, Q13, R60, R61, R65, X32, X33 |
 | LP | Plate of the loads | Screwed, no perfboard. The pull-downs sit in the screw terminal of their module | M1–M6, U11, U12, U13, U14, R38, R39, R55, R56, R57, R58, R59 |
 | SP | Plate of the sensors | Screwed, separate from the plate of the loads: adapters of the probes (KIT0021, 2×) and of the level sensors (SEN0205, 2×), the conductivity kit on its isolated carrier board. Each adapter gets one cable to its socket on board C, there is no sensor board. The probes and sensors go outside on their cables | U10, U15, U16, U17, U18 |
-| Wall | Enclosure wall | Power socket and output sockets, the flyback diode at the CO2 socket | X1, X15, X16, X20, X21, D4 |
+| Wall | Enclosure wall | Power socket and output sockets, the flyback diode at the CO2 socket | X1, X15, X16, X20, D4 |
 
 **Between the power board and the plate of the loads** run only wires, soldered on the power board at the fuse holder or the terminal, screwed or soldered at the module (E49): G01, G07, G14, G20, G34, G38, G47 and the grounds A18, G19. No 12 V and no load current runs over a board connector.
 

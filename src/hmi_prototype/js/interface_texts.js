@@ -33,7 +33,7 @@ HMI.interfaceTexts = [
   {"text":"Main switch faulty","where":"Alarm if Q1 is half on (E140)","rejected":false,"foreign":false},
   {"text":"Main switch does not turn on","where":"Report of the self-test if GPB6 always reads Low (FB20 in the failure analysis)","rejected":false,"foreign":false},
   {"text":"Heater","where":"Page of the component test","rejected":false,"foreign":false},
-  {"text":"HEATER","where":"Label on the sockets X20, X21 (E80)","rejected":false,"foreign":false},
+  {"text":"HEATER","where":"Label on the socket X20 (E80)","rejected":false,"foreign":false},
   {"text":"Heating on, but no current","where":"Example of a load current diagnosis (V30)","rejected":true,"foreign":false},
   {"text":"Heating has no effect","where":"Diagnosis","rejected":false,"foreign":false},
   {"text":"Info","where":"Menu entry","rejected":false,"foreign":false},

@@ -31,7 +31,7 @@ The firmware can hang, crash or be faulty, and a MOSFET can fail shorted (conduc
                                        ├─► F2 10 A → D4184 (stage 3) or H-bridge BTS7960 (from stage 4) → Peltier
                                        ├─► F6 2 A  → D4184 → CO2 valve
                                        ├─► F5 3 A  → pump buck → P-MOSFET → ATO / fertilizer
-                                       ├─► F3 5 A  → D4184 → heater
+                                       ├─► F3 3 A  → D4184 → heater
                                        └─► F4 4 A  → U13 (current measurement) → D4184 → boost 24 V → fogger
 
 NOT behind the main switch: F1 3 A → 5 V buck → ESP32, watchdog, sensors, matrix (always on),
