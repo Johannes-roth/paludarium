@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-16
+
+- **Decided** (user, 16.12.2026, breadboard M2 package 1): [E272](decisions.md), the small branch fuses stay time-delay, on the power supply alone they blow only after the hiccup (#190), a short circuit is stopped by the lockout (E141); the results of #190, #195, #191, #164 and the Ugs part of #192 are in the [failure analysis](../hardware_design/failure_analysis.md) (FA02, FC11, FG33, FB19), [power_supply](../hardware_design/power_supply.md) and [watchdog_main_switch](../hardware_design/watchdog_main_switch.md); AA-01 is gone from [open_questions](open_questions.md).
+
 ## 2026-12-15
 
 - **Changed** (user, 15.12.2026, review of PR #450): [E271](decisions.md), X34 and X35 as MSTB …-ST with header MSTBA …-G from Reichelt, without flange, the cable with strain relief; X2 stays the screw terminal MKDS 3; in X34 the `+5V` at the end next to its return, in X35 the ground in the middle; X34, X36, X37 in the table “Plug pulled” of the [connection table](../hardware_design/connection_table.md#boards-and-board-connectors-e229), X35 with 1.5 mm²; the [order](../hardware_design/procurement/order_board_connections.md) all at Reichelt, ferrules 0.34 mm² and heat-shrink tubing on hand, X15, X16, X17 as Goobay 11135 (metal body, open question on the enclosure material extended); `build.py` warns when a connection fits two pins equally well.
