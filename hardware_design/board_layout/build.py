@@ -10,13 +10,16 @@ and layout of one board) and the connection table, then
      net connected to the others, no two nets touching, no hole used twice, no
      two bodies on top of each other, enough free mounting holes,
   4. compares the parts with the section "Boards" of the connection table,
-  5. writes board_<x>.html from template.html (one file, works offline).
+     (a variant of a board is a board_<x>_<name>.json with “extends”),
+  5. writes board_<x>.html from template.html (one file with all variants,
+     works offline).
 
 Usage (from the root of the repository):
   python3 hardware_design/board_layout/build.py          # all boards
   python3 hardware_design/board_layout/build.py --check  # exit 1 on errors
 How it works and how to change a layout: README.md in this folder.
 """
+import copy
 import json
 import math
 import re
@@ -333,10 +336,18 @@ def dump_board(b):
     return "\n".join(out) + "\n"
 
 
+def load_board(board_file):
+    """A board file. A variant names its board in “extends” and holds only what differs (layout, title, findings)."""
+    spec = json.loads(board_file.read_text(encoding="utf-8"))
+    if "extends" in spec:
+        spec = {**json.loads((HERE / spec["extends"]).read_text(encoding="utf-8")), **spec}
+    return spec
+
+
 # ---------------------------------------------------------------- main
 def build(board_file, fps, net_json, check):
-    spec = json.loads(board_file.read_text(encoding="utf-8"))
-    pb_spec = fps["boards"][spec["perfboard"]]
+    spec = load_board(board_file)
+    pb_spec = copy.deepcopy(fps["boards"][spec["perfboard"]])   # gets the mounting holes of this layout
     pb = Perfboard(pb_spec)
     errors, notes = [], []
     parts, layout = spec["parts"], spec["layout"]
@@ -602,14 +613,14 @@ def build(board_file, fps, net_json, check):
         }
     total_wire = round(sum(w["len_mm"] for w in wires))
     data = {
-        "board": spec["board"], "title": spec["title"], "assumptions": spec.get("assumptions", []),
+        "board": spec["board"], "variant": spec.get("variant", ""), "title": spec["title"], "assumptions": spec.get("assumptions", []),
         "status": spec.get("status", ""), "findings": spec.get("findings", []),
         "perfboard": {**pb_spec, "holes": pb.holes},
         "default_links": sorted([sorted(k) for k in pb.links]),
         "parts": parts_out, "nets": nets_out, "hole_net": hole_net,
         "cuts": cut_list, "wires": wires, "used": used, "group": {h: find(h) for h in pb.holes},
         "errors": errors, "notes": notes,
-        "stats": {"wires": len(wires), "wire_mm": total_wire, "cuts": len(cut_list),
+        "stats": {"wires": len(wires), "joints": len(used), "wire_mm": total_wire, "cuts": len(cut_list),
                   "wires_under_module": len(set(under)), "free_mounting_holes": free_mh,
                   "parts": len(parts_out),
                   "jst_side": sum(1 for p in parts_out.values() if p["fp"] == "jst_xh" and p["place"].get("style", "side") == "side"),
@@ -618,27 +629,29 @@ def build(board_file, fps, net_json, check):
         "board_checks": pb_spec.get("check", []),
         "sources": {k: v.get("source", "") for k, v in fps["footprints"].items()},
     }
-    tpl = (HERE / "template.html").read_text(encoding="utf-8")
-    html = tpl.replace("/*__DATA__*/null", json.dumps(data, ensure_ascii=False, separators=(",", ":")))
-    out = HERE / board_file.name.replace(".json", ".html")
-    out.write_text(html, encoding="utf-8")
-
-    print(f"{board_file.name}: {len(parts_out)} parts, {len(wires)} wires ({total_wire} mm), "
+    print(f"{board_file.name}: {len(parts_out)} parts, {len(wires)} wires ({total_wire} mm), {len(used)} solder joints, "
           f"{len(cut_list)} cuts, free mounting holes: {', '.join(free_mh) or 'none'}")
     for n in dict.fromkeys(notes):
         print("  note:", n)
     for e in errors:
         print("  ERROR:", e)
-    return errors
+    return errors, data
 
 
 def main():
     check = "--check" in sys.argv
     fps = json.loads((HERE / "footprints.json").read_text(encoding="utf-8"))
     net_json = json.loads(NETLIST.read_text(encoding="utf-8"))
-    errors = []
-    for f in sorted(HERE.glob("board_*.json")):
-        errors += build(f, fps, net_json, check)
+    errors, pages = [], {}
+    # a board first, then its variants: they share one page
+    for f in sorted(HERE.glob("board_*.json"), key=lambda f: (len(f.name), f.name)):
+        found, data = build(f, fps, net_json, check)
+        errors += found
+        pages.setdefault(json.loads(f.read_text(encoding="utf-8")).get("extends", f.name), []).append(data)
+    tpl = (HERE / "template.html").read_text(encoding="utf-8")
+    for name, layouts in pages.items():
+        html = tpl.replace("/*__DATA__*/null", json.dumps(layouts, ensure_ascii=False, separators=(",", ":")))
+        (HERE / name.replace(".json", ".html")).write_text(html, encoding="utf-8")
     if check and errors:
         sys.exit(1)
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Search for a better layout of board C and write it into board_c.json.
+"""Search for a better layout of board C and write it into its board file.
 
-Starts from the layout in board_c.json (or from nothing with --fresh), runs the
+Starts from the layout in the board file (or from nothing with --fresh), runs the
 search of autolayout.cpp several times in parallel with different seeds, takes
 the cheapest valid result, assigns every wire to its holes, derives the grooves
 and writes the result. Afterwards build.py checks it independently.
@@ -11,7 +11,8 @@ Usage (from the root of the repository, needs clang++ or g++):
   python3 hardware_design/board_layout/autolayout.py --small        # only the small parts, the big ones stay
   python3 hardware_design/board_layout/autolayout.py --fresh        # from nothing, better several times
   python3 hardware_design/board_layout/autolayout.py --wires        # no search: only new wires and grooves
-Options: --runs 9 (parallel runs), --steps 30e6 (steps per run), --dry (do not write).
+Options: --board board_c_grouped.json (the variant with few solder joints and whole groups, default board_c.json: short wires),
+--runs 9 (parallel runs), --steps 30e6 (steps per run), --dry (do not write).
 What it aims at: README.md, "How the layout was made".
 """
 import collections
@@ -25,13 +26,13 @@ from pathlib import Path
 import build as B
 
 HERE = Path(__file__).resolve().parent
-BOARD = HERE / "board_c.json"
 ROWS = "WXJIHGFEDCBAYZ"
 ROW_Y = [0, 1, 4, 5, 6, 7, 8, 11, 12, 13, 14, 15, 18, 19]
 Y_ROW = dict(zip(ROW_Y, ROWS))
 KIND = {"r_axial": "R", "d_do35": "D", "d_do41": "E", "c_fg18": "C", "c_c320": "K", "to92": "T", "pad": "P",
         "jst_xh": "J", "dip28_socket": "M", "rtc_5188_1x8": "U", "devkitc_s3_clone": "S"}
 GROUP = {"AB": 0, "D": 1, "E": 2, "G": 3, "LP": 4, "SP": 5, "leak": 5}   # headers by where their cable goes
+TORN_GROUP = 400    # price of a header that stands apart from its group, in the variant “grouped” (a wire costs 40 and up)
 STEP = ((1, 0), (0, 1), (-1, 0), (0, -1))
 
 
@@ -203,7 +204,10 @@ def option(name, default):
 
 
 def main():
-    b = json.loads(BOARD.read_text(encoding="utf-8"))
+    board = HERE / (sys.argv[sys.argv.index("--board") + 1] if "--board" in sys.argv else "board_c.json")
+    own = json.loads(board.read_text(encoding="utf-8"))
+    b = B.load_board(board)
+    torn = str(TORN_GROUP if b.get("variant") == "grouped" else 0)
     runs, steps = int(option("--runs", 9)), option("--steps", 30e6)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
@@ -217,9 +221,9 @@ def main():
             fresh, small = "--fresh" in sys.argv, "--small" in sys.argv
             jobs = []
             for i in range(1, runs + 1):
-                heat = 250 if fresh else 20 + 10 * i
+                heat = 400 if fresh else 20 + 10 * i
                 cmd = [str(exe), str(nets), str(i), str(steps), str(tmp / f"{i}.txt"), str(heat)]
-                jobs.append(subprocess.Popen(cmd + ([] if fresh else [str(start)] + (["1"] if small else [])),
+                jobs.append(subprocess.Popen(cmd + (["-"] if fresh else [str(start)]) + ["1" if small else "0", torn],
                                              stdout=subprocess.PIPE, universal_newlines=True))
             results = []
             for i, job in enumerate(jobs, 1):
@@ -236,7 +240,7 @@ def main():
         wires = [(f[1], f[2], f[0]) for f in map(str.split, out.splitlines())]
         b["layout"] = wire_up(b, *read_state(b, best), wires)
     if "--dry" not in sys.argv:
-        BOARD.write_text(B.dump_board(b), encoding="utf-8")
+        board.write_text(B.dump_board({**own, "layout": b["layout"]}), encoding="utf-8")
     print(f"{len(b['layout']['wires'])} wires, {len(b['layout']['cuts'])} grooves. Now run build.py.")
 
 

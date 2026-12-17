@@ -9,7 +9,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 /* Layout as the assembly plan: header and toolbar on top, the board below (move and zoom), the detail panel on the right (at the bottom on a phone).
-   Top view: only the parts. Bottom view: copper, cuts and wires. Click anything to see what it joins and to tick it off. */
+   Top view: the parts. Bottom view: copper, cuts and wires. Click anything to see what it joins and to tick it off; the selection
+   stays when the board is turned over and shows through from the other side. Clicking again on the same spot takes what lies below. */
 :root {
   --bg: #f1f3f0; --surface: #fff; --ink: #1b2320; --muted: #5b6762; --line: #d3d9d4;
   --accent: #0e6e78; --accent-soft: #dceff0; --warn: #a35a00; --warn-soft: #fdf0dc; --err: #c62828; --err-soft: #fde7e7; --ok: #2b7a4b; --ok-soft: #e1f2e7;
@@ -39,6 +40,7 @@ header h1 { font: 600 20px var(--f-display); margin: 0; white-space: nowrap; }
 .bar div { height: 100%; background: var(--ok); }
 .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 8px 16px; border-bottom: 1px solid var(--line); background: var(--surface); }
 .tg { display: flex; align-items: center; gap: 6px; }
+.tg[hidden] { display: none; }
 .tl { font: 600 11px var(--f-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .seg button { font: 600 13px var(--f-body); padding: 5px 11px; border: 0; border-right: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
@@ -59,7 +61,6 @@ aside { border-left: 1px solid var(--line); background: var(--surface); overflow
 @media (max-width: 860px) {
   main { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
   aside { border-left: 0; border-top: 1px solid var(--line); max-height: 46vh; }
-  .prog { margin-left: 0; }
 }
 aside h2 { font: 600 22px var(--f-display); margin: 0 0 2px; }
 aside h3 { font: 600 12px var(--f-display); text-transform: uppercase; letter-spacing: .08em; color: var(--muted); margin: 18px 0 6px; }
@@ -94,6 +95,9 @@ details summary { cursor: pointer; font-weight: 600; }
 .lbl { fill: #8c949a; font: 1.25px var(--f-mono); }
 .plbl { font: 600 1.7px var(--f-body); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.6); stroke-width: .35; pointer-events: none; }
 .clickable { cursor: pointer; }
+.spot { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 0 0 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); font-size: 12.5px; color: var(--muted); }
+.spot button { font: 600 12.5px var(--f-mono); padding: 4px 9px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; }
+.spot button.on { background: var(--accent); color: var(--surface); border-color: var(--accent); }
 </style>
 </head>
 <body>
@@ -105,25 +109,35 @@ details summary { cursor: pointer; font-weight: 600; }
   </header>
   <div class="toolbar">
     <div class="tg"><span class="tl">Side</span><div class="seg" id="viewSeg"><button data-v="top">Top · parts</button><button data-v="bottom">Bottom · wires</button></div></div>
+    <div class="tg" id="varTg" hidden><span class="tl">Layout</span><div class="seg" id="varSeg"></div></div>
     <div class="tg"><span class="tl">Prio</span><div class="seg" id="prioSeg"></div></div>
-    <div class="tg"><button class="tog" id="tModules" title="ESP32 and RTC; off shows what is under them">Modules</button><button class="tog" id="tOpt" title="Parts of the 12 V piezo option">Option 12 V</button></div>
+    <div class="tg"><button class="tog" id="tGhost" title="Shows the other side faintly through the board">See through</button><button class="tog" id="tModules" title="ESP32 and RTC; off shows what is under them">Modules</button><button class="tog" id="tOpt" title="Parts of the 12 V piezo option">Option 12 V</button></div>
   </div>
   <main>
     <div class="canvas" id="canvas">
       <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
-      <div class="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit">Whole board</button></div>
+      <div class="zoom"><button id="zIn">+</button><button id="zOut">−</button><button id="zFit">Whole board</button><button id="zTurn" title="Key F">⇄ Turn over</button></div>
       <div class="legend" id="legend"></div>
     </div>
     <aside id="panel" aria-live="polite"></aside>
   </main>
 </div>
 <script>
-const DATA = /*__DATA__*/null;
-const PB = DATA.perfboard, P = PB.pitch_mm, O = PB.outline_mm;
-const KEY = "board_layout_" + DATA.board;
-let S = { view: "top", modules: true, opt: true, prio: 9, done: {}, sel: null };
-try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) S = { ...S, ...s, sel: null }; } catch (e) {}
-const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, sel: null })); } catch (e) {} };
+const LAYOUTS = /*__DATA__*/null;   // the board and its variants, the first one is the board file itself
+let DATA, PB, P, O, KEY, ITEMS, IDX, CUT_LINKS, STRIP, RAIL_STRIP, PINS_AT;   // of the layout shown, set by useLayout()
+let S = { view: "top", ghost: false, modules: true, opt: true, prio: 9, done: {}, sel: null };
+const PREF = "board_layout_" + LAYOUTS[0].board;
+// what the browser keeps: the view and the ticks of the board itself under PREF, the ticks of a variant under its own KEY
+const MEM = {};   // the same in memory, for a preview that may not store anything
+const CAN_STORE = (() => { try { localStorage.setItem(PREF + "_test", "1"); localStorage.removeItem(PREF + "_test"); return true; } catch (e) { return false; } })();
+const stored = (k) => { if (!MEM[k] && CAN_STORE) try { MEM[k] = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) {} return MEM[k] || {}; };
+const store = (k, v) => { MEM[k] = v; if (CAN_STORE) try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+S = { ...S, ...stored(PREF), sel: null };
+const save = () => {
+  const { done, sel, ...view } = S;
+  store(PREF, { ...view, layout: DATA.variant, done: KEY === PREF ? done : stored(PREF).done || {} });
+  if (KEY !== PREF) store(KEY, { done });
+};
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const md = (s) => esc(s).replace(/`([^`]+)`/g, '<span class="mono">$1</span>');
@@ -140,8 +154,8 @@ function netColor(n) {
 const prioNum = (p) => (p === "Option" ? 99 : Number(p) || 1);
 
 // ---------------------------------------------------------------- items to tick off, in the order of soldering
-const ITEMS = [], IDX = {};
-(function () {
+function listItems() {
+  ITEMS = []; IDX = {};
   const groups = {};
   DATA.cuts.forEach((c) => (groups[c.group || c.a + "|" + c.b] ||= []).push(c));
   for (const [g, cs] of Object.entries(groups)) ITEMS.push({ id: "cut:" + g, type: "cut", cat: "Cuts", key: g, cuts: cs, holes: cs.flatMap((c) => [c.a, c.b]), order: 0, prio: 1 });
@@ -163,7 +177,7 @@ const ITEMS = [], IDX = {};
   for (const it of ITEMS) if (it.type === "wire") { it.prio = netPrio[it.w.net] ?? 1; it.opt = OPT_NETS.has(it.w.net); }
   ITEMS.sort((a, b) => a.order - b.order || natural(a.key, b.key));
   ITEMS.forEach((it) => { IDX[it.id] = it; });
-})();
+}
 const visible = (it) => (S.opt || !it.opt) && (it.opt || (it.prio ?? 1) <= S.prio);
 
 // ---------------------------------------------------------------- drawing
@@ -175,22 +189,39 @@ function el(tag, a, parent) { const e = document.createElementNS(NS, tag); for (
 const HX = (h) => PB.holes[h][0], HY = (h) => PB.holes[h][1];
 const polyStr = (p) => p.map((q) => q.join(",")).join(" ");
 
+// what a selection lights up: its own holes, the copper right at them, the wires that end there and the pins at their other end.
+// Not the whole net: GND alone runs over half the board. The whole net lights up with a tap on its name.
 function selectionSets() {
-  const holes = new Set(), nets = new Set(), wires = new Set(), parts = new Set();
-  const s = S.sel; if (!s) return { holes, nets, wires, parts };
-  if (s.type === "part") { parts.add(s.key); for (const [pin, h] of Object.entries(DATA.parts[s.key].pins)) { holes.add(h); const n = DATA.parts[s.key].pin_nets[pin]; if (n) nets.add(n); } }
-  if (s.type === "wire") { const w = DATA.wires.find((x) => x.id === s.key); wires.add(w.id); holes.add(w.a); holes.add(w.b); if (w.net) nets.add(w.net); }
-  if (s.type === "cut") IDX["cut:" + s.key].holes.forEach((h) => holes.add(h));
-  if (s.type === "net") nets.add(s.key);
-  if (s.type === "hole") { holes.add(s.key); const n = DATA.hole_net[s.key]; if (n) nets.add(n); }
-  return { holes, nets, wires, parts };
+  const e = { own: new Set(), holes: new Set(), strips: new Set(), wires: new Set(), parts: new Set(), near: new Set() };
+  const s = S.sel; if (!s) return e;
+  const pinsOn = (id) => (PINS_AT[id] || []).forEach((pin) => { const [r, n] = [pin.slice(0, pin.indexOf(".")), pin.slice(pin.indexOf(".") + 1)]; e.holes.add(DATA.parts[r].pins[n]); e.near.add(r); });
+  const copper = (h) => { const id = STRIP[h]; if (RAIL_STRIP.has(id)) return false; e.strips.add(id); pinsOn(id); return true; };
+  const from = (h) => {
+    e.own.add(h);
+    if (!copper(h)) return;
+    for (const w of DATA.wires) if (STRIP[w.a] === STRIP[h] || STRIP[w.b] === STRIP[h]) { e.wires.add(w.id); e.holes.add(w.a); e.holes.add(w.b); copper(w.a); copper(w.b); }
+  };
+  if (s.type === "part") { e.parts.add(s.key); Object.entries(DATA.parts[s.key].pins).forEach(([n, h]) => DATA.parts[s.key].pin_nets[n] ? from(h) : e.own.add(h)); }
+  if (s.type === "wire") { const w = DATA.wires.find((x) => x.id === s.key); e.wires.add(w.id); [w.a, w.b].forEach((h) => { e.own.add(h); copper(h); }); }
+  if (s.type === "cut") IDX["cut:" + s.key].holes.forEach((h) => e.own.add(h));
+  if (s.type === "hole") from(s.key);
+  if (s.type === "net") {
+    DATA.wires.filter((w) => w.net === s.key).forEach((w) => { e.wires.add(w.id); e.holes.add(w.a); e.holes.add(w.b); });
+    for (const [r, p] of Object.entries(DATA.parts)) for (const [n, h] of Object.entries(p.pins)) if (p.pin_nets[n] === s.key) { e.own.add(h); e.near.add(r); }
+    [...e.own, ...e.holes].forEach((h) => e.strips.add(STRIP[h]));
+  }
+  e.parts.forEach((r) => e.near.delete(r));
+  return e;
 }
 
+const mirrored = () => S.view === "bottom";
+const mirrorX = (x) => 2 * O.x + O.w - x;
+function label(g, x, y, t, a) { const e = el("text", { x, y, class: "plbl", "text-anchor": "middle", transform: mirrored() ? `translate(${2 * x},0) scale(-1,1)` : undefined }, g); e.textContent = t; if (a && a.size) e.style.fontSize = a.size + "px"; if (a && a.opacity) e.style.opacity = a.opacity; return e; }
 function draw() {
   svg.innerHTML = "";
-  const mir = S.view === "bottom";
+  const mir = mirrored();
   const sel = selectionSets();
-  const g = el("g", { transform: mir ? `translate(${2 * O.x + O.w},0) scale(-1,1)` : undefined });
+  const g = el("g", { transform: mir ? `translate(${mirrorX(0)},0) scale(-1,1)` : undefined });
   el("rect", { x: O.x, y: O.y, width: O.w, height: O.h, rx: O.r, fill: "var(--pcb)", stroke: "var(--pcb-edge)", "stroke-width": .4 }, g);
   const txt = (x, y, t, anchor) => { const e = el("text", { x, y, class: "lbl", "text-anchor": anchor || "middle", transform: mir ? `translate(${2 * x},0) scale(-1,1)` : undefined }, g); e.textContent = t; return e; };
   for (let c = 1; c <= PB.columns; c++) if (c === 1 || c % 5 === 0 || c === PB.columns) { txt((c - 1) * P, 2.6 * P, c); txt((c - 1) * P, 16.95 * P, c); }
@@ -199,7 +230,41 @@ function draw() {
     el("circle", { cx: m.x, cy: m.y, r: m.d / 2 + .6, fill: "none", stroke: m.free ? "var(--ok)" : "#555", "stroke-width": .35, "stroke-dasharray": m.free ? undefined : ".6 .5" }, g);
     el("circle", { cx: m.x, cy: m.y, r: m.d / 2, fill: "var(--bg)", stroke: "#666", "stroke-width": .2 }, g);
   }
-  if (mir) drawBottom(g, sel); else drawTop(g, sel);
+  if (mir) { drawBottom(g, sel); ghostParts(g, sel); } else { drawTop(g, sel); ghostWires(g, sel); }
+  marks(g, sel);
+}
+// the parts seen from the bottom, through the board: all of them with "See through", otherwise only the selection and what it is joined to
+function ghostParts(g, sel) {
+  for (const [ref, p] of Object.entries(DATA.parts)) {
+    const on = sel.parts.has(ref), near = sel.near.has(ref);
+    if (!on && !near && !S.ghost) continue;
+    if (!visible(IDX["part:" + ref])) continue;
+    const bs = p.bodies.filter((b) => !(b.z > 0 && !S.modules && !on) && (b.role !== "socket" || !p.bodies.some((x) => x.role === "module") || !S.modules));
+    const faint = S.sel && !on && !near;
+    for (const b of bs) el("polygon", { points: polyStr(b.poly), fill: on ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.05)", stroke: "#fff", "stroke-width": on ? .5 : .25, "stroke-dasharray": on ? "1.2 .6" : ".7 .6", opacity: on ? 1 : faint ? .25 : .6, "pointer-events": "none" }, g);
+    const b = bs[0]; if (!b) continue;
+    const xs = b.poly.map((q) => q[0]), ys = b.poly.map((q) => q[1]), small = ["resistor", "capacitor", "diode", "transistor", "pad"].includes(p.kind);
+    label(g, (Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2 + .55, ref, { size: on ? 2.2 : small ? 1.2 : 1.7, opacity: on ? 1 : faint ? .35 : .85 });
+  }
+}
+// the wires seen from the top, through the board
+function ghostWires(g, sel) {
+  for (const w of DATA.wires) {
+    const on = sel.wires.has(w.id);
+    if (!on && !S.ghost) continue;
+    if (!visible(IDX["wire:" + w.id])) continue;
+    el("line", { x1: HX(w.a), y1: HY(w.a), x2: HX(w.b), y2: HY(w.b), stroke: netColor(w.net), "stroke-width": on ? .8 : .5, "stroke-linecap": "round", "stroke-dasharray": "1.3 1", opacity: on ? 1 : S.sel ? .2 : .55, "pointer-events": "none" }, g);
+  }
+}
+// holes of the selection, on both sides, on top of everything else
+function marks(g, sel) {
+  for (const h of sel.holes) if (!sel.own.has(h)) el("circle", { cx: HX(h), cy: HY(h), r: .85, fill: "none", stroke: netColor(DATA.hole_net[h]), "stroke-width": .5, "pointer-events": "none" }, g);
+  for (const h of sel.own) el("circle", { cx: HX(h), cy: HY(h), r: .95, fill: netColor(DATA.hole_net[h]), stroke: "#fff", "stroke-width": .45, "pointer-events": "none" }, g);
+  if (S.sel && S.sel.type === "part") for (const [n, h] of Object.entries(DATA.parts[S.sel.key].pins)) if (Object.keys(DATA.parts[S.sel.key].pins).length > 1) label(g, HX(h), HY(h) + .42, n.replace(/^J\d-/, ""), { size: n.length > 2 && !/^J/.test(n) ? .9 : 1.15 });
+}
+function copperLight(g, sel) {
+  for (const [a, b] of DATA.default_links) if (STRIP[a] && STRIP[a] === STRIP[b] && sel.strips.has(STRIP[a]) && !CUT_LINKS.has(linkKey(a, b)))
+    el("line", { x1: HX(a), y1: HY(a), x2: HX(b), y2: HY(b), stroke: netColor(DATA.hole_net[a] || DATA.hole_net[b]), "stroke-width": 1.9, "stroke-linecap": "round", opacity: .5, "pointer-events": "none" }, g);
 }
 function holeDot(g, h) { const [x, y] = PB.holes[h]; return el("circle", { cx: x, cy: y, r: .7, class: "hole clickable", "data-h": h }, g); }
 
@@ -207,8 +272,8 @@ function drawTop(g, sel) {
   for (const h of Object.keys(PB.holes)) {
     const u = DATA.used[h], c = holeDot(g, h);
     if (u && u.startsWith("wire ")) { c.style.stroke = netColor(DATA.hole_net[h]); c.style.strokeWidth = .55; }
-    if (sel.holes.has(h) || (DATA.hole_net[h] && sel.nets.has(DATA.hole_net[h]))) { c.style.stroke = "#fff"; c.style.strokeWidth = .6; }
   }
+  copperLight(g, sel);
   const zmax = (p) => Math.max(0, ...p.bodies.map((x) => x.z || 0));
   for (const [ref, p] of Object.entries(DATA.parts).sort((a, b) => zmax(a[1]) - zmax(b[1]))) {
     const it = IDX["part:" + ref];
@@ -226,7 +291,7 @@ function drawTop(g, sel) {
       if (b.role === "diode") fill = "#2b2e31";
       if (b.role === "capacitor" || b.role === "cap") fill = p.fp === "c_fg18" ? "#4c79c9" : "#d6a640";
       if (b.role === "to92") fill = "#2b2e31";
-      const e = el("polygon", { points: polyStr(b.poly), fill, stroke: on ? "#fff" : stroke, "stroke-width": on ? .6 : .25, class: "clickable", "data-ref": ref, opacity: done && !on ? .45 : 1 }, g);
+      const e = el("polygon", { points: polyStr(b.poly), fill, stroke: on ? "#fff" : stroke, "stroke-width": on ? .6 : .25, class: "clickable", "data-ref": ref, opacity: on || sel.near.has(ref) ? 1 : done || S.sel && S.sel.type !== "cut" ? .45 : 1 }, g);
       if (p.prio === "Option") e.setAttribute("stroke-dasharray", ".8 .5");
       if (b.role === "diode" && b.lying) {
         const [kx, ky] = PB.holes[p.pins.K], [ax, ay] = PB.holes[p.pins.A];
@@ -243,6 +308,7 @@ function drawTop(g, sel) {
       const xs = big.poly.map((q) => q[0]), ys = big.poly.map((q) => q[1]);
       const t = el("text", { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 + .55, class: "plbl", "text-anchor": "middle" }, g);
       t.textContent = (done ? "✓ " : "") + ref;
+      if (S.sel && S.sel.type !== "cut" && !on && !sel.near.has(ref)) t.style.opacity = .55;
       if (["resistor", "capacitor", "diode", "transistor"].includes(p.kind)) t.style.fontSize = "1.3px";
       if (["devkitc_s3_clone", "dip28_socket", "rtc_5188_1x8"].includes(p.fp)) t.style.fontSize = "2.6px";
     }
@@ -253,15 +319,14 @@ function drawTop(g, sel) {
 }
 
 function drawBottom(g, sel) {
-  const cutSet = new Set(DATA.cuts.map((c) => [c.a, c.b].sort().join("|")));
   for (const [a, b] of DATA.default_links) {
-    if (cutSet.has([a, b].sort().join("|")) || !PB.holes[a] || !PB.holes[b]) continue;
+    if (CUT_LINKS.has(linkKey(a, b)) || !PB.holes[a] || !PB.holes[b]) continue;
     el("line", { x1: HX(a), y1: HY(a), x2: HX(b), y2: HY(b), stroke: "var(--copper)", "stroke-width": 1.2, "stroke-linecap": "round", opacity: .55 }, g);
   }
+  copperLight(g, sel);
   for (const h of Object.keys(PB.holes)) {
     const u = DATA.used[h], c = holeDot(g, h);
     if (u && !u.startsWith("wire ")) c.style.fill = "var(--gold)";
-    if (sel.holes.has(h)) { c.style.stroke = "#fff"; c.style.strokeWidth = .7; }
   }
   for (const c of DATA.cuts) {
     const key = c.group || c.a + "|" + c.b, it = IDX["cut:" + key];
@@ -274,7 +339,7 @@ function drawBottom(g, sel) {
   for (const w of DATA.wires) {
     const it = IDX["wire:" + w.id];
     if (!visible(it)) continue;
-    const on = sel.wires.has(w.id) || (w.net && sel.nets.has(w.net)), dim = S.sel && !on, done = !!S.done[it.id];
+    const on = sel.wires.has(w.id), dim = S.sel && !on, done = !!S.done[it.id];
     const d = `M${HX(w.a)},${HY(w.a)} L${HX(w.b)},${HY(w.b)}`;
     el("path", { d, stroke: "#000", "stroke-width": on ? 1.5 : 1.05, "stroke-linecap": "round", opacity: dim ? .2 : .7 }, g);
     el("path", { d, stroke: netColor(w.net), "stroke-width": on ? 1.0 : .6, "stroke-linecap": "round", opacity: dim ? .25 : done ? .45 : 1, "stroke-dasharray": w.under ? "1.4 .7" : undefined }, g);
@@ -290,18 +355,21 @@ function netPartners(n, exceptPin) {
   return d.pins.filter((p) => p !== exceptPin).map((p) => `<a data-goto="${esc(p.split(".")[0])}">${esc(p)}</a>`).join(", ");
 }
 // copper alone, without the wires: which holes are one strip
-const STRIP = (function () {
+const linkKey = (a, b) => [a, b].sort().join("|");
+const isRail = (h) => PB.rails.includes(h[0]) || h.startsWith("JP");
+function findStrips() {
+  CUT_LINKS = new Set(DATA.cuts.map((c) => linkKey(c.a, c.b)));
   const up = {}, root = (h) => { while (up[h] !== h) h = up[h]; return h; };
   Object.keys(PB.holes).forEach((h) => { up[h] = h; });
-  const cut = new Set(DATA.cuts.map((c) => [c.a, c.b].sort().join("|")));
-  for (const [a, b] of DATA.default_links) if (up[a] && up[b] && !cut.has([a, b].sort().join("|"))) up[root(a)] = root(b);
-  const id = {}; Object.keys(up).forEach((h) => { id[h] = root(h); }); return id;
-})();
-const PINS_AT = {};
-for (const [r, p] of Object.entries(DATA.parts)) for (const [n, h] of Object.entries(p.pins)) (PINS_AT[STRIP[h]] ||= []).push(r + "." + n);
+  for (const [a, b] of DATA.default_links) if (up[a] && up[b] && !CUT_LINKS.has(linkKey(a, b))) up[root(a)] = root(b);
+  STRIP = {}; Object.keys(up).forEach((h) => { STRIP[h] = root(h); });
+  RAIL_STRIP = new Set(Object.keys(STRIP).filter(isRail).map((h) => STRIP[h]));
+  PINS_AT = {};
+  for (const [r, p] of Object.entries(DATA.parts)) for (const [n, h] of Object.entries(p.pins)) (PINS_AT[STRIP[h]] ||= []).push(r + "." + n);
+}
 const pinLinks = (ps) => ps.map((p) => `<a data-goto="${esc(p.split(".")[0])}">${esc(p)}</a>`).join(", ");
-const isRail = (h) => PB.rails.includes(h[0]) || h.startsWith("JP");
 function howJoined(h, n, self) {
+  if (RAIL_STRIP.has(STRIP[h])) return `right in the rail of ${esc(n)}`;
   const id = STRIP[h], same = (PINS_AT[id] || []).filter((p) => p !== self), out = [];
   if (same.length) out.push("over the copper: " + pinLinks(same));
   for (const w of DATA.wires) for (const [from, to] of [[w.a, w.b], [w.b, w.a]]) if (STRIP[from] === id) {
@@ -317,7 +385,9 @@ function doneBox(it) {
 }
 function renderPanel() {
   const s = S.sel;
-  panel.innerHTML = !s ? overview() : s.type === "part" ? partPanel(s.key) : s.type === "wire" ? wirePanel(s.key) : s.type === "cut" ? cutPanel(s.key) : s.type === "net" ? netPanel(s.key) : holePanel(s.key);
+  const name = (c) => c.type === "hole" ? "hole " + c.key : c.type === "cut" ? "cut " + c.key : c.key;
+  const spot = s && SPOT && SPOT.list.length > 1 ? `<div class="spot">Here: ${SPOT.list.map((c, i) => `<button data-spot="${i}" class="${same(c, s) ? "on" : ""}">${esc(name(c))}</button>`).join("")}<span>tap again on the board for the next one</span></div>` : "";
+  panel.innerHTML = spot + (!s ? overview() : s.type === "part" ? partPanel(s.key) : s.type === "wire" ? wirePanel(s.key) : s.type === "cut" ? cutPanel(s.key) : s.type === "net" ? netPanel(s.key) : holePanel(s.key));
   panelEvents();
 }
 function partPanel(ref) {
@@ -371,7 +441,7 @@ function holePanel(h) {
 function overview() {
   const vis = ITEMS.filter(visible), cats = {};
   vis.forEach((it) => { const c = (cats[it.cat] ||= { n: 0, d: 0, first: null }); c.n++; if (S.done[it.id]) c.d++; else if (!c.first) c.first = it; });
-  let h = `<h2>${esc(DATA.title)}</h2><p class="sub">Tap a part on the side “Top”, a wire or a cut on the side “Bottom”: the panel shows what it joins, and there you tick it off. The steps go in the order of soldering.</p>
+  let h = `<h2>${esc(DATA.title)}</h2><p class="sub">Tap a part on the side “Top”, a wire or a cut on the side “Bottom”: the panel shows what it joins, and there you tick it off. Tap again on the same spot for what lies below. The selection stays when you turn the board over. The steps go in the order of soldering.</p>
     <div class="nav"><button class="primary" id="nextBtn">first open step →</button></div><h3>Progress</h3>`;
   for (const [c, v] of Object.entries(cats)) h += `<div class="cat"><span>${esc(c)}</span><span class="sub">${v.d}/${v.n} ${v.first ? `<a class="go" data-item="${esc(v.first.id)}">open</a>` : "✓"}</span><div class="bar"><div style="width:${100 * v.d / v.n}%"></div></div></div>`;
   if (DATA.findings.length) h += `<div class="box warn"><b>${DATA.status === "draft" ? "Draft, not ready to solder" : "Notes"}</b><ul>${DATA.findings.map((e) => `<li>${md(e)}</li>`).join("")}</ul></div>`;
@@ -394,12 +464,20 @@ function nextOpen(from, dir) {
   for (let k = 0; k < vis.length; k++) { i = (i + 1) % vis.length; if (!S.done[vis[i].id]) return vis[i]; }
   return null;
 }
-function selectItem(it) {
+// keepSide: the selection shows through, so a tap on a link does not turn the board over; only the steps of the list do
+function selectItem(it, keepSide) {
+  SPOT = null;
   if (!it) { S.sel = null; draw(); renderPanel(); return; }
   S.sel = { type: it.type, key: it.key, id: it.id };
   const want = it.type === "part" ? "top" : "bottom";
-  if (S.view !== want) setView(want, true);
+  if (!keepSide && S.view !== want) setView(want, true);
+  reveal(it.holes);
   draw(); renderPanel();
+}
+function reveal(holes) {   // when zoomed in: move there if it is outside the picture
+  if (!holes || !holes.length || VB.w > O.w * .95) return;
+  const xs = holes.map((h) => mirrored() ? mirrorX(HX(h)) : HX(h)), ys = holes.map(HY), cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+  if (cx < VB.x + VB.w * .1 || cx > VB.x + VB.w * .9 || cy < VB.y + VB.h * .1 || cy > VB.y + VB.h * .9) { VB.x = cx - VB.w / 2; VB.y = cy - VB.h / 2; setVB(); }
 }
 function panelEvents() {
   const chk = $("#doneChk");
@@ -407,10 +485,11 @@ function panelEvents() {
   const nx = $("#nextBtn"); if (nx) nx.onclick = () => selectItem(nextOpen(S.sel && S.sel.id, 1));
   const pv = $("#prevBtn"); if (pv) pv.onclick = () => selectItem(nextOpen(S.sel && S.sel.id, -1));
   const rs = $("#resetBtn"); if (rs) rs.onclick = () => { if (confirm("Remove all ticks of this board?")) { S.done = {}; save(); header(); draw(); renderPanel(); } };
-  panel.querySelectorAll("[data-goto]").forEach((a) => a.onclick = () => selectItem(IDX["part:" + a.dataset.goto]));
-  panel.querySelectorAll("[data-wire]").forEach((a) => a.onclick = () => selectItem(IDX["wire:" + a.dataset.wire]));
+  panel.querySelectorAll("[data-goto]").forEach((a) => a.onclick = () => selectItem(IDX["part:" + a.dataset.goto], true));
+  panel.querySelectorAll("[data-wire]").forEach((a) => a.onclick = () => selectItem(IDX["wire:" + a.dataset.wire], true));
   panel.querySelectorAll("[data-item]").forEach((a) => a.onclick = () => selectItem(IDX[a.dataset.item]));
-  panel.querySelectorAll("[data-net]").forEach((a) => a.onclick = () => { S.sel = { type: "net", key: a.dataset.net }; draw(); renderPanel(); });
+  panel.querySelectorAll("[data-net]").forEach((a) => a.onclick = () => { SPOT = null; S.sel = { type: "net", key: a.dataset.net }; draw(); renderPanel(); });
+  panel.querySelectorAll("[data-spot]").forEach((a) => a.onclick = () => { S.sel = SPOT.list[+a.dataset.spot]; draw(); renderPanel(); });
 }
 
 // ---------------------------------------------------------------- header, toolbar
@@ -419,26 +498,42 @@ function header() {
   const st = DATA.stats;
   let c = DATA.status === "draft" ? `<span class="chip warn">draft</span>` : "";
   c += DATA.errors.length ? `<span class="chip err" id="errChip">${DATA.errors.length} errors</span>` : `<span class="chip ok">check passed</span>`;
-  c += `<span class="chip">${st.parts} parts</span><span class="chip">${st.wires} wires · ${(st.wire_mm / 1000).toFixed(1)} m</span><span class="chip">${st.cuts} cuts</span><span class="chip">${st.free_mounting_holes.length} mounting holes reachable</span>`;
+  c += `<span class="chip">${st.parts} parts</span><span class="chip">${st.wires} wires · ${(st.wire_mm / 1000).toFixed(1)} m</span><span class="chip" title="holes with at least one pin or wire in them">${st.joints} solder joints</span><span class="chip">${st.cuts} cuts</span><span class="chip">${st.free_mounting_holes.length} mounting holes reachable</span>`;
+  if (!CAN_STORE) c += `<span class="chip err" title="This preview may not store anything. Open the file in the browser (Safari, Chrome) to keep the ticks.">ticks are not saved here, open the file in the browser</span>`;
   $("#chips").innerHTML = c;
   const vis = ITEMS.filter(visible), d = vis.filter((it) => S.done[it.id]).length;
   $("#progTxt").textContent = `${d} of ${vis.length} done`;
   $("#progBar").style.width = (vis.length ? 100 * d / vis.length : 0) + "%";
   const ec = $("#errChip"); if (ec) ec.onclick = () => selectItem(null);
 }
-function setView(v, quiet) { S.view = v; save(); document.querySelectorAll("#viewSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); legend(); if (!quiet) draw(); }
+function setView(v, quiet) { if (v !== S.view) { VB.x = mirrorX(VB.x + VB.w); setVB(); } S.view = v; save(); document.querySelectorAll("#viewSeg button").forEach((b) => b.classList.toggle("on", b.dataset.v === v)); legend(); if (!quiet) draw(); }
 function legend() {
   $("#legend").innerHTML = S.view === "bottom"
     ? `<span><span class="sw" style="border-color:var(--copper)"></span>copper</span><span><span class="sw" style="border-color:var(--cut)"></span>cut</span><span><span class="sw" style="border-color:var(--n-gnd)"></span>GND</span><span><span class="sw" style="border-color:var(--n-5v)"></span>5 V</span><span><span class="sw" style="border-color:var(--n-3v3)"></span>3.3 V</span><span><span class="sw" style="border-color:var(--n-sig)"></span>signal</span><span class="sub">mirrored, as when the board is turned over</span>`
-    : `<span class="sub">tap a part · a colored ring: a hole with a wire on the bottom</span>`;
+    : `<span class="sub">tap a part · tap again: what lies below · a colored ring: a hole with a wire on the bottom</span>`;
 }
-document.querySelectorAll("#viewSeg button").forEach((b) => b.onclick = () => { S.sel = null; setView(b.dataset.v); renderPanel(); });
+document.querySelectorAll("#viewSeg button").forEach((b) => b.onclick = () => turn(b.dataset.v));
+function turn(v) { SPOT = null; setView(v); renderPanel(); }
+$("#zTurn").onclick = () => turn(mirrored() ? "top" : "bottom");
+function useLayout(i) {   // a part stays selected, wires and cuts are others in every layout; every layout has its own ticks
+  DATA = LAYOUTS[i]; PB = DATA.perfboard; P = PB.pitch_mm; O = PB.outline_mm;
+  KEY = i ? PREF + "_" + DATA.variant : PREF;
+  S.done = stored(KEY).done || {}; SPOT = null;
+  if (S.sel && S.sel.type !== "part" && S.sel.type !== "net") S.sel = null;
+  document.title = DATA.title;
+  listItems(); findStrips();
+  document.querySelectorAll("#varSeg button").forEach((b) => b.classList.toggle("on", +b.dataset.i === i));
+}
+$("#varTg").hidden = LAYOUTS.length < 2;
+$("#varSeg").innerHTML = LAYOUTS.map((v, i) => `<button data-i="${i}">${esc(v.variant)}</button>`).join("");
+document.querySelectorAll("#varSeg button").forEach((b) => b.onclick = () => { useLayout(+b.dataset.i); save(); header(); draw(); renderPanel(); });
 $("#prioSeg").innerHTML = [["all", 9], ["1", 1], ["2", 2], ["3", 3], ["4", 4], ["5", 5], ["6", 6]].map(([t, v]) => `<button data-p="${v}" title="${v === 9 ? "all priorities" : "parts up to Prio " + v}">${t}</button>`).join("");
 document.querySelectorAll("#prioSeg button").forEach((b) => b.onclick = () => { S.prio = +b.dataset.p; save(); syncTogs(); header(); draw(); renderPanel(); });
 function syncTogs() {
   document.querySelectorAll("#prioSeg button").forEach((b) => b.classList.toggle("on", +b.dataset.p === S.prio));
-  $("#tModules").classList.toggle("on", S.modules); $("#tOpt").classList.toggle("on", S.opt);
+  $("#tGhost").classList.toggle("on", S.ghost); $("#tModules").classList.toggle("on", S.modules); $("#tOpt").classList.toggle("on", S.opt);
 }
+$("#tGhost").onclick = () => { S.ghost = !S.ghost; save(); syncTogs(); draw(); };
 $("#tModules").onclick = () => { S.modules = !S.modules; save(); syncTogs(); draw(); };
 $("#tOpt").onclick = () => { S.opt = !S.opt; save(); syncTogs(); header(); draw(); renderPanel(); };
 
@@ -451,7 +546,7 @@ $("#zOut").onclick = () => zoomAt(VB.x + VB.w / 2, VB.y + VB.h / 2, 1 / .75);
 $("#zFit").onclick = fit;
 const pts = new Map(); let drag = null;
 const cv = $("#canvas");
-svg.addEventListener("pointerdown", (ev) => { pts.set(ev.pointerId, ev); svg.setPointerCapture(ev.pointerId); drag = { x: ev.clientX, y: ev.clientY, vb: { ...VB }, moved: false, target: ev.target }; cv.classList.add("drag"); });
+svg.addEventListener("pointerdown", (ev) => { pts.set(ev.pointerId, ev); svg.setPointerCapture(ev.pointerId); drag = { x: ev.clientX, y: ev.clientY, vb: { ...VB }, moved: false }; cv.classList.add("drag"); });
 svg.addEventListener("pointermove", (ev) => {
   if (pts.size === 2 && pts.has(ev.pointerId)) { const [a, b] = [...pts.values()]; const d0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); pts.set(ev.pointerId, ev); const [c, d] = [...pts.values()]; const d1 = Math.hypot(c.clientX - d.clientX, c.clientY - d.clientY); if (d0 && d1) zoomAt(VB.x + VB.w / 2, VB.y + VB.h / 2, d0 / d1); if (drag) drag.moved = true; return; }
   if (!drag) return;
@@ -460,28 +555,54 @@ svg.addEventListener("pointermove", (ev) => {
   if (Math.abs(ev.clientX - drag.x) + Math.abs(ev.clientY - drag.y) > 4) drag.moved = true;
   if (drag.moved) { VB = { ...drag.vb, x: drag.vb.x - dx, y: drag.vb.y - dy }; setVB(); }
 });
-svg.addEventListener("pointerup", (ev) => { pts.delete(ev.pointerId); cv.classList.remove("drag"); const d = drag; drag = null; if (d && !d.moved) clickOn(d.target); });
-function clickOn(t) {
-  const ds = t.dataset || {};
-  if (ds.ref) return selectItem(IDX["part:" + ds.ref]);
-  if (ds.w) return selectItem(IDX["wire:" + ds.w]);
-  if (ds.cut) return selectItem(IDX["cut:" + ds.cut]);
-  if (ds.h) {
-    const u = DATA.used[ds.h];
-    if (u && !u.startsWith("wire ") && S.view === "top") return selectItem(IDX["part:" + u.split(".")[0]]);
-    if (u && u.startsWith("wire ") && !u.includes(",") && S.view === "bottom") return selectItem(IDX["wire:" + u.slice(5)]);
-    S.sel = { type: "hole", key: ds.h }; draw(); renderPanel(); return;
+svg.addEventListener("pointerup", (ev) => { pts.delete(ev.pointerId); cv.classList.remove("drag"); const d = drag; drag = null; if (d && !d.moved) clickOn(ev); });
+// everything that lies at a point, the nearest to the eye first; a second click on the same spot takes the next one
+let SPOT = null;
+const same = (a, b) => a && b && a.type === b.type && a.key === b.key;
+function inPoly(x, y, p) { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) if ((p[i][1] > y) !== (p[j][1] > y) && x < (p[j][0] - p[i][0]) * (y - p[i][1]) / (p[j][1] - p[i][1]) + p[i][0]) c = !c; return c; }
+function segDist(x, y, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], t = Math.max(0, Math.min(1, ((x - a[0]) * dx + (y - a[1]) * dy) / (dx * dx + dy * dy || 1))); return Math.hypot(x - a[0] - t * dx, y - a[1] - t * dy); }
+function stackAt(x, y, tol) {
+  const out = [], add = (it) => { if (it && !out.some((o) => same(o, it))) out.push({ type: it.type, key: it.key, id: it.id }); };
+  const hole = Object.keys(PB.holes).find((h) => Math.hypot(HX(h) - x, HY(h) - y) < .95), u = hole && DATA.used[hole];
+  const pin = u && !u.startsWith("wire ") ? IDX["part:" + u.split(".")[0]] : null;
+  const top = (b) => Math.max(0, b.z || 0), area = (b) => { const xs = b.poly.map((q) => q[0]), ys = b.poly.map((q) => q[1]); return (Math.max(...xs) - Math.min(...xs)) * (Math.max(...ys) - Math.min(...ys)); };
+  const parts = () => Object.entries(DATA.parts).filter(([r]) => visible(IDX["part:" + r]))
+    .flatMap(([r, p]) => p.bodies.filter((b) => (S.modules || !(b.z > 0)) && inPoly(x, y, b.poly)).map((b) => [r, b]))
+    .sort((a, b) => top(b[1]) - top(a[1]) || area(a[1]) - area(b[1])).forEach(([r]) => add(IDX["part:" + r]));
+  const wires = () => DATA.wires.filter((w) => visible(IDX["wire:" + w.id])).map((w) => [segDist(x, y, PB.holes[w.a], PB.holes[w.b]), w])
+    .filter((d) => d[0] < tol).sort((a, b) => a[0] - b[0]).forEach((d) => add(IDX["wire:" + d[1].id]));
+  if (mirrored()) {
+    wires();
+    for (const c of DATA.cuts) if (Math.hypot((HX(c.a) + HX(c.b)) / 2 - x, (HY(c.a) + HY(c.b)) / 2 - y) < Math.max(tol, .9)) add(IDX["cut:" + (c.group || c.a + "|" + c.b)]);
+    if (pin && visible(pin)) add(pin);
+    if (S.ghost) parts();
+  } else {
+    parts();
+    if (pin && visible(pin)) add(pin);
+    if (S.ghost) wires();
   }
-  S.sel = null; draw(); renderPanel();
+  if (hole) add({ type: "hole", key: hole });
+  return out;
+}
+function clickOn(ev) {
+  let [x, y] = toSvg(ev);
+  if (mirrored()) x = mirrorX(x);
+  const r = svg.getBoundingClientRect(), tol = Math.min(1.1, Math.max(.35, 9 * Math.max(VB.w / r.width, VB.h / r.height)));
+  const list = stackAt(x, y, tol), again = SPOT && Math.hypot(SPOT.x - x, SPOT.y - y) < tol;
+  const i = again ? SPOT.list.findIndex((c) => same(c, S.sel)) : -1;
+  if (again && SPOT.list.length > 1) { S.sel = SPOT.list[(i + 1) % SPOT.list.length]; }
+  else { SPOT = list.length ? { x, y, list } : null; S.sel = list[0] || null; }
+  draw(); renderPanel();
 }
 document.addEventListener("keydown", (ev) => {
   if (ev.target.tagName === "INPUT") return;
-  if (ev.key === "Escape") { S.sel = null; draw(); renderPanel(); }
+  if (ev.key === "Escape") { SPOT = null; S.sel = null; draw(); renderPanel(); }
+  if (ev.key === "f" || ev.key === "F") turn(mirrored() ? "top" : "bottom");
   if (ev.key === "ArrowRight") selectItem(nextOpen(S.sel && S.sel.id, 1));
   if (ev.key === "ArrowLeft") selectItem(nextOpen(S.sel && S.sel.id, -1));
   if (ev.key === " " && S.sel && S.sel.id) { ev.preventDefault(); S.done[S.sel.id] = !S.done[S.sel.id]; save(); header(); draw(); renderPanel(); }
 });
-document.title = DATA.title;
+useLayout(Math.max(0, LAYOUTS.findIndex((v) => v.variant === S.layout)));
 fit(); syncTogs(); setView(S.view, true); header(); draw(); renderPanel();
 </script>
 </body>

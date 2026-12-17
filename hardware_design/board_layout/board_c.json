@@ -1,6 +1,7 @@
 {
  "_doc": "Board C (controller board) on an EPLZON full-size perfboard: the parts with their footprint, the nets of the board (from the connection table, the rows in “rows”), and the layout (placement, cuts, wires). build.py checks that the layout makes exactly these nets. How to read and change it: README.md.",
  "board": "C",
+ "variant": "short wires",
  "perfboard": "eplzon_full",
  "title": "Board C · controller board (draft)",
  "assumptions": ["Piezo 12 V stage (E85): space planned, parts marked “option”, not soldered until the alarm test in the enclosure asks for it.", "EZO-EC on the 3.3 V of the DevKitC (E229 (7)): no regulator of its own on board C.", "R73 and R74 have their place, soldered only after measuring (C07)."],

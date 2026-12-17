@@ -1,6 +1,6 @@
 // Search for a layout of board C: simulated annealing over everything at once (JST headers, MCP23017, RTC,
 // small parts, rails). Called by autolayout.py, which also writes the files it reads. Not for hand use.
-//   autolayout <nets> <seed> <steps> <out> <start temperature> [start layout] [1: move only the small parts]
+//   autolayout <nets> <seed> <steps> <out> <start temperature> [start layout] [1: move only the small parts] [price of a torn group]
 // With 0 steps it prints the wires of the start layout instead of searching.
 // One step: move something at random, work out the cost again, keep the change if the cost falls, and while it is
 // still "hot" sometimes also if it rises. Cost = wires (evalAll: a fixed part per wire, its length, long ones more)
@@ -79,13 +79,14 @@ int rectsOf(int p,const Pl&a,Rect*o){
        if(a.d%2==0)o[0]={cx-L/2,cy-D/2,cx+L/2,cy+D/2,0,D}; else o[0]={cx-D/2,cy-L/2,cx+D/2,cy+L/2,0,D}; return 1;}
   }
 }
-double wcost(double mm){return 10+mm+mm*mm/60;}
+double WFIX=10,WMM=1,WSQ=1/60.; // price of a wire: for itself, per mm, per mm squared
+double wcost(double mm){return WFIX+WMM*mm+WSQ*mm*mm;}
 double HC[64][20];
-double LAM=1; double GRPW=35, TOPW=90; // price of a torn group of headers, of a standing header
+double LAM=1; double GRPW=35, TOPW=90, TIGHT=0; // price of a torn group of headers, of a standing header, of one without room for the fingers
  int FREEZE=0;
 // full evaluation; if out!=0 collects wires
 struct Wire{int r1,c1,r2,c2,net;};
-struct Node{int col;int rows[5];int nr;int cap;int rail;};
+struct Node{int col;int rows[5];int nr;int cap;int rail;int full;}; // full: a row of the strip, for when all its holes hold a pin
 int evalAll(St&s,vector<string>*msg=0,vector<Wire>*wo=0){
   static thread_local short occ[14][NC+2]; static thread_local signed char pinNet[14][NC+2]; // net or -2 none, -3-k NC
   memset(occ,-1,sizeof occ); memset(pinNet,-2,sizeof pinNet);
@@ -119,7 +120,7 @@ int evalAll(St&s,vector<string>*msg=0,vector<Wire>*wo=0){
     for(int r:out){int x=pinNet[r][c]; if(x==-2)continue; if(x==-3)ncO++; if(no==-2)no=x; else if(no!=x||x==-3)bad=true;}
     for(int r:in){int x=pinNet[r][c]; if(x==-2)continue; if(x==-3)ncI++; if(ni==-2)ni=x; else if(ni!=x||x==-3){bad=true;viol+=60;if(msg)msg->push_back(string("inner clash col ")+to_string(c)+(half?"bot":"top"));}}
     if(bad&&no!=-2){int a=pinNet[out[0]][c],b=pinNet[out[1]][c]; if(a!=-2&&b!=-2&&(a!=b||a==-3)){viol+=60;if(msg)msg->push_back(string("outer clash col ")+to_string(c)+(half?"bot":"top"));}}
-    auto add=[&](int net,bool o,bool i){ if(net<0)return; Node n;n.col=c;n.nr=0;n.rail=-1; if(o)for(int r:out)if(occ[r][c]<0&&!blk[r][c])n.rows[n.nr++]=r; if(i)for(int r:in)if(occ[r][c]<0&&!blk[r][c])n.rows[n.nr++]=r; n.cap=n.nr; nd[net].push_back(n); };
+    auto add=[&](int net,bool o,bool i){ if(net<0)return; Node n;n.col=c;n.nr=0;n.rail=-1; n.full=o?out[0]:in[0]; for(int r:in)if(i&&occ[r][c]>=0)n.full=r; for(int r:out)if(o&&occ[r][c]>=0)n.full=r; if(o)for(int r:out)if(occ[r][c]<0&&!blk[r][c])n.rows[n.nr++]=r; if(i)for(int r:in)if(occ[r][c]<0&&!blk[r][c])n.rows[n.nr++]=r; n.cap=n.nr; nd[net].push_back(n); };
     if(no!=-2&&ni!=-2){ if(no==ni&&no>=0){add(no,1,1);gl=-1;} else {cuts++;if(gl!=1)extra+=6;gl=1;add(no,1,0);add(ni,0,1);} }
     else if(no!=-2)add(no,1,1); else if(ni!=-2)add(ni,1,1);
   }}
@@ -140,9 +141,9 @@ int evalAll(St&s,vector<string>*msg=0,vector<Wire>*wo=0){
       if(A.rail>=0&&B.rail>=0){ int d=abs(RY[A.rail]-RY[B.rail]); r1=A.rail;r2=B.rail;c1=c2=1; return HC[0][d]; }
 
       const Node*N=&A,*R=&B;bool sw=false; if(A.rail>=0){N=&B;R=&A;sw=true;}
-      if(R->rail>=0){ double bd=1e9; int br=-1,bc=0,ry=R->rail; for(int o=0;o<12;o++){ for(int sg=-1;sg<=1;sg+=2){int c=N->col+o*sg; if(c<1||c>NC||occ[ry][c]>=0||blk[ry][c])continue; if(!o&&sg>0)continue; if(N->nr==0){double d=HC[o][10]; if(d<bd){bd=d;br=3;bc=c;}} for(int i=0;i<N->nr;i++){double d=HC[o][abs(RY[N->rows[i]]-RY[ry])]; if(d<bd){bd=d;br=N->rows[i];bc=c;}}} if(bd<1e8&&HC[o+1][0]>bd)break; }
+      if(R->rail>=0){ double bd=1e9; int br=-1,bc=0,ry=R->rail; for(int o=0;o<12;o++){ for(int sg=-1;sg<=1;sg+=2){int c=N->col+o*sg; if(c<1||c>NC||occ[ry][c]>=0||blk[ry][c])continue; if(!o&&sg>0)continue; if(N->nr==0){double d=HC[o][10]; if(d<bd){bd=d;br=N->full;bc=c;}} for(int i=0;i<N->nr;i++){double d=HC[o][abs(RY[N->rows[i]]-RY[ry])]; if(d<bd){bd=d;br=N->rows[i];bc=c;}}} if(bd<1e8&&HC[o+1][0]>bd)break; }
         if(!sw){r1=br;c1=N->col;r2=ry;c2=bc;}else{r2=br;c2=N->col;r1=ry;c1=bc;} return bd; }
-      int dx=abs(A.col-B.col),bd=99; r1=A.nr?A.rows[0]:3;r2=B.nr?B.rows[0]:3; for(int i=0;i<A.nr;i++)for(int j=0;j<B.nr;j++){int d=abs(RY[A.rows[i]]-RY[B.rows[j]]);if(d<bd){bd=d;r1=A.rows[i];r2=B.rows[j];}} if(bd==99)bd=5; c1=A.col;c2=B.col; return HC[dx][bd]; };
+      int dx=abs(A.col-B.col),bd=99; r1=A.nr?A.rows[0]:A.full;r2=B.nr?B.rows[0]:B.full; for(int i=0;i<A.nr;i++)for(int j=0;j<B.nr;j++){int d=abs(RY[A.rows[i]]-RY[B.rows[j]]);if(d<bd){bd=d;r1=A.rows[i];r2=B.rows[j];}} if(bd==99)bd=5; c1=A.col;c2=B.col; return HC[dx][bd]; };
     static thread_local int deg[80]; int cur=0; in[0]=true; for(int i=0;i<m;i++)deg[i]=0;
     double tot=0;
     for(int step=1;step<m;step++){
@@ -160,8 +161,17 @@ int evalAll(St&s,vector<string>*msg=0,vector<Wire>*wo=0){
   for(int p:S)for(int i=0;i<s.nrc[p];i++){const Rect&q=s.rc[p][i]; if(q.x0<-0.6&&((q.y1>3.2&&q.y0<9.5)||(q.y1>38.8&&q.y0<45.1)||(q.y1>21.5&&q.y0<26.8)))viol+=60;}
   // two free columns between two lying headers on the same edge, to get hold of the plug
   for(size_t i=0;i<J.size();i++)for(size_t j=i+1;j<J.size();j++){const Pl&a=s.pl[J[i]],&b=s.pl[J[j]]; if(a.s||b.s||a.d!=b.d)continue; int g=a.c<b.c?b.c-(a.c+parts[J[i]].n-1):a.c-(b.c+parts[J[j]].n-1); if(g<3){viol+=25+12*min(6,3-g);if(msg)msg->push_back("too close "+parts[J[i]].ref+"/"+parts[J[j]].ref);}}
-  // groups: runs along the two edges
-  { vector<pair<int,int>> e; for(int p:J){int key=s.pl[p].s==1?2000+s.pl[p].c:(s.pl[p].d==0?0:1000)+s.pl[p].c; e.push_back({key,p});} sort(e.begin(),e.end()); int runs=0,seen=0,last=-1; for(auto&x:e){int g=parts[x.second].grp; int ed=x.first/1000; int k=g+10*ed; if(k!=last){runs++;last=k;} } int gs=0; for(int p:J)gs|=1<<parts[p].grp; (void)seen; extra+=GRPW*(runs-__builtin_popcount(gs)); }
+  // a standing header: one row (2.5 mm) to the next standing header, the RTC and the ESP32 on its long sides, for the fingers
+  for(int p:J)if(s.pl[p].s)for(int q=0;q<NP;q++){ if(q==p||!(q==iRTC||q==iESP||(parts[q].k=='J'&&s.pl[q].s)))continue; const Rect&A=s.rc[p][0],&B=s.rc[q][0];
+    if(min(A.x1,B.x1)-max(A.x0,B.x0)>1&&max(A.y0,B.y0)-min(A.y1,B.y1)<2.4){ extra+=TIGHT; if(msg)msg->push_back("hard to grip "+parts[p].ref+" at "+parts[q].ref); } }
+  // groups: headers with the same destination stand next to each other. Next to each other = at most 12 mm between the
+  // bodies (the neighbor on the edge, or the one standing right behind it); per group the shortest tree that joins all
+  { static vector<vector<int>> gr; static int pairs=0; if(gr.empty()){ map<int,vector<int>> m; for(int p:J)if(parts[p].grp>=0)m[parts[p].grp].push_back(p); if(parts[iX31].grp>=0)m[parts[iX31].grp].push_back(iX31); for(auto&x:m)if(x.second.size()>1)gr.push_back(x.second); pairs=gr.size();
+      map<string,int> id; for(int p:J)id[parts[p].ref]=p; gr.push_back({id["X7"],id["X8"]}); gr.push_back({id["X12"],id["X13"]}); } // the two probes and the two level sensors, for a tenth of the price
+    int gi=-1;
+    for(auto&v:gr){ double w=++gi<pairs?GRPW:GRPW/10; int m=v.size(); double b[16]; bool in[16]={0}; for(int i=0;i<m;i++)b[i]=1e9; int cur=0; in[0]=true;
+      for(int k=1;k<m;k++){ int bi=-1; for(int i=0;i<m;i++)if(!in[i]){ const Rect&A=s.rc[v[cur]][0],&B=s.rc[v[i]][0]; double gx=max(0.f,max(A.x0,B.x0)-min(A.x1,B.x1)),gy=max(0.f,max(A.y0,B.y0)-min(A.y1,B.y1)); b[i]=min(b[i],hypot(gx,gy)); if(bi<0||b[i]<b[bi])bi=i; }
+        in[bi]=true;cur=bi; if(b[bi]>12){ extra+=w*(1+(b[bi]-12)/40); if(msg)msg->push_back("group torn at "+parts[v[bi]].ref+" "+to_string((int)b[bi])+" mm"); } } } }
   // rows of JST must be on the edge rows, checked by construction
   s.wire=wire;s.viol=viol;s.nw=nwires;s.cost=wire+extra+LAM*viol;
   return 0;
@@ -217,12 +227,13 @@ void save(const St&s,string f){ofstream o(f); for(int p=0;p<NP;p++)o<<parts[p].r
 bool load(St&s,string f){ifstream i(f);if(!i)return false;string r;map<string,int> m;for(int p=0;p<NP;p++)m[parts[p].ref]=p;while(i>>r){int a,b,c,d;i>>a>>b>>c>>d; if(r=="RAIL"){s.rail[0]=a;s.rail[1]=b;s.rail[2]=c;s.rail[3]=d;}else if(m.count(r))s.pl[m[r]]={(signed char)a,(signed char)b,(signed char)c,(signed char)d};}return true;}
 int main(int ac,char**av){ string netfile=av[1]; ac--;av++;
   for(int i=0;i<20;i++)RofY[i]=-1; for(int i=0;i<14;i++)RofY[RY[i]]=i;
-  for(int a=0;a<64;a++)for(int b=0;b<20;b++)HC[a][b]=wcost(P*hypot(a,b));
   ifstream f(netfile);f>>NN;nets.resize(NN);for(auto&x:nets)f>>x;f>>NP;parts.resize(NP);for(auto&p:parts){f>>p.ref>>p.k>>p.n>>p.grp;p.net.resize(p.n);for(int&x:p.net)f>>x;}
   nw.assign(NN,1);
   for(int i=0;i<NN;i++){if(nets[i]=="GND")nGND=i;if(nets[i]=="+5V")n5=i;if(nets[i]=="+3V3")n33=i; if(nets[i]=="ENC_A"||nets[i]=="ENC_B"||nets[i]=="ENC_S")nw[i]=1.5;}
   for(int p=0;p<NP;p++){char k=parts[p].k; if(k=='J')J.push_back(p);else if(k=='M')iMCP=p;else if(k=='U')iRTC=p;else if(k=='S')iESP=p;else if(k=='X')iX31=p;else S.push_back(p); for(int i=0;i<parts[p].n;i++)if(parts[p].net[i]>=0)netPins[parts[p].net[i]].push_back({p,i});}
+  if(ac>7&&atoi(av[7])){WFIX=40;WMM=.4;WSQ=1/300.;GRPW=atof(av[7]);TOPW=200;TIGHT=80;} // few solder points and whole groups instead of short wires
   int seed=atoi(av[1]);double iters=atof(av[2]);string out=av[3];double T0=ac>4?atof(av[4]):80; rg.s=seed*7919ull+12345; for(int i=0;i<20;i++)rg.n();
+  for(int a=0;a<64;a++)for(int b=0;b<20;b++)HC[a][b]=wcost(P*hypot(a,b));
   St s; memset(&s,0,sizeof s); s.rail[0]=n33;s.rail[1]=nGND;s.rail[2]=n5;s.rail[3]=nGND;
   s.pl[iMCP]={7,20,0,0};s.pl[iRTC]={5,4,0,0};s.pl[iESP]={2,42,0,0}; int ct=2,cb=2; for(int p:J){ if(ct<cb){jstEdge(s,p,0,ct);ct+=parts[p].n+2;}else{jstEdge(s,p,1,cb);cb+=parts[p].n+2;} } for(int p:S)randSmall(s,p);
   bool init=ac>5&&load(s,av[5]); if(ac>6)FREEZE=atoi(av[6]);
