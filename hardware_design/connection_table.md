@@ -456,7 +456,7 @@ All sensors except the level sensors run on `+3V3`, so that their levels match t
 | – | Temperature probe (2×) | DFRobot KIT0021 (DS18B20 with adapter U15, U16) | Kit | 4 | E70 |
 | U15, U16 | Adapter temperature probe | Adapter board of the KIT0021 (pull-up 4.7 kΩ, screw terminals for the probe), part of the kit | Module | 4 | On the plate of the sensors, the probe goes outside on its cable (E229) |
 | – | Heat-sink sensor | DS18B20 | TO-92 or sleeve | 6 | |
-| X7, X8 | Probe connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Gravity cable (section “Connectors”) |
+| X7, X8 | Probe connector | JST-XH pin header 3-pin, right-angle or straight as in the soldering plan of board C | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Gravity cable (section “Connectors”) |
 | U8 | RTC | Adafruit DS3231 Precision RTC, STEMMA QT (5188), with CR1220 | Module | 2 | E119. Replacement: Adafruit 3013 (same chip, same pins) |
 | X9 | RTC slot | Socket header with 8 poles, matching the module (all pins plugged so that it sits firmly) | THT | 2 | |
 | U9 | Light sensor | Adafruit VEML7700 Lux Sensor (4162), plugged into a socket header 1 × 4 on board E | Module | 2 | E93, E229 |
@@ -464,11 +464,11 @@ All sensors except the level sensors run on `+3V3`, so that their levels match t
 | X11 | EZO connector | JST-XH pin header 4-pin on board C, JST-XH pin header 5-pin for the carrier board (soldered into its open holes), cable with 4 cores | THT | 5 | E229, F06 |
 | – | Level sensor (2×) | DFRobot SEN0205 (sensor with adapter U17, U18) | Kit | 4 | |
 | U17, U18 | Adapter level sensor | Adapter board of the SEN0205, part of the kit | Module | 4 | On the plate of the sensors, the sensor goes outside on its cable (E229) |
-| X12, X13 | Level sensor connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Gravity cable |
+| X12, X13 | Level sensor connector | JST-XH pin header 3-pin, right-angle or straight as in the soldering plan of board C | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Gravity cable |
 | D2, D3 | Schottky diode | BAT85 (replacement BAT43) | DO-35 | 4 | E92 |
 | R36, R37 | Pull-up level sensor | 10 kΩ | 0.25 W | 4 | |
 | – | Leak sensor | Adafruit Simple Water Detection Sensor (4965). According to Adafruit the sensor has a 3-pin pin header 2.54 mm (−, +, S), no JST PH. Plus a female–female cable 3-pin (step 4, check when unpacking) | Module | 4 | E79 |
-| X14 | Leak connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Dupont cable |
+| X14 | Leak connector | JST-XH pin header 3-pin, right-angle or straight as in the soldering plan of board C | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the Dupont cable |
 | R67, R68 | Current limiting level sensor | 47 Ω | 1 W, metal film | 4 | E103. Withstands a short in the cable permanently (0.53 W) |
 | R69, R70 | Current limiting temperature probe | 47 Ω | 0.6 W | 4 | E103. 0.6 W instead of 0.25 W: a short dissipates 0.23 W |
 | R71 | Current limiting leak sensor | 47 Ω | 0.6 W | 4 | E103 |
@@ -571,7 +571,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | R47, R53 | Series resistor servo | 1 kΩ | 0.25 W | 4 | |
 | R48, R54 | Pull-down servo | 100 kΩ | 0.25 W | 4 | Step 3 of the review, value explained in G23 |
 | X18, X19 | Pump connector | JST-XH pin header 3-pin, straight | THT | 4 | E99. On the breadboard a pin header 1 × 3 for the supplied adapter cable |
-| X32, X33 | Connector current sensor fogger, circulation pump | JST-XH pin header 4-pin, straight, on board C, cable JST-XH 4-pin to U13, U14 | THT | 3 | E230, E271. Pin order as the holes of the INA219 (VCC, GND, SCL, SDA) |
+| X32, X33 | Connector current sensor fogger, circulation pump | JST-XH pin header 4-pin, right-angle or straight as in the soldering plan of board C, on board C, cable JST-XH 4-pin to U13, U14 | THT | 3 | E230, E271. Pin order as the holes of the INA219 (VCC, GND, SCL, SDA) |
 | X36 | Control lines to the plate of the loads | JST-XH pin header 5-pin on board G, cable with 5 cores, their ends in the screw terminals of the modules | THT | 2 | E271 |
 | X37 | Peltier control to the plate of the loads | JST-XH pin header 4-pin on board G, cores to M5 TRIG (stage 3), Dupont socket housing 1 × 8 at M6 (stage 4) | THT | 6 | E271 |
 | U19 | Regulator logic H-bridge | 78L33 or 78L05 (e.g. ST L78L33ACZ, L78L05ACZ), 100 mA, VIN up to 30 V | TO-92 | 6 | E271, G46, which one after issue [#205](https://github.com/Johannes-roth/paludarium/issues/205) |
@@ -644,7 +644,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 - **At most 8 pins:** the pitch of JST-XH (2.50 mm) drifts by 0.04 mm per pin against the 2.54 mm grid.
 - **Swapped plug:** Every connector is labeled with its X number on both boards. A swapped plug is not considered, the plugs are plugged in by their label (user, 04.12.2026, E229).
 - **Ground in every cable:** each board connector between two boards carries its own GND pin next to its signals (not X36, X37: their cores end at the modules, which take the ground from the power ground, E122), even where a supply connector (X31, X27) runs between the same boards. Pulled, a plug takes the signals and their ground away together, and the return current runs next to the signals (short loop, GND next to CLK in X26).
-- **Rails of the perfboard:** of the two outer rails of a board one carries the supply that most of its parts use, the other signal ground. A second supply on the same board runs as a trace of its own: on board C the rail carries `+3V3` (pull-ups, MCP23017, probes, leak sensor, X10, X11, X27, X32, X33), `+5V` comes in over X31 and runs as a trace to X27, X6, X12, X13 and the 5V pin of the DevKitC. The GND pins of all board connectors of the board go to the ground rail. On board G the rail carries only signal ground, the grounds of U12, the pumps, C14, U19 and the fan run as wire to the power ground of X35 (G20, G26, G32, G46, G47).
+- **Rails of the perfboard:** of the two outer rails of a board one carries the supply that most of its parts use, the other signal ground. A second supply on the same board runs as a trace of its own or on one of the inner rails: on board C the outer rail carries `+3V3` (pull-ups, MCP23017, probes, leak sensor, X10, X11, X27, X32, X33), `+5V` comes in over X31 and runs on an inner rail ([soldering plan](board_layout/README.md)) to X27, X6, X12, X13 and the 5V pin of the DevKitC. The GND pins of all board connectors of the board go to the ground rail. On board G the rail carries only signal ground, the grounds of U12, the pumps, C14, U19 and the fan run as wire to the power ground of X35 (G20, G26, G32, G46, G47).
 - **No 12 V and nothing above approx. 3 A** over JST-XH, they run over a pluggable terminal (X34, X35, E271). The JST cables are pre-crimped JST-XH cables (AWG 22).
 - **Cables 1:1:** pin 1 of one plug is pin 1 of the other, on every board connector and on the cables of X32, X33. Pre-crimped XH cables also come reversed (pin 1 to pin n), with them X31 would swap `+5V` and GND. Before plugging in a cable for the first time, measure continuity pin k to pin k.
 

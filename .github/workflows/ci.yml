@@ -59,8 +59,9 @@ jobs:
           hmi=$(echo "$changed" | grep -c -e '^src/hmi_prototype/' -e '^project/glossary\.md$' || true)
           # build.py reads the connection table and the priorities of the
           # project plan and writes connections.json and assembly_plan.html.
+          # The soldering plan is checked against connections.json.
           plan=$(echo "$changed" | grep -c -e '^hardware_design/connection_table\.md$' \
-                 -e '^hardware_design/assembly_plan/' -e '^project/project_plan\.md$' || true)
+                 -e '^hardware_design/assembly_plan/' -e '^hardware_design/board_layout/' -e '^project/project_plan\.md$' || true)
           [ $((workflow + firmware)) -gt 0 ] && fw=true || fw=false
           [ $((workflow + watchdog)) -gt 0 ] && wd=true || wd=false
           echo "firmware=$fw" >> "$GITHUB_OUTPUT"
@@ -164,6 +165,16 @@ jobs:
             fi
           done
           exit "$failed"
+      # The soldering plans (hardware_design/board_layout/README.md): the layout
+      # makes exactly the nets of the board, and these match the pins the
+      # connection table names.
+      - name: The soldering plans pass their check and are current
+        run: |
+          python3 hardware_design/board_layout/build.py --check
+          if ! git diff --exit-code --stat -- hardware_design/board_layout; then
+            echo "::error::run python3 hardware_design/board_layout/build.py and commit it"
+            exit 1
+          fi
 
   # The check for the merge (src/CLAUDE.md). It passes only when the job
   # "changes" passed and every other job did what "changes" asked for: passed

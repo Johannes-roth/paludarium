@@ -1,0 +1,163 @@
+{
+  "_doc": "Physical data of the perfboards and of every part type that is soldered onto them. Pins in grid steps (2.54 mm) relative to the first pin, x to the right, y down, before rotation. Bodies in mm relative to the first pin. z: height of the underside of a body above the board (8.5 for a module on socket headers). check: what is not certain and is measured on the part before soldering. How it is used: README.md.",
+  "boards": {
+    "eplzon_full": {
+      "name": "EPLZON PCB breadboard, full size",
+      "pitch_mm": 2.54,
+      "columns": 63,
+      "rows": {
+        "W": 0, "X": 1,
+        "J": 4, "I": 5, "H": 6, "G": 7, "F": 8,
+        "E": 11, "D": 12, "C": 13, "B": 14, "A": 15,
+        "Y": 18, "Z": 19
+      },
+      "rails": ["W", "X", "Y", "Z"],
+      "strips": [["J", "I", "H", "G", "F"], ["E", "D", "C", "B", "A"]],
+      "outline_mm": {"x": -7.76, "y": -1.92, "w": 173.0, "h": 52.1, "r": 3.0},
+      "mounting_holes": [
+        {"id": "M3 top left", "x": -3.76, "y": 6.33, "d": 3.2, "keepout_r": 3.0},
+        {"id": "M3 top right", "x": 161.24, "y": 6.33, "d": 3.2, "keepout_r": 3.0},
+        {"id": "M3 bottom left", "x": -3.76, "y": 41.93, "d": 3.2, "keepout_r": 3.0},
+        {"id": "M3 bottom right", "x": 161.24, "y": 41.93, "d": 3.2, "keepout_r": 3.0},
+        {"id": "M2 left", "x": 0.0, "y": 24.13, "d": 2.2, "keepout_r": 2.0},
+        {"id": "M2 middle", "x": 78.74, "y": 24.13, "d": 2.2, "keepout_r": 2.0},
+        {"id": "M2 right", "x": 157.48, "y": 24.13, "d": 2.2, "keepout_r": 2.0}
+      ],
+      "extra_holes": [
+        {"id": "JPL1", "x": -5.2, "y": 22.86, "joins": "X1", "what": "power jumper left, upper pad"},
+        {"id": "JPL2", "x": -5.2, "y": 25.4, "joins": "Y1", "what": "power jumper left, lower pad"},
+        {"id": "JPR1", "x": 162.68, "y": 22.86, "joins": "X63", "what": "power jumper right, upper pad"},
+        {"id": "JPR2", "x": 162.68, "y": 25.4, "joins": "Y63", "what": "power jumper right, lower pad"}
+      ],
+      "hole_d_mm": 1.0,
+      "source": "Product photos with dimensions (user, 17.12.2026): 173 × 52.1 mm, M3 holes 165 × 35.6 mm apart (Ø 3.2 mm), M2 holes on the middle line (Ø 2.2 mm), 63 columns, rows A–J, two rails at each long edge. Hole positions measured on the photo.",
+      "check": [
+        "Distance between rows E and F (photo: approx. 7.2 mm, modeled 7.62 mm, the 0.3 in of a DIP socket): put the IC socket and the socket headers of the ESP32 into the board dry before soldering.",
+        "Distance between rail X and row J, and between row A and rail Y (modeled 7.62 mm).",
+        "Rails: each of the four runs over the whole length (63 holes). Check with the multimeter that a rail is not split in the middle.",
+        "Power jumper: on the photo of the copper side the upper pad at each short end runs along the edge to the inner top rail (X), the lower pad to the inner bottom rail (Y). Measure with the multimeter before X31 is soldered onto the left pads. Never bridge the two pads: that would join GND and 5 V.",
+        "Pads of the power jumper 2.54 mm apart (modeled)."
+      ]
+    }
+  },
+  "footprints": {
+    "devkitc_s3_clone": {
+      "kind": "module",
+      "name": "ESP32-S3-DevKitC-1 N16R8 clone on two socket headers 1 × 22",
+      "pins": "J3-k at (k−1, 0), J1-k at (k−1, 10), k = 1…22",
+      "pin_rows": {"J3": {"y": 0, "n": 22}, "J1": {"y": 10, "n": 22}},
+      "body": [
+        {"shape": "rect", "x": -1.7, "y": -1.3, "w": 56.7, "h": 28.0, "z": 8.5, "h3d": 1.6, "role": "module", "label": "ESP32-S3"},
+        {"shape": "rect", "x": -1.27, "y": -1.27, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
+        {"shape": "rect", "x": -1.27, "y": 24.13, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
+        {"shape": "rect", "x": -5.9, "y": 4.2, "w": 4.2, "h": 17.0, "z": 8.5, "h3d": 0, "role": "antenna", "label": "antenna"},
+        {"shape": "rect", "x": 52.9, "y": 3.2, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "USB-C"},
+        {"shape": "rect", "x": 52.9, "y": 14.2, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "USB-C"}
+      ],
+      "source": "Pinout: connection table, group C (checked on the delivered clone, 02.11.2026). Pin rows 25.4 mm apart, 10 grid steps: plugged into the board, the clone of the user leaves exactly one row free in all (user, 17.12.2026, also in the sketch of the user), so it sits on rows J and B and only row A is free. The original of Espressif is narrower (22.86 mm, two rows free), its drawing does not apply. Outline: board 56.7 × 28 mm, at the pin 1 end only the antenna (17 mm wide) sticks out by 4.2 mm, read off the sketch of the user; the width fits the listing of a comparable clone (YD-ESP32-S3, 28 mm, espboards.dev).",
+      "check": [
+        "Pin rows 25.4 mm apart (center to center), rows J and B: both socket headers into the board dry, the clone plugged in, before soldering.",
+        "Distance from pin 1 (J1-1, J3-1) to the antenna end: modeled 5.9 mm. Width and length of the board without the antenna (modeled 28 × 56.7 mm).",
+        "Which USB-C socket is “USB” (native USB): the left one when the antenna points up (connection table)."
+      ]
+    },
+    "dip28_socket": {
+      "kind": "ic",
+      "name": "IC socket 28-pin narrow, Mill-Max 110-43-328-41-001000",
+      "pins": "pin k (1…14) at (k−1, 0), pin k (15…28) at (28−k, −3)",
+      "body": [
+        {"shape": "rect", "x": -1.75, "y": -8.87, "w": 36.52, "h": 10.1, "z": 0, "h3d": 7.0, "role": "socket", "label": "MCP23017", "notch": "left"}
+      ],
+      "source": "Mill-Max 110-43-328: 35.6 × 10.1 mm (datasheet, approx.). Row spacing 7.62 mm.",
+      "check": []
+    },
+    "rtc_5188_1x8": {
+      "kind": "module",
+      "name": "Adafruit DS3231 Precision RTC STEMMA QT (5188) on a socket header 1 × 8 (X9)",
+      "pin_names": ["VIN", "GND", "SCL", "SDA", "BAT", "32K", "SQW", "RST"],
+      "pins": "pin k at (k−1, 0)",
+      "body": [
+        {"shape": "rect", "x": -3.81, "y": -15.24, "w": 25.4, "h": 17.78, "z": 8.5, "h3d": 7.8, "role": "module", "label": "RTC"},
+        {"shape": "rect", "x": -1.27, "y": -1.27, "w": 20.32, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"}
+      ],
+      "source": "Board file “Adafruit DS3231 STEMMA QT.brd” (Adafruit, GitHub): 25.4 × 17.78 mm, header JP1 1X08 2.54 mm from one long edge, pin 1 (VIN) 3.81 mm from the short edge. Seen from above with the header toward you: VIN on the left.",
+      "check": ["Pin order on the part (VIN, GND, SCL, SDA, BAT, 32K, SQW, RST)."]
+    },
+    "jst_xh_side": {
+      "kind": "connector",
+      "name": "JST-XH header, right angle (side entry), JTAREA set",
+      "pins": "pin k at (−(k−1), 0): with the opening facing up (−y), pin 1 is the right end (the KiCad footprint S…B-XH-A turned by 180°)",
+      "body_formula": "width (n−1) × 2.5 + 4.9 mm centered on the pins, from 9.2 mm in front of the pins (opening) to 2.3 mm behind them",
+      "body_h3d": 7.0,
+      "source": "JST XH datasheet, side entry S…B-XH-A: A = (n−1) × 2.5, B = A + 4.9, 9.2 mm from the pins to the opening, 11.5 mm deep. The set is a copy of JST, measure one.",
+      "check": ["Pin 1 of every header: plug a cable in dry, the wire at the triangle of the plug (cavity 1) must lie on the hole marked 1. If it lies at the other end, stop: the whole plan is mirrored for the headers.", "Depth of the right-angle header of the JTAREA set (modeled 11.5 mm, 9.2 mm in front of the pins)."]
+    },
+    "jst_xh_top": {
+      "kind": "connector",
+      "name": "JST-XH header, straight (top entry), JTAREA set",
+      "pins": "pin k at (k−1, 0), the wide side toward +y before rotation (as the KiCad footprint B…B-XH-A)",
+      "body_formula": "width (n−1) × 2.5 + 4.9 mm, from 2.35 mm on one side of the pins to 3.4 mm on the other (the wide side)",
+      "body_h3d": 9.8,
+      "source": "JST XH datasheet, top entry B…B-XH-A: 5.75 mm deep, pins 2.35 mm from the back.",
+      "check": ["Straight header: it also fits into the holes turned by 180°, then every pin is swapped with its mirror image. Before soldering each one: the wide side of the housing lies where the thick brown line is drawn, and with a cable plugged in dry the wire at the triangle of the plug (cavity 1) lies on the hole marked 1."]
+    },
+    "r_axial": {
+      "kind": "resistor",
+      "name": "Axial resistor, metal film 0.25 W (Quadrios, 6.3 × 2.5 mm) or FMP100 1 W (YAGEO, 6.3 × 2.4 mm)",
+      "pins": "1 at (0, 0), 2 at (span, 0); span 3 or 4 lying, 1 standing",
+      "body_lying": {"l": 6.3, "d": 2.5, "h3d": 2.5},
+      "body_standing": {"d": 2.5, "h3d": 10.0},
+      "source": "YAGEO MF0207 and FMP100: L 6.3 mm, D 2.4–2.5 mm. Lying over 4 holes (10.16 mm) with a normal bend, over 3 holes (7.62 mm) bent close to the body.",
+      "check": []
+    },
+    "d_do35": {
+      "kind": "diode",
+      "name": "BAT85, DO-35 (3.8 × 1.9 mm)",
+      "pins": "A at (0, 0), K at (span, 0); span 3 or 4",
+      "body_lying": {"l": 3.8, "d": 1.9, "h3d": 1.9},
+      "source": "DO-35 outline.",
+      "check": []
+    },
+    "d_do41": {
+      "kind": "diode",
+      "name": "1N5819, DO-41 (5.2 × 2.7 mm)",
+      "pins": "A at (0, 0), K at (span, 0); span 3 or 4",
+      "body_lying": {"l": 5.2, "d": 2.7, "h3d": 2.7},
+      "source": "DO-41 outline.",
+      "check": []
+    },
+    "c_fg18": {
+      "kind": "capacitor",
+      "name": "100 nF, TDK FG18X7R1H104KNT06: epoxy-coated block, leads 2.5 mm apart",
+      "pins": "1 at (0, 0), 2 at (1, 0)",
+      "body": [{"shape": "rect", "x": -0.73, "y": -1.25, "w": 4.0, "h": 2.5, "z": 0, "h3d": 5.5, "role": "cap"}],
+      "source": "TDK FG series: FG18 = lead spacing 2.5 mm, L 4.0 × T 2.5 × H 5.5 mm max. The leads fit the 2.54 mm grid.",
+      "check": []
+    },
+    "c_c320": {
+      "kind": "capacitor",
+      "name": "10 nF, KEMET C320C103K5R5TA: coated, leads 2.54 mm apart",
+      "pins": "1 at (0, 0), 2 at (1, 0)",
+      "body": [{"shape": "rect", "x": -1.27, "y": -1.59, "w": 5.08, "h": 3.18, "z": 0, "h3d": 5.84, "role": "cap"}],
+      "source": "KEMET GoldMax C320: lead spacing 2.54 mm, L 5.08 × T 3.18 × H 5.84 mm max.",
+      "check": []
+    },
+    "to92": {
+      "kind": "transistor",
+      "name": "TO-92 (BC547B, BC557B), legs in three neighboring holes",
+      "pins": "1 at (0, 0), 2 at (1, 0), 3 at (2, 0); flat side toward +y before rotation",
+      "pin_names": {"BC547B": ["C", "B", "E"], "BC557B": ["C", "B", "E"]},
+      "body": [{"shape": "to92", "x": -1.03, "y": -2.3, "w": 7.14, "h": 3.6, "z": 0, "h3d": 4.6, "role": "to92"}],
+      "source": "BC547B/BC557B datasheet (onsemi): pin 1 collector, 2 base, 3 emitter, seen on the flat side with the legs down.",
+      "check": ["Pin order on the datasheet of the delivered type (DigiKey 4878-BC547BCT-ND, 4878-BC557BCT-ND): C, B, E."]
+    },
+    "pad": {
+      "kind": "pad",
+      "name": "Solder point for a wire that comes from another board",
+      "pins": "1 at (0, 0)",
+      "body": [],
+      "source": "",
+      "check": []
+    }
+  }
+}
