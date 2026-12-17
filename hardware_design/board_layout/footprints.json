@@ -23,9 +23,11 @@
         {"id": "M2 middle", "x": 78.74, "y": 24.13, "d": 2.2, "keepout_r": 2.0},
         {"id": "M2 right", "x": 157.48, "y": 24.13, "d": 2.2, "keepout_r": 2.0}
       ],
-      "jumper_pads": [
-        {"id": "power jumper left", "x": -5.2, "y": [22.9, 25.4]},
-        {"id": "power jumper right", "x": 162.7, "y": [22.9, 25.4]}
+      "extra_holes": [
+        {"id": "JPL1", "x": -5.2, "y": 22.86, "joins": "X1", "what": "power jumper left, upper pad"},
+        {"id": "JPL2", "x": -5.2, "y": 25.4, "joins": "Y1", "what": "power jumper left, lower pad"},
+        {"id": "JPR1", "x": 162.68, "y": 22.86, "joins": "X63", "what": "power jumper right, upper pad"},
+        {"id": "JPR2", "x": 162.68, "y": 25.4, "joins": "Y63", "what": "power jumper right, lower pad"}
       ],
       "hole_d_mm": 1.0,
       "source": "Product photos with dimensions (user, 17.12.2026): 173 × 52.1 mm, M3 holes 165 × 35.6 mm apart (Ø 3.2 mm), M2 holes on the middle line (Ø 2.2 mm), 63 columns, rows A–J, two rails at each long edge. Hole positions measured on the photo.",
@@ -33,7 +35,8 @@
         "Distance between rows E and F (photo: approx. 7.2 mm, modeled 7.62 mm, the 0.3 in of a DIP socket): put the IC socket and the socket headers of the ESP32 into the board dry before soldering.",
         "Distance between rail X and row J, and between row A and rail Y (modeled 7.62 mm).",
         "Rails: each of the four runs over the whole length (63 holes). Check with the multimeter that a rail is not split in the middle.",
-        "Power jumper: which rails the two pads at each end join. Not used in the plan."
+        "Power jumper: on the photo of the copper side the upper pad at each short end runs along the edge to the inner top rail (X), the lower pad to the inner bottom rail (Y). Measure with the multimeter before X31 is soldered onto the left pads. Never bridge the two pads: that would join GND and 5 V.",
+        "Pads of the power jumper 2.54 mm apart (modeled)."
       ]
     }
   },
@@ -41,19 +44,19 @@
     "devkitc_s3_clone": {
       "kind": "module",
       "name": "ESP32-S3-DevKitC-1 N16R8 clone on two socket headers 1 × 22",
-      "pins": "J3-k at (k−1, 0), J1-k at (k−1, 10), k = 1…22",
-      "pin_rows": {"J3": {"y": 0, "n": 22}, "J1": {"y": 10, "n": 22}},
+      "pins": "J3-k at (k−1, 0), J1-k at (k−1, 9), k = 1…22",
+      "pin_rows": {"J3": {"y": 0, "n": 22}, "J1": {"y": 9, "n": 22}},
       "body": [
-        {"shape": "rect", "x": -7.0, "y": -1.27, "w": 62.74, "h": 27.94, "z": 8.5, "h3d": 1.6, "role": "module", "label": "ESP32-S3"},
+        {"shape": "rect", "x": -7.0, "y": -1.27, "w": 62.74, "h": 25.4, "z": 8.5, "h3d": 1.6, "role": "module", "label": "ESP32-S3"},
         {"shape": "rect", "x": -1.27, "y": -1.27, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
-        {"shape": "rect", "x": -1.27, "y": 24.13, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
-        {"shape": "rect", "x": -7.0, "y": 3.0, "w": 6.0, "h": 21.94, "z": 8.5, "h3d": 0, "role": "antenna", "label": "antenna"},
-        {"shape": "rect", "x": 53.34, "y": 3.5, "w": 2.4, "h": 9.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "USB"},
-        {"shape": "rect", "x": 53.34, "y": 15.0, "w": 2.4, "h": 9.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "COM"}
+        {"shape": "rect", "x": -1.27, "y": 21.59, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
+        {"shape": "rect", "x": -7.0, "y": 3.0, "w": 6.0, "h": 16.86, "z": 8.5, "h3d": 0, "role": "antenna", "label": "antenna"},
+        {"shape": "rect", "x": 53.34, "y": 2.0, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "USB"},
+        {"shape": "rect", "x": 53.34, "y": 13.0, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "COM"}
       ],
-      "source": "Pinout: connection table, group C (checked on the delivered clone, 02.11.2026). Row spacing 25.4 mm: a standard breadboard leaves a row free on one side only (order list) and the sketch of the user (17.12.2026).",
+      "source": "Pinout: connection table, group C (checked on the delivered clone, 02.11.2026). Board 25.4 mm wide, pin rows 22.86 mm apart (Espressif drawing of the DevKitC-1 v1.1: pins 1.27 mm from the long edges; user, 17.12.2026): on the EPLZON board one row stays free on each side.",
       "check": [
-        "Pin rows 25.4 mm apart (center to center).",
+        "Pin rows 22.86 mm apart (center to center): both socket headers into the board dry, the clone plugged in, before soldering.",
         "Distance from pin 1 (J1-1, J3-1) to the antenna end: modeled 7 mm.",
         "Which USB-C socket is “USB” (native USB): the left one when the antenna points up (connection table)."
       ]

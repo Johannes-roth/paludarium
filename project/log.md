@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-17
 
-- **New** (Claude, 17.12.2026, issue #452): the [soldering plan](../hardware_design/board_layout/README.md) per perfboard: the EPLZON board with its strips, rails and mounting holes, the parts in their real dimensions (`footprints.json`, sources and what is measured on the part), cuts, wires, the nets with their rows of the connection table and how they may be made, and a checklist for soldering; `build.py` checks that the layout makes exactly the nets of the board. The draft of board C shows that the board is full, [open_questions](open_questions.md) has the options (“Board C does not fit on one EPLZON board”).
+- **New** (Claude, 17.12.2026, issue #452): the [soldering plan](../hardware_design/board_layout/README.md) per perfboard: the EPLZON board with its strips, rails and mounting holes, the parts in their real dimensions (`footprints.json`, sources and what is measured on the part), cuts, wires, the nets with their rows of the connection table and how they may be made, and a checklist for soldering; `build.py` checks that the layout makes exactly the nets of the board. The draft of board C (ESP32 on rows H and A, connectors along both long edges, grooves H|I and B|C where two nets meet, placed by `autolayout.py`) passes the check with 112 wires; the page shows the parts on top and the wires on the bottom, a tap shows what an item joins and ticks it off, as in the assembly plan.
 
 ## 2026-12-15
 

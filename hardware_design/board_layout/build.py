@@ -115,7 +115,9 @@ class Perfboard:
         for r, gy in self.rows.items():
             for c in range(1, self.cols + 1):
                 self.holes[f"{r}{c}"] = ((c - 1) * PITCH, gy * PITCH)
-        self.by_grid = {(c, gy): f"{r}{c}" for r, gy in self.rows.items() for c in range(1, self.cols + 1)}
+        for e in spec.get("extra_holes", []):
+            self.holes[e["id"]] = (e["x"], e["y"])
+        self.by_xy = {(round(x * 10), round(y * 10)): h for h, (x, y) in self.holes.items()}
         # default connections: pairs of neighboring holes joined by copper
         self.links = set()
         for strip in spec["strips"]:
@@ -125,15 +127,25 @@ class Perfboard:
         for r in self.rails:
             for c in range(1, self.cols):
                 self.links.add(frozenset((f"{r}{c}", f"{r}{c + 1}")))
+        for e in spec.get("extra_holes", []):
+            if e.get("joins"):
+                self.links.add(frozenset((e["id"], e["joins"])))
 
-    def hole_at_grid(self, c, gy):
-        return self.by_grid.get((round(c), round(gy)))
+    def hole_at(self, x, y):
+        """The hole at a position in mm (within 0.15 mm), or None."""
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                h = self.by_xy.get((round(x * 10) + dx, round(y * 10) + dy))
+                if h:
+                    return h
+        return None
 
 
 def parse_hole(h):
+    """Row and column of a grid hole, (None, None) for an extra hole such as a jumper pad."""
     m = re.fullmatch(r"([A-Z])(\d+)", h)
     if not m:
-        raise ValueError(f"not a hole: {h}")
+        return None, None
     return m.group(1), int(m.group(2))
 
 
@@ -200,13 +212,11 @@ def build_part(ref, part, place, fps, pb, errors):
         errors.append(f"{ref}: anchor {at} is not a hole")
         return pins, bodies, kind
     rot = place.get("rot", 0)
-    r0, c0 = parse_hole(at)
-    gx0, gy0 = c0, pb.rows[r0]
     ax, ay = pb.holes[at]
 
     def put(name, dx, dy):
         rx, ry = rot_pt(dx, dy, rot)
-        h = pb.hole_at_grid(gx0 + rx, gy0 + ry)
+        h = pb.hole_at(ax + rx * PITCH, ay + ry * PITCH)
         if h is None:
             errors.append(f"{ref}: pin {name} lands outside the holes (rot {rot})")
         else:
@@ -222,7 +232,7 @@ def build_part(ref, part, place, fps, pb, errors):
     if fpname == "devkitc_s3_clone":
         for k in range(1, 23):
             put(f"J3-{k}", k - 1, 0)
-            put(f"J1-{k}", k - 1, 10)
+            put(f"J1-{k}", k - 1, 9)
         for b in fp["body"]:
             add_body(b)
     elif fpname == "dip28_socket":
@@ -381,7 +391,7 @@ def build(board_file, fps, net_json, check):
         if w["a"] in pb.holes and w["b"] in pb.holes:
             links.add(frozenset((w["a"], w["b"])))
             (x1, y1), (x2, y2) = pb.holes[w["a"]], pb.holes[w["b"]]
-            wires.append({**w, "id": wid, "len_mm": round(math.hypot(x2 - x1, y2 - y1), 1)})
+            wires.append({"side": "bottom", **w, "id": wid, "len_mm": round(math.hypot(x2 - x1, y2 - y1), 1)})
 
     # ---- union find
     parent = {h: h for h in pb.holes}
@@ -512,7 +522,9 @@ def build(board_file, fps, net_json, check):
             x, y = pb.holes[h]
             if math.hypot(x - mh["x"], y - mh["y"]) < mh["keepout_r"] + 0.5:
                 blocked.append(who)
-        mh_out = {**mh, "blocked_by": sorted(set(blocked))}
+        after = sorted({ref for ref, b in flat if b.get("z", 0) > 0 and b.get("role") == "module"
+                        and dist_pt_poly((mh["x"], mh["y"]), b["poly"]) < mh["keepout_r"]})
+        mh_out = {**mh, "blocked_by": sorted(set(blocked)), "after": after}
         if not blocked:
             free_mh.append(mh["id"])
         mh_out["free"] = not blocked
@@ -574,7 +586,7 @@ def build(board_file, fps, net_json, check):
         "perfboard": {**pb_spec, "holes": pb.holes},
         "default_links": sorted([sorted(k) for k in pb.links]),
         "parts": parts_out, "nets": nets_out, "hole_net": hole_net,
-        "cuts": cut_list, "wires": wires, "used": used,
+        "cuts": cut_list, "wires": wires, "used": used, "group": {h: find(h) for h in pb.holes},
         "errors": errors, "notes": notes,
         "stats": {"wires": len(wires), "wire_mm": total_wire, "cuts": len(cut_list),
                   "wires_under_module": len(set(under)), "free_mounting_holes": free_mh,
