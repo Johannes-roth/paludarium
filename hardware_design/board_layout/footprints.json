@@ -99,7 +99,7 @@
       "body_formula": "width (n−1) × 2.5 + 4.9 mm, from 2.35 mm on one side of the pins to 3.4 mm on the other (the wide side)",
       "body_h3d": 9.8,
       "source": "JST XH datasheet, top entry B…B-XH-A: 5.75 mm deep, pins 2.35 mm from the back.",
-      "check": []
+      "check": ["Straight header: it also fits into the holes turned by 180°, then every pin is swapped with its mirror image. Before soldering each one: the wide side of the housing lies where the thick brown line is drawn, and with a cable plugged in dry the wire at the triangle of the plug (cavity 1) lies on the hole marked 1."]
     },
     "r_axial": {
       "kind": "resistor",

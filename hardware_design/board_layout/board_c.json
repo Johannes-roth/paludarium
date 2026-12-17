@@ -6,7 +6,7 @@
  "assumptions": ["Piezo 12 V stage (E85): space planned, parts marked “option”, not soldered until the alarm test in the enclosure asks for it.", "EZO-EC on the 3.3 V of the DevKitC (E229 (7)): no regulator of its own on board C.", "R73 and R74 have their place, soldered only after measuring (C07)."],
  "parts": {
   "U4": {"fp": "devkitc_s3_clone", "value": "ESP32-S3-DevKitC-1 N16R8 (clone)", "prio": "1", "note": "Plugged into two socket headers 1 × 22. Wires under the module are soldered while it is out."},
-  "U5": {"fp": "dip28_socket", "value": "MCP23017-E/SP in a 28-pin socket", "prio": "2", "note": "Notch (pin 1) as drawn."},
+  "U5": {"fp": "dip28_socket", "value": "MCP23017-E/SP in a 28-pin socket", "prio": "2", "note": "Notch to the right, as drawn; the white dot is pin 1."},
   "U8": {"fp": "rtc_5188_1x8", "value": "Adafruit 5188 (DS3231) on X9", "prio": "2", "alias": ["X9"], "note": "X9 is the socket header 1 × 8, U8 the module plugged into it. CR1220 inserted."},
   "X31": {"fp": "jst_xh", "n": 2, "value": "JST-XH 2-pin, from the power board AB", "prio": "1", "to": "AB"},
   "X25": {"fp": "jst_xh", "n": 7, "value": "JST-XH 7-pin, watchdog, from the power board AB", "prio": "2", "to": "AB"},
@@ -76,7 +76,7 @@
   "SCL2": {"pins": ["U4.J1-5", "R74.2", "U8.SCL", "X10.4", "X11.4", "X32.3", "X33.3"], "rows": ["C08"], "what": "I²C bus 2, GPIO5"},
   "EN": {"pins": ["U4.J1-3", "U5.18", "X25.6"], "rows": ["B13", "C06"], "what": "Reset of ESP32 and MCP23017 from the watchdog"},
   "ENABLE": {"pins": ["U4.J1-8", "X25.2"], "rows": ["B07"], "what": "Main switch enable, GPIO15"},
-  "HEARTBEAT": {"pins": ["U4.J1-9", "X25.7"], "rows": ["B10"], "what": "Heartbeat to the watchdog, GPIO16", "note": "Lead this wire away from the wires of the matrix (M_…) and of the piezo, not alongside them (E145)."},
+  "HEARTBEAT": {"pins": ["U4.J1-9", "X25.7"], "rows": ["B10"], "what": "Heartbeat to the watchdog, GPIO16", "note": "Lead this wire away from the wires of the matrix (M_…) and of the piezo, not alongside them (E145). ENABLE runs the same way: keep some distance to it too."},
   "WD_FB": {"pins": ["X25.3", "U5.4", "R8.1"], "rows": ["B09"], "what": "Watchdog feedback, GPB3"},
   "MS_FB": {"pins": ["X25.4", "U5.7", "R64.1", "C16.1"], "rows": ["B20"], "what": "Main switch feedback, GPB6"},
   "CLEAR": {"pins": ["X25.5", "U5.8"], "rows": ["B11"], "what": "Clear the lockout, GPB7"},
@@ -306,5 +306,5 @@
   "rails": {"W": "+3V3", "X": "GND", "Y": "+5V", "Z": "GND"}
  },
  "status": "draft",
- "findings": ["Draft, the check passes. Not yet checked by hand: before soldering, measure the parts marked “measure” and plug a cable into the first JST header (pin 1).", "Every group of headers stands together: the INA219 (X33, X32) at the top left, then the sensors (X14, X12, X13, X11, X7, X8), board E (X10, X6) beside them; along the bottom the power board (X25, next to X31), board G (X28, X29) and board D (X26, X27).", "81 wires, 2.5 m in all, 20 longer than 50 mm, the longest 121 mm (I2C from the ESP32 to the MCP23017); 388 holes to solder.", "Four headers stand upright (X32, X11, X6, X27). Each has at least one row free on its long sides to the next standing header, the RTC and the ESP32.", "Five mounting holes are reachable: the four M3 at any time, the M2 at the right end after pulling the ESP32. The M2 at the left end and in the middle are under X32 and X6.", "Three wires end in a hole with a pin (F29 with X11, H54 with R62, B46 with the socket header of the ESP32): solder both in one go."]
+ "findings": ["Draft, the check passes. Not yet checked by hand: before soldering, measure the parts marked “measure” and plug a cable in dry (pin 1): into the first lying JST header and into every straight one (X32, X11, X6, X27), because these also fit turned by 180°.", "Every group of headers stands together: the INA219 (X33, X32) at the top left, then the sensors (X14, X12, X13, X11, X7, X8), board E (X10, X6) beside them; along the bottom the power board (X25, next to X31), board G (X28, X29) and board D (X26, X27).", "81 wires, 2.5 m in all, 20 longer than 50 mm, the longest 121 mm (I2C from the ESP32 to the MCP23017); 388 holes to solder.", "Four headers stand upright (X32, X11, X6, X27). Each has at least one row free on its long sides to the next standing header, the RTC and the ESP32.", "Five mounting holes are reachable: the four M3 at any time, the M2 at the right end after pulling the ESP32. The M2 at the left end and in the middle are under X32 and X6.", "X29 lies under the RTC: to pull its plug, probably pull the RTC off its header first.", "Do not press the bare leads of lying parts flat onto the board: some cross unused holes of another net (e.g. R29, R8, D3).", "Three wires end in a hole with a pin (F29 with X11, H54 with R62, B46 with the socket header of the ESP32): solder both in one go."]
 }

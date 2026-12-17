@@ -10,7 +10,7 @@ A soldering plan per perfboard (issue [#452](https://github.com/Johannes-roth/pa
 
 `build.py` checks the layout against the nets of the board: every pin of a net is connected to the others over strips, rails and wires, no two nets touch, no two pins share a hole, no two parts sit on top of each other, no used hole lies under the bare lead of a lying part, two columns stay free between two lying JST headers, at least three mounting holes stay reachable (a hole under the ESP32 or the RTC counts: they are pulled off their headers), and the parts are the ones the section “Boards” of the [connection table](../connection_table.md#boards-and-board-connectors-e229) puts on this board. The CI runs it on every PR that changes this folder or the connection table.
 
-**The nets are written by hand** from the connection table into `board_<x>.json`. `build.py` compares them with the table as far as it names pins: the lines between ESP32, MCP23017 and the board connectors, and the rows in the pin tables of ESP32 and MCP23017. For the sensor headers (X7, X8, X11 to X14), the RTC and the small parts the table gives no pins that a script can read: after a change there, update the file by hand.
+**The nets are written by hand** from the connection table into `board_<x>.json`. `build.py` compares them with the table as far as it names pins: the lines between ESP32, MCP23017 and the board connectors, and the rows in the pin tables of ESP32 and MCP23017, without the GND pins and `+3V3` on X27. For the sensor headers (X7, X8, X11 to X14), the RTC and the small parts the table gives no pins that a script can read: after a change there, update the file by hand.
 
 ## Files
 
@@ -35,7 +35,7 @@ The page works like the [assembly plan](../assembly_plan/README.md): tap somethi
 - **Panel of a part:** every pin with its hole, its net and what is joined right there: the pins on the same copper and every wire with both holes and where it leads (tap to jump; the whole net with a tap on its name), what is measured before soldering, and the box “Soldered?”. “next open →” (or the arrow key) goes to the next open item in the order of soldering: cuts, wires under a module, lying parts, standing parts, sockets and headers, JST headers, solder points, wires. Space ticks, Esc closes.
 - **Panel of a wire or a net:** both ends, the net with its rows of the connection table, the current and the smallest cross-section (E229).
 - **Without a selection:** progress per kind of item, notes of the draft, errors of the check, what is measured, the assumptions, the mounting holes and the sources of the dimensions.
-- **Prio, Modules, Option 12 V:** show only what a priority needs, hide ESP32 and RTC to see what is under them, hide the parts of the 12 V option. The ticks stay in the browser (local storage). Each one belongs to the holes of its wire, cut or part: what a change of the layout moves counts as open again.
+- **Prio, Modules, Option 12 V:** show only what a priority needs, hide ESP32 and RTC to see what is under them, show the parts of the 12 V option (hidden at first, they are not soldered for now). The ticks stay in the browser (local storage). Each one belongs to the holes of its wire, cut or part: what a change of the layout moves counts as open again.
 
 ## How the layout is written (board_*.json)
 
@@ -74,5 +74,5 @@ It follows the sketch of the user (17.12.2026), and the search fills in the deta
 ## Limits
 
 - The dimensions come from datasheets; what the page marks “measure before soldering” is measured on the part before soldering.
-- **Pin 1 of the JST headers** follows the KiCad footprints of JST (right angle: pin 1 at the right end when the opening faces up). Before soldering the first header, plug in a cable dry: the wire at the triangle of the plug must lie on the hole marked 1.
+- **Pin 1 of the JST headers** follows the KiCad footprints of JST (right angle: pin 1 at the right end when the opening faces up). Before soldering, plug in a cable dry: the wire at the triangle of the plug must lie on the hole marked 1. Once for the lying headers, and for **every straight one**: it also fits turned by 180°, which swaps supply and signals. The page marks its wide side with a thick brown line.
 - The page draws wires as straight lines between their two holes. Where they run is up to the person soldering.

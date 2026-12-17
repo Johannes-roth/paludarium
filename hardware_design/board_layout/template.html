@@ -125,7 +125,7 @@ details summary { cursor: pointer; font-weight: 600; }
 <script>
 const LAYOUTS = /*__DATA__*/null;   // the board and its variants, the first one is the board file itself
 let DATA, PB, P, O, KEY, ITEMS, IDX, CUT_LINKS, STRIP, RAIL_STRIP, PINS_AT;   // of the layout shown, set by useLayout()
-let S = { view: "top", ghost: false, modules: true, opt: true, prio: 9, done: {}, sel: null };
+let S = { view: "top", ghost: false, modules: true, opt: false, prio: 9, done: {}, sel: null };
 const PREF = "board_layout_" + LAYOUTS[0].board;
 // what the browser keeps: the view and the ticks of the board itself under PREF, the ticks of a variant under its own KEY
 const MEM = {};   // the same in memory, for a preview that may not store anything
@@ -314,7 +314,16 @@ function drawTop(g, sel) {
       if (["devkitc_s3_clone", "dip28_socket", "rtc_5188_1x8"].includes(p.fp)) t.style.fontSize = "2.6px";
     }
     if (p.kind === "connector") { const h = p.pins["1"]; const t = el("text", { x: HX(h), y: HY(h) + (p.place.rot === 180 ? 2.5 : -1.5), class: "plbl", "text-anchor": "middle" }, g); t.textContent = "1"; t.style.fontSize = "1.3px"; }
-    if (p.kind === "ic") { const h = p.pins["1"]; el("circle", { cx: HX(h), cy: HY(h), r: .35, fill: "#fff" }, g); }
+    if (p.kind === "ic") {   // white dot: pin 1, half circle: the notch at that end
+      const h = p.pins["1"], l = p.pins[String(Object.keys(p.pins).length)], n = p.pins["2"], s = Math.sign(HX(h) - HX(n));
+      el("circle", { cx: HX(h), cy: HY(h), r: .35, fill: "#fff", "pointer-events": "none" }, g);
+      const xe = (s > 0 ? Math.max : Math.min)(...big.poly.map((q) => q[0])), ym = (HY(h) + HY(l)) / 2;
+      el("path", { d: `M${xe} ${ym - 1.3} A1.3 1.3 0 0 ${s > 0 ? 0 : 1} ${xe} ${ym + 1.3}`, fill: "#0b0c0d", stroke: "#fff", "stroke-width": .3, "pointer-events": "none" }, g);
+    }
+    if (p.place && p.place.style === "top") {   // straight header: the wide side of the housing
+      const y = HY(p.pins["1"]), xs = big.poly.map((q) => q[0]), ys = big.poly.map((q) => q[1]), y1 = Math.min(...ys), y2 = Math.max(...ys), w = y2 - y > y - y1 ? y2 - .35 : y1 + .35;
+      el("line", { x1: Math.min(...xs) + .2, y1: w, x2: Math.max(...xs) - .2, y2: w, stroke: "#8a4b12", "stroke-width": .7, "pointer-events": "none" }, g);
+    }
     if (p.kind === "transistor") for (const [n, h] of Object.entries(p.pins)) { const t = el("text", { x: HX(h), y: HY(h) + .45, class: "plbl", "text-anchor": "middle" }, g); t.textContent = n; t.style.fontSize = "1.1px"; }
   }
 }
@@ -447,7 +456,7 @@ function overview() {
   for (const [c, v] of Object.entries(cats)) h += `<div class="cat"><span>${esc(c)}</span><span class="sub">${v.d}/${v.n} ${v.first ? `<a class="go" data-item="${esc(v.first.id)}">open</a>` : "✓"}</span><div class="bar"><div style="width:${100 * v.d / v.n}%"></div></div></div>`;
   if (DATA.findings.length) h += `<div class="box warn"><b>${DATA.status === "draft" ? "Draft, not ready to solder" : "Notes"}</b><ul>${DATA.findings.map((e) => `<li>${md(e)}</li>`).join("")}</ul></div>`;
   h += DATA.errors.length ? `<details class="box err"><summary>${DATA.errors.length} errors of the check</summary><ul>${DATA.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>`
-    : `<div class="box"><b style="color:var(--ok)">✓ Check passed:</b> every net comes out exactly as listed, no two pins share a hole, no two parts sit on top of each other. Compared with the connection table: the list of parts and the lines between ESP32, MCP23017 and the board connectors. The nets of the sensor headers, the RTC and the small parts are written by hand from the table: after a change there, check them by hand.</div>`;
+    : `<div class="box"><b style="color:var(--ok)">✓ Check passed:</b> every net comes out exactly as listed, no two pins share a hole, no two parts sit on top of each other. Compared with the connection table: the list of parts and the lines between ESP32, MCP23017 and the board connectors. The nets of the GND pins, of +3V3 on X27, of the sensor headers, the RTC and the small parts are written by hand from the table: after a change there, check them by hand.</div>`;
   const used = new Set(Object.values(DATA.parts).map((p) => p.fp === "jst_xh" ? "jst_xh_" + (p.place.style || "side") : p.fp));
   const meas = [...DATA.board_checks, ...Object.entries(DATA.footprint_checks).filter(([k, v]) => v.length && used.has(k)).flatMap(([k, v]) => v)];
   h += `<details class="box warn"><summary>Measure before soldering (${meas.length})</summary><ul>${meas.map((e) => `<li>${md(e)}</li>`).join("")}</ul></details>`;

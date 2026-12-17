@@ -313,7 +313,7 @@ def table_parts_of_board(board):
 
 def compare_with_table(spec, net_json, pin_net):
     """The nets of the board file against the connection table (over connections.json), as far as the table names pins:
-    the lines between ESP32, MCP23017 and the board connectors, and the rows in the pin tables of ESP32 and MCP23017.
+    the lines between ESP32, MCP23017 and the board connectors, and the rows in the pin tables of ESP32 and MCP23017, without the GND pins and +3V3 on X27.
     The table gives no pin numbers for the sensor headers, the RTC and the small parts: their nets are written by hand."""
     parts, errors = spec["parts"], []
     through = {}                  # two-lead parts of the board: net → (part, net behind it)
