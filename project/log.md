@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-17
+
+- **New** (Claude, 17.12.2026, issue #452): the [soldering plan](../hardware_design/board_layout/README.md) per perfboard: the EPLZON board with its strips, rails and mounting holes, the parts in their real dimensions (`footprints.json`, sources and what is measured on the part), cuts, wires, the nets with their rows of the connection table and how they may be made, and a checklist for soldering; `build.py` checks that the layout makes exactly the nets of the board. The draft of board C shows that the board is full, [open_questions](open_questions.md) has the options (“Board C does not fit on one EPLZON board”).
+
 ## 2026-12-15
 
 - **Changed** (user, 15.12.2026, review of PR #450): [E271](decisions.md), X34 and X35 as MSTB …-ST with header MSTBA …-G from Reichelt, without flange, the cable with strain relief; X2 stays the screw terminal MKDS 3; in X34 the `+5V` at the end next to its return, in X35 the ground in the middle; X34, X36, X37 in the table “Plug pulled” of the [connection table](../hardware_design/connection_table.md#boards-and-board-connectors-e229), X35 with 1.5 mm²; the [order](../hardware_design/procurement/order_board_connections.md) all at Reichelt, ferrules 0.34 mm² and heat-shrink tubing on hand, X15, X16, X17 as Goobay 11135 (metal body, open question on the enclosure material extended); `build.py` warns when a connection fits two pins equally well.

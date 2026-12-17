@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Board layout</title>
+<style>
+/* Layout: header on top, the board on the left (move with drag, zoom with the wheel or pinch), the panel on the right (below on a phone). */
+:root {
+  --bg: #eef1ee; --surface: #fff; --ink: #1b2320; --muted: #5b6762; --line: #d3d9d4;
+  --accent: #0e6e78; --accent-soft: #dceff0; --err: #c62828; --err-soft: #fde7e7; --ok: #2b7a4b; --warn: #a35a00; --warn-soft: #fdf0dc;
+  --pcb: #14171a; --pcb-edge: #2c3136; --gold: #d8b464; --gold-dim: #8f7b4b; --copper: #c8833a;
+  --net-gnd: #9aa3a8; --net-5v: #f0b429; --net-3v3: #4f8ff7; --net-sig: #47c07f; --net-opt: #c084fc;
+  --f-body: "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --f-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0f1416; --surface: #171e22; --ink: #e2e8e5; --muted: #95a29c; --line: #2a353a;
+  --accent: #52c1cb; --accent-soft: #163339; --err: #ff6b6b; --err-soft: #3a1a1a; --ok: #5fc48a; --warn: #f0a443; --warn-soft: #33270f;
+  color-scheme: dark } }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink); font: 14px/1.45 var(--f-body); }
+header { padding: 10px 16px 8px; border-bottom: 1px solid var(--line); background: var(--surface); display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: baseline; }
+header h1 { font-size: 17px; margin: 0; }
+header .stats { color: var(--muted); font-size: 13px; }
+header .stats b { color: var(--ink); font-weight: 600; }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; font-weight: 600; }
+.badge.ok { background: color-mix(in srgb, var(--ok) 18%, transparent); color: var(--ok); }
+.badge.err { background: var(--err-soft); color: var(--err); }
+main { display: grid; grid-template-columns: 1fr 400px; height: calc(100% - 52px); }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; grid-template-rows: 55vh auto; height: auto; } }
+#stage { position: relative; overflow: hidden; touch-action: none; background: var(--bg); }
+#stage svg { width: 100%; height: 100%; display: block; cursor: grab; }
+#stage svg.drag { cursor: grabbing; }
+.toolbar { position: absolute; left: 10px; top: 10px; display: flex; flex-wrap: wrap; gap: 6px; max-width: calc(100% - 20px); z-index: 2; }
+.toolbar button { font: inherit; font-size: 12.5px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 7px; padding: 4px 9px; cursor: pointer; }
+.toolbar button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+#tip { position: absolute; pointer-events: none; background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 5px 8px; font-size: 12.5px; box-shadow: 0 2px 8px rgba(0,0,0,.15); display: none; z-index: 3; max-width: 320px; }
+aside { border-left: 1px solid var(--line); background: var(--surface); display: flex; flex-direction: column; min-height: 0; }
+.tabs { display: flex; border-bottom: 1px solid var(--line); }
+.tabs button { flex: 1; font: inherit; font-size: 13px; padding: 9px 4px; border: 0; background: none; color: var(--muted); cursor: pointer; border-bottom: 2px solid transparent; }
+.tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--accent); font-weight: 600; }
+.panel { overflow: auto; padding: 10px 14px 40px; flex: 1; }
+.step { margin: 14px 0 4px; font-weight: 600; font-size: 13.5px; display: flex; justify-content: space-between; align-items: baseline; }
+.step small { color: var(--muted); font-weight: 400; }
+.hint { color: var(--muted); font-size: 12.5px; margin: 2px 0 6px; }
+.item { display: grid; grid-template-columns: 22px 1fr; gap: 2px 6px; padding: 6px 6px; border-radius: 7px; cursor: pointer; border: 1px solid transparent; }
+.item:hover { background: var(--accent-soft); }
+.item.sel { border-color: var(--accent); background: var(--accent-soft); }
+.item.done .t { text-decoration: line-through; color: var(--muted); }
+.item input { margin: 3px 0 0; width: 16px; height: 16px; }
+.item .t { font-weight: 500; }
+.item .d { grid-column: 2; color: var(--muted); font-size: 12.5px; }
+.mono { font-family: var(--f-mono); font-size: 12px; }
+.tag { display: inline-block; border-radius: 5px; padding: 0 5px; font-size: 11.5px; margin-left: 4px; background: var(--bg); color: var(--muted); }
+.tag.opt { background: color-mix(in srgb, var(--net-opt) 22%, transparent); color: var(--ink); }
+.tag.chk { background: var(--warn-soft); color: var(--warn); }
+.err { color: var(--err); }
+.box { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+.box.err { border-color: var(--err); background: var(--err-soft); }
+.box.warn { border-color: var(--warn); background: var(--warn-soft); }
+.progress { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 6px 0 2px; }
+.progress div { height: 100%; background: var(--ok); width: 0; }
+select, .panel button { font: inherit; font-size: 12.5px; padding: 3px 6px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); }
+.netrow { padding: 6px 4px; border-bottom: 1px solid var(--line); cursor: pointer; }
+.netrow:hover, .netrow.sel { background: var(--accent-soft); }
+.dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+/* board drawing */
+.hole { fill: var(--pcb); stroke: var(--gold); stroke-width: .38; }
+.hole.used { fill: var(--gold); }
+.hole.dim { opacity: .35; }
+.strip { stroke: var(--copper); stroke-width: 1.1; stroke-linecap: round; opacity: .55; }
+.cut { stroke: #ff3b30; stroke-width: .55; }
+.lbl { fill: #9aa1a6; font: 1.25px var(--f-mono); }
+.plbl { font: 600 1.6px var(--f-body); fill: #fff; paint-order: stroke; stroke: rgba(0,0,0,.55); stroke-width: .35; pointer-events: none; }
+.hl { stroke: #fff !important; stroke-width: .6 !important; }
+.flash { animation: flash 1s ease-in-out 2; }
+@keyframes flash { 50% { opacity: .2; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title"></h1>
+  <span class="stats" id="stats"></span>
+  <span id="status"></span>
+</header>
+<main>
+  <div id="stage">
+    <div class="toolbar">
+      <button id="bTop" aria-pressed="true" title="Seen from the side of the parts">Top</button>
+      <button id="bBottom" aria-pressed="false" title="Seen from the side of the copper, mirrored as when the board is turned over">Bottom</button>
+      <button id="bModules" aria-pressed="true" title="Show ESP32 and RTC; off shows what is underneath">Modules</button>
+      <button id="bNets" aria-pressed="true" title="Color the holes by net">Net colors</button>
+      <button id="bOpt" aria-pressed="true" title="Show the parts of the option (piezo 12 V)">Options</button>
+      <button id="bFit">Whole board</button>
+    </div>
+    <div id="tip"></div>
+    <svg id="svg" xmlns="http://www.w3.org/2000/svg"></svg>
+  </div>
+  <aside>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-t="steps" aria-selected="true">Steps</button>
+      <button role="tab" data-t="nets" aria-selected="false">Nets</button>
+      <button role="tab" data-t="checks" aria-selected="false">Checks</button>
+    </div>
+    <div class="panel" id="panel"></div>
+  </aside>
+</main>
+<script>
+const DATA = /*__DATA__*/null;
+const PB = DATA.perfboard, P = PB.pitch_mm;
+const KEY = "board_layout_" + DATA.board;
+let S = { view: "top", modules: true, nets: true, opt: true, tab: "steps", done: {}, prio: "all", sel: null };
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s) S = { ...S, ...s, sel: null }; } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ ...S, sel: null })); } catch (e) {} };
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const md = (s) => esc(s).replace(/`([^`]+)`/g, '<span class="mono">$1</span>');
+
+function netColor(n) {
+  if (!n) return null;
+  if (n === "GND") return "var(--net-gnd)";
+  if (n === "+5V") return "var(--net-5v)";
+  if (n === "+3V3") return "var(--net-3v3)";
+  const opt = ["P12V", "Q6_E", "Q6_B", "Q7_C", "Q7_B", "GPA7"];
+  if (opt.includes(n)) return "var(--net-opt)";
+  return "var(--net-sig)";
+}
+const isOpt = (ref) => (DATA.parts[ref] || {}).prio === "Option";
+
+// ---------------------------------------------------------------- steps
+function buildSteps() {
+  const st = [];
+  const parts = DATA.parts;
+  const P2 = (r) => parts[r];
+  const pinsTxt = (r) => Object.entries(P2(r).pins).map(([n, h]) => `${n} ${h}`).join(", ");
+  const cutGroups = {};
+  DATA.cuts.forEach((c) => { (cutGroups[c.group || c.a + "|" + c.b] ||= []).push(c); });
+  st.push({ id: "cuts", title: "1 · Cut the copper", hint: "Cut each trace between the two holes (Dremel or knife, from the copper side), then measure: no continuity between the two holes.",
+    items: Object.entries(cutGroups).map(([g, cs]) => ({ id: "cut:" + g, t: cs.length > 1 ? `${cs.length} cuts ${cs[0].a}|${cs[0].b} … ${cs[cs.length-1].a}|${cs[cs.length-1].b}` : `Cut ${cs[0].a} | ${cs[0].b}`,
+      d: cs.length > 1 ? "one straight groove" : "", holes: cs.flatMap((c) => [c.a, c.b]), cuts: cs })) });
+  const under = DATA.wires.filter((w) => w.under);
+  if (under.length) st.push({ id: "under", title: "2 · Wires under the modules", hint: "These end under the ESP32 or the RTC: solder them before the module is plugged in.",
+    items: under.map(wireItem) });
+  const by = (kinds, filt) => Object.keys(parts).filter((r) => kinds.includes(parts[r].kind) && (!filt || filt(parts[r]))).sort(natural);
+  const lying = by(["resistor", "diode"], (p) => p.bodies[0] && p.bodies[0].lying);
+  st.push({ id: "low", title: "3 · Lying resistors and diodes", hint: "Lowest parts first. Diodes: the ring (cathode, K) as drawn.",
+    items: lying.map(partItem) });
+  const standing = by(["resistor", "diode", "capacitor", "transistor"], (p) => !(p.bodies[0] && p.bodies[0].lying));
+  st.push({ id: "stand", title: "4 · Standing parts, capacitors, transistors", hint: "TO-92: flat side as drawn.", items: standing.map(partItem) });
+  st.push({ id: "sock", title: "5 · Sockets and socket headers", hint: "Put the IC socket and both 1 × 22 socket headers in dry first: do the pins go into the holes without force?",
+    items: by(["ic", "module"]).map(partItem) });
+  st.push({ id: "jst", title: "6 · JST connectors", hint: "Pin 1 as drawn (number 1 next to the pin). Label each with its X number.", items: by(["connector"]).map(partItem) });
+  const top = DATA.wires.filter((w) => !w.under);
+  st.push({ id: "wires", title: "7 · Wires", hint: "Insulated, on the side of the parts unless the wire says bottom. Every wire ends in a hole of its own.", items: top.map(wireItem) });
+  st.push({ id: "pads", title: "8 · Solder points for other boards", hint: "", items: by(["pad"]).map(partItem) });
+  st.push({ id: "test", title: "9 · Before plugging in", hint: "", items: [
+    { id: "t:gnd", t: "Measure GND ↔ +3V3 and GND ↔ +5V: no short", d: "multimeter, unpowered, modules out" },
+    { id: "t:mod", t: "Plug in MCP23017 (notch!), RTC (VIN as drawn), ESP32 (USB at the edge)", d: "" } ] });
+  return st.filter((s) => s.items.length);
+}
+function natural(a, b) { return a.localeCompare(b, "en", { numeric: true }); }
+function partItem(r) {
+  const p = DATA.parts[r];
+  const pins = Object.entries(p.pins);
+  let where = pins.length <= 3 ? pins.map(([n, h]) => `${n}→${h}`).join("  ") : `pin ${pins[0][0]} on ${pins[0][1]}`;
+  const tags = [];
+  if (p.prio === "Option") tags.push('<span class="tag opt">option</span>');
+  else tags.push(`<span class="tag">Prio ${esc(p.prio)}</span>`);
+  if (p.place && p.place.style) tags.push(`<span class="tag">${p.place.style === "top" ? "straight" : "right angle"}</span>`);
+  const chk = (DATA.footprint_checks[p.fp] || []).length || (p.fp === "jst_xh" && DATA.footprint_checks.jst_xh_side.length);
+  if (chk) tags.push('<span class="tag chk">measure</span>');
+  return { id: "part:" + r, ref: r, t: `${r} · ${esc(p.value)}`, tags: tags.join(""), d: where + (p.note ? " · " + esc(p.note) : ""), holes: pins.map((x) => x[1]), opt: p.prio === "Option", prio: p.prio };
+}
+function wireItem(w) {
+  const n = DATA.nets[w.net] || {};
+  const x = n.wire_min_mm2 ? `≥ ${n.wire_min_mm2} mm²` : "";
+  return { id: "wire:" + w.id, wire: w.id, t: `${w.id} · ${w.a} → ${w.b}`, tags: w.net ? `<span class="tag">${esc(w.net)}</span>` : "",
+    d: `${w.len_mm} mm, ${x}${w.side === "bottom" ? ", bottom" : ""}${w.note ? " · " + esc(w.note) : ""}`, holes: [w.a, w.b], opt: (w.net && netColor(w.net) === "var(--net-opt)") };
+}
+
+// ---------------------------------------------------------------- drawing
+const svg = $("#svg");
+const NS = "http://www.w3.org/2000/svg";
+const O = PB.outline_mm;
+let VB = { x: O.x - 4, y: O.y - 4, w: O.w + 8, h: O.h + 8 };
+function setVB() { svg.setAttribute("viewBox", `${VB.x} ${VB.y} ${VB.w} ${VB.h}`); }
+function el(tag, attrs, parent) { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); (parent || svg).appendChild(e); return e; }
+const HX = (h) => PB.holes[h][0], HY = (h) => PB.holes[h][1];
+
+function draw() {
+  svg.innerHTML = "";
+  const mir = S.view === "bottom";
+  const g = el("g", { transform: mir ? `translate(${2 * O.x + O.w},0) scale(-1,1)` : "" });
+  el("rect", { x: O.x, y: O.y, width: O.w, height: O.h, rx: O.r, fill: "var(--pcb)", stroke: "var(--pcb-edge)", "stroke-width": .4 }, g);
+  // labels
+  const lt = (x, y, t, anchor) => { const e = el("text", { x, y, class: "lbl", "text-anchor": anchor || "middle", transform: mir ? `translate(${2 * x},0) scale(-1,1)` : "" }, g); e.textContent = t; };
+  for (let c = 1; c <= PB.columns; c += (c < 5 ? 1 : 1)) if (c === 1 || c % 5 === 0 || c === PB.columns) { lt((c - 1) * P, 2.6 * P, c); lt((c - 1) * P, 16.95 * P, c); }
+  for (const [r, gy] of Object.entries(PB.rows)) { lt(-1.4 * P, gy * P + .45, PB.rails.includes(r) ? r : r, "end"); }
+  // copper (bottom view)
+  if (mir) {
+    const cutSet = new Set(DATA.cuts.map((c) => [c.a, c.b].sort().join("|")));
+    for (const [a, b] of DATA.default_links) {
+      if (cutSet.has([a, b].sort().join("|"))) continue;
+      el("line", { x1: HX(a), y1: HY(a), x2: HX(b), y2: HY(b), class: "strip" }, g);
+    }
+  }
+  // mounting holes
+  for (const m of PB.mounting_holes) {
+    el("circle", { cx: m.x, cy: m.y, r: m.keepout_r, fill: m.free ? "rgba(71,192,127,.18)" : "rgba(255,59,48,.22)", stroke: m.free ? "var(--net-sig)" : "#ff3b30", "stroke-width": .25, "stroke-dasharray": ".8 .6" }, g);
+    el("circle", { cx: m.x, cy: m.y, r: m.d / 2, fill: "var(--bg)", stroke: "var(--gold-dim)", "stroke-width": .3 }, g);
+  }
+  // holes
+  const hl = new Set(S.sel ? S.sel.holes : []);
+  const selNet = S.sel && S.sel.net;
+  for (const [h, [x, y]] of Object.entries(PB.holes)) {
+    const n = DATA.hole_net[h];
+    const col = S.nets && n ? netColor(n) : null;
+    const used = DATA.used[h];
+    const optUse = used && isOpt(used.split(".")[0].replace("wire ", ""));
+    if (optUse && !S.opt) continue;
+    const c = el("circle", { cx: x, cy: y, r: .72, class: "hole" + (used ? " used" : "") + (selNet && n !== selNet ? " dim" : ""), "data-h": h }, g);
+    if (col) { c.style.stroke = col; c.style.strokeWidth = .55; if (used) c.style.fill = col; }
+    if (hl.has(h) || (selNet && n === selNet)) c.classList.add("hl");
+  }
+  // cuts
+  for (const c of DATA.cuts) {
+    const mx = (HX(c.a) + HX(c.b)) / 2, my = (HY(c.a) + HY(c.b)) / 2;
+    const vert = HX(c.a) === HX(c.b);
+    el("line", vert ? { x1: mx - .9, y1: my, x2: mx + .9, y2: my, class: "cut" } : { x1: mx, y1: my - .9, x2: mx, y2: my + .9, class: "cut" }, g);
+  }
+  if (!mir) drawParts(g, hl);
+  drawWires(g, mir);
+  if (mir) drawParts(g, hl, true);
+}
+function polyStr(p) { return p.map((q) => q.join(",")).join(" "); }
+function drawParts(g, hl, ghost) {
+  const order = Object.entries(DATA.parts).sort((a, b) => Math.max(...a[1].bodies.map((x) => x.z || 0), 0) - Math.max(...b[1].bodies.map((x) => x.z || 0), 0));
+  for (const [ref, p] of order) {
+    if (p.prio === "Option" && !S.opt) continue;
+    const selected = S.sel && S.sel.ref === ref;
+    for (const b of p.bodies) {
+      if (b.z > 0 && !S.modules && b.role !== "socket") continue;
+      let fill = "#3b4045", op = 1, stroke = "rgba(255,255,255,.25)";
+      if (b.role === "module") { fill = p.fp === "devkitc_s3_clone" ? "#1f3b6e" : "#1d5fa6"; op = .78; }
+      if (b.role === "antenna") { fill = "none"; stroke = "rgba(255,255,255,.5)"; }
+      if (b.role === "usb") { fill = "#9aa1a6"; }
+      if (b.role === "socket") { fill = "#202326"; op = .9; }
+      if (b.role === "jst_side" || b.role === "jst_top") { fill = "#f1ede4"; stroke = "#b9b2a3"; }
+      if (b.role === "resistor") fill = "#7fa6c9";
+      if (b.role === "diode") fill = "#2b2e31";
+      if (b.role === "capacitor" || b.role === "cap") fill = p.fp === "c_fg18" ? "#4c79c9" : "#d6a640";
+      if (b.role === "to92") fill = "#2b2e31";
+      if (ghost) { op = .25; }
+      if (p.prio === "Option") { stroke = "var(--net-opt)"; }
+      const e = el("polygon", { points: polyStr(b.poly), fill, stroke: selected ? "#fff" : stroke, "stroke-width": selected ? .55 : .25, opacity: op, "data-ref": ref }, g);
+      if (p.prio === "Option") e.setAttribute("stroke-dasharray", ".8 .5");
+      if (b.role === "diode") {
+        const k = p.pins.K, a = p.pins.A; const [kx, ky] = PB.holes[k], [ax, ay] = PB.holes[a];
+        const L = Math.hypot(kx - ax, ky - ay) || 1, ux = (kx - ax) / L, uy = (ky - ay) / L; const cx = (ax + kx) / 2, cy = (ay + ky) / 2;
+        const bl = (p.fp === "d_do41" ? 5.2 : 3.8) / 2 - .7;
+        el("line", { x1: cx + ux * bl - uy * 1.3, y1: cy + uy * bl + ux * 1.3, x2: cx + ux * bl + uy * 1.3, y2: cy + uy * bl - ux * 1.3, stroke: "#ddd", "stroke-width": .5, opacity: op }, g);
+      }
+    }
+    // leads of two-lead parts
+    if (["resistor", "diode", "capacitor"].includes(p.kind)) {
+      const hs = Object.values(p.pins);
+      if (hs.length === 2 && p.bodies[0] && p.bodies[0].lying) el("line", { x1: HX(hs[0]), y1: HY(hs[0]), x2: HX(hs[1]), y2: HY(hs[1]), stroke: "#c9ced2", "stroke-width": .45, opacity: ghost ? .25 : .9 }, g).style.pointerEvents = "none";
+    }
+    // label
+    const big = p.bodies.find((b) => b.role === "module" || b.role === "socket" || b.role === "jst_side" || b.role === "jst_top") || p.bodies[0];
+    if (!ghost && big && (big.z === 0 || S.modules)) {
+      const xs = big.poly.map((q) => q[0]), ys = big.poly.map((q) => q[1]);
+      const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cy = (Math.min(...ys) + Math.max(...ys)) / 2;
+      const t = el("text", { x: cx, y: cy + .55, class: "plbl", "text-anchor": "middle" }, g);
+      t.textContent = ref; if (p.kind === "resistor" || p.kind === "capacitor") t.style.fontSize = "1.25px";
+      if (p.fp === "devkitc_s3_clone" || p.fp === "dip28_socket" || p.fp === "rtc_5188_1x8") { t.style.fontSize = "2.4px"; }
+    }
+    // pin 1 marks of connectors
+    if (p.kind === "connector" && !ghost) {
+      const h = p.pins["1"]; const t = el("text", { x: HX(h), y: HY(h) + (p.place.rot === 180 ? 2.4 : -1.4), class: "plbl", "text-anchor": "middle" }, g); t.textContent = "1"; t.style.fontSize = "1.3px";
+    }
+    if (p.kind === "ic" && !ghost) { const h = p.pins["1"]; el("circle", { cx: HX(h), cy: HY(h), r: .35, fill: "#fff" }, g); }
+    if (p.kind === "transistor" && !ghost) {
+      for (const [n, h] of Object.entries(p.pins)) { const t = el("text", { x: HX(h), y: HY(h) + .45, class: "plbl", "text-anchor": "middle" }, g); t.textContent = n; t.style.fontSize = "1.1px"; }
+    }
+  }
+}
+function drawWires(g, mir) {
+  for (const w of DATA.wires) {
+    const optW = w.net && netColor(w.net) === "var(--net-opt)";
+    if (optW && !S.opt) continue;
+    if (mir && w.side !== "bottom") { /* top wires drawn faint */ }
+    const col = netColor(w.net) || "#ddd";
+    const sel = S.sel && (S.sel.wire === w.id || (S.sel.net && S.sel.net === w.net));
+    const x1 = HX(w.a), y1 = HY(w.a), x2 = HX(w.b), y2 = HY(w.b);
+    const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy) || 1;
+    const bow = Math.min(2.2, L * .08);
+    const mx = (x1 + x2) / 2 - dy / L * bow, my = (y1 + y2) / 2 + dx / L * bow;
+    const path = `M${x1},${y1} Q${mx},${my} ${x2},${y2}`;
+    const faint = (mir && w.side !== "bottom") || (!mir && w.side === "bottom");
+    el("path", { d: path, fill: "none", stroke: "#000", "stroke-width": sel ? 1.25 : .95, opacity: faint ? .15 : .55, "stroke-linecap": "round" }, g);
+    const e = el("path", { d: path, fill: "none", stroke: col, "stroke-width": sel ? .8 : .55, opacity: faint ? .25 : 1, "stroke-linecap": "round", "stroke-dasharray": w.under ? "1.2 .6" : "", "data-w": w.id }, g);
+    if (sel) e.classList.add("flash");
+  }
+}
+
+// ---------------------------------------------------------------- panel
+function renderPanel() {
+  document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", b.dataset.t === S.tab));
+  const pn = $("#panel");
+  if (S.tab === "steps") {
+    const steps = buildSteps();
+    let all = 0, done = 0;
+    let h = `<div class="hint">Tick what is soldered; the ticks stay in this browser. <button id="reset">Reset ticks</button></div>
+      <label class="hint">Show parts of <select id="prio"><option value="all">all priorities</option>${["1","2","3","4","5","6"].map((p) => `<option value="${p}" ${S.prio === p ? "selected" : ""}>Prio ≤ ${p}</option>`).join("")}</select></label>`;
+    let body = "";
+    for (const s of steps) {
+      const items = s.items.filter((it) => (S.opt || !it.opt) && (S.prio === "all" || !it.prio || it.prio === "Option" || Number(it.prio) <= Number(S.prio)));
+      if (!items.length) continue;
+      const d = items.filter((it) => S.done[it.id]).length; all += items.length; done += d;
+      body += `<div class="step">${esc(s.title)} <small>${d}/${items.length}</small></div>${s.hint ? `<div class="hint">${esc(s.hint)}</div>` : ""}`;
+      for (const it of items) body += `<div class="item ${S.done[it.id] ? "done" : ""} ${S.sel && S.sel.id === it.id ? "sel" : ""}" data-id="${esc(it.id)}"><input type="checkbox" ${S.done[it.id] ? "checked" : ""}><span class="t">${it.t}${it.tags || ""}</span><span class="d">${it.d}</span></div>`;
+    }
+    h += `<div class="progress"><div style="width:${all ? (100 * done / all) : 0}%"></div></div><div class="hint">${done} of ${all} done</div>` + body;
+    pn.innerHTML = h;
+    const idx = Object.fromEntries(steps.flatMap((s) => s.items).map((it) => [it.id, it]));
+    pn.querySelectorAll(".item").forEach((e) => {
+      e.addEventListener("click", (ev) => {
+        const it = idx[e.dataset.id];
+        if (ev.target.tagName === "INPUT") { S.done[it.id] = ev.target.checked; save(); renderPanel(); return; }
+        S.sel = S.sel && S.sel.id === it.id ? null : { id: it.id, holes: it.holes, ref: it.ref, wire: it.wire };
+        draw(); renderPanel();
+      });
+    });
+    $("#reset").onclick = () => { if (confirm("Remove all ticks of this board?")) { S.done = {}; save(); renderPanel(); } };
+    $("#prio").onchange = (e) => { S.prio = e.target.value; save(); renderPanel(); };
+  } else if (S.tab === "nets") {
+    let h = `<div class="hint">Every net of the board with the connection table rows. A copper trace of the board is fine for all of them (all below 3 A, E229); a wire needs at least the cross-section shown.</div>`;
+    for (const [n, d] of Object.entries(DATA.nets)) {
+      h += `<div class="netrow ${S.sel && S.sel.net === n ? "sel" : ""}" data-n="${esc(n)}"><span class="dot" style="background:${netColor(n)}"></span><b>${esc(n)}</b> <span class="hint">${md(d.what)}</span>
+        <div class="hint">${d.trace_ok ? "trace OK" : "<b>wire only</b>"} · wire ≥ ${d.wire_min_mm2} mm² · up to ${d.current_a} A · rows ${d.rows.map(esc).join(", ")}</div>
+        <div class="mono hint">${d.pins.map(esc).join("  ")}${d.optional.length ? "  (" + d.optional.map(esc).join(", ") + " optional)" : ""}</div></div>`;
+    }
+    pn.innerHTML = h;
+    pn.querySelectorAll(".netrow").forEach((e) => e.addEventListener("click", () => {
+      const n = e.dataset.n; S.sel = S.sel && S.sel.net === n ? null : { net: n, holes: [] }; draw(); renderPanel();
+    }));
+  } else {
+    let h = "";
+    if (DATA.findings.length) h += `<div class="box warn"><b>${DATA.status === "draft" ? "Draft: not ready to solder" : "Findings"}</b><ul>${DATA.findings.map((e) => `<li>${md(e)}</li>`).join("")}</ul></div>`;
+    h += DATA.errors.length ? `<div class="box err"><b>${DATA.errors.length} errors</b><ul>${DATA.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>`
+      : `<div class="box"><b class="badge ok">check passed</b> Every net of the connection table comes out exactly so on this board: nothing open, no short, no hole used twice, no two parts on top of each other.</div>`;
+    h += `<div class="box warn"><b>Measure before soldering</b><ul>${[...DATA.board_checks, ...Object.entries(DATA.footprint_checks).filter(([k, v]) => v.length && Object.values(DATA.parts).some((p) => p.fp === k || (k === "jst_xh_side" && p.fp === "jst_xh"))).flatMap(([k, v]) => v)].map((e) => `<li>${md(e)}</li>`).join("")}</ul></div>`;
+    h += `<div class="box"><b>Assumptions</b><ul>${DATA.assumptions.map((e) => `<li>${md(e)}</li>`).join("")}</ul></div>`;
+    h += `<div class="box"><b>Mounting holes</b><ul>${PB.mounting_holes.map((m) => `<li>${esc(m.id)}: ${m.free ? '<span class="badge ok">free</span>' : "blocked by " + esc(m.blocked_by.join(", "))}</li>`).join("")}</ul></div>`;
+    if (DATA.notes.length) h += `<div class="box"><b>Notes</b><ul>${DATA.notes.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></div>`;
+    h += `<div class="box"><b>Sources of the dimensions</b><ul>${Object.entries(DATA.sources).filter(([k, v]) => v).map(([k, v]) => `<li><span class="mono">${esc(k)}</span>: ${md(v)}</li>`).join("")}<li><span class="mono">perfboard</span>: ${md(PB.source)}</li></ul></div>`;
+    pn.innerHTML = h;
+  }
+}
+
+// ---------------------------------------------------------------- header, toolbar, interaction
+function header() {
+  $("#title").textContent = DATA.title;
+  const s = DATA.stats;
+  $("#stats").innerHTML = `<b>${s.parts}</b> parts · <b>${s.wires}</b> wires (${s.wire_mm} mm, ${s.wires_under_module} under a module) · <b>${s.cuts}</b> cuts · JST <b>${s.jst_side}</b> right angle, <b>${s.jst_top}</b> straight · mounting holes free: <b>${s.free_mounting_holes.length}</b>`;
+  $("#status").innerHTML = (DATA.status === "draft" ? `<span class="badge err">draft</span> ` : "") + (DATA.errors.length ? `<span class="badge err">${DATA.errors.length} errors</span>` : `<span class="badge ok">check passed</span>`);
+}
+function toggles() {
+  const set = (id, on) => $(id).setAttribute("aria-pressed", on);
+  set("#bTop", S.view === "top"); set("#bBottom", S.view === "bottom"); set("#bModules", S.modules); set("#bNets", S.nets); set("#bOpt", S.opt);
+}
+$("#bTop").onclick = () => { S.view = "top"; save(); toggles(); draw(); };
+$("#bBottom").onclick = () => { S.view = "bottom"; save(); toggles(); draw(); };
+$("#bModules").onclick = () => { S.modules = !S.modules; save(); toggles(); draw(); };
+$("#bNets").onclick = () => { S.nets = !S.nets; save(); toggles(); draw(); };
+$("#bOpt").onclick = () => { S.opt = !S.opt; save(); toggles(); draw(); renderPanel(); };
+$("#bFit").onclick = () => { VB = { x: O.x - 4, y: O.y - 4, w: O.w + 8, h: O.h + 8 }; setVB(); };
+document.querySelectorAll(".tabs button").forEach((b) => b.onclick = () => { S.tab = b.dataset.t; save(); renderPanel(); });
+
+// zoom and pan
+function toSvg(ev) { const r = svg.getBoundingClientRect(); const sc = Math.max(VB.w / r.width, VB.h / r.height); const ox = (r.width * sc - VB.w) / 2, oy = (r.height * sc - VB.h) / 2; return [VB.x - ox + (ev.clientX - r.left) * sc, VB.y - oy + (ev.clientY - r.top) * sc, sc]; }
+svg.addEventListener("wheel", (ev) => { ev.preventDefault(); const [x, y] = toSvg(ev); const f = Math.exp(ev.deltaY * .0015); VB = { x: x - (x - VB.x) * f, y: y - (y - VB.y) * f, w: VB.w * f, h: VB.h * f }; setVB(); }, { passive: false });
+let drag = null; const pts = new Map();
+svg.addEventListener("pointerdown", (ev) => { pts.set(ev.pointerId, ev); svg.setPointerCapture(ev.pointerId); drag = { x: ev.clientX, y: ev.clientY, vb: { ...VB }, moved: false }; svg.classList.add("drag"); });
+svg.addEventListener("pointermove", (ev) => {
+  if (pts.size === 2 && pts.has(ev.pointerId)) { const [a, b] = [...pts.values()]; const d0 = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY); pts.set(ev.pointerId, ev); const [c, d] = [...pts.values()]; const d1 = Math.hypot(c.clientX - d.clientX, c.clientY - d.clientY); if (d0 && d1) { const f = d0 / d1; const cx = VB.x + VB.w / 2, cy = VB.y + VB.h / 2; VB = { x: cx - VB.w * f / 2, y: cy - VB.h * f / 2, w: VB.w * f, h: VB.h * f }; setVB(); } return; }
+  if (drag) { const r = svg.getBoundingClientRect(); const sc = Math.max(drag.vb.w / r.width, drag.vb.h / r.height); const dx = (ev.clientX - drag.x) * sc, dy = (ev.clientY - drag.y) * sc; if (Math.abs(dx) + Math.abs(dy) > .5) drag.moved = true; VB = { ...drag.vb, x: drag.vb.x - (S.view === "bottom" ? -dx : dx), y: drag.vb.y - dy }; setVB(); }
+  else hover(ev);
+});
+svg.addEventListener("pointerup", (ev) => { pts.delete(ev.pointerId); svg.classList.remove("drag"); const m = drag && drag.moved; drag = null; if (!m) clickAt(ev); });
+svg.addEventListener("pointerleave", () => { $("#tip").style.display = "none"; });
+function describeHole(h) {
+  const n = DATA.hole_net[h], u = DATA.used[h];
+  return `<b class="mono">${esc(h)}</b>${n ? ` · <span class="dot" style="background:${netColor(n)}"></span>${esc(n)}` : ""}${u ? `<br>${esc(u)}` : "<br>free"}`;
+}
+function hover(ev) {
+  const t = ev.target; const tip = $("#tip");
+  let html = null;
+  if (t.dataset && t.dataset.h) html = describeHole(t.dataset.h);
+  else if (t.dataset && t.dataset.ref) { const p = DATA.parts[t.dataset.ref]; html = `<b>${esc(t.dataset.ref)}</b> · ${esc(p.value)}`; }
+  else if (t.dataset && t.dataset.w) { const w = DATA.wires.find((x) => x.id === t.dataset.w); html = `<b>${esc(w.id)}</b> ${esc(w.a)} → ${esc(w.b)} · ${esc(w.net || "")} · ${w.len_mm} mm`; }
+  if (!html) { tip.style.display = "none"; return; }
+  const r = $("#stage").getBoundingClientRect();
+  tip.innerHTML = html; tip.style.display = "block"; tip.style.left = Math.min(ev.clientX - r.left + 14, r.width - 330) + "px"; tip.style.top = (ev.clientY - r.top + 14) + "px";
+}
+function clickAt(ev) {
+  const t = ev.target;
+  if (t.dataset && t.dataset.h) { const n = DATA.hole_net[t.dataset.h]; S.sel = n ? (S.sel && S.sel.net === n ? null : { net: n, holes: [] }) : null; }
+  else if (t.dataset && t.dataset.ref) { const it = partItem(t.dataset.ref); S.sel = S.sel && S.sel.ref === t.dataset.ref ? null : { id: it.id, holes: it.holes, ref: t.dataset.ref }; }
+  else if (t.dataset && t.dataset.w) { S.sel = S.sel && S.sel.wire === t.dataset.w ? null : { id: "wire:" + t.dataset.w, wire: t.dataset.w, holes: [] }; }
+  else S.sel = null;
+  draw(); renderPanel();
+}
+document.title = DATA.title;
+header(); toggles(); setVB(); draw(); renderPanel();
+</script>
+</body>
+</html>
