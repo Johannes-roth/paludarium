@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-16
 
-- **Decided** (user, 16.12.2026, breadboard M2 package 1): [E272](decisions.md), the small branch fuses stay time-delay, on the power supply alone they blow only after the hiccup (#190), a short circuit is stopped by the lockout (E141); the results of #190, #195, #191, #164 and the Ugs part of #192 are in the [failure analysis](../hardware_design/failure_analysis.md) (FA02, FC11, FG33, FB19), [power_supply](../hardware_design/power_supply.md) and [watchdog_main_switch](../hardware_design/watchdog_main_switch.md); AA-01 is gone from [open_questions](open_questions.md).
+- **Decided** (user, 14.12.2026, breadboard M2 package 1): [E272](decisions.md), the small branch fuses stay time-delay, on the power supply alone they blow only after the hiccup (#190), a short circuit is stopped by the lockout (E141); the results of #190, #195, #191, #164 and the Ugs part of #192 are in the [failure analysis](../hardware_design/failure_analysis.md) (FA02, FC11, FG33, FB19), [power_supply](../hardware_design/power_supply.md) and [watchdog_main_switch](../hardware_design/watchdog_main_switch.md); AA-01 is gone from [open_questions](open_questions.md). After the review: FG04, FG05, FG19 and FG31 name the lockout instead of the fuse, the open checks of #195 in the [connection table](../hardware_design/connection_table.md) and open_questions point to #352, #190 is gone from [review](review.md).
 
 ## 2026-12-15
 
