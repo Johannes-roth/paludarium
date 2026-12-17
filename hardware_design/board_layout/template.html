@@ -289,9 +289,26 @@ function netPartners(n, exceptPin) {
   const d = DATA.nets[n]; if (!d) return "";
   return d.pins.filter((p) => p !== exceptPin).map((p) => `<a data-goto="${esc(p.split(".")[0])}">${esc(p)}</a>`).join(", ");
 }
-function howJoined(h, n) {
-  const ws = DATA.wires.filter((w) => w.net === n && (DATA.group[w.a] === DATA.group[h] || DATA.group[w.b] === DATA.group[h]));
-  return ws.length ? "strip, then " + ws.map((w) => `<a data-wire="${esc(w.id)}">${esc(w.id)}</a>`).join(", ") : "over the strip";
+// copper alone, without the wires: which holes are one strip
+const STRIP = (function () {
+  const up = {}, root = (h) => { while (up[h] !== h) h = up[h]; return h; };
+  Object.keys(PB.holes).forEach((h) => { up[h] = h; });
+  const cut = new Set(DATA.cuts.map((c) => [c.a, c.b].sort().join("|")));
+  for (const [a, b] of DATA.default_links) if (up[a] && up[b] && !cut.has([a, b].sort().join("|"))) up[root(a)] = root(b);
+  const id = {}; Object.keys(up).forEach((h) => { id[h] = root(h); }); return id;
+})();
+const PINS_AT = {};
+for (const [r, p] of Object.entries(DATA.parts)) for (const [n, h] of Object.entries(p.pins)) (PINS_AT[STRIP[h]] ||= []).push(r + "." + n);
+const pinLinks = (ps) => ps.map((p) => `<a data-goto="${esc(p.split(".")[0])}">${esc(p)}</a>`).join(", ");
+const isRail = (h) => PB.rails.includes(h[0]) || h.startsWith("JP");
+function howJoined(h, n, self) {
+  const id = STRIP[h], same = (PINS_AT[id] || []).filter((p) => p !== self), out = [];
+  if (same.length) out.push("over the copper: " + pinLinks(same));
+  for (const w of DATA.wires) for (const [from, to] of [[w.a, w.b], [w.b, w.a]]) if (STRIP[from] === id) {
+    const there = isRail(to) ? "rail " + esc(to[0]) : pinLinks(PINS_AT[STRIP[to]] || []);
+    out.push(`<a data-wire="${esc(w.id)}">${esc(w.id)}</a> in <span class="mono">${esc(from)}</span> → <span class="mono">${esc(to)}</span>${there ? " (" + there + ")" : ""}`);
+  }
+  return out.join("<br>") || "nothing else";
 }
 function doneBox(it) {
   const on = !!S.done[it.id];
@@ -314,7 +331,7 @@ function partPanel(ref) {
   let rows = "";
   for (const [pin, hole] of Object.entries(p.pins)) {
     const n = p.pin_nets[pin];
-    rows += `<tr><td>${esc(pin)}</td><td><span class="mono">${esc(hole)}</span></td><td>${netLine(n)}${n ? `<div class="links">${howJoined(hole, n)} → ${netPartners(n, ref + "." + pin) || "nothing else"}</div>` : ""}</td></tr>`;
+    rows += `<tr><td>${esc(pin)}</td><td><span class="mono">${esc(hole)}</span></td><td>${netLine(n)}${n ? `<div class="links">${howJoined(hole, n, ref + "." + pin)}</div>` : ""}</td></tr>`;
   }
   return `<h2>${esc(ref)}</h2><div class="sub">${esc(kindTxt)}${how ? ", " + how : ""} ${tag}</div>
     <p><b>${md(p.value)}</b></p>${p.note ? `<p class="sub">${md(p.note)}</p>` : ""}

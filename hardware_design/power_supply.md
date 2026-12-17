@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Power supply with the external PSU, current demand of the 12 V rail and fusing of every branch with values, form factor and interaction with the PSU.
-decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234, E270]
+decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234, E270, E272]
 ---
 # Power supply
 
@@ -126,7 +126,7 @@ The branch fuses must sit **behind** the main switch. A single switch cannot swi
 
 The GST220A12 delivers at most approx. 16–20 A and then switches off briefly (see “Power supply unit (PSU)”). It follows:
 
-- **Small branches (F3–F6, F1):** On a short circuit, 3 to 10 times the rated value flows. The time-delay fuses (ordered: Littelfuse 213) then need 0.15–3 s at 4 times the rated current and 0.02–0.3 s at 10 times. Whether they blow before the power supply goes into hiccup mode is not established (AA-01, test in issue [#190](https://github.com/Johannes-roth/paludarium/issues/190)). If they do, the rest keeps running.
+- **Small branches (F3–F6, F1):** On a short circuit, 3 to 10 times the rated value flows. The time-delay fuses (ordered: Littelfuse 213) then need 0.15–3 s at 4 times the rated current and 0.02–0.3 s at 10 times. Measured on 14.12.2026 with the power supply alone (AA-01, issue [#190](https://github.com/Johannes-roth/paludarium/issues/190)): 2 A T and 3.15 A T blow only after the power supply has gone into hiccup mode, 2 A after approx. 1 s, 3.15 A after a few seconds, and the power supply recovers by itself. Expected from this in the device, for F3–F6: the ESP32 restarts in the first hiccup and the main switch opens before the fuse blows, so the short circuit is stopped by the lockout after failed starts (E141), the fuse stays the fire protection for an overload below the hiccup. A real short circuit behind the main switch is tested in issue [#193](https://github.com/Johannes-roth/paludarium/issues/193). F1 sits in front of the main switch: there the fuse itself ends the short circuit, after a few seconds of hiccup, the device is then off. Accepted, F5/F6 stay time-delay (E272).
 - **Peltier branch (F2, 10 A):** Here only 1.5 to 2 times flows. The power supply probably goes into hiccup mode before the fuse blows. Then **the whole device** briefly restarts, including the 5 V circuit. That is harmless, because the main switch is off at the restart and the power supply recovers. Another power supply would hardly change this.
 - **Firmware:** If the ESP32 enables again after the restart, a permanent short circuit comes back, and a loop arises that the watchdog does not count. The ESP32 has to detect it itself and lock out after a few attempts (E48, procedure in [watchdog_main_switch](watchdog_main_switch.md#special-case-restart-caused-by-a-short-circuit), test in the criterion of [FW-S19](../software_design/requirements/firmware.md#fw-s19)).
 

@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-15",
+ "generated": "2026-12-17",
  "source": "hardware_design/connection_table.md",
  "table_as_of": "15.12.2026",
  "groups": {
@@ -7481,7 +7481,7 @@
    "wiring": "Pin header",
    "prio": "1",
    "prio_text": "1",
-   "remarks": "Regulator on the DevKitC (SGM2212 on the original, AMS1117 on the delivered clone, see group C). Supplies MCP23017, RTC, light sensor, EZO-EC, DS18B20, leak sensor, pull-ups. **With the EZO-EC (Prio 5)** the extra load is approx. 0.13 A, of which 80–100 mA the EZO-EC with its isolated carrier board (datasheet V1.6, the 15–20 mA of the product page are without the EZO). With the ESP32 (peak 0.35 A) the AMS1117 then dissipates approx. 0.4 W on average and approx. 0.8 W at Wi-Fi peaks: check in issue [#195](https://github.com/Johannes-roth/paludarium/issues/195), stays like this until then (E229 (7))",
+   "remarks": "Regulator on the DevKitC (SGM2212 on the original, AMS1117 on the delivered clone, see group C). Supplies MCP23017, RTC, light sensor, EZO-EC, DS18B20, leak sensor, pull-ups. **With the EZO-EC (Prio 5)** the extra load is approx. 0.13 A, of which 80–100 mA the EZO-EC with its isolated carrier board (datasheet V1.6, the 15–20 mA of the product page are without the EZO). With the ESP32 (peak 0.35 A) the AMS1117 then dissipates approx. 0.4 W on average and approx. 0.8 W at Wi-Fi peaks: without the EZO-EC it is measured (FC11 in the [failure analysis](failure_analysis.md)), with it check in issue [#352](https://github.com/Johannes-roth/paludarium/issues/352), stays like this until then (E229 (7))",
    "parts": [
     "U4"
    ],
