@@ -9,7 +9,8 @@ and layout of one board) and the connection table, then
   3. checks that exactly the nets of board_<x>.json come out: every pin of a
      net connected to the others, no two nets touching, no hole used twice, no
      two bodies on top of each other, enough free mounting holes,
-  4. compares the parts with the section "Boards" of the connection table,
+  4. compares the parts with the section "Boards" of the connection table and
+     the nets with the pins it names,
      (a variant of a board is a board_<x>_<name>.json with “extends”),
   5. writes board_<x>.html from template.html (one file with all variants,
      works offline).
@@ -183,6 +184,16 @@ def two_lead_body(fp, kind, a, b, part):
     return {"poly": pts, "h3d": body["h3d"], "lying": False}, ln
 
 
+def holes_under_leads(pins, kind, pb):
+    """Holes between the two leads of a lying part: its bare wire runs close above them."""
+    if kind not in ("resistor", "diode") or len(pins) != 2:
+        return []
+    (x1, y1), (x2, y2) = (pb.holes[h] for h in pins.values())
+    n = round(math.hypot(x2 - x1, y2 - y1) / PITCH)
+    between = (pb.hole_at(x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n) for k in range(1, n))
+    return [h for h in between if h]
+
+
 def build_part(ref, part, place, fps, pb, errors):
     """Pins (name → hole) and bodies (polygons in mm) of one placed part."""
     fp = fps[part["fp"] if part["fp"] != "jst_xh" else ("jst_xh_" + place.get("style", "side"))]
@@ -298,6 +309,51 @@ def table_parts_of_board(board):
                     refs.add(tok)
             return refs
     return None
+
+
+def compare_with_table(spec, net_json, pin_net):
+    """The nets of the board file against the connection table (over connections.json), as far as the table names pins:
+    the lines between ESP32, MCP23017 and the board connectors, and the rows in the pin tables of ESP32 and MCP23017.
+    The table gives no pin numbers for the sensor headers, the RTC and the small parts: their nets are written by hand."""
+    parts, errors = spec["parts"], []
+    through = {}                  # two-lead parts of the board: net → (part, net behind it)
+    for ref, part in parts.items():
+        if part["fp"].startswith(("r_", "d_")):
+            nets = [n for p, n in pin_net.items() if p.split(".")[0] == ref]
+            if len(nets) == 2:
+                through.setdefault(nets[0], []).append((ref, nets[1]))
+                through.setdefault(nets[1], []).append((ref, nets[0]))
+    small = {c["no"]: set(c["small_parts"]) for c in net_json["connections"]}
+
+    def on_board(name):
+        ref, _, board = name.partition("@")
+        return ref if ref in parts and board in ("", spec["board"]) else None
+
+    for line in net_json["links"]:
+        r1, r2 = on_board(line["from"]), on_board(line["to"])
+        if not (r1 and r2 and line["from_pin"] and line["to_pin"]):
+            continue
+        p1, p2 = f"{r1}.{line['from_pin']}", f"{r2}.{line['to_pin']}"
+        n1, n2 = pin_net.get(p1), pin_net.get(p2)
+        allowed = set().union(*(small.get(no, set()) for no in line["connections"]))
+        reached, todo = {n1}, [n1]
+        while todo and n1:
+            for ref, behind in through.get(todo.pop(), []):
+                if ref in allowed and behind not in reached:
+                    reached.add(behind)
+                    todo.append(behind)
+        if not n1 or n2 not in reached:
+            errors.append(f"connection table, {', '.join(line['connections'])}: {p1} goes to {p2}, here {p1} is in the net {n1}, {p2} in {n2}")
+    for ref, table in net_json["pins"].items():
+        if ref not in parts:
+            continue
+        for row in table:
+            numbers = set(re.findall(r"[A-Z]\d+", row.get("no") or ""))
+            for pin in re.split(r",\s*", row["pin"]):
+                net = pin_net.get(f"{ref}.{pin}")
+                if net and numbers and not numbers & set(spec["nets"][net].get("rows", [])):
+                    errors.append(f"connection table, pins of {ref}: pin {pin} belongs to {', '.join(sorted(numbers))}, here it is in the net {net} ({', '.join(spec['nets'][net].get('rows', []))})")
+    return errors
 
 
 def dump_board(b):
@@ -499,6 +555,10 @@ def build(board_file, fps, net_json, check):
                 continue
             if point_in_poly((x, y), b["poly"], margin=0.0):
                 errors.append(f"{h} ({who}) lies under the body of {ref}")
+    for ref, pl in placed.items():
+        for h in holes_under_leads(pl["pins"], pl["kind"], pb):
+            if h in used and not any(point_in_poly(pb.holes[h], b["poly"]) for b in pl["bodies"]):
+                errors.append(f"{h} ({used[h]}) lies under the bare lead of {ref}")
     for i in range(len(flat)):
         r1, b1 = flat[i]
         for j in range(i + 1, len(flat)):
@@ -588,12 +648,14 @@ def build(board_file, fps, net_json, check):
             if r not in rows:
                 errors.append(f"{net}: row {r} does not exist in the connection table")
 
+    errors += compare_with_table(spec, net_json, pin_net)
+
     # ---- output data for the page
     nets_out = {}
     for net, nd in spec["nets"].items():
         supply = net in ("GND", "+5V", "+3V3")
         nets_out[net] = {
-            "what": nd.get("what", ""), "rows": nd.get("rows", []), "pins": nd["pins"],
+            "what": nd.get("what", ""), "note": nd.get("note", ""), "rows": nd.get("rows", []), "pins": nd["pins"],
             "optional": nd.get("optional", []),
             "current_a": nd.get("current_a", 0.02),
             "trace_ok": nd.get("current_a", 0.02) <= 3.0,
@@ -618,7 +680,7 @@ def build(board_file, fps, net_json, check):
         "perfboard": {**pb_spec, "holes": pb.holes},
         "default_links": sorted([sorted(k) for k in pb.links]),
         "parts": parts_out, "nets": nets_out, "hole_net": hole_net,
-        "cuts": cut_list, "wires": wires, "used": used, "group": {h: find(h) for h in pb.holes},
+        "cuts": cut_list, "wires": wires, "used": used,
         "errors": errors, "notes": notes,
         "stats": {"wires": len(wires), "joints": len(used), "wire_mm": total_wire, "cuts": len(cut_list),
                   "wires_under_module": len(set(under)), "free_mounting_holes": free_mh,

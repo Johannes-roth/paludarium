@@ -8,7 +8,9 @@ decisions: [E229, E271]
 
 A soldering plan per perfboard (issue [#452](https://github.com/Johannes-roth/paludarium/issues/452)): where every part sits on the hole grid of the EPLZON board, where the copper is cut, which wires join what, and a list to tick off while soldering. Unlike the [assembly plan](../assembly_plan/README.md), which shows *what* is connected, this plan shows *where* it is soldered.
 
-`build.py` checks the layout against the nets of the board: every pin of a net is connected to the others over strips, rails and wires, no two nets touch, no two pins share a hole, no two parts sit on top of each other, two columns stay free between two lying JST headers, at least three mounting holes stay reachable (a hole under the ESP32 or the RTC counts: they are pulled off their headers), and the parts are the ones the section “Boards” of the [connection table](../connection_table.md#boards-and-board-connectors-e229) puts on this board.
+`build.py` checks the layout against the nets of the board: every pin of a net is connected to the others over strips, rails and wires, no two nets touch, no two pins share a hole, no two parts sit on top of each other, no used hole lies under the bare lead of a lying part, two columns stay free between two lying JST headers, at least three mounting holes stay reachable (a hole under the ESP32 or the RTC counts: they are pulled off their headers), and the parts are the ones the section “Boards” of the [connection table](../connection_table.md#boards-and-board-connectors-e229) puts on this board. The CI runs it on every PR that changes this folder or the connection table.
+
+**The nets are written by hand** from the connection table into `board_<x>.json`. `build.py` compares them with the table as far as it names pins: the lines between ESP32, MCP23017 and the board connectors, and the rows in the pin tables of ESP32 and MCP23017. For the sensor headers (X7, X8, X11 to X14), the RTC and the small parts the table gives no pins that a script can read: after a change there, update the file by hand.
 
 ## Files
 
@@ -33,7 +35,7 @@ The page works like the [assembly plan](../assembly_plan/README.md): tap somethi
 - **Panel of a part:** every pin with its hole, its net and what is joined right there: the pins on the same copper and every wire with both holes and where it leads (tap to jump; the whole net with a tap on its name), what is measured before soldering, and the box “Soldered?”. “next open →” (or the arrow key) goes to the next open item in the order of soldering: cuts, wires under a module, lying parts, standing parts, sockets and headers, JST headers, solder points, wires. Space ticks, Esc closes.
 - **Panel of a wire or a net:** both ends, the net with its rows of the connection table, the current and the smallest cross-section (E229).
 - **Without a selection:** progress per kind of item, notes of the draft, errors of the check, what is measured, the assumptions, the mounting holes and the sources of the dimensions.
-- **Prio, Modules, Option 12 V:** show only what a priority needs, hide ESP32 and RTC to see what is under them, hide the parts of the 12 V option. The ticks stay in the browser (local storage).
+- **Prio, Modules, Option 12 V:** show only what a priority needs, hide ESP32 and RTC to see what is under them, hide the parts of the 12 V option. The ticks stay in the browser (local storage). Each one belongs to the holes of its wire, cut or part: what a change of the layout moves counts as open again.
 
 ## How the layout is written (board_*.json)
 
@@ -63,7 +65,7 @@ It follows the sketch of the user (17.12.2026), and the search fills in the deta
 - small prices for a standing part, an interrupted groove and further wires in the same hole;
 - high prices for everything that is not allowed (short circuit, parts on top of each other).
 
-**What came out:** 81 wires and 389 holes to solder. X28 sits exactly below port A of the MCP23017, its lines run over the copper alone. The INA219 and the sensors are along the top, the power board, board G and board D along the bottom. Four headers stand (X32, X11, X6, X27): with two free columns between the lying ones the edges have no room for all. A first layout with the shortest wires instead had 95 wires and torn groups (git history of PR #453).
+**What came out:** 81 wires and 388 holes to solder. X28 sits exactly below port A of the MCP23017, its lines run over the copper alone. The INA219 and the sensors are along the top, the power board, board G and board D along the bottom. Four headers stand (X32, X11, X6, X27): with two free columns between the lying ones the edges have no room for all. A first layout with the shortest wires instead had 95 wires and torn groups (git history of PR #453).
 
 ## State
 

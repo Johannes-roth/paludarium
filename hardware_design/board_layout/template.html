@@ -173,10 +173,11 @@ function listItems() {
   for (const w of DATA.wires) if (!w.under) ITEMS.push({ id: "wire:" + w.id, type: "wire", cat: "Wires", key: w.id, w, holes: [w.a, w.b], order: 7 });
   // a wire belongs to the lowest priority that needs its net
   const netPrio = {};
-  for (const p of Object.values(DATA.parts)) for (const n of Object.values(p.pin_nets)) if (n) netPrio[n] = Math.min(netPrio[n] ?? 99, prioNum(p.prio));
+  for (const [r, p] of Object.entries(DATA.parts)) if (r !== "U4") for (const n of Object.values(p.pin_nets)) if (n) netPrio[n] = Math.min(netPrio[n] ?? 99, prioNum(p.prio));   // the ESP32 is on nearly every net
   for (const it of ITEMS) if (it.type === "wire") { it.prio = netPrio[it.w.net] ?? 1; it.opt = OPT_NETS.has(it.w.net); }
   ITEMS.sort((a, b) => a.order - b.order || natural(a.key, b.key));
-  ITEMS.forEach((it) => { IDX[it.id] = it; });
+  // the tick belongs to the holes, not to the running number: after a change of the layout nothing new counts as done
+  ITEMS.forEach((it) => { IDX[it.id] = it; it.tick = it.type + ":" + (it.type === "part" ? it.key + "@" : "") + [...it.holes].sort().join("-"); });
 }
 const visible = (it) => (S.opt || !it.opt) && (it.opt || (it.prio ?? 1) <= S.prio);
 
@@ -278,7 +279,7 @@ function drawTop(g, sel) {
   for (const [ref, p] of Object.entries(DATA.parts).sort((a, b) => zmax(a[1]) - zmax(b[1]))) {
     const it = IDX["part:" + ref];
     if (!visible(it)) continue;
-    const done = !!S.done[it.id], on = sel.parts.has(ref);
+    const done = !!S.done[it.tick], on = sel.parts.has(ref);
     for (const b of p.bodies) {
       if (b.z > 0 && !S.modules) continue;
       let fill = "#3b4045", stroke = "rgba(255,255,255,.28)";
@@ -333,13 +334,13 @@ function drawBottom(g, sel) {
     const mx = (HX(c.a) + HX(c.b)) / 2, my = (HY(c.a) + HY(c.b)) / 2, vert = HX(c.a) === HX(c.b);
     const on = S.sel && S.sel.type === "cut" && S.sel.key === key;
     const a = vert ? { x1: mx - 1, y1: my, x2: mx + 1, y2: my } : { x1: mx, y1: my - 1, x2: mx, y2: my + 1 };
-    el("line", { ...a, stroke: S.done[it.id] ? "var(--ok)" : "var(--cut)", "stroke-width": on ? .95 : .55 }, g);
+    el("line", { ...a, stroke: S.done[it.tick] ? "var(--ok)" : "var(--cut)", "stroke-width": on ? .95 : .55 }, g);
     el("line", { ...a, stroke: "transparent", "stroke-width": 2, class: "clickable", "data-cut": key }, g);
   }
   for (const w of DATA.wires) {
     const it = IDX["wire:" + w.id];
     if (!visible(it)) continue;
-    const on = sel.wires.has(w.id), dim = S.sel && !on, done = !!S.done[it.id];
+    const on = sel.wires.has(w.id), dim = S.sel && !on, done = !!S.done[it.tick];
     const d = `M${HX(w.a)},${HY(w.a)} L${HX(w.b)},${HY(w.b)}`;
     el("path", { d, stroke: "#000", "stroke-width": on ? 1.5 : 1.05, "stroke-linecap": "round", opacity: dim ? .2 : .7 }, g);
     el("path", { d, stroke: netColor(w.net), "stroke-width": on ? 1.0 : .6, "stroke-linecap": "round", opacity: dim ? .25 : done ? .45 : 1, "stroke-dasharray": w.under ? "1.4 .7" : undefined }, g);
@@ -379,7 +380,7 @@ function howJoined(h, n, self) {
   return out.join("<br>") || "nothing else";
 }
 function doneBox(it) {
-  const on = !!S.done[it.id];
+  const on = !!S.done[it.tick];
   return `<label class="done-box ${on ? "on" : ""}"><input type="checkbox" id="doneChk" ${on ? "checked" : ""}><span><b>${on ? "Done" : it.type === "cut" ? "Cut and measured?" : "Soldered?"}</b><br><span class="sub">tick when it is done</span></span></label>
     <div class="nav"><button id="prevBtn">← previous</button><button class="primary" id="nextBtn">next open →</button></div>`;
 }
@@ -417,7 +418,7 @@ function wirePanel(id) {
     ${doneBox(it)}
     <h3>Net</h3><p>${netLine(w.net)} <span class="sub">${md(n.what || "")}</span></p>
     <p class="sub">Insulated wire, at least ${n.wire_min_mm2 ?? 0.14} mm²; up to ${n.current_a ?? 0.02} A.</p>
-    <p class="links">Joins: ${netPartners(w.net) || "–"}</p>${w.note ? `<p class="sub">${md(w.note)}</p>` : ""}`;
+    <p class="links">Joins: ${netPartners(w.net) || "–"}</p>${[w.note, n.note].filter(Boolean).map((t) => `<div class="box warn">${md(t)}</div>`).join("")}`;
 }
 function cutPanel(key) {
   const it = IDX["cut:" + key];
@@ -440,13 +441,13 @@ function holePanel(h) {
 }
 function overview() {
   const vis = ITEMS.filter(visible), cats = {};
-  vis.forEach((it) => { const c = (cats[it.cat] ||= { n: 0, d: 0, first: null }); c.n++; if (S.done[it.id]) c.d++; else if (!c.first) c.first = it; });
+  vis.forEach((it) => { const c = (cats[it.cat] ||= { n: 0, d: 0, first: null }); c.n++; if (S.done[it.tick]) c.d++; else if (!c.first) c.first = it; });
   let h = `<h2>${esc(DATA.title)}</h2><p class="sub">Tap a part on the side “Top”, a wire or a cut on the side “Bottom”: the panel shows what it joins, and there you tick it off. Tap again on the same spot for what lies below. The selection stays when you turn the board over. The steps go in the order of soldering.</p>
     <div class="nav"><button class="primary" id="nextBtn">first open step →</button></div><h3>Progress</h3>`;
   for (const [c, v] of Object.entries(cats)) h += `<div class="cat"><span>${esc(c)}</span><span class="sub">${v.d}/${v.n} ${v.first ? `<a class="go" data-item="${esc(v.first.id)}">open</a>` : "✓"}</span><div class="bar"><div style="width:${100 * v.d / v.n}%"></div></div></div>`;
   if (DATA.findings.length) h += `<div class="box warn"><b>${DATA.status === "draft" ? "Draft, not ready to solder" : "Notes"}</b><ul>${DATA.findings.map((e) => `<li>${md(e)}</li>`).join("")}</ul></div>`;
   h += DATA.errors.length ? `<details class="box err"><summary>${DATA.errors.length} errors of the check</summary><ul>${DATA.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>`
-    : `<div class="box"><b style="color:var(--ok)">✓ Check passed:</b> every net of the connection table comes out exactly so, no two pins share a hole, no two parts sit on top of each other.</div>`;
+    : `<div class="box"><b style="color:var(--ok)">✓ Check passed:</b> every net comes out exactly as listed, no two pins share a hole, no two parts sit on top of each other. Compared with the connection table: the list of parts and the lines between ESP32, MCP23017 and the board connectors. The nets of the sensor headers, the RTC and the small parts are written by hand from the table: after a change there, check them by hand.</div>`;
   const used = new Set(Object.values(DATA.parts).map((p) => p.fp === "jst_xh" ? "jst_xh_" + (p.place.style || "side") : p.fp));
   const meas = [...DATA.board_checks, ...Object.entries(DATA.footprint_checks).filter(([k, v]) => v.length && used.has(k)).flatMap(([k, v]) => v)];
   h += `<details class="box warn"><summary>Measure before soldering (${meas.length})</summary><ul>${meas.map((e) => `<li>${md(e)}</li>`).join("")}</ul></details>`;
@@ -461,7 +462,7 @@ function nextOpen(from, dir) {
   if (!vis.length) return null;
   let i = from ? vis.findIndex((x) => x.id === from) : -1;
   if (dir === -1) return vis[(i - 1 + vis.length) % vis.length];
-  for (let k = 0; k < vis.length; k++) { i = (i + 1) % vis.length; if (!S.done[vis[i].id]) return vis[i]; }
+  for (let k = 0; k < vis.length; k++) { i = (i + 1) % vis.length; if (!S.done[vis[i].tick]) return vis[i]; }
   return null;
 }
 // keepSide: the selection shows through, so a tap on a link does not turn the board over; only the steps of the list do
@@ -481,7 +482,7 @@ function reveal(holes) {   // when zoomed in: move there if it is outside the pi
 }
 function panelEvents() {
   const chk = $("#doneChk");
-  if (chk) chk.onchange = () => { S.done[S.sel.id] = chk.checked; save(); header(); draw(); renderPanel(); };
+  if (chk) chk.onchange = () => { S.done[IDX[S.sel.id].tick] = chk.checked; save(); header(); draw(); renderPanel(); };
   const nx = $("#nextBtn"); if (nx) nx.onclick = () => selectItem(nextOpen(S.sel && S.sel.id, 1));
   const pv = $("#prevBtn"); if (pv) pv.onclick = () => selectItem(nextOpen(S.sel && S.sel.id, -1));
   const rs = $("#resetBtn"); if (rs) rs.onclick = () => { if (confirm("Remove all ticks of this board?")) { S.done = {}; save(); header(); draw(); renderPanel(); } };
@@ -501,7 +502,7 @@ function header() {
   c += `<span class="chip">${st.parts} parts</span><span class="chip">${st.wires} wires · ${(st.wire_mm / 1000).toFixed(1)} m</span><span class="chip" title="holes with at least one pin or wire in them">${st.joints} solder joints</span><span class="chip">${st.cuts} cuts</span><span class="chip">${st.free_mounting_holes.length} mounting holes reachable</span>`;
   if (!CAN_STORE) c += `<span class="chip err" title="This preview may not store anything. Open the file in the browser (Safari, Chrome) to keep the ticks.">ticks are not saved here, open the file in the browser</span>`;
   $("#chips").innerHTML = c;
-  const vis = ITEMS.filter(visible), d = vis.filter((it) => S.done[it.id]).length;
+  const vis = ITEMS.filter(visible), d = vis.filter((it) => S.done[it.tick]).length;
   $("#progTxt").textContent = `${d} of ${vis.length} done`;
   $("#progBar").style.width = (vis.length ? 100 * d / vis.length : 0) + "%";
   const ec = $("#errChip"); if (ec) ec.onclick = () => selectItem(null);
@@ -600,7 +601,7 @@ document.addEventListener("keydown", (ev) => {
   if (ev.key === "f" || ev.key === "F") turn(mirrored() ? "top" : "bottom");
   if (ev.key === "ArrowRight") selectItem(nextOpen(S.sel && S.sel.id, 1));
   if (ev.key === "ArrowLeft") selectItem(nextOpen(S.sel && S.sel.id, -1));
-  if (ev.key === " " && S.sel && S.sel.id) { ev.preventDefault(); S.done[S.sel.id] = !S.done[S.sel.id]; save(); header(); draw(); renderPanel(); }
+  if (ev.key === " " && S.sel && S.sel.id) { ev.preventDefault(); S.done[IDX[S.sel.id].tick] = !S.done[IDX[S.sel.id].tick]; save(); header(); draw(); renderPanel(); }
 });
 useLayout(Math.max(0, LAYOUTS.findIndex((v) => v.variant === S.layout)));
 fit(); syncTogs(); setView(S.view, true); header(); draw(); renderPanel();

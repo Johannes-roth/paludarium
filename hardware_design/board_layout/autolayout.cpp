@@ -157,6 +157,9 @@ int evalAll(St&s,vector<string>*msg=0,vector<Wire>*wo=0){
   }
   // C8 next to VDD/VSS of the MCP23017, encoder capacitors are weighted by their net
   { static int c8=-1; if(c8<0)for(int p=0;p<NP;p++)if(parts[p].ref=="C8")c8=p; int r2[44],c2[44]; if(pinsOf(c8,s.pl[c8],rr,cc)>0&&pinsOf(iMCP,s.pl[iMCP],r2,c2)>0){ double d=hypot(cc[0]-c2[8],RY[rr[0]]-RY[r2[8]])+hypot(cc[1]-c2[9],RY[rr[1]]-RY[r2[9]]); extra+=3*max(0.0,d-5);} }
+  // the encoder capacitors sit directly at their pins of the ESP32 (connection table, group E)
+  { static vector<pair<int,int>> ec; if(ec.empty())for(int p=0;p<NP;p++)if(parts[p].ref=="C11"||parts[p].ref=="C12"||parts[p].ref=="C13")for(int i=0;i<parts[iESP].n;i++)if(parts[iESP].net[i]==parts[p].net[0])ec.push_back({p,i});
+    int r2[44],c2[44]; pinsOf(iESP,s.pl[iESP],r2,c2); for(auto&x:ec)if(pinsOf(x.first,s.pl[x.first],rr,cc)>0)extra+=6*max(0.0,hypot(cc[0]-c2[x.second],RY[rr[0]]-RY[r2[x.second]])-4); }
   // the mounting holes at the left corners stay free
   for(int p:S)for(int i=0;i<s.nrc[p];i++){const Rect&q=s.rc[p][i]; if(q.x0<-0.6&&((q.y1>3.2&&q.y0<9.5)||(q.y1>38.8&&q.y0<45.1)||(q.y1>21.5&&q.y0<26.8)))viol+=60;}
   // two free columns between two lying headers on the same edge, to get hold of the plug

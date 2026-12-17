@@ -133,12 +133,13 @@ def wire_up(b, place, rails, wires):
     pin_net = {p: n for n, d in b["nets"].items() for p in d["pins"] + d.get("optional", [])}
     at_pin, covered = {}, set()
     for ref, pl in place.items():
-        pins, bodies, _ = B.build_part(ref, b["parts"][ref], pl, fps["footprints"], pb, errors)
+        pins, bodies, kind = B.build_part(ref, b["parts"][ref], pl, fps["footprints"], pb, errors)
         for name, h in pins.items():
             at_pin[h] = pin_net.get(f"{ref}.{name}", f"unconnected {ref}.{name}")
         for body in bodies:
             if body.get("z", 0) == 0 and body.get("role") != "socket":
                 covered |= {h for h, xy in pb.holes.items() if h not in pins.values() and B.point_in_poly(xy, body["poly"])}
+        covered |= set(B.holes_under_leads(pins, kind, pb))
     if errors:
         sys.exit("\n".join(errors))
     halves = {("H", "I"): ("JI", "HGF"), ("B", "C"): ("BA", "EDC")}
