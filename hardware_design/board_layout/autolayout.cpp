@@ -1,6 +1,6 @@
 // Search for a layout of board C: simulated annealing over everything at once (JST headers, MCP23017, RTC,
 // small parts, rails). Called by autolayout.py, which also writes the files it reads. Not for hand use.
-//   autolayout <nets> <seed> <steps> <out> <start temperature> [start layout] [1: move only the small parts] [price of a torn group]
+//   autolayout <nets> <seed> <steps> <out> <start temperature> [start layout] [1: move only the small parts]
 // With 0 steps it prints the wires of the start layout instead of searching.
 // One step: move something at random, work out the cost again, keep the change if the cost falls, and while it is
 // still "hot" sometimes also if it rises. Cost = wires (evalAll: a fixed part per wire, its length, long ones more)
@@ -79,10 +79,10 @@ int rectsOf(int p,const Pl&a,Rect*o){
        if(a.d%2==0)o[0]={cx-L/2,cy-D/2,cx+L/2,cy+D/2,0,D}; else o[0]={cx-D/2,cy-L/2,cx+D/2,cy+L/2,0,D}; return 1;}
   }
 }
-double WFIX=10,WMM=1,WSQ=1/60.; // price of a wire: for itself, per mm, per mm squared
+double WFIX=40,WMM=.4,WSQ=1/300.; // price of a wire: for itself (two solder joints), per mm, per mm squared
 double wcost(double mm){return WFIX+WMM*mm+WSQ*mm*mm;}
 double HC[64][20];
-double LAM=1; double GRPW=35, TOPW=90, TIGHT=0; // price of a torn group of headers, of a standing header, of one without room for the fingers
+double LAM=1; double GRPW=400, TOPW=200, TIGHT=80; // price of a torn group of headers, of a standing header, of one without room for the fingers
  int FREEZE=0;
 // full evaluation; if out!=0 collects wires
 struct Wire{int r1,c1,r2,c2,net;};
@@ -231,7 +231,6 @@ int main(int ac,char**av){ string netfile=av[1]; ac--;av++;
   nw.assign(NN,1);
   for(int i=0;i<NN;i++){if(nets[i]=="GND")nGND=i;if(nets[i]=="+5V")n5=i;if(nets[i]=="+3V3")n33=i; if(nets[i]=="ENC_A"||nets[i]=="ENC_B"||nets[i]=="ENC_S")nw[i]=1.5;}
   for(int p=0;p<NP;p++){char k=parts[p].k; if(k=='J')J.push_back(p);else if(k=='M')iMCP=p;else if(k=='U')iRTC=p;else if(k=='S')iESP=p;else if(k=='X')iX31=p;else S.push_back(p); for(int i=0;i<parts[p].n;i++)if(parts[p].net[i]>=0)netPins[parts[p].net[i]].push_back({p,i});}
-  if(ac>7&&atoi(av[7])){WFIX=40;WMM=.4;WSQ=1/300.;GRPW=atof(av[7]);TOPW=200;TIGHT=80;} // few solder points and whole groups instead of short wires
   int seed=atoi(av[1]);double iters=atof(av[2]);string out=av[3];double T0=ac>4?atof(av[4]):80; rg.s=seed*7919ull+12345; for(int i=0;i<20;i++)rg.n();
   for(int a=0;a<64;a++)for(int b=0;b<20;b++)HC[a][b]=wcost(P*hypot(a,b));
   St s; memset(&s,0,sizeof s); s.rail[0]=n33;s.rail[1]=nGND;s.rail[2]=n5;s.rail[3]=nGND;
