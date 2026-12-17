@@ -326,6 +326,7 @@ function wirePanel(id) {
   const w = DATA.wires.find((x) => x.id === id), it = IDX["wire:" + id], n = DATA.nets[w.net] || {};
   return `<h2>Wire ${esc(id)}</h2><div class="sub">${w.side === "top" ? "on the side of the parts" : "on the bottom (copper side)"}${w.under ? ", ends under a module: solder it while the module is out" : ""}</div>
     <p><span class="mono">${esc(w.a)}</span> → <span class="mono">${esc(w.b)}</span>, ${w.len_mm} mm in a straight line</p>
+    ${[w.a, w.b].map((h) => { const o = DATA.wires.filter((x) => x.id !== id && (x.a === h || x.b === h)), u = DATA.used[h], pin = u && !u.startsWith("wire ") ? `the pin ${esc(u)}` : ""; return o.length || pin ? `<p class="links">In the hole <span class="mono">${esc(h)}</span> together with ${[pin, ...o.map((x) => `<a data-wire="${esc(x.id)}">${esc(x.id)}</a>`)].filter(Boolean).join(", ")}: solder them in one go.</p>` : ""; }).join("")}
     ${doneBox(it)}
     <h3>Net</h3><p>${netLine(w.net)} <span class="sub">${md(n.what || "")}</span></p>
     <p class="sub">Insulated wire, at least ${n.wire_min_mm2 ?? 0.14} mm²; up to ${n.current_a ?? 0.02} A.</p>
@@ -346,8 +347,9 @@ function netPanel(n) {
     <h3>Wires</h3><p class="links">${ws.map((w) => `<a data-wire="${esc(w.id)}">${esc(w.id)}</a> (${esc(w.a)}→${esc(w.b)})`).join(", ") || "none: the copper joins everything"}</p>`;
 }
 function holePanel(h) {
-  const n = DATA.hole_net[h], u = DATA.used[h];
-  return `<h2 class="mono">${esc(h)}</h2><p>${u ? "Used by " + esc(u) : "Free"}</p><p>${netLine(n)}</p>${n ? `<p class="links">${netPartners(n)}</p>` : ""}`;
+  const n = DATA.hole_net[h], u = DATA.used[h], ws = DATA.wires.filter((w) => w.a === h || w.b === h), pin = u && !u.startsWith("wire ");
+  const use = [pin ? esc(u) : "", ...ws.map((w) => `<a data-wire="${esc(w.id)}">${esc(w.id)}</a>`)].filter(Boolean).join(", ");
+  return `<h2 class="mono">${esc(h)}</h2><p class="links">${use ? "Used by " + use : "Free"}</p><p>${netLine(n)}</p>${n ? `<p class="links">${netPartners(n)}</p>` : ""}`;
 }
 function overview() {
   const vis = ITEMS.filter(visible), cats = {};
@@ -357,7 +359,7 @@ function overview() {
   for (const [c, v] of Object.entries(cats)) h += `<div class="cat"><span>${esc(c)}</span><span class="sub">${v.d}/${v.n} ${v.first ? `<a class="go" data-item="${esc(v.first.id)}">open</a>` : "✓"}</span><div class="bar"><div style="width:${100 * v.d / v.n}%"></div></div></div>`;
   if (DATA.findings.length) h += `<div class="box warn"><b>${DATA.status === "draft" ? "Draft, not ready to solder" : "Notes"}</b><ul>${DATA.findings.map((e) => `<li>${md(e)}</li>`).join("")}</ul></div>`;
   h += DATA.errors.length ? `<details class="box err"><summary>${DATA.errors.length} errors of the check</summary><ul>${DATA.errors.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>`
-    : `<div class="box"><b style="color:var(--ok)">✓ Check passed:</b> every net of the connection table comes out exactly so, no hole is used twice, no two parts sit on top of each other.</div>`;
+    : `<div class="box"><b style="color:var(--ok)">✓ Check passed:</b> every net of the connection table comes out exactly so, no two pins share a hole, no two parts sit on top of each other.</div>`;
   const used = new Set(Object.values(DATA.parts).map((p) => p.fp === "jst_xh" ? "jst_xh_" + (p.place.style || "side") : p.fp));
   const meas = [...DATA.board_checks, ...Object.entries(DATA.footprint_checks).filter(([k, v]) => v.length && used.has(k)).flatMap(([k, v]) => v)];
   h += `<details class="box warn"><summary>Measure before soldering (${meas.length})</summary><ul>${meas.map((e) => `<li>${md(e)}</li>`).join("")}</ul></details>`;
@@ -450,7 +452,7 @@ function clickOn(t) {
   if (ds.h) {
     const u = DATA.used[ds.h];
     if (u && !u.startsWith("wire ") && S.view === "top") return selectItem(IDX["part:" + u.split(".")[0]]);
-    if (u && u.startsWith("wire ") && S.view === "bottom") return selectItem(IDX["wire:" + u.slice(5)]);
+    if (u && u.startsWith("wire ") && !u.includes(",") && S.view === "bottom") return selectItem(IDX["wire:" + u.slice(5)]);
     S.sel = { type: "hole", key: ds.h }; draw(); renderPanel(); return;
   }
   S.sel = null; draw(); renderPanel();

@@ -44,20 +44,20 @@
     "devkitc_s3_clone": {
       "kind": "module",
       "name": "ESP32-S3-DevKitC-1 N16R8 clone on two socket headers 1 × 22",
-      "pins": "J3-k at (k−1, 0), J1-k at (k−1, 9), k = 1…22",
-      "pin_rows": {"J3": {"y": 0, "n": 22}, "J1": {"y": 9, "n": 22}},
+      "pins": "J3-k at (k−1, 0), J1-k at (k−1, 10), k = 1…22",
+      "pin_rows": {"J3": {"y": 0, "n": 22}, "J1": {"y": 10, "n": 22}},
       "body": [
-        {"shape": "rect", "x": -7.0, "y": -1.27, "w": 62.74, "h": 25.4, "z": 8.5, "h3d": 1.6, "role": "module", "label": "ESP32-S3"},
+        {"shape": "rect", "x": -1.7, "y": -1.3, "w": 56.7, "h": 28.0, "z": 8.5, "h3d": 1.6, "role": "module", "label": "ESP32-S3"},
         {"shape": "rect", "x": -1.27, "y": -1.27, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
-        {"shape": "rect", "x": -1.27, "y": 21.59, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
-        {"shape": "rect", "x": -7.0, "y": 3.0, "w": 6.0, "h": 16.86, "z": 8.5, "h3d": 0, "role": "antenna", "label": "antenna"},
-        {"shape": "rect", "x": 53.34, "y": 2.0, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "USB"},
-        {"shape": "rect", "x": 53.34, "y": 13.0, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "COM"}
+        {"shape": "rect", "x": -1.27, "y": 24.13, "w": 55.88, "h": 2.54, "z": 0, "h3d": 8.5, "role": "socket"},
+        {"shape": "rect", "x": -5.9, "y": 4.2, "w": 4.2, "h": 17.0, "z": 8.5, "h3d": 0, "role": "antenna", "label": "antenna"},
+        {"shape": "rect", "x": 52.9, "y": 3.2, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "USB"},
+        {"shape": "rect", "x": 52.9, "y": 14.2, "w": 2.4, "h": 8.0, "z": 9.0, "h3d": 3.2, "role": "usb", "label": "COM"}
       ],
-      "source": "Pinout: connection table, group C (checked on the delivered clone, 02.11.2026). Board 25.4 mm wide, pin rows 22.86 mm apart (Espressif drawing of the DevKitC-1 v1.1: pins 1.27 mm from the long edges; user, 17.12.2026): on the EPLZON board one row stays free on each side.",
+      "source": "Pinout: connection table, group C (checked on the delivered clone, 02.11.2026). Pin rows 25.4 mm apart, 10 grid steps: plugged into the board, the clone of the user leaves exactly one row free in all (user, 17.12.2026, also in the sketch of the user), so it sits on rows J and B and only row A is free. The original of Espressif is narrower (22.86 mm, two rows free), its drawing does not apply. Outline: board 56.7 × 28 mm, at the pin 1 end only the antenna (17 mm wide) sticks out by 4.2 mm, read off the sketch of the user; the width fits the listing of a comparable clone (YD-ESP32-S3, 28 mm, espboards.dev).",
       "check": [
-        "Pin rows 22.86 mm apart (center to center): both socket headers into the board dry, the clone plugged in, before soldering.",
-        "Distance from pin 1 (J1-1, J3-1) to the antenna end: modeled 7 mm.",
+        "Pin rows 25.4 mm apart (center to center), rows J and B: both socket headers into the board dry, the clone plugged in, before soldering.",
+        "Distance from pin 1 (J1-1, J3-1) to the antenna end: modeled 5.9 mm. Width and length of the board without the antenna (modeled 28 × 56.7 mm).",
         "Which USB-C socket is “USB” (native USB): the left one when the antenna points up (connection table)."
       ]
     },

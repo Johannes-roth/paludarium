@@ -31,6 +31,8 @@ NETLIST = ROOT / "hardware_design" / "assembly_plan" / "connections.json"
 PITCH = 2.54
 WIRE_MIN_MM2_SIGNAL = 0.14   # every signal on board C carries a few mA
 WIRE_MIN_MM2_SUPPLY = 0.25   # +5V, +3V3 and GND: up to approx. 0.6 A (X31)
+FREE_COLUMNS = 2             # between two lying JST headers on the same edge, to get hold of the plug
+WIRES_PER_HOLE = 3           # strands of 0.14 mm² that fit into a hole of 1 mm, more only as a note
 TOL = 0.05                   # mm, bodies that only touch do not overlap
 
 
@@ -232,7 +234,7 @@ def build_part(ref, part, place, fps, pb, errors):
     if fpname == "devkitc_s3_clone":
         for k in range(1, 23):
             put(f"J3-{k}", k - 1, 0)
-            put(f"J1-{k}", k - 1, 9)
+            put(f"J1-{k}", k - 1, 10)
         for b in fp["body"]:
             add_body(b)
     elif fpname == "dip28_socket":
@@ -376,8 +378,9 @@ def build(board_file, fps, net_json, check):
                 links.discard(key)
                 cut_list.append({"a": a, "b": b, "group": cut.get("id", "")})
 
-    # ---- wires
+    # ---- wires: several may share a hole, the hole of a pin only if it must be
     wires = []
+    wire_holes = {}
     for i, w in enumerate(layout.get("wires", [])):
         wid = w.get("id", f"W{i + 1}")
         for end in ("a", "b"):
@@ -385,13 +388,18 @@ def build(board_file, fps, net_json, check):
             if h not in pb.holes:
                 errors.append(f"{wid}: {h} is not a hole")
                 continue
-            if h in used:
-                errors.append(f"{h}: used twice ({used[h]} and wire {wid})")
-            used[h] = f"wire {wid}"
+            wire_holes.setdefault(h, []).append(wid)
         if w["a"] in pb.holes and w["b"] in pb.holes:
             links.add(frozenset((w["a"], w["b"])))
             (x1, y1), (x2, y2) = pb.holes[w["a"]], pb.holes[w["b"]]
             wires.append({"side": "bottom", **w, "id": wid, "len_mm": round(math.hypot(x2 - x1, y2 - y1), 1)})
+    for h, ids in wire_holes.items():
+        if h in used:
+            notes.append(f"{h}: {', '.join(ids)} share the hole with the pin {used[h]}")
+        elif len(ids) > WIRES_PER_HOLE:
+            notes.append(f"{h}: {len(ids)} wires in one hole ({', '.join(ids)})")
+        if h not in used:
+            used[h] = "wire " + ", ".join(ids)
 
     # ---- union find
     parent = {h: h for h in pb.holes}
@@ -509,6 +517,19 @@ def build(board_file, fps, net_json, check):
                     w.setdefault("under", []).append(ref)
                     break
 
+    # ---- room to get hold of the plugs
+    edges = {}
+    for ref, pl in placed.items():
+        if parts[ref]["fp"] == "jst_xh" and pl["place"].get("style", "side") == "side":
+            spots = [parse_hole(h) for h in pl["pins"].values()]
+            if spots[0][0]:
+                edges.setdefault(spots[0][0], []).append((min(c for _, c in spots), max(c for _, c in spots), ref))
+    for row in edges.values():
+        row.sort()
+        for (_, end, r1), (start, _, r2) in zip(row, row[1:]):
+            if start - end - 1 < FREE_COLUMNS:
+                errors.append(f"{r1} and {r2}: {start - end - 1} free columns between them, {FREE_COLUMNS} wanted to get hold of the plug")
+
     # ---- mounting holes
     free_mh = []
     for mh in pb_spec["mounting_holes"]:
@@ -604,7 +625,7 @@ def build(board_file, fps, net_json, check):
 
     print(f"{board_file.name}: {len(parts_out)} parts, {len(wires)} wires ({total_wire} mm), "
           f"{len(cut_list)} cuts, free mounting holes: {', '.join(free_mh) or 'none'}")
-    for n in notes:
+    for n in dict.fromkeys(notes):
         print("  note:", n)
     for e in errors:
         print("  ERROR:", e)
