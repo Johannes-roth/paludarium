@@ -45,7 +45,7 @@ Littelfuse 213 (as the first order) is not at Reichelt: fuses of other makers bl
 
 - **Ferrules 0.34 mm²** for the cores of X36, X37 (AWG 22) in the screw terminals of the modules (MA11) and **heat-shrink tubing** for the joint of R65 and the core of X36 (G48): on hand (user, 15.12.2026). Check that the ferrules for 0.34 mm² (usually turquoise) are among them, else Reichelt CIMCO 187205.
 - **Crimping tool for JST-XH:** on hand (user, 15.12.2026).
-- **JST-XH** for X36 (5-pin), X37 (4-pin) and X32, X33 (now on board C): from the JTAREA set ([order list](order_list.md)).
+- **JST-XH** for X36 (5-pin), X37 (2-pin, E273) and X32, X33 (now on board C): from the JTAREA set ([order list](order_list.md)).
 - **Socket header for U12** on board G, as U1 on the power board: from the pin header set. Check that a socket header of the right length is in it.
 - **Ferrules** for every stranded wire in a terminal (MA11): on hand (order list, “External cables and mating connectors”). Check that there are enough for 0.5 mm² up to 2.5 mm².
 
@@ -57,4 +57,4 @@ The order of the order list stays unchanged, these points of it no longer apply 
 
 - **X15, X16** are Goobay 11135 instead of Switchcraft 721A (above), the 721A stay as spares.
 - **X17** is no JST-XH plug any more (rows “Crimping tool for JST-XH” and “External cables and mating connectors”), but the barrel socket above.
-- **X22** (in “External cables and mating connectors”) is dropped: the Peltier cable goes directly into the terminals of M5 or M6.
+- **X22** (in “External cables and mating connectors”) is dropped: the Peltier cable goes directly into the screw terminals of the socket of the polarity relay K1 (E273).
