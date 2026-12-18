@@ -422,13 +422,26 @@ function drawPart(n) {
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-blue)"/><rect x="${w/2-18}" y="14" width="16" height="22" fill="var(--chip)"/><rect x="${w/2+2}" y="14" width="16" height="22" fill="var(--chip)"/>` +
         [6, w - 30].map(x => `<rect x="${x}" y="8" width="24" height="${h-16}" rx="2" fill="var(--clamp)"/>` + [0,1].map(i => `<circle cx="${x+12}" cy="${20 + i*22}" r="6" fill="var(--metal)"/>`).join("")).join("") +
         t(w/2, h - 8, "D4184", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Switch, negative side", "lbl2"); break;
-    case "relay":
-      // relay breakout (E273): a piece of perfboard screwed on like a module, dashed outline, relay, BC547 and a row of six screw terminals
+    case "relay": {
+      // relay breakout (E273), roughly to scale (40 × 32 mm board): six black screw terminals along the top,
+      // the blue Finder 40.62 (29 × 12.4 mm), below it the small parts it carries (“on_breakout” in the layout)
+      const tl = ["12V", "PELT−", "A", "B", "DIR", "GND"], tw = (w - 16) / 6;
       s = `<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>` +
-        `<rect x="8" y="8" width="58" height="${h-16}" rx="3" fill="var(--pcb-black)"/><path d="M72 ${h/2-8} h12 v16 h-12 a8 8 0 0 1 0 -16 z" fill="var(--pcb-black)"/>` +
-        `<rect x="92" y="8" width="${w-100}" height="${h-16}" rx="2" fill="var(--clamp)"/>` +
-        [0, 1, 2].map(i => [0, 1].map(j => `<circle cx="${100 + j * 14}" cy="${16 + i * (h - 32) / 2}" r="4.5" fill="var(--metal)"/>`).join("")).join("") +
-        t(37, h/2 + 4, "Relay", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Breakout, screwed on", "lbl2"); break;
+        `<rect x="8" y="6" width="${w-16}" height="24" rx="2" fill="#1b1d1f"/>` +
+        tl.map((l, i) => `<circle cx="${8 + tw * (i + .5)}" cy="18" r="5" fill="var(--metal)"/>` +
+          `<text x="${8 + tw * (i + .5)}" y="41" text-anchor="middle" style="font: 600 6.5px var(--f-mono); fill: var(--muted)">${esc(l)}</text>`).join("") +
+        `<rect x="8" y="48" width="${w-16}" height="40" rx="3" fill="#1f5fa8"/>` +
+        t(w/2, 72, "K1 · Finder 40.62", "on2", 'text-anchor="middle"') +
+        (n.carried || []).map((c, i) => {
+          const cx = 8 + (w - 16) / 8 * (2 * i + 1), y = 100;
+          const body = c.ref[0] === "Q" ? `<path d="M${cx-6} ${y+5} v-6 a6 6 0 0 1 12 0 v6 z" fill="var(--chip)"/>`
+            : c.ref[0] === "D" ? `<rect x="${cx-8}" y="${y-3}" width="16" height="7" rx="1.5" fill="var(--chip)"/><rect x="${cx+4}" y="${y-3}" width="2.5" height="7" fill="var(--metal)"/>`
+            : `<rect x="${cx-8}" y="${y-3}" width="16" height="7" rx="3" fill="#d8c49a"/><rect x="${cx-3}" y="${y-3}" width="2" height="7" fill="#7a4b2a"/><rect x="${cx+1}" y="${y-3}" width="2" height="7" fill="#7a4b2a"/>`;
+          return `<g><title>${esc(c.ref + " · " + c.part + " · " + c.value)}</title>${body}` +
+            `<text x="${cx}" y="${y + 16}" text-anchor="middle" style="font: 600 7.5px var(--f-mono); fill: var(--ink)">${esc(c.ref)}</text></g>`;
+        }).join("") +
+        t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Relay breakout, screwed on", "lbl2"); break;
+    }
     case "gnd":
       s = `<rect width="${w}" height="${h}" rx="8" fill="none" stroke="var(--gnd)" stroke-width="1.5" stroke-dasharray="4 3"/>` +
         `<g stroke="var(--gnd)" stroke-width="2.2"><line x1="22" y1="14" x2="22" y2="24"/><line x1="10" y1="24" x2="34" y2="24"/><line x1="14" y1="30" x2="30" y2="30"/><line x1="18" y1="36" x2="26" y2="36"/></g>` +

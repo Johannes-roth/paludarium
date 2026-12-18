@@ -20,7 +20,7 @@ DEVKIT_TOP = 56
 SIZES = {
     "psu": (160, 64), "jack": (56, 48), "terminal": (88, 48), "fuse": (120, 32), "pololu": (120, 72),
     "to220": (64, 96), "to92": (56, 64), "boxheader": (88, 40), "panel": (128, 72), "knob": (80, 80),
-    "piezo": (72, 72), "module": (128, 56), "d4184": (144, 64), "relay": (128, 64), "gnd": (168, 56),
+    "piezo": (72, 72), "module": (128, 56), "d4184": (144, 64), "relay": (144, 124), "gnd": (168, 56),
 }
 BCONN_PITCH = 16    # pitch of the pins of a board connector half in the picture
 BCONN_DEPTH = 24    # its depth

@@ -605,7 +605,13 @@
     },
     "K1": {
       "type": "relay",
-      "sub": "Peltier direction"
+      "sub": "Peltier direction",
+      "on_breakout": [
+        "Q14",
+        "R75",
+        "R58",
+        "D5"
+      ]
     },
     "PELT": {
       "type": "peltier",

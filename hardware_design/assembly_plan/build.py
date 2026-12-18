@@ -374,8 +374,11 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
     - a small transistor (`owners` in the layout) sits in the line to the part it switches.
     Returns {ref: item}. An item lies on a link (link, end, dist: its order counted from that end) or,
     where no link of its board is drawn, next to a part (at)."""
+    carried = {k for n in parts.values() for k in n.get("on_breakout", [])}
+
     def is_small(k):
-        if k in parts or k in board_connectors or k not in parts_list:
+        # a small part that a breakout carries (“on_breakout” in the layout, E273) is drawn on its part, not in a line
+        if k in parts or k in board_connectors or k not in parts_list or k in carried:
             return False
         return SMALL.fullmatch(k) is not None or (k.startswith("Q") and k in owners)
 
@@ -1480,6 +1483,8 @@ def main():
     # small parts per part
     for pid, n in parts.items():
         n["owned"] = sorted([k for k, o in owners.items() if o == pid])
+        n["carried"] = [{"ref": k, "value": short_value(parts_list[k]["value"]), "part": parts_list[k]["part"]}
+                        for k in n.get("on_breakout", [])]
         n["connections"] = [conn["no"] for conn in connections if pid in conn["parts"]]
         n["connections"] += [f"Cable {c['from']}–{c['to']}" for c in cables if pid in (c["from"], c["to"])]
         n["high_current"] = [conn["no"] for conn in connections if pid in conn["parts"] and conn["high_current"]]
