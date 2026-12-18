@@ -137,7 +137,7 @@
         "U13",
         "U14",
         "M3",
-        null,
+        "K1",
         "M5"
       ],
       [
@@ -165,7 +165,7 @@
       ],
       [
         "X37",
-        "U19",
+        null,
         "X18",
         "X19",
         "X23"
@@ -601,11 +601,15 @@
     },
     "M5": {
       "type": "d4184",
-      "sub": "Peltier (stage 3)"
+      "sub": "Peltier"
     },
     "M6": {
-      "type": "bts7960",
-      "sub": "H-bridge (stage 4)"
+      "type": "d4184",
+      "sub": "Relay coil K1"
+    },
+    "K1": {
+      "type": "relay",
+      "sub": "Peltier direction"
     },
     "PELT": {
       "type": "peltier",
@@ -614,7 +618,7 @@
       "sub": "DYT AQ-75C, converted",
       "prio": "6",
       "external": true,
-      "info": "Cools in summer. Stage 3 via M5, stage 4 (heating by reversing the polarity) via the H-bridge M6 (E40).",
+      "info": "Cools in summer. M5 switches it on and off, the relay K1 swaps its poles for heating (stage 4, E273).",
       "docs": "hardware_design/actuators/cooling.md"
     },
     "X23": {
@@ -673,13 +677,9 @@
     },
     "X37": {
       "type": "jst",
-      "poles": 4,
+      "poles": 2,
       "sub": "Peltier control",
       "side": "L"
-    },
-    "U19": {
-      "type": "to92",
-      "sub": "Logic H-bridge"
     }
   },
   "owners": {
@@ -870,9 +870,9 @@
       "prio": "6"
     },
     {
-      "from": "M5",
+      "from": "K1",
       "to": "PELT",
-      "label": "1.5 mm², directly in the terminals of M5 (stage 4 M6), thermal switch of the original in series",
+      "label": "1.5 mm², directly in the terminals 11 and 21 of the socket of K1, thermal switch of the original in series",
       "prio": "6"
     },
     {

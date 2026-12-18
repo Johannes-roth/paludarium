@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E240, E241, E242, E247, E249, E250, E263, E267, E271, E272]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E240, E241, E242, E247, E249, E250, E263, E267, E271, E272, E273]
 ---
 # Failure analysis
 
@@ -264,8 +264,8 @@ Every assembly group has a board of its own, JST-XH cables connect them, 12 V an
 | FG17 | M4 (heater switch) | shorted | heater heats all the time | firmware (upper limit, MA8: recurring alarm) | main switch, as long as no cooling is running (MA8), built-in heater thermostat (up to 28.5 °C) | ok with MA8 |
 | FG18 | Heater | without water (only in an almost empty tank, it lies at the bottom) or without flow (circulation pump stopped) | without water: may overheat. Without flow: heats only the still water around it | without flow: firmware (U14, FW-S40). Without water: nobody | heating only while the circulation pump runs ([FW-S32](../software_design/requirements/firmware.md#fw-s32)), built-in heater thermostat | ok, without water accepted (E216) |
 | FG19 | Heater, cable | short circuit, wet | when the heater switches on, power supply in hiccup, the device restarts (FA02) | firmware (failed starts, [FW-S19](../software_design/requirements/firmware.md#fw-s19)) | lockout of the heater after failed starts in a row (E141). F3 only for an overload below the hiccup: then “Heating has no effect” (FA08) | ok (E272) |
-| FG20 | M5 / H-bridge (Peltier) | shorted, cooling | water cools all the time, in winter possibly below room temperature | firmware (heat sink hot although Peltier and fan off, MA12) | main switch | ok with MA12 |
-| FG21 | H-bridge (stage 4) | stuck at heating | heats without its own thermostat | firmware (upper limit MA8, since no cooling is running; heat sink cold although Peltier off, MA12) | main switch only | accepted ([project_plan](../project/project_plan.md), Stage 4) |
+| FG20 | M5 (Peltier switch) | shorted, K1 unpowered (cooling) | water cools all the time, in winter possibly below room temperature | firmware (heat sink hot although Peltier and fan off, MA12) | main switch | ok with MA12 |
+| FG21 | M5 (Peltier switch), stage 4 | shorted while K1 is energized (heating) | heats without its own thermostat | firmware (upper limit MA8, since no cooling is running; heat sink cold although Peltier off, MA12) | main switch only | accepted ([project_plan](../project/project_plan.md), Stage 4) |
 | FG22 | Fan | stopped | hot side of the Peltier overheats | firmware (tach, heat-sink sensor) | Peltier off | ok |
 | FG23 | Q13 (fan PWM) | shorted | PWM Low all the time, fan stopped | firmware (tach) | Peltier off | ok |
 | FG24 | F7 | wears out from the inrush currents of the circulation pump and blows at some point when switching on (S4-11) | pump stops until the fuse is replaced | firmware (U14, E109) | check item in G14: switch 50 times on the breadboard | ok (noticed) |
@@ -287,6 +287,10 @@ Every assembly group has a board of its own, JST-XH cables connect them, 12 V an
 | FG40 | Hoses of the two dosing pumps | swapped at the base or at the pump (same hose, same pump) | as FG39 | nobody | labeling of the hoses (E211) | accepted (build note MA11) |
 | FG41 | Cable of a dosing pump (X18, X19, `+6V_P`) | short circuit in the cable or at the pump (moisture in the backpack bottom) | Only while Q9 or Q11 is on: U12 limits the current (short-circuit protection without figures from Pololu), F5 in front of U12 does not blow. Q9 or Q11, the JST-XH socket (3 A) and the thin cable carry what U12 delivers. Refilling or fertilizing stops | firmware: for the ATO pump the level does not rise (ATO error, [FW-S46](../software_design/requirements/firmware.md#fw-s46)), for the fertilizer pump nobody | – | open: test “Short circuit at an outgoing external connection” (issue [#163](https://github.com/Johannes-roth/paludarium/issues/163)) and N1 in [open_questions](../project/open_questions.md) |
 | FG42 | Reservoirs for RO water and fertilizer | put on the wrong base when refilling (inserted blind) | as FG39 | nobody | each reservoir fits only on its own base (E216, [reservoirs](../industrial_design/reservoirs.md)) | ok |
+| FG43 | K1 (polarity relay) or M6 (its switch), stage 4 | stuck energized: M6 shorted, contacts stuck | the Peltier heats whenever the firmware wants to cool, the water warms instead of cooling | firmware: heat sink cold instead of warm while cooling (plausibility check, stage 4, issue [#454](https://github.com/Johannes-roth/paludarium/issues/454)) | Peltier off, temperature warning (E162) | ok with the check in stage 4 (E273) |
+| FG44 | K1 or M6, stage 4 | does not switch: coil open, M6 open, D5 shorted | heating has no effect, cooling keeps working | firmware (“Heating has no effect”, [FW-D02](../software_design/requirements/firmware.md#fw-d02)) | heater (the Peltier only backs it up, FW-C04) | ok |
+| FG45 | K1, contacts | open (burnt, loose screw in the socket) | Peltier without current in both directions | firmware (heat sink not warm while cooling; temperature warning, E162) | none needed, nothing heats | ok |
+| FG46 | D5 (flyback diode K1) | open | voltage spike at switch-off of the coil, M6 can break down: then FG43 or FG44 | as FG43, FG44 | as FG43, FG44 | ok |
 
 ---
 

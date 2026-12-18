@@ -76,8 +76,8 @@ NAME_WORDS = {
     "kFogger": "Fogger",
     "kCirculationPumpOff": "Circulation pump off",
     "kPeltierCool": "Peltier",
-    "kHBridgeHeat": "LPWM",
-    "kHBridgeEnable": "R_EN",
+    "kHBridgeHeat": "Peltier direction",  # relay K1 since E273, rename in a follow-up
+    "kHBridgeEnable": "spare",  # GPA5 spare since E273
     "kCo2SwitchFeedback": "Feedback CO2 switch",
     "kPiezo12V": "Piezo 12 V",
     "kLevelSensor1": "Level sensor 1",

@@ -422,10 +422,10 @@ function drawPart(n) {
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-blue)"/><rect x="${w/2-18}" y="14" width="16" height="22" fill="var(--chip)"/><rect x="${w/2+2}" y="14" width="16" height="22" fill="var(--chip)"/>` +
         [6, w - 30].map(x => `<rect x="${x}" y="8" width="24" height="${h-16}" rx="2" fill="var(--clamp)"/>` + [0,1].map(i => `<circle cx="${x+12}" cy="${20 + i*22}" r="6" fill="var(--metal)"/>`).join("")).join("") +
         t(w/2, h - 8, "D4184", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Switch, negative side", "lbl2"); break;
-    case "bts7960":
-      s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-red)"/><rect x="40" y="6" width="70" height="${h-12}" rx="3" fill="var(--metal)"/>` +
-        Array.from({length: 8}, (_, i) => `<line x1="${46 + i*8.5}" y1="10" x2="${46 + i*8.5}" y2="${h-10}" stroke="var(--metal-dark)" stroke-width="2"/>`).join("") +
-        t(0, h + 15, `${n.ref} · BTS7960`, "lbl") + t(0, h + 29, captionOf(n), "lbl2"); break;
+    case "relay":
+      s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-black)"/><rect x="${w/2-34}" y="10" width="68" height="${h-20}" rx="3" fill="var(--chip)"/>` +
+        [0, 1, 2, 3].map(i => `<circle cx="${12 + i * (w - 24) / 3}" cy="${h - 6}" r="3" fill="var(--metal)"/><circle cx="${12 + i * (w - 24) / 3}" cy="6" r="3" fill="var(--metal)"/>`).join("") +
+        t(w/2, h/2 + 4, "Relay", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Changeover, socket 95.05", "lbl2"); break;
     case "gnd":
       s = `<rect width="${w}" height="${h}" rx="8" fill="none" stroke="var(--gnd)" stroke-width="1.5" stroke-dasharray="4 3"/>` +
         `<g stroke="var(--gnd)" stroke-width="2.2"><line x1="22" y1="14" x2="22" y2="24"/><line x1="10" y1="24" x2="34" y2="24"/><line x1="14" y1="30" x2="30" y2="30"/><line x1="18" y1="36" x2="26" y2="36"/></g>` +

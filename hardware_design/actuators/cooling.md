@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Cooling and Peltier heating with the converted DYT AQ-75C, with the device, cooling capacity, plan, electrics, heating by reversing the polarity, mechanics and installation location.
-decisions: [E40, E97, E98, E106, E162]
+decisions: [E40, E97, E98, E106, E162, E273]
 ---
 # Cooling and Peltier heating: DYT AQ-75C (converted)
 
@@ -71,7 +71,7 @@ Reference conditions (room temperature, cover, circulation) are not stated in th
 
 1. **Before disassembling it, run it once in original condition:** let it run at the tank and record as a reference how far below room temperature it cools, how loud it is and how much current it draws.
 2. **Remove the original controller** (board with display, physical buttons and probe input). The display and the probe are dropped, the matrix and the DS18B20 take over.
-3. **Peltier element directly on the BTS7960 H-bridge**: cooling and heating by reversing the polarity. According to the stage plan, the H-bridge comes only in stage 4. In stage 3 the converted device at first runs only as a cooler ([project_plan](../../project/project_plan.md)).
+3. **Peltier element on a D4184 and a polarity relay** (E273): the D4184 switches it on and off, the relay swaps its poles for heating. According to the stage plan, heating comes only in stage 4. In stage 3 the converted device at first runs only as a cooler, the relay stays unpowered ([project_plan](../../project/project_plan.md)).
 4. **Replace the fan with a Noctua** (at 120 mm: NF-A12x25 PWM), controlled via PWM from the ESP32, speed (tach) monitored.
 5. **Install the cold block with pipes, Peltier element and heat sink in our own enclosure,** together with the rest of the electronics.
 
@@ -85,10 +85,11 @@ Results from opening the device. The open points, together with the reference me
 
 ## Electrics
 
-- **BTS7960** on the 12 V rail behind the main switch, its own fuse (value under “Fusing” in [power_supply](../power_supply.md)), wiring for at least 7 A continuous. 75 W per the nameplate matches the 6.5 A for the Peltier element and the fan in the section “Current demand” ([power_supply](../power_supply.md)). **In stage 3**, a D4184 switches the Peltier element instead of the H-bridge, its gate sits on the same pin of the MCP23017 that later becomes RPWM of the H-bridge (E97).
+- **A D4184 (M5)** on the 12 V rail behind the main switch switches the Peltier element on and off, in both directions (E97, E273). Its own fuse (value under “Fusing” in [power_supply](../power_supply.md)), wiring for at least 7 A continuous. 75 W per the nameplate matches the 6.5 A for the Peltier element and the fan in the section “Current demand” ([power_supply](../power_supply.md)).
+- **Polarity relay K1** between M5 and the Peltier element (E273): a Finder 40.62 with two changeover contacts (10 A each) in a socket with screw terminals. **Unpowered it cools,** energized the poles are swapped and it heats. Its coil is switched by a second D4184 (M6) on GPA4. Heating needs both K1 energized and M5 on. The relay switches only while M5 is off (pause below), so its contacts never break current and hardly wear. Pins and wiring in the [connection table](../connection_table.md) (G38, G39, G43, G45, G46).
 - **Fan:** 12 V from the same branch, ground permanently to GND, never to the Peltier switch. PWM via a transistor, because the fan internally pulls its PWM input up to as much as 5 V (E98).
 - **Peltier element only on/off with hysteresis, not dimmed via PWM** (V20). Fast thermal cycles wear out the element.
-- **A pause before every direction change,** of a few minutes. Abrupt reversal suddenly flips the temperature gradient and stresses the solder joints in the element.
+- **A pause before every direction change,** of a few minutes: M5 off, then K1 switches, after the pause M5 on again. Abrupt reversal suddenly flips the temperature gradient and stresses the solder joints in the element.
 - **Continuous running time:** the original controller does not limit it, the 2 hours are a design rule (see Cooling capacity). Our own firmware only logs the running time per cooling cycle, without a warning or a pause of its own. If the water gets too warm, the temperature warning informs (E162, V89).
 - **The fan runs as long as the Peltier element is on,** in both directions, and runs on briefly after that. The controlled variable is the heat-sink temperature ([FW-C05](../../software_design/requirements/firmware.md#fw-c05)). **After the run-on it stays off,** even if the heat sink is warm: only this way does a hot heat sink reveal a Peltier element that is running unintentionally (E106).
 - **Heat-sink sensor:** a DS18B20 at the heat sink. Supplies the controlled variable for the fan and cuts off on overtemperature (e.g. fan failed). If the Peltier element should be off and the heat sink gets hot anyway, its switch is stuck: then the firmware switches off the main switch (E106). In heating mode it also detects a heat sink that is too cold (condensation, see below).

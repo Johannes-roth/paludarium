@@ -33,9 +33,9 @@ OUT_JSON = HERE / "connections.json"
 OUT_HTML = HERE / "assembly_plan.html"
 
 # Designators that appear as a part of their own in the plan (modules, ICs, switches, connectors)
-PART_REF = re.compile(r"\b(U|Q|M|F|X|LS|JP)([1-9]\d*)\b")
+PART_REF = re.compile(r"\b(U|Q|M|K|F|X|LS|JP)([1-9]\d*)\b")
 # All designators (also resistors, capacitors, diodes)
-ANY_REF = re.compile(r"\b(R|C|D|U|Q|M|F|X|LS|JP|W)([1-9]\d*)\b")
+ANY_REF = re.compile(r"\b(R|C|D|U|Q|M|K|F|X|LS|JP|W)([1-9]\d*)\b")
 RANGE = re.compile(r"\b([A-Z]{1,2})(\d+)\s*–\s*(?:\1)?(\d+)\b")
 
 

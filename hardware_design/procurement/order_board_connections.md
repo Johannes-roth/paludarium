@@ -6,7 +6,7 @@ decisions: [E131, E271]
 ---
 # Order: connections of the boards (E271)
 
-A new order, separate from the [order list Prio 1–4](order_list.md): that list shows what was ordered and stays as it was, only its section “Later, not in this order” is kept up to date for the later priorities (U19, C19, C20 for Prio 6 are there). The reference designators refer to the [connection table](../connection_table.md), the reasons are in [E271](../../project/decisions.md). Before ordering, go through “So that nothing is missing” in the order list as for every order.
+A new order, separate from the [order list Prio 1–4](order_list.md): that list shows what was ordered and stays as it was, only its section “Later, not in this order” is kept up to date for the later priorities. The reference designators refer to the [connection table](../connection_table.md), the reasons are in [E271](../../project/decisions.md). Before ordering, go through “So that nothing is missing” in the order list as for every order.
 
 **Pluggable terminal** (Phoenix Contact COMBICON): a header is soldered onto the board, the wires are screwed into a plug, and the plug is pulled off as a whole.
 

@@ -87,11 +87,11 @@ inline constexpr int kCo2Valve = 0;
 inline constexpr int kFogger = 1;
 // G15 · Prio 3 · GPA2 · Output · Circulation pump off (Q8), High = pump off, without signal: R42 → pump on
 inline constexpr int kCirculationPumpOff = 2;
-// G37 · Prio 6 · GPA3 · Output · Peltier: stage 3 gate (M5), stage 4 RPWM “cool”, without signal: R56 → off
+// G37 · Prio 6 · GPA3 · Output · Peltier on, gate (M5), both directions (E273), without signal: R56 → off
 inline constexpr int kPeltierCool = 3;
-// G39 · Prio 6 · GPA4 · Output · H-bridge LPWM “heat” (stage 4), without signal: R58 → off
+// G39 · Prio 6 · GPA4 · Output · Peltier direction: relay K1 over M6, High = heat (stage 4, E273), without signal: R58 → cool
 inline constexpr int kHBridgeHeat = 4;
-// G40 · Prio 6 · GPA5 · Output · H-bridge R_EN + L_EN (stage 4), without signal: R59 → off
+// G40 · Prio 6 · GPA5 · Output · spare (E273), held Low, without signal: nothing hangs on it
 inline constexpr int kHBridgeEnable = 5;
 // G48 · Prio 2 · GPA6 · Input · Feedback CO2 switch: CO2− via divider, High = valve unpowered, without signal: R66 → Low
 inline constexpr int kCo2SwitchFeedback = 6;
