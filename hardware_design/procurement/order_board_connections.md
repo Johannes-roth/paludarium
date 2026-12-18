@@ -10,7 +10,7 @@ A new order, separate from the [order list Prio 1–4](order_list.md): that list
 
 **Pluggable terminal:** a header is soldered onto the board, the wires are screwed into a plug, and the plug is pulled off as a whole.
 
-**X34 and X35 come from DigiKey, not from Reichelt** (E274): black Molex Eurostyle, ordered together with Prio 5 and 6. Plug and header always of the same maker, a Molex plug is not plugged onto a Phoenix header.
+**X34 and X35 come from DigiKey** (E274): black Molex Eurostyle, ordered together with Prio 5 and 6. The Phoenix terminals of the Reichelt order below stay as spares. Plug and header always of the same maker, a Molex plug is not plugged onto a Phoenix header.
 
 | Choice | Taken | Why |
 |---|---|---|
@@ -30,12 +30,16 @@ A new order, separate from the [order list Prio 1–4](order_list.md): that list
 
 DigiKey numbers from the web search (18.12.2026): check in the cart that each one is the Molex number above and black.
 
-## To order
+## Ordered at Reichelt
 
-The rest at Reichelt (user, 15.12.2026), article names and prices of Reichelt as of 15.12.2026, incl. VAT, plus shipping.
+Sent (user, 18.12.2026). Article names and prices of Reichelt as of 15.12.2026, incl. VAT, plus shipping. The Phoenix terminals were already in it when X34 and X35 changed to Molex (E274): they stay as spares.
 
 | Ref. | What | Type | Reichelt | Qty | Prio | Note |
 |---|---|---|---|---|---|---|
+| X34 | Power to the plate of the loads, plug 8-pin, 5.08 mm | Phoenix Contact MSTB 2,5/8-ST-5,08 (1757077) | MSTB 8-ST 5,08, €5.20 | 1 | 2 | 12 A per pole, up to 2.5 mm². **Spare since E274**, X34/X35 are Molex (above) |
+| X34 | Header 8-pin, angled | Phoenix Contact MSTBA 2,5/8-G-5,08 (1757307) | MSTBA 8-G 5,08, €1.99 | 1 | 2 | **Spare since E274**, X34/X35 are Molex (above) |
+| X35 | Power board ↔ board G, plug 3-pin, 5.08 mm | Phoenix Contact MSTB 2,5/3-ST-5,08 (1757022) | MSTB 3-ST 5,08, €1.99 | 2 | 4 | One plug at each end of the cable. **Spare since E274**, X34/X35 are Molex (above) |
+| X35 | Header 3-pin, angled | Phoenix Contact MSTBA 2,5/3-G-5,08 (1757255) | MSTBA 3-G 5,08, €0.92 | 2 | 4 | One header on each board. **Spare since E274**, X34/X35 are Molex (above) |
 | X15, X16, X17 | Output sockets CO2, fogger, circulation pump | Panel-mount socket barrel connector 5.5 × 2.1 mm, Goobay 11135 | GOOBAY 11135, €1.30 | 4 | 2 | One spare. Replaces the Switchcraft 721A of the order list at X15, X16 (user, 15.12.2026), the two 721A stay as spares. Body zinc alloy, insulation ABS, 12 V, 5 A, mounted with a nut, solder lugs, third lug (switch contact) stays free. After delivery measure whether the body is connected to the outer contact (open question “Enclosure material and DC barrel sockets”). Label X17 “PUMP 5 V” (E80) |
 | – | Barrel plug for the pump cable | Barrel plug 5.5 × 2.1 mm to solder, with strain relief sleeve | GOOBAY 11114, €0.43 | 1 | 3 | After the USB plug is cut off (G18). 1.0 A, the pump draws up to 0.6 A |
 | R63, R65 | Divider resistor, top | 27 kΩ, metal film 1 %, 0207 | METALL 27,0K, €0.07 | 4 | 2 | Two needed, two spare. Open since the first order (order list, “Already on hand”). 0.6 W instead of 0.25 W, same size |
