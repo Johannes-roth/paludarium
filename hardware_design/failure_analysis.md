@@ -289,7 +289,7 @@ Every assembly group has a board of its own, JST-XH cables connect them, 12 V an
 | FG42 | Reservoirs for RO water and fertilizer | put on the wrong base when refilling (inserted blind) | as FG39 | nobody | each reservoir fits only on its own base (E216, [reservoirs](../industrial_design/reservoirs.md)) | ok |
 | FG43 | K1 (polarity relay) or Q14 (its switch), stage 4 | stuck energized: Q14 shorted, contacts stuck | the Peltier heats whenever the firmware wants to cool, the water warms instead of cooling | firmware: heat sink cold instead of warm while cooling (plausibility check, stage 4, issue [#454](https://github.com/Johannes-roth/paludarium/issues/454)) | Peltier off, temperature warning (E162) | ok with the check in stage 4 (E273) |
 | FG44 | K1 or Q14, stage 4 | does not switch: coil open, Q14 or R75 open, D5 shorted | heating has no effect, cooling keeps working | firmware (“Heating has no effect”, [FW-D02](../software_design/requirements/firmware.md#fw-d02)) | heater (the Peltier only backs it up, FW-C04) | ok |
-| FG45 | K1, contacts, board K | open (burnt, loose screw in X38 or X39, cracked solder joint) | Peltier without current in both directions | firmware (heat sink not warm while cooling; temperature warning, E162) | none needed, nothing heats | ok |
+| FG45 | K1, contacts, relay breakout | open (burnt, loose screw in a terminal, cracked solder joint) | Peltier without current in both directions | firmware (heat sink not warm while cooling; temperature warning, E162) | none needed, nothing heats | ok |
 | FG46 | D5 (flyback diode K1) | open | voltage spike at switch-off of the coil, Q14 can break down: then FG43 or FG44 | as FG43, FG44 | as FG43, FG44 | ok |
 
 ---

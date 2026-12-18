@@ -18,10 +18,7 @@
     ],
     [
       "LP",
-      [
-        "K",
-        "G"
-      ]
+      "G"
     ]
   ],
   "zones": {
@@ -140,7 +137,7 @@
         "U13",
         "U14",
         "M3",
-        null,
+        "K1",
         "M5"
       ],
       [
@@ -172,18 +169,6 @@
         "X18",
         "X19",
         "X23"
-      ]
-    ],
-    "K": [
-      [
-        "X38",
-        "K1",
-        "X39"
-      ],
-      [
-        "X40",
-        null,
-        null
       ]
     ]
   },
@@ -622,18 +607,6 @@
       "type": "relay",
       "sub": "Peltier direction"
     },
-    "X38": {
-      "type": "terminal",
-      "sub": "12 V, Peltier −"
-    },
-    "X39": {
-      "type": "terminal",
-      "sub": "To the Peltier"
-    },
-    "X40": {
-      "type": "terminal",
-      "sub": "Direction, ground"
-    },
     "PELT": {
       "type": "peltier",
       "group": "G",
@@ -896,7 +869,7 @@
     {
       "from": "K1",
       "to": "PELT",
-      "label": "1.5 mm², directly in the screw terminal X39 of board K, thermal switch of the original in series",
+      "label": "1.5 mm², directly in the terminals A and B of the relay breakout, thermal switch of the original in series",
       "prio": "6"
     },
     {
