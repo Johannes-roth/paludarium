@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
-decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239, E241, E242, E249, E250, E272, E273]
+decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239, E241, E242, E249, E250, E272, E273, E275]
 ---
 # Watchdog and main switch
 
@@ -26,7 +26,7 @@ The firmware can hang, crash or be faulty, and a MOSFET can fail shorted (conduc
 [BC547 no. 1] ──────────── in series ─────────── [BC547 no. 2]
                                        │ pull the gate low = ON
                                        ▼
-12 V rail (20 A) ──► Main switch SUP53P06-20-E3 (P-channel, high side, pull-up at the gate = OFF)
+12 V rail (20 A) ──► Main switch G040P04T (P-channel, high side, pull-up at the gate = OFF)
                                        │
                                        ├─► F2 10 A → D4184 → polarity relay (E273) → Peltier
                                        ├─► F6 2 A  → D4184 → CO2 valve
@@ -54,13 +54,13 @@ For the main switch, low side does not work: it would cut off the ground of pump
 
 | Part | Choice | Notes |
 |---|---|---|
-| Switch | **Vishay SUP53P06-20-E3** (P-channel MOSFET, TO-220, through-hole, 60 V, max. 19.5 mΩ at −10 V and 25 mΩ at −4.5 V at the gate, gate ±20 V, junction at most 150 °C) (E112) | Available. Leads on the 2.54 mm pitch: 1 gate, 2 drain (tab), 3 source, confirm on the part. When switched on, approx. −10 V are at the gate, at the overvoltage limit of the power supply up to approx. −13 V, ±20 V are allowed |
+| Switch | **Goford G040P04T** (P-channel MOSFET, TO-220, through-hole, 40 V, max. 3.7 mΩ at −10 V and 5 mΩ at −4.5 V at the gate, gate ±20 V, junction at most 150 °C) (E275). On the breadboard the Vishay SUP53P06-20-E3 (E112) | Without a heat sink up to 11.2 A: approx. 0.7 W, approx. 35 K above the enclosure air. Soldered in for good when the power board is built. Leads on the 2.54 mm pitch: 1 gate, 2 drain (tab), 3 source, confirm on the part. When switched on, approx. −10 V are at the gate, at the overvoltage limit of the power supply up to approx. −13 V, ±20 V are allowed |
 | Cooling | **No heat sink up to Prio 4** (E112) | Up to approx. 5 A approx. 0.7 W loss, approx. 40 K above the air in the enclosure. From Prio 6 (heater, Peltier, up to approx. 11 A) it would be over 3 W, which only works with a heat sink or another type: decide again before Prio 6 ([open_questions](../project/open_questions.md)). The metal tab with the hole belongs to the package of the part and is at the switched 12 V output: it must not touch anything conductive |
 | Fail-safe | Pull-up resistor from gate to source (+12 V), 10 kΩ (E87) | Without an active signal the switch is **off** |
 | AND logic | **2× BC547** (NPN bipolar transistor, TO-92) in series between gate and ground, via 2.2 kΩ at the gate, each with base resistor and pull-down at the base, values in the [connection table](connection_table.md), group B (E82, E87, E210) | One controlled by the ESP32, one by the watchdog. Only if both conduct is the gate pulled low and the switch **on**. With the divider of 10 kΩ and 2.2 kΩ there are then approx. −9.8 V between gate and source, where roughly the datasheet value at −10 V applies (19.5 mΩ). A bipolar transistor switches via a small current into the base and conducts from approx. 0.7 V, so reliably at 3.3 V. A 2N7000 would be too marginal for this (V61) |
 | Soft start | 220 nF between gate and drain, 3.3 µF between gate and source (E87) | See below |
 
-**Short-circuit protection:** On a hard short circuit behind the main switch the power supply goes into hiccup before the branch fuse blows, the lockout after failed starts ends it (E141, E272). The branch fuses protect against an overload below the hiccup. The stretch between the input socket and the branch fuses, so also the main switch itself, has no fuse of its own (E49). It is protected by the current limiting of the power supply (hiccup mode, at most approx. 16–20 A) and is therefore rated for **20 A**. In the hiccup mode of the power supply the current flows only in bursts anyway. Whether the SUP53P06-20-E3 stays within its safe operating area here and when switching on into a short circuit is only estimated, not checked against the diagram in the datasheet (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), test in issue [#193](https://github.com/Johannes-roth/paludarium/issues/193)). That is why the firmware locks out after only a few failed starts in a row ([FW-S19](../software_design/requirements/firmware.md#fw-s19), E141). Make the terminals of the main switch accordingly too: soldered or screw terminal, no pin header ([power_supply](power_supply.md)).
+**Short-circuit protection:** On a hard short circuit behind the main switch the power supply goes into hiccup before the branch fuse blows, the lockout after failed starts ends it (E141, E272). The branch fuses protect against an overload below the hiccup. The stretch between the input socket and the branch fuses, so also the main switch itself, has no fuse of its own (E49). It is protected by the current limiting of the power supply (hiccup mode, at most approx. 16–20 A) and is therefore rated for **20 A**. In the hiccup mode of the power supply the current flows only in bursts anyway. Whether the G040P04T stays within its safe operating area here and when switching on into a short circuit is only estimated, not checked against the diagram in the datasheet (AA-04 in [15_review_protokoll](../archive/15_review_protokoll.md), test in issue [#193](https://github.com/Johannes-roth/paludarium/issues/193)). That is why the firmware locks out after only a few failed starts in a row ([FW-S19](../software_design/requirements/firmware.md#fw-s19), E141). Make the terminals of the main switch accordingly too: soldered or screw terminal, no pin header ([power_supply](power_supply.md)).
 
 **Current:** Up to Prio 4 at most approx. 5 A. From Prio 6 in summer usually approx. 7–9 A (Peltier and heater never run at the same time), in the worst case approx. 11.2 A (current demand in [power_supply](power_supply.md)). **Do not route over socket headers** (they are usually rated for only 3 A), but solder or use screw terminals.
 
@@ -203,7 +203,7 @@ This way a wet CO2 cable locks out only the CO2 valve, fogger and heater keep ru
 
 ## Open questions and tests
 
-Collected in [open_questions](../project/open_questions.md): “Main switch before Prio 6” under “Device and hardware”, the tests are GitHub issues with the label [`breadboard-test`](https://github.com/Johannes-roth/paludarium/issues?q=label%3Abreadboard-test) (among them the second look at the failure analysis).
+The type of the main switch for Prio 6 is decided (E275). The tests are GitHub issues with the label [`breadboard-test`](https://github.com/Johannes-roth/paludarium/issues?q=label%3Abreadboard-test) (among them the second look at the failure analysis).
 
 ## Rejected parts
 

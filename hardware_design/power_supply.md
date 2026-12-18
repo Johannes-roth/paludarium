@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Power supply with the external PSU, current demand of the 12 V rail and fusing of every branch with values, form factor and interaction with the PSU.
-decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234, E270, E272, E273]
+decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234, E270, E272, E273, E275]
 ---
 # Power supply
 
@@ -60,7 +60,7 @@ Maximum values per branch, measured at the 12 V input:
 
 - **Heater and Peltier never run at the same time** (interlock, [control](../software_design/firmware/control.md)). Peltier heating (stage 4) draws as much as cooling.
 - **The power supply is enough without load management:** Even the worst case stays below the rated current of 15 A (approx. 2.3 A reserve) and all the more below the overload limit of 105 % (15.75 A). It is also unlikely, because both dosing pumps rarely run at the same time as a fog session.
-- **Main switch (SUP53P06-20-E3, E112):** Up to Prio 4 at most approx. 5 A flow, that is approx. 0.7 W, without a heat sink approx. 40 K above the enclosure air. At 11.2 A (from Prio 6, warm part approx. 30 mΩ) it would be approx. 3.7 W, which only works with a heat sink. Decide again before Prio 6 ([open_questions](../project/open_questions.md), [watchdog_main_switch](watchdog_main_switch.md)).
+- **Main switch (Goford G040P04T, E275):** At 11.2 A (from Prio 6, worst case, warm part approx. 5.5 mΩ) approx. 0.7 W, without a heat sink approx. 35 K above the enclosure air. The SUP53P06-20-E3 on the breadboard manages only approx. 5 A without a heat sink, enough up to Prio 4 (E112).
 - **Cooling comes only later, but is planned in from the start:** power supply, input socket, fuses (10 A slot) and wiring are rated for the full build-out.
 - **Confirmed by the nameplates** ([fogger](actuators/fogger.md), [circulation_pump](actuators/circulation_pump.md), [cooling](actuators/cooling.md)): Mistflow 24 V / at most 1 A, circulation pump 5 V / at most 3 W, AQ-75C 75 W. The Mistflow does not need to be measured (E73).
 - **Measurements follow the checklists of the parts:** current of the matrix in [led_matrix](display_and_controls/led_matrix.md#checklist-on-the-module), coil current of the CO2 valve in [co2](actuators/co2.md#checks-on-the-set), current of the Peltier in [cooling](actuators/cooling.md#plan).
@@ -80,7 +80,7 @@ Input socket (wiring up to here and up to the branch fuses for 20 A)
    ├─ F1  3 A ──► 5 V buck (always on: ESP32, watchdog, sensors)
    │               ├─ F7 1 A F ──► U14 → D4184 (pull-up = default state on, E58) ► circulation pump
    │               └─ F8 2.5 A F ► matrix
-   └─ Main switch SUP53P06-20-E3
+   └─ Main switch G040P04T
          ├─ F2 10 A ──► D4184 → polarity relay (E273) → Peltier + fan
          ├─ F3  3 A ──► D4184 → heater
          ├─ F4  4 A ──► U13 → D4184 → boost 24 V → fogger
