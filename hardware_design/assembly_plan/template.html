@@ -425,7 +425,7 @@ function drawPart(n) {
     case "relay":
       s = `<rect width="${w}" height="${h}" rx="4" fill="var(--pcb-black)"/><rect x="${w/2-34}" y="10" width="68" height="${h-20}" rx="3" fill="var(--chip)"/>` +
         [0, 1, 2, 3].map(i => `<circle cx="${12 + i * (w - 24) / 3}" cy="${h - 6}" r="3" fill="var(--metal)"/><circle cx="${12 + i * (w - 24) / 3}" cy="6" r="3" fill="var(--metal)"/>`).join("") +
-        t(w/2, h/2 + 4, "Relay", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Changeover, socket 95.05", "lbl2"); break;
+        t(w/2, h/2 + 4, "Relay", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "2 changeover contacts", "lbl2"); break;
     case "gnd":
       s = `<rect width="${w}" height="${h}" rx="8" fill="none" stroke="var(--gnd)" stroke-width="1.5" stroke-dasharray="4 3"/>` +
         `<g stroke="var(--gnd)" stroke-width="2.2"><line x1="22" y1="14" x2="22" y2="24"/><line x1="10" y1="24" x2="34" y2="24"/><line x1="14" y1="30" x2="30" y2="30"/><line x1="18" y1="36" x2="26" y2="36"/></g>` +

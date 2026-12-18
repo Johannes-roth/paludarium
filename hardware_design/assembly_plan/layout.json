@@ -18,7 +18,10 @@
     ],
     [
       "LP",
-      "G"
+      [
+        "K",
+        "G"
+      ]
     ]
   ],
   "zones": {
@@ -137,7 +140,7 @@
         "U13",
         "U14",
         "M3",
-        "K1",
+        null,
         "M5"
       ],
       [
@@ -145,7 +148,7 @@
         "M2",
         "U11",
         "M4",
-        "M6"
+        null
       ]
     ],
     "G": [
@@ -169,6 +172,18 @@
         "X18",
         "X19",
         "X23"
+      ]
+    ],
+    "K": [
+      [
+        "X38",
+        "K1",
+        "X39"
+      ],
+      [
+        "X40",
+        null,
+        null
       ]
     ]
   },
@@ -603,13 +618,21 @@
       "type": "d4184",
       "sub": "Peltier"
     },
-    "M6": {
-      "type": "d4184",
-      "sub": "Relay coil K1"
-    },
     "K1": {
       "type": "relay",
       "sub": "Peltier direction"
+    },
+    "X38": {
+      "type": "terminal",
+      "sub": "12 V, Peltier −"
+    },
+    "X39": {
+      "type": "terminal",
+      "sub": "To the Peltier"
+    },
+    "X40": {
+      "type": "terminal",
+      "sub": "Direction, ground"
     },
     "PELT": {
       "type": "peltier",
@@ -692,7 +715,8 @@
     "Q10": "Q9",
     "Q12": "Q11",
     "Q13": "X23",
-    "X9": "U8"
+    "X9": "U8",
+    "Q14": "K1"
   },
   "aliases": [
     [
@@ -872,7 +896,7 @@
     {
       "from": "K1",
       "to": "PELT",
-      "label": "1.5 mm², directly in the terminals 11 and 21 of the socket of K1, thermal switch of the original in series",
+      "label": "1.5 mm², directly in the screw terminal X39 of board K, thermal switch of the original in series",
       "prio": "6"
     },
     {

@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-18
 
-- **Decided** (user, 18.12.2026, in the chat about the order of Prio 5 and 6): [E273](decisions.md), the Peltier changes direction over a polarity relay K1 (Finder 40.62 in socket 95.05, coil switched by a D4184 M6 on GPA4) instead of the BTS7960 H-bridge; M5 switches it on and off in both directions, unpowered K1 cools. Dropped: BTS7960, U19, C19, C20, R57, R59, issue #205; GPA5 is spare. Changed: [connection table](../hardware_design/connection_table.md) (G37–G46, new G51, X37 2-pin), [failure analysis](../hardware_design/failure_analysis.md) (FG20, FG21, new FG43–FG46), [cooling](../hardware_design/actuators/cooling.md), the overviews, FW-C02, FW-C04, the [order list](../hardware_design/procurement/order_list.md) and the assembly plan; V20, E28, E40, E97 and E271 carry a note.
+- **Decided** (user, 18.12.2026, in the chat about the order of Prio 5 and 6): [E273](decisions.md), the Peltier changes direction over a polarity relay K1 (Finder 40.62 on a small relay board K with screw terminals X38–X40, coil switched by a BC547 Q14 on GPA4) instead of the BTS7960 H-bridge; M5 switches it on and off in both directions, unpowered K1 cools. Dropped: BTS7960, U19, C19, C20, R57, R59, issue #205; GPA5 is spare. Changed: [connection table](../hardware_design/connection_table.md) (G37–G46, new G51, X37 2-pin, new board K), [failure analysis](../hardware_design/failure_analysis.md) (FG20, FG21, new FG43–FG46), [cooling](../hardware_design/actuators/cooling.md), the overviews, FW-C02, FW-C04, the [order list](../hardware_design/procurement/order_list.md) and the assembly plan; V20, E28, E40, E97 and E271 carry a note.
 
 ## 2026-12-17
 

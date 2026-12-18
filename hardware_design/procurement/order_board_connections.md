@@ -57,4 +57,4 @@ The order of the order list stays unchanged, these points of it no longer apply 
 
 - **X15, X16** are Goobay 11135 instead of Switchcraft 721A (above), the 721A stay as spares.
 - **X17** is no JST-XH plug any more (rows “Crimping tool for JST-XH” and “External cables and mating connectors”), but the barrel socket above.
-- **X22** (in “External cables and mating connectors”) is dropped: the Peltier cable goes directly into the screw terminals of the socket of the polarity relay K1 (E273).
+- **X22** (in “External cables and mating connectors”) is dropped: the Peltier cable goes directly into the screw terminal X39 of the relay board K (E273).

@@ -89,7 +89,7 @@ inline constexpr int kFogger = 1;
 inline constexpr int kCirculationPumpOff = 2;
 // G37 · Prio 6 · GPA3 · Output · Peltier on, gate (M5), both directions (E273), without signal: R56 → off
 inline constexpr int kPeltierCool = 3;
-// G39 · Prio 6 · GPA4 · Output · Peltier direction: relay K1 over M6, High = heat (stage 4, E273), without signal: R58 → cool
+// G39 · Prio 6 · GPA4 · Output · Peltier direction: relay K1 over Q14, High = heat (stage 4, E273), without signal: R58 → cool
 inline constexpr int kHBridgeHeat = 4;
 // G40 · Prio 6 · GPA5 · Output · spare (E273), held Low, without signal: nothing hangs on it
 inline constexpr int kHBridgeEnable = 5;
