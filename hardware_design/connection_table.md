@@ -552,7 +552,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | K1 | Polarity relay Peltier | Finder 40.62.9.012.0000 (2 changeover contacts, 10 A, coil 12 V DC, 220 Ω, 0.65 W), replacement 40.52.9.012.0000 (8 A, same pins) | THT, 5.0 mm pitch, on the relay breakout | 6 | E273. Unpowered = cooling. Drill the holes open to 1.5 mm: the pins sit on a 5.0 mm grid, the perfboard has 5.08 mm (at most 0.2 mm off from the middle) |
 | Q14 | Switch relay coil | BC547 | TO-92 | 6 | E273, on the relay breakout |
 | R75 | Base resistor Q14 | 1 kΩ | 0.25 W | 6 | E273, on the relay breakout |
-| – | Relay breakout | Piece of perfboard approx. 4 × 3.2 cm with K1, Q14, R75, R58, D5 and a row of six screw terminals `+12V`, `PELT−`, A, B, DIR, GND along one edge: 3× Molex 39544-3002 (2-pin, 5.08 mm, black, 15 A, AWG 22–12), lined up. Screwed onto the plate of the loads with spacers like a module, no board of its own (user, 18.12.2026) | Breakout board | 6 | E273. Its terminals are module terminals: the cores and wires end there as at the D4184 |
+| – | Relay breakout | Piece of perfboard approx. 4 × 3.2 cm with K1, Q14, R75, R58, D5 and a row of six screw terminals `+12V`, `PELT−`, A, B, DIR, GND along one edge: 3× Molex 39544-3002 (2-pin, 5.08 mm, black, 15 A, AWG 22–12), lined up, or one two-level terminal Phoenix MKKDSN 1,5/3-5,08 (1726066, 2 levels of 3, 5.08 mm, 13.5 A, up to 1.5 mm²) beside the end of K1, which makes the breakout approx. a quarter smaller. Both are ordered, the user picks when building (user, 18.12.2026). Screwed onto the plate of the loads with spacers like a module, no board of its own (user, 18.12.2026) | Breakout board | 6 | E273. Its terminals are module terminals: the cores and wires end there as at the D4184 |
 | D5 | Flyback diode K1 | 1N4007 | DO-41 | 6 | E273, on the relay breakout. From the spares of D4 |
 | R38, R39, R55, R56 | Pull-down at the module terminal | 10 kΩ | 0.25 W | 2, 3, 6, 6 | E94 |
 | R58 | Base pull-down Q14 | 10 kΩ | 0.25 W | 6 | E273, on the relay breakout: on the side that receives the line (E229) |
@@ -730,7 +730,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | 3 | SDA | GPIO4 (bus 2) | U9 SDA | C07 |
 | 4 | SCL | GPIO5 (bus 2) | U9 SCL | C08 |
 
-**X28 · C ↔ G, 8-pin:** From board G one core each goes to the TRIG terminal of the module (E122).
+**X28 · C ↔ G, 8-pin:** From board G one core each goes to the TRIG terminal of the module (E122). Pin 7 is spare since E273 (the H-bridge needed it): when board C or G is laid out again, X28 can become 7-pin and save one pin width on both boards (user, 18.12.2026). Built as it is, it stays 8-pin, because header and plug are on hand.
 
 | Pin | Signal | Board C | Board G | No. |
 |---|---|---|---|---|
