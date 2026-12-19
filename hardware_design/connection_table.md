@@ -460,7 +460,7 @@ All sensors except the level sensors run on `+3V3`, so that their levels match t
 | U8 | RTC | Adafruit DS3231 Precision RTC, STEMMA QT (5188), with CR1220 | Module | 2 | E119. Replacement: Adafruit 3013 (same chip, same pins) |
 | X9 | RTC slot | Socket header with 8 poles, matching the module (all pins plugged so that it sits firmly) | THT | 2 | |
 | U9 | Light sensor | Adafruit VEML7700 Lux Sensor (4162), plugged into a socket header 1 × 4 on board E | Module | 2 | E93, E229 |
-| U10 | Conductivity | Atlas EZO-EC on the Electrically Isolated EZO Carrier Board (Gen 2, 56.2 × 32 mm, four standoffs and screws #4-40), mini conductivity probe K 1.0 on its SMA socket, bought singly | Module | 5 | E69, on the plate of the sensors (E229) |
+| U10 | Conductivity | Atlas Mini Conductivity K 1.0 Kit, bought singly: EZO-EC on the Electrically Isolated EZO Carrier Board **Gen 2** (56.2 × 32 mm, female SMA, four standoffs 11 mm and screws #4-40, not M3), mini probe ENV-20-EC-K1.0 (approx. 1 m cable, male SMA) | Module | 5 | E69, on the plate of the sensors (E229) |
 | X11 | EZO connector | JST-XH pin header 4-pin on board C, JST-XH pin header 5-pin for the carrier board (soldered into its open holes), cable with 4 cores | THT | 5 | E229, F06 |
 | – | Level sensor (2×) | DFRobot SEN0205 (sensor with adapter U17, U18) | Kit | 4 | |
 | U17, U18 | Adapter level sensor | Adapter board of the SEN0205, part of the kit | Module | 4 | On the plate of the sensors, the sensor goes outside on its cable (E229) |
@@ -816,6 +816,16 @@ First build and test with the supplied cables (Dupont sockets on pin headers), t
 | 3 | SCL | GPIO5 (bus 2) | U13, U14 SCL | C08 |
 | 4 | SDA | GPIO4 (bus 2) | U13, U14 SDA | C07 |
 
+**X11 · board C → carrier board of the EZO-EC, 4-pin to 5-pin:** The cable is not 1:1 (R5-03 in [conductivity](sensors/conductivity.md#review-of-the-connections-229)). At the carrier board pin 1 of the 5-pin JST-XH header sits in the hole RX, its pin 5 in the hole VCC (holes on the board in the order VCC, OFF, GND, TX, RX, datasheet Gen 2 V1.6, page 4). OFF gets no core.
+
+| Board C pin | Signal | Carrier board pin | Hole | No. |
+|---|---|---|---|---|
+| 1 | GND | 3 | GND | F06 |
+| 2 | `+3V3` | 5 | VCC | F06 |
+| 3 | SDA | 2 | TX (SDA) | F06, C07 |
+| 4 | SCL | 1 | RX (SCL) | F06, C08 |
+| – | – | 4 | OFF, open (1 MΩ pull-up on the board) | F06 |
+
 For the order list: XH pin headers and pre-crimped XH cables (2- to 8-pin, black if possible), plus pre-crimped PH2.0 cables 3-pin for the DFRobot parts. The Adafruit 4965 has a pin header, there a 3-pin Dupont socket for the final assembly (step 4). XH (2.50 mm) fits up to 8 poles into the 2.54 mm perfboard (tried by the user, 04.12.2026). Not affected: power over pluggable terminals (E49, E271), barrel connectors on the enclosure (E80), power supply (E81), HUB75 (E90), fan (E98) and modules that plug directly onto a board.
 
 ## Current budget
@@ -828,7 +838,7 @@ What the circuit requires from the firmware is in the [firmware requirements](..
 
 ## Checks during assembly
 
-The checks for this table are GitHub issues with the label [`breadboard-test`](https://github.com/Johannes-roth/paludarium/issues?q=label%3Abreadboard-test), those for the matrix in [led_matrix](display_and_controls/led_matrix.md). The most important ones before switching on for the first time: variant, pinout and revision of the DevKitC (N16R8 without “V”, on the clone 44 pins in the right order, position of the RGB LED, solder jumper USB–5 V open, see group C), resistance TRIG–GND on every D4184 module, pinout of every BC547 (C-B-E), notch of every IC in its socket (ATtiny, MCP23017, 74HCT245, E158), address of the two INA219 (resolder U14 to 0x41), EZO-EC switched to I²C (F06). Before two boards are connected for the first time: every board connector pin by pin against its table in “Boards”, no continuity between `+5V`, `+3V3` and GND (E229). At the first test under full load feel the traces above 1 A after approx. 30 min (E229). To program over USB, plug in the power supply (A09).
+The checks for this table are GitHub issues with the label [`breadboard-test`](https://github.com/Johannes-roth/paludarium/issues?q=label%3Abreadboard-test), those for the matrix in [led_matrix](display_and_controls/led_matrix.md). The most important ones before switching on for the first time: variant, pinout and revision of the DevKitC (N16R8 without “V”, on the clone 44 pins in the right order, position of the RGB LED, solder jumper USB–5 V open, see group C), resistance TRIG–GND on every D4184 module, pinout of every BC547 (C-B-E), notch of every IC in its socket (ATtiny, MCP23017, 74HCT245, E158), address of the two INA219 (resolder U14 to 0x41), EZO-EC switched to I²C (F06), the cable X11 pin by pin against F06 (it is not 1:1, R5-03 in [conductivity](sensors/conductivity.md#review-of-the-connections-229)). Before two boards are connected for the first time: every board connector pin by pin against its table in “Boards”, no continuity between `+5V`, `+3V3` and GND (E229). At the first test under full load feel the traces above 1 A after approx. 30 min (E229). To program over USB, plug in the power supply (A09).
 
 ## Sources
 

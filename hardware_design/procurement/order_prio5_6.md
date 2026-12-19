@@ -54,17 +54,18 @@ Upload [`octopart/digikey_cart_prio5_6.csv`](octopart/digikey_cart_prio5_6.csv) 
 - **Fuse holder of F2:** among the eight from RS (order list). For F2 the check of issue [#202](https://github.com/Johannes-roth/paludarium/issues/202) applies.
 - **X11, X37:** JST-XH headers, housings and contacts from the JTAREA set, crimping tool on hand.
 - **X20:** socket for the heater, not ordered, comes with the heater (below, “Later”): the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. X20 is a socket with a **plastic** body ([connection table](../connection_table.md), group G): the Goobay 11135 (zinc body) and the Switchcraft 721A (metal sleeve and nut) on hand only once the open question “Enclosure material and DC barrel sockets” ([open_questions](../../project/open_questions.md)) is answered, else a plastic one is ordered with the heater.
-- **Calibration solution:** on hand (order list), the solution of the user's Milwaukee EC handheld meter, value not known yet. The EZO-EC calibrates with any value (`Cal,n`, [conductivity](../sensors/conductivity.md)): read the value off the bottle **before ordering**. Handheld EC meters usually use 1413 µS/cm, close to the water of the tank (approx. 200–1000 µS/cm). If the bottle says something far above (e.g. 12,880 µS/cm), a 1413 µS/cm solution goes into this order, so that nothing has to be ordered later.
+- **Calibration solution:** on hand (order list), the solution of the user's Milwaukee EC handheld meter, 1413 µS/cm (user, 19.12.2026). The EZO-EC calibrates with any value (`Cal,n`, [conductivity](../sensors/conductivity.md)), but the tank water will be approx. 150–300 µS/cm, far below: a low one in that range comes later (below, “Later”).
 - **Perfboard** for the relay breakout: on hand. Its **spacers** come with the enclosure and mounting (order list, “Later”).
 - **Drill bit approx. 1.5 mm** for the pins of K1 and the headers of X34, X35: from the workshop (order list, “Not ordered, from the workshop”).
 
 ## Later, not in this order
 
-This order is DigiKey and the carrier board only (user, 19.12.2026). For Prio 6 still to order:
+This order is DigiKey and the carrier board only (user, 19.12.2026). Still to order, for Prio 6 and the low calibration solution of Prio 5:
 
 | What | Qty | Where | approx. | Note |
 |---|---|---|---|---|
 | **Cooler DYT AQ-75C** (Peltier element, heat sink and original fan inside) | 1 | Shop in Taiwan (approx. €130) or Singapore (approx. €156), plus shipping, customs, import VAT | €130–156 | [cooling](../actuators/cooling.md). The supplied power supply is not used, the 110 V of the Taiwan version does not matter |
 | **Heater Nissō Super Mini 20 W** (1 spare, E270) | 2 | Japan (e.g. Monotaro, Rakuten) | ¥4,000 each | [heating](../actuators/heating.md). Plus shipping and 19 % import VAT. Nissō or the MINEHO from the USA: decided when it is ordered |
 | **Stranded wire 1.5 mm²**, red and black | 1 set | Amazon, like the 2.5 mm² of the first order | approx. €10 | Peltier branch G38, G43–G45, X35 cable, the 6.5 A on the copper side of the relay breakout (E273) |
+| **Low EC calibration solution** (Prio 5) | 1 | with the next order that fits (e.g. Amazon, aquarium or lab supply) | | In the range of the tank, approx. 150–300 µS/cm, or 84 µS/cm (user, 19.12.2026): the 1413 µS/cm on hand lies far above the water ([conductivity](../sensors/conductivity.md)) |
 | **Fan Noctua NF-A12x25 PWM** | 1 | Amazon or Noctua shop | approx. €30 | Only **after the AQ-75C has arrived** and the size of its fan is measured (“approx. 120 mm” in [cooling](../actuators/cooling.md)) |
