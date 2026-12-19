@@ -102,7 +102,7 @@
     "G"
    ],
    "carries": "`+12V_F5` for U12, `+12V_F2` for the fan, power ground (pluggable terminal, E271)",
-   "pulled": "Dosing pumps off (no 6 V), fan stops. The Peltier on M5 can keep running without the fan, the thermal switch of the original stays in series (G38), R62 reads no tach pulses"
+   "pulled": "Dosing pumps off (no 6 V), fan stops. The Peltier on M5 does not go off by itself: R62 reads no tach pulses, then the firmware switches it off (FW-S38)"
   }
  },
  "priorities": {
@@ -176,7 +176,7 @@
   },
   {
    "net": "`CO2−`, `FOG_GND`, `HEATER−`, `PELT−`, `CIRC−`",
-   "what": "**switched negatives** behind a D4184 (CO2 valve, boost with fogger, heater, Peltier in stage 3, circulation pump). When off they sit at approx. +12 V or +5 V relative to GND",
+   "what": "**switched negatives** behind a D4184 (CO2 valve, boost with fogger, heater, Peltier, circulation pump). When off they sit at approx. +12 V or +5 V relative to GND",
    "source": "OUT− of the D4184",
    "fuse": "–"
   }
@@ -2140,7 +2140,7 @@
    "part": "Polarity relay Peltier",
    "value": "Omron G2RL-2 DC12 (2 changeover contacts, 8 A up to 70 °C, coil 12 V DC, 360 Ω, 0.4 W, 29 × 12.7 × 15.7 mm), replacement Finder 40.62.9.012.0000 (10 A, same pins, approx. 25 mm high)",
    "form_factor": "THT, 5.0 mm pitch, on the relay breakout",
-   "note": "E273. Unpowered = cooling. Pins (bottom view): coil A1 and A2 at the narrow end, then 12/22 (NC) at 15 mm, 11/21 (common) at 20 mm, 14/24 (NO) at 25 mm, rows 7.5 mm apart (pin names as in the KiCad footprint `Relay_DPDT_Omron_G2RL-2`, the same positions as the Finder 40.52/40.62). Drill the holes open to 1.5 mm: the pins sit on a 5.0 mm grid, the perfboard has 5.08 mm (at most 0.2 mm off from the middle)",
+   "note": "E273. Unpowered = cooling. Pins (bottom view): coil A1 and A2 at the narrow end, then 12/22 (NC) at 15 mm, 11/21 (common) at 20 mm, 14/24 (NO) at 25 mm, rows 7.5 mm apart (pin names as in the KiCad footprint `Relay_DPDT_Omron_G2RL-2`, positions checked against the drawing in the Omron datasheet on 19.12.2026, the same as the Finder 40.52/40.62). Drill the holes open to 1.5 mm: the pins sit on a 5.0 mm grid, the perfboard has 5.08 mm (at most 0.2 mm off from the middle)",
    "prio": "6",
    "group": "G",
    "board": "LP",
@@ -2221,9 +2221,9 @@
    "label": "Fan",
    "ref": "X23",
    "part": "Fan",
-   "value": "Fan pin header 4-pin with guide (PC standard, 2.54 mm)",
+   "value": "Fan pin header 4-pin with guide (PC standard, 2.54 mm), Molex 47053-1000",
    "form_factor": "THT",
-   "note": "E98",
+   "note": "E98. If there is a plastic peg on its underside, cut it off or drill a hole for it",
    "prio": "6",
    "group": "G",
    "board": "G",
@@ -3904,7 +3904,7 @@
    "prio": "4",
    "group": "",
    "carries": "`+12V_F5` for U12, `+12V_F2` for the fan, power ground (pluggable terminal, E271)",
-   "pulled": "Dosing pumps off (no 6 V), fan stops. The Peltier on M5 can keep running without the fan, the thermal switch of the original stays in series (G38), R62 reads no tach pulses",
+   "pulled": "Dosing pumps off (no 6 V), fan stops. The Peltier on M5 does not go off by itself: R62 reads no tach pulses, then the firmware switches it off (FW-S38)",
    "pin_table": [
     {
      "pin": "1",
@@ -3963,7 +3963,7 @@
    "prio": "4",
    "group": "",
    "carries": "`+12V_F5` for U12, `+12V_F2` for the fan, power ground (pluggable terminal, E271)",
-   "pulled": "Dosing pumps off (no 6 V), fan stops. The Peltier on M5 can keep running without the fan, the thermal switch of the original stays in series (G38), R62 reads no tach pulses",
+   "pulled": "Dosing pumps off (no 6 V), fan stops. The Peltier on M5 does not go off by itself: R62 reads no tach pulses, then the firmware switches it off (FW-S38)",
    "pin_table": [
     {
      "pin": "1",
@@ -9481,7 +9481,7 @@
    "wiring": "to the screw terminals of the adapter U16",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "Stage 3. DS18B20 in a stainless sleeve with cable (DFRobot DFR0198), with thermal paste and a clamp on the base of the heat sink, not at the tips of the fins; how fast it reacts is checked at the reference measurement of stage 3",
+   "remarks": "Stage 3. DS18B20 in a stainless sleeve with cable (DFRobot DFR0198), with thermal paste and a clamp on the base of the heat sink, not at the tips of the fins; how fast it reacts is checked at the reference measurement of stage 3. **Check the wire colors before connecting:** there are two variants, yellow is data in one (red VCC, black GND, wiki of DFRobot) and GND in the other",
    "parts": [
     "T3",
     "U16"
@@ -10889,7 +10889,7 @@
    "wiring": "On the breakout wire 1.5 mm² on the copper side; the Peltier cable directly in the terminals A and B",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "E273. A thermal switch of the original stays in series ([cooling](actuators/cooling.md)). Which lead goes to A is set at the reference measurement: the one that cools with K1 unpowered",
+   "remarks": "E273. A thermal switch of the original, if there is one, stays in series ([cooling](actuators/cooling.md)). Which lead goes to A is set at the reference measurement: the one that cools with K1 unpowered. Label this lead and the terminal “A”. **After every work on the leads a function test:** within a few minutes the pipes get cold and the heat sink warm. Swapped, the cooler heats the water (FG47)",
    "parts": [
     "K1",
     "PELT"
