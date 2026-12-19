@@ -32,9 +32,9 @@ decisions: [E35, E69, E179]
 | Supply | **3.3 V** | The I²C levels of the EZO board follow its supply, and the ESP32 does not tolerate 5 V on its pins |
 | Galvanic isolation | Through the isolated carrier board | Protects against interference via the common ground (see Findings) |
 | Calibration | Stored by the EZO board itself, also after a power loss. The dry calibration always comes first (`Cal,dry`, needed only once), then a single point with any value (`Cal,n`), two points (`Cal,low,n`, `Cal,high,n`) are possible. The temperature compensation is 25 °C by default and is not kept after a power loss. If the solution is not within 5 °C of 25 °C, calibrate to the value from the table on the bottle ([Sources](#sources)) | Dry, then one point with 1413 µS/cm, close to our own range, guided in the web app (E54, E179). During the calibration the firmware sends no water temperature, after every start it sends it again. A calibration solution is on hand ([order list](../procurement/order_list.md), “Already on hand”) |
-| Price | approx. €200 at sensorsandprobes.com (Netherlands) | Whether VAT is included, check at checkout |
+| Price | The kit is not available as a kit any more (user, 19.12.2026): the same parts singly, EZO-EC €67.45 and probe €128.93 at DigiKey, carrier board €32.95 at sensorsandprobes.com, without the 3 m SMA extension ([order Prio 5 and 6](../procurement/order_prio5_6.md)) | The probe has approx. 1 m cable per Atlas (older datasheets 45 cm) |
 
-**Fallback,** if the Atlas kit is no longer available: SEN0451 + ADS1115 module DFR0553 + analog isolator DFR0504 (prices and note on the 5.0 V supply of the isolator in V49). The PT1000 of the probe does not have to be used then.
+**Fallback,** if the Atlas parts are no longer available: SEN0451 + ADS1115 module DFR0553 + analog isolator DFR0504 (prices and note on the 5.0 V supply of the isolator in V49). The PT1000 of the probe does not have to be used then.
 
 The rejected DFRobot solution (V49), the EC sensors looked at and the comparison between Atlas and DFRobot are in the [archive](../../archive/09_sensorik_recherche.md#leitwert-ec).
 
