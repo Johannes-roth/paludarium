@@ -4823,7 +4823,7 @@
    "form_factor": "TO-92",
    "prio": "6",
    "prio_text": "6",
-   "note": "E273, on the relay breakout",
+   "note": "E273, on the relay breakout. **Solder it in only in stage 4** (E273 (5)): until then K1 cannot be energized",
    "group": "G",
    "ref": "Q14"
   },
@@ -11031,7 +11031,7 @@
    "wiring": "X28, X37, one core into the terminal DIR (E122)",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R58 (10 kΩ) base → GND (power ground, on the relay breakout): without a signal K1 stays unpowered and the Peltier cools. The firmware changes it only while the Peltier is off (E273). Used from stage 4",
+   "remarks": "R58 (10 kΩ) base → GND (power ground, on the relay breakout): without a signal K1 stays unpowered and the Peltier cools. The firmware changes it only while the Peltier is off (E273). Used from stage 4, Q14 is soldered in only then (E273 (5))",
    "parts": [
     "K1",
     "U5",

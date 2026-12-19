@@ -105,13 +105,13 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 ### Stage 3: Convert and install the cooler
 
 - Convert the AQ-75C following the conversion plan in [cooling](../hardware_design/actuators/cooling.md#plan): before that, run it once in its original state as a reference, original controller out, Noctua fan in, cold block and heat sink into our own enclosure.
-- **Cooling only.** The Peltier is switched on and off via a D4184 on F2 (E97), the polarity relay stays unpowered (E273). Whether 3.3 V at the gate is enough is open ([open_questions](open_questions.md)).
+- **Cooling only.** The Peltier is switched on and off via a D4184 on F2 (E97), the polarity relay stays unpowered, its Q14 is not soldered in yet (E273). Whether 3.3 V at the gate is enough is open ([open_questions](open_questions.md)).
 - The cooler cools in summer, the Nissō heats in winter. Both work alternately and never at the same time.
 - Fan control, heat-sink sensor and tach monitoring already belong to this stage ([cooling](../hardware_design/actuators/cooling.md), “Electrics”).
 
 ### Stage 4: Heating by reversing the polarity (optional)
 
-- Take the polarity relay into use (E273) and test heating by reversing the polarity ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)).
+- Solder in Q14 and take the polarity relay into use (E273) and test heating by reversing the polarity ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)).
 - **If the heating power is enough, the Nissō can come out again.** Then there is one part less in the tank.
 - **Probably the riskiest topic in the project:**
   - There is no manufacturer approval for heating mode.
