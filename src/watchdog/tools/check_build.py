@@ -173,7 +173,7 @@ def expected_wdtcr(requirements):
 
 
 def parse_disassembly(text):
-    """[(function, address, mnemonic, operands)] from avr-objdump -d."""
+    """[(function, address, mnemonic, operands)] from avr-objdump -dz."""
     function = None
     out = []
     for line in text.splitlines():
@@ -331,8 +331,9 @@ def check_start_code(insns):
         return ["WD-13: the start code does not call main()"]
     function, address, mnemonic, operands = insns[at]
     return ["WD-13, WD-10: \"%s\" at 0x%x in %s runs before main() and is not "
-            "the start code of avr-libc (a constructor or code in .init0 to "
-            ".init8?)" % (("%s %s" % (mnemonic, operands)).strip(), address,
+            "the start code of avr-libc (a constructor, code in .init0 to "
+            ".init8, or another version of avr-gcc: compare the block from "
+            "there with START_INIT and START_BLOCKS)" % (("%s %s" % (mnemonic, operands)).strip(), address,
                           function)]
 
 
@@ -402,10 +403,11 @@ def check(objdump, elf, lfuse, hfuse, efuse, requirements_path):
     if elf is None:
         return errors
     try:
-        text = subprocess.run([objdump, "-d", elf], check=True,
+        # -z: without it objdump leaves out longer runs of nop.
+        text = subprocess.run([objdump, "-dz", elf], check=True,
                               capture_output=True, text=True).stdout
     except (OSError, subprocess.CalledProcessError) as e:
-        raise CheckError("%s -d %s failed: %s" % (objdump, elf, e))
+        raise CheckError("%s -dz %s failed: %s" % (objdump, elf, e))
     errors += check_disassembly(text, expected_wdtcr(requirements))
     return errors
 
@@ -528,7 +530,7 @@ def run_script(tmp, fuses, text=None):
             f.write(text)
         objdump = os.path.join(tmp, "objdump")
         with open(objdump, "w", encoding="utf-8") as f:
-            f.write("#!/bin/sh\ncat '%s'\n" % listing)
+            f.write("#!/bin/sh\n[ \"$1\" = -dz ] && cat '%s'\n" % listing)
         os.chmod(objdump, 0o755)
         args += ["--objdump", objdump, "--elf", "unused.elf"]
     return subprocess.run(args, capture_output=True).returncode
@@ -699,6 +701,9 @@ def self_test():
         ("call in .init8", disasm(start=CLEAR_BSS + ["early:", "rcall .+400"]), False),
         ("changed start code",
          disasm(init=INIT_CODE[:-1] + ["out 0x18, r28"]), False),
+        ("start code cut short", disasm(init=INIT_CODE[:-1]), False),
+        ("block cut short", disasm(start=CLEAR_BSS[:-1]), False),
+        ("nop in .init3", disasm(start=["nop "] * 16 + CLEAR_BSS), False),
         ("reset vector to another function", disasm(reset="rjmp\t.+62     "), False),
         ("no jump at the reset vector", disasm(reset="nop\t        "), False),
     ]
