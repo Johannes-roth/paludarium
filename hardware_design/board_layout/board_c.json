@@ -3,7 +3,7 @@
  "board": "C",
  "perfboard": "eplzon_full",
  "title": "Board C · controller board (draft)",
- "assumptions": ["Piezo 12 V stage (E85): space planned, parts marked “option”, not soldered until the alarm test in the enclosure asks for it.", "EZO-EC on the 3.3 V of the DevKitC (E229 (7)): no regulator of its own on board C.", "R73 and R74 have their place, soldered only after measuring (C07)."],
+ "assumptions": ["EZO-EC on the 3.3 V of the DevKitC (E229 (7)): no regulator of its own on board C.", "R73 and R74 have their place, soldered only after measuring (C07)."],
  "parts": {
   "U4": {"fp": "devkitc_s3_clone", "value": "ESP32-S3-DevKitC-1 N16R8 (clone)", "prio": "1", "note": "Plugged into two socket headers 1 × 22. Wires under the module are soldered while it is out."},
   "U5": {"fp": "dip28_socket", "value": "MCP23017-E/SP in a 28-pin socket", "prio": "2", "note": "Notch to the right, as drawn; the white dot is pin 1."},
@@ -54,21 +54,12 @@
   "C11": {"fp": "c_c320", "value": "10 nF (KEMET C320)", "prio": "2"},
   "C12": {"fp": "c_c320", "value": "10 nF (KEMET C320)", "prio": "2"},
   "C13": {"fp": "c_c320", "value": "10 nF (KEMET C320)", "prio": "2"},
-  "D1": {"fp": "d_do41", "value": "1N5819", "prio": "2"},
   "D2": {"fp": "d_do35", "value": "BAT85", "prio": "4"},
-  "D3": {"fp": "d_do35", "value": "BAT85", "prio": "4"},
-  "Q6": {"fp": "to92", "value": "BC557B", "prio": "Option"},
-  "Q7": {"fp": "to92", "value": "BC547B", "prio": "Option"},
-  "R31": {"fp": "r_axial", "value": "100 Ω 1 W (FMP100)", "prio": "Option"},
-  "R32": {"fp": "r_axial", "value": "10 kΩ", "prio": "Option"},
-  "R33": {"fp": "r_axial", "value": "10 kΩ", "prio": "Option"},
-  "R34": {"fp": "r_axial", "value": "10 kΩ", "prio": "Option"},
-  "R35": {"fp": "r_axial", "value": "100 kΩ", "prio": "Option"},
-  "P12": {"fp": "pad", "value": "`+12V_F1` from F1 on the power board (soldered wire, E229)", "prio": "Option", "not_in_table": true}
+  "D3": {"fp": "d_do35", "value": "BAT85", "prio": "4"}
  },
  "nets": {
-  "GND": {"pins": ["U4.J1-22", "U4.J3-1", "U5.10", "U5.15", "U5.16", "U5.17", "X31.1", "X25.1", "X26.1", "X27.2", "X6.1", "X10.1", "X28.1", "X29.1", "X7.3", "X8.3", "X12.3", "X13.3", "X14.3", "X11.1", "X32.2", "X33.2", "U8.GND", "C8.2", "C11.2", "C12.2", "C13.2", "C15.2", "C16.2", "C17.2", "R8.2", "R64.2", "R66.2", "Q7.E", "R35.2"], "optional": ["U4.J3-21", "U4.J3-22"], "rows": ["A07", "C04", "E01", "F03", "F05", "F06", "F07"], "current_a": 0.6, "what": "Signal ground, from the power board over X31 and X25"},
-  "+5V": {"pins": ["X31.2", "U4.J1-21", "X27.1", "R67.1", "R68.1", "D1.A"], "rows": ["A09", "D17", "E06", "F07", "F08"], "current_a": 0.6, "what": "5 V from the power board over X31"},
+  "GND": {"pins": ["U4.J1-22", "U4.J3-1", "U5.10", "U5.15", "U5.16", "U5.17", "X31.1", "X25.1", "X26.1", "X27.2", "X6.1", "X10.1", "X28.1", "X29.1", "X7.3", "X8.3", "X12.3", "X13.3", "X14.3", "X11.1", "X32.2", "X33.2", "U8.GND", "C8.2", "C11.2", "C12.2", "C13.2", "C15.2", "C16.2", "C17.2", "R8.2", "R64.2", "R66.2"], "optional": ["U4.J3-21", "U4.J3-22"], "rows": ["A07", "C04", "E01", "F03", "F05", "F06", "F07"], "current_a": 0.6, "what": "Signal ground, from the power board over X31 and X25"},
+  "+5V": {"pins": ["X31.2", "U4.J1-21", "X27.1", "R67.1", "R68.1", "R29.1"], "rows": ["A09", "D17", "E06", "F07", "F08"], "current_a": 0.6, "what": "5 V from the power board over X31"},
   "+3V3": {"pins": ["U4.J1-1", "U5.9", "C8.1", "R18.1", "R19.1", "R73.1", "R74.1", "R21.1", "R22.1", "R23.1", "R36.1", "R37.1", "R62.1", "R69.1", "R70.1", "R71.1", "R72.1", "X27.5", "X11.2", "X32.1", "X33.1", "U8.VIN"], "optional": ["U4.J1-2"], "rows": ["A10", "C01", "F04", "F06"], "current_a": 0.5, "what": "3.3 V from the regulator of the DevKitC"},
   "SDA1": {"pins": ["U4.J1-12", "U5.13", "R18.2"], "rows": ["C02"], "what": "I²C bus 1, GPIO8"},
   "SCL1": {"pins": ["U4.J1-15", "U5.12", "R19.2"], "rows": ["C03"], "what": "I²C bus 1, GPIO9"},
@@ -89,7 +80,6 @@
   "M_R1": {"pins": ["U4.J3-2", "X26.8"], "rows": ["D01"], "what": "Matrix R1, GPIO43"},
   "M_G1": {"pins": ["U4.J3-14", "X27.3"], "rows": ["D02"], "what": "Matrix G1, GPIO0"},
   "M_B1": {"pins": ["U4.J3-15", "X27.4"], "rows": ["D03"], "what": "Matrix B1, GPIO45"},
-  "PIEZO_D1": {"pins": ["D1.K", "R29.1", "Q6.C"], "rows": ["E06", "E09"], "what": "Piezo supply between D1 and R29"},
   "PIEZO_SUP": {"pins": ["R29.2", "X6.2"], "rows": ["E06"], "what": "Piezo supply to board E"},
   "PIEZO_PWM": {"pins": ["U4.J1-10", "X6.6"], "rows": ["E08"], "what": "Piezo PWM, GPIO17"},
   "ENC_A_X": {"pins": ["X6.3", "R21.2", "R24.1"], "rows": ["E02"], "what": "Encoder A at X6"},
@@ -124,15 +114,9 @@
   "LVL2": {"pins": ["D3.A", "U5.2", "R37.2"], "rows": ["F11"], "what": "Level sensor 2 at GPB1"},
   "LVL2_V": {"pins": ["R68.2", "X13.2"], "rows": ["F08"], "what": "5 V for level sensor 2 behind R68"},
   "LEAK": {"pins": ["X14.1", "U5.3"], "rows": ["F12"], "what": "Leak sensor, GPB2"},
-  "LEAK_V": {"pins": ["R71.2", "X14.2"], "rows": ["F13"], "what": "3.3 V for the leak sensor behind R71"},
-  "P12V": {"pins": ["P12.1", "R31.1"], "rows": ["E09"], "what": "Option: 12 V from F1"},
-  "Q6_E": {"pins": ["R31.2", "Q6.E", "R33.1"], "rows": ["E09"], "what": "Option: emitter of Q6"},
-  "Q6_B": {"pins": ["Q6.B", "R33.2", "R32.2"], "rows": ["E09", "E10"], "what": "Option: base of Q6"},
-  "Q7_C": {"pins": ["Q7.C", "R32.1"], "rows": ["E10"], "what": "Option: collector of Q7"},
-  "Q7_B": {"pins": ["Q7.B", "R34.2", "R35.1"], "rows": ["E11"], "what": "Option: base of Q7"},
-  "GPA7": {"pins": ["U5.28", "R34.1"], "rows": ["E11"], "what": "Option: GPA7"}
+  "LEAK_V": {"pins": ["R71.2", "X14.2"], "rows": ["F13"], "what": "3.3 V for the leak sensor behind R71"}
  },
- "unconnected": ["U4.J1-11", "U4.J1-13", "U4.J1-14", "U4.J3-3", "U4.J3-10", "U4.J3-11", "U4.J3-12", "U4.J3-13", "U4.J3-19", "U4.J3-20", "U5.11", "U5.14", "U5.19", "U5.20", "U8.BAT", "U8.32K", "U8.SQW", "U8.RST"],
+ "unconnected": ["U5.28", "U4.J1-11", "U4.J1-13", "U4.J1-14", "U4.J3-3", "U4.J3-10", "U4.J3-11", "U4.J3-12", "U4.J3-13", "U4.J3-19", "U4.J3-20", "U5.11", "U5.14", "U5.19", "U5.20", "U8.BAT", "U8.32K", "U8.SQW", "U8.RST"],
  "layout": {
   "place": {
    "U4": {"at": "J42", "rot": 0},
@@ -184,17 +168,8 @@
    "C11": {"pins": {"1": "E57", "2": "E56"}},
    "C12": {"pins": {"1": "D62", "2": "D63"}},
    "C13": {"pins": {"1": "D59", "2": "D60"}},
-   "D1": {"pins": {"A": "E43", "K": "E46"}},
    "D2": {"pins": {"A": "I20", "K": "I16"}},
-   "D3": {"pins": {"A": "G19", "K": "G24"}},
-   "Q6": {"at": "D46", "rot": 0},
-   "Q7": {"at": "G47", "rot": 0},
-   "R31": {"pins": {"1": "C51", "2": "C48"}},
-   "R32": {"pins": {"1": "F47", "2": "E47"}},
-   "R33": {"pins": {"1": "E48", "2": "E52"}},
-   "R34": {"pins": {"1": "C20", "2": "C21"}},
-   "R35": {"pins": {"1": "A21", "2": "Z21"}},
-   "P12": {"pins": {"1": "D51"}}
+   "D3": {"pins": {"A": "G19", "K": "G24"}}
   },
   "cuts": [
    {"id": "H|I 8–10", "between": ["H", "I"], "cols": [8, 10]},
@@ -300,8 +275,7 @@
    {"id": "W77", "a": "I15", "b": "G25"},
    {"id": "W78", "a": "I10", "b": "G18"},
    {"id": "W79", "a": "I9", "b": "J13"},
-   {"id": "W80", "a": "C47", "b": "C52"},
-   {"id": "W81", "a": "F48", "b": "E21"}
+   {"id": "W82", "a": "E43", "b": "E46"}
   ],
   "rails": {"W": "+3V3", "X": "GND", "Y": "+5V", "Z": "GND"}
  },

@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: Sounder, piezo PUI Audio AT-2440-TWT-R, with the comparison to a loudspeaker, the volume and the plan with 5 V and an optional 12 V stage.
-decisions: [E12, E85, E121, E229]
+description: Sounder, piezo PUI Audio AT-2440-TWT-R, with the comparison to a loudspeaker, the volume, the decision for 5 V only (E276) and the result of the listening test.
+decisions: [E12, E85, E121, E229, E276]
 ---
 # Sounder
 
@@ -21,6 +21,14 @@ decisions: [E12, E85, E121, E229]
 | Way | Effect on the sound |
 |---|---|
 | **Duty cycle** (software) | Quieter, but the tone becomes thinner and more rasping, because the overtones become relatively stronger. Coarsely stepped, at very small values it tends to click instead |
-| **Drive voltage** (hardware) | Quieter with **the same sound**. Hence two voltage stages: low for interaction sounds on the device, 12 V for alarms |
+| **Drive voltage** (hardware) | Quieter with the same sound. Not used: a second voltage stage (12 V for alarms) was prepared and dropped again (E276) |
 
-Plan (E85): **at first only 5 V.** The alarm runs at full duty cycle (cleanest sound), interaction sounds get quieter via the duty cycle. Test in the enclosure first: if the alarm is too quiet or sounds bad, the **12 V stage** is added (interaction sounds at 5 V, alarms at 12 V, switched via a pin reserved at the MCP23017, [hardware_design/overview](../overview.md)). The parts for it are ordered as well ([order list](../procurement/order_list.md)). The build and the wiring between the boards are planned for 5 V: with the 12 V stage, 12 V would run over the board connector X6, so the wiring is adapted when it is fitted (E229 (6)).
+**Decision (E276): the piezo runs on 5 V only.** The alarm runs at full duty cycle (cleanest sound), interaction sounds get quieter via the duty cycle. There is no 12 V stage and no pin reserved for it (GPA7 of the MCP23017 is a spare output).
+
+**Listening test on the breadboard (19.12.2026, [#457](https://github.com/Johannes-roth/paludarium/issues/457), result in [#211](https://github.com/Johannes-roth/paludarium/issues/211)):**
+
+- **Loudest at approx. 3000 Hz** (2800–3200 Hz about equally loud, 3400 Hz already quieter), not at 4000 Hz as in the datasheet. Measured free on the breadboard, without the enclosure. The sound design should use this range for the alarm.
+- **5 V is loud enough for the alarm** (sets A and B at full duty cycle): loud enough to wake the user, in the enclosure too (the user's estimate). 12 V was clearly louder (approx. +7 dB by calculation), but not needed.
+- **The interaction sounds** (detent, end stop, click, confirm) sound fine at 5 V, loud and quiet (duty cycle 15–100 %).
+- **The masking label “Remove after washing” must come off:** it covers the sound hole, with it the piezo was clearly quieter.
+- **Still open** ([#211](https://github.com/Johannes-roth/paludarium/issues/211)): the test in the real enclosure. It lets sound through anyway because of the ventilation slots for the Peltier.

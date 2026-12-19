@@ -84,7 +84,7 @@ NAME_WORDS = {
     "kHBridgeHeat": "Peltier direction",  # relay K1 since E273, rename in a follow-up
     "kHBridgeEnable": "spare",  # GPA5 spare since E273
     "kCo2SwitchFeedback": "Feedback CO2 switch",
-    "kPiezo12V": "Piezo 12 V",
+    "kPiezo12V": "spare",  # GPA7 spare since E276 (E11), rename in a follow-up
     "kLevelSensor1": "Level sensor 1",
     "kLevelSensor2": "Level sensor 2",
     "kLeakSensor": "Leak sensor",

@@ -28,14 +28,14 @@ A soldering plan per perfboard (issue [#452](https://github.com/Johannes-roth/pa
 The page works like the [assembly plan](../assembly_plan/README.md): tap something on the board, the panel on the right (at the bottom on a phone) shows what it joins, and there it is ticked off.
 
 - **Top · parts:** the board from the side of the parts, only the parts. A colored ring marks a hole with a wire on the bottom.
-- **Bottom · wires:** the board turned over (mirrored, as it lies in the hand): the copper strips, the cuts in red, the wires as straight lines colored by net (GND gray, 5 V amber, 3.3 V blue, signals green, the 12 V option purple). A dashed wire ends under a module and is soldered before the module is plugged in.
+- **Bottom · wires:** the board turned over (mirrored, as it lies in the hand): the copper strips, the cuts in red, the wires as straight lines colored by net (GND gray, 5 V amber, 3.3 V blue, signals green). A dashed wire ends under a module and is soldered before the module is plugged in.
 - **Turn over** (button or key F) keeps the place on the board and the selection: a part selected on top shows through on the bottom with its outline and its pins, on top its wires are dashed. “See through” shows everything of the other side faintly.
 - **A selection lights up only what is joined right there:** its pins, the copper at them, the wires that end there and the pins at their other end. The rest is dimmed. The whole net lights up with a tap on its name in the panel.
 - **Several things on one spot:** tap again on the same spot for the next one; “Here:” at the top of the panel lists all of them.
 - **Panel of a part:** every pin with its hole, its net and what is joined right there: the pins on the same copper and every wire with both holes and where it leads (tap to jump; the whole net with a tap on its name), what is measured before soldering, and the box “Soldered?”. “next open →” (or the arrow key) goes to the next open item in the order of soldering: cuts, wires under a module, lying parts, standing parts, sockets and headers, JST headers, solder points, wires. Space ticks, Esc closes.
 - **Panel of a wire or a net:** both ends, the net with its rows of the connection table, the current and the smallest cross-section (E229).
 - **Without a selection:** progress per kind of item, notes of the draft, errors of the check, what is measured, the assumptions, the mounting holes and the sources of the dimensions.
-- **Prio, Modules, Option 12 V:** show only what a priority needs, hide ESP32 and RTC to see what is under them, show the parts of the 12 V option (hidden at first, they are not soldered for now). The ticks stay in the browser (local storage). Each one belongs to the holes of its wire, cut or part: what a change of the layout moves counts as open again.
+- **Prio, Modules:** show only what a priority needs, hide ESP32 and RTC to see what is under them. The ticks stay in the browser (local storage). Each one belongs to the holes of its wire, cut or part: what a change of the layout moves counts as open again.
 
 ## How the layout is written (board_*.json)
 

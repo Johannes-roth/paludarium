@@ -37,9 +37,9 @@ Uploaded from [`octopart/digikey_cart.csv`](octopart/digikey_cart.csv) (41 rows:
 | U5 | I/O expander (1 spare) | **MCP23017-E/SP** | 2 | €3.52 | MCP23017-E/SP-ND |
 | U6, U7 | Level shifter, **HCT** | TI **SN74HCT245N** | 3 | €3.18 | 296-1612-5-ND |
 | U3 | Regulator 3.3 V, watchdog | **MCP1702-3302E/TO** | 2 | €1.36 | MCP1702-3302E/TO-ND |
-| Q2–Q5, Q7, Q8, Q10, Q12 | NPN | **BC547B** | 20 | €1.83 | 4878-BC547BCT-ND |
-| Q6 | PNP (Option) | **BC557B** | 5 | €0.77 | 4878-BC557BCT-ND |
-| D1 | Schottky | **1N5819** | 5 | €1.67 | 1801-1N5819CT-ND |
+| Q2–Q5, Q7, Q8, Q10, Q12 | NPN (Q7 is a spare since E276) | **BC547B** | 20 | €1.83 | 4878-BC547BCT-ND |
+| Q6 | PNP, spare since E276 (was the 12 V option) | **BC557B** | 5 | €0.77 | 4878-BC557BCT-ND |
+| D1 | Schottky, spare since E276 | **1N5819** | 5 | €1.67 | 1801-1N5819CT-ND |
 | D2, D3 | Schottky | **BAT85** | 5 | €2.62 | BAT85S-TAPCT-ND |
 | D4 | Flyback diode | **1N4007** | 5 | €1.25 | 1N4007-TPMSCT-ND |
 | X1 | Panel-mount socket, power supply | Kycon **KPJX-PM-4S** | 1 | €2.56 | 2092-KPJX-PM-4S-ND |
@@ -48,7 +48,7 @@ Uploaded from [`octopart/digikey_cart.csv`](octopart/digikey_cart.csv) (41 rows:
 | X15, X16 | DC barrel socket 5.5 × 2.1, plastic housing | Switchcraft **721A** | 2 | €10.57 | SC3508-ND |
 | LS1 | Piezo, passive (E121) | PUI Audio **AT-2440-TWT-R** | 2 | €4.97 | 668-1103-ND |
 | R67–R72 | 47 Ω, 1 W (R69–R72 need 0.6 W) | YAGEO **FMP100JR-52-47R** | 10 | €0.93 | 47WCT-ND |
-| R29, R31 | 100 Ω, 1 W (0.6 W needed) | YAGEO **FMP100JR-52-100R** | 5 | €0.77 | 100WCT-ND |
+| R29, R31 | 100 Ω, 1 W (0.6 W needed; R31 is a spare since E276) | YAGEO **FMP100JR-52-100R** | 5 | €0.77 | 100WCT-ND |
 | C5, C8–C10, C16–C18 | 100 nF / 50 V, X7R | TDK **FG18X7R1H104KNT06** | 10 | €1.42 | 445-173265-1-ND |
 | C11–C13 | 10 nF / 50 V, X7R | KEMET **C320C103K5R5TA** | 5 | €1.55 | 399-9772-ND |
 | C6, C7 | 1 µF / 50 V, X7R | TDK **FG14X7R1H105KRT06** | 5 | €2.80 | 445-173135-1-ND |
@@ -189,7 +189,7 @@ The checks were in issue [#139](https://github.com/Johannes-roth/paludarium/issu
 - [x] **Perfboard** (23.11.2026): the pins of X2 (MKDS 3) and of the fuse holders fit a leftover piece without force, fuse and cover sit firmly, no drilling needed.
 - [x] **Level shifter** (23.11.2026): marking SN74HCT245N (HCT).
 - [x] **Encoder** (08.12.2026): marking E33-VT6C2-M45T.
-- [x] **Piezo** (08.12.2026): marking AT-2440-TWT-R, but no plus marking on the part. Sticker “Remove after washing” over the sound opening: take it off only after soldering and cleaning. Polarity: issue [#328](https://github.com/Johannes-roth/paludarium/issues/328).
+- [x] **Piezo** (08.12.2026): marking AT-2440-TWT-R, but no plus marking on the part. Sticker “Remove after washing” over the sound opening: take it off only after soldering and cleaning (it must come off, with it the piezo is much quieter, E276). Polarity: issue [#328](https://github.com/Johannes-roth/paludarium/issues/328).
 - [x] **RTC** (08.12.2026): pins in the order VIN, GND, SCL, SDA, VBAT, 32K, SQW, RST. F04 uses the first four, the other four stay open (X9 in the connection table).
 - [x] **IEC power cord** (08.12.2026): 0.9 m reaches the outlet.
 - [ ] **INA219 for U14, solder jumper A0:** at the assembly, issue [#326](https://github.com/Johannes-roth/paludarium/issues/326).

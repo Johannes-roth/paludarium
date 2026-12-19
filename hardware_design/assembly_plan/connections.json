@@ -65,7 +65,7 @@
     "C",
     "E"
    ],
-   "carries": "Encoder A, B, push button, piezo PWM, piezo supply (5 V over D1 and R29), GND",
+   "carries": "Encoder A, B, push button, piezo PWM, piezo supply (5 V over R29), GND",
    "pulled": "R21–R23 hold the encoder inputs High (not operated), R28 holds Q5 off: piezo silent"
   },
   "X10": {
@@ -122,7 +122,7 @@
   },
   {
    "net": "`+12V_F1`",
-   "what": "12 V for the 5 V buck and the piezo option",
+   "what": "12 V for the 5 V buck",
    "source": "behind F1",
    "fuse": "F1"
   },
@@ -356,8 +356,7 @@
    "carried": [],
    "connections": [
     "A05",
-    "A06",
-    "E09"
+    "A06"
    ],
    "high_current": []
   },
@@ -1049,9 +1048,9 @@
    "label": "Piezo",
    "ref": "LS1",
    "part": "Piezo",
-   "value": "PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, 4 kHz, 21 nF)",
+   "value": "PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, loudest at approx. 3 kHz, 21 nF)",
    "form_factor": "THT",
-   "note": "E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing” (checked on the part by the user, 19.12.2026, #328)",
+   "note": "E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing”, which must come off before the piezo is fitted: it covers the sound hole and makes the piezo much quieter (checked on the part by the user, 19.12.2026, #328, #457)",
    "prio": "2",
    "group": "E",
    "board": "E",
@@ -1060,18 +1059,13 @@
    "x": 904,
    "y": 456,
    "owned": [
-    "Q5",
-    "Q6",
-    "Q7"
+    "Q5"
    ],
    "carried": [],
    "connections": [
     "E06",
     "E07",
-    "E08",
-    "E09",
-    "E10",
-    "E11"
+    "E08"
    ],
    "high_current": []
   },
@@ -3209,7 +3203,7 @@
    "note": "E229",
    "prio": "2",
    "group": "",
-   "carries": "Encoder A, B, push button, piezo PWM, piezo supply (5 V over D1 and R29), GND",
+   "carries": "Encoder A, B, push button, piezo PWM, piezo supply (5 V over R29), GND",
    "pulled": "R21–R23 hold the encoder inputs High (not operated), R28 holds Q5 off: piezo silent",
    "pin_table": [
     {
@@ -3226,7 +3220,7 @@
      "nos": [
       "E06"
      ],
-     "text": "`+5V` over D1 and R29 LS1 plus, R30"
+     "text": "`+5V` over R29 LS1 plus, R30"
     },
     {
      "pin": "3",
@@ -3294,7 +3288,7 @@
    "note": "E229",
    "prio": "2",
    "group": "",
-   "carries": "Encoder A, B, push button, piezo PWM, piezo supply (5 V over D1 and R29), GND",
+   "carries": "Encoder A, B, push button, piezo PWM, piezo supply (5 V over R29), GND",
    "pulled": "R21–R23 hold the encoder inputs High (not operated), R28 holds Q5 off: piezo silent",
    "pin_table": [
     {
@@ -3311,7 +3305,7 @@
      "nos": [
       "E06"
      ],
-     "text": "`+5V` over D1 and R29 LS1 plus, R30"
+     "text": "`+5V` over R29 LS1 plus, R30"
     },
     {
      "pin": "3",
@@ -4607,94 +4601,6 @@
    "group": "E",
    "ref": "R30"
   },
-  "D1": {
-   "ref_text": "D1",
-   "part": "Schottky diode",
-   "value": "1N5819",
-   "form_factor": "DO-41",
-   "prio": "2",
-   "prio_text": "2",
-   "note": "E85",
-   "group": "E",
-   "ref": "D1"
-  },
-  "Q6": {
-   "ref_text": "Q6",
-   "part": "12 V switch",
-   "value": "BC557",
-   "form_factor": "TO-92",
-   "prio": "Option",
-   "prio_text": "Option",
-   "note": "E85, order with the rest",
-   "group": "E",
-   "ref": "Q6"
-  },
-  "Q7": {
-   "ref_text": "Q7",
-   "part": "Drive for Q6",
-   "value": "BC547",
-   "form_factor": "TO-92",
-   "prio": "Option",
-   "prio_text": "Option",
-   "note": "",
-   "group": "E",
-   "ref": "Q7"
-  },
-  "R31": {
-   "ref_text": "R31",
-   "part": "Current limiting 12 V",
-   "value": "100 Ω",
-   "form_factor": "0.6 W",
-   "prio": "Option",
-   "prio_text": "Option",
-   "note": "",
-   "group": "E",
-   "ref": "R31"
-  },
-  "R32": {
-   "ref_text": "R32, R33, R34",
-   "part": "",
-   "value": "10 kΩ",
-   "form_factor": "0.25 W",
-   "prio": "Option",
-   "prio_text": "Option",
-   "note": "",
-   "group": "E",
-   "ref": "R32"
-  },
-  "R33": {
-   "ref_text": "R32, R33, R34",
-   "part": "",
-   "value": "10 kΩ",
-   "form_factor": "0.25 W",
-   "prio": "Option",
-   "prio_text": "Option",
-   "note": "",
-   "group": "E",
-   "ref": "R33"
-  },
-  "R34": {
-   "ref_text": "R32, R33, R34",
-   "part": "",
-   "value": "10 kΩ",
-   "form_factor": "0.25 W",
-   "prio": "Option",
-   "prio_text": "Option",
-   "note": "",
-   "group": "E",
-   "ref": "R34"
-  },
-  "R35": {
-   "ref_text": "R35",
-   "part": "Base pull-down",
-   "value": "100 kΩ",
-   "form_factor": "0.25 W",
-   "prio": "Option",
-   "prio_text": "Option",
-   "note": "",
-   "group": "E",
-   "ref": "R35"
-  },
   "X9": {
    "ref_text": "X9",
    "part": "RTC slot",
@@ -5602,7 +5508,7 @@
    "role": "branch",
    "desc": "from `+6V_P` to power ground",
    "target": "power ground",
-   "link": "e186",
+   "link": "e184",
    "end": "U12",
    "dist": 0.5,
    "polar": true
@@ -5621,7 +5527,7 @@
    "role": "branch",
    "desc": "from GPIO39 to GND",
    "target": "GND",
-   "link": "e224",
+   "link": "e222",
    "end": "U4",
    "dist": 0.5
   },
@@ -5657,7 +5563,7 @@
    "role": "branch",
    "desc": "from GPA6 to GND",
    "target": "GND",
-   "link": "e235",
+   "link": "e233",
    "end": "U5",
    "dist": 0.5
   },
@@ -5679,26 +5585,6 @@
    "end": "U2",
    "dist": 0.5
   },
-  "D1": {
-   "ref": "D1",
-   "kind": "D",
-   "value": "1N5819",
-   "part": "Schottky diode",
-   "board": "C",
-   "prio": "2",
-   "rows": [
-    "E06",
-    "E09"
-   ],
-   "row": "E06",
-   "role": "series",
-   "desc": "in series between `+5V` and X6",
-   "target": "",
-   "link": "e115",
-   "end": "X6@C",
-   "dist": 2,
-   "cathode": "end"
-  },
   "D2": {
    "ref": "D2",
    "kind": "D",
@@ -5713,7 +5599,7 @@
    "role": "series",
    "desc": "in series between X12 OUT and MCP23017 GPB0",
    "target": "",
-   "link": "e149",
+   "link": "e147",
    "end": "U5",
    "dist": 1,
    "cathode": "away"
@@ -5732,7 +5618,7 @@
    "role": "series",
    "desc": "in series between X13 OUT and MCP23017 GPB1",
    "target": "",
-   "link": "e150",
+   "link": "e148",
    "end": "U5",
    "dist": 1,
    "cathode": "away"
@@ -5751,7 +5637,7 @@
    "role": "branch",
    "desc": "from X15 center to X15 sleeve",
    "target": "X15 sleeve",
-   "link": "e156",
+   "link": "e154",
    "end": "X15",
    "dist": 0.5,
    "cathode": "away"
@@ -5849,50 +5735,6 @@
    "pnp": false,
    "emitter_gnd": true
   },
-  "Q6": {
-   "ref": "Q6",
-   "kind": "Q",
-   "value": "BC557",
-   "part": "12 V switch",
-   "board": "C",
-   "prio": "Option",
-   "rows": [
-    "E09",
-    "E10"
-   ],
-   "row": "E10",
-   "role": "q",
-   "desc": "LS1 (Piezo)",
-   "target": "",
-   "link": "e120",
-   "end": "U5",
-   "dist": 4,
-   "base_end": true,
-   "pnp": true,
-   "emitter_gnd": false
-  },
-  "Q7": {
-   "ref": "Q7",
-   "kind": "Q",
-   "value": "BC547",
-   "part": "Drive for Q6",
-   "board": "C",
-   "prio": "Option",
-   "rows": [
-    "E10",
-    "E11"
-   ],
-   "row": "E11",
-   "role": "q",
-   "desc": "LS1 (Piezo)",
-   "target": "",
-   "link": "e120",
-   "end": "U5",
-   "dist": 2,
-   "base_end": true,
-   "pnp": false,
-   "emitter_gnd": true
-  },
   "Q10": {
    "ref": "Q10",
    "kind": "Q",
@@ -5908,7 +5750,7 @@
    "role": "q",
    "desc": "Q9 (Pump switch)",
    "target": "",
-   "link": "e189",
+   "link": "e187",
    "end": "Q9",
    "dist": 2,
    "base_end": false,
@@ -5930,7 +5772,7 @@
    "role": "q",
    "desc": "Q11 (Pump switch)",
    "target": "",
-   "link": "e197",
+   "link": "e195",
    "end": "Q11",
    "dist": 2,
    "base_end": false,
@@ -5951,7 +5793,7 @@
    "role": "q",
    "desc": "X23 (Fan)",
    "target": "",
-   "link": "e222",
+   "link": "e220",
    "end": "X23",
    "dist": 1,
    "base_end": false,
@@ -6453,8 +6295,7 @@
    "prio": "2",
    "rows": [
     "E06",
-    "E07",
-    "E09"
+    "E07"
    ],
    "row": "E06",
    "role": "series",
@@ -6482,97 +6323,6 @@
    "end": "LS1",
    "dist": 0.5
   },
-  "R31": {
-   "ref": "R31",
-   "kind": "R",
-   "value": "100 Ω",
-   "part": "Current limiting 12 V",
-   "board": "C",
-   "prio": "Option",
-   "rows": [
-    "E09"
-   ],
-   "row": "E09",
-   "role": "branch",
-   "desc": "from Q6 emitter to `+12V_F1`",
-   "target": "`+12V_F1`",
-   "link": "e120",
-   "end": "U5",
-   "dist": 4.5,
-   "emitter_of": "Q6"
-  },
-  "R32": {
-   "ref": "R32",
-   "kind": "R",
-   "value": "10 kΩ",
-   "part": "",
-   "board": "C",
-   "prio": "Option",
-   "rows": [
-    "E10"
-   ],
-   "row": "E10",
-   "role": "series",
-   "desc": "in series between Q7 and Q6",
-   "target": "",
-   "link": "e120",
-   "end": "U5",
-   "dist": 3
-  },
-  "R33": {
-   "ref": "R33",
-   "kind": "R",
-   "value": "10 kΩ",
-   "part": "",
-   "board": "C",
-   "prio": "Option",
-   "rows": [
-    "E09"
-   ],
-   "row": "E09",
-   "role": "branch",
-   "desc": "from Q6 base to Q6 emitter",
-   "target": "Q6 emitter",
-   "link": "e120",
-   "end": "U5",
-   "dist": 3.5
-  },
-  "R34": {
-   "ref": "R34",
-   "kind": "R",
-   "value": "10 kΩ",
-   "part": "",
-   "board": "C",
-   "prio": "Option",
-   "rows": [
-    "E11"
-   ],
-   "row": "E11",
-   "role": "series",
-   "desc": "in series between MCP23017 GPA7 and Q7",
-   "target": "",
-   "link": "e120",
-   "end": "U5",
-   "dist": 1
-  },
-  "R35": {
-   "ref": "R35",
-   "kind": "R",
-   "value": "100 kΩ",
-   "part": "Base pull-down",
-   "board": "C",
-   "prio": "Option",
-   "rows": [
-    "E11"
-   ],
-   "row": "E11",
-   "role": "branch",
-   "desc": "from base to GND",
-   "target": "GND",
-   "link": "e120",
-   "end": "U5",
-   "dist": 1.5
-  },
   "R36": {
    "ref": "R36",
    "kind": "R",
@@ -6587,7 +6337,7 @@
    "role": "branch",
    "desc": "from GPB0 to `+3V3`",
    "target": "`+3V3`",
-   "link": "e149",
+   "link": "e147",
    "end": "U5",
    "dist": 0.5
   },
@@ -6605,7 +6355,7 @@
    "role": "branch",
    "desc": "from GPB1 to `+3V3`",
    "target": "`+3V3`",
-   "link": "e150",
+   "link": "e148",
    "end": "U5",
    "dist": 0.5
   },
@@ -6623,7 +6373,7 @@
    "role": "branch",
    "desc": "from TRIG to GND",
    "target": "GND",
-   "link": "e159",
+   "link": "e157",
    "end": "M1",
    "dist": 0.5
   },
@@ -6641,7 +6391,7 @@
    "role": "branch",
    "desc": "from TRIG to GND",
    "target": "GND",
-   "link": "e168",
+   "link": "e166",
    "end": "M2",
    "dist": 0.5
   },
@@ -6659,7 +6409,7 @@
    "role": "branch",
    "desc": "from M3 TRIG to `+5V`",
    "target": "`+5V`",
-   "link": "e181",
+   "link": "e179",
    "end": "M3",
    "dist": 0.5
   },
@@ -6677,7 +6427,7 @@
    "role": "series",
    "desc": "in series between X28 and Q8 base",
    "target": "",
-   "link": "e179",
+   "link": "e177",
    "end": "Q8",
    "dist": 1
   },
@@ -6695,7 +6445,7 @@
    "role": "branch",
    "desc": "from base to GND",
    "target": "GND",
-   "link": "e179",
+   "link": "e177",
    "end": "Q8",
    "dist": 0.5
   },
@@ -6713,7 +6463,7 @@
    "role": "branch",
    "desc": "from Q9 gate to Q9 source",
    "target": "Q9 source",
-   "link": "e189",
+   "link": "e187",
    "end": "Q9",
    "dist": 0.5
   },
@@ -6731,7 +6481,7 @@
    "role": "series",
    "desc": "in series between Q10 and Q9 gate",
    "target": "",
-   "link": "e189",
+   "link": "e187",
    "end": "Q9",
    "dist": 1
   },
@@ -6749,7 +6499,7 @@
    "role": "series",
    "desc": "in series between X29 and Q10",
    "target": "",
-   "link": "e189",
+   "link": "e187",
    "end": "Q9",
    "dist": 3
   },
@@ -6767,7 +6517,7 @@
    "role": "branch",
    "desc": "from base to GND",
    "target": "GND",
-   "link": "e189",
+   "link": "e187",
    "end": "Q9",
    "dist": 2.5
   },
@@ -6785,7 +6535,7 @@
    "role": "series",
    "desc": "in series between X29 and X18 Pin D",
    "target": "",
-   "link": "e191",
+   "link": "e189",
    "end": "X18",
    "dist": 1
   },
@@ -6803,7 +6553,7 @@
    "role": "branch",
    "desc": "from X18-D to GND",
    "target": "GND",
-   "link": "e191",
+   "link": "e189",
    "end": "X18",
    "dist": 0.5
   },
@@ -6821,7 +6571,7 @@
    "role": "branch",
    "desc": "from Q11 gate to Q11 source",
    "target": "Q11 source",
-   "link": "e197",
+   "link": "e195",
    "end": "Q11",
    "dist": 0.5
   },
@@ -6839,7 +6589,7 @@
    "role": "series",
    "desc": "in series between Q12 and Q11 gate",
    "target": "",
-   "link": "e197",
+   "link": "e195",
    "end": "Q11",
    "dist": 1
   },
@@ -6857,7 +6607,7 @@
    "role": "series",
    "desc": "in series between X29 and Q12",
    "target": "",
-   "link": "e197",
+   "link": "e195",
    "end": "Q11",
    "dist": 3
   },
@@ -6875,7 +6625,7 @@
    "role": "branch",
    "desc": "from base to GND",
    "target": "GND",
-   "link": "e197",
+   "link": "e195",
    "end": "Q11",
    "dist": 2.5
   },
@@ -6893,7 +6643,7 @@
    "role": "series",
    "desc": "in series between X29 and X19 Pin D",
    "target": "",
-   "link": "e199",
+   "link": "e197",
    "end": "X19",
    "dist": 1
   },
@@ -6911,7 +6661,7 @@
    "role": "branch",
    "desc": "from X19-D to GND",
    "target": "GND",
-   "link": "e199",
+   "link": "e197",
    "end": "X19",
    "dist": 0.5
   },
@@ -6929,7 +6679,7 @@
    "role": "branch",
    "desc": "from TRIG to GND",
    "target": "GND",
-   "link": "e206",
+   "link": "e204",
    "end": "M4",
    "dist": 0.5
   },
@@ -6947,7 +6697,7 @@
    "role": "branch",
    "desc": "from M5 TRIG to GND",
    "target": "GND",
-   "link": "e214",
+   "link": "e212",
    "end": "M5",
    "dist": 0.5
   },
@@ -6965,7 +6715,7 @@
    "role": "series",
    "desc": "in series between X29 and Q13",
    "target": "",
-   "link": "e222",
+   "link": "e220",
    "end": "X23",
    "dist": 2
   },
@@ -6983,7 +6733,7 @@
    "role": "branch",
    "desc": "from base to GND",
    "target": "GND",
-   "link": "e222",
+   "link": "e220",
    "end": "X23",
    "dist": 1.5
   },
@@ -7001,7 +6751,7 @@
    "role": "branch",
    "desc": "from GPIO39 to `+3V3`",
    "target": "`+3V3`",
-   "link": "e224",
+   "link": "e222",
    "end": "U4",
    "dist": 0.5
   },
@@ -7055,7 +6805,7 @@
    "role": "series",
    "desc": "in series between `CO2−` and X36",
    "target": "",
-   "link": "e233",
+   "link": "e231",
    "end": "M1",
    "dist": 1
   },
@@ -7073,7 +6823,7 @@
    "role": "branch",
    "desc": "from GPA6 to GND",
    "target": "GND",
-   "link": "e235",
+   "link": "e233",
    "end": "U5",
    "dist": 0.5
   },
@@ -7091,7 +6841,7 @@
    "role": "series",
    "desc": "in series in the line to X12",
    "target": "",
-   "link": "e140",
+   "link": "e138",
    "end": "X12",
    "dist": 1
   },
@@ -7109,7 +6859,7 @@
    "role": "series",
    "desc": "in series in the line to X13",
    "target": "",
-   "link": "e144",
+   "link": "e142",
    "end": "X13",
    "dist": 1
   },
@@ -7127,7 +6877,7 @@
    "role": "series",
    "desc": "in series in the line to X7",
    "target": "",
-   "link": "e127",
+   "link": "e125",
    "end": "X7",
    "dist": 1
   },
@@ -7145,7 +6895,7 @@
    "role": "series",
    "desc": "in series in the line to X8",
    "target": "",
-   "link": "e128",
+   "link": "e126",
    "end": "X8",
    "dist": 1
   },
@@ -7163,7 +6913,7 @@
    "role": "series",
    "desc": "in series in the line to X14",
    "target": "",
-   "link": "e152",
+   "link": "e150",
    "end": "X14",
    "dist": 1
   },
@@ -7181,7 +6931,7 @@
    "role": "series",
    "desc": "in series in the line to X10",
    "target": "",
-   "link": "e133",
+   "link": "e131",
    "end": "X10@C",
    "dist": 1
   },
@@ -9319,11 +9069,11 @@
    "no": "E06",
    "group": "E",
    "from": "`+5V`",
-   "to": "D1 anode, D1 cathode → R29 (100 Ω) → X6 → LS1 plus",
+   "to": "R29 (100 Ω) → X6 → LS1 plus",
    "signal": "Supply piezo, peaks up to approx. 50 mA",
    "voltage": "5 V",
    "relative_to": "GND",
-   "wiring": "D1 and R29 soldered on board C, LS1 on board E",
+   "wiring": "R29 soldered on board C, LS1 on board E",
    "prio": "2",
    "prio_text": "2",
    "remarks": "R29 in the positive line, before X6: also limits a short in the cable to the bridge (E103, E229)",
@@ -9336,7 +9086,6 @@
     "X6@E"
    ],
    "small_parts": [
-    "D1",
     "R29"
    ],
    "kind": "power",
@@ -9411,93 +9160,27 @@
    ]
   },
   {
-   "no": "E09",
-   "group": "E",
-   "from": "`+12V_F1`",
-   "to": "R31 (100 Ω) → Q6 emitter, Q6 collector → R29 → LS1 plus",
-   "signal": "12 V stage for alarms, peaks up to approx. 60 mA",
-   "voltage": "12 V",
-   "relative_to": "GND",
-   "wiring": "soldered on board C next to D1. `+12V_F1` as a soldered wire from F1 on the power board, not over a connector (E229). With it 12 V would run over X6: adapt the wiring C ↔ E when fitting it (E229 (6))",
-   "prio": "Option",
-   "prio_text": "Option",
-   "remarks": "Q6 collector to D1 cathode, i.e. before R29. R33 (10 kΩ) Q6 base–emitter: off without signal. D1 blocks the way back into the 5 V circuit",
-   "parts": [
-    "F1",
-    "LS1"
-   ],
-   "small_parts": [
-    "D1",
-    "Q6",
-    "R29",
-    "R31",
-    "R33"
-   ],
-   "kind": "power",
-   "volts": 12.0,
-   "cross_section_mm2": null,
-   "current": 0.06,
-   "high_current": false,
-   "links": [
-    "F1–LS1"
-   ]
-  },
-  {
-   "no": "E10",
-   "group": "E",
-   "from": "Q7 collector",
-   "to": "R32 (10 kΩ) → Q6 base",
-   "signal": "Drive for Q6",
-   "voltage": "12 V",
-   "relative_to": "GND",
-   "wiring": "soldered",
-   "prio": "Option",
-   "prio_text": "Option",
-   "remarks": "Q7 emitter to GND",
-   "parts": [
-    "LS1"
-   ],
-   "small_parts": [
-    "Q6",
-    "Q7",
-    "R32"
-   ],
-   "kind": "signal",
-   "volts": 12.0,
-   "cross_section_mm2": null,
-   "current": null,
-   "high_current": false,
-   "links": []
-  },
-  {
    "no": "E11",
    "group": "E",
    "from": "MCP23017 GPA7",
-   "to": "Q7 base via R34 (10 kΩ)",
-   "signal": "12 V stage on",
+   "to": "– (ends here)",
+   "signal": "spare (E276)",
    "voltage": "3.3 V",
    "relative_to": "GND",
-   "wiring": "soldered",
-   "prio": "Option",
-   "prio_text": "Option",
-   "remarks": "R35 (100 kΩ) base → GND",
+   "wiring": "–",
+   "prio": "",
+   "prio_text": "–",
+   "remarks": "Held Low by the firmware, nothing hangs on it. Until E276 the 12 V stage of the piezo. The number stays because the pin header of the firmware is keyed on it (like G40)",
    "parts": [
-    "LS1",
     "U5"
    ],
-   "small_parts": [
-    "Q7",
-    "R34",
-    "R35"
-   ],
+   "small_parts": [],
    "kind": "signal",
    "volts": 3.3,
    "cross_section_mm2": null,
    "current": null,
    "high_current": false,
-   "links": [
-    "U5–LS1"
-   ]
+   "links": []
   },
   {
    "no": "F01",
@@ -17788,24 +17471,20 @@
    "supply": false,
    "route": [
     [
-     1552,
-     1104
+     1560,
+     1080
     ],
     [
-     1448,
-     1104
-    ],
-    [
-     1448,
-     1152
+     1560,
+     1072
     ],
     [
      976,
-     1152
+     1072
     ],
     [
      976,
-     1144
+     1088
     ]
    ],
    "route_badges": [
@@ -18644,134 +18323,6 @@
    ]
   },
   {
-   "from": "F1",
-   "from_pin": null,
-   "to": "LS1",
-   "to_pin": null,
-   "kind": "power",
-   "volts": 12.0,
-   "cross_section_mm2": null,
-   "connections": [
-    "E09"
-   ],
-   "current": 0.06,
-   "high_current": false,
-   "id": "e119",
-   "supply": false,
-   "route": [
-    [
-     1048,
-     1080
-    ],
-    [
-     1048,
-     520
-    ],
-    [
-     976,
-     520
-    ]
-   ],
-   "route_badges": [
-    [
-     1048,
-     1080
-    ],
-    [
-     1048,
-     520
-    ],
-    [
-     976,
-     520
-    ]
-   ]
-  },
-  {
-   "from": "U5",
-   "from_pin": "28",
-   "to": "LS1",
-   "to_pin": null,
-   "kind": "signal",
-   "volts": 3.3,
-   "cross_section_mm2": null,
-   "connections": [
-    "E11"
-   ],
-   "current": null,
-   "high_current": false,
-   "id": "e120",
-   "supply": false,
-   "route": [
-    [
-     2440,
-     1640
-    ],
-    [
-     2584,
-     1640
-    ],
-    [
-     2584,
-     992
-    ],
-    [
-     1392,
-     992
-    ],
-    [
-     1392,
-     448
-    ],
-    [
-     968,
-     448
-    ],
-    [
-     968,
-     456
-    ]
-   ],
-   "route_badges": [
-    [
-     2440,
-     1640
-    ],
-    [
-     2600,
-     1640
-    ],
-    [
-     2600,
-     1144
-    ],
-    [
-     2544,
-     1144
-    ],
-    [
-     2544,
-     992
-    ],
-    [
-     1392,
-     992
-    ],
-    [
-     1392,
-     448
-    ],
-    [
-     968,
-     448
-    ],
-    [
-     968,
-     456
-    ]
-   ]
-  },
-  {
    "from": "U4",
    "from_pin": "J1-19",
    "to": "X7",
@@ -18784,7 +18335,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e121",
+   "id": "e119",
    "supply": false,
    "route": [
     [
@@ -18836,7 +18387,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e122",
+   "id": "e120",
    "supply": false,
    "route": [
     [
@@ -18888,7 +18439,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e123",
+   "id": "e121",
    "supply": false,
    "route": [
     [
@@ -18948,7 +18499,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e124",
+   "id": "e122",
    "supply": false,
    "route": [
     [
@@ -19016,7 +18567,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e125",
+   "id": "e123",
    "supply": false,
    "route": [
     [
@@ -19068,7 +18619,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e126",
+   "id": "e124",
    "supply": false,
    "route": [
     [
@@ -19120,7 +18671,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e127",
+   "id": "e125",
    "supply": true,
    "route": [
     [
@@ -19155,7 +18706,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e128",
+   "id": "e126",
    "supply": true,
    "route": [
     [
@@ -19190,7 +18741,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e129",
+   "id": "e127",
    "supply": false,
    "route": [
     [
@@ -19242,7 +18793,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e130",
+   "id": "e128",
    "supply": false,
    "route": [
     [
@@ -19294,7 +18845,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e131",
+   "id": "e129",
    "supply": false,
    "route": [
     [
@@ -19362,7 +18913,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e132",
+   "id": "e130",
    "supply": false,
    "route": [
     [
@@ -19434,7 +18985,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e133",
+   "id": "e131",
    "supply": false,
    "route": [
     [
@@ -19494,7 +19045,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e134",
+   "id": "e132",
    "supply": false,
    "route": [
     [
@@ -19554,7 +19105,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e135",
+   "id": "e133",
    "supply": false,
    "route": [
     [
@@ -19590,7 +19141,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e136",
+   "id": "e134",
    "supply": false,
    "route": [
     [
@@ -19650,7 +19201,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e137",
+   "id": "e135",
    "supply": false,
    "route": [
     [
@@ -19710,7 +19261,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e138",
+   "id": "e136",
    "supply": false,
    "route": [
     [
@@ -19778,7 +19329,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e139",
+   "id": "e137",
    "supply": false,
    "route": [
     [
@@ -19846,7 +19397,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e140",
+   "id": "e138",
    "supply": false,
    "route": [
     [
@@ -19922,7 +19473,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e141",
+   "id": "e139",
    "supply": false,
    "route": [
     [
@@ -19956,11 +19507,11 @@
      1816
     ],
     [
-     2608,
+     2600,
      1816
     ],
     [
-     2608,
+     2600,
      1456
     ],
     [
@@ -19990,7 +19541,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e142",
+   "id": "e140",
    "supply": false,
    "route": [
     [
@@ -20046,7 +19597,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e143",
+   "id": "e141",
    "supply": false,
    "route": [
     [
@@ -20098,7 +19649,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e144",
+   "id": "e142",
    "supply": false,
    "route": [
     [
@@ -20166,7 +19717,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e145",
+   "id": "e143",
    "supply": false,
    "route": [
     [
@@ -20234,7 +19785,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e146",
+   "id": "e144",
    "supply": false,
    "route": [
     [
@@ -20286,7 +19837,7 @@
    ],
    "current": 0.025,
    "high_current": false,
-   "id": "e147",
+   "id": "e145",
    "supply": false,
    "route": [
     [
@@ -20338,7 +19889,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e148",
+   "id": "e146",
    "supply": false,
    "route": [
     [
@@ -20390,7 +19941,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e149",
+   "id": "e147",
    "supply": false,
    "route": [
     [
@@ -20458,7 +20009,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e150",
+   "id": "e148",
    "supply": false,
    "route": [
     [
@@ -20558,7 +20109,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e151",
+   "id": "e149",
    "supply": false,
    "route": [
     [
@@ -20674,7 +20225,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e152",
+   "id": "e150",
    "supply": true,
    "route": [
     [
@@ -20721,7 +20272,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e153",
+   "id": "e151",
    "supply": false,
    "route": [
     [
@@ -20789,7 +20340,7 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e154",
+   "id": "e152",
    "supply": false,
    "route": [
     [
@@ -20849,7 +20400,7 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e155",
+   "id": "e153",
    "supply": false,
    "route": [
     [
@@ -20901,7 +20452,7 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e156",
+   "id": "e154",
    "supply": false,
    "route": [
     [
@@ -20953,7 +20504,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e157",
+   "id": "e155",
    "supply": false,
    "route": [
     [
@@ -21013,7 +20564,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e158",
+   "id": "e156",
    "supply": false,
    "route": [
     [
@@ -21065,7 +20616,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e159",
+   "id": "e157",
    "supply": false,
    "route": [
     [
@@ -21125,7 +20676,7 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e160",
+   "id": "e158",
    "supply": false,
    "route": [
     [
@@ -21177,7 +20728,7 @@
    ],
    "current": 0.45,
    "high_current": false,
-   "id": "e161",
+   "id": "e159",
    "supply": false,
    "route": [
     [
@@ -21237,7 +20788,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e162",
+   "id": "e160",
    "supply": false,
    "route": [
     [
@@ -21297,7 +20848,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e163",
+   "id": "e161",
    "supply": false,
    "route": [
     [
@@ -21349,7 +20900,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e164",
+   "id": "e162",
    "supply": false,
    "route": [
     [
@@ -21401,7 +20952,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e165",
+   "id": "e163",
    "supply": false,
    "route": [
     [
@@ -21437,7 +20988,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e166",
+   "id": "e164",
    "supply": false,
    "route": [
     [
@@ -21497,7 +21048,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e167",
+   "id": "e165",
    "supply": false,
    "route": [
     [
@@ -21541,7 +21092,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e168",
+   "id": "e166",
    "supply": false,
    "route": [
     [
@@ -21601,7 +21152,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e169",
+   "id": "e167",
    "supply": false,
    "route": [
     [
@@ -21638,7 +21189,7 @@
    ],
    "current": 2.2,
    "high_current": false,
-   "id": "e170",
+   "id": "e168",
    "supply": false,
    "route": [
     [
@@ -21698,7 +21249,7 @@
    ],
    "current": 1.0,
    "high_current": false,
-   "id": "e171",
+   "id": "e169",
    "supply": false,
    "route": [
     [
@@ -21750,7 +21301,7 @@
    ],
    "current": 1.0,
    "high_current": false,
-   "id": "e172",
+   "id": "e170",
    "supply": false,
    "route": [
     [
@@ -21802,7 +21353,7 @@
    ],
    "current": 1.0,
    "high_current": false,
-   "id": "e173",
+   "id": "e171",
    "supply": false,
    "route": [
     [
@@ -21878,7 +21429,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e174",
+   "id": "e172",
    "supply": true,
    "route": [
     [
@@ -21905,7 +21456,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e175",
+   "id": "e173",
    "supply": false,
    "route": [
     [
@@ -21957,7 +21508,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e176",
+   "id": "e174",
    "supply": false,
    "route": [
     [
@@ -22009,7 +21560,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e177",
+   "id": "e175",
    "supply": false,
    "route": [
     [
@@ -22045,7 +21596,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e178",
+   "id": "e176",
    "supply": false,
    "route": [
     [
@@ -22105,7 +21656,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e179",
+   "id": "e177",
    "supply": false,
    "route": [
     [
@@ -22141,7 +21692,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e180",
+   "id": "e178",
    "supply": false,
    "route": [
     [
@@ -22177,7 +21728,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e181",
+   "id": "e179",
    "supply": false,
    "route": [
     [
@@ -22237,7 +21788,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e182",
+   "id": "e180",
    "supply": false,
    "route": [
     [
@@ -22281,7 +21832,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e183",
+   "id": "e181",
    "supply": false,
    "route": [
     [
@@ -22325,7 +21876,7 @@
    ],
    "current": 0.6,
    "high_current": false,
-   "id": "e184",
+   "id": "e182",
    "supply": false,
    "route": [
     [
@@ -22369,7 +21920,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e185",
+   "id": "e183",
    "supply": false,
    "route": [
     [
@@ -22421,7 +21972,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e186",
+   "id": "e184",
    "supply": false,
    "route": [
     [
@@ -22481,7 +22032,7 @@
    ],
    "current": 2.0,
    "high_current": false,
-   "id": "e187",
+   "id": "e185",
    "supply": false,
    "route": [
     [
@@ -22549,7 +22100,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e188",
+   "id": "e186",
    "supply": false,
    "route": [
     [
@@ -22657,7 +22208,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e189",
+   "id": "e187",
    "supply": false,
    "route": [
     [
@@ -22709,7 +22260,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e190",
+   "id": "e188",
    "supply": false,
    "route": [
     [
@@ -22769,7 +22320,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e191",
+   "id": "e189",
    "supply": false,
    "route": [
     [
@@ -22829,7 +22380,7 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e192",
+   "id": "e190",
    "supply": false,
    "route": [
     [
@@ -22865,7 +22416,7 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e193",
+   "id": "e191",
    "supply": false,
    "route": [
     [
@@ -22925,7 +22476,7 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e194",
+   "id": "e192",
    "supply": false,
    "route": [
     [
@@ -22977,7 +22528,7 @@
    ],
    "current": 2.5,
    "high_current": false,
-   "id": "e195",
+   "id": "e193",
    "supply": false,
    "route": [
     [
@@ -23053,7 +22604,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e196",
+   "id": "e194",
    "supply": false,
    "route": [
     [
@@ -23169,7 +22720,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e197",
+   "id": "e195",
    "supply": false,
    "route": [
     [
@@ -23221,7 +22772,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e198",
+   "id": "e196",
    "supply": false,
    "route": [
     [
@@ -23281,7 +22832,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e199",
+   "id": "e197",
    "supply": false,
    "route": [
     [
@@ -23341,7 +22892,7 @@
    ],
    "current": 1.8,
    "high_current": false,
-   "id": "e200",
+   "id": "e198",
    "supply": false,
    "route": [
     [
@@ -23401,7 +22952,7 @@
    ],
    "current": 1.8,
    "high_current": false,
-   "id": "e201",
+   "id": "e199",
    "supply": false,
    "route": [
     [
@@ -23461,7 +23012,7 @@
    ],
    "current": 1.8,
    "high_current": false,
-   "id": "e202",
+   "id": "e200",
    "supply": false,
    "route": [
     [
@@ -23513,7 +23064,7 @@
    ],
    "current": 1.8,
    "high_current": false,
-   "id": "e203",
+   "id": "e201",
    "supply": false,
    "route": [
     [
@@ -23605,7 +23156,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e204",
+   "id": "e202",
    "supply": false,
    "route": [
     [
@@ -23681,7 +23232,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e205",
+   "id": "e203",
    "supply": false,
    "route": [
     [
@@ -23733,7 +23284,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e206",
+   "id": "e204",
    "supply": false,
    "route": [
     [
@@ -23777,7 +23328,7 @@
    ],
    "current": 1.7,
    "high_current": false,
-   "id": "e207",
+   "id": "e205",
    "supply": false,
    "route": [
     [
@@ -23829,7 +23380,7 @@
    ],
    "current": 1.7,
    "high_current": false,
-   "id": "e208",
+   "id": "e206",
    "supply": false,
    "route": [
     [
@@ -23881,7 +23432,7 @@
    ],
    "current": 1.7,
    "high_current": false,
-   "id": "e209",
+   "id": "e207",
    "supply": false,
    "route": [
     [
@@ -23933,7 +23484,7 @@
    ],
    "current": 1.7,
    "high_current": false,
-   "id": "e210",
+   "id": "e208",
    "supply": false,
    "route": [
     [
@@ -23985,7 +23536,7 @@
    ],
    "current": 1.7,
    "high_current": false,
-   "id": "e211",
+   "id": "e209",
    "supply": false,
    "route": [
     [
@@ -24061,7 +23612,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e212",
+   "id": "e210",
    "supply": false,
    "route": [
     [
@@ -24121,7 +23672,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e213",
+   "id": "e211",
    "supply": false,
    "route": [
     [
@@ -24181,7 +23732,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e214",
+   "id": "e212",
    "supply": false,
    "route": [
     [
@@ -24233,7 +23784,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e215",
+   "id": "e213",
    "supply": false,
    "route": [
     [
@@ -24277,7 +23828,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e216",
+   "id": "e214",
    "supply": false,
    "route": [
     [
@@ -24329,7 +23880,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e217",
+   "id": "e215",
    "supply": false,
    "route": [
     [
@@ -24365,7 +23916,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e218",
+   "id": "e216",
    "supply": false,
    "route": [
     [
@@ -24425,7 +23976,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e219",
+   "id": "e217",
    "supply": false,
    "route": [
     [
@@ -24493,7 +24044,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e220",
+   "id": "e218",
    "supply": false,
    "route": [
     [
@@ -24545,7 +24096,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e221",
+   "id": "e219",
    "supply": false,
    "route": [
     [
@@ -24637,7 +24188,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e222",
+   "id": "e220",
    "supply": false,
    "route": [
     [
@@ -24697,7 +24248,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e223",
+   "id": "e221",
    "supply": false,
    "route": [
     [
@@ -24757,7 +24308,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e224",
+   "id": "e222",
    "supply": false,
    "route": [
     [
@@ -24849,7 +24400,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e225",
+   "id": "e223",
    "supply": false,
    "route": [
     [
@@ -24885,7 +24436,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e226",
+   "id": "e224",
    "supply": false,
    "route": [
     [
@@ -24937,7 +24488,7 @@
    ],
    "current": 6.5,
    "high_current": true,
-   "id": "e227",
+   "id": "e225",
    "supply": false,
    "route": [
     [
@@ -24981,7 +24532,7 @@
    ],
    "current": 0.045,
    "high_current": false,
-   "id": "e228",
+   "id": "e226",
    "supply": false,
    "route": [
     [
@@ -25049,7 +24600,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e229",
+   "id": "e227",
    "supply": false,
    "route": [
     [
@@ -25117,7 +24668,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e230",
+   "id": "e228",
    "supply": false,
    "route": [
     [
@@ -25201,7 +24752,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e231",
+   "id": "e229",
    "supply": false,
    "route": [
     [
@@ -25253,7 +24804,7 @@
    ],
    "current": 0.15,
    "high_current": false,
-   "id": "e232",
+   "id": "e230",
    "supply": false,
    "route": [
     [
@@ -25321,7 +24872,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e233",
+   "id": "e231",
    "supply": false,
    "route": [
     [
@@ -25381,7 +24932,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e234",
+   "id": "e232",
    "supply": false,
    "route": [
     [
@@ -25433,7 +24984,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e235",
+   "id": "e233",
    "supply": false,
    "route": [
     [
@@ -25493,7 +25044,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e236",
+   "id": "e234",
    "supply": true,
    "route": [
     [
@@ -25536,7 +25087,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e237",
+   "id": "e235",
    "supply": false,
    "route": [
     [
@@ -25620,7 +25171,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e238",
+   "id": "e236",
    "supply": false,
    "route": [
     [
@@ -25704,7 +25255,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e239",
+   "id": "e237",
    "supply": true,
    "route": [
     [
@@ -25747,7 +25298,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e240",
+   "id": "e238",
    "supply": false,
    "route": [
     [
@@ -25831,7 +25382,7 @@
    ],
    "current": null,
    "high_current": false,
-   "id": "e241",
+   "id": "e239",
    "supply": false,
    "route": [
     [
@@ -26659,7 +26210,7 @@
    "to": "X6@E",
    "connector": "X6",
    "pins": 6,
-   "label": "X6, 6-pin: Encoder A, B, push button, piezo PWM, piezo supply (5 V over D1 and R29), GND",
+   "label": "X6, 6-pin: Encoder A, B, push button, piezo PWM, piezo supply (5 V over R29), GND",
    "prio": "2",
    "route": [
     [
@@ -27284,10 +26835,10 @@
     "pin": "28",
     "name": "GPA7",
     "direction": "Output only",
-    "function": "Piezo 12 V stage (Q7)",
-    "without_signal": "R35 → 5 V stage",
+    "function": "spare (E276), held Low",
+    "without_signal": "nothing hangs on it",
     "no": "E11",
-    "prio": "Option"
+    "prio": "–"
    },
    {
     "pin": "1",
