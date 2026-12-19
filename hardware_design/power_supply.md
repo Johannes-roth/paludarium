@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Power supply with the external PSU, current demand of the 12 V rail and fusing of every branch with values, form factor and interaction with the PSU.
-decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234, E270, E272]
+decisions: [E48, E49, E73, E80, E81, E87, E103, E112, E231, E234, E270, E272, E273]
 ---
 # Power supply
 
@@ -81,7 +81,7 @@ Input socket (wiring up to here and up to the branch fuses for 20 A)
    │               ├─ F7 1 A F ──► U14 → D4184 (pull-up = default state on, E58) ► circulation pump
    │               └─ F8 2.5 A F ► matrix
    └─ Main switch SUP53P06-20-E3
-         ├─ F2 10 A ──► D4184 (stage 3), BTS7960 (from stage 4) → Peltier + fan
+         ├─ F2 10 A ──► D4184 → polarity relay (E273) → Peltier + fan
          ├─ F3  3 A ──► D4184 → heater
          ├─ F4  4 A ──► U13 → D4184 → boost 24 V → fogger
          ├─ F5  3 A ──► pump buck → ATO / fertilizer
@@ -132,7 +132,7 @@ The GST220A12 delivers at most approx. 16–20 A and then switches off briefly (
 
 ### Soft start of the main switch
 
-Behind the main switch hang the input capacitors of the H-bridge, pump buck and boost. If the main switch turns on abruptly, they charge with a strong current surge that the power supply could take for a short circuit. That is why the main switch turns on **slowly** (capacitors at the gate, rise approx. 16 V per ms, E87). A bulk capacitor (1000 µF) on the 12 V rail sits **in front of** the main switch. Explanation in [watchdog_main_switch](watchdog_main_switch.md), values in the [connection table](connection_table.md).
+Behind the main switch hang the input capacitors of pump buck and boost. If the main switch turns on abruptly, they charge with a strong current surge that the power supply could take for a short circuit. That is why the main switch turns on **slowly** (capacitors at the gate, rise approx. 16 V per ms, E87). A bulk capacitor (1000 µF) on the 12 V rail sits **in front of** the main switch. Explanation in [watchdog_main_switch](watchdog_main_switch.md), values in the [connection table](connection_table.md).
 
 ## Sources
 

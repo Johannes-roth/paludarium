@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Safety cut-off with main switch (high side) and external watchdog (ATtiny85), who switches off when and what happens after a restart.
-decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239, E241, E242, E249, E250, E272]
+decisions: [E43, E45, E74, E101, E111, E112, E140, E141, E143, E151, E169, E216, E239, E241, E242, E249, E250, E272, E273]
 ---
 # Watchdog and main switch
 
@@ -28,7 +28,7 @@ The firmware can hang, crash or be faulty, and a MOSFET can fail shorted (conduc
                                        ▼
 12 V rail (20 A) ──► Main switch SUP53P06-20-E3 (P-channel, high side, pull-up at the gate = OFF)
                                        │
-                                       ├─► F2 10 A → D4184 (stage 3) or H-bridge BTS7960 (from stage 4) → Peltier
+                                       ├─► F2 10 A → D4184 → polarity relay (E273) → Peltier
                                        ├─► F6 2 A  → D4184 → CO2 valve
                                        ├─► F5 3 A  → pump buck → P-MOSFET → ATO / fertilizer
                                        ├─► F3 3 A  → D4184 → heater
@@ -48,7 +48,7 @@ The branch fuses F2–F6 sit **behind** the main switch, F1 in front of it (E48)
 
 A switch can sit on the positive side in front of the load (**high side**) or on the ground side after the load (**low side**). The D4184 of the individual loads are low side, and that stays so. The exception are the dosing pumps: for the same reason as below they have their own high-side switches (E96).
 
-For the main switch, low side does not work: it would cut off the ground of the H-bridge, pump buck and pumps. These parts have signal lines to the ESP32 (control lines of the H-bridge, servo signal of the DFR0523). The current would then look for a return path via these signal lines, and that of all times in an emergency. High side disconnects the positive line, the common ground is kept (“All grounds are connected”, [hardware_design/overview](overview.md)).
+For the main switch, low side does not work: it would cut off the ground of pump buck and pumps. These parts have signal lines to the ESP32 (servo signal of the DFR0523). The current would then look for a return path via these signal lines, and that of all times in an emergency. High side disconnects the positive line, the common ground is kept (“All grounds are connected”, [hardware_design/overview](overview.md)).
 
 ### Parts
 
@@ -66,7 +66,7 @@ For the main switch, low side does not work: it would cut off the ground of the 
 
 ### Soft start
 
-Behind the main switch hang the input capacitors of the H-bridge, pump buck and boost. If the main switch turns on abruptly, they charge with a strong current surge. The power supply could take that for a short circuit and switch off briefly, then the whole device restarts. That is why the switch-on edge is slowed down (E87):
+Behind the main switch hang the input capacitors of pump buck and boost. If the main switch turns on abruptly, they charge with a strong current surge. The power supply could take that for a short circuit and switch off briefly, then the whole device restarts. That is why the switch-on edge is slowed down (E87):
 
 - **Capacitor between gate and drain (220 nF).** The actual switching happens while the gate stays at a fixed voltage (Miller plateau), and without help takes only microseconds. A capacitor only between gate and source would change nothing about that. The capacitor to the drain slows down exactly this step: the output voltage rises at approx. 16 V per ms, the capacitors behind it charge in just under 1 ms.
 - **Capacitor between gate and source (3.3 µF).** If the running power supply is plugged in, the source jumps to 12 V. Without this capacitor, the first one would hold the gate where it is, and the main switch would conduct for a few milliseconds. With it, approx. 0.75 V remain between gate and source (12 V × 0.22 / 3.52), with tolerances up to approx. 1.1 V. The threshold of Q1 is at least 1 V, so the switch stays off or, in the worst case, conducts weakly for a few milliseconds. That is harmless, because at that moment every load switch is off (FB22 in the [failure analysis](failure_analysis.md)). Checked on the breadboard on 16.12.2026 (issue [#164](https://github.com/Johannes-roth/paludarium/issues/164)): the running power supply plugged in with some wiggling, a test LED behind Q1 stayed dark, at most 0.015 V at the drain (multimeter with MIN MAX, which catches only pulses from approx. 100 ms, without C1).

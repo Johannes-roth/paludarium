@@ -60,7 +60,7 @@ Two English words have several meanings here and are never used alone: “level�
 | Taster (am Encoder) | push button | The press function of the encoder |
 | Temperaturfühler | temperature probe | DS18B20 in the water |
 | Thermostat im Heizer | built-in heater thermostat | The heater switches itself off at approx. 26 °C, without our software. A coarse second limit against water that is too warm |
-| Trägerplatinchen | breakout board | Small piece of perfboard that carries the encoder, on the breadboard and in the device, where it plugs into the HMI board (E117, E248) |
+| Trägerplatinchen | breakout board | Small piece of perfboard that carries a part: the encoder, on the breadboard and in the device, where it plugs into the HMI board (E117, E248); the relay of the Peltier with its small parts, screwed onto the plate of the loads like a module (relay breakout, E273) |
 | Überfüllschutz | overfill protection | Level sensor 2, mounted above the target level. Trips only if the target-level sensor fails |
 | Überfüllsensor | overfill sensor | Level sensor 2, the sensor of the overfill protection ([water_level](../hardware_design/sensors/water_level.md)) |
 | Umgebungslicht | ambient light | The light in the room, measured by the light sensor |
@@ -368,7 +368,8 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Freilaufdiode | flyback diode | Diode across a coil (CO2 valve) that takes the voltage spike at switch-off |
 | Fuse (ATtiny) | fuse | Setting in the ATtiny that is written once when programming, e.g. the brown-out detection at 2.7 V (E74). Not a fuse in a holder (Feinsicherung) |
 | geschalteter Minuspol | switched negative | Negative terminal of a load behind a D4184. It is not ground: when off it sits near +12 V or +5 V (nets `CO2−`, `FOG_GND`, …) |
-| H-Brücke | H-bridge | Circuit that can reverse the polarity of a load (Peltier heating, stage 4) |
+| H-Brücke | H-bridge | Circuit that can reverse the polarity of a load. Not used, the Peltier changes direction over a relay (E273) |
+| Polwende-Relais | polarity relay | Relay with two changeover contacts that swaps the poles of the Peltier for heating, K1 (E273) |
 | Hiccup-Modus | hiccup mode | The power supply switches off briefly on overload or short circuit and then tries again |
 | High-side, low-side | high side, low side | High side switches the positive line, low side the ground line |
 | Kennzeichen | reference designator (Ref.) | R3, Q1, U4, … |
@@ -453,7 +454,7 @@ Terms of the [order list](../hardware_design/procurement/order_list.md) and the 
 | Schraubflansch | screw flange | Two small screws that hold the plug of a pluggable terminal on its header. Not used: X34, X35 hold by strain relief (E271) |
 | Schraubklemme, Einspeiseklemme | screw terminal, power input terminal | |
 | Schrumpfschlauch | heat-shrink tubing | |
-| steckbare Schraubklemme | pluggable terminal (block) | Header soldered on the board, plug with screws for the wires, pulled off as a whole: X34, X35 (Phoenix Contact COMBICON, E271) |
+| steckbare Schraubklemme | pluggable terminal (block) | Header soldered on the board, plug with screws for the wires, pulled off as a whole: X34, X35 (Molex Eurostyle, E271, E274) |
 | Steckplatine | plug-in board | The EPLZON board (2.54 mm perfboard) that modules are plugged into with pin headers and socket headers (E49) |
 | Stiftleiste | pin header | |
 | vorgecrimpt | pre-crimped | |
