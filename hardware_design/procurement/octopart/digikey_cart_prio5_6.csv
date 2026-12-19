@@ -2,7 +2,7 @@ Quantity,Part Number,Customer Reference
 1,5016-EZO-EC-ND,U10 EZO-EC
 1,5016-ENV-20-EC-K1.0-ND,U10 conductivity probe
 3,3141-G040P04T-ND,Q1 main switch
-1,Z2926-ND,K1 polarity relay
+2,Z2926-ND,K1 polarity relay
 3,WM7853-ND,Relay breakout terminals
 1,WM7823-ND,X34 plug
 1,23-0395321008-ND,X34 header
