@@ -1050,7 +1050,7 @@
    "part": "Piezo",
    "value": "PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, loudest at approx. 3 kHz, 21 nF)",
    "form_factor": "THT",
-   "note": "E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing”, which must come off before the piezo is fitted: it covers the sound hole and makes the piezo much quieter (checked on the part by the user, 19.12.2026, #328, #457)",
+   "note": "E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing”, which must come off for good (it covers the sound hole and makes the piezo much quieter). Order: lift the label briefly and mark plus on the housing, solder, clean, then take the label off, at the latest before the piezo goes into the enclosure. If the label is already off (the piece from the breadboard): keep the sound hole covered while soldering and cleaning, e.g. with tape (checked on the part by the user, 19.12.2026, #328, #457)",
    "prio": "2",
    "group": "E",
    "board": "E",

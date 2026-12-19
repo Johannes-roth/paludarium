@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E240, E241, E242, E247, E249, E250, E263, E267, E271, E272, E273]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E240, E241, E242, E247, E249, E250, E263, E267, E271, E272, E273, E276]
 ---
 # Failure analysis
 

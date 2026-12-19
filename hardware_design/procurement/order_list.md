@@ -189,7 +189,7 @@ The checks were in issue [#139](https://github.com/Johannes-roth/paludarium/issu
 - [x] **Perfboard** (23.11.2026): the pins of X2 (MKDS 3) and of the fuse holders fit a leftover piece without force, fuse and cover sit firmly, no drilling needed.
 - [x] **Level shifter** (23.11.2026): marking SN74HCT245N (HCT).
 - [x] **Encoder** (08.12.2026): marking E33-VT6C2-M45T.
-- [x] **Piezo** (08.12.2026): marking AT-2440-TWT-R, but no plus marking on the part. Sticker “Remove after washing” over the sound opening: take it off only after soldering and cleaning (it must come off, with it the piezo is much quieter, E276). Polarity: issue [#328](https://github.com/Johannes-roth/paludarium/issues/328).
+- [x] **Piezo** (08.12.2026): marking AT-2440-TWT-R, but no plus marking on the part. Sticker “Remove after washing” over the sound opening: lift it briefly and mark plus on the housing, solder, clean, then take it off for good, at the latest before the piezo goes into the enclosure (it must come off, with it the piezo is much quieter, E276). If it is already off (the piece from the breadboard): keep the sound hole covered with tape while soldering and cleaning. Polarity: issue [#328](https://github.com/Johannes-roth/paludarium/issues/328).
 - [x] **RTC** (08.12.2026): pins in the order VIN, GND, SCL, SDA, VBAT, 32K, SQW, RST. F04 uses the first four, the other four stay open (X9 in the connection table).
 - [x] **IEC power cord** (08.12.2026): 0.9 m reaches the outlet.
 - [ ] **INA219 for U14, solder jumper A0:** at the assembly, issue [#326](https://github.com/Johannes-roth/paludarium/issues/326).
