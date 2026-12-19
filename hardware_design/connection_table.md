@@ -3,7 +3,7 @@ type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
 updated: 2026-12-19
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270, E271, E273, E274]
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270, E271, E273, E274, E275]
 ---
 # Connection table
 
@@ -179,7 +179,7 @@ The two outputs are on pins the ISP does not use (E88). The ATtiny is programmed
 
 | Ref. | Part | Value / type | Form factor | Prio | Note |
 |---|---|---|---|---|---|
-| Q1 | Main switch | Vishay SUP53P06-20-E3 (P-channel, 60 V, 19.5 mΩ at −10 V, gate ±20 V) | TO-220 | 2 | E112. Pin 1 gate, 2 drain (tab), 3 source. **Without heat sink up to approx. 5 A**, enough up to Prio 4 (at most approx. 4.7 A, approx. 40 K above the enclosure air). Decide again before Prio 6 (up to 11.2 A) ([open_questions](../project/open_questions.md)) |
+| Q1 | Main switch | Goford G040P04T (P-channel, 40 V, 3.7 mΩ at −10 V, gate ±20 V), on the breadboard the Vishay SUP53P06-20-E3 | TO-220 | 2 | E275. Pin 1 gate, 2 drain (tab), 3 source, as the Vishay. **Without heat sink** up to 11.2 A (Prio 6, worst case): approx. 0.7 W, approx. 35 K above the enclosure air. Soldered in for good when the power board is built, from the DigiKey order of Prio 5 and 6 |
 | R1 | Pull-up gate | 10 kΩ | 0.25 W, through-hole | 2 | |
 | R2 | Gate resistor | 2.2 kΩ | 0.25 W | 2 | |
 | C3 | Gate–drain | 220 nF / 100 V, film, pitch 5 mm | radial | 2 | E87 |
@@ -567,7 +567,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | U11 | Boost 12 → 24 V | Pololu U3V50F24 | Module | 3 | E73 |
 | U12 | Buck 12 → 6 V | Pololu D36V50F6, pin header, plugged into a socket header on board G | Module, pin header | 4 | E271 |
 | C14 | Electrolytic capacitor pumps | 1000 µF / 16 V, 105 °C | radial | 4 | |
-| Q9, Q11 | Pump switch | Vishay SUP53P06-20-E3 (25 mΩ at −4.5 V) | TO-220 | 4 | E96, E112, same type as Q1. At 1.8 A a few mW |
+| Q9, Q11 | Pump switch | Vishay SUP53P06-20-E3 (25 mΩ at −4.5 V) | TO-220 | 4 | E96, E112, the type of Q1 on the breadboard (E275). At 1.8 A a few mW |
 | Q10, Q12 | Driver | BC547 | TO-92 | 4 | |
 | R43, R49 | Gate–source | 10 kΩ | 0.25 W | 4 | |
 | R44, R50 | Gate resistor | 1 kΩ | 0.25 W | 4 | |
@@ -834,8 +834,9 @@ The checks for this table are GitHub issues with the label [`breadboard-test`](h
 
 - ESP32-S3 datasheet (Espressif), table 2-1 (pin state at reset) and 2-2 (pulses at power-up): [documentation.espressif.com](https://documentation.espressif.com/esp32-s3_datasheet_en.pdf)
 - ESP32-S3-DevKitC-1 v1.1, user guide and schematic: [User guide](https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp32-s3-devkitc-1/user_guide_v1.1.html), [Schematic](https://dl.espressif.com/dl/schematics/SCH_ESP32-S3-DevKitC-1_V1.1_20221130.pdf)
-- Vishay SUP53P06-20 datasheet (Q1, Q9, Q11, E112): [vishay.com](https://www.vishay.com/docs/68633/sup53p06-20.pdf)
-- Infineon IPP120P04P4L-03 datasheet (discontinued, candidate for Q1 before Prio 6, E112): [infineon.com](https://www.infineon.com/dgdl/Infineon-IPP_B_I120P04P4L_03-DataSheet-v01_02-EN.pdf)
+- Vishay SUP53P06-20 datasheet (Q9, Q11, Q1 on the breadboard, E112): [vishay.com](https://www.vishay.com/docs/68633/sup53p06-20.pdf)
+- Goford G040P04T datasheet (Q1, E275): [gofordsemi.com](https://www.gofordsemi.com/upload/cn/propdf/G040P04T.pdf)
+- Infineon IPP120P04P4L-03 datasheet (discontinued, Q1 is the Goford G040P04T since E275): [infineon.com](https://www.infineon.com/dgdl/Infineon-IPP_B_I120P04P4L_03-DataSheet-v01_02-EN.pdf)
 - ESP32-S3-WROOM-1 datasheet (octal PSRAM takes GPIO35–37, variants): [espressif.com](https://www.espressif.com/sites/default/files/documentation/esp32-s3-wroom-1_wroom-1u_datasheet_en.pdf)
 - Adafruit INA219 (shunt 0.1 Ω, measuring range, addresses): [adafruit.com](https://learn.adafruit.com/adafruit-ina219-current-sensor-breakout)
 - TI INA219 datasheet (bus voltage at VIN− against GND, 0–26 V, 4 mV per step, shunt 10 µV per step, offset at most ±100 µV): [ti.com](https://www.ti.com/product/INA219)

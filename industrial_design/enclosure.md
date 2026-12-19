@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: "Constraints for the enclosure and cable routing: “backpack” form factor, lead-throughs, humidity, condensation, air routing, openings, build on plug-in boards and connectors."
-decisions: [E67, E78, E79, E86, E99, E229, E248, E271, E273]
+decisions: [E67, E78, E79, E86, E99, E229, E248, E271, E273, E275]
 ---
 # Enclosure and cable routing (notes)
 
@@ -15,7 +15,7 @@ The enclosure is designed iteratively. Only the constraints to be observed in th
 - **Pumps at the very bottom, slots in the bottom:** If a hose comes loose, the liquid does not run over other parts and does not collect in the enclosure. The leak sensor sits underneath, in front of the slots (E79).
 - **Pressure hose going up:** From the pumps the hose goes past the electronics to the bridge. If the outlet clogs, the peristaltic pump builds up pressure, and the hose is most likely to pop off at a joint. In the rising part no joints above the electronics, ideally route the hose in a channel of its own on the back wall.
 - **Air routing:** In cooling mode the heat sink gives off far more than 75 W of heat. Exhaust air away from the tank and away from the electronics. Warm air rises to the bridge with matrix and encoder. The intake air can pass the converters beforehand and cool them too.
-- **Warm parts:** CO2 coil, converters, Peltier switch and polarity relay (approx. 2 W each at 6.5 A), main switch (without heat sink up to Prio 4 approx. 40 K above the enclosure air, E112). Do not enclose without air.
+- **Warm parts:** CO2 coil, converters, Peltier switch and polarity relay (approx. 2 W each at 6.5 A), main switch (without heat sink up to 11.2 A approx. 35 K above the enclosure air, E275). Do not enclose without air.
 - **Openings:** No visible windows. Matrix and light sensor sit inside behind the thin white wall (splash protection, diffuser). Optically shield the light sensor from the matrix there. Sound opening for the piezo (sounder, [buzzer](../hardware_design/display_and_controls/buzzer.md); small, not facing up so that no water runs in), cutout for the encoder on the **top** of the enclosure, i.e. the bridge (E67, E78). Against dripping water from above the encoder has a shaft and front plate seal (IP68, E68). Dimensions of the cutout, wall thickness and seal in [encoder](../hardware_design/display_and_controls/encoder.md).
 - **Mounting on the tank:** Clamping over the rim as on the original AQ-75C. Do not drill, do not glue ([paludarium](paludarium.md)). Consider weight and leverage on the 5 mm glass.
 - **Hoses:** CO2, ATO and fertilizer through the bridge (E78).
