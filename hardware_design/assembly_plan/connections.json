@@ -5316,11 +5316,11 @@
   {
    "ref_text": "–",
    "part": "Heat-sink sensor",
-   "value": "DS18B20",
-   "form_factor": "TO-92 or sleeve",
+   "value": "DS18B20 in a stainless sleeve with cable, DFRobot DFR0198",
+   "form_factor": "Sleeve",
    "prio": "6",
    "prio_text": "6",
-   "note": "",
+   "note": "Waterproof against condensation in heating mode ([cooling](actuators/cooling.md)), nothing to solder at the heat sink",
    "group": "F"
   },
   {
@@ -9798,7 +9798,7 @@
    "wiring": "to the screw terminals of the adapter U16",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "Stage 3. Form factor open (TO-92 glued on or sleeve)",
+   "remarks": "Stage 3. DS18B20 in a stainless sleeve with cable (DFRobot DFR0198), with thermal paste and a clamp on the base of the heat sink, not at the tips of the fins; how fast it reacts is checked at the reference measurement of stage 3",
    "parts": [
     "T3",
     "U16"
