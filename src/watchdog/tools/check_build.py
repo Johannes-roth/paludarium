@@ -17,6 +17,11 @@ Makefile that breaks the watchdog timer or a fuse stops the build:
   frame pointer, cli, rcall .+0, ldi, out to SPL/SPH, and out to SREG of the
   value read from it). Every call, jump, branch, sei or other write there
   fails the check.
+- WD-13 "as its first step", WD-10 (#405): from the reset vector to the call
+  of main() only the start code of avr-libc runs, instruction by instruction:
+  r1 and SREG to 0, the stack pointer, __do_copy_data, __do_clear_bss. A
+  constructor (__do_global_ctors) and any code in .init0 to .init8 fail the
+  check, also without a function name of its own.
 - WD-09: HFUSE of the Makefile equals the high fuse built bit by bit from the
   row of WD-09 (and EESAVE from E244).
 - WD-09, WD-10: LFUSE equals the low fuse built from the rows: internal
@@ -168,7 +173,7 @@ def expected_wdtcr(requirements):
 
 
 def parse_disassembly(text):
-    """[(function, address, mnemonic, operands)] from avr-objdump -d."""
+    """[(function, address, mnemonic, operands)] from avr-objdump -dz."""
     function = None
     out = []
     for line in text.splitlines():
@@ -264,11 +269,79 @@ def check_before_setup(main, first):
             for j in range(first) if not frame_instruction_ok(main, j)]
 
 
+# The start code of avr-libc and libgcc, block by block: (mnemonic, operands),
+# with K for a constant the linker fills in. The jumps stay within their block.
+START_INIT = [("eor", "r1,r1"), ("out", "0x3f,r1"), ("ldi", "r28,K"),
+              ("ldi", "r29,K"), ("out", "0x3e,r29"), ("out", "0x3d,r28")]
+START_BLOCKS = [
+    # __do_copy_data: the initialized variables.
+    [("ldi", "r17,K"), ("ldi", "r26,K"), ("ldi", "r27,K"), ("ldi", "r30,K"),
+     ("ldi", "r31,K"), ("rjmp", ".+4"), ("lpm", "r0,Z+"), ("st", "X+,r0"),
+     ("cpi", "r26,K"), ("cpc", "r27,r17"), ("brne", ".-10")],
+    # __do_clear_bss: the variables that start at 0.
+    [("ldi", "r18,K"), ("ldi", "r26,K"), ("ldi", "r27,K"), ("rjmp", ".+2"),
+     ("st", "X+,r1"), ("cpi", "r26,K"), ("cpc", "r27,r18"), ("brne", ".-8")],
+]
+
+
+def count_matching(insns, at, block):
+    """How many instructions from insns[at] on are those of block."""
+    for n, (mnemonic, operands) in enumerate(block):
+        if at + n >= len(insns):
+            return n
+        want = re.escape(operands).replace("K", "0x[0-9A-Fa-f]{2}")
+        if (insns[at + n][2] != mnemonic
+                or not re.fullmatch(want, insns[at + n][3].replace(" ", ""))):
+            return n
+    return len(block)
+
+
+def jump_target(insn):
+    """The address a jump or call leads to, or None."""
+    _, address, mnemonic, operands = insn
+    if mnemonic in ("rjmp", "rcall"):
+        offset = re.fullmatch(r"\.([+-]\d+)", operands)
+        return address + 2 + int(offset.group(1)) if offset else None
+    if mnemonic in ("jmp", "call") and re.fullmatch(r"0x[0-9a-f]+", operands):
+        return int(operands, 16)
+    return None
+
+
+def check_start_code(insns):
+    """WD-13, WD-10: errors for code that runs before main() and is not the
+    start code of avr-libc (#405)."""
+    index = {a: i for i, (_, a, _, _) in enumerate(insns)}
+    main_at = next(a for f, a, _, _ in insns if f == "main")
+    at = None
+    if insns[0][1] == 0 and insns[0][2] in ("rjmp", "jmp"):
+        at = index.get(jump_target(insns[0]))
+    if at is None:
+        return ["WD-13: the reset vector does not jump to the start code"]
+    matched = count_matching(insns, at, START_INIT)
+    at += matched
+    if matched == len(START_INIT):
+        for block in START_BLOCKS:
+            matched = count_matching(insns, at, block)
+            if matched == len(block):
+                at += matched
+        if (at < len(insns) and insns[at][2] in ("rcall", "call")
+                and jump_target(insns[at]) == main_at):
+            return []
+    if at >= len(insns):
+        return ["WD-13: the start code does not call main()"]
+    function, address, mnemonic, operands = insns[at]
+    return ["WD-13, WD-10: \"%s\" at 0x%x in %s runs before main() and is not "
+            "the start code of avr-libc (a constructor, code in .init0 to "
+            ".init8, or another version of avr-gcc: compare the block from "
+            "there with START_INIT and START_BLOCKS)" % (("%s %s" % (mnemonic, operands)).strip(), address,
+                          function)]
+
+
 def check_disassembly(text, wdtcr_values):
     insns = parse_disassembly(text)
     if not any(f == "main" for f, _, _, _ in insns):
         raise CheckError("no main() in the disassembly")
-    errors = []
+    errors = check_start_code(insns)
 
     wdrs = [(f, a) for f, a, m, _ in insns if m == "wdr"]
     if len(wdrs) != 1:
@@ -330,10 +403,11 @@ def check(objdump, elf, lfuse, hfuse, efuse, requirements_path):
     if elf is None:
         return errors
     try:
-        text = subprocess.run([objdump, "-d", elf], check=True,
+        # -z: without it objdump leaves out longer runs of nop.
+        text = subprocess.run([objdump, "-dz", elf], check=True,
                               capture_output=True, text=True).stdout
     except (OSError, subprocess.CalledProcessError) as e:
-        raise CheckError("%s -d %s failed: %s" % (objdump, elf, e))
+        raise CheckError("%s -dz %s failed: %s" % (objdump, elf, e))
     errors += check_disassembly(text, expected_wdtcr(requirements))
     return errors
 
@@ -356,9 +430,50 @@ ROWS = (
     'with a reset, never with the interrupt of the timer instead. | E242 | x | HW 2 |\n')
 
 
+# The start code as avr-gcc 7.3.0 builds it for the watchdog, a function per
+# line that ends with ":".
+INIT_CODE = ["__ctors_end:", "eor r1, r1", "out 0x3f, r1", "ldi r28, 0x5F",
+             "ldi r29, 0x02", "out 0x3e, r29", "out 0x3d, r28"]
+COPY_DATA = ["__do_copy_data:", "ldi r17, 0x00", "ldi r26, 0x60",
+             "ldi r27, 0x00", "ldi r30, 0x4E", "ldi r31, 0x05", "rjmp .+4",
+             "lpm r0, Z+", "st X+, r0", "cpi r26, 0x64", "cpc r27, r17",
+             "brne .-10"]
+CLEAR_BSS = ["__do_clear_bss:", "ldi r18, 0x00", "ldi r26, 0x60",
+             "ldi r27, 0x00", "rjmp .+2", ".do_clear_bss_loop:", "st X+, r1",
+             ".do_clear_bss_start:", "cpi r26, 0x63", "cpc r27, r18",
+             "brne .-8"]
+# With a constructor: the loop that calls all of them.
+GLOBAL_CTORS = ["__do_global_ctors:", "ldi r17, 0x00", "ldi r28, 0x10",
+                "ldi r29, 0x00", "rjmp .+6", "sbiw r28, 0x01", "movw r30, r28",
+                "rcall .+1236", "cpi r28, 0x0F", "cpc r29, r17", "brne .-12"]
+# A function in .init3 that sets the enable High.
+ENABLE_HIGH = ["sbi 0x17, 3", "sbi 0x18, 3"]
+
+
+def start_code(code, at=0x1e):
+    """The lines of avr-objdump for the start code and the call of main()."""
+    lines = []
+    for item in code + ["call"]:
+        if item.endswith(":"):
+            lines.append("%08x <%s>:" % (at, item[:-1]))
+            continue
+        if item == "call":
+            item = "rcall .+%d" % (MAIN_AT - at - 2)
+        mnemonic, operands = item.split(" ", 1)
+        lines.append("  %x:\t00 00       \t%s\t%s" % (at, mnemonic, operands))
+        at += 2
+    return lines
+
+
+MAIN_AT = 0xaa
+
+
 def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
-           after="", in_vector="", before=""):
-    lines = ["00000000 <__vectors>:", "   0:\t0e c0       \trjmp\t.+28"]
+           after="", in_vector="", before="", init=INIT_CODE,
+           start=CLEAR_BSS, reset="rjmp\t.+28     "):
+    lines = ["00000000 <__vectors>:",
+             "   0:\t0e c0       \t%s\t; 0x1e <__ctors_end>" % reset]
+    lines += start_code(init + start)
     for f in ("__vector_5",):
         lines += ["00000040 <%s>:" % f, "  40:\t1f 92       \tpush\tr1"]
         if f in wdr_in:
@@ -415,7 +530,7 @@ def run_script(tmp, fuses, text=None):
             f.write(text)
         objdump = os.path.join(tmp, "objdump")
         with open(objdump, "w", encoding="utf-8") as f:
-            f.write("#!/bin/sh\ncat '%s'\n" % listing)
+            f.write("#!/bin/sh\n[ \"$1\" = -dz ] && cat '%s'\n" % listing)
         os.chmod(objdump, 0o755)
         args += ["--objdump", objdump, "--elf", "unused.elf"]
     return subprocess.run(args, capture_output=True).returncode
@@ -569,6 +684,29 @@ def self_test():
                        "  bd:\t21 97       \tsbiw\tr28, 0x01\n"
                        "  bd:\tdf bf       \tout\t0x3f, r29\t; 63"), False),
     ]
+    # #405: from the reset to main() only the start code of avr-libc.
+    cases += [
+        ("initialized variables", disasm(start=COPY_DATA + CLEAR_BSS), True),
+        ("no variables", disasm(start=[]), True),
+        ("constructor", disasm(start=CLEAR_BSS + GLOBAL_CTORS), False),
+        ("function in .init0",
+         disasm(init=["early:"] + ENABLE_HIGH + INIT_CODE), False),
+        ("function in .init3",
+         disasm(start=["early:"] + ENABLE_HIGH + CLEAR_BSS), False),
+        ("function in .init8",
+         disasm(start=CLEAR_BSS + ["early:"] + ENABLE_HIGH), False),
+        # It then shows up as a part of the function before it.
+        ("code in .init3 without a name",
+         disasm(start=ENABLE_HIGH + CLEAR_BSS), False),
+        ("call in .init8", disasm(start=CLEAR_BSS + ["early:", "rcall .+400"]), False),
+        ("changed start code",
+         disasm(init=INIT_CODE[:-1] + ["out 0x18, r28"]), False),
+        ("start code cut short", disasm(init=INIT_CODE[:-1]), False),
+        ("block cut short", disasm(start=CLEAR_BSS[:-1]), False),
+        ("nop in .init3", disasm(start=["nop "] * 16 + CLEAR_BSS), False),
+        ("reset vector to another function", disasm(reset="rjmp\t.+62     "), False),
+        ("no jump at the reset vector", disasm(reset="nop\t        "), False),
+    ]
     failed = 0
     for name, text, ok in cases:
         errors = check_disassembly(text, want)
@@ -664,7 +802,8 @@ def main():
     if args.fuses_only:
         print("check_build.py: " + fuses)
     else:
-        print("check_build.py: one wdr in main(), WDTCR set first, " + fuses)
+        print("check_build.py: only the start code before main(), one wdr in "
+              "main(), WDTCR set first, " + fuses)
     return 0
 
 
