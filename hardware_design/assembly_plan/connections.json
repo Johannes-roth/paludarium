@@ -1051,7 +1051,7 @@
    "part": "Piezo",
    "value": "PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, 4 kHz, 21 nF)",
    "form_factor": "THT",
-   "note": "E12, E121, on board E. Plus marking on the housing to X6 pin 2 (R29)",
+   "note": "E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing” (checked on the part by the user, 19.12.2026, #328)",
    "prio": "2",
    "group": "E",
    "board": "E",

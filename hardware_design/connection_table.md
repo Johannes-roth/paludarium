@@ -412,7 +412,7 @@ HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/le
 | – | Encoder | Elma E33-VT6C2-M45T (32 detents, 16 PPR, 1.5 Ncm), on a perfboard breakout board approx. 2 × 2 cm with a straight 5-pin header (E117, E248), in the device plugged into a 5-pin socket header on board E (E248) | THT | 2 | E68, E120 |
 | R21–R26 | Pull-ups, series resistors | 10 kΩ | 0.25 W | 2 | |
 | C11–C13 | Filter | 10 nF / 50 V, ceramic | radial | 2 | |
-| LS1 | Piezo | PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, 4 kHz, 21 nF) | THT | 2 | E12, E121, on board E. Plus marking on the housing to X6 pin 2 (R29) |
+| LS1 | Piezo | PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, 4 kHz, 21 nF) | THT | 2 | E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing” (checked on the part by the user, 19.12.2026, #328) |
 | Q5 | Piezo driver | BC547 | TO-92 | 2 | E85 |
 | R27 | Base resistor | 4.7 kΩ | 0.25 W | 2 | |
 | R28 | Base pull-down | 100 kΩ | 0.25 W | 2 | |
