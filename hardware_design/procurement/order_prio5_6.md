@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: Order for Prio 5 and 6 (conductivity, main switch Q1 for good, relay breakout, X34/X35, fuses, heat-sink sensor) with DigiKey cart and approx. prices, the Atlas carrier board and wire from other retailers, what is on hand, and what comes later (cooler, heater, fan).
+description: Order for Prio 5 and 6 (conductivity, main switch Q1 for good, relay breakout, X34/X35, fuses, heat-sink sensor) with DigiKey cart and approx. prices, the Atlas carrier board from sensorsandprobes.com, what is on hand, and what comes later (cooler, heater, fan, wire 1.5 mm²).
 decisions: [E69, E270, E271, E273, E274, E275]
 ---
 # Order Prio 5 and 6
@@ -41,8 +41,7 @@ Upload [`octopart/digikey_cart_prio5_6.csv`](octopart/digikey_cart_prio5_6.csv) 
 
 | What | Ref. | Qty | Where | approx. | Note |
 |---|---|---|---|---|---|
-| **Electrically Isolated EZO Carrier Board** (Atlas Scientific) | U10 | 1 | [sensorsandprobes.com](https://www.sensorsandprobes.com) (Netherlands) | €32.95 | E69, [conductivity](../sensors/conductivity.md). In the user's cart there |
-| **Stranded wire 1.5 mm²**, red and black | – | 1 set | Amazon, like the 2.5 mm² of the first order | approx. €10 | Peltier branch G38, G43–G45, X35 cable, the 6.5 A on the copper side of the relay breakout (E273) |
+| **Electrically Isolated EZO Carrier Board** (Atlas Scientific, Gen 2: 56.2 × 32 mm, SMA socket for the probe) | U10 | 1 | [sensorsandprobes.com](https://www.sensorsandprobes.com) (Netherlands) | €32.95 | E69, [conductivity](../sensors/conductivity.md). In the user's cart there. Not the older isolated carrier L-ISCCB |
 
 ## On hand or from spares
 
@@ -54,8 +53,10 @@ Upload [`octopart/digikey_cart_prio5_6.csv`](octopart/digikey_cart_prio5_6.csv) 
 - **F3:** one of the 3.15 A T from F1/F5 (E270), plus the two spares from Reichelt ([order for the connections](order_board_connections.md)).
 - **Fuse holder of F2:** among the eight from RS (order list). For F2 the check of issue [#202](https://github.com/Johannes-roth/paludarium/issues/202) applies.
 - **X11, X37:** JST-XH headers, housings and contacts from the JTAREA set, crimping tool on hand.
-- **X20:** socket for the heater, not ordered (below, “Later”): the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. If it is 5.5 × 2.1 mm, the spare Goobay 11135 or a Switchcraft 721A on hand fits, else order then.
+- **X20:** socket for the heater, not ordered, comes with the heater (below, “Later”): the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. If it is 5.5 × 2.1 mm, the spare Goobay 11135 or a Switchcraft 721A on hand fits, else order then.
 - **Calibration solution:** on hand (order list), the solution of the user's Milwaukee EC handheld meter, value not known yet. The EZO-EC calibrates with any value (`Cal,n`, [conductivity](../sensors/conductivity.md)): read the value off the bottle.
+- **Perfboard** for the relay breakout: on hand. Its **spacers** come with the enclosure and mounting (order list, “Later”).
+- **Drill bit approx. 1.5 mm** for the pins of K1 and the headers of X34, X35: from the workshop (order list, “Not ordered, from the workshop”).
 
 ## Later, not in this order
 
@@ -65,6 +66,5 @@ This order is DigiKey and the carrier board only (user, 19.12.2026). For Prio 6 
 |---|---|---|---|---|
 | **Cooler DYT AQ-75C** (Peltier element, heat sink and original fan inside) | 1 | Shop in Taiwan (approx. €130) or Singapore (approx. €156), plus shipping, customs, import VAT | €130–156 | [cooling](../actuators/cooling.md). The supplied power supply is not used, the 110 V of the Taiwan version does not matter |
 | **Heater Nissō Super Mini 20 W** (1 spare, E270) | 2 | Japan (e.g. Monotaro, Rakuten) | ¥4,000 each | [heating](../actuators/heating.md). Plus shipping and 19 % import VAT. Nissō or the MINEHO from the USA: decided when it is ordered |
+| **Stranded wire 1.5 mm²**, red and black | 1 set | Amazon, like the 2.5 mm² of the first order | approx. €10 | Peltier branch G38, G43–G45, X35 cable, the 6.5 A on the copper side of the relay breakout (E273) |
 | **Fan Noctua NF-A12x25 PWM** | 1 | Amazon or Noctua shop | approx. €30 | Only **after the AQ-75C has arrived** and the size of its fan is measured (“approx. 120 mm” in [cooling](../actuators/cooling.md)) |
-- **Perfboard** for the relay breakout: on hand. Its **spacers** come with the enclosure and mounting (order list, “Later”).
-- **Drill bit approx. 1.5 mm** for the pins of K1 and the headers of X34, X35: from the workshop (order list, “Not ordered, from the workshop”).
