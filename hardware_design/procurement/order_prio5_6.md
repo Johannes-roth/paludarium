@@ -1,7 +1,7 @@
 ---
 type: topic
 status: current
-description: Order for Prio 5 and 6 (conductivity, heater, Peltier cooling, main switch Q1 for good, X34/X35), what comes from DigiKey with cart CSV and approx. prices, what comes from other retailers and what is already on hand from earlier orders.
+description: Order for Prio 5 and 6 (conductivity, main switch Q1 for good, relay breakout, X34/X35, fuses, heat-sink sensor) with DigiKey cart and approx. prices, the Atlas carrier board and wire from other retailers, what is on hand, and what comes later (cooler, heater, fan).
 decisions: [E69, E270, E271, E273, E274, E275]
 ---
 # Order Prio 5 and 6
@@ -31,19 +31,17 @@ Upload [`octopart/digikey_cart_prio5_6.csv`](octopart/digikey_cart_prio5_6.csv) 
 
 **Shipping:** free, DigiKey ships free from €50.
 
-**The Atlas kit is not available as a kit** (user, 19.12.2026): its parts come singly, EZO-EC and probe from DigiKey (in stock “Sofort” in the user's cart, not a marketplace item; prices from that cart), the carrier board from sensorsandprobes.com (below). The 3 m SMA extension of the kit is not among the single parts.
+**The Atlas kit is not available as a kit** (user, 19.12.2026): its parts come singly, EZO-EC and probe from DigiKey (in stock “Sofort” in the user's cart, not a marketplace item; prices from that cart), the carrier board from sensorsandprobes.com (below). The 3 m SMA extension of the kit is not among the single parts and is not ordered (user, 19.12.2026): the probe cable (approx. 1 m) reaches from the tank into the enclosure right behind it (E78).
 
-**Numbers checked** by web search on 19.12.2026 (the DigiKey pages themselves refused the browser with a bot check): EZO-EC and probe from the user's cart; Q1, K1, the terminals of the breakout, X34 header, X35 header and plug, F2, X23 and F09 are listed with the DigiKey number above. Not found as a page of its own: WM7823-ND (X34 plug) shows up as Molex 39530-0008 and also as a listing of the maker WECO with the same number 0395300008: in the cart choose the one with maker **Molex** (E274: plug and header of the same maker). F3086-ND comes from the first order. Prices are approx. from the search results (several regional DigiKey sites), the exact ones are in the cart. **Q1, K1 and F2 were not in stock at DigiKey everywhere** (Goford: lead time approx. 8 weeks on some regional sites; K1: factory stock; F2: one page named 15–19 weeks, others thousands in stock): if DigiKey shows a delivery date far off, report it before ordering.
+**Numbers checked** by web search on 19.12.2026 (the DigiKey pages themselves refused the browser with a bot check): EZO-EC and probe from the user's cart; Q1, K1, the terminals of the breakout, X34 header, X35 header and plug, F2, X23 and F09 are listed with the DigiKey number above. Not found as a page of its own: WM7823-ND (X34 plug) shows up as Molex 39530-0008 and also as a listing of the maker WECO with the same number 0395300008: in the cart choose the one with maker **Molex** (E274: plug and header of the same maker). F3086-ND comes from the first order. Prices are approx. from the search results (several regional DigiKey sites), the exact ones are in the cart. **Q1 and K1 were not in stock at DigiKey everywhere** (Goford: lead time approx. 8 weeks on some regional sites; K1: factory stock): if DigiKey shows a delivery date far off, report it before ordering.
+
+**F2 without a long wait:** the 15–19 weeks named for the Littelfuse 0215010.MXP are the maker's standard lead time, which DigiKey shows on every page; in stock were approx. 7,000–10,000 pieces (DigiKey NL, UK, CA, search of 19.12.2026). It stays in the cart, of the same maker as the other fuses (Littelfuse 213, 217). If the cart shows no stock: **Schurter 0001.2514** (series SPT, 10 A T, ceramic, 5 × 20 mm, 486-1772-ND, approx. 16,000 in stock per an aggregator) or **Eaton Bussmann S505-10-R** (283-S505-10-R-ND, stock at DigiKey not confirmed). Not the Schurter 0001.2514.PT (486-3884-ND): it has wire leads.
 
 ## Not at DigiKey
 
 | What | Ref. | Qty | Where | approx. | Note |
 |---|---|---|---|---|---|
 | **Electrically Isolated EZO Carrier Board** (Atlas Scientific) | U10 | 1 | [sensorsandprobes.com](https://www.sensorsandprobes.com) (Netherlands) | €32.95 | E69, [conductivity](../sensors/conductivity.md). In the user's cart there |
-| **SMA extension cable** for the probe (optional) | U10 | 0 or 1 | sensorsandprobes.com, with the carrier board | | Open, the user decides. The probe cable (approx. 1 m) has to reach from the tank into the enclosure behind it (E78), its SMA connector stays dry |
-| **Cooler DYT AQ-75C** (Peltier element, heat sink and original fan inside) | – | 1 | Shop in Taiwan (approx. €130) or Singapore (approx. €156), plus shipping, customs, import VAT | €130–156 | [cooling](../actuators/cooling.md). The supplied power supply is not used, the 110 V of the Taiwan version does not matter |
-| **Heater Nissō Super Mini 20 W** (1 spare, E270) | – | 2 | Japan (e.g. Monotaro, Rakuten) | ¥4,000 each | [heating](../actuators/heating.md). Plus shipping and 19 % import VAT. The MINEHO from the USA is the alternative, that it is the same device is an assumption |
-| **Fan Noctua NF-A12x25 PWM** | – | 1 | Amazon or Noctua shop | approx. €30 | Only **after the AQ-75C has arrived** and the size of its fan is measured (“approx. 120 mm” in [cooling](../actuators/cooling.md)) |
 | **Stranded wire 1.5 mm²**, red and black | – | 1 set | Amazon, like the 2.5 mm² of the first order | approx. €10 | Peltier branch G38, G43–G45, X35 cable, the 6.5 A on the copper side of the relay breakout (E273) |
 
 ## On hand or from spares
@@ -56,7 +54,17 @@ Upload [`octopart/digikey_cart_prio5_6.csv`](octopart/digikey_cart_prio5_6.csv) 
 - **F3:** one of the 3.15 A T from F1/F5 (E270), plus the two spares from Reichelt ([order for the connections](order_board_connections.md)).
 - **Fuse holder of F2:** among the eight from RS (order list). For F2 the check of issue [#202](https://github.com/Johannes-roth/paludarium/issues/202) applies.
 - **X11, X37:** JST-XH headers, housings and contacts from the JTAREA set, crimping tool on hand.
-- **X20:** socket for the heater, not ordered: the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. If it is 5.5 × 2.1 mm, the spare Goobay 11135 or a Switchcraft 721A on hand fits, else order then.
-- **Calibration solution** 1413 µS/cm: on hand (order list).
+- **X20:** socket for the heater, not ordered (below, “Later”): the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. If it is 5.5 × 2.1 mm, the spare Goobay 11135 or a Switchcraft 721A on hand fits, else order then.
+- **Calibration solution:** on hand (order list), the solution of the user's Milwaukee EC handheld meter, value not known yet. The EZO-EC calibrates with any value (`Cal,n`, [conductivity](../sensors/conductivity.md)): read the value off the bottle.
+
+## Later, not in this order
+
+This order is DigiKey and the carrier board only (user, 19.12.2026). For Prio 6 still to order:
+
+| What | Qty | Where | approx. | Note |
+|---|---|---|---|---|
+| **Cooler DYT AQ-75C** (Peltier element, heat sink and original fan inside) | 1 | Shop in Taiwan (approx. €130) or Singapore (approx. €156), plus shipping, customs, import VAT | €130–156 | [cooling](../actuators/cooling.md). The supplied power supply is not used, the 110 V of the Taiwan version does not matter |
+| **Heater Nissō Super Mini 20 W** (1 spare, E270) | 2 | Japan (e.g. Monotaro, Rakuten) | ¥4,000 each | [heating](../actuators/heating.md). Plus shipping and 19 % import VAT. Nissō or the MINEHO from the USA: decided when it is ordered |
+| **Fan Noctua NF-A12x25 PWM** | 1 | Amazon or Noctua shop | approx. €30 | Only **after the AQ-75C has arrived** and the size of its fan is measured (“approx. 120 mm” in [cooling](../actuators/cooling.md)) |
 - **Perfboard** for the relay breakout: on hand. Its **spacers** come with the enclosure and mounting (order list, “Later”).
 - **Drill bit approx. 1.5 mm** for the pins of K1 and the headers of X34, X35: from the workshop (order list, “Not ordered, from the workshop”).
