@@ -23,12 +23,12 @@ decisions: [E12, E85, E121, E229, E276]
 | **Duty cycle** (software) | Quieter, but the tone becomes thinner and more rasping, because the overtones become relatively stronger. Coarsely stepped, at very small values it tends to click instead |
 | **Drive voltage** (hardware) | Quieter with the same sound. Not used: a second voltage stage (12 V for alarms) was prepared and dropped again (E276) |
 
-**Decision (E276): the piezo runs on 5 V only.** The alarm runs at full duty cycle (cleanest sound), interaction sounds get quieter via the duty cycle. There is no 12 V stage and no pin reserved for it (GPA7 of the MCP23017 is a spare output).
+**Decision (E276): the piezo runs on 5 V only.** The alarm runs at full volume, which is 50 % duty cycle (cleanest sound), interaction sounds get quieter via the duty cycle. There is no 12 V stage and no pin reserved for it (GPA7 of the MCP23017 is a spare output).
 
 **Listening test on the breadboard (19.12.2026, [#457](https://github.com/Johannes-roth/paludarium/issues/457), result in [#211](https://github.com/Johannes-roth/paludarium/issues/211)):**
 
 - **Loudest at approx. 3000 Hz** (2800–3200 Hz about equally loud, 3400 Hz already quieter), not at 4000 Hz as in the datasheet. Measured free on the breadboard, without the enclosure. The sound design should use this range for the alarm.
-- **5 V is loud enough for the alarm** (sets A and B at full duty cycle): loud enough to wake the user, in the enclosure too (the user's estimate). 12 V was clearly louder (approx. +7 dB by calculation), but not needed.
-- **The interaction sounds** (detent, end stop, click, confirm) sound fine at 5 V, loud and quiet (duty cycle 15–100 %).
+- **5 V is loud enough for the alarm** (sets A and B at full volume, i.e. 50 % duty cycle): loud enough to wake the user, by the user's estimate (tested without the enclosure, the test in the enclosure is open, #211). 12 V was clearly louder (approx. +7 dB by calculation), but not needed.
+- **The interaction sounds** (detent, end stop, click, confirm) sound fine at 5 V, loud and quiet (volume factor 15–100 %, where 100 % is the full 50 % duty cycle).
 - **The masking label “Remove after washing” must come off:** it covers the sound hole, with it the piezo was clearly quieter.
 - **Still open** ([#211](https://github.com/Johannes-roth/paludarium/issues/211)): the test in the real enclosure. It lets sound through anyway because of the ventilation slots for the Peltier.
