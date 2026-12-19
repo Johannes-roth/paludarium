@@ -5,6 +5,7 @@ What changed when in the documentation and the hardware documents, newest on top
 ## 2026-12-19
 
 - **Changed** (user, 19.12.2026, PR #455): [E273](decisions.md), K1 is an Omron G2RL-2 DC12 (8 A, 15.7 mm high, coil 0.4 W) instead of the Finder 40.62 (10 A, approx. 25 mm high), so that the sandwich of the boards needs no tall spacers; same pins, the Finder stays the replacement ([connection table](../hardware_design/connection_table.md), [order list](../hardware_design/procurement/order_list.md), [cooling](../hardware_design/actuators/cooling.md), [hardware overview](../hardware_design/overview.md), [assembly plan](../hardware_design/assembly_plan/README.md)).
+- **Changed** (user, 19.12.2026, PR #455): the two-level terminal Phoenix MKKDSN 1,5/3-5,08 of 18.12.2026 is dropped, at approx. 19–22.6 mm it is taller than K1 and would again need tall spacers; the relay breakout keeps 3× Molex 39544-3002 in a row, its height (15.7 mm, K1) is in the [connection table](../hardware_design/connection_table.md) ([order list](../hardware_design/procurement/order_list.md)).
 
 ## 2026-12-18
 

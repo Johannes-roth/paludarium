@@ -5346,7 +5346,7 @@
   {
    "ref_text": "–",
    "part": "Relay breakout",
-   "value": "Piece of perfboard approx. 4 × 3.2 cm with K1, Q14, R75, R58, D5 and a row of six screw terminals `+12V`, `PELT−`, A, B, DIR, GND along one edge: 3× Molex 39544-3002 (2-pin, 5.08 mm, black, 15 A, AWG 22–12), lined up, or one two-level terminal Phoenix MKKDSN 1,5/3-5,08 (1726066, 2 levels of 3, 5.08 mm, 13.5 A, up to 1.5 mm²) beside the end of K1, which makes the breakout approx. a quarter smaller. Both are ordered, the user picks when building (user, 18.12.2026). Screwed onto the plate of the loads with spacers like a module, no board of its own (user, 18.12.2026)",
+   "value": "Piece of perfboard approx. 4 × 3.2 cm with K1, Q14, R75, R58, D5 and a row of six screw terminals `+12V`, `PELT−`, A, B, DIR, GND along one edge: 3× Molex 39544-3002 (2-pin, 5.08 mm, black, 15 A, AWG 22–12), lined up. Not the two-level terminal Phoenix MKKDSN 1,5/3-5,08: at approx. 19–22.6 mm it is taller than K1 (user, 19.12.2026). **Height above the perfboard 15.7 mm** (K1, the tallest part; the Molex terminals approx. 14.4 mm per the Mouser catalog), for choosing the spacers of the board sandwich. Screwed onto the plate of the loads with spacers like a module, no board of its own (user, 18.12.2026)",
    "form_factor": "Breakout board",
    "prio": "6",
    "prio_text": "6",
