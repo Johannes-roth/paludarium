@@ -1,0 +1,57 @@
+---
+type: topic
+status: current
+description: Order for Prio 5 and 6 (conductivity, heater, Peltier cooling, main switch Q1 for good, X34/X35), what comes from DigiKey with cart CSV and approx. prices, what comes from other retailers and what is already on hand from earlier orders.
+decisions: [E69, E270, E271, E273, E274, E275]
+---
+# Order Prio 5 and 6
+
+A new order, separate from the [order list Prio 1–4](order_list.md) and the [order for the connections of the boards](order_board_connections.md) (issue [#462](https://github.com/Johannes-roth/paludarium/issues/462)). The reference designators refer to the [connection table](../connection_table.md). Before ordering, go through “So that nothing is missing” in the order list as for every order.
+
+## DigiKey
+
+Upload [`octopart/digikey_cart_prio5_6.csv`](octopart/digikey_cart_prio5_6.csv) (11 rows: quantity, DigiKey number, reference designator as customer reference). After uploading, count the rows (rule 7 in the order list) and check in the cart that maker and part number match the table.
+
+| Ref. | Part | Type | Qty | approx. | DigiKey no. |
+|---|---|---|---|---|---|
+| Q1 | Main switch, P-channel MOSFET (2 spares, E275) | Goford **G040P04T** | 3 | €6.80 | 3141-G040P04T-ND |
+| K1 | Polarity relay Peltier (E273), also at RS | Omron **G2RL-2 DC12** | 1 | €3.60 | Z2926-ND |
+| – | Screw terminals of the relay breakout, 2-pin, 5.08 mm, black | Molex **39544-3002** | 3 | €3.60 | WM7853-ND |
+| X34 | Plug 8-pin (E274) | Molex **39530-0008** | 1 | €6.00 | WM7823-ND |
+| X34 | Header 8-pin, angled | Molex **39532-1008** | 1 | €2.70 | 23-0395321008-ND |
+| X35 | Plug 3-pin, one at each end of the cable | Molex **39530-0003** | 2 | €5.30 | WM7820-ND |
+| X35 | Header 3-pin, angled, one on each board | Molex **39532-1003** | 2 | €1.50 | WM7846-ND |
+| F2 | Fuse 10 A **time-delay**, ceramic (1 spare) | Littelfuse **0215010.MXP** | 2 | €2.00 | F1699-ND |
+| F3 | Fuse 3.15 A **time-delay**, spares (E270) | Littelfuse **02133.15MXP** | 2 | €3.10 | F3086-ND |
+| X23 | Fan header 4-pin with guide (1 spare) | Molex **47053-1000** | 2 | €0.60 | WM4330-ND |
+| F09 | Heat-sink sensor, DS18B20 in a stainless sleeve with cable | DFRobot **DFR0198** | 1 | €5.90 | 1738-1311-ND |
+| | **Total** | | | **approx. €41** | |
+
+**Shipping:** DigiKey ships free only from €50, below that it charges shipping (amount in the cart). The order is approx. €41.
+
+**Numbers checked** by web search on 19.12.2026 (the DigiKey pages themselves refused the browser with a bot check): Q1, K1, the terminals of the breakout, X34 header, X35 header and plug, F2, X23 and F09 are listed with the DigiKey number above. Not found as a page of its own: WM7823-ND (X34 plug) shows up as Molex 39530-0008 and also as a listing of the maker WECO with the same number 0395300008: in the cart choose the one with maker **Molex** (E274: plug and header of the same maker). F3086-ND comes from the first order. Prices are approx. from the search results (several regional DigiKey sites), the exact ones are in the cart. **Q1 and K1 were not in stock at DigiKey everywhere** (Goford: lead time approx. 8 weeks on some regional sites; K1: factory stock): if DigiKey shows a delivery date far off, report it before ordering.
+
+## Not at DigiKey
+
+| What | Ref. | Qty | Where | approx. | Note |
+|---|---|---|---|---|---|
+| **Atlas Scientific Mini Conductivity K 1.0 Kit** (EZO-EC, probe, isolated carrier board, SMA extension cable) | U10 | 1 | [sensorsandprobes.com](https://www.sensorsandprobes.com) (Netherlands) | €200 | E69, [conductivity](../sensors/conductivity.md). DigiKey has it only as a marketplace item shipped by Atlas from the USA (4152-M-EC-KIT-1.0-ND, approx. $200 plus $41 shipping, also outside the free shipping of the DigiKey order). Check at checkout whether VAT is included |
+| **Cooler DYT AQ-75C** (Peltier element, heat sink and original fan inside) | – | 1 | Shop in Taiwan (approx. €130) or Singapore (approx. €156), plus shipping, customs, import VAT | €130–156 | [cooling](../actuators/cooling.md). The supplied power supply is not used, the 110 V of the Taiwan version does not matter |
+| **Heater Nissō Super Mini 20 W** (1 spare, E270) | – | 2 | Japan (e.g. Monotaro, Rakuten) | ¥4,000 each | [heating](../actuators/heating.md). Plus shipping and 19 % import VAT. The MINEHO from the USA is the alternative, that it is the same device is an assumption |
+| **Fan Noctua NF-A12x25 PWM** | – | 1 | Amazon or Noctua shop | approx. €30 | Only **after the AQ-75C has arrived** and the size of its fan is measured (“approx. 120 mm” in [cooling](../actuators/cooling.md)) |
+| **Stranded wire 1.5 mm²**, red and black | – | 1 set | Amazon, like the 2.5 mm² of the first order | approx. €10 | Peltier branch G38, G43–G45, X35 cable, the 6.5 A on the copper side of the relay breakout (E273) |
+
+## On hand or from spares
+
+- **M4, M5:** D4184 from the pack of 8 (order list, Amazon).
+- **Q13, Q14:** BC547B, 20 ordered, 8 used. **Q14 is soldered in only in stage 4** (E273 (5)).
+- **D5:** 1N4007, 5 ordered, 1 used (D4).
+- **C15:** 100 nF, 10 ordered, 7 used.
+- **R55, R56, R58, R60** (10 kΩ), **R61** (100 kΩ), **R62** (4.7 kΩ), **R75** (1 kΩ): from the assortment (order list, “Already on hand”). 100 kΩ gets tight: 12 needed of 13 counted, count again before soldering.
+- **F3:** one of the 3.15 A T from F1/F5 (E270), plus the two spares from Reichelt ([order for the connections](order_board_connections.md)).
+- **Fuse holder of F2:** among the eight from RS (order list). For F2 the check of issue [#202](https://github.com/Johannes-roth/paludarium/issues/202) applies.
+- **X11, X37:** JST-XH headers, housings and contacts from the JTAREA set, crimping tool on hand.
+- **X20:** socket for the heater, not ordered: the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. If it is 5.5 × 2.1 mm, the spare Goobay 11135 or a Switchcraft 721A on hand fits, else order then.
+- **Calibration solution** 1413 µS/cm: on hand (order list). According to a retailer the kit brings solutions of its own, check when unpacking.
+- **Perfboard** for the relay breakout: on hand. Its **spacers** come with the enclosure and mounting (order list, “Later”).
+- **Drill bit approx. 1.5 mm** for the pins of K1 and the headers of X34, X35: from the workshop (order list, “Not ordered, from the workshop”).
