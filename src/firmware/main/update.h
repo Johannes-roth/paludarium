@@ -11,8 +11,9 @@ namespace update {
 
 // Once at the start, before control_loop::start(): asks the bootloader
 // whether this firmware is new and waits for its check (pending), and writes
-// "update start". Takes a few milliseconds (it reads the flash).
-void check_at_start();
+// "update start". Takes a few milliseconds (it reads the flash). Returns
+// whether the firmware was pending, for the notice "Restart" (E255 (3)).
+bool check_at_start();
 
 // FW-S23: after every loop cycle, in the task of the loop. Only logic: the
 // mark in the flash is written by a task of its own on the first core, so

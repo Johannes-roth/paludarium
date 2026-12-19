@@ -219,7 +219,7 @@ bool running_signed() {
 
 }  // namespace
 
-void check_at_start() {
+bool check_at_start() {
   const esp_partition_t* running = esp_ota_get_running_partition();
   esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
   // Not found: flashed over USB, no entry in otadata: not pending.
@@ -260,6 +260,7 @@ void check_at_start() {
   // bootloader starts the old one again, the safe side.
   if (!mark_ok) line.add("mark_task", std::int64_t{0});
   print_line(line);
+  return pending;
 }
 
 void after_cycle(const logic::control_loop::Cycle& cycle) {
