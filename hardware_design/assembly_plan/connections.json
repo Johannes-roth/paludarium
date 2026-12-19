@@ -2144,9 +2144,9 @@
    "label": "Polarity relay Peltier",
    "ref": "K1",
    "part": "Polarity relay Peltier",
-   "value": "Finder 40.62.9.012.0000 (2 changeover contacts, 10 A, coil 12 V DC, 220 Ω, 0.65 W), replacement 40.52.9.012.0000 (8 A, same pins)",
+   "value": "Omron G2RL-2 DC12 (2 changeover contacts, 8 A up to 70 °C, coil 12 V DC, 360 Ω, 0.4 W, 29 × 12.7 × 15.7 mm), replacement Finder 40.62.9.012.0000 (10 A, same pins, approx. 25 mm high)",
    "form_factor": "THT, 5.0 mm pitch, on the relay breakout",
-   "note": "E273. Unpowered = cooling. Drill the holes open to 1.5 mm: the pins sit on a 5.0 mm grid, the perfboard has 5.08 mm (at most 0.2 mm off from the middle)",
+   "note": "E273. Unpowered = cooling. Pins (bottom view): coil A1 and A2 at the narrow end, then 12/22 (NC) at 15 mm, 11/21 (common) at 20 mm, 14/24 (NO) at 25 mm, rows 7.5 mm apart (pin names as in the KiCad footprint `Relay_DPDT_Omron_G2RL-2`, the same positions as the Finder 40.52/40.62). Drill the holes open to 1.5 mm: the pins sit on a 5.0 mm grid, the perfboard has 5.08 mm (at most 0.2 mm off from the middle)",
    "prio": "6",
    "group": "G",
    "board": "LP",
@@ -4823,7 +4823,7 @@
    "form_factor": "TO-92",
    "prio": "6",
    "prio_text": "6",
-   "note": "E273, on the relay breakout",
+   "note": "E273, on the relay breakout. **Solder it in only in stage 4** (E273 (5)): until then K1 cannot be energized",
    "group": "G",
    "ref": "Q14"
   },
@@ -5346,7 +5346,7 @@
   {
    "ref_text": "–",
    "part": "Relay breakout",
-   "value": "Piece of perfboard approx. 4 × 3.2 cm with K1, Q14, R75, R58, D5 and a row of six screw terminals `+12V`, `PELT−`, A, B, DIR, GND along one edge: 3× Molex 39544-3002 (2-pin, 5.08 mm, black, 15 A, AWG 22–12), lined up, or one two-level terminal Phoenix MKKDSN 1,5/3-5,08 (1726066, 2 levels of 3, 5.08 mm, 13.5 A, up to 1.5 mm²) beside the end of K1, which makes the breakout approx. a quarter smaller. Both are ordered, the user picks when building (user, 18.12.2026). Screwed onto the plate of the loads with spacers like a module, no board of its own (user, 18.12.2026)",
+   "value": "Piece of perfboard approx. 4 × 3.2 cm with K1, Q14, R75, R58, D5 and a row of six screw terminals `+12V`, `PELT−`, A, B, DIR, GND along one edge: 3× Molex 39544-3002 (2-pin, 5.08 mm, black, 15 A, AWG 22–12), lined up. Not the two-level terminal Phoenix MKKDSN 1,5/3-5,08: at approx. 19–22.6 mm it is taller than K1 (user, 19.12.2026). **Height above the perfboard 15.7 mm** (K1, the tallest part; the Molex terminals approx. 14.4 mm per the Mouser catalog), for choosing the spacers of the board sandwich. Screwed onto the plate of the loads with spacers like a module, no board of its own (user, 18.12.2026)",
    "form_factor": "Breakout board",
    "prio": "6",
    "prio_text": "6",
@@ -11031,7 +11031,7 @@
    "wiring": "X28, X37, one core into the terminal DIR (E122)",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R58 (10 kΩ) base → GND (power ground, on the relay breakout): without a signal K1 stays unpowered and the Peltier cools. The firmware changes it only while the Peltier is off (E273). Used from stage 4",
+   "remarks": "R58 (10 kΩ) base → GND (power ground, on the relay breakout): without a signal K1 stays unpowered and the Peltier cools. The firmware changes it only while the Peltier is off (E273). Used from stage 4, Q14 is soldered in only then (E273 (5))",
    "parts": [
     "K1",
     "U5",
@@ -11226,13 +11226,13 @@
    "group": "G",
    "from": "terminal `+12V` of the relay breakout → K1 A1; K1 A2 → Q14 collector",
    "to": "Q14 emitter → terminal GND of the relay breakout → power ground",
-   "signal": "Relay coil, 55 mA (74 mA at 16.2 V)",
+   "signal": "Relay coil, 33 mA (45 mA at 16.2 V)",
    "voltage": "12 V",
    "relative_to": "switched",
    "wiring": "On the breakout over the strips; wire 0.5 mm² from the terminal GND to the power ground along the module terminals (A18)",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "E273. The coil takes up to 18 V (1.5 × U<sub>N</sub>), the rail reaches 16.2 V (A01)",
+   "remarks": "E273. The coil takes 180 % of U<sub>N</sub> at 23 °C, falling to 130 % at 85 °C (Omron). The rail reaches 16.2 V (135 %) only up to the overvoltage cut-off of the power supply (A01)",
    "parts": [
     "GND",
     "K1"
@@ -11243,7 +11243,7 @@
    "kind": "switched",
    "volts": 12.0,
    "cross_section_mm2": 0.5,
-   "current": 0.074,
+   "current": 0.045,
    "high_current": false,
    "links": [
     "K1–GND"
@@ -24979,7 +24979,7 @@
    "connections": [
     "G46"
    ],
-   "current": 0.074,
+   "current": 0.045,
    "high_current": false,
    "id": "e228",
    "supply": false,

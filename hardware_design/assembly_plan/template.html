@@ -424,14 +424,14 @@ function drawPart(n) {
         t(w/2, h - 8, "D4184", "on2", 'text-anchor="middle"') + t(0, h + 15, `${n.ref} · ${n.sub}`, "lbl") + t(0, h + 29, "Switch, negative side", "lbl2"); break;
     case "relay": {
       // relay breakout (E273), roughly to scale (40 × 32 mm board): six black screw terminals along the top,
-      // the blue Finder 40.62 (29 × 12.4 mm), below it the small parts it carries (“on_breakout” in the layout)
+      // the black Omron G2RL-2 (29 × 12.7 mm), below it the small parts it carries (“on_breakout” in the layout)
       const tl = ["12V", "PELT−", "A", "B", "DIR", "GND"], tw = (w - 16) / 6;
       s = `<rect x="1" y="1" width="${w-2}" height="${h-2}" rx="4" fill="var(--surface)" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 4"/>` +
         `<rect x="8" y="6" width="${w-16}" height="24" rx="2" fill="#1b1d1f"/>` +
         tl.map((l, i) => `<circle cx="${8 + tw * (i + .5)}" cy="18" r="5" fill="var(--metal)"/>` +
           `<text x="${8 + tw * (i + .5)}" y="41" text-anchor="middle" style="font: 600 6.5px var(--f-mono); fill: var(--muted)">${esc(l)}</text>`).join("") +
-        `<rect x="8" y="48" width="${w-16}" height="40" rx="3" fill="#1f5fa8"/>` +
-        t(w/2, 72, "K1 · Finder 40.62", "on2", 'text-anchor="middle"') +
+        `<rect x="8" y="48" width="${w-16}" height="40" rx="3" fill="#2a2c2f"/>` +
+        t(w/2, 72, "K1 · Omron G2RL-2", "on2", 'text-anchor="middle"') +
         (n.carried || []).map((c, i) => {
           const cx = 8 + (w - 16) / 8 * (2 * i + 1), y = 100;
           const body = c.ref[0] === "Q" ? `<path d="M${cx-6} ${y+5} v-6 a6 6 0 0 1 12 0 v6 z" fill="var(--chip)"/>`
