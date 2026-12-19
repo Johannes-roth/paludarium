@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189, E270]
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189, E270, E273]
 ---
 # Project plan
 
@@ -89,7 +89,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 | **1** | none | a normal, low-cost 20 W heater (230 V), independent of the device | Are 20 W enough? **Done:** yes (E270) |
 | **2** | none | one Nissō Super Mini 20 W, switched by the device (E71, E270) | Heating in the target design |
 | **3** | Peltier cooler (AQ-75C), converted, cooling only | Nissō, alternating with the cooler | Cooling in summer |
-| **4** | Peltier with H-bridge | Peltier heating by reversing the polarity, to be tested | Does Peltier heating replace the Nissō? |
+| **4** | Peltier with polarity relay | Peltier heating by reversing the polarity, to be tested | Does Peltier heating replace the Nissō? |
 
 ### Stage 1: Test with a low-cost heater (done)
 
@@ -105,13 +105,13 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 ### Stage 3: Convert and install the cooler
 
 - Convert the AQ-75C following the conversion plan in [cooling](../hardware_design/actuators/cooling.md#plan): before that, run it once in its original state as a reference, original controller out, Noctua fan in, cold block and heat sink into our own enclosure.
-- **Still without H-bridge, so cooling only.** The Peltier is switched on and off in one direction, via a D4184 on F2 (E97). Whether 3.3 V at the gate is enough is open ([open_questions](open_questions.md)).
+- **Cooling only.** The Peltier is switched on and off via a D4184 on F2 (E97), the polarity relay stays unpowered, its Q14 is not soldered in yet (E273). Whether 3.3 V at the gate is enough is open ([open_questions](open_questions.md)).
 - The cooler cools in summer, the Nissō heats in winter. Both work alternately and never at the same time.
 - Fan control, heat-sink sensor and tach monitoring already belong to this stage ([cooling](../hardware_design/actuators/cooling.md), “Electrics”).
 
 ### Stage 4: Heating by reversing the polarity (optional)
 
-- Install the H-bridge (BTS7960) and test heating by reversing the polarity ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)).
+- Solder in Q14 and take the polarity relay into use (E273) and test heating by reversing the polarity ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)).
 - **If the heating power is enough, the Nissō can come out again.** Then there is one part less in the tank.
 - **Probably the riskiest topic in the project:**
   - There is no manufacturer approval for heating mode.

@@ -33,9 +33,9 @@ OUT_JSON = HERE / "connections.json"
 OUT_HTML = HERE / "assembly_plan.html"
 
 # Designators that appear as a part of their own in the plan (modules, ICs, switches, connectors)
-PART_REF = re.compile(r"\b(U|Q|M|F|X|LS|JP)([1-9]\d*)\b")
+PART_REF = re.compile(r"\b(U|Q|M|K|F|X|LS|JP)([1-9]\d*)\b")
 # All designators (also resistors, capacitors, diodes)
-ANY_REF = re.compile(r"\b(R|C|D|U|Q|M|F|X|LS|JP|W)([1-9]\d*)\b")
+ANY_REF = re.compile(r"\b(R|C|D|U|Q|M|K|F|X|LS|JP|W)([1-9]\d*)\b")
 RANGE = re.compile(r"\b([A-Z]{1,2})(\d+)\s*–\s*(?:\1)?(\d+)\b")
 
 
@@ -374,8 +374,11 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
     - a small transistor (`owners` in the layout) sits in the line to the part it switches.
     Returns {ref: item}. An item lies on a link (link, end, dist: its order counted from that end) or,
     where no link of its board is drawn, next to a part (at)."""
+    carried = {k for n in parts.values() for k in n.get("on_breakout", [])}
+
     def is_small(k):
-        if k in parts or k in board_connectors or k not in parts_list:
+        # a small part that a breakout carries (“on_breakout” in the layout, E273) is drawn on its part, not in a line
+        if k in parts or k in board_connectors or k not in parts_list or k in carried:
             return False
         return SMALL.fullmatch(k) is not None or (k.startswith("Q") and k in owners)
 
@@ -1480,6 +1483,8 @@ def main():
     # small parts per part
     for pid, n in parts.items():
         n["owned"] = sorted([k for k, o in owners.items() if o == pid])
+        n["carried"] = [{"ref": k, "value": short_value(parts_list[k]["value"]), "part": parts_list[k]["part"]}
+                        for k in n.get("on_breakout", [])]
         n["connections"] = [conn["no"] for conn in connections if pid in conn["parts"]]
         n["connections"] += [f"Cable {c['from']}–{c['to']}" for c in cables if pid in (c["from"], c["to"])]
         n["high_current"] = [conn["no"] for conn in connections if pid in conn["parts"] and conn["high_current"]]
