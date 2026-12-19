@@ -1,18 +1,18 @@
 ---
 type: topic
 status: current
-description: "Arduino sketch for the piezo test on the breadboard (issue #457): plays the sounds of the HMI prototype at 5 V or through the 12 V stage, with volume as duty cycle and a frequency sweep, wiring, setup and what to listen for."
+description: "Arduino sketch for the piezo test on the breadboard (issue #457): plays the sounds of sets A and B of the HMI prototype at 5 V or through the 12 V stage, single tones, volume as duty cycle and a frequency sweep over the Serial Monitor, wiring, setup and what to listen for."
 decisions: [E85, E121, E182]
 ---
 # Piezo test (breadboard)
 
-A test tool for the piezo LS1, for issue [#457](https://github.com/Johannes-roth/paludarium/issues/457): it decides whether the **12 V stage** (E85) is fitted before boards C and E are soldered (#452), so that the wiring over X6 is planned once (E229 (6)). It is **not the firmware**: that is ESP-IDF in [`src/firmware/`](../../firmware/README.md). The sketch runs in the Arduino IDE and drives only the piezo: no load, no main switch, no heartbeat.
+A test tool for the piezo LS1, for issue [#457](https://github.com/Johannes-roth/paludarium/issues/457): it decides whether the **12 V stage** (E85) is fitted before boards C and E are soldered (#452), so that the wiring over X6 is planned once (E229 (6)). It is **not the firmware**: that is ESP-IDF in [`src/firmware/`](../../firmware/README.md). The sketch runs in the Arduino IDE and drives only the piezo: no load, no main switch, no heartbeat. Like the [display test](../display_test/README.md) it is controlled with short commands in the Serial Monitor.
 
-It plays lists of tones in the format of the [HMI prototype](../../hmi_prototype/README.md#sound) (`js/sounds.js`): `[hz, ms, volume, glide]`. The tab “Sound” of the prototype sends them over Web Serial (section “Piezo on the breadboard”), so every sound of sets A and B can be played on the piezo with one click.
+It holds the sounds of **sets A and B** of the [HMI prototype](../../hmi_prototype/README.md#sound) as a copy of `src/hmi_prototype/js/sounds/sets.js` (19.12.2026), each tone `{hz, ms, volume, glide}` as there. If the sets change in the prototype, copy them into the sketch again.
 
 ## Wiring
 
-On **breadboard 1** (display test): it has the 5 V rail (5 V supply, also feeds the 5V pin of the ESP32) and no ATtiny. The matrix stays dark without its sketch (R20 holds OE High). Parts and nets as in the [connection table](../../../hardware_design/connection_table.md), group E (E06–E11). The same list with the reasons is in the [comment on #457](https://github.com/Johannes-roth/paludarium/issues/457#issuecomment-7867154710).
+On **breadboard 1** (display test): it has the 5 V rail (5 V supply, also feeds the 5V pin of the ESP32) and no ATtiny. The matrix stays dark without its sketch (R20 holds OE High). Parts and nets as in the [connection table](../../../hardware_design/connection_table.md), group E (rows E06–E11). The same list with the reasons is in the [comment on #457](https://github.com/Johannes-roth/paludarium/issues/457#issuecomment-7867154710).
 
 **5 V path (always):**
 
@@ -38,8 +38,8 @@ On **breadboard 1** (display test): it has the 5 V rail (5 V supply, also feeds 
 | R34 10 kΩ | ESP32 **GPIO3** | Q7 base |
 | R35 100 kΩ | Q7 base | GND |
 
-- **GPIO3 instead of MCP GPA7:** breadboard 1 has no MCP23017, so a spare ESP32 pin switches Q7 (GPIO3, one of the three spare pins, E182). It is a strapping pin and an input at start: R35 keeps Q7 off until the sketch drives it Low. In the device it stays GPA7 (E11).
-- **12 V:** from the GST220A12 through X2 of the test board, as on breadboard 2: a red wire from the 12 V+ row of breadboard 2 (the row of the Q1 source) to the free row “12 V+” on breadboard 1, a black wire between the two GND rails. **Never 12 V on the 5 V rail.** The ESP32 of breadboard 2 stays without USB, so Q1 stays off.
+- **GPIO3 instead of MCP GPA7:** breadboard 1 has no MCP23017, so a spare ESP32 pin switches Q7 (GPIO3, one of the three spare pins, E182). It is a strapping pin and an input at start: R35 keeps Q7 off until the sketch drives it Low. In the device it stays GPA7 (connection table row E11).
+- **12 V:** from the GST220A12 through X2 of the test board, as on breadboard 2: a red wire from the 12 V+ row of breadboard 2 (the row of the Q1 source) to a free row “12 V+” on breadboard 1, a black wire between the two GND rails. **Never 12 V on the 5 V rail.** The ESP32 of breadboard 2 stays without USB, so Q1 stays off.
 - **Transistors** (flat side towards you, legs down): BC547 and BC557 both C – B – E from left to right.
 - **LS1 polarity:** by the datasheet plus is a black dot on the top, possibly under the sticker ([#328](https://github.com/Johannes-roth/paludarium/issues/328#issuecomment-7867176748)). Without a visible dot either way round is fine for this test.
 
@@ -59,27 +59,24 @@ One command per line (Enter sends it).
 
 | Command | What |
 |---|---|
-| `p hz ms volume glide  hz ms volume glide …` | play these tones. Also `[[4000, 50, 100, 0], …]` copied from `sounds.js`; a line that starts with `[` plays as well. At most 128 tones |
-| `r` | play the last tones again |
-| `t hz [ms] [volume]` | one tone, e.g. `t 4000 1000 100` |
-| `w [from] [to] [step] [ms] [volume]` | sweep, default `w 1000 8000 100 150 100`: every pitch is printed as it starts |
+| `a <name>` / `b <name>` | a sound of set A or B, e.g. `a alarm`, `b detent`. Names: `detent`, `detent_back`, `end_stop`, `click`, `confirm`, `start`, `advance_warning`, `warning`, `alarm` (`l` lists them). An empty `detent_back` plays `detent`, as in the prototype |
+| `t hz [ms] [volume]` | one tone, e.g. `t 4000 1000 100` (default 1000 ms, 100 %) |
+| `w [from] [to] [step] [ms] [volume]` | sweep, default `w 1000 8000 100 150 100`: every pitch is printed as it starts. At most 128 steps |
 | `5v` / `12v` | 5 V, or the 12 V stage on. Switches only while silent: a running sound stops |
-| `f 0-100` | volume factor in % for all tones (starts at 100) |
+| `f 0-100` | volume factor in % for all tones (starts at 100; 35 = the alarm “quiet” of the escalation) |
 | `s` | stop |
-| `i` | info: stage, factor, tones |
+| `i` | info: stage, factor |
 | `h` | the list |
 
-**Volume:** 100 % of a tone is **50 % duty cycle**, a symmetric square wave, the cleanest and loudest sound (buzzer.md, “at full duty cycle”). A volume of v % gives v % of that, times the factor: `t 4000 1000 50` with `f 100` runs at 25 % duty cycle. Quieter this way also means thinner and more rasping (buzzer.md, “Duty cycle”): that is one of the things to listen for. Pitches are clamped to 100–20 000 Hz, a tone to 10 s. Gliding moves the pitch in a straight line to the next tone, as the browser does.
-
-From the HMI prototype every ▶ sends three lines: `5v` or `12v`, `f <factor>` and `p …`. **Copy as Serial line** copies the same three lines for the Serial Monitor.
+**Volume:** 100 % of a tone is **50 % duty cycle**, a symmetric square wave, the cleanest and loudest sound (buzzer.md, “at full duty cycle”). A volume of v % gives v % of that, times the factor: `t 4000 1000 50` with `f 100` runs at 25 % duty cycle. Quieter this way also means thinner and more rasping (buzzer.md, “Duty cycle”): that is one of the things to listen for. This mapping is the one of this tool only; the firmware sets its own after the listening test. Pitches are clamped to 100–20 000 Hz, a tone to 10 s. Gliding moves the pitch in a straight line to the next tone, one step per millisecond, as the browser does.
 
 ## What to listen for
 
 1. **Resonance:** `w` at 5 V, then the range around the loudest pitch finer, e.g. `w 3000 5000 50 300`. The datasheet says 4000 ± 500 Hz. Note the loudest pitch.
-2. **Alarm at 5 V:** the alarm of sets A and B at factor 100, in the bedroom, door closed, with the piezo roughly as far from the bed as the device will be. **Would it wake you?** Then the same at factor 35 (“quiet”): is it still noticed?
-3. **Alarm at 12 V:** the same at `12v`. How much louder is it? Is the difference needed?
-4. **Interaction sounds at 5 V:** Detent, End stop, Click, Confirmation at their own volumes (they are quieter through the duty cycle). Do they still **sound good**, or thin and clicking? Turn the factor down until they are quiet enough for the night: is the sound still clean there?
+2. **Alarm at 5 V:** `a alarm` and `b alarm` at factor 100, in the bedroom, door closed, with the piezo roughly as far from the bed as the device will be. **Would it wake you?** Then the same at `f 35` (“quiet”): is it still noticed?
+3. **Alarm at 12 V:** the same after `12v`. How much louder is it? Is the difference needed?
+4. **Interaction sounds at 5 V:** `detent`, `end_stop`, `click`, `confirm` of both sets at their own volumes (they are quieter through the duty cycle). Do they still **sound good**, or thin and clicking? Turn the factor down until they are quiet enough for the night: is the sound still clean there?
 5. **Interaction sounds at 12 V** for comparison: do they sound fuller at the same loudness (factor lower)? That is the idea of the 12 V stage in buzzer.md: quieter by voltage with the same sound.
-6. **A against B:** every event in both sets, ▶ A and ▶ B in the tab.
+6. **A against B:** every sound in both sets.
 
 The piezo sits on the breadboard without its enclosure: in the device it sounds different (enclosure, sound opening). The result goes into [#211](https://github.com/Johannes-roth/paludarium/issues/211) and [`buzzer.md`](../../../hardware_design/display_and_controls/buzzer.md), the decision on the 12 V stage gets an E number.

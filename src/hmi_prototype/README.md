@@ -49,7 +49,6 @@ The keys work even when a control on the side was used last: every control gives
 | `js/sounds.js` | **The sounds:** the events that make a sound, the sets A and B, RTTTL in and out, the sets as a sound file. The format of a tone is at the top of the file. No DOM, so that it can be tested without a browser |
 | `js/sounds/sets.js` | **The sound sets of the repo,** data the firmware can take over ([Sound](#sound)), exactly as “Save sounds as file” writes them ([Sound](#sound)) |
 | `js/sound_player.js` | Plays the tones as a square wave in the browser, also the sounds of the click-through |
-| `js/device_serial.js` | Web Serial (Chrome) to the piezo test on the breadboard ([`piezo_test`](../breadboard/piezo_test/README.md)): sends the lines of `sounds.js` and passes the answers on |
 | `js/sound_scene.js` | The tab **Sound:** the events in the left column, the picture and the table of the tones, RTTTL |
 | `js/type_scene.js` | The tab **Type & icons**, half “Type”: the text on the matrix, the fonts and texts in the left column, the sheet under the matrix. Switches to the icon editor for the half “Icons” |
 | `js/icons.js` | **The icons:** the list, picking the size that fits, drawing, editing, kept in the browser, the set as an icon file. The format is at the top of the file. No DOM, so that it can be tested without a browser |
@@ -220,7 +219,6 @@ Step 7c, the tab “Sound”: the sounds of the piezo, one per event (open_quest
 - **In the click-through** every sound of the navigation and of the device is played in the chosen set, when “Emulator” › “Sound” has it on. The browser starts sound only after a key or a click on the page.
 - **Kept in this browser:** every change at once, until **Back to the sets of the repo**. The sets are data the firmware can take over like the fonts and icons: one list of tones per event. **Save sounds as file** writes both sets as `sets.js`, into the repo it replaces `js/sounds/sets.js` in a PR; **Load sounds file** reads it back.
 - **Square wave** in the browser, roughly like the piezo, enough to compare variants. The real check stays on the piezo ([#211](https://github.com/Johannes-roth/paludarium/issues/211)).
-- **Piezo on the breadboard** (left column, [#457](https://github.com/Johannes-roth/paludarium/issues/457)): with the sketch [`piezo_test`](../breadboard/piezo_test/README.md) on the ESP32, **Connect …** opens the port over Web Serial (Chrome and Edge only) and switches **Plays on** to **Piezo**: every ▶ of the tab (Play, A, B, the events) then plays on the piezo instead of the browser, **■ Stop** stops it. **Stage** chooses 5 V or the 12 V stage, **Volume factor** scales every tone (100 % = the volume of each tone, 35 % = the alarm “quiet”); both go with every sound. Without Web Serial: **Copy as Serial line** copies the three lines of this event (stage, factor, tones) to paste into the Serial Monitor of the Arduino IDE. The click-through still plays in the browser. Not connected after a reload.
 
 ## Saved choices and the marks “decided”
 
