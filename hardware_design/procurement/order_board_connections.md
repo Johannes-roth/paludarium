@@ -10,7 +10,7 @@ A new order, separate from the [order list Prio 1–4](order_list.md): that list
 
 **Pluggable terminal:** a header is soldered onto the board, the wires are screwed into a plug, and the plug is pulled off as a whole.
 
-**X34 and X35 come from DigiKey** (E274): black Molex Eurostyle, ordered together with Prio 5 and 6. The Phoenix terminals of the Reichelt order below stay as spares. Plug and header always of the same maker, a Molex plug is not plugged onto a Phoenix header.
+**X34 and X35 come from DigiKey** (E274): black Molex Eurostyle, ordered together with Prio 5 and 6 ([order Prio 5 and 6](order_prio5_6.md)). The Phoenix terminals of the Reichelt order below stay as spares. Plug and header always of the same maker, a Molex plug is not plugged onto a Phoenix header.
 
 | Choice | Taken | Why |
 |---|---|---|
