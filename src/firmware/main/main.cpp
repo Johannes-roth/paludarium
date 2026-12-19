@@ -169,8 +169,9 @@ extern "C" void app_main(void) {
   [[maybe_unused]] const full_self_test_note::Found full_test_note = full_self_test_note::take();
 
   // FW-S23: whether this firmware is new after an update and waits for its
-  // check. Before the loop, whose cycles decide it.
-  update::check_at_start();
+  // check. Before the loop, whose cycles decide it. Read only here: the
+  // notice "Restart" below needs the state of the start (E255 (3)).
+  [[maybe_unused]] const bool update_pending = update::check_at_start();
 #ifdef CONFIG_PAL_UPDATE_TEST_HANG
   // FW-S23, breadboard only (README "Update tests"): hangs before the first
   // loop cycle. The watchdog resets the ESP32, the bootloader starts the old
@@ -208,7 +209,7 @@ extern "C" void app_main(void) {
   // time stored approx. every minute (E255). Not in the MCP23017 test, which
   // restarts on purpose every few seconds.
 #ifndef CONFIG_PAL_MCP23017_TEST
-  restart_notice::start(i2c_note, full_test_note.result.has_value());
+  restart_notice::start(i2c_note, full_test_note.result.has_value(), update_pending);
 #endif
   // FW-O01, FW-O02: the day plan and with it the CO2 valve, after the clock.
   // Normal firmware only: the tests drive no load by the plan.

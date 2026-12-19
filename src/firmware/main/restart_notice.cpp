@@ -8,7 +8,6 @@
 
 #include "esp_core_dump.h"
 #include "esp_flash.h"
-#include "esp_ota_ops.h"
 #include "esp_rom_crc.h"
 #include "esp_system.h"
 #include "esp_timer.h"
@@ -78,16 +77,6 @@ bool core_dump(std::uint32_t& checksum) {
   return true;
 }
 
-// E255 (3): the first start of a new firmware after an update, not yet
-// marked as valid (FW-S23). Without the two app partitions of FW-S23 the
-// state cannot be read: then no update.
-bool new_firmware_pending() {
-  const esp_partition_t* running = esp_ota_get_running_partition();
-  esp_ota_img_states_t state = ESP_OTA_IMG_UNDEFINED;
-  return running != nullptr && esp_ota_get_state_partition(running, &state) == ESP_OK &&
-         state == ESP_OTA_IMG_PENDING_VERIFY;
-}
-
 const char* reason_text(lr::Reason reason) {
   switch (reason) {
     case lr::Reason::kCrash: return "crash";
@@ -154,12 +143,12 @@ void store_task(void*) {
 
 }  // namespace
 
-void start(bool i2c_note, bool full_test_note) {
+void start(bool i2c_note, bool full_test_note, bool update_pending) {
   lr::Start found;
   found.reset = reset_kind(esp_reset_reason());
   found.i2c_note = i2c_note;
   // E255 (3): an update (FW-S23) or the full self-test (FW-S15).
-  found.planned = full_test_note || new_firmware_pending();
+  found.planned = full_test_note || update_pending;
   found.core_dump = core_dump(found.core_dump_checksum);
 
   // A NVS that cannot be opened: nothing reported and no time stored (E9).
