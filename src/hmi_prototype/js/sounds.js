@@ -271,9 +271,26 @@ HMI.sounds = (function () {
   }
   function load(specs) { change(() => { sets = specs.map(make); }); }
 
+  // ---- the piezo test on the breadboard ------------------------------------------------
+  // The sketch src/breadboard/piezo_test reads one command per line over the
+  // serial port (its README). MAX_SERIAL_TONES is MAX_TONES there.
+  const MAX_SERIAL_TONES = 128;
+  // The tones as one play command: "p hz ms volume glide hz ms …".
+  function toSerial(tones) {
+    if (tones.length > MAX_SERIAL_TONES) throw new Error(tones.length + " tones, the piezo test plays at most " + MAX_SERIAL_TONES);
+    return "p " + tones.map((t) => clean(t).join(" ")).join(" ");
+  }
+  // The lines that play tones on the breadboard: the stage (5 or 12 V), the
+  // volume factor in % (0–100) and the tones.
+  function serialLines(tones, stage = 5, factor = 100) {
+    const f = Math.max(0, Math.min(100, Math.round(numOr(factor, 100))));
+    return [stage === 12 ? "12v" : "5v", "f " + f, toSerial(tones)];
+  }
+
   return {
     EVENTS, QUIET, BEST, FRESH, addSet, forName, due, duration, setTones, restore, backToRepo,
     parseRtttl, toRtttl, noteOf, hzOf, toFile, parseFile, load,
+    MAX_SERIAL_TONES, toSerial, serialLines,
     getSet, all: () => sets.slice(),
     get edited() { return edited; },
     onChange: (f) => listeners.push(f),

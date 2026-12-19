@@ -41,6 +41,11 @@ SKETCH_PINS = {
         "PIN_A": "kMatrixA", "PIN_B": "kMatrixB", "PIN_C": "kMatrixC",
         "PIN_CLK": "kMatrixClk", "PIN_LAT": "kMatrixLat", "PIN_OE": "kMatrixOe",
     },
+    # GPIO3 for the 12 V stage stands in for MCP GPA7 on the breadboard only,
+    # so it is not a PIN_ constant (comment on #457).
+    ROOT / "src/breadboard/piezo_test/piezo_test.ino": {
+        "PIN_PIEZO": "kPiezo",
+    },
 }
 
 # A word from the function of the row that each name must belong to. Kept here

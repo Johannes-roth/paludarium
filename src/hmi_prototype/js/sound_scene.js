@@ -12,8 +12,11 @@ HMI.scenes.sound = class {
   static label = "Sound";
 
   constructor() {
-    this.st = Object.assign({ event: "detent", rtttl: "beep:d=16,o=6,b=180:c,e,g,8c7" }, (HMI.store && HMI.store.get("soundEditor")) || {});
+    this.st = Object.assign({ event: "detent", rtttl: "beep:d=16,o=6,b=180:c,e,g,8c7", target: "browser", stage: 5, factor: 100 }, (HMI.store && HMI.store.get("soundEditor")) || {});
     if (!HMI.sounds.EVENTS.some((e) => e.id === this.st.event)) this.st.event = "detent";
+    // The piezo test on the breadboard (#457): where the play buttons play.
+    // Not connected after a reload, so the browser plays until “Connect”.
+    this.st.target = "browser";
     this.ui = {};
     this.cursor = null; // { start, ms } of the sound playing in the editor
     HMI.sounds.onChange(() => this.refresh());
@@ -42,17 +45,74 @@ HMI.scenes.sound = class {
   }
   draw(m) { m.clear(); } // the matrix is not shown on this tab
 
-  // Plays the sound of the event; with setId another set, for A/B.
-  play(setId) {
+  // The tones of the event in a set; an empty “Detent back” plays “Detent”.
+  tonesOf(setId) {
     const s = HMI.sounds.getSet(setId || this.setId());
     const ev = this.st.event;
     let tones = s ? s.sounds[ev] : [];
     if (ev === "detent_back" && !tones.length && s) tones = s.sounds.detent;
+    return tones;
+  }
+
+  // Plays the sound of the event; with setId another set, for A/B. On the
+  // piezo of the breadboard when “Plays on” is “Piezo”.
+  play(setId) {
+    const tones = this.tonesOf(setId);
+    if (this.st.target === "device") { this.playDevice(tones); return; }
     HMI.soundPlayer.unlock();
     const ms = HMI.soundPlayer.play(tones, 1);
     if (!ms && !HMI.soundPlayer.ready) this.say("The browser starts sound only after a key or a click on the page: once more.");
     this.cursor = ms ? { start: performance.now(), ms } : null;
     if (ms) this.animate();
+  }
+
+  // ---- the piezo test on the breadboard (#457) ---------------------------------------
+  lines(tones) { return HMI.sounds.serialLines(tones, this.st.stage, this.st.factor); }
+
+  async playDevice(tones) {
+    if (!tones.length) { this.device("Empty: no sound."); return; }
+    try {
+      await HMI.deviceSerial.send(this.lines(tones));
+    } catch (e) { this.device("Not played: " + e.message + ".", true); }
+  }
+
+  async connect() {
+    try {
+      if (HMI.deviceSerial.connected) {
+        await HMI.deviceSerial.disconnect();
+        this.st.target = "browser";
+        this.device("Disconnected: the browser plays again.");
+      } else {
+        await HMI.deviceSerial.connect();
+        this.st.target = "device";
+        this.device("Connected: the play buttons play on the piezo.");
+      }
+    } catch (e) { this.device("Not connected: " + e.message + ".", true); }
+    this.deviceRefresh();
+  }
+
+  copyLines() {
+    let text;
+    try { text = this.lines(this.tonesOf()).join("\n"); }
+    catch (e) { this.device("Not copied: " + e.message + ".", true); return; }
+    const done = (ok) => this.device(ok ? "Copied: paste the three lines into the Serial Monitor, one at a time." : "The browser did not copy: the lines are in the console (F12).");
+    try { navigator.clipboard.writeText(text).then(() => done(true), () => { console.log(text); done(false); }); }
+    catch (e) { console.log(text); done(false); }
+  }
+
+  device(text, bad) {
+    if (!this.ui.devMsg) return;
+    this.ui.devMsg.textContent = text;
+    this.ui.devMsg.dataset.bad = bad ? "1" : "";
+  }
+
+  deviceRefresh() {
+    if (!this.ui.devConnect) return;
+    const on = HMI.deviceSerial.connected;
+    if (!on) this.st.target = "browser";
+    this.ui.devConnect.textContent = on ? "Disconnect" : "Connect …";
+    this.ui.devTarget.set(this.st.target);
+    this.ui.device.setSummary(on ? "connected · " + this.st.stage + " V · " + this.st.factor + " %" : "not connected");
   }
 
   say(text, bad) {
@@ -95,6 +155,40 @@ HMI.scenes.sound = class {
     set.body.appendChild(this.ui.back);
     set.body.appendChild(u.el("p", "note", "What you change is kept in this browser and played in the click-through. For the repo: “Save sounds as file” writes both sets as js/sounds/sets.js."));
 
+    // The piezo test on the breadboard (#457, src/breadboard/piezo_test).
+    const dev = u.section("sound_device", "Piezo on the breadboard", false);
+    this.ui.device = dev;
+    this.ui.devConnect = u.button("Connect …", () => this.connect());
+    this.ui.devConnect.title = "Web Serial (Chrome): choose the port of the ESP32 with the sketch piezo_test";
+    dev.body.appendChild(this.ui.devConnect);
+    this.ui.devTarget = u.segmented([
+      { value: "browser", label: "Browser", title: "The play buttons play in the browser" },
+      { value: "device", label: "Piezo", title: "The play buttons play on the piezo of the breadboard" },
+    ], this.st.target, (v) => {
+      if (v === "device" && !HMI.deviceSerial.connected) { this.device("Connect first.", true); this.deviceRefresh(); return; }
+      this.st.target = v;
+      this.deviceRefresh();
+    });
+    dev.body.appendChild(u.field("Plays on", this.ui.devTarget));
+    const stage = u.segmented([
+      { value: 5, label: "5 V", title: "Q5 at 5 V, as built first (E85)" },
+      { value: 12, label: "12 V", title: "The 12 V stage on (Q6, Q7)" },
+    ], this.st.stage, (v) => { this.st.stage = +v; this.keep(); this.deviceRefresh(); });
+    dev.body.appendChild(u.field("Stage", stage));
+    dev.body.appendChild(u.slider("Volume factor", { min: 0, max: 100, step: 5, value: this.st.factor }, (v) => v + " %", (v) => { this.st.factor = v; this.keep(); this.deviceRefresh(); }));
+    const devRow = u.el("div", "btn-row");
+    devRow.appendChild(u.button("Copy as Serial line", () => this.copyLines()));
+    dev.body.appendChild(devRow);
+    this.ui.devMsg = u.el("p", "note font-msg");
+    dev.body.appendChild(this.ui.devMsg);
+    dev.body.appendChild(u.el("p", "note", "Volume 100 % is 50 % duty cycle on the piezo, the factor scales every tone (the alarm “quiet” is 35 %). Stage and factor go with every sound. Without Chrome: “Copy as Serial line” and paste the lines into the Serial Monitor. How to wire and what to listen for: src/breadboard/piezo_test/README.md."));
+    HMI.deviceSerial.onLine((line) => {
+      if (line === "disconnected") this.deviceRefresh();
+      if (/^ERROR/.test(line)) this.device(line, true);
+      else if (/^(play|done|sweep|stopped|5 V|12 V)/.test(line)) this.device(line);
+    });
+    this.deviceRefresh();
+
     const evs = u.section("sound_events", "Events", true);
     this.ui.events = evs;
     this.ui.list = u.el("div", "event-list");
@@ -109,6 +203,7 @@ HMI.scenes.sound = class {
     </ul>`;
 
     col.appendChild(set.el);
+    col.appendChild(dev.el);
     col.appendChild(evs.el);
     col.appendChild(how.el);
     this.refresh();
@@ -139,7 +234,12 @@ HMI.scenes.sound = class {
     this.ui.playB.title = "This event in set B";
     play.appendChild(this.ui.playA);
     play.appendChild(this.ui.playB);
-    play.appendChild(u.button("■ Stop", () => { HMI.soundPlayer.stop(); this.cursor = null; this.picture(); }));
+    play.appendChild(u.button("■ Stop", () => {
+      HMI.soundPlayer.stop();
+      if (HMI.deviceSerial.connected) HMI.deviceSerial.send(["s"]).catch(() => {});
+      this.cursor = null;
+      this.picture();
+    }));
     head.appendChild(play);
     el.appendChild(head);
     this.ui.hint = u.el("p", "note");

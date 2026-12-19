@@ -197,6 +197,45 @@ test("a volume that is no number becomes the default, never NaN", () => {
   eq(HMI.sounds.getSet("a").sounds.click.map((t) => t[2]), [50, 50, 50, 40]);
 });
 
+// The piezo test on the breadboard (#457): the lines the sketch
+// src/breadboard/piezo_test reads.
+test("a sound as Serial lines: stage, volume factor, then the tones as numbers", () => {
+  const HMI = load();
+  const tones = [[4000, 50, 100, 1], [3000, 30, 40, 0], [0, 20, 0, 0]];
+  eq(HMI.sounds.serialLines(tones, 5, 100), ["5v", "f 100", "p 4000 50 100 1 3000 30 40 0 0 20 0 0"]);
+  eq(HMI.sounds.serialLines(tones, 12, 35).slice(0, 2), ["12v", "f 35"]);
+});
+
+test("Serial lines: the factor stays within 0–100, a broken tone is cleaned as in the editor", () => {
+  const HMI = load();
+  assert.strictEqual(HMI.sounds.serialLines([[4000, 50, 100, 0]], 5, 250)[1], "f 100");
+  assert.strictEqual(HMI.sounds.serialLines([[4000, 50, 100, 0]], 5, -3)[1], "f 0");
+  assert.strictEqual(HMI.sounds.serialLines([[4000, 50, 100, 0]], 5, "x")[1], "f 100");
+  assert.strictEqual(HMI.sounds.toSerial([[4000.4, 0, "loud", "yes"]]), "p 4000 1 50 1");
+});
+
+test("Serial lines: more tones than the sketch holds is an error, every sound of the sets fits", () => {
+  const HMI = load();
+  const many = Array.from({ length: HMI.sounds.MAX_SERIAL_TONES + 1 }, () => [4000, 10, 50, 0]);
+  assert.throws(() => HMI.sounds.toSerial(many), /at most/);
+  for (const s of HMI.sounds.all()) {
+    for (const e of HMI.sounds.EVENTS) {
+      if (!s.sounds[e.id].length) continue; // empty “Detent back”: the tab plays “Detent”
+      const line = HMI.sounds.toSerial(s.sounds[e.id]);
+      // Four numbers per tone, nothing else after the command.
+      assert.strictEqual(line.split(" ").length - 1, s.sounds[e.id].length * 4, s.id + " " + e.id);
+    }
+  }
+});
+
+test("the sketch holds as many tones as the prototype sends", () => {
+  const HMI = load();
+  const ino = fs.readFileSync(path.join(__dirname, "..", "..", "breadboard", "piezo_test", "piezo_test.ino"), "utf8");
+  const m = ino.match(/^const int MAX_TONES = (\d+);/m);
+  assert.ok(m, "MAX_TONES in piezo_test.ino");
+  assert.strictEqual(+m[1], HMI.sounds.MAX_SERIAL_TONES);
+});
+
 let failed = 0;
 for (const t of tests) {
   try { t.fn(); console.log("ok   " + t.name); }
