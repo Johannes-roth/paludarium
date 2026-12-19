@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-19
+
+- **Changed** (user, 19.12.2026, PR #455): [E273](decisions.md), K1 is an Omron G2RL-2 DC12 (8 A, 15.7 mm high, coil 0.4 W) instead of the Finder 40.62 (10 A, approx. 25 mm high), so that the sandwich of the boards needs no tall spacers; same pins, the Finder stays the replacement ([connection table](../hardware_design/connection_table.md), [order list](../hardware_design/procurement/order_list.md), [cooling](../hardware_design/actuators/cooling.md), [hardware overview](../hardware_design/overview.md), [assembly plan](../hardware_design/assembly_plan/README.md)).
+
 ## 2026-12-18
 
 - **Changed** (user, 18.12.2026): the relay breakout can take one two-level terminal Phoenix MKKDSN 1,5/3-5,08 instead of the three Molex terminals, both are ordered ([connection table](../hardware_design/connection_table.md), [order list](../hardware_design/procurement/order_list.md)). Pin 7 of X28 is spare since E273: noted at X28 that it can become 7-pin when board C or G is laid out again.
