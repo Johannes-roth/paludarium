@@ -30,7 +30,7 @@ On **breadboard 1** (display test): it has the 5 V rail (5 V supply, also feeds 
 
 | Part | From | To |
 |---|---|---|
-| R31 100 Ω | 12 V+ | Q6 emitter |
+| R31 100 Ω | 12 V+ **on breadboard 2** | the wire to breadboard 1 → Q6 emitter |
 | Q6 BC557 | collector at node “K” (D1 cathode, before R29) | |
 | R33 10 kΩ | Q6 base | Q6 emitter (off without a signal) |
 | R32 10 kΩ | Q6 base | Q7 collector |
@@ -39,7 +39,7 @@ On **breadboard 1** (display test): it has the 5 V rail (5 V supply, also feeds 
 | R35 100 kΩ | Q7 base | GND |
 
 - **GPIO3 instead of MCP GPA7:** breadboard 1 has no MCP23017, so a spare ESP32 pin switches Q7 (GPIO3, one of the three spare pins, E182). It is a strapping pin and an input at start: R35 keeps Q7 off until the sketch drives it Low. In the device it stays GPA7 (connection table row E11).
-- **12 V:** from the GST220A12 through X2 of the test board, as on breadboard 2: a red wire from the 12 V+ row of breadboard 2 (the row of the Q1 source) to a free row “12 V+” on breadboard 1, a black wire between the two GND rails. **Never 12 V on the 5 V rail.** The ESP32 of breadboard 2 stays without USB, so Q1 stays off.
+- **12 V:** from the GST220A12 through X2 of the test board, as on breadboard 2. Its fuse holder is empty, so these 12 V are not fused. Therefore **R31 sits on breadboard 2**, one leg in the 12 V+ row (the row of the Q1 source), the other in a free row; from there a red wire goes to the Q6 emitter on breadboard 1, a black wire joins the two GND rails. The wire then carries only 12 V through 100 Ω: if it lands in a wrong row, at most approx. 120 mA flow, and on the 5 V rail it cannot pull 12 V. The circuit is the same as in the table. The ESP32 of breadboard 2 stays without USB, so Q1 stays off.
 - **Transistors** (flat side towards you, legs down): BC547 and BC557 both C – B – E from left to right.
 - **LS1 polarity:** by the datasheet plus is a black dot on the top, possibly under the sticker ([#328](https://github.com/Johannes-roth/paludarium/issues/328#issuecomment-7867176748)). Without a visible dot either way round is fine for this test.
 
@@ -49,7 +49,7 @@ With 12 V on, Q6 puts 12 V through R31 on node “K”, D1 blocks the way back i
 
 - Board package **esp32** by Espressif, version 3.x. Board **ESP32S3 Dev Module**, **USB CDC On Boot: Enabled** (the output goes over the port “USB”). No library needed.
 - Upload over the port “USB”. After an Arduino sketch the firmware later needs the manual download mode (hold BOOT, press RST).
-- **Do not press BOOT while the sketch runs** (GPIO0 is matrix G1 on breadboard 1).
+- The sketch does not drive the matrix pins, so BOOT is harmless here; with the display test it is not (GPIO0 is matrix G1).
 - Serial Monitor: **115200** baud, line ending **Newline**. `h` shows the list.
 - **Order:** 5 V supply on, then the power strip for the 12 V, then USB. Off in reverse.
 
@@ -63,17 +63,17 @@ One command per line (Enter sends it).
 | `t hz [ms] [volume]` | one tone, e.g. `t 4000 1000 100` (default 1000 ms, 100 %) |
 | `w [from] [to] [step] [ms] [volume]` | sweep, default `w 1000 8000 100 150 100`: every pitch is printed as it starts. At most 128 steps |
 | `5v` / `12v` | 5 V, or the 12 V stage on. Switches only while silent: a running sound stops |
-| `f 0-100` | volume factor in % for all tones (starts at 100; 35 = the alarm “quiet” of the escalation) |
+| `f 0-100` | volume factor in % for all tones (starts at 100) |
 | `s` | stop |
 | `i` | info: stage, factor |
 | `h` | the list |
 
-**Volume:** 100 % of a tone is **50 % duty cycle**, a symmetric square wave, the cleanest and loudest sound (buzzer.md, “at full duty cycle”). A volume of v % gives v % of that, times the factor: `t 4000 1000 50` with `f 100` runs at 25 % duty cycle. Quieter this way also means thinner and more rasping (buzzer.md, “Duty cycle”): that is one of the things to listen for. This mapping is the one of this tool only; the firmware sets its own after the listening test. Pitches are clamped to 100–20 000 Hz, a tone to 10 s. Gliding moves the pitch in a straight line to the next tone, one step per millisecond, as the browser does.
+**Volume:** 100 % of a tone is **50 % duty cycle**, a symmetric square wave, the cleanest and loudest sound (buzzer.md, “at full duty cycle”). A volume of v % gives v % of that, times the factor: `t 4000 1000 50` with `f 100` runs at 25 % duty cycle. Quieter this way also means thinner and more rasping (buzzer.md, “Duty cycle”): that is one of the things to listen for. This mapping is the one of this tool only; the firmware sets its own after the listening test. **The duty cycle does not scale the loudness in proportion:** the fundamental of a square wave grows with sin(π × duty cycle), so 17.5 % duty cycle (`f 35`) is still about half as strong as 50 %, not a third. The steps between sounds are therefore smaller than in the browser, and `f 35` is louder than “quiet” (35 %) in the prototype: find “quiet” by ear. Pitches are clamped to 100–20 000 Hz, a tone to 10 s. Gliding moves the pitch in a straight line to the next tone, one step per millisecond, as the browser does.
 
 ## What to listen for
 
 1. **Resonance:** `w` at 5 V, then the range around the loudest pitch finer, e.g. `w 3000 5000 50 300`. The datasheet says 4000 ± 500 Hz. Note the loudest pitch.
-2. **Alarm at 5 V:** `a alarm` and `b alarm` at factor 100, in the bedroom, door closed, with the piezo roughly as far from the bed as the device will be. **Would it wake you?** Then the same at `f 35` (“quiet”): is it still noticed?
+2. **Alarm at 5 V:** `a alarm` and `b alarm` at factor 100, in the bedroom, door closed, with the piezo roughly as far from the bed as the device will be. **Would it wake you?** Then turn the factor down (`f 50`, `f 30`, `f 15` …) until it is “quiet”: at which factor is it still noticed?
 3. **Alarm at 12 V:** the same after `12v`. How much louder is it? Is the difference needed?
 4. **Interaction sounds at 5 V:** `detent`, `end_stop`, `click`, `confirm` of both sets at their own volumes (they are quieter through the duty cycle). Do they still **sound good**, or thin and clicking? Turn the factor down until they are quiet enough for the night: is the sound still clean there?
 5. **Interaction sounds at 12 V** for comparison: do they sound fuller at the same loudness (factor lower)? That is the idea of the 12 V stage in buzzer.md: quieter by voltage with the same sound.

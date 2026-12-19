@@ -107,7 +107,7 @@ int toneCount = 0;
 bool playing = false;
 bool sweeping = false;    // prints every pitch as it starts
 int current = 0;
-uint32_t toneStart = 0;   // millis() at the start of the current tone
+uint32_t toneStart = 0;   // micros() at the start of the current tone (a detent is 4 ms)
 uint32_t lastGlide = 0;   // micros() of the last pitch change while gliding
 uint32_t lastHz = 0;      // the pitch LEDC runs at now
 
@@ -148,8 +148,8 @@ uint32_t dutyOf(uint8_t volume) {
 void startTone(int i) {
   const Tone &t = tones[i];
   current = i;
-  toneStart = millis();
-  lastGlide = micros();
+  toneStart = micros();
+  lastGlide = toneStart;
   if (t.hz == 0) {
     silence();
     return;
@@ -174,8 +174,8 @@ void startPlaying(bool sweep) {
 void updatePlaying() {
   if (!playing) return;
   const Tone &t = tones[current];
-  uint32_t elapsed = millis() - toneStart;
-  if (elapsed >= t.ms) {
+  uint32_t elapsed = micros() - toneStart;  // in µs
+  if (elapsed >= t.ms * 1000UL) {
     if (current + 1 >= toneCount) {
       stopPlaying();
       Serial.println("done");
@@ -191,7 +191,7 @@ void updatePlaying() {
     lastGlide = micros();
     int32_t from = t.hz;
     int32_t to = tones[current + 1].hz;
-    setPitch(from + (int32_t)((int64_t)(to - from) * elapsed / t.ms));
+    setPitch(from + (int32_t)((int64_t)(to - from) * elapsed / (t.ms * 1000L)));
   }
 }
 
@@ -307,7 +307,7 @@ void help() {
   Serial.println("  t hz [ms] [v]  one tone, e.g. t 4000 1000 100");
   Serial.println("  w [from] [to] [step] [ms] [v]  sweep, default w 1000 8000 100 150 100");
   Serial.println("  5v / 12v       5 V, or the 12 V stage on");
-  Serial.println("  f 0-100        volume factor in % for all tones (35 = alarm \"quiet\")");
+  Serial.println("  f 0-100        volume factor in % for all tones");
   Serial.println("  s              stop");
   Serial.println("  i              info");
   Serial.println("  h              this list");
