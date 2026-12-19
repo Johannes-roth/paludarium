@@ -1,5 +1,5 @@
 // Unit tests of the day plan with a simulated clock (FW-O01 to FW-O04,
-// FW-O07, FW-O13, FW-S03, FW-S28, FW-S59, E259 to E261). Every time is
+// FW-O07, FW-O13, FW-S03, FW-S28, FW-S59, E259 to E261, E264). Every time is
 // written as local time of Europe/Berlin and the values are those of the
 // rows, not taken from day_plan.h: fallback time 10:00, light 8 h, CO2 7 h,
 // quiet hours from 24:00.
@@ -1119,6 +1119,81 @@ TEST(DayPlan, FW_O04_E261_day_ends_without_a_valid_time_lets_the_stored_day_star
   EXPECT_TRUE(s.light_on);
   EXPECT_TRUE(s.co2_open);
   EXPECT_FALSE(s.quiet);
+}
+
+TEST(DayPlan, FW_O04_E264_resume_without_a_valid_time_leaves_a_stored_day_ends) {
+  // Day from 08:00, "Day ends" at 12:00, restart at 12:30 without a valid
+  // time, "Resume day" at 12:45, the time valid at 13:00.
+  for (const bool signal_after : {false, true}) {
+    TestStore store;
+    store.value = local(2027, 1, 14, 8, 0);
+    store.end_value = DayEnd{End::kDayEnds, local(2027, 1, 14, 12, 0)};
+    DayPlan plan(berlin(), store);
+    TestRun run{local(2027, 1, 14, 12, 30)};
+    run.time_valid = false;
+    plan.start();
+    const State r = plan.resume(run.at(local(2027, 1, 14, 12, 45)));
+    EXPECT_TRUE(r.events.resume_ignored);
+    EXPECT_FALSE(r.events.resumed);
+    EXPECT_FALSE(r.light_on);
+    EXPECT_FALSE(r.co2_open);
+    EXPECT_EQ(store.end_clears, 0);
+    EXPECT_TRUE(store.end_saves.empty());
+    run.time_valid = true;
+    const State valid = plan.update(run.at(local(2027, 1, 14, 13, 0)));
+    EXPECT_EQ(valid.events.ended, End::kDayEnds);
+    EXPECT_TRUE(valid.events.end_stored);
+    EXPECT_EQ(valid.events.end_utc, local(2027, 1, 14, 12, 0));
+    EXPECT_EQ(valid.events.started, Start::kNone);
+    // It goes on until the next day start: a signal at 14:00, or without one
+    // the fallback time of the next day, after the quiet hours of the night.
+    const UtcSeconds next =
+        signal_after ? local(2027, 1, 14, 14, 0) : local(2027, 1, 15, 10, 0);
+    for (UtcSeconds t = local(2027, 1, 14, 13, 0); t < next; t += kMinute) {
+      const State s = plan.update(run.at(t));
+      EXPECT_FALSE(s.light_on) << t;
+      EXPECT_FALSE(s.co2_open) << t;
+      EXPECT_TRUE(s.quiet) << t;
+    }
+    const State day = signal_after ? plan.signal(run.at(next)) : plan.update(run.at(next));
+    EXPECT_EQ(day.events.started, signal_after ? Start::kSignal : Start::kFallback);
+    EXPECT_TRUE(day.light_on);
+    EXPECT_TRUE(day.co2_open);
+    EXPECT_FALSE(day.quiet);
+  }
+}
+
+TEST(DayPlan, FW_O03_E264_reset_without_a_valid_time_does_not_replace_a_stored_day_ends) {
+  // Day from 08:00, "Day ends" at 12:00, restart at 12:30 without a valid
+  // time, a reset at 12:45, the time valid at 13:00.
+  TestStore store;
+  store.value = local(2027, 1, 14, 8, 0);
+  store.end_value = DayEnd{End::kDayEnds, local(2027, 1, 14, 12, 0)};
+  DayPlan plan(berlin(), store);
+  TestRun run{local(2027, 1, 14, 12, 30)};
+  run.time_valid = false;
+  plan.start();
+  const State r = plan.reset(run.at(local(2027, 1, 14, 12, 45)));
+  EXPECT_EQ(r.events.ended, End::kReset);
+  EXPECT_FALSE(r.light_on);
+  EXPECT_FALSE(r.co2_open);
+  EXPECT_TRUE(r.quiet);
+  EXPECT_TRUE(store.end_saves.empty());
+  EXPECT_EQ(store.end_clears, 0);
+  run.time_valid = true;
+  const State valid = plan.update(run.at(local(2027, 1, 14, 13, 0)));
+  EXPECT_EQ(valid.events.ended, End::kDayEnds);
+  EXPECT_TRUE(valid.events.end_stored);
+  EXPECT_EQ(valid.events.end_utc, local(2027, 1, 14, 12, 0));
+  EXPECT_FALSE(valid.light_on);
+  EXPECT_FALSE(valid.co2_open);
+  EXPECT_TRUE(valid.quiet);
+  // It is still "Day ends", not a reset: it can be switched off, the plan of
+  // the day from 08:00 applies.
+  const State on = plan.resume(run.at(local(2027, 1, 14, 13, 30)));
+  EXPECT_TRUE(on.events.resumed);
+  EXPECT_TRUE(on.light_on);
+  EXPECT_TRUE(on.co2_open);
 }
 
 TEST(DayPlan, FW_O04_FW_O03_a_reset_cannot_be_switched_off_and_takes_the_place_of_day_ends) {
