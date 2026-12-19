@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Every part with its failure modes, consequences, detection and protection (simplified FMEA), plus common causes and measures.
-decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E240, E241, E242, E247, E249, E250, E263, E267, E271, E272, E273]
+decisions: [E101, E159, E109, E110, E140, E141, E142, E146, E147, E149, E229, E230, E233, E240, E241, E242, E247, E249, E250, E263, E267, E271, E272, E273, E276]
 ---
 # Failure analysis
 
@@ -219,7 +219,7 @@ Every assembly group has a board of its own, JST-XH cables connect them, 12 V an
 | FE02 | Encoder push button | stuck pressed | a single press is detected (edge) | a person | | accepted |
 | FE03 | Encoder cable (X6, board C ↔ E) | short circuit | signal line reports pressed or turned. A short to pin 2 (piezo supply) holds encoder A High, while the encoder contact closes up to approx. 50 mA flow through it | a person | R29 limits the piezo supply, 10 kΩ before the ESP32 (R24) | accepted |
 | FE04 | Piezo | silent | no local alarm | nobody | push, matrix. Test alarm in the web app (E27) shows it | accepted |
-| FE05 | Cable X6 to the bridge, piezo supply | short circuit | Piezo silent like FE04. R29 limits the current to approx. 50 mA, with the 12 V option to approx. 60 mA, the 5 V circuit stays unaffected | nobody | R29 in the positive line, on board C before X6 (E229, [connection table](connection_table.md), E06–E09) | accepted (like FE04) |
+| FE05 | Cable X6 to the bridge, piezo supply | short circuit | Piezo silent like FE04. R29 limits the current to approx. 50 mA, the 5 V circuit stays unaffected | nobody | R29 in the positive line, on board C before X6 (E229, [connection table](connection_table.md), E06) | accepted (like FE04) |
 
 ## F · Sensors
 

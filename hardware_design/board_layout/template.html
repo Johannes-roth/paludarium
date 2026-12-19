@@ -111,7 +111,7 @@ details summary { cursor: pointer; font-weight: 600; }
     <div class="tg"><span class="tl">Side</span><div class="seg" id="viewSeg"><button data-v="top">Top · parts</button><button data-v="bottom">Bottom · wires</button></div></div>
     <div class="tg" id="varTg" hidden><span class="tl">Layout</span><div class="seg" id="varSeg"></div></div>
     <div class="tg"><span class="tl">Prio</span><div class="seg" id="prioSeg"></div></div>
-    <div class="tg"><button class="tog" id="tGhost" title="Shows the other side faintly through the board">See through</button><button class="tog" id="tModules" title="ESP32 and RTC; off shows what is under them">Modules</button><button class="tog" id="tOpt" title="Parts of the 12 V piezo option">Option 12 V</button></div>
+    <div class="tg"><button class="tog" id="tGhost" title="Shows the other side faintly through the board">See through</button><button class="tog" id="tModules" title="ESP32 and RTC; off shows what is under them">Modules</button></div>
   </div>
   <main>
     <div class="canvas" id="canvas">
@@ -142,7 +142,7 @@ const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const md = (s) => esc(s).replace(/`([^`]+)`/g, '<span class="mono">$1</span>');
 const natural = (a, b) => a.localeCompare(b, "en", { numeric: true });
-const OPT_NETS = new Set(["P12V", "Q6_E", "Q6_B", "Q7_C", "Q7_B", "GPA7"]);
+const OPT_NETS = new Set([]);  // no option nets any more (E276)
 function netColor(n) {
   if (!n) return "#777";
   if (n === "GND") return "var(--n-gnd)";
@@ -541,11 +541,10 @@ $("#prioSeg").innerHTML = [["all", 9], ["1", 1], ["2", 2], ["3", 3], ["4", 4], [
 document.querySelectorAll("#prioSeg button").forEach((b) => b.onclick = () => { S.prio = +b.dataset.p; save(); syncTogs(); header(); draw(); renderPanel(); });
 function syncTogs() {
   document.querySelectorAll("#prioSeg button").forEach((b) => b.classList.toggle("on", +b.dataset.p === S.prio));
-  $("#tGhost").classList.toggle("on", S.ghost); $("#tModules").classList.toggle("on", S.modules); $("#tOpt").classList.toggle("on", S.opt);
+  $("#tGhost").classList.toggle("on", S.ghost); $("#tModules").classList.toggle("on", S.modules);
 }
 $("#tGhost").onclick = () => { S.ghost = !S.ghost; save(); syncTogs(); draw(); };
 $("#tModules").onclick = () => { S.modules = !S.modules; save(); syncTogs(); draw(); };
-$("#tOpt").onclick = () => { S.opt = !S.opt; save(); syncTogs(); header(); draw(); renderPanel(); };
 
 // ---------------------------------------------------------------- zoom, pan, click
 function toSvg(ev) { const r = svg.getBoundingClientRect(); const sc = Math.max(VB.w / r.width, VB.h / r.height); const ox = (r.width * sc - VB.w) / 2, oy = (r.height * sc - VB.h) / 2; return [VB.x - ox + (ev.clientX - r.left) * sc, VB.y - oy + (ev.clientY - r.top) * sc]; }

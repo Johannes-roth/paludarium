@@ -3,7 +3,7 @@ type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
 updated: 2026-12-19
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270, E271, E273, E274, E275]
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270, E271, E273, E274, E275, E276]
 ---
 # Connection table
 
@@ -35,7 +35,7 @@ A *net* is everything that is electrically connected and therefore gets one comm
 | Net | What | Source | Fuse |
 |---|---|---|---|
 | `+12V_IN` | 12 V before the main switch, rated for 20 A (E49) | power supply via X1, X2 | none (the power supply limits, E49) |
-| `+12V_F1` | 12 V for the 5 V buck and the piezo option | behind F1 | F1 |
+| `+12V_F1` | 12 V for the 5 V buck | behind F1 | F1 |
 | `+12V_SW` | 12 V behind the main switch, rated for 20 A | Q1 drain | none, branch fuses behind it |
 | `+12V_F2` … `+12V_F6` | one load branch each | behind F2 … F6 | F2 … F6 |
 | `+5V` | 5 V circuit, always on | U1 (D36V50F5) | F1. Circulation pump and matrix additionally F7, F8 (E103) |
@@ -299,7 +299,7 @@ Address 0x20 (A0–A2 to GND). After a reset all pins are inputs and high-impeda
 | 25 | GPA4 | Output | Peltier direction: relay K1 over Q14, High = heat (stage 4, E273) | R58 → cool | G39 | 6 |
 | 26 | GPA5 | Output | spare (E273), held Low | nothing hangs on it | G40 | 6 |
 | 27 | GPA6 | Input | Feedback CO2 switch: `CO2−` via divider, High = valve unpowered | R66 → Low | G48 | 2 |
-| 28 | GPA7 | Output only | Piezo 12 V stage (Q7) | R35 → 5 V stage | E11 | Option |
+| 28 | GPA7 | Output only | spare (E276), held Low | nothing hangs on it | E11 | – |
 | 1 | GPB0 | Input | Level sensor 1 (target level), High = wet | Pull-up → “wet” | F10 | 4 |
 | 2 | GPB1 | Input | Level sensor 2 (overfill protection), High = wet | Pull-up → “wet” | F11 | 4 |
 | 3 | GPB2 | Input | Leak sensor, High = wet | internal pull-up → “wet” | F12 | 4 |
@@ -309,7 +309,7 @@ Address 0x20 (A0–A2 to GND). After a reset all pins are inputs and high-impeda
 | 7 | GPB6 | Input | Feedback main switch: `+12V_SW` via divider, High = on | R64 → Low | B20 | 2 |
 | 8 | GPB7 | Output only | Clear the lockout → ATtiny PB0 | R15 → nothing | B11 | 2 |
 
-**Pin budget:** 14 of 16 used, 15 with the piezo option. GPA5 is spare since the polarity relay (E273). The pump switches are on GPB4 and GPB5 (E108), the feedback inputs from the failure analysis on GPA6 and GPB6 (E101, E102). No pin is free for physical buttons (E59). If physical buttons come after all: a second MCP23017 on the same bus (0x21). Port B therefore also has outputs (GPB4, GPB5, GPB7).
+**Pin budget:** 14 of 16 used. GPA5 is spare since the polarity relay (E273), GPA7 since the piezo runs on 5 V only (E276): both are outputs held Low, nothing hangs on them. The pump switches are on GPB4 and GPB5 (E108), the feedback inputs from the failure analysis on GPA6 and GPB6 (E101, E102). No pin is free for physical buttons (E59). If physical buttons come after all: a second MCP23017 on the same bus (0x21). Port B therefore also has outputs (GPB4, GPB5, GPB7).
 
 ### Connections C
 
@@ -388,7 +388,7 @@ HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/le
 
 **Encoder (E91, [encoder](display_and_controls/encoder.md)):** Values as in [encoder](display_and_controls/encoder.md). Pull-up 10 kΩ close to the cable entry, then 10 kΩ in series and 10 nF to GND directly at the ESP32 (time constant 0.1 ms), all on board C at X6. The E33 sits without other parts on its breakout board, on the breadboard and in the device (E117, E248). It passes the five encoder pins through a straight 5-pin header, in the device it plugs into a 5-pin socket header on board E in the bridge, which connects C and one S to GND. Ordered is the variant VT6C2 with 32 detents at 16 PPR (E120): same pins and same circuit, only one detent is half a signal cycle (firmware implications). Only as a fallback, if it is not available, a KY-040 module (+ to `+3V3`, not to 5 V, E05): it has its own 10 kΩ pull-ups on CLK and DT, in parallel with R21/R22 this gives 5 kΩ, which does no harm.
 
-**Piezo (E91, E85):** Q5 switches the piezo to ground. Because a piezo is electrically a capacitor, R30 discharges it in every pause, otherwise it would stay charged and get quiet. R29 sits **in the positive line to the piezo** (step 3 of the review): it limits the charging current at turn-on and at the same time the current to approx. 50 mA if the piezo cable has a short to GND. On the negative side such a short would bypass R29 and bring down the 5 V circuit via D1. D1 always sits in the 5 V path. In the 5 V variant it costs only 0.3 V, for the 12 V option it is then already there. The **12 V option** adds the 12 V **behind F1** via Q6 (before the main switch, so loud even with the main switch open). R31 and R29 together limit the current in case of a short in the piezo cable to approx. 60 mA, so that F1 and with it the whole 5 V circuit are not affected. Both therefore with 0.6 W. **Boards (E229):** D1 and R29 sit on board C at X6, so that R29 also limits a short in the cable to the bridge. Q5 with R27, R28, R30 and the piezo sit on board E. The parts of the 12 V option belong next to D1 on board C, `+12V_F1` then comes as a soldered wire from F1. The wiring is planned for 5 V: with the 12 V option, 12 V would run over X6 pin 2, so the wiring between C and E is adapted when it is fitted (E229 (6)). The ordered piezo PUI Audio AT-2440-TWT-R (E121) has 21 nF ± 30 %: R29 charges it in at most approx. 3 µs, R30 discharges it within half a period at 4 kHz (125 µs) to over 98 %.
+**Piezo (E91, E85):** Q5 switches the piezo to ground. Because a piezo is electrically a capacitor, R30 discharges it in every pause, otherwise it would stay charged and get quiet. R29 sits **in the positive line to the piezo** (step 3 of the review): it limits the charging current at turn-on and at the same time the current to approx. 50 mA if the piezo cable has a short to GND. On the negative side such a short would bypass R29 and bring down the 5 V circuit. The piezo runs on 5 V only (E276): the alarm is loud enough by the user's estimate (listening test on the breadboard without the enclosure, 19.12.2026, [buzzer](display_and_controls/buzzer.md); the test in the enclosure is open, #211). **Boards (E229):** R29 sits on board C at X6, so that it also limits a short in the cable to the bridge. Q5 with R27, R28, R30 and the piezo sit on board E. The ordered piezo PUI Audio AT-2440-TWT-R (E121) has 21 nF ± 30 %: R29 charges it in at most approx. 3 µs, R30 discharges it within half a period at 3 kHz (approx. 170 µs, the loudest frequency measured on the breadboard, E276) to over 99 %.
 
 | No. | From | To | Signal / current | Voltage | Relative to | Wiring | Prio | Remarks |
 |---|---|---|---|---|---|---|---|---|
@@ -397,12 +397,10 @@ HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/le
 | E03 | Encoder B | X6 → GPIO11 via R25 (10 kΩ) | Quadrature B, active Low | 3.3 V | GND | X6 | 2 | R22 (10 kΩ) at X6 → `+3V3`, C12 (10 nF) at GPIO11 → GND, as in E02 |
 | E04 | Encoder push button | X6 → GPIO12 via R26 (10 kΩ) | Press, active Low | 3.3 V | GND | X6 | 2 | R23 (10 kΩ) at X6 → `+3V3`, C13 (10 nF) at GPIO12 → GND, as in E02. Trigger on the falling edge (E59) |
 | E05 | `+3V3` | KY-040 “+” | fallback on the breadboard only | 3.3 V | GND | Breadboard | Option | Only if a KY-040 is used instead of the E33 (E117). The Elma E33 is passive and needs no supply (E68) |
-| E06 | `+5V` | D1 anode, D1 cathode → R29 (100 Ω) → X6 → LS1 plus | Supply piezo, peaks up to approx. 50 mA | 5 V | GND | D1 and R29 soldered on board C, LS1 on board E | 2 | R29 in the positive line, before X6: also limits a short in the cable to the bridge (E103, E229) |
+| E06 | `+5V` | R29 (100 Ω) → X6 → LS1 plus | Supply piezo, peaks up to approx. 50 mA | 5 V | GND | R29 soldered on board C, LS1 on board E | 2 | R29 in the positive line, before X6: also limits a short in the cable to the bridge (E103, E229) |
 | E07 | LS1 minus | Q5 collector | Piezo current, peaks up to approx. 50 mA | 5 V | GND | soldered on board E | 2 | R30 (1 kΩ) LS1 plus–minus, directly in parallel with the piezo, behind R29 |
 | E08 | ESP32 GPIO17 | X6 → Q5 base via R27 (4.7 kΩ) | PWM, volume via the duty cycle | 3.3 V | GND | X6 | 2 | R28 (100 kΩ) base → GND on board E: a pulled X6 keeps the piezo silent. Q5 emitter to GND |
-| E09 | `+12V_F1` | R31 (100 Ω) → Q6 emitter, Q6 collector → R29 → LS1 plus | 12 V stage for alarms, peaks up to approx. 60 mA | 12 V | GND | soldered on board C next to D1. `+12V_F1` as a soldered wire from F1 on the power board, not over a connector (E229). With it 12 V would run over X6: adapt the wiring C ↔ E when fitting it (E229 (6)) | Option | Q6 collector to D1 cathode, i.e. before R29. R33 (10 kΩ) Q6 base–emitter: off without signal. D1 blocks the way back into the 5 V circuit |
-| E10 | Q7 collector | R32 (10 kΩ) → Q6 base | Drive for Q6 | 12 V | GND | soldered | Option | Q7 emitter to GND |
-| E11 | MCP23017 GPA7 | Q7 base via R34 (10 kΩ) | 12 V stage on | 3.3 V | GND | soldered | Option | R35 (100 kΩ) base → GND |
+| E11 | MCP23017 GPA7 | – (ends here) | spare (E276) | 3.3 V | GND | – | – | Held Low by the firmware, nothing hangs on it. Until E276 the 12 V stage of the piezo. The number stays because the pin header of the firmware is keyed on it (like G40) |
 
 ### Parts E
 
@@ -412,18 +410,12 @@ HUB75 via two level shifters 74HCT245 (E38, [led_matrix](display_and_controls/le
 | – | Encoder | Elma E33-VT6C2-M45T (32 detents, 16 PPR, 1.5 Ncm), on a perfboard breakout board approx. 2 × 2 cm with a straight 5-pin header (E117, E248), in the device plugged into a 5-pin socket header on board E (E248) | THT | 2 | E68, E120 |
 | R21–R26 | Pull-ups, series resistors | 10 kΩ | 0.25 W | 2 | |
 | C11–C13 | Filter | 10 nF / 50 V, ceramic | radial | 2 | |
-| LS1 | Piezo | PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, 4 kHz, 21 nF) | THT | 2 | E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing” (checked on the part by the user, 19.12.2026, #328) |
+| LS1 | Piezo | PUI Audio AT-2440-TWT-R (passive, Ø 24 mm, loudest at approx. 3 kHz, 21 nF) | THT | 2 | E12, E121, on board E. Plus to X6 pin 2 (R29): plus is a black dot on the top (datasheet rev F), under the masking label “Remove after washing”, which must come off for good (it covers the sound hole and makes the piezo much quieter). Order: lift the label briefly and mark plus on the housing, solder, clean, then take the label off, at the latest before the piezo goes into the enclosure. If the label is already off (the piece from the breadboard): keep the sound hole covered while soldering and cleaning, e.g. with tape (checked on the part by the user, 19.12.2026, #328, #457) |
 | Q5 | Piezo driver | BC547 | TO-92 | 2 | E85 |
 | R27 | Base resistor | 4.7 kΩ | 0.25 W | 2 | |
 | R28 | Base pull-down | 100 kΩ | 0.25 W | 2 | |
 | R29 | Charging and short-circuit current | 100 Ω | 0.6 W | 2 | In the positive line (step 3, [15_review_protokoll](../archive/15_review_protokoll.md)) |
 | R30 | Discharge resistor | 1 kΩ | 0.25 W | 2 | |
-| D1 | Schottky diode | 1N5819 | DO-41 | 2 | E85 |
-| Q6 | 12 V switch | BC557 | TO-92 | Option | E85, order with the rest |
-| Q7 | Drive for Q6 | BC547 | TO-92 | Option | |
-| R31 | Current limiting 12 V | 100 Ω | 0.6 W | Option | |
-| R32, R33, R34 | | 10 kΩ | 0.25 W | Option | |
-| R35 | Base pull-down | 100 kΩ | 0.25 W | Option | |
 
 ---
 
@@ -599,7 +591,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | Board | Name | What sits on it | Parts |
 |---|---|---|---|
 | AB | Power board | Power input and star point, fuses with holders, 5 V buck, main switch with its enable chain, watchdog, feedback divider (top), matrix power | X2, C1, F1–F8, U1, C2, Q1, R1, R2, C3, C4, Q2, Q3, R3, R4, R5, R6, U2, U3, Q4, R7, R9–R16, C5, C6, C7, C18, R63, X5, X34 |
-| C | Controller board | ESP32, MCP23017, RTC (the clock of the ESP32), the sockets of all sensor cables, the parts on the receiving side of the board connectors, the current limits of the lines into the bridge | U4, U5, C8, R18, R19, R73, R74, R8, R64, C16, U8, X9, X7, X8, X11, X12, X13, X14, X32, X33, R36, R37, D2, D3, R67–R71, R72, R21–R26, C11–C13, D1, R29, Q6, Q7, R31–R35, R62, C15, R66, C17 |
+| C | Controller board | ESP32, MCP23017, RTC (the clock of the ESP32), the sockets of all sensor cables, the parts on the receiving side of the board connectors, the current limits of the lines into the bridge | U4, U5, C8, R18, R19, R73, R74, R8, R64, C16, U8, X9, X7, X8, X11, X12, X13, X14, X32, X33, R36, R37, D2, D3, R67–R71, R72, R21–R26, C11–C13, R29, R62, C15, R66, C17 |
 | D | Matrix board | Level shifters, HUB75 | U6, U7, C9, C10, R20, X4 |
 | E | HMI board | At the top of the enclosure in the bridge: encoder (on its breakout board, plugged into a socket header 1 × 5, no part number, E248), light sensor where the matrix is seen and optically separated from it, piezo with its transistor | U9, LS1, Q5, R27, R28, R30 |
 | G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump buck with the pump switches and sockets, fan socket, sockets of the control cables to the modules | Q8, R41, R42, U12, Q9, Q10, Q11, Q12, R43–R54, C14, X18, X19, X23, Q13, R60, R61, X36, X37 |
@@ -654,7 +646,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | X25 | 7 | AB ↔ C | Enable, heartbeat, reset, feedbacks of watchdog and main switch, clearing the lockout | R4 holds Q2 off: main switch off. R8 reads “watchdog does not enable”, R64 “main switch off”. R13 and R15 hold the inputs of the ATtiny Low, without heartbeat it removes its enable too |
 | X26 | 8 | C ↔ D | CLK, LAT, OE, A, B, C, R1 of the matrix, GND | R20 holds OE High: matrix dark (02.12.2026 on the breadboard) |
 | X27 | 5 | C ↔ D | `+5V` for U6, U7, `+3V3` for R20, G1, B1, GND | Level shifters without supply while the matrix has power: the panel lights dim red. Accepted (E229) |
-| X6 | 6 | C ↔ E | Encoder A, B, push button, piezo PWM, piezo supply (5 V over D1 and R29), GND | R21–R23 hold the encoder inputs High (not operated), R28 holds Q5 off: piezo silent |
+| X6 | 6 | C ↔ E | Encoder A, B, push button, piezo PWM, piezo supply (5 V over R29), GND | R21–R23 hold the encoder inputs High (not operated), R28 holds Q5 off: piezo silent |
 | X10 | 4 | C ↔ E | Bus 2 and `+3V3` (over R72) for the light sensor U9 | Light sensor not found, the rest of bus 2 keeps working |
 | X28 | 8 | C ↔ G | MCP23017 port A: CO2, fogger, circulation pump off, Peltier on and direction, a spare line (E273), CO2 feedback | Pull-downs at the modules: CO2, fogger, Peltier off, K1 unpowered. R42: circulation pump on. R66 reads the CO2 feedback Low: alarm, main switch off (G48) |
 | X29 | 8 | C ↔ G | ATO and fertilizer pump (switch and servo signal each), heater, fan PWM and tach | R46, R52: pumps off. R48, R54: servo lines Low. R55: heater off. R61: Q13 off, the fan runs at full speed while the main switch is on. R62 reads no tach pulses |
@@ -715,7 +707,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | Pin | Signal | Board C | Board E | No. |
 |---|---|---|---|---|
 | 1 | GND | GND | encoder C and one S, Q5 emitter, R28 | E01 |
-| 2 | Piezo supply | `+5V` over D1 and R29 | LS1 plus, R30 | E06 |
+| 2 | Piezo supply | `+5V` over R29 | LS1 plus, R30 | E06 |
 | 3 | Encoder A | R21 → `+3V3`, R24 → GPIO10 | encoder A | E02 |
 | 4 | Encoder B | R22 → `+3V3`, R25 → GPIO11 | encoder B | E03 |
 | 5 | Push button | R23 → `+3V3`, R26 → GPIO12 | encoder S | E04 |

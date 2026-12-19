@@ -475,7 +475,7 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
         if best:
             _, no, lid, end, dist = best
             items[q] = {"link": lid, "end": end, "dist": dist, "row": no, "role": "q"}
-    for q in small_q:   # behind another transistor (E10: Q7 → R32 → Q6)
+    for q in small_q:   # behind another transistor (a transistor that drives another one through a resistor)
         for conn in connections:
             ch = chains[conn["no"]]
             jq = next((j for j, t in enumerate(ch) if t[1] == q), None)
@@ -509,7 +509,7 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
                 continue
             o = items.get(nb[1])
             if nb[0] == "q" and o and o.get("link") == p["link"] and o.get("end") == p["end"]:
-                p["base_end"] = o["dist"] < p["dist"]   # E10: Q7 → R32 → Q6 base, Q7 nearer to U5
+                p["base_end"] = o["dist"] < p["dist"]   # the driving transistor sits nearer to its source
             else:
                 p["base_end"] = matches(p["end"], nb[1])
             break
@@ -521,7 +521,7 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
         return -0.5 if toward_end else 0.5
 
     def near_q(conn, i):
-        """In the line of a small transistor drawn nearby (rows without a link of their own: G22, B12, E10)."""
+        """In the line of a small transistor drawn nearby (rows without a link of their own: G22, B12)."""
         ch = chains[conn["no"]]
         qs = [(abs(i - j), j) for j, t in enumerate(ch) if t[0] == "q" and "link" in items.get(t[1], {})]
         if not qs:
@@ -530,7 +530,7 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
         q = ch[jq][1]
         p = items[q]
         if pieces[conn["no"]] and p["link"] not in {e["id"] for e in pieces[conn["no"]]}:
-            # a part of another line at the transistor (E09: R31 from Q6 emitter to `+12V_F1`): branch there,
+            # a part of another line at the transistor (e.g. a resistor from the emitter to a supply): branch there,
             # on the side of the base or of collector and emitter, as the pin in the line says
             step = 1 if i > jq else -1
             far = next((ch[j] for j in range(i + step, len(ch) if step > 0 else -1, step) if ch[j][0] == "part"), None)
@@ -539,7 +539,7 @@ def place_small_parts(connections, links, parts, parts_list, part_board, board_c
             item = {"link": p["link"], "end": p["end"], "dist": p["dist"] + side_of(p, pin == "base"),
                     "role": "branch", "target": target, "desc": f"from {q} {pin} to {target}".replace("  ", " ")}
             if pin == "emitter":
-                item["emitter_of"] = q   # on a stub of its own from the emitter, not on the line (E09: R31)
+                item["emitter_of"] = q   # on a stub of its own from the emitter, not on the line
             return item
         jo = [j for j, t in enumerate(ch) if t[1] == p["end"]]
         if jo and p["end"] == owners[q]:   # between the switched part and the transistor

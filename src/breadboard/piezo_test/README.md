@@ -6,6 +6,8 @@ decisions: [E85, E121, E182]
 ---
 # Piezo test (breadboard)
 
+> **Result (19.12.2026):** the piezo runs on 5 V only, the 12 V stage was dropped with E276 (loudest at approx. 3000 Hz, [buzzer](../../../hardware_design/display_and_controls/buzzer.md)). This README and the sketch document the test as it was run, including the 12 V stage.
+
 A test tool for the piezo LS1, for issue [#457](https://github.com/Johannes-roth/paludarium/issues/457): it decides whether the **12 V stage** (E85) is fitted before boards C and E are soldered (#452), so that the wiring over X6 is planned once (E229 (6)). It is **not the firmware**: that is ESP-IDF in [`src/firmware/`](../../firmware/README.md). The sketch runs in the Arduino IDE and drives only the piezo: no load, no main switch, no heartbeat. Like the [display test](../display_test/README.md) it is controlled with short commands in the Serial Monitor.
 
 It holds the sounds of **sets A and B** of the [HMI prototype](../../hmi_prototype/README.md#sound) as a copy of `src/hmi_prototype/js/sounds/sets.js` (19.12.2026), each tone `{hz, ms, volume, glide}` as there. If the sets change in the prototype, copy them into the sketch again.

@@ -52,9 +52,9 @@ Column DigiKey as above (unit price gross · stock · link · check result · so
 | U5 | I/O expander | Microchip **MCP23017-E/SP** | 2 | €1.76 · 7 690 · [↗](https://www.digikey.de/de/products/result?keywords=MCP23017-E/SP-ND) · ✓ · O 30.10. |
 | U6, U7 | Level shifter | TI **SN74HCT245N** | 3 | €1.06 · 1 978 · [↗](https://www.digikey.de/de/products/result?keywords=296-1612-5-ND) · ✓ · O 30.10. |
 | U3 | Regulator 3.3 V | Microchip **MCP1702-3302E/TO** | 2 | €0.68 · 3 411 · [↗](https://www.digikey.de/de/products/result?keywords=MCP1702-3302E/TO-ND) · ✓ · O 30.10. |
-| Q2–Q5, Q7, Q8, Q10, Q12 | NPN | **BC547B** | 20 | €0.09 · 23 059 · [↗](https://www.digikey.de/de/products/result?keywords=4878-BC547BCT-ND) · ✓ · O 30.10. |
-| Q6 | PNP | **BC557B** | 5 | €0.15 · 2 454 · [↗](https://www.digikey.de/de/products/result?keywords=4878-BC557BCT-ND) · ✓ · O 30.10. |
-| D1 | Schottky | **1N5819** | 5 | €0.33 · 8 587 · [↗](https://www.digikey.de/de/products/result?keywords=1801-1N5819CT-ND) · ✓ · O 30.10. |
+| Q2–Q5, Q7, Q8, Q10, Q12 | NPN (Q7 is a spare since E276) | **BC547B** | 20 | €0.09 · 23 059 · [↗](https://www.digikey.de/de/products/result?keywords=4878-BC547BCT-ND) · ✓ · O 30.10. |
+| Q6 | PNP, spare since E276 | **BC557B** | 5 | €0.15 · 2 454 · [↗](https://www.digikey.de/de/products/result?keywords=4878-BC557BCT-ND) · ✓ · O 30.10. |
+| D1 | Schottky, spare since E276 | **1N5819** | 5 | €0.33 · 8 587 · [↗](https://www.digikey.de/de/products/result?keywords=1801-1N5819CT-ND) · ✓ · O 30.10. |
 | D2, D3 | Schottky | **BAT85** | 5 | €0.52 · 31 132 · [↗](https://www.digikey.de/de/products/result?keywords=BAT85S-TAPCT-ND) · ✓ · O 30.10. |
 | D4 | Flyback diode | **1N4007** | 5 | €0.25 · 419 898 · [↗](https://www.digikey.de/de/products/result?keywords=1N4007-TPMSCT-ND) · ✓ · O 30.10. |
 | X1 | Panel-mount socket, power supply | Kycon **KPJX-PM-4S** | 1 | €2.56 · 21 114 · [↗](https://www.digikey.de/de/products/result?keywords=2092-KPJX-PM-4S-ND) · ✓ · O 30.10. |
@@ -66,7 +66,7 @@ Column DigiKey as above (unit price gross · stock · link · check result · so
 | U6, U7 | IC socket 20-pin | Mill-Max **110-44-320-41-001000** (tin-plated) | 2 | approx. €1.60 · [↗](https://www.digikey.de/de/products/result?keywords=ED90052-ND) · web search DigiKey 30.10., check in the cart. Instead of 110-43-320 (€3.55 net) |
 | U5 | IC socket 28-pin narrow | Mill-Max **110-43-328-41-001000** | 1 | €6.10 · 1 256 · [↗](https://www.digikey.de/de/products/result?keywords=ED90038-ND) · ✓ · O 30.10. (expensive, hence only 1 piece) |
 | R67–R72 | 47 Ω, 1 W, metal film | YAGEO **FMP100JR-52-47R** (form factor as with 0.25 W) | 10 | €0.09 · 28 801 · [↗](https://www.digikey.de/de/products/result?keywords=47WCT-ND) · ✓ · O 30.10. |
-| R29, R31 | 100 Ω, 1 W | YAGEO **FMP100JR-52-100R** | 5 | €0.15 · 76 581 · [↗](https://www.digikey.de/de/products/result?keywords=100WCT-ND) · ✓ · O 30.10. |
+| R29, R31 | 100 Ω, 1 W (R31 is a spare since E276) | YAGEO **FMP100JR-52-100R** | 5 | €0.15 · 76 581 · [↗](https://www.digikey.de/de/products/result?keywords=100WCT-ND) · ✓ · O 30.10. |
 | C5, C8–C10, C16, C17 | 100 nF / 50 V, X7R, pitch 2.5 | TDK **FG18X7R1H104KNT06** | 10 | €0.14 · 31 020 · [↗](https://www.digikey.de/de/products/result?keywords=445-173265-1-ND) · web search DigiKey 30.10. Instead of KEMET C320C104K5R5TA (in the export €1.00 per piece) |
 | C11–C13 | 10 nF / 50 V, X7R, pitch 2.54 | KEMET **C320C103K5R5TA** | 5 | €0.31 · 2 143 · [↗](https://www.digikey.de/de/products/result?keywords=399-9772-ND) · ✓ · O 30.10. |
 | C6, C7 | 1 µF / 50 V, X7R | TDK **FG14X7R1H105KRT06** | 5 | €0.56 · 322 · [↗](https://www.digikey.de/de/products/result?keywords=445-173135-1-ND) · ✓ · O 30.10. |
