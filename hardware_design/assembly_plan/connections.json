@@ -9222,7 +9222,7 @@
    "wiring": "X7 JST-XH 3-pin (D, +, −), cable XH ↔ PH2.0 to the Gravity socket of the adapter",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "Pull-up sits on the adapter of the KIT0021 (10 kΩ by the DFRobot schematic, set by a jumper, [temperature](sensors/temperature.md#sources)), so the adapter goes to `+3V3` (not 5 V). Own pin per probe (E70)",
+   "remarks": "Pull-up sits on the adapter of the KIT0021 (10 kΩ by the DFRobot schematic, **jumper on pull-up**: signal → + approx. 10 kΩ, signal → − open, [temperature](sensors/temperature.md#sources)), so the adapter goes to `+3V3` (not 5 V). Own pin per probe (E70)",
    "parts": [
     "T1",
     "U15",
