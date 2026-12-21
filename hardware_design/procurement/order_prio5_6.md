@@ -1,14 +1,14 @@
 ---
 type: topic
 status: current
-description: Order for Prio 5 and 6 (conductivity, main switch Q1 for good, relay breakout, X34/X35, fuses, heat-sink sensor), placed on 19.12.2026 at DigiKey and sensorsandprobes.com, with prices and delivery dates, what is on hand, and what comes later (cooler, heater, fan, wire 1.5 mm², thermal paste and clamp).
-decisions: [E49, E69, E78, E179, E270, E271, E272, E273, E274, E275]
+description: Order for Prio 5 and 6 (conductivity, main switch Q1 for good, relay breakout, X34/X35, fuses, heat-sink sensor), placed on 19.12.2026 at DigiKey and sensorsandprobes.com, cooler and heater placed on 20.12.2026 at Amazon.co.jp, with prices and delivery dates, what is on hand, and what comes later (fan, wire 1.5 mm², thermal paste and clamp, 12 V supply for the reference measurement of the cooler).
+decisions: [E49, E69, E78, E179, E270, E271, E272, E273, E274, E275, E277, E278]
 ---
 # Order Prio 5 and 6
 
 A new order, separate from the [order list Prio 1–4](order_list.md) and the [order for the connections of the boards](order_board_connections.md) (issue [#462](https://github.com/Johannes-roth/paludarium/issues/462)). The reference designators refer to the [connection table](../connection_table.md).
 
-**Ordered by the user on 19.12.2026**, at DigiKey and at sensorsandprobes.com. Nothing has arrived yet: the parts count as on hand only once the user has checked them.
+**Ordered by the user**, on 19.12.2026 at DigiKey and at sensorsandprobes.com, on 20.12.2026 at Amazon.co.jp (cooler and heater). Nothing has arrived yet: the parts count as on hand only once the user has checked them.
 
 ## DigiKey
 
@@ -53,6 +53,13 @@ The shop is in the Netherlands. **Total €77.68** with shipping and taxes.
 | **Electrically Isolated EZO Carrier Board** (Atlas Scientific, Gen 2: 56.2 × 32 mm, SMA socket for the probe) | U10 | 1 | €32.95 | E69, [conductivity](../sensors/conductivity.md). Not the older isolated carrier L-ISCCB |
 | **Calibration set K 0.1** (Atlas Scientific, 84 and 1,413 µS/cm) | – | 1 | €21.95 | For the calibration of the conductivity with two points ([conductivity](../sensors/conductivity.md)). Sold for the K 0.1 probe, both values also lie in the range of our K 1.0 |
 
+## Amazon.co.jp
+
+| What | Qty | Where | approx. | Note |
+|---|---|---|---|---|
+| **Cooler DYT AQ-75C** (Peltier element, heat sink and original fan inside) | 1 | **Ordered** (user, 20.12.2026) as the Zensui KAKErU at Amazon.co.jp, with the heater, paid in yen; delivery announced for 31.12.2026 | €178.63 on 20.12.2026, plus its share of shipping and import charges | [cooling](../actuators/cooling.md). Amazon collects shipping and import charges at the order, nothing more is due at the door. Checked before (20.12.2026): Shopee and Lazada deliver only within their country, East Ocean (Singapore) and the shops in Taiwan only domestically; only Shrimpba (shrimpba.com, $144.93) ships abroad, on request by SF Express, with import VAT at the door. The supplied adapter takes AC 100 V only and is not used |
+| **Heater Nissō Super Mini 20 W** (no spare, E277) | 1 | **Ordered** (user, 20.12.2026) at Amazon.co.jp, with the cooler | €21.05 on 20.12.2026, plus its share of shipping and import charges | [heating](../actuators/heating.md). The spare is the test heater of stage 1 (E277). Measure the size of the plug after delivery (X20, issue [#215](https://github.com/Johannes-roth/paludarium/issues/215)) |
+
 ## On hand or from spares
 
 - **M4, M5:** D4184 from the pack of 8 (order list, Amazon).
@@ -63,7 +70,7 @@ The shop is in the Netherlands. **Total €77.68** with shipping and taxes.
 - **F3:** one of the 3.15 A T from F1/F5 (E270), plus the two spares from Reichelt ([order for the connections](order_board_connections.md)).
 - **Fuse holder of F2:** among the eight from RS (order list). For F2 the check of issue [#202](https://github.com/Johannes-roth/paludarium/issues/202) applies.
 - **X11, X37:** JST-XH headers, housings and contacts from the JTAREA set, crimping tool on hand.
-- **X20:** socket for the heater, not ordered, comes with the heater (below, “Later”): the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. X20 is a socket with a **plastic** body ([connection table](../connection_table.md), group G): the Goobay 11135 (zinc body) and the Switchcraft 721A (metal sleeve and nut) on hand only once the open question “Enclosure material and DC barrel sockets” ([open_questions](../../project/open_questions.md)) is answered, else a plastic one is ordered with the heater.
+- **X20:** socket for the heater, not ordered yet, only once the heater has arrived: the size of the plug of the Nissō is open ([heating](../actuators/heating.md)). Measure it after delivery. X20 is a socket with a **plastic** body ([connection table](../connection_table.md), group G): the Goobay 11135 (zinc body) and the Switchcraft 721A (metal sleeve and nut) on hand only once the open question “Enclosure material and DC barrel sockets” ([open_questions](../../project/open_questions.md)) is answered, else a plastic one is ordered then.
 - **Calibration solution 1413 µS/cm** of the user's Milwaukee EC handheld meter: on hand (user, 19.12.2026, order list). The set ordered above brings both values, this one stays the spare for the high point.
 - **Perfboard** for the relay breakout: on hand. Its **spacers** come with the enclosure and mounting (order list, “Later”).
 - **Drill bit approx. 1.5 mm** for the pins of K1 and the headers of X34, X35: from the workshop (order list, “Not ordered, from the workshop”).
@@ -74,8 +81,7 @@ Still to order, all for Prio 6:
 
 | What | Qty | Where | approx. | Note |
 |---|---|---|---|---|
-| **Cooler DYT AQ-75C** (Peltier element, heat sink and original fan inside) | 1 | Shop in Taiwan (approx. €130) or Singapore (approx. €156), plus shipping, customs, import VAT | €130–156 | [cooling](../actuators/cooling.md). The supplied power supply is not used, the 110 V of the Taiwan version does not matter |
-| **Heater Nissō Super Mini 20 W** (1 spare, E270) | 2 | Japan (e.g. Monotaro, Rakuten) | ¥4,000 each | [heating](../actuators/heating.md). Plus shipping and 19 % import VAT. Nissō or the MINEHO from the USA: decided when it is ordered |
 | **Stranded wire 1.5 mm²**, red and black | 1 set | Amazon, like the 2.5 mm² of the first order | approx. €10 | Peltier branch G38, G43–G45, X35 cable, the 6.5 A on the copper side of the relay breakout (E273) |
 | **Thermal paste** and a **clamp** for the heat-sink sensor F09 | 1 each | Amazon, together with the wire or the fan | | For the sleeve (6 × 35 mm) on the base of the heat sink ([connection table](../connection_table.md), F09). The shape of the clamp only once the heat sink is visible, after opening the AQ-75C. The paste also for the Peltier element, if it has to be taken off ([cooling](../actuators/cooling.md)) |
+| **12 V power supply** for the reference measurement of the cooler | 1 | Amazon.de | approx. €20–30 | At least 7 A, barrel plug center plus, CE. Only after delivery, once the socket of the cooler is measured. Or the GST220A12 on hand with an adapter cable from its 4-pin DIN plug ([cooling](../actuators/cooling.md#plan), step 1) |
 | **Fan Noctua NF-A12x25 PWM** | 1 | Amazon or Noctua shop | approx. €30 | Only **after the AQ-75C has arrived** and the size of its fan is measured (“approx. 120 mm” in [cooling](../actuators/cooling.md)) |

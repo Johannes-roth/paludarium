@@ -40,8 +40,8 @@ add_test(NAME WD_10_pins_header_test
 # against WD-09 to WD-13 with tools/check_build.py. Its self-test runs it on
 # small disassemblies with the breaks it must find (no wdr, two, one in an
 # interrupt, another time, WDIE instead of WDE, a call or jump before the
-# setup), on wrong fuses and on rows
-# without the values it reads, runs the script itself for its exit code and
+# setup, a constructor or .init code before main(), #405), on wrong fuses and
+# on rows without the values it reads, runs the script itself for its exit code and
 # reads in the Makefile that the hex and the fuses wait for it.
 add_test(NAME WD_09_to_13_check_build_self_test
          COMMAND ${Python3_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/../tools/check_build.py --self-test)

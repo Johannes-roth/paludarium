@@ -6,7 +6,7 @@ decisions: [E40, E97, E98, E106, E162, E273]
 ---
 # Cooling and Peltier heating: DYT AQ-75C (converted)
 
-*Not ordered yet, comes only before summer with Prio 6 (stage 3 in the [project_plan](../../project/project_plan.md)). The power supply, fuse, wiring and enclosure are designed for it from the start, though.*
+*Ordered as the Zensui KAKErU at Amazon.co.jp (user, 20.12.2026), delivery announced for 31.12.2026 ([order Prio 5 and 6](../procurement/order_prio5_6.md)). It is needed only before summer with Prio 6 (stage 3 in the [project_plan](../../project/project_plan.md)). The power supply, fuse, wiring and enclosure are designed for it from the start, though.*
 
 ## The device
 
@@ -14,9 +14,9 @@ decisions: [E40, E97, E98, E106, E162, E273]
 |---|---|
 | Manufacturer | Dun Yu Technology Co., Ltd. (**DYT**), Taiwan, dunyutech.com |
 | Model | **AQ-75C** “Snap on! Aquarium Chiller” `[nameplate]` |
-| Japanese name | **KAKErU (カケル)**, sold by Zensui (ゼンスイ株式会社), Japan. Apparently the same device under a different brand: also 75 W, Peltier, hang-on unit for small tanks, similar dimensions (22 × 10 × 22.5 cm, 1.3 kg) `[Zensui]`. Japanese product page under [Sources](#sources) |
-| Supply | **12 V DC, 75 W** `[nameplate]`, so approx. 6.3 A |
-| Original power supply | KSPOWER KS150DU-1201000, 12 V / 10 A, DC barrel connector center plus `[nameplate]`. Not used |
+| Japanese name | **KAKErU (カケル)**, sold by Zensui (ゼンスイ株式会社), Japan. Apparently the same device under a different brand: also 75 W, Peltier, hang-on unit for small tanks, similar dimensions (22 × 10 × 22.5 cm, 1.3 kg) `[Zensui]`. Japanese product page under [Sources](#sources). **Nameplate of the KAKErU** (screenshot checked by the user, 20.12.2026): rated voltage AC 100 V, 50/60 Hz, rated power 75 W, made in China, maker named is Zensui, not DYT; “12VDC” is molded into the housing above it. The AC 100 V belong to the supplied adapter (in Japan the set is labeled), the device itself runs on 12 V DC `[KAKErU nameplate]` |
+| Supply | **12 V DC, 75 W** `[nameplate]`, so approx. 6.3 A. The 75 W of the KAKErU nameplate probably apply at the outlet, adapter included, so at 12 V it likely draws a bit less `[estimate]`. The planning keeps 6.3 A |
+| Original power supply | KSPOWER KS150DU-1201000, 12 V / 10 A, DC barrel connector center plus `[nameplate]`. The adapter of the KAKErU takes **AC 100 V only** (output 12 V / 10 A, [listing at wowma.jp](https://wowma.jp/item/676697320)) and cannot be used in Germany. Not used anyway |
 | Principle | Hangs over the tank rim. The cold side of the Peltier element cools **4 stainless steel pipes that dip directly into the tank water**. No hose to the outside, no extra pump, the water stays in the tank |
 | Warm side | Finned heat sink with a fan (approx. 120 mm, behind a grille with a dust filter), ventilation slits on the sides |
 | Original controls | 7-segment display, 3 physical buttons (target temperature), socket for a temperature probe in the tank |
@@ -69,7 +69,7 @@ Reference conditions (room temperature, cover, circulation) are not stated in th
 
 ## Plan
 
-1. **Before disassembling it, run it once in original condition:** let it run at the tank and record as a reference how far below room temperature it cools, how loud it is and how much current it draws.
+1. **Before disassembling it, run it once in original condition:** let it run at the tank and record as a reference how far below room temperature it cools, how loud it is and how much current it draws. **Power supply for it:** the KAKErU adapter takes AC 100 V only. Use a 12 V supply with at least 7 A, barrel plug center plus, bought once the socket of the device is measured (5.5 × 2.1 or 5.5 × 2.5 mm, [order Prio 5 and 6](../procurement/order_prio5_6.md), “Later”), or the GST220A12 on hand with an adapter cable from its 4-pin DIN plug.
 2. **Remove the original controller** (board with display, physical buttons and probe input). The display and the probe are dropped, the matrix and the DS18B20 take over.
 3. **Peltier element on a D4184 and a polarity relay** (E273): the D4184 switches it on and off, the relay swaps its poles for heating. According to the stage plan, heating comes only in stage 4. In stage 3 the converted device at first runs only as a cooler, the relay stays unpowered ([project_plan](../../project/project_plan.md)).
 4. **Replace the fan with a Noctua** (at 120 mm: NF-A12x25 PWM), controlled via PWM from the ESP32, speed (tach) monitored.
@@ -134,6 +134,7 @@ Electrically, any Peltier element can be reversed in polarity. Then the pipes ge
 - **Do not put the temperature probes directly next to the pipes** and not next to the heater, otherwise they measure the local cold or heat instead of the tank temperature.
 - **Condensation in cooling mode:** the pipe block and the pipes above the waterline are cold and fog up. What runs down the pipes drips into the tank. For the pipe block in the bridge and the electronics underneath there is a gutter ([enclosure](../../industrial_design/enclosure.md)). Insulate the cold side (the original has a black foam plate there).
 - **Our own enclosure is a backpack behind the tank** (E78), the rest of the electronics sits under the heat sink. Consequences for condensation, fog from K1 and exhaust air are in [enclosure](../../industrial_design/enclosure.md).
+- **Dust filter:** Zensui asks to remove the dust at the air inlet every two weeks `[KAKErU nameplate]`. Keep the dust filter behind the fan grille reachable in our own enclosure.
 - **Hold on the tank:** the original clamps over the rim (“Snap on”). That fits the rule of not drilling into or gluing onto the tank. Take over the clamping in our own enclosure. Keep in mind the weight and leverage on the 5 mm glass.
 
 ## Sources
@@ -141,4 +142,5 @@ Electrically, any Peltier element can be reversed in polarity. Then the pipes ge
 - Omron G2RL datasheet (K1) and the [DFRobot wiki page of the DFR0198](https://wiki.dfrobot.com/DFR0198/) (heat-sink sensor), both read on 19.12.2026: basis for the review of the connections.
 - KAKErU at Zensui, Japanese product page: zensui.co.jp/products/cooler/kakeru.html (address from the research, not checked again). The figures tagged `[Zensui]` and the table from Zensui under “Cooling capacity” come from there.
 - Datasheet of the AQ-75C, shop notes from DYT and the nameplates of the device and the original power supply: source not recorded. The values used are above tagged `[nameplate]`, `[DYT shop notes]` and under “Figure from DYT”.
+- Nameplate of the KAKErU: screenshot shown by the user in the chat about the order, 20.12.2026. Tagged `[KAKErU nameplate]` above.
 - Emails from DYT (26 and 28.10.2026) and Zensui (26.10.2026) to the user: kept by the user. The content is above under “Continuous running time” and “Heating by reversing the polarity”, tagged with `[DYT, email]` and `[Zensui, email]`.
