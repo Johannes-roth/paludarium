@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Heating with the chosen heater Nissō Super Mini 20 W (one piece), installation, safety, the supplied power supply, heat demand and the result of the test heater (stage 1).
-decisions: [E7, E71, E97, E216, E270]
+decisions: [E7, E71, E97, E216, E270, E277]
 ---
 # Heating
 
@@ -10,9 +10,9 @@ This is where everything about the heater is: the chosen model, installation, sa
 
 ## Chosen heater
 
-E71. Not ordered yet: temperature comes last according to the project plan, in stages ([project_plan](../../project/project_plan.md)).
+E71. **Ordered:** one Nissō at Amazon.co.jp together with the cooler (user, 20.12.2026), delivery announced for 31.12.2026 ([order Prio 5 and 6](../procurement/order_prio5_6.md)). It is installed in stage 2 of the [project_plan](../../project/project_plan.md).
 
-**Target:** **one Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, model NHA-110) or the apparently identical model from **MINEHO** (also 12 V / 20 W, the same marketing claims; that it is the same device is an assumption). A ready-made aquarium heater that runs directly on 12 V. **One** is enough (E270, [result of stage 1](#result-of-stage-1)). Two are to be ordered (Prio 6), the second one is the spare and is not connected.
+**Target:** **one Nissō NEW Protect Auto Super Mini 20 W** (Marukan Nissō, model NHA-110) or the apparently identical model from **MINEHO** (also 12 V / 20 W, the same marketing claims; that it is the same device is an assumption). A ready-made aquarium heater that runs directly on 12 V. **One** is enough (E270, [result of stage 1](#result-of-stage-1)). No spare Nissō is ordered (E277): the spare is the 230 V test heater of stage 1 ([below](#result-of-stage-1)), which keeps the tank warm on its own until a new Nissō arrives.
 
 | Property | Value |
 |---|---|
@@ -22,7 +22,7 @@ E71. Not ordered yet: temperature comes last according to the project plan, in s
 | Designed for | up to approx. 8 L (manufacturer) |
 | Dimensions | 130 × 40 × 16 mm (per the listing; the manufacturer page states 25 × 16 × 130 mm) |
 | Material | Ceramic heating element, housing made of ABS |
-| Source | Nissō only in Japan (e.g. Monotaro, Rakuten, approx. ¥4,000), MINEHO only in the USA (eBay, approx. $25). Plus shipping and 19% import VAT |
+| Source | Nissō only in Japan (e.g. Monotaro, Rakuten, Amazon.co.jp, approx. ¥4,000), MINEHO only in the USA (eBay, approx. $25). Plus shipping and 19% import VAT |
 | Connector | 12 V DC barrel connector, center plus, size open (see “Supplied power supply”) |
 | Not confirmed | Dry-run protection, cable length |
 

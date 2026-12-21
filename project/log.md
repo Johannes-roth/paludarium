@@ -2,6 +2,11 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-20
+
+- **Decided** (user, 20.12.2026): [E277](decisions.md), no spare Nissō, the 230 V test heater of stage 1 is the spare; changes E270 (1) ([heating](../hardware_design/actuators/heating.md), [project plan](project_plan.md), [order Prio 5 and 6](../hardware_design/procurement/order_prio5_6.md)). The open question “Sourcing” of the heater is done.
+- **Changed** (user, 20.12.2026): the cooler (as the Zensui KAKErU) and one Nissō are ordered at Amazon.co.jp, delivery announced for 31.12.2026; the KAKErU adapter takes AC 100 V only, so a 12 V supply for the reference measurement comes later; the nameplate of the KAKErU (AC 100 V for the set, 12 V DC at the device, made in China) and the dust filter every two weeks are in [cooling](../hardware_design/actuators/cooling.md) ([order Prio 5 and 6](../hardware_design/procurement/order_prio5_6.md)).
+
 ## 2026-12-19
 
 - **Decided** (user, 19.12.2026, issue #211): [E276](decisions.md), the piezo runs on 5 V only and the 12 V stage is dropped (Q6, Q7, R31–R35, D1, rows E09–E10; GPA7 spare as row E11) after the listening test (loudest at approx. 3000 Hz); changes E85, E91, E229 (6); [connection table](../hardware_design/connection_table.md), [buzzer](../hardware_design/display_and_controls/buzzer.md), [board C](../hardware_design/board_layout/README.md) and the order lists follow.

@@ -98,7 +98,7 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 
 ### Stage 2: Install the Nissō
 
-- One Nissō Super Mini 20 W (or the identical MINEHO), E270. Order two, the second one is the spare.
+- One Nissō Super Mini 20 W (E270), ordered at Amazon.co.jp (user, 20.12.2026). No spare Nissō: the test heater of stage 1 is the spare (E277).
 - **Requires “Control the temperature” (hardware Prio 6):** Without the device, the Nissō would heat to its fixed 26 °C, which is too warm for the Caridina (the shrimp in the tank). The device therefore switches it via D4184 and controls to approx. 22 °C.
 - From here on the interlocks from [control](../software_design/firmware/control.md) apply: heating only while the circulation pump runs, heating disabled when the temperature probes disagree, on-time logged.
 

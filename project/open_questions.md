@@ -49,7 +49,6 @@ These questions are decided in the HMI work package ([project_plan](project_plan
   - **Are the pipes in filter chamber 2 in the flow** of the circulation pump, or in the calm area behind the sponges?
 
 ### Heating (E71, see [heating](../hardware_design/actuators/heating.md))
-- [ ] **Sourcing:** Nissō from Japan (retailer with international shipping or a proxy buying service) or MINEHO from the USA. Order two at once, the second one is the spare (E270). Include shipping and import VAT. *Waits for:* the order of Prio 6.
 
 ### Project plan (E72, see [project_plan](project_plan.md))
 
