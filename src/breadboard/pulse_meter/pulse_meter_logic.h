@@ -25,6 +25,9 @@ constexpr int kRow = 3;  // WD-04: enabled from the third heartbeat in a row
 // EN rises slowly and the button RST bounces: a Low this soon after the last
 // release belongs to the same reset.
 constexpr int64_t kEnBounceUs = 50000;
+// A shorter Low at EN is interference on the line of 100 kOhm, not a reset.
+constexpr int64_t kEnLowMinUs = 1000;
+constexpr int64_t kFirstUs = 1500000;  // FW-S07: first heartbeat after the release of EN
 
 constexpr int64_t kNever = -1;
 
@@ -63,7 +66,11 @@ class Meter {
         if (!high && length != kNever) pulse(before, length);
         break;
       case kEn:
-        high ? enReleased(t) : enLow(t, before);
+        if (high) {
+          enReleased(t);
+        } else {
+          en_low_at_ = t;
+        }
         break;
       case kEnable:
         if (!high) enable_losses_++;
@@ -94,11 +101,21 @@ class Meter {
     }
   }
 
-  // Called all the time: reports a gap while it is still going on.
+  // Called all the time: reports a gap while it is still going on, also when
+  // the first heartbeat after a reset does not come.
   void tick(int64_t now) {
-    if (last_valid_ == kNever || missing_ || now - last_valid_ <= kGapUs) return;
-    missing_ = true;
-    line(now, "heartbeat missing since_ms=%.1f", ms(now - last_valid_));
+    if (en_low_at_ != kNever && now - en_low_at_ >= kEnLowMinUs) reset(now);
+    // A heartbeat that runs right now is judged at its end.
+    if (level_[kHeartbeat] && changed_[kHeartbeat] != kNever && now - changed_[kHeartbeat] <= kPulseMaxUs) return;
+    if (missing_) return;
+    if (last_valid_ != kNever) {
+      if (now - last_valid_ <= kGapUs) return;
+      missing_ = true;
+      line(now, "heartbeat missing since_ms=%.1f", ms(now - last_valid_));
+    } else if (released_ != kNever && en_low_at_ == kNever && now - released_ > kFirstUs) {
+      missing_ = true;
+      line(now, "heartbeat missing since_release_ms=%.1f", ms(now - released_));
+    }
   }
 
   void summary(int64_t now, uint32_t lost) {
@@ -147,6 +164,8 @@ class Meter {
 
   void pulse(int64_t start, int64_t length) {
     const int64_t end = start + length;
+    // Cut off by a reset or from before its release: not a heartbeat (WD-03).
+    if (en_low_at_ != kNever || (released_ != kNever && start < released_)) return;
     // WD-01: the spacing counts from the previous pulse, valid or not.
     const int64_t spacing = last_pulse_ == kNever ? kNever : start - last_pulse_;
     last_pulse_ = start;
@@ -183,17 +202,29 @@ class Meter {
     }
   }
 
-  void enLow(int64_t t, int64_t released) {
-    if (released != kNever && t - released < kEnBounceUs) return;
+  // EN has been Low long enough to count as a reset. Once per Low.
+  void reset(int64_t now) {
+    if (reset_counted_) return;
+    reset_counted_ = true;
+    if (released_ != kNever && en_low_at_ - released_ < kEnBounceUs) return;
     resets_++;
     // The reset ends a gap that was running: say how long it was by then.
-    line(t, "en low=1 since_heartbeat_ms=%.1f", since(last_valid_, t));
+    line(now, "en low=1 since_heartbeat_ms=%.1f", since(last_valid_, en_low_at_));
     last_valid_ = last_pulse_ = kNever;
     missing_ = false;
     row_ = 0;
   }
 
   void enReleased(int64_t t) {
+    if (en_low_at_ == kNever) return;  // Low since before the start
+    if (t - en_low_at_ < kEnLowMinUs) {
+      en_low_at_ = kNever;
+      glitches_[kEn]++;
+      return;
+    }
+    reset(t);
+    en_low_at_ = kNever;
+    reset_counted_ = false;
     released_ = t;
     first_reported_ = third_reported_ = enable_reported_ = false;
   }
@@ -207,6 +238,8 @@ class Meter {
   int64_t last_pulse_ = kNever;  // start of the last pulse, valid or not
   int64_t last_valid_ = kNever;  // start of the last valid heartbeat
   int64_t released_ = kNever;    // last release of EN
+  int64_t en_low_at_ = kNever;   // EN went Low then and is still Low
+  bool reset_counted_ = false;
   bool missing_ = false;
   bool first_reported_ = false;
   bool third_reported_ = false;

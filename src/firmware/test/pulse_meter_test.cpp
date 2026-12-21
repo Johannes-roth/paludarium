@@ -67,8 +67,9 @@ TEST_F(PulseMeter, WD_01_spacing_counts_from_an_invalid_pulse_too) {
   EXPECT_EQ(m.valid(), 2u);
   beat(1300, 1);  // invalid
   beat(1350);     // 50 ms after it: invalid
+  beat(1449);     // 99 ms: invalid
   EXPECT_EQ(m.valid(), 2u);
-  EXPECT_EQ(m.invalid(), 2u);
+  EXPECT_EQ(m.invalid(), 3u);
 }
 
 TEST_F(PulseMeter, FW_S08_gap_is_measured_between_valid_heartbeats_only) {
@@ -135,6 +136,81 @@ TEST_F(PulseMeter, WD_04_third_in_a_row_starts_again_after_an_invalid_pulse) {
   EXPECT_EQ(count("third_ms"), 0);
   beat(2250);
   EXPECT_EQ(count("start third_ms=1750.0"), 1);
+}
+
+TEST_F(PulseMeter, WD_04_a_gap_of_1500_ms_starts_the_row_again) {
+  m.edge(kEn, false, 100 * kMs);
+  m.edge(kEn, true, 500 * kMs);
+  beat(1000);
+  beat(1250);
+  beat(2750);
+  beat(3000);
+  EXPECT_EQ(count("third_ms"), 0);
+  beat(3250);
+  EXPECT_EQ(count("start third_ms=2750.0"), 1);
+}
+
+TEST_F(PulseMeter, FW_S07_a_first_heartbeat_that_never_comes_is_reported) {
+  beat(1000);
+  m.edge(kEn, false, 1100 * kMs);
+  m.tick(3000 * kMs);  // held in reset: nothing to report
+  EXPECT_EQ(count("missing"), 0);
+  m.edge(kEn, true, 3000 * kMs);
+  m.tick(4500 * kMs);
+  EXPECT_EQ(count("missing"), 0);
+  m.tick(4501 * kMs);
+  m.tick(9000 * kMs);
+  EXPECT_EQ(count("heartbeat missing since_release_ms=1501.0"), 1);
+  EXPECT_EQ(count("missing"), 1);
+  EXPECT_EQ(m.resets(), 1u);
+}
+
+TEST_F(PulseMeter, WD_03_a_heartbeat_cut_off_by_a_reset_does_not_count) {
+  beat(1000);
+  m.edge(kHeartbeat, true, 1250 * kMs);
+  m.edge(kEn, false, 1253 * kMs);
+  m.edge(kHeartbeat, false, 1253 * kMs + 5);
+  m.tick(1300 * kMs);
+  m.edge(kEn, true, 1400 * kMs);
+  beat(2600);
+  m.tick(2700 * kMs);
+  beat(2850);
+  beat(3100);
+  EXPECT_EQ(m.valid(), 4u);
+  EXPECT_EQ(m.invalid(), 0u);
+  EXPECT_EQ(m.gaps(), 0u);
+  EXPECT_EQ(count("missing"), 0);
+  EXPECT_EQ(count("start third_ms=1700.0"), 1);
+}
+
+TEST_F(PulseMeter, a_spike_at_EN_is_no_reset_and_hides_no_gap) {
+  beat(1000);
+  m.edge(kEn, false, 2000 * kMs);
+  m.edge(kEn, true, 2000 * kMs + 10);
+  beat(3500);
+  EXPECT_EQ(m.resets(), 0u);
+  EXPECT_EQ(m.glitches(kEn), 1u);
+  EXPECT_EQ(m.gaps(), 1u);
+}
+
+TEST_F(PulseMeter, EN_connected_to_GND_does_not_stop_the_measurement) {
+  m.begin(kEn, false);
+  beat(1000);
+  beat(1250);
+  EXPECT_EQ(m.valid(), 2u);
+}
+
+TEST_F(PulseMeter, FW_S08_a_heartbeat_that_runs_right_now_is_not_missing) {
+  beat(1000);
+  m.edge(kHeartbeat, true, 1998 * kMs);
+  m.tick(2002 * kMs);
+  EXPECT_EQ(count("missing"), 0);
+  m.edge(kHeartbeat, false, 2003 * kMs);
+  EXPECT_EQ(m.gaps(), 0u);
+  // Stuck at High is no heartbeat.
+  m.edge(kHeartbeat, true, 2250 * kMs);
+  m.tick(3500 * kMs);
+  EXPECT_EQ(count("missing"), 1);
 }
 
 TEST_F(PulseMeter, WD_02_enable_lost_names_the_time_since_the_last_heartbeat) {

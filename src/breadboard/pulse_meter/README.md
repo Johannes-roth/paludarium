@@ -48,23 +48,23 @@ Everything without power. Each line gets a **series resistor on breadboard 2**, 
 
 ## What the lines mean
 
-Every line starts with `MET` and the time in ms since the start of the meter. A value of `-1` means: not measured yet. Healthy heartbeats print nothing, they are in the summary.
+Every line starts with `MET` and the time in ms since the start of the meter. A value of `-1` means: not measured, either not yet or not since the last reset over EN. Healthy heartbeats print nothing, they are in the summary.
 
 | Line | Meaning | Expected |
 |---|---|---|
 | `start first_ms` / `third_ms` / `enable_ms` | from the release of EN to the first heartbeat, the third in a row, the enable | first below 1500 ([FW-S07](../../../software_design/requirements/firmware.md#fw-s07)), enable right after the third ([WD-04](../../../software_design/requirements/watchdog.md#wd-04)) |
 | `heartbeat invalid` | a pulse the watchdog must not count: length or spacing outside [WD-01](../../../software_design/requirements/watchdog.md#wd-01) | none |
-| `heartbeat missing`, then `heartbeat gap_ms` | more than 1 s from one valid heartbeat to the next; the second line gives the full length once they are back | none in normal operation ([FW-S08](../../../software_design/requirements/firmware.md#fw-s08)) |
+| `heartbeat missing`, then `heartbeat gap_ms` | more than 1 s from one valid heartbeat to the next; the second line gives the full length once they are back. `since_release_ms`: after a reset the first heartbeat is more than 1.5 s late | none in normal operation ([FW-S08](../../../software_design/requirements/firmware.md#fw-s08)) |
 | `en low=1` | reset over EN, `since_heartbeat_ms` is the time since the last heartbeat | approx. 30000 when the watchdog resets ([WD-03](../../../software_design/requirements/watchdog.md#wd-03)) |
 | `enable on=0` / `on=1` | the enable changes; `row` = valid heartbeats in a row | off approx. 3000 after the last heartbeat ([WD-02](../../../software_design/requirements/watchdog.md#wd-02)) |
 | `reset_pulse length_ms` | PB4 | approx. 100 ([WD-03](../../../software_design/requirements/watchdog.md#wd-03)) |
 | `clear_pattern length_ms` | GPB7, `in_window=1` between 2.5 and 5 s | `in_window=1` ([WD-08](../../../software_design/requirements/watchdog.md#wd-08)) |
 | `main_switch on=0 was_on_ms` | how long GPIO15 was High, e.g. in the self-test | – |
-| `summary …` | counts, smallest and largest length and spacing | `invalid=0`, `gaps_over_1s=0`, `lost_edges=0` |
+| `summary …` | counts, smallest and largest length and spacing | in normal operation, after `z`: `valid` approx. 4 per second, `invalid=0`, `gaps_over_1s=0`, `resets=0`, `enable_losses=0`, `lost_edges=0`. **All of them count:** a reset ends a running gap, so it shows only in `resets`, and a loose heartbeat line only in `valid` |
 
 - **A restart without EN** (software restart, update) shows as an ordinary gap.
-- `interference` counts spikes too short to measure. With many of them check GND and the jumpers.
+- `interference` counts spikes too short to measure, at EN every Low below 1 ms. For the heartbeat it should be 0 too: the ATtiny may take a spike for a pulse and not count the heartbeat after it (WD-01), the meter does count it. With many of them check GND and the jumpers.
 - `lost_edges` above 0: the meter could not keep up, the counts are not reliable.
-- **Over 24 h** (FW-S08): send `z` at the start, keep the computer awake (`caffeinate -i` in a terminal) and the Serial Monitor open. The counters are in the memory of the meter: if it restarts (line `pulse meter start`), the measurement starts again.
+- **Over 24 h** (FW-S08): connect heartbeat, enable and EN. Expected at the end: `valid` approx. 320 000 to 346 000 (every 250 to 270 ms) and the zeros of the summary above, above all `enable_losses=0`. Send `z` at the start, keep the computer awake (`caffeinate -i` in a terminal) and the Serial Monitor open. The counters are in the memory of the meter: if it restarts (line `pulse meter start`), the measurement starts again.
 
 The logic is in `pulse_meter_logic.h`, its tests in [`src/firmware/test/pulse_meter_test.cpp`](../../firmware/test/pulse_meter_test.cpp).
