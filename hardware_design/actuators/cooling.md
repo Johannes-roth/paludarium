@@ -6,7 +6,7 @@ decisions: [E40, E97, E98, E106, E162, E273, E279, E280, E281, E282]
 ---
 # Cooling and Peltier heating: DYT AQ-75C (converted)
 
-*Ordered as the Zensui KAKErU at Amazon.co.jp (user, 20.12.2026), delivery announced for 31.12.2026 ([order Prio 5 and 6](../procurement/order_prio5_6.md)). It is needed only before summer with Prio 6 (stage 3 in the [project_plan](../../project/project_plan.md)). The power supply, fuse, wiring and enclosure are designed for it from the start, though.*
+*Ordered as the Zensui KAKErU at Amazon.co.jp (user, 20.12.2026), delivery announced for 31.12.2026 ([order Prio 5 and 6](../procurement/order_prio5_6.md)). It is converted and tested in the workshop along with the other parts (E282, stage 3 in the [project_plan](../../project/project_plan.md)), at the tank it is needed before summer. The power supply, fuse, wiring and enclosure are designed for it from the start, though.*
 
 ## The device
 
