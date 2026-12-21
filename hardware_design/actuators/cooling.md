@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: Cooling and Peltier heating with the converted DYT AQ-75C, with the device, cooling capacity, plan, electrics, heating by reversing the polarity, mechanics and installation location.
-decisions: [E40, E97, E98, E106, E162, E273]
+description: Cooling and Peltier heating with the converted DYT AQ-75C, with the device, cooling capacity, plan, electrics, the review of its connections (#234), heating by reversing the polarity, mechanics and installation location.
+decisions: [E40, E97, E98, E106, E162, E273, E279, E280, E281]
 ---
 # Cooling and Peltier heating: DYT AQ-75C (converted)
 
@@ -95,6 +95,30 @@ Results from opening the device. The open points, together with the reference me
 - **Heat-sink sensor:** a DS18B20 at the heat sink. Supplies the controlled variable for the fan and cuts off on overtemperature (e.g. fan failed). If the Peltier element should be off and the heat sink gets hot anyway, its switch is stuck: then the firmware switches off the main switch (E106). In heating mode it also detects a heat sink that is too cold (condensation, see below).
 - **Diagnosis:** Peltier element on, tach reports standstill → off ([FW-S38](../../software_design/requirements/firmware.md#fw-s38)). In heating mode a water temperature that hardly rises gives the warning “Heating has no effect” ([FW-D02](../../software_design/requirements/firmware.md#fw-d02), pattern E10). Cooling has no time window of its own, the temperature warning informs (E162, E168).
 
+## Review of the connections (#234)
+
+Steps 3 and 4 of the technical review ([review](../../project/review.md), “When steps are repeated”) for Peltier, fan, heat-sink sensor and polarity relay (F09, G37–G47, G51, X23, X34, X35, X37), caught up on 19.12.2026 (issue [#234](https://github.com/Johannes-roth/paludarium/issues/234)). The failures are FG20–FG23, FG43–FG49, FF04 and FF21–FF23 in the [failure analysis](../failure_analysis.md). **No part is missing from the order** except thermal paste and a clamp for the sensor ([order Prio 5 and 6](../procurement/order_prio5_6.md), “Later”).
+
+| No. | Finding | Rating |
+|---|---|---|
+| R6-01 | **Swapped Peltier leads heat the water, already in stage 3** (second look). The firmware “cools”, the water gets warmer, so the Peltier never switches off. Above 27 °C the main switch stays on, because cooling is running (FW-S33), only the alarm is left (FG47) | accepted in stage 3 with the function test at the first run and after every work on the leads (G45, E280, issue [#472](https://github.com/Johannes-roth/paludarium/issues/472)). The plausibility check in the firmware comes in stage 4 (issue [#454](https://github.com/Johannes-roth/paludarium/issues/454)) |
+| R6-02 | **12 V on GPIO39.** The fan and the tach share one ground core. If it comes loose while the 12 V of the fan stays, the current finds its way through the tach output into the ESP32. A solder bridge between X23 pins 2 and 3 does the same. The line has no series resistor (second look, FG48) | fixed (E279): R76 (1 kΩ) in series at X23 pin 3, R62 10 kΩ instead of 4.7 kΩ, calculation below. In addition measure X23 before switching on |
+| R6-03 | **Heat-sink sensor and probe no. 2 on one bus:** nothing said how the firmware tells them apart (FF22). A short in the cable of one takes out the other too (FF21), in the safe direction | fixed (E281): by the stored serial number of the heat-sink sensor ([FW-S61](../../software_design/requirements/firmware.md#fw-s61)) |
+| R6-04 | **Wire colors of the heat-sink sensor.** There are two variants of the DFR0198: yellow is data on the wiki page of DFRobot (red VCC, black GND), in the other one GND (only from a search result) | fixed: check before connecting (F09) |
+| R6-05 | **A stopped fan can end in the alarm “stuck Peltier”** with the main switch locked, because the heat sink cools down slowly without the run-on (second look, FG49) | accepted, safe direction. Measured along with the limit of FW-S37 (issue [#218](https://github.com/Johannes-roth/paludarium/issues/218)) |
+| R6-06 | **Fit of the parts.** The Molex fan header can have a plastic peg on its underside, the thickness of the pins of the Molex terminals is not checked | fixed: cut off the peg or drill a hole for it, try one pin of each terminal in a hole of the perfboard before soldering (parts X23, X34, X35 and the relay breakout in the connection table) |
+| R6-07 | **“The thermal switch of the original” as protection** when X35 is pulled: whether there is one shows only after opening (issue [#141](https://github.com/Johannes-roth/paludarium/issues/141)) | fixed in the connection table: what protects is FW-S38, the missing tach switches the Peltier off |
+
+**Step 4** (second look from outside, a Claude without prior knowledge, 19.12.2026): R6-01 to R6-03, R6-05 and R6-07 come from it or were completed from it. Accepted from it: the ground of the relay coil (G46, 0.5 mm²) and the thin cable of the fan sit behind F2 (10 A), which does not protect them at a partial short circuit. Both carry below 0.2 A and stay inside the enclosure.
+
+**Checked without a finding:** K1 against the datasheet of Omron ([Sources](#sources)): contacts 8 A at 30 V DC up to 70 °C against 6.5 A, coil 33 mA, it operates from 8.4 V, pin positions as in the connection table. Q14 gets approx. 2.6 mA at the base for 33–45 mA, Q13 approx. 0.26 mA for at most 5 mA, both enough. Contacts of K1 correct in both positions, D5 the right way round. With a plug pulled or at a restart the pull-downs hold M5 and K1 off (R56, R58), R61 lets the fan run at full speed. The pull-up on U16 (4.7 kΩ) is enough for two sensors. F2 at 65 %, X34 and X35 15 A per pole. **Still open in their own issues:** M5 at 3.3 V on the gate ([#206](https://github.com/Johannes-roth/paludarium/issues/206)), warmth at the holder of F2 ([#202](https://github.com/Johannes-roth/paludarium/issues/202)). **Not checked against a datasheet:** Molex terminals and Littelfuse fuse, the sites refused the access, values from search results.
+
+**Calculation of the tach line** (E279, R76 1 kΩ, R62 10 kΩ, C15 100 nF):
+
+- **Low level at GPIO39:** with 0.4 V at the output of the fan `[assumption]` and the pull-up inside the ESP32 (approx. 45 kΩ, parallel to R62: 8.2 kΩ) approx. 0.32 mA flow, so 0.4 V + 0.32 V = **0.72 V**. The limit is 0.25 × 3.3 V = 0.83 V, so the margin is only approx. 0.1 V: measured at the first run (issue [#472](https://github.com/Johannes-roth/paludarium/issues/472)). With 4.7 kΩ it would be approx. 0.9 V, too high.
+- **12 V on the line:** (12 V − approx. 3.6 V) / 1 kΩ = **approx. 8 mA** into the pin, over its protection diode to the 3.3 V, where the ESP32 uses up more than that. R76 then turns approx. 0.07 W into heat (allowed 0.25 W). The datasheet of the ESP32-S3 was not checked for a limit of this current.
+- **Rise at full speed:** 2000 rpm (NF-A12x25 PWM) give 67 pulses per second, half a period is 7.5 ms. The line needs approx. **1.4 ms** up to the High threshold (0.75 × 3.3 V, time constant 10 kΩ × 100 nF = 1 ms) and approx. 0.3 ms down to the Low threshold. Enough up to approx. 5000 rpm (half a period 3 ms).
+
 ## Heating by reversing the polarity
 
 Electrically, any Peltier element can be reversed in polarity. Then the pipes get warm and the heat sink gets cold. At a small temperature difference (room approx. 18 °C, tank 22 °C) it pumps more heat into the water than it draws electrically.
@@ -121,6 +145,7 @@ Electrically, any Peltier element can be reversed in polarity. Then the pipes ge
 
 ## Sources
 
+- Omron G2RL datasheet (K1) and the [DFRobot wiki page of the DFR0198](https://wiki.dfrobot.com/DFR0198/) (heat-sink sensor), both read on 19.12.2026: basis for the review of the connections.
 - KAKErU at Zensui, Japanese product page: zensui.co.jp/products/cooler/kakeru.html (address from the research, not checked again). The figures tagged `[Zensui]` and the table from Zensui under “Cooling capacity” come from there.
 - Datasheet of the AQ-75C, shop notes from DYT and the nameplates of the device and the original power supply: source not recorded. The values used are above tagged `[nameplate]`, `[DYT shop notes]` and under “Figure from DYT”.
 - Nameplate of the KAKErU: screenshot shown by the user in the chat about the order, 20.12.2026. Tagged `[KAKErU nameplate]` above.
