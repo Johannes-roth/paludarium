@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Cooling and Peltier heating with the converted DYT AQ-75C, with the device, cooling capacity, plan, electrics, the review of its connections (#234), heating by reversing the polarity, mechanics and installation location.
-decisions: [E40, E97, E98, E106, E162, E273, E279, E280]
+decisions: [E40, E97, E98, E106, E162, E273, E279, E280, E281]
 ---
 # Cooling and Peltier heating: DYT AQ-75C (converted)
 
@@ -103,7 +103,7 @@ Steps 3 and 4 of the technical review ([review](../../project/review.md), “Whe
 |---|---|---|
 | R6-01 | **Swapped Peltier leads heat the water, already in stage 3** (second look). The firmware “cools”, the water gets warmer, so the Peltier never switches off. Above 27 °C the main switch stays on, because cooling is running (FW-S33), only the alarm is left (FG47) | accepted in stage 3 with the function test after every work on the leads (G45, E280). The plausibility check in the firmware comes in stage 4 (issue [#454](https://github.com/Johannes-roth/paludarium/issues/454)) |
 | R6-02 | **12 V on GPIO39.** The fan and the tach share one ground core. If it comes loose while the 12 V of the fan stays, the current finds its way through the tach output into the ESP32. A solder bridge between X23 pins 2 and 3 does the same. The line has no series resistor (second look, FG48) | fixed (E279): R76 (1 kΩ) in series at X23 pin 3, R62 10 kΩ instead of 4.7 kΩ, calculation below. In addition measure X23 before switching on |
-| R6-03 | **Heat-sink sensor and probe no. 2 on one bus:** nothing says how the firmware tells them apart (FF22). A short in the cable of one takes out the other too (FF21), in the safe direction | open: requirement before stage 3 ([open_questions](../../project/open_questions.md)) |
+| R6-03 | **Heat-sink sensor and probe no. 2 on one bus:** nothing said how the firmware tells them apart (FF22). A short in the cable of one takes out the other too (FF21), in the safe direction | fixed (E281): by the stored serial number of the heat-sink sensor ([FW-S61](../../software_design/requirements/firmware.md#fw-s61)) |
 | R6-04 | **Wire colors of the heat-sink sensor.** There are two variants of the DFR0198: yellow is data on the wiki page of DFRobot (red VCC, black GND), in the other one GND (only from a search result) | fixed: check before connecting (F09) |
 | R6-05 | **A stopped fan can end in the alarm “stuck Peltier”** with the main switch locked, because the heat sink cools down slowly without the run-on (second look, FG49) | accepted, safe direction. Measured along with the limit of FW-S37 (issue [#218](https://github.com/Johannes-roth/paludarium/issues/218)) |
 | R6-06 | **Fit of the parts.** The Molex fan header can have a plastic peg on its underside, the thickness of the pins of the Molex terminals is not checked | fixed: cut off the peg or drill a hole for it, try one pin of each terminal in a hole of the perfboard before soldering (parts X23, X34, X35 and the relay breakout in the connection table) |

@@ -6,6 +6,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 - **Decided** (user, 21.12.2026, issue #234): [E279](decisions.md), R76 (1 kΩ) in series in the tach line of the fan on board G and R62 10 kΩ instead of 4.7 kΩ; [connection table](../hardware_design/connection_table.md) (G42), [board C](../hardware_design/board_layout/README.md), [failure analysis](../hardware_design/failure_analysis.md) (FG48), calculation in [cooling](../hardware_design/actuators/cooling.md#review-of-the-connections-234).
 - **Decided** (user, 21.12.2026, issue #234): [E280](decisions.md), against swapped Peltier leads only the function test in stage 3, the plausibility check comes in stage 4 (#454); [failure analysis](../hardware_design/failure_analysis.md) (FG47), [cooling](../hardware_design/actuators/cooling.md#review-of-the-connections-234).
+- **Decided** (Claude as the coordinator after E159, 21.12.2026, issue #234): [E281](decisions.md), the firmware knows the heat-sink sensor by its stored serial number; new requirement [FW-S61](../software_design/requirements/firmware.md#fw-s61), [failure analysis](../hardware_design/failure_analysis.md) (FF22).
 
 ## 2026-12-20
 

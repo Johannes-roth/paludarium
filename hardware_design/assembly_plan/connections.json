@@ -9252,7 +9252,7 @@
    "wiring": "same as F01",
    "prio": "4",
    "prio_text": "4",
-   "remarks": "The heat-sink sensor (F09) hangs on this bus in parallel ([hardware_design/overview](overview.md))",
+   "remarks": "The heat-sink sensor (F09) hangs on this bus in parallel ([hardware_design/overview](overview.md)), the firmware tells the two apart by the serial number (FW-S61)",
    "parts": [
     "T2",
     "U16",
