@@ -1,8 +1,8 @@
 ---
 type: topic
 status: current
-description: Project plan with the agile approach, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
-decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189, E270, E273]
+description: Project plan with the agile approach, the phases from the workshop to the tank, the path to the order, the plan for the restructuring of the repo, priorities for hardware and software, and the stage plan for the temperature.
+decisions: [E72, E97, E107, E114, E117, E125, E132, E134, E135, E137, E139, E159, E188, E189, E270, E273, E282]
 ---
 # Project plan
 
@@ -13,10 +13,30 @@ The project is carried out in an **agile** way (E72): not starting with the perf
 - **The concept ([project](./), [hardware_design](../hardware_design/), [software_design](../software_design/), [ux_design](../ux_design/) and [industrial_design](../industrial_design/)) describes the target design.** This document only sets the **order**.
 - **What is cheap is designed for the final assembly right away:** power supply, fuse slots and wiring ([power_supply](../hardware_design/power_supply.md)). That way nothing has to be rewired later.
 - **The guiding principles apply in every stage** ([overview](overview.md)). As soon as the device switches a load that can harm the animals, the safe states and interlocks from [control](../software_design/firmware/control.md) and [safety](../software_design/firmware/safety.md) apply to it, even if the settings are still in the code.
-- **Expensive imports come late:** The Peltier cooler (Taiwan or Singapore) and the heater (Japan or USA) are expensive to import. Heating and cooling therefore come last, with their own stage plan (see below).
+- **The order follows the place of the work** (E282): prepare everything in the workshop, then move to the tank once ([phases](#phases-where-the-work-happens)).
 - Open questions about the plan are, like all open questions, in [open_questions](open_questions.md).
 - **Which connection belongs to which priority** is shown by the column “Prio” of the [connection table](../hardware_design/connection_table.md). The order list is made from it.
-- **Every priority and stage of this plan is a milestone on GitHub** (M0 foundation, M1 hardware Prio 1 and software Prio 1, M2–M5 hardware Prio 2–5, M6–M9 software Prio 2–5, T1–T4 the temperature stages, HMI the work package, P1 polishing before continuous operation: hardening without direct danger, mostly findings from reviews, done or accepted by the user before the device runs continuously at the tank, user, 12.12.2026), its tasks are [issues](https://github.com/Johannes-roth/paludarium/milestones) (E134, rule 2 in [doc_rules](doc_rules.md)). From M2 on, each milestone starts with a kickoff that divides it into packages and sets their order; M1 was already running when the rule came (10.12.2026), M2 has it before its remaining tasks ([working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff)).
+- **The milestones on GitHub follow the phases** (E282): M2 is finished as it was started, then come the phases A to E. The software keeps M6–M9 (software Prio 2–5). M0, M1, T1 and HMI (the work package) are done, M3–M5 and T2–T4 are dissolved into the phases. P1 is the polishing before continuous operation: hardening without direct danger, mostly findings from reviews, done or accepted by the user before the device runs continuously at the tank (user, 12.12.2026). The tasks of a milestone are [issues](https://github.com/Johannes-roth/paludarium/milestones) (E134, rule 2 in [doc_rules](doc_rules.md)). From M2 on, each milestone starts with a kickoff that divides it into packages and sets their order; M1 was already running when the rule came (10.12.2026), M2 has it before its remaining tasks ([working_with_claude](working_with_claude.md#start-of-a-milestone-kickoff)).
+
+## Phases: where the work happens
+
+The order of the work since 21.12.2026 (E282). It follows the place, so that the device moves to the tank **once**. What belongs to which part is still in the [priorities](#priorities) and in the [temperature stage plan](#temperature-stage-plan).
+
+| Phase | Place | What | Done when |
+|---|---|---|---|
+| **A · Settle the circuit** | Workshop, plus a check at home | Every test that can still change a board, each part by itself on a small breadboard that is taken apart afterwards. At home: measure the tank, and check plugs, restart and the fogger branch ([#477](https://github.com/Johannes-roth/paludarium/issues/477)) | No open test can change a board that is about to be soldered |
+| **B · Solder** | Workshop | One board after the other, each checked at once | Every board has passed its check |
+| **C · Whole device** | Workshop | All loads on the soldered device at a test tank without animals ([#476](https://github.com/Johannes-roth/paludarium/issues/476)), faults, 24 h run | [#486](https://github.com/Johannes-roth/paludarium/issues/486) passes |
+| **D · Move** | At home | One load after the other at the real tank. Collect the problems and fix them together, if needed with one trip to the workshop | Every load has run at the tank and the settings are measured |
+| **E · Continuous operation** | At home | The device takes over. The rest of the software comes by update over Wi-Fi | – |
+
+- **A part is tested twice in the workshop and once at home.** Example dosing pump: in A whether it understands the signal of the ESP32 and stops without it, in C pumping between two containers up to the level sensor, in D the right amounts.
+- **No breadboard leaves the workshop.** Only soldered or screwed parts go home, a breadboard comes loose on the way.
+- **Phases A and B overlap:** a board is soldered as soon as its own circuit is settled. **Order:** D (matrix, [#480](https://github.com/Johannes-roth/paludarium/issues/480)) · AB (power, main switch, watchdog, [#481](https://github.com/Johannes-roth/paludarium/issues/481)) · G and E ([#482](https://github.com/Johannes-roth/paludarium/issues/482), [#483](https://github.com/Johannes-roth/paludarium/issues/483)) and the plate of the loads ([#485](https://github.com/Johannes-roth/paludarium/issues/485)) · **C last** ([#484](https://github.com/Johannes-roth/paludarium/issues/484)). Until then board C stays a breadboard to which the soldered boards are connected: that proves its circuit in operation. Its layout is planned again before ([#479](https://github.com/Johannes-roth/paludarium/issues/479)).
+- **Check of every soldered board:** without power and chips by continuity, with power but without chips by voltage, then with chips by function. The measuring list comes from the connection table ([#475](https://github.com/Johannes-roth/paludarium/issues/475)). Boards AB and C repeat the safety tests of the main switch and the watchdog: a soldered board is new hardware.
+- **What runs at the tank stays there until D:** the CO2 set and the Mistflow on their timers. In the workshop a spare circulation pump ([#478](https://github.com/Johannes-roth/paludarium/issues/478)), a fan instead of the CO2 valve and a power resistor instead of the Mistflow take their place.
+- **Heater, cooler and heating with the Peltier** are tested in A and C like every other part (stages 2 to 4 of the temperature stage plan). For the Peltier heating the protection against overheating is decided in A ([open_questions](open_questions.md), “Peltier heating: overtemperature protection and flow”), because a thermal switch at the pipes would change the wiring. It heats at the real tank only once this protection and the check in the firmware ([#454](https://github.com/Johannes-roth/paludarium/issues/454)) work.
+- **Before phase D** the safety requirements of every load that switches at the tank are met, and what a person needs at the device works: maintenance, alarms, “Re-enable”. The kickoff of C sets what that is. **Before phase E** the milestone P1 is done, and electronics and connections are protected from water and fog. During D the tank goes back to its timers whenever nobody is present.
 
 ## Path to the order
 
@@ -26,7 +46,7 @@ Goal: finish the hardware check and order parts, without detours (E107).
 
 | Step | What | Status |
 |---|---|---|
-| 5 | Breadboard following the priorities below | **running:** all parts of Prio 1–4 are here (user, 23.11.2026, the Pololu converters from Eckstein came last), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
+| 5 | Breadboard following the [phases](#phases-where-the-work-happens) | **running:** all parts of Prio 1–4 are here (user, 23.11.2026, the Pololu converters from Eckstein came last), the first display tests are done (Prio 1 below). Before the further assembly, the sections “Check when unpacking” and “Not ordered, from the workshop” of the order list. Hardware tests may already run before part D (E135) |
 | 6 | **Restructuring of the repo**, part A to C ([below](#restructuring-of-the-repo-e107)) | **Part A to C done**, with the documentation review after part C (E139). Then the review of the way of working (E159, E188, E189) |
 | 8 | **Preparation for the code**, part D of the restructuring ([below](#part-d-preparation-for-the-code)) | **done except D1e:** D0 to D3 are done. D1e follows after the [HMI work package](#hmi-work-package) (user, 11.11.2026) |
 
@@ -60,6 +80,8 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 - **When:** after the documentation review, in parallel with part D. Done before D1e collects the requirements of the operation on the device, D1e in turn comes before software Prio 2. Part D did not wait for it with D3.
 
 ## Priorities
+
+The priorities say what belongs together, and the stages of the [requirements](../software_design/requirements/) name them (HW 1–6, SW 1–5). The order of the work is in the [phases](#phases-where-the-work-happens).
 
 ### Hardware
 
@@ -98,11 +120,15 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 
 ### Stage 2: Install the Nissō
 
+Tested in the test tank in phases A and C, installed in phase D.
+
 - One Nissō Super Mini 20 W (E270), ordered at Amazon.co.jp (user, 20.12.2026). No spare Nissō: the test heater of stage 1 is the spare (E277).
 - **Requires “Control the temperature” (hardware Prio 6):** Without the device, the Nissō would heat to its fixed 26 °C, which is too warm for the Caridina (the shrimp in the tank). The device therefore switches it via D4184 and controls to approx. 22 °C.
 - From here on the interlocks from [control](../software_design/firmware/control.md) apply: heating only while the circulation pump runs, heating disabled when the temperature probes disagree, on-time logged.
 
 ### Stage 3: Convert and install the cooler
+
+Reference run, conversion and tests at the test tank in phases A to C, installed in phase D.
 
 - Convert the AQ-75C following the conversion plan in [cooling](../hardware_design/actuators/cooling.md#plan): before that, run it once in its original state as a reference, original controller out, Noctua fan in, cold block and heat sink into our own enclosure.
 - **Cooling only.** The Peltier is switched on and off via a D4184 on F2 (E97), the polarity relay stays unpowered, its Q14 is not soldered in yet (E273). Whether 3.3 V at the gate is enough is open ([open_questions](open_questions.md)).
@@ -110,6 +136,8 @@ The concept for the operation on the device (E59–E66, [interaction_concept](..
 - Fan control, heat-sink sensor and tach monitoring already belong to this stage ([cooling](../hardware_design/actuators/cooling.md), “Electrics”).
 
 ### Stage 4: Heating by reversing the polarity (optional)
+
+Tested at the test tank in phase C, after the cooling (stage 3).
 
 - Solder in Q14 and take the polarity relay into use (E273) and test heating by reversing the polarity ([cooling](../hardware_design/actuators/cooling.md#heating-by-reversing-the-polarity)).
 - **If the heating power is enough, the Nissō can come out again.** Then there is one part less in the tank.

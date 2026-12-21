@@ -7,6 +7,7 @@ What changed when in the documentation and the hardware documents, newest on top
 - **Decided** (user, 21.12.2026, PR #470): [E279](decisions.md), R76 (1 kΩ) in series in the tach line of the fan and R62 10 kΩ instead of 4.7 kΩ; changes E98; calculation in [cooling](../hardware_design/actuators/cooling.md#review-of-the-connections-234).
 - **Decided** (user, 21.12.2026, PR #470): [E280](decisions.md), against swapped Peltier leads only the function test in stage 3 ([#472](https://github.com/Johannes-roth/paludarium/issues/472)), the check in the firmware comes in stage 4.
 - **Decided** (Claude as the coordinator after E159, 21.12.2026, PR #470): [E281](decisions.md), the firmware knows the heat-sink sensor by its serial number; new requirement [FW-S61](../software_design/requirements/firmware.md#fw-s61).
+- **Decided** (user, 21.12.2026): [E282](decisions.md), the order of the work follows the place, five phases from the workshop to the tank in the [project plan](project_plan.md#phases-where-the-work-happens); changes E72. The missing tasks are [#475](https://github.com/Johannes-roth/paludarium/issues/475) to [#486](https://github.com/Johannes-roth/paludarium/issues/486). The two DS18B20 are checked with ice water and against each other, without a reference thermometer ([temperature](../hardware_design/sensors/temperature.md)).
 
 ## 2026-12-20
 
