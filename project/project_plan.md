@@ -24,7 +24,7 @@ The order of the work since 21.12.2026 (E282). It follows the place, so that the
 
 | Milestone | Place | What | Done when |
 |---|---|---|---|
-| **M3 · Settle the circuit** | Workshop, plus a check at home | Every test that can still change a board, each part by itself on a small breadboard that is taken apart afterwards. At home: measure the tank, check plugs, restart and the fogger branch ([#477](https://github.com/Johannes-roth/paludarium/issues/477)), and first of all the setting of the CO2 needle valve ([#167](https://github.com/Johannes-roth/paludarium/issues/167)), because the set already runs on a timer (E155) | No open test can change a board that is about to be soldered |
+| **M3 · Settle the circuit** | Workshop, plus a check at home | Every test that can still change a board, each part by itself on a small breadboard that is taken apart afterwards. At home: measure the tank, and check plugs, restart and the fogger branch ([#477](https://github.com/Johannes-roth/paludarium/issues/477)) | No open test can change a board that is about to be soldered |
 | **M4 · Solder** | Workshop | One board after the other, each checked at once | Every board has passed its check |
 | **M5 · Whole device** | Workshop | All loads on the soldered device at a test tank without animals ([#476](https://github.com/Johannes-roth/paludarium/issues/476)), faults, 24 h run | [#486](https://github.com/Johannes-roth/paludarium/issues/486) passes |
 | **M6 · Move** | At home | One load after the other at the real tank. Collect the problems and fix them together, if needed with one trip to the workshop | Every load has run at the tank and the settings are measured |

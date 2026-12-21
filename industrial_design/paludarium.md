@@ -26,7 +26,7 @@ Circulation pump, fogger and CO2 have files of their own with their data. Here o
 
 ## Operation until the device takes over
 
-The tank has been running since 01.11.2026: planted and filled, with only the circulation pump and with timers for light and fogger (user, 10.11.2026), later also for the CO2 set (user, 21.12.2026). It stays that way until the device moves to the tank (E282, [project plan](../project/project_plan.md#phases-where-the-work-happens)). The measured values are recorded outside the repo for now and are imported into the web app later ([platform](../software_design/platform.md)).
+The tank has been running since 01.11.2026: planted and filled, with only the circulation pump and with timers for light and fogger (user, 10.11.2026), later also for the CO2 set. There are no shrimp in the tank yet, and CO2 on an ordinary timer is accepted, as in many aquariums (user, 21.12.2026). It stays that way until the device moves to the tank (E282, [project plan](../project/project_plan.md#phases-where-the-work-happens)). The measured values are recorded outside the repo for now and are imported into the web app later ([platform](../software_design/platform.md)).
 
 ## Structure of the System Terra 30
 
