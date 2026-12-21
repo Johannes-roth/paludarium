@@ -138,6 +138,64 @@ TEST_F(PulseMeter, WD_04_third_in_a_row_starts_again_after_an_invalid_pulse) {
   EXPECT_EQ(count("start third_ms=1750.0"), 1);
 }
 
+TEST_F(PulseMeter, WD_02_enable_that_stays_on_over_a_short_reset_gives_no_enable_time) {
+  m.edge(kEnable, true, 500 * kMs);
+  beat(1000);
+  m.edge(kEn, false, 1100 * kMs);
+  m.edge(kEn, true, 1400 * kMs);
+  beat(2700);
+  beat(2950);
+  beat(3200);
+  m.edge(kEnable, false, 60000 * kMs);
+  m.edge(kEnable, true, 61000 * kMs);
+  EXPECT_EQ(count("enable_ms"), 0);
+}
+
+TEST_F(PulseMeter, WD_04_enable_lost_during_the_start_is_timed) {
+  m.edge(kEnable, true, 500 * kMs);
+  beat(1000);
+  m.edge(kEn, false, 1100 * kMs);
+  m.edge(kEn, true, 3500 * kMs);
+  m.edge(kEnable, false, 4000 * kMs);
+  beat(4800);
+  beat(5050);
+  beat(5300);
+  m.edge(kEnable, true, 5310 * kMs);
+  EXPECT_EQ(count("start enable_ms=1810.0"), 1);
+}
+
+TEST_F(PulseMeter, WD_03_every_reset_names_the_last_heartbeat_and_times_the_start_again) {
+  for (int64_t t0 : {0, 50000}) {
+    lines.clear();
+    beat(t0 + 1000);
+    m.edge(kEn, false, (t0 + 31000) * kMs);
+    m.tick((t0 + 31050) * kMs);
+    m.edge(kEn, true, (t0 + 31100) * kMs);
+    beat(t0 + 31400);
+    beat(t0 + 31650);
+    beat(t0 + 31900);
+    m.edge(kEnable, true, (t0 + 31910) * kMs);
+    m.edge(kEnable, false, (t0 + 35000) * kMs);
+    EXPECT_EQ(count("en low=1 since_heartbeat_ms=30000.0"), 1);
+    EXPECT_EQ(count("start enable_ms=810.0"), 1);
+  }
+  EXPECT_EQ(m.resets(), 2u);
+}
+
+TEST_F(PulseMeter, EN_low_for_1_ms_is_a_reset) {
+  m.edge(kEn, false, 1000 * kMs);
+  m.edge(kEn, true, 1001 * kMs);
+  EXPECT_EQ(m.resets(), 1u);
+}
+
+TEST_F(PulseMeter, FW_S07_the_first_start_after_power_on_is_measured_and_is_no_reset) {
+  m.begin(kEn, false);
+  m.edge(kEn, true, 5000 * kMs);
+  beat(5300);
+  EXPECT_EQ(m.resets(), 0u);
+  EXPECT_EQ(count("start first_ms=300.0"), 1);
+}
+
 TEST_F(PulseMeter, WD_04_a_gap_of_1500_ms_starts_the_row_again) {
   m.edge(kEn, false, 100 * kMs);
   m.edge(kEn, true, 500 * kMs);

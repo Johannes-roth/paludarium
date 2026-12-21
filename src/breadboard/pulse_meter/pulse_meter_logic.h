@@ -73,7 +73,11 @@ class Meter {
         }
         break;
       case kEnable:
-        if (!high) enable_losses_++;
+        if (!high) {
+          enable_losses_++;
+          // Off before the third heartbeat still belongs to this start.
+          if (!third_reported_) enable_reported_ = false;
+        }
         line(t, "enable on=%d row=%d since_heartbeat_ms=%.1f", high, row_, since(last_valid_, t));
         if (high && released_ != kNever && !enable_reported_) {
           enable_reported_ = true;
@@ -216,7 +220,15 @@ class Meter {
   }
 
   void enReleased(int64_t t) {
-    if (en_low_at_ == kNever) return;  // Low since before the start
+    // Low since before the measurement (breadboard 2 switched on after the
+    // meter): a start to measure, but no reset to count.
+    if (en_low_at_ == kNever) {
+      last_valid_ = last_pulse_ = kNever;
+      missing_ = false;
+      row_ = 0;
+      started(t);
+      return;
+    }
     if (t - en_low_at_ < kEnLowMinUs) {
       en_low_at_ = kNever;
       glitches_[kEn]++;
@@ -225,8 +237,14 @@ class Meter {
     reset(t);
     en_low_at_ = kNever;
     reset_counted_ = false;
+    started(t);
+  }
+
+  void started(int64_t t) {
     released_ = t;
-    first_reported_ = third_reported_ = enable_reported_ = false;
+    first_reported_ = third_reported_ = false;
+    // After a short reset the watchdog still enables (WD-02): nothing to time.
+    enable_reported_ = level_[kEnable];
   }
 
   Print print_;

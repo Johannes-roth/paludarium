@@ -48,15 +48,15 @@ Everything without power. Each line gets a **series resistor on breadboard 2**, 
 
 ## What the lines mean
 
-Every line starts with `MET` and the time in ms since the start of the meter. A value of `-1` means: not measured, either not yet or not since the last reset over EN. Healthy heartbeats print nothing, they are in the summary.
+Every measured line starts with `MET` and the time in ms since the start of the meter; `pulse meter start` and the answers to commands do not. A value of `-1` means: not measured, either not yet or not since the last reset over EN. Healthy heartbeats print nothing, they are in the summary.
 
 | Line | Meaning | Expected |
 |---|---|---|
-| `start first_ms` / `third_ms` / `enable_ms` | from the release of EN to the first heartbeat, the third in a row, the enable | first below 1500 ([FW-S07](../../../software_design/requirements/firmware.md#fw-s07)), enable right after the third ([WD-04](../../../software_design/requirements/watchdog.md#wd-04)) |
+| `start first_ms` / `third_ms` / `enable_ms` | from the release of EN to the first heartbeat, the third in a row, the enable. For `enable_ms` **hold RST for at least 4 s**: after a shorter reset the watchdog still enables ([WD-02](../../../software_design/requirements/watchdog.md#wd-02)) and the line does not come | first below 1500 ([FW-S07](../../../software_design/requirements/firmware.md#fw-s07)), enable right after the third ([WD-04](../../../software_design/requirements/watchdog.md#wd-04)) |
 | `heartbeat invalid` | a pulse the watchdog must not count: length or spacing outside [WD-01](../../../software_design/requirements/watchdog.md#wd-01) | none |
 | `heartbeat missing`, then `heartbeat gap_ms` | more than 1 s from one valid heartbeat to the next; the second line gives the full length once they are back. `since_release_ms`: after a reset the first heartbeat is more than 1.5 s late | none in normal operation ([FW-S08](../../../software_design/requirements/firmware.md#fw-s08)) |
 | `en low=1` | reset over EN, `since_heartbeat_ms` is the time since the last heartbeat | approx. 30000 when the watchdog resets ([WD-03](../../../software_design/requirements/watchdog.md#wd-03)) |
-| `enable on=0` / `on=1` | the enable changes; `row` = valid heartbeats in a row | off approx. 3000 after the last heartbeat ([WD-02](../../../software_design/requirements/watchdog.md#wd-02)) |
+| `enable on=0` / `on=1` | the enable changes; `row` = valid heartbeats in a row up to the last one | off approx. 3000 after the last heartbeat ([WD-02](../../../software_design/requirements/watchdog.md#wd-02)) |
 | `reset_pulse length_ms` | PB4 | approx. 100 ([WD-03](../../../software_design/requirements/watchdog.md#wd-03)) |
 | `clear_pattern length_ms` | GPB7, `in_window=1` between 2.5 and 5 s | `in_window=1` ([WD-08](../../../software_design/requirements/watchdog.md#wd-08)) |
 | `main_switch on=0 was_on_ms` | how long GPIO15 was High, e.g. in the self-test | – |
