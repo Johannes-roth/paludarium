@@ -2,7 +2,7 @@
 type: topic
 status: current
 description: Order for Prio 5 and 6 (conductivity, main switch Q1 for good, relay breakout, X34/X35, fuses, heat-sink sensor), placed on 19.12.2026 at DigiKey and sensorsandprobes.com, cooler and heater placed on 20.12.2026 at Amazon.co.jp, with prices and delivery dates, what is on hand, and what comes later (fan, wire 1.5 mm², thermal paste and clamp, 12 V supply for the reference measurement of the cooler).
-decisions: [E49, E69, E78, E179, E270, E271, E272, E273, E274, E275, E277, E278]
+decisions: [E49, E69, E78, E179, E270, E271, E272, E273, E274, E275, E277, E278, E279]
 ---
 # Order Prio 5 and 6
 
@@ -66,7 +66,7 @@ The shop is in the Netherlands. **Total €77.68** with shipping and taxes.
 - **Q13, Q14:** BC547B, 20 ordered, 7 used. **Q14 is soldered in only in stage 4** (E273 (5)).
 - **D5:** 1N4007, 5 ordered, 1 used (D4).
 - **C15:** 100 nF, 10 ordered, 7 used.
-- **R55, R56, R58, R60** (10 kΩ), **R61** (100 kΩ), **R62** (4.7 kΩ), **R75** (1 kΩ): from the assortment (order list, “Already on hand”). **Count the 100 kΩ on hand:** the plan now needs 11 (R4, R10, R13, R15, R28, R42, R46, R48, R52, R54, R61); 13 were counted on 11.11.2026.
+- **R55, R56, R58, R60, R62** (10 kΩ), **R61** (100 kΩ), **R75, R76** (1 kΩ, R76 since E279): from the assortment (order list, “Already on hand”). **Count the 100 kΩ on hand:** the plan now needs 11 (R4, R10, R13, R15, R28, R42, R46, R48, R52, R54, R61); 13 were counted on 11.11.2026.
 - **F3:** one of the 3.15 A T from F1/F5 (E270), plus the two spares from Reichelt ([order for the connections](order_board_connections.md)).
 - **Fuse holder of F2:** among the eight from RS (order list). For F2 the check of issue [#202](https://github.com/Johannes-roth/paludarium/issues/202) applies.
 - **X11, X37:** JST-XH headers, housings and contacts from the JTAREA set, crimping tool on hand.

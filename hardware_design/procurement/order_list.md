@@ -130,10 +130,10 @@ Only what the user has checked personally (date in brackets).
 | Value | Needed | From where |
 |---|---|---|
 | 220 Ω | 1 | Assortment, starter kit |
-| 1 kΩ | 6 | Assortment |
+| 1 kΩ | 8 | Assortment and starter kit (5) |
 | 2.2 kΩ | 1 | Assortment |
 | 4.7 kΩ | 7 | Assortment and starter kit (5) |
-| 10 kΩ | 27 | Assortment (20) and starter kit (20) |
+| 10 kΩ | 29 | Assortment (20) and starter kit (20) |
 | 27 kΩ | 2 | Workshop, **still to check** (not in the assortment) |
 | 47 kΩ | 1 | Assortment |
 | 100 kΩ | 11 | Assortment, **count again** (13 of probably 20) |

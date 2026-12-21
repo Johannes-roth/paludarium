@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-21",
  "source": "hardware_design/connection_table.md",
- "table_as_of": "19.12.2026",
+ "table_as_of": "21.12.2026",
  "groups": {
   "A": "Supply and fusing",
   "B": "Main switch and watchdog",
@@ -3766,7 +3766,7 @@
      "nos": [
       "G42"
      ],
-     "text": "GPIO39, R62 → `+3V3`, C15 → GND X23 pin 3"
+     "text": "GPIO39, R62 → `+3V3`, C15 → GND R76 → X23 pin 3"
     }
    ],
    "pluggable": false,
@@ -3866,7 +3866,7 @@
      "nos": [
       "G42"
      ],
-     "text": "GPIO39, R62 → `+3V3`, C15 → GND X23 pin 3"
+     "text": "GPIO39, R62 → `+3V3`, C15 → GND R76 → X23 pin 3"
     }
    ],
    "pluggable": false,
@@ -5055,13 +5055,24 @@
   "R62": {
    "ref_text": "R62",
    "part": "Pull-up tach",
-   "value": "4.7 kΩ",
+   "value": "10 kΩ",
    "form_factor": "0.25 W",
    "prio": "6",
    "prio_text": "6",
-   "note": "",
+   "note": "E279. Not 4.7 kΩ: with R76 in series the Low level would be too high",
    "group": "G",
    "ref": "R62"
+  },
+  "R76": {
+   "ref_text": "R76",
+   "part": "Series resistor tach",
+   "value": "1 kΩ",
+   "form_factor": "0.25 W",
+   "prio": "6",
+   "prio_text": "6",
+   "note": "E279, on board G at X23 pin 3",
+   "group": "G",
+   "ref": "R76"
   },
   "C15": {
    "ref_text": "C15",
@@ -6740,7 +6751,7 @@
   "R62": {
    "ref": "R62",
    "kind": "R",
-   "value": "4.7 kΩ",
+   "value": "10 kΩ",
    "part": "Pull-up tach",
    "board": "C",
    "prio": "6",
@@ -6975,6 +6986,24 @@
    "link": "e50",
    "end": "U4",
    "dist": 0.5
+  },
+  "R76": {
+   "ref": "R76",
+   "kind": "R",
+   "value": "1 kΩ",
+   "part": "Series resistor tach",
+   "board": "G",
+   "prio": "6",
+   "rows": [
+    "G42"
+   ],
+   "row": "G42",
+   "role": "series",
+   "desc": "in series between X23 Pin 3 and X29",
+   "target": "",
+   "link": "e221",
+   "end": "X29@G",
+   "dist": 1
   }
  },
  "connections": [
@@ -10798,14 +10827,14 @@
    "no": "G42",
    "group": "G",
    "from": "X23 Pin 3",
-   "to": "X29 → ESP32 GPIO39",
+   "to": "R76 (1 kΩ) → X29 → ESP32 GPIO39",
    "signal": "Tach, 2 pulses per revolution",
    "voltage": "3.3 V",
    "relative_to": "GND",
-   "wiring": "Fan connector, X29",
+   "wiring": "Fan connector, R76 on board G directly at X23, X29",
    "prio": "6",
    "prio_text": "6",
-   "remarks": "R62 (4.7 kΩ) GPIO39 → `+3V3`, C15 (100 nF) GPIO39 → GND, both on board C: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA",
+   "remarks": "R62 (10 kΩ) GPIO39 → `+3V3`, C15 (100 nF) GPIO39 → GND, both on board C: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA, here approx. 0.3 mA. R76 limits the current into GPIO39 if 12 V reach pin 3 (E279, FG48)",
    "parts": [
     "U4",
     "X23",
@@ -10814,7 +10843,8 @@
    ],
    "small_parts": [
     "C15",
-    "R62"
+    "R62",
+    "R76"
    ],
    "kind": "signal",
    "volts": 3.3,

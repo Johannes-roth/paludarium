@@ -2,8 +2,8 @@
 type: topic
 status: current
 description: Every connection of the device in the target design with the pin assignment of ESP32, MCP23017 and ATtiny, all part values and the parts lists per group, the boards with their connectors and pins, plus connectors to the outside, current budget, a pointer to the firmware requirements and checks during assembly.
-updated: 2026-12-19
-decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270, E271, E273, E274, E275, E276]
+updated: 2026-12-21
+decisions: [E86, E87, E90, E99, E103, E108, E109, E112, E118, E122, E229, E230, E231, E234, E237, E248, E270, E271, E273, E274, E275, E276, E279]
 ---
 # Connection table
 
@@ -521,7 +521,7 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | G39 | MCP23017 GPA4 | X28 → X37 → K1 breakout, terminal DIR → R75 (1 kΩ) → Q14 base | Peltier direction, High = heat (K1 energized) | 3.3 V | GND | X28, X37, one core into the terminal DIR (E122) | 6 | R58 (10 kΩ) base → GND (power ground, on the relay breakout): without a signal K1 stays unpowered and the Peltier cools. The firmware changes it only while the Peltier is off (E273). Used from stage 4, Q14 is soldered in only then (E273 (5)) |
 | G40 | MCP23017 GPA5 | X28 pin 7, ends on board G | spare (E273) | 3.3 V | GND | X28 | 6 | Held Low by the firmware, nothing hangs on it. Until E273 the enable of the H-bridge |
 | G41 | ESP32 GPIO1 | X29 → Q13 base via R60 (10 kΩ); Q13 collector → X23 Pin 4 | Fan PWM, 25 kHz, **inverted** | 3.3 V | GND | X29, fan connector on board G | 6 | E98. R61 (100 kΩ) base → GND, Q13 emitter to GND. The fan pulls pin 4 internally to 3.3 or 5 V, Q13 only pulls it down (open collector) |
-| G42 | X23 Pin 3 | X29 → ESP32 GPIO39 | Tach, 2 pulses per revolution | 3.3 V | GND | Fan connector, X29 | 6 | R62 (4.7 kΩ) GPIO39 → `+3V3`, C15 (100 nF) GPIO39 → GND, both on board C: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA |
+| G42 | X23 Pin 3 | R76 (1 kΩ) → X29 → ESP32 GPIO39 | Tach, 2 pulses per revolution | 3.3 V | GND | Fan connector, R76 on board G directly at X23, X29 | 6 | R62 (10 kΩ) GPIO39 → `+3V3`, C15 (100 nF) GPIO39 → GND, both on board C: a pulled X29 reads a fan without tach pulses (E229). Open collector in the fan, at most 5 mA, here approx. 0.3 mA. R76 limits the current into GPIO39 if 12 V reach pin 3 (E279, FG48) |
 | G43 | M5 OUT− | terminal `PELT−` of the relay breakout → K1 contacts 14 and 22 | `PELT−`, switched, 6.5 A | 12 V | switched | Wire 1.5 mm² from OUT− of M5; on the breakout wire 1.5 mm² on the copper side to 14 and on to 22 | 6 | E273 |
 | G44 | M5 VIN− | Power ground | Return, 6.5 A | – | – | Wire 1.5 mm² | 6 | |
 | G45 | K1 contacts 11 and 21 (the two changeover contacts) → terminals A and B of the relay breakout | Peltier, its two leads | Peltier, 6.5 A: unpowered 11 = plus and 21 = `PELT−` (cool), energized swapped (heat) | 12 V | switched | On the breakout wire 1.5 mm² on the copper side; the Peltier cable directly in the terminals A and B | 6 | E273. A thermal switch of the original, if there is one, stays in series ([cooling](actuators/cooling.md)). Which lead goes to A is set at the reference measurement: the one that cools with K1 unpowered. Label this lead and the terminal “A”. **After every work on the leads a function test:** within a few minutes the pipes get cold and the heat sink warm. Swapped, the cooler heats the water (FG47) |
@@ -575,7 +575,8 @@ Every load behind the main switch has **two switches in series**: Q1 and its own
 | Q13 | Fan PWM | BC547 | TO-92 | 6 | |
 | R60 | Base resistor | 10 kΩ | 0.25 W | 6 | |
 | R61 | Base pull-down | 100 kΩ | 0.25 W | 6 | |
-| R62 | Pull-up tach | 4.7 kΩ | 0.25 W | 6 | |
+| R62 | Pull-up tach | 10 kΩ | 0.25 W | 6 | E279. Not 4.7 kΩ: with R76 in series the Low level would be too high |
+| R76 | Series resistor tach | 1 kΩ | 0.25 W | 6 | E279, on board G at X23 pin 3 |
 | C15 | Filter tach | 100 nF / 50 V, ceramic | radial | 6 | |
 | R65 | Divider CO2 feedback, top | 27 kΩ | 0.25 W | 2 | E102, in the terminal OUT− of M1 (G48, E271) |
 | R66 | Divider CO2 feedback, bottom | 10 kΩ | 0.25 W | 2 | |
@@ -594,7 +595,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | C | Controller board | ESP32, MCP23017, RTC (the clock of the ESP32), the sockets of all sensor cables, the parts on the receiving side of the board connectors, the current limits of the lines into the bridge | U4, U5, C8, R18, R19, R73, R74, R8, R64, C16, U8, X9, X7, X8, X11, X12, X13, X14, X32, X33, R36, R37, D2, D3, R67–R71, R72, R21–R26, C11–C13, R29, R62, C15, R66, C17 |
 | D | Matrix board | Level shifters, HUB75 | U6, U7, C9, C10, R20, X4 |
 | E | HMI board | At the top of the enclosure in the bridge: encoder (on its breakout board, plugged into a socket header 1 × 5, no part number, E248), light sensor where the matrix is seen and optically separated from it, piezo with its transistor | U9, LS1, Q5, R27, R28, R30 |
-| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump buck with the pump switches and sockets, fan socket, sockets of the control cables to the modules | Q8, R41, R42, U12, Q9, Q10, Q11, Q12, R43–R54, C14, X18, X19, X23, Q13, R60, R61, X36, X37 |
+| G | Small board G | On the plate of the loads, close to the modules, approx. 5 × 7 cm: circulation pump cut-off, pump buck with the pump switches and sockets, fan socket, sockets of the control cables to the modules | Q8, R41, R42, U12, Q9, Q10, Q11, Q12, R43–R54, C14, X18, X19, X23, Q13, R60, R61, R76, X36, X37 |
 | LP | Plate of the loads | Screwed, no board of its own. The cables from the boards end in the screw terminals of the modules (E271). The pull-downs, the pull-up R40 and R65 sit with their leads in the screw terminal of a module. The relay of the Peltier sits with its small parts on a screwed breakout board like a module (relay breakout, E273) | M1–M5, U11, U13, U14, R38, R39, R55, R56, R40, R65, K1, Q14, R75, R58, D5 |
 | SP | Plate of the sensors | Screwed, separate from the plate of the loads: adapters of the probes (KIT0021, 2×) and of the level sensors (SEN0205, 2×), the conductivity kit on its isolated carrier board. Each adapter gets one cable to its socket on board C, there is no sensor board. The probes and sensors go outside on their cables | U10, U15, U16, U17, U18 |
 | Wall | Enclosure wall | Power socket and output sockets, the flyback diode at the CO2 socket | X1, X15, X16, X17, X20, D4 |
@@ -746,7 +747,7 @@ Instead of one main board every assembly group has a perfboard of its own (EPLZO
 | 5 | Fertilizer servo | GPIO7 | R53 → X19 D, R54 → GND | G29 |
 | 6 | Heater | GPIO21 | one core to M4 TRIG | G33 |
 | 7 | Fan PWM | GPIO1 | R60 → Q13 base, R61 → GND | G41 |
-| 8 | Fan tach | GPIO39, R62 → `+3V3`, C15 → GND | X23 pin 3 | G42 |
+| 8 | Fan tach | GPIO39, R62 → `+3V3`, C15 → GND | R76 → X23 pin 3 | G42 |
 
 **X35 · AB ↔ G, 3-pin, pluggable terminal (E271):** header and plug as X34 (Molex Eurostyle, E274), a header on each board and a plug at each end of the cable. The ground is the power ground, not the signal ground: on board G it does not touch the ground rail. The ground in the middle: a cable wired mirrored (pin 1 to pin 3) only swaps the two 12 V lines, the ground stays in place. All three cores 1.5 mm², since `+12V_F2` sits behind F2 (10 A, rule in group G). Before plugging in the cable for the first time, measure continuity pin k to pin k.
 
@@ -830,7 +831,7 @@ What the circuit requires from the firmware is in the [firmware requirements](..
 
 ## Checks during assembly
 
-The checks for this table are GitHub issues with the label [`breadboard-test`](https://github.com/Johannes-roth/paludarium/issues?q=label%3Abreadboard-test), those for the matrix in [led_matrix](display_and_controls/led_matrix.md). The most important ones before switching on for the first time: variant, pinout and revision of the DevKitC (N16R8 without “V”, on the clone 44 pins in the right order, position of the RGB LED, solder jumper USB–5 V open, see group C), resistance TRIG–GND on every D4184 module, pinout of every BC547 (C-B-E), notch of every IC in its socket (ATtiny, MCP23017, 74HCT245, E158), address of the two INA219 (resolder U14 to 0x41), EZO-EC switched to I²C (F06), the cable X11 pin by pin against F06 (it is not 1:1, R5-03 in [conductivity](sensors/conductivity.md#review-of-the-connections-229)), X23: no continuity between pin 2 (+12 V) and pin 3 (tach), and pin 1 connected to the power ground through the plugged-in X35 (12 V on the tach line can destroy the ESP32, FG48). Before soldering the Molex terminals (X34, X35, relay breakout) and K1, try one pin of each in a hole of the perfboard: the thickness of the Molex pins is not checked, if it does not fit, drill open to 1.5 mm. Before two boards are connected for the first time: every board connector pin by pin against its table in “Boards”, no continuity between `+5V`, `+3V3` and GND (E229). At the first test under full load feel the traces above 1 A after approx. 30 min (E229). To program over USB, plug in the power supply (A09).
+The checks for this table are GitHub issues with the label [`breadboard-test`](https://github.com/Johannes-roth/paludarium/issues?q=label%3Abreadboard-test), those for the matrix in [led_matrix](display_and_controls/led_matrix.md). The most important ones before switching on for the first time: variant, pinout and revision of the DevKitC (N16R8 without “V”, on the clone 44 pins in the right order, position of the RGB LED, solder jumper USB–5 V open, see group C), resistance TRIG–GND on every D4184 module, pinout of every BC547 (C-B-E), notch of every IC in its socket (ATtiny, MCP23017, 74HCT245, E158), address of the two INA219 (resolder U14 to 0x41), EZO-EC switched to I²C (F06), the cable X11 pin by pin against F06 (it is not 1:1, R5-03 in [conductivity](sensors/conductivity.md#review-of-the-connections-229)), X23: no continuity between pin 2 (+12 V) and pin 3 (tach), and pin 1 connected to the power ground through the plugged-in X35 (finds a solder bridge or a loose ground before 12 V reach the tach line, FG48). Before soldering the Molex terminals (X34, X35, relay breakout) and K1, try one pin of each in a hole of the perfboard: the thickness of the Molex pins is not checked, if it does not fit, drill open to 1.5 mm. Before two boards are connected for the first time: every board connector pin by pin against its table in “Boards”, no continuity between `+5V`, `+3V3` and GND (E229). At the first test under full load feel the traces above 1 A after approx. 30 min (E229). To program over USB, plug in the power supply (A09).
 
 ## Sources
 

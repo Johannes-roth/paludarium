@@ -39,7 +39,7 @@
   "R24": {"fp": "r_axial", "value": "10 kΩ", "prio": "2"},
   "R25": {"fp": "r_axial", "value": "10 kΩ", "prio": "2"},
   "R26": {"fp": "r_axial", "value": "10 kΩ", "prio": "2"},
-  "R62": {"fp": "r_axial", "value": "4.7 kΩ", "prio": "6"},
+  "R62": {"fp": "r_axial", "value": "10 kΩ", "prio": "6"},
   "R67": {"fp": "r_axial", "value": "47 Ω 1 W (FMP100)", "prio": "4"},
   "R68": {"fp": "r_axial", "value": "47 Ω 1 W (FMP100)", "prio": "4"},
   "R69": {"fp": "r_axial", "value": "47 Ω 1 W (FMP100)", "prio": "4"},
