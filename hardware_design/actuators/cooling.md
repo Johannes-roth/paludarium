@@ -2,11 +2,11 @@
 type: topic
 status: current
 description: Cooling and Peltier heating with the converted DYT AQ-75C, with the device, cooling capacity, plan, electrics, the review of its connections (#234), heating by reversing the polarity, mechanics and installation location.
-decisions: [E40, E97, E98, E106, E162, E273, E279, E280, E281]
+decisions: [E40, E97, E98, E106, E162, E273, E279, E280, E281, E282]
 ---
 # Cooling and Peltier heating: DYT AQ-75C (converted)
 
-*Ordered as the Zensui KAKErU at Amazon.co.jp (user, 20.12.2026), delivery announced for 31.12.2026 ([order Prio 5 and 6](../procurement/order_prio5_6.md)). It is needed only before summer with Prio 6 (stage 3 in the [project_plan](../../project/project_plan.md)). The power supply, fuse, wiring and enclosure are designed for it from the start, though.*
+*Ordered as the Zensui KAKErU at Amazon.co.jp (user, 20.12.2026), delivery announced for 31.12.2026 ([order Prio 5 and 6](../procurement/order_prio5_6.md)). It is converted and tested in the workshop along with the other parts (E282, stage 3 in the [project_plan](../../project/project_plan.md)), at the tank it is needed before summer. The power supply, fuse, wiring and enclosure are designed for it from the start, though.*
 
 ## The device
 
@@ -69,7 +69,7 @@ Reference conditions (room temperature, cover, circulation) are not stated in th
 
 ## Plan
 
-1. **Before disassembling it, run it once in original condition:** let it run at the tank and record as a reference how far below room temperature it cools, how loud it is and how much current it draws. **Power supply for it:** the KAKErU adapter takes AC 100 V only. Use a 12 V supply with at least 7 A, barrel plug center plus, bought once the socket of the device is measured (5.5 × 2.1 or 5.5 × 2.5 mm, [order Prio 5 and 6](../procurement/order_prio5_6.md), “Later”), or the GST220A12 on hand with an adapter cable from its 4-pin DIN plug.
+1. **Before disassembling it, run it once in original condition:** let it run at the test tank in the workshop (approx. 12 L, E282) and record as a reference how far below room temperature it cools, how loud it is and how much current it draws. **Power supply for it:** the KAKErU adapter takes AC 100 V only. Use a 12 V supply with at least 7 A, barrel plug center plus, bought once the socket of the device is measured (5.5 × 2.1 or 5.5 × 2.5 mm, [order Prio 5 and 6](../procurement/order_prio5_6.md), “Later”), or the GST220A12 on hand with an adapter cable from its 4-pin DIN plug.
 2. **Remove the original controller** (board with display, physical buttons and probe input). The display and the probe are dropped, the matrix and the DS18B20 take over.
 3. **Peltier element on a D4184 and a polarity relay** (E273): the D4184 switches it on and off, the relay swaps its poles for heating. According to the stage plan, heating comes only in stage 4. In stage 3 the converted device at first runs only as a cooler, the relay stays unpowered ([project_plan](../../project/project_plan.md)).
 4. **Replace the fan with a Noctua** (at 120 mm: NF-A12x25 PWM), controlled via PWM from the ESP32, speed (tach) monitored.

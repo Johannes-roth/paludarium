@@ -45,7 +45,7 @@ Branch, PR and the handling of the token are in the [`CLAUDE.md`](../.claude/CLA
 
 ## Start of a milestone (kickoff)
 
-A milestone (a priority or stage of the [project plan](project_plan.md)) starts with a kickoff in a chat of its own, before its first task (M2: before its remaining tasks). The kickoff **decides the scope**, it does not collect everything that could be checked, and it may make the list shorter:
+A milestone (a phase, priority or stage of the [project plan](project_plan.md)) starts with a kickoff in a chat of its own, before its first task (M2: before its remaining tasks). The kickoff **decides the scope**, it does not collect everything that could be checked, and it may make the list shorter:
 
 1. **“Done” for the milestone:** one checkable sentence for the goal of the milestone, in its description on GitHub. Steps 2 and 3 are sorted by it.
 2. **Packages and order:** Claude divides the issues of the milestone into small packages that belong together technically (e.g. power path, watchdog, CO2 in M2) and proposes their order. Each package has its own condition for “done”, so that something is finished every few tasks. The priorities of the project plan stay as they are: equally important does not mean worked on together.
