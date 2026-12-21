@@ -77,7 +77,7 @@ The **tank lighting** is not part of the device: the existing DOOA Sol Stand G h
    ├─► F6 2 A ──► D4184 ─────────────────► CO2 solenoid valve (+ flyback diode)             │  critical
    ├─► F5 3 A ──► Buck 12→6 V ──┬─ P-MOSFET ► ATO pump DFR0523 (servo signal)               │  loads
    │                            └─ P-MOSFET ► fertilizer pump DFR0523 (servo signal)        │  + fogger
-   ├─► F3 3 A ──► D4184 ─────────────────► heater 20 W (own thermostat 26 °C)               │
+   ├─► F3 3.15 A ► D4184 ────────────────► heater 20 W (own thermostat 26 °C)               │
    └─► F4 4 A ──► U13 ► D4184 + boost 24 V ► fogger                                         │
    ─────────────────────────────────────────────────────────────────────────────────────────┘
 ```

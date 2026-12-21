@@ -46,7 +46,7 @@ A firmware that runs, sends heartbeats and still controls wrongly is not caught 
 | Heating stays on | Overheating | Main switch, fixed built-in heater thermostat (at the latest at approx. 28.5 °C, E71). For Peltier heating only the main switch |
 | **ATO pump stays on** | **Flooding** | Overfill sensor, run-time limit ([FW-S45](../requirements/firmware.md#fw-s45), [FW-S46](../requirements/firmware.md#fw-s46)), main switch, reservoir smaller than the free space in the tank |
 | ATO sensor dirty | Pump never refills, water level drops unnoticed | Warning when refilling stays away ([FW-S50](../requirements/firmware.md#fw-s50)), monthly cleaning |
-| Water level still drops far | Mistflow switches off (own dry-run protection), after that the circulation pump runs dry and is damaged | ATO diagnostics; heater is disabled via “water level OK” |
+| Water level still drops far | Mistflow switches off (own dry-run protection), after that the circulation pump runs dry and is damaged | ATO diagnostics; a stopped circulation pump also disables the heater ([FW-S32](../requirements/firmware.md#fw-s32)) |
 | Water change, water level deliberately low | Circulation pump could run dry | Maintenance mode stops it ([FW-S53](../requirements/firmware.md#fw-s53)), advance warning before the end (E56). Maintenance survives a restart ([FW-S24](../requirements/firmware.md#fw-s24)) |
 | Power supply fails | Like a power outage | Power supply external and replaceable without tools; the alive-signal monitor in the cloud warns (E170) |
 | **CO2 valve stays open** | **Danger to life for animals** | Throttled flow, main switch. The device does not detect it, because it has no pH sensor (E33, [ph](../../hardware_design/sensors/ph.md)) |

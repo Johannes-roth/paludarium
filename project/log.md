@@ -4,6 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-21
 
+- **Added** (21.12.2026): review of the connections of the heater ([heating](../hardware_design/actuators/heating.md#review-of-the-connections-233), [#233](https://github.com/Johannes-roth/paludarium/issues/233)), findings R6-08 to R6-13, new failures FG50 and FG51, FF02 and FG17 are noticed earlier than written, F3 with 3.15 A in the two diagrams, the heater depends on the circulation pump and not on the water level also in [safety](../software_design/firmware/safety.md).
 - **Decided** (user, 21.12.2026, PR #470): [E279](decisions.md), R76 (1 kΩ) in series in the tach line of the fan and R62 10 kΩ instead of 4.7 kΩ; changes E98; calculation in [cooling](../hardware_design/actuators/cooling.md#review-of-the-connections-234).
 - **Decided** (user, 21.12.2026, PR #470): [E280](decisions.md), against swapped Peltier leads only the function test in stage 3 ([#472](https://github.com/Johannes-roth/paludarium/issues/472)), the check in the firmware comes in stage 4.
 - **Decided** (Claude as the coordinator after E159, 21.12.2026, PR #470): [E281](decisions.md), the firmware knows the heat-sink sensor by its serial number; new requirement [FW-S61](../software_design/requirements/firmware.md#fw-s61).

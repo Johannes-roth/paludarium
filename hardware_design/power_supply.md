@@ -82,7 +82,7 @@ Input socket (wiring up to here and up to the branch fuses for 20 A)
    │               └─ F8 2.5 A F ► matrix
    └─ Main switch G040P04T
          ├─ F2 10 A ──► D4184 → polarity relay (E273) → Peltier + fan
-         ├─ F3  3 A ──► D4184 → heater
+         ├─ F3 3.15 A ► D4184 → heater
          ├─ F4  4 A ──► U13 → D4184 → boost 24 V → fogger
          ├─ F5  3 A ──► pump buck → ATO / fertilizer
          └─ F6  2 A ──► D4184 → CO2 valve
