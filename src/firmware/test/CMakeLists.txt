@@ -21,6 +21,14 @@ target_compile_options(logic_tests PRIVATE -Wall -Wextra -Werror)
 include(GoogleTest)
 gtest_discover_tests(logic_tests)
 
+# #446: the logic of the pulse meter, a breadboard sketch that measures the
+# heartbeat. It lives next to its sketch, the CI has GoogleTest only here.
+add_executable(pulse_meter_tests pulse_meter_test.cpp)
+target_include_directories(pulse_meter_tests PRIVATE ../../breadboard/pulse_meter)
+target_link_libraries(pulse_meter_tests PRIVATE GTest::gtest_main)
+target_compile_options(pulse_meter_tests PRIVATE -Wall -Wextra -Werror)
+gtest_discover_tests(pulse_meter_tests)
+
 # Issue #237: components/pins/include/pins.h is generated from the netlist.
 # pins_header_current fails when it is not current, pins_header_compiles
 # checks that it is valid C++.

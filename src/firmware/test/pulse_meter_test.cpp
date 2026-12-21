@@ -1,0 +1,185 @@
+// Tests of the pulse meter for the breadboard
+// (src/breadboard/pulse_meter/pulse_meter_logic.h, issue #446). A meter that
+// measures wrongly would let a wrong heartbeat pass.
+
+#include "pulse_meter_logic.h"
+
+#include <gtest/gtest.h>
+
+#include <string>
+#include <vector>
+
+using namespace pulse_meter;
+
+namespace {
+
+std::vector<std::string> lines;
+void collect(const char *line) { lines.push_back(line); }
+
+int count(const std::string &part) {
+  int n = 0;
+  for (const auto &l : lines) n += l.find(part) != std::string::npos;
+  return n;
+}
+
+constexpr int64_t kMs = 1000;
+
+class PulseMeter : public ::testing::Test {
+ protected:
+  void SetUp() override {
+    lines.clear();
+    m.begin(kEn, true);
+  }
+  void high(Channel ch, int64_t from_ms, int64_t to_ms) {
+    m.edge(ch, true, from_ms * kMs);
+    m.edge(ch, false, to_ms * kMs);
+  }
+  void beat(int64_t at_ms, int64_t length_ms = 5) { high(kHeartbeat, at_ms, at_ms + length_ms); }
+
+  Meter m{collect};
+};
+
+TEST_F(PulseMeter, healthy_heartbeats_are_counted_without_a_line) {
+  for (int i = 0; i < 10; i++) beat(1000 + i * 250);
+  EXPECT_EQ(m.valid(), 10u);
+  EXPECT_EQ(m.invalid(), 0u);
+  EXPECT_EQ(m.length().min, 5 * kMs);
+  EXPECT_EQ(m.length().max, 5 * kMs);
+  EXPECT_EQ(m.spacing().min, 250 * kMs);
+  EXPECT_EQ(m.spacing().max, 250 * kMs);
+  EXPECT_TRUE(lines.empty());
+}
+
+TEST_F(PulseMeter, WD_01_length_limits) {
+  beat(1000, 2);
+  beat(1300, 20);
+  EXPECT_EQ(m.valid(), 2u);
+  beat(1600, 1);
+  beat(1900, 21);
+  EXPECT_EQ(m.valid(), 2u);
+  EXPECT_EQ(m.invalid(), 2u);
+  EXPECT_EQ(count("heartbeat invalid"), 2);
+}
+
+TEST_F(PulseMeter, WD_01_spacing_counts_from_an_invalid_pulse_too) {
+  beat(1000);
+  beat(1100);  // 100 ms: valid
+  EXPECT_EQ(m.valid(), 2u);
+  beat(1300, 1);  // invalid
+  beat(1350);     // 50 ms after it: invalid
+  EXPECT_EQ(m.valid(), 2u);
+  EXPECT_EQ(m.invalid(), 2u);
+}
+
+TEST_F(PulseMeter, FW_S08_gap_is_measured_between_valid_heartbeats_only) {
+  beat(1000);
+  beat(1600, 1);  // does not end the gap
+  beat(2001);
+  EXPECT_EQ(m.gaps(), 1u);
+  EXPECT_EQ(m.spacing().max, 1001 * kMs);
+  EXPECT_EQ(count("heartbeat gap_ms=1001.0"), 1);
+  beat(3001);  // exactly 1 s is no gap
+  EXPECT_EQ(m.gaps(), 1u);
+}
+
+TEST_F(PulseMeter, FW_S08_a_running_gap_is_reported_once) {
+  m.tick(5000 * kMs);  // no heartbeat yet: nothing to report
+  beat(6000);
+  m.tick(7000 * kMs);
+  EXPECT_EQ(count("missing"), 0);
+  m.tick(7001 * kMs);
+  m.tick(8000 * kMs);
+  EXPECT_EQ(count("missing"), 1);
+  beat(9000);
+  m.tick(9100 * kMs);
+  m.tick(10001 * kMs);
+  EXPECT_EQ(count("missing"), 2);
+}
+
+TEST_F(PulseMeter, FW_S07_start_is_measured_from_the_release_of_EN) {
+  beat(1000);
+  m.edge(kEn, false, 2000 * kMs);
+  m.edge(kEn, true, 2500 * kMs);
+  beat(2800);
+  beat(3050);
+  beat(3300);
+  m.edge(kEnable, true, 3310 * kMs);
+  beat(3550);
+  EXPECT_EQ(m.resets(), 1u);
+  EXPECT_EQ(m.gaps(), 0u);  // the time across the reset is no gap
+  EXPECT_EQ(m.spacing().max, 250 * kMs);
+  EXPECT_EQ(count("start first_ms=300.0"), 1);
+  EXPECT_EQ(count("start third_ms=800.0"), 1);
+  EXPECT_EQ(count("start enable_ms=810.0"), 1);
+  EXPECT_EQ(count("start "), 3);
+}
+
+TEST_F(PulseMeter, bounce_at_EN_is_one_reset_and_counts_from_the_last_release) {
+  m.edge(kEn, false, 1000 * kMs);
+  m.edge(kEn, true, 1200 * kMs);
+  m.edge(kEn, false, 1201 * kMs);
+  m.edge(kEn, true, 1210 * kMs);
+  beat(1510);
+  EXPECT_EQ(m.resets(), 1u);
+  EXPECT_EQ(count("start first_ms=300.0"), 1);
+}
+
+TEST_F(PulseMeter, WD_04_third_in_a_row_starts_again_after_an_invalid_pulse) {
+  m.edge(kEn, false, 100 * kMs);
+  m.edge(kEn, true, 500 * kMs);
+  beat(1000);
+  beat(1250);
+  beat(1500, 1);
+  beat(1750);
+  beat(2000);
+  EXPECT_EQ(count("third_ms"), 0);
+  beat(2250);
+  EXPECT_EQ(count("start third_ms=1750.0"), 1);
+}
+
+TEST_F(PulseMeter, WD_02_enable_lost_names_the_time_since_the_last_heartbeat) {
+  m.edge(kEnable, true, 500 * kMs);
+  beat(1000);
+  m.edge(kEnable, false, 4010 * kMs);
+  EXPECT_EQ(m.enableLosses(), 1u);
+  EXPECT_EQ(count("enable on=0 row=1 since_heartbeat_ms=3010.0"), 1);
+}
+
+TEST_F(PulseMeter, WD_03_WD_08_and_main_switch_lengths) {
+  high(kReset, 1000, 1100);
+  EXPECT_EQ(count("reset_pulse length_ms=100.0"), 1);
+  high(kClear, 2000, 4499);
+  high(kClear, 5000, 7500);
+  high(kClear, 10000, 15000);
+  high(kClear, 20000, 25001);
+  EXPECT_EQ(count("in_window=1"), 2);
+  EXPECT_EQ(count("in_window=0"), 2);
+  high(kMainSwitch, 30000, 30500);
+  EXPECT_EQ(count("main_switch on=0 was_on_ms=500.0"), 1);
+}
+
+TEST_F(PulseMeter, a_pulse_running_at_the_start_is_not_measured) {
+  m.begin(kHeartbeat, true);
+  m.edge(kHeartbeat, false, 3 * kMs);
+  EXPECT_EQ(m.valid() + m.invalid(), 0u);
+}
+
+TEST_F(PulseMeter, an_edge_without_a_change_is_interference) {
+  beat(1000);
+  m.edge(kHeartbeat, false, 1100 * kMs);
+  beat(1250);
+  EXPECT_EQ(m.glitches(kHeartbeat), 1u);
+  EXPECT_EQ(m.valid(), 2u);
+}
+
+TEST_F(PulseMeter, clear_keeps_a_running_gap) {
+  beat(1000);
+  m.clear(1500 * kMs);
+  EXPECT_EQ(m.valid(), 0u);
+  beat(3000);
+  EXPECT_EQ(m.gaps(), 1u);
+  m.summary(61500 * kMs, 0);
+  EXPECT_EQ(count("measured_s=60 valid=1 invalid=0"), 1);
+}
+
+}  // namespace
