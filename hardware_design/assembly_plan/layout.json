@@ -873,7 +873,7 @@
     {
       "from": "K1",
       "to": "PELT",
-      "label": "1.5 mm², directly in the terminals A and B of the relay breakout, thermal switch of the original in series",
+      "label": "1.5 mm², directly in the terminals A and B of the relay breakout, thermal switch of the original, if there is one, in series",
       "prio": "6"
     },
     {
