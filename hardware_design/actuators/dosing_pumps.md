@@ -35,7 +35,7 @@ The comparison between DC gear motor and stepper motor, and the pumps that were 
 
 Probably a Kamoer NKP with a control board added on top. Listen: [video from approx. 8:50](https://youtu.be/UEL9NR2Z5BY?si=3E7uF7G9SHNlNVuG&t=534).
 
-1. **Simplest drive.** The driver sits on the pump. Protocol like a servo: 50 Hz, 500–1400 µs forward (500 µs = maximum), 1400–1600 µs stop, 1600–2500 µs reverse. One GPIO plus `ESP32Servo`, no driver board, no Vref, no reverse-polarity trap.
+1. **Simplest drive.** The driver sits on the pump. Protocol like a servo: 50 Hz (see “Sources”), 500–1400 µs forward (500 µs = maximum), 1400–1600 µs stop, 1600–2500 µs reverse. One GPIO plus `ESP32Servo`, no driver board, no Vref, no reverse-polarity trap.
 2. **Matching flow rate.** At least 45 ml/min, so approx. 4 minutes for 180 ml. Fast enough, without overshoot risk.
 3. **Continuously adjustable.** The most important noise lever (running slowly) stays available, even though it is a DC motor.
 4. **BPT tubing from the factory** (Bio-Pharmaceutical Tubing). Markedly more fatigue-resistant than silicone (manufacturer figures elsewhere: 1000 h instead of 200 h). At approx. 50 h running time per year, practically not a limiting factor. Also more gas-tight than silicone → less algae in the standing reservoir water.
@@ -59,7 +59,7 @@ Probably a Kamoer NKP with a control board added on top. Listen: [video from app
 
 **Calibration**
 - Start at approx. 1150–1200 µs, determine ml/min with the included measuring cylinder, choose the slowest acceptable setting.
-- Factor in the tube content: 1 m with 3 mm inner diameter ≈ 7 ml of overrun.
+- Factor in the tube content: 1 m with 2.5–3 mm inner diameter ≈ 5–7 ml of overrun (the DFRobot pages give 2.5 mm or 3 mm, see “Sources”: measure the tube in use).
 
 **Control logic:** debouncing, plausibility, a timeout with an error state, the wait time and no automatic refilling during the quiet hours are in [control](../../software_design/firmware/control.md), “ATO (refilling)”. The research assumed fixed clock times for the quiet hours (22–8 via NTP), the device instead uses its quiet-hours mode with the time from the RTC (E8, offline, [operation](../../software_design/firmware/operation.md)).
 
@@ -79,3 +79,12 @@ One pump type, one spare tube, the same drive. For the small amounts (a few ml) 
 ## Open
 
 How big the reservoir may be is in [open_questions](../../project/open_questions.md) under “ATO”. The role of the level sensors is decided: target level and overfill protection as in E31 (E160), not start and stop as in the research (V88).
+
+## Sources
+
+DFRobot publishes no datasheet and no schematic of the DFR0523, only the wiki, the product page and the library (read on 21.12.2026, issue [#356](https://github.com/Johannes-roth/paludarium/issues/356)). The driver chip is not named either.
+
+- [DFRobot wiki DFR0523](https://wiki.dfrobot.com/Gravity__Digital_Peristaltic_Pump_SKU__DFR0523) (no date) and its page [Reference](https://wiki.dfrobot.com/dfr0523/docs/19702) (last revision 05.01.2026): supply 5–6 V, motor 6 V and 5 W, driver 1.8 A continuous and 2.5 A peak, quiescent current under 1 mA “No PPM Signal Input”, pulse 500–2500 µs in steps of 1 µs (500–1400 µs forward, 1400–1600 µs stop, 1600–2500 µs reverse), connector Gravity PH2.0-3P (D, +, −), 0–40 °C. The wiki gives 500 Hz, 85 ml/min and a tube of 3 × 5 mm, the product page 50 Hz, at least 45 ml/min and 2.5 × 4.5 mm: the concept uses 50 Hz (standard servo) and 45 ml/min, the tube is measured at the calibration.
+- [DFRobot product page DFR0523](https://www.dfrobot.com/product-1698.html) (V1, as of 21.12.2026): the same values, plus the selection guide against the successor V2: **logic voltage of the V1 “5–6V”**, of the V2 (DFR1261) “3.3–5V (native support for Arduino & ESP32)”. So the manufacturer does not promise that the DFR0523 detects 3.3 V. The test stays ([#161](https://github.com/Johannes-roth/paludarium/issues/161)). The V2 ([product page](https://www.dfrobot.com/product-3170.html)) takes 12 V for the motor and is larger (34 × 27.5 mm), so it would not be a drop-in replacement.
+- [DFRobot GravityPump library](https://github.com/DFRobot/GravityPump) (README): the same values as the product page.
+- **Not stated anywhere:** the input threshold and the resistors of the signal input, what the driver does without a signal or while the ESP32 boots ([#170](https://github.com/Johannes-roth/paludarium/issues/170), the quiescent current without a signal only hints that it stands still), the inrush current ([#173](https://github.com/Johannes-roth/paludarium/issues/173)). These stay for the breadboard test.

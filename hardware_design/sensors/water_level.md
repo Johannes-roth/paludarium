@@ -58,3 +58,8 @@ The sensors sit in a **stilling tube** (against waves, from the pump research). 
 Algae or biofilm can at some point fake “permanently wet”. Then the system never refills and the level drops unnoticed. Countermeasures:
 - Briefly wipe the tip once a month along with the weekly pH measurement.
 - Plausibility rule in software: **“No single refill operation for a long time → warning”** ([FW-S50](../../software_design/requirements/firmware.md#fw-s50)). In an open tank with a fogger, “no evaporation” is physically impossible.
+
+## Sources
+
+- [Vishay BAT85S datasheet](https://www.vishay.com/docs/85513/bat85s.pdf) (document 85513, rev. 2.2 of 07.11.2024, read on 21.12.2026, issue [#356](https://github.com/Johannes-roth/paludarium/issues/356)): the ordered BAT85S-TAP (D2, D3, E92). 30 V, 200 mA, DO-35, black cathode band. Forward voltage at most 240 mV at 0.1 mA and 320 mV at 1 mA, reverse current at most 2 µA at 25 V and 25 °C (typically approx. 10 µA at 75 °C, figure 2). **Check of E92:** in air the sensor pulls to under 0.1 V, through R36 (10 kΩ) flow approx. 0.3 mA, the diode adds at most approx. 0.3 V: at the MCP23017 at most approx. 0.4 V, below the Low threshold of 0.66 V (0.2 × 3.3 V). In water the diode blocks 1.7 V, even 10 µA leakage drop only 0.1 V at R36: approx. 3.2 V, above the High threshold of 2.64 V. E92 holds.
+- **Unchecked:** the replacement type BAT43 (connection table) was not read, it is only needed if the BAT85S is missing.
