@@ -34,6 +34,7 @@ check only notices when the code or the fuse value breaks later.
 """
 
 import argparse
+import os
 import re
 import subprocess
 import sys
@@ -286,6 +287,8 @@ def check(objdump, elf, lfuse, hfuse, efuse, requirements_path):
 # WD_09_to_13_check_build_self_test) ---
 
 FUSES = ("0xE2", "0xCD", "0xFF")
+REQUIREMENTS = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                            "../../../software_design/requirements/watchdog.md")
 
 ROWS = (
     '| <a id="wd-09"></a>WD-09 | The fuses must be set to brown-out detection '
@@ -381,6 +384,25 @@ def self_test():
         if not check_fuses(*wrong, ROWS):
             failed += 1
             print("FAILED: the fuses %s pass" % (wrong,))
+    # Values that are not 0x and two hex digits.
+    for bad in ("E2", "0xE_2"):
+        checks += 1
+        try:
+            check_fuses(bad, "0xCD", "0xFF", ROWS)
+        except CheckError:
+            continue
+        failed += 1
+        print("FAILED: LFUSE %s passes" % bad)
+    # The exit code of the script, which stops make.
+    for hfuse, code in (("0xCD", 0), ("0xDD", 1)):
+        checks += 1
+        got = subprocess.run(
+            [sys.executable, __file__, "--fuses-only", "--lfuse", "0xE2",
+             "--hfuse", hfuse, "--efuse", "0xFF", "--requirements",
+             REQUIREMENTS], capture_output=True).returncode
+        if got != code:
+            failed += 1
+            print("FAILED: exit code %d with HFUSE %s" % (got, hfuse))
     if expected_wdtcr(ROWS.replace("approx. 250 ms", "approx. 500 ms"))[1] != 0x0D:
         failed += 1
         print("FAILED: the time of WD-13 is not taken from the row")
