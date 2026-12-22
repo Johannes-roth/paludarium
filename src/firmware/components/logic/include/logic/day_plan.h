@@ -198,7 +198,7 @@ class DayPlan {
  public:
   // An invalid `settings` is not taken: the plan keeps the starting values
   // (E9, nothing is guessed) and settings_rejected() says so.
-  DayPlan(const local_time::TimeZone& tz, Store& store, const Settings& settings = Settings{});
+  explicit DayPlan(Store& store, const Settings& settings = Settings{});
 
   // Once at the start: reads the stored day start (FW-O01, FW-S03) and the
   // stored reset or "Day ends" (E261).
@@ -250,7 +250,6 @@ class DayPlan {
   void store(UtcSeconds start, Events& ev);
   void note_write(bool ok, Events& ev);
 
-  local_time::TimeZone tz_;
   Store& store_;
   Settings settings_;
   bool settings_rejected_ = false;
