@@ -363,28 +363,6 @@ void network_time() {
   if (warning) print_bus_warning(errors);
 }
 
-void refresh_from_ds3231() {
-  if (g_lock == nullptr) return;
-  bool warning = false;
-  std::uint32_t errors = 0;
-  {
-    Locked locked;
-    if (!g_state.valid()) return;
-    const lr::Ds3231Reading reading = lr::read_ds3231(g_bus);
-    // Only a time that FW-S28 would take at the start. Otherwise the time
-    // carries on from the last anchor.
-    if (reading.answered && !reading.osf && reading.time_plausible) {
-      set_anchor(logic::local_time::from_utc_fields(reading.time.year, reading.time.month,
-                                                    reading.time.day, reading.time.hour,
-                                                    reading.time.minute, reading.time.second) *
-                 1'000'000);
-    }
-    warning = g_bus.take_warning();
-    errors = g_bus.errors();
-  }
-  if (warning) print_bus_warning(errors);
-}
-
 bool now_utc(std::int64_t& seconds) {
   if (g_lock == nullptr) return false;
   Locked locked;

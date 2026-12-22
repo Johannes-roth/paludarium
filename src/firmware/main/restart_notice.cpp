@@ -126,9 +126,6 @@ void store_task(void*) {
   bool ok = g_start_ok;
   for (;;) {
     vTaskDelay(pdMS_TO_TICKS(lr::kStoreIntervalS * 1000));
-    // The time from the DS3231, not from the crystal of the ESP32, which
-    // drifts without a network (E255 (1)).
-    rtc::refresh_from_ds3231();
     std::int64_t now = 0;
     if (!rtc::now_utc(now)) continue;
     const bool stored = store_time(now);

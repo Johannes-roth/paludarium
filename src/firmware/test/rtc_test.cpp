@@ -293,6 +293,21 @@ TEST(TimeState, FW_S28_answer_and_flag_clear_is_valid) {
   EXPECT_FALSE(state.reminder_active());
 }
 
+TEST(TimeState, FW_S28_ds3231_that_stops_answering_after_a_valid_start_keeps_the_time_valid) {
+  SimulatedBus sim;
+  sim.set_time(some_time());
+  MemoryStore store;
+  TimeState state(store);
+  start(sim, store, state);
+  sim.present = false;
+  EXPECT_TRUE(state.valid());
+  // Also when it cannot be set with the next time from the network.
+  Bus2 bus(sim);
+  EXPECT_FALSE(take_network_time(bus, state, some_time()));
+  EXPECT_TRUE(state.valid());
+  EXPECT_FALSE(state.reminder_active());
+}
+
 TEST(TimeState, FW_S28_flag_set_no_network_is_not_valid) {
   SimulatedBus sim;
   sim.set_time(some_time());
