@@ -19,7 +19,10 @@
 // be on (E260 (2)). A reset or "Day ends" starts the quiet hours again until
 // the next day start (FW-O03, FW-O04, FW-O06). The time of the day start and
 // the last reset or "Day ends" are kept in a Store (the NVS on the hardware
-// side), the latter only with a valid time (E261).
+// side, E261).
+//
+// Without a valid time no day and no quiet hours run: light off, CO2 closed,
+// and the four signals are rejected (FW-O07, FW-S28, E284).
 //
 // Not here yet: the rest of the quiet hours (FW-O06: refilling, reminders),
 // the daily dose (FW-S52), maintenance (FW-S53) and the settings from the web
@@ -147,17 +150,13 @@ struct Events {
   // A day start counted in this call (FW-O01): by a signal, by the fallback
   // time, or the stored one was taken (once per run, while it counts).
   Start started = Start::kNone;
-  // The day start of this call, in UTC, when the time is valid.
+  // The day start of this call, in UTC: always there with `started`.
   std::optional<UtcSeconds> start_utc;
-  // The time became valid in this call: a day start by a signal without a
-  // valid time no longer counts, the plan of the clock applies (FW-O07,
-  // E260 (3)).
-  bool own_clock_ended = false;
   // A reset or "Day ends" counted in this call (FW-O03, FW-O04), or the
   // stored one was taken after a restart (end_stored, once per run, E261).
   End ended = End::kNone;
   bool end_stored = false;
-  // Its time in UTC, when the time is valid.
+  // Its time in UTC: always there with `ended`.
   std::optional<UtcSeconds> end_utc;
   // "Day ends" was switched off in this call (FW-O04).
   bool resumed = false;
@@ -171,6 +170,9 @@ struct Events {
   bool reset_ignored = false;
   bool day_ends_ignored = false;
   bool resume_ignored = false;
+  // One of the four signals came without a valid time: rejected, it changed
+  // nothing, also nothing stored (FW-O07, E284).
+  bool no_valid_time = false;
   // The state of the light, the CO2 or the quiet hours changed in this call.
   bool light_changed = false;
   bool co2_changed = false;
@@ -186,8 +188,8 @@ struct State {
   // microseconds. The control loop keeps the valve open only before it.
   std::uint64_t co2_until_uptime_us = 0;
   // FW-O06: the quiet hours of the plan: from their start by the clock, a
-  // reset or "Day ends" until the next day start. Without a valid time only
-  // after a reset or "Day ends" (FW-O07).
+  // reset or "Day ends" until the next day start. Never without a valid time
+  // (FW-O07).
   bool quiet = false;
   Events events;
 };
@@ -226,10 +228,12 @@ class DayPlan {
   const Settings& settings() const { return settings_; }
 
  private:
-  // With a valid time: ends a day start, reset or "Day ends" made without
-  // one, takes the stored reset or "Day ends", and starts the day at the
-  // fallback time once it has passed.
-  void resolve(const Now& now, Events& ev);
+  // FW-O07: the answer to each of the four signals without a valid time.
+  State reject(const Now& now);
+  // With a valid time, also as soon as it becomes valid (as after a restart,
+  // FW-O07): takes the stored reset or "Day ends" and the stored day start,
+  // and starts the day at the fallback time once it has passed.
+  void resolve(UtcSeconds t, Events& ev);
   // Light, CO2 and quiet hours from the day start that counts now.
   State outputs(const Now& now, Events& ev);
   // With a valid time: the start of the quiet hours at or before `utc`, and
@@ -250,25 +254,17 @@ class DayPlan {
   Store& store_;
   Settings settings_;
   bool settings_rejected_ = false;
-  // The day start in UTC: stored, or by a signal or the fallback time with a
-  // valid time. A signal without a valid time leaves it as it is.
+  // The day start in UTC: stored, or by a signal or the fallback time.
   std::optional<UtcSeconds> start_utc_;
-  // A day start by a signal without a valid time, as a time since the start
-  // (FW-O07). Dropped once the time is valid (E260 (3)).
-  std::optional<std::uint64_t> start_uptime_us_;
   // The stored day start was reported once (Events::started = kStored).
   bool stored_reported_ = false;
   // Whether start_utc_ came from the store and was not taken in this run.
   bool start_from_store_ = false;
-  // E261: the last reset or "Day ends" with a valid time: stored, or made in
-  // this run. Dropped by a day start or by switching "Day ends" off.
+  // E261: the last reset or "Day ends": stored, or made in this run. Dropped
+  // by a day start or by switching "Day ends" off.
   std::optional<DayEnd> end_;
   bool end_from_store_ = false;
   bool end_reported_ = false;
-  // FW-O07: a reset or "Day ends" without a valid time, by the own clock:
-  // not stored, dropped once the time is valid (E261, E260 (3)) or by a day
-  // start.
-  End own_end_ = End::kNone;
   bool light_before_ = false;
   bool co2_before_ = false;
   bool quiet_before_ = false;
