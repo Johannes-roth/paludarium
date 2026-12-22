@@ -153,27 +153,13 @@ void DayPlan::start_day(UtcSeconds at, Start by, Events& ev) {
   store(at, ev);
   // FW-O03, FW-O04, E261: a day start ends the quiet hours of a reset or
   // "Day ends"; the stored one is removed with it.
-  own_end_ = End::kNone;
   if (end_) {
     end_.reset();
     note_write(store_.clear_end(), ev);
   }
 }
 
-void DayPlan::resolve(const Now& now, Events& ev) {
-  if (!now.utc) return;
-  const UtcSeconds t = *now.utc;
-  // FW-O07, E260 (3): as soon as the time is valid the plan of the clock
-  // applies from that moment, as after a restart: a day start by a signal
-  // without a valid time no longer counts, nor does a reset or "Day ends"
-  // without one (E261, not stored). The stored day start, the stored reset
-  // or "Day ends" and the fallback time below decide (a second CO2 time the
-  // same day is accepted).
-  if (start_uptime_us_ || own_end_ != End::kNone) {
-    start_uptime_us_.reset();
-    own_end_ = End::kNone;
-    ev.own_clock_ended = true;
-  }
+void DayPlan::resolve(UtcSeconds t, Events& ev) {
   const bool ended = end_holds(t);
   if (ended) {
     // E261: after a restart the day stays undone or ended (reported once).
@@ -211,7 +197,8 @@ void DayPlan::resolve(const Now& now, Events& ev) {
 
 State DayPlan::outputs(const Now& now, Events& ev) {
   State st;
-  const std::int64_t co2_seconds = settings_.co2_seconds;
+  // FW-O07, FW-S28: without a valid time no day and no quiet hours run:
+  // light off, CO2 closed.
   if (now.utc) {
     const UtcSeconds t = *now.utc;
     const std::optional<UtcSeconds> start = counting_start(t);
@@ -227,7 +214,7 @@ State DayPlan::outputs(const Now& now, Events& ev) {
       const UtcSeconds light_end = std::min(*start + settings_.light_seconds, quiet);
       // E260 (2), FW-S59: the CO2 time ends with the light at the latest,
       // also with a light period set shorter than the CO2 duration.
-      const UtcSeconds co2_end = std::min(*start + co2_seconds, light_end);
+      const UtcSeconds co2_end = std::min(*start + settings_.co2_seconds, light_end);
       st.light_on = t < light_end;
       st.co2_open = t < co2_end;
       if (st.co2_open) {
@@ -235,20 +222,6 @@ State DayPlan::outputs(const Now& now, Events& ev) {
             now.uptime_us + static_cast<std::uint64_t>(co2_end - t) * kUsPerSecond;
       }
     }
-  } else if (own_end_ != End::kNone) {
-    // FW-O07: without a valid time quiet hours only after a reset or "Day
-    // ends", by the own clock: light and CO2 off.
-    st.quiet = true;
-  } else if (start_uptime_us_ && now.uptime_us >= *start_uptime_us_) {
-    // FW-O07: without a valid time, light and CO2 from a day start by a
-    // signal, by the own clock. No quiet hours by this clock.
-    const std::uint64_t light_end =
-        *start_uptime_us_ + static_cast<std::uint64_t>(settings_.light_seconds) * kUsPerSecond;
-    const std::uint64_t co2_end = std::min(
-        light_end, *start_uptime_us_ + static_cast<std::uint64_t>(co2_seconds) * kUsPerSecond);
-    st.light_on = now.uptime_us < light_end;
-    st.co2_open = now.uptime_us < co2_end;
-    if (st.co2_open) st.co2_until_uptime_us = co2_end;
   }
   // E260 (2): CO2 only while the light should be on. The CO2 time ends with
   // the light by the lines above; this holds it in every case.
@@ -266,116 +239,84 @@ State DayPlan::outputs(const Now& now, Events& ev) {
   return st;
 }
 
+State DayPlan::reject(const Now& now) {
+  Events ev;
+  ev.no_valid_time = true;
+  return outputs(now, ev);
+}
+
 State DayPlan::update(const Now& now) {
   Events ev;
-  resolve(now, ev);
+  if (now.utc) resolve(*now.utc, ev);
   return outputs(now, ev);
 }
 
 State DayPlan::signal(const Now& now) {
+  if (!now.utc) return reject(now);
   Events ev;
-  resolve(now, ev);
-  if (now.utc) {
-    // FW-O01: a further signal while the day runs, or after it ended before
-    // the quiet hours began, changes nothing. After a reset or "Day ends"
-    // the quiet hours run again, so the signal starts the day (FW-O03,
-    // FW-O04, FW-O06).
-    if (counting_start(*now.utc) && !end_holds(*now.utc)) {
-      ev.signal_ignored = true;
-    } else {
-      start_day(*now.utc, Start::kSignal, ev);
-    }
-  } else if (own_end_ != End::kNone) {
-    // FW-O07: after a reset or "Day ends" by the own clock the quiet hours
-    // run, the signal starts the day by the own clock.
-    own_end_ = End::kNone;
-    start_uptime_us_ = now.uptime_us;
-    ev.started = Start::kSignal;
-  } else if (start_uptime_us_ || (start_utc_ && !start_from_store_)) {
-    // FW-O07: without a valid time the quiet hours come only with "Day ends"
-    // or a reset of the day start (FW-O03, FW-O04): after a day start in
-    // this run a further signal changes nothing.
+  resolve(*now.utc, ev);
+  // FW-O01: a further signal while the day runs, or after it ended before
+  // the quiet hours began, changes nothing. After a reset or "Day ends" the
+  // quiet hours run again, so the signal starts the day (FW-O03, FW-O04,
+  // FW-O06).
+  if (counting_start(*now.utc) && !end_holds(*now.utc)) {
     ev.signal_ignored = true;
   } else {
-    // FW-O07, FW-S28: without a valid time only a signal starts the day, by
-    // the own clock. A stored day start cannot be placed: it stays for the
-    // time the clock is valid again (E260 (3)).
-    start_uptime_us_ = now.uptime_us;
-    ev.started = Start::kSignal;
+    start_day(*now.utc, Start::kSignal, ev);
   }
   return outputs(now, ev);
 }
 
 State DayPlan::reset(const Now& now) {
+  if (!now.utc) return reject(now);
   Events ev;
-  resolve(now, ev);
-  if (now.utc) {
-    // FW-O03: undoes the day start, light and CO2 go off and the quiet hours
-    // run again. E261: stored with its time, so that it survives a restart.
-    // A reset during a reset changes nothing; after "Day ends" it takes its
-    // place, so that switching "Day ends" off cannot bring the day back.
-    if (end_holds(*now.utc) && end_->kind == End::kReset) {
-      ev.reset_ignored = true;
-    } else {
-      end_ = DayEnd{End::kReset, *now.utc};
-      end_from_store_ = false;
-      ev.ended = End::kReset;
-      ev.end_utc = *now.utc;
-      note_write(store_.save_end(*end_), ev);
-    }
-  } else if (own_end_ == End::kReset) {
+  resolve(*now.utc, ev);
+  // FW-O03: undoes the day start, light and CO2 go off and the quiet hours
+  // run again. E261: stored with its time, so that it survives a restart. A
+  // reset during a reset changes nothing; after "Day ends" it takes its
+  // place, so that switching "Day ends" off cannot bring the day back.
+  if (end_holds(*now.utc) && end_->kind == End::kReset) {
     ev.reset_ignored = true;
   } else {
-    // FW-O07, E261: without a valid time by the own clock only, not stored.
-    own_end_ = End::kReset;
+    end_ = DayEnd{End::kReset, *now.utc};
+    end_from_store_ = false;
     ev.ended = End::kReset;
+    ev.end_utc = *now.utc;
+    note_write(store_.save_end(*end_), ev);
   }
   return outputs(now, ev);
 }
 
 State DayPlan::day_ends(const Now& now) {
+  if (!now.utc) return reject(now);
   Events ev;
-  resolve(now, ev);
-  if (now.utc) {
-    // FW-O04: light and CO2 off at once, the quiet hours until the next day
-    // start. E261: stored with its time. During a reset or "Day ends" the
-    // quiet hours already run: it changes nothing.
-    if (end_holds(*now.utc)) {
-      ev.day_ends_ignored = true;
-    } else {
-      end_ = DayEnd{End::kDayEnds, *now.utc};
-      end_from_store_ = false;
-      ev.ended = End::kDayEnds;
-      ev.end_utc = *now.utc;
-      note_write(store_.save_end(*end_), ev);
-    }
-  } else if (own_end_ != End::kNone) {
+  resolve(*now.utc, ev);
+  // FW-O04: light and CO2 off at once, the quiet hours until the next day
+  // start. E261: stored with its time. During a reset or "Day ends" the
+  // quiet hours already run: it changes nothing.
+  if (end_holds(*now.utc)) {
     ev.day_ends_ignored = true;
   } else {
-    // FW-O07, E261: without a valid time by the own clock only, not stored.
-    own_end_ = End::kDayEnds;
+    end_ = DayEnd{End::kDayEnds, *now.utc};
+    end_from_store_ = false;
     ev.ended = End::kDayEnds;
+    ev.end_utc = *now.utc;
+    note_write(store_.save_end(*end_), ev);
   }
   return outputs(now, ev);
 }
 
 State DayPlan::resume(const Now& now) {
+  if (!now.utc) return reject(now);
   Events ev;
-  resolve(now, ev);
+  resolve(*now.utc, ev);
   // FW-O04: switching "Day ends" off returns to the plan of the day as it
   // stands; outputs() takes it from the day start, nothing is made up. A
   // reset cannot be switched off (FW-O03).
-  if (now.utc) {
-    if (end_holds(*now.utc) && end_->kind == End::kDayEnds) {
-      end_.reset();
-      ev.resumed = true;
-      note_write(store_.clear_end(), ev);
-    } else {
-      ev.resume_ignored = true;
-    }
-  } else if (own_end_ == End::kDayEnds) {
-    own_end_ = End::kNone;
+  if (end_holds(*now.utc) && end_->kind == End::kDayEnds) {
+    end_.reset();
     ev.resumed = true;
+    note_write(store_.clear_end(), ev);
   } else {
     ev.resume_ignored = true;
   }

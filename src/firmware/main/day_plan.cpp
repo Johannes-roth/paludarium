@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <cstdio>
 #include <cstring>
-#include <optional>
 
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
@@ -131,17 +130,13 @@ void format(char (&out)[20], const lt::LocalTime& t) {
                 t.minute, t.second);
 }
 
-// `time` and `local` of an instant, or `time=-` without a valid time.
-void add_time(logic::ConsoleLine& line, const std::optional<ld::UtcSeconds>& utc_time) {
-  if (utc_time) {
-    char utc[20];
-    char local[20];
-    format(utc, lt::utc_fields(*utc_time));
-    format(local, lt::to_local(g_zone, *utc_time));
-    line.add("time", utc).add("local", local);
-  } else {
-    line.add("time", "-");
-  }
+// `time` and `local` of an instant.
+void add_time(logic::ConsoleLine& line, ld::UtcSeconds utc_time) {
+  char utc[20];
+  char local[20];
+  format(utc, lt::utc_fields(utc_time));
+  format(local, lt::to_local(g_zone, utc_time));
+  line.add("time", utc).add("local", local);
 }
 
 void print_simple(const char* event) {
@@ -152,16 +147,10 @@ void print_simple(const char* event) {
 // FW-L09: one line per thing that happened, only on a change.
 void print_events(const ld::State& st) {
   const ld::Events& ev = st.events;
-  if (ev.own_clock_ended) {
-    // FW-O07, E260 (3): the time became valid, the plan of the clock applies.
-    logic::ConsoleLine line(uptime_ms(), "day", "own_clock_end");
-    print_line(line);
-  }
   if (ev.started != ld::Start::kNone) {
     logic::ConsoleLine line(uptime_ms(), "day", "start");
     line.add("by", start_text(ev.started));
-    // FW-O07: without a valid time the day start has no time (time=-).
-    add_time(line, ev.start_utc);
+    add_time(line, *ev.start_utc);
     print_line(line);
   }
   if (ev.ended != ld::End::kNone) {
@@ -169,7 +158,7 @@ void print_events(const ld::State& st) {
     // restart (E261).
     logic::ConsoleLine line(uptime_ms(), "day", "end");
     line.add("kind", end_text(ev.ended)).add("stored", static_cast<std::int64_t>(ev.end_stored));
-    add_time(line, ev.end_utc);
+    add_time(line, *ev.end_utc);
     print_line(line);
   }
   if (ev.resumed) print_simple("resume");
@@ -182,6 +171,12 @@ void print_events(const ld::State& st) {
   if (ev.reset_ignored) print_simple("reset_ignored");
   if (ev.day_ends_ignored) print_simple("end_ignored");
   if (ev.resume_ignored) print_simple("resume_ignored");
+  if (ev.no_valid_time) {
+    // FW-O07, FW-S02: the command before this line, with the reason.
+    logic::ConsoleLine line(uptime_ms(), "day", "rejected");
+    line.add("reason", "no_valid_time");
+    print_line(line);
+  }
   if (ev.quiet_changed) {
     logic::ConsoleLine line(uptime_ms(), "day", "quiet");
     line.add("on", static_cast<std::int64_t>(st.quiet));
