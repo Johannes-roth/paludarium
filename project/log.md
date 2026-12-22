@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-22
 
-- **Decided** (user, 22.12.2026, PR #NNN): [E283](decisions.md), a deviating output of the MCP23017 is proved by unit tests only, the breadboard test with a resistor is dropped from [FW-S27](../software_design/requirements/firmware.md#fw-s27).
+- **Decided** (user, 22.12.2026, PR #495): [E283](decisions.md), a deviating output of the MCP23017 is proved by unit tests only, the breadboard test with a resistor is dropped from [FW-S27](../software_design/requirements/firmware.md#fw-s27).
 
 ## 2026-12-21
 
