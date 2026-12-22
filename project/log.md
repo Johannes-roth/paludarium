@@ -4,7 +4,7 @@ What changed when in the documentation and the hardware documents, newest on top
 
 ## 2026-12-22
 
-- **Decided** (user, 22.12.2026, [#439](https://github.com/Johannes-roth/paludarium/issues/439)): [E284](decisions.md), without a valid time no day runs, the time zone is fixed to Germany, the DS3231 is read only at the start ([FW-O07](../software_design/requirements/firmware.md#fw-o07), [FW-S28](../software_design/requirements/firmware.md#fw-s28), [failure analysis](../hardware_design/failure_analysis.md)).
+- **Decided** (user, 22.12.2026, PR #497): [E284](decisions.md), without a valid time no day runs, the time zone is fixed to Germany, the DS3231 is read only at the start ([FW-O07](../software_design/requirements/firmware.md#fw-o07), [FW-S28](../software_design/requirements/firmware.md#fw-s28), [failure analysis](../hardware_design/failure_analysis.md)).
 - **Decided** (user, 22.12.2026, PR #495): [E283](decisions.md), a deviating output of the MCP23017 is proved by unit tests only, the breadboard test with a resistor is dropped from [FW-S27](../software_design/requirements/firmware.md#fw-s27).
 
 ## 2026-12-21
