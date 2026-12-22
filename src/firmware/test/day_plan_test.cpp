@@ -1031,18 +1031,20 @@ TEST(DayPlan, FW_O04_E261_fallback_time_after_day_ends_starts_the_day) {
   EXPECT_FALSE(store.end_value.has_value());
 }
 
-TEST(DayPlan, FW_O04_E264_resume_without_a_valid_time_leaves_a_stored_day_ends) {
-  // Day from 08:00, "Day ends" at 12:00, restart at 12:30 without a valid
-  // time, "Resume day" at 12:45, the time valid at 13:00.
+TEST(DayPlan, FW_O07_E264_each_command_without_a_valid_time_leaves_a_stored_reset_or_day_ends) {
+  // Day from 08:00, a reset or "Day ends" at 12:00, restart at 12:30 without
+  // a valid time, a command at 12:45, the time valid at 13:00.
+  for (const auto command : kCommands)
+  for (const End stored : {End::kReset, End::kDayEnds})
   for (const bool signal_after : {false, true}) {
     TestStore store;
     store.value = local(2027, 1, 14, 8, 0);
-    store.end_value = DayEnd{End::kDayEnds, local(2027, 1, 14, 12, 0)};
+    store.end_value = DayEnd{stored, local(2027, 1, 14, 12, 0)};
     DayPlan plan(berlin(), store);
     TestRun run{local(2027, 1, 14, 12, 30)};
     run.time_valid = false;
     plan.start();
-    const State r = plan.resume(run.at(local(2027, 1, 14, 12, 45)));
+    const State r = (plan.*command)(run.at(local(2027, 1, 14, 12, 45)));
     EXPECT_TRUE(r.events.no_valid_time);
     EXPECT_FALSE(r.events.resumed);
     EXPECT_FALSE(r.light_on);
@@ -1051,7 +1053,7 @@ TEST(DayPlan, FW_O04_E264_resume_without_a_valid_time_leaves_a_stored_day_ends) 
     EXPECT_TRUE(store.end_saves.empty());
     run.time_valid = true;
     const State valid = plan.update(run.at(local(2027, 1, 14, 13, 0)));
-    EXPECT_EQ(valid.events.ended, End::kDayEnds);
+    EXPECT_EQ(valid.events.ended, stored);
     EXPECT_TRUE(valid.events.end_stored);
     EXPECT_EQ(valid.events.end_utc, local(2027, 1, 14, 12, 0));
     EXPECT_EQ(valid.events.started, Start::kNone);
