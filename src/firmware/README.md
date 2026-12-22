@@ -118,7 +118,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `day light` | when “Light should be on” of the plan starts or ends (FW-O02): 8 h from the day start, at the latest until 24:00 (E260) | `on` 1 or 0 |
 | `day co2` | when the CO2 time of the plan starts or ends (FW-O02): 7 h from the day start, at the latest with the light and until 24:00, and never while the light should be off (E260) | `open` 1 or 0, with 1 also `for_s` the rest of the CO2 time in seconds |
 | `hwtest co2` | hardware test only, after the console command `co2_test open` or `co2_test closed` (below) | `open` 1 or 0, what the command asks for; whether the valve really switches shows `co2 valve` |
-| `co2 valve` | when the output of the CO2 valve (GPA0) changes: open only within the CO2 time and while the main switch is on (FW-S14), so it can come later than `day co2 open=1`, e.g. after the self-test | `open` 1 or 0 |
+| `co2 valve` | when the output of the CO2 valve (GPA0) changes: open only within the CO2 time (in the hardware test after `co2_test open`) and while the main switch is on (FW-S14), so it can come later than `day co2 open=1`, e.g. after the self-test | `open` 1 or 0 |
 | `restart notice` | once at every start after an unplanned restart, after `rtc start` (FW-S21); none after a planned restart (E255) | `reason` `crash`, `i2c_error`, `brownout` or `power_outage_or_watchdog`; `downtime_s` the downtime in seconds, approx. and up to approx. 1 min too long (FW-S04), `-` without a valid time, without a stored time or with a stored time later than now (E9); with a core dump not yet reported also `cause`, its panic reason from the core dump, cut to 63 characters (`-` when it has none). Then the core dump counts as reported, it stays readable |
 | `restart reported`, `restart time_store_start`, `restart time_delete`, `restart task` | at the start, when the checksum of the core dump, the time or its deletion could not be written to the NVS, or the task that stores the time could not be started | `ok` 0 |
 | `restart time_store` | when storing the time every minute fails, and again when it works again, also after a failed `restart time_store_start` (E255) | `ok` 0 or 1 |
@@ -130,7 +130,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `update valid` | once after an update, approx. 10 s after the first reading of the enable after its first own heartbeat or after the last break (FW-S23, E252) | `ok` 0 when the mark could not be written, `stack_free` the bytes of its task's stack that were never used |
 | `update receiver` | normal firmware and update tests, once after `wifi start ok=1` (FW-S23, E253) | `bootloader` the version of the bootloader in the flash (0: not read, 2 and more: with rollback); `ok` 1 when the receiver runs; 0 with `reason`: `no_rollback` (built without rollback), `bootloader` (the bootloader on the device is older than version 2 or cannot roll back: flash everything over USB once), `no_key`, `key_length` (not 16 to 64 characters), `unsigned` (the running firmware is not signed: flash a signed one over USB once) |
 | `update begin` | when an update is taken and the writing begins | `partition` the partition written, `bytes` the size of the file |
-| `update rollback` | when a display test starts as an update: it marks itself invalid and restarts at once, the old firmware runs again (E253) | `reason` `test_firmware` |
+| `update rollback` | when a display test or a hardware test starts as an update: it marks itself invalid and restarts at once, the old firmware runs again (E253) | `reason` `test_firmware` |
 | `update written` | when the new firmware is complete and checked; the restart follows after 0.5 s | `partition` the one the bootloader starts next, `stack_free` the bytes of the server task's stack never used |
 | `update refused` | when an update is not taken; the running firmware goes on | `reason`: `key`, `pending` (this firmware still waits for its check), `size`, `receive` (the computer stopped sending), `project` (not a firmware of this project), `image` (not a valid image or not signed with the key of the running firmware), `begin`, `write`, `partition`, `boot_partition`; `stack_free` as in `update written` |
 | `rtc network_time` | after every time from the network: at every connection and then every hour (FW-O13) | `time` the time set in the DS3231, in UTC, `local` the same in local time, `set` 0 when the DS3231 was not set: after a bus error `alarm raise … i2c2_error` follows and the time is valid all the same (the next time from the network tries again); a time outside 2000-2099 is not taken at all (E9). `valid` 1 when the time counts as valid |
@@ -183,7 +183,7 @@ How an update comes is [E253](../../project/decisions.md): the computer sends th
 
 The console then shows `wifi connected ip=…` and `update receiver ok=1`.
 
-**An update:** build (signed, as above) and send the file with the command in [`src/CLAUDE.md`](../CLAUDE.md#commands). The answer is `ok, restarting` or `refused: <reason>` (as in `update refused`). The firmware writes it in pieces of 4 KB, each sector erased just before it, so the control loop should stall only briefly (FW-S08, the longest gap between two heartbeats while writing is still to be measured on the breadboard), and takes no second update while the new one is still pending. Only a firmware of this project is taken (its name in the image). The display test has the same name but no receiver: sent by mistake, it writes `update rollback reason=test_firmware` at once and restarts, and the bootloader starts the old firmware again.
+**An update:** build (signed, as above) and send the file with the command in [`src/CLAUDE.md`](../CLAUDE.md#commands). The answer is `ok, restarting` or `refused: <reason>` (as in `update refused`). The firmware writes it in pieces of 4 KB, each sector erased just before it, so the control loop should stall only briefly (FW-S08, the longest gap between two heartbeats while writing is still to be measured on the breadboard), and takes no second update while the new one is still pending. Only a firmware of this project is taken (its name in the image). The display test has the same name but no receiver: sent by mistake, it writes `update rollback reason=test_firmware` at once and restarts, and the bootloader starts the old firmware again. The [hardware test](#hardware-test) does the same.
 
 ### Update tests
 
@@ -208,12 +208,12 @@ At the start the console shows `boot start … mode=hardware_test`, again in `bo
 
 | Command | What |
 |---|---|
-| `co2_test open` | opens the CO2 valve until `co2_test closed` or the next restart, as long as the main switch is on. If the main switch goes off, the valve closes; it opens again when the main switch is back on, the command still holds |
+| `co2_test open` | opens the CO2 valve until `co2_test closed` or the next restart, as long as the main switch is on. If the main switch goes off or a lock comes, the valve closes; it opens again by itself when the main switch is back on or after “Re-enable”, the command still holds |
 | `co2_test closed` | closes the CO2 valve. It is closed after every start |
 
-Every new load gets its command here in the PR that builds it in.
+Every new load gets its command here in the PR that builds it in. That PR also checks what a forgotten line (below) would mean for this load.
 
-**Not guarded (like E236):** a forgotten line in `sdkconfig.local` builds the hardware test. Only `mode=hardware_test` shows it.
+**Not guarded:** a forgotten line in `sdkconfig.local` builds the hardware test, only `mode=hardware_test` shows it. The main switch goes on as in the normal firmware, but the CO2 valve stays closed until someone types the command.
 
 ## Display test
 

@@ -23,7 +23,9 @@
 // (FW-O13). After the clock it writes the notice "Restart" with its reason
 // and the downtime and stores the time approx. every minute (FW-S21, FW-S04,
 // E255). In the display test (CONFIG_PAL_DISPLAY_TEST) it
-// then shows test images on keys (README "Display test").
+// then shows test images on keys (README "Display test"). In the hardware
+// test (CONFIG_PAL_HARDWARE_TEST) the CO2 valve follows a console command
+// instead of the day plan (README "Hardware test").
 
 #include <cstdio>
 #include <string_view>
@@ -96,8 +98,7 @@ void print_boot_line(std::string_view event) {
     // Nothing is made up (E9): a reason without a word keeps its number.
     line.add("reset", static_cast<std::int64_t>(reason));
   }
-  // The tests never return to the rest of app_main: the line says which
-  // firmware runs, so a forgotten sdkconfig.local is seen at once.
+  // Which firmware runs, so a forgotten sdkconfig.local is seen at once.
 #ifdef CONFIG_PAL_DISPLAY_TEST
   line.add("mode", "disptest");
 #elif defined(CONFIG_PAL_UPDATE_TEST_HANG)
