@@ -9,7 +9,7 @@ namespace re_enable_page {
 
 // Starts the task of the page. After matrix::start(); it is then the only
 // task that calls matrix::show(). Not in the display test, which shows its
-// own images, and not in the MCP23017 test, which runs no control loop.
+// own images.
 void start();
 
 }  // namespace re_enable_page

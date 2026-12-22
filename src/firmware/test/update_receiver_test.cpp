@@ -91,7 +91,6 @@ TEST(UpdateReceiver, FW_S23_E253_only_the_normal_firmware_and_the_update_tests_m
   EXPECT_TRUE(may_mark_valid(FirmwareMode::kUpdateTest));
   // Same project name, no receiver: never valid, the next reset rolls back.
   EXPECT_FALSE(may_mark_valid(FirmwareMode::kDisplayTest));
-  EXPECT_FALSE(may_mark_valid(FirmwareMode::kMcp23017Test));
 }
 
 TEST(UpdateReceiver, E253_never_without_a_key) {

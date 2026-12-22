@@ -32,12 +32,12 @@ inline constexpr std::size_t kMaxKeyLength = 64;
 inline constexpr std::uint32_t kBootloaderVersionWithRollback = 2;
 
 // Which firmware runs (boot start … mode=).
-enum class FirmwareMode { kNormal, kUpdateTest, kDisplayTest, kMcp23017Test };
+enum class FirmwareMode { kNormal, kUpdateTest, kDisplayTest };
 
 // FW-S23, E253: whether a firmware may mark itself as valid after an update.
-// A display test or MCP23017 test has no receiver: if it stayed, updates
-// would go only over USB again. Sent by mistake, it marks itself invalid at
-// once and the bootloader starts the old firmware again.
+// A display test has no receiver: if it stayed, updates would go only over
+// USB again. Sent by mistake, it marks itself invalid at once and the
+// bootloader starts the old firmware again.
 bool may_mark_valid(FirmwareMode mode);
 
 // Why the receiver does not start (kNone: it starts).

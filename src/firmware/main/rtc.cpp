@@ -235,7 +235,7 @@ void print_reminder_raised() {
   print_line(line);
 }
 
-#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+#ifndef CONFIG_PAL_DISPLAY_TEST
 // WA-E02 until M7: the command ends the reminder. FW-O01, FW-O03, FW-O04
 // until M7 and M8: "day_start", "day_reset", "day_end" and "day_resume" are
 // the signals of the day plan (day_plan.cpp). Other lines are ignored.

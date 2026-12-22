@@ -176,7 +176,7 @@ class Signature(unittest.TestCase):
         self.assertIn("CONFIG_PAL_UPDATE_KEY", errors[0])
 
     def test_E253_update_key_missing_in_test_firmware_passes(self):
-        # Display test and MCP23017 test have no CONFIG_PAL_UPDATE_KEY at all.
+        # The display test has no CONFIG_PAL_UPDATE_KEY at all.
         sdkconfig = GOOD_SDKCONFIG.replace('CONFIG_PAL_UPDATE_KEY=""\n', "")
         self.assertEqual(Folder(sdkconfig=sdkconfig).errors(), [])
 
