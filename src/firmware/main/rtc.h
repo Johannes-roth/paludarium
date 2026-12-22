@@ -27,11 +27,4 @@ void network_time();
 // before start(). Any task may ask.
 bool now_utc(std::int64_t& seconds);
 
-// E255 (1): reads the DS3231 and carries the valid time on from it, so that
-// the crystal of the ESP32 does not drift away from it without a network.
-// Keeps the last anchor when the DS3231 gives no usable time. Not before
-// start(), not from an interrupt: it uses the bus (up to approx. 20 ms per
-// transfer).
-void refresh_from_ds3231();
-
 }  // namespace rtc
