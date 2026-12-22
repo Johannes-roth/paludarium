@@ -1,13 +1,16 @@
 // Local time and clock times of the plan (FW-O13), see local_time.h.
 #include "logic/local_time.h"
 
-#include <cctype>
+#include <initializer_list>
 
 namespace logic::local_time {
 
 namespace {
 
 constexpr std::int64_t kDay = 86400;
+// FW-O13: Germany, CET (UTC+1) and in summer CEST (UTC+2).
+constexpr int kStandardOffset = 3600;
+constexpr int kSummerOffset = 2 * 3600;
 
 // Days since 01.01.1970 of a date (proleptic Gregorian).
 std::int64_t days_from_civil(int y, int m, int d) {
@@ -41,130 +44,20 @@ int weekday_of(std::int64_t days) {
   return static_cast<int>(((days % 7) + 7 + 4) % 7);
 }
 
-int days_in_month(int y, int m) {
-  constexpr int kDays[12] = {31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
-  const bool leap = (y % 4 == 0 && y % 100 != 0) || y % 400 == 0;
-  return m == 2 && leap ? 29 : kDays[m - 1];
-}
-
-// The day (days since 1970) on which a rule falls in year y.
-std::int64_t rule_day(const ChangeRule& r, int y) {
-  const std::int64_t first = days_from_civil(y, r.month, 1);
-  const int shift = (r.weekday - weekday_of(first) + 7) % 7;
-  std::int64_t day = first + shift + 7 * (r.week - 1);
-  const std::int64_t last = days_from_civil(y, r.month, days_in_month(y, r.month));
-  while (day > last) day -= 7;  // week 5 = the last one in the month
-  return day;
-}
-
-// The UTC instants of the change of the clock in year y.
-UtcSeconds summer_start_utc(const TimeZone& tz, int y) {
-  return rule_day(tz.summer_start, y) * kDay + tz.summer_start.at_seconds - tz.standard_offset;
-}
-UtcSeconds summer_end_utc(const TimeZone& tz, int y) {
-  return rule_day(tz.summer_end, y) * kDay + tz.summer_end.at_seconds - tz.summer_offset;
-}
-
-// --- Parser of the POSIX form
-
-bool parse_name(const char*& p) {
-  if (*p == '<') {
-    const char* q = p + 1;
-    while (*q != '\0' && *q != '>') ++q;
-    if (*q != '>' || q - p - 1 < 3) return false;
-    p = q + 1;
-    return true;
-  }
-  const char* start = p;
-  while (std::isalpha(static_cast<unsigned char>(*p))) ++p;
-  return p - start >= 3;
-}
-
-bool parse_number(const char*& p, int max, int& out) {
-  if (!std::isdigit(static_cast<unsigned char>(*p))) return false;
-  int value = 0;
-  while (std::isdigit(static_cast<unsigned char>(*p))) {
-    value = value * 10 + (*p - '0');
-    if (value > max) return false;
-    ++p;
-  }
-  out = value;
-  return true;
-}
-
-// [+-]hh[:mm[:ss]] in seconds.
-bool parse_time(const char*& p, int max_hours, int& seconds) {
-  int sign = 1;
-  if (*p == '+' || *p == '-') sign = *p++ == '-' ? -1 : 1;
-  int h = 0;
-  int m = 0;
-  int s = 0;
-  if (!parse_number(p, max_hours, h)) return false;
-  if (*p == ':') {
-    ++p;
-    if (!parse_number(p, 59, m)) return false;
-    if (*p == ':') {
-      ++p;
-      if (!parse_number(p, 59, s)) return false;
-    }
-  }
-  seconds = sign * (h * 3600 + m * 60 + s);
-  return true;
-}
-
-bool parse_rule(const char*& p, ChangeRule& r) {
-  if (*p++ != 'M') return false;
-  if (!parse_number(p, 12, r.month) || r.month < 1 || *p++ != '.') return false;
-  if (!parse_number(p, 5, r.week) || r.week < 1 || *p++ != '.') return false;
-  if (!parse_number(p, 6, r.weekday)) return false;
-  r.at_seconds = 2 * 3600;
-  if (*p == '/') {
-    ++p;
-    if (!parse_time(p, 167, r.at_seconds)) return false;
-  }
-  return true;
+// The change of the clock in the EU: on the last Sunday of March (start of
+// summer time) and of October (its end), both at 01:00 UTC. Both months have
+// 31 days.
+UtcSeconds change_utc(int year, int month) {
+  const std::int64_t last_day = days_from_civil(year, month, 31);
+  return (last_day - weekday_of(last_day)) * kDay + 3600;
 }
 
 }  // namespace
 
-bool parse(const char* posix, TimeZone& out) {
-  if (posix == nullptr) return false;
-  const char* p = posix;
-  TimeZone tz;
-  int offset = 0;
-  if (!parse_name(p) || !parse_time(p, 24, offset)) return false;
-  tz.standard_offset = -offset;
-  if (*p != '\0') {
-    if (!parse_name(p)) return false;
-    tz.has_summer_time = true;
-    tz.summer_offset = tz.standard_offset + 3600;
-    if (*p != ',') {
-      if (!parse_time(p, 24, offset)) return false;
-      tz.summer_offset = -offset;
-    }
-    if (*p++ != ',' || !parse_rule(p, tz.summer_start)) return false;
-    if (*p++ != ',' || !parse_rule(p, tz.summer_end)) return false;
-    if (*p != '\0') return false;
-    // FW-O13: the rules here put the clock forward at summer_start. A zone
-    // whose "summer time" puts it back (Europe/Dublin as tzdata writes it:
-    // "IST-1GMT0,M10.5.0,M3.5.0/1") would be read and then computed wrong:
-    // it is not read at all (E9).
-    if (tz.summer_offset <= tz.standard_offset) return false;
-  }
-  out = tz;
-  return true;
-}
-
-int offset_at(const TimeZone& tz, UtcSeconds utc) {
-  if (!tz.has_summer_time) return tz.standard_offset;
-  int y = 0;
-  int m = 0;
-  int d = 0;
-  civil_from_days(floor_div(utc + tz.standard_offset, kDay), y, m, d);
-  const UtcSeconds start = summer_start_utc(tz, y);
-  const UtcSeconds end = summer_end_utc(tz, y);
-  const bool summer = start < end ? (utc >= start && utc < end) : (utc >= start || utc < end);
-  return summer ? tz.summer_offset : tz.standard_offset;
+int offset_at(UtcSeconds utc) {
+  const int year = utc_fields(utc).year;
+  const bool summer = utc >= change_utc(year, 3) && utc < change_utc(year, 10);
+  return summer ? kSummerOffset : kStandardOffset;
 }
 
 LocalTime utc_fields(UtcSeconds utc) {
@@ -178,29 +71,25 @@ LocalTime utc_fields(UtcSeconds utc) {
   return t;
 }
 
-LocalTime to_local(const TimeZone& tz, UtcSeconds utc) {
-  return utc_fields(utc + offset_at(tz, utc));
+LocalTime to_local(UtcSeconds utc) {
+  return utc_fields(utc + offset_at(utc));
 }
 
 UtcSeconds from_utc_fields(int year, int month, int day, int hour, int minute, int second) {
   return days_from_civil(year, month, day) * kDay + hour * 3600 + minute * 60 + second;
 }
 
-UtcSeconds next_clock_time(const TimeZone& tz, int hour, int minute, WhenMissing when_missing,
-                           UtcSeconds after) {
-  const std::int64_t first_day = floor_div(after + offset_at(tz, after), kDay) - 1;
+UtcSeconds next_clock_time(int hour, int minute, WhenMissing when_missing, UtcSeconds after) {
+  const std::int64_t first_day = floor_div(after + offset_at(after), kDay) - 1;
   for (std::int64_t day = first_day; day < first_day + 4; ++day) {
     const std::int64_t local = day * kDay + hour * 3600 + minute * 60;
     // The instants at which the clock shows this time: one, two (put back)
     // or none (put forward).
     UtcSeconds first = 0;
     bool found = false;
-    const int offsets[2] = {tz.standard_offset, tz.summer_offset};
-    const int count = tz.has_summer_time ? 2 : 1;
-    for (int i = 0; i < count; ++i) {
-      const int offset = offsets[i];
+    for (const int offset : {kStandardOffset, kSummerOffset}) {
       const UtcSeconds u = local - offset;
-      if (offset_at(tz, u) == offset && (!found || u < first)) {
+      if (offset_at(u) == offset && (!found || u < first)) {
         first = u;
         found = true;
       }
@@ -212,14 +101,10 @@ UtcSeconds next_clock_time(const TimeZone& tz, int hour, int minute, WhenMissing
     }
     // The hour that does not exist.
     if (when_missing == WhenMissing::kSkip) continue;
-    int y = 0;
-    int m = 0;
-    int d = 0;
-    civil_from_days(day, y, m, d);
-    const UtcSeconds end_of_gap = summer_start_utc(tz, y);
+    const UtcSeconds end_of_gap = change_utc(utc_fields(day * kDay).year, 3);
     if (end_of_gap > after) return end_of_gap;
   }
-  // Not reached for a valid time zone: every day has the clock time or a gap.
+  // Not reached: every day has the clock time or a gap.
   return after + kDay;
 }
 

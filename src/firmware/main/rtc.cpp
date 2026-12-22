@@ -186,10 +186,6 @@ void set_anchor(std::int64_t utc_us) {
   g_anchor = true;
 }
 
-// FW-O13: the time zone of the plan, from the configuration.
-logic::local_time::TimeZone g_zone;
-bool g_zone_ok = false;
-
 // "YYYY-MM-DDTHH:MM:SS", as in "rtc start".
 void format_time(char (&out)[20], int year, int month, int day, int hour, int minute, int second) {
   std::snprintf(out, sizeof out, "%04d-%02d-%02dT%02d:%02d:%02d", year, month, day, hour, minute,
@@ -311,11 +307,6 @@ void start() {
   print_start(reading, nvs_ok && g_store.ok);
   report_bus_errors();
   if (raised) print_reminder_raised();
-  // FW-O13: a time zone the logic cannot read gives no local time (E9).
-  g_zone_ok = logic::local_time::parse(CONFIG_PAL_TIME_ZONE, g_zone);
-  logic::ConsoleLine zone(uptime_ms(), "rtc", "zone");
-  zone.add("ok", static_cast<std::int64_t>(g_zone_ok)).add("tz", CONFIG_PAL_TIME_ZONE);
-  print_line(zone);
   start_console();
 }
 
@@ -364,15 +355,9 @@ void network_time() {
   format_time(text, fields.year, fields.month, fields.day, fields.hour, fields.minute, fields.second);
   logic::ConsoleLine line(uptime_ms(), "rtc", "network_time");
   line.add("time", text);
-  if (g_zone_ok) {
-    const logic::local_time::LocalTime local = logic::local_time::to_local(g_zone, utc);
-    char local_text[20];
-    format_time(local_text, local.year, local.month, local.day, local.hour, local.minute,
-                local.second);
-    line.add("local", local_text);
-  } else {
-    line.add("local", "-");
-  }
+  const logic::local_time::LocalTime local = logic::local_time::to_local(utc);
+  format_time(text, local.year, local.month, local.day, local.hour, local.minute, local.second);
+  line.add("local", text);
   line.add("set", static_cast<std::int64_t>(set)).add("valid", static_cast<std::int64_t>(valid));
   print_line(line);
   if (warning) print_bus_warning(errors);
@@ -398,13 +383,6 @@ void refresh_from_ds3231() {
     errors = g_bus.errors();
   }
   if (warning) print_bus_warning(errors);
-}
-
-bool zone(logic::local_time::TimeZone& out) {
-  // Set once in start(), read only after it.
-  if (!g_zone_ok) return false;
-  out = g_zone;
-  return true;
 }
 
 bool now_utc(std::int64_t& seconds) {

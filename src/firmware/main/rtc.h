@@ -4,8 +4,6 @@
 
 #include <cstdint>
 
-#include "logic/local_time.h"
-
 namespace rtc {
 
 // Sets up the second bus, reads the DS3231 once and decides whether the time
@@ -35,9 +33,5 @@ bool now_utc(std::int64_t& seconds);
 // start(), not from an interrupt: it uses the bus (up to approx. 20 ms per
 // transfer).
 void refresh_from_ds3231();
-
-// FW-O13: the time zone of the plan, from CONFIG_PAL_TIME_ZONE. False when it
-// cannot be read (no local time then, E9), and before start().
-bool zone(logic::local_time::TimeZone& out);
 
 }  // namespace rtc

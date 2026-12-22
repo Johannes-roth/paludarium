@@ -37,8 +37,7 @@ bool decode_end(const std::uint8_t* data, std::size_t length, DayEnd& end) {
   return true;
 }
 
-DayPlan::DayPlan(const local_time::TimeZone& tz, Store& store, const Settings& settings)
-    : tz_(tz), store_(store) {
+DayPlan::DayPlan(Store& store, const Settings& settings) : store_(store) {
   // FW-O13: next_clock_time() needs hour 0-23 and minute 0-59, FW-S59 sets
   // the bounds of the durations. A setting outside them is not taken (E9).
   if (valid(settings)) {
@@ -91,10 +90,10 @@ UtcSeconds DayPlan::quiet_start_at_or_before(UtcSeconds utc) const {
   // FW-O06, FW-O13: the quiet hours begin once per day at a local clock
   // time; in the hour that does not exist at its end (kAtEnd). The first one
   // after `utc` minus two days lies at least a day before `utc`.
-  UtcSeconds q = next_clock_time(tz_, settings_.quiet_hour, settings_.quiet_minute,
+  UtcSeconds q = next_clock_time(settings_.quiet_hour, settings_.quiet_minute,
                                  WhenMissing::kAtEnd, utc - 2 * kDaySeconds);
   for (int i = 0; i < 4; ++i) {
-    const UtcSeconds next = next_clock_time(tz_, settings_.quiet_hour, settings_.quiet_minute,
+    const UtcSeconds next = next_clock_time(settings_.quiet_hour, settings_.quiet_minute,
                                             WhenMissing::kAtEnd, q);
     if (next > utc) break;
     q = next;
@@ -103,7 +102,7 @@ UtcSeconds DayPlan::quiet_start_at_or_before(UtcSeconds utc) const {
 }
 
 UtcSeconds DayPlan::quiet_start_after(UtcSeconds utc) const {
-  return next_clock_time(tz_, settings_.quiet_hour, settings_.quiet_minute, WhenMissing::kAtEnd,
+  return next_clock_time(settings_.quiet_hour, settings_.quiet_minute, WhenMissing::kAtEnd,
                          utc);
 }
 
@@ -188,7 +187,7 @@ void DayPlan::resolve(UtcSeconds t, Events& ev) {
   // fallback time after it starts the day, also after a restart; one before
   // it does not start the day again.
   const UtcSeconds fallback =
-      next_clock_time(tz_, settings_.fallback_hour, settings_.fallback_minute,
+      next_clock_time(settings_.fallback_hour, settings_.fallback_minute,
                       WhenMissing::kAtEnd, quiet_start_at_or_before(t));
   if (fallback <= t && !(ended && fallback <= end_->at)) {
     start_day(fallback, Start::kFallback, ev);

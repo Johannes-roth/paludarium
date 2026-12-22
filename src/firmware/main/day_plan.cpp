@@ -103,7 +103,6 @@ class LoopCo2Plan final : public logic::control_loop::Co2Plan {
 };
 
 LoopCo2Plan g_co2_plan;
-lt::TimeZone g_zone;
 
 const char* start_text(ld::Start start) {
   switch (start) {
@@ -135,7 +134,7 @@ void add_time(logic::ConsoleLine& line, ld::UtcSeconds utc_time) {
   char utc[20];
   char local[20];
   format(utc, lt::utc_fields(utc_time));
-  format(local, lt::to_local(g_zone, utc_time));
+  format(local, lt::to_local(utc_time));
   line.add("time", utc).add("local", local);
 }
 
@@ -203,7 +202,7 @@ void print_events(const ld::State& st) {
 void plan_task(void* arg) {
   auto queue = static_cast<QueueHandle_t>(arg);
   NvsStore store;
-  ld::DayPlan plan(g_zone, store);
+  ld::DayPlan plan(store);
   plan.start();
   for (;;) {
     ld::Now now;
@@ -234,16 +233,13 @@ void plan_task(void* arg) {
 }  // namespace
 
 void start() {
-  // FW-O13: without a time zone there is no local time and no plan (E9): the
-  // CO2 valve stays closed.
-  bool ok = rtc::zone(g_zone);
   // The commands of the console wait here for the task (a few at most).
   // The console sees the queue only once the task that empties it runs.
-  QueueHandle_t queue = ok ? xQueueCreate(4, sizeof(Command)) : nullptr;
-  ok = ok && queue != nullptr;
+  QueueHandle_t queue = xQueueCreate(4, sizeof(Command));
   // Above the console and the time store (1), below the loop. The stack
   // includes the NVS.
-  ok = ok && xTaskCreate(plan_task, "day_plan", 4096, queue, 2, nullptr) == pdPASS;
+  const bool ok =
+      queue != nullptr && xTaskCreate(plan_task, "day_plan", 4096, queue, 2, nullptr) == pdPASS;
   if (ok) g_commands.store(queue);
   logic::ConsoleLine line(uptime_ms(), "day", "plan");
   line.add("ok", static_cast<std::int64_t>(ok));

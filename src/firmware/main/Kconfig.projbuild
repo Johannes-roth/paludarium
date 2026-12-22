@@ -64,12 +64,4 @@ menu "Paludarium"
             but its pulses are 1 ms long, which the watchdog does not count.
             Not for the device.
 
-    config PAL_TIME_ZONE
-        string "Time zone of the clock times of the plan (FW-O13), POSIX form"
-        default "CET-1CEST,M3.5.0,M10.5.0/3"
-        help
-            Europe/Berlin with summer time, the same text as kEuropeBerlin
-            in logic/local_time.h. A form the firmware cannot read gives no
-            local time (rtc zone ok=0).
-
 endmenu

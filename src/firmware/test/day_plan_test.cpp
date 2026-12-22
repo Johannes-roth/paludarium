@@ -31,19 +31,11 @@ constexpr UtcSeconds kMinute = 60;
 constexpr UtcSeconds kHour = 3600;
 constexpr std::uint64_t kUs = 1'000'000;
 
-TimeZone berlin() {
-  TimeZone tz;
-  EXPECT_TRUE(parse(kEuropeBerlin, tz));
-  return tz;
-}
-
 // The UTC instant at which the clock in Berlin shows this date and time.
 UtcSeconds local(int year, int month, int day, int hour, int minute) {
-  const TimeZone tz = berlin();
   const UtcSeconds fields = from_utc_fields(year, month, day, hour, minute, 0);
-  UtcSeconds u = fields - tz.standard_offset;
-  if (offset_at(tz, u) != tz.standard_offset) u = fields - tz.summer_offset;
-  return u;
+  const UtcSeconds u = fields - 3600;
+  return offset_at(u) == 3600 ? u : fields - 7200;
 }
 
 // The four signals (FW-O07).
@@ -107,7 +99,7 @@ struct TestRun {
 
 TEST(DayPlan, FW_O01_signal_at_7_starts_the_day_at_7) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   EXPECT_FALSE(plan.update(run.at(local(2027, 1, 14, 6, 59))).co2_open);
@@ -125,7 +117,7 @@ TEST(DayPlan, FW_O01_signal_at_7_starts_the_day_at_7) {
 
 TEST(DayPlan, FW_O01_without_a_signal_the_day_starts_at_10) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   const State before = plan.update(run.at(local(2027, 1, 14, 9, 59)));
@@ -148,7 +140,7 @@ TEST(DayPlan, FW_O01_without_a_signal_the_day_starts_at_10) {
 
 TEST(DayPlan, FW_O01_second_signal_at_9_changes_nothing) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -165,13 +157,13 @@ TEST(DayPlan, FW_O01_second_signal_at_9_changes_nothing) {
 TEST(DayPlan, FW_O01_restart_at_12_goes_on_with_the_plan_from_7) {
   TestStore store;
   {
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     const TestRun run{local(2027, 1, 14, 5, 0)};
     plan.start();
     plan.signal(run.at(local(2027, 1, 14, 7, 0)));
   }
   // The restart: a new plan, the same store, the time valid from the DS3231.
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 12, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 12, 0)));
@@ -187,7 +179,7 @@ TEST(DayPlan, FW_O01_restart_at_12_goes_on_with_the_plan_from_7) {
 
 TEST(DayPlan, FW_O01_signal_after_the_end_of_the_day_and_before_the_quiet_hours_changes_nothing) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -203,7 +195,7 @@ TEST(DayPlan, FW_O01_signal_after_the_end_of_the_day_and_before_the_quiet_hours_
 
 TEST(DayPlan, FW_O01_the_next_day_starts_at_10_again_without_a_signal) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -216,7 +208,7 @@ TEST(DayPlan, FW_O01_the_next_day_starts_at_10_again_without_a_signal) {
 TEST(DayPlan, FW_O01_day_runs_on_when_the_store_fails) {
   TestStore store;
   store.works = false;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   const State s = plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -230,7 +222,7 @@ TEST(DayPlan, FW_O01_day_runs_on_when_the_store_fails) {
 
 TEST(DayPlan, FW_O02_day_start_at_7_gives_light_7_to_15_and_co2_7_to_14) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -245,7 +237,7 @@ TEST(DayPlan, FW_O02_valve_may_stay_open_only_until_the_end_of_the_co2_time) {
   // The control loop gets the end as a time since the start: a plan that is
   // no longer asked cannot keep the valve open longer.
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   const State s = plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -256,7 +248,7 @@ TEST(DayPlan, FW_O02_valve_may_stay_open_only_until_the_end_of_the_co2_time) {
 
 TEST(DayPlan, FW_O02_changes_are_reported_once) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   const State on = plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -275,7 +267,7 @@ TEST(DayPlan, FW_O02_changes_are_reported_once) {
 TEST(DayPlan, FW_S03_restart_within_the_co2_time_opens_the_valve_again_until_its_end) {
   TestStore store;
   store.value = local(2027, 1, 14, 7, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 13, 30)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 13, 30)));
@@ -288,7 +280,7 @@ TEST(DayPlan, FW_S03_restart_within_the_co2_time_opens_the_valve_again_until_its
 TEST(DayPlan, FW_S03_restart_after_the_co2_time_keeps_the_valve_closed) {
   TestStore store;
   store.value = local(2027, 1, 14, 7, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 14, 30)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 14, 30)));
@@ -301,7 +293,7 @@ TEST(DayPlan, E259_outage_over_the_fallback_time_follows_the_plan_from_10) {
   // Power outage from 09:00 to 11:00, the last day start the day before.
   TestStore store;
   store.value = local(2027, 1, 13, 7, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 11, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 11, 0)));
@@ -317,7 +309,7 @@ TEST(DayPlan, E259_outage_over_the_fallback_time_follows_the_plan_from_10) {
 TEST(DayPlan, E259_restart_after_the_end_of_the_day_from_the_fallback_time_opens_nothing) {
   TestStore store;
   store.value = local(2027, 1, 13, 7, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 19, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 19, 0)));
@@ -329,7 +321,7 @@ TEST(DayPlan, E9_stored_day_start_later_than_now_is_not_taken) {
   // The clock was put back: a stored day start in the future is no day start.
   TestStore store;
   store.value = local(2027, 1, 14, 8, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 7, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 7, 0)));
@@ -344,7 +336,7 @@ TEST(DayPlan, E9_stored_day_start_later_than_now_counts_only_from_its_time) {
   // clock reaches it: CO2 for its 7 h from then, not earlier.
   TestStore store;
   store.value = local(2027, 1, 14, 8, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 7, 0)};
   plan.start();
   EXPECT_FALSE(plan.update(run.at(local(2027, 1, 14, 7, 59))).co2_open);
@@ -358,7 +350,7 @@ TEST(DayPlan, E9_stored_day_start_later_than_now_counts_only_from_its_time) {
 
 TEST(DayPlan, FW_S28_without_a_valid_time_no_start_at_the_fallback_time) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   TestRun run{local(2027, 1, 14, 5, 0)};
   run.time_valid = false;
   plan.start();
@@ -372,7 +364,7 @@ TEST(DayPlan, FW_S28_without_a_valid_time_no_start_at_the_fallback_time) {
 
 TEST(DayPlan, FW_S28_without_a_valid_time_a_signal_does_not_start_the_day) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   TestRun run{local(2027, 1, 14, 5, 0)};
   run.time_valid = false;
   plan.start();
@@ -392,7 +384,7 @@ TEST(DayPlan, FW_S28_stored_day_start_without_a_valid_time_keeps_the_valve_close
   // the stored day start. The valve stays closed, also after a signal.
   TestStore store;
   store.value = local(2027, 1, 14, 7, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   TestRun run{local(2027, 1, 14, 9, 0)};
   run.time_valid = false;
   plan.start();
@@ -418,7 +410,7 @@ TEST(DayPlan, FW_O07_without_a_valid_time_each_command_is_rejected_and_changes_n
         if (stored_end != End::kNone) {
           store.end_value = DayEnd{stored_end, local(2027, 1, 14, 8, 0)};
         }
-        DayPlan plan(berlin(), store);
+        DayPlan plan(store);
         TestRun run{local(2027, 1, 14, 9, 0)};
         run.time_valid = false;
         plan.start();
@@ -449,7 +441,7 @@ TEST(DayPlan, FW_O07_time_from_the_network_at_9_the_day_starts_at_10) {
   // 09:00, the day starts at 10:00.
   for (const auto command : kCommands) {
     TestStore store;
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     TestRun run{local(2027, 1, 14, 5, 0)};
     run.time_valid = false;
     plan.start();
@@ -474,7 +466,7 @@ TEST(DayPlan, FW_O07_E259_time_from_the_network_after_the_fallback_time_follows_
   // The time from the network at 11:00: as after a restart the day of the
   // clock began at 10:00, CO2 until 17:00.
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   TestRun run{local(2027, 1, 14, 5, 0)};
   run.time_valid = false;
   plan.start();
@@ -495,7 +487,7 @@ TEST(DayPlan, FW_O07_stored_day_start_counts_again_once_the_time_is_valid) {
   for (const auto command : kCommands) {
     TestStore store;
     store.value = local(2027, 1, 14, 7, 0);
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     TestRun run{local(2027, 1, 14, 7, 30)};
     run.time_valid = false;
     plan.start();
@@ -519,7 +511,7 @@ TEST(DayPlan, E259_signal_at_20_after_the_day_of_the_fallback_time_changes_nothi
   // nothing: a day has started since 24:00 (FW-O01).
   TestStore store;
   store.value = local(2027, 1, 13, 7, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 19, 0)};
   plan.start();
   EXPECT_FALSE(plan.update(run.at(local(2027, 1, 14, 19, 0))).co2_open);
@@ -533,7 +525,7 @@ TEST(DayPlan, E260_co2_and_light_close_at_24_and_the_next_day_start_counts) {
   TestStore store;
   Settings settings;
   settings.fallback_hour = 23;
-  DayPlan plan(berlin(), store, settings);
+  DayPlan plan(store, settings);
   const TestRun run{local(2027, 1, 14, 18, 0)};
   plan.start();
   const State s = plan.signal(run.at(local(2027, 1, 14, 20, 0)));
@@ -577,7 +569,7 @@ TEST(DayPlan, E260_co2_is_never_open_while_the_light_is_off) {
     const Case& c = cases[i];
     TestStore store;
     store.value = c.stored;
-    DayPlan plan(berlin(), store, c.settings);
+    DayPlan plan(store, c.settings);
     TestRun run{local(2027, 1, 14, 5, 0)};
     run.time_valid = c.time_valid;
     plan.start();
@@ -595,7 +587,7 @@ TEST(DayPlan, E260_co2_is_never_open_while_the_light_is_off) {
 TEST(DayPlan, E260_day_start_of_the_day_before_is_over_after_a_restart_after_24) {
   TestStore store;
   store.value = local(2027, 1, 14, 20, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 15, 1, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 15, 1, 0)));
@@ -613,7 +605,7 @@ TEST(DayPlan, FW_O13_quiet_hours_at_2_30_start_at_3_and_the_day_start_after_them
   Settings settings;
   settings.quiet_hour = 2;
   settings.quiet_minute = 30;
-  DayPlan plan(berlin(), store, settings);
+  DayPlan plan(store, settings);
   ASSERT_FALSE(plan.settings_rejected());
   const TestRun run{local(2027, 3, 27, 5, 0)};
   plan.start();
@@ -633,13 +625,13 @@ TEST(DayPlan, FW_O13_fallback_time_at_10_local_time_on_both_days_of_the_change) 
     const int month = month_day / 100;
     const int day = month_day % 100;
     TestStore store;
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     const TestRun run{local(2027, month, day, 0, 30)};
     plan.start();
     EXPECT_FALSE(plan.update(run.at(local(2027, month, day, 9, 59))).co2_open) << month_day;
     const State s = plan.update(run.at(local(2027, month, day, 10, 0)));
     EXPECT_EQ(s.events.started, Start::kFallback) << month_day;
-    EXPECT_EQ(to_local(berlin(), *s.events.start_utc).hour, 10) << month_day;
+    EXPECT_EQ(to_local(*s.events.start_utc).hour, 10) << month_day;
     // FW-O13: the light period counts in real time, 7 h of CO2 also here.
     EXPECT_EQ(s.co2_until_uptime_us,
               static_cast<std::uint64_t>(local(2027, month, day, 17, 0) - run.started) * kUs)
@@ -664,7 +656,7 @@ TEST(DayPlan, FW_O13_settings_outside_the_clock_are_not_taken) {
   Settings co2_negative;
   co2_negative.co2_seconds = -1;
   for (const Settings& s : {hour, minute, negative, no_light, co2_longer, co2_negative}) {
-    DayPlan plan(berlin(), store, s);
+    DayPlan plan(store, s);
     EXPECT_TRUE(plan.settings_rejected());
     // The starting values apply: the day starts at 10:00.
     const TestRun run{local(2027, 1, 14, 5, 0)};
@@ -691,7 +683,7 @@ TEST(DayPlan, FW_O02_light_10_h_and_co2_7_h_give_co2_from_7_to_14) {
   Settings settings;
   settings.light_seconds = 10 * kHour;
   settings.co2_seconds = 7 * kHour;
-  DayPlan plan(berlin(), store, settings);
+  DayPlan plan(store, settings);
   ASSERT_FALSE(plan.settings_rejected());
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
@@ -707,7 +699,7 @@ TEST(DayPlan, FW_O02_light_10_h_and_co2_7_h_give_co2_from_7_to_14) {
 
 TEST(DayPlan, FW_O03_reset_at_5_30_switches_off_starts_the_quiet_hours_and_the_day_starts_at_10) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 4, 0)};
   plan.start();
   // Before the day start the quiet hours of the night run.
@@ -750,14 +742,14 @@ TEST(DayPlan, FW_O03_reset_at_5_30_switches_off_starts_the_quiet_hours_and_the_d
 TEST(DayPlan, FW_O03_reset_at_5_30_and_power_outage_from_9_to_11_start_the_day_at_10) {
   TestStore store;
   {
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     const TestRun run{local(2027, 1, 14, 4, 0)};
     plan.start();
     plan.signal(run.at(local(2027, 1, 14, 5, 0)));
     plan.reset(run.at(local(2027, 1, 14, 5, 30)));
     EXPECT_FALSE(plan.update(run.at(local(2027, 1, 14, 8, 59))).light_on);
   }
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 11, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 11, 0)));
@@ -773,7 +765,7 @@ TEST(DayPlan, FW_O03_E261_reset_at_5_30_and_restart_at_6_the_day_starts_at_10) {
   TestStore store;
   store.value = local(2027, 1, 14, 5, 0);
   store.end_value = DayEnd{End::kReset, local(2027, 1, 14, 5, 30)};
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 6, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 6, 0)));
@@ -793,7 +785,7 @@ TEST(DayPlan, FW_O03_E261_reset_at_5_30_and_restart_at_6_the_day_starts_at_10) {
 
 TEST(DayPlan, FW_O03_after_a_reset_at_11_only_a_signal_starts_the_day) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   EXPECT_EQ(plan.update(run.at(local(2027, 1, 14, 10, 0))).events.started, Start::kFallback);
@@ -816,7 +808,7 @@ TEST(DayPlan, FW_O03_after_a_reset_at_11_only_a_signal_starts_the_day) {
 
 TEST(DayPlan, FW_O03_without_a_signal_the_day_stays_undone_until_the_quiet_hours) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.update(run.at(local(2027, 1, 14, 10, 0)));
@@ -833,13 +825,13 @@ TEST(DayPlan, FW_O03_without_a_signal_the_day_stays_undone_until_the_quiet_hours
 TEST(DayPlan, FW_O03_E261_reset_at_11_and_restart_at_12_only_a_signal_starts_the_day) {
   TestStore store;
   {
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     const TestRun run{local(2027, 1, 14, 5, 0)};
     plan.start();
     plan.update(run.at(local(2027, 1, 14, 10, 0)));
     plan.reset(run.at(local(2027, 1, 14, 11, 0)));
   }
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 12, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 12, 0)));
@@ -865,7 +857,7 @@ TEST(DayPlan, FW_O03_E261_reset_at_11_and_restart_at_12_only_a_signal_starts_the
 TEST(DayPlan, FW_O03_E261_on_the_next_day_a_power_outage_over_10_starts_the_day_at_10) {
   TestStore store;
   {
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     const TestRun run{local(2027, 1, 14, 5, 0)};
     plan.start();
     plan.update(run.at(local(2027, 1, 14, 10, 0)));
@@ -874,7 +866,7 @@ TEST(DayPlan, FW_O03_E261_on_the_next_day_a_power_outage_over_10_starts_the_day_
   }
   // Outage from 09:00 to 11:00 on the next day: the reset of the day before
   // ended with the quiet hours at 24:00.
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 15, 11, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 15, 11, 0)));
@@ -888,7 +880,7 @@ TEST(DayPlan, FW_O03_E261_reset_holds_only_until_the_quiet_hours_by_the_clock) {
   // A reset at 20:00 after the day ended: the next quiet hours begin at
   // 24:00, the fallback time of the next day starts the day.
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -901,7 +893,7 @@ TEST(DayPlan, FW_O03_E261_reset_holds_only_until_the_quiet_hours_by_the_clock) {
 
 TEST(DayPlan, FW_O03_reset_during_a_reset_changes_nothing) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -916,7 +908,7 @@ TEST(DayPlan, FW_O03_reset_during_a_reset_changes_nothing) {
 
 TEST(DayPlan, FW_O03_reset_runs_on_when_the_store_fails) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 7, 0)));
@@ -933,7 +925,7 @@ TEST(DayPlan, FW_O03_reset_runs_on_when_the_store_fails) {
 TEST(DayPlan, FW_O04_day_ends_at_12_restart_at_12_30_switched_off_at_13) {
   TestStore store;
   {
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     const TestRun run{local(2027, 1, 14, 5, 0)};
     plan.start();
     plan.signal(run.at(local(2027, 1, 14, 8, 0)));
@@ -947,7 +939,7 @@ TEST(DayPlan, FW_O04_day_ends_at_12_restart_at_12_30_switched_off_at_13) {
     EXPECT_EQ(store.end_saves[0].at, local(2027, 1, 14, 12, 0));
   }
   // Restart at 12:30: light and CO2 stay off, the quiet hours go on.
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 12, 30)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 12, 30)));
@@ -977,7 +969,7 @@ TEST(DayPlan, FW_O04_day_ends_at_12_restart_at_12_30_switched_off_at_13) {
 
 TEST(DayPlan, FW_O04_the_next_day_start_ends_it) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 8, 0)));
@@ -1000,7 +992,7 @@ TEST(DayPlan, FW_O04_E261_day_ends_holds_only_until_the_quiet_hours_by_the_clock
   TestStore store;
   store.value = local(2027, 1, 14, 8, 0);
   store.end_value = DayEnd{End::kDayEnds, local(2027, 1, 14, 12, 0)};
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 15, 1, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 15, 1, 0)));
@@ -1015,13 +1007,13 @@ TEST(DayPlan, FW_O04_E261_fallback_time_after_day_ends_starts_the_day) {
   // during a restart (E259).
   TestStore store;
   {
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     const TestRun run{local(2027, 1, 14, 5, 0)};
     plan.start();
     plan.signal(run.at(local(2027, 1, 14, 6, 0)));
     plan.day_ends(run.at(local(2027, 1, 14, 7, 0)));
   }
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 10, 30)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 10, 30)));
@@ -1040,7 +1032,7 @@ TEST(DayPlan, FW_O07_E264_each_command_without_a_valid_time_leaves_a_stored_rese
     TestStore store;
     store.value = local(2027, 1, 14, 8, 0);
     store.end_value = DayEnd{stored, local(2027, 1, 14, 12, 0)};
-    DayPlan plan(berlin(), store);
+    DayPlan plan(store);
     TestRun run{local(2027, 1, 14, 12, 30)};
     run.time_valid = false;
     plan.start();
@@ -1081,7 +1073,7 @@ TEST(DayPlan, FW_O03_E264_reset_without_a_valid_time_does_not_replace_a_stored_d
   TestStore store;
   store.value = local(2027, 1, 14, 8, 0);
   store.end_value = DayEnd{End::kDayEnds, local(2027, 1, 14, 12, 0)};
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   TestRun run{local(2027, 1, 14, 12, 30)};
   run.time_valid = false;
   plan.start();
@@ -1111,7 +1103,7 @@ TEST(DayPlan, FW_O03_E264_reset_without_a_valid_time_does_not_replace_a_stored_d
 
 TEST(DayPlan, FW_O04_FW_O03_a_reset_cannot_be_switched_off_and_takes_the_place_of_day_ends) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 8, 0)));
@@ -1136,7 +1128,7 @@ TEST(DayPlan, FW_O04_FW_O03_a_reset_cannot_be_switched_off_and_takes_the_place_o
 
 TEST(DayPlan, FW_O04_day_ends_during_day_ends_changes_nothing) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   plan.signal(run.at(local(2027, 1, 14, 8, 0)));
@@ -1152,7 +1144,7 @@ TEST(DayPlan, E9_stored_day_end_later_than_now_is_not_taken) {
   TestStore store;
   store.value = local(2027, 1, 14, 7, 0);
   store.end_value = DayEnd{End::kDayEnds, local(2027, 1, 14, 12, 0)};
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 9, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 9, 0)));
@@ -1165,7 +1157,7 @@ TEST(DayPlan, E261_stored_day_end_before_a_stored_day_start_no_longer_holds) {
   TestStore store;
   store.end_value = DayEnd{End::kReset, local(2027, 1, 14, 5, 30)};
   store.value = local(2027, 1, 14, 7, 0);
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 9, 0)};
   plan.start();
   const State s = plan.update(run.at(local(2027, 1, 14, 9, 0)));
@@ -1176,7 +1168,7 @@ TEST(DayPlan, E261_stored_day_end_before_a_stored_day_start_no_longer_holds) {
 
 TEST(DayPlan, E260_co2_is_never_open_while_the_light_is_off_with_reset_and_day_ends) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   for (UtcSeconds t = run.started; t < local(2027, 1, 16, 5, 0); t += kMinute) {
@@ -1223,7 +1215,7 @@ TEST(DayPlan, E261_day_end_is_stored_as_9_bytes_and_read_back) {
 
 TEST(DayPlan, FW_S59_co2_duration_from_0_up_to_the_light_period) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   ASSERT_EQ(plan.settings().light_seconds, 8 * kHour);
   // −1 h and, with 8 h of light, 8.1 h are rejected, the old value stays.
   EXPECT_EQ(plan.set_durations(Durations{std::nullopt, -1 * kHour}), Bound::kCo2Min);
@@ -1241,7 +1233,7 @@ TEST(DayPlan, FW_S59_co2_duration_from_0_up_to_the_light_period) {
 
 TEST(DayPlan, FW_S59_light_period_from_4_to_12_h) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   EXPECT_EQ(plan.set_durations(Durations{static_cast<std::int64_t>(3.9 * kHour), std::nullopt}),
             Bound::kLightMin);
   EXPECT_EQ(plan.set_durations(Durations{13 * kHour, std::nullopt}), Bound::kLightMax);
@@ -1254,7 +1246,7 @@ TEST(DayPlan, FW_S59_light_period_from_4_to_12_h) {
 
 TEST(DayPlan, FW_S59_light_and_co2_that_arrive_together_are_checked_as_a_pair) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   // 10 h of light with 9 h of CO2: within the new light period, taken over
   // although 9 h is above the old 8 h.
   EXPECT_EQ(plan.set_durations(Durations{10 * kHour, 9 * kHour}), Bound::kNone);
@@ -1272,7 +1264,7 @@ TEST(DayPlan, FW_S59_light_and_co2_that_arrive_together_are_checked_as_a_pair) {
 
 TEST(DayPlan, FW_S59_light_later_set_shorter_than_the_co2_duration_ends_the_co2_with_the_light) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   // CO2 7 h, then the light alone set to 6 h: taken over.
   EXPECT_EQ(plan.set_durations(Durations{6 * kHour, std::nullopt}), Bound::kNone);
   EXPECT_EQ(plan.settings().co2_seconds, 7 * kHour);
@@ -1290,7 +1282,7 @@ TEST(DayPlan, FW_S59_light_later_set_shorter_than_the_co2_duration_ends_the_co2_
 
 TEST(DayPlan, FW_O03_reset_in_the_second_of_the_fallback_time_does_not_start_the_day_again) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();
   EXPECT_EQ(plan.update(run.at(local(2027, 1, 14, 9, 59))).events.started, Start::kNone);
@@ -1307,7 +1299,7 @@ TEST(DayPlan, FW_O03_reset_in_the_second_of_the_fallback_time_does_not_start_the
 
 TEST(DayPlan, FW_S59_co2_duration_0_h_keeps_the_valve_closed) {
   TestStore store;
-  DayPlan plan(berlin(), store);
+  DayPlan plan(store);
   ASSERT_EQ(plan.set_durations(Durations{std::nullopt, 0}), Bound::kNone);
   const TestRun run{local(2027, 1, 14, 5, 0)};
   plan.start();

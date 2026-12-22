@@ -17,7 +17,7 @@ inline constexpr const char* kResetCommand = "day_reset";
 inline constexpr const char* kDayEndsCommand = "day_end";
 inline constexpr const char* kResumeCommand = "day_resume";
 
-// Starts the task, after rtc::start() (it needs the time zone and the time).
+// Starts the task, after rtc::start() (it needs the time).
 // Normal firmware only. Without it the CO2 valve stays closed.
 void start();
 
