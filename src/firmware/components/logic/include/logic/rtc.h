@@ -149,4 +149,25 @@ class TimeState {
 // (outside 2000-2099) changes nothing (E9). False if the DS3231 was not set.
 bool take_network_time(Bus2& bus, TimeState& state, const DateTime& utc);
 
+// FW-S04, FW-S28: the time now, counted on with the time since the start of
+// the ESP32. Set only with a valid time: from the DS3231 at the start, then
+// with every time from the network. All in µs, UTC.
+class RunningTime {
+ public:
+  void set(std::int64_t utc_us, std::int64_t uptime_us) {
+    offset_us_ = utc_us - uptime_us;
+    set_ = true;
+  }
+  // The time in whole seconds. False as long as none was set.
+  bool now(std::int64_t uptime_us, std::int64_t& utc_seconds) const {
+    if (!set_) return false;
+    utc_seconds = (offset_us_ + uptime_us) / 1'000'000;
+    return true;
+  }
+
+ private:
+  std::int64_t offset_us_ = 0;
+  bool set_ = false;
+};
+
 }  // namespace logic::rtc

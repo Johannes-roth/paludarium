@@ -299,13 +299,43 @@ TEST(TimeState, FW_S28_ds3231_that_stops_answering_after_a_valid_start_keeps_the
   MemoryStore store;
   TimeState state(store);
   start(sim, store, state);
+  ASSERT_TRUE(state.valid());
+  // It cannot be set with the next time from the network.
   sim.present = false;
-  EXPECT_TRUE(state.valid());
-  // Also when it cannot be set with the next time from the network.
   Bus2 bus(sim);
   EXPECT_FALSE(take_network_time(bus, state, some_time()));
   EXPECT_TRUE(state.valid());
   EXPECT_FALSE(state.reminder_active());
+}
+
+TEST(RunningTime, FW_S28_the_time_runs_on_by_itself_after_the_start) {
+  constexpr std::int64_t kSecond = 1'000'000;
+  constexpr std::int64_t kUtc = 1'797'000'000;
+  constexpr std::int64_t kUptimeUs = 700'000;  // read 0.7 s after the start
+  RunningTime time;
+  time.set(kUtc * kSecond, kUptimeUs);
+  // The DS3231 is not asked again: 1 s, 1 min, 5 h and 30 days later.
+  for (const std::int64_t later : {0, 1, 60, 5 * 3600, 30 * 86'400}) {
+    std::int64_t now = 0;
+    ASSERT_TRUE(time.now(kUptimeUs + later * kSecond, now));
+    EXPECT_EQ(now, kUtc + later);
+  }
+}
+
+TEST(RunningTime, FW_S28_a_time_from_the_network_sets_it_again) {
+  constexpr std::int64_t kSecond = 1'000'000;
+  RunningTime time;
+  time.set(1000 * kSecond, 0);
+  time.set(5000 * kSecond, 60 * kSecond);
+  std::int64_t now = 0;
+  ASSERT_TRUE(time.now(70 * kSecond, now));
+  EXPECT_EQ(now, 5010);
+}
+
+TEST(RunningTime, FW_S28_no_time_before_one_was_set) {
+  RunningTime time;
+  std::int64_t now = 0;
+  EXPECT_FALSE(time.now(60'000'000, now));
 }
 
 TEST(TimeState, FW_S28_flag_set_no_network_is_not_valid) {

@@ -175,16 +175,8 @@ class Locked {
   Locked& operator=(const Locked&) = delete;
 };
 
-// FW-S04: the valid time is this plus the time since the start (µs). Set at
-// the start from the DS3231 and with every time from the network, under
-// g_lock.
-std::int64_t g_anchor_us = 0;
-bool g_anchor = false;
-
-void set_anchor(std::int64_t utc_us) {
-  g_anchor_us = utc_us - esp_timer_get_time();
-  g_anchor = true;
-}
+// The time now, under g_lock.
+lr::RunningTime g_time;
 
 // "YYYY-MM-DDTHH:MM:SS", as in "rtc start".
 void format_time(char (&out)[20], int year, int month, int day, int hour, int minute, int second) {
@@ -299,10 +291,11 @@ void start() {
   if (g_state.valid()) {
     // Valid only with a possible time (FW-S28). The DS3231 keeps whole
     // seconds: the time is behind by less than one.
-    set_anchor(logic::local_time::from_utc_fields(reading.time.year, reading.time.month,
+    g_time.set(logic::local_time::from_utc_fields(reading.time.year, reading.time.month,
                                                   reading.time.day, reading.time.hour,
                                                   reading.time.minute, reading.time.second) *
-               1'000'000);
+                   1'000'000,
+               esp_timer_get_time());
   }
   print_start(reading, nvs_ok && g_store.ok);
   report_bus_errors();
@@ -346,7 +339,8 @@ void network_time() {
       // The system clock has the time from the network, to the µs.
       timeval system = {};
       gettimeofday(&system, nullptr);
-      set_anchor(static_cast<std::int64_t>(system.tv_sec) * 1'000'000 + system.tv_usec);
+      g_time.set(static_cast<std::int64_t>(system.tv_sec) * 1'000'000 + system.tv_usec,
+                 esp_timer_get_time());
     }
     warning = g_bus.take_warning();
     errors = g_bus.errors();
@@ -366,9 +360,7 @@ void network_time() {
 bool now_utc(std::int64_t& seconds) {
   if (g_lock == nullptr) return false;
   Locked locked;
-  if (!g_state.valid() || !g_anchor) return false;
-  seconds = (g_anchor_us + esp_timer_get_time()) / 1'000'000;
-  return true;
+  return g_time.now(esp_timer_get_time(), seconds);
 }
 
 }  // namespace rtc
