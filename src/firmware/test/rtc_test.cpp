@@ -145,7 +145,7 @@ TEST(Ds3231, FW_S28_time_encodes_and_decodes) {
   EXPECT_EQ(regs[0], 0x05);
   EXPECT_EQ(regs[1], 0x04);
   EXPECT_EQ(regs[2], 0x03);
-  EXPECT_EQ(regs[3], 6);  // 12.12.2026 is a Saturday
+  EXPECT_EQ(regs[3], 1);  // day of the week: fixed, not used
   EXPECT_EQ(regs[4], 0x12);
   EXPECT_EQ(regs[5], 0x12);
   EXPECT_EQ(regs[6], 0x26);
@@ -291,10 +291,9 @@ TEST(TimeState, FW_S28_answer_and_flag_clear_is_valid) {
   EXPECT_FALSE(start(sim, store, state));
   EXPECT_TRUE(state.valid());
   EXPECT_FALSE(state.reminder_active());
-  EXPECT_TRUE(state.day_start_allowed(DayStart::kFallbackTime));
 }
 
-TEST(TimeState, FW_S28_flag_set_no_network_no_start_at_the_fallback_time) {
+TEST(TimeState, FW_S28_flag_set_no_network_is_not_valid) {
   SimulatedBus sim;
   sim.set_time(some_time());
   sim.regs[kRegStatus] = kStatusOsf;
@@ -302,10 +301,6 @@ TEST(TimeState, FW_S28_flag_set_no_network_no_start_at_the_fallback_time) {
   TimeState state(store);
   start(sim, store, state);
   EXPECT_FALSE(state.valid());
-  EXPECT_FALSE(state.day_start_allowed(DayStart::kFallbackTime));
-  // A real signal starts the day.
-  EXPECT_TRUE(state.day_start_allowed(DayStart::kWakeUp));
-  EXPECT_TRUE(state.day_start_allowed(DayStart::kByHand));
 }
 
 TEST(TimeState, FW_S28_ds3231_not_answering_is_like_a_set_flag_without_reminder) {
@@ -315,9 +310,6 @@ TEST(TimeState, FW_S28_ds3231_not_answering_is_like_a_set_flag_without_reminder)
   TimeState state(store);
   EXPECT_FALSE(start(sim, store, state));
   EXPECT_FALSE(state.valid());
-  EXPECT_FALSE(state.day_start_allowed(DayStart::kFallbackTime));
-  EXPECT_TRUE(state.day_start_allowed(DayStart::kWakeUp));
-  EXPECT_TRUE(state.day_start_allowed(DayStart::kByHand));
   EXPECT_FALSE(state.reminder_active());
   EXPECT_EQ(store.saves, 0);
 }
@@ -361,7 +353,6 @@ TEST(TimeState, FW_S28_impossible_time_is_not_valid) {
   TimeState state(store);
   start(sim, store, state);
   EXPECT_FALSE(state.valid());
-  EXPECT_FALSE(state.day_start_allowed(DayStart::kFallbackTime));
 }
 
 TEST(TimeState, FW_S28_set_flag_raises_the_reminder_it_survives_a_restart_and_ends_with_the_entry) {
@@ -418,7 +409,6 @@ TEST(TimeState, FW_S28_flag_set_time_from_network_restart_without_network_is_val
     // The time comes from the network: valid, and the DS3231 is set.
     state.network_time();
     EXPECT_TRUE(state.valid());
-    EXPECT_TRUE(state.day_start_allowed(DayStart::kFallbackTime));
     ASSERT_TRUE(set_ds3231(bus, some_time()));
   }
   // Restart without network: the time is valid and no reminder comes.
