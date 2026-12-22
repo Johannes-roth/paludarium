@@ -29,7 +29,7 @@ namespace net {
 
 namespace {
 
-#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+#ifndef CONFIG_PAL_DISPLAY_TEST
 
 // FW-S07: the task asks for the first heartbeat this often. Without one
 // (no MCP23017, no output on GPIO16) Wi-Fi never starts.
@@ -123,7 +123,7 @@ void net_task(void*) {
 }  // namespace
 
 void start() {
-#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+#ifndef CONFIG_PAL_DISPLAY_TEST
   if (std::strlen(CONFIG_PAL_WIFI_SSID) == 0) {
     logic::ConsoleLine line(uptime_ms(), "wifi", "off");
     print_line(line);

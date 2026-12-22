@@ -1,5 +1,5 @@
 idf_component_register(SRCS "main.cpp" "matrix.cpp" "display_test.cpp" "test_load.cpp"
-                            "mcp23017.cpp" "mcp23017_test.cpp" "encoder.cpp" "rtc.cpp" "usb_console.cpp" "control_loop.cpp" "day_plan.cpp"
+                            "mcp23017.cpp" "encoder.cpp" "rtc.cpp" "usb_console.cpp" "control_loop.cpp" "day_plan.cpp"
                             "net.cpp" "main_switch.cpp" "restart_note.cpp" "restart_notice.cpp" "update.cpp"
                             "full_self_test_note.cpp" "re_enable_page.cpp" "lock_store.cpp"
                        PRIV_REQUIRES logic pins hub75_dma esp_timer esp_system esp_app_format

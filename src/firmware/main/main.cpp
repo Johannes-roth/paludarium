@@ -23,9 +23,7 @@
 // (FW-O13). After the clock it writes the notice "Restart" with its reason
 // and the downtime and stores the time approx. every minute (FW-S21, FW-S04,
 // E255). In the display test (CONFIG_PAL_DISPLAY_TEST) it
-// then shows test images on keys (README "Display test"), in the MCP23017
-// test (CONFIG_PAL_MCP23017_TEST) it switches the output of the CO2 valve on
-// and restarts (README "MCP23017 test").
+// then shows test images on keys (README "Display test").
 
 #include <cstdio>
 #include <string_view>
@@ -46,7 +44,6 @@
 #include "logic/console_line.h"
 #include "matrix.h"
 #include "mcp23017.h"
-#include "mcp23017_test.h"
 #include "net.h"
 #include "re_enable_page.h"
 #include "restart_note.h"
@@ -103,8 +100,6 @@ void print_boot_line(std::string_view event) {
   // firmware runs, so a forgotten sdkconfig.local is seen at once.
 #ifdef CONFIG_PAL_DISPLAY_TEST
   line.add("mode", "disptest");
-#elif defined(CONFIG_PAL_MCP23017_TEST)
-  line.add("mode", "mcptest");
 #elif defined(CONFIG_PAL_UPDATE_TEST_HANG)
   line.add("mode", "updtest_hang");
 #elif defined(CONFIG_PAL_UPDATE_TEST_PULSE_1MS)
@@ -154,7 +149,6 @@ extern "C" void app_main(void) {
   // FW-S05: before anything else. A software restart does not reset the
   // MCP23017, an output that was on is still on until here.
   const bool mcp23017_ok = mcp23017::start();
-  mcp23017_test::pause_after_set_up();
 
   print_boot_line("start");
   mcp23017::print_set_up(mcp23017_ok);
@@ -181,12 +175,9 @@ extern "C" void app_main(void) {
 
   // FW-S07: the loop and its heartbeat before everything that can take time
   // (matrix, later Wi-Fi and Matter). Also in the display test, which uses
-  // its load to show FW-S08 (README). Not in the MCP23017 test: it uses the
-  // driver itself and restarts on purpose.
-#ifndef CONFIG_PAL_MCP23017_TEST
+  // its load to show FW-S08 (README).
   control_loop::start(i2c_note, esp_reset_reason() == ESP_RST_POWERON, full_test_note.result,
                       full_test_note.deleted);
-#endif
 
   // Lowest priority above idle: the line can wait, nothing else may. The
   // stack is that of the main task (3584) with room to spare.
@@ -197,28 +188,22 @@ extern "C" void app_main(void) {
   matrix::start(display_test::latch_blanking());
   encoder::start();
   // E269: the page with "Re-enable" while the alarm of FW-S11 or a lock of
-  // FW-S57 stands. Not in
-  // the tests: the display test shows its own images, the MCP23017 test runs
-  // no control loop.
-#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+  // FW-S57 stands. Not in the display test, which shows its own images.
+#ifndef CONFIG_PAL_DISPLAY_TEST
   re_enable_page::start();
 #endif
   // FW-S28: the DS3231 on the second bus, which never touches the loads.
   rtc::start();
   // FW-S21, FW-S04: the notice "Restart" with the time of the DS3231, and the
-  // time stored approx. every minute (E255). Not in the MCP23017 test, which
-  // restarts on purpose every few seconds.
-#ifndef CONFIG_PAL_MCP23017_TEST
+  // time stored approx. every minute (E255).
   restart_notice::start(i2c_note, full_test_note.result.has_value(), update_pending);
-#endif
   // FW-O01, FW-O02: the day plan and with it the CO2 valve, after the clock.
-  // Normal firmware only: the tests drive no load by the plan.
-#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+  // Normal firmware only: the display test drives no load by the plan.
+#ifndef CONFIG_PAL_DISPLAY_TEST
   day_plan::start();
 #endif
   // FW-O13: Wi-Fi and the time from the network, after the first heartbeat
   // (FW-S07). Normal firmware only.
   net::start();
   display_test::run();
-  mcp23017_test::run();
 }

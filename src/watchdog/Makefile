@@ -71,11 +71,11 @@ $(BUILD)/watchdog.elf: $(SOURCES) logic/wd_logic.h pins.h $(GEN_PINS) $(NETLIST)
 	$(CC) $(CFLAGS) $(SOURCES) $(LDFLAGS) -o $@
 
 # Issues #378, #383: the built program and the fuses against the rows of
-# WD-09 to WD-13, not against the constants here: only the start code before
-# main() (#405), one wdr, in main(), WDTCR set first to the time of WD-13 with
-# a reset, LFUSE, HFUSE and EFUSE as the rows ask. Without the stamp there is no
-# hex, so make flash never writes a program that fails it, and the hex of an
-# earlier build is deleted first, so none is left lying around either.
+# WD-09 to WD-13, not against the constants here: one wdr, in main(), WDTCR
+# set first to the time of WD-13 with a reset, LFUSE, HFUSE and EFUSE as the
+# rows ask. Without the stamp there is no hex, so make flash never writes a
+# program that fails it, and the hex of an earlier build is deleted first, so
+# none is left lying around either.
 CHECK_BUILD := tools/check_build.py
 FUSE_ARGS = --lfuse $(LFUSE) --hfuse $(HFUSE) --efuse $(EFUSE)
 REQUIREMENTS := ../../software_design/requirements/watchdog.md

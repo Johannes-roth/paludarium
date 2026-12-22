@@ -33,8 +33,6 @@ namespace {
 constexpr logic::update::FirmwareMode kMode =
 #if defined(CONFIG_PAL_DISPLAY_TEST)
     logic::update::FirmwareMode::kDisplayTest;
-#elif defined(CONFIG_PAL_MCP23017_TEST)
-    logic::update::FirmwareMode::kMcp23017Test;
 #elif defined(CONFIG_PAL_UPDATE_TEST_HANG) || defined(CONFIG_PAL_UPDATE_TEST_PULSE_1MS)
     logic::update::FirmwareMode::kUpdateTest;
 #else
@@ -71,7 +69,7 @@ void mark_task(void*) {
   vTaskDelete(nullptr);
 }
 
-#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_MCP23017_TEST)
+#ifndef CONFIG_PAL_DISPLAY_TEST
 #define PAL_UPDATE_RECEIVER 1
 
 // The offsets of logic/update_receiver.h, against the headers of ESP-IDF.
@@ -228,11 +226,11 @@ bool check_at_start() {
   // FW-S23: with rollback the bootloader turns "new" into "pending" before
   // it starts an update. Still "new": it cannot roll back.
   g_started_as_new = known && state == ESP_OTA_IMG_NEW;
-  // A display test or MCP23017 test sent as an update never stays (E253):
-  // it sends valid heartbeats, so the watchdog would not reset it. It marks
-  // itself invalid at once, before the loop starts; the bootloader starts
-  // the old firmware again. The heartbeat pauses only for the restart, the
-  // enable holds for the approx. 3 s of WD-02.
+  // A display test sent as an update never stays (E253): it sends valid
+  // heartbeats, so the watchdog would not reset it. It marks itself invalid
+  // at once, before the loop starts; the bootloader starts the old firmware
+  // again. The heartbeat pauses only for the restart, the enable holds for
+  // the approx. 3 s of WD-02.
   if (pending && !logic::update::may_mark_valid(kMode)) {
     logic::ConsoleLine line(uptime_ms(), "update", "rollback");
     line.add("reason", "test_firmware");

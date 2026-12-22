@@ -112,13 +112,6 @@ class ReminderStore {
   ~ReminderStore() = default;
 };
 
-// What starts the day (FW-S28, the daily rhythm FW-O*).
-enum class DayStart : std::uint8_t {
-  kFallbackTime,
-  kWakeUp,
-  kByHand,
-};
-
 // FW-S28: whether the time counts as valid, and the reminder.
 class TimeState {
  public:
@@ -142,10 +135,6 @@ class TimeState {
 
   bool valid() const { return valid_; }
   bool reminder_active() const { return reminder_; }
-
-  // FW-S28: without a valid time the day starts only on a real signal
-  // (wake-up or by hand), never via the fallback time.
-  bool day_start_allowed(DayStart trigger) const;
 
  private:
   ReminderStore& store_;

@@ -1,5 +1,5 @@
 # Settings of the firmware's own, set in sdkconfig.local (README "Display
-# test", "MCP23017 test"), never in sdkconfig.defaults.
+# test"), never in sdkconfig.defaults.
 menu "Paludarium"
 
     config PAL_DISPLAY_TEST
@@ -20,17 +20,9 @@ menu "Paludarium"
         depends on PAL_DISPLAY_TEST
         default ""
 
-    config PAL_MCP23017_TEST
-        bool "MCP23017 test on the breadboard (issue #338)"
-        depends on !PAL_DISPLAY_TEST
-        default n
-        help
-            Switches the CO2 valve output of the MCP23017 on and restarts the
-            ESP32 by software, again and again (FW-S05). Not for the device.
-
     config PAL_WIFI_SSID
         string "Wi-Fi name of the normal firmware (FW-O13)"
-        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        depends on !PAL_DISPLAY_TEST
         default ""
         help
             Only in sdkconfig.local, never in Git. Empty: no Wi-Fi, no time
@@ -38,17 +30,17 @@ menu "Paludarium"
 
     config PAL_WIFI_PASSWORD
         string "Wi-Fi password of the normal firmware"
-        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        depends on !PAL_DISPLAY_TEST
         default ""
 
     config PAL_NTP_SERVER
         string "Server for the time from the network (SNTP, FW-O13)"
-        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        depends on !PAL_DISPLAY_TEST
         default "pool.ntp.org"
 
     config PAL_UPDATE_KEY
         string "Key for updates over Wi-Fi (FW-S23, E253)"
-        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        depends on !PAL_DISPLAY_TEST
         default ""
         help
             Only in sdkconfig.local, never in Git, 16-64 characters. Empty:
@@ -56,7 +48,7 @@ menu "Paludarium"
 
     config PAL_UPDATE_TEST_HANG
         bool "Update test: hang before the first loop cycle (FW-S23)"
-        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST
+        depends on !PAL_DISPLAY_TEST
         default n
         help
             For the breadboard only (README "Update tests"): the firmware
@@ -65,7 +57,7 @@ menu "Paludarium"
 
     config PAL_UPDATE_TEST_PULSE_1MS
         bool "Update test: heartbeats of 1 ms (FW-S23, WD-01)"
-        depends on !PAL_DISPLAY_TEST && !PAL_MCP23017_TEST && !PAL_UPDATE_TEST_HANG
+        depends on !PAL_DISPLAY_TEST && !PAL_UPDATE_TEST_HANG
         default n
         help
             For the breadboard only (README "Update tests"): the loop runs,

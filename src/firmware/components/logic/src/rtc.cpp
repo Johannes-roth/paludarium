@@ -31,15 +31,6 @@ bool possible(const DateTime& t) {
          t.minute >= 0 && t.minute <= 59 && t.second >= 0 && t.second <= 59;
 }
 
-// Day of the week 1 (Monday) to 7 (Sunday), for the register 0x03.
-int weekday(const DateTime& t) {
-  // Sakamoto's method: 0 = Sunday.
-  constexpr int kOffsets[12] = {0, 3, 2, 5, 0, 3, 5, 1, 4, 6, 2, 4};
-  int y = t.year - (t.month < 3 ? 1 : 0);
-  const int sunday_zero = (y + y / 4 - y / 100 + y / 400 + kOffsets[t.month - 1] + t.day) % 7;
-  return sunday_zero == 0 ? 7 : sunday_zero;
-}
-
 }  // namespace
 
 bool Bus2::read(std::uint8_t address, std::uint8_t reg, std::uint8_t* data, std::size_t n) {
@@ -94,7 +85,7 @@ bool encode_time(const DateTime& time, std::uint8_t (&regs)[kTimeBytes]) {
   regs[0] = to_bcd(time.second);
   regs[1] = to_bcd(time.minute);
   regs[2] = to_bcd(time.hour);  // 24 h mode
-  regs[3] = static_cast<std::uint8_t>(weekday(time));
+  regs[3] = 1;  // day of the week, not used: any valid value (1-7)
   regs[4] = to_bcd(time.day);
   regs[5] = to_bcd(time.month);  // century bit 0
   regs[6] = to_bcd(time.year - 2000);
@@ -140,11 +131,6 @@ bool TimeState::start(const Ds3231Reading& reading) {
 void TimeState::coin_cell_replaced() {
   reminder_ = false;
   store_.save(false);
-}
-
-bool TimeState::day_start_allowed(DayStart trigger) const {
-  // FW-S28: never via the fallback time without a valid time.
-  return valid_ || trigger != DayStart::kFallbackTime;
 }
 
 bool take_network_time(Bus2& bus, TimeState& state, const DateTime& utc) {
