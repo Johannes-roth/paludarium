@@ -1256,6 +1256,22 @@ TEST(MainSwitch, FW_S17_lost_enable_closes_the_co2_valve_in_the_same_cycle) {
   for (int i = 0; i < 8; ++i) EXPECT_FALSE(r.next().co2_open);
 }
 
+TEST(MainSwitch, FW_S14_FW_S17_valve_without_an_end_still_opens_and_closes_with_the_main_switch) {
+  // The hardware test (#494): "co2_test open" gives no end. The valve opens
+  // only once the main switch is on and closes when the enable is gone.
+  Rig r;
+  r.co2_plan.until_us = UINT64_MAX;
+  while (!r.main_switch.on()) {
+    ASSERT_LT(r.clock.now, 30'000'000u);
+    const Cycle c = r.next();
+    if (!r.main_switch.on()) EXPECT_FALSE(c.co2_open) << r.clock.now;
+  }
+  EXPECT_TRUE(r.next().co2_open);
+  r.circuit.enables_with_heartbeat = -1;
+  EXPECT_FALSE(r.next().co2_open);
+  EXPECT_FALSE(r.chip.drives_high(kGpa0Co2));
+}
+
 TEST(MainSwitch, FW_S17_FW_S25_unusable_reading_closes_the_co2_valve) {
   Rig r;
   r.co2_plan.until_us = 3'600'000'000;

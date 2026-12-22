@@ -55,7 +55,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 
 | Line | When | Pairs |
 |---|---|---|
-| `boot start` | once at every start | `mode` `normal`, `disptest` (display test, below) or `updtest_hang`, `updtest_pulse` (update tests, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
+| `boot start` | once at every start | `mode` `normal`, `disptest` (display test, below), `hardware_test` (hardware test, below) or `updtest_hang`, `updtest_pulse` (update tests, below), `fw` version of the firmware, `reset` reason of the last reset (`poweron`, `external`, `software`, `panic`, `int_wdt`, `task_wdt`, `wdt`, `brownout`, `usb`, `jtag`, `efuse`, `pwr_glitch`, `cpu_lockup`, …, `unknown` when ESP-IDF cannot tell, the number of ESP-IDF for a reason without a word here) |
 | `boot repeat` | once per connection of a computer to the USB port, when it has lasted approx. 4 s, the first connection after the start included: a computer connected the whole time sees `boot start` and `boot repeat` (#236) | the same as `boot start`, `<uptime_ms>` is the time of the repeat |
 | `mcp23017 set_up` | once at every start, and after every set-up of FW-S25 | `ok` 1 or 0 (0: an I²C error, e.g. no MCP23017 connected, or it does not read back correctly), `again` 1 for a set-up of FW-S25 |
 | `mcp23017 reading` | once at every start, after `alarm raise … id=mcp23017` (the reading that confirmed the error) | `ok` 1 when it is set up, everything was read and nothing deviates (FW-S27), `bus` 0 on an I²C error, `set_up` 0 when the last set-up failed, `inputs` the levels of the inputs as a hexadecimal number, bit 0 = GPA0 to bit 15 = GPB7 (not written when they cannot be trusted) |
@@ -117,6 +117,7 @@ PAL <uptime_ms> <source> <event> <key>=<value> <key>=<value> …
 | `day store` | when the day start, a reset or “Day ends”, or its removal could not be written to the NVS: the day runs on, a restart loses it (after a reset the fallback time can then start the day again, E261) | `ok` 0 |
 | `day light` | when “Light should be on” of the plan starts or ends (FW-O02): 8 h from the day start, at the latest until 24:00 (E260) | `on` 1 or 0 |
 | `day co2` | when the CO2 time of the plan starts or ends (FW-O02): 7 h from the day start, at the latest with the light and until 24:00, and never while the light should be off (E260) | `open` 1 or 0, with 1 also `for_s` the rest of the CO2 time in seconds |
+| `hwtest co2` | hardware test only, after the console command `co2_test open` or `co2_test closed` (below) | `open` 1 or 0, what the command asks for; whether the valve really switches shows `co2 valve` |
 | `co2 valve` | when the output of the CO2 valve (GPA0) changes: open only within the CO2 time and while the main switch is on (FW-S14), so it can come later than `day co2 open=1`, e.g. after the self-test | `open` 1 or 0 |
 | `restart notice` | once at every start after an unplanned restart, after `rtc start` (FW-S21); none after a planned restart (E255) | `reason` `crash`, `i2c_error`, `brownout` or `power_outage_or_watchdog`; `downtime_s` the downtime in seconds, approx. and up to approx. 1 min too long (FW-S04), `-` without a valid time, without a stored time or with a stored time later than now (E9); with a core dump not yet reported also `cause`, its panic reason from the core dump, cut to 63 characters (`-` when it has none). Then the core dump counts as reported, it stays readable |
 | `restart reported`, `restart time_store_start`, `restart time_delete`, `restart task` | at the start, when the checksum of the core dump, the time or its deletion could not be written to the NVS, or the task that stores the time could not be started | `ok` 0 |
@@ -196,6 +197,23 @@ On the breadboard only, with the ATtiny in its socket (FW-S23, WD-01): two firmw
 A good update (without these lines) shows `update start pending=1`, approx. 10 s after the first enable `update valid ok=1` and stays after the next reset. Delete the test line and `sdkconfig` afterwards.
 
 **Not guarded (like E236, user 12.12.2026, question 4 on [#347](https://github.com/Johannes-roth/paludarium/issues/347)):** a test line forgotten in `sdkconfig.local` and then flashed over USB gives a firmware that never enables: all loads stay off, with the ATtiny the lockout follows (WD-06). Only the line `boot start … mode=updtest_…` shows it.
+
+## Hardware test
+
+A build of the normal firmware for tests on the breadboard (issue [#494](https://github.com/Johannes-roth/paludarium/issues/494), decided by the user, 22.12.2026). **Never on the tank:** the CO2 valve can stay open without a time limit, also at night. The day plan does not run: no clock time, no stored day start and no restart opens the valve, and the day stored in the NVS is neither read nor changed. The four `day_…` commands do nothing. Everything else is the normal firmware: watchdog, main switch with its self-test, locks, the feedback of the CO2 switch and the check of the MCP23017 apply to the command as to the day plan.
+
+**Switching it on:** add the line `CONFIG_PAL_HARDWARE_TEST=y` to the `sdkconfig.local` of the normal firmware, delete `sdkconfig`, build and flash over USB (ATtiny out, [`src/CLAUDE.md`](../CLAUDE.md#commands)). **Back to the normal firmware:** remove the line, delete `sdkconfig`, build and flash, or send the normal firmware [over Wi-Fi](#updates-over-wi-fi). The other way round it does not go: a hardware test sent as an update writes `update rollback reason=test_firmware` at once, and the bootloader starts the old firmware again. So it never comes to the tank over Wi-Fi, and a new version of the test comes only over USB.
+
+At the start the console shows `boot start … mode=hardware_test`, again in `boot repeat`. Commands, typed in the monitor, then Enter:
+
+| Command | What |
+|---|---|
+| `co2_test open` | opens the CO2 valve until `co2_test closed` or the next restart, as long as the main switch is on. If the main switch goes off, the valve closes; it opens again when the main switch is back on, the command still holds |
+| `co2_test closed` | closes the CO2 valve. It is closed after every start |
+
+Every new load gets its command here in the PR that builds it in.
+
+**Not guarded (like E236):** a forgotten line in `sdkconfig.local` builds the hardware test. Only `mode=hardware_test` shows it.
 
 ## Display test
 

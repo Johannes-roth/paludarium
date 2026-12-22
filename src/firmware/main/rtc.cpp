@@ -18,6 +18,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "hardware_test.h"
 #include "logic/console_line.h"
 #include "logic/local_time.h"
 #include "logic/rtc.h"
@@ -257,7 +258,11 @@ void console_task(void*) {
       logic::ConsoleLine line(uptime_ms(), "fullselftest", "request");
       print_line(line);
     } else if (!too_long) {
+#ifdef CONFIG_PAL_HARDWARE_TEST
+      hardware_test::command(buffer);
+#else
       day_plan::command(buffer);
+#endif
     }
     length = 0;
     too_long = false;

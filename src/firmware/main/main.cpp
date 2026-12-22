@@ -104,6 +104,8 @@ void print_boot_line(std::string_view event) {
   line.add("mode", "updtest_hang");
 #elif defined(CONFIG_PAL_UPDATE_TEST_PULSE_1MS)
   line.add("mode", "updtest_pulse");
+#elif defined(CONFIG_PAL_HARDWARE_TEST)
+  line.add("mode", "hardware_test");
 #else
   line.add("mode", "normal");
 #endif
@@ -198,8 +200,9 @@ extern "C" void app_main(void) {
   // time stored approx. every minute (E255).
   restart_notice::start(i2c_note, full_test_note.result.has_value(), update_pending);
   // FW-O01, FW-O02: the day plan and with it the CO2 valve, after the clock.
-  // Normal firmware only: the display test drives no load by the plan.
-#ifndef CONFIG_PAL_DISPLAY_TEST
+  // Normal firmware only: the display test drives no load, in the hardware
+  // test (#494) the plan does not run and leaves its day in the NVS alone.
+#if !defined(CONFIG_PAL_DISPLAY_TEST) && !defined(CONFIG_PAL_HARDWARE_TEST)
   day_plan::start();
 #endif
   // FW-O13: Wi-Fi and the time from the network, after the first heartbeat
