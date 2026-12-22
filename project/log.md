@@ -2,6 +2,10 @@
 
 What changed when in the documentation and the hardware documents, newest on top, one sentence per PR. A PR that only changes code in `src/` is only in Git (E190). Rules in [doc_rules](doc_rules.md) (E127, E132), reasons in [decisions](decisions.md), details in the PR and in the git history. Entries before 26.10.2026 come from the time before the repo and cannot be checked in the git history.
 
+## 2026-12-22
+
+- **Decided** (user, 22.12.2026, PR #NNN): [E283](decisions.md), a deviating output of the MCP23017 is proved by unit tests only, the breadboard test with a resistor is dropped from [FW-S27](../software_design/requirements/firmware.md#fw-s27).
+
 ## 2026-12-21
 
 - **Measured** (user, workshop, 21.12.2026, [#157](https://github.com/Johannes-roth/paludarium/issues/157), [#158](https://github.com/Johannes-roth/paludarium/issues/158)): the D4184 modules have a pull-down of their own of approx. 100 kΩ, not 10 kΩ, and module 8 switches fully on at 3.3 V from the MCP23017 (3 mV at 0.18 A with a substitute load); their control input has solder holes instead of a screw terminal, open in [#490](https://github.com/Johannes-roth/paludarium/issues/490) ([connection table](../hardware_design/connection_table.md), “D4184 modules”).
