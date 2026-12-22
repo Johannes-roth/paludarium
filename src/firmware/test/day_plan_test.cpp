@@ -1088,6 +1088,7 @@ TEST(DayPlan, FW_O03_E264_reset_without_a_valid_time_does_not_replace_a_stored_d
   EXPECT_EQ(r.events.ended, End::kNone);
   EXPECT_FALSE(r.light_on);
   EXPECT_FALSE(r.co2_open);
+  EXPECT_FALSE(r.quiet);
   EXPECT_TRUE(store.end_saves.empty());
   EXPECT_EQ(store.end_clears, 0);
   run.time_valid = true;

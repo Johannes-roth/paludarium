@@ -172,7 +172,7 @@ void print_events(const ld::State& st) {
   if (ev.day_ends_ignored) print_simple("end_ignored");
   if (ev.resume_ignored) print_simple("resume_ignored");
   if (ev.no_valid_time) {
-    // FW-O07, FW-S02: the command before this line, with the reason.
+    // FW-O07: a command came without a valid time, with the reason.
     logic::ConsoleLine line(uptime_ms(), "day", "rejected");
     line.add("reason", "no_valid_time");
     print_line(line);
