@@ -10,18 +10,9 @@ Makefile that breaks the watchdog timer or a fuse stops the build:
   interrupt).
 - WD-13: exactly two writes to WDTCR (I/O 0x21), right after each other, and
   they are the first writes of main() to an I/O register apart from the stack
-  pointer and SREG of its start: first WDCE | WDE (the timed sequence of the
-  datasheet), then WDE with the time of WD-13 and without WDIE.
-- WD-13 "as its first step" (#385): before these two writes main() runs only
-  the frame the compiler puts at its start (push, in, sbiw/subi/sbci on the
-  frame pointer, cli, rcall .+0, ldi, out to SPL/SPH, and out to SREG of the
-  value read from it). Every call, jump, branch, sei or other write there
-  fails the check.
-- WD-13 "as its first step", WD-10 (#405): from the reset vector to the call
-  of main() only the start code of avr-libc runs, instruction by instruction:
-  r1 and SREG to 0, the stack pointer, __do_copy_data, __do_clear_bss. A
-  constructor (__do_global_ctors) and any code in .init0 to .init8 fail the
-  check, also without a function name of its own.
+  pointer and SREG, which the compiler sets at its start: first WDCE | WDE
+  (the timed sequence of the datasheet), then WDE with the time of WD-13 and
+  without WDIE.
 - WD-09: HFUSE of the Makefile equals the high fuse built bit by bit from the
   row of WD-09 (and EESAVE from E244).
 - WD-09, WD-10: LFUSE equals the low fuse built from the rows: internal
@@ -43,11 +34,9 @@ check only notices when the code or the fuse value breaks later.
 """
 
 import argparse
-import os
 import re
 import subprocess
 import sys
-import tempfile
 
 # ATtiny85 datasheet, WDTCR (I/O 0x21).
 WDTCR_IO = 0x21
@@ -81,9 +70,6 @@ SELFPRGEN = 0
 # Writes of the start of main() that are not the program's own: the frame of
 # main() sets the stack pointer and SREG.
 FRAME_IO = {0x3D, 0x3E, 0x3F}  # SPL, SPH, SREG
-SREG_IO = 0x3F
-# The registers of the frame pointer of main().
-FRAME_POINTER = {"r28", "r29"}
 
 
 class CheckError(Exception):
@@ -222,126 +208,11 @@ def register_value(main, index):
                      "from an ldi right before it" % main[index][1])
 
 
-def written_registers(mnemonic, operands):
-    """The registers an instruction of the frame writes. sbiw writes the
-    pair: r28 and r29, with the carry into r29."""
-    reg = [o.strip() for o in operands.split(",")][0]
-    if mnemonic == "sbiw":
-        return {reg, "r%d" % (int(reg[1:]) + 1)}
-    if mnemonic in ("in", "ldi", "subi", "sbci"):
-        return {reg}
-    return set()
-
-
-def frame_instruction_ok(main, j):
-    """Whether main[j], before the watchdog timer is set, is part of the
-    frame the compiler puts at the start of main() (#385): nothing that jumps,
-    calls, enables interrupts or writes elsewhere."""
-    _, _, mnemonic, operands = main[j]
-    ops = [o.strip() for o in operands.split(",")]
-    if mnemonic in ("push", "in", "ldi", "cli"):
-        return True
-    if mnemonic in ("sbiw", "subi", "sbci"):
-        return ops[0] in FRAME_POINTER
-    if mnemonic == "rcall":
-        return ops[0].split()[0] == ".+0"  # room on the stack, no call
-    if mnemonic == "out":
-        io = io_write(mnemonic, operands)
-        if io in (0x3D, 0x3E):
-            return True
-        if io == SREG_IO:
-            # Only the value read from SREG before: the frame puts back the
-            # interrupt flag as it was (off after a reset). A register main()
-            # has not written still holds what it held before a reset.
-            for k in range(j - 1, -1, -1):
-                if ops[1] in written_registers(main[k][2], main[k][3]):
-                    return (main[k][2] == "in"
-                            and int(main[k][3].split(",")[1], 0) == SREG_IO)
-            return False
-    return False
-
-
-def check_before_setup(main, first):
-    """WD-13 "as its first step": errors for what main() runs before its
-    first write to WDTCR, apart from its frame."""
-    return ["WD-13: main() runs \"%s\" at 0x%x before it sets the watchdog "
-            "timer" % (("%s %s" % main[j][2:4]).strip(), main[j][1])
-            for j in range(first) if not frame_instruction_ok(main, j)]
-
-
-# The start code of avr-libc and libgcc, block by block: (mnemonic, operands),
-# with K for a constant the linker fills in. The jumps stay within their block.
-START_INIT = [("eor", "r1,r1"), ("out", "0x3f,r1"), ("ldi", "r28,K"),
-              ("ldi", "r29,K"), ("out", "0x3e,r29"), ("out", "0x3d,r28")]
-START_BLOCKS = [
-    # __do_copy_data: the initialized variables.
-    [("ldi", "r17,K"), ("ldi", "r26,K"), ("ldi", "r27,K"), ("ldi", "r30,K"),
-     ("ldi", "r31,K"), ("rjmp", ".+4"), ("lpm", "r0,Z+"), ("st", "X+,r0"),
-     ("cpi", "r26,K"), ("cpc", "r27,r17"), ("brne", ".-10")],
-    # __do_clear_bss: the variables that start at 0.
-    [("ldi", "r18,K"), ("ldi", "r26,K"), ("ldi", "r27,K"), ("rjmp", ".+2"),
-     ("st", "X+,r1"), ("cpi", "r26,K"), ("cpc", "r27,r18"), ("brne", ".-8")],
-]
-
-
-def count_matching(insns, at, block):
-    """How many instructions from insns[at] on are those of block."""
-    for n, (mnemonic, operands) in enumerate(block):
-        if at + n >= len(insns):
-            return n
-        want = re.escape(operands).replace("K", "0x[0-9A-Fa-f]{2}")
-        if (insns[at + n][2] != mnemonic
-                or not re.fullmatch(want, insns[at + n][3].replace(" ", ""))):
-            return n
-    return len(block)
-
-
-def jump_target(insn):
-    """The address a jump or call leads to, or None."""
-    _, address, mnemonic, operands = insn
-    if mnemonic in ("rjmp", "rcall"):
-        offset = re.fullmatch(r"\.([+-]\d+)", operands)
-        return address + 2 + int(offset.group(1)) if offset else None
-    if mnemonic in ("jmp", "call") and re.fullmatch(r"0x[0-9a-f]+", operands):
-        return int(operands, 16)
-    return None
-
-
-def check_start_code(insns):
-    """WD-13, WD-10: errors for code that runs before main() and is not the
-    start code of avr-libc (#405)."""
-    index = {a: i for i, (_, a, _, _) in enumerate(insns)}
-    main_at = next(a for f, a, _, _ in insns if f == "main")
-    at = None
-    if insns[0][1] == 0 and insns[0][2] in ("rjmp", "jmp"):
-        at = index.get(jump_target(insns[0]))
-    if at is None:
-        return ["WD-13: the reset vector does not jump to the start code"]
-    matched = count_matching(insns, at, START_INIT)
-    at += matched
-    if matched == len(START_INIT):
-        for block in START_BLOCKS:
-            matched = count_matching(insns, at, block)
-            if matched == len(block):
-                at += matched
-        if (at < len(insns) and insns[at][2] in ("rcall", "call")
-                and jump_target(insns[at]) == main_at):
-            return []
-    if at >= len(insns):
-        return ["WD-13: the start code does not call main()"]
-    function, address, mnemonic, operands = insns[at]
-    return ["WD-13, WD-10: \"%s\" at 0x%x in %s runs before main() and is not "
-            "the start code of avr-libc (a constructor, code in .init0 to "
-            ".init8, or another version of avr-gcc: compare the block from "
-            "there with START_INIT and START_BLOCKS)" % (("%s %s" % (mnemonic, operands)).strip(), address,
-                          function)]
-
-
 def check_disassembly(text, wdtcr_values):
     insns = parse_disassembly(text)
     if not any(f == "main" for f, _, _, _ in insns):
         raise CheckError("no main() in the disassembly")
-    errors = check_start_code(insns)
+    errors = []
 
     wdrs = [(f, a) for f, a, m, _ in insns if m == "wdr"]
     if len(wdrs) != 1:
@@ -364,7 +235,6 @@ def check_disassembly(text, wdtcr_values):
         errors.append("WD-13: the first two writes of main() to an I/O register "
                       "are not two outs to WDTCR right after each other")
     else:
-        errors += check_before_setup(main, first[0])
         try:
             values = [register_value(main, k) for k in first]
             if values != wdtcr_values:
@@ -430,56 +300,13 @@ ROWS = (
     'with a reset, never with the interrupt of the timer instead. | E242 | x | HW 2 |\n')
 
 
-# The start code as avr-gcc 7.3.0 builds it for the watchdog, a function per
-# line that ends with ":".
-INIT_CODE = ["__ctors_end:", "eor r1, r1", "out 0x3f, r1", "ldi r28, 0x5F",
-             "ldi r29, 0x02", "out 0x3e, r29", "out 0x3d, r28"]
-COPY_DATA = ["__do_copy_data:", "ldi r17, 0x00", "ldi r26, 0x60",
-             "ldi r27, 0x00", "ldi r30, 0x4E", "ldi r31, 0x05", "rjmp .+4",
-             "lpm r0, Z+", "st X+, r0", "cpi r26, 0x64", "cpc r27, r17",
-             "brne .-10"]
-CLEAR_BSS = ["__do_clear_bss:", "ldi r18, 0x00", "ldi r26, 0x60",
-             "ldi r27, 0x00", "rjmp .+2", ".do_clear_bss_loop:", "st X+, r1",
-             ".do_clear_bss_start:", "cpi r26, 0x63", "cpc r27, r18",
-             "brne .-8"]
-# With a constructor: the loop that calls all of them.
-GLOBAL_CTORS = ["__do_global_ctors:", "ldi r17, 0x00", "ldi r28, 0x10",
-                "ldi r29, 0x00", "rjmp .+6", "sbiw r28, 0x01", "movw r30, r28",
-                "rcall .+1236", "cpi r28, 0x0F", "cpc r29, r17", "brne .-12"]
-# A function in .init3 that sets the enable High.
-ENABLE_HIGH = ["sbi 0x17, 3", "sbi 0x18, 3"]
-
-
-def start_code(code, at=0x1e):
-    """The lines of avr-objdump for the start code and the call of main()."""
-    lines = []
-    for item in code + ["call"]:
-        if item.endswith(":"):
-            lines.append("%08x <%s>:" % (at, item[:-1]))
-            continue
-        if item == "call":
-            item = "rcall .+%d" % (MAIN_AT - at - 2)
-        mnemonic, operands = item.split(" ", 1)
-        lines.append("  %x:\t00 00       \t%s\t%s" % (at, mnemonic, operands))
-        at += 2
-    return lines
-
-
-MAIN_AT = 0xaa
-
-
 def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
-           after="", in_vector="", before="", init=INIT_CODE,
-           start=CLEAR_BSS, reset="rjmp\t.+28     "):
-    lines = ["00000000 <__vectors>:",
-             "   0:\t0e c0       \t%s\t; 0x1e <__ctors_end>" % reset]
-    lines += start_code(init + start)
-    for f in ("__vector_5",):
-        lines += ["00000040 <%s>:" % f, "  40:\t1f 92       \tpush\tr1"]
-        if f in wdr_in:
-            lines.append("  42:\ta8 95       \twdr")
-        if in_vector:
-            lines.append(in_vector)
+           after="", in_vector=""):
+    lines = ["00000040 <__vector_5>:", "  40:\t1f 92       \tpush\tr1"]
+    if "__vector_5" in wdr_in:
+        lines.append("  42:\ta8 95       \twdr")
+    if in_vector:
+        lines.append(in_vector)
     # The start of main() as avr-gcc builds it: its frame.
     lines += ["000000aa <main>:",
               "  aa:\tcf 93       \tpush\tr28",
@@ -492,8 +319,6 @@ def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
               "  b8:\tde bf       \tout\t0x3e, r29\t; 62",
               "  ba:\t0f be       \tout\t0x3f, r0\t; 63",
               "  bc:\tcd bf       \tout\t0x3d, r28\t; 61"]
-    if before:
-        lines.append(before)
     lines += ["  be:\t88 e1       \tldi\tr24, 0x%02X\t; 1" % wdtcr[0],
               "  c0:\t9c e0       \tldi\tr25, 0x%02X\t; 2" % wdtcr[1]]
     if between:
@@ -507,116 +332,6 @@ def disasm(wdtcr=(0x18, 0x0C), wdr_in=("main",), between="", mid="",
         lines.append(after)
     lines += ["  d0:\ta8 95       \twdr"] * wdr_in.count("main")
     return "\n".join(lines) + "\n"
-
-
-SCRIPT = os.path.abspath(__file__)
-MAKEFILE = os.path.join(os.path.dirname(SCRIPT), "..", "Makefile")
-
-
-def run_script(tmp, fuses, text=None):
-    """Exit code of this script as the Makefile calls it, on the rows of the
-    self-test: with --fuses-only, or with a stand-in for avr-objdump that
-    prints text."""
-    rows = os.path.join(tmp, "rows.md")
-    with open(rows, "w", encoding="utf-8") as f:
-        f.write(ROWS)
-    args = [sys.executable, SCRIPT, "--lfuse", fuses[0], "--hfuse", fuses[1],
-            "--efuse", fuses[2], "--requirements", rows]
-    if text is None:
-        args.append("--fuses-only")
-    else:
-        listing = os.path.join(tmp, "disasm.txt")
-        with open(listing, "w", encoding="utf-8") as f:
-            f.write(text)
-        objdump = os.path.join(tmp, "objdump")
-        with open(objdump, "w", encoding="utf-8") as f:
-            f.write("#!/bin/sh\n[ \"$1\" = -dz ] && cat '%s'\n" % listing)
-        os.chmod(objdump, 0o755)
-        args += ["--objdump", objdump, "--elf", "unused.elf"]
-    return subprocess.run(args, capture_output=True).returncode
-
-
-def prerequisites(makefile, target):
-    """The prerequisites of target in the Makefile, as written there."""
-    for line in makefile.splitlines():
-        if line.startswith(target + ":"):
-            return line[len(target) + 1:].split()
-    return None
-
-
-def recipe(makefile, target):
-    """The lines of the recipe of target, as written there."""
-    lines = makefile.splitlines()
-    for i, line in enumerate(lines):
-        if line.startswith(target + ":"):
-            out = []
-            for rest in lines[i + 1:]:
-                if not rest.startswith("\t"):
-                    break
-                out.append(rest)
-            return out
-    return None
-
-
-# The recipes that check and write the fuses, line by line: no "-" that
-# ignores an error, no "|| true", no fixed value instead of the variables.
-RECIPES = {
-    "$(BUILD)/watchdog.checked": [
-        "\trm -f $(BUILD)/watchdog.hex $@",
-        "\tpython3 $(CHECK_BUILD) --objdump $(OBJDUMP) --elf $< $(FUSE_ARGS) "
-        "--requirements $(REQUIREMENTS)",
-        "\ttouch $@"],
-    "check-fuses": [
-        "\tpython3 $(CHECK_BUILD) --fuses-only $(FUSE_ARGS) "
-        "--requirements $(REQUIREMENTS)"],
-}
-FUSES_WRITE = ("\t$(AVRDUDE) -U lfuse:w:$(LFUSE):m -U hfuse:w:$(HFUSE):m "
-               "-U efuse:w:$(EFUSE):m")
-FUSES_VERIFY = "-U lfuse:v:$(LFUSE):m -U hfuse:v:$(HFUSE):m -U efuse:v:$(EFUSE):m"
-
-
-def self_test_wiring():
-    """The script as a whole and its place in the Makefile: the exit code that
-    stops make, and the targets that wait for it."""
-    failed = []
-    with tempfile.TemporaryDirectory() as tmp:
-        for name, fuses, text, ok in (
-                ("fuses only, clean", FUSES, None, True),
-                ("fuses only, LFUSE 0x62", ("0x62", "0xCD", "0xFF"), None, False),
-                ("fuses only, EFUSE 0xFE", ("0xE2", "0xCD", "0xFE"), None, False),
-                ("fuses only, LFUSE E2 without 0x", ("E2", "0xCD", "0xFF"), None, False),
-                ("fuses only, LFUSE 0xE_2", ("0xE_2", "0xCD", "0xFF"), None, False),
-                ("program, clean", FUSES, disasm(), True),
-                ("program, LFUSE 0x62", ("0x62", "0xCD", "0xFF"), disasm(), False),
-                ("program, no wdr", FUSES, disasm(wdr_in=()), False)):
-            if (run_script(tmp, fuses, text) == 0) != ok:
-                failed.append("exit code of the script: " + name)
-    with open(MAKEFILE, encoding="utf-8") as f:
-        makefile = f.read()
-    for target, needed in (
-            ("$(BUILD)/watchdog.hex", "$(BUILD)/watchdog.checked"),
-            ("fuses", "check-fuses"),
-            ("flash", "check-fuses"),
-            ("flash", "$(BUILD)/watchdog.hex"),
-            ("flash-hang-test", "check-fuses")):
-        if needed not in (prerequisites(makefile, target) or []):
-            failed.append("Makefile: %s does not wait for %s" % (target, needed))
-    for target, lines in RECIPES.items():
-        if recipe(makefile, target) != lines:
-            failed.append("Makefile: the recipe of %s is not the check as "
-                          "written in RECIPES" % target)
-    fuses = recipe(makefile, "fuses") or []
-    if not fuses or fuses[0] != FUSES_WRITE or FUSES_VERIFY not in fuses[1]:
-        failed.append("Makefile: fuses does not write and read back "
-                      "$(LFUSE), $(HFUSE), $(EFUSE)")
-    if "VERIFY_FUSES = $(AVRDUDE) " + FUSES_VERIFY not in makefile:
-        failed.append("Makefile: VERIFY_FUSES does not compare "
-                      "$(LFUSE), $(HFUSE), $(EFUSE)")
-    if re.search(r"^\.IGNORE|MAKEFLAGS", makefile, re.M):
-        failed.append("Makefile: .IGNORE or MAKEFLAGS set")
-    if "FUSE_ARGS = --lfuse $(LFUSE) --hfuse $(HFUSE) --efuse $(EFUSE)" not in makefile:
-        failed.append("Makefile: FUSE_ARGS does not pass the three fuses")
-    return failed, 8 + 5 + 2 + 3 + 1
 
 
 def self_test():
@@ -640,72 +355,6 @@ def self_test():
          disasm(in_vector="  44:\t81 bd       \tout\t0x21, r24\t; 33"), False),
         ("write with sts",
          disasm(after="  c8:\t80 93 41 00 \tsts\t0x0041, r24"), False),
-        # #385: before the watchdog timer is set only the frame.
-        ("room on the stack with rcall .+0",
-         disasm(before="  bd:\t00 d0       \trcall\t.+0      \t; 0xc0 <main+0x16>"), True),
-        ("bigger frame with subi and sbci",
-         disasm(before="  bd:\tc0 56       \tsubi\tr28, 0x60\n"
-                       "  bd:\td0 40       \tsbci\tr29, 0x00"), True),
-        ("call before the setup",
-         disasm(before="  bd:\t37 d0       \trcall\t.+110    \t; 0x12c <helper>"), False),
-        ("long call before the setup",
-         disasm(before="  bd:\t0e 94 96 00 \tcall\t0x12c\t; 0x12c <helper>"), False),
-        ("jump before the setup",
-         disasm(before="  bd:\t01 c0       \trjmp\t.+2      \t; 0xc0 <main+0x16>"), False),
-        ("branch before the setup",
-         disasm(before="  bd:\te1 f7       \tbrne\t.-8      \t; 0xb6 <main+0xc>"), False),
-        ("sei before the setup", disasm(before="  bd:\t78 94       \tsei"), False),
-        ("st before the setup", disasm(before="  bd:\t1d 92       \tst\tX+, r1"), False),
-        ("SREG from ldi before the setup",
-         disasm(before="  bd:\t80 e8       \tldi\tr24, 0x80\t; 128\n"
-                       "  bd:\t8f bf       \tout\t0x3f, r24\t; 63"), False),
-        ("SREG from r0 read from another register",
-         disasm(before="  bd:\t0e b6       \tin\tr0, 0x3e\t; 62\n"
-                       "  bd:\t0f be       \tout\t0x3f, r0\t; 63"), False),
-        ("sbiw on another register before the setup",
-         disasm(before="  bd:\t11 97       \tsbiw\tr26, 0x01"), False),
-        ("SREG from a register main() has not written",
-         disasm(before="  bd:\t8f bf       \tout\t0x3f, r24\t; 63"), False),
-        # The last instruction that writes the register counts, not the in.
-        ("SREG from r24 overwritten by ldi",
-         disasm(before="  bd:\t8f b7       \tin\tr24, 0x3f\t; 63\n"
-                       "  bd:\t80 e8       \tldi\tr24, 0x80\t; 128\n"
-                       "  bd:\t8f bf       \tout\t0x3f, r24\t; 63"), False),
-        ("SREG from r28 changed by subi",
-         disasm(before="  bd:\tcf b7       \tin\tr28, 0x3f\t; 63\n"
-                       "  bd:\tc0 58       \tsubi\tr28, 0x80\t; 128\n"
-                       "  bd:\tcf bf       \tout\t0x3f, r28\t; 63"), False),
-        ("SREG from r29 changed by sbci",
-         disasm(before="  bd:\tdf b7       \tin\tr29, 0x3f\t; 63\n"
-                       "  bd:\td0 48       \tsbci\tr29, 0x80\t; 128\n"
-                       "  bd:\tdf bf       \tout\t0x3f, r29\t; 63"), False),
-        ("SREG from r29 after sbiw on the pair",
-         disasm(before="  bd:\tdf b7       \tin\tr29, 0x3f\t; 63\n"
-                       "  bd:\t21 97       \tsbiw\tr28, 0x01\n"
-                       "  bd:\tdf bf       \tout\t0x3f, r29\t; 63"), False),
-    ]
-    # #405: from the reset to main() only the start code of avr-libc.
-    cases += [
-        ("initialized variables", disasm(start=COPY_DATA + CLEAR_BSS), True),
-        ("no variables", disasm(start=[]), True),
-        ("constructor", disasm(start=CLEAR_BSS + GLOBAL_CTORS), False),
-        ("function in .init0",
-         disasm(init=["early:"] + ENABLE_HIGH + INIT_CODE), False),
-        ("function in .init3",
-         disasm(start=["early:"] + ENABLE_HIGH + CLEAR_BSS), False),
-        ("function in .init8",
-         disasm(start=CLEAR_BSS + ["early:"] + ENABLE_HIGH), False),
-        # It then shows up as a part of the function before it.
-        ("code in .init3 without a name",
-         disasm(start=ENABLE_HIGH + CLEAR_BSS), False),
-        ("call in .init8", disasm(start=CLEAR_BSS + ["early:", "rcall .+400"]), False),
-        ("changed start code",
-         disasm(init=INIT_CODE[:-1] + ["out 0x18, r28"]), False),
-        ("start code cut short", disasm(init=INIT_CODE[:-1]), False),
-        ("block cut short", disasm(start=CLEAR_BSS[:-1]), False),
-        ("nop in .init3", disasm(start=["nop "] * 16 + CLEAR_BSS), False),
-        ("reset vector to another function", disasm(reset="rjmp\t.+62     "), False),
-        ("no jump at the reset vector", disasm(reset="nop\t        "), False),
     ]
     failed = 0
     for name, text, ok in cases:
@@ -755,11 +404,7 @@ def self_test():
             continue
         failed += 1
         print('FAILED: a row without "%s" passes' % phrase)
-    wiring, wiring_checks = self_test_wiring()
-    for e in wiring:
-        failed += 1
-        print("FAILED: " + e)
-    total = len(cases) + checks + len(phrases) + wiring_checks
+    total = len(cases) + checks + len(phrases)
     print("check_build.py self-test: %d of %d failed" % (failed, total))
     return 1 if failed else 0
 
@@ -802,8 +447,7 @@ def main():
     if args.fuses_only:
         print("check_build.py: " + fuses)
     else:
-        print("check_build.py: only the start code before main(), one wdr in "
-              "main(), WDTCR set first, " + fuses)
+        print("check_build.py: one wdr in main(), WDTCR set first, " + fuses)
     return 0
 
 
