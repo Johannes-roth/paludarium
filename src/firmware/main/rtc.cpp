@@ -18,6 +18,7 @@
 #include "freertos/FreeRTOS.h"
 #include "freertos/semphr.h"
 #include "freertos/task.h"
+#include "hardware_test.h"
 #include "logic/console_line.h"
 #include "logic/local_time.h"
 #include "logic/rtc.h"
@@ -226,7 +227,8 @@ void print_reminder_raised() {
 #ifndef CONFIG_PAL_DISPLAY_TEST
 // WA-E02 until M7: the command ends the reminder. FW-O01, FW-O03, FW-O04
 // until M7 and M8: "day_start", "day_reset", "day_end" and "day_resume" are
-// the signals of the day plan (day_plan.cpp). Other lines are ignored.
+// the signals of the day plan (day_plan.cpp). In the hardware test (#494) the
+// lines of hardware_test.cpp take their place. Other lines are ignored.
 void console_task(void*) {
   char buffer[32];
   std::size_t length = 0;
@@ -257,7 +259,11 @@ void console_task(void*) {
       logic::ConsoleLine line(uptime_ms(), "fullselftest", "request");
       print_line(line);
     } else if (!too_long) {
+#ifdef CONFIG_PAL_HARDWARE_TEST
+      hardware_test::command(buffer);
+#else
       day_plan::command(buffer);
+#endif
     }
     length = 0;
     too_long = false;

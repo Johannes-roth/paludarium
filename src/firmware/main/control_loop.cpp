@@ -12,6 +12,7 @@
 #include "esp_timer.h"
 #include "freertos/FreeRTOS.h"
 #include "day_plan.h"
+#include "hardware_test.h"
 #include "freertos/task.h"
 #include "full_self_test_note.h"
 #include "logic/console_line.h"
@@ -453,8 +454,13 @@ void loop_task(void*) {
   }
   logic::main_switch::MainSwitch main_switch(started_after_power_on, full_test);
   loop.attach_main_switch(main_switch, the_enable_pin);
+#ifdef CONFIG_PAL_HARDWARE_TEST
+  // #494: the CO2 valve by the console command, not by the day plan.
+  loop.attach_co2(hardware_test::co2_plan());
+#else
   // FW-O02: the CO2 valve within the CO2 time of the day plan.
   loop.attach_co2(day_plan::co2_plan());
+#endif
   // FW-S15: the pause of the heartbeats of the full self-test.
   logic::full_self_test::FullSelfTest full_self_test(full_self_test_note::note());
   loop.attach_full_self_test(full_self_test);

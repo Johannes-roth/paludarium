@@ -35,6 +35,8 @@ constexpr logic::update::FirmwareMode kMode =
     logic::update::FirmwareMode::kDisplayTest;
 #elif defined(CONFIG_PAL_UPDATE_TEST_HANG) || defined(CONFIG_PAL_UPDATE_TEST_PULSE_1MS)
     logic::update::FirmwareMode::kUpdateTest;
+#elif defined(CONFIG_PAL_HARDWARE_TEST)
+    logic::update::FirmwareMode::kHardwareTest;
 #else
     logic::update::FirmwareMode::kNormal;
 #endif
@@ -226,11 +228,11 @@ bool check_at_start() {
   // FW-S23: with rollback the bootloader turns "new" into "pending" before
   // it starts an update. Still "new": it cannot roll back.
   g_started_as_new = known && state == ESP_OTA_IMG_NEW;
-  // A display test sent as an update never stays (E253): it sends valid
-  // heartbeats, so the watchdog would not reset it. It marks itself invalid
-  // at once, before the loop starts; the bootloader starts the old firmware
-  // again. The heartbeat pauses only for the restart, the enable holds for
-  // the approx. 3 s of WD-02.
+  // A display or hardware test sent as an update never stays (E253, #494):
+  // it sends valid heartbeats, so the watchdog would not reset it. It marks
+  // itself invalid at once, before the loop starts; the bootloader starts the
+  // old firmware again. The heartbeat pauses only for the restart, the enable
+  // holds for the approx. 3 s of WD-02.
   if (pending && !logic::update::may_mark_valid(kMode)) {
     logic::ConsoleLine line(uptime_ms(), "update", "rollback");
     line.add("reason", "test_firmware");

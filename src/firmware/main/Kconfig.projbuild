@@ -64,4 +64,13 @@ menu "Paludarium"
             but its pulses are 1 ms long, which the watchdog does not count.
             Not for the device.
 
+    config PAL_HARDWARE_TEST
+        bool "Hardware test: CO2 valve by console command, no day plan (#494)"
+        depends on !PAL_DISPLAY_TEST && !PAL_UPDATE_TEST_HANG && !PAL_UPDATE_TEST_PULSE_1MS
+        default n
+        help
+            For the breadboard only (README "Hardware test"): the day plan
+            switches nothing, the CO2 valve follows "co2_test open" and
+            "co2_test closed". Never on the tank.
+
 endmenu
