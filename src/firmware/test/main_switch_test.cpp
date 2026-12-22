@@ -1264,7 +1264,9 @@ TEST(MainSwitch, FW_S14_FW_S17_valve_without_an_end_still_opens_and_closes_with_
   while (!r.main_switch.on()) {
     ASSERT_LT(r.clock.now, 30'000'000u);
     const Cycle c = r.next();
-    if (!r.main_switch.on()) EXPECT_FALSE(c.co2_open) << r.clock.now;
+    if (!r.main_switch.on()) {
+      EXPECT_FALSE(c.co2_open) << r.clock.now;
+    }
   }
   EXPECT_TRUE(r.next().co2_open);
   r.circuit.enables_with_heartbeat = -1;
